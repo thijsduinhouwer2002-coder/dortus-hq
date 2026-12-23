@@ -1,0 +1,265 @@
+# gemaakt: 2026-12-23T23:15:08Z
+# workflow: Click Joints wegwijs, schermen voor en na (tijdelijk, tak claude/project-thread-um771v) (.github/workflows/click-joints-wegwijs-scherm.yml)
+# run: 51460504030 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51460504030
+# commit: e7c36497 tak claude/project-thread-um771v gestart door push
+# mislukte stappen: scherm (5.3.0): Run bash e2e/maak_zip.sh; scherm (4.2.23): Run bash e2e/maak_zip.sh
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== scherm (5.3.0) / Run bash e2e/maak_zip.sh (laatste 128 van 128 regels) =====
+##[group]Run bash e2e/maak_zip.sh
+bash e2e/maak_zip.sh
+cp uitgave/click_joints-0.1.14.zip /tmp/voor.zip; cp /tmp/click_joints.zip /tmp/na.zip
+for z in voor na; do
+  export BLENDER_USER_RESOURCES=/tmp/bu_$z BLENDER_USER_CONFIG=/tmp/bu_$z/config
+  mkdir -p /tmp/uit/$z
+  /tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start_$z.blend')" >/dev/null
+  timeout 240 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" /tmp/blender/blender --gpu-backend opengl /tmp/start_$z.blend \
+    --python e2e/scherm_wegwijs.py -- /tmp/uit/$z /tmp/$z.zip /tmp/avatar.glb "$GITHUB_WORKSPACE/commercie/filmpjes/studio/modellen/robot-dortus.glb" 2>&1 | tee /tmp/uit/$z/log.txt || true
+done
+grep -h "WEGWIJS\|MUIS" /tmp/uit/*/log.txt
+[ "$(cat /tmp/uit/*/log.txt | grep -c 'WEGWIJS KLAAR')" = 2 ]
+shell: /usr/bin/bash -e {0}
+env:
+  LIBGL_ALWAYS_SOFTWARE: 1
+##[endgroup]
+/tmp/click_joints.zip
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+00:01.533  blend            | Read blend: "/tmp/start_voor.blend"
+[cj-scherm] Blender 5.3.0 zip voor.zip
+[cj-scherm] actief tabblad: Item (poging 0)
+[cj-scherm] actief tabblad: Tool (poging 1)
+[cj-scherm] actief tabblad: View (poging 2)
+[cj-scherm] actief tabblad: Animation (poging 3)
+[cj-scherm] actief tabblad: Click Joints (poging 4)
+[cj-scherm] TABBLAD OK
+23:14:02 | INFO: Data are loaded, start creating Blender stuff
+23:14:02 | INFO: Blender create Mesh node Face.baked
+23:14:02 | INFO: Blender create Mesh node Body.baked
+23:14:02 | INFO: Blender create Mesh node Hair001.baked
+23:14:02 | INFO: glTF import finished in 0.16s
+[cj-scherm] plaatje 1-na-import.png actief=Face
+[cj-scherm] klik op (0.0, -0.01, 0.8) is beeldpunt 789,503 knop 1
+[cj-scherm] MUIS lijf gekozen: MESH
+[cj-scherm] plaatje 2a-lijf-gekozen.png actief=Body
+Info: Unit scale 0.1: the mesh now measures 159.8 mm (was 1598 mm)
+[cj-scherm] plaatje 2b-na-convert.png actief=Body
+23:14:08 | INFO: Data are loaded, start creating Blender stuff
+23:14:08 | INFO: Blender create Mesh node Robot
+23:14:08 | INFO: glTF import finished in 0.05s
+00:16.461  operator         | Robot is watertight
+[cj-scherm] OK Check mesh met de muis, nieuw op het model: ['cj_gesloten']
+[cj-scherm] plaatje 3-na-check-mesh.png actief=Robot
+Info: Sample character added: Shift + right click on an arm or leg, then click Place joint
+[cj-scherm] klik op (0.01, -0.01, 0.03) is beeldpunt 834,630 knop 3
+[cj-scherm] OK MUIS cursor: (10.9, -6.9, 28.1) mm
+[cj-scherm] FOUT snede 1 met de muis: 0 delen
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/scherm_wegwijs.py", line 184, in tik
+    return next(loop)
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/scherm_wegwijs.py", line 160, in stappen
+    eis(aantal_delen() == 2, f"snede 1 met de muis: {aantal_delen()} delen")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/scherm_wegwijs.py", line 36, in eis
+    raise RuntimeError(wat)
+RuntimeError: snede 1 met de muis: 0 delen
+[cj-scherm] WEGWIJS FOUT
+00:26.714  blend            | Saved session recovery to "/tmp/quit.blend"
+00:26.715  blend            | Writing user preferences: "/tmp/bu_voor/config/userpref.blend" 
+00:26.716  reports          | Preferences saved
+
+Blender quit
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+00:00.348  blend            | Read blend: "/tmp/start_na.blend"
+[cj-scherm] Blender 5.3.0 zip na.zip
+[cj-scherm] actief tabblad: Item (poging 0)
+[cj-scherm] actief tabblad: Tool (poging 1)
+[cj-scherm] actief tabblad: View (poging 2)
+[cj-scherm] actief tabblad: Animation (poging 3)
+[cj-scherm] actief tabblad: Click Joints (poging 4)
+[cj-scherm] TABBLAD OK
+23:14:27 | INFO: Data are loaded, start creating Blender stuff
+23:14:27 | INFO: Blender create Mesh node Face.baked
+23:14:27 | INFO: Blender create Mesh node Body.baked
+23:14:27 | INFO: Blender create Mesh node Hair001.baked
+23:14:27 | INFO: glTF import finished in 0.15s
+[cj-scherm] plaatje 1-na-import.png actief=Face
+[cj-scherm] klik op (0.0, -0.01, 0.8) is beeldpunt 789,503 knop 1
+[cj-scherm] MUIS lijf gekozen: MESH
+[cj-scherm] plaatje 2a-lijf-gekozen.png actief=Body
+Info: Unit scale 0.1: the mesh now measures 159.8 mm (was 1598 mm)
+[cj-scherm] plaatje 2b-na-convert.png actief=Body
+23:14:32 | INFO: Data are loaded, start creating Blender stuff
+23:14:32 | INFO: Blender create Mesh node Robot
+23:14:32 | INFO: glTF import finished in 0.05s
+00:13.969  operator         | Robot is watertight
+[cj-scherm] OK Check mesh met de muis, nieuw op het model: ['cj_gesloten', 'cj_stukken']
+[cj-scherm] plaatje 3-na-check-mesh.png actief=Robot
+Info: Sample character added: Shift + right click on an arm or leg, then click Place joint
+[cj-scherm] klik op (0.01, -0.01, 0.03) is beeldpunt 834,630 knop 3
+[cj-scherm] OK MUIS cursor: (10.9, -6.9, 28.1) mm
+[cj-scherm] FOUT snede 1 met de muis: 0 delen
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/scherm_wegwijs.py", line 184, in tik
+    return next(loop)
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/scherm_wegwijs.py", line 160, in stappen
+    eis(aantal_delen() == 2, f"snede 1 met de muis: {aantal_delen()} delen")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/scherm_wegwijs.py", line 36, in eis
+    raise RuntimeError(wat)
+RuntimeError: snede 1 met de muis: 0 delen
+[cj-scherm] WEGWIJS FOUT
+00:24.016  blend            | Saved session recovery to "/tmp/quit.blend"
+00:24.017  blend            | Writing user preferences: "/tmp/bu_na/config/userpref.blend" 
+00:24.018  reports          | Preferences saved
+
+Blender quit
+[cj-scherm] MUIS lijf gekozen: MESH
+[cj-scherm] OK MUIS cursor: (10.9, -6.9, 28.1) mm
+[cj-scherm] WEGWIJS FOUT
+[cj-scherm] MUIS lijf gekozen: MESH
+[cj-scherm] OK MUIS cursor: (10.9, -6.9, 28.1) mm
+[cj-scherm] WEGWIJS FOUT
+##[error]Process completed with exit code 1.
+
+===== scherm (4.2.23) / Run bash e2e/maak_zip.sh (laatste 126 van 126 regels) =====
+##[group]Run bash e2e/maak_zip.sh
+bash e2e/maak_zip.sh
+cp uitgave/click_joints-0.1.14.zip /tmp/voor.zip; cp /tmp/click_joints.zip /tmp/na.zip
+for z in voor na; do
+  export BLENDER_USER_RESOURCES=/tmp/bu_$z BLENDER_USER_CONFIG=/tmp/bu_$z/config
+  mkdir -p /tmp/uit/$z
+  /tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start_$z.blend')" >/dev/null
+  timeout 240 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" /tmp/blender/blender --gpu-backend opengl /tmp/start_$z.blend \
+    --python e2e/scherm_wegwijs.py -- /tmp/uit/$z /tmp/$z.zip /tmp/avatar.glb "$GITHUB_WORKSPACE/commercie/filmpjes/studio/modellen/robot-dortus.glb" 2>&1 | tee /tmp/uit/$z/log.txt || true
+done
+grep -h "WEGWIJS\|MUIS" /tmp/uit/*/log.txt
+[ "$(cat /tmp/uit/*/log.txt | grep -c 'WEGWIJS KLAAR')" = 2 ]
+shell: /usr/bin/bash -e {0}
+env:
+  LIBGL_ALWAYS_SOFTWARE: 1
+##[endgroup]
+/tmp/click_joints.zip
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[cj-scherm] Blender 4.2.23 LTS zip voor.zip
+[cj-scherm] actief tabblad: Item (poging 0)
+[cj-scherm] actief tabblad: Tool (poging 1)
+[cj-scherm] actief tabblad: View (poging 2)
+[cj-scherm] actief tabblad: Click Joints (poging 3)
+[cj-scherm] TABBLAD OK
+23:13:37 | INFO: Data are loaded, start creating Blender stuff
+23:13:37 | INFO: Blender create Mesh node Face.baked
+23:13:37 | INFO: Blender create Mesh node Body.baked
+23:13:37 | INFO: Blender create Mesh node Hair001.baked
+23:13:37 | INFO: glTF import finished in 0.13s
+[cj-scherm] plaatje 1-na-import.png actief=Face
+[cj-scherm] klik op (0.0, -0.01, 0.8) is beeldpunt 793,503 knop 1
+[cj-scherm] MUIS lijf gekozen: MESH
+[cj-scherm] plaatje 2a-lijf-gekozen.png actief=Body
+Info: Unit scale 0.1: the mesh now measures 159.8 mm (was 1598 mm)
+[cj-scherm] plaatje 2b-na-convert.png actief=Body
+23:13:43 | INFO: Data are loaded, start creating Blender stuff
+23:13:43 | INFO: Blender create Mesh node Robot
+23:13:43 | INFO: glTF import finished in 0.03s
+Read blend: "/tmp/start_voor.blend"
+Info: Robot is watertight
+[cj-scherm] OK Check mesh met de muis, nieuw op het model: ['cj_gesloten']
+[cj-scherm] plaatje 3-na-check-mesh.png actief=Robot
+Info: Sample character added: Shift + right click on an arm or leg, then click Place joint
+[cj-scherm] klik op (0.01, -0.01, 0.03) is beeldpunt 839,631 knop 3
+[cj-scherm] OK MUIS cursor: (11.0, -9.9, 28.1) mm
+[cj-scherm] FOUT snede 1 met de muis: 0 delen
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/scherm_wegwijs.py", line 184, in tik
+    return next(loop)
+           ^^^^^^^^^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/scherm_wegwijs.py", line 160, in stappen
+    eis(aantal_delen() == 2, f"snede 1 met de muis: {aantal_delen()} delen")
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/scherm_wegwijs.py", line 36, in eis
+    raise RuntimeError(wat)
+RuntimeError: snede 1 met de muis: 0 delen
+[cj-scherm] WEGWIJS FOUT
+Saved session recovery to "/tmp/quit.blend"
+Writing userprefs: "/tmp/bu_voor/config/userpref.blend" ok
+Info: Preferences saved
+
+Blender quit
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[cj-scherm] Blender 4.2.23 LTS zip na.zip
+[cj-scherm] actief tabblad: Item (poging 0)
+[cj-scherm] actief tabblad: Tool (poging 1)
+[cj-scherm] actief tabblad: View (poging 2)
+[cj-scherm] actief tabblad: Click Joints (poging 3)
+[cj-scherm] TABBLAD OK
+23:14:01 | INFO: Data are loaded, start creating Blender stuff
+23:14:01 | INFO: Blender create Mesh node Face.baked
+23:14:01 | INFO: Blender create Mesh node Body.baked
+23:14:01 | INFO: Blender create Mesh node Hair001.baked
+23:14:01 | INFO: glTF import finished in 0.12s
+[cj-scherm] plaatje 1-na-import.png actief=Face
+[cj-scherm] klik op (0.0, -0.01, 0.8) is beeldpunt 793,503 knop 1
+[cj-scherm] MUIS lijf gekozen: MESH
+[cj-scherm] plaatje 2a-lijf-gekozen.png actief=Body
+Info: Unit scale 0.1: the mesh now measures 159.8 mm (was 1598 mm)
+[cj-scherm] plaatje 2b-na-convert.png actief=Body
+23:14:06 | INFO: Data are loaded, start creating Blender stuff
+23:14:06 | INFO: Blender create Mesh node Robot
+23:14:06 | INFO: glTF import finished in 0.03s
+Read blend: "/tmp/start_na.blend"
+Info: Robot is watertight
+[cj-scherm] OK Check mesh met de muis, nieuw op het model: ['cj_gesloten', 'cj_stukken']
+[cj-scherm] plaatje 3-na-check-mesh.png actief=Robot
+Info: Sample character added: Shift + right click on an arm or leg, then click Place joint
+[cj-scherm] klik op (0.01, -0.01, 0.03) is beeldpunt 839,631 knop 3
+[cj-scherm] OK MUIS cursor: (11.0, -9.9, 28.1) mm
+[cj-scherm] FOUT snede 1 met de muis: 0 delen
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/scherm_wegwijs.py", line 184, in tik
+    return next(loop)
+           ^^^^^^^^^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/scherm_wegwijs.py", line 160, in stappen
+    eis(aantal_delen() == 2, f"snede 1 met de muis: {aantal_delen()} delen")
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/scherm_wegwijs.py", line 36, in eis
+    raise RuntimeError(wat)
+RuntimeError: snede 1 met de muis: 0 delen
+[cj-scherm] WEGWIJS FOUT
+Saved session recovery to "/tmp/quit.blend"
+Writing userprefs: "/tmp/bu_na/config/userpref.blend" ok
+Info: Preferences saved
+
+Blender quit
+[cj-scherm] MUIS lijf gekozen: MESH
+[cj-scherm] OK MUIS cursor: (11.0, -9.9, 28.1) mm
+[cj-scherm] WEGWIJS FOUT
+[cj-scherm] MUIS lijf gekozen: MESH
+[cj-scherm] OK MUIS cursor: (11.0, -9.9, 28.1) mm
+[cj-scherm] WEGWIJS FOUT
+##[error]Process completed with exit code 1.
