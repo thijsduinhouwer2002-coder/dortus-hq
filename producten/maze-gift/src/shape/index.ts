@@ -7,7 +7,7 @@ import { measure, settings, type Size } from "./size";
 import { readText, type GiftText } from "./text";
 
 export { ready } from "./kernel";
-export { maxMessage, maxName, type GiftText } from "./text";
+export { maxMessage, maxName, unsupported, type GiftText } from "./text";
 
 export const BOX = "Box";
 export const COVER = "Cover";

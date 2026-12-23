@@ -1,11 +1,13 @@
 import { makeGrip, ROUND } from "./box";
-import type { Solid, Workshop } from "./kernel";
+import type { Solid, Vec2, Workshop } from "./kernel";
 import { SLOPE, type Size } from "./size";
 import { layOutMessage, layOutName, type GiftText } from "./text";
 
 /** Hoe ver de naam uitsteekt en hoe diep de boodschap in het dak zit. */
-const RAISED = 0.8;
+const RAISED = 1.2;
 const SUNK = 0.8;
+/** Hoeveel de letters van de naam per mm naar buiten schuin aflopen. */
+const LEAN = 0.7;
 
 /** De deksel in de dichte stand: naam op de voorkant, boodschap bovenop, pen aan de binnenkant onderaan. */
 export function makeCover(shop: Workshop, size: Size, text: GiftText): Solid {
@@ -20,22 +22,32 @@ export function makeCover(shop: Workshop, size: Size, text: GiftText): Solid {
   const pieces = [wall, rim, makePin(shop, size)];
 
   const low = mouth, high = roof - gripHeight;
-  const name = layOutName(text.name, 2 * Math.PI * cover * 0.88, Math.min(16, (high - low) * 0.45));
-  if (name.length > 0) {
-    const flat = shop.letters(name, RAISED + 0.6, 2);
-    pieces.push(shop.bend(flat, (point) => {
-      const angle = size.front + point[0] / cover;
-      const radius = cover - 0.6 + point[2];
-      point[2] = (low + high) / 2 + point[1];
-      point[0] = radius * Math.cos(angle);
-      point[1] = radius * Math.sin(angle);
-    }));
-  }
+  const name = layOutName(text.name, 2 * Math.PI * cover, Math.min(16, (high - low) * 0.45));
+  if (name.length > 0) pieces.push(wrapName(shop, size, name, (low + high) / 2));
   const solid = shop.add(...pieces);
 
   const message = layOutMessage(text.message, grip - 3.5, 12);
   if (message.length === 0) return solid;
   return shop.cut(solid, shop.move(shop.letters(message, SUNK + 1), [0, 0, roof - SUNK]));
+}
+
+/**
+ * Buigt de naam om de wand. De letters worden eerst te dik gemaakt, daarna blijft alleen over wat in
+ * een ring om de deksel valt. Zo loopt de voorkant van de letters precies gelijk met de wand.
+ */
+function wrapName(shop: Workshop, { cover, front }: Size, name: Vec2[][], middle: number): Solid {
+  const inner = cover - 0.6, outer = cover + RAISED, spare = 1;
+  const flat = shop.letters(name, outer - inner + 2 * spare, 2);
+  const bent = shop.bend(flat, (point) => {
+    const angle = front + point[0] / cover;
+    const radius = inner - spare + point[2];
+    // De deksel print op zijn kop. Scheef naar buiten hangen de letters dan niet in de lucht.
+    point[2] = middle + point[1] - LEAN * (radius - cover);
+    point[0] = radius * Math.cos(angle);
+    point[1] = radius * Math.sin(angle);
+  });
+  const [low, high] = [middle - 30, middle + 30];
+  return shop.overlap(bent, shop.lathe([[inner, low], [outer, low], [outer, high], [inner, high]], ROUND));
 }
 
 /** Een afgeplatte kegel die vanuit de wand naar binnen wijst. */
