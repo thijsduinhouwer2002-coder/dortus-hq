@@ -6,6 +6,7 @@ zitten (minstens 0,25 mm) en of elk uitgeschoven stuk vastklemt.
 
     npm install && npm test                 # test ../dist
     FLICK_DIST=/pad/naar/map npm test       # test een andere map
+    FLICK_DIST=../dist-toys npx vitest run speelgoed.gebruiker.ts   # het speelgoed
 
 De tests zoeken op wat een gebruiker ziet: een naamveld, een knop met "Flick", een knop met "Download" of
 "STL" en een keuze met Sword, Staff en Heart. Pas een test niet aan om hem te laten slagen.

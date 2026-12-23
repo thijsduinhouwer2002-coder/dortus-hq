@@ -22,7 +22,7 @@ vi.mock("./worker?worker&inline", () => ({
 }));
 
 const options: BatchOptions = { shape: "blade", size: "large", fit: "tight", grip: "smooth", hand: "kind", gap: 0.45 };
-const answer = (worker: FakeWorker, data: TaskResult = { bytes: new Uint8Array([1, 2, 3]) }) => worker.onmessage!({ data });
+const answer = (worker: FakeWorker, data: TaskResult = { files: [{ name: "a.stl", bytes: new Uint8Array([1, 2, 3]), shared: false }] }) => worker.onmessage!({ data });
 const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
 
 beforeEach(() => {
