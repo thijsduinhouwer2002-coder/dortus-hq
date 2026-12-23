@@ -7,10 +7,11 @@ import type { Part } from "../model";
 import { CLOSE_MS, closeAt, FLICK_MS, flickAt, type Moment } from "./flick";
 
 const CREASE_ANGLE = Math.PI / 6;
-const ACCENT = "#ffd76a";
-/** Kijkrichtingen: schuin van voren, en meer tegen de punt aan. */
+/** Kijkrichting: schuin van voren. */
 const FRONT = new THREE.Vector3(0.3, -1, 0.42).normalize();
-const END = new THREE.Vector3(1.35, -0.9, 1).normalize();
+/** Zo ver buigt een vorm die je aan de kopse kant herkent naar de kijker toe. Hij draait dan ook rechtop. */
+const TOWARD = 1;
+const TOWARD_LEAN = 0.55;
 
 /** Ruimte in pixels die de titel boven en de knop onder in beeld innemen. */
 const TOP = 56;
@@ -31,6 +32,7 @@ export class Viewer {
   private moment: Moment = { lean: 0, extended: 0 };
   private frame = 0;
   private playing = 0;
+  private showEnd = false;
   private readonly calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   constructor(private readonly host: HTMLElement) {
@@ -98,9 +100,11 @@ export class Viewer {
     await this.run(CLOSE_MS, (ms) => closeAt(ms, from));
   }
 
-  /** Kiest de kijkrichting waarin de vorm het best te herkennen is. */
-  face(end: boolean): void {
-    this.camera.position.copy(this.controls.target).addScaledVector(end ? END : FRONT, 500);
+  /** Terug naar schuin van voren. `showEnd`: laat de open vorm naar de kijker wijzen. */
+  face(showEnd: boolean): void {
+    this.showEnd = showEnd;
+    this.show(this.moment);
+    this.camera.position.copy(this.controls.target).addScaledVector(FRONT, 500);
     this.look(1);
   }
 
@@ -136,6 +140,7 @@ export class Viewer {
 
   /** Op een breed scherm gaat hij schuiner liggen, op een smal scherm staat hij meer rechtop. */
   private restingLean(): number {
+    if (this.showEnd) return TOWARD_LEAN;
     const { clientWidth, clientHeight } = this.host;
     return THREE.MathUtils.clamp(Math.atan2(clientWidth - 2 * SIDE, clientHeight - TOP - BOTTOM), 0.3, 1.1);
   }
@@ -149,7 +154,8 @@ export class Viewer {
       if (m) mesh.matrix.set(m[0]!, m[1]!, m[2]!, m[3]!, m[4]!, m[5]!, m[6]!, m[7]!, m[8]!, m[9]!, m[10]!, m[11]!, 0, 0, 0, 1);
       else mesh.matrix.identity();
     }
-    this.pivot.rotation.y = moment.lean;
+    const toward = this.showEnd ? moment.extended : 0;
+    this.pivot.rotation.set(toward * TOWARD, moment.lean, -toward * Math.atan2(Math.sin(this.flick.turn), Math.cos(this.flick.turn)));
     this.pivot.updateMatrixWorld(true);
     this.requestRender();
   }
@@ -229,8 +235,9 @@ function makeMesh(part: Part): THREE.Mesh {
   geometry.addGroup(0, rest.length, 0);
   if (marked.length) geometry.addGroup(rest.length, marked.length, 1);
   geometry.computeBoundingBox();
-  const material = (color: string) => new THREE.MeshStandardMaterial({ color, roughness: 0.42 });
-  const mesh = new THREE.Mesh(geometry, [material(part.color), material(ACCENT)]);
+  // Heel smalle driehoekjes klappen op het scherm soms om. Van twee kanten getekend vallen er dan geen gaatjes.
+  const material = (color: string) => new THREE.MeshStandardMaterial({ color, roughness: 0.42, side: THREE.DoubleSide });
+  const mesh = new THREE.Mesh(geometry, [material(part.color), material(part.accentColor ?? part.color)]);
   mesh.name = part.name;
   return mesh;
 }

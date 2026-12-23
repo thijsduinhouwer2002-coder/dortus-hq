@@ -5,7 +5,7 @@ import { build, NameTooLong, shapes, type FitId, type Options, type SizeId } fro
 
 const sizes: SizeId[] = ["small", "medium", "large"];
 const fits: FitId[] = ["tight", "normal", "loose"];
-const base: Options = { shape: "sword", text: "EMMA", size: "medium", fit: "normal" };
+const base: Options = { shape: "blade", text: "EMMA", size: "medium", fit: "normal" };
 
 /** Alleen echte fouten, met uitleg als het misgaat. */
 const errors = (report: ReturnType<typeof checkModel>) =>
@@ -18,12 +18,12 @@ for (const shape of shapes) {
         test(`${size}, ${fit}: closed parts with room between them`, () => {
           const flick = build({ ...base, shape: shape.id, size, fit });
           expect(errors(checkModel(flick.print, { minClearance: flick.clearance - 0.002 }))).toEqual([]);
-          expect(flick.print.parts).toHaveLength(7);
+          expect(flick.print.parts).toHaveLength(shape.showEnd ? 5 : 7);
         });
       }
       test(`${size}: the file passes the kernel's own inspection`, () => {
         const flick = build({ ...base, shape: shape.id, size });
-        const wanted = { schalen: 6, speling: 0.4, overlap: 20, dop: true, wand: 1.2, bed: 180, maxHoogte: 180 };
+        const wanted = { schalen: shape.showEnd ? 4 : 6, speling: 0.4, overlap: 20, dop: true, wand: 1.2, bed: 180, maxHoogte: 180 };
         expect(toets(flick.file(), wanted).fouten).toEqual([]);
       }, 30_000);
     }

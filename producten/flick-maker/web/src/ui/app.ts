@@ -10,6 +10,8 @@ const SIZES: Choice<SizeId>[] = [
 ];
 const FITS: Choice<FitId>[] = (["tight", "normal", "loose"] as const).map((id) => ({ id, name: `${GAP[id]} mm` }));
 
+const PROMISE = "Pick a shape, add a name, flick your wrist.";
+
 /** Even wachten met rekenen tot iemand klaar is met typen. */
 const TYPING_PAUSE = 140;
 
@@ -33,7 +35,7 @@ export function startApp(host: HTMLElement): void {
   const closeButton = element("button", { type: "button", className: "quiet", hidden: true }, "Close");
   const length = element("p", { className: "length" });
   stage.append(
-    element("header", {}, element("h1", {}, "Flick Maker"), length),
+    element("header", {}, element("h1", {}, "Flick Maker"), length, element("p", { className: "tagline" }, PROMISE)),
     element("div", { className: "actions" }, flickButton, closeButton),
   );
 
@@ -49,7 +51,7 @@ export function startApp(host: HTMLElement): void {
 
   const panel = element(
     "aside", { className: "panel" },
-    element("p", { className: "promise" }, "Pick a shape, add a name, flick your wrist."),
+    element("p", { className: "promise" }, PROMISE),
     pick("Shape", "shapes", shapes, options.shape, (id) => {
       options.shape = id;
       rebuild();
@@ -68,8 +70,10 @@ export function startApp(host: HTMLElement): void {
         options.fit = id;
         rebuild();
       }),
+      element("p", { className: "note" }, "Pieces stuck together after printing? Try 0.5 mm."),
     ),
     element("div", { className: "field" }, downloadButton, message,
+      element("p", { className: "note" }, "Preview colors. The file has no colors."),
       element("p", { className: "note" }, "The cap is a loose piece next to the handle. Slide the pieces free first, then glue the cap into the bottom."),
       element("p", { className: "note" }, "Lengths are calculated. How far it opens depends on your printer.")),
     element("details", { className: "licenses" }, element("summary", {}, "Open source licenses"), element("pre", {}, licenses)),

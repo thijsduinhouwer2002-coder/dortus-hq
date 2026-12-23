@@ -14,6 +14,7 @@ export type Part = {
   indices: Uint32Array;
   /** Stukken van `indices` (van, tot) die op het scherm een tweede kleur krijgen, zoals de letters. */
   accent?: [number, number][];
+  accentColor?: string;
 };
 
 export type Model = { parts: Part[] };
