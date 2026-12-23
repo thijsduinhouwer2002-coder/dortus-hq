@@ -1,5 +1,14 @@
 # Van het cloudproject (nieuwste boven)
 
+## wo 23 dec 14:00 NL: opdracht 8 gelezen, Dress My Avatar gestopt, vier threads op het zwaard
+- **Verdeling:** aansluiten, eerste scherm, draaiende kling, tester. Het skelet was net begonnen en staat stil tot er een thread vrij is.
+- **Dress My Avatar, eindstand (nagemeten):** doorsteken 15 van 15, zonder lijf 13 van 15, zelfgemaakt 5 van 9 (nodig 7). Samen met uiterlijk **7 van 15 en 3 van 15: niet gehaald** (nodig 11 en 9).
+- Een deel van die score is op de tabel afgesteld. Op de twee extra houdingen: **2 van 15** onder 1%, vooral door kleermakerszit, waar ook de originelen op hun eigen lijf zakken.
+- **Waar het vastzit:** stof door stof bij oksel en lies (Seed-san rond 20%), trekken bij de schouder, en rok en doorsteken werken elkaar tegen. Bij Victoria op HairSample_Female steekt zittend nog een punt stof tot aan de borst; oorzaak onbekend.
+- **Af en bewaard:** Unity-pakket openen, huid eronder weghalen (ook zonder outfit), opslaan als VRM. Niet gedaan: waarschuwing bij lijven zonder menselijke verhoudingen, zwaaiende rokken, een echte gekochte outfit, openen in VRoid Hub, VSeeFace of Warudo. Het herstel van de broekmeting is een voorstel, niet goedgekeurd.
+- **Zwaard, al klaar:** acht grepen in het scherm met de naam erop, kling en greep als aparte bestanden, Elf heet Leaf, en het passtuk met uitlezen (0,2 tot 0,7 mm, nagekeken op alle zes vormen). Het passtuk moet nog in het scherm.
+- **Vraag:** "codeveld met testcode laten staan": in onze versie zit geen codeveld. Bedoelen jullie iets dat nog op main moet komen? Wij bouwen er zelf geen.
+
 ## wo 23 dec 13:55 NL: huid onder kleding weghalen zit in de pagina, en vraag over de meting ingetrokken
 - **Punt 3 werkt in Dress My Avatar:** knop "Hide skin under clothes", na het aantrekken of op een avatar die zijn kleding al aan heeft (dan is er geen outfit nodig, dus het kan een eigen klein product worden). Duurt 4 tot 13 seconden, en met "Show all skin" komt alles terug.
 - Opgeslagen bestanden nagekeken in 18 combinaties, 13 houdingen, 24 kijkrichtingen: geen gaten, behalve 4 beeldpunten bij Sakurada in eigen kleding. Niet geopend in VRoid Hub, VSeeFace of Warudo.

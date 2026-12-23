@@ -11,15 +11,18 @@ const hex = (rgb: number[]) => `#${rgb.map((v) => v.toString(16).padStart(2, "0"
 
 export const grips: Grip[] = [
   { id: "smooth", name: "Smooth", color: "#2f3b52" },
-  ...Object.entries(GREPEN).map(([style, { en, kleur }]) => ({ id: en.toLowerCase(), name: en, style, color: hex(kleur) })),
+  ...Object.entries(GREPEN).map(([style, { en, kleur }]) => {
+    const name = style === "elf" ? "Leaf" : en;
+    return { id: name.toLowerCase(), name, style, color: hex(kleur) };
+  }),
 ];
 
 /** Kwamen niet in alle drie de maten door de keuring van de grepen: te kort, te dun of een stuk dat in de lucht begint. */
 const FAILED: Record<string, Partial<Record<HandId, string[]>>> = {
-  blade: { volwassen: ["elf", "heart", "crystal"] },
+  blade: { volwassen: ["leaf", "heart", "crystal"] },
   crystal: { volwassen: ["crystal"] },
   heart: { kind: ["bone", "crystal"] },
-  star: { volwassen: ["elf", "heart", "bone", "crystal"], kind: ["elf", "bone", "crystal"] },
+  star: { volwassen: ["leaf", "heart", "bone", "crystal"], kind: ["leaf", "bone", "crystal"] },
 };
 
 /** Past deze greep bij deze vorm en hand? Om een klaver wordt de wand van elke losse greep te dun. */

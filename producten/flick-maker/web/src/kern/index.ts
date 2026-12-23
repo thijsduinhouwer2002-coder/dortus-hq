@@ -9,6 +9,7 @@ import { mendFlat, type Point } from "./mend";
 import { grips } from "./grips";
 import type { FitId, Flick, MadeGrip, Options, Shape, SizeId } from "./types";
 
+export { fitTest, gapFromTest } from "./fit-test";
 export { gripFits, grips } from "./grips";
 export * from "./types";
 
@@ -55,7 +56,7 @@ const { voet: CAP_PLATE, pen: CAP_PLUG } = DOPMATEN;
 
 export class NameTooLong extends Error {}
 
-export function build({ shape, text, size, fit, grip, hand = "volwassen" }: Options): Flick {
+export function build({ shape, text, size, fit, grip, hand = "volwassen", gap = GAP[fit] }: Options): Flick {
   const source = sources.find((s) => s.id === shape);
   if (!source) throw new Error(`Unknown shape: ${shape}`);
   const handleKind = grips.find((g) => g.id === grip);
@@ -67,7 +68,7 @@ export function build({ shape, text, size, fit, grip, hand = "volwassen" }: Opti
   try {
     made = ontwerp({
       vorm: source.vorm, naam: handleKind.style ? "" : name, lengte: (short ? SHORT_LENGTH : LENGTH)[size],
-      schalen: short ? SHORT_PIECES : PIECES, speling: GAP[fit], ...source.extra,
+      schalen: short ? SHORT_PIECES : PIECES, speling: gap, ...source.extra,
     });
   } catch (error) {
     if (error instanceof Error && error.message.includes("past niet leesbaar")) throw new NameTooLong(error.message);
@@ -75,7 +76,6 @@ export function build({ shape, text, size, fit, grip, hand = "volwassen" }: Opti
   }
 
   const height = made.maten.schaalLengte;
-  const gap = GAP[fit];
   const slide = made.maten.slag - ALMOST / made.maten.helling;
   const count = made.instellingen.schalen;
   const pieces = made.delen.map((deel) => ({ ...deel, driehoeken: mendFlat(deel.driehoeken as Point[]) }));

@@ -16,7 +16,7 @@ export type SizeId = "small" | "medium" | "large";
 /** Ruimte tussen de delen. */
 export type FitId = "tight" | "normal" | "loose";
 
-export type Options = { shape: string; text: string; size: SizeId; fit: FitId; grip: string; hand?: HandId };
+export type Options = { shape: string; text: string; size: SizeId; fit: FitId; grip: string; hand?: HandId; /** Uit het passtuk, in mm. Gaat voor `fit`. */ gap?: number };
 
 export type HandId = "volwassen" | "kind";
 
