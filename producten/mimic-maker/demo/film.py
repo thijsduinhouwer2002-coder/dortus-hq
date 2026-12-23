@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/home/user/m/t'); from lib import *
+import sys; sys.path.insert(0,'/home/user/m/t'); import lib; sys.path.insert(0,'/home/user/m/vast'); from lib import *
 from mimic_maker import build,clips
 SC,A,B,STEP,OUT=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),sys.argv[5]
 RESX=int(os.environ.get('RX',1920)); os.makedirs(OUT,exist_ok=True)
@@ -52,7 +52,7 @@ if SC=='kist':
     r=mimic('chest',(0,0,0),0,3.0,seed=3); line(r,[(0,'Disguise'),(40,'Wake'),(76,'Idle'),(92,'Chomp'),(120,'Idle')])
     put('coin_stack_medium',(-2.6,-.6,0),20,1.0); put('coin_stack_small',(-1.9,-1.7,0),0,.7); put('barrel_large',(4.4,2.6,0),10,2.8); put('box_small',(-4.4,2.6,0),15,2.2); put('candle_triple',(2.4,-.8,0),0,.8); put('keg',(-6.8,2.4,0),20,2.4)
     warm((2.4,-1.3,1.3),130,.2); warm((-5,1,4),420,.4); warm((5,1,4.4),300,.4)
-    camkey([(0,(2.6,-9.5,2.4),(0,0,1.25),42),(44,(1.0,-7.4,1.9),(0,0,1.3),42),(90,(.4,-7.0,1.7),(0,0,1.5),40),(108,(.2,-6.6,1.6),(0,-.6,1.6),38),(140,(.2,-7.6,1.8),(0,0,1.5),40)])
+    camkey([(0,(2.6,-9.5,2.4),(0,0,1.25),42),(44,(1.0,-8.4,2.0),(0,0,1.4),36),(90,(.4,-8.0,1.8),(0,0,1.6),34),(108,(.2,-8.2,1.8),(0,-.3,1.9),31),(140,(.2,-8.4,1.9),(0,0,1.6),34)])
 if SC=='groep':
     world((.13,.13,.24),.9); room(5,2,8)
     P=[('oven',-6.6,1.2,2.7),('keg',-3.5,1.7,2.5),('fridge_B',0,2.4,3.6),('coffin',3.7,1.7,2.9),('armchair',6.8,1.2,2.7),
@@ -72,7 +72,7 @@ if SC=='wissel':
         for o in [r]+list(r.children):
             for f,h in ((0,i!=0),(i*16,False),((i+1)*16,i!=len(KW)-1)): o.hide_render=h; o.keyframe_insert('hide_render',frame=f)
     warm((-5,-4,5),600,.6); warm((5,-5,4),350,.6,(1,.8,.6)); warm((0,3,5),300,.4,(.5,.4,1))
-    camkey([(0,(-3.2,-7.4,2.6),(0,0,1.5),42),(110,(3.0,-7.4,2.4),(0,0,1.5),42)])
+    camkey([(0,(-3.2,-8.2,2.8),(0,0,1.7),35),(110,(3.0,-8.2,2.6),(0,0,1.7),35)])
 if SC=='zijkant':
     world((.13,.13,.24),.9); room(4,2,5)
     for n,x,s,L in (('cabinet_small',-3.6,2.5,[(0,'Hop'),(60,'Idle')]),('pumpkin_orange_jackolantern',0,2.4,[(0,'Idle'),(12,'Chomp'),(40,'Idle'),(52,'Hurt'),(67,'Idle')]),('crate_potatoes',3.7,2.6,[(0,'Idle'),(20,'Death')])):
@@ -84,7 +84,7 @@ if SC=='slot':
     r=mimic('chest',(0,0,0),0,3.0,seed=3); line(r,[(-20,'Idle'),(14,'Hide'),(38,'Disguise')])
     put('coin_stack_medium',(-2.6,-.6,0),20,1.0); put('barrel_large',(4.4,2.6,0),10,2.8); put('candle_triple',(2.4,-.8,0),0,.8)
     warm((2.4,-1.3,1.3),130,.2); warm((-5,1,4),420,.4); warm((5,1,4.4),300,.4)
-    camkey([(0,(.4,-7.0,1.7),(0,0,1.5),40),(96,(1.2,-9.4,2.3),(0,0,1.3),42)])
+    camkey([(0,(.4,-8.4,1.9),(0,0,1.6),34),(96,(1.2,-9.4,2.3),(0,0,1.3),42)])
 for f in range(A,B,STEP):
     p=f'{OUT}/{SC}_{f:04d}.jpg'
     if os.path.exists(p): continue

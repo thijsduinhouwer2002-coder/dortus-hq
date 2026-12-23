@@ -57,7 +57,7 @@ def pose(m, opt, jaw=1.0, alive=1.0, eyes=None, sq=1.0, hop=0.0, fwd=0.0, tilt=0
         bend = []
         for i in range(n):
             t = (i + .5) / n
-            a = -13 * (1 - limp) * min(1, t / max(lip * .6, .1)) if t < lip * .75 else 78 * ease((t - lip * .75) / .30) + limp * 8
+            a = -13 * (1 - limp) * min(1, t / max(lip * .6, .1)) if t < lip * .92 else 78 * ease((t - lip * .92) / .30) + limp * 8
             if t > lip:
                 a -= lick * 95 * ease((t - lip) / (1 - lip + 1e-6))
             bend.append(a)

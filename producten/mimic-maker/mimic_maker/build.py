@@ -661,8 +661,8 @@ def grow_teeth(P, m, bvh, opt, rng):
             if not rnd:
                 L *= 1 + .55 * math.exp(-((side - (.62 if sg > 0 else .8)) / .16) ** 2) * (nn[1] < -.3)
             L *= .55 + .45 * smooth((m.yback - .38 * m.d - p[1]) / (.3 * m.d))
-            if sg < 0 and opt.tongue and abs(p[0] - m.xc) < m.tw * .62 and p[1] < m.yback - .6 * m.d:
-                L *= .4                  # room for the tongue
+            if sg < 0 and opt.tongue and abs(p[0] - m.xc) < m.tw * .56 and p[1] < m.yback - .6 * m.d:
+                continue                 # here lies the tongue
             b = p - nn * (m.lip * 1.0 + wd * .42)
             # with the mouth shut, a tooth has to fit in the jaw across from it
             near = np.argmin(((opp[0] - b) ** 2).sum(1))

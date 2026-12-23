@@ -1,7 +1,7 @@
 # Mimic Maker: getting started
 
 ## Install (one minute)
-1. Download `mimic_maker-1.0.0.zip`. Do not unzip it.
+1. Download `mimic_maker-1.1.0.zip`. Do not unzip it.
 2. Open Blender 4.2 or newer.
 3. Drag the zip file into the Blender window and click OK.
    No luck? Go to Edit > Preferences > Get Extensions, click the small arrow at the top right, choose Install from Disk, and pick the zip.
@@ -14,14 +14,14 @@
 5. Click **Surprise Me** for other teeth, eyes and colors. Or drag the sliders under **Look**: the monster changes while you drag.
 
 The face is on the wrong side? Change **Front**.
-Your prop is made of separate parts? Select them all and switch on **Selection Is One Prop**.
+A lid or door that is parented to your prop comes along by itself. Your prop is made of loose objects? Select them all and switch on **Selection Is One Prop**.
 Want a room full? Select several props and click **Make Mimics**: each one gets its own.
 
 Your original is never changed. It is only hidden. **Back to the Prop** (the arrow next to Surprise Me) brings it back.
 
 ## Into your game
 1. Select one or more mimics.
-2. Under **To Your Game** choose GLB or FBX and a folder.
+2. Under **To Your Game** choose GLB or FBX. No folder picked? The file lands next to your Blender file, or in Downloads if you did not save it yet.
 3. Click **Export Selected Mimics**. Every mimic becomes one file with one mesh, one skeleton and eight clips.
 
 | Clip | What it does | Loops |
@@ -42,9 +42,11 @@ Hop stays on the spot: move the mimic from your own code. The bite in Chomp land
 - In the file every mimic looks the same way, whatever you picked under Front: +Z in a GLB file.
 - Works best on props with some body: chests, crates, barrels, furniture, pots, fridges, cars. On very thin things, like a lamp post or a bare tree, the mouth is tiny. The add-on tells you.
 - A flat plane can't get a mouth.
-- Two things inside one mesh: only the biggest one gets the mouth, the other is cut too. Split them first (Edit Mode, P, By Loose Parts).
+- Two things inside one mesh: only one gets the mouth, the other stays whole. Want two monsters? Split them first (Edit Mode, P, By Loose Parts).
+- Something that hangs next to the mouth, like a sleeve, stays in one piece. The handle of a mug is held at both ends, so it breaks in two, with clean closed ends.
+- **One material:** in the file all the new parts share one material with one small picture of flat colors. So a mimic costs your game one extra draw call. In Blender you still have separate materials to recolor. FBX in Unity: click Extract Textures on the model if the colors are missing.
 - Changing a slider builds the mimic again. Changes you made by hand to the mimic are lost then. Turn off **Update While I Drag** once you start editing.
-- **Size:** the mouth, teeth, eyes and tongue of a simple prop come to about 2,500 to 3,500 triangles on Low, 5,000 to 7,500 on Medium and 11,000 to 17,000 on High. The panel shows the total. Pick it under Look > Detail.
+- **Size:** the mouth, teeth, eyes and tongue of a simple prop add about 1,500 to 2,500 triangles on Low, 3,000 to 5,000 on Medium and 11,000 to 17,000 on High. The panel shows the total. Pick it under Look > Detail.
 - Big models of more than 60,000 faces take a few seconds. Then you press the cube button to rebuild.
 - Blender materials that glTF or FBX can't carry (procedural ones) won't show up in your game. That goes for any export from Blender.
 - The add-on works offline and collects nothing.

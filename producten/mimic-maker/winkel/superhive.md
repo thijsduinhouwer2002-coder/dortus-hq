@@ -35,18 +35,18 @@ Mimic Maker turns the props you already have into monsters. Your chest, your arm
 
 ### Kind to your work
 - Your original prop is never changed, and one button brings it back
-- Three detail levels: a simple prop becomes a mimic of about 3,000 to 4,500 triangles on Low
+- Light on your game: about 2,000 triangles for a simple chest on Low, and one extra material for all the new parts
 - No Blender experience needed: install, click a prop, click Make Mimic
 - Works offline
 
 ### Good to know before you buy
-- Best on props with some body: chests, barrels, furniture, pots, cars. On very thin things, like a lamp post, the mouth gets tiny.
+- Best on props with some body: chests, barrels, furniture, pots, cars. Tables and stools bite with their top. On very thin things, like a lamp post or a fence, the mouth gets tiny and the add-on tells you.
 - The front opens and the back is the hinge. The mouth is always sideways, not upright.
 - Hop jumps on the spot. Your game moves the monster around.
 - The exported files were opened and checked in Blender and in three.js. We have not tested them inside Unity, Unreal or Godot ourselves. If something looks wrong there, write us.
 
 ## FAQ
-**Does it work with my own models?** Yes, any mesh with some volume. Parts can be loose, open or overlapping. If your prop is made of several objects, switch on Selection Is One Prop.
+**Does it work with my own models?** Yes, any mesh with some volume. Parts can be loose, open or overlapping. A lid that is parented to the chest comes along by itself. If your prop is made of loose objects, select them and switch on Selection Is One Prop.
 **Can I sell games or models I make with it?** Yes. What you make is yours, as long as you had the rights to the prop.
 **Can I edit the mimic afterwards?** Yes. It is a normal mesh on a normal skeleton. Turn off Update While I Drag first, so a slider doesn't build it again.
 **Can I add my own animations?** Yes, the bones have plain names like jaw, tongue_1 and eye_1.
