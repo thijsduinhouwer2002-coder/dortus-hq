@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-m55-20261223T082338",
+   "namespace": "dortus",
+   "value": "Click Bind: een zin 'volgde de rig' naast het beeld van dezelfde proefpose leggen; been volgde, maar knie en schoen waren al kapot bij 80 graden",
+   "tags": [
+    "m55"
+   ],
+   "createdAt": 1798014219673,
+   "updatedAt": 1798014219673
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-agent-20261223T082838",
+   "namespace": "dortus",
+   "value": "--help",
+   "tags": [
+    "agent"
+   ],
+   "createdAt": 1798014520112,
+   "updatedAt": 1798014520112
+  }
+ ]
+}

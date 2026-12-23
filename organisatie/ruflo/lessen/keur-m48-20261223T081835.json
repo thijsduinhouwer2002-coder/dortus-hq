@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keur-m48-20261223T081835",
+   "namespace": "dortus",
+   "value": "Keuring vertaling: zoek ook het werkwoord op in blender.mo (vincular is Link, niet Parent) en check of de site-HEAD tijdens de keuring opschoof",
+   "tags": [
+    "keur-m48"
+   ],
+   "createdAt": 1798013916256,
+   "updatedAt": 1798013916256
+  }
+ ]
+}

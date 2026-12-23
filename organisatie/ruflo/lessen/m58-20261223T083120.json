@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-m58-20261223T083120",
+   "namespace": "dortus",
+   "value": "Gumroad zoeken: omzet van 3 maanden bepaalt de plek, tags alleen of je meedoet; add-on en addon zijn aparte woorden",
+   "tags": [
+    "m58"
+   ],
+   "createdAt": 1798014680776,
+   "updatedAt": 1798014680776
+  }
+ ]
+}

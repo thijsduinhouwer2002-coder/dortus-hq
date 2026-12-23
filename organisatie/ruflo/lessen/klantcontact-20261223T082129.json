@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-klantcontact-20261223T082129",
+   "namespace": "dortus",
+   "value": "Eerst per contact het tijdstip van de laatste herinnering naast het antwoord leggen; een herinnering kan al voor het antwoord zijn verstuurd",
+   "tags": [
+    "klantcontact"
+   ],
+   "createdAt": 1798014090159,
+   "updatedAt": 1798014090159
+  }
+ ]
+}
