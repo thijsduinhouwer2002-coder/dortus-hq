@@ -1,0 +1,8 @@
+[
+  ["HairSample_Female", "Sendagaya_Shibu"],
+  ["HairSample_Male", "Sakurada_Fumiriya"],
+  ["Seed-san", "Sakurada_Fumiriya"],
+  ["Sendagaya_Shibu", "HairSample_Male"],
+  ["HairSample_Male", "Seed-san"],
+  ["HairSample_Male", "HairSample_Female"]
+]
