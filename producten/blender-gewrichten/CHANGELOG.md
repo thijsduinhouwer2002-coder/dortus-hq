@@ -5,6 +5,17 @@ This file feeds the GitHub release and the release notes on extensions.blender.o
 (`click-joints-uitgave.yml` takes the section of the version it ships, max 1024 characters).
 Write each line from the user's side, at most 5 lines per version.
 
+## 0.1.16 (unreleased)
+
+### New
+- Working on your own character? The panel now says so when the skeleton or the start cube is selected instead of the body, and when the whole figure is too big or too small for good joints, with the Unit Scale that makes it 28 cm.
+- Check mesh counts separate pieces. If your model is made of loose parts, a "Join into one" button appears.
+- If a cut is refused, the panel says that nothing was cut, instead of only showing the earlier joint.
+- After the second joint, a short tip tells you which part to click next.
+
+### Changed
+- Make watertight now names the copy "_watertight" (it was "_gesloten").
+
 ## 0.1.14 (15 Dec 2026)
 
 ### New

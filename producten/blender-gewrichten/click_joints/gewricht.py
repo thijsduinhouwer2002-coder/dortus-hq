@@ -304,6 +304,7 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
         # Mixamo-proef 10 dec (punt 5): op 234.000 vlakken duurt Place joint minuten. Blender toont de voortgang als
         # getal op de muiswijzer (progress_begin); de stappen: model ingelezen, maat gekozen, gesneden, gemeten.
         with voortgang(context.window_manager, 4) as stap:
+            context.scene["cj_niet_gesneden"] = context.active_object.name  # voor het paneel; pas weg als er echt gesneden is
             return self._plaats(context, stap)
 
     def _plaats(self, context, stap):
@@ -452,6 +453,7 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             if afst:
                 gegevens["cj_speling_gemeten_mm"] = round(sum(afst) / len(afst) / u, 4)
         ruim_op(hulp)
+        context.scene["cj_niet_gesneden"] = ""
         gegevens["cj_duur_s"] = round(time.perf_counter() - t0, 3)
         for deel in (deel_a, deel_b):
             markeer(deel, kleur, gegevens, maat, u)

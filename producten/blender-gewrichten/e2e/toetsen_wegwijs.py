@@ -1,0 +1,140 @@
+"""Toetsen voor click_joints/wegwijs.py: de aanwijzingen voor een eigen model (skelet of startkubus gekozen, te klein,
+losse stukken, volgende gewricht, geweigerde snede, na de export). Leest de regels en de velden, geen scherm nodig."""
+import bpy
+
+import figuren
+from hulp import addon, delen, plaats, stap, weg
+
+REGEL_MAX = 34  # de zijbalk is standaard ongeveer 35 tekens breed
+VERBODEN = ("pro ", "buy", "$", "shop", "store", "gumroad", "superhive", "dortus")  # platformregels 6.1 en 6.3
+
+
+def actief(ob):
+    for o in bpy.context.view_layer.objects:
+        o.select_set(o is ob)
+    bpy.context.view_layer.objects.active = ob
+
+
+def alles():
+    w = addon("wegwijs")
+    ctx, scene = bpy.context, bpy.context.scene
+    gezien = []
+
+    def zie(naam, regels, moet):
+        gezien.extend(regels)
+        stap(f"wegwijs {naam}: {regels}", (moet in " ".join(regels)) if moet else not regels)
+
+    arm = figuren.arm()
+    zie("los model van goede maat: niets", w.verkeerd_object(ctx, arm) + w.volgende(ctx, arm), "")
+
+    # Skelet, leeg object en startkubus.
+    rig = bpy.data.objects.new("wegwijs_rig", bpy.data.armatures.new("wegwijs_rig"))
+    leeg = bpy.data.objects.new("wegwijs_leeg", None)
+    scene.collection.objects.link(rig)
+    scene.collection.objects.link(leeg)
+    zie("skelet gekozen", w.verkeerd_object(ctx, rig), "Skeleton selected")
+    zie("leeg object gekozen", w.verkeerd_object(ctx, leeg), "no mesh")
+    oud = bpy.data.objects.get("Cube")
+    if oud is not None:
+        oud.name = "Cube_oud"
+    bpy.ops.mesh.primitive_cube_add(size=20)
+    kubus = ctx.view_layer.objects.active
+    kubus.name = "Cube"
+    zie("startkubus gekozen", w.verkeerd_object(ctx, kubus), "Press H")
+    kubus.hide_set(True)
+    zie("startkubus verborgen", w.verkeerd_object(ctx, kubus), "")
+
+    # Losse stukken: Check mesh telt ze.
+    actief(arm)
+    bpy.ops.click_joints.controleer()
+    stap(f"wegwijs: arm is één stuk ({arm.get('cj_stukken')})", arm.get("cj_stukken") == 1)
+    zie("één stuk: niets", w.stukken_regels(arm), "")
+    dubbel = bpy.data.objects.new("wegwijs_dubbel", arm.data.copy())
+    ander = bpy.data.objects.new("wegwijs_ander", arm.data.copy())
+    ander.location.y = 100
+    scene.collection.objects.link(dubbel)
+    scene.collection.objects.link(ander)
+    actief(dubbel)
+    ander.select_set(True)
+    bpy.ops.object.join()
+    bpy.ops.click_joints.controleer()
+    zie("twee stukken", w.stukken_regels(dubbel), "Made of 2 separate pieces")
+    bpy.ops.click_joints.maak_gesloten()
+    kopie = ctx.view_layer.objects.active
+    bpy.ops.click_joints.controleer()
+    zie("samengevoegd maar los van elkaar", w.stukken_regels(kopie), "2 pieces do not touch")
+    bpy.data.objects.remove(kopie)
+    bpy.data.objects.remove(dubbel)
+
+    # Maat: een figuur aan een rig onder 25 cm krijgt advies, en de genoemde Unit Scale klopt.
+    actief(arm)
+    bpy.ops.object.duplicate()
+    pop = ctx.view_layer.objects.active
+    pop.modifiers.new("Armature", "ARMATURE").object = rig
+    ctx.view_layer.update()
+    regels = w.maat_regels(ctx, pop)
+    zie("klein figuur met rig", regels, "Longest side")
+    schaal = scene.unit_settings.scale_length
+    scene.unit_settings.scale_length = float(regels[-1].split()[2])
+    mm = w.langste_zijde([pop], scene)
+    stap(f"wegwijs: met de genoemde Unit Scale wordt het {mm:.0f} mm", 265 <= mm <= 295)
+    zie("figuur van 28 cm: niets", w.maat_regels(ctx, pop), "")
+    scene.unit_settings.scale_length = schaal
+
+    # Te groot als geheel terwijl het gekozen deel zelf past: Convert to mm staat er dan niet.
+    ver = bpy.data.objects.new("wegwijs_ver", arm.data.copy())
+    ver.location.x = 700
+    ver.modifiers.new("Armature", "ARMATURE").object = rig
+    scene.collection.objects.link(ver)
+    ctx.view_layer.update()
+    regels = w.maat_regels(ctx, pop)
+    zie("elk deel past, samen te groot", regels, "too big")
+    scene.unit_settings.scale_length = float(regels[-1].split()[2])
+    mm = w.langste_zijde([pop, ver], scene)
+    stap(f"wegwijs: ook dan klopt de genoemde Unit Scale ({mm:.0f} mm)", 265 <= mm <= 295)
+    scene.unit_settings.scale_length = schaal
+    ver.scale = (20, 20, 20)
+    ctx.view_layer.update()
+    zie("ander deel te groot", w.maat_regels(ctx, pop), "Convert to mm")
+    actief(ver)
+    stap("wegwijs: bij dat deel staat Convert to mm echt", bpy.ops.click_joints.zet_om_mm.poll())
+    zie("naast de knop Convert to mm geen tweede advies", w.maat_regels(ctx, ver), "")
+    bpy.data.objects.remove(ver)
+    bpy.data.objects.remove(pop)
+
+    # Gewricht, daarna een weigering naast het model: stap 3 zegt dat er niets is gesneden.
+    lijst = plaats("wegwijs arm", arm, (0, 0, 0), (1, 0, 0))
+    stap("wegwijs: snede gelukt, geen melding", len(lijst) == 2 and not w.niet_gesneden(ctx, lijst[0]))
+    zie("eerste paar: niets extra", w.volgende(ctx, lijst[0]), "")
+    zie("na de eerste snede geen maatadvies", w.maat_regels(ctx, arm), "")
+    derde = bpy.data.objects.new("wegwijs_derde", lijst[0].data.copy())
+    derde["cj_deel"] = "A"
+    scene.collection.objects.link(derde)
+    ctx.view_layer.update()
+    zie("derde deel erbij", w.volgende(ctx, lijst[0]), "Click the part you want to cut")
+    bpy.data.objects.remove(derde)
+    deel = lijst[0]
+    actief(deel)
+    scene.cursor.location = (0, 500, 0)
+    try:
+        bpy.ops.click_joints.plaats()
+    except RuntimeError:
+        pass
+    zie("geweigerde snede", w.niet_gesneden(ctx, deel), "nothing was cut")
+    zie("weigering niet bij een ander deel", w.niet_gesneden(ctx, lijst[1]), "")
+    stap("wegwijs: nog steeds twee delen", len(delen()) == 2)
+    scene["cj_laatste_export"] = ["x.stl"]
+    zie("na export", w.na_export(ctx), "Print one joint first")
+    del scene["cj_laatste_export"]
+    scene["cj_niet_gesneden"] = ""
+
+    stap("wegwijs: elke regel past in de zijbalk", all(len(r) <= REGEL_MAX for r in gezien))
+    stap("wegwijs: geen reclame", not any(v in (r + " ").lower() for r in gezien for v in VERBODEN))
+
+    for o in [o for o in scene.objects if o.get("cj_passing") == "rood"]:
+        bpy.data.objects.remove(o)
+    weg(lijst)
+    for o in (rig, leeg, kubus, arm):
+        bpy.data.objects.remove(o)
+    if oud is not None:
+        oud.name = "Cube"
