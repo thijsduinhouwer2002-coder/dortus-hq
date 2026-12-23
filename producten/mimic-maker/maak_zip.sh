@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 v=$(sed -n 's/^version = "\(.*\)"/\1/p' mimic_maker/blender_manifest.toml)
-mkdir -p dist; rm -f "dist/mimic_maker-$v.zip"
+mkdir -p dist; rm -f dist/mimic_maker-*.zip
 python3 - "$v" <<'P'
 import sys, zipfile, pathlib
 z = zipfile.ZipFile(f'dist/mimic_maker-{sys.argv[1]}.zip', 'w', zipfile.ZIP_DEFLATED)

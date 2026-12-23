@@ -511,17 +511,15 @@ def clear_inside(bm, m, bvh):
         f = faces[i]
         p = f.calc_center_median()
         f.normal_update()
-        for n in (f.normal, -f.normal):
-            q = p + n * m.S * 1e-4
-            if any(bvh.ray_cast(q, w + n * .3)[0] is None for w in LOOK):
-                break
-        else:
+        spots = [p] + [p.lerp(v.co, .8) for v in f.verts]
+        if not any(bvh.ray_cast(q + n * m.S * 1e-4, w)[0] is None for w in LOOK for n in (f.normal, -f.normal) if w.dot(n) > 0 for q in spots):
             gone.append(f)
     if gone and len(gone) < len(faces) * .5:
         bmesh.ops.delete(bm, geom=gone, context='FACES')
 
 
-LOOK = [Vector((x, y, z)).normalized() for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1) if x or y or z]
+# 160 directions, spread evenly
+LOOK = [Vector((math.sqrt(1 - z * z) * math.cos(2.39996 * i), math.sqrt(1 - z * z) * math.sin(2.39996 * i), z)) for i in range(160) for z in (1 - (2 * i + 1) / 160,)]
 
 
 def grow_mouth(P, m, bvh, opt, rng):
