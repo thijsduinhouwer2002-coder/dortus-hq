@@ -43,7 +43,10 @@ def pose(m, opt, jaw=1.0, alive=1.0, eyes=None, sq=1.0, hop=0.0, fwd=0.0, tilt=0
     grow = alive if grow is None else grow
     p.put('root', loc=(0, -fwd * S, hop * S))
     w = 1 / math.sqrt(max(sq, .2))
-    p.put('body', rot=(tilt, roll, yaw), scale=(w, w, sq))
+    # leaning over goes over the edge it stands on, so no corner sinks into the floor
+    front, back, side = m.foot
+    lift = ((front if tilt > 0 else back) * abs(math.sin(math.radians(tilt))) + side * abs(math.sin(math.radians(roll)))) * w
+    p.put('body', loc=(0, 0, lift), rot=(tilt, roll, yaw), scale=(w, w, sq))
     p.put('jaw', rot=(-m.open * jaw, 0, 0))
     g = .003 + .997 * ease(alive * 3)     # asleep, all flesh shrinks to a dot inside the prop
     for b in ('gum_low', 'gum_up'):
@@ -61,7 +64,7 @@ def pose(m, opt, jaw=1.0, alive=1.0, eyes=None, sq=1.0, hop=0.0, fwd=0.0, tilt=0
             if t > lip:
                 a -= lick * 95 * ease((t - lip) / (1 - lip + 1e-6))
             bend.append(a)
-        bend = above_floor(m, bend, sq, tilt, hop * S)
+        bend = above_floor(m, bend, sq, tilt, hop * S + lift)
         for i, a in enumerate(bend):
             t = (i + .5) / n
             z = sway * 9 * math.sin(TAU * (t * .55 - .12)) * t

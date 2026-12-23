@@ -130,12 +130,27 @@ def tong(rig):
     return laag
 
 
+def zakt(rig):
+    """Hoe diep het hele monster in de vloer zakt, over alle clips."""
+    ob = mesh_van(rig)
+    zet(rig, 'Disguise', 0)
+    vloer, hoog = punten(ob)[:, 2].min(), np.ptp(punten(ob), axis=0).max()
+    diep = 0
+    for c in ('Idle', 'Wake', 'Hop', 'Chomp', 'Hurt', 'Hide', 'Death'):
+        for d in np.linspace(0, 1, 9):
+            zet(rig, c, d)
+            diep = max(diep, (vloer - punten(ob)[:, 2].min()) / hoog)
+    return diep
+
+
 def keur(naam, rig, streng=True):
     ob = mesh_van(rig)
     me = ob.data
     if streng:
         t = tong(rig)
         ok(naam + ': tong boven de vloer', t > -.01, f'{t:.1%}')
+        d = zakt(rig)
+        ok(naam + ': zakt niet in de vloer', d < .015, f'{d:.1%}')
     ok(naam + ': gewichten', all(v.groups and len(v.groups) <= 4 and abs(sum(g.weight for g in v.groups) - 1) < 1e-4 for v in me.vertices))
     ok(naam + ': acht clips', set(clips.of_rig(rig)) == {c[0] for c in clips.CLIPS})
     ok(naam + ': getallen heel', np.isfinite(punten(ob)).all())

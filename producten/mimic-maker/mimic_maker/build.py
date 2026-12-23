@@ -999,6 +999,9 @@ def make_mimic(context, objects, opt, name=None):
         bvh = BVHTree.FromPolygons([Vector(c) for c in co], tris.tolist())
         m = find_mouth(co, tris, bvh, opt)
         size_tongue(m, bvh, opt)
+        low = co[co[:, 2] < .04 * m.H]
+        mid = (m.yback + m.yfront) / 2
+        m.foot = (max(0, mid - low[:, 1].min()), max(0, low[:, 1].max() - mid), max(abs(low[:, 0] - m.xc)))
         up = co[:, 2] > m.f(co[:, 0], co[:, 1])
         place_eyes(m, co, up, bvh, opt, rng)
         tag = cut(bm, m)
