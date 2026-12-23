@@ -55,3 +55,11 @@ Uitgezocht op fc19eb89d. De telling en de grens zijn hiervoor **niet** aangepast
 
 ## Samen
 De tabel telt ook hoeveel combinaties op doorsteken en uiterlijk allebei goed zijn. **Vaste grens, van het opdrachtblad:** 11 van 15 gewoon en 9 van 15 zonder lijf. Dat telt met de officiële uitslag, niet met het tweede getal.
+
+### Nagekeken door iemand die niet aan passen of meten werkte
+- De diagnose klopt: het bot gaat bij hurken erin en 54 tot 56 mm verder weer uit.
+- De eerste versie van het tweede getal klopte niet. Bij gevoerde stof telde hij tot vijf keer te laag, omdat voering en buitenkant ook "erin, eruit" geven. Nu tellen twee kruisingen binnen 3 cm als één wand. Daar is een test bij gekomen.
+- Wat overblijft: een plooi smaller dan 3 cm telt nog te streng, een wand dikker dan 3 cm glipt er nog door.
+- Een gevoerd pak dat goed zit, haalde bij de controle officieel al 1,2 tot 2,0 procent. Dat is een aparte zwakte van de telling en is niet opgelost.
+
+Stand 23 dec: Dress My Avatar ligt stil (opdracht 8). Het tweede getal is niet goedgekeurd en blijft een voorstel. Officieel is zelfgemaakt 5 van 9.

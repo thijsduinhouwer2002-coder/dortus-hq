@@ -185,20 +185,32 @@ export function measure(avatar: Figure, garment: Figure, fitted: Fitted, poses: 
     return next && (next.t - first.t) * REACH <= LAYER ? next.t * REACH : undefined;
   };
   const leaves = (hits: Crossing[]) => hits.some((hit) => hit.out);
-  /** Erin en er weer uit heft elkaar op, zoals bij een plooi. Alleen voor het tweede getal. */
-  const staysOut = (hits: Crossing[]) => hits.reduce((sum, hit) => sum + (hit.out ? 1 : -1), 0) > 0;
+  /**
+   * Alleen voor het tweede getal. Erin en er verderop weer uit heft elkaar op, zoals bij een plooi. Twee kruisingen vlak
+   * na elkaar zijn een voering met buitenkant: samen een wand, in de richting van de laatste.
+   */
+  const staysOut = (hits: Crossing[], long: number) => {
+    let sum = 0;
+    for (let i = 0; i < hits.length; i++) {
+      const next = hits[i + 1];
+      if (next && next.out !== hits[i]!.out && (next.t - hits[i]!.t) * long <= LAYER) i++;
+      sum += hits[i]!.out ? 1 : -1;
+    }
+    return sum > 0;
+  };
 
   /**
    * Welke botten komen in deze houding door de stof naar buiten, geteld vanaf de heupen? Gaat een bot in de ruststand al
    * door de stof, dan is dat een dichte zoom of kraag en telt het niet.
    */
-  const outside = (matrices: Float64Array, crosses: (hits: Crossing[]) => boolean, normal?: boolean[]): boolean[] => {
+  const outside = (matrices: Float64Array, crosses: (hits: Crossing[], long: number) => boolean, normal?: boolean[]): boolean[] => {
     const out: boolean[] = [];
     bones.forEach((bone, b) => {
       const p = above[b]!;
       if (!bone.human || p < 0) return void (out[b] = false);
       const from = move(matrices, p, joint(p));
-      out[b] = crosses(mesh.along(from, minus(move(matrices, b, joint(b)), from)));
+      const line = minus(move(matrices, b, joint(b)), from);
+      out[b] = crosses(mesh.along(from, line), size(line));
     });
     if (normal)
       bones.forEach((_, b) => {

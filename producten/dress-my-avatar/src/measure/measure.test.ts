@@ -105,6 +105,22 @@ describe.skipIf(!here)("meten", () => {
     expect(judge(suit(off(0.008))).repaired.passed).toBe(true);
   });
 
+  it("mist met het tweede getal geen been of arm buiten gevoerde stof", () => {
+    const hips = avatar.bones.findIndex((bone) => bone.human === "hips");
+    const chest = avatar.bones.findIndex((bone) => bone.human === "upperChest" || bone.human === "chest");
+    const lining = suit(off(0.006), "lining").map((s) => ({ ...s, indices: s.indices.slice().reverse() }));
+    const lined = [...lining, ...suit(off(0.01), "shell")];
+    const loose = (which: RegExp, to: number) => {
+      const from = new Set(avatar.bones.flatMap((bone, b) => (which.test(bone.human ?? "") ? [b] : [])));
+      return lined.map((s) => ({ ...s, joints: s.joints.map((b) => (from.has(b) ? to : b)) }));
+    };
+    for (const [name, surfaces] of Object.entries({ pijpen: loose(/Leg/, hips), mouw: loose(/left(Upper|Lower)Arm/, chest) })) {
+      const r = judge(surfaces);
+      expect(worst(r), name).toBeGreaterThan(0.05);
+      expect(worst(r.repaired), name).toBeGreaterThan(worst(r) * 0.95);
+    }
+  });
+
   it("meet rek tegen de stof zoals die gemaakt is", () => {
     const made = suit(off(0.008));
     const bigger = made.map((s) => ({ ...s, positions: s.positions.map((v) => v * 1.25) }));
