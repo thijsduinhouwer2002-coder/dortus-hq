@@ -23,6 +23,8 @@ REPO = os.path.dirname(HIER)
 sys.path.insert(0, os.path.join(REPO, "organisatie", "controle"))
 import scorebord_amami as amami  # noqa: E402
 
+import proef_hulppagina  # noqa: E402
+
 START = dt.date(2026, 12, 10)  # eerste bronnen live op 10 dec; nulmeting die avond
 try:
     from zoneinfo import ZoneInfo
@@ -374,6 +376,7 @@ def maak_md(alles, noten, gemeten):
     r += ["", "Kliks op koop-gumroad-pro en koop-gumroad-studio samen per plek (oude bronnen van 10 dec; Studio telt mee sinds 21 dec, was tot dan 0):", "", "| Plek | Bron | Kliks |", "|---|---|---|"]
     for w, b in PLEKKEN.items():
         r.append(f"| {w} | {b} | {cel(som(alles, b, 'kliks naar Gumroad'))} |")
+    r += proef_hulppagina.regels(alles)
     r += ["", "## Per dag", "", "| Dag | Bron of knop | Maat | Waarde |", "|---|---|---|---|"]
     for d in sorted({k[0] for k in alles}):
         for k in sorted(k for k in alles if k[0] == d and getal(alles[k][0])):

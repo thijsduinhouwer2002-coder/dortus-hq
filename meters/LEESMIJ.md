@@ -36,6 +36,8 @@ Regels: nooit gegevens van kopers (alleen product, bedrag, `utm_source`, terugbe
 - Superhive-verkopen uit `verkopen-superhive.csv` (met de hand).
 Links die op Blender Extensions, itch of Superhive landen (zoals `*-twijfel`) staan op "niet meetbaar": daar zien wij bezoek noch verkoop per bron. Het script draait in de workflow Scorebord (06:41 UTC, na `scorebord.py`) en in de eigen workflow Bronnen (19:50 UTC, voor het dagrapport; ook te starten met een opdrachtbestand, skill `actions`). Een nieuwe bron of knop: voeg hem toe aan `BRONNEN` of `KNOPPEN` bovenaan het script. Lokaal: `python3 meters/bronnen.py --droog`.
 
+**Proef hulppagina (sinds 23 dec):** `meters/proef_hulppagina.py` zet in `bronnen.md` zelf de uitslag: DOORGAAN, STOPPEN, GEEN UITSLAG of "loopt nog". Bezoek komt uit `organisatie/meten/paginas.csv`, kliks uit `hulp-pro-rig`. De grens staat vast in dat script. Toets: `python3 meters/proef_hulppagina_test.py`.
+
 ## Vraag aan gratis gebruikers (sinds 14 dec)
 
 Pagina `https://dortus.com/click-joints/feedback/` vraagt "Did you get a print out of Click Joints? What stopped you?" met zes antwoorden. Telling:
