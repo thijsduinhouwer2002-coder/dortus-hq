@@ -77,3 +77,9 @@ export class ZipWriter {
     return new Blob([...this.body, ...this.directory, end], { type: "application/zip" });
   }
 }
+
+export async function zipFiles(files: { name: string; bytes: Uint8Array<ArrayBuffer> }[]): Promise<Blob> {
+  const writer = new ZipWriter();
+  for (const { name, bytes } of files) await writer.add(name, bytes);
+  return writer.finish();
+}

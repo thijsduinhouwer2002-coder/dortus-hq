@@ -3,6 +3,7 @@ import { build, type Options } from "../kern";
 import { makeGrip } from "../kern/grip";
 import { BLADE_FILE, makeBatch } from "./make";
 import { numberedFileName, readNames } from "./names";
+import { zipFiles } from "./zip";
 
 const options: Omit<Options, "text"> = { shape: "blade", size: "medium", fit: "normal", grip: "smooth", hand: "volwassen" };
 const TWENTY = [
@@ -56,6 +57,13 @@ test("file names are never the same and hold nothing odd", () => {
   expect(numberedFileName(0, 200, "Emma")).toBe("001-emma.stl");
   expect(numberedFileName(4, 9, "../..\\C:")).toBe("05-c.stl");
   expect(numberedFileName(4, 9, "♥")).toBe("05.stl");
+});
+
+test("puts loose files in a zip", async () => {
+  const bytes = Uint8Array.from({ length: 5000 }, (_, i) => i % 7);
+  const files = await unzip(await zipFiles([{ name: "blade.stl", bytes }, { name: "leeg.stl", bytes: new Uint8Array(0) }]));
+  expect([...files.keys()]).toEqual(["blade.stl", "leeg.stl"]);
+  expect(same(files.get("blade.stl")!, bytes)).toBe(true);
 });
 
 test("twenty names give twenty files, each the same as making that name alone", async () => {

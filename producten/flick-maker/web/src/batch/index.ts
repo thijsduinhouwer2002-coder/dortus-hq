@@ -5,6 +5,7 @@ import BatchWorker from "./worker?worker&inline";
 
 export type { BatchResult, Skipped } from "./make";
 export { MAX_NAMES, readNames, type NameLine } from "./names";
+export { zipFiles } from "./zip";
 
 export type RunningBatch = {
   done: Promise<BatchResult>;
