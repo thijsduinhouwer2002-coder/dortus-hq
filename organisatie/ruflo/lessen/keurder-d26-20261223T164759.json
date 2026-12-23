@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-d26-20261223T164759",
+   "namespace": "dortus",
+   "value": "Uitsnede van een gekeurd winkelbeeld: controleer of de eerlijke regel in het beeld (3D render, STL no color) op de pagina terugkomt.",
+   "tags": [
+    "keurder-d26"
+   ],
+   "createdAt": 1798044479804,
+   "updatedAt": 1798044479804
+  }
+ ]
+}

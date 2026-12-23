@@ -466,3 +466,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 23 dec 17:09 NL D25: Click Bind-film 6,5, eerst herstellen (stille stappen, uitslag van 20 figuren in beeld); D27 doet dat. VRoid-film d22 gemaakt en zelf bekeken, nakeuring loopt.
 - 23 dec 17:26 NL VRoid-film d22 AKKOORD, 8 (nakeuring D21): wacht op muziek, blinde test miniatuur en Chrome. F23: kruis van de Knight-knop vervangen door ronde steen; kern mat dat binnenste delen op de plaat vallen, project kijkt de roos na. D26: hulppagina klaar, D28 keurt. W3-mail naar 28 dec 16:43, Chrome weg.
 - 23 dec 17:35 NL D27: Click Bind-film hersteld (6:05, uitslag 11/5/4 in beeld), staat in de rij om te maken; daarna nakeuring en blinde test miniatuur.
+- 23 dec 18:01 NL LIVE hulppagina gratis versie (D26, D28). Kern Flick Maker zelf nagedraaid: 252 modellen, 0 fout. Robotfilm: alle vijf volle opnames goed, film staat in de rij.
