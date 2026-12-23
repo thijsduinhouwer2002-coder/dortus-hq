@@ -1,7 +1,7 @@
 import type { Generator, Model, Part, Setting, Values } from "../model";
-import { baseRadius, gearOutline, meshedPhase, pitchRadius, rootRadius, tipRadius, type Point2 } from "./gear";
-import { toPart, withKit, type CrossSection, type Kit, type Manifold } from "./solid";
-import { cleanName, letterOutline, readsUpsideDown, skippedCharacters } from "./text";
+import { baseRadius, gearOutline, meshedPhase, moduleForRoot, pitchRadius, rootRadius, tipRadius, type Point2 } from "./gear";
+import { SplinterError, toPart, withKit, type CrossSection, type Kit, type Manifold } from "./solid";
+import { cleanName, letterOutline, MAX_LETTERS, readsUpsideDown, skippedCharacters } from "./text";
 
 export { ready } from "./solid";
 export { cleanName, MAX_LETTERS, skippedCharacters } from "./text";
@@ -10,6 +10,7 @@ export { cleanName, MAX_LETTERS, skippedCharacters } from "./text";
 export const THICKNESS = 7;
 /** Zo ver steken letters en tekens boven de tandwielen uit. */
 export const RELIEF = 1;
+const LEVELS = [0, THICKNESS, THICKNESS + RELIEF];
 /** Naam van de lijst waar alles in draait. */
 export const FRAME = "Frame";
 /** Naam van het wiel waar je aan draait. */
@@ -20,7 +21,7 @@ const COLORS = { frame: "#27424d", wheel: "#f2a541", gears: ["#2f8f9d", "#59b3a8
 const WHEEL_TEETH = 22;
 /** Tanden voor letters die op hun kop anders zijn, en voor letters die dan hetzelfde lijken. */
 const TEETH = [15, 14, 16, 17];
-const TEETH_HALF_TURN = [17, 18, 16];
+const TEETH_HALF_TURN = [17, 16, 18];
 const FEWEST_TEETH = 14;
 const AVERAGE_TEETH = 16;
 
@@ -29,21 +30,21 @@ const LIP = 1.5;
 /** Rand van de lijst om de tandwielen. */
 const WALL = 4.5;
 /** Een lange lijst buigt makkelijker door, dus die krijgt per letter boven de zes een bredere rand. */
-const wallFor = (letters: number) => WALL + 0.3 * Math.max(0, letters - 6);
-/** Dunnere stukjes lijst dan dit halen we weg. */
-const THINNEST = 1.2;
+const wallFor = (letters: number) => WALL + 0.15 * Math.max(0, letters - 6);
+/** Zo ver knippen we de scherpe punten van de lijst weg. Wat overblijft is overal ongeveer 1,2 mm of dikker. */
+const POINT_CUT = 1.5;
 const EDGE = 0.6;
 /** Vrije rand rond een letter. */
 const LETTER_MARGIN = 0.4;
 const LETTER_PER_RADIUS = 1.55;
 const FLATTEST = (20 * Math.PI) / 180;
 /** Steiler lees je geen naam meer, maar twee losse regels. */
-const STEEPEST = (28 * Math.PI) / 180;
+const STEEPEST = (31 * Math.PI) / 180;
 const CIRCLE = 128;
 
 export const settings: Setting[] = [
   { key: "letter", label: "Letter height", min: 10, max: 22, step: 1, default: 14, unit: "mm" },
-  { key: "gap", label: "Space between parts", min: 0.3, max: 0.6, step: 0.05, default: 0.35, unit: "mm" },
+  { key: "gap", label: "Space between parts", min: 0.3, max: 0.45, step: 0.05, default: 0.3, unit: "mm" },
   { key: "bed", label: "Longest size", min: 170, max: 350, step: 10, default: 250, unit: "mm" },
 ];
 
@@ -75,6 +76,8 @@ export type Design = {
    */
   angles(turn: number): Record<string, number>;
   letterHeight: number;
+  /** Zoveel graden kan de losste letter bewegen terwijl het wiel stilstaat. Telt op langs de rij. */
+  play: number;
   size: [number, number, number];
   skipped: string[];
 };
@@ -92,6 +95,18 @@ export function design(name: string, values: Values): Design {
   const gap = wanted.gap!;
   const teeth = chooseTeeth(letters);
   const { module, rise } = fit(teeth, wanted.letter!, gap, wanted.bed!);
+  for (let attempt = 0; ; attempt++) {
+    // Heel soms laat het rekenen een plat driehoekje achter. Een duizendste kleiner valt alles net anders.
+    const smaller = 1 - attempt / 1000;
+    try {
+      return assemble(name, letters, teeth, module * smaller, rise * smaller, gap);
+    } catch (error) {
+      if (!(error instanceof SplinterError) || attempt === 9) throw error;
+    }
+  }
+}
+
+function assemble(name: string, letters: string[], teeth: number[], module: number, rise: number, gap: number): Design {
   const placed = place(letters, teeth, module, rise, gap);
 
   const angles = (turn: number): Record<string, number> => {
@@ -117,16 +132,28 @@ export function design(name: string, values: Values): Design {
     driver: WHEEL,
     angles,
     letterHeight: letterHeight(module, gap),
+    play: Math.max(...placed.map(looseness)),
     skipped: skippedCharacters(name),
   };
 }
+
+const looseness = (gear: Placed): number =>
+  gear.parent ? (looseness(gear.parent) * gear.parent.teeth) / gear.teeth + 2 * gear.lag : 0;
+
+/**
+ * Hoeveel letters er op een bed van deze maat mogen. Bij kleinere tandwielen telt de speling zwaarder,
+ * en dan kunnen de buitenste letters van een lange naam zichtbaar scheef zakken.
+ */
+export const maxLetters = (bed: number): number => (bed < 200 ? 9 : MAX_LETTERS);
 
 /** Verschillende tandwielen naast elkaar, zodat elke letter in het begin anders scheef staat. */
 function chooseTeeth(letters: string[]): number[] {
   const chosen: number[] = [];
   for (const letter of letters) {
-    const options = readsUpsideDown(letter) ? TEETH_HALF_TURN : TEETH;
-    const before = chosen.slice(-2);
+    let options = readsUpsideDown(letter) ? TEETH_HALF_TURN : TEETH;
+    // In een lange rij is elke tand minder winst: dan worden de letters groter en is er minder speling.
+    if (letters.length > 9 && options === TEETH_HALF_TURN) options = options.slice(0, 2);
+    const before = chosen.slice(options.length > 2 ? -2 : -1);
     const start = chosen.length % options.length;
     const turned = [...options.slice(start), ...options.slice(0, start)];
     chosen.push(turned.find((count) => !before.includes(count))!);
@@ -134,10 +161,10 @@ function chooseTeeth(letters: string[]): number[] {
   return chosen;
 }
 
-const letterRadius = (teeth: number, module: number, gap: number) => rootRadius(teeth, module) - gap / 2 - LETTER_MARGIN;
+const letterRadius = (teeth: number, module: number, gap: number) => rootRadius(teeth, module, gap) - gap / 2 - LETTER_MARGIN;
 const letterHeight = (module: number, gap: number) => LETTER_PER_RADIUS * letterRadius(FEWEST_TEETH, module, gap);
 const moduleFor = (height: number, gap: number) =>
-  (height / LETTER_PER_RADIUS + gap / 2 + LETTER_MARGIN) / rootRadius(FEWEST_TEETH, 1);
+  moduleForRoot(FEWEST_TEETH, height / LETTER_PER_RADIUS + gap / 2 + LETTER_MARGIN, gap);
 
 /** De middelste letter hangt laag, met het draaiwiel eronder. */
 const middleOf = (count: number) => Math.floor((count - 1) / 2);
@@ -210,13 +237,13 @@ function build(
     keep(keep(shape.extrude(THICKNESS + RELIEF - from)).translate(0, 0, from));
   /** Tekent `shape` als reliëf op `body`: vast in het printbestand, los op het scherm. */
   const finish = (part: string, color: string, body: Manifold, reliefName: string | undefined, shape: CrossSection | undefined) => {
-    view.push(toPart(part, color, body));
+    view.push(toPart(part, color, body, LEVELS));
     if (!reliefName || !shape) {
-      model.push(toPart(part, color, body));
+      model.push(toPart(part, color, body, LEVELS));
       return;
     }
-    view.push(toPart(reliefName, COLORS.letter, raised(shape, THICKNESS)));
-    model.push(toPart(part, color, keep(body.add(raised(shape, THICKNESS - 1)))));
+    view.push(toPart(reliefName, COLORS.letter, raised(shape, THICKNESS), LEVELS));
+    model.push(toPart(part, color, keep(body.add(raised(shape, THICKNESS - 1))), LEVELS));
   };
 
   const frame = buildFrame(kit, placed, module, gap);
@@ -252,8 +279,8 @@ function build(
 
 function buildGear({ lib: { CrossSection, Manifold }, keep }: Kit, gear: Placed, module: number, gap: number): Manifold {
   // Iedereen geeft de helft van de speling, dan blijft tussen twee tanden overal de hele speling over.
-  const exact = keep(new CrossSection([gearOutline(gear.teeth, module, gear.phase)]));
-  const outline = keep(keep(exact.offset(-gap / 2, "Round", 2, 24)).simplify(0.002));
+  const exact = keep(new CrossSection([gearOutline(gear.teeth, module, gear.phase, gap)]));
+  const outline = keep(keep(exact.offset(-gap / 2, "Miter", 2)).simplify(0.002));
   const tip = tipRadius(gear.teeth, module) - gap / 2;
   const cone = keep(Manifold.revolve([[
     [0, 0], [tip - LIP, 0], [tip + 0.5, LIP + 0.5], [tip + 0.5, THICKNESS - LIP - 0.5], [tip - LIP, THICKNESS], [0, THICKNESS],
@@ -275,11 +302,6 @@ function buildFrame({ lib: { CrossSection, Manifold }, keep }: Kit, placed: Plac
 
   // Smalle hoeken tussen de cirkels opvullen, zodat de rand vloeiend loopt.
   const outside = tidy(tidy(circles(gap + wallFor(placed.length - 1)).offset(9, "Round", 2, CIRCLE)).offset(-9, "Round", 2, CIRCLE));
-  const wall = keep(outside.subtract(circles(gap)));
-  const sturdy = tidy(tidy(wall.offset(-THINNEST / 2, "Round", 2, 32)).offset(THINNEST / 2, "Round", 2, 32));
-  const biggest = sturdy.decompose().map(keep).sort((a, b) => b.area() - a.area())[0]!;
-  const plate = keep(tidy(biggest.offset(LIP + gap, "Round", 2, 32)).intersect(outside));
-
   const edge = keep(tidy(outside.offset(2, "Round", 2, 32)).subtract(tidy(outside.offset(-EDGE, "Round", 2, 32))));
   const edgeRing = keep(edge.extrude(EDGE + 1));
   const slope = gap * Math.SQRT2;
@@ -291,9 +313,21 @@ function buildFrame({ lib: { CrossSection, Manifold }, keep }: Kit, placed: Plac
     ]], CIRCLE));
     return keep(chamber.translate(gear.x, gear.y, 0));
   });
-  const solid = keep(plate.extrude(THICKNESS));
+  // Waar twee tandwielen elkaar raken, loopt de lijst uit in scherpe punten. Daar halen we alles weg wat te dun is.
+  const passages = placed.flatMap((gear) => {
+    const { parent } = gear;
+    if (!parent) return [];
+    const a = tips[placed.indexOf(parent)]! + gap, b = tips[placed.indexOf(gear)]! + gap;
+    const dx = gear.x - parent.x, dy = gear.y - parent.y, between = Math.hypot(dx, dy);
+    const along = (between ** 2 + a ** 2 - b ** 2) / (2 * between), aside = Math.sqrt(a ** 2 - along ** 2);
+    const ends = [1, -1].map((side) => keep(keep(CrossSection.circle(POINT_CUT, 40)).translate(
+      parent.x + (along * dx - side * aside * dy) / between, parent.y + (along * dy + side * aside * dx) / between,
+    )));
+    return [keep(keep(keep(CrossSection.hull(ends)).extrude(THICKNESS + 2)).translate(0, 0, -1))];
+  });
+  const solid = keep(outside.extrude(THICKNESS));
   return keep(Manifold.difference([
-    solid, ...chambers, keep(edgeRing.translate(0, 0, -1)), keep(edgeRing.translate(0, 0, THICKNESS - EDGE)),
+    solid, ...chambers, ...passages, keep(edgeRing.translate(0, 0, -1)), keep(edgeRing.translate(0, 0, THICKNESS - EDGE)),
   ]));
 }
 
