@@ -22,6 +22,11 @@ export type Report = Measured & {
   }[];
   /** Zo rekt 99 van de 100 randen hooguit. Zegt meer dan de ene slechtste rand. */
   stretch99: number;
+  /**
+   * Tweede getal naast de officiële telling, nog niet goedgekeurd en zonder invloed op `passed`. Een plooi in de
+   * knieholte telt hier niet als een bot dat door de stof naar buiten komt. Zie "Bekende fout" in LEESMIJ.md.
+   */
+  repaired: { poses: { name: string; through: number }[]; passed: boolean };
   /** Waarom afgekeurd. Leeg als alles goed is. */
   reasons: string[];
 };
@@ -96,6 +101,7 @@ export function measure(avatar: Figure, garment: Figure, fitted: Fitted): Report
     covered: 0,
     details: poses.map(() => ({ between: 1, bare: 0, where: {}, spots: [] })),
     stretch99: Infinity,
+    repaired: { poses: poses.map(({ name }) => ({ name, through: 1 })), passed: false },
     reasons: [reason, ...reasons],
   });
 
@@ -180,18 +186,20 @@ export function measure(avatar: Figure, garment: Figure, fitted: Fitted): Report
     return next && (next.t - first.t) * REACH <= LAYER ? next.t * REACH : undefined;
   };
   const leaves = (hits: Crossing[]) => hits.some((hit) => hit.out);
+  /** Erin en er weer uit heft elkaar op, zoals bij een plooi. Alleen voor het tweede getal. */
+  const staysOut = (hits: Crossing[]) => hits.reduce((sum, hit) => sum + (hit.out ? 1 : -1), 0) > 0;
 
   /**
    * Welke botten komen in deze houding door de stof naar buiten, geteld vanaf de heupen? Gaat een bot in de ruststand al
    * door de stof, dan is dat een dichte zoom of kraag en telt het niet.
    */
-  const outside = (matrices: Float64Array, normal?: boolean[]): boolean[] => {
+  const outside = (matrices: Float64Array, crosses: (hits: Crossing[]) => boolean, normal?: boolean[]): boolean[] => {
     const out: boolean[] = [];
     bones.forEach((bone, b) => {
       const p = above[b]!;
       if (!bone.human || p < 0) return void (out[b] = false);
       const from = move(matrices, p, joint(p));
-      out[b] = leaves(mesh.along(from, minus(move(matrices, b, joint(b)), from)));
+      out[b] = crosses(mesh.along(from, minus(move(matrices, b, joint(b)), from)));
     });
     if (normal)
       bones.forEach((_, b) => {
@@ -215,7 +223,8 @@ export function measure(avatar: Figure, garment: Figure, fitted: Fitted): Report
 
   // Welke plekken horen onder de kleding? Dat staat vast vanaf de ruststand.
   const still = moves(bones, {});
-  const closed = outside(still);
+  const closed = outside(still, leaves);
+  const closedRepaired = outside(still, staysOut);
   const nowhere = bones.map(() => false);
   const belongs = (s: Spot): boolean => {
     if (s.bone < 0) return false;
@@ -262,7 +271,8 @@ export function measure(avatar: Figure, garment: Figure, fitted: Fitted): Report
     edges.forEach(([a, b, long], e) => {
       ratios[p * edges.length + e] = size(minus(at(stuff, a), at(stuff, b))) / long;
     });
-    const out = outside(matrices, closed);
+    const out = outside(matrices, leaves, closed);
+    const outRepaired = outside(matrices, staysOut, closedRepaired);
     const count = (list: Spot[]) => {
       const where: Record<string, number> = {};
       const found: Vec[] = [];
@@ -278,13 +288,15 @@ export function measure(avatar: Figure, garment: Figure, fitted: Fitted): Report
       return { through: n.through / list.length, bare: n.bare / list.length, where, spots: found };
     };
     const points = count(spots);
-    return { name, through: points.through, detail: { between: count(covered).through, bare: points.bare, where: points.where, spots: points.spots } };
+    const repaired = spots.filter((s) => look(s, posed, matrices, outRepaired, false).state === "through").length / spots.length;
+    return { name, through: points.through, repaired, detail: { between: count(covered).through, bare: points.bare, where: points.where, spots: points.spots } };
   });
 
   ratios.sort();
   const stretch = (part: number) => (ratios.length ? ratios[Math.floor((ratios.length - 1) * part)]! : Infinity);
   const time = fitted.milliseconds;
   if (!(time >= 0 && time < LIMITS.milliseconds)) reasons.push(`fitting took ${(time / 1000).toFixed(1)} seconds`);
+  const others = reasons.length;
   for (const { name, through } of results)
     if (!(through < LIMITS.through)) reasons.push(`${name}: ${(through * 100).toFixed(1)}% of the covered body is through the cloth`);
 
@@ -296,6 +308,10 @@ export function measure(avatar: Figure, garment: Figure, fitted: Fitted): Report
     covered: spots.length,
     details: results.map(({ detail }) => detail),
     stretch99: stretch(0.99),
+    repaired: {
+      poses: results.map(({ name, repaired }) => ({ name, through: repaired })),
+      passed: others === 0 && results.every(({ repaired }) => repaired < LIMITS.through),
+    },
     reasons,
   };
 }

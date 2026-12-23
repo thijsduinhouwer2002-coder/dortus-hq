@@ -90,6 +90,21 @@ describe.skipIf(!here)("meten", () => {
     expect(judge(good.map((s) => ({ ...s, weights: s.weights.map((w) => w / 2) })), good).passed).toBe(false);
   });
 
+  it("vindt dezelfde slechte kleding ook met het tweede getal", () => {
+    const hips = avatar.bones.findIndex((bone) => bone.human === "hips");
+    const bad = {
+      stijf: suit(off(0.008)).map((s) => ({ ...s, weights: s.weights.map((_, i) => (i % 4 ? 0 : 1)), joints: s.joints.map(() => hips) })),
+      scheef: suit((p, n) => off(0.008)([p[0], p[1] + 0.08, p[2] + 0.08], n)),
+      smal: suit(off(-0.004)),
+    };
+    for (const [name, surfaces] of Object.entries(bad)) {
+      const { repaired } = judge(surfaces);
+      expect(worst(repaired), name).toBeGreaterThan(0.1);
+      expect(repaired.passed, name).toBe(false);
+    }
+    expect(judge(suit(off(0.008))).repaired.passed).toBe(true);
+  });
+
   it("meet rek tegen de stof zoals die gemaakt is", () => {
     const made = suit(off(0.008));
     const bigger = made.map((s) => ({ ...s, positions: s.positions.map((v) => v * 1.25) }));
