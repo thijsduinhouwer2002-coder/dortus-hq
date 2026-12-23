@@ -1,6 +1,6 @@
 # Scorebord Dortus
 
-Gemeten op 2026-12-23 om 17:09 UTC met `organisatie/controle/scorebord.py`, openbare bronnen, plus Gumroad, Kit en bezoekers van dortus.com (Amami) met leessleutels. Elk cijfer is GEZIEN: het script leest het zelf; de bron staat per regel. Draait elke dag om 06:41 UTC (workflow "Scorebord"). Gisteren en 7 dagen terug: de laatste meting op of vóór die dag; staat er een datum tussen haakjes, dan is dat een oudere meting. Geschiedenis in `organisatie/scorebord-data.csv`.
+Gemeten op 2026-12-23 om 18:01 UTC met `organisatie/controle/scorebord.py`, openbare bronnen, plus Gumroad, Kit en bezoekers van dortus.com (Amami) met leessleutels. Elk cijfer is GEZIEN: het script leest het zelf; de bron staat per regel. Draait elke dag om 06:41 UTC (workflow "Scorebord"). Gisteren en 7 dagen terug: de laatste meting op of vóór die dag; staat er een datum tussen haakjes, dan is dat een oudere meting. Geschiedenis in `organisatie/scorebord-data.csv`.
 
 | Product | Platform | Maat | Vandaag | Gisteren | 7 dagen terug | Erbij in 7 dagen | Stand | Bron |
 |---|---|---|---|---|---|---|---|---|
@@ -40,7 +40,7 @@ Gemeten op 2026-12-23 om 17:09 UTC met `organisatie/controle/scorebord.py`, open
 | Hats of the Fallen | Discord | online | 0 | 0 | 0 (2026-12-15) | 0 | op het moment van meten | GEZIEN, discord.com invite-API (with_counts) |
 | YouTube @Dortusapps | YouTube | weergaven k4GDnbR9Yxs | 1207 | 816 | geen meting |  | 2026-12-22 What holds her head on? A ball joint in Blender | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | YouTube @Dortusapps | YouTube | weergaven WZE5xJTL2RQ | 872 | 865 | geen meting |  | 2026-12-18 Her Skeleton Decided Where to Cut This 30 cm Figure, in Blen | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven ArlZE3pevDU | 753 | 748 | geen meting |  | 2026-12-17 A 30 cm VRoid Figure, Pulled Apart in Blender #Blender #3DPr | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| YouTube @Dortusapps | YouTube | weergaven ArlZE3pevDU | 754 | 748 | geen meting |  | 2026-12-17 A 30 cm VRoid Figure, Pulled Apart in Blender #Blender #3DPr | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | YouTube @Dortusapps | YouTube | weergaven WINlH0sFyXo | 743 | 743 | geen meting |  | 2026-12-16 Blender tip: Give your 3D printed ball joint room to turn #s | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | YouTube @Dortusapps | YouTube | weergaven Yte--ysR1ZI | 31 | 28 | 1 (2026-12-15) | +30 | 2026-12-14 Click Joints Pro: your VRoid avatar to a printable figure in | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | YouTube @Dortusapps | YouTube | weergaven DsQa64zp9eA | 1035 | 1035 | 1013 (2026-12-15) | +22 | 2026-12-09 Want to 3D print a poseable mannequin? #blender #3dprinting | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
@@ -53,7 +53,7 @@ Gemeten op 2026-12-23 om 17:09 UTC met `organisatie/controle/scorebord.py`, open
 | YouTube @Dortusapps | YouTube | weergaven x2EPCddHnPc | 100 | 100 | 99 (2026-12-15) | +1 | 2026-12-06 Where will a 3D printed knee stop? Blender rig to printable | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | YouTube @Dortusapps | YouTube | weergaven 6ChkG9X9vjE | 1119 | 1119 | 1119 (2026-12-15) | 0 | 2026-12-06 Will this elbow bend far enough? Check it before you print # | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | YouTube @Dortusapps | YouTube | weergaven V4acsu2wQq8 | 1226 | 1226 | 1221 (2026-12-15) | +5 | 2026-12-06 Too big for your bed? Split it to fit / Blender | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven (RSS) | 9596 | 9188 | 8725 (2026-12-15) | +871 | 15 filmpjes in de RSS (alleen de nieuwste openbare, max 15) | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| YouTube @Dortusapps | YouTube | weergaven (RSS) | 9597 | 9188 | 8725 (2026-12-15) | +872 | 15 filmpjes in de RSS (alleen de nieuwste openbare, max 15) | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | TikTok @screencuts.co | TikTok | weergaven 7710270617886444833 | 289 | 289 | 289 (2026-12-15) | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
 | TikTok @dortusstudio | TikTok | weergaven 7711044046633913632 | 289 | 289 | 289 (2026-12-15) | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
 | TikTok @dortusstudio | TikTok | weergaven 7715497647259307303 | 563 | 563 | 563 (2026-12-15) | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
@@ -127,7 +127,7 @@ Bezoekers, bezoeken en weergaven gelden voor de hele site. Per pagina: het getal
 
 | Dag | Bezoekers | Bezoeken | Weergaven | voorpagina | free-kit | docs | Click Joints | Avatar | Click Cuts | Knipper | Ebb | Rollwright | Bison & Flex | TikTok-adres | YouTube-adres | Click Bind | Japans | Koreaans | overig |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-23 tot 18:04 (nog niet om, niet in de csv) | 27 | 31 | 36 | 4 | 0 | 3 | 7 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 14 |
+| 2026-12-23 tot 18:57 (nog niet om, niet in de csv) | 27 | 31 | 36 | 4 | 0 | 3 | 7 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 14 |
 | 2026-12-22 | 61 | 64 | 73 | 5 | 0 | 0 | 5 | 8 | 3 | 0 | 1 | 0 | 0 | 0 | 3 | ? | ? | ? | 41 |
 | 2026-12-21 | 44 | 45 | 54 | 2 | 1 | 2 | 7 | 2 | 1 | 3 | 0 | 0 | 1 | 0 | 0 | ? | ? | ? | 33 |
 | 2026-12-20 | 21 | 22 | 22 | 5 | 1 | 0 | 3 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | ? | ? | ? | 8 |
@@ -149,7 +149,7 @@ Per dag het aantal bezoeken per verwijzende site (Umami-metrics type referrer). 
 
 | Dag | Bezoeken per verwijzer |
 |---|---|
-| 2026-12-23 tot 18:04 (nog niet om) | geen 0 |
+| 2026-12-23 tot 18:57 (nog niet om) | geen 0 |
 | 2026-12-22 | marketplace.atlassian.com 2, youtube.com 2, bing.com 1, duckduckgo.com 1, gumroad.com 1 |
 | 2026-12-21 | youtube.com 1 |
 | 2026-12-20 | thijs-dortus.itch.io 1 |
@@ -169,7 +169,7 @@ Per dag het aantal bezoeken per verwijzende site (Umami-metrics type referrer). 
 
 Kliks tellen pas sinds de knoppen een data-umami-event hebben (dortus PR #132). Geen kliks naar Gumroad bij wel bezoek: het lek zit op de site. Wel kliks, geen verkoop: op Gumroad.
 
-| Wat | gisteren | vandaag tot 18:04 |
+| Wat | gisteren | vandaag tot 18:58 |
 |---|---|---|
 | Land | CN 21, US 17, HK 8, SG 5, NL 3, DE 2, JP 2, KR 1 | CN 7, SG 6, HK 3, NL 2, US 2, LT 1, CA 1, UZ 1 |
 | Apparaat | laptop 53, mobile 5, desktop 3 | laptop 25, desktop 1, mobile 1 |
@@ -188,7 +188,7 @@ Bezoeken per utm_source uit Umami-metrics type query (alleen paginabezoeken met 
 | 2026-12-20 | blender 1, thangs 1 | geen |
 | 2026-12-21 | blender 1, youtube-cuts-lang-comment 1 | geen |
 | 2026-12-22 | vrm-dev 10, yt-neck-d 2, blender 1, youtube-cuts-lang 1, youtube-cuts-lang-comment 1, yt-community-2212 1 | boven 2 |
-| 2026-12-23 tot 18:05 | chatgpt.com 2, blender 1 | studio:hero 1 |
+| 2026-12-23 tot 18:59 | chatgpt.com 2, blender 1 | studio:hero 1 |
 
 ## Wat niet te zien is
 
