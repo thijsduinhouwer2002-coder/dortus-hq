@@ -1,0 +1,151 @@
+# gemaakt: 2026-12-23T22:58:24Z
+# workflow: Mimic Maker e2e (echte Blender) (.github/workflows/mimic-maker-e2e.yml)
+# run: 51458148923 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51458148923
+# commit: e3a1c57b tak claude/project-thread-kh5vi9 gestart door push
+# mislukte stappen: e2e (4.2.23): Toetsen; e2e (5.2.0): Toetsen
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (4.2.23) / Toetsen (laatste 70 van 70 regels) =====
+##[group]Run /tmp/blender/blender -b --factory-startup --python test/toets.py 2>&1 | tee /tmp/mm.log
+/tmp/blender/blender -b --factory-startup --python test/toets.py 2>&1 | tee /tmp/mm.log
+grep -q "KLAAR: 0 FOUT" /tmp/mm.log
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+Info: Made 1 mimic. Press Space to see it move
+  kubus: 0.20 s, vermomd zichtbaar 0.0%
+Info: Made 1 mimic. Press Space to see it move
+  cilinder: 0.25 s, vermomd zichtbaar 0.0%
+Info: Made 1 mimic. Press Space to see it move
+  kegel: 0.22 s, vermomd zichtbaar 0.0%
+Info: Made 1 mimic. Press Space to see it move
+  bol: 0.22 s, vermomd zichtbaar 0.0%
+Info: Made 1 mimic. Press Space to see it move
+  open kom: 0.25 s, vermomd zichtbaar 100.0%
+Info: Made 1 mimic. Press Space to see it move
+  open doos: 0.20 s, vermomd zichtbaar 0.0%
+Info: Made 1 mimic. Press Space to see it move
+  dunne stoel: 0.22 s, vermomd zichtbaar 0.0%
+Info: Made 1 mimic. Press Space to see it move
+  zwaar model: 1.89 s, vermomd zichtbaar 0.0%
+Warning: Scheef is thin, so the mouth is small. Try another Mouth Height or Front
+Info: Made 1 mimic. Press Space to see it move
+Info: Made 1 mimic. Press Space to see it move
+Info: Made 1 mimic. Press Space to see it move
+Info: Made 1 mimic. Press Space to see it move
+Info: Made 1 mimic. Press Space to see it move
+Info: Made 1 mimic. Press Space to see it move
+Warning: Vlak: This object is too flat to get a mouth. Give it some height, or turn it upright. Made 0
+Warning: Leeg: This object has no faces. Pick a normal mesh, not an empty or a line. Made 0
+Info: Made 1 mimic. Press Space to see it move
+INFO Draco mesh compression is available, use library at /tmp/blender/4.2/python/lib/python3.11/site-packages/libextern_draco.so
+22:57:03 | INFO: Starting glTF 2.0 export
+22:57:03 | INFO: Extracting primitive: Rare naam: ❤ "x"/\'] langlanglanglanglan Mimic
+22:57:03 | INFO: Primitives created: 9
+22:57:04 | INFO: Finished glTF 2.0 export in 0.47612953186035156 s
+
+Info: Saved 1 file in /tmp/tmpjkemewti
+Warning: Text is thin, so the mouth is small. Try another Mouth Height or Front
+Info: Made 4 mimics. Press Space to see it move
+Info: Made 1 mimic. Press Space to see it move
+FOUT verrassing 3: vermomd niets te zien 6.2%
+Info: Made 1 mimic. Press Space to see it move
+Info: Made 1 mimic. Press Space to see it move
+Info: Made 1 mimic. Press Space to see it move
+Info: Made 1 mimic. Press Space to see it move
+Info: Made 1 mimic. Press Space to see it move
+Info: Made 1 mimic. Press Space to see it move
+22:57:10 | INFO: Starting glTF 2.0 export
+22:57:10 | INFO: Extracting primitive: Kist Mimic
+22:57:10 | INFO: Primitives created: 9
+22:57:11 | INFO: Finished glTF 2.0 export in 0.4938986301422119 s
+
+Info: Saved 1 file in /tmp/tmpesclje7p
+22:57:11 | INFO: Data are loaded, start creating Blender stuff
+22:57:11 | INFO: Blender create Mesh node Kist Mimic
+22:57:11 | INFO: glTF import finished in 0.09s
+FOUT GLB: acht clips met nette namen ['Chomp_Kist Mimic', 'Death_Kist Mimic', 'Disguise_Kist Mimic', 'Hide_Kist Mimic', 'Hop_Kist Mimic', 'Hurt_Kist Mimic', 'Idle_Kist Mimic', 'Wake_Kist Mimic']
+Info: Made 1 mimic. Press Space to see it move
+
+FBX export starting... '/tmp/tmpqueok8e0/Kist_Mimic.fbx'
+(bpy.data.armatures['Kist Mimic'], 'POSE')
+export finished in 0.8273 sec.
+Info: Saved 1 file in /tmp/tmpqueok8e0
+FBX version: 7400
+KLAAR: 2 FOUT, 354 goed, Blender 4.2.23 LTS
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+
+Blender quit
+##[error]Process completed with exit code 1.
+
+===== e2e (5.2.0) / Toetsen (laatste 70 van 70 regels) =====
+##[group]Run /tmp/blender/blender -b --factory-startup --python test/toets.py 2>&1 | tee /tmp/mm.log
+/tmp/blender/blender -b --factory-startup --python test/toets.py 2>&1 | tee /tmp/mm.log
+grep -q "KLAAR: 0 FOUT" /tmp/mm.log
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+Info: Made 1 mimic. Press Space to see it move
+  kubus: 0.23 s, vermomd zichtbaar 0.0%
+Info: Made 1 mimic. Press Space to see it move
+  cilinder: 0.25 s, vermomd zichtbaar 0.0%
+Info: Made 1 mimic. Press Space to see it move
+  kegel: 0.23 s, vermomd zichtbaar 0.0%
+Info: Made 1 mimic. Press Space to see it move
+  bol: 0.24 s, vermomd zichtbaar 0.0%
+Info: Made 1 mimic. Press Space to see it move
+  open kom: 0.26 s, vermomd zichtbaar 100.0%
+Info: Made 1 mimic. Press Space to see it move
+  open doos: 0.23 s, vermomd zichtbaar 0.0%
+Info: Made 1 mimic. Press Space to see it move
+  dunne stoel: 0.23 s, vermomd zichtbaar 0.0%
+Info: Made 1 mimic. Press Space to see it move
+  zwaar model: 2.11 s, vermomd zichtbaar 0.0%
+Warning: Scheef is thin, so the mouth is small. Try another Mouth Height or Front
+Info: Made 1 mimic. Press Space to see it move
+Info: Made 1 mimic. Press Space to see it move
+Info: Made 1 mimic. Press Space to see it move
+Info: Made 1 mimic. Press Space to see it move
+Info: Made 1 mimic. Press Space to see it move
+Info: Made 1 mimic. Press Space to see it move
+Warning: Vlak: This object is too flat to get a mouth. Give it some height, or turn it upright. Made 0
+Warning: Leeg: This object has no faces. Pick a normal mesh, not an empty or a line. Made 0
+Info: Made 1 mimic. Press Space to see it move
+INFO Draco is available, use library at /tmp/blender/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /tmp/blender/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_meshopt_bridge.so
+22:57:55 | INFO: Starting glTF 2.0 export
+22:57:55 | INFO: Extracting primitive: Rare naam: ❤ "x"/\'] langlanglanglanglan Mimic
+22:57:55 | INFO: Primitives created: 9
+22:57:56 | INFO: Finished glTF 2.0 export in 0.603569746017456 s
+
+Info: Saved 1 file in /tmp/tmpyfgoctbf
+Warning: Text is thin, so the mouth is small. Try another Mouth Height or Front
+Info: Made 4 mimics. Press Space to see it move
+Info: Made 1 mimic. Press Space to see it move
+FOUT verrassing 5: vermomd niets te zien 6.6%
+Info: Made 1 mimic. Press Space to see it move
+Info: Made 1 mimic. Press Space to see it move
+Info: Made 1 mimic. Press Space to see it move
+Info: Made 1 mimic. Press Space to see it move
+Info: Made 1 mimic. Press Space to see it move
+Info: Made 1 mimic. Press Space to see it move
+22:58:03 | INFO: Starting glTF 2.0 export
+22:58:03 | INFO: Extracting primitive: Kist Mimic
+22:58:03 | INFO: Primitives created: 9
+22:58:04 | INFO: Finished glTF 2.0 export in 0.5588293075561523 s
+
+Info: Saved 1 file in /tmp/tmp3g54g1qn
+22:58:04 | INFO: Data are loaded, start creating Blender stuff
+22:58:04 | INFO: Blender create Mesh node Kist Mimic
+22:58:04 | INFO: glTF import finished in 0.13s
+Info: Made 1 mimic. Press Space to see it move
+
+FBX export starting... '/tmp/tmpgru03uh8/Kist_Mimic.fbx'
+(bpy.data.armatures['Kist Mimic'], 'POSE')
+export finished in 0.5014 sec.
+Info: Saved 1 file in /tmp/tmpgru03uh8
+FBX version: 7400
+KLAAR: 1 FOUT, 363 goed, Blender 5.2.0 LTS
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit
+##[error]Process completed with exit code 1.
