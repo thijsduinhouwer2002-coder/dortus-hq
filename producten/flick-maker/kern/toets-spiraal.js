@@ -72,7 +72,7 @@ function schillen(d) {
 /** Stukken van een volle doorsnede die overblijven als er rondom r mm af gaat. */
 function stukken(l, r) {
   const X = l.map((p) => p[0]), Y = l.map((p) => p[1]), x0 = Math.min(...X), y0 = Math.min(...Y), b = Math.max(...X) - x0, h = Math.max(...Y) - y0;
-  const st = Math.max(0.15, Math.max(b, h) / 160), nx = Math.ceil(b / st), ny = Math.ceil(h / st), g = new Uint8Array(nx * ny);
+  const st = Math.max(0.15, Math.max(b, h) / 400), nx = Math.ceil(b / st), ny = Math.ceil(h / st), g = new Uint8Array(nx * ny);
   for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
     const x = x0 + (i + 0.5) * st, y = y0 + (j + 0.5) * st;
     let m = Infinity, in_ = false;
@@ -115,7 +115,7 @@ function uitdraaien(a, b, { spoed, as }, nr) {
   const speelruimte = [0, 0.25, 0.5, 0.75, 0.98].map((f) => [-1, 1].map((kant) => {
     let goed = 0, fout = Math.PI / 4;
     if (minste(slag * f, kant * fout, 2) > 0) return Infinity;
-    for (let k = 0; k < 10; k++) { const x = (goed + fout) / 2; if (minste(slag * f, kant * x, 2) > 0) goed = x; else fout = x; }
+    for (let k = 0; k < 14; k++) { const x = (goed + fout) / 2; if (minste(slag * f, kant * x, 2) > 0) goed = x; else fout = x; }
     return (goed * 180) / Math.PI;
   }));
   // Zonder draaien: hoe ver komt hij dan recht omhoog?
@@ -177,7 +177,7 @@ export function toetsSpiraal(bytes, nodig, s) {
   meet.overlap = Math.min(...u.map((x) => x.overlap));
   eis(!u.some((x) => x.vastgelopen), 'een deel loopt meteen vast');
   eis(!u.some((x) => x.valt), 'een deel kan aan de bovenkant uit het vorige');
-  if (!fouten.length) {
+  if (u.every((x) => x.slag)) {
     eis(meet.overlap >= nodig.overlap - 0.05, `klemt over ${meet.overlap.toFixed(1)} mm, gevraagd ${nodig.overlap}`);
     // de vaste stop hoort overal op dezelfde hoogte te zitten; eerder vastlopen is een botsing onderweg
     const [kort, lang] = [Math.min(...u.map((x) => x.slag)), Math.max(...u.map((x) => x.slag))];
@@ -272,15 +272,18 @@ function kapot(k) {
   let verwacht;
   if (k === 'gat') { d[1].driehoeken.splice(300, 3); verwacht = 'niet dicht'; }
   // binnenste deel 3% meer spoed: past in geprinte stand nog net, maar loopt onderweg vast
-  if (k === 'spoed') { verdraai(d[2], (z) => 0.03 * s.spoed * (z - goed.maten.schaalLengte / 2)); nodig.speling = 0; verwacht = 'loopt'; }
-  if (k === 'recht') { s.dopAs = [s.as[0] + d.length, s.as[1]]; nodig.dop = false; d.pop(); verwacht = 'loopt meteen vast|schuift|loopt onderweg vast|raken elkaar'; }
+  if (k === 'spoed') { verdraai(d[2], (z) => 0.03 * s.spoed * (z - goed.maten.schaalLengte / 2)); nodig.speling = 0; verwacht = 'vast|schuift'; }
+  if (k === 'recht') { s.dopAs = [s.as[0] + d.length, s.as[1]]; nodig.dop = false; d.pop(); verwacht = 'vast|schuift'; }
   if (k === 'spiegel') { s.spoed = -s.spoed; verwacht = 'vast|schuift'; }
   if (k === 'as') { s.as = [s.as[0] + 2, s.as[1]]; nodig.dop = false; d.pop(); verwacht = 'vast|schuift'; }
   if (k === 'raakt') { for (const p of punten(d[1])) p[0] += 0.7; verwacht = 'speling 0.0|speling -'; }
   if (k === 'dun') { nodig.speling = 0.9; verwacht = 'wand 0.'; }
   if (k === 'steil') { for (const q of d) for (const p of punten(q)) p[2] *= 0.5; verwacht = 'overhang'; }
   if (k === 'eruit') { nodig.speling = 1.1; verwacht = 'kan aan de bovenkant uit'; }
-  if (k === 'zelf') { const v = d[1].driehoeken[0], [x, y] = v; for (const p of punten(d[1])) if (p[2] < 6 && Math.hypot(p[0] - x, p[1] - y) < 1.5) { p[0] = s.as[0] + (p[0] - s.as[0]) * 0.85; p[1] = s.as[1] + (p[1] - s.as[1]) * 0.85; } verwacht = 'door zichzelf'; }
+  if (k === 'zelf') { // een punt van de buitenkant dwars door de wand heen getrokken
+    const ver = (p) => Math.hypot(p[0] - s.as[0], p[1] - s.as[1]), [x, y, z] = [...punten(d[1])].filter((p) => p[2] > 50 && p[2] < 60).reduce((a, p) => (ver(p) > ver(a) ? p : a));
+    for (const p of punten(d[1])) if (Math.hypot(p[0] - x, p[1] - y, p[2] - z) < 1e-6) { p[0] += (s.as[0] - x) * 0.3; p[1] += (s.as[1] - y) * 0.3; }
+    verwacht = 'door zichzelf'; }
   if (k === 'dop') { for (const p of punten(d.at(-1))) if (p[2] > s.dopVoet + 0.01) { p[0] = s.dopAs[0] + (p[0] - s.dopAs[0]) * 0.94; p[1] = s.dopAs[1] + (p[1] - s.dopAs[1]) * 0.94; } verwacht = 'dop houdt niet'; }
   const r = toetsSpiraal(naarSTL(d), nodig, s);
   return { ok: !r.ok && r.fouten.some((f) => verwacht.split('|').some((v) => f.includes(v))), fouten: r.fouten, meet: {}, verwacht };
@@ -306,7 +309,7 @@ if (!isMainThread) {
       w.on('message', ({ n, r }) => {
         const m = r.meet, t = taken[n];
         if (!r.ok) mis++;
-        console.log(`${r.ok ? 'goed' : 'FOUT'} ${naam(t).padEnd(44)} ${t.kapot ? `afgekeurd op: ${r.fouten.slice(0, 3).join('; ')}` : `${f(r.perDeel, 0)}° ${f(r.schuin)}° ${f(m.speling, 3)} ${f(m.onderweg, 3)} ${f(m.overlap)} mm ${f(m.lengte, 0)} mm ${f(m.wand, 2)} ${f(m.overhang)}° ${f(m.los)}° ${f(m.recht)} mm ${f(r.sec)} s ${f(r.mb, 0)} MB${r.ok ? '' : '  ' + r.fouten.join('; ')}`}`);
+        console.log(`${r.ok ? 'goed' : 'FOUT'} ${naam(t).padEnd(44)} ${t.kapot ? `afgekeurd op: ${r.fouten.slice(0, 4).join('; ')}` : `${f(r.perDeel, 0)}° ${f(r.schuin)}° ${f(m.speling, 3)} ${f(m.onderweg, 3)} ${f(m.overlap)} mm ${f(m.lengte, 0)} mm ${f(m.wand, 2)} ${f(m.overhang)}° ${f(m.los)}° ${f(m.recht)} mm ${f(r.sec)} s ${f(r.mb, 0)} MB${r.ok ? '' : '  ' + r.fouten.join('; ')}`}`);
         geef();
         if (++klaar === taken.length) af();
       });

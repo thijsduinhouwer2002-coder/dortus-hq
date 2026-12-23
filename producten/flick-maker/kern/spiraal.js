@@ -11,7 +11,7 @@ import { ontwerp, STANDAARD, DOPMATEN } from './ontwerp.js';
 export const SPIRAAL = {
   draai: 'auto',  // graden over de hoogte van een deel. Negatief draait de andere kant op
   liefst: 120,    // bij 'auto': zoveel, of minder als de vorm dat niet aankan
-  schuinTot: 22,  // zo schuin mag een vlak door het draaien worden. De groef voor de dop hangt zelf al 38 graden, samen blijft dat onder 50
+  schuinTot: 21,  // zo schuin mag een vlak door het draaien worden. De groef voor de dop hangt zelf al 38 graden, samen blijft dat onder 50
   zichtbaar: 1,   // zoveel mm moet de rand minstens uit het rond liggen, anders zie je niets draaien
 };
 // Fijnheid van het net in mm: hoogte van een strook, breedte van een vakje. Een draaiend vlak is krom, elk vakje is plat.
@@ -19,7 +19,7 @@ export const SPIRAAL = {
 const NET = { hoog: 2, breed: 2.5, klem: { hoog: 1, breed: 1.25 } };
 const RAND = Math.tan((48 * Math.PI) / 180); // het schuine randje onderaan (45 graden) wordt zoveel steiler dat het met draai erbij hieronder blijft
 const REST = 0.015; // extra speling voor die platte vakjes
-const TUSSEN = 6;   // mm tussen greep en dop op het bed
+const TUSSEN = 5;    // mm tussen greep en dop op het bed
 
 /** Zelfde instellingen en uitkomst als ontwerp(), met draai erbij. */
 export function spiraal(instellingen = {}, { afwijking = 0 } = {}) {
@@ -47,23 +47,53 @@ export function spiraal(instellingen = {}, { afwijking = 0 } = {}) {
   const { as, spoed } = vorm, voet = DOPMATEN.voet;
   const o = afwijking ? ontwerp(ruimer(rest, cos), { afwijking: afwijking / cos }) : recht;
   const straal = Math.max(...o.delen.filter((d) => d.soort !== 'dop').flatMap((d) => d.driehoeken).map((p) => Math.hypot(p[0] - as[0], p[1] - as[1])));
-  // greep en dop vegen allebei een cirkel, dus naast elkaar met een vaste tussenruimte
-  const dopAs = o.dopVerschuiving && [as[0] + 2 * straal + TUSSEN, as[1]];
+  const dopAs = o.dopVerschuiving && naast(o.aansluiting.omtrek, as, straal, spoed);
   const steil = 1 / (RAND - Math.tan(rad(vorm.schuin))), net = { hals: o.maten.hals, L: o.maten.schaalLengte };
   const delen = o.delen.map((d) => {
     if (d.soort !== 'dop') return { ...d, driehoeken: draaiNet(randje(d.driehoeken, o.maten.voetrand, steil), as, as, spoed, 0, net) };
     const van = [as[0] + o.dopVerschuiving[0], as[1] + o.dopVerschuiving[1]];
     return { ...d, driehoeken: draaiNet(randje(d.driehoeken, 0.4, steil), van, dopAs, spoed, voet, net) }; // de pen begint op de onderkant van de greep
   });
-  const { speling, wand, marge } = { ...STANDAARD, ...rest };
+  const { speling, wand, marge, dopSpeling } = { ...STANDAARD, ...rest };
   return {
     ...o, delen,
-    instellingen: { ...o.instellingen, speling, wand, marge, draai },
+    instellingen: { ...o.instellingen, speling, wand, marge, dopSpeling, draai },
     dopVerschuiving: dopAs && [dopAs[0] - as[0], dopAs[1] - as[1]],
     aansluiting: { ...o.aansluiting, spoed, as, straal }, // een losse greep moet een even hard gedraaid gat hebben, of een rond gat
     maten: { ...o.maten, breed: 2 * straal, diep: 2 * straal },
     spiraal: { spoed, as, dopAs, dopVoet: voet, schuin: vorm.schuin, perDeel: draai, perSlag: graad(spoed * o.maten.slag), uitgeschoven: graad(spoed * o.maten.totaal) },
   };
+}
+
+/** Plek voor de dop: zo dicht mogelijk bij de greep, in de richting waarin alles samen het minste bed kost. De dop is
+ *  laag, dus alleen het onderste stuk van de greep telt; hogerop mag de greep er best boven langs draaien. */
+function naast(omtrek, as, straal, spoed) {
+  const plat = omtrek.map(([x, y]) => [x - as[0], y - as[1]]), hoog = DOPMATEN.voet + DOPMATEN.pen + TUSSEN;
+  const gedraaid = (h) => { const c = Math.cos(h), s = Math.sin(h); return plat.map(([x, y]) => [x * c - y * s, x * s + y * c]); };
+  const greep = Array.from({ length: 7 }, (_, k) => gedraaid((spoed * hoog * k) / 6)), dop = [gedraaid(-spoed * DOPMATEN.voet), gedraaid(0)];
+  let best = null;
+  for (let g = 0; g < 360; g += 5) {
+    const u = [Math.cos(rad(g)), Math.sin(rad(g))], past = (ver) => greep.every((a) => dop.every((b) => vrij(a, b.map(([x, y]) => [x + u[0] * ver, y + u[1] * ver]), TUSSEN)));
+    let [lo, hi] = [0, 2 * straal + TUSSEN];
+    for (let k = 0; k < 9; k++) { const m = (lo + hi) / 2; if (past(m)) hi = m; else lo = m; }
+    const bed = [0, 1].map((c) => Math.max(straal, ...dop.flatMap((b) => b.map((p) => p[c] + u[c] * hi))) - Math.min(-straal, ...dop.flatMap((b) => b.map((p) => p[c] + u[c] * hi))));
+    const score = Math.max(...bed) + 0.01 * Math.min(...bed);
+    if (!best || score < best.score - 1e-6) best = { score, plek: [as[0] + u[0] * hi, as[1] + u[1] * hi] };
+  }
+  return best.plek;
+}
+/** Liggen twee omtrekken overal minstens m uit elkaar, en niet in elkaar? */
+function vrij(a, b, m) {
+  const los = (p, l) => p.every(([x, y]) => {
+    let in_ = false;
+    for (let i = 0, j = l.length - 1; i < l.length; j = i++) {
+      const [ax, ay] = l[j], vx = l[i][0] - ax, vy = l[i][1] - ay, t = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy || 1)));
+      if ((x - ax - t * vx) ** 2 + (y - ay - t * vy) ** 2 < m * m) return false;
+      if (ay + vy > y !== ay > y && x < (vx * (y - ay)) / vy + ax) in_ = !in_;
+    }
+    return !in_;
+  });
+  return los(a, b) && los(b, a);
 }
 
 /** Stand van deel k (0 = greep) voor een bewegend beeld, deel 0..1 uitgeschoven: eerst draaien om spiraal.as, dan omhoog. */
@@ -85,8 +115,8 @@ function proef(rest, cos) {
 const rad = (g) => (g * Math.PI) / 180, graad = (r) => (r * 180) / Math.PI;
 
 function ruimer(i, cos) {
-  const { speling, wand, marge } = { ...STANDAARD, ...i };
-  return { ...i, speling: speling / cos + REST, wand: wand / cos, marge: marge / cos };
+  const { speling, wand, marge, dopSpeling } = { ...STANDAARD, ...i };
+  return { ...i, speling: speling / cos + REST, wand: wand / cos, marge: marge / cos, dopSpeling: dopSpeling - 0.01 };
 }
 
 /** Draai-as, spoed en de schuinste plek van de buitenkant. */
@@ -151,7 +181,33 @@ function draaiNet(driehoeken, van, naar, spoed, z0, { hals, L }) {
   return t.flatMap((d) => d.map((i) => q[i]));
 }
 
-/** Snijdt alle driehoeken in plakken. Elke hoogte waarop een punt ligt zit in de rij, dus een plak is een drie- of vierhoek. */
+/** Zoekt wandvakken: twee driehoeken in een vlak met een liggende onderrand a-b en een liggende bovenrand d-c. Zonder de
+ *  schuine lijn ertussen is het net de helft kleiner. Geeft de vakken als [a, b, c, d] en de driehoeken die overblijven. */
+function vakken(p, driehoeken) {
+  const van = new Map(), weg = new Set(), vak = [], z = (i) => p[i][2];
+  driehoeken.forEach((d, n) => d.forEach((i, k) => van.set(i * 1e8 + d[(k + 1) % 3], n)));
+  const haaks = ([a, b, c]) => {
+    const [u, v] = [b, c].map((i) => [0, 1, 2].map((k) => p[i][k] - p[a][k])), n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...n);
+    return n.map((x) => x / l);
+  };
+  driehoeken.forEach((d, n) => {
+    const k = [0, 1, 2].find((x) => z(d[x]) === z(d[(x + 1) % 3]) && z(d[(x + 2) % 3]) > z(d[x]));
+    if (k === undefined || weg.has(n)) return;
+    const [a, b, t] = [0, 1, 2].map((x) => d[(k + x) % 3]), h = haaks(d);
+    for (const [i, j] of [[a, t], [t, b]]) { // de buurman heeft dezelfde schuine rand, andersom
+      const m = van.get(i * 1e8 + j);
+      if (m === undefined || weg.has(m)) continue;
+      const u = driehoeken[m].find((x) => x !== i && x !== j);
+      if (z(u) !== z(t) || haaks(driehoeken[m]).reduce((som, x, c) => som + x * h[c], 0) < 1 - 1e-10) continue;
+      weg.add(n).add(m);
+      vak.push(i === a ? [a, b, t, u] : [a, b, u, t]);
+      break;
+    }
+  });
+  return { vak, rest: driehoeken.filter((_, n) => !weg.has(n)) };
+}
+
+/** Snijdt alles in plakken. Elke hoogte waarop een punt ligt zit in de rij, dus een plak is een drie- of vierhoek. */
 function plakken(p, driehoeken, hoogtes) {
   const nr = new Map(hoogtes.map((z, k) => [z, k])), rij = new Map(), uit = [];
   const langs = (i, j) => { // alle punten op de rand van laag punt i naar hoog punt j; beide buren krijgen dezelfde
@@ -167,7 +223,8 @@ function plakken(p, driehoeken, hoogtes) {
     return rij.get(s);
   };
   const lengte = (i, j) => Math.hypot(p[i][0] - p[j][0], p[i][1] - p[j][1], p[i][2] - p[j][2]);
-  for (const d of driehoeken) {
+  const { vak, rest } = vakken(p, driehoeken);
+  for (const d of rest) {
     const z = d.map((i) => nr.get(p[i][2]));
     if (z[0] === z[1] && z[1] === z[2]) { uit.push(d); continue; }
     const s = z.indexOf(Math.min(...z)), [a, b, e] = [0, 1, 2].map((x) => d[(s + x) % 3]), [zb, ze] = [z[(s + 1) % 3], z[(s + 2) % 3]];
@@ -175,6 +232,12 @@ function plakken(p, driehoeken, hoogtes) {
     let R = langsOf(a, b), L = langsOf(a, e);
     if (zb < ze) R = zb === z[s] ? langs(b, e) : [...R.slice(0, -1), ...langs(b, e)];
     if (ze < zb) L = ze === z[s] ? langs(e, b) : [...L.slice(0, -1), ...langs(e, b)];
+    ladder(R, L);
+  }
+  for (const [a, b, c, d] of vak) ladder(langs(b, c), langs(a, d));
+  return uit;
+
+  function ladder(R, L) { // vult tussen een rechter- en linkerrand die op dezelfde hoogtes zijn gesneden
     for (let k = 0; k + 1 < R.length; k++) {
       const [r0, r1, l0, l1] = [R[k], R[k + 1], L[k], L[k + 1]];
       if (r0 === l0) uit.push([r0, r1, l1]);
@@ -183,7 +246,6 @@ function plakken(p, driehoeken, hoogtes) {
       else uit.push([l0, r0, r1], [l0, r1, l1]);
     }
   }
-  return uit;
 
   function langsOf(i, j) { return p[i][2] === p[j][2] ? [i] : langs(i, j); }
 }
