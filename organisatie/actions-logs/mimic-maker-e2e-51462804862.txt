@@ -1,0 +1,56 @@
+# gemaakt: 2026-12-23T23:25:34Z
+# workflow: Mimic Maker e2e (echte Blender) (.github/workflows/mimic-maker-e2e.yml)
+# run: 51462804862 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51462804862
+# commit: 6c0d92aa tak claude/project-thread-kh5vi9 gestart door push
+# mislukte stappen: e2e (4.2.23): Inpakken, valideren en installeren zoals een koper; e2e (4.2.23): Schermfoto's ook in het log; e2e (5.3.0): Inpakken, valideren en installeren zoals een koper; e2e (5.3.0): Schermfoto's ook in het log; e2e (4.5.0): Inpakken, valideren en installeren zoals een koper; e2e (5.2.0): Inpakken, valideren en installeren zoals een koper
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (4.2.23) / Inpakken, valideren en installeren zoals een koper (laatste 14 van 14 regels) =====
+##[group]Run bash maak_zip.sh
+bash maak_zip.sh
+/tmp/blender/blender --command extension validate dist/mimic_maker-*.zip
+/tmp/blender/blender --command extension install-file -r user_default -e dist/mimic_maker-*.zip
+/tmp/blender/blender -b --python-expr "import bpy; bpy.ops.mesh.primitive_cube_add(); r=bpy.ops.mimic.make(); assert r=={'FINISHED'}, r; print('KOPER OK')" | tee /tmp/koper.log
+grep -q "KOPER OK" /tmp/koper.log
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+dist/mimic_maker-1.1.0.zip
+usage: blender --command extension [-h]
+                                   {server-generate,build,validate,list,sync,update,install,install-file,remove,repo-list,repo-add,repo-remove}
+                                   ...
+blender --command extension: error: unrecognized arguments: dist/mimic_maker-1.1.0.zip
+##[error]Process completed with exit code 2.
+
+===== e2e (4.2.23) / Schermfoto's ook in het log (laatste 7 van 7 regels) =====
+##[group]Run for f in /tmp/scherm/*.png; do convert "$f" -quality 82 /tmp/s.jpg; echo "FOTO $(basename $f) $(base64 -w0 /tmp/s.jpg)"; done
+for f in /tmp/scherm/*.png; do convert "$f" -quality 82 /tmp/s.jpg; echo "FOTO $(basename $f) $(base64 -w0 /tmp/s.jpg)"; done
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+convert: unable to open image '/tmp/scherm/*.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: no images defined `/tmp/s.jpg' @ error/deprecate.c/ConvertImageCommand/3366.
+##[error]Process completed with exit code 1.
+
+===== e2e (5.3.0) / Inpakken, valideren en installeren zoals een koper (laatste 13 van 13 regels) =====
+##[group]Run bash maak_zip.sh
+bash maak_zip.sh
+/tmp/blender/blender --command extension validate dist/mimic_maker-*.zip
+/tmp/blender/blender --command extension install-file -r user_default -e dist/mimic_maker-*.zip
+/tmp/blender/blender -b --python-expr "import bpy; bpy.ops.mesh.primitive_cube_add(); r=bpy.ops.mimic.make(); assert r=={'FINISHED'}, r; print('KOPER OK')" | tee /tmp/koper.log
+grep -q "KOPER OK" /tmp/koper.log
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+dist/mimic_maker-1.1.0.zip
+usage: blender --command extension [-h]
+                                   {server-generate,build,validate,list,sync,update,install,install-file,remove,repo-list,repo-info,repo-add,repo-remove} ...
+blender --command extension: error: unrecognized arguments: dist/mimic_maker-1.1.0.zip
+##[error]Process completed with exit code 2.
+
+===== e2e (5.3.0) / Schermfoto's ook in het log (laatste 7 van 7 regels) =====
+##[group]Run for f in /tmp/scherm/*.png; do convert "$f" -quality 82 /tmp/s.jpg; echo "FOTO $(basename $f) $(base64 -w0 /tmp/s.jpg)"; done
+for f in /tmp/scherm/*.png; do convert "$f" -quality 82 /tmp/s.jpg; echo "FOTO $(basename $f) $(base64 -w0 /tmp/s.jpg)"; done
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+convert: unable to open image '/tmp/scherm/*.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: no images defined `/tmp/s.jpg' @ error/deprecate.c/ConvertImageCommand/3366.
+##[error]Process completed with exit code 1.
