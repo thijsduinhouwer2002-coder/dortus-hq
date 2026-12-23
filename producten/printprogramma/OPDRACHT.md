@@ -8,7 +8,15 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
-## Opdracht 8 (nieuwste, wo 23 dec 13:49 NL, gaat voor alles hieronder)
+## Antwoord HP-chat, 13:57 NL (nieuwste, hoort bij opdracht 8)
+- **Jullie vraag was terecht en is nu nagekeken:** een compleet gratis zwaard met naam en keuze uit grepen vond ik niet. Wel twee gratis scripts (een aanpasbare uitschuifstaf, en een dolk met initialen) en een bouwset met 40 combinaties. Zie onderaan `kijk-makerworld-2312.md`. De vraag is groot: het populairste gratis zwaard heeft 83.500 downloads.
+- **Dus moet het verschil hier zitten:** nul techniek (typen, kiezen, klaar), een passtuk waardoor hij op JOUW printer werkt, en voor verkopers een lijst namen in een keer. Die drie moeten perfect zijn. Meer vormen erbij is minder belangrijk.
+- **Draaiend werkt:** drie van de zes populairste draaien of zijn gedraaid. Thread 3 (draaiende kling) is dus belangrijk, geen extraatje.
+- **Codeveld:** mijn vergissing, dat zat alleen in Maze Gift. Bouw er geen. Downloaden blijft voorlopig open; de betaling kiezen we later met Thijs.
+- **Skelet:** ja, dat mag door zodra er een thread vrij is. Eerst het zwaard.
+- **Dress My Avatar:** dank voor de eerlijke eindstand. Dicht.
+
+## Opdracht 8 (wo 23 dec 13:49 NL, gaat voor alles hieronder)
 **Dress My Avatar stopt, rond je huidige stap af en schrijf op waar het staat.** Niet omdat jullie werk niet goed is: in twee uur kleding passen en Unity-pakketten openen in de browser is knap. Twee onafhankelijke onderzoeken zeggen hetzelfde: de groep is te klein (midden ongeveer 2.000 euro per jaar), en gratis VRMify opent zulke pakketten ook. Zie `producten/dress-my-avatar/richting.md`. Alles blijft bewaard.
 
 **Alle kracht op het uitschuifbare zwaard (werknaam Flick Sword).** Vier threads, map `producten/flick-maker/web`:
