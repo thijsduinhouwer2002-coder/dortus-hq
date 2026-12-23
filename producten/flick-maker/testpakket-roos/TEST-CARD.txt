@@ -1,0 +1,110 @@
+POP-OUT ROSE IN A VASE: TEST PRINT CARD
+
+I don't own a 3D printer. These files passed my software checks and slice
+without errors in OrcaSlicer, but nobody has printed this rose yet. You may be
+the first, so it can fail. A failed print is a useful answer too.
+
+The idea: a small rose on a vase that says LOVE. Pull or flick it, and the
+stem slides out in four sections. Open, it's about 51 cm (20 in) tall.
+
+SAFETY. This is a test print for people aged 18 and over, not a finished toy
+and not safety certified. The stem can slide out fast: point it away from
+faces, people and animals. Broken plastic can be sharp, so stop when something
+cracks. Small parts: please keep this test version away from all children.
+
+SETTINGS. PLA, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 15% infill, scale 100%,
+no supports. Bed of 180 x 180 mm or bigger. Keep every file standing the way
+it loads. Prints 1 and 2: set Brim type to "No-brim". Many slicers start on
+"Auto", and a brim can glue the loose parts together. Clean the bed first: the
+stem parts are tall and thin. If one comes loose from the bed, stop the print
+and tell me.
+
+You can stop after any print. Every step is a useful test on its own.
+Times come from OrcaSlicer: first a fast printer (Bambu P1S or A1 mini), then
+an older one (Ender-3 V2). Yours may differ.
+
+PRINT 1: 1-fit-test-0.4.stl   (11 g, about 30 min, older printer 1 h 15)
+A small tube with a loose core. Push the core up from below with your finger
+until it stops, then pull it once, firmly. Measure in whole mm how far it
+sticks out: from the rim of the tube to the very top of the core.
+   23 to 27 mm: print stem A        18 to 22 mm: print stem B
+   13 to 17 mm: print stem C        anything else: stop and tell me
+Core stuck? Print 1-fit-test-0.5.stl. If that one sticks out 18 to 22 mm,
+print stem C. If not, stop and tell me both results.
+
+PRINT 2: one stem, 2-stem-A, B or C   (57 g, about 2 h, older printer 7 h)
+You get four tubes inside each other, a loose cap and a ring with two leaves.
+1. Push the sections up from below, one at a time, until all of them move.
+2. Slide them back in and press the cap into the bottom until it clicks.
+   With the cap on, the second section stays about 10 mm out. The two
+   thinnest ones can sink deeper. That's normal.
+3. Hold the widest tube, point it at an empty space and flick your wrist. Do
+   this ten times and count. No flick? Pull it open by hand and tell me.
+4. To close it, press the top straight down on a table. Only do this without
+   the rose.
+Stop here if the stem is stuck, falls apart or breaks. Please tell me.
+
+PRINT 3: 3-rose and 4-vase-love, only if the stem works
+(rose 31 g, about 1.5 h, older printer 4 h;
+ vase 95 g, about 2.5 to 3 h, older printer 9 h)
+Any color you like. The letters get the color of the vase, not red as in the
+picture. The brim doesn't matter for these two. You need super glue: follow
+the safety advice on the tube.
+1. Try everything without glue first. To get the stem out of the vase again,
+   turn the vase upside down.
+2. Put a few small dots of glue on the outside of the widest tube, 1 to 3 cm
+   above the cap, not on the seam. Slide the stem into the vase in one go, cap
+   first. Keep glue off the inner tubes, or the stem won't move.
+3. Pull out the thinnest section, the one with the pin, and hold it below the
+   pin. That keeps glue away from the other tubes. Slide the leaves onto the
+   pin, tips pointing up. Put a small drop of glue on the top 10 mm of the pin
+   and push the rose all the way on, about 13 mm deep. Then slide the leaves
+   up against the rose and fix them with a tiny drop. About 14 mm of bare pin
+   stays visible below the leaves. That's normal.
+   Let it dry for a day, lying down, with that section still out.
+4. Pull gently on the rose and on the stem before you flick it. If anything
+   moves that should be glued, glue it again first, or it can fly off.
+5. Hold the vase by its neck and pull the rose up slowly, from under the
+   leaves and not by the petals. Then close it as in step 6 and try a flick into
+   an empty space.
+6. To close it, hold the vase by its neck, take the stem just below the leaves
+   and push it straight down, one section at a time. For the last bit, let
+   go of the stem and press lightly on the leaves, close to the middle. Don't
+   press the rose on a table, it can break. Closed, the rose sits a little above the vase.
+Open, it is top-heavy and tips over easily. By my own sums it falls when it
+leans about 12 degrees. So hold it, or lay it down.
+
+SEND IT BACK: reply in the message or thread where you got these files.
+Please don't post a print, rating or review on MakerWorld or another model
+site for me.
+
+FOUR QUESTIONS
+Printer: ______________   Filament (brand and type): ______________
+1. How many mm did the core stick out?  (0.4 tube: ___   0.5 tube: ___)
+   Which stem did you print?  A / B / C
+2. Flick it ten times. How often does it open fully and stay open?  ___ / 10
+   Stem only, or with the rose on?  ______________
+3. Put it on a table. Does it stay standing?  Closed: yes / no   Open: yes / no
+4. What went wrong or annoyed you? (stuck, too loose, broke, cap came off,
+   hard to glue, ugly spots)
+
+ONE PHOTO of what you printed, also if it failed.
+ONE SHORT VIDEO, 5 to 10 seconds, from closed to open.
+Straight from your phone, no filters. Hands are fine, but please no faces and
+no children.
+
+MAY I SHOW YOUR PHOTO AND VIDEO?  Pick one letter:
+A  Yes, with this name: ____________
+B  Yes, without my name
+C  No, only for you to look at
+A and B cover my website, shop pages, videos and social posts, always
+labelled as a test print by someone who got a free license. You keep your
+rights. Write me any time and I'll take them off my own pages.
+No letter means C. Your free license doesn't depend on this choice.
+
+THANK YOU. The rose comes from a browser tool that puts your own name on the
+vase. It isn't finished yet, and it will be paid later. If I confirmed you as
+a tester, you get a free license for your own prints when it's ready, even if
+your test failed.
+
+Thijs, Dortus
