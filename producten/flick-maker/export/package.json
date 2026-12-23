@@ -1,0 +1,8 @@
+{
+  "name": "flick-maker-export",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "scripts": { "test": "node toets.js", "voorbeelden": "node maak-voorbeelden.js" }
+}
