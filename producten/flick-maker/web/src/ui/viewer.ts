@@ -1,0 +1,236 @@
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+import type { Flick } from "../kern";
+import type { Part } from "../model";
+import { CLOSE_MS, closeAt, FLICK_MS, flickAt, type Moment } from "./flick";
+
+const CREASE_ANGLE = Math.PI / 6;
+const ACCENT = "#ffd76a";
+/** Kijkrichtingen: schuin van voren, en meer tegen de punt aan. */
+const FRONT = new THREE.Vector3(0.3, -1, 0.42).normalize();
+const END = new THREE.Vector3(1.35, -0.9, 1).normalize();
+
+/** Ruimte in pixels die de titel boven en de knop onder in beeld innemen. */
+const TOP = 56;
+const BOTTOM = 92;
+const SIDE = 20;
+
+type Piece = { mesh: THREE.Mesh; corners: THREE.Vector3[] };
+
+/** Draaibaar 3D-beeld dat de zwiep kan laten zien. Tekent alleen als er iets verandert. */
+export class Viewer {
+  private readonly renderer: THREE.WebGLRenderer;
+  private readonly scene = new THREE.Scene();
+  private readonly camera = new THREE.PerspectiveCamera(30, 1, 5, 6000);
+  private readonly controls: OrbitControls;
+  private readonly pivot = new THREE.Group();
+  private pieces: Piece[] = [];
+  private flick?: Flick;
+  private moment: Moment = { lean: 0, extended: 0 };
+  private frame = 0;
+  private playing = 0;
+  private readonly calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  constructor(private readonly host: HTMLElement) {
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    host.prepend(this.renderer.domElement);
+
+    this.camera.up.set(0, 0, 1);
+    this.camera.position.copy(FRONT).multiplyScalar(500);
+    this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+    this.controls.enablePan = false;
+    this.controls.minDistance = 80;
+    this.controls.maxDistance = 3000;
+    this.controls.addEventListener("change", () => this.requestRender());
+
+    const generator = new THREE.PMREMGenerator(this.renderer);
+    this.scene.environment = generator.fromScene(new RoomEnvironment(), 0.04).texture;
+    this.scene.environmentIntensity = 0.55;
+    generator.dispose();
+    const key = new THREE.DirectionalLight(0xffffff, 2.1);
+    key.position.set(-1.2, -1.6, 2);
+    const rim = new THREE.DirectionalLight(0xbfd0ff, 1.2);
+    rim.position.set(2, 1.5, 0.6);
+    this.scene.add(key, rim, this.pivot);
+
+    new ResizeObserver(() => this.resize()).observe(host);
+    this.resize();
+  }
+
+  get isOpen(): boolean {
+    return this.moment.extended > 0.5;
+  }
+
+  setFlick(flick: Flick): void {
+    for (const { mesh } of this.pieces) {
+      mesh.geometry.dispose();
+      for (const material of [mesh.material].flat()) material.dispose();
+    }
+    this.pivot.clear();
+    this.flick = flick;
+    this.pieces = flick.print.parts.map((part) => {
+      const mesh = makeMesh(part);
+      mesh.matrixAutoUpdate = false;
+      this.pivot.add(mesh);
+      const { min, max } = mesh.geometry.boundingBox!;
+      const corners = Array.from({ length: 8 }, (_, i) =>
+        new THREE.Vector3(i & 1 ? max.x : min.x, i & 2 ? max.y : min.y, i & 4 ? max.z : min.z));
+      return { mesh, corners };
+    });
+    this.show(this.moment);
+    if (!this.playing) this.look(1);
+  }
+
+  /** Speelt de zwiep af. Staat hij al open, dan gaat hij eerst dicht. */
+  async play(): Promise<void> {
+    this.stop();
+    if (this.moment.extended > 0) await this.close();
+    const rest = this.restingLean();
+    await this.run(FLICK_MS, (ms) => flickAt(ms, rest));
+  }
+
+  async close(): Promise<void> {
+    this.stop();
+    const from = this.moment;
+    await this.run(CLOSE_MS, (ms) => closeAt(ms, from));
+  }
+
+  /** Kiest de kijkrichting waarin de vorm het best te herkennen is. */
+  face(end: boolean): void {
+    this.camera.position.copy(this.controls.target).addScaledVector(end ? END : FRONT, 500);
+    this.look(1);
+  }
+
+  private stop(): void {
+    cancelAnimationFrame(this.playing);
+    this.playing = 0;
+  }
+
+  private run(length: number, at: (ms: number) => Moment): Promise<void> {
+    if (this.calm.matches) {
+      this.show(at(length));
+      this.look(1);
+      return Promise.resolve();
+    }
+    return new Promise((done) => {
+      let start: number | undefined;
+      const tick = (now: number) => {
+        start ??= now;
+        const ms = Math.min(length, now - start);
+        this.show(at(ms));
+        // Vloeiend overnemen van waar de kijker zelf naartoe had gedraaid.
+        this.look(ms >= length ? 1 : Math.min(1, 0.12 + ms / 700));
+        if (ms < length) {
+          this.playing = requestAnimationFrame(tick);
+        } else {
+          this.playing = 0;
+          done();
+        }
+      };
+      this.playing = requestAnimationFrame(tick);
+    });
+  }
+
+  /** Op een breed scherm gaat hij schuiner liggen, op een smal scherm staat hij meer rechtop. */
+  private restingLean(): number {
+    const { clientWidth, clientHeight } = this.host;
+    return THREE.MathUtils.clamp(Math.atan2(clientWidth - 2 * SIDE, clientHeight - TOP - BOTTOM), 0.3, 1.1);
+  }
+
+  private show(moment: Moment): void {
+    this.moment = moment;
+    if (!this.flick) return;
+    const pose = this.flick.pose(moment.extended);
+    for (const { mesh } of this.pieces) {
+      const m = pose[mesh.name];
+      if (m) mesh.matrix.set(m[0]!, m[1]!, m[2]!, m[3]!, m[4]!, m[5]!, m[6]!, m[7]!, m[8]!, m[9]!, m[10]!, m[11]!, 0, 0, 0, 1);
+      else mesh.matrix.identity();
+    }
+    this.pivot.rotation.y = moment.lean;
+    this.pivot.updateMatrixWorld(true);
+    this.requestRender();
+  }
+
+  /** Zet alles passend in beeld vanuit de huidige kijkrichting. `weight` 1 is meteen, kleiner is geleidelijk. */
+  private look(weight: number): void {
+    if (this.pieces.length === 0) return;
+    const { clientWidth: width, clientHeight: height } = this.host;
+    if (!width || !height) return;
+    const back = this.camera.position.clone().sub(this.controls.target).normalize();
+    const right = new THREE.Vector3().crossVectors(this.camera.up, back).normalize();
+    const up = new THREE.Vector3().crossVectors(back, right);
+    const points = this.pieces.flatMap(({ mesh, corners }) => corners.map((c) => c.clone().applyMatrix4(mesh.matrixWorld)));
+    const range = (axis: THREE.Vector3) => {
+      const values = points.map((p) => p.dot(axis));
+      return [Math.min(...values), Math.max(...values)] as const;
+    };
+    const [left, rightmost] = range(right), [low, high] = range(up), [near, far] = range(back);
+    const tan = Math.tan(THREE.MathUtils.degToRad(this.camera.fov) / 2);
+    const usableHeight = Math.max(0.3, (height - TOP - BOTTOM) / height);
+    const usableWidth = Math.max(0.3, (width - 2 * SIDE) / width);
+    const distance = 1.04 * Math.max(
+      (high - low) / 2 / (tan * usableHeight),
+      (rightmost - left) / 2 / (tan * this.camera.aspect * usableWidth),
+    ) + (far - near) / 2;
+    const raise = ((TOP - BOTTOM) / height) * tan * distance;
+    const target = new THREE.Vector3()
+      .addScaledVector(right, (left + rightmost) / 2)
+      .addScaledVector(up, (low + high) / 2 + raise)
+      .addScaledVector(back, (near + far) / 2);
+    const now = this.camera.position.distanceTo(this.controls.target);
+    this.controls.target.lerp(target, weight);
+    this.camera.position.copy(this.controls.target).addScaledVector(back, now + (distance - now) * weight);
+    this.controls.update();
+    this.requestRender();
+  }
+
+  private resize(): void {
+    const { clientWidth, clientHeight } = this.host;
+    if (clientWidth === 0 || clientHeight === 0) return;
+    this.renderer.setSize(clientWidth, clientHeight);
+    this.camera.aspect = clientWidth / clientHeight;
+    this.camera.updateProjectionMatrix();
+    if (!this.playing) {
+      if (this.isOpen) this.show({ ...this.moment, lean: this.restingLean() });
+      this.look(1);
+    }
+    this.requestRender();
+  }
+
+  private requestRender(): void {
+    if (this.frame) return;
+    this.frame = requestAnimationFrame(() => {
+      this.frame = 0;
+      this.renderer.render(this.scene, this.camera);
+    });
+  }
+}
+
+function makeMesh(part: Part): THREE.Mesh {
+  // Eerst de gewone driehoeken, daarna die met de tweede kleur.
+  const accent = part.accent ?? [];
+  const rest: number[] = [], marked: number[] = [];
+  let at = 0;
+  for (const [from, to] of [...accent].sort((a, b) => a[0] - b[0])) {
+    for (let i = at; i < from; i++) rest.push(part.indices[i]!);
+    for (let i = from; i < to; i++) marked.push(part.indices[i]!);
+    at = to;
+  }
+  for (let i = at; i < part.indices.length; i++) rest.push(part.indices[i]!);
+
+  const indexed = new THREE.BufferGeometry();
+  indexed.setAttribute("position", new THREE.BufferAttribute(part.positions, 3));
+  indexed.setIndex([...rest, ...marked]);
+  const geometry = toCreasedNormals(indexed, CREASE_ANGLE);
+  geometry.clearGroups();
+  geometry.addGroup(0, rest.length, 0);
+  if (marked.length) geometry.addGroup(rest.length, marked.length, 1);
+  geometry.computeBoundingBox();
+  const material = (color: string) => new THREE.MeshStandardMaterial({ color, roughness: 0.42 });
+  const mesh = new THREE.Mesh(geometry, [material(part.color), material(ACCENT)]);
+  mesh.name = part.name;
+  return mesh;
+}
