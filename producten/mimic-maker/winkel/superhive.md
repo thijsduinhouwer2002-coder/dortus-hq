@@ -36,7 +36,7 @@ Mimic Maker turns the props you already have into monsters. Your chest, your arm
 
 ### Kind to your work
 - Your original prop is never changed, and one button brings it back
-- Light on your game: about 2,000 triangles for a simple chest on Low, and one extra material for all the new parts
+- Light on your game: a simple chest of 700 triangles becomes a mimic of about 2,300 on Low, and all the new parts share one extra material
 - No Blender experience needed: install, click a prop, click Make Mimic
 - Works offline
 
