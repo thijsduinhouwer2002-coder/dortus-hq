@@ -1,13 +1,12 @@
 // Een toverstaf die uitschiet: gedraaide zeshoekige buizen in een rond handvat met naam, en een ster met ronde punten bovenop.
-// Dicht is het een handvat met een ster erop. Buizen uit kern/spiraal.js; handvat, ster en pen zijn losse delen.
+// Dicht is het een handvat met een ster erop. Buizen uit kern/spiraal.js; handvat en ster zijn losse delen.
 import { hyp, klem, zacht, smelt, lijnveld } from '../../greep/basis.js';
-import { snede } from '../../greep/toets.js';
-import { naarSTL, leesSTL } from '../../kern/index.js';
 import { spiraal } from '../../kern/spiraal.js';
 import { naamStreken, afstandTotStreken } from '../../kern/letters.js';
 import { sterlijn } from '../../vormen/ster.js';
 import { opMaat } from '../../vormen/gereedschap.js';
 import { vast } from '../roos/bloem.js';
+import { binnenstraal, metPen } from '../stengel.js';
 
 // `draai` is in graden per buis. Bij volwassen maakt de ster van dicht naar open precies een rondje en kijkt hij weer naar
 // voren. Bij kind kan dat niet: boven 180 past het niet meer strak. Daar staat hij dicht en open even scheef, elk naar een kant.
@@ -15,11 +14,12 @@ export const HAND = {
   volwassen: { schalen: 4, lengte: 450, maat: 'auto', wand: 1.6, ster: 62, draai: 148.3 },
   kind: { schalen: 3, lengte: 320, maat: 24, wand: 1.6, ster: 54, draai: 180 },
 };
-const PAS = 0.25;                              // ruimte per kant om alles wat je lijmt; pen in ster en punt in pen iets krapper
+const PAS = 0.25;                              // ruimte per kant tussen handvat en buis; pen in ster iets krapper
 const VLOER = 4, NAAD = 0.05, ZAK = 12;        // bodem van het handvat; de onderste 12 mm heeft de vorm van de buis, dan draait hij niet los
 const RAND = 1;                                // het handvat steekt net boven de buizen uit
 const RING = 2.5;                              // verdikking onderaan en bovenaan
-const PEN = { ster: 13, straal: 5, punt: 7, ruim: 0.2, kraal: 9 }; // steekt 13 mm in de ster en valt 7 mm over de punt van de binnenste buis
+const PEN = { ster: 13, straal: 5, ruim: 0.2 }; // de pen zit vast aan de binnenste buis en steekt 13 mm in de ster
+const KOP = 13;                                // de stompe kop van kern begint 12 mm onder de top; de pen komt daarvoor in de plaats
 const LOS = 0.8;                               // ruimte tussen ster en handvat als hij dicht is
 const LETTER = 1.2;
 
@@ -77,18 +77,10 @@ export function maakToverstaf({ naam = '', hand = 'volwassen', speling = 0.4, ce
   const oksel = -Math.max(...lijn.filter(([x, y]) => y < 0 && Math.abs(x) < 1).map((p) => p[1])); // tussen de twee onderste punten
   const teen = -Math.min(...lijn.map((p) => p[1]));
   const hart = PEN.straal + PEN.ruim + 1.6;      // hoogte van het gat boven het bed
-  const kraalHoog = teen - oksel + LOS;          // de kraal overbrugt de punten die omlaag steken
-  const dichtTot = PEN.ster + kraalHoog, lang = dichtTot + RAND + PEN.punt;
-  // pen op zijn kop: z = 0 is het eind in de ster, de kraal begint bij PEN.ster
-  const penBuiten = (r, z) => {
-    const d = Math.max(r - PEN.straal + 0.6 * klem(1 - z, 0, 1), z - dichtTot);
-    const k = Math.max(r - Math.min(PEN.kraal, PEN.straal + 0.8 * Math.max(0, z - PEN.ster - 0.5)), PEN.ster - z, z - PEN.ster - kraalHoog + 0.6 * klem(r - PEN.kraal + 1, 0, 1));
-    return Math.min(d, k * 0.8);
-  };
+  const hals = teen - oksel + LOS;               // zoveel pen blijft er vrij, omdat de onderste punten omlaag steken
   const gat = (x, y, z) => {
     const diep = y + oksel; // 0 bij de oksel, omhoog de ster in
-    const g = Math.max(druppel(x, z - hart, PEN.straal + PEN.ruim), diep - PEN.ster - 0.5);
-    return Math.min(g, diep < 1 ? penBuiten(hyp(x, z - hart), PEN.ster - diep) - 0.4 : 9);
+    return Math.max(druppel(x, z - hart, PEN.straal + PEN.ruim), diep - PEN.ster - 0.5);
   };
   const sterveld = (x, y, z) => {
     const d = veld(x, y), bol = 9 + 0.42 * klem(-d, 0, 18);
@@ -100,27 +92,20 @@ export function maakToverstaf({ naam = '', hand = 'volwassen', speling = 0.4, ce
   const ster = vast(sterveld, { x0: -S, x1: S, y0: -S - 2, y1: S + 2, z1: 20 }, cel, gat);
 
   // ---- pen ----
-  const kern = leesSTL(naarSTL([steel.delen[maat.schalen - 1]]))[0];
-  const rand = (z) => snede(kern, z).flatMap((q) => q.l.map(([x, y]) => hyp(x - as[0], y - as[1])));
-  // De pen past binnen de ronde kern van de buis eronder, in elke draaistand: dan loopt hij nergens aan.
-  const dun = Math.max(...rand(L - 42)) * Math.cos(Math.PI / 6) - 0.3;
-  const punt = Array.from({ length: PEN.punt + 1 }, (_, i) => Math.max(...rand(L - Math.max(i, 0.05))));
-  const puntOp = (diep) => { const q = klem(diep, 0, PEN.punt - 0.001), i = Math.floor(q); return punt[i] + (punt[i + 1] - punt[i]) * (q - i); };
-  const dicht = dichtTot + RAND; // hier ligt de punt van de buis
-  const penveld = (x, y, z) => { const r = hyp(x, y); return Math.min(penBuiten(r, z), Math.max(r - dun, z - lang, dichtTot - 1 - z)); };
-  const pengat = (x, y, z) => Math.max((hyp(x, y) - PEN.ruim - 0.1 - puntOp(z - dicht)) * 0.9, dicht - 0.3 - z);
-  const P = PEN.kraal + 2, pen = vast(penveld, { x0: -P, x1: P, y0: -P, y1: P, z1: lang }, Math.min(cel, 0.4), pengat);
+  const binnen = maat.schalen - 1, van = L - KOP;
+  if (binnenstraal(steel.delen[binnen], as, van) < PEN.straal + 0.1) throw new Error('De binnenste buis is te dun voor de pen.');
+  const delen = steel.delen.map((d, i) => (i === binnen ? metPen(d, { as, van, straal: PEN.straal, top: L + RAND + hals + PEN.ster }) : d));
 
   // `stand`: van printstand naar zijn plek, 3 rijen van 4. Alles staat om de as van de buizen (0, 0); de buizen beginnen op z = 0.
   const rondje = spoed * steel.maten.slag * (maat.schalen - 1), scheef = (2 * Math.PI * Math.round(rondje / (2 * Math.PI)) - rondje) / 2;
   const c = Math.cos(scheef), s = Math.sin(scheef);
   return {
-    steel, naamhoogte: plan?.h ?? null,
-    maten: { top, buis, straal, pen: dun, handvat: [15, top - 15], hoogDicht: nul + L + RAND + kraalHoog + oksel + Math.max(...lijn.map((p) => p[1])), uit: (maat.schalen - 1) * steel.maten.slag },
+    // `steel` komt rechtstreeks uit kern, in `delen` heeft de binnenste buis zijn pen
+    steel, delen, naamhoogte: plan?.h ?? null,
+    maten: { top, buis, straal, pen: PEN.straal, handvat: [15, top - 15], hoogDicht: nul + L + RAND + hals + oksel + Math.max(...lijn.map((p) => p[1])), uit: (maat.schalen - 1) * steel.maten.slag },
     buizen: { stand: [1, 0, 0, -as[0], 0, 1, 0, -as[1], 0, 0, 1, 0] },
     handvat: { naam: 'Handle', driehoeken: handvat, opLetter, stand: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -nul], koker: { van: VLOER, tot: top } },
-    ster: { naam: 'Star', driehoeken: ster, stand: [c, 0, s, -s * hart, s, 0, -c, c * hart, 0, 1, 0, L + RAND + kraalHoog + oksel] },
-    pen: { naam: 'Pin', driehoeken: pen, stand: [1, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, L + dicht] },
+    ster: { naam: 'Star', driehoeken: ster, stand: [c, 0, s, -s * hart, s, 0, -c, c * hart, 0, 1, 0, L + RAND + hals + oksel] },
   };
 }
 

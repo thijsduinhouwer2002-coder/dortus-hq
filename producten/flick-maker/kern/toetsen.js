@@ -1,7 +1,7 @@
 // Keurt alleen het STL-bestand zelf. Gebruikt geen enkele tussenuitkomst van ontwerp.js.
 import { leesSTL } from './stl.js';
 
-export const GRENS = { wand: 0.8, overhang: 50, meet: 0.001, laagUitloop: 0.2 };
+export const GRENS = { wand: 0.8, overhang: 50, meet: 0.001, laagUitloop: 0.2, punt: 4.5, puntEigen: 3.4, uitsteek: 0.8 }; // punt: zo'n cirkel (mm) past overal in de kop; eigen: bij een zelfgekozen maat
 
 // ---------- meetgereedschap ----------
 const plat = (p) => { let a = 0; for (let i = 0; i < p.length; i++) { const q = p[(i + 1) % p.length]; a += p[i][0] * q[1] - q[0] * p[i][1]; } return a / 2; };
@@ -211,6 +211,42 @@ export function doorZichzelf(deel) {
   return aantal;
 }
 
+/** Middellijn van de grootste cirkel die in een lus past. */
+export function grootsteCirkel(l) {
+  const X = l.map((p) => p[0]), Y = l.map((p) => p[1]), x0 = Math.min(...X), y0 = Math.min(...Y), N = 40;
+  let sx = (Math.max(...X) - x0) / N, sy = (Math.max(...Y) - y0) / N, b = [-Infinity, 0, 0];
+  const kijk = (x, y) => { const d = diepte(l, x, y); if (d > b[0]) b = [d, x, y]; };
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) kijk(x0 + (i + 0.5) * sx, y0 + (j + 0.5) * sy);
+  for (let k = 0; k < 8; k++, sx /= 2, sy /= 2) { const [, x, y] = b; for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) kijk(x + (i * sx) / 2, y + (j * sy) / 2); }
+  return 2 * b[0];
+}
+/** Scherpste uitsteeksel van een lus: hoe ver steekt een hoek voorbij de dichtste cirkel van 1,5 mm die er nog in past. 60 graden geeft 0,75 mm. */
+export function uitsteeksel(l) {
+  let ver = 0;
+  l.forEach((b, i) => {
+    const a = l.at(i - 1), c = l[(i + 1) % l.length], u = [b[0] - a[0], b[1] - a[1]], v = [c[0] - b[0], c[1] - b[1]];
+    if (Math.atan2(u[0] * v[1] - u[1] * v[0], u[0] * v[0] + u[1] * v[1]) < 0.3) return;
+    for (let r = 0.75; ; r += 0.02) {
+      let past = r > 6;
+      for (let k = 0; k < 90 && !past; k++) past = diepte(l, b[0] + r * Math.cos((k * Math.PI) / 45), b[1] + r * Math.sin((k * Math.PI) / 45)) >= 0.745;
+      if (past) { ver = Math.max(ver, r - 0.75); return; }
+    }
+  });
+  return ver;
+}
+/** Alle toppen van een deel: vlakjes waar niets naast hoger ligt. Per top de hoogte en de kleinste kant van bovenaf gezien. */
+export function toppen(deel) {
+  const { p, t } = deel, buur = p.map(() => new Set()), gehad = new Uint8Array(p.length), uit = [];
+  for (const q of t) for (const a of q) for (const b of q) if (a !== b) buur[a].add(b);
+  p.forEach((_, i) => {
+    if (gehad[i]) return;
+    const z = p[i][2], vlak = [i]; let top = true; gehad[i] = 1;
+    for (let k = 0; k < vlak.length; k++) for (const b of buur[vlak[k]]) { if (p[b][2] > z) top = false; else if (p[b][2] === z && !gehad[b]) { gehad[b] = 1; vlak.push(b); } }
+    if (top) uit.push({ z, smal: Math.min(...[0, 1].map((c) => { const q = vlak.map((k) => p[k][c]); return Math.max(...q) - Math.min(...q); })) });
+  });
+  return uit;
+}
+
 const zBereik = (d) => { let a = Infinity, b = -Infinity; for (const p of d.p) { if (p[2] < a) a = p[2]; if (p[2] > b) b = p[2]; } return [a, b]; };
 const geheugen = (f) => { const m = new Map(); return (d, z) => { const k = z.toFixed(6); if (!m.has(d)) m.set(d, new Map()); const q = m.get(d); if (!q.has(k)) q.set(k, f(d, z)); return q.get(k); }; };
 
@@ -277,6 +313,10 @@ export function toets(bytes, nodig) {
   if (!fouten.length) alle.forEach((d, n) => { const x = doorZichzelf(d); eis(x === 0, `deel ${n + 1} loopt door zichzelf heen: ${x} plekken`); });
   // alles staat op het bed
   eis(alle.every((d) => Math.abs(zBereik(d)[0]) < 1e-6), 'een deel zweeft boven het bed');
+  // geen enkel deel heeft een smalle top (stekel)
+  const punt = nodig.maat === undefined || nodig.maat === 'auto' ? GRENS.punt : GRENS.puntEigen;
+  meet.top = Math.min(...schalen.flatMap((d) => toppen(d).map((q) => q.smal)));
+  eis(meet.top >= punt, `punt te spits: ${meet.top.toFixed(1)} mm, minstens ${punt}`);
   if (fouten.length) return { ok: false, fouten, meet };
 
   const L = zBereik(schalen[0])[1];
@@ -324,6 +364,14 @@ export function toets(bytes, nodig) {
     const st = eilanden(snee(kern, z).lussen[0], GRENS.wand / 2);
     eis(st === 1, `kern heeft op ${z.toFixed(1)} mm ${st} stukken dikker dan 0,8 mm`);
   }
+
+  // 6b. nergens een scherpe punt: in de kop past overal een ruime cirkel
+  meet.punt = Infinity;
+  for (let z = L - 0.0007; z > Math.max(0, L - 45); z -= z > L - 13 ? 0.5 : 4) meet.punt = Math.min(meet.punt, grootsteCirkel(snee(kern, z).lussen[0]));
+  eis(meet.punt >= punt, `punt te spits: ${meet.punt.toFixed(1)} mm, minstens ${punt}`);
+
+  meet.uitsteek = uitsteeksel(snee(kern, L - 0.0007).lussen[0]);
+  eis(meet.uitsteek <= GRENS.uitsteek, `punt te spits: een hoek van de top steekt ${meet.uitsteek.toFixed(1)} mm uit, hooguit ${GRENS.uitsteek}`);
 
   // 7. overhang, 0 = rechtop, 90 = plat plafond; vlakken op het bed tellen niet mee
   meet.overhang = 0;

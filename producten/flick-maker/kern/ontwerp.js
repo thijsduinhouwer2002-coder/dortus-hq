@@ -1,6 +1,6 @@
 import { naarLijnen, hoekpunt, lus, overgebleven, enkelvoudig, oppervlak, schaal } from './contour.js';
 import { VORMEN, vloeiend } from './vormen.js';
-import { naamStreken, afstandTotStreken } from './letters.js';
+import { naamStreken, afstandTotStreken, schoneNaam } from './letters.js';
 
 export const STANDAARD = {
   vorm: 'kling',        // naam uit VORMEN, of 'tekening' met punten: [[x, y], ...]
@@ -19,19 +19,28 @@ export const STANDAARD = {
   dop: true,            // losse afsluitdop voor de onderkant van de greep
   dopSpeling: 0.2,
   letterDiepte: 0.8,
+  stopHelling: 1 / 50,  // hoe schuin de vaste stop is. Steiler: valt er minder snel uit. Vlakker: zakt minder snel terug
+  klikGroef: 0.45,      // zo diep grijpen de kliklippen van de dop. Dieper: laat minder snel los
 };
+/** Grenzen voor de twee knoppen waarmee een tester een ander bestand kan krijgen. */
+export const INSTELBAAR = { stopHelling: [1 / 70, 1 / 30], klikGroef: [0.35, 0.6] };
 const BASIS = 0.5;      // eerste krimp, maakt holle hoeken al aan de buitenkant rond
 const DOP_VOET = 3, DOP_PEN = 10;
 // Vaste stop: onderaan elk deel een dikkere rand, bovenaan in elke holte een nauwere hals, met dezelfde
 // helling. Daar loopt hij vast. De rest van de wand is bijna recht en raakt onderweg niets.
 export const STOP = { helling: 1 / 50, ruim: 0.3, rest: 0.2, lucht: 0.05 };
-// Kliklippen op de dop, maten in mm: groef in de greep, lipdikte, hoogte van de neus boven de voet.
-const KLIK = { groef: 0.45, vrij: 0.01, dik: 1.2, neus: 8.5, vlak: 0.4, slak: 0.2, schuin: 1.3, breed: [10, 8, 6, 5], aantal: 4 };
+// Kliklippen op de dop, maten in mm: lipdikte, hoogte van de neus boven de voet. De groef zelf is instelbaar (klikGroef).
+const KLIK = { vrij: 0.01, dik: 1.2, neus: 8.5, vlak: 0.4, slak: 0.2, schuin: 1.3, breed: [10, 8, 6, 5], aantal: 4 };
 // Zwakste plek bij duwen aan de punt: 30 MPa tussen de laagjes is een aanname, dus alleen om te vergelijken.
 const STERK = { mpa: 30, doel: 25, let: 15 };
 const PUNT_KRIMP = 1.5, PUNT_HOOGTE = 10, KERN_REST = 1.2; // stompe punt, alleen nog zonder stop
-const SPITS = { hoog: 40, eind: 4.2, rond: 1.2, top: 0.72, stap: 10 }; // de kern loopt spits toe; bovenaan bol en rond 3 mm, geen prikpunt
-const spitsHoogte = (m) => (m.hals ? Math.max(12, Math.min(SPITS.hoog, (m.schaalLengte - m.hals) * 0.4)) : PUNT_HOOGTE);
+// Stompe kop met vaste stop: over de bovenste 12 mm bol naar binnen, tot 64 graden op de lange kant en 45 op de korte.
+// Bovenaan blijft 0,44 van de breedte en 0,71 van de diepte over. dik: zo dik moet de kern onder de kop minstens zijn,
+// eigen: hetzelfde bij een zelfgekozen maat, rest: zoveel van de dikte houdt de top altijd. Speelgoed: dus nergens een prikpunt.
+// hoek, breed: een scherpere hoek dan 88 graden wordt bovenaan schuin afgesneden tot 3,2 mm breed.
+// uit: geen hoek in de top steekt verder dan 0,7 mm voorbij een cirkel van 1,5 mm: dus nergens scherper dan 60 graden of smaller dan 1,5 mm.
+const KOP = { hoog: 12, lang: 1.12, kort: 0.784, stap: 11, dik: 4.85, eigen: 3.7, top: 5, rest: 0.95, hoek: 88, breed: 3.2, uit: 0.7 };
+const kopHoogte = (m) => (m.hals ? Math.min(KOP.hoog, (m.schaalLengte - m.hals) * 0.4) : PUNT_HOOGTE);
 
 const mm = (x) => Math.round(x * 100) / 100;
 
@@ -42,7 +51,7 @@ export function maten(i) {
   const n = i.schalen;
   let Q, L, loop, hals = 0;
   if (i.conus === 'auto') {
-    Q = STOP.helling;
+    Q = i.stopHelling ?? STOP.helling;
     const over = Math.max(i.overlap + i.marge / Q, (STOP.ruim + STOP.rest) / Q);
     // zoveel van de speling mag de wand onderweg opeten; ook krap geprint raakt hij dan pas bij de stop
     const eet = Math.max(0, i.speling - i.marge - STOP.lucht);
@@ -88,7 +97,7 @@ function controleer(i, m) {
  *  spleet houden overal hun maat. Geeft null als de vorm op deze maat te klein is. */
 function kanalen(lijnen, i, m, e2 = 0) {
   const f = Math.hypot(1, m.helling), w = i.wand * f, g = i.speling * f, F = m.rand;
-  const L = m.schaalLengte, t = m.loop, T = t * L, c = voetrand(i), n = i.schalen, groef = i.dop ? KLIK.groef + 0.03 : 0;
+  const L = m.schaalLengte, t = m.loop, T = t * L, c = voetrand(i), n = i.schalen, groef = i.dop ? i.klikGroef + 0.03 : 0, GROEF = groefHoogtes(i.klikGroef);
   if (T >= w - 0.05) throw new Error('De conus is te groot voor deze wand. Kies een dikkere wand of een kleinere conus.');
   // begin van holte k en van de buitenkant van deel k + 1, allebei onderaan; de greep is een groef dikker
   const holteBij = (k) => BASIS + groef + w + k * (w + g + F), buitenBij = (k) => holteBij(k - 1) + g;
@@ -112,13 +121,13 @@ function kanalen(lijnen, i, m, e2 = 0) {
   const lagen = [];
   for (let k = 1; k < n; k++) {
     const holte0 = holteBij(k - 1) - e2, buiten0 = buitenBij(k) + e2, dop = k === 1 && i.dop ? { d: holteBij(0) + i.dopSpeling + e2 } : null;
-    const diep = dop ? naar(holte0 - KLIK.groef) : null, h0 = naar(holte0);
+    const diep = dop ? naar(holte0 - i.klikGroef) : null, h0 = naar(holte0);
     if (!ok) return null;
     goed(h0, holte0 - vorigeLus.d0);
     const weg = [];
     const eind = overgebleven(h0.set, holte0, buiten0 + Math.max(T + F, c), 0.5, weg);
     if (!eind) return null;
-    const kern = k === n - 1, top = kern ? L - spitsHoogte(m) : L;
+    const kern = k === n - 1, top = kern ? L - kopHoogte(m) : L;
     // Waar een lijntje opraakt komt een hoogte vlak ervoor en vlak erna, zo blijven alle vlakken precies.
     const langs = (wat, lijn) => lijn.flatMap(([z, d], j) => {
       const [z1, d1] = lijn[j + 1] ?? [z, d];
@@ -168,7 +177,7 @@ function kanalen(lijnen, i, m, e2 = 0) {
 }
 
 // hoogtes van de groef in de greep: open, diep, diep, dicht. De neus van de lip valt erin met wat speling omhoog en omlaag.
-const GROEF = [KLIK.neus - KLIK.groef * KLIK.schuin - KLIK.slak, KLIK.neus - KLIK.slak, KLIK.neus + KLIK.vlak + KLIK.slak, KLIK.neus + KLIK.vlak + KLIK.slak + KLIK.groef * KLIK.schuin];
+const groefHoogtes = (g) => [KLIK.neus - g * KLIK.schuin - KLIK.slak, KLIK.neus - KLIK.slak, KLIK.neus + KLIK.vlak + KLIK.slak, KLIK.neus + KLIK.vlak + KLIK.slak + g * KLIK.schuin];
 
 /** Zwakste weerstandsmoment (mm3) van een doorsnede, gat eraf. */
 function moment(buiten, gat) {
@@ -200,7 +209,10 @@ function breekKracht(q, m, n) {
 function minstens(a, b, m) {
   const kijk = (p, l) => {
     for (const [x, y] of p) for (let i = 0, j = l.length - 1; i < l.length; j = i++) {
-      const ax = l[j][0], ay = l[j][1], vx = l[i][0] - ax, vy = l[i][1] - ay, px = x - ax, py = y - ay;
+      const ax = l[j][0], ay = l[j][1], bx = l[i][0], by = l[i][1];
+      // ligt het punt buiten de doos rond dit lijntje plus m, dan is het zeker ver genoeg (scheelt veel rekentijd)
+      if ((x < ax - m && x < bx - m) || (x > ax + m && x > bx + m) || (y < ay - m && y < by - m) || (y > ay + m && y > by + m)) continue;
+      const vx = bx - ax, vy = by - ay, px = x - ax, py = y - ay;
       let t = (px * vx + py * vy) / (vx * vx + vy * vy || 1);
       t = t < 0 ? 0 : t > 1 ? 1 : t;
       if ((px - t * vx) ** 2 + (py - t * vy) ** 2 < m * m) return false;
@@ -218,14 +230,35 @@ function omvang(p) {
   const x = p.map((q) => q[0]), y = p.map((q) => q[1]);
   return { x0: Math.min(...x), x1: Math.max(...x), y0: Math.min(...y), y1: Math.max(...y) };
 }
+/** Afstand van een punt tot de rand van een veelhoek, negatief erbuiten. */
+function diepIn(p, x, y) {
+  let m = Infinity, in_ = false;
+  for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+    const [ax, ay] = p[j], vx = p[i][0] - ax, vy = p[i][1] - ay, t = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy || 1)));
+    m = Math.min(m, Math.hypot(x - ax - t * vx, y - ay - t * vy));
+    if (p[i][1] > y !== ay > y && x < (vx * (y - ay)) / vy + ax) in_ = !in_;
+  }
+  return in_ ? m : -m;
+}
+/** Middellijn van de grootste cirkel die in een veelhoek past: eerst grof zoeken, dan rond de beste plekken fijner. */
+function dikte(p) {
+  const o = omvang(p), N = 24;
+  let sx = (o.x1 - o.x0) / N, sy = (o.y1 - o.y0) / N, best = [];
+  for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) { const x = o.x0 + (a + 0.5) * sx, y = o.y0 + (b + 0.5) * sy; best.push([diepIn(p, x, y), x, y]); }
+  best = best.sort((a, b) => b[0] - a[0]).slice(0, 4);
+  for (let k = 0; k < 7; k++, sx /= 2, sy /= 2) best = best.map((q) => [-1, 0, 1].flatMap((a) => [-1, 0, 1].map((b) => (a || b ? [diepIn(p, q[1] + (a * sx) / 2, q[2] + (b * sy) / 2), q[1] + (a * sx) / 2, q[2] + (b * sy) / 2] : q))).reduce((a, b) => (b[0] > a[0] ? b : a)));
+  return 2 * Math.max(...best.map((q) => q[0]));
+}
 const breedte = (o) => Math.max(o.x1 - o.x0, o.y1 - o.y0);
 const smal = (o) => Math.min(o.x1 - o.x0, o.y1 - o.y0);
 
 function kiesMaat(eenheid, i, m) {
   // bij de automatische maat blijft er ook plek als de printer veel ruimer print
   const speelt = m.hals && i.maat === 'auto' ? (STOP.ruim / 2) * Math.hypot(1, m.helling) : 0;
-  const past = (f) => { const l = schaal(eenheid, f), q = kanalen(l, i, m); return q && (!speelt || kanalen(l, i, m, speelt)) ? q : null; };
-  const ruw = (f) => kanalen(schaal(eenheid, f), i, m, speelt); // sneller zoeken met alleen de strengste stand
+  // de kern moet onder de kop dik genoeg zijn voor een stompe top
+  const stomp = (q) => { const e = q && (q.punt ?? q.lagen.at(-1).buiten.at(-1)); return q && (dikte(lus(e.set, e.d)) >= (i.maat === 'auto' ? KOP.dik : KOP.eigen)) ? q : null; };
+  const past = (f) => { const l = schaal(eenheid, f), q = stomp(kanalen(l, i, m)); return q && (!speelt || kanalen(l, i, m, speelt)) ? q : null; };
+  const ruw = (f) => stomp(kanalen(schaal(eenheid, f), i, m, speelt)); // sneller zoeken met alleen de strengste stand
   const o1 = (f) => omvang(lus(schaal(eenheid, f), BASIS));
   let hi = 8;
   while (!ruw(hi) && hi < 600) hi *= 1.25;
@@ -294,7 +327,7 @@ function muur(net, randen, naarBuiten) {
 function deksel(net, r, omhoog) { vul(net, r.flatMap((l) => l.p.slice(0, -1)), omhoog); }
 /** Vlakke veelhoek vullen. plat: dezelfde punten in twee maten, als het vlak niet liggend is. */
 function vul(net, punten, omhoog, plat = punten) {
-  const p = plat, v = p.map((_, i) => i);
+  const p = plat, v = p.map((_, i) => i), uit = [];
   const kr = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
   while (v.length > 3) {
     let beste = -1, score = -1;
@@ -307,72 +340,148 @@ function vul(net, punten, omhoog, plat = punten) {
       if (v.some((q) => p[q] !== a && p[q] !== b && p[q] !== c && kr(a, b, p[q]) >= 0 && kr(b, c, p[q]) >= 0 && kr(c, a, p[q]) >= 0)) continue;
       score = k; beste = i;
     }
-    if (beste < 0) throw new Error('Het vlak van deze vorm is niet te vullen.');
-    const n = v.length, [a, b, c] = [punten[v[(beste + n - 1) % n]], punten[v[beste]], punten[v[(beste + 1) % n]]];
-    omhoog ? net.tri(a, b, c) : net.tri(a, c, b);
+    if (beste < 0) {
+      // ligt alles wat over is op een rechte lijn, dan zijn het platte driehoeken: die worden hieronder met hun buren verdeeld
+      if (v.some((_, i) => Math.abs(kr(p[v[0]], p[v[i]], p[v[(i + 1) % v.length]])) > 1e-6)) throw new Error('Het vlak van deze vorm is niet te vullen.');
+      beste = 1;
+    }
+    const n = v.length;
+    uit.push([v[(beste + n - 1) % n], v[beste], v[(beste + 1) % n]]);
     v.splice(beste, 1);
   }
-  const [a, b, c] = v.map((q) => punten[q]);
-  omhoog ? net.tri(a, b, c) : net.tri(a, c, b);
+  uit.push([...v]);
+  // drie punten op een rechte lijn geven een platte driehoek: samen met zijn buur aan de andere kant verdelen
+  const groot = (t) => kr(...t.map((q) => p[q]));
+  for (let keer = 0; keer < 20; keer++) {
+    let anders = false;
+    uit.forEach((t, i) => {
+      if (groot(t) > 1e-4) return;
+      for (let k = 0; k < 3; k++) {
+        const [a, b, c] = [t[k], t[(k + 1) % 3], t[(k + 2) % 3]]; // over de zijde c-a heen
+        const j = uit.findIndex((q, x) => x !== i && [0, 1, 2].some((e) => q[e] === a && q[(e + 1) % 3] === c));
+        if (j < 0) continue;
+        const d = uit[j].find((q) => q !== a && q !== c), n1 = [a, b, d], n2 = [b, c, d];
+        if (Math.min(groot(n1), groot(n2)) <= Math.max(1e-9, Math.min(groot(t), groot(uit[j])))) continue;
+        uit[i] = n1; uit[j] = n2; anders = true;
+        return;
+      }
+    });
+    if (!anders) break;
+  }
+  for (const t of uit) { const [a, b, c] = t.map((q) => punten[q]); omhoog ? net.tri(a, b, c) : net.tri(a, c, b); }
 }
 
-/** Spitse punt: elke doorsnede is dezelfde vorm, kleiner, naar één punt toe. Loopt alleen naar binnen, dus zonder steun.
- *  Past dat niet binnen de vorm (hart, poot, bliksem, klaver), dan krimpt de rand gelijkmatig: een ronde top, geen echte punt.
- *  Geeft true als het een echte punt is. */
-function spits(net, eind, kop, L) {
-  const z0 = kop[0].p[0][2], H = L - z0, p = kop.map((l) => l.p[0]), n = p.length;
-  const o = omvang(p), ver = (x, y, p_ = p) => {
-    let m = Infinity, in_ = false;
-    for (let i = 0, j = n - 1; i < n; j = i++) {
-      const [ax, ay] = p_[j], vx = p_[i][0] - ax, vy = p_[i][1] - ay, t = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy)));
-      m = Math.min(m, Math.hypot(x - ax - t * vx, y - ay - t * vy));
-      if (ay + vy > y !== ay > y && x < (vx * (y - ay)) / vy + ax) in_ = !in_;
-    }
-    return in_ ? m : -m;
-  };
+/** Steekt er een hoek van een veelhoek uit voorbij een cirkel van 1,5 mm die er nog in past? */
+function steektUit(p) {
+  return p.some((b, i) => {
+    const a = p.at(i - 1), c = p[(i + 1) % p.length], t = Math.atan2((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]), (b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1]));
+    if (t < 0.4) return false; // flauwe bochten steken nooit uit
+    for (let r = 0.75; r <= 0.75 + KOP.uit; r += 0.05) for (let k = 0; k < 72; k++) if (diepIn(p, b[0] + r * Math.cos((k * Math.PI) / 36), b[1] + r * Math.sin((k * Math.PI) / 36)) >= 0.74) return false;
+    return true;
+  });
+}
+
+/** Stompe kop van de kern: elke doorsnede is dezelfde vorm, kleiner, en de zijkant loopt bol naar binnen. Nooit naar buiten, dus zonder steun.
+ *  Scherpe hoeken van de vorm (ster, maan) worden naar boven toe stomper. Is de rand niet vanuit een punt te zien
+ *  (hart, poot, bliksem, klaver), of blijft er dan een scherpe hoek over, dan krimpt hij gelijkmatig en worden scherpe hoeken schuin afgesneden. Geeft de maten van de top terug. */
+function stompeKop(net, eind, kop, L, loop) {
+  // de holte eromheen loopt naar boven ook iets toe: elke doorsnede begint daarom loop per mm kleiner dan de kop
+  const z0 = kop[0].p[0][2], basis = overgebleven(eind.set, eind.d, eind.d + loop * (L - z0), 0.5) ?? eind.set, dun = (z) => eind.d + loop * (z - z0);
+  const rand0 = kop.map((l) => l.p[0]), p = lus(basis, dun(L)), n = p.length, o = omvang(p), dik = dikte(p);
+  const zs = (u) => z0 + ((L - z0) * Math.sin(u * KOP.lang)) / Math.sin(KOP.lang);
+  const klaar = (r) => { const q = omvang(r.map((l) => l.p[0])); return { breed: q.x1 - q.x0, diep: q.y1 - q.y0, dik: dikte(r.map((l) => l.p[0])) }; };
+  const genoeg = Math.min(KOP.top, KOP.rest * dik);
   // het dikste punt van waaruit je de hele rand kunt zien
-  let mid = null, dikst = 0;
+  let mid = null;
   const N = 48, cx = (o.x0 + o.x1) / 2, cy = (o.y0 + o.y1) / 2;
   for (let a = 1; a < N; a++) for (let b = 1; b < N; b++) {
-    const x = o.x0 + ((o.x1 - o.x0) * a) / N, y = o.y0 + ((o.y1 - o.y0) * b) / N, v = ver(x, y);
-    dikst = Math.max(dikst, v);
+    const x = o.x0 + ((o.x1 - o.x0) * a) / N, y = o.y0 + ((o.y1 - o.y0) * b) / N, v = diepIn(p, x, y);
     const score = v - 0.05 * Math.hypot(x - cx, y - cy); // liever dik, en bij gelijke dikte liever in het midden
     if (v < 0.3 || (mid && score <= mid.score)) continue;
-    if (p.every(([u, w], i) => { const [r, s] = p[(i + 1) % n]; return (u - x) * (s - y) - (w - y) * (r - x) > 1e-6; })) mid = { x, y, v, score };
+    if (p.every(([u, w], i) => { const [r, s] = p[(i + 1) % n]; return (u - x) * (s - y) - (w - y) * (r - x) > 1e-6; })) mid = { x, y, score };
   }
-  const zs = (u) => z0 + (H - SPITS.rond) * u, stap = Array.from({ length: SPITS.stap }, (_, k) => (k + 1) / SPITS.stap);
   if (mid) {
-    const maat = (fx, fy, z) => kop.map((l) => ({ id: l.id, p: l.p.map(([x, y]) => [mid.x + (x - mid.x) * fx, mid.y + (y - mid.y) * fy, z]) }));
-    const probeer = (ex, ey) => {
-      const r = [kop, ...stap.map((u) => { const q = u ** 1.35; return maat(1 - (1 - ex) * q, 1 - (1 - ey) * q, zs(u)); }), maat(ex * SPITS.top, ey * SPITS.top, L)];
-      return r.slice(1).every((x) => x.every((l) => l.p.every((a) => ver(a[0], a[1]) > 0))) ? r : null;
-    };
-    const ex = Math.min(1, SPITS.eind / (o.x1 - o.x0)), ey = Math.min(1, SPITS.eind / (o.y1 - o.y0)), e = Math.max(ex, ey);
-    // de top moet zelf nog te printen zijn: ergens minstens 1,5 mm dik
-    const dik = (r) => { const q = r.at(-1).map((l) => l.p[0]), b = omvang(q); let v = 0; for (let a = 1; a < 24; a++) for (let c = 1; c < 24; c++) v = Math.max(v, ver(b.x0 + ((b.x1 - b.x0) * a) / 24, b.y0 + ((b.y1 - b.y0) * c) / 24, q)); return 2 * v; };
-    let r = null;
-    for (const [fx, fy] of [[ex, ey], [e, e]]) for (let k = 0; k < 12 && !r; k++) {
-      const x = Math.min(1, fx * 1.15 ** k), y = Math.min(1, fy * 1.15 ** k);
-      r = probeer(x, y);
-      if (r && dik(r) < 1.5) r = null;
+    const w = [o.x1 - o.x0, o.y1 - o.y0], kort = Math.min(...w), langer = Math.min(1, Math.max(...w) / kort - 1);
+    const doel = w.map((x) => Math.min(KOP.rest, Math.max(Math.cos(x === kort ? KOP.kort : KOP.kort + (KOP.lang - KOP.kort) * langer), KOP.top / x)));
+    const samen = doel.map(() => Math.max(...doel));
+    for (let k = 0; k < 14; k++) { // blijft de top te dun, of steekt hij door een holle zijkant, dan minder ver naar binnen
+      const f = (k < 7 ? doel : samen).map((x) => x + ((KOP.rest - x) * (k % 7)) / 6), m = [mid.x, mid.y], eindig = p.map(() => 1);
+      const top = (i) => [0, 1].map((c) => m[c] + (p[i][c] - m[c]) * f[c] * eindig[i]);
+      for (let keer = 0; keer < 60; keer++) {
+        const scherp = p.map((_, i) => { const a = top((i + n - 1) % n), b = top(i), c = top((i + 1) % n), u = [b[0] - a[0], b[1] - a[1]], v = [c[0] - b[0], c[1] - b[1]]; return Math.atan2(u[0] * v[1] - u[1] * v[0], u[0] * v[0] + u[1] * v[1]) > (Math.PI * 87) / 180; });
+        if (!scherp.some(Boolean)) break;
+        scherp.forEach((x, i) => { if (x) eindig[i] *= 0.98; });
+      }
+      const ring_ = (u) => { const z = u === 1 ? L : zs(u), pt = lus(basis, dun(z)).map((q, i) => [...[0, 1].map((c) => { const e = f[c] * eindig[i], h = Math.acos(f[c]); return m[c] + (q[c] - m[c]) * (1 - ((1 - e) * (1 - Math.cos(u * h))) / (1 - f[c])); }), z]); return basis.map((l, i) => ({ id: l.id, p: [pt[i], pt[(i + 1) % n]] })); };
+      const r = Array.from({ length: KOP.stap }, (_, q) => ring_((q + 1) / KOP.stap)), uit = klaar(r.at(-1));
+      const erin = r.every((x) => { const l = x.map((q) => q.p[0]), m_ = loop * (l[0][2] - z0) - 1e-6; return l.every(([a, b]) => diepIn(rand0, a, b) >= m_) && rand0.every(([a, b]) => diepIn(l, a, b) <= -m_); });
+      if (!erin || uit.dik < genoeg - 0.02 || steektUit(r.at(-1).map((l) => l.p[0]))) continue;
+      ring(net, kop, r[0], true); muur(net, r, true); deksel(net, r.at(-1), true);
+      return uit;
     }
-    if (r) { muur(net, r, true); deksel(net, r.at(-1), true); return true; }
   }
-  // gelijkmatig krimpen, in stapjes van 0,1 mm, tot er nog 1,2 mm dikte over is
-  const rij = [{ set: eind.set, d: eind.d }];
-  while (rij.length < 400) {
-    const v = rij.at(-1), set = overgebleven(v.set, v.d, v.d + 0.1, 0.5), l = set && lus(set, v.d + 0.1);
-    if (!l || !enkelvoudig(l) || !minstens(lus(v.set, v.d), l, 0.09)) break;
-    rij.push({ set, d: v.d + 0.1 });
+  // gelijkmatig krimpen, in stapjes van hooguit 0,1 mm
+  // tot waar kan dat: smalle halzen (poot, klaver) moeten zelf ook minstens 1,2 mm dik blijven
+  let kan = { set: eind.set, d: eind.d };
+  while (kan.d < eind.d + dik / 2) {
+    const d = kan.d + 0.1, set = overgebleven(kan.set, kan.d, d, 0.5), l = set && lus(set, d);
+    if (!l || !enkelvoudig(l) || !minstens(lus(kan.set, kan.d), l, 0.09)) break;
+    kan = { set, d };
   }
-  const goed = rij.slice(1, Math.max(3, rij.length - 5));
+  const ver = Math.max(0, Math.min((dik * (1 - Math.cos(KOP.kort))) / 2, (dik - genoeg) / 2, kan.d - eind.d - 0.6)), stappen = Math.max(KOP.stap, Math.ceil(ver / 0.1)), rij = [{ set: eind.set, d: eind.d }];
+  for (let k = 1; k <= stappen; k++) {
+    const v = rij.at(-1), d = dun(zs(k / stappen)) + (ver * (1 - Math.cos((k / stappen) * KOP.kort))) / (1 - Math.cos(KOP.kort)), set = overgebleven(v.set, v.d, d, 0.5), l = set && lus(set, d);
+    if (!l || !enkelvoudig(l) || !minstens(lus(v.set, v.d), l, (d - v.d) * 0.9)) break;
+    rij.push({ set, d, u: k / stappen });
+  }
+  if (rij.length === 1) rij.push({ set: basis, d: dun(L), u: 1 });
+  // scherpe hoeken: vanaf de tweede doorsnede een extra lijntje dat de hoek steeds verder afschuint
+  const eerste = rij[2] && { ...rij[1], set: rij[2].set }, hoeken = [], dTop = rij.at(-1).d, l0 = eerste && lus(eerste.set, dTop);
+  if (eerste) eerste.set.forEach((b, i) => {
+    const a = eerste.set.at(i - 1), t = Math.atan2(a.dx * b.dy - a.dy * b.dx, a.dx * b.dx + a.dy * b.dy);
+    if (t < ((180 - KOP.hoek) * Math.PI) / 180) return;
+    // zit er een kort eindje aan een smalle uitloper (bliksem), dan de hele uitloper haaks afsnijden in plaats van alleen de hoek
+    const m = eerste.set.length, kort = (j) => { const p = l0[(j + m) % m], q = l0[(j + 1 + m) % m]; return Math.hypot(p[0] - q[0], p[1] - q[1]) < 4; };
+    const a2 = eerste.set[(i - 2 + m) % m], b2 = eerste.set[(i + 1) % m], tegen = (x, y) => x.dx * y.dx + x.dy * y.dy < -0.9;
+    const [v, w] = kort(i - 1) && tegen(a2, b) ? [a2, b] : kort(i) && tegen(a, b2) ? [a, b2] : [a, b];
+    const nx = w.dx - v.dx, ny = w.dy - v.dy, q = Math.hypot(nx, ny), hele = v !== a || w !== b;
+    // zo diep dat het eind van de uitloper minstens 2 mm breed is, hooguit 32 mm
+    const eind0 = l0[v === a ? i : (i - 1 + m) % m], breed = w.nx * eind0[0] + w.ny * eind0[1] - w.c - dTop, wig = Math.acos(Math.min(1, -(v.dx * w.dx + v.dy * w.dy)));
+    const haaks = Math.min(32, Math.max(3, (2 - breed) / Math.max(1e-6, 2 * Math.tan(wig / 2))));
+    hoeken.push({ a, b, hele, half: (Math.PI - t) / 2, diep: hele ? haaks : KOP.breed / 2 / Math.tan((Math.PI - t) / 2), l: { nx: nx / q, ny: ny / q, dx: ny / q, dy: -nx / q, id: `hoek ${b.id}` } });
+  });
+  // twee afgeschuinde hoeken aan hetzelfde korte lijntje: samen niet meer weghalen dan er is
+  const diep0 = hoeken.map((h) => h.diep);
+  hoeken.forEach((h, i) => hoeken.forEach((g, j) => {
+    if (h.b !== g.a || h.hele || g.hele) return;
+    const k = eerste.set.indexOf(h.b), p = l0[k], q = l0[(k + 1) % l0.length], deel = (0.85 * Math.hypot(p[0] - q[0], p[1] - q[1])) / (diep0[i] / Math.cos(h.half) + diep0[j] / Math.cos(g.half));
+    if (deel < 1) { h.diep = Math.min(h.diep, diep0[i] * deel); g.diep = Math.min(g.diep, diep0[j] * deel); }
+  }));
+  const afschuinen = (set, d, diep) => set.map((l) => { const h = hoeken.find((q) => q.l.id === l.id); if (!h) return l; const p0 = hoekpunt(h.a, h.b, d); return { ...l, c: l.nx * p0[0] + l.ny * p0[1] - d + diep(h) }; });
+  if (hoeken.length) {
+    rij[1] = eerste;
+    let nu = eerste.set.flatMap((l) => [...hoeken.filter((h) => h.b === l).map((h) => h.l), l]);
+    const begin = [0.15, 0.08, 0.04, 0.02].find((x) => { // de eerste afschuining is klein: er mag dan nog geen ander lijntje verdwijnen
+      const l = afschuinen(nu, rij[2].d, () => x);
+      return enkelvoudig(lus(l, rij[2].d)) && overgebleven(l, rij[2].d, rij[2].d)?.length === l.length;
+    });
+    if (!begin) nu = eerste.set;
+    for (let k = 2; k < rij.length; k++) {
+      const { d, u } = rij[k], af = (1 - Math.cos(u * KOP.lang)) / (1 - Math.cos(KOP.lang));
+      nu = afschuinen(nu, d, (h) => (k === 2 ? begin : Math.max(begin, h.diep * af)));
+      const nieuw = overgebleven(nu, k === 2 ? d : rij[k - 1].d, d, 3);
+      if (!nieuw || !enkelvoudig(lus(nieuw, d))) { rij.length = k; break; }
+      nu = nieuw; rij[k] = { set: nu, d, u };
+    }
+  }
   let vorige = kop;
-  goed.forEach((v, k) => {
-    const nu = rand(v.set, v.d, k === goed.length - 1 ? L : zs(((k + 1) / goed.length) ** (1 / 1.35)));
-    ring(net, vorige, nu, true); vorige = nu;
+  rij.slice(1).forEach((v, k) => {
+    const nu = rand(v.set, v.d, k === rij.length - 2 ? L : zs(v.u));
+    nu.length > vorige.length ? ring(net, nu, vorige, false) : ring(net, vorige, nu, true);
+    vorige = nu;
   });
   deksel(net, vorige, true);
-  return false;
+  return klaar(vorige);
 }
 
 /** Gaten in een veelhoek: elk gat met een naad aan de rand vastmaken, daarna is het weer één lijn. */
@@ -417,9 +526,12 @@ function lipPlekken(set, d) {
     const achter = op.map((f) => f(-KLIK.dik - 0.6));
     if (achter.some(([x, y]) => diepte(x, y) < KLIK.dik + 0.5)) return null;
     for (let k = 0; k + 1 < op.length; k++) { const [a0, a1, b0, b1] = [op[k](0), op[k + 1](0), op[k](-KLIK.dik), op[k + 1](-KLIK.dik)]; if ((a1[0] - a0[0]) * (b1[0] - b0[0]) + (a1[1] - a0[1]) * (b1[1] - b0[1]) <= 0) return null; }
-    return { op, draai, vlek: op.flatMap((f) => [f(0), f(-KLIK.dik)]) };
+    return { op, draai, vlek: [...op.map((f) => f(0)), ...op.map((f) => f(-KLIK.dik)).reverse()] };
   };
-  const ver = (a, b) => a.vlek.every((q) => b.vlek.every((r) => Math.hypot(q[0] - r[0], q[1] - r[1]) > 2));
+  // twee lippen minstens 2 mm uit elkaar, langs hun hele omtrek: alleen hoeken vergelijken miste lippen die over elkaar heen lagen
+  const naast = (P, Q) => P.every(([x, y]) => diepIn(Q, x, y) < -2);
+  const over = (P, Q) => P.some((a, i) => { const b = P[(i + 1) % P.length]; return Q.some((c, j) => { const e = Q[(j + 1) % Q.length], kr = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); return kr(a, b, c) * kr(a, b, e) <= 0 && kr(c, e, a) * kr(c, e, b) <= 0; }); });
+  const ver = (a, b) => naast(a.vlek, b.vlek) && naast(b.vlek, a.vlek) && !over(a.vlek, b.vlek);
   for (const breed of KLIK.breed) {
     const lippen = [];
     for (let k = 0; k < KLIK.aantal; k++) {
@@ -435,8 +547,8 @@ function lipPlekken(set, d) {
   return [];
 }
 /** Lip op hoogte z0 bouwen; geeft de omtrek van zijn voet terug (tegen de klok in). */
-function lip(net, op, z0, dopSpeling) {
-  const uit = dopSpeling + KLIK.groef - KLIK.vrij, { neus: z, vlak, schuin, dik } = KLIK;
+function lip(net, op, z0, dopSpeling, groef) {
+  const uit = dopSpeling + groef - KLIK.vrij, { neus: z, vlak, schuin, dik } = KLIK;
   const vorm = [[0, 0], [0, z - uit * schuin], [uit, z], [uit, z + vlak], [-0.4, DOP_PEN], [-dik, DOP_PEN], [-dik, 0]];
   const kol = op.map((f) => vorm.map(([x, h]) => [...f(x), z0 + h]));
   for (let j = 0; j + 1 < kol.length; j++) for (let k = 0; k + 1 < vorm.length; k++) {
@@ -449,7 +561,7 @@ function lip(net, op, z0, dopSpeling) {
 
 // ---------- naam op de greep ----------
 function naamPlan(set, i, L) {
-  const s = naamStreken(i.naam.trim());
+  const s = naamStreken(i.naam);
   const r = rand(set, BASIS, 0), stukken = [];
   let u = 0;
   for (const l of r) {
@@ -542,7 +654,11 @@ function greepBuiten(net, set, dOp, L, c, plan) {
 /** instellingen -> losse delen in geprinte stand. afwijking: rekenproef waarin de printer elke speling
  *  zoveel mm ruimer (+) of krapper (-) maakt; maat en conus blijven dan die van het gewone ontwerp. */
 export function ontwerp(instellingen = {}, { afwijking = 0 } = {}) {
-  const i = { ...STANDAARD, ...instellingen }, m = maten(i);
+  const i = { ...STANDAARD, ...instellingen };
+  for (const [k, [van, tot]] of Object.entries(INSTELBAAR)) {
+    if (!Number.isFinite(i[k]) || i[k] < van - 1e-9 || i[k] > tot + 1e-9) throw new Error(`Kies voor ${k} een getal van ${String(Math.ceil(van * 1000) / 1000).replace('.', ',')} tot ${String(Math.floor(tot * 1000) / 1000).replace('.', ',')}.`);
+  }
+  const m = maten(i), naam = schoneNaam(i.naam);
   controleer(i, m);
   let punten;
   if (i.vorm === 'tekening') {
@@ -560,8 +676,8 @@ export function ontwerp(instellingen = {}, { afwijking = 0 } = {}) {
   const q = afwijking ? kanalen(lijnen, i, m, e2) : ketting;
   if (!q) throw new Error('Rekenproef met deze afwijking past niet in deze maat.');
   const delen = [];
-  let plan = null, scherp = false;
-  if (i.naam && i.naam.trim()) plan = naamPlan(q.greep, i, L);
+  let plan = null, top = null;
+  if (naam) plan = naamPlan(q.greep, { ...i, naam }, L);
 
   const r = (v) => rand(v.set, v.d, v.z);
   for (let k = 0; k < n; k++) {
@@ -579,10 +695,11 @@ export function ontwerp(instellingen = {}, { afwijking = 0 } = {}) {
     }
     if (kern) {
       if (q.punt) {
-        const top = rand(q.punt.set, q.punt.d, L);
-        ring(net, kop, top, true);
-        deksel(net, top, true);
-      } else scherp = spits(net, q.lagen[k - 1].buiten.at(-1), kop, L);
+        const r1 = rand(q.punt.set, q.punt.d, L), l1 = r1.map((l) => l.p[0]), o1 = omvang(l1);
+        ring(net, kop, r1, true);
+        deksel(net, r1, true);
+        top = { breed: o1.x1 - o1.x0, diep: o1.y1 - o1.y0, dik: dikte(l1) };
+      } else top = stompeKop(net, q.lagen[k - 1].buiten.at(-1), kop, L, m.loop * Math.hypot(1, m.helling));
       deksel(net, voet, false);
     } else {
       const h = q.lagen[k].holte.map(r);
@@ -598,13 +715,14 @@ export function ontwerp(instellingen = {}, { afwijking = 0 } = {}) {
   let dopVerschuiving = null, klik = 0;
   if (i.dop) {
     const net = new Net(), V = q.greep, [a, b] = q.lagen[0].dop;
-    const rb = rand(V, BASIS + 0.4 + e2, 0), r0 = rand(V, BASIS + e2, 0.4), r1 = rand(V, BASIS + e2, DOP_VOET);
+    // het schuine randje onder de dop is 0,4 mm kleiner: lijntjes die daar al weg zijn (punten van de maan) horen er niet meer bij
+    const onder = overgebleven(V, BASIS + e2, BASIS + 0.4 + e2, 0.5) ?? V, rb = rand(onder, BASIS + 0.4 + e2, 0), r0 = rand(V, BASIS + e2, 0.4), r1 = rand(V, BASIS + e2, DOP_VOET);
     const lippen = lipPlekken(a.set, a.d);
     klik = lippen.length;
     deksel(net, rb, false);
-    muur(net, [rb, r0, r1], true);
+    if (onder.length < V.length) { ring(net, r0, rb, false); muur(net, [r0, r1], true); } else muur(net, [rb, r0, r1], true);
     if (klik) {
-      const voeten = lippen.map((l) => lip(net, l.op, DOP_VOET, i.dopSpeling));
+      const voeten = lippen.map((l) => lip(net, l.op, DOP_VOET, i.dopSpeling, i.klikGroef));
       vul(net, metGaten(r1.flatMap((l) => l.p.slice(0, -1)), voeten.map((v) => v.reverse())), true);
     } else { // geen plek voor lippen: een volle pen om te lijmen
       const p0 = rand(a.set, a.d, DOP_VOET), p1 = rand(a.set, a.d, DOP_VOET + 5), p2 = rand(b.set, b.d, DOP_VOET + 6);
@@ -624,7 +742,7 @@ export function ontwerp(instellingen = {}, { afwijking = 0 } = {}) {
     delen.push({ naam: 'dop', soort: 'dop', driehoeken: net.d });
   }
   const sterkte = breekKracht(ketting, m, n);
-  const tekst = plan ? { hoogte: plan.H, lengte: mm(plan.lang) } : null;
+  const tekst = plan ? { naam, hoogte: plan.H, lengte: mm(plan.lang) } : null;
   return {
     instellingen: i, delen, tekst, dopVerschuiving,
     // buitenlijn onderaan in mm, in dezelfde stand als de STL; hij wijkt tot hoogte nergens meer dan verloop af
@@ -635,7 +753,7 @@ export function ontwerp(instellingen = {}, { afwijking = 0 } = {}) {
       i.conus !== 'auto' && i.dop && 'Met een eigen conus is er geen vaste stop: print je printer ruimer dan gedacht, dan valt een deel eruit.',
       m.hals && sterkte < STERK.let && 'Deze maat is slank en breekt eerder. Kies een grotere maat, minder schalen of minder lengte.',
     ].filter(Boolean),
-    maten: { ...m, breed: o.x1 - o.x0, diep: o.y1 - o.y0, minsteMaat: minst, voetrand: q.c, breekKracht: sterkte, klikLippen: klik, spits: scherp, puntHoogte: spitsHoogte(m), omtrek: omtrek(lus(q.lagen[0].buiten[0].set, q.lagen[0].buiten[0].d)) },
+    maten: { ...m, breed: o.x1 - o.x0, diep: o.y1 - o.y0, minsteMaat: minst, voetrand: q.c, breekKracht: sterkte, klikLippen: klik, spits: false, top, puntHoogte: kopHoogte(m), omtrek: omtrek(lus(q.lagen[0].buiten[0].set, q.lagen[0].buiten[0].d)) },
   };
 }
 const omtrek = (p) => p.reduce((s, a, i) => { const b = p[(i + 1) % p.length]; return s + Math.hypot(b[0] - a[0], b[1] - a[1]); }, 0);

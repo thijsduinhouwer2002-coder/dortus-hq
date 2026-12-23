@@ -1,5 +1,5 @@
 import { maakRoos, NaamTeLang } from "../../../speelgoed/roos/index.js";
-import { lijnOp, toetsDeel } from "../../../speelgoed/roos/toets.js";
+import { lijnOp, penOp, toetsDeel, toetsTop } from "../../../speelgoed/roos/toets.js";
 import { maakToverstaf, NaamTeLang as StafNaamTeLang } from "../../../speelgoed/toverstaf/index.js";
 import { houding } from "../../../kern/spiraal.js";
 import { DOPMATEN } from "../../../kern/ontwerp.js";
@@ -162,38 +162,38 @@ export function build({ shape, text, second = "", palette, fit, hand = "volwasse
 
 const plans: Record<string, (naam: string, onder: string, hand: HandId, speling: number, cel: number) => Plan> = {
   rose(naam, onder, hand, speling, cel) {
-    const { steel, vaas, bloem, blaadjes, pen, maten } = maakRoos({ naam, onder, hand, speling, cel });
+    const { steel, vaas, bloem, blaadjes, delen, maten } = maakRoos({ naam, onder, hand, speling, cel });
     // Met de dop erin staan de binnenste buizen ook dicht al een stukje omhoog, op de pen van de dop.
+    const peg = penOp({ delen, steel, maten });
     const lift = DOPMATEN.pen + 0.2, slide = steel.maten.slag - ALMOST / steel.maten.helling;
     return {
-      tubes: steel, stand: STILL,
+      tubes: { ...steel, delen }, stand: STILL,
       loose: [
         { deel: vaas as Loose["deel"], at: [-60, 0], moves: false, letters: vaas.opLetter as Loose["letters"] },
         { deel: bloem as Loose["deel"], at: [0, 58], moves: true },
-        { deel: pen as Loose["deel"], at: [0, -30], moves: true, withStem: true },
-        { deel: blaadjes as Loose["deel"], at: [0, -56], moves: true, withStem: true },
+        { deel: blaadjes as Loose["deel"], at: [0, -48], moves: true, withStem: true },
       ],
       place: (k, extended) => ({ up: k ? lift + extended * (k * slide - lift) : 0, spin: 0 }),
       closed: lift + steel.maten.schaalLengte + maten.rust + maten.bloem - vaas.stand[11]!,
       faults: () => [
         ...inspect(vaas, { lijn: lijnOp(steel.delen[0], 1.1), van: vaas.koker.van, tot: vaas.koker.tot }, { hand, handvat: maten.handvat }),
-        ...inspect(bloem, { lijn: lijnOp(pen, 6), van: 0, tot: 13 }),
+        ...inspect(bloem, { lijn: peg, van: 0, tot: 13 }),
         // De ring is te laag om de pen erin te meten. Of hij past, ziet de controle van het hele model.
-        ...inspect(blaadjes, { lijn: lijnOp(pen, 6), van: 0, tot: 2 }).filter((fault) => !/: (koker|wand om de koker)/.test(fault)),
+        ...inspect(blaadjes, { lijn: peg, van: 0, tot: 2 }).filter((fault) => !/: (koker|wand om de koker)/.test(fault)),
+        ...toetsTop(delen).fouten.map((fault) => `Tip: ${fault}`),
       ],
     };
   },
   wand(naam, _onder, hand, speling, cel) {
-    const { steel, buizen, handvat, ster, pen, maten } = maakToverstaf({ naam, hand, speling, cel });
+    const { steel, buizen, handvat, ster, delen, maten } = maakToverstaf({ naam, hand, speling, cel });
     // Gedraaide buizen lopen ook met hun ribben op elkaar, vandaar twee keer zoveel ruimte tot het klemmen.
     const most = 1 - (2 * ALMOST) / steel.maten.helling / steel.maten.slag;
     const round = Array.from({ length: 72 }, (_, i) => [maten.buis * Math.cos((i * Math.PI) / 36), maten.buis * Math.sin((i * Math.PI) / 36)]);
     return {
-      tubes: steel, stand: buizen.stand as Matrix,
+      tubes: { ...steel, delen }, stand: buizen.stand as Matrix,
       loose: [
         { deel: handvat as Loose["deel"], at: [-50, 0], moves: false, letters: handvat.opLetter as Loose["letters"] },
         { deel: ster as Loose["deel"], at: [0, 60], moves: true },
-        { deel: pen as Loose["deel"], at: [0, -40], moves: true, withStem: true },
       ],
       place(k, extended) {
         const { omhoog, draai } = houding(steel, k, extended * most);
@@ -202,9 +202,9 @@ const plans: Record<string, (naam: string, onder: string, hand: HandId, speling:
       closed: maten.hoogDicht,
       faults: () => [
         ...inspect(handvat, { lijn: round, van: 22, tot: maten.top }, { hand, handvat: maten.handvat }),
-        // De ster en de pen hebben geen rechte koker. Of ze passen, ziet de controle van het hele model.
+        // De ster heeft geen rechte koker. Of hij past, ziet de controle van het hele model.
         ...inspect(ster, { lijn: round, van: 1, tot: 5 }).filter((fault) => !/: (koker|wand om de koker)/.test(fault)),
-        ...inspect(pen, { lijn: round, van: 1, tot: 5 }).filter((fault) => !/: (koker|wand om de koker)|op het bed$/.test(fault)),
+        ...toetsTop(delen).fouten.map((fault) => `Tip: ${fault}`),
       ],
     };
   },
