@@ -38,3 +38,14 @@ Beschrijving, vervang "On some other models a free fix did as well or better, so
 - Miniatuur: 8. FAILED? en FIXED. leesbaar op 168 px, de melding pas vanaf 360 px. Eerlijk: rechts is de gratis fix 1.
 ## Niet gecontroleerd
 De stappen zelf in Blender, de film op echte snelheid, muziek (nog niet aanwezig), andere YouTube-video's over deze fout, en de blinde test van de miniatuur (volgens de keurregels nodig voor akkoord).
+## Nakeuring D25 · wo 23 dec 19:00 · `bone-heat-2312-181151.mp4` (6:05)
+**Film en YouTube-tekst akkoord: ja, cijfer 8. Geen blokkerende punten over.** Bekeken: een beeld per 2 seconden over de hele film plus 11 losse beelden (GEZIEN).
+| Punt | Weg? | Tijd en wat er staat |
+|---|---|---|
+| A stille stappen | ja, alle 12 | 0:12, 0:40, 0:48, 1:15, 1:29, 1:35, 2:00, 2:14, 2:46, 2:57, 3:03, 3:09 (oogje in kader), 3:33 `A, then X`, 4:27. "Tab, Shift + click the rig, Ctrl + P" klopt: na Tab is het lijf nog gekozen |
+| B teksten | ja, alle 7 | 0:31, 1:29, 1:38, 3:03, 3:13, 3:40, 4:49; de foutmelding op 4:49 past nu bij de zin |
+| C Face Orientation | ja | 2:39 kader om de juiste regel, 2:42 rood figuur zonder het lege vinkje; beschrijving noemt dat het script dit instelde |
+| D eerlijkheid | ja | 5:39 de uitslag van 20, 6,8 s in beeld. Beschrijving: 11, 5, 4, een geweigerd, en 3, 4, 3 op de tien nieuwe kloppen met M27 |
+**Toetsen en leestijd:** alles past bij het beeld; elke zin haalt de eigen norm van 17 tekens per seconde. Save Copy heeft een kader. **Hoofdstukken:** alle zeven tijden kloppen met de film, links geven 200.
+**Kan later, houdt niets tegen:** 5:28 toont onderin nog minder dan een seconde de oude melding terwijl er "the warning is gone" staat (knip `r_fix1` 0,6 s later beginnen); 4:37 wordt duidelijker met `Press Tab, click the rig, Ctrl+Tab, then pose it.`; 2:39 met `Overlays (top right) > Face Orientation`.
+**Nog open buiten de film:** miniatuur is ongewijzigd en heeft nog geen blinde test; er zit nog geen geluid onder; stappen niet zelf in Blender nagedaan en film niet op echte snelheid afgespeeld.
