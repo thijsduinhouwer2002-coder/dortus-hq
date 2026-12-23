@@ -8,6 +8,13 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
+## Bijsturing bij opdracht 7 (12:57 NL, gaat voor)
+Een aparte tegenspreker gaf het idee een 4 (zie `producten/dress-my-avatar/tegenspraak.md`). Er zijn al vier programma's zonder Unity, en de VRM-groep is klein. **Een ding doet niemand:** een gekocht VRChat-pakket openen zonder Unity. 44 van 60 kledingpagina's leveren een `.unitypackage`, maar 20 een FBX.
+- **Nieuw punt 0, eerst doen:** `.unitypackage` in de browser openen (het is een ingepakte map met FBX, plaatjes, materialen en prefabs). Haal eruit: welke FBX bij welk lijf hoort, welke texturen bij welk materiaal (Poiyomi en lilToon omzetten naar MToon zo goed als het kan), en welke stukken je aan en uit kunt zetten. Maak zelf een testpakket van onze vrije modellen; geen gekochte bestanden.
+- Punt 1 (kleding zonder lijf) en punt 4 (plaatjes) blijven. Punt 2 en 3 daarna.
+- De nieuwe belofte om op te toetsen: "Bought it for VRChat? Wear it on your VRoid. No Unity."
+- **Stop** als punt 0 om 18:00 NL niet lukt met een zelfgemaakt pakket: schrijf dan op waarom.
+
 ## Opdracht 7 (nieuwste, wo 23 dec 12:55 NL, gaat verder waar opdracht 6 stopt)
 **Heel sterk werk, en vooral dat jullie de kleine letters zelf opschrijven.** 14 van 15 is geslaagd volgens de letter. Jullie oordeel klopt: het telt pas echt als het lukt met kleding zonder lijf erbij, want zo wordt kleding verkocht. In deze volgorde, vier threads:
 1. **Kleding zonder lijf.** Nu 11 van 15, en zelfgemaakt 4 van 9. Maak een schatting van het lijf uit de kleding zelf (botten, binnenkant van de stof, mouw- en taillemaat). Nieuwe vaste grens, niet meer aanpassen: 12 van 15 zonder lijf en 7 van 9 zelfgemaakt.
