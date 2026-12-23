@@ -1,0 +1,396 @@
+{
+ "vroid-f": {
+  "snelle_kern": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 3.7,
+   "rek_max_pct": 3.88,
+   "rek_extra_pct": 2.21,
+   "afwijking_gem_pct": 0.046,
+   "afwijking_max_pct": 3.71,
+   "pp": 53.0,
+   "tv": 49.9,
+   "tijd_s": 24.827,
+   "cpu_s": 3.906,
+   "punten": 19086,
+   "botten": 159,
+   "info": {
+    "blokjes": 14731,
+    "stukken": 78
+   }
+  },
+  "click_bind_024": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 14.12,
+   "rek_max_pct": 7.43,
+   "rek_extra_pct": 5.89,
+   "afwijking_gem_pct": 0.137,
+   "afwijking_max_pct": 11.73,
+   "pp": 34.2,
+   "tv": 34.2,
+   "tijd_s": 42.98,
+   "delen": "off",
+   "delen_fout": null,
+   "hulpbotten": [
+    "Root"
+   ],
+   "handen": [
+    {
+     "bot": "J_Bip_L_Hand",
+     "voxel_m": 0.0029,
+     "vlakken": 13422,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 9.22
+    },
+    {
+     "bot": "J_Bip_R_Hand",
+     "voxel_m": 0.0037,
+     "vlakken": 8146,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 6.96
+    }
+   ],
+   "pose_waarschuwingen": [],
+   "oppervlak_fout": null
+  }
+ },
+ "kaykit-knight": {
+  "snelle_kern": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 0.0,
+   "rek_max_pct": 0.96,
+   "rek_extra_pct": 0.43,
+   "afwijking_gem_pct": 0.037,
+   "afwijking_max_pct": 1.63,
+   "pp": 76.9,
+   "tv": 80.4,
+   "tijd_s": 6.37,
+   "cpu_s": 0.812,
+   "punten": 3716,
+   "botten": 41,
+   "info": {
+    "blokjes": 66718,
+    "stukken": 15
+   }
+  },
+  "click_bind_024": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 0.0,
+   "rek_max_pct": 1.02,
+   "rek_extra_pct": 0.59,
+   "afwijking_gem_pct": 0.027,
+   "afwijking_max_pct": 1.34,
+   "pp": 93.8,
+   "tv": 94.4,
+   "tijd_s": 24.59,
+   "delen": "on",
+   "delen_fout": null,
+   "hulpbotten": [
+    "IK-foot.l",
+    "IK-foot.r",
+    "IK-toe.l",
+    "IK-toe.r",
+    "control-foot-roll.l",
+    "control-foot-roll.r",
+    "control-heel-roll.l",
+    "control-heel-roll.r",
+    "control-toe-roll.l",
+    "control-toe-roll.r",
+    "elbowIK.l",
+    "elbowIK.r",
+    "handIK.l",
+    "handIK.r",
+    "handslot.l",
+    "handslot.r",
+    "heelIK.l",
+    "heelIK.r",
+    "kneeIK.l",
+    "kneeIK.r",
+    "root"
+   ],
+   "handen": [],
+   "pose_waarschuwingen": [],
+   "oppervlak_fout": null
+  }
+ },
+ "kaykit-skeleton-mage": {
+  "snelle_kern": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 2.78,
+   "rek_max_pct": 2.0,
+   "rek_extra_pct": 2.0,
+   "afwijking_gem_pct": 0.048,
+   "afwijking_max_pct": 4.43,
+   "pp": 89.7,
+   "tv": 81.9,
+   "tijd_s": 6.073,
+   "cpu_s": 0.688,
+   "punten": 3716,
+   "botten": 41,
+   "info": {
+    "blokjes": 67952,
+    "stukken": 17
+   }
+  },
+  "click_bind_024": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 2.23,
+   "rek_max_pct": 0.37,
+   "rek_extra_pct": 0.37,
+   "afwijking_gem_pct": 0.04,
+   "afwijking_max_pct": 4.43,
+   "pp": 80.4,
+   "tv": 76.9,
+   "tijd_s": 14.71,
+   "delen": "on",
+   "delen_fout": null,
+   "hulpbotten": [
+    "IK-foot.l",
+    "IK-foot.r",
+    "IK-toe.l",
+    "IK-toe.r",
+    "control-foot-roll.l",
+    "control-foot-roll.r",
+    "control-heel-roll.l",
+    "control-heel-roll.r",
+    "control-toe-roll.l",
+    "control-toe-roll.r",
+    "elbowIK.l",
+    "elbowIK.r",
+    "handIK.l",
+    "handIK.r",
+    "handslot.l",
+    "handslot.r",
+    "heelIK.l",
+    "heelIK.r",
+    "kneeIK.l",
+    "kneeIK.r",
+    "root"
+   ],
+   "handen": [],
+   "pose_waarschuwingen": [],
+   "oppervlak_fout": null
+  }
+ },
+ "cesiumman": {
+  "snelle_kern": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 3.07,
+   "rek_max_pct": 2.4,
+   "rek_extra_pct": 1.55,
+   "afwijking_gem_pct": 0.075,
+   "afwijking_max_pct": 3.81,
+   "pp": 93.7,
+   "tv": 91.2,
+   "tijd_s": 1.688,
+   "cpu_s": 0.188,
+   "punten": 3273,
+   "botten": 19,
+   "info": {
+    "blokjes": 15395,
+    "stukken": 1
+   }
+  },
+  "click_bind_024": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 4.48,
+   "rek_max_pct": 2.48,
+   "rek_extra_pct": 2.48,
+   "afwijking_gem_pct": 0.087,
+   "afwijking_max_pct": 3.98,
+   "pp": 22.9,
+   "tv": 60.2,
+   "tijd_s": 3.17,
+   "delen": "off",
+   "delen_fout": null,
+   "hulpbotten": [],
+   "handen": [],
+   "pose_waarschuwingen": [],
+   "oppervlak_fout": null
+  }
+ },
+ "xbot": {
+  "snelle_kern": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 7.12,
+   "rek_max_pct": 1.25,
+   "rek_extra_pct": 1.25,
+   "afwijking_gem_pct": 0.156,
+   "afwijking_max_pct": 4.06,
+   "pp": 82.0,
+   "tv": 64.5,
+   "tijd_s": 21.172,
+   "cpu_s": 2.172,
+   "punten": 28374,
+   "botten": 67,
+   "info": {
+    "blokjes": 12011,
+    "stukken": 94
+   }
+  },
+  "click_bind_024": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 9.17,
+   "rek_max_pct": 1.67,
+   "rek_extra_pct": 1.67,
+   "afwijking_gem_pct": 0.174,
+   "afwijking_max_pct": 5.84,
+   "pp": 72.4,
+   "tv": 70.7,
+   "tijd_s": 20.9,
+   "delen": "on",
+   "delen_fout": null,
+   "hulpbotten": [],
+   "handen": [
+    {
+     "bot": "mixamorig:LeftHand",
+     "voxel_m": 0.0036,
+     "vlakken": 6926,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 1.87
+    },
+    {
+     "bot": "mixamorig:RightHand",
+     "voxel_m": 0.0036,
+     "vlakken": 6918,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 1.61
+    }
+   ],
+   "pose_waarschuwingen": [],
+   "oppervlak_fout": null
+  }
+ },
+ "seed-san": {
+  "snelle_kern": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 3.17,
+   "rek_max_pct": 2.24,
+   "rek_extra_pct": 2.24,
+   "afwijking_gem_pct": 0.053,
+   "afwijking_max_pct": 9.85,
+   "pp": 67.9,
+   "tv": 64.0,
+   "tijd_s": 29.981,
+   "cpu_s": 3.656,
+   "punten": 34059,
+   "botten": 128,
+   "info": {
+    "blokjes": 8947,
+    "stukken": 175
+   }
+  },
+  "click_bind_024": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 44.2,
+   "rek_max_pct": 6.53,
+   "rek_extra_pct": 3.86,
+   "afwijking_gem_pct": 0.378,
+   "afwijking_max_pct": 6.94,
+   "pp": 52.8,
+   "tv": 50.8,
+   "tijd_s": 116.7,
+   "delen": "on",
+   "delen_fout": null,
+   "hulpbotten": [
+    "robo_root_pole"
+   ],
+   "handen": [
+    {
+     "bot": "robo_hand.L",
+     "voxel_m": 0.0065,
+     "vlakken": 4124,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 9.79
+    },
+    {
+     "bot": "hand.L",
+     "voxel_m": 0.0033,
+     "vlakken": 7000,
+     "lege_punten_huid": 7000,
+     "terugval": true,
+     "status": "coarse",
+     "tijd_s": 9.7
+    },
+    {
+     "bot": "hand.R",
+     "voxel_m": 0.0025,
+     "vlakken": 10392,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 11.42
+    }
+   ],
+   "pose_waarschuwingen": [],
+   "oppervlak_fout": null
+  }
+ },
+ "tps-soldaat": {
+  "snelle_kern": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 39.44,
+   "rek_max_pct": 9.41,
+   "rek_extra_pct": 9.41,
+   "afwijking_gem_pct": 1.172,
+   "afwijking_max_pct": 27.86,
+   "pp": 33.6,
+   "tv": 32.8,
+   "tijd_s": 20.903,
+   "cpu_s": 2.766,
+   "punten": 38858,
+   "botten": 145,
+   "info": {
+    "blokjes": 25539,
+    "stukken": 206
+   }
+  },
+  "click_bind_024": {
+   "geweigerd": "gestopt (te lang) na 900 s, klaar: ['automatisch', 'splitsen']"
+  }
+ },
+ "robotexpressive": {
+  "snelle_kern": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 24.41,
+   "rek_max_pct": 15.32,
+   "rek_extra_pct": 15.32,
+   "afwijking_gem_pct": 0.421,
+   "afwijking_max_pct": 21.45,
+   "pp": 64.3,
+   "tv": 58.4,
+   "tijd_s": 6.932,
+   "cpu_s": 0.734,
+   "punten": 7214,
+   "botten": 43,
+   "info": {
+    "blokjes": 55362,
+    "stukken": 62
+   }
+  },
+  "click_bind_024": null
+ }
+}

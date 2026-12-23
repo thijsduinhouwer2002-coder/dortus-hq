@@ -1,0 +1,39 @@
+{
+ "uitleg": "Eerste keus van D42 (d42-vijf-shorts-2312.md, nummer 1): VRoid G voor en na Make watertight. Opnames uit short-a (22 en 23 dec), geen knop-opname. De openingszin staat in een smalle kolom links, elders ligt hij over haar gezicht. Velden: zie short_n_sjabloon.json.",
+ "figuur": "vroid-g-gezicht",
+ "map": "short-a",
+ "fps": 30,
+ "plank_s": 0,
+ "maat": 54,
+ "knippen": [
+  {"bron": "buigen", "deel": "nek", "van": 0.0, "duur": 2.4},
+  {"bron": "begin", "deel": "gezicht", "van": 0.6, "duur": 2.2},
+  {"bron": "begin", "deel": "paneel", "van": 0.0, "duur": 1.4, "klik": "klik_check", "vak": [200, 0, 864]},
+  {"bron": "begin", "deel": "na_check", "van": 0.0, "duur": 1.5, "houd": 1.17},
+  {"bron": "begin", "deel": "naar_dicht", "van": 0.0, "duur": 0.65, "klik": "klik_dicht"},
+  {"bron": "begin", "deel": "dicht", "van": 0.0, "duur": 1.8},
+  {"bron": "buigen", "deel": "los_draai", "van": 0.0, "duur": 2.6},
+  {"bron": "buigen", "deel": "nek", "van": 0.0, "duur": 2.5, "vak": [200, 60, 680]}
+ ],
+ "teksten": [
+  {"zin": "@open", "van": 0.0, "tot": 2.4, "x": 64, "y": 230},
+  {"zin": "11,750 bad edges.\nshe only looks solid", "van": 6.0, "tot": 8.16, "x": 64, "y": 1380},
+  {"zin": "closed. colors gone,\nlashes got thick", "van": 8.17, "tot": 9.97, "x": 64, "y": 1380},
+  {"zin": "zoom in on\nthe face\nbefore\nyou print", "van": 10.1, "tot": 12.5, "x": 64, "y": 1190}
+ ],
+ "varianten": {"gezicht": {"open": "she had\nnormal\neyes\nbefore\nthis step"}},
+ "feiten": [
+  {"zin": "11,750 bad edges", "bestand": "begin-2312-063157/blender.log", "zoek": "not watertight: 11750 edges"}
+ ],
+ "plaats": {
+  "titel": "Closing a VRoid mesh for printing did this to her face",
+  "beschrijving": [
+   "VRoid avatars can look solid and still be full of open edges. To check yours without any add-on: Edit Mode, Select, All by Trait, Non Manifold. Closing it with a voxel remesh drops the colors and thickens thin parts like lashes. We showed her in plain grey after that. Recorded in the Pro version; Check mesh and Make watertight are in the free one too.",
+   "",
+   "Model: VRoid AvatarSample_G (CC0).",
+   "",
+   "We make this add-on, Click Joints for Blender. A script moves the mouse, the camera and the figure, and the waiting is cut out. Results vary by model, check every joint before you print. Free version: https://dortus.com/click-joints/free/?utm_source=yt-m-gezicht&utm_medium=short&utm_campaign=figuren"
+  ],
+  "reactie": "The original mesh isn't deleted, it's only hidden. So you can put both next to each other and see what changed."
+ }
+}

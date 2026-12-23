@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E2-20261223T232753",
+   "namespace": "dortus",
+   "value": "Click Bind snelle kern: numpy-prototype met voxelafstand en zachte grens op kwadraatverschil (breedte onafhankelijk van lijfdikte) geeft 77 tegen 59 procent juist hoofdbot op de toetshelft; tijdmetingen op de volle HP altijd ook in cpu-tijd noteren",
+   "tags": [
+    "E2"
+   ],
+   "createdAt": 1798068475166,
+   "updatedAt": 1798068475166
+  }
+ ]
+}

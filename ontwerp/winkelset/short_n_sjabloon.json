@@ -1,0 +1,34 @@
+{
+ "uitleg": [
+  "Sjabloon voor short_n_montage.sh. Kopieer naar short_n_<figuur>.json, vul in, draai: PROEF=1 bash ontwerp/winkelset/short_n_montage.sh <figuur>. Bekijk telefoon.jpg en knippen.jpg.",
+  "1. Zoek eerst een echt moment in de opname (iets raars, iets overgeslagen, lang wachten, een keuze voor de maker). Niets gevonden: geen Short. Verzin niets.",
+  "2. Kies een eigen volgorde. Het script weigert een opbouw die voor meer dan 70% gelijk is aan een andere lijst.",
+  "knippen: bron = begin, knop of buigen; deel + van (s) = waar de knip begint; duur (s); houd = zoveel van de duur is het laatste beeld dat blijft staan (hooguit 1.2); vak = [x, y, breedte] om in te zoomen; klik = klik_check, klik_rig of klik_los; sprong_ok = de echte sprong na een klik mag erin.",
+  "Lengte per deel in s (GEZIEN bij robot, tekenpop en kat, 23 dec). begin: start 2.8, gezicht 2.0, romp 1.2, achter 1.2, paneel 1.4, naar_knop 1.5. knop: voor_klik 1.9 (begin op 0.1 of later), resultaat 2.2, groot 1.3, dichtbij 1.8, dichtbij2 1.9. buigen: arm 2.2, arm_buigt 2.5, knie 2.4, knie_buigt 2.5, arm2_buigt 1.6, knie2_buigt 1.6, nek 2.6, geheel 2.3, naar_los 1.7, los 0.5, los_draai 3.0, losse_kop 1.6. Zonder nekgewricht ontbreekt nek.",
+  "teksten: tijden in de film. {wacht} = gemeten wachttijd, {delen} = aantal delen. Hooguit drie korte regels, kleine letters, een kleur, geen slogan, geen merknaam. Lege plekken: linksboven y 170 (gezicht, nek, losse_kop, resultaat), linksonder y 1370 (dichtbij). Het script meet of de tekst iets bedekt.",
+  "plank_s: 0 = geen render, anders 1.2 tot 3. plank_van = vanaf welke seconde van de render (0 tot 10). label = plek van '3D render', komt er vanzelf bij.",
+  "overgeslagen: precies de gewrichten die de add-on oversloeg, bijvoorbeeld [\"Left hip\", \"Right hip\"]. Noem dat ook in de beschrijving. credit uit figuur.json moet letterlijk in de beschrijving, behalve bij eigen modellen."
+ ],
+ "figuur": "VUL-IN",
+ "fps": 30,
+ "overgeslagen": [],
+ "plank_s": 0,
+ "plank_van": 6.0,
+ "label": {"x": 64, "y": 175},
+ "maat": 54,
+ "knippen": [
+  {"bron": "begin", "deel": "gezicht", "van": 0.0, "duur": 2.4, "houd": 0.4},
+  {"bron": "knop", "deel": "voor_klik", "van": 1.0, "duur": 1.0, "vak": [330, 0, 720], "klik": "klik_rig"},
+  {"bron": "knop", "deel": "resultaat", "van": 0.0, "duur": 1.8}
+ ],
+ "teksten": [
+  {"zin": "@open", "van": 0.0, "tot": 2.4, "x": 64, "y": 170},
+  {"zin": "{wacht} later", "van": 3.4, "tot": 5.2, "x": 64, "y": 170}
+ ],
+ "varianten": {"eerste": {"open": "VUL IN:\nwat zie je,\nwat vraag je?"}},
+ "plaats": {
+  "titel": "VUL IN",
+  "beschrijving": ["We make this add-on, Click Joints Pro for Blender. VUL IN wat je ziet. A script moves the mouse, the camera and the figure; the cuts come from the add-on. We put the colors back on the cut faces and left out {wacht} of waiting.{render} Results vary by model.", "", "VUL IN: credit", "", "The add-on: first link on our channel page, or https://dortus.com/yt/?utm_source=VUL-IN&utm_medium=short&utm_campaign=figuren"],
+  "reactie": "VUL IN"
+ }
+}

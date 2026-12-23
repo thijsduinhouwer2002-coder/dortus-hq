@@ -1,0 +1,344 @@
+{
+ "vroid-d": {
+  "snelle_kern": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 9.66,
+   "rek_max_pct": 2.2,
+   "rek_extra_pct": 1.96,
+   "afwijking_gem_pct": 0.053,
+   "afwijking_max_pct": 4.46,
+   "pp": 74.3,
+   "tv": 71.8,
+   "tijd_s": 32.245,
+   "cpu_s": 3.312,
+   "punten": 25152,
+   "botten": 139,
+   "info": {
+    "blokjes": 11819,
+    "stukken": 75
+   }
+  },
+  "click_bind_024": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 13.45,
+   "rek_max_pct": 5.59,
+   "rek_extra_pct": 3.4,
+   "afwijking_gem_pct": 0.086,
+   "afwijking_max_pct": 6.82,
+   "pp": 50.6,
+   "tv": 47.6,
+   "tijd_s": 30.94,
+   "delen": "off",
+   "delen_fout": null,
+   "hulpbotten": [
+    "Root"
+   ],
+   "handen": [
+    {
+     "bot": "J_Bip_L_Hand",
+     "voxel_m": 0.0038,
+     "vlakken": 2994,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 1.63
+    },
+    {
+     "bot": "J_Bip_R_Hand",
+     "voxel_m": 0.0029,
+     "vlakken": 5066,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 2.06
+    }
+   ],
+   "pose_waarschuwingen": [],
+   "oppervlak_fout": null
+  }
+ },
+ "kaykit-barbarian": {
+  "snelle_kern": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 0.0,
+   "rek_max_pct": 1.07,
+   "rek_extra_pct": 0.58,
+   "afwijking_gem_pct": 0.038,
+   "afwijking_max_pct": 1.72,
+   "pp": 78.7,
+   "tv": 79.9,
+   "tijd_s": 4.04,
+   "cpu_s": 0.906,
+   "punten": 3342,
+   "botten": 41,
+   "info": {
+    "blokjes": 71392,
+    "stukken": 14
+   }
+  },
+  "click_bind_024": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 0.0,
+   "rek_max_pct": 1.08,
+   "rek_extra_pct": 0.73,
+   "afwijking_gem_pct": 0.031,
+   "afwijking_max_pct": 1.35,
+   "pp": 93.6,
+   "tv": 93.8,
+   "tijd_s": 17.06,
+   "delen": "on",
+   "delen_fout": null,
+   "hulpbotten": [
+    "IK-foot.l",
+    "IK-foot.r",
+    "IK-toe.l",
+    "IK-toe.r",
+    "control-foot-roll.l",
+    "control-foot-roll.r",
+    "control-heel-roll.l",
+    "control-heel-roll.r",
+    "control-toe-roll.l",
+    "control-toe-roll.r",
+    "elbowIK.l",
+    "elbowIK.r",
+    "handIK.l",
+    "handIK.r",
+    "handslot.l",
+    "handslot.r",
+    "heelIK.l",
+    "heelIK.r",
+    "kneeIK.l",
+    "kneeIK.r",
+    "root"
+   ],
+   "handen": [],
+   "pose_waarschuwingen": [],
+   "oppervlak_fout": null
+  }
+ },
+ "riggedfigure": {
+  "snelle_kern": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 1.85,
+   "rek_max_pct": 2.7,
+   "rek_extra_pct": 2.2,
+   "afwijking_gem_pct": 0.263,
+   "afwijking_max_pct": 2.3,
+   "pp": 79.5,
+   "tv": 75.8,
+   "tijd_s": 1.813,
+   "cpu_s": 0.25,
+   "punten": 370,
+   "botten": 19,
+   "info": {
+    "blokjes": 18747,
+    "stukken": 1
+   }
+  },
+  "click_bind_024": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 4.63,
+   "rek_max_pct": 3.77,
+   "rek_extra_pct": 2.3,
+   "afwijking_gem_pct": 0.258,
+   "afwijking_max_pct": 2.8,
+   "pp": 47.3,
+   "tv": 60.9,
+   "tijd_s": 2.79,
+   "delen": "off",
+   "delen_fout": null,
+   "hulpbotten": [],
+   "handen": [],
+   "pose_waarschuwingen": [],
+   "oppervlak_fout": null
+  }
+ },
+ "michelle": {
+  "snelle_kern": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 2.4,
+   "rek_max_pct": 1.85,
+   "rek_extra_pct": 1.85,
+   "afwijking_gem_pct": 0.053,
+   "afwijking_max_pct": 7.66,
+   "pp": 89.9,
+   "tv": 85.6,
+   "tijd_s": 14.991,
+   "cpu_s": 1.391,
+   "punten": 16340,
+   "botten": 65,
+   "info": {
+    "blokjes": 13310,
+    "stukken": 16
+   }
+  },
+  "click_bind_024": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 0.07,
+   "rek_max_pct": 2.55,
+   "rek_extra_pct": 1.57,
+   "afwijking_gem_pct": 0.017,
+   "afwijking_max_pct": 2.34,
+   "pp": 87.9,
+   "tv": 78.1,
+   "tijd_s": 17.31,
+   "delen": "off",
+   "delen_fout": null,
+   "hulpbotten": [],
+   "handen": [
+    {
+     "bot": "mixamorig:LeftHand",
+     "voxel_m": 0.003,
+     "vlakken": 6614,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 2.89
+    },
+    {
+     "bot": "mixamorig:RightHand",
+     "voxel_m": 0.003,
+     "vlakken": 6788,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 2.51
+    }
+   ],
+   "pose_waarschuwingen": [],
+   "oppervlak_fout": null
+  }
+ },
+ "soldier": {
+  "snelle_kern": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 10.05,
+   "rek_max_pct": 2.3,
+   "rek_extra_pct": 2.27,
+   "afwijking_gem_pct": 0.161,
+   "afwijking_max_pct": 7.09,
+   "pp": 76.7,
+   "tv": 75.6,
+   "tijd_s": 10.45,
+   "cpu_s": 1.203,
+   "punten": 7434,
+   "botten": 49,
+   "info": {
+    "blokjes": 23086,
+    "stukken": 55
+   }
+  },
+  "click_bind_024": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 24.44,
+   "rek_max_pct": 5.23,
+   "rek_extra_pct": 5.23,
+   "afwijking_gem_pct": 0.332,
+   "afwijking_max_pct": 5.91,
+   "pp": 66.7,
+   "tv": 68.6,
+   "tijd_s": 21.64,
+   "delen": "off",
+   "delen_fout": null,
+   "hulpbotten": [],
+   "handen": [
+    {
+     "bot": "mixamorig:LeftHand",
+     "voxel_m": 0.0039,
+     "vlakken": 10246,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 3.47
+    },
+    {
+     "bot": "mixamorig:RightHand",
+     "voxel_m": 0.0039,
+     "vlakken": 10182,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 3.07
+    }
+   ],
+   "pose_waarschuwingen": [],
+   "oppervlak_fout": null
+  }
+ },
+ "meshy-survivor": {
+  "snelle_kern": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 48.77,
+   "rek_max_pct": 12.49,
+   "rek_extra_pct": 12.49,
+   "afwijking_gem_pct": 1.294,
+   "afwijking_max_pct": 22.15,
+   "pp": 79.1,
+   "tv": 71.4,
+   "tijd_s": 6.456,
+   "cpu_s": 0.766,
+   "punten": 14577,
+   "botten": 24,
+   "info": {
+    "blokjes": 34656,
+    "stukken": 1
+   }
+  },
+  "click_bind_024": null
+ },
+ "kaykit-skeleton-warrior": {
+  "snelle_kern": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 2.51,
+   "rek_max_pct": 0.22,
+   "rek_extra_pct": 0.22,
+   "afwijking_gem_pct": 0.069,
+   "afwijking_max_pct": 2.97,
+   "pp": 74.0,
+   "tv": 73.7,
+   "tijd_s": 6.175,
+   "cpu_s": 0.656,
+   "punten": 5048,
+   "botten": 41,
+   "info": {
+    "blokjes": 65546,
+    "stukken": 19
+   }
+  },
+  "click_bind_024": null
+ },
+ "kaykit-rogue": {
+  "snelle_kern": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 1.12,
+   "rek_max_pct": 1.59,
+   "rek_extra_pct": 0.67,
+   "afwijking_gem_pct": 0.038,
+   "afwijking_max_pct": 2.4,
+   "pp": 91.2,
+   "tv": 83.4,
+   "tijd_s": 6.629,
+   "cpu_s": 1.0,
+   "punten": 3511,
+   "botten": 41,
+   "info": {
+    "blokjes": 74899,
+    "stukken": 17
+   }
+  },
+  "click_bind_024": null
+ }
+}

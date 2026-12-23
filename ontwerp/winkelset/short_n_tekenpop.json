@@ -1,0 +1,34 @@
+{
+ "uitleg": "Tekenpop: rustig, zeven lange stukken, geen render. Begint bij het lege hoofd en eindigt op het losse hoofd. Velden: zie short_n_sjabloon.json.",
+ "figuur": "tekenpop",
+ "fps": 30,
+ "overgeslagen": [],
+ "plank_s": 0,
+ "maat": 54,
+ "knippen": [
+  {"bron": "begin", "deel": "gezicht", "van": 0.45, "duur": 2.4, "houd": 0.8},
+  {"bron": "knop", "deel": "voor_klik", "van": 0.8, "duur": 1.2, "klik": "klik_rig"},
+  {"bron": "knop", "deel": "resultaat", "van": 0.0, "duur": 2.1},
+  {"bron": "buigen", "deel": "nek", "van": 0.1, "duur": 2.2},
+  {"bron": "buigen", "deel": "arm_buigt", "van": 0.2, "duur": 1.7, "vak": [0, 380, 540]},
+  {"bron": "buigen", "deel": "los_draai", "van": 0.0, "duur": 2.6},
+  {"bron": "buigen", "deel": "losse_kop", "van": 0.0, "duur": 2.4, "houd": 0.8}
+ ],
+ "teksten": [
+  {"zin": "@open", "van": 0.0, "tot": 2.4, "x": 64, "y": 170},
+  {"zin": "{wacht} later", "van": 3.6, "tot": 5.7, "x": 64, "y": 170},
+  {"zin": "@slot", "van": 12.2, "tot": 14.6, "x": 64, "y": 200}
+ ],
+ "varianten": {
+  "gezicht": {"open": "no face. draw one\nor leave him blank?", "slot": "so, face\nor no face?"}
+ },
+ "plaats": {
+  "titel": "Would you draw a face on him?",
+  "beschrijving": [
+   "We make this add-on, Click Joints Pro for Blender. It cut our wooden mannequin into {delen} parts with joints in between. A script moves the mouse, the camera and the figure; the cuts come from the add-on. We put the wood color back on the cut faces and left out {wacht} of waiting.{render} Green shows where the joints are. Results vary by model.",
+   "",
+   "The add-on: first link on our channel page, or https://dortus.com/yt/?utm_source=yt-face-tekenpop&utm_medium=short&utm_campaign=figuren"
+  ],
+  "reactie": "Face or no face? And if you'd draw one: happy, grumpy or just two dots?"
+ }
+}
