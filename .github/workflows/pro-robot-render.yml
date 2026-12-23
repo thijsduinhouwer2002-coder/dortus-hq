@@ -1,0 +1,73 @@
+name: "Pro-film robot: 3D-beelden (pro-robot-render)"
+
+# 24 dec 2026. Rendert het begin, het eind en de staande film van de eigen robot in stukken naast elkaar. Bron is het
+# geknipte figuur uit de concept-release van de hoofdopname. Uitvoer gaat naar een concept-release. Niets geplaatst.
+on:
+  push:
+    branches: ["claude/project-thread-cvskac"]
+    paths: ["commercie/filmpjes/pro-robot/render/start.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  BRON: "931110694"
+
+jobs:
+  doos:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          gh release create "pro-robot-render-${{ github.run_number }}" --draft -R "$GITHUB_REPOSITORY" --title "Concept: render robot ${{ github.run_number }}" --notes "Losse 3D-beelden, niet geplaatst."
+  render:
+    needs: doos
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {film: intro, w: 1920, h: 1080, van: 90, tot: 123}
+          - {film: intro, w: 1920, h: 1080, van: 123, tot: 157}
+          - {film: intro, w: 1920, h: 1080, van: 157, tot: 191}
+          - {film: intro, w: 1920, h: 1080, van: 191, tot: 225}
+          - {film: outro, w: 1920, h: 1080, van: 0, tot: 30}
+          - {film: outro, w: 1920, h: 1080, van: 30, tot: 60}
+          - {film: outro, w: 1920, h: 1080, van: 60, tot: 90}
+          - {film: outro, w: 1920, h: 1080, van: 90, tot: 120}
+          - {film: outro, w: 1920, h: 1080, van: 120, tot: 150}
+          - {film: outro, w: 1920, h: 1080, van: 150, tot: 180}
+          - {film: short, w: 1080, h: 1920, van: 0, tot: 36}
+          - {film: short, w: 1080, h: 1920, van: 36, tot: 72}
+          - {film: short, w: 1080, h: 1920, van: 72, tot: 108}
+          - {film: short, w: 1080, h: 1920, van: 108, tot: 145}
+          - {film: short, w: 1080, h: 1920, van: 145, tot: 181}
+          - {film: short, w: 1080, h: 1920, van: 181, tot: 217}
+          - {film: short, w: 1080, h: 1920, van: 217, tot: 253}
+          - {film: short, w: 1080, h: 1920, van: 253, tot: 290}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/apt-snel
+        with:
+          pakketten: libgl1 libegl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6
+      - name: Blender 5.3.0
+        run: |
+          B="release/Blender5.3/blender-5.3.0-linux-x64.tar.xz"
+          for u in "https://download.blender.org/$B" "https://ftp.nluug.nl/pub/graphics/blender/$B" "https://mirrors.ocf.berkeley.edu/blender/$B"; do
+            curl -fsSL --retry 3 --retry-delay 10 -o /tmp/b.tar.xz "$u" && break
+            rm -f /tmp/b.tar.xz
+          done
+          mkdir -p /tmp/blender && tar -xf /tmp/b.tar.xz -C /tmp/blender --strip-components=1
+      - name: Geknipte robot ophalen
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases/assets/$BRON" -H "Accept: application/octet-stream" > /tmp/h.tgz
+          tar -xzf /tmp/h.tgz -C /tmp op_hoofd/na_figuur.blend
+      - name: Renderen
+        run: |
+          N=${{ matrix.film }}-${{ matrix.van }}; mkdir -p /tmp/uit/${{ matrix.film }}
+          /tmp/blender/blender -b --factory-startup --python-exit-code 1 --python commercie/filmpjes/pro-robot/render/robfilm.py -- /tmp/op_hoofd/na_figuur.blend ${{ matrix.film }} ${{ matrix.w }} ${{ matrix.h }} ${{ matrix.van }} ${{ matrix.tot }} 1 /tmp/uit/${{ matrix.film }} 8 | grep -E "TIJD|rror"
+          test "$(ls /tmp/uit/${{ matrix.film }} | wc -l)" = "$(( ${{ matrix.tot }} - ${{ matrix.van }} ))"
+          tar -czf /tmp/$N.tgz -C /tmp/uit ${{ matrix.film }}
+          for i in 1 2 3 4; do gh release upload "pro-robot-render-${{ github.run_number }}" /tmp/$N.tgz -R "$GITHUB_REPOSITORY" --clobber && break; sleep $((i*7)); done
