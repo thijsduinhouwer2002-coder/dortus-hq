@@ -111,3 +111,11 @@ test("a name that fails does not stop the others and is in the list", async () =
   expect(list).toContain(`"02-bo.stl","'-Bo","Made"`);
   expect(list).toContain(`"","Liam 😀","😀 can't go on the handle"`);
 }, 60_000);
+
+test("the room measured with the test piece ends up in the files", async () => {
+  const measured = { ...options, gap: 0.5 };
+  const { zip } = await makeBatch(["Emma"], measured);
+  const file = (await unzip(zip)).get("01-emma.stl")!;
+  expect(same(file, build({ ...measured, text: "Emma" }).file())).toBe(true);
+  expect(same(file, build({ ...options, text: "Emma" }).file())).toBe(false);
+}, 60_000);
