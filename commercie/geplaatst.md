@@ -1053,3 +1053,4 @@ Ronde 18 mail 6 (Joey Carlino, affiliate) VERSTUURD do 17 dec 17:00 NL (Gmail Ve
 - 23 dec 08:50 NL · dortus.com live: Pro-knop onder de gratis download, gratis-knoppen naar /click-joints/#install, koopknoppen met eigen meting en kerstprijs op de perskit (site 29c395e). Gekeurd door aparte keurder.
 - 23 dec 09:05 NL · dortus.com live: /click-bind/ opent met de droom (M46), hulppagina Bone Heat in vereenvoudigd Chinees en Koreaans (M40, utm zh-hans-gids-bone-heat en ko-gids-bone-heat), Click Cuts noemt STL in plaats van 3MF op 8 pagina's (M47), site aedc6ec. Gekeurd door aparte keurders, zelf bekeken (GEZIEN).
 - 23 dec 09:22 NL · dortus.com live: hulppagina Bone Heat in het Spaans en Braziliaans Portugees (site 1535905, utm es-gids-bone-heat en pt-gids-bone-heat). Gekeurd door aparte keurder.
+- 23 dec 09:44 NL · dortus.com live: eerlijkere tekst over knie en schoen bij Click Bind, 8 pagina's (site 63cd2e7). Gekeurd door aparte keurder.

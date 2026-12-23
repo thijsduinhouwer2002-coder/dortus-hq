@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-m61-20261223T085116",
+   "namespace": "dortus",
+   "value": "Kerstkorting weghalen: script op kenmerk plus controle op zichtbare tekst in alle talen; korting ingebrand in film vergt handwerk",
+   "tags": [
+    "m61"
+   ],
+   "createdAt": 1798015876450,
+   "updatedAt": 1798015876450
+  }
+ ]
+}

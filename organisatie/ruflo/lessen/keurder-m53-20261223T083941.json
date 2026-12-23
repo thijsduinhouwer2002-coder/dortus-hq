@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-m53-20261223T083941",
+   "namespace": "dortus",
+   "value": "Hoofdbeeld en testcijfer moeten over hetzelfde figuur gaan; gratis handwerk krijgt een grens",
+   "tags": [
+    "keurder-m53"
+   ],
+   "createdAt": 1798015181961,
+   "updatedAt": 1798015181961
+  }
+ ]
+}

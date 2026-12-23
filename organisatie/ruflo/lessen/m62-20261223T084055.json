@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-m62-20261223T084055",
+   "namespace": "dortus",
+   "value": "itch: opmaak.py met knip [0.3,0,0.95,0.98] op cuts-heel geeft een goede 630x500 omslag; gebruik python3, niet python (fontTools)",
+   "tags": [
+    "m62"
+   ],
+   "createdAt": 1798015256022,
+   "updatedAt": 1798015256022
+  }
+ ]
+}

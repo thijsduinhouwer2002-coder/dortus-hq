@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261223T085628",
+   "namespace": "dortus",
+   "value": "Gumroad-tags zijn met curl te zien: sections > search_results > tags_data in elke productpagina, opgeteld over alle producten",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1798016188652,
+   "updatedAt": 1798016188652
+  }
+ ]
+}

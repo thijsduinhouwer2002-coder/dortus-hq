@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-M60-20261223T084418",
+   "namespace": "dortus",
+   "value": "Lange film van stem naar stil: brand-in ondertitels per stuk afdekken met een dicht vak en het beeld vasthouden bij snelle klikken; YouTube-hoofdstukken moeten minstens 10 s duren",
+   "tags": [
+    "M60"
+   ],
+   "createdAt": 1798015459112,
+   "updatedAt": 1798015459112
+  }
+ ]
+}

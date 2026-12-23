@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-M59-20261223T083322",
+   "namespace": "dortus",
+   "value": "Gumroad kapt de tekst van een versie af op 255 tekens: tel vooraf en kijk met curl naar het einde van de zin",
+   "tags": [
+    "M59"
+   ],
+   "createdAt": 1798014802918,
+   "updatedAt": 1798014802918
+  }
+ ]
+}

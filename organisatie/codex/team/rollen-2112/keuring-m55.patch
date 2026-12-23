@@ -1,0 +1,147 @@
+diff --git a/click-bind/gids/automatic-weights-alternatives/index.html b/click-bind/gids/automatic-weights-alternatives/index.html
+index f5edb10..c1925d4 100644
+--- a/click-bind/gids/automatic-weights-alternatives/index.html
++++ b/click-bind/gids/automatic-weights-alternatives/index.html
+@@ -160,8 +160,8 @@
+           <h3 id="clickbind">7. Click Bind, our own add-on</h3>
+           <p><strong>What it does:</strong> does the voxel copy, the weights and the transfer from one button, with a finer copy around the hands, and reports which vertices and bones got nothing.</p>
+           <p><strong>Fits when:</strong> you have a VRoid-style or KayKit character with a rig that fits, Automatic Weights fail, and you would rather not do option 2 by hand.</p>
+-          <p><strong>Our test:</strong> on three VRoid sample avatars where Automatic Weights failed, every vertex got a weight and the raised arm and bent knee followed the rig. We also bound nine KayKit characters and five with a Mixamo skeleton.</p>
+-          <p><strong>Where it falls short:</strong> deep knee bends still tore the shoe, some small parts needed touch-up, and you may still need to paint weights. It refuses a mesh with a Mirror modifier. There is no trial version. We did not test the import into a game engine.</p>
++          <p><strong>Our test:</strong> on three VRoid sample avatars where Automatic Weights failed, every vertex got a weight and the raised arm followed the rig. We also bound nine KayKit characters and five with a Mixamo skeleton.</p>
++          <p><strong>Where it falls short:</strong> on all three avatars, bending the knee about 80 degrees pinched the leg just above the knee and stretched the shoe out of shape, so expect some weight painting there. On two of the Mixamo characters, small parts needed touch-up. It refuses a mesh with a Mirror modifier. There is no trial version. We did not test the import into a game engine.</p>
+           <p><strong>Price and versions:</strong> $14.99 once, Blender 4.2 and newer, GPL-3.0, with a full refund within 30 days if you cannot use it on your character. Read <a href="/click-bind/#limits" data-umami-event="naar-click-bind" data-umami-event-pagina="weights-compare" data-umami-event-plek="grenzen">what it can and cannot do</a> first.</p>
+           <figure class="frame" style="margin: 1.2rem 0">
+             <span class="frame-media"><img src="/click-bind/media/hero-960.jpg" alt="Render in Blender of the VRoid sample avatar twice. Left, Automatic Weights: the arm bone rises, the mesh stays put. Right, Click Bind: the arm follows the rig." width="960" height="540" loading="lazy" /></span>
+diff --git a/click-bind/gids/bone-heat-weighting-failed/index.html b/click-bind/gids/bone-heat-weighting-failed/index.html
+index 0cb4c50..b18f24d 100644
+--- a/click-bind/gids/bone-heat-weighting-failed/index.html
++++ b/click-bind/gids/bone-heat-weighting-failed/index.html
+@@ -327,7 +327,7 @@
+ 
+           <h2 id="click-bind">Rather not do step 6 by hand? Click Bind</h2>
+           <p>We make <a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="gids-bone-heat" data-umami-event-plek="onder">Click Bind</a>, a Blender add-on for characters where Automatic Weights fail. It does the voxel copy, the weights and the transfer from one button, <em>Bind to rig</em>, with a finer copy around the hands. Your character needs a rig that already fits: Click Bind does not build one.</p>
+-          <p>On the VRoid sample avatar below, imported with the glTF importer&rsquo;s Bone Dir set to Temperance, Automatic Weights left most of the vertices without weights in Blender 5.3.0. Click Bind gave all 25,152 a weight, and the arm followed the bone. With the importer&rsquo;s default Bone Dir, Click Bind warned about stretching around the knees on two of our three VRoid samples. Deep knee bends still tore the shoe, and you may still need to paint some weights. On our clean test models it did no better than Automatic Weights, so try the free steps first.</p>
++          <p>On the VRoid sample avatar below, imported with the glTF importer&rsquo;s Bone Dir set to Temperance, Automatic Weights left most of the vertices without weights in Blender 5.3.0. Click Bind gave all 25,152 a weight, and the arm followed the bone. With the importer&rsquo;s default Bone Dir, Click Bind warned about stretching around the knees on two of our three VRoid samples. On all three, a deep knee bend flattened the thigh just above the knee and stretched the shoe out of shape, so expect to paint some weights there. On our clean test models it did no better than Automatic Weights, so try the free steps first.</p>
+           <figure class="frame" style="margin: 1.2rem 0">
+             <span class="frame-media"><img src="/click-bind/media/hero-960.jpg" alt="Render in Blender of the VRoid sample avatar twice. Left, Automatic Weights: the arm bone rises, the mesh stays put. Right, Click Bind: the arm follows the rig." width="960" height="540" loading="lazy" /></span>
+             <figcaption>Renders in Blender 5.3.0, VRoid AvatarSample_D (CC0), same rig both times.</figcaption>
+diff --git a/click-bind/index.html b/click-bind/index.html
+index 01b681d..764cfcd 100644
+--- a/click-bind/index.html
++++ b/click-bind/index.html
+@@ -76,7 +76,7 @@
+ 
+     <section class="cj-hero" aria-labelledby="kop">
+       <h1 id="kop">Your character finally <em>moves with its bones.</em></h1>
+-      <p class="lead">Raise an arm, bend a knee and see your character strike its first pose. Click Bind is a Blender add-on for when Automatic Weights fail with &ldquo;Bone Heat Weighting: failed to find solution&rdquo;. Select the body, clothes and hair along with the rig you already have, then click Bind to rig. It works offline.</p>
++      <p class="lead">Raise an arm, bend the fingers and see your character strike its first pose. Click Bind is a Blender add-on for when Automatic Weights fail with &ldquo;Bone Heat Weighting: failed to find solution&rdquo;. Select the body, clothes and hair along with the rig you already have, then click Bind to rig. It works offline.</p>
+       <figure class="droom">
+         <picture>
+           <source media="(max-width: 700px)" srcset="media/hero-960.jpg" />
+@@ -94,7 +94,7 @@
+     <section id="proof" aria-labelledby="proof-title">
+       <div class="section-head">
+         <h2 id="proof-title">Stuck in a T-pose. Then the arm goes up.</h2>
+-        <p>With Automatic Weights, Blender said &ldquo;Bone Heat Weighting: failed to find solution for one or more bones&rdquo; and the arm stayed put while its bone went up. We bound the same character to the same rig with Click Bind. The arms followed the rig and the fingers followed their own bones. The shoe still tore when we bent the leg deeply.</p>
++        <p>With Automatic Weights, Blender said &ldquo;Bone Heat Weighting: failed to find solution for one or more bones&rdquo; and the arm stayed put while its bone went up. We bound the same character to the same rig with Click Bind. The arms followed the rig and the fingers followed their own bones. In a deep knee bend, the thigh flattened just above the knee and the shoe stretched out of shape.</p>
+         <p style="margin-top: 10px">The test: VRoid AvatarSample_D in a T-pose, imported with Blender's glTF importer (bone heuristic set to TEMPERANCE), original weights removed, Blender 5.3.0. Automatic Weights left most of the vertices without weights. Click Bind gave all 25,152 a weight.</p>
+       </div>
+       <figure class="droom">
+@@ -105,7 +105,7 @@
+         <div class="feat">
+           <div class="feat-text">
+             <h3>Most vertices without weight. Then 0.</h3>
+-            <p>Blender gave its warning three times and the character stood still. Click Bind put a weight on every vertex. A weight on every vertex does not guarantee a good pose, so check the shoulders, fingers and shoes.</p>
++            <p>Blender gave its warning three times and the character stood still. Click Bind put a weight on every vertex. A weight on every vertex does not guarantee a good pose, so check the shoulders, fingers, knees and shoes.</p>
+           </div>
+           <figure><img src="media/bind-meting-1600.jpg" alt="3D render with our test result. Vertices without weight: most of them with Automatic Weights, none with Click Bind. Text: The arm follows the bone." width="1600" height="900" loading="lazy" /></figure>
+         </div>
+@@ -151,10 +151,10 @@
+       <div class="feats">
+         <div class="feat">
+           <div class="feat-text">
+-            <h3>Deep knee bends and clean meshes.</h3>
+-            <p>The shoe still tore when we bent the leg deeply. An arm can pull the torso along, and clothing can follow the wrong bone, so you may still paint some weights by hand. Already getting good results with Automatic Weights? Keep using it: on our clean test models Click Bind did no better.</p>
++            <h3>Knees, shoes and clean meshes.</h3>
++            <p>On all three VRoid samples we tested, the leg pinched just above the knee and the shoe stretched out of shape when we bent the knee about 80 degrees. The shoe already stretched in a small step, and with the leg raised higher, the thigh went flat. The report does not always warn about this, so try a step and a knee bend yourself. An arm can pull the torso along, and clothing can follow the wrong bone, so you may still paint some weights by hand. Already getting good results with Automatic Weights? Keep using it: on our clean test models Click Bind did no better.</p>
+           </div>
+-          <figure><img src="media/grenzen-1600.jpg" alt="Left: Click Bind on AvatarSample_D with a deep knee bend, close-up of the deformed shoe. Right: CesiumMan, a clean mesh, where Automatic Weights and Click Bind both leave 0 vertices without weight." width="1600" height="900" loading="lazy" /></figure>
++          <figure><img src="media/grenzen-1600.jpg" alt="Left: Click Bind on AvatarSample_D with a deep knee bend: the thigh is flat above the knee, with a close-up of the deformed shoe. Right: CesiumMan, a clean mesh, where Automatic Weights and Click Bind both leave 0 vertices without weight." width="1600" height="900" loading="lazy" /></figure>
+         </div>
+       </div>
+     </section>
+@@ -184,7 +184,7 @@
+       <div class="ask">
+         <details open>
+           <summary>Will it work on my model?</summary>
+-          <p>It is made for anime-style characters like VRoid avatars. On three VRoid sample avatars where Blender's Automatic Weights failed and left thousands of vertices without weight, Click Bind weighted every vertex and the raised arm and bent knee followed the rig. Check skirts, shoes and shoulders; you may still need some weight painting. Since version 0.2, Click Bind also supports KayKit characters built from separate rigid pieces. In our tests on nine KayKit characters, the raised arm and bent knee followed the rig. Other low-poly kits remain untested. Scanned statues are not a fit.</p>
++          <p>It is made for anime-style characters like VRoid avatars. On three VRoid sample avatars where Blender's Automatic Weights failed and left thousands of vertices without weight, Click Bind weighted every vertex and the raised arm followed the rig. The leg moved with its bones, but with the knee bent about 80 degrees it pinched just above the knee and the shoe stretched out of shape. Expect some weight painting there, and check skirts and shoulders too. Since version 0.2, Click Bind also supports KayKit characters built from separate rigid pieces. In our tests on nine KayKit characters, the raised arm and bent knee followed the rig. Other low-poly kits remain untested. Scanned statues are not a fit.</p>
+           <p>We also tested five characters with a Mixamo skeleton, including one made in Meshy and one in Tripo. Some small parts (belt pouches and a pointed ear) needed touch-up. On one character, a jacket flap under the arm still stretched a little. You need a rig that already fits the character: Click Bind does not build the rig.</p>
+         </details>
+         <details>
+diff --git a/es/click-bind/gids/bone-heat-weighting-failed/index.html b/es/click-bind/gids/bone-heat-weighting-failed/index.html
+index 7a25ca6..bcc53c2 100644
+--- a/es/click-bind/gids/bone-heat-weighting-failed/index.html
++++ b/es/click-bind/gids/bone-heat-weighting-failed/index.html
+@@ -144,7 +144,7 @@
+             <span class="frame-media"><img src="/click-bind/media/hero-960.jpg" alt="Render de Blender con dos avatares de ejemplo de VRoid. A la izquierda, con influencias automáticas, el hueso del brazo sube y la malla no se mueve. A la derecha, con Click Bind, el brazo sigue al esqueleto." width="960" height="540" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+             <figcaption>Render de Blender 5.3.0. Avatar de ejemplo de VRoid AvatarSample_D (CC0), con el mismo esqueleto en ambos lados.</figcaption>
+           </figure>
+-          <p>Click Bind no crea el esqueleto: tu personaje ya debe tener uno que se ajuste bien a él. En una prueba, al doblar mucho la rodilla, la malla del zapato se desgarró. Con los ajustes predeterminados de importación glTF, Click Bind avisó de estiramientos alrededor de las rodillas en 2 de los 3 avatares de ejemplo de VRoid. Puede que tengas que retocar algunas influencias a mano. En los modelos de prueba que ya funcionaban bien, no fue mejor que las influencias automáticas, así que prueba primero las soluciones gratis.</p>
++          <p>Click Bind no crea el esqueleto: tu personaje ya debe tener uno que se ajuste bien a él. En los 3 avatares de ejemplo de VRoid, al doblar mucho la rodilla, el muslo quedó aplastado justo por encima de ella y el zapato se estiró y se deformó. Con los ajustes predeterminados de importación glTF, Click Bind avisó de estiramientos alrededor de las rodillas en 2 de ellos. Puede que tengas que retocar algunas influencias a mano. En los modelos de prueba que ya funcionaban bien, no fue mejor que las influencias automáticas, así que prueba primero las soluciones gratis.</p>
+         </div>
+         <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
+           <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/clickbind?utm_source=es-gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=click-bind&amp;utm_content=knop" data-umami-event="koop-gumroad-bind" data-umami-event-pagina="es-gids-bone-heat" data-umami-event-plek="onder">Comprar Click Bind, US$14.99 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+diff --git a/ja/click-bind/gids/bone-heat-weighting-failed/index.html b/ja/click-bind/gids/bone-heat-weighting-failed/index.html
+index f2493df..a454751 100644
+--- a/ja/click-bind/gids/bone-heat-weighting-failed/index.html
++++ b/ja/click-bind/gids/bone-heat-weighting-failed/index.html
+@@ -135,7 +135,7 @@
+             <span class="frame-media"><img src="/click-bind/media/hero-960.jpg" alt="Blenderでレンダリングした画像。VRoidのサンプルアバターが2体。左は「自動のウェイトで」の結果で、腕のボーンだけが上がり、メッシュは動かない。右は Click Bind の結果で、腕がリグに合わせて動く。" width="960" height="540" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+             <figcaption>Blender 5.3.0 でレンダリングした画像。VRoidのサンプルアバター AvatarSample_D（CC0）、リグは左右とも同じです。</figcaption>
+           </figure>
+-          <p>ただし、リグは作らないので、キャラに合ったアーマチュアが必要です。ひざを深く曲げると靴が裂けた例もあります。glTFの標準設定で読み込んだときは、3体のうち2体で、ひざまわりが伸びるという Click Bind の警告が出ました。肩、靴、スカートはポーズをつけて確認し、必要なら手でウェイトを直してください。</p>
++          <p>ただし、リグは作らないので、キャラに合ったアーマチュアが必要です。VRoidのサンプルアバター3体では、ひざを深く曲げるとひざのすぐ上がつぶれ、靴も伸びて形が崩れました。glTFの標準設定で読み込んだときは、そのうち2体で、ひざまわりが伸びるという Click Bind の警告が出ました。肩、ひざ、靴、スカートはポーズをつけて確認し、必要なら手でウェイトを直してください。</p>
+         </div>
+         <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
+           <a class="btn btn-primary" href="https://booth.pm/ja/items/9410457?utm_source=ja-gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=click-bind&amp;utm_content=knop" data-umami-event="koop-booth-bind" data-umami-event-pagina="ja-gids-bone-heat" data-umami-event-plek="onder">BOOTHで Click Bind を見る（¥1,500） <span class="arrow" aria-hidden="true">&rarr;</span></a>
+diff --git a/ko/click-bind/gids/bone-heat-weighting-failed/index.html b/ko/click-bind/gids/bone-heat-weighting-failed/index.html
+index a564515..4457bc0 100644
+--- a/ko/click-bind/gids/bone-heat-weighting-failed/index.html
++++ b/ko/click-bind/gids/bone-heat-weighting-failed/index.html
+@@ -148,7 +148,7 @@
+             <span class="frame-media"><img src="/click-bind/media/hero-960.jpg" alt="블렌더 렌더 이미지: VRoid 샘플 아바타 두 개. 왼쪽은 자동 웨이트 결과로, 팔의 본만 올라가고 메시는 그대로입니다. 오른쪽은 Click Bind 결과로, 팔이 리그를 따라 움직입니다." width="960" height="540" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+             <figcaption>Blender 5.3.0 렌더 이미지. VRoid 샘플 아바타 AvatarSample_D(CC0), 리그는 양쪽 모두 같습니다.</figcaption>
+           </figure>
+-          <p>리그는 만들어 주지 않으므로 캐릭터에 맞는 아마튜어가 있어야 합니다. 무릎을 깊게 굽혔을 때 신발이 찢어진 경우도 있었습니다. glTF 기본 설정으로 불러왔을 때는 VRoid 샘플 3개 중 2개에서 무릎 주변이 늘어난다는 Click Bind 경고가 나왔습니다. 웨이트를 직접 다듬어야 할 수도 있습니다. 문제가 없는 테스트 모델에서는 자동 웨이트보다 낫지 않았으니, 무료 방법을 먼저 시도하세요.</p>
++          <p>리그는 만들어 주지 않으므로 캐릭터에 맞는 아마튜어가 있어야 합니다. VRoid 샘플 3개 모두 무릎을 깊게 굽히면 무릎 바로 위가 납작하게 눌리고 신발도 늘어나 모양이 망가졌습니다. glTF 기본 설정으로 불러왔을 때는 그중 2개에서 무릎 주변이 늘어난다는 Click Bind 경고가 나왔습니다. 웨이트를 직접 다듬어야 할 수도 있습니다. 문제가 없는 테스트 모델에서는 자동 웨이트보다 낫지 않았으니, 무료 방법을 먼저 시도하세요.</p>
+         </div>
+         <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
+           <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/clickbind?utm_source=ko-gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=click-bind&amp;utm_content=knop" data-umami-event="koop-gumroad-bind" data-umami-event-pagina="ko-gids-bone-heat" data-umami-event-plek="onder">Click Bind 구매, $14.99 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+diff --git a/pt/click-bind/gids/bone-heat-weighting-failed/index.html b/pt/click-bind/gids/bone-heat-weighting-failed/index.html
+index ccde637..3132056 100644
+--- a/pt/click-bind/gids/bone-heat-weighting-failed/index.html
++++ b/pt/click-bind/gids/bone-heat-weighting-failed/index.html
+@@ -144,7 +144,7 @@
+             <span class="frame-media"><img src="/click-bind/media/hero-960.jpg" alt="Render do Blender com dois avatares de exemplo do VRoid. À esquerda, com pesos automáticos, o osso do braço sobe e a malha não se mexe. À direita, com o Click Bind, o braço acompanha o rig." width="960" height="540" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+             <figcaption>Render do Blender 5.3.0. Avatar de exemplo do VRoid AvatarSample_D (CC0), com o mesmo rig nos dois lados.</figcaption>
+           </figure>
+-          <p>O Click Bind não cria o rig: seu personagem já precisa ter um que encaixe nele. Em um teste, com o joelho muito dobrado, a malha do sapato rasgou. Com as opções padrão de importação glTF, o Click Bind avisou que a malha esticava em volta dos joelhos em 2 dos 3 avatares de exemplo do VRoid. Talvez você precise ajustar alguns pesos na mão. Nos modelos de teste que já funcionavam bem, ele não foi melhor que os pesos automáticos, então tente primeiro as soluções grátis.</p>
++          <p>O Click Bind não cria o rig: seu personagem já precisa ter um que encaixe nele. Nos 3 avatares de exemplo do VRoid, com o joelho muito dobrado, a coxa ficou achatada logo acima do joelho e o sapato esticou e se deformou. Com as opções padrão de importação glTF, o Click Bind avisou que a malha esticava em volta dos joelhos em 2 deles. Talvez você precise ajustar alguns pesos na mão. Nos modelos de teste que já funcionavam bem, ele não foi melhor que os pesos automáticos, então tente primeiro as soluções grátis.</p>
+         </div>
+         <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
+           <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/clickbind?utm_source=pt-gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=click-bind&amp;utm_content=knop" data-umami-event="koop-gumroad-bind" data-umami-event-pagina="pt-gids-bone-heat" data-umami-event-plek="onder">Comprar Click Bind, US$ 14,99 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+diff --git a/zh-hans/click-bind/gids/bone-heat-weighting-failed/index.html b/zh-hans/click-bind/gids/bone-heat-weighting-failed/index.html
+index b175d15..68bdd90 100644
+--- a/zh-hans/click-bind/gids/bone-heat-weighting-failed/index.html
++++ b/zh-hans/click-bind/gids/bone-heat-weighting-failed/index.html
+@@ -148,7 +148,7 @@
+             <span class="frame-media"><img src="/click-bind/media/hero-960.jpg" alt="Blender 渲染图：两个 VRoid 示例角色。左边用自动权重，手臂骨骼抬起，网格没有动。右边用 Click Bind，手臂跟着骨架一起动。" width="960" height="540" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+             <figcaption>Blender 5.3.0 渲染图。VRoid 示例角色 AvatarSample_D（CC0），左右用的是同一套骨架。</figcaption>
+           </figure>
+-          <p>它不会创建骨架，所以角色要先有一套合适的骨架。膝盖弯得很深时，出现过鞋子撕裂的情况。用 glTF 默认设置导入时，3 个 VRoid 示例角色中有 2 个出现了膝盖周围拉伸的 Click Bind 警告。部分权重可能还需要手动调整。在本来就没有问题的测试模型上，它并不比自动权重更好，所以请先试免费方法。</p>
++          <p>它不会创建骨架，所以角色要先有一套合适的骨架。在 3 个 VRoid 示例角色上，膝盖弯得很深时，膝盖上方的大腿都被压扁，鞋子也被拉得变形。用 glTF 默认设置导入时，其中 2 个出现了膝盖周围拉伸的 Click Bind 警告。部分权重可能还需要手动调整。在本来就没有问题的测试模型上，它并不比自动权重更好，所以请先试免费方法。</p>
+         </div>
+         <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
+           <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/clickbind?utm_source=zh-hans-gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=click-bind&amp;utm_content=knop" data-umami-event="koop-gumroad-bind" data-umami-event-pagina="zh-hans-gids-bone-heat" data-umami-event-plek="onder">购买 Click Bind，$14.99 <span class="arrow" aria-hidden="true">&rarr;</span></a>

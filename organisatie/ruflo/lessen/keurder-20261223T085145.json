@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261223T085145",
+   "namespace": "dortus",
+   "value": "Keuring warme contacten: kijk met curl of de eenmalige code nog open is voor je naar gebruik of een print vraagt; en lees LICENTIES-8 op 'geen herinnering'",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1798015905739,
+   "updatedAt": 1798015905739
+  }
+ ]
+}
