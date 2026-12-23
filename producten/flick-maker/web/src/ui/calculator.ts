@@ -19,12 +19,16 @@ export class Calculator {
   private filer?: Worker;
   private files?: Promise<Result<{ made: Made }>>;
 
-  constructor(private readonly onView: (result: Result<{ view: View }>) => void) {
+  constructor(private readonly onView: (result: Result<{ view: View }>) => void, private readonly onEarly: (view: View) => void) {
     this.viewer = this.listen(new CalcWorker());
   }
 
   private listen(worker: Worker): Worker {
     worker.onmessage = ({ data }: MessageEvent<Answer>) => {
+      if ("early" in data) {
+        if (!this.waiting) this.onEarly(data.early);
+        return;
+      }
       this.busy = false;
       if (this.waiting) this.start(this.waiting);
       else if (data.id === this.current && !("made" in data)) this.onView(data);
@@ -77,7 +81,7 @@ function ask(worker: Worker, job: Job): Promise<Result<{ made: Made }>> {
       resolve(result);
     };
     worker.onmessage = ({ data }: MessageEvent<Answer>) => {
-      if (!("view" in data)) done(data);
+      if (!("view" in data || "early" in data)) done(data);
     };
     worker.onerror = () => done({ failure: "shape" });
     worker.postMessage(job);

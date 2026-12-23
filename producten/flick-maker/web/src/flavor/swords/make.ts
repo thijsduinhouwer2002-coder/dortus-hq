@@ -12,6 +12,12 @@ export function preview(options: Options): View {
   return viewOf(made ? withGrip(flick, made) : flick, nameless);
 }
 
+/** Alleen de kling, die is er meteen. Zonder losse greep is dat al alles, dan hoeft het niet apart. */
+export function early(options: Options): View | undefined {
+  const flick = build(options);
+  return flick.grip ? viewOf(flick) : undefined;
+}
+
 export function files(options: Options): Made {
   const flick = build(options);
   const report = checkModel(flick.print, { minClearance: flick.clearance - 0.002 });

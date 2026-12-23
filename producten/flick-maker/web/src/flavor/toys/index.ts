@@ -1,7 +1,7 @@
 import type { Grip } from "../type";
 
 export { shapes } from "../../kern/toys";
-export { files, preview } from "./make";
+export { early, files, preview } from "./make";
 export { flavor } from "./words";
 
 /** Speelgoed heeft geen losse grepen: de naam staat op het ding zelf. */

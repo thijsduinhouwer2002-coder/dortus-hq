@@ -28,6 +28,9 @@ const TYPING_PAUSE = 140;
 /** Duurt het rekenen langer dan dit, dan zeggen we dat we bezig zijn. */
 const PATIENCE = 250;
 
+/** Zo heet de losse greep in het beeld. */
+const LOOSE = "Grip";
+
 const STUCK = "Then your printer puts down a bit too much plastic. Look for \"flow\" in the settings of your print app, set it a little lower and print the tubes again.";
 
 const WRONG: Record<Failure, string> = {
@@ -189,7 +192,7 @@ export function startApp(host: HTMLElement): void {
   host.append(panel);
 
   let viewer: Viewer | undefined;
-  const calculator = new Calculator(receive);
+  const calculator = new Calculator(receive, receiveEarly);
 
   flickButton.addEventListener("click", () => {
     if (typing) {
@@ -296,6 +299,16 @@ export function startApp(host: HTMLElement): void {
       shown = result.made.view;
       viewer?.setView(shown, true);
     }
+  }
+
+  /** De kling is er al, de greep nog niet. Zolang houdt hij de oude greep. */
+  function receiveEarly(view: View): void {
+    const old = shown?.parts.find(({ name }) => name === LOOSE);
+    if (!shown || !old) return;
+    show({
+      ...view, parts: [...view.parts, old],
+      closed: { ...view.closed, [LOOSE]: shown.closed[LOOSE]! }, open: { ...view.open, [LOOSE]: shown.open[LOOSE]! },
+    });
   }
 
   function show(view: View): void {

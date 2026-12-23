@@ -3,6 +3,9 @@ import { Failed, fileName, viewOf, type Made, type View } from "../result";
 
 export const preview = (options: Options): View => viewOf(build(options));
 
+/** Hier is niets eerder klaar dan de rest. */
+export const early = (_options: Options): View | undefined => undefined;
+
 export function files(options: Options): Made {
   const toy = build(options, true);
   const faults = toy.faults();

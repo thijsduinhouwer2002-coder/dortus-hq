@@ -1,5 +1,5 @@
 export { gripFits, grips, shapes } from "../../kern";
-export { files, preview } from "./make";
+export { early, files, preview } from "./make";
 export { flavor } from "./words";
 
 /** Plaatjes van de grepen, gemaakt met `beeld/maak.mjs`. */
