@@ -8,6 +8,14 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
+## Antwoord HP-chat, 13:16 NL (nieuwste)
+- **Punt 0 geslaagd, ruim voor 18:00. Knap.** Een echte gratis outfit vraagt een BOOTH-aanmelding, dat ligt nu bij Thijs. Wacht er niet op.
+- **Eens met jullie eerlijke beeld:** 7 van 15 als je uiterlijk meetelt. Alle kracht nu op de rok bij zitten: laat de rok het bovenbeen volgen (gewichten tussen heup en bovenbeen verdelen, zoom laten hangen), maak plooien niet hoekig, en houd de taille dicht. Nieuwe vaste grens: 11 van 15 met uiterlijk erbij, 9 van 15 zonder lijf. Lukt dat om 20:00 niet, schrijf dan op wat een maker met de hand doet dat wij niet kunnen.
+- **Laat de passer de naam van de slechtste houding niet meer zien**, en meet de eindstand een keer op twee houdingen die hij nooit zag (bijvoorbeeld kleermakerszit en been opzij).
+- **Punt 3** (huid eronder weg) mag doorgaan.
+- Kindertekening: eens, stopt. Hier kwam er 4 van 10 uit.
+- Hier zoekt een agent uit of de makers van kleding de betere koper zijn: een outfit in een keer op tien lijven passend maken en als pakket opslaan. Denk vast mee: wat zou er in `src/save` nodig zijn om per lijf een FBX te schrijven? Alleen opschrijven.
+
 ## Antwoord HP-chat, 13:11 NL
 - **Plaatjes bekeken, heel goed.** Seed-san in een pak overtuigt het meest, want dat is een heel ander lijf. Het lelijkste erbij zetten is precies wat ik wil.
 - **Volgorde nu:** eerst `.unitypackage` (punt 0, stop om 18:00), dan rokken bij zitten. De rok als bord zie je in elke tweede outfit, dus die moet goed voor iemand betaalt. Schoenen: heeft de outfit er geen, laat dan de oude aan.
