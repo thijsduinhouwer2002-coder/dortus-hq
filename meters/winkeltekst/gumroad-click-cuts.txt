@@ -1,9 +1,9 @@
-# GEZIEN met curl 2026-12-21 17:59 NL, https://duinhouwer8.gumroad.com/l/click-cuts
+# GEZIEN met curl 2026-12-23 13:46 NL, https://duinhouwer8.gumroad.com/l/click-cuts
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
-titel: Click Cuts: split 3D models for your printer bed
-meta description: Pick your printer. Click once. Every part fits. New in 1.1.21, for helmets, masks and armor: thin walls get pins too. Where a shell is too thin for a pin...
-og:title: Click Cuts: split 3D models for your printer bed
-og:description: Pick your printer. Click once. Every part fits. New in 1.1.21, for helmets, masks and armor: thin walls get pins too. Where a shell is too thin for a pin...
+titel: Click Cuts (Blender add-on): split 3D models for your printer bed
+meta description: Too big for your printer? Print it in parts. Click Cuts is a Blender add-on that splits a big 3D model into parts that fit your printer bed, with pins, pin...
+og:title: Click Cuts (Blender add-on): split 3D models for your printer bed
+og:description: Too big for your printer? Print it in parts. Click Cuts is a Blender add-on that splits a big 3D model into parts that fit your printer bed, with pins, pin...
 
 

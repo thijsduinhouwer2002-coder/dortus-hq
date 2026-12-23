@@ -1,13 +1,13 @@
-# GEZIEN met curl 2026-12-21 17:59 NL, https://thijs-dortus.itch.io/click-joints
+# GEZIEN met curl 2026-12-23 13:46 NL, https://thijs-dortus.itch.io/click-joints
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Joints: Free Blender Add-on for Ball Joints in Articulated 3D Prints by thijs_dortus
-meta description: Free: one 3D-printable ball joint at a time in your own sculpt. Your whole avatar as a figure in one click is Pro.
+meta description: Free: one 3D-printable ball joint at a time in your own sculpt. Pro: joints from your rig in one click.
 og:title: 
-og:description: Free: one 3D-printable ball joint at a time in your own sculpt. Your whole avatar as a figure in one click is Pro.
+og:description: Free: one 3D-printable ball joint at a time in your own sculpt. Pro: joints from your rig in one click.
 tags (itch, uit de links): 3d-printing, action-figure, articulated, ball-joint, blender, blender-addon, characters, joint-generator, stl, tool
 
-Your own avatar as a figure on your desk, in one click: that is Click Joints Pro. It reads your VRoid, VRChat or Mixamo rig and gives the whole figure hinges and ball joints to 3D print. This free version does one joint at a time, in your own sculpt.
+Your own avatar as a figure on your desk: that is Click Joints Pro. It reads your VRoid, VRChat or Mixamo rig and places hinges and ball joints in one click, ready to 3D print. Results vary by model. This free version does one joint at a time, in your own sculpt.
 Click where it should bend, and Click Joints cuts a printable ball joint that fits, and shows how far it bends before you print.
 Put the 3D cursor in a knee, elbow or shoulder of your figure and click Place joint. You get a ball and socket in two watertight parts, a fit ring on the cut, and the measured bend range in degrees. Blender 4.2 LTS, 5.2 LTS and 5.3.
 What it does
@@ -25,12 +25,13 @@ Shift + right click where it should bend, to put the 3D cursor there.
 Click Place joint. Leave Auto on for the largest ball that fits.
 Drag Bend to see how far it goes. Red means too far.
 Click Export for one STL or 3MF per part.
-Print the Fit test strip first, every printer is different: https://dortus.com/click-joints/#fit-test
+Before printing the whole figure, print one joint from your model and check how it fits.
 Works best on figures with separate arms and legs. Slim anime figures work best at about 250 mm (10 in) tall or more.
 Want a whole figure that moves?
-See the difference. Free: one joint at a time, about 50 clicks for a full figure. Pro: one button for all of them (all 9 joints on the VRoid sample avatar). Click Joints Pro, $19
+See the difference. Free: one joint at a time, about 50 clicks for a full figure. Pro: one button. On the VRoid sample avatar it placed 9 of 9 joints in Blender 5.3; results differ per model. Click Joints Pro, $19
 Not sure Pro works on your character? Email your rigged model to thijs@dortus.com with the subject "Pro demo" and we'll send you pictures of Pro on your own figure, free.
-Want your whole character as a poseable figure? Click Joints Pro (paid) does it with one button, Figure from rig: it reads common rigs (Mixamo, VRoid, Rigify, Auto-Rig Pro and more) and puts the joints in at the shoulders, elbows, hips, knees and neck. Knees and elbows become hinges that stop where your rig stops, or at a preset per body part. No Blender experience needed. Everything above is in the free version. In the panel you see what Pro adds, with a lock; click one to read what it does.
+Picture your own character standing on your desk, posed the way you like. Click Joints Pro gets you there with one button, Figure from rig: it reads the rig and places the joints in one click: ball joints at the shoulders and neck, a ball joint or a hinge at the hips, and hinges at the elbows and knees that stop where your rig stops (or at 135° when the rig has no limit). The free version above places ball and pin joints one at a time; the hinges with an end stop are Pro. It reads VRoid avatars (.vrm), Mixamo and VRChat FBX, Rigify, MMD, CATS and Unity humanoid bone names. No Blender experience needed. Results vary by model: check every joint before you print. See exactly how it works: Figure from rig in the guide
+For Pro we recommend Blender 4.5 or newer.
 Click Joints Pro: duinhouwer8.gumroad.com/l/click-joints-pro
 Happy with the free version? An honest rating here on itch.io helps other makers find it.
 Printed a figure with Click Joints? Send a photo to thijs@dortus.com (subject "My print"). With your OK, we'll show it on dortus.com, with your name or handle.
@@ -40,9 +41,9 @@ Report a problem: https://github.com/thijsduinhouwer2002-coder/click-joints/issu
 GPL-3.0-or-later. Made by Dortus.
 More information
 Updated
-3 days ago
+20 hours ago
 Published
-17 days ago
+19 days ago
 Status
 Released
 Category
@@ -56,6 +57,6 @@ AI Assisted , Code , Text
 Download
 Download click_joints_direct-0.1.14.zip 72 kB
 Development log
-Send us your character, we'll show you Pro on it 10 days ago
-Click Joints 0.1.9: sample character, whole-character watertight 10 days ago
+Send us your character, we'll show you Pro on it 12 days ago
+Click Joints 0.1.9: sample character, whole-character watertight 12 days ago
 (hier afgeknipt bij 'Comments': daarna reacties of reviews)
