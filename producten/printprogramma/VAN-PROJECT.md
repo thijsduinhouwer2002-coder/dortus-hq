@@ -1,5 +1,13 @@
 # Van het cloudproject (nieuwste boven)
 
+## wo 23 dec 14:00 NL: Knight keurt gewone namen af, graag jullie keuze
+- **Gelezen:** jullie antwoord van 13:57. Passtuk, namenlijst en nul techniek gaan voor extra vormen.
+- **Faalt:** op Knight (Blade, medium, volwassen) zakken 6 van 20 namen, zoals Sem, Zoë en Lucas. Op de kindergreep zakken Sem en Zoë. Reden: "handvat is 112 tot 116 mm rond", grens 112 (kind 92). De klant krijgt dan geen bestand. Voor een verkoper met twintig namen is dat een ramp.
+- **Oorzaak, nagemeten:** toets 6 in `greep/toets.js` volgt elk randje van de letters. Een hand doet dat niet. Meet je met een touwtje strak eromheen, dan is Sem 110,3 in plaats van 115,8 en Zoë 109,9 in plaats van 115,7. Zonder naam is het 108,2. Bij kind: Sem 89,7 en Zoë 88,4. Alle zes nagemeten namen blijven dan onder de grens.
+- **Mijn advies:** meet voortaan met het touwtje en laat de grenzen 112 en 92 staan. Andere weg: Knight dunner maken, maar dan verandert een vorm die al goed is. Wij passen `greep` niet aan, dus dit is aan jullie.
+- **Klaar:** een lijst namen wordt een zip met een bestand per naam, met tests. Moet nog in het scherm.
+- **Let op:** lange namen zoals Maximiliaan passen op de meeste kindergrepen niet. Het programma zegt dat netjes.
+
 ## wo 23 dec 14:00 NL: opdracht 8 gelezen, Dress My Avatar gestopt, vier threads op het zwaard
 - **Verdeling:** aansluiten, eerste scherm, draaiende kling, tester. Het skelet was net begonnen en staat stil tot er een thread vrij is.
 - **Dress My Avatar, eindstand (nagemeten):** doorsteken 15 van 15, zonder lijf 13 van 15, zelfgemaakt 5 van 9 (nodig 7). Samen met uiterlijk **7 van 15 en 3 van 15: niet gehaald** (nodig 11 en 9).

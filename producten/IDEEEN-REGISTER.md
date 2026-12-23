@@ -17,7 +17,7 @@ Zo: `grep -i kleding producten/IDEEEN-REGISTER.md`. Zoek op wat het doet, niet o
 
 Niet meegeteld: draaispeeltje (8,0, is nu een knop in Flick Maker) en Name Dragon (7,6, alleen als gratis weggever). Ook 7,0, met minder onderzoek: My Pet On My Desktop, knikkerbaan met naam, TypeScript-fouten in JetBrains. Kerstbal met naam (7,2) kan pas weer in het najaar.
 ## Let op: open ideeën die een eerder besluit raken
-- **Dress My Avatar** (loopt) is dezelfde klus als Digi Fit, Layer Fit en "kleding passend maken", op 22 dec afgekeurd. Nieuw is alleen: los programma, zonder Unity en Blender. Laat de proef juist dat verschil bewijzen.
+- **Dress My Avatar** is op 23 dec gestopt, en raakt Digi Fit, Layer Fit en "kleding passend maken" (22 dec afgekeurd).
 - **Click Face** (wacht) raakt "gezicht op een dicht model", op 23 dec afgekeurd omdat Make It Talk ($14,25) al dichte ogen opent. Die naam ontbreekt in het onderzoek van Click Face.
 - **Click Armor** (wacht) ligt naast Harnas (afgekeurd): platen stijf houden kan al, alleen het tekenen is nieuw.
 
