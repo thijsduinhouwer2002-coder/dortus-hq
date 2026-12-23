@@ -22,3 +22,17 @@
 - Kleding die netjes meebeweegt maar op de verkeerde plek zit, bijvoorbeeld een te hoge broekrand.
 - Bij oksels, lies en zomen kan een paar tiende procent te veel geteld worden. Rond 1 procent dus ook kijken.
 - Steekt een losse mouw in de romp van een jas, dan telt de oksel te veel. Bij de zelfgemaakte jas met de armen naar voren was 50 tot 67 procent van de getelde punten van buiten niet te zien. De telling is daar niet op aangepast.
+
+## Uiterlijk: drie losse toetsen
+In `looks.ts`. Ze veranderen niets aan de uitslag op doorsteken, die blijft er los naast staan.
+- **Rok als bord:** deel van de rok dat bij het zitten plat of omhoog staat, terwijl er binnen 5 cm geen lijf is. Telt voor alles wat om beide benen samen hangt, dus ook een lange trui.
+- **Trekt bij schouder:** deel van de stof rond de schouders dat meer dan 1,5 keer zo ver rekt als de rest van het kledingstuk. Een groter lijf telt dus niet als trekken.
+- **Stof door stof:** deel van de stof dat door andere stof steekt. Wat in het origineel in de ruststand al door elkaar zat, zoals knopen, telt niet mee.
+
+**Grenzen, vast:** rok onder 19 procent, schouder onder 20 procent, stof door stof onder 12 procent.
+
+**Waarom deze:** voor stof die er lelijk uitziet bestaat geen vaste maat. Daarom is de slechtste originele outfit op zijn eigen lijf genomen die er met het oog goed uitziet, maal 1,25, naar boven afgerond. Rok 14,9, schouder 15,7 en stof door stof 9,5 procent. De factor 1,25 is een keuze, geen gemeten grens van wat klanten zien.
+
+- De jurken van Victoria_Rubin (45,8) en HairSample_Female (44,0) staan ook op hun eigen lijf als een bord omhoog, want deze meting kent geen zwaartekracht en geen zwaaiende botten. Ze zijn geen voorbeeld voor de grens en worden gewoon afgekeurd.
+- De grenzen zijn gekozen voordat deze toetsen op gepaste kleding zijn gedraaid. Plaatjes van gepaste kleding uit de eerste meting waren toen al wel gezien.
+- In de tabel staat tussen haakjes hoe dezelfde outfit op zijn eigen lijf scoort.

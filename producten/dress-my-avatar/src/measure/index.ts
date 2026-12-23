@@ -1,5 +1,6 @@
 import type { Figure, Fit, Fitted, Measured, Surface } from "../model";
 import { Cloth, type Crossing } from "./crossings";
+import { at, dot, join, minus, plus, size, type Vec } from "./cloth";
 import { moves, NEEDED, posesFor, skin } from "./poses";
 
 /** Vaste grenzen uit het opdrachtblad. Niet aanpassen om iets te laten slagen. */
@@ -32,39 +33,10 @@ const LAYER = 0.03;
 /** Kortere randen zeggen niets over rek. */
 const SHORTEST = 0.0005;
 
-type Vec = [number, number, number];
-
-const at = (points: ArrayLike<number>, i: number): Vec => [points[i * 3]!, points[i * 3 + 1]!, points[i * 3 + 2]!];
-const minus = (a: Vec, b: Vec): Vec => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const plus = (a: Vec, b: Vec, times = 1): Vec => [a[0] + b[0] * times, a[1] + b[1] * times, a[2] + b[2] * times];
-const dot = (a: Vec, b: Vec) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const size = (a: Vec) => Math.sqrt(dot(a, a));
 const move = (m: Float64Array, bone: number, p: Vec): Vec => {
   const o = bone * 16;
   return [0, 1, 2].map((a) => m[o + a]! * p[0] + m[o + 4 + a]! * p[1] + m[o + 8 + a]! * p[2] + m[o + 12 + a]!) as Vec;
 };
-
-type Joined = { points: Float32Array; joints: Uint16Array; weights: Float32Array; triangles: Uint32Array };
-
-function join(surfaces: Surface[]): Joined {
-  const count = surfaces.reduce((n, s) => n + s.positions.length / 3, 0);
-  const all: Joined = {
-    points: new Float32Array(count * 3),
-    joints: new Uint16Array(count * 4),
-    weights: new Float32Array(count * 4),
-    triangles: new Uint32Array(surfaces.reduce((n, s) => n + s.indices.length, 0)),
-  };
-  let point = 0;
-  let index = 0;
-  for (const s of surfaces) {
-    all.points.set(s.positions, point * 3);
-    all.joints.set(s.joints, point * 4);
-    all.weights.set(s.weights, point * 4);
-    for (const i of s.indices) all.triangles[index++] = i + point;
-    point += s.positions.length / 3;
-  }
-  return all;
-}
 
 /** Punten die dubbel in het bestand staan (naden in de textuur) tellen een keer. */
 function unique(points: Float32Array): number[] {
@@ -329,9 +301,9 @@ export function measure(avatar: Figure, garment: Figure, fitted: Fitted): Report
 }
 
 /** Laat het passen draaien met een eigen klok, zodat de tijd niet van het passen zelf hoeft te komen. */
-export function trial(fit: Fit, avatar: Figure, garment: Figure): Report & { warnings: string[] } {
+export function trial(fit: Fit, avatar: Figure, garment: Figure): Report & { fitted: Fitted } {
   const start = performance.now();
-  const fitted = fit(avatar, garment);
-  const milliseconds = Math.max(performance.now() - start, fitted.milliseconds);
-  return { ...measure(avatar, garment, { ...fitted, milliseconds }), warnings: fitted.warnings };
+  const result = fit(avatar, garment);
+  const fitted = { ...result, milliseconds: Math.max(performance.now() - start, result.milliseconds) };
+  return { ...measure(avatar, garment, fitted), fitted };
 }
