@@ -13,7 +13,9 @@ const maakMeld = (regels) => (goed, wat, extra = "") => {
   regels.push(`${goed ? "goed" : "FOUT"}  ${wat}${extra === "" ? "" : `  [${extra}]`}`);
 };
 
-// Wat iemand typt en wat er minstens op de draak hoort te staan.
+// Wat iemand typt en wat er op de draak hoort te staan. Met accent of met de kale letter is allebei goed,
+// een letter weglaten niet.
+const kaal = (t) => t.normalize("NFD").replace(/\p{M}/gu, "").replace(/Ø/g, "O").replace(/Ł/g, "L").replace(/ẞ|ß/g, "SS");
 const NAMEN = [
   ["emma", "EMMA"],
   ["Zoë", "ZOE"],
@@ -26,7 +28,7 @@ const NAMEN = [
   ["Mary Jane", "MARY JANE"],
   ["Maximiliaan", "MAXIMILIAAN"],
 ];
-const VREEMD = ["", "   ", "123", "😀🐉", "李小龙", "Александр", "<img src=x onerror=alert(1)>", "Christopher-Alexander van den Berg", "../../x"];
+const VREEMD = ["", "   ", "123", "😀🐉", "李小龙", "Александр", "<img src=x onerror=alert(1)>", "Christopher-Alexander van den Berg", "../../x", "Anne-Sophie", "O'Neil"];
 
 async function open(browser, opties) {
   const context = await browser.newContext({ acceptDownloads: true, ...opties });
@@ -85,7 +87,7 @@ async function bewaar(page, als) {
   for (const [in_, hoort] of NAMEN) {
     await typ(c.page, in_);
     const s = await staat(c.page);
-    meld(s.veld.trim().toUpperCase() === hoort, `"${in_}" wordt ${hoort}`, `veld: "${s.veld}", uitleg: "${s.uitleg}", ${s.maat}`);
+    meld(kaal(s.veld.trim().toUpperCase()) === hoort && s.uitleg === "", `"${in_}" wordt ${hoort}, zonder melding`, `veld: "${s.veld}", uitleg: "${s.uitleg}", ${s.maat}`);
   }
   for (const in_ of VREEMD) {
     await typ(c.page, in_);
@@ -98,7 +100,7 @@ async function bewaar(page, als) {
   meld(plak.uitleg !== "", "lange naam plakken geeft uitleg", `veld: "${plak.veld}", uitleg: "${plak.uitleg}"`);
 
   const maten = [];
-  for (const [naam, als] of [["EMMA", "emma"], ["J", "j"], ["", "leeg"], ["MARY JANE", "maryjane"], ["WWWWWWWWWWWWWWWWWWWW", "lang"]]) {
+  for (const [naam, als] of [["EMMA", "emma"], ["J", "j"], ["ZOË", "zoe"], ["", "leeg"], ["MARY JANE", "maryjane"], ["WWWWWWWWWWWWWWWWWWWW", "lang"]]) {
     await typ(c.page, naam);
     const s = await staat(c.page);
     if (s.uit) { regels.push(`info  "${naam}": download staat uit`); continue; }
@@ -109,6 +111,7 @@ async function bewaar(page, als) {
   await c.page.screenshot({ path: path.join(out, "computer-lang.png") });
   // De grootste en kleinste stand van elke schuif.
   await typ(c.page, "EMMA");
+  await c.page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
   const schuiven = c.page.locator("input[type=range]");
   for (let i = 0; i < (await schuiven.count()); i++) {
     for (const kant of ["min", "max"]) {
@@ -119,6 +122,16 @@ async function bewaar(page, als) {
     }
     await schuiven.nth(i).evaluate((n) => { n.value = n.dataset.was; n.dispatchEvent(new Event("input", { bubbles: true })); });
   }
+  // Snel wijzigen en meteen downloaden: het bestand moet de laatste naam hebben.
+  await c.page.locator("#name").fill("");
+  await c.page.locator("#name").pressSequentially("ALEXANDRA", { delay: 5 });
+  const snel = await bewaar(c.page, "snel.stl");
+  meld(/alexandra/.test(snel), "meteen downloaden geeft de laatste naam", snel);
+  await c.page.locator("#name").fill("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+  regels.push(`info  26 letters -> "${(await staat(c.page)).veld}" ${await bewaar(c.page, "alfabet.stl")}`);
+  await c.page.waitForTimeout(500);
+  await c.page.screenshot({ path: path.join(out, "computer-alfabet.png") });
+  await typ(c.page, "EMMA");
   const knop = c.page.getByRole("button", { name: /as printed|print/i }).first();
   if (await knop.count()) {
     await knop.click();
