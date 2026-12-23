@@ -1,0 +1,25 @@
+{
+ "uitleg": "Knippenlijst voor bind_opname.py film. deel = naam uit opname.json, van = seconden vanaf dat deel (mag onder nul), sec of tellen x tel = lengte in de film, tempo 1.3 = versneld, vak = [x, y, breedte] uit het opgenomen beeld, loep = [x, y, breedte]: de melding uit de statusbalk vergroot op die plek. duur moet kloppen met de som.",
+ "onderschrift": "Processing time cut. Recorded in Blender 5.3 with Click Bind 0.2.3. Model: VRoid AvatarSample_D, with its own weights removed first. Camera and posing are scripted.",
+ "venster": [1920, 1080],
+ "maat": [1920, 1080],
+ "fps": 30,
+ "duur": 15.0,
+ "crf": 20,
+ "pijl": 1.9,
+ "poster_s": 11.0,
+ "knippen": [
+  {"deel": "heel", "van": 0.15, "sec": 1.1, "tempo": 1.2},
+  {"deel": "rig", "van": 0.20, "sec": 0.6},
+  {"deel": "menu", "van": 0.05, "sec": 0.6},
+  {"deel": "melding", "van": 0.10, "sec": 1.9, "loep": [360, 800, 1200]},
+  {"deel": "stil", "van": 0.25, "sec": 2.0, "tempo": 1.25},
+  {"deel": "naar_knop", "van": 0.05, "sec": 0.9},
+  {"deel": "klik_bind", "van": -0.42, "sec": 0.5, "vak": [960, 40, 960]},
+  {"deel": "verslag", "van": 0.05, "sec": 0.7},
+  {"deel": "arm", "van": 0.25, "sec": 2.4, "tempo": 1.25},
+  {"deel": "vingers", "van": 0.05, "sec": 1.6, "tempo": 1.25},
+  {"deel": "knie", "van": 0.05, "sec": 1.3, "tempo": 1.3},
+  {"deel": "zwaai", "van": 0.80, "sec": 1.4}
+ ]
+}

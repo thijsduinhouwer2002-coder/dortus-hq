@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-M44-20261223T071449",
+   "namespace": "dortus",
+   "value": "Eigen contacten vragen om betere gewrichten, niet om een nieuw product; v1-2212-1255.md telde de wensen al, eerst die lezen en alleen aanvullen",
+   "tags": [
+    "M44"
+   ],
+   "createdAt": 1798010089717,
+   "updatedAt": 1798010089717
+  }
+ ]
+}

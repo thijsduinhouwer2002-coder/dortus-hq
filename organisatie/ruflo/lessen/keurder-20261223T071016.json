@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261223T071016",
+   "namespace": "dortus",
+   "value": "Keuring prijsactie: zoek op elke vertaalde pagina ook Studio, veelgestelde vragen en JSON-LD na op de oude prijs, niet alleen de knop; test veel pagina's in een Edge met iframes, niet per pagina een Edge",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1798009816329,
+   "updatedAt": 1798009816329
+  }
+ ]
+}

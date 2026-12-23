@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-M45-20261223T070827",
+   "namespace": "dortus",
+   "value": "Short met dier: zin dat de voorpoten arm-botnamen hebben moet mee, anders lijkt elke hond te werken; checklist van 12 staat in m45-hondteksten-2312.md",
+   "tags": [
+    "M45"
+   ],
+   "createdAt": 1798009708212,
+   "updatedAt": 1798009708212
+  }
+ ]
+}

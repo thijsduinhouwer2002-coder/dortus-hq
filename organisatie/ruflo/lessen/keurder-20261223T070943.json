@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261223T070943",
+   "namespace": "dortus",
+   "value": "Keuring vergelijkpagina: kijk of de garantie geldt in de winkel waar de koopknop heen gaat, en vraag Last-Modified op bij oude makerspagina's",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1798009784485,
+   "updatedAt": 1798009784485
+  }
+ ]
+}

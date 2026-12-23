@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-M46-20261223T071253",
+   "namespace": "dortus",
+   "value": "Verkooppagina: eerst nakijken wat er live staat; de kop was al de droom, de zin eronder niet",
+   "tags": [
+    "M46"
+   ],
+   "createdAt": 1798009973739,
+   "updatedAt": 1798009973739
+  }
+ ]
+}

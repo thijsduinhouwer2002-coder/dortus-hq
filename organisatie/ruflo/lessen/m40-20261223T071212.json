@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-m40-20261223T071212",
+   "namespace": "dortus",
+   "value": "Zoekvraag per taal: tik de vertaalde foutmelding uit Blenders eigen taalbestand in bij Google, Baidu en Yandex; Baidu antwoordt in UTF-8",
+   "tags": [
+    "m40"
+   ],
+   "createdAt": 1798009933082,
+   "updatedAt": 1798009933082
+  }
+ ]
+}
