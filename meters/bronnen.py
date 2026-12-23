@@ -111,6 +111,7 @@ BRONNEN = {
     "youtube-bone-heat": ("YouTube, lange film Bone Heat, link naar de gids (25 dec 15:00)", "dortus"),
     "youtube-bone-heat-bind": ("YouTube, lange film Bone Heat, link naar Click Bind (25 dec 15:00)", "dortus"),
     "yt-lang-figuur": ("YouTube, lange film eigen actiefiguur, robot (eind dec)", "dortus"),
+    "dortus-cj-yours": ("Click Joints-pagina: koopknop onder Will it work on your character (23 dec)", "dortus"),
     "yt-lang-vroid": ("YouTube, lange VRoid-film zonder stem (24 dec 13:30)", "dortus"),
     "yt-fab-robot": ("YouTube Short Robot, hero or henchman (24 dec 20:00)", "dortus"),
     "yt-schaal-2412": ("YouTube Short Schaal, link naar dortus.com/yt (24 dec)", "dortus"),
@@ -136,6 +137,7 @@ KNOPPEN = {
     "twijfel-demo": ("Twijfelblok: naar de Pro demo (11 dec)", False),
     "results-demo": ("Real results: naar de Pro demo (11 dec)", False),
     "gids-demo": ("Gids: naar de Pro demo (11 dec)", False),
+    "naar-resultaten": ("Click Joints-pagina: See the parts Pro made (23 dec)", False),
     "hulp-pro-rig": ("Hulppagina gratis: See what Pro does with a rig (23 dec)", False),
     "hulp-naar-pro": ("Hulppagina gratis: See what Pro does differently (23 dec)", False),
     "docs-naar-gids": ("Docs: eerste scherm naar de 4 stappen (11 dec)", False),
@@ -152,7 +154,7 @@ KNOPPEN = {
     "feedback-anders": ("Vraag gratis: iets anders", False),
     "feedback-tekst": ("Vraag gratis: tekst verstuurd (tekst zelf alleen in Amami, niet in de repo)", False),
 }
-PLEKKEN = {"docs-gif": "docs-gif", "already-free": "dortus-already-free", "onder-download": "dortus-free-kit-top"}
+PLEKKEN = {"docs-gif": "docs-gif", "already-free": "dortus-already-free", "onder-download": "dortus-free-kit-top", "yours": "dortus-cj-yours"}
 CSV = os.path.join(HIER, "bronnen.csv")
 MD = os.path.join(HIER, "bronnen.md")
 VERKOPEN = os.path.join(REPO, "organisatie", "meten", "verkopen.csv")

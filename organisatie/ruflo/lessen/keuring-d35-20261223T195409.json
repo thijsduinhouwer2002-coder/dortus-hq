@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keuring-d35-20261223T195409",
+   "namespace": "dortus",
+   "value": "Keuring /click-joints/: 'only the two elbows' is gemeten met Pro 1.2.21; hetzelfde kopersmodel gaf met 1.2.24 vier gewrichten, dus kijk bij elke meetzin naar de versie in uitslag.json",
+   "tags": [
+    "keuring-d35"
+   ],
+   "createdAt": 1798055649609,
+   "updatedAt": 1798055649609
+  }
+ ]
+}

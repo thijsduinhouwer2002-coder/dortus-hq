@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V1-20261223T195536",
+   "namespace": "dortus",
+   "value": "YouTube-storyboards op i.ytimg.com/sb/ zijn verboden in robots.txt: gebruik alleen /vi/<id>/oar2, hq1, hq2, hq3. Shorts lijken op AI door gelijke knippen, slogans en muziek uit code",
+   "tags": [
+    "V1"
+   ],
+   "createdAt": 1798055737167,
+   "updatedAt": 1798055737167
+  }
+ ]
+}

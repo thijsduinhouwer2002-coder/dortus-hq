@@ -1,0 +1,46 @@
+diff --git a/click-joints/index.html b/click-joints/index.html
+index cda250a..9dd72d5 100644
+--- a/click-joints/index.html
++++ b/click-joints/index.html
+@@ -110,7 +110,7 @@
+       <div class="pro-intro">
+         <p class="eyebrow">Click Joints Pro <span>Blender 4.2+ add-on</span></p>
+         <h1 id="kop">Your avatar.<br /><em>In moving parts.</em></h1>
+-        <p class="lead">Add joints to your VRoid, VRChat or Mixamo rig in one click. Preview the bend and export STL parts for 3D printing.</p>
++        <p class="lead">Your VRoid, VRChat or Mixamo character as a figure you can 3D print and pose. Pro reads its rig and adds joints in one click.</p>
+         <p class="pro-check">Results vary by model. Check every joint before printing, even if you see no warning.</p>
+       </div>
+       <figure class="demo" id="demo-pro">
+@@ -139,6 +139,32 @@
+       </div>
+     </section>
+ 
++    <section id="yours" aria-labelledby="yours-title">
++      <div class="section-head">
++        <h2 id="yours-title">Will it work on your character?</h2>
++        <p>Pro is made for two arms, two legs and a rig, about 25 cm or taller. This is what one click on <em>Figure from rig</em> did in our tests:</p>
++      </div>
++      <div class="works">
++        <div>
++          <h3>VRoid</h3>
++          <p>9 of 9 joints on one sample avatar. On another it placed 8 and skipped the neck, so the head stays fixed. Both 30 cm tall, in Blender 5.3.</p>
++        </div>
++        <div>
++          <h3>Mixamo</h3>
++          <p>7 of 9 joints on our test figure with a Mixamo rig: it skipped both hips. On one buyer&rsquo;s own model it placed only the two elbows.</p>
++        </div>
++        <div>
++          <h3>VRChat</h3>
++          <p>Tested on our own figure, not yet on an avatar bought on BOOTH. A long skirt or coat over the hips can leave no room for hip joints.</p>
++        </div>
++      </div>
++      <p class="qs-after"><a href="#results" data-umami-event="naar-resultaten" data-umami-event-pagina="click-joints" data-umami-event-plek="yours">See the parts Pro made</a>. No rig? Place joints yourself with the body-part buttons.</p>
++      <p class="qs-after"><strong>What you get:</strong> the Pro add-on for Blender 4.2 or newer. We recommend 4.5 or newer, because in 4.2 it can skip many joints. It saves one STL file per part. No 3D printer? A print service can print them. On Gumroad you pay once, every 1.x update is included, and you have 14 days to get your money back.</p>
++      <div class="cta left">
++        <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-cj-yours&amp;utm_medium=click-joints&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="yours">Get Pro Personal · $19</a>
++      </div>
++    </section>
++
+     <section id="quick-start" aria-labelledby="quick-start-title">
+       <div class="section-head">
+         <h2 id="quick-start-title">Quick Start</h2>
