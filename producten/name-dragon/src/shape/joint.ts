@@ -5,6 +5,12 @@ export const MAX_ANGLE = 25;
 /** Zoveel verder is er ruimte uitgesneden, zodat de uiterste stand ook vrij blijft. */
 const SPARE_ANGLE = 1.5;
 const ROUND = 64;
+/** Zo steil loopt het dak boven de ring omhoog. Per printlaag van 0,2 mm steekt het dan minder dan 0,3 mm uit. */
+const ROOF_SLOPE = 0.7;
+/** De pen loopt bovenaan over deze hoogte en breedte steil uit, tot het dak begint. */
+const NECK = 0.5;
+/** Zo dik blijft het dak op zijn dunste plek, aan de achterrand. */
+const LIP = 0.9;
 
 /**
  * De maten van één gewricht. Een pen hangt onder het dak van de voorste schakel, een ring aan de
@@ -34,11 +40,12 @@ export type Joint = {
 };
 
 export function joint(size: number, clearance: number): Joint {
-  const pin = Math.max(1.7, 2.5 * size);
-  const flare = clearance + Math.max(0.6, 0.9 * size);
-  const ring = pin + flare + clearance + Math.max(1.6, 2.6 * size);
-  const height = Math.max(3.8, 5.6 * size);
+  const pin = Math.max(2, 2.6 * size);
+  const flare = clearance + Math.max(1.4, 1.4 * size);
+  const ring = pin + flare + clearance + Math.max(1.6, 2.2 * size);
+  const height = Math.max(3.2, 3.8 * size);
   const round = ring + clearance + Math.max(1.4, 1.9 * size);
+  const roof = height + clearance;
   return {
     clearance,
     gap: clearance + 0.2,
@@ -48,15 +55,20 @@ export function joint(size: number, clearance: number): Joint {
     ring,
     height,
     round,
-    top: height + clearance + Math.max(3.2, 4 * size),
+    // Hoog genoeg voor het schuine dak, van de pen tot de achterrand.
+    top: Math.max(roof + 3.2, roof + 4 * size, roof + NECK + (round - pin - NECK) * ROOF_SLOPE + LIP),
     half: Math.max(round + 1.2, 11.2 * size),
     tongue: Math.max(3.8, 5.8 * size),
-    bevel: 1.7 * size,
+    // De ring loopt bijna tot het gat schuin toe. Zo sluit het dak erboven meteen aan op de pen, want
+    // een pen die lang los staat kan omvallen tijdens het printen.
+    bevel: Math.min(ring - pin - clearance - 0.6, height - 0.6),
   };
 }
 
 /** Schuine rand onderaan, want de eerste printlaag wordt vaak iets breder. */
 const BED = 0.4;
+/** De pen staat tijdens het printen even los, dus die houdt zoveel mogelijk vlak op het bed. */
+const PIN_BED = 0.25;
 
 const lathe = (profile: [number, number][], segments = ROUND) => new Flat([profile]).revolve(segments);
 
@@ -64,8 +76,8 @@ const lathe = (profile: [number, number][], segments = ROUND) => new Flat([profi
 export function pin(j: Joint): Solid {
   const wide = j.pin + j.flare, roof = j.height + j.clearance;
   return lathe([
-    [0, 0], [wide - BED, 0], [wide, BED], [wide, j.foot],
-    [j.pin, j.foot + j.flare], [j.pin, roof - 0.5], [j.pin + 0.5, roof], [j.pin + 0.5, roof + 0.6], [0, roof + 0.6],
+    [0, 0], [wide - PIN_BED, 0], [wide, PIN_BED], [wide, j.foot],
+    [j.pin, j.foot + j.flare], [j.pin, roof - NECK], [j.pin + NECK, roof + NECK], [j.pin + NECK, roof + NECK + 0.6], [0, roof + NECK + 0.6],
   ]);
 }
 
@@ -82,8 +94,10 @@ export function ring(j: Joint, reach: number): Solid {
   const tongue = new Flat([[
     [-y + BED, 0], [y - BED, 0], [y, BED], [y, h - b], [y - b, h], [-y + b, h], [-y, h - b], [-y, BED],
   ]]).extrude(reach).rotate(90, 0, 90);
+  // Net iets anders dan de buitenrand, anders liggen hun hoekpunten bij sommige maten precies op één lijn.
+  const flat = BED + 0.013;
   const bore = lathe([
-    [0, -1], [wide + BED, -1], [wide + BED, 0], [wide, BED], [wide, j.foot + slant],
+    [0, -1], [wide + flat, -1], [wide + flat, 0], [wide, flat], [wide, j.foot + slant],
     [hole, j.foot + slant + (wide - hole)], [hole, h - 0.5], [hole + 0.5, h], [hole + 0.5, h + 1], [0, h + 1],
   ]);
   return outer.add(tongue).subtract(bore);
@@ -93,14 +107,16 @@ export function ring(j: Joint, reach: number): Solid {
 export function pocket(j: Joint): Solid {
   const { clearance: c } = j;
   const r = j.ring + c + 0.02, roof = j.height + c;
+  // Het dak loopt vanaf de pen naar alle kanten schuin omhoog. Zo hangt nergens een laag los in de lucht.
+  const start = j.pin + NECK, low = roof + NECK;
+  const wall = j.height - j.bevel + c * 0.42;
+  // Hier komt de schuine kant van de wand het dak tegen.
+  const meet = (r + wall - low + ROOF_SLOPE * start) / (1 + ROOF_SLOPE);
   const around = lathe([
-    [0, -1], [r + BED, -1], [r + BED, 0], [r, BED], [r, j.height - j.bevel + c * 0.42], [r - j.bevel, roof], [0, roof],
+    [0, -1], [r + BED, -1], [r + BED, 0], [r, BED], [r, wall], [meet, wall + r - meet], [start, low], [0, low],
   ]);
-  // Boven de opening loopt het dak naar achteren schuin omhoog, dan hoeft er geen steun onder.
   const edge = j.round + 1;
-  const lip = 0.9, slope = 0.85;
-  const start = Math.max(j.pin + 1, j.round - (j.top - lip - roof) / slope);
-  const mouth = lathe([[0, -1], [edge, -1], [edge, roof + (edge - start) * slope], [start, roof], [0, roof]]);
+  const mouth = lathe([[0, -1], [edge, -1], [edge, low + (edge - start) * ROOF_SLOPE], [start, low], [0, low]]);
   const y = j.tongue / 2 + c;
   const beam = Flat.square([edge * 2, y * 2]).translate([0, -y]);
   const sweep: Flat[] = [];
