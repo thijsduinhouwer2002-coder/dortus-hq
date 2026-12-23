@@ -55,12 +55,12 @@ if SC=='kist':
     camkey([(0,(2.6,-9.5,2.4),(0,0,1.25),42),(44,(1.0,-8.4,2.0),(0,0,1.4),36),(90,(.4,-8.0,1.8),(0,0,1.6),34),(108,(.2,-8.2,1.8),(0,-.3,1.9),31),(140,(.2,-8.4,1.9),(0,0,1.6),34)])
 if SC=='groep':
     world((.13,.13,.24),.9); room(5,2,8)
-    P=[('oven',-6.6,1.2,2.7),('keg',-3.5,1.7,2.5),('fridge_B',0,2.4,3.6),('coffin',3.7,1.7,2.9),('armchair',6.8,1.2,2.7),
-       ('food_burger',-5.0,-2.1,1.9),('pumpkin_orange',-1.75,-2.5,1.9),('chest',1.5,-2.5,2.2),('stool',4.9,-2.1,1.9)]
-    ST=['FLESH','VENOM','VOID','FLESH','CANDY','FLESH','UNDEAD','FLESH','VENOM']; TT=['FANGS','SHARK','FANGS','NEEDLE','BLUNT','FANGS','FANGS','FANGS','SHARK']; EY=[2,3,2,6,2,2,1,2,2]
+    P=[('oven',-6.6,1.2,2.7),('keg',-3.5,1.7,2.5),('fridge_B',0,2.4,3.6),('coffin',3.9,1.5,2.9),('armchair',7.2,1.4,2.7),
+       ('food_burger',-6.0,-2.1,1.9),('pumpkin_orange',-3.1,-2.5,1.9),('chest',-.3,-2.7,2.2),('stool',2.3,-2.6,1.7),('lamp_table',6.0,-2.2,1.8)]
+    ST=['FLESH','VENOM','VOID','FLESH','CANDY','FLESH','UNDEAD','FLESH','VENOM','FLESH']; TT=['FANGS','SHARK','FANGS','NEEDLE','BLUNT','FANGS','FANGS','FANGS','SHARK','FANGS']; EY=[2,3,2,6,2,2,1,2,2,2]
     for i,(n,x,y,s) in enumerate(P):
-        r=mimic(n,(x,y,0),-x*1.8,s,style=ST[i],teeth=TT[i],eyes=EY[i],seed=i+2,pupil=['SLIT','ROUND','SLIT','GOAT','ROUND','SLIT','ROUND','SLIT','SLIT'][i])
-        w=30+[3,5,1,6,4,7,2,0,8][i]*7
+        r=mimic(n,(x,y,0),-x*1.8,s,style=ST[i],teeth=TT[i],eyes=EY[i],seed=i+2,pupil=['SLIT','ROUND','SLIT','GOAT','ROUND','SLIT','ROUND','SLIT','SLIT','ROUND'][i])
+        w=30+[3,5,1,6,4,7,2,0,8,5][i]*7
         line(r,[(0,'Disguise'),(w,'Wake'),(w+36,'Idle'),(130+i%3*4,'Hop'),(130+i%3*4+60,'Idle')] if i!=7 else [(0,'Disguise'),(w,'Wake'),(w+36,'Idle'),(150,'Chomp'),(178,'Idle')])
     warm((-7,-4,6),700,.6); warm((7,-4,6),700,.6,(1,.7,.45)); warm((0,-9,5),500,4,(1,.9,.8)); warm((0,5,6),350,.5,(.5,.4,1))
     camkey([(0,(0,-18.5,5.6),(0,0,1.5),36),(100,(0,-17.6,5.2),(0,0,1.5),36),(216,(0,-16.8,4.6),(0,0,1.6),36)])

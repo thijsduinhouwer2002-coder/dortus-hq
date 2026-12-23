@@ -8,3 +8,5 @@ Blender-add-on: elk voorwerp wordt een happend monster met botten en acht spelcl
 - `winkel/` winkelpagina en handleiding in het Engels.
 
 **Hoe het werkt:** het zoekt een hoogte met veel ruimte, snijdt het voorwerp daar in een glimlach door, en maakt langs de rand tandvlees, tanden en een keel die niet dieper gaan dan het voorwerp toelaat. De bovenkant scharniert achter. In de clip Disguise krimpt al het nieuwe tot een stipje binnenin, daarom zie je dan precies het oude voorwerp.
+
+**In een echte spelmotor:** `test/godot/` is een klein Godot-project. Zet er `chest_001.glb`, `stool_001.glb` en `food_burger_001.glb` in, draai Godot 4.5 eerst met `--headless --import` en dan gewoon. Het schrijft botten, clips en maat naar het scherm en bewaart vier beelden. Gedaan op 24 dec met GLB en FBX: goed.

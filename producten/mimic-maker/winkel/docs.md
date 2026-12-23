@@ -49,6 +49,7 @@ Hop stays on the spot: move the mimic from your own code. The bite in Chomp land
 - **Size:** the mouth, teeth, eyes and tongue of a simple prop add about 1,500 to 2,500 triangles on Low, 3,000 to 5,000 on Medium and 11,000 to 17,000 on High. The panel shows the total. Pick it under Look > Detail.
 - Big models of more than 60,000 faces take a few seconds. Then you press the cube button to rebuild.
 - Blender materials that glTF or FBX can't carry (procedural ones) won't show up in your game. That goes for any export from Blender.
+- **Tested in Godot 4.5** with GLB and FBX. Drag the file into your project; the clips are in the AnimationPlayer. Set Idle, Hop and Disguise to loop there. Not tested by us in Unity or Unreal.
 - The add-on works offline and collects nothing.
 
 Questions? thijs@dortus.com

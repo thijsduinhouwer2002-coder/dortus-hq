@@ -1,5 +1,5 @@
 import base64,json,subprocess
-L=[('chest','Chest'),('fridge_B','Fridge'),('food_burger','Burger'),('pumpkin_orange','Pumpkin'),('keg','Keg'),('armchair','Armchair'),('book_single','Book'),('gravestone','Gravestone')]
+L=[('chest','Chest'),('fridge_B','Fridge'),('food_burger','Burger'),('pumpkin_orange','Pumpkin'),('keg','Keg'),('armchair','Armchair'),('book_single','Book'),('stool','Stool')]
 P={n:dict(label=l,glb=base64.b64encode(open(f'd/{n}_001.glb','rb').read()).decode()) for n,l in L}
 subprocess.run('npx esbuild demo.js --bundle --minify --format=esm --outfile=demo.min.js --log-level=error',shell=True,check=True)
 js=open('demo.min.js').read().replace('</script','<\\/script')
