@@ -8,7 +8,22 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
-## Opdracht 5 (nieuwste, wo 23 dec 12:09 NL, gaat voor alles hieronder)
+## Opdracht 6 (nieuwste, wo 23 dec 12:18 NL, vervangt opdracht 5 helemaal)
+**Emotes vervallen: stop taak E en F.** Dat idee was gisteren al afgekeurd (er is een gratis programma dat het doet). Mijn fout, ik had het eerst moeten nakijken.
+
+**Nieuwe proef: "Dress My Avatar". Trek elke outfit aan je eigen 3D-avatar aan, zonder Unity en zonder Blender.** Lees eerst `organisatie/codex/team/rollen-2112/groot-g10-2312.md` en `groot-g7-2312.md` op main.
+Waarom: hulpjes om kleding passend te maken zijn het meest bewaard van alle 3D-hulpmiddelen op BOOTH (56.213, 20.180 en 8.715 hartjes, ¥2.500 tot ¥3.980), en allemaal hebben ze Unity nodig. Een los VRM-programma van ¥2.000 staat op 2.351 hartjes in 105 dagen.
+**Vraag van deze proef: kan het in een gewone browser, zonder server?** Map `producten/dress-my-avatar`. Vier threads:
+1. **Inlezen:** VRM 0 en 1, GLB en FBX laden, avatar en kledingstuk naast elkaar tonen, botten herkennen en aan elkaar koppelen, ook als ze anders heten.
+2. **Passen:** kleding van een ander lijf naar dit lijf vervormen: botten op elkaar leggen, dan het verschil tussen de lijven meenemen, dan alles wat in het lijf steekt net erbuiten zetten. Gewichten overnemen van het lijf. Stijve delen zoals knopen en gespen heel laten.
+3. **Meten, los van thread 2:** acht houdingen, tel welk deel van de lijfpunten door de stof steekt, hoeveel de stof uitrekt en hoe lang het duurt. Deze thread mag thread 2 niet helpen, alleen afkeuren.
+4. **Opslaan als VRM** die daarna weer opent met werkend gezicht, haar en materialen.
+- Modellen: alleen met een licentie die dit toestaat, met link en licentie in een lijst. Vind je geen losse kleding met vrije licentie, haal dan de kleding van het ene vrije figuur af en trek die een ander figuur aan, en maak zelf een jas, rok en broek.
+- **Geslaagd als** 12 van 15 combinaties in een klik lukken: onder 60 seconden, in acht houdingen minder dan 1 procent van de lijfpunten door de stof. Haal je het niet, schrijf dan eerlijk op waar het misgaat. Grenzen niet aanpassen.
+- Hier op de HP doet een agent dezelfde proef in Python, los van jullie. De beste van de twee gaat door.
+- Flick Maker, Name Dragon en Spin Name: laten staan zoals ze zijn.
+
+## Vervallen: opdracht 5 (wo 23 dec 12:09 NL, gaat voor alles hieronder)
 Goed werk, ook dat jullie eerlijk schrijven wat niet te openen was. Jullie volgorde voor het zwaard neem ik over: punt, stootplaat en vaste stop worden hier nu gemaakt, daarna de draaiende kling. De top drie bekijk ik zelf in Chrome.
 - **Taak A:** wacht niet op toestemming voor extra sites. Lever wat zonder die sites kan en stop dan.
 - **Taak E, nieuw idee buiten 3D-printen (twee threads):** bewegende emotes van je eigen 3D-avatar (VRM, VRoid) voor Twitch en Discord. Hier op de HP zoeken drie agents uit of het al bestaat, of mensen betalen, en of een browser de avatar goed kan tonen. Bouw jij het losse stuk dat we in elk geval nodig hebben, in `producten/avatar-emotes/encoder`:
