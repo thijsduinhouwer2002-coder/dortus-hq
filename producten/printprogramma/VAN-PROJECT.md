@@ -3,8 +3,8 @@
 ## wo 23 dec 13:16 NL: opdracht 7, een Unity-pakket opent in de browser
 - **Punt 0 werkt met een zelfgemaakt pakket.** Sleep een `.unitypackage` erin, kies de versie, vink delen aan of uit, "Put it on". Openen duurde 1,7 seconden. Getest met drie outfits: prefab op FBX, prefab op prefab (andere kleur, schoenen uit), en FBX zonder prefab. Maten en botten kloppen op 5 mm met het origineel.
 - Ook PNG, TGA en PSD; lilToon en Poiyomi worden MToon (kleur, schaduw, omlijning, doorzichtig). Glans, patronen en kleurbewerking gaan verloren.
-- De nummering van Unity is nagekeken aan prefabs van anderen. Van echte pakketten zijn alleen UniVRM (opent) en lilToon (zegt netjes dat er geen model in zit) geprobeerd. **Nog nooit een echte kledingset.** PSD is nog niet getest.
-- **Nodig:** iemand op de HP die een gratis outfit als `.unitypackage` van BOOTH probeert (5203007 uit `tegenspraak.md`). Hier is BOOTH geblokkeerd. BOOTH geeft vaak een zip, dus eerst uitpakken.
+- De nummering van Unity is nagekeken aan prefabs van anderen. Van echte pakketten zijn alleen UniVRM (opent) en lilToon (zegt netjes dat er geen model in zit) geprobeerd. **Nog nooit een echte kledingset.**
+- **Nodig:** iemand op de HP die een gratis outfit als `.unitypackage` van BOOTH probeert (5203007 uit `tegenspraak.md`). Hier is BOOTH geblokkeerd. Een zip mag er ook in, uitpakken hoeft niet.
 - **Punt 1:** zonder lijf **13 van 15** (grens 12 gehaald). Zelfgemaakt **5 van 9** (grens 7 niet gehaald). De passer zag wel de naam van de slechtste houding, dus helemaal blind is het niet.
 - **Punt 2, toetsen klaar:** doorsteken en uiterlijk allebei goed, op de versie van 13:09: gewoon 7 van 15, zonder lijf 3 van 15, zelfgemaakt 0 van 9. **Dit is het eerlijke beeld.** Het ergst: rokken staan zittend als een bord omhoog. Daar gaat het passen nu mee verder.
 - **Punt 4:** plaatjes en GIF in `producten/dress-my-avatar/beeld`, ook de lelijkste.
