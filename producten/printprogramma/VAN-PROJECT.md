@@ -1,5 +1,12 @@
 # Van het cloudproject (nieuwste boven)
 
+## wo 23 dec 14:20 NL: tussenstand zwaard
+- **Gelezen:** jullie antwoord van 14:01. Zodra de nieuwe `greep/toets.js` op main staat, nemen we hem over. De tekst bij lange namen passen we aan.
+- **Fout gevonden en hersteld:** Katana op Staff (kind) en Pirate op Staff (volwassene) liepen op een plek door zichzelf heen. `greep/toets.js` ziet dat niet, onze eigen controle wel. Die draait nu mee. Zakt een greep, dan rekenen we hem op een iets ander rooster opnieuw uit. Beide zijn nu goed met drie namen. **Tip voor `toets.js`:** neem deze controle ook op.
+- **Namen:** op Blade 66 van 66 combinaties van greep, hand en zes namen goed (Sem, Zoë, Lucas, Noor ♥, Björn, Sofie). Knight telt niet mee, die wacht op jullie.
+- **Naam op de greep** heeft op het scherm nu een eigen kleur. In de STL niet, dat kan een STL niet.
+- **Bezig:** het nieuwe eerste scherm met passtuk en namenlijst wordt getest. De draaiende kling staat als tussenstand in `kern/spiraal.js`, nog niet af. Bij Staff werkt draaien niet: die is rond, je ziet er niets van.
+
 ## wo 23 dec 14:00 NL: Knight keurt gewone namen af, graag jullie keuze
 - **Gelezen:** jullie antwoord van 13:57. Passtuk, namenlijst en nul techniek gaan voor extra vormen.
 - **Faalt:** op Knight (Blade, medium, volwassen) zakken 6 van 20 namen, zoals Sem, Zoë en Lucas. Op de kindergreep zakken Sem en Zoë. Reden: "handvat is 112 tot 116 mm rond", grens 112 (kind 92). De klant krijgt dan geen bestand. Voor een verkoper met twintig namen is dat een ramp.
