@@ -12,7 +12,7 @@ npm run build    # maakt dist/index.html, één bestand dat je kunt dubbelklikke
 | Map | Wat |
 |---|---|
 | `src/ui` | de pagina en het 3D-voorbeeld |
-| `src/ui/contract.ts` | wat de pagina van de vorm nodig heeft: de delen en hoe ze opengaan |
+| `src/ui/worker.ts` | rekent het doosje uit buiten de pagina om, zodat die niet hapert |
 | `src/shape` | het doosje met het doolhof |
 | `src/export` | STL |
 | `src/check` | controles: dicht, raakt niets, genoeg ruimte |

@@ -1,8 +1,8 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Model } from "../model";
-import type { Assembly } from "./contract";
+import type { Assembly } from "../shape";
+import { shade } from "./normals";
 import { Route } from "./path";
 
 const BED_SIZE = 256;
@@ -13,6 +13,15 @@ const TOP = 64;
 const BOTTOM = 88;
 
 export type View = "box" | "printer";
+/** Laat het deksel aan het eind nog een stukje zweven, zodat je ziet dat het los is. */
+function liftClear(path: Assembly["path"]): Assembly["path"] {
+  const end = path.at(-1);
+  return end ? [...path, { turn: end.turn, lift: end.lift + 14 }] : path;
+}
+
+/** Waar de camera naar kijkt en van hoe ver, zodat alles precies past. */
+type Frame = { center: THREE.Vector3; radius: number; distance: number };
+
 type PartMesh = THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>;
 
 /** Het 3D-voorbeeld: het doosje dat open en dicht gaat, of de delen zoals ze op het printbed liggen. */
@@ -34,7 +43,7 @@ export class Viewer {
   private goal = 0;
   private frame = 0;
   private lastTime = 0;
-  private framed: THREE.Sphere | undefined;
+  private framed: Frame | undefined;
 
   constructor(private readonly host: HTMLElement) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -78,11 +87,12 @@ export class Viewer {
     this.parts.clear();
     this.assembly = assembly;
     for (const part of model.parts) {
-      const indexed = new THREE.BufferGeometry();
-      indexed.setAttribute("position", new THREE.BufferAttribute(part.positions, 3));
-      indexed.setIndex(new THREE.BufferAttribute(part.indices, 1));
+      const { positions, normals } = shade(part, CREASE_ANGLE);
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      geometry.setAttribute("normal", new THREE.BufferAttribute(normals, 3));
       const mesh = new THREE.Mesh(
-        toCreasedNormals(indexed, CREASE_ANGLE),
+        geometry,
         new THREE.MeshStandardMaterial({ color: part.color, roughness: 0.6 }),
       );
       mesh.name = part.name;
@@ -93,7 +103,7 @@ export class Viewer {
       this.parts.add(mesh);
     }
     const box = this.box("box", 0);
-    this.route = new Route(assembly.path, box.isEmpty() ? 1 : (box.max.x - box.min.x) / 2);
+    this.route = new Route(liftClear(assembly.path), box.isEmpty() ? 1 : (box.max.x - box.min.x) / 2);
     this.place();
   }
 
@@ -128,19 +138,41 @@ export class Viewer {
 
   /** Zet alles schuin van voren in beeld. */
   resetView(): void {
-    const { center, radius } = this.sphere();
+    const { center, distance } = this.frameNow();
+    this.controls.target.copy(center);
+    this.camera.position.copy(center).addScaledVector(this.direction(), distance);
+    this.controls.update();
+    this.requestRender();
+  }
+
+  private direction(): THREE.Vector3 {
+    return (this.view === "box" ? new THREE.Vector3(0.12, -1, 0.42) : new THREE.Vector3(0.3, -1, 0.95)).normalize();
+  }
+
+  /** Kleinste afstand waarbij de hele doos om het model binnen het vrije deel van het beeld valt. */
+  private fit(box: THREE.Box3): Frame {
+    const center = box.getCenter(new THREE.Vector3());
     const { clientHeight } = this.host;
     const free = clientHeight > 0 ? Math.max(0.4, (clientHeight - TOP - BOTTOM) / clientHeight) : 1;
     const half = Math.tan(THREE.MathUtils.degToRad(this.camera.fov) / 2);
-    const vertical = Math.atan(half * free);
-    const horizontal = Math.atan(half * this.camera.aspect);
-    const distance = (radius * 1.08) / Math.sin(Math.min(vertical, horizontal));
-    const direction =
-      this.view === "box" ? new THREE.Vector3(0.12, -1, 0.42) : new THREE.Vector3(0.3, -1, 0.95);
-    this.controls.target.copy(center);
-    this.camera.position.copy(center).addScaledVector(direction.normalize(), distance);
-    this.controls.update();
-    this.requestRender();
+    const back = this.direction();
+    const right = new THREE.Vector3(0, 0, 1).cross(back).normalize();
+    const up = back.clone().cross(right);
+    let distance = 0;
+    for (let i = 0; i < 8; i++) {
+      const corner = new THREE.Vector3(
+        i & 1 ? box.max.x : box.min.x,
+        i & 2 ? box.max.y : box.min.y,
+        i & 4 ? box.max.z : box.min.z,
+      ).sub(center);
+      const near = corner.dot(back);
+      distance = Math.max(
+        distance,
+        near + Math.abs(corner.dot(up)) / (half * free),
+        near + Math.abs(corner.dot(right)) / (half * this.camera.aspect * 0.92),
+      );
+    }
+    return { center, distance, radius: box.getBoundingSphere(new THREE.Sphere()).radius };
   }
 
   private meshes(): PartMesh[] {
@@ -173,17 +205,19 @@ export class Viewer {
     return box;
   }
 
-  /** Bol om het model. Bij het doosje groeit die gelijkmatig mee met het openen, zodat het beeld niet schokt. */
-  private sphere(): THREE.Sphere {
+  /** Bij het doosje groeit het kader gelijkmatig mee met het openen, zodat het beeld niet schokt. */
+  private frameNow(): Frame {
     const still = this.box(this.view, 0);
-    if (still.isEmpty()) return new THREE.Sphere(new THREE.Vector3(0, 0, 40), 60);
-    const low = still.getBoundingSphere(new THREE.Sphere());
+    if (still.isEmpty()) return { center: new THREE.Vector3(0, 0, 40), distance: 300, radius: 60 };
+    const low = this.fit(still);
     if (this.view === "printer") return low;
-    const high = this.box("box", 1).getBoundingSphere(new THREE.Sphere());
+    const high = this.fit(this.box("box", 1));
     const f = THREE.MathUtils.smoothstep(this.progress, 0, 1);
-    low.center.lerp(high.center, f);
-    low.radius += (high.radius - low.radius) * f;
-    return low;
+    return {
+      center: low.center.lerp(high.center, f),
+      distance: low.distance + (high.distance - low.distance) * f,
+      radius: low.radius + (high.radius - low.radius) * f,
+    };
   }
 
   private place(): void {
@@ -205,13 +239,13 @@ export class Viewer {
     }
     this.bed.visible = this.view === "printer";
 
-    const now = this.sphere();
+    const now = this.frameNow();
     if (this.framed && this.parts.children.length > 0) {
       const offset = this.camera.position.clone().sub(this.controls.target);
       this.controls.target.add(now.center).sub(this.framed.center);
       this.camera.position
         .copy(this.controls.target)
-        .addScaledVector(offset, now.radius / this.framed.radius);
+        .addScaledVector(offset, now.distance / this.framed.distance);
       this.controls.update();
     }
     this.framed = this.parts.children.length > 0 ? now : this.framed;
@@ -219,7 +253,7 @@ export class Viewer {
     this.requestRender();
   }
 
-  private placeSun({ center, radius }: THREE.Sphere): void {
+  private placeSun({ center, radius }: Frame): void {
     this.sun.target.position.copy(center);
     this.sun.position.copy(center).add(new THREE.Vector3(-1, -1.3, 2).multiplyScalar(radius * 2));
     const shadow = this.sun.shadow.camera;

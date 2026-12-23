@@ -1,14 +1,16 @@
-import { defaultValues, type Exporter, type Model, type Setting, type Values } from "../model";
-import type { GiftText, Shape } from "./contract";
+import { modelToStl } from "../export/stl";
+import type { Model, Setting, Values } from "../model";
+import type { GiftText } from "../shape";
+import { Maker, type Info } from "./maker";
 import { Viewer, type View } from "./viewer";
 
-/** Kleuren van het voorbeeld: het deksel, het doosje en de letters. */
+/** Kleuren van het voorbeeld: het deksel en het doosje, met een achtergrond die erbij past. */
 const WRAPS = [
-  { name: "Raspberry", moving: "#c8274f", still: "#f6dfc4", text: "#fff4e6", stage: "#f7d5d6" },
-  { name: "Pine", moving: "#1f6b4f", still: "#f0d9a8", text: "#fbe9c0", stage: "#cfe5d6" },
-  { name: "Midnight", moving: "#27407f", still: "#f3c14b", text: "#ffd873", stage: "#cfdaf0" },
-  { name: "Tangerine", moving: "#ef7a2f", still: "#fff1dc", text: "#fffaf0", stage: "#fde0bf" },
-  { name: "Lilac", moving: "#8a6fd1", still: "#fbe37a", text: "#fff3b8", stage: "#e3daf6" },
+  { name: "Raspberry", moving: "#c8274f", still: "#f6dfc4", stage: "#f7d5d6" },
+  { name: "Pine", moving: "#1f6b4f", still: "#f0d9a8", stage: "#cfe5d6" },
+  { name: "Midnight", moving: "#27407f", still: "#f3c14b", stage: "#cfdaf0" },
+  { name: "Tangerine", moving: "#ef7a2f", still: "#fff1dc", stage: "#fde0bf" },
+  { name: "Lilac", moving: "#8a6fd1", still: "#fbe37a", stage: "#e3daf6" },
 ];
 
 const LEVELS = ["Easy", "Medium", "Hard"];
@@ -28,34 +30,70 @@ export function fileName(name: string): string {
   return safe ? `maze-gift-${safe}` : "maze-gift";
 }
 
-export async function startApp(host: HTMLElement, shape: Shape, exporters: Exporter[]): Promise<void> {
+export async function startApp(host: HTMLElement): Promise<void> {
   const text: GiftText = { name: "Emma", message: "" };
-  let generator = shape.mazeGift(text);
-  const values: Values = defaultValues(generator);
   let wrap = WRAPS[0]!;
   let model: Model = { parts: [] };
   let moving: string[] = [];
   let timer = 0;
+  let current = false;
   let touched = false;
+  let isOpening = false;
 
   const stage = element("section", { className: "stage", ariaLabel: "3D preview" });
   const message = element("p", { className: "message", role: "alert" });
-  const downloads = element("div", { className: "downloads" });
+  const downloadButton = element("button", { type: "button", className: "download", disabled: true }, "Download STL");
   const form = element("form", { className: "panel" });
   form.addEventListener("submit", (event) => event.preventDefault());
+  downloadButton.addEventListener("click", download);
+  form.append(
+    element(
+      "header",
+      {},
+      element("p", { className: "brand" }, "Maze Gift"),
+      element("h1", {}, "A gift box with a maze for a lock"),
+      element("p", { className: "lead" }, "The lid only comes off when they find the way through."),
+    ),
+    message,
+    element("div", { className: "downloads" }, downloadButton),
+  );
   host.append(stage, form);
+  host.style.setProperty("--stage", wrap.stage);
+
+  const waiting = element("p", { className: "waiting" }, "Making your box");
+  stage.append(waiting);
+
+  let maker: Maker;
+  let info: Info;
+  try {
+    maker = new Maker();
+    info = await maker.ready;
+  } catch (error) {
+    console.error(error);
+    waiting.remove();
+    message.textContent = "This page could not start. Reload it or try another browser.";
+    return;
+  }
+  const values: Values = Object.fromEntries(info.settings.map((s) => [s.key, s.default]));
+
+  message.before(
+    textField("Name on the box", "name", info.maxName, "Emma"),
+    textField("Message on top (optional)", "message", info.maxMessage, "Happy birthday"),
+    levelPicker(),
+    wrapPicker(),
+    sizeSettings(),
+  );
+  form.append(howTo());
 
   const viewer = createViewer(stage);
   const openButton = element("button", { type: "button", className: "open" }, "Open the box");
   const scrub = element("input", { type: "range", min: "0", max: "1000", value: "0", ariaLabel: "How far the box is open" });
   const player = element("div", { className: "player" }, openButton, scrub);
-  let isOpening = false;
-
   if (viewer) {
     stage.append(viewPicker(viewer), player);
     openButton.addEventListener("click", () => {
       touched = true;
-      viewer.play(isOpening ? 0 : 1);
+      play(isOpening ? 0 : 1);
     });
     scrub.addEventListener("input", () => {
       touched = true;
@@ -66,52 +104,33 @@ export async function startApp(host: HTMLElement, shape: Shape, exporters: Expor
       if (!playing) isOpening = progress > 0.5;
       openButton.textContent = isOpening ? "Close the box" : "Open the box";
     };
-    const play = viewer.play.bind(viewer);
-    viewer.play = (goal) => {
-      isOpening = goal === 1;
-      play(goal);
-    };
   }
 
-  form.append(
-    element(
-      "header",
-      {},
-      element("p", { className: "brand" }, "Maze Gift"),
-      element("h1", {}, "A gift box with a maze for a lock"),
-      element("p", { className: "lead" }, "The lid only comes off when they find the way through."),
-    ),
-    textField("Name on the box", "name", shape.maxName, "Emma"),
-    textField("Message on top (optional)", "message", shape.maxMessage, "Happy birthday"),
-    levelPicker(),
-    wrapPicker(),
-    sizeSettings(),
-    message,
-    downloads,
-    howTo(),
-  );
+  maker.onBuilt = ({ model: built, assembly }) => {
+    const first = waiting.isConnected;
+    waiting.remove();
+    model = built;
+    moving = assembly.moving;
+    paint();
+    viewer?.setModel(model, assembly);
+    message.textContent = "";
+    settle(true);
+    if (!first) return;
+    viewer?.resetView();
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTimeout(() => !touched && play(1), 900);
+    }
+  };
+  maker.onError = (reason) => {
+    waiting.remove();
+    message.textContent = reason;
+    settle(false);
+  };
+  request();
 
-  for (const exporter of exporters) {
-    const button = element("button", { type: "button", className: "download" }, exporter.label);
-    button.addEventListener("click", () => void download(exporter, button));
-    downloads.append(button);
-  }
-
-  setUsable(false);
-  stage.classList.add("loading");
-  try {
-    await shape.ready;
-  } catch (error) {
-    console.error(error);
-    message.textContent = "This page could not start. Reload it or try another browser.";
-    return;
-  } finally {
-    stage.classList.remove("loading");
-  }
-  rebuild();
-  viewer?.resetView();
-  if (viewer && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    setTimeout(() => !touched && viewer.play(1), 900);
+  function play(goal: 0 | 1): void {
+    isOpening = goal === 1;
+    viewer?.play(goal);
   }
 
   function viewPicker(target: Viewer): HTMLElement {
@@ -150,7 +169,7 @@ export async function startApp(host: HTMLElement, shape: Shape, exporters: Expor
       values.difficulty = index + 1;
       schedule();
     });
-    const seed = generator.settings.find((s) => s.key === "seed")!;
+    const seed = info.settings.find((s) => s.key === "seed")!;
     const button = element("button", { type: "button", className: "quiet" }, "New maze");
     button.addEventListener("click", () => {
       const old = values.seed;
@@ -174,7 +193,7 @@ export async function startApp(host: HTMLElement, shape: Shape, exporters: Expor
   }
 
   function sizeSettings(): HTMLElement {
-    const shown = generator.settings.filter((s) => s.key !== "seed" && s.key !== "difficulty");
+    const shown = info.settings.filter((s) => s.key !== "seed" && s.key !== "difficulty");
     return element("details", {}, element("summary", {}, "Size and fit"), ...shown.map(slider));
   }
 
@@ -199,64 +218,44 @@ export async function startApp(host: HTMLElement, shape: Shape, exporters: Expor
       { className: "steps" },
       element("li", {}, "Print the parts as they lie in the file."),
       element("li", {}, "Put your gift inside."),
-      element("li", {}, "Close the lid by going through the maze backwards. Drag the bar under the preview to see the way."),
+      element("li", {}, "Hold the lid so the name is above the opening in the rim, then go through the maze backwards. Drag the bar under the preview to see the way."),
     );
   }
 
+  /** De download hoort altijd bij wat er is ingevuld, dus die wacht tot het nieuwe doosje klaar is. */
   function schedule(delay = 0): void {
+    current = false;
+    downloadButton.disabled = true;
     clearTimeout(timer);
-    timer = window.setTimeout(rebuild, delay);
+    timer = window.setTimeout(request, delay);
   }
 
-  function rebuild(): void {
-    clearTimeout(timer);
+  function request(): void {
     timer = 0;
-    try {
-      const clean = { name: text.name.trim(), message: text.message.trim() };
-      generator = shape.mazeGift(clean);
-      const built = generator.build({ ...values });
-      const assembly = shape.assembly(clean, { ...values });
-      model = built;
-      moving = assembly.moving;
-      viewer?.setModel(model, assembly);
-      paint();
-      message.textContent = "";
-      setUsable(true);
-    } catch (error) {
-      console.error(error);
-      message.textContent = error instanceof Error ? error.message : "This does not work. Try another name or size.";
-      setUsable(false);
-    }
+    current = true;
+    maker.request({ text: { name: text.name.trim(), message: text.message.trim() }, values: { ...values } });
   }
 
-  function setUsable(usable: boolean): void {
-    for (const button of downloads.querySelectorAll("button")) button.disabled = !usable;
+  function settle(usable: boolean): void {
+    if (current) downloadButton.disabled = !usable;
   }
 
   function paint(): void {
     host.style.setProperty("--stage", wrap.stage);
     for (const part of model.parts) {
-      part.color = /name|message|text|letter/i.test(part.name)
-        ? wrap.text
-        : moving.includes(part.name) ? wrap.moving : wrap.still;
+      part.color = moving.includes(part.name) ? wrap.moving : wrap.still;
       viewer?.setColor(part.name, part.color);
     }
   }
 
-  async function download(exporter: Exporter, button: HTMLButtonElement): Promise<void> {
-    if (timer) rebuild();
-    if (button.disabled) return;
-    button.disabled = true;
+  function download(): void {
     try {
-      const url = URL.createObjectURL(await exporter.export(model));
-      element("a", { href: url, download: `${fileName(text.name)}.${exporter.extension}` }).click();
+      const url = URL.createObjectURL(modelToStl(model));
+      element("a", { href: url, download: `${fileName(text.name)}.stl` }).click();
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
-      message.textContent = "";
     } catch (error) {
       console.error(error);
       message.textContent = "The file could not be made. Please try again.";
-    } finally {
-      button.disabled = false;
     }
   }
 }
