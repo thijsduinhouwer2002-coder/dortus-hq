@@ -70,5 +70,13 @@
     "url": "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/beta/clothes/whitehoodie_tpose.glb",
     "sha256": "e4880d07f783d8a85e1e569b99f81ffc549c41a396d4e240a84842d638843da8",
     "license": "niet vastgesteld voor dit losse bestand, alleen lokaal testen"
+  },
+  {
+    "role": "fbx",
+    "name": "MoonGirl.fbx",
+    "file": "MoonGirl.fbx",
+    "url": "https://raw.githubusercontent.com/madjin/100avatars/8537d8c12771245c2b6563836d77b7e052881e42/100Avatars_177/100Avatars_177_MoonGirl.fbx",
+    "sha256": "7eca86ded1e3bf5589e9eb87d4cc28a290e3a6de4c16ecc8acf4c7bbc6726198",
+    "license": "README van Polygonal Mind: vrij te gebruiken en aan te passen, niet ongewijzigd verkopen"
   }
 ]
