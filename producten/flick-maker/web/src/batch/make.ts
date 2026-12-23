@@ -64,6 +64,8 @@ export async function makeBatch(
       rows.push([file.name, "", `Print one for every ${flavor.nameOn}`]);
     }
     const own = result.files.filter((file) => !file.shared);
+    // Anders telt een naam als gemaakt terwijl hij in geen enkel bestand staat.
+    if (own.length === 0) throw new Error(`No file of its own for ${name}`);
     for (const { name: part, bytes } of own) {
       const file = numberedFileName(index, names.length, own.length > 1 ? part.replace(/\.stl$/, "") : name);
       await writer.add(file, bytes);
