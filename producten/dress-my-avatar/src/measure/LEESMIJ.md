@@ -25,7 +25,7 @@
 
 ## Uiterlijk: drie losse toetsen
 In `looks.ts`. Ze veranderen niets aan de uitslag op doorsteken, die blijft er los naast staan.
-- **Rok als bord:** deel van de rok dat bij het zitten plat of omhoog staat, terwijl er binnen 5 cm geen lijf is. Telt voor alles wat om beide benen samen hangt, dus ook een lange trui.
+- **Rok als bord:** deel van de rok dat bij het zitten plat of omhoog staat, terwijl er binnen 5 cm geen lijf is. Telt voor alles wat om beide benen samen hangt, dus ook een lange jas, als het minstens 5 cm onder het kruis doorloopt.
 - **Trekt bij schouder:** deel van de stof rond de schouders dat meer dan 1,5 keer zo ver rekt als de rest van het kledingstuk. Een groter lijf telt dus niet als trekken.
 - **Stof door stof:** deel van de stof dat door andere stof steekt. Wat in het origineel in de ruststand al door elkaar zat, zoals knopen, telt niet mee.
 
