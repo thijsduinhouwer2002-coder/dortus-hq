@@ -31,7 +31,14 @@ export const boog = (a: V3, stuur: V3, b: V3, ra: number, rb: number, stappen = 
     const t = i / stappen, u = (i + 1) / stappen;
     return staaf(punt(t), punt(u), ra + (rb - ra) * t, ra + (rb - ra) * u);
   });
+  // Ver weg hoeft de afstand niet precies: dan is de bol om de hele boog genoeg.
+  const c = punt(0.5);
+  let ver = 0;
+  for (let i = 0; i <= stappen; i++) ver = Math.max(ver, Math.hypot(...punt(i / stappen).map((v, k) => v - c[k]!)));
+  ver += Math.max(ra, rb);
   return (x, y, z) => {
+    const grof = Math.hypot(x - c[0], y - c[1], z - c[2]) - ver;
+    if (grof > 6) return grof;
     let best = Infinity;
     for (const deel of delen) best = Math.min(best, deel(x, y, z));
     return best;

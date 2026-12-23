@@ -1,6 +1,6 @@
 import { checkModel } from "./check";
 import { Lijf, naarDeel } from "./kern";
-import { maakSkelet, type Skelet } from "./skelet";
+import { bedstand, maakSkelet, type Skelet } from "./skelet";
 import { negen } from "./negen";
 
 /**
@@ -124,14 +124,19 @@ for (const { nummer, keuze } of negen) {
   const uitEen = s.stukken.filter((d) => d.lijf.decompose().length !== 1).map((d) => d.naam);
   const dozen = s.stukken.map((d) => d.lijf.boundingBox());
   const maat = [0, 1, 2].map((i) => Math.max(...dozen.map((d) => d.max[i]!)) - Math.min(...dozen.map((d) => d.min[i]!)));
+  // Ook in de bocht waarin hij op een bed van 256 mm past, moet alles los van elkaar liggen.
+  const bed = bedstand(s);
+  const opBed = bed && checkModel({ parts: bed.lijven.map((l, i) => naarDeel(delen[i]!.name, l)) }, {});
   const d = draaien(s), st = steun(s), t = uittrekken(s);
   const fouten = net.issues.filter((i) => i.severity === "error");
-  const goed = net.ok && !uitEen.length && d.geraakt === 0 && st.fout === 0 && t.los === 0;
+  const bedGoed = !!opBed && opBed.issues.every((i) => i.problem !== "clearance" && i.problem !== "touching" && i.problem !== "enclosed");
+  const goed = net.ok && bedGoed && !uitEen.length && d.geraakt === 0 && st.fout === 0 && t.los === 0;
   allesGoed &&= goed;
   console.log([
     `== ${nummer} ${JSON.stringify(keuze)} ${goed ? "GOED" : "NIET GOED"}`,
     `maat ${maat.map((v) => v.toFixed(0)).join(" x ")} mm, ${delen.length} delen`,
     `dicht: ${net.ok ? "ja" : "nee"}, kleinste ruimte stil ${net.clearance?.toFixed(3)} mm ${fouten.slice(0, 3).map((i) => i.message).join(" ")} ${uitEen.length ? "uit losse stukken: " + uitEen.join(", ") : ""}`,
+    `op een bed van 256 mm: ${bed ? `ja, bocht van ${bed.hoek} graden per gewricht, kleinste ruimte ${opBed!.clearance?.toFixed(3)} mm` : "nee"}`,
     `draaien: ${d.geraakt} van ${d.standen} standen raken ${[...d.paren].join("; ")}, kleinste ruimte ${d.kleinst.toFixed(3)} mm (${d.waar})`,
     `steun: ${st.fout} lagen steken te ver uit, ${st.plekken.slice(0, 6).map((p) => `${p.vlak.toFixed(2)} mm2 ${p.waar}`).join("; ")}`,
     `uittrekken: ${t.los} van ${s.assen.length * 78} pogingen kwam los, meeste speling ${t.verst.toFixed(1)} mm`,

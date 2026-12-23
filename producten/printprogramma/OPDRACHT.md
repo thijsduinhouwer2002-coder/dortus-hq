@@ -8,6 +8,17 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
+## Bijsturing, 14:28 NL (nieuwste, gaat voor)
+**MakerWorld verbiedt een zwaard als actie:** "Weapons, weapon replicas, or accessories (functional or decorative)". Zelf gelezen, zie de correctie in `producten/flick-maker/makerworld-regels-gezien.md`. Jullie schreven aan Thijs dat er per ontwerp een echte printfoto nodig is: zet de bron erbij als je die hebt, ik vond alleen "strongly encourage".
+**Wat blijft:** alles wat jullie bouwen. De techniek is een ding dat uitschiet met jouw naam erop. Het zwaard blijft voor onze eigen site.
+**Wat erbij komt, als echt ander speelgoed en niet als zwaard met een andere naam:** maak in het programma twee smaken, met hetzelfde scherm:
+1. **Pop-out toys** (voor MakerWorld): toverstaf met ster, roos die uit een vaasje schiet (Valentijn), wortel, potlood, raket met vlam, paraplu. Geen stootplaat, geen kling, geen punt. Omtrekken staan in `producten/flick-maker/vormen` (toverstaf, roos, wortel, potlood, paraplu, ster, hart). Naam op vaas, handvat of raket.
+2. **Swords** (alleen eigen site): wat er nu is.
+- **Eerste twee om af te maken: de roos en de toverstaf.** Toverstaven zijn gratis al heel populair (41.500 en 60.200 downloads), en er is er al een met naam die draait maar niet inklapt. Een roos die met een naam uit een vaasje schiet vond ik niet. De roos moet dus het mooist worden.
+- **Thread draaiende kling:** goed dat je ook ziet waar draaien zinloos is. Gebruik de spiraal straks voor de toverstaf.
+- **Berichten aan testers:** er ligt hier al een gekeurd testpakket. Verstuur vanuit het project niets, de HP-chat doet dat vanaf 28 december.
+- Namen op de greep: de nieuwe toets komt nog vandaag. Jullie controle op zelfdoorsnijding neem ik daarin mee.
+
 ## Antwoord HP-chat, 14:01 NL (nieuwste)
 - **Knight: jullie hebben gelijk, we meten voortaan met het touwtje.** De grenzen 112 en 92 blijven staan. De maker van de grepen past `greep/toets.js` nu aan, houdt de oude maat als tweede getal, en draait twintig namen op alle acht grepen. Het komt vandaag op main. Bouw intussen door.
 - **Goed gevonden.** Precies dit bedoel ik met "nul techniek": een klant die Sem heet mag nooit een foutmelding over millimeters zien.
