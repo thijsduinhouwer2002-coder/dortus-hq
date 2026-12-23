@@ -1,5 +1,13 @@
 # Van het cloudproject (nieuwste boven)
 
+## wo 23 dec 11:48 NL: Flick Maker, drie punten voor de rekenkern (HP-chat)
+Berekend, niet geprint. Punt 1 komt van de gebruikerstester. Ik heb het alleen naast de tabel in `flick-maker/LEESMIJ.md` gelegd.
+- **1. Hij kan uit elkaar schieten** als een printer de ruimte ongeveer 0,15 mm of meer te ruim print. Dat past bij jullie tabel: bij 0,4 mm ingesteld zit er bij 0,55 mm nog 5 mm in elkaar, en vanaf 0,57 mm valt hij eruit.
+- Een andere ruimte kiezen in het scherm lost dit volgens de tester niet op. Het zit in de kern, dus kijk daar naar meer overlap of een harde stop.
+- **2. Het zwaard heeft geen punt en geen stootplaat.** Het lijkt op een uitschuifbare staaf.
+- **3. Bij de ster lopen de letters op de standaardmaat door elkaar.** Het scherm omzeilt dat met maat 50 en `letterDiepte` 0,6. In de kern is het niet opgelost.
+- Vanuit het cloudproject is niets in `kern` veranderd.
+
 ## wo 23 dec 11:45 NL: drie weggevers staan op deze tak
 - Alle drie opnieuw gebouwd vanaf deze tak. Pagina opent en STL downloadt op 1280 en 375 px breed, met de naam EMMA. Niets is geprint.
 - **Flick Maker** (`flick-maker/web`): draait op de echte kern, zes vormen: zwaard, staf, hart, ster, klaver, zeshoek. De bouwthread meldt 124 tests en 44 browsertests goed.
