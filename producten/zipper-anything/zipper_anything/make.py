@@ -6,6 +6,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
+from mathutils.kdtree import KDTree
 from mathutils.interpolate import poly_3d_calc
 
 from . import hardware, nodes, route as rt, shell
@@ -255,6 +256,13 @@ def zip_up(context, obj, look=None, line=None):
             if inner is not None:
                 inner.location = place
                 bend_along(obj, inner)
+        elif look["inside"] == "BALLS":
+            inner = balls(mesh, bvh, route, look, med, obj.name + " Inside")
+            if inner is None:
+                look["told"].append("There is no room for balls in this model")
+            else:
+                inner.location = place
+                bend_along(obj, inner)
         elif look["inside"] == "OBJECT" and look["inside_object"] is not None:
             inner = fitted(look["inside_object"], lo, hi, place, obj.name + " Inside", context, route,
                            look["thickness"] * 2)
@@ -277,6 +285,9 @@ def bend_along(obj, new):
         return
     for g in obj.vertex_groups:
         new.vertex_groups.new(name=g.name)
+    for ball in RIDES.pop(new.name, ()):
+        for group, weight, points in ball:
+            new.vertex_groups[group].add(points, weight, "REPLACE")
     for i, m in enumerate(mods):
         copy = new.modifiers.new(m.name, m.type)
         for prop in m.bl_rna.properties:
@@ -500,6 +511,100 @@ def shrunk_copy(mesh, bvh, route, look, med, name):
     me.materials.append(hardware.material(name, look["inside_color"], 0.0, 0.35))
     me.materials[-1]["uz_role"] = "inside"
     return bpy.data.objects.new(name, me)
+
+
+BALL_COLORS = (("Red", (0.85, 0.05, 0.06, 1)), ("Yellow", (0.98, 0.62, 0.02, 1)), ("Blue", (0.03, 0.22, 0.80, 1)),
+               ("Green", (0.05, 0.50, 0.12, 1)), ("Pink", (0.95, 0.22, 0.48, 1)))
+
+
+def balls(mesh, bvh, route, look, med, name):
+    """Colorful balls packed behind the opening. They stay inside the model."""
+    rng = np.random.default_rng(3)
+    half = float(np.median(route.half)) * look["width"]
+    big = min(half * 0.30, route.length / 14)
+    skin = look["thickness"] * 1.6
+    lo, hi = route.p.min(0) - half * 2.4, route.p.max(0) + half * 2.4
+
+    def room(p):
+        """Space around a point up to the skin; below zero is outside."""
+        spot, normal, _i, dist = bvh.find_nearest(Vector(p))
+        if spot is None:
+            return -1.0
+        return (dist if (Vector(p) - spot).dot(normal) < 0 else -dist) - skin
+
+    def close(points):
+        f = rt.field(route, points)
+        wide = f["half"] * look["width"]
+        return (f["dist"] < wide * 2.3) & (f["h"] < 0) & (f["h"] > -wide * 1.7)
+
+    # stacked like oranges in a shop, turned a little so no rows show
+    n = np.ceil((hi - lo) / (2 * big)).astype(int) + 3
+    if n.prod() > 400000:
+        return None
+    i, j, k = np.meshgrid(*[np.arange(-1, x) for x in (n * (1, 1.2, 1.3)).astype(int)], indexing="ij")
+    grid = np.stack([2 * i + (j + k) % 2, np.sqrt(3) * (j + (k % 2) / 3), 2 * np.sqrt(6) / 3 * k], -1)
+    grid = grid.reshape(-1, 3) * big * 0.99
+    turn = np.array(Matrix.Rotation(0.5, 3, "X") @ Matrix.Rotation(0.35, 3, "Z"))
+    middle = (lo + hi) / 2
+    grid = (grid - grid.mean(0)) @ turn.T + middle
+    grid = grid[close(grid)]
+    put, size = [], []
+    for p in grid:
+        free = room(p)
+        if free > big * 0.80:
+            put.append(p)
+            size.append(min(big * 0.97, free))
+    # smaller ones fill the gaps along the skin
+    tries = rng.uniform(lo, hi, (6000, 3))
+    tries = tries[close(tries)]
+    for p in tries:
+        if len(put) > 700:
+            break
+        free = room(p)
+        if free < big * 0.35:
+            continue
+        if put:
+            free = min(free, float((np.linalg.norm(np.array(put) - p, axis=1) - np.array(size)).min()))
+        if free > big * 0.35:
+            put.append(p)
+            size.append(min(free, big * 0.9))
+    if len(put) < 3:
+        return None
+    one = bmesh.new()
+    bmesh.ops.create_icosphere(one, subdivisions=3 if len(put) < 250 else 2, radius=1.0)
+    ball = np.array([v.co for v in one.verts])
+    tri = np.array([[v.index for v in fc.verts] for fc in one.faces])
+    one.free()
+    put, size = np.array(put), np.array(size)
+    co = (ball[None] * size[:, None, None] + put[:, None]).reshape(-1, 3)
+    faces = (tri[None] + (np.arange(len(put)) * len(ball))[:, None, None]).reshape(-1, 3)
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(co.tolist(), [], faces.tolist())
+    for color, value in BALL_COLORS:
+        me.materials.append(hardware.material("Zipper Ball " + color, value, 0.0, 0.28, keep=True))
+    kind = np.repeat(rng.integers(0, len(BALL_COLORS), len(put)), len(tri))
+    me.polygons.foreach_set("material_index", kind.astype(np.int32))
+    me.polygons.foreach_set("use_smooth", np.ones(len(faces), bool))
+    new = bpy.data.objects.new(name, me)
+    if look["follow"]:
+        ride(mesh, new, put, len(ball))
+    return new
+
+
+def ride(mesh, new, put, each):
+    """Every ball follows the bones of the skin point nearest to it. Groups get their names in bend_along."""
+    tree = KDTree(len(mesh.vertices))
+    for v in mesh.vertices:
+        tree.insert(v.co, v.index)
+    tree.balance()
+    weights = []
+    for n, p in enumerate(put):
+        near = mesh.vertices[tree.find(Vector(p))[1]]
+        weights.append([(g.group, g.weight, list(range(n * each, (n + 1) * each))) for g in near.groups])
+    RIDES[new.name] = weights
+
+
+RIDES = {}
 
 
 def even(bm, step):

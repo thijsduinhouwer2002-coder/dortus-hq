@@ -315,6 +315,13 @@ def t_beweging():
         bpy.context.view_layer.update()
         ver = verschil(plekken(ob), plekken(n))
         goed("rits volgt het gebogen model", ver < .12, round(ver, 3))
+    n, w = rits(inside="BALLS")
+    kind = n.children[0]
+    voor = plekken(kind)
+    bot.rotation_euler = (.6, 0, 0)
+    bpy.context.view_layer.update()
+    ver = max((a - b).length for a, b in zip(voor, plekken(kind)))
+    goed("ballen bewegen mee met de armature", ver > .3, round(ver, 2))
     n.location.x += 3                                               # met de hand verschoven, dan Update
     bpy.context.view_layer.update()
     n2, w = rits()
@@ -349,6 +356,22 @@ def t_meteen():
     goed("open doos krijgt niets erin, met melding", not n.children and "hollow" in str(list(n["uz_told"])))
 
 
+def t_ballen():
+    leeg()
+    ob = bol(segments=48, ring_count=32)
+    n, w = rits(inside="BALLS")
+    goed("ballen erin", len(n.children) == 1 and len(n.children[0].data.materials) == 5, w)
+    ver = max((n.children[0].matrix_world @ v.co).length for v in n.children[0].data.vertices)
+    goed("ballen blijven binnen het model", ver < 1.0, round(ver, 3))
+    bpy.ops.zipper.remove()
+    goed("ballen weg na weghalen", len(bpy.data.objects) <= 3 and not [o for o in bpy.data.objects if "Inside" in o.name])
+    leeg()
+    bpy.ops.mesh.primitive_monkey_add()
+    bpy.context.object.modifiers.new("dik", "SOLIDIFY").thickness = .02
+    n, w = rits(inside="BALLS")
+    goed("geen ruimte voor ballen geeft uitleg", not n.children and "room for balls" in str(list(n["uz_told"])))
+
+
 def t_binnenstebuiten():
     leeg()
     ob = bol()
@@ -365,7 +388,7 @@ def t_binnenstebuiten():
     goed("eigen schaduw van een spelmodel blijft", sorted(zelf)[len(zelf) // 2] > .99)
 
 
-for toets in (t_beweging, t_meteen, t_binnenstebuiten, t_basis, t_bewaren, t_schaal, t_soorten, t_lijnen, t_binnen, t_kapot):
+for toets in (t_beweging, t_ballen, t_meteen, t_binnenstebuiten, t_basis, t_bewaren, t_schaal, t_soorten, t_lijnen, t_binnen, t_kapot):
     if len(sys.argv) > 1 and toets.__name__ in ("",):
         continue
     try:

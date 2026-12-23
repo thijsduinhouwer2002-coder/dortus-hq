@@ -247,3 +247,39 @@ def badeend(kleur=(1.0, .55, .012)):
         bol("Eye", p, (.14, .17, .04), wit, rot)
         bol("Pupil", p + n * .022 + Vector((-s * .015, 0, 0)), (.08, .10, .035), zwart, rot)
     return lijf, los
+
+
+def beer(kleur=(.42, .20, .075)):
+    """Eigen knuffelbeer. Geeft (lijf, losse delen)."""
+    d = [((0, .05, -.35), (.86, .74, .92), None), ((0, -.04, .95), (.80, .72, .70), None),
+         ((0, -.02, .42), (.52, .46, .42), None)]
+    for s in (-1, 1):
+        d.append(((s * .60, .06, 1.52), (.27, .16, .27), None))
+        d.append(((s * .58, 0, .36), (.34, .34, .30), None))
+        d.append(((s * .95, -.18, -.02), (.27, .29, .58), Matrix.Rotation(-s * .55, 3, "Y")))
+        d.append(((s * .56, -.62, -1.02), (.36, .62, .36), None))
+    bm = klomp(d, .034, 14)
+    from mathutils.bvhtree import BVHTree
+    boom = BVHTree.FromBMesh(bm)
+    lijf = zet("Bear", bm, stof("Plush", kleur, .95, 0, sheen=1.0))
+    los = []
+    licht, zwart = stof("Snout", (.80, .56, .32), .9, 0, sheen=.8), stof("Black", (.012, .01, .01), .15, 0, sheen=0)
+
+    def bol(name, p, s, mat, rot=(0, 0, 0)):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, location=p, rotation=rot)
+        o = bpy.context.object
+        o.name, o.scale = name, s
+        bpy.ops.object.shade_smooth()
+        o.data.materials.append(mat)
+        los.append(o)
+    bol("Snout", (0, -.66, .80), (.34, .24, .25), licht)
+    bol("Nose", (0, -.89, .90), (.12, .07, .08), zwart)
+    for s in (-1, 1):
+        r = Vector((s * .36, -.80, .20)).normalized()
+        p, n, _, _ = boom.ray_cast(Vector((0, -.04, .95)) + r * 3, -r)
+        bol("Eye", p, (.075, .085, .05), zwart, n.to_track_quat("Z", "Y").to_euler())
+        p, n, _, _ = boom.ray_cast(Vector((s * .60, -3, 1.54)), Vector((0, 1, 0)))
+        bol("Ear in", p + Vector((0, .02, 0)), (.17, .05, .17), licht)
+        p, n, _, _ = boom.ray_cast(Vector((s * .56, -5, -1.02)), Vector((0, 1, 0)))
+        bol("Foot pad", p + Vector((0, .02, 0)), (.24, .06, .24), licht)
+    return lijf, los

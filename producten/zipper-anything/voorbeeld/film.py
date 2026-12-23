@@ -113,6 +113,21 @@ def eend():
     return stap, 168
 
 
+def beer():
+    """Knuffelbeer vol gekleurde ballen."""
+    lijf, los = M.beer()
+    lijn = op_model(lijf, None, (0, 1, 0), [(0, -5, z) for z in np.linspace(.40, -1.08, 100)])
+    n, mod = rits(lijf, dict(inside="BALLS", teeth="METAL", metal="GOLD", width=1.4, scale=.75,
+                             tape_color=(.03, .02, .02, 1), lining_color=(.75, .03, .06, 1)), lijn)
+    cam = studio((.16, .50, .58), (2.6, -9.6, 2.3), (0, 0, .1), 52, -1.36)
+
+    def stap(f):                                                     # 120 beelden = 5 seconden
+        zet(n, mod, Open=soepel(f, 10, 64) - soepel(f, 84, 114))
+        a = .10 + .22 * f / 120
+        richt(cam, (9.9 * math.sin(a), -9.9 * math.cos(a), 1.7), (0, 0, .13))
+    return stap, 120
+
+
 def tas():
     ob, lijn, _ = M.tas()
     n, mod = rits(ob, dict(inside="NONE", teeth="METAL", metal="GOLD", slider="LONG", tape_color=(.02, .02, .02, 1),
@@ -188,7 +203,7 @@ def kubus():
     return stap, 96
 
 
-SCENES = {"eend": eend, "tas": tas, "jas": jas, "dans": dans, "kubus": kubus}
+SCENES = {"beer": beer, "eend": eend, "tas": tas, "jas": jas, "dans": dans, "kubus": kubus}
 
 
 def main():

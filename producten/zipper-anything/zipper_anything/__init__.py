@@ -74,6 +74,7 @@ class ZipperSettings(bpy.types.PropertyGroup):
     inside: EnumProperty(
         name="Inside", description="What you see when the zipper opens",
         items=[("COPY", "Same Shape", "The same model a little smaller, in another color"),
+               ("BALLS", "Balls", "Colorful balls that fill the space behind the opening"),
                ("OBJECT", "My Object", "Another object from your scene, sized to fit"),
                ("NONE", "Empty", "Nothing, only the lining. For clothes and bags")])
     inside_color: FloatVectorProperty(name="Inside Color", subtype="COLOR", size=4, min=0, max=1,
