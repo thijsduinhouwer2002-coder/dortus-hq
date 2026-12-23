@@ -33,7 +33,7 @@ export class Calculator {
       worker.terminate();
       this.viewer = this.listen(new CalcWorker());
       this.busy = false;
-      this.onView({ failure: "blade" });
+      this.onView({ failure: "shape" });
     };
     return worker;
   }
@@ -79,7 +79,7 @@ function ask(worker: Worker, job: Job): Promise<Result<{ made: Made }>> {
     worker.onmessage = ({ data }: MessageEvent<Answer>) => {
       if (!("view" in data)) done(data);
     };
-    worker.onerror = () => done({ failure: "blade" });
+    worker.onerror = () => done({ failure: "shape" });
     worker.postMessage(job);
   });
 }

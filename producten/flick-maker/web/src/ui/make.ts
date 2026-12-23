@@ -1,6 +1,6 @@
 import { checkModel, type Matrix } from "../check";
-import { build, fitTest, GAP, NameTooLong, withGrip, type Flick, type MadeGrip, type Options } from "../kern";
-import { makeGrip } from "../kern/grip";
+import { build, flavor, makeGrip, withGrip } from "#flavor";
+import { fitTest, GAP, NameTooLong, type Flick, type MadeGrip, type Options } from "../kern";
 import type { Part } from "../model";
 
 /**
@@ -25,7 +25,7 @@ export type View = {
 
 export type MadeFile = { name: string; bytes: Uint8Array<ArrayBuffer> };
 export type Made = { files: MadeFile[] };
-export type Failure = "name" | "blade" | "grip" | "check";
+export type Failure = "name" | "shape" | "grip" | "check";
 
 /** Zo ver ligt de greep in het bestand naast de kling, in mm. Open je ze samen, dan liggen ze niet door elkaar. */
 const ASIDE = 128;
@@ -63,7 +63,7 @@ export function makeFiles(options: Options): { made: Made } | { failure: Failure
       ({ name: `${[...what, name].filter(Boolean).join("-")}.stl`, bytes });
     if (!grip) return { made: { files: [file(["flick", options.shape], flick.file())] } };
     return {
-      made: { files: [file(["blade", options.shape], flick.file()), file(["handle", options.grip], aside(grip.file))] },
+      made: { files: [file([flavor.partFile, options.shape], flick.file()), file(["handle", options.grip], aside(grip.file))] },
     };
   });
 }
@@ -102,7 +102,7 @@ function attempt<T>(work: () => T | { failure: Failure }): T | { failure: Failur
   } catch (error) {
     if (error instanceof NameTooLong) return { failure: "name" };
     console.warn(error);
-    return { failure: error instanceof GripFailed ? "grip" : "blade" };
+    return { failure: error instanceof GripFailed ? "grip" : "shape" };
   }
 }
 

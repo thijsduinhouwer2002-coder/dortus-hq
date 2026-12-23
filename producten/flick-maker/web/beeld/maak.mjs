@@ -1,5 +1,6 @@
 // Maakt alle plaatjes opnieuw: `node beeld/maak.mjs`. Nodig: playwright en ffmpeg op deze computer.
-// 1. de grepen op de keuzeknoppen en het zwaard dat er al staat voor het 3D-beeld klaar is (src/ui)
+// Zwaarden, of het speelgoed met `node beeld/maak.mjs toys`.
+// 1. de grepen op de keuzeknoppen en het zwaard dat er al staat voor het 3D-beeld klaar is (src/flavor)
 // 2. het eerste scherm op telefoon en computer, en het uitschieten als GIF (beeld), uit het gebouwde programma
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
@@ -10,12 +11,13 @@ import { pathToFileURL } from "node:url";
 import { build, createServer } from "vite";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
-const root = join(import.meta.dirname, ".."), ui = join(root, "src/ui"), temp = mkdtempSync(join(tmpdir(), "flick-"));
+const root = join(import.meta.dirname, ".."), mode = process.argv.includes("toys") ? "toys" : "swords", only = process.argv.find((word) => ["knoppen", "scherm"].includes(word));
+const home = join(root, "src/flavor", mode), end = mode === "toys" ? "-toys" : "", temp = mkdtempSync(join(tmpdir(), "flick-"));
 const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 
-if (process.argv[2] !== "scherm") {
-  mkdirSync(join(ui, "grips"), { recursive: true });
-  const server = await createServer({ root, server: { port: 5199 }, logLevel: "error" });
+if (only !== "scherm") {
+  mkdirSync(join(home, "pictures"), { recursive: true });
+  const server = await createServer({ root, mode, server: { port: 5199, hmr: false, watch: null }, logLevel: "error" });
   await server.listen();
   const page = await browser.newPage({ deviceScaleFactor: 4, viewport: { width: 900, height: 700 }, reducedMotion: "reduce" });
   await page.goto("http://localhost:5199/beeld/leeg.html");
@@ -33,6 +35,7 @@ if (process.argv[2] !== "scherm") {
       }
       const viewer = new Viewer(document.querySelector("#foto"), { top: 2, bottom: 2, side: 2 });
       viewer.setView(view);
+      if (what.open) await viewer.play();
       await new Promise((done) => setTimeout(done, 300));
 
       function turned(m) {
@@ -61,22 +64,27 @@ if (process.argv[2] !== "scherm") {
     }, { shot: shot.toString("base64"), width, height });
     writeFileSync(to, Buffer.from(picture, "base64"));
   };
-  const ids = await page.evaluate(async () => (await import("/src/kern/index.ts")).grips.map(({ id }) => id));
-  for (const grip of ids) await draw({ grip }, 120, 64, join(ui, "grips", `${grip}.webp`));
-  await draw({ grip: "katana", text: "EMMA" }, 150, 420, join(ui, "poster.webp"));
+  const { grips, shapes, first } = await page.evaluate(async (path) => {
+    const { flavor, grips, shapes } = await import(path);
+    return { first: flavor.first, grips: grips.map(({ id }) => id), shapes: shapes.map(({ id }) => id) };
+  }, `/src/flavor/${mode}/index.ts`);
+  const picture = (id) => join(home, "pictures", `${id}.webp`);
+  if (mode === "toys") for (const shape of shapes) await draw({ shape, grip: grips[0], text: "", open: true }, 120, 100, picture(shape));
+  else for (const grip of grips) await draw({ grip }, 120, 64, picture(grip));
+  await draw({ ...first, text: "EMMA" }, 150, 420, join(home, "poster.webp"));
   await page.close();
   await server.close();
 }
 
-if (process.argv[2] !== "knoppen") {
-  await build({ root, logLevel: "error" });
-  const address = pathToFileURL(join(root, "dist/index.html")).href;
+if (only !== "knoppen") {
+  await build({ root, mode: mode === "toys" ? "toys" : "production", logLevel: "error" });
+  const address = pathToFileURL(join(root, mode === "toys" ? "dist-toys/index.html" : "dist/index.html")).href;
   for (const [name, viewport] of [["telefoon", { width: 375, height: 812 }], ["computer", { width: 1440, height: 900 }]]) {
     const page = await browser.newPage({ viewport, deviceScaleFactor: 2, reducedMotion: "reduce" });
     await page.goto(address);
     await page.locator(".quiet").waitFor({ timeout: 30_000 });
     await page.waitForTimeout(500);
-    await page.screenshot({ path: join(root, "beeld", `eerste-scherm-${name}.png`) });
+    await page.screenshot({ path: join(root, "beeld", `eerste-scherm-${name}${end}.png`) });
     await page.close();
   }
 
@@ -116,6 +124,6 @@ if (process.argv[2] !== "knoppen") {
   await page.locator(".flick").click();
   await film(62);
   execFileSync("ffmpeg", ["-v", "error", "-y", "-framerate", "25", "-i", join(temp, "beeld-%03d.png"),
-    "-vf", "split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4", join(root, "beeld", "uitschieten.gif")]);
+    "-vf", "split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4", join(root, "beeld", `uitschieten${end}.gif`)]);
 }
 await browser.close();

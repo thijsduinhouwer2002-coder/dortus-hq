@@ -1,6 +1,7 @@
 import { MAX_NAMES, readNames, startBatch, zipFiles, type RunningBatch } from "../batch";
+import { flavor, gripFits, grips, pictures, shapes } from "#flavor";
 import {
-  GAP, gapFromTest, gripFits, grips, MAX_LETTERS, shapes,
+  GAP, gapFromTest, MAX_LETTERS,
   type Choice, type FitId, type HandId, type Options, type SizeId,
 } from "../kern";
 import licenses from "../licenses.txt?raw";
@@ -22,7 +23,6 @@ const HANDS: Choice<HandId>[] = [
   { id: "kind", name: "Kid" },
   { id: "volwassen", name: "Adult" },
 ];
-const FIRST_GRIP = "katana";
 
 /** Even wachten met rekenen tot iemand klaar is met typen. */
 const TYPING_PAUSE = 140;
@@ -30,14 +30,11 @@ const TYPING_PAUSE = 140;
 const PATIENCE = 250;
 
 const WRONG: Record<Failure, string> = {
-  name: "This name is too long for this blade. Try a shorter name or a larger size.",
-  blade: "This one can't be made. Pick another blade or size.",
+  name: `This name is too long for this ${flavor.thing}. Try a shorter name or a larger size.`,
+  shape: `This one can't be made. Pick another ${flavor.thing} or size.`,
   grip: "This handle can't be made here. Pick another handle or size.",
   check: "This one did not pass our check, so there is no file. Try another name, handle or size.",
 };
-
-/** Plaatjes van de grepen, gemaakt met `beeld/maak.mjs`. */
-const pictures = import.meta.glob<string>("./grips/*.webp", { eager: true, query: "?inline", import: "default" });
 
 function element<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -52,8 +49,8 @@ function element<K extends keyof HTMLElementTagNameMap>(
 /** `host` bevat al een titel, een plaatje van het zwaard en de knop, zodat er meteen iets staat. */
 export function startApp(host: HTMLElement): void {
   const options: Options = {
-    shape: shapes[0]!.id, text: "EMMA", size: "medium", fit: "normal", hand: "kind",
-    grip: grips.some(({ id }) => id === FIRST_GRIP) ? FIRST_GRIP : grips[0]!.id,
+    shape: flavor.first.shape, text: "EMMA", size: "medium", fit: "normal", hand: "kind",
+    grip: flavor.first.grip,
   };
   let shown: View | undefined;
   let failure: Failure | undefined;
@@ -80,9 +77,9 @@ export function startApp(host: HTMLElement): void {
   const nameNote = element("p", { className: "note", id: "name-note", role: "status" });
 
   const gripButtons = new Map(grips.map(({ id, name }) => {
-    const picture = pictures[`./grips/${id}.webp`];
+    const picture = photo(id);
     const button = element("button", { type: "button", className: "grip" },
-      ...(picture ? [element("img", { src: picture, alt: "", width: 120, height: 64 })] : []), element("span", {}, name));
+      ...(picture ? [picture] : []), element("span", {}, name));
     button.addEventListener("click", () => {
       options.grip = id;
       change();
@@ -128,27 +125,29 @@ export function startApp(host: HTMLElement): void {
   const list = element(
     "details", {},
     element("summary", {}, "Many names at once"),
-    element("p", { className: "note" }, "Paste one name per line. You get a zip with a file for every name, all with the handle and size you picked above."),
+    element("p", { className: "note" }, "Paste one name per line. You get a zip with a file for every name, all with the choices you made above."),
     element("div", { className: "field" }, element("label", { htmlFor: "names" }, "Names"), namesInput),
     namesNote, namesProblems, namesButton, namesStop,
   );
   let batch: RunningBatch | undefined;
 
+  const nameField = element("div", { className: "field" }, element("label", { htmlFor: "name" }, "Your name"), nameInput, nameNote);
+  const gripField = element("div", { className: "field" }, element("h2", { id: "grip-title" }, "Pick a handle"), gripList, gripNote);
+  const shapePick = pick(flavor.shapeTitle, flavor.shapePictures ? "shapes toys" : "shapes", shapes, options.shape, (id) => {
+    options.shape = id;
+    viewer?.face(shapes.find((shape) => shape.id === id)?.showEnd ?? false);
+    flickNext = true;
+    change();
+  }, (shape) => photo(shape.id) ?? icon(shape.icon));
+
   const panel = element(
     "aside", { className: "panel" },
     element(
       "div", { className: "choose" },
-      element("div", { className: "field" }, element("label", { htmlFor: "name" }, "Your name"), nameInput, nameNote),
-      element("div", { className: "field" }, element("h2", { id: "grip-title" }, "Pick a handle"), gripList, gripNote),
-      pick("Shape", "shapes", shapes, options.shape, (id) => {
-        options.shape = id;
-        viewer?.face(shapes.find((shape) => shape.id === id)?.showEnd ?? false);
-        flickNext = true;
-        change();
-      }, (shape) => icon(shape.icon)),
+      ...(flavor.shapePictures ? [shapePick, nameField] : [nameField, gripField, shapePick]),
       element(
         "details", {},
-        element("summary", {}, "Size: kid or adult"),
+        element("summary", {}, grips.length > 1 ? "Size: kid or adult" : "Size"),
         handPick,
         pick("Length", "row", SIZES, options.size, (id) => {
           options.size = id;
@@ -266,7 +265,7 @@ export function startApp(host: HTMLElement): void {
       ? options.hand === "kind"
         ? "Too long for the kids handle, so the name is left off. Try the adult size, or a shorter name."
         : "Too long for this handle, so the name is left off. Try another handle, or a shorter name."
-      : view.skipped.length ? `${view.skipped.join(" ")} can't go on the handle. Use letters, numbers and simple signs.`
+      : view.skipped.length ? `${view.skipped.join(" ")} can't go on the ${flavor.nameOn}. Use letters, numbers and simple signs.`
         : [...options.text].length >= MAX_LETTERS ? `${MAX_LETTERS} letters is the longest name that fits.` : "";
     show(view);
     void calculator.getFiles(options);
@@ -297,12 +296,12 @@ export function startApp(host: HTMLElement): void {
     const shape = shapes.find(({ id }) => id === options.shape)!.name;
     const others = grips.slice(1).filter(({ id }) => fits(id));
     gripNote.textContent = others.length === grips.length - 1 ? ""
-      : others.length ? `Gray handles don't go with this blade${options.hand === "volwassen" ? " in the adult size. Try Kid under Size." : " in the kid size."}`
+      : others.length ? `Gray handles don't go with this ${flavor.thing}${options.hand === "volwassen" ? " in the adult size. Try Kid under Size." : " in the kid size."}`
         : `${shape} only comes with the smooth handle.`;
     steps.replaceChildren(...[
       "Slide the pieces free, one by one.",
       "Put the cap in the bottom and press it all the way in.",
-      ...(loose ? ["Glue the blade into the handle."] : []),
+      ...(loose ? [flavor.glueStep] : []),
     ].map((text) => element("li", {}, text)));
   }
 
@@ -364,8 +363,8 @@ export function startApp(host: HTMLElement): void {
       showProblems([...refused, ...skipped]);
       if (made) save(zip, `flick-${made}-names.zip`);
       namesNote.textContent = made
-        ? `${made} of ${names.length + refused.length} names made.${options.grip === grips[0]!.id ? "" : " Print the blade once for every handle."}`
-        : "None of these names could be made. Try another handle.";
+        ? `${made} of ${names.length + refused.length} names made.${options.grip === grips[0]!.id ? "" : ` ${flavor.listNote}`}`
+        : "None of these names could be made. Try another choice above.";
     } catch (error) {
       console.error(error);
       endList();
@@ -430,6 +429,12 @@ function pick<T extends Choice>(
     group.append(element("label", {}, input, ...(picture ? [picture(choice)] : []), element("span", {}, choice.name)));
   }
   return group;
+}
+
+/** Het plaatje op een keuzeknop, als dat er is. */
+function photo(id: string): HTMLImageElement | undefined {
+  const src = pictures[`./pictures/${id}.webp`];
+  return src ? element("img", { src, alt: "", width: 120, height: 64 }) : undefined;
 }
 
 function icon(path: string): SVGSVGElement {
