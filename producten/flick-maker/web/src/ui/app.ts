@@ -116,6 +116,7 @@ export function startApp(host: HTMLElement): void {
 
   const downloadButton = element("button", { type: "button", className: "download" }, "Download");
   const message = element("p", { className: "message", role: "alert" });
+  const pointsNote = element("p", { className: "note" }, "Thin points on a handle can be sharp. Not for small children.");
   const steps = element("ol", { className: "steps" });
 
   const namesInput = element("textarea", { id: "names", rows: 6, spellcheck: false, placeholder: "Emma\nNoah\nMila" });
@@ -173,7 +174,7 @@ export function startApp(host: HTMLElement): void {
         ),
       ),
       element("div", { className: "get" }, downloadButton, message),
-      element("section", { className: "after" }, element("h2", {}, "After printing"), steps,
+      element("section", { className: "after" }, element("h2", {}, "After printing"), steps, pointsNote,
         element("p", { className: "note" }, "Preview colors. The file has no colors. Lengths are calculated, and how far it opens depends on your printer.")),
       list,
       element("details", { className: "licenses" }, element("summary", {}, "Open source licenses"), element("pre", {}, licenses)),
@@ -296,7 +297,7 @@ export function startApp(host: HTMLElement): void {
       button.disabled = !fits(id);
       button.setAttribute("aria-pressed", String(id === options.grip));
     }
-    handPick.hidden = !loose;
+    handPick.hidden = pointsNote.hidden = !loose;
     const shape = shapes.find(({ id }) => id === options.shape)!.name;
     const others = grips.slice(1).filter(({ id }) => fits(id));
     gripNote.textContent = others.length === grips.length - 1 ? ""
@@ -305,7 +306,7 @@ export function startApp(host: HTMLElement): void {
     steps.replaceChildren(...[
       "Slide the pieces free, one by one.",
       "Put the cap in the bottom and press it all the way in.",
-      ...(loose ? ["Glue the blade into the handle.", "Thin points on a handle can be sharp. Not for small children."] : []),
+      ...(loose ? ["Glue the blade into the handle."] : []),
     ].map((text) => element("li", {}, text)));
   }
 

@@ -426,10 +426,6 @@ fieldset label:has(:focus-visible) {
     position: sticky;
     top: 0;
     z-index: 1;
-    /* Blijft staan zolang je kiest, en schuift mee weg bij het printen. */
-    grid-area: 1 / 1 / 3 / 2;
-    align-self: start;
-    height: 46dvh;
     min-height: 240px;
   }
 
@@ -452,13 +448,12 @@ fieldset label:has(:focus-visible) {
     padding: 16px 16px 0;
   }
 
-  .choose {
-    grid-area: 2 / 1;
-  }
-
+  /* Het zwaard blijft staan zolang je kiest. Het printen schuift eroverheen, want daar is de ruimte nodig. */
   .make {
-    grid-area: 3 / 1;
+    position: relative;
+    z-index: 2;
     padding-bottom: 28px;
+    background: white;
   }
 
   .tagline {
