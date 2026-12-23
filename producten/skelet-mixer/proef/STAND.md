@@ -22,7 +22,13 @@ De toets is mijn eigen rekenwerk, behalve de controle op dichte delen, die komt 
 4. Blinde keuring door iemand die niets weet. Dat is de grens die het zwaarst weegt, en daar zegt de rekentoets niets over.
 
 ## Bestaat het al gratis?
-**Niet gevonden, maar ook niet uitgesloten.** Acht zoekopdrachten gaven geen programma dat skeletten van dieren laat mengen. Wel losse gratis skeletten en algemene makers van beweegbare figuren. Alles hieronder is DERDEN: alleen titels uit zoekresultaten, geen enkele pagina gelezen.
-- **Niet te openen, netwerk hier staat het niet toe:** [partforge.ai](https://www.partforge.ai/parts/articulating-skeleton--0360e8fa20d0) ("Articulating skeleton, free STL, customizable", het dichtst bij ons idee, eerst bekijken), [stlstudio.io](https://stlstudio.io/flexi-generator), [flexi3d.app](https://www.flexi3d.app/), [mrvarity.com](https://mrvarity.com/apps/flexit/), [printpal.io](https://printpal.io/tools/flexi-model-creator).
-- **Geblokkeerd door de site zelf:** zes modelpagina's op MakerWorld, waaronder een [parametric flexi rex](https://makerworld.com/en/models/1920496), en all3dp.com.
-- **Niets bruikbaars terug:** zoeken op GitHub en op het forum van Bambu gaf een leeg antwoord. Dat bewijst niet dat er niets is.
+**Een programma dat dierenskeletten laat mengen: niet gevonden.** Vier van de vijf sites zijn alsnog opengezet en gelezen (GEZIEN, 23 dec).
+| Site | Wat het doet | Zelfde als ons idee? |
+|---|---|---|
+| [PartForge](https://www.partforge.ai/parts/articulating-skeleton--0360e8fa20d0) | gratis mensenskelet, hoogte en ruimte instelbaar, losse botten die je zelf in elkaar zet, 7 downloads | nee: geen dier, niets te mengen, niet in een keer geprint |
+| [FlexIt](https://mrvarity.com/apps/flexit/) | gratis, snijdt je eigen model in schakels met scharnieren | nee, maar wie al een model heeft kan het hiermee zelf |
+| [PrintPal](https://printpal.io/tools/flexi-model-creator) | gratis, zet gewrichten in je eigen model of in een model dat het zelf maakt uit tekst of foto | gedeeltelijk: ook een skelet kan zo, een mix kiezen niet |
+| [STL Studio](https://stlstudio.io/flexi-generator) | maakt modellen uit tekst of foto en heeft een flexi-bewerker; alleen de code van de site gelezen, niet zelf geprobeerd | gedeeltelijk, zoals PrintPal |
+
+**Dit haalt wel iets van ons idee af:** met PrintPal of STL Studio vraagt iemand in gewone woorden om een gemengd skelet en zet er gewrichten in. Hoe goed dat lukt is niet geprobeerd.
+**Nog open:** [flexi3d.app](https://www.flexi3d.app/) gaf twee keer geen verbinding. MakerWorld (zes modelpagina's, waaronder een [parametric flexi rex](https://makerworld.com/en/models/1920496)) en all3dp.com weigeren ons zelf. Kijk daar in Chrome met het filter Customizable op "skeleton". Zoeken op GitHub en op het forum van Bambu gaf een leeg antwoord, dat bewijst niets.
