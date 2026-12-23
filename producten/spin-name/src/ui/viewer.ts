@@ -14,6 +14,8 @@ export class Viewer {
   /** Wordt aangeroepen als iemand het draaiwiel met de vinger of muis draait, in graden. */
   onWheel: (degrees: number) => void = () => {};
   onGrab: () => void = () => {};
+  /** Of iemand de camera zelf heeft verplaatst. */
+  onMoved: (moved: boolean) => void = () => {};
 
   private readonly renderer: THREE.WebGLRenderer;
   private readonly scene = new THREE.Scene();
@@ -45,7 +47,7 @@ export class Viewer {
     this.camera.up.set(0, 0, 1);
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enablePan = false;
-    this.controls.addEventListener("start", () => (this.touched = true));
+    this.controls.addEventListener("start", () => this.setTouched(true));
     this.controls.addEventListener("change", () => this.requestRender());
 
     this.sun.castShadow = true;
@@ -110,7 +112,7 @@ export class Viewer {
 
   /** Zet het hele model zo groot mogelijk in beeld. */
   resetView(): void {
-    this.touched = false;
+    this.setTouched(false);
     if (this.box.isEmpty()) return;
     const center = this.box.getCenter(new THREE.Vector3());
     this.camera.position.copy(center).add(VIEW_DIRECTION);
@@ -142,6 +144,11 @@ export class Viewer {
     this.camera.setViewOffset(width, height, 0, (height * reserved) / 2, width, height);
     this.controls.update();
     this.requestRender();
+  }
+
+  private setTouched(touched: boolean): void {
+    this.touched = touched;
+    this.onMoved(touched);
   }
 
   private meshes(): PartMesh[] {

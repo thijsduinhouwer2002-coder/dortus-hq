@@ -49,7 +49,7 @@ export function startApp(host: HTMLElement): void {
   const spinButton = element("button", { type: "button", className: "spin" });
   const scrub = element("input", { type: "range", min: "0", max: "1", step: "0.001", value: "0", ariaLabel: "Turn the wheel" });
   const hint = element("p", { className: "hint" }, "Drag the big wheel");
-  const viewButton = element("button", { type: "button", className: "view" }, "Reset view");
+  const viewButton = element("button", { type: "button", className: "view", hidden: true }, "Reset view");
   const stage = element(
     "section",
     { className: "stage", ariaLabel: "3D preview" },
@@ -82,6 +82,7 @@ export function startApp(host: HTMLElement): void {
   let viewer: Viewer | undefined;
   try {
     viewer = new Viewer(stage);
+    viewer.onMoved = (moved) => (viewButton.hidden = !moved);
     viewer.onGrab = () => {
       stopAnimation();
       hint.hidden = true;
