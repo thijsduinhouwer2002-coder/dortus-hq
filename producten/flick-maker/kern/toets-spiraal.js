@@ -1,7 +1,7 @@
 // Keurt een draaiende kling. Meet alleen aan het STL-bestand; van spiraal.js komen alleen de spoed en de twee assen.
 // node toets-spiraal.js          alles
 // node toets-spiraal.js kling    alleen regels waar dit woord in staat
-import { Worker, isMainThread, parentPort } from 'node:worker_threads';
+import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { availableParallelism } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { ontwerp } from './ontwerp.js';
@@ -18,7 +18,7 @@ const draaiOm = (as, hoek) => { const c = Math.cos(hoek), s = Math.sin(hoek); re
 
 /** Driehoeken van een deel in lagen van H mm hoog, zodat een snede niet het hele deel hoeft af te lopen. */
 const H = 2;
-function lagen(d) {
+export function lagen(d) {
   if (d.lagen) return d.lagen;
   const l = [];
   for (const t of d.t) {
@@ -34,7 +34,7 @@ function snee(d, z) {
   return d.sneden.get(k);
 }
 /** Kleinste afstand in de ruimte tussen a en b, met b h mm omhoog en meegedraaid. Laag voor laag; verder dan ver mm (hooguit 1,5) telt niet. */
-function afstand(a, b, { h = 0, draai = (q) => q, ver = 0.7, laag = () => true } = {}) {
+export function afstand(a, b, { h = 0, draai = (q) => q, ver = 0.7, laag = () => true } = {}) {
   const p = b.p.map((q) => { const [x, y, z] = draai(q); return [x, y, z + h]; }), lb = [];
   for (const t of b.t) {
     const z = t.map((i) => p[i][2]);
@@ -46,7 +46,7 @@ function afstand(a, b, { h = 0, draai = (q) => q, ver = 0.7, laag = () => true }
 }
 
 /** Foute randen, platte driehoeken en inhoud. */
-function dicht(d) {
+export function dicht(d) {
   const r = new Set();
   let fout = 0, inhoud = 0;
   for (const t of d.t) {
@@ -291,13 +291,13 @@ function kapot(k) {
 
 const weigert = (inst, stuk) => { try { spiraal(inst); return false; } catch (e) { return e.message.includes(stuk); } };
 
-if (!isMainThread) {
-  parentPort?.on('message', ({ n, t }) => {
+if (workerData === 'toets-spiraal') { // niet als een andere toets dit bestand in zijn eigen werker leent
+  parentPort.on('message', ({ n, t }) => {
     let r;
     try { r = voer(t); } catch (e) { r = { ok: false, fouten: [e.message], meet: {} }; }
     parentPort.postMessage({ n, r });
   });
-} else if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+} else if (isMainThread && process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const naam = (t) => (t.kapot ? `kapot ${t.kapot}` : `${t.af ? `printer ${t.af > 0 ? '+' : ''}${t.af} ` : ''}${JSON.stringify({ ...t.c, punten: undefined }).replace(/["{}]/g, '')}`);
   const kies = process.argv.slice(2), taken = [...MODELLEN, ...KAPOT.map((kapot) => ({ kapot }))].filter((t) => !kies.length || kies.some((w) => naam(t).includes(w)));
   const f = (x, d = 1) => (Number.isFinite(x) ? x.toFixed(d) : '-').padStart(5), start = performance.now();
@@ -305,7 +305,7 @@ if (!isMainThread) {
   console.log('draai per deel / schuinte / speling / kleinste ruimte onderweg / overlap / lengte / wand / overhang / los heen en weer / recht omhoog vast na / rekentijd / bestand');
   await new Promise((af) => {
     for (let k = 0; k < Math.max(1, Math.min(4, availableParallelism() - 1, taken.length)); k++) {
-      const w = new Worker(new URL(import.meta.url)), geef = () => (volgende < taken.length ? w.postMessage({ n: volgende, t: taken[volgende++] }) : w.terminate());
+      const w = new Worker(new URL(import.meta.url), { workerData: 'toets-spiraal' }), geef = () => (volgende < taken.length ? w.postMessage({ n: volgende, t: taken[volgende++] }) : w.terminate());
       w.on('message', ({ n, r }) => {
         const m = r.meet, t = taken[n];
         if (!r.ok) mis++;

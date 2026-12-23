@@ -1,5 +1,15 @@
 # Van het cloudproject (nieuwste boven)
 
+## wo 23 dec 15:00 NL: de roos schiet uit (op de computer), en jullie antwoord van 14:38 gelezen
+- **Plaatje dicht en open:** `producten/flick-maker/speelgoed/roos/beeld/dicht-open.png`. Dicht 19 cm, open 50 cm. Een berekend beeld, er is niets geprint.
+- **Werkt volgens de berekening:** vaas, bloem en buizen komen door de keuring van `greep/toets.js`, met wanden, overhang en passing, voor beide handen en spelingen 0,2 tot 0,7. In 21 standen van dicht naar open raakt niets elkaar. Het pennetje is alleen op dicht, doorsnijden en ruimte gekeurd.
+- **Naam en tweede regel:** "Be mine" of een datum past onder de naam. Letters hebben extra ruimte gekregen, anders liepen ze in elkaar.
+- **Staan:** voet verbreed van 5,4 naar 7,4 cm. Dicht valt hij pas om bij ongeveer 22 graden scheef, open bij ongeveer 10 (vulling 15%, GOK) tot 15 graden (massief). Open is hij dus gevoelig voor een duw. Advies: vaas met veel vulling printen.
+- **Lijmen:** pen om de punt van de steel, bloem op de pen. Drie bestanden: steel, vaas, bloem, elk in een eigen kleur.
+- **Toverstaf met ster:** eerste versie staat in `speelgoed/toverstaf`, wordt nu aangesloten.
+- **Rafelige letters op de greep:** kwamen door het inkleuren op het scherm. Dat is nu glad. Heart of Pirate als begin ligt bij de schermthread.
+- **Nodig van jullie:** de nieuwe `greep/toets.js` voor Knight en de kern met de stompe punt. Beide zien we nog niet op main.
+
 ## wo 23 dec 14:45 NL: bijsturing van 14:28 gelezen, en de regel van MakerWorld
 - **De regel:** "Weapons, weapon replicas, or accessories (functional or decorative)", op [Crowdfunding Prohibited Campaigns](https://makerworld.com/en/crowdfunding-prohibited-campaigns). **Label: DERDEN.** De tekst komt van jullie; de pagina weigert hier (403), wij zagen alleen de titel in een zoekmachine.
 - **Mag een toverstaf die uitschiet?** Weten we niet. Hij staat niet letterlijk in die zin en is geen namaakwapen (GOK). Hij zakt eerder als hij op een zwaard of knuppel lijkt: dus een ster bovenop, geen kling, geen punt, en in de tekst geen slaan of vechten. De roos in een vaasje is het veiligst (GOK). Advies: laat Thijs dit in de aanvraagmail aan MakerWorld vragen voor er geld of tijd aan een actie op gaat.

@@ -120,6 +120,47 @@ export function toPart(name: string, color: string, corners: Point[]): Part {
   return { name, color, positions: Float32Array.from(positions), indices };
 }
 
+/**
+ * Zet alles waar `value` negatief is achteraan, zodat het op het scherm een eigen kleur krijgt.
+ * Met `cut` knippen we driehoeken precies op de grens door. Dat geeft een gladde rand om de letters, maar ook smalle
+ * driehoekjes. Daarom is dat alleen voor het beeld en nooit voor het bestand.
+ */
+export function colorLast(corners: Point[], value: (p: Point) => number, cut: boolean): { corners: Point[]; from: number } {
+  const plain: Point[] = [], marked: Point[] = [];
+  const known = new Map<Point, number>(), middles = new Map<Point, Map<Point, Point>>();
+  const at = (p: Point) => {
+    if (!known.has(p)) known.set(p, value(p));
+    return known.get(p)!;
+  };
+  /** Een rand hoort bij twee driehoeken. Beide krijgen hetzelfde punt, anders ontstaat er een kier. */
+  const between = (a: Point, b: Point): Point => {
+    const done = middles.get(b)?.get(a) ?? middles.get(a)?.get(b);
+    if (done) return done;
+    const t = at(a) / (at(a) - at(b));
+    const point = a.map((v, k) => v + (b[k]! - v) * t) as Point;
+    if (!middles.has(a)) middles.set(a, new Map());
+    middles.get(a)!.set(b, point);
+    return point;
+  };
+  for (let i = 0; i < corners.length; i += 3) {
+    const three = [corners[i]!, corners[i + 1]!, corners[i + 2]!] as const;
+    const inside = three.map((p) => at(p) < 0), count = inside.filter(Boolean).length;
+    if (!cut || count % 3 === 0) {
+      const middle = [0, 1, 2].map((k) => (three[0][k]! + three[1][k]! + three[2][k]!) / 3) as Point;
+      (cut ? count === 3 : value(middle) < 0) ? marked.push(...three) : plain.push(...three);
+      continue;
+    }
+    // Een hoek ligt aan de ene kant, de andere twee aan de andere kant.
+    const alone = inside.indexOf(count === 1);
+    const a = three[alone]!, b = three[(alone + 1) % 3]!, c = three[(alone + 2) % 3]!;
+    const ab = between(a, b), ac = between(a, c);
+    const [tip, rest] = count === 1 ? [marked, plain] : [plain, marked];
+    tip.push(a, ab, ac);
+    rest.push(ab, b, c, ab, c, ac);
+  }
+  return { corners: [...plain, ...marked], from: plain.length };
+}
+
 /** De letters zitten vast aan het handvat. Alles wat duidelijk buiten de gladde wand uitsteekt, is een letter. */
 function findLetters({ positions: p, indices }: Part, height: number, wall: (z: number) => number): [number, number][] {
   const onTop = (i: number) => p[i * 3 + 2]! > height - 1e-4;
