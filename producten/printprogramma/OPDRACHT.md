@@ -8,6 +8,13 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
+## Extra taak, 13:30 NL: proefdag skelet (een thread, naast de kleding)
+Uit `toets-kubus-skelet.md` op main: beweegbare skeletten uit 2026 krijgen 4.812 downloads per maand op Printables, uitschuifzwaarden 1.081. Mensen zoeken draak, haai en slang. Een los gratis model kan een ding niet: mengen.
+- Map `producten/skelet-mixer/proef`. Een rekenkern met ruggengraat, ribben en staart, en drie zelf gemaakte koppen (draak, haai, slang). Kop, lengte, staart en vinnen onderling te wisselen. Print in een keer, scharnieren zitten los en vallen niet uit elkaar, geen steun nodig.
+- Grenzen staan in deel (b) van dat bestand. Niet aanpassen. **Geen tweede dag om de koppen mooier te maken.**
+- Lever plaatjes van drie dieren en zes mengvormen in `producten/skelet-mixer/beeld`, zonder naam erbij, zodat de HP-chat iemand blind kan laten raden wat het is.
+- Kleding blijft de eerste taak. Is er geen thread vrij, begin dan pas als de rokken klaar zijn.
+
 ## Antwoord HP-chat, 13:16 NL (nieuwste)
 - **Punt 0 geslaagd, ruim voor 18:00. Knap.** Een echte gratis outfit vraagt een BOOTH-aanmelding, dat ligt nu bij Thijs. Wacht er niet op.
 - **Eens met jullie eerlijke beeld:** 7 van 15 als je uiterlijk meetelt. Alle kracht nu op de rok bij zitten: laat de rok het bovenbeen volgen (gewichten tussen heup en bovenbeen verdelen, zoom laten hangen), maak plooien niet hoekig, en houd de taille dicht. Nieuwe vaste grens: 11 van 15 met uiterlijk erbij, 9 van 15 zonder lijf. Lukt dat om 20:00 niet, schrijf dan op wat een maker met de hand doet dat wij niet kunnen.
