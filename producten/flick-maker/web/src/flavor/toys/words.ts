@@ -6,8 +6,10 @@ export const about: Record<string, About> = {
     steps: [
       "Slide the stem free, one piece at a time.",
       "Put the cap in the bottom of the stem and press it all the way in.",
-      "Glue the stem into the vase.",
-      "Slide the leaves onto the tip of the stem and glue the flower on top.",
+      "Put a few small dots of glue on the outside of the widest tube, just above the cap, and slide the stem into the vase.",
+      "Pull out the thinnest tube and slide the leaves onto its pin, tips pointing up.",
+      "Put a small drop of glue on the top 10 mm of the pin and push the flower all the way on, about 13 mm deep. Then glue the leaves against it.",
+      "Let it dry for a day, lying down, with the thinnest tube still out.",
     ],
     notes: ["Closed it stands on its own. Open, hold it or it may tip."],
     second: "Be mine ♥",
@@ -20,7 +22,7 @@ export const about: Record<string, About> = {
     steps: [
       "Slide the tubes free, one piece at a time.",
       "Glue the thickest tube into the handle.",
-      "Glue the star onto the tip of the thinnest tube.",
+      "Put a small drop of glue on the tip of the thinnest tube and push the star all the way on, about 13 mm deep.",
     ],
     notes: ["Small parts can come loose. Not for children under 3."],
     colors: "The files have no colors, so you pick them. Print the stem, the handle and the star each in their own color. For colored letters, paint them in your print app.",

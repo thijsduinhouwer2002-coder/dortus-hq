@@ -1,5 +1,5 @@
 import { maakRoos, NaamTeLang } from "../../../speelgoed/roos/index.js";
-import { lijnOp, penOp, toetsDeel, toetsTop } from "../../../speelgoed/roos/toets.js";
+import { lijnOp, penOp, toetsDeel, toetsDicht, toetsTop } from "../../../speelgoed/roos/toets.js";
 import { maakToverstaf, NaamTeLang as StafNaamTeLang } from "../../../speelgoed/toverstaf/index.js";
 import { houding } from "../../../kern/spiraal.js";
 import { DOPMATEN } from "../../../kern/ontwerp.js";
@@ -162,10 +162,11 @@ export function build({ shape, text, second = "", palette, fit, hand = "volwasse
 
 const plans: Record<string, (naam: string, onder: string, hand: HandId, speling: number, cel: number) => Plan> = {
   rose(naam, onder, hand, speling, cel) {
-    const { steel, vaas, bloem, blaadjes, delen, maten } = maakRoos({ naam, onder, hand, speling, cel });
-    // Met de dop erin staan de binnenste buizen ook dicht al een stukje omhoog, op de pen van de dop.
+    const roos = maakRoos({ naam, onder, hand, speling, cel });
+    const { steel, vaas, bloem, blaadjes, delen, maten } = roos;
+    // Dicht staan de binnenste buizen op de lippen en het blokje van de dop. `toetsDicht` meet dat na in het bestand.
     const peg = penOp({ delen, steel, maten });
-    const lift = DOPMATEN.pen + 0.2, slide = steel.maten.slag - ALMOST / steel.maten.helling;
+    const lift = DOPMATEN.pen + 0.05, slide = steel.maten.slag - ALMOST / steel.maten.helling;
     return {
       tubes: { ...steel, delen }, stand: STILL,
       loose: [
@@ -181,6 +182,7 @@ const plans: Record<string, (naam: string, onder: string, hand: HandId, speling:
         // De ring is te laag om de pen erin te meten. Of hij past, ziet de controle van het hele model.
         ...inspect(blaadjes, { lijn: peg, van: 0, tot: 2 }).filter((fault) => !/: (koker|wand om de koker)/.test(fault)),
         ...toetsTop(delen).fouten.map((fault) => `Tip: ${fault}`),
+        ...toetsDicht(roos).fouten.map((fault) => `Closed: ${fault}`),
       ],
     };
   },

@@ -34,8 +34,9 @@ const [, midden] = rozen[1];
 for (const [k, roos] of rozen) {
   const buizen = ontwerp({ vorm: 'rond', lengte: HAND.volwassen.lengte, schalen: 4, naam: '', speling: STELEN[k], maat: VAST.maat });
   fouten.push(...toetsBuizen(naarSTL(buizen.delen), buizen.instellingen).fouten.map((f) => `steel ${k}: ${f}`));
+  fouten.push(...toetsBuizen(naarSTL(roos.dopbron.delen), roos.dopbron.instellingen).fouten.map((f) => `dop ${k}: ${f}`));
   // elke steel tegen de ene vaas en bloem die in het pakket zitten
-  for (const [deel, { fouten: f }] of Object.entries(toets({ ...roos, vaas: midden.vaas, bloem: midden.bloem }, 'volwassen'))) fouten.push(...f.map((x) => `steel ${k}, ${deel}: ${x}`));
+  for (const [deel, { fouten: f }] of Object.entries(toets({ ...roos, vaas: midden.vaas, bloem: midden.bloem, blaadjes: midden.blaadjes }, 'volwassen'))) fouten.push(...f.map((x) => `steel ${k}, ${deel}: ${x}`));
   // de ring van de blaadjes is te laag om de pen erin te meten
   fouten.push(...toetsDeel(midden.blaadjes, { lijn: penOp(roos), van: 0, tot: 2 }).fouten.filter((f) => !/^(koker|wand om de koker)/.test(f)).map((f) => `Leaves: ${f}`));
   const blad = { ...midden.blaadjes, driehoeken: midden.blaadjes.driehoeken.map(([x, y, z]) => [x, y - 48, z]) };
