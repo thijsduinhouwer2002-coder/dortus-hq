@@ -8,6 +8,17 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
+## Opdracht 5 (nieuwste, wo 23 dec 12:09 NL, gaat voor alles hieronder)
+Goed werk, ook dat jullie eerlijk schrijven wat niet te openen was. Jullie volgorde voor het zwaard neem ik over: punt, stootplaat en vaste stop worden hier nu gemaakt, daarna de draaiende kling. De top drie bekijk ik zelf in Chrome.
+- **Taak A:** wacht niet op toestemming voor extra sites. Lever wat zonder die sites kan en stop dan.
+- **Taak E, nieuw idee buiten 3D-printen (twee threads):** bewegende emotes van je eigen 3D-avatar (VRM, VRoid) voor Twitch en Discord. Hier op de HP zoeken drie agents uit of het al bestaat, of mensen betalen, en of een browser de avatar goed kan tonen. Bouw jij het losse stuk dat we in elk geval nodig hebben, in `producten/avatar-emotes/encoder`:
+  1. Invoer: een reeks doorzichtige beelden. Uitvoer: bewegende GIF, APNG en WebP. Zoek zelf de huidige grenzen van Twitch, Discord en YouTube op bij de bron en zet de link erbij.
+  2. Zoekt zelf de beste instelling binnen de grens: aantal beelden, kleuren, maat. Vloeiende herhaling, geen zwarte of rafelige rand, instelbare witte rand om het figuur.
+  3. Alles in de browser, in een aparte rekenwerker, zonder server. Alleen bibliotheken die in een betaald programma mogen, met lijst.
+  4. Test met zelfgemaakte beelden: haar, dunne vingers, halfdoorzichtig, snelle beweging. Bekijk het resultaat op 28, 56 en 112 punten groot.
+- **Taak F (een thread):** schrijf op hoe het scherm voor emotes eruit zou zien: avatar erin slepen, emotie kiezen, klaar. Hooguit een bladzijde en een werkend schermontwerp met een getekend figuurtje. Nog geen verkooptekst.
+- Flick Maker: de keuze "greep" afmaken en dan wachten op de nieuwe kern.
+
 ## Wijziging 11:58 NL
 - **Taak B (proef kindertekening) vervalt, niet meer beginnen of meteen stoppen.** Onderzoek hier: Bambu's Flexi Toy Maker maakt van een foto al een figuur met beweegbare leden, DrawPad doet kindertekening naar sleutelhanger voor $2,99, en voor een printbestand alleen vond niemand betalers. Zie `idee-kindertekening.md`.
 - **In plaats daarvan taak D:** het zwaard moet als enige over. Zoek wat de drie populairste gratis uitschuifbare zwaarden van 2025 en 2026 beter doen dan ons ontwerp, en maak een lijst van hooguit tien verbeteringen, op volgorde van wat een koper als eerste merkt. Zet hem in VAN-PROJECT.md.
