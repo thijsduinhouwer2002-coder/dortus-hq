@@ -1,11 +1,18 @@
 import { stlExporter } from "../export/stl";
-import { defaultValues, type Setting, type Values } from "../model";
-import { cleanName, createSpinName, design as makeDesign, MAX_LETTERS, ready, type Design } from "./standin";
+import type { Setting, Values } from "../model";
+import { cleanName, MAX_LETTERS, skippedCharacters } from "../shape/text";
+import { anglesAt, Builder, type Built } from "./builder";
+import { notices } from "./notices";
 import { partColors, themes } from "./themes";
 import { Viewer } from "./viewer";
 
 const SPIN_TIME = 3200;
 const TYPING_PAUSE = 180;
+/** Printbedden met de grootste maat die er met een rand omheen op past. */
+const BEDS = [
+  { label: "180 mm", longest: 170 },
+  { label: "256 mm", longest: 240 },
+];
 
 function element<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -19,20 +26,19 @@ function element<K extends keyof HTMLElementTagNameMap>(
 
 /** Wat er met de getypte tekst gebeurt, in gewone woorden. Leeg als alles past. */
 export function nameNote(typed: string): string {
-  const letters = [...typed.normalize("NFC")].filter((letter) => letter.trim() !== "");
-  const dropped = [...new Set(letters.filter((letter) => cleanName(letter) === ""))];
-  if (letters.length === 0) return "Type a name to start.";
-  if (dropped.length === letters.length) return "Use letters or numbers.";
-  if (dropped.length > 0) return `Left out: ${dropped.join(" ")}`;
-  if (letters.length > MAX_LETTERS) return `Only the first ${MAX_LETTERS} letters fit.`;
+  if (typed.trim() === "") return "Type a name to start.";
+  if (cleanName(typed) === "") return "Use letters or numbers.";
+  const skipped = skippedCharacters(typed);
+  if (skipped.length > 0) return `Left out: ${skipped.join(" ")}`;
+  if ([...typed.normalize("NFC").trim()].length > MAX_LETTERS) return `Only the first ${MAX_LETTERS} letters fit.`;
   return "";
 }
 
 export function startApp(host: HTMLElement): void {
-  const settings = createSpinName("A").settings;
-  const values: Values = defaultValues(createSpinName("A"));
+  const values: Values = { bed: BEDS[1]!.longest };
   let theme = themes[0]!;
-  let design: Design | undefined;
+  let design: Built | undefined;
+  let shown = "";
   let turn = 0;
   let animation = 0;
   let typing = 0;
@@ -59,6 +65,7 @@ export function startApp(host: HTMLElement): void {
   );
   const size = element("p", { className: "size" });
   const message = element("p", { className: "message", role: "alert" });
+  const fit = element("details", {}, element("summary", {}, "Size and fit"));
   const download = element("button", { type: "button", className: "download" }, "Download STL");
 
   host.append(
@@ -73,9 +80,11 @@ export function startApp(host: HTMLElement): void {
       "div",
       { className: "panel" },
       element("div", { className: "field" }, element("label", { htmlFor: "name" }, "Your name"), nameInput, note),
-      colorPicker(),
+      bedPicker(),
       element("div", { className: "get" }, download, size, message),
-      element("details", {}, element("summary", {}, "Size and fit"), ...settings.map(slider)),
+      colorPicker(),
+      fit,
+      element("details", {}, element("summary", {}, "Licenses"), element("pre", {}, notices)),
     ),
   );
 
@@ -89,7 +98,7 @@ export function startApp(host: HTMLElement): void {
     };
     viewer.onWheel = (degrees) => {
       if (!design) return;
-      const wholeTurn = design.angles(1)[design.driver]! - design.angles(0)[design.driver]!;
+      const wholeTurn = anglesAt(design, 1)[design.driver]! - anglesAt(design, 0)[design.driver]!;
       setTurn(Math.min(1, Math.max(0, turn + degrees / wholeTurn)));
     };
   } catch (error) {
@@ -115,10 +124,29 @@ export function startApp(host: HTMLElement): void {
   paintStage();
   setTurn(0);
   download.disabled = true;
-  ready.then(rebuild, (error: unknown) => {
+  size.textContent = "Loading…";
+
+  const builder = new Builder();
+  builder.onReady = (settings) => {
+    for (const setting of settings) {
+      if (setting.key === "bed") continue;
+      values[setting.key] = setting.default;
+      fit.append(slider(setting));
+    }
+    fit.append(element("p", { className: "note" }, "Do the gears stick after printing? Add more space between the parts and print again."));
+    rebuild();
+  };
+  builder.onBuilt = show;
+  builder.onFailed = (reason) => {
+    console.error(reason);
+    size.textContent = "";
+    message.textContent = "This name could not be made. Try another name or size.";
+  };
+  builder.onBroken = (error) => {
     console.error(error);
-    message.textContent = "The page could not start. Please reload it.";
-  });
+    size.textContent = "";
+    message.textContent = "Your browser cannot make the file. Reload the page or try another browser.";
+  };
 
   function colorPicker(): HTMLElement {
     return element(
@@ -135,6 +163,22 @@ export function startApp(host: HTMLElement): void {
         const swatch = element("span", { title: option.name });
         swatch.style.background = `linear-gradient(135deg, ${option.stage} 50%, ${option.frame} 50%)`;
         return element("label", {}, input, swatch);
+      }),
+    );
+  }
+
+  function bedPicker(): HTMLElement {
+    return element(
+      "fieldset",
+      { className: "beds" },
+      element("legend", {}, "Your print bed"),
+      ...BEDS.map(({ label, longest }) => {
+        const input = element("input", { type: "radio", name: "bed", checked: values.bed === longest });
+        input.addEventListener("change", () => {
+          values.bed = longest;
+          rebuildSoon();
+        });
+        return element("label", {}, input, element("span", {}, label));
       }),
     );
   }
@@ -168,37 +212,35 @@ export function startApp(host: HTMLElement): void {
 
   function rebuild(): void {
     clearTimeout(typing);
+    message.textContent = "";
     const name = cleanName(nameInput.value);
     if (!name) {
-      design = undefined;
+      builder.cancel();
       size.textContent = "";
       return;
     }
-    const renamed = name !== nameInput.dataset.shown;
-    try {
-      design = makeDesign(name, { ...values });
-      message.textContent = "";
-    } catch (error) {
-      console.error(error);
-      design = undefined;
-      size.textContent = "";
-      message.textContent = "This size does not work. Move a slider back.";
-      return;
-    }
-    nameInput.dataset.shown = name;
+    size.textContent = "Making your name…";
+    builder.build(name, { ...values });
+  }
+
+  function show(built: Built): void {
+    const name = cleanName(nameInput.value);
+    const renamed = name !== shown;
+    shown = name;
+    design = built;
     download.disabled = false;
-    size.textContent = `${design.size.map((mm) => Math.round(mm)).join(" × ")} mm, one file`;
-    viewer?.setDesign(design, partColors(design, theme));
-    if (renamed) {
-      stopAnimation();
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        setTurn(1);
-      } else {
-        setTurn(0);
-        animateTo(1, 700);
-      }
-    } else {
+    const mm = built.size.map((length) => Math.round(length)).join(" × ");
+    const smaller = built.letterHeight < values.letter! - 0.5 ? ", made smaller to fit" : "";
+    size.textContent = `${mm} mm. Letters ${built.letterHeight.toFixed(0)} mm high${smaller}.`;
+    viewer?.setDesign(built, partColors(built, theme));
+    if (!renamed) {
       setTurn(turn);
+    } else if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      stopAnimation();
+      setTurn(1);
+    } else {
+      setTurn(0);
+      animateTo(1, 700);
     }
   }
 
@@ -206,7 +248,7 @@ export function startApp(host: HTMLElement): void {
     turn = next;
     scrub.value = String(next);
     spinButton.textContent = next > 0.5 ? "Mix it up" : "Spin it";
-    if (design) viewer?.setAngles(design.angles(next));
+    if (design) viewer?.setAngles(anglesAt(design, next));
   }
 
   function animateTo(goal: number, wait = 0): void {
@@ -231,7 +273,7 @@ export function startApp(host: HTMLElement): void {
   async function save(): Promise<void> {
     if (!design) return;
     try {
-      const name = cleanName(nameInput.value).toLowerCase();
+      const name = shown.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "gears";
       const url = URL.createObjectURL(await stlExporter.export(design.model));
       element("a", { href: url, download: `spin-name-${name}.stl` }).click();
       setTimeout(() => URL.revokeObjectURL(url), 10_000);

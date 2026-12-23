@@ -9,7 +9,7 @@ export const ready: Promise<void> = load();
 
 async function load(): Promise<void> {
   // Buiten de browser vindt de bibliotheek zijn eigen bestand.
-  const loaded = await Module(typeof window === "undefined" ? undefined : { locateFile: () => wasmUrl });
+  const loaded = await Module("location" in globalThis ? { locateFile: () => wasmUrl } : undefined);
   loaded.setup();
   library = loaded;
 }

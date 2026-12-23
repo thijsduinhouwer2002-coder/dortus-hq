@@ -1,4 +1,4 @@
-import type { Design } from "./standin";
+import type { Built } from "./builder";
 
 export type Theme = {
   name: string;
@@ -15,15 +15,16 @@ export const themes: Theme[] = [
   { name: "Ocean", stage: "#86d3ea", frame: "#12466f", gear: "#f7fbff", letter: "#12466f", wheel: "#ff7a45" },
   { name: "Berry", stage: "#f6a9c5", frame: "#6a1f50", gear: "#fff6ec", letter: "#b81f5a", wheel: "#ffb52b" },
   { name: "Meadow", stage: "#aed893", frame: "#23563c", gear: "#fffdf0", letter: "#23563c", wheel: "#f0932b" },
-  { name: "Night", stage: "#4a5088", frame: "#1b1f3f", gear: "#a9b0ff", letter: "#1b1f3f", wheel: "#ffd23f" },
+  { name: "Lilac", stage: "#bcaef2", frame: "#3b2a70", gear: "#ffffff", letter: "#3b2a70", wheel: "#ffcf33" },
 ];
 
-export function partColors(design: Design, theme: Theme): Map<string, string> {
-  const colors = new Map(design.view.parts.map((part) => [part.name, theme.frame]));
-  for (const { part, letterPart } of design.gears) {
+export function partColors(built: Built, theme: Theme): Map<string, string> {
+  const colors = new Map(built.view.parts.map((part) => [part.name, theme.frame]));
+  for (const { name } of built.view.parts) if (name === "Frame mark") colors.set(name, theme.gear);
+  for (const { part, letterPart } of built.gears) {
     colors.set(part, theme.gear);
     if (letterPart) colors.set(letterPart, theme.letter);
   }
-  colors.set(design.driver, theme.wheel);
+  colors.set(built.driver, theme.wheel);
   return colors;
 }

@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
-import type { Design } from "./standin";
+import type { Built } from "./builder";
 
 const CREASE_ANGLE = Math.PI / 6;
 /** Bijna van boven, want zo lees je de letters. */
@@ -64,7 +64,7 @@ export class Viewer {
     this.resize();
   }
 
-  setDesign(design: Design, colors: Map<string, string>): void {
+  setDesign(design: Built, colors: Map<string, string>): void {
     for (const mesh of this.meshes()) {
       mesh.geometry.dispose();
       mesh.material.dispose();
