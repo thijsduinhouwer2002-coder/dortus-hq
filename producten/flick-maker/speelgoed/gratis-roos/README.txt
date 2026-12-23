@@ -23,12 +23,24 @@ The leaves and the cap come with the stem. Vase and rose fit all three stems.
 
 STEP 3. PUT IT TOGETHER. Try everything without glue first.
 1. Push the stem sections up from below, one at a time, until all of them
-   move. Slide them back in and press the cap into the bottom.
-2. Put a little super glue on the outside of the cap end of the widest tube,
-   low down. Slide the stem into the vase, cap first. Keep glue off the
-   inner tubes, or the stem won't move.
-3. Slide the leaves over the pin on top of the stem, tips pointing up.
-4. Put a drop of glue on the pin and push the rose on. Let it dry for a day.
+   move. Slide them back in and press the cap into the bottom until it clicks.
+   With the cap on, the three inner sections stay about 10 mm out.
+2. Put a few small dots of super glue on the outside of the widest tube, 1 to
+   3 cm above the cap. Slide the stem into the vase in one go, cap first. Keep
+   glue off the inner tubes, or the stem won't move.
+3. Pull out the thinnest section, the one with the pin, and hold it below the
+   pin. That keeps glue away from the other tubes. Slide the leaves onto the
+   pin, tips pointing up.
+4. Put a small drop of glue on the top 10 mm of the pin and push the rose all
+   the way on, about 13 mm deep. Then slide the leaves up against the rose and
+   fix them with a tiny drop. About 14 mm of bare pin stays visible below the
+   leaves. That's normal.
+5. Let it dry for a day, lying down, with that section still out.
+6. Pull gently on the rose and on the stem. If anything moves that should be
+   glued, glue it again first, or it can fly off.
+7. To close it, hold the vase by its neck, take the stem just below the leaves
+   and push it straight down, one section at a time. For the last bit, press
+   lightly on the leaves, close to the middle. Don't press on the rose.
 
 GOOD TO KNOW
 Closed it stands on its own. Open, hold it or it may tip.

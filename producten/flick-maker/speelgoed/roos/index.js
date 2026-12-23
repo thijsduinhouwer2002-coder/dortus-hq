@@ -51,12 +51,19 @@ function regelPlan(tekst, buik, hoog, z) {
   throw new NaamTeLang(`De naam "${tekst}" is te lang voor deze vaas.`);
 }
 
+/** Dezelfde steel, maar dan met een dop waar een blokje van 10 mm in staat. Alleen die dop gebruiken we. Zonder blokje
+ *  zakken de twee dunste buizen dicht tot op de plaat, en dan hangt de roos met zijn blaadjes op de rand van de vaas.
+ *  Het buitenste deel wordt met `gelijkDicht` hoger; die hoogte komt er hier bij, zodat de rest even lang blijft. */
+const metBlokje = (keuze) => ontwerp({ ...keuze, lengte: keuze.lengte + DOPMATEN.pen + 0.2, gelijkDicht: true });
+
 /** `onder` is een korte tweede regel onder de naam, zoals een datum. `maat` en `pen` zetten de buitenste buis en de pen
  *  vast, dan passen dezelfde vaas en bloem op stelen met een andere speling. */
 export function maakRoos({ naam = '', onder = '', hand = 'volwassen', speling = 0.4, cel = 0.5, maat: buismaat, pen: penmaat } = {}) {
   const maat = HAND[hand];
   if (!maat) throw new Error('Kies hand kind of volwassen.');
-  const steel = ontwerp({ vorm: 'rond', lengte: maat.lengte, schalen: 4, naam: '', speling, ...(buismaat && { maat: buismaat }) });
+  const keuze = { vorm: 'rond', lengte: maat.lengte, schalen: 4, naam: '', speling, ...(buismaat && { maat: buismaat }) };
+  const steel = ontwerp(keuze), dopbron = metBlokje(keuze);
+  if (Math.abs(steel.maten.schaalLengte - dopbron.maten.schaalLengte) > 1e-6) throw new Error('De dop met blokje hoort bij een andere steel.');
   const omtrek = steel.aansluiting.omtrek, L = steel.maten.schaalLengte;
   const buis = Math.max(...omtrek.map(([x, y]) => hyp(x, y)));
   const klein = regelPlan(onder, maat.buik, 9, 13), groot = regelPlan(naam, maat.buik, klein ? 17 : 22, klein ? 37 : 32);
@@ -94,7 +101,7 @@ export function maakRoos({ naam = '', onder = '', hand = 'volwassen', speling = 
   // ---- pen, bloem en blaadjes ----
   // de pen zit vast aan de binnenste buis en blijft daar overal binnen, dan past hij altijd door de andere buizen
   const binnen = steel.delen.findLastIndex((d) => d.soort !== 'dop'), van = L - KOP, pen = Math.min(penmaat ?? Infinity, binnenstraal(steel.delen[binnen], [0, 0], van) - 0.1);
-  const delen = steel.delen.map((d, i) => (i === binnen ? metPen(d, { as: [0, 0], van, straal: pen, top: L + REST + PEN.lang }) : d));
+  const delen = steel.delen.map((d, i) => (d.soort === 'dop' ? dopbron.delen[i] : i === binnen ? metPen(d, { as: [0, 0], van, straal: pen, top: L + REST + PEN.lang }) : d));
   // de bloem hangt niet van de naam af, dus die hoeft maar een keer
   const soort = `${pen} ${cel}`, bloem = BLOEMEN.get(soort) ?? maakBloem({ pen, diep: PEN.lang, cel });
   BLOEMEN.set(soort, bloem);
@@ -118,8 +125,8 @@ export function maakRoos({ naam = '', onder = '', hand = 'volwassen', speling = 
 
   const opSteel = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, L + REST];
   return {
-    // `steel` komt rechtstreeks uit kern, in `delen` heeft de binnenste buis zijn pen
-    steel, delen, naamhoogte: groot?.h ?? null,
+    // `steel` komt rechtstreeks uit kern, in `delen` heeft de binnenste buis zijn pen en de dop zijn blokje (uit `dopbron`)
+    steel, dopbron, delen, naamhoogte: groot?.h ?? null,
     maten: { top, buis, hals, pen, handvat: [SCHOUDER, top - LIP], rust: REST, bloem: BLOEM.hoog },
     // `stand` zet een deel van de printplaat op zijn plek: de vaas om de buitenste buis, bloem en blaadjes op de binnenste
     vaas: { naam: 'Vase', driehoeken: vaas, opLetter, stand: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -(bodem + DOPMATEN.voet + 0.05 + NAAD)], koker: { omtrek, van: bodem, tot: bodem + DOPMATEN.voet + L } },
