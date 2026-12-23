@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-bindfilm-20261223T160511",
+   "namespace": "dortus",
+   "value": "Uitlegfilm keuren: leg de toetsteksten naast het opnamescript; stille klikken, Tab en verbergen buiten beeld laten een beginner vastlopen",
+   "tags": [
+    "keurder-bindfilm"
+   ],
+   "createdAt": 1798041912912,
+   "updatedAt": 1798041912912
+  }
+ ]
+}
