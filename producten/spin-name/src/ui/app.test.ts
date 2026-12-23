@@ -2,13 +2,18 @@ import { expect, test, vi } from "vitest";
 
 vi.mock("./viewer", () => ({ Viewer: class {} }));
 vi.mock("./worker?worker&inline", () => ({ default: class {} }));
-import { fittingName, nameNote } from "./app";
+import { fittingName, leanNote, nameNote } from "./app";
 
 test("zegt niets als de naam past", () => {
   expect(nameNote("Emma")).toBe("");
   expect(nameNote("Zoë")).toBe("");
   expect(nameNote("Mary Ann")).toBe("");
   expect(nameNote("Groß-Li’s ♥")).toBe("");
+});
+
+test("waarschuwt als de letters te ver kunnen zakken", () => {
+  expect(leanNote(20.2)).toBe("");
+  expect(leanNote(33.1)).toContain("up to 33°");
 });
 
 test("zegt wat er niet past", () => {

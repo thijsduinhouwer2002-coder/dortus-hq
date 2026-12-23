@@ -8,13 +8,16 @@ export type { Built } from "./worker";
 export class Builder {
   onReady: (facts: Extract<Answer, { kind: "ready" }>) => void = () => {};
   onBuilt: (built: Built) => void = () => {};
+  /** De vorm die het laatst binnenkwam is gekeurd: nu mag hij gedownload worden. */
+  onChecked: () => void = () => {};
   onFailed: (reason: string) => void = () => {};
   /** De rekenaar zelf doet het niet, bijvoorbeeld omdat de browser te oud is. */
   onBroken: (error: unknown) => void = () => {};
 
   private readonly worker = new BuildWorker();
   private last = 0;
-  private busy = false;
+  /** Nummer van de opdracht waar we op wachten, 0 als er geen loopt. */
+  private running = 0;
   private waiting: Order | undefined;
 
   constructor() {
@@ -34,8 +37,8 @@ export class Builder {
   }
 
   private next(): void {
-    if (this.busy || !this.waiting) return;
-    this.busy = true;
+    if (this.running || !this.waiting) return;
+    this.running = this.waiting.id;
     this.worker.postMessage(this.waiting);
     this.waiting = undefined;
   }
@@ -45,9 +48,11 @@ export class Builder {
       this.onReady(answer);
       return;
     }
-    this.busy = false;
+    // Na `built` keurt de rekenaar nog, maar een nieuwe naam mag dan al voor.
+    if (answer.id === this.running) this.running = 0;
     if (answer.id === this.last) {
       if (answer.kind === "built") this.onBuilt(answer.built);
+      else if (answer.kind === "checked") this.onChecked();
       else this.onFailed(answer.reason);
     }
     this.next();

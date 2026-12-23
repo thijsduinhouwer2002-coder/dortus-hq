@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D47-20261223T234426",
+   "namespace": "dortus",
+   "value": "Uitgave Click Joints: vergeet de direct-zip voor eigen winkels niet, laat een proefdraai geen tag maken, en gebruik een wisselscript in plaats van patches als meer agents dezelfde pagina wijzigen",
+   "tags": [
+    "D47"
+   ],
+   "createdAt": 1798069468301,
+   "updatedAt": 1798069468301
+  }
+ ]
+}

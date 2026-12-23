@@ -4,6 +4,7 @@ import { SplinterError, toPart, withKit, type CrossSection, type Kit, type Manif
 import { cleanName, letterOutline, MAX_LETTERS, readsUpsideDown, skippedCharacters } from "./text";
 
 export { ready } from "./solid";
+export { designChecked, inspect, inspection } from "./inspect";
 export { cleanName, MAX_LETTERS, skippedCharacters } from "./text";
 
 /** Dikte van de tandwielen en de lijst. */
@@ -76,34 +77,48 @@ export type Design = {
    */
   angles(turn: number): Record<string, number>;
   letterHeight: number;
+  /** Ruimte tussen losse delen, in mm. */
+  gap: number;
   /** Zoveel graden kan de losste letter bewegen terwijl het wiel stilstaat. Telt op langs de rij. */
   play: number;
   size: [number, number, number];
   skipped: string[];
 };
 
-type Placed = Gear & { x: number; y: number; phase: number; lag: number; high: boolean; parent?: Placed };
+export type Placed = Gear & { x: number; y: number; phase: number; lag: number; high: boolean; parent?: Placed };
 
 export function createSpinName(name: string): Generator {
   return { id: "spin-name", name: "Spin Name", settings, build: (values) => design(name, values).model };
 }
 
-export function design(name: string, values: Values): Design {
+/** De indeling van een naam, zonder de vorm zelf: welk wiel staat waar en hoe groot. */
+export type Plan = { letters: string[]; teeth: number[]; module: number; rise: number; gap: number };
+
+export function plan(name: string, values: Values): Plan {
   const letters = [...cleanName(name)];
   if (letters.length === 0) throw new Error("Type at least one letter.");
   const wanted = Object.fromEntries(settings.map((s) => [s.key, Math.min(s.max, Math.max(s.min, values[s.key] ?? s.default))]));
   const gap = wanted.gap!;
   const teeth = chooseTeeth(letters);
-  const { module, rise } = fit(teeth, wanted.letter!, gap, wanted.bed!);
-  for (let attempt = 0; ; attempt++) {
+  return { letters, teeth, gap, ...fit(teeth, wanted.letter!, gap, wanted.bed!) };
+}
+
+const ATTEMPTS = 10;
+
+/** `accept` mag een ontwerp afkeuren. Dan proberen we een haar kleinere maat, net als bij een plat driehoekje. */
+export function design(name: string, values: Values, accept: (made: Design) => boolean = () => true): Design {
+  const { letters, teeth, module, rise, gap } = plan(name, values);
+  for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
     // Heel soms laat het rekenen een plat driehoekje achter. Een duizendste kleiner valt alles net anders.
     const smaller = 1 - attempt / 1000;
     try {
-      return assemble(name, letters, teeth, module * smaller, rise * smaller, gap);
+      const made = assemble(name, letters, teeth, module * smaller, rise * smaller, gap);
+      if (accept(made)) return made;
     } catch (error) {
-      if (!(error instanceof SplinterError) || attempt === 9) throw error;
+      if (!(error instanceof SplinterError) || attempt === ATTEMPTS - 1) throw error;
     }
   }
+  throw new Error("No size of this name passed the check.");
 }
 
 function assemble(name: string, letters: string[], teeth: number[], module: number, rise: number, gap: number): Design {
@@ -132,12 +147,14 @@ function assemble(name: string, letters: string[], teeth: number[], module: numb
     driver: WHEEL,
     angles,
     letterHeight: letterHeight(module, gap),
+    gap,
     play: Math.max(...placed.map(looseness)),
     skipped: skippedCharacters(name),
   };
 }
 
-const looseness = (gear: Placed): number =>
+/** Zoveel graden kan dit tandwiel bewegen terwijl het draaiwiel stilstaat. */
+export const looseness = (gear: Placed): number =>
   gear.parent ? (looseness(gear.parent) * gear.parent.teeth) / gear.teeth + 2 * gear.lag : 0;
 
 /**
@@ -188,7 +205,7 @@ function fit(teeth: number[], height: number, gap: number, longest: number): { m
   }
 }
 
-function place(letters: string[], teeth: number[], module: number, rise: number, gap: number): Placed[] {
+export function place(letters: string[], teeth: number[], module: number, rise: number, gap: number): Placed[] {
   const middle = middleOf(letters.length);
   const stride = strides(teeth, module, rise);
   const xs = [0];
@@ -277,10 +294,16 @@ function build(
   return { model: { parts: model }, view: { parts: view }, size: [max[0] - min[0], max[1] - min[1], THICKNESS + RELIEF] };
 }
 
-function buildGear({ lib: { CrossSection, Manifold }, keep }: Kit, gear: Placed, module: number, gap: number): Manifold {
+/** Omtrek van een tandwiel zoals het geprint wordt, om 0, 0. */
+export function printedOutline({ lib: { CrossSection }, keep }: Kit, teeth: number, phase: number, module: number, gap: number): CrossSection {
   // Iedereen geeft de helft van de speling, dan blijft tussen twee tanden overal de hele speling over.
-  const exact = keep(new CrossSection([gearOutline(gear.teeth, module, gear.phase, gap)]));
-  const outline = keep(keep(exact.offset(-gap / 2, "Miter", 2)).simplify(0.002));
+  const exact = keep(new CrossSection([gearOutline(teeth, module, phase, gap)]));
+  return keep(keep(exact.offset(-gap / 2, "Miter", 2)).simplify(0.002));
+}
+
+function buildGear(kit: Kit, gear: Placed, module: number, gap: number): Manifold {
+  const { lib: { Manifold }, keep } = kit;
+  const outline = printedOutline(kit, gear.teeth, gear.phase, module, gap);
   const tip = tipRadius(gear.teeth, module) - gap / 2;
   const cone = keep(Manifold.revolve([[
     [0, 0], [tip - LIP, 0], [tip + 0.5, LIP + 0.5], [tip + 0.5, THICKNESS - LIP - 0.5], [tip - LIP, THICKNESS], [0, THICKNESS],

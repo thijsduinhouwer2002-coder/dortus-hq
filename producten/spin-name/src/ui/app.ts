@@ -9,6 +9,7 @@ import { Viewer } from "./viewer";
 
 const SPIN_TIME = 3200;
 const TYPING_PAUSE = 180;
+const DOWNLOAD = "Download STL";
 
 function element<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -19,6 +20,13 @@ function element<K extends keyof HTMLElementTagNameMap>(
   node.append(...children);
   return node;
 }
+
+/** Verder dan dit staat een letter zichtbaar scheef, in graden. */
+const LEAN_LIMIT = 25;
+
+/** Een waarschuwing als de buitenste letters door de speling te scheef kunnen zakken. */
+export const leanNote = (play: number): string =>
+  play > LEAN_LIMIT ? ` The outer letters can lean up to ${Math.round(play)}°. Bigger letters, less space or a shorter name helps.` : "";
 
 /** De letters die echt op het bed passen. */
 export const fittingName = (typed: string, limit: number): string =>
@@ -75,14 +83,14 @@ export function startApp(host: HTMLElement): void {
   const colorTip = element("p", { className: "note" });
   const swapStep = element("li");
   const fit = element("details", {}, element("summary", {}, "Size and fit"));
-  const download = element("button", { type: "button", className: "download" }, "Download STL");
+  const download = element("button", { type: "button", className: "download" }, DOWNLOAD);
 
   host.append(
     element(
       "header",
       {},
       element("h1", {}, "Spin Name"),
-      element("p", {}, "Type a name. Turn one wheel. Every letter spins into place."),
+      element("p", {}, "Type a name and watch every letter spin into place on your screen. Then download the file for your 3D printer."),
     ),
     stage,
     element(
@@ -100,7 +108,7 @@ export function startApp(host: HTMLElement): void {
           {},
           element("li", {}, "Print the file flat, just as it opens, without supports. All parts are already in place."),
           swapStep,
-          element("li", {}, "Turn the wheel clockwise, one full turn, until its hole points at the triangle again. There is your name. In a long name the outer letters have the most play, so they can tilt a bit."),
+          element("li", {}, "Turn the wheel clockwise, one full turn, until its hole points at the triangle again. That is where the letters line up. In a long name the outer letters have the most play, so they can tilt a bit."),
         ),
       ),
       colorPicker(),
@@ -161,9 +169,15 @@ export function startApp(host: HTMLElement): void {
     rebuild();
   };
   builder.onBuilt = show;
+  builder.onChecked = () => {
+    download.disabled = false;
+    download.textContent = DOWNLOAD;
+  };
   builder.onFailed = (reason) => {
     console.error(reason);
     size.textContent = "";
+    download.disabled = true;
+    download.textContent = DOWNLOAD;
     message.textContent = "This name could not be made. Try another name or size.";
   };
   builder.onBroken = (error) => {
@@ -240,6 +254,8 @@ export function startApp(host: HTMLElement): void {
   function rebuildSoon(): void {
     clearTimeout(typing);
     download.disabled = true;
+    // Een keuring die nog loopt gaat over de vorige naam.
+    builder.cancel();
     typing = window.setTimeout(rebuild, TYPING_PAUSE);
   }
 
@@ -250,6 +266,7 @@ export function startApp(host: HTMLElement): void {
     if (!name) {
       builder.cancel();
       size.textContent = "";
+      download.textContent = DOWNLOAD;
       return;
     }
     size.textContent = "Making your name…";
@@ -261,10 +278,11 @@ export function startApp(host: HTMLElement): void {
     const renamed = name !== shown;
     shown = name;
     design = built;
-    download.disabled = false;
+    download.disabled = true;
+    download.textContent = "Checking your file…";
     const mm = built.size.map((length) => Math.round(length)).join(" × ");
     const smaller = built.letterHeight < values.letter! - 0.5 ? ", made smaller to fit" : "";
-    size.textContent = `${mm} mm. Letters ${built.letterHeight.toFixed(0)} mm high${smaller}.`;
+    size.textContent = `${mm} mm. Letters ${built.letterHeight.toFixed(0)} mm high${smaller}.${leanNote(built.play)}`;
     viewer?.setDesign(built, partColors(built, theme));
     if (!renamed) {
       setTurn(turn);

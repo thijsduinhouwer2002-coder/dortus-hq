@@ -24,8 +24,10 @@ const built = (angles: Record<string, Float32Array> = {}) => ({ angles }) as Bui
 function setup() {
   const builder = new Builder();
   const shown: Built[] = [];
+  let checked = 0;
   builder.onBuilt = (result) => shown.push(result);
-  return { builder, shown, worker: workers.at(-1)! };
+  builder.onChecked = () => checked++;
+  return { builder, shown, checks: () => checked, worker: workers.at(-1)! };
 }
 
 test("tijdens snel typen telt alleen de laatste naam", () => {
@@ -37,6 +39,24 @@ test("tijdens snel typen telt alleen de laatste naam", () => {
   expect(worker.sent.map((order) => order.name)).toEqual(["E", "EMMA"]);
   worker.answer({ kind: "built", id: worker.sent[1]!.id, built: built() });
   expect(shown).toHaveLength(1);
+});
+
+test("pas na de keuring is een naam klaar, en een oude keuring telt niet", () => {
+  const { builder, shown, checks, worker } = setup();
+  builder.build("EMMA", {});
+  const first = worker.sent[0]!.id;
+  worker.answer({ kind: "built", id: first, built: built() });
+  expect(shown).toHaveLength(1);
+  expect(checks()).toBe(0);
+  // Tijdens de keuring kan de volgende naam al naar de rekenaar.
+  builder.build("IDA", {});
+  expect(worker.sent.map((order) => order.name)).toEqual(["EMMA", "IDA"]);
+  worker.answer({ kind: "checked", id: first });
+  expect(checks()).toBe(0);
+  const second = worker.sent[1]!.id;
+  worker.answer({ kind: "built", id: second, built: built() });
+  worker.answer({ kind: "checked", id: second });
+  expect(checks()).toBe(1);
 });
 
 test("een leeggemaakt veld krijgt geen oud antwoord meer", () => {

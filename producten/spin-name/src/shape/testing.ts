@@ -1,9 +1,10 @@
 import { expect } from "vitest";
 import { checkModel, rotation, turning, type Matrix } from "../check";
 import { readSurface } from "../check/mesh";
-import { Tree } from "../check/tree";
+import type { Tree } from "../check/tree";
 import { defaultValues, type Part } from "../model";
 import { createSpinName, design, type Design, type Gear } from "./index";
+import { treeOf } from "./inspect";
 
 /** Hulp voor de tests in deze map. Hoort niet bij het programma. */
 
@@ -14,11 +15,7 @@ export const start = defaultValues(createSpinName("A"));
 
 export const partOf = (made: Design, name: string): Part => made.model.parts.find((part) => part.name === name)!;
 
-export function treeOf(part: Part): Tree {
-  const triangles = new Float64Array(part.indices.length * 3);
-  part.indices.forEach((point, i) => triangles.set(part.positions.subarray(point * 3, point * 3 + 3), i * 3));
-  return new Tree(triangles);
-}
+export { treeOf };
 
 export const moved = ([a, b, c, d, e, f, g, h, i, j, k, l]: Matrix, x: number, y: number, z: number): Matrix =>
   [a!, b!, c!, d! + x, e!, f!, g!, h! + y, i!, j!, k!, l! + z];

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D52-20261223T232804",
+   "namespace": "dortus",
+   "value": "Menunamen in het Japans haal je zonder Blender uit datafiles/locale/ja/LC_MESSAGES/blender.mo met python gettext; meshnamen en kijkrichting van een VRoid uit de JSON-kop van de .glb.",
+   "tags": [
+    "D52"
+   ],
+   "createdAt": 1798068486597,
+   "updatedAt": 1798068486597
+  }
+ ]
+}
