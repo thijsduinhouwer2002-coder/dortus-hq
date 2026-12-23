@@ -1,0 +1,131 @@
+# gemaakt: 2026-12-23T23:28:28Z
+# workflow: Mimic Maker e2e (echte Blender) (.github/workflows/mimic-maker-e2e.yml)
+# run: 51463246641 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51463246641
+# commit: b262f859 tak claude/project-thread-kh5vi9 gestart door push
+# mislukte stappen: e2e (5.2.0): Paneel in een echt venster, met schermfoto; e2e (5.3.0): Paneel in een echt venster, met schermfoto; e2e (4.5.0): Paneel in een echt venster, met schermfoto; e2e (4.2.23): Paneel in een echt venster, met schermfoto
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (5.2.0) / Paneel in een echt venster, met schermfoto (laatste 29 van 29 regels) =====
+##[group]Run mkdir -p /tmp/scherm
+mkdir -p /tmp/scherm
+timeout 240 xvfb-run -a -s "-screen 0 1600x1000x24" /tmp/blender/blender --window-geometry 0 0 1600 1000 --enable-event-simulate --gpu-backend opengl --python test/schermfoto.py -- /tmp/scherm 2>&1 | tee /tmp/scherm.log || true
+grep -q "KLAAR SCHERM" /tmp/scherm.log && grep -q "SCHUIF OK" /tmp/scherm.log && grep -q "ONGEDAAN OK" /tmp/scherm.log
+! grep -E "Traceback|rna_uiItem" /tmp/scherm.log
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+00:15.791  blend            | Saved session recovery to "/tmp/quit.blend"
+Warning: 3 × Draw window and swap: 177.6819 ms, average: 59.22731000 ms
+Info: Made 1 mimic. Press Space to see it move
+{'FINISHED'}
+Warning: 3 × Draw window and swap: 191.7237 ms, average: 63.90790067 ms
+Warning: 3 × Draw window and swap: 190.6951 ms, average: 63.56501833 ms
+SCHUIF OK
+Warning: 3 × Draw window and swap: 181.2733 ms, average: 60.42444533 ms
+NA ONGEDAAN ['Camera', 'Cube', 'Light'] [False, False, False]
+ONGEDAAN FOUT
+KLAAR SCHERM
+
+Blender quit
+##[error]Process completed with exit code 1.
+
+===== e2e (5.3.0) / Paneel in een echt venster, met schermfoto (laatste 29 van 29 regels) =====
+##[group]Run mkdir -p /tmp/scherm
+mkdir -p /tmp/scherm
+timeout 240 xvfb-run -a -s "-screen 0 1600x1000x24" /tmp/blender/blender --window-geometry 0 0 1600 1000 --enable-event-simulate --gpu-backend opengl --python test/schermfoto.py -- /tmp/scherm 2>&1 | tee /tmp/scherm.log || true
+grep -q "KLAAR SCHERM" /tmp/scherm.log && grep -q "SCHUIF OK" /tmp/scherm.log && grep -q "ONGEDAAN OK" /tmp/scherm.log
+! grep -E "Traceback|rna_uiItem" /tmp/scherm.log
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+00:17.372  blend            | Saved session recovery to "/tmp/quit.blend"
+Warning: 3 × Draw window and swap: 238.0874 ms, average: 79.36245533 ms
+Info: Made 1 mimic. Press Space to see it move
+{'FINISHED'}
+Warning: 3 × Draw window and swap: 245.9445 ms, average: 81.98150967 ms
+Warning: 3 × Draw window and swap: 246.2787 ms, average: 82.09288500 ms
+SCHUIF OK
+Warning: 3 × Draw window and swap: 236.5884 ms, average: 78.86280867 ms
+NA ONGEDAAN ['Camera', 'Cube', 'Light'] [False, False, False]
+ONGEDAAN FOUT
+KLAAR SCHERM
+
+Blender quit
+##[error]Process completed with exit code 1.
+
+===== e2e (4.5.0) / Paneel in een echt venster, met schermfoto (laatste 29 van 29 regels) =====
+##[group]Run mkdir -p /tmp/scherm
+mkdir -p /tmp/scherm
+timeout 240 xvfb-run -a -s "-screen 0 1600x1000x24" /tmp/blender/blender --window-geometry 0 0 1600 1000 --enable-event-simulate --gpu-backend opengl --python test/schermfoto.py -- /tmp/scherm 2>&1 | tee /tmp/scherm.log || true
+grep -q "KLAAR SCHERM" /tmp/scherm.log && grep -q "SCHUIF OK" /tmp/scherm.log && grep -q "ONGEDAAN OK" /tmp/scherm.log
+! grep -E "Traceback|rna_uiItem" /tmp/scherm.log
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+Warning: 3 × Draw window and swap: 210.7871 ms, average: 70.26235263 ms
+Info: Made 1 mimic. Press Space to see it move
+{'FINISHED'}
+Warning: 3 × Draw window and swap: 216.1641 ms, average: 72.05470403 ms
+Warning: 3 × Draw window and swap: 214.8390 ms, average: 71.61299388 ms
+SCHUIF OK
+Warning: 3 × Draw window and swap: 213.2518 ms, average: 71.08394305 ms
+NA ONGEDAAN ['Camera', 'Cube', 'Light'] [False, False, False]
+ONGEDAAN FOUT
+KLAAR SCHERM
+Saved session recovery to "/tmp/quit.blend"
+
+Blender quit
+##[error]Process completed with exit code 1.
+
+===== e2e (4.2.23) / Paneel in een echt venster, met schermfoto (laatste 29 van 29 regels) =====
+##[group]Run mkdir -p /tmp/scherm
+mkdir -p /tmp/scherm
+timeout 240 xvfb-run -a -s "-screen 0 1600x1000x24" /tmp/blender/blender --window-geometry 0 0 1600 1000 --enable-event-simulate --gpu-backend opengl --python test/schermfoto.py -- /tmp/scherm 2>&1 | tee /tmp/scherm.log || true
+grep -q "KLAAR SCHERM" /tmp/scherm.log && grep -q "SCHUIF OK" /tmp/scherm.log && grep -q "ONGEDAAN OK" /tmp/scherm.log
+! grep -E "Traceback|rna_uiItem" /tmp/scherm.log
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+Warning: 3 × Draw window and swap: 206.7430 ms, average: 68.91433398 ms
+Info: Made 1 mimic. Press Space to see it move
+{'FINISHED'}
+Warning: 3 × Draw window and swap: 178.1530 ms, average: 59.38434601 ms
+Warning: 3 × Draw window and swap: 177.2320 ms, average: 59.07734235 ms
+SCHUIF OK
+Warning: 3 × Draw window and swap: 201.0870 ms, average: 67.02899933 ms
+NA ONGEDAAN ['Camera', 'Cube', 'Light'] [False, False, False]
+ONGEDAAN FOUT
+KLAAR SCHERM
+Saved session recovery to "/tmp/quit.blend"
+
+Blender quit
+##[error]Process completed with exit code 1.
