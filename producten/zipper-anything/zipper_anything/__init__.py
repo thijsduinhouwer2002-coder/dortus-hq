@@ -5,7 +5,7 @@ import traceback
 
 import bpy
 import numpy as np
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 from bpy.props import BoolProperty, EnumProperty, FloatProperty, FloatVectorProperty, IntProperty, PointerProperty
 
 from . import make, nodes, route
@@ -15,6 +15,20 @@ KINDS = {"MESH", "CURVE", "FONT", "SURFACE", "META"}
 
 def settings(context):
     return context.scene.zipper_anything
+
+
+def eye_of(context):
+    """Direction from the model to the user, or None outside a 3D view."""
+    space = context.space_data
+    view = getattr(space, "region_3d", None) if space is not None and space.type == "VIEW_3D" else None
+    return tuple(view.view_rotation @ Vector((0, 0, 1))) if view is not None else None
+
+
+def restyle(self, context):
+    """Teeth, slider and colours change at once on the zipper you have selected."""
+    new = make.result_of(context.active_object)
+    if new is not None:
+        make.dress(new, look_of(self))
 
 
 def look_of(st):
@@ -47,22 +61,23 @@ class ZipperSettings(bpy.types.PropertyGroup):
                                min=0.3, max=3.0, subtype="FACTOR")
     teeth: EnumProperty(name="Teeth", items=[("METAL", "Metal", "Classic metal teeth, as on jeans"),
                                              ("PLASTIC", "Chunky", "Big moulded teeth, as on a sports jacket"),
-                                             ("COIL", "Coil", "Thin nylon loops, as on a bag or a dress")])
+                                             ("COIL", "Coil", "Thin nylon loops, as on a bag or a dress")],
+                        update=restyle)
     slider: EnumProperty(name="Pull Tab", items=[("TAB", "Tab", "Short tab"), ("LONG", "Long Tab", "Long tab"),
-                                                 ("RING", "Ring", "Round ring")])
+                                                 ("RING", "Ring", "Round ring")], update=restyle)
     metal: EnumProperty(name="Metal", items=[("GOLD", "Gold", ""), ("SILVER", "Silver", ""),
-                                             ("BLACK", "Black", ""), ("COPPER", "Copper", "")])
+                                             ("BLACK", "Black", ""), ("COPPER", "Copper", "")], update=restyle)
     tape_color: FloatVectorProperty(name="Tape", description="Color of the fabric strip that holds the teeth",
-                                    subtype="COLOR", size=4, min=0, max=1, default=make.DEFAULTS["tape_color"])
+                                    subtype="COLOR", size=4, min=0, max=1, default=make.DEFAULTS["tape_color"], update=restyle)
     lining_color: FloatVectorProperty(name="Lining", description="Color of the back of the opened skin",
-                                      subtype="COLOR", size=4, min=0, max=1, default=make.DEFAULTS["lining_color"])
+                                      subtype="COLOR", size=4, min=0, max=1, default=make.DEFAULTS["lining_color"], update=restyle)
     inside: EnumProperty(
         name="Inside", description="What you see when the zipper opens",
         items=[("COPY", "Same Shape", "The same model a little smaller, in another color"),
                ("OBJECT", "My Object", "Another object from your scene, sized to fit"),
                ("NONE", "Empty", "Nothing, only the lining. For clothes and bags")])
     inside_color: FloatVectorProperty(name="Inside Color", subtype="COLOR", size=4, min=0, max=1,
-                                      default=make.DEFAULTS["inside_color"])
+                                      default=make.DEFAULTS["inside_color"], update=restyle)
     inside_object: PointerProperty(name="Object", type=bpy.types.Object, description="Object to put inside",
                                    poll=lambda self, ob: ob.type in KINDS and make.TAG not in ob)
     seconds: FloatProperty(name="Seconds", description="Length of the animation", default=3.0, min=0.2, max=60.0)
@@ -139,6 +154,7 @@ def run(op, context, ob, line=None, old=None, loose=False):
     """Make the zipper; an old result is only removed once the new one is there."""
     st = settings(context)
     look = look_of(st)
+    look["eye"] = eye_of(context)
     if look["inside"] == "OBJECT":
         if look["inside_object"] is None:
             op.report({"ERROR"}, "Pick an object to put inside first, or set Inside to Same Shape")
@@ -468,28 +484,37 @@ class ZIPPER_PT_look(bpy.types.Panel):
         col = lay.column()
         if done is None or ("uz_line" not in done and "uz_loose" not in done):
             col.prop(st, "where")
+        if done is not None:
+            col.prop(st, "teeth")
+            col.prop(st, "slider")
+            col.prop(st, "metal")
+            col.prop(st, "tape_color")
+            col.prop(st, "lining_color")
+            if st.inside == "COPY":
+                col.prop(st, "inside_color")
+            col.separator()
+            col.label(text="Press Update after changing these:")
         col.prop(st, "ends")
         col.prop(st, "width")
         col.prop(st, "flare")
-        col.separator()
         col.prop(st, "zipper_size")
+        col.prop(st, "inside")
+        if st.inside == "OBJECT":
+            col.prop(st, "inside_object")
+        if done is not None:
+            row = col.column()
+            row.scale_y = 1.3
+            row.operator("zipper.add", text="Update Zipper", icon="FILE_REFRESH")
+            col.operator("zipper.draw", text="Draw Another Line", icon="GREASEPENCIL")
+            return
+        col.separator()
         col.prop(st, "teeth")
         col.prop(st, "slider")
         col.prop(st, "metal")
         col.prop(st, "tape_color")
         col.prop(st, "lining_color")
-        col.separator()
-        col.prop(st, "inside")
         if st.inside == "COPY":
             col.prop(st, "inside_color")
-        elif st.inside == "OBJECT":
-            col.prop(st, "inside_object")
-        if done is not None:
-            col.separator()
-            row = col.column()
-            row.scale_y = 1.3
-            row.operator("zipper.add", text="Update Zipper", icon="FILE_REFRESH")
-            col.operator("zipper.draw", text="Draw Another Line", icon="GREASEPENCIL")
 
 
 CLASSES = (ZipperSettings, ZIPPER_OT_add, ZIPPER_OT_edges, ZIPPER_OT_draw, ZIPPER_OT_animate, ZIPPER_OT_remove,

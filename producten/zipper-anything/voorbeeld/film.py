@@ -140,6 +140,39 @@ def jas():
     return stap, 120
 
 
+def dans():
+    """Dezelfde jas met botten: hij draait en buigt, en de rits blijft goed zitten en gaat open."""
+    ob, lijn, _ = M.jas()
+    data = bpy.data.armatures.new("Botten")
+    arm = bpy.data.objects.new("Botten", data)
+    bpy.context.collection.objects.link(arm)
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode="EDIT")
+    heup, borst = data.edit_bones.new("heup"), data.edit_bones.new("borst")
+    heup.head, heup.tail = (0, 0, -1.2), (0, 0, -.3)
+    borst.head, borst.tail, borst.parent = (0, 0, -.3), (0, 0, 1.1), heup
+    bpy.ops.object.mode_set(mode="OBJECT")
+    groep = [ob.vertex_groups.new(name=n) for n in ("heup", "borst")]
+    for v in ob.data.vertices:
+        w = soepel(max(v.co.z, .9 * (abs(v.co.x) - .85) * 4), -1.0, .35)
+        groep[0].add([v.index], 1 - w, "REPLACE")
+        groep[1].add([v.index], w, "REPLACE")
+    ob.modifiers.new("Botten", "ARMATURE").object = arm
+    n, mod = rits(ob, dict(inside="NONE", ends="OPEN", teeth="PLASTIC", metal="SILVER", slider="LONG", scale=.65,
+                           tape_color=(.02, .02, .02, 1), lining_color=(.72, .26, .04, 1), width=1.1), lijn)
+    cam = studio((.42, .52, .60), (3, -8, 1), (0, 0, 0), 54, -1.9)
+    bot = arm.pose.bones["borst"]
+    bot.rotation_mode = "XYZ"
+
+    def stap(f):                                                     # 120 beelden = 5 seconden
+        t = f / 120 * 2 * math.pi
+        bot.rotation_euler = (.16 * math.sin(2 * t), .55 * math.sin(t * 2 + .4) * soepel(f, 0, 20) * soepel(120 - f, 0, 16),
+                              .20 * math.sin(t) )
+        zet(n, mod, Open=.08 + .72 * (soepel(f, 14, 60) - soepel(f, 84, 114)))
+        richt(cam, (8.6 * math.sin(.24), -8.6 * math.cos(.24), 1.5), (0, 0, -.02))
+    return stap, 120
+
+
 def kubus():
     """Wat je krijgt als je op de standaardkubus een keer op de knop drukt."""
     bpy.ops.mesh.primitive_cube_add()
@@ -155,7 +188,7 @@ def kubus():
     return stap, 96
 
 
-SCENES = {"eend": eend, "tas": tas, "jas": jas, "kubus": kubus}
+SCENES = {"eend": eend, "tas": tas, "jas": jas, "dans": dans, "kubus": kubus}
 
 
 def main():

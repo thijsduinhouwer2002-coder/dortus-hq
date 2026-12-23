@@ -153,6 +153,13 @@ METALS = {
 }
 
 
+def recolor(mat, color):
+    bsdf = next((n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+    if bsdf:
+        bsdf.inputs["Base Color"].default_value = color
+    mat.diffuse_color = color
+
+
 def material(name, color, metallic=0.0, rough=0.6, sheen=0.0, keep=False, one_sided=False):
     """A simple material. keep: leave an existing one alone, the user may have changed it.
 

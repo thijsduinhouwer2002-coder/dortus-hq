@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "zipper_anything"
-version = "0.9.1"
+version = "0.9.2"
 name = "Zipper Anything"
 tagline = "Put a working zipper on any model and open it"
 maintainer = "Dortus"

@@ -125,8 +125,11 @@ def hollow(bvh, route, med):
     return count > 0 and thin > 0.5 * count
 
 
-def open_top(mesh, lo, hi):
-    """True for boxes, bowls and vases: you can look in from above, so a copy inside would show."""
+def open_top(mesh, part, here, lo, hi):
+    """True for boxes, bowls and vases: you can look in from above, so a copy inside would show.
+
+    part: loose part number per face, here: the one with the zipper.
+    """
     corner = np.empty(len(mesh.loops), np.int32)
     mesh.loops.foreach_get("edge_index", corner)
     co = coords_of(mesh)
@@ -144,9 +147,39 @@ def open_top(mesh, lo, hi):
     pair = np.empty(len(mesh.edges) * 2, np.int32)
     mesh.edges.foreach_get("vertices", pair)
     pair = co[pair.reshape(-1, 2)[rim]]
-    high = pair[:, :, 2].mean(1) > (lo[2] + hi[2]) / 2
-    long = np.linalg.norm(pair[:, 0] - pair[:, 1], axis=1)
-    return float(long[high].sum()) > 0.8 * float(np.max(hi - lo))
+    owner = np.empty(len(mesh.edges), np.int64)
+    first = np.empty(len(mesh.polygons), np.int32)
+    mesh.polygons.foreach_get("loop_start", first)
+    count = np.diff(np.append(first, len(mesh.loops)))
+    owner[corner] = np.repeat(part, count)
+    keep = (owner[rim] == here) & (pair[:, :, 2].mean(1) > (lo[2] + hi[2]) / 2)
+    pair, links = pair[keep], ends[rim][keep]
+    if len(pair) < 3:
+        return False
+    # every hole on its own: a monkey has two eye sockets, a vase has one wide mouth
+    names, links = np.unique(links, return_inverse=True)
+    links, hole = links.reshape(-1, 2), np.arange(len(names))
+    for _ in range(len(names)):
+        low = np.minimum(hole[links[:, 0]], hole[links[:, 1]])
+        old = hole.copy()
+        np.minimum.at(hole, links[:, 0], low)
+        np.minimum.at(hole, links[:, 1], low)
+        if (old == hole).all():
+            break
+    own = np.maximum(np.ptp(co[np.unique(spot_of(mesh, part == here))], axis=0), 1e-12)
+    for h in np.unique(hole):
+        wide = np.ptp(pair[hole[links[:, 0]] == h].reshape(-1, 3), axis=0) / own
+        if min(wide[0], wide[1]) > 0.5:
+            return True
+    return False
+
+
+def spot_of(mesh, faces):
+    """Point numbers of the chosen faces."""
+    first, corner = np.empty(len(mesh.polygons), np.int32), np.empty(len(mesh.loops), np.int32)
+    mesh.polygons.foreach_get("loop_start", first)
+    mesh.loops.foreach_get("vertex_index", corner)
+    return corner[np.repeat(faces, np.diff(np.append(first, len(corner))))]
 
 
 def tree_of(mesh):
@@ -172,6 +205,8 @@ def zip_up(context, obj, look=None, line=None):
     look["follow"] = bool(bends(obj))
     try:
         clean_attributes(mesh)
+        part = rt.islands(mesh)
+        turned = rt.turn_parts(mesh, part)
         bvh, lo, hi = tree_of(mesh)
         diag = float(np.linalg.norm(hi - lo))
         if diag < 1e-6:
@@ -181,25 +216,34 @@ def zip_up(context, obj, look=None, line=None):
             p, n = np.asarray(line[0], float) - np.array(place), np.asarray(line[1], float)
             route = rt.finish(bvh, p, n, lo, hi, 0.0, look["width"], top)
         else:
-            p, n = rt.from_view(bvh, mesh, lo, hi, look["where"])
+            first, eye = "FRONT", look.get("eye")
+            if eye is not None and not rt.has_front(coords_of(mesh), lo, hi):
+                # no real front: take the side that the user is looking at
+                sides = {"FRONT": -eye[1], "BACK": eye[1], "RIGHT": eye[0], "LEFT": -eye[0]}
+                first = max(sides, key=sides.get)
+            p, n = rt.from_view(bvh, part, lo, hi, look["where"], first)
             route = rt.finish(bvh, p, n, lo, hi, look["trim"], look["width"], top)
         if outward(mesh, bvh, (route.p, route.n)):
             mesh.flip_normals()
             bvh, lo, hi = tree_of(mesh)
         med = float(np.median(route.half))
         sizes(look, med, route)
-        look["told"] = []
+        look["told"] = ["Parts of this model were inside out (flipped normals). They are fixed in the result"] \
+            if turned else []
         if look["size"] < diag * 0.006:
             look["told"].append("The zipper came out very small, because there is little room here. "
                                 "Try another Side or a bigger Zipper Size")
-        if look["inside"] == "COPY" and (hollow(bvh, route, med) or open_top(mesh, lo, hi)):
-            look["inside"] = "NONE"
+        under = [part[bvh.find_nearest(Vector(x))[2]] for x in route.p[::6]]
+        here = max(set(under), key=under.count)
+        if look["inside"] == "COPY" and (hollow(bvh, route, med) or open_top(mesh, part, here, lo, hi)):
+            look["inside"] = "THIN"
             look["told"].append("This model is hollow or has thin walls, so nothing was put inside")
         if top:
             route = rt.stretch_start(route, look["size"] * 0.2)
         out = shell.build(mesh, route, look, obj.name + " Zipper", bvh)
         out.materials.append(hardware.material(obj.name + " Lining", look["lining_color"], 0.0, 0.75, 0.3,
                                                one_sided=True))
+        out.materials[-1]["uz_role"] = "lining"
         new = assemble(context, obj, out, route, look, med, place)
         new["uz_place"] = place
         new.parent = obj                     # moves along with the original, also when that is animated
@@ -365,6 +409,7 @@ def assemble(context, obj, mesh, route, look, med, place):
     size = look["size"]
     metal = hardware.material("Zipper Metal " + look["metal"].title(), *hardware.METALS[look["metal"]], keep=True)
     mesh.materials.append(hardware.material(obj.name + " Zipper Tape", look["tape_color"], 0.0, 0.85, 0.2))
+    mesh.materials[-1]["uz_role"] = "tape"
     new = bpy.data.objects.new(obj.name + " Zipper", mesh)
     new.location = place
     home = next((c for c in obj.users_collection if c.library is None), context.scene.collection)
@@ -431,6 +476,8 @@ def shrunk_copy(mesh, bvh, route, look, med, name):
             if spot is not None and (Vector(new[i]) - spot).dot(normal) > -gap * 0.1:
                 flat[i] = True
         flat &= np.abs(f["d"]) > half * 0.7          # right behind the opening nothing sticks out
+        step = even(bm, step)
+        new = co - nor * step[:, None]
         far = (np.abs(f["d"]) > half * 1.8) | (shell.deep_enough(f) <= 0)
         for v, x in zip(bm.verts, new):
             v.co = x
@@ -445,9 +492,26 @@ def shrunk_copy(mesh, bvh, route, look, med, name):
     finally:
         bm.free()
     if me.has_custom_normals:                        # those belong to the uncut model
-        me.normals_split_custom_set(np.zeros((len(me.loops), 3)).tolist())
+        old = me.attributes.get("custom_normal")
+        if old is not None:
+            me.attributes.remove(old)
+        else:                                        # Blender 4.2 to 4.4
+            me.normals_split_custom_set(np.zeros((len(me.loops), 3)).tolist())
     me.materials.append(hardware.material(name, look["inside_color"], 0.0, 0.35))
+    me.materials[-1]["uz_role"] = "inside"
     return bpy.data.objects.new(name, me)
+
+
+def even(bm, step):
+    """Spread depth over the neighbours, so the copy inside has no dents."""
+    pairs = np.array([(e.verts[0].index, e.verts[1].index) for e in bm.edges], int).reshape(-1, 2)
+    n = len(step)
+    share = np.maximum(np.bincount(pairs.ravel(), minlength=n), 1)
+    low = step.copy()
+    for _ in range(12):
+        near = (np.bincount(pairs[:, 0], step[pairs[:, 1]], n) + np.bincount(pairs[:, 1], step[pairs[:, 0]], n)) / share
+        step = np.minimum(low * 1.15, 0.5 * step + 0.5 * near)
+    return step
 
 
 def coords_of(mesh):
@@ -481,6 +545,24 @@ def fitted(thing, lo, hi, place, name, context, route, back):
     new.matrix_world = Matrix.Translation(Vector(place) + Vector(centre) - Vector((blo + bhi) / 2 * f)) @ \
         Matrix(turn.tolist()).to_4x4() @ Matrix.Diagonal((*(Vector(thing.scale) * f), 1.0))
     return new
+
+
+def dress(new, look):
+    """Other teeth, slider or colours on a zipper that is already there."""
+    mod = nodes.modifier(new)
+    metal = hardware.material("Zipper Metal " + look["metal"].title(), *hardware.METALS[look["metal"]], keep=True)
+    nodes.put(mod, "Teeth", hardware.part_object("tooth", look["teeth"], metal))
+    nodes.put(mod, "Slider", hardware.part_object("slider", look["slider"], metal))
+    for mat in new.data.materials:
+        for key, color in (("tape", "tape_color"), ("lining", "lining_color")):
+            if mat is not None and mat.get("uz_role") == key:
+                hardware.recolor(mat, look[color])
+    for child in new.children:
+        if INSIDE in child and child.type == "MESH":
+            for mat in child.data.materials:
+                if mat is not None and mat.get("uz_role") == "inside":
+                    hardware.recolor(mat, look["inside_color"])
+    new.update_tag()
 
 
 def result_of(obj):

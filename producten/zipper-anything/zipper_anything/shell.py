@@ -284,6 +284,14 @@ def fabric(bm, source, route, look, bvh, parts, lining_slot):
     keep_out(pairs, spot, bvh, data, med, thick)
     look["raised"] = raised(f, data, side, route, med)
 
+    # a strand that the cut missed, for example in a deep fold, would hang across the opening
+    pull = data["full"] * np.where(np.abs(data["full"]) > 0.12 * med, 1, 0)
+    strands = [fc for fc in bm.faces
+               if min(pull[v.index] for v in fc.verts) < 0 < max(pull[v.index] for v in fc.verts)]
+    if strands:
+        bmesh.ops.delete(bm, geom=strands, context="FACES_ONLY")
+        bm.verts.ensure_lookup_table()
+
     # lining: a second layer under the moving part, joined at the cut
     parts.append(data)
     moving = (np.abs(data["full"]) > 1e-4 * med)
@@ -301,7 +309,11 @@ def fabric(bm, source, route, look, bvh, parts, lining_slot):
     used = sorted({v.index for fc in below for v in fc.verts})
     low = {k: v[used].copy() for k, v in data.items()}
     low["kind"][:] = LINING
-    low["off"] = -normal[used] * room_inside(bvh, co[used], normal[used], thick)[:, None]
+    depth = np.zeros(len(co))
+    depth[used] = room_inside(bvh, co[used], normal[used], thick)
+    shallower(below, co, normal, depth, spot)
+    depth = np.maximum(depth, 0.08 * thick)      # two layers on the same spot flicker
+    low["off"] = -normal[used] * depth[used][:, None]
     uvs = bm.loops.layers.uv.active or bm.loops.layers.uv.new("UVMap")
     old = {i: bm.verts[i] for i in used}
     twin = {i: bm.verts.new(co[i], old[i]) for i in used}
@@ -309,7 +321,8 @@ def fabric(bm, source, route, look, bvh, parts, lining_slot):
     del old
     for fc in below:
         try:
-            nf = bm.faces.new([twin[v.index] for v in reversed(fc.verts)])
+            # same first point, so uneven quads fold over the same diagonal as the skin
+            nf = bm.faces.new([twin[v.index] for v in (fc.verts[0], *reversed(fc.verts[1:]))])
         except ValueError:          # the model has the same face twice
             continue
         nf.material_index, nf.smooth = lining_slot, True
@@ -330,6 +343,26 @@ def room_inside(bvh, co, normal, want):
         if hit[0] is not None:
             step[i] = min(want, hit[3] * 0.3)
     return step
+
+
+def shallower(faces, co, normal, depth, spot):
+    """In sharp folds the layer inside would turn over and show on the outside. Bring it closer there."""
+    tri = np.array([(fc.verts[0].index, fc.verts[i].index, fc.verts[i + 1].index)
+                    for fc in faces for i in range(1, len(fc.verts) - 1)], int).reshape(-1, 3)
+    if not len(tri):
+        return
+    a, b, c = co[tri[:, 0]], co[tri[:, 1]], co[tri[:, 2]]
+    out = np.cross(b - a, c - a)
+    size = (out * out).sum(1)
+    for _ in range(8):
+        low = co - normal * depth[:, None]
+        a, b, c = low[tri[:, 0]], low[tri[:, 1]], low[tri[:, 2]]
+        bad = (np.cross(b - a, c - a) * out).sum(1) < 0.1 * size
+        if not bad.any():
+            return
+        fold = np.zeros(spot.max() + 1, bool)
+        fold[spot[tri[bad].ravel()]] = True
+        depth[fold[spot]] *= 0.5
 
 
 def edge_spots(bm, spot):

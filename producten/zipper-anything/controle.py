@@ -323,6 +323,32 @@ def t_beweging():
     goed("na weghalen is de armature nog op het origineel", [m.type for m in ob.modifiers] == ["ARMATURE"])
 
 
+def t_meteen():
+    leeg()
+    bpy.ops.mesh.primitive_monkey_add()
+    n, w = rits()
+    st = bpy.context.scene.zipper_anything
+    goed("aap krijgt een gevulde binnenkant", len(n.children) == 1, list(n["uz_told"]))
+    st.teeth, st.metal, st.slider = "COIL", "SILVER", "RING"
+    st.lining_color = (0, 1, 0, 1)
+    mod = nodes.modifier(n)
+    goed("andere tanden en trekker meteen te zien", "Coil" in nodes.read(mod, "Teeth").name
+         and "Ring" in nodes.read(mod, "Slider").name)
+    goed("andere voering meteen te zien", any(tuple(m.diffuse_color) == (0, 1, 0, 1) for m in n.data.materials if m))
+    leeg()
+    bpy.ops.mesh.primitive_cube_add()
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="DESELECT")
+    bpy.ops.object.mode_set(mode="OBJECT")
+    ob = bpy.context.object
+    ob.data.polygons[max(range(6), key=lambda i: ob.data.polygons[i].center.z)].select = True
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.delete(type="FACE")
+    bpy.ops.object.mode_set(mode="OBJECT")
+    n, w = rits()
+    goed("open doos krijgt niets erin, met melding", not n.children and "hollow" in str(list(n["uz_told"])))
+
+
 def t_binnenstebuiten():
     leeg()
     ob = bol()
@@ -339,7 +365,7 @@ def t_binnenstebuiten():
     goed("eigen schaduw van een spelmodel blijft", sorted(zelf)[len(zelf) // 2] > .99)
 
 
-for toets in (t_beweging, t_binnenstebuiten, t_basis, t_bewaren, t_schaal, t_soorten, t_lijnen, t_binnen, t_kapot):
+for toets in (t_beweging, t_meteen, t_binnenstebuiten, t_basis, t_bewaren, t_schaal, t_soorten, t_lijnen, t_binnen, t_kapot):
     if len(sys.argv) > 1 and toets.__name__ in ("",):
         continue
     try:

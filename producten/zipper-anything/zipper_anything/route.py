@@ -7,6 +7,7 @@ holes and inner shells do not matter: only what you can see counts.
 
 import math
 
+import bmesh
 import numpy as np
 from mathutils import Vector
 
@@ -87,7 +88,33 @@ VIEWS = {
     "BACK": ((0, -1, 0), (0, 0, -1)),
     "TOP": ((0, 0, -1), None),              # along the longest side
     "SIDE": ((-1, 0, 0), None),
+    "RIGHT": ((-1, 0, 0), (0, 0, -1)),      # these two only for Automatic
+    "LEFT": ((1, 0, 0), (0, 0, -1)),
 }
+
+
+def turn_parts(mesh, part):
+    """Turn loose parts that are inside out. Returns how many faces were turned."""
+    n = len(mesh.polygons)
+    centre, normal, area = np.empty(n * 3), np.empty(n * 3), np.empty(n)
+    mesh.polygons.foreach_get("center", centre)
+    mesh.polygons.foreach_get("normal", normal)
+    mesh.polygons.foreach_get("area", area)
+    centre, normal = centre.reshape(-1, 3), normal.reshape(-1, 3)
+    _u, part = np.unique(part, return_inverse=True)
+    part = part.reshape(-1)
+    total = np.maximum(np.bincount(part, area), 1e-30)
+    middle = np.stack([np.bincount(part, area * centre[:, k]) for k in range(3)], 1) / total[:, None]
+    volume = np.bincount(part, ((centre - middle[part]) * normal).sum(1) * area) / 3
+    wrong = (volume < -0.02 * total ** 1.5)[part]
+    if wrong.any():
+        bm = bmesh.new()
+        bm.from_mesh(mesh)
+        bm.faces.ensure_lookup_table()
+        bmesh.ops.reverse_faces(bm, faces=[bm.faces[i] for i in np.nonzero(wrong)[0]])
+        bm.to_mesh(mesh)
+        bm.free()
+    return int(wrong.sum())
 
 
 def islands(mesh):
@@ -120,6 +147,22 @@ def islands(mesh):
     return label[spot[corner[first]]]
 
 
+def calm(bvh, run, look, across, long):
+    """0.2 to 1: how smooth the line is and how much skin there is on both sides of it."""
+    p = np.array([h[0] for h in run])
+    depth = p @ look
+    step = np.linalg.norm(np.diff(p, axis=0), axis=1).sum()
+    jumps = np.abs(np.diff(depth))
+    rough = jumps[jumps > 0.02 * long].sum() / max(step, 1e-12)
+    good = count = 0
+    for i in np.linspace(len(run) * 0.1, len(run) * 0.9 - 1, 7).astype(int):
+        for side in (-0.12, 0.12):
+            hit = shoot(bvh, p[i] + across * side * long - look * long, look, long * 2)
+            count += 1
+            good += hit is not None and abs(float((hit[0] - p[i]) @ look)) < 0.16 * long
+    return 0.2 + 0.8 * good / count * max(0.0, 1.0 - 1.6 * rough)
+
+
 def scan(bvh, part, lo, hi, view, rows=161):
     """Best straight line over the model as seen from one side: (hits, score)."""
     look, travel = VIEWS[view]
@@ -143,20 +186,26 @@ def scan(bvh, part, lo, hi, view, rows=161):
         hits = []
         for f in np.linspace(-0.5, 0.5, rows):
             hits.append(shoot(bvh, start + travel * f * reach, look, diag * 3, part))
-        run = longest_run(hits, max(diag * 0.07, 6 * reach / rows), max(diag * 0.02, 2.5 * reach / rows))
+        run = longest_run(hits, max(diag * 0.12, 8 * reach / rows), max(diag * 0.02, 2.5 * reach / rows))
         if len(run) < 8:
             continue
         long = np.linalg.norm(run[-1][0] - run[0][0])
-        score = long * (1.0 if off == 0 else 0.7 - abs(off))
+        score = long * (1.0 if off == 0 else 0.7 - abs(off)) * calm(bvh, run, look, across, long)
         if score > best_score:
             best, best_score = run, score
     return best, best_score / max(diag, 1e-9)
 
 
-def from_view(bvh, mesh, lo, hi, view):
-    part = islands(mesh)
+def has_front(co, lo, hi):
+    """False for a cube, a ball or a bottle: front and back look the same, so any side will do."""
+    size = np.maximum(hi - lo, 1e-12)
+    y = (co[:, 1] - (lo[1] + hi[1]) / 2) / size[1]
+    return abs(float(y.mean())) > 0.012 or abs(float((y ** 3).mean())) > 0.004
+
+
+def from_view(bvh, part, lo, hi, view, first="FRONT"):
     if view == "AUTO":
-        run, score = scan(bvh, part, lo, hi, "FRONT")
+        run, score = scan(bvh, part, lo, hi, first)
         for other, worth in (("TOP", 0.4), ("SIDE", 0.25), ("BACK", 0.25)):
             if score > worth:
                 break
