@@ -8,6 +8,49 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
+## Opdracht 6 (nieuwste, wo 23 dec 12:18 NL, vervangt opdracht 5 helemaal)
+**Emotes vervallen: stop taak E en F.** Dat idee was gisteren al afgekeurd (er is een gratis programma dat het doet). Mijn fout, ik had het eerst moeten nakijken.
+
+**Nieuwe proef: "Dress My Avatar". Trek elke outfit aan je eigen 3D-avatar aan, zonder Unity en zonder Blender.** Lees eerst `organisatie/codex/team/rollen-2112/groot-g10-2312.md` en `groot-g7-2312.md` op main.
+Waarom: hulpjes om kleding passend te maken zijn het meest bewaard van alle 3D-hulpmiddelen op BOOTH (56.213, 20.180 en 8.715 hartjes, ¥2.500 tot ¥3.980), en allemaal hebben ze Unity nodig. Een los VRM-programma van ¥2.000 staat op 2.351 hartjes in 105 dagen.
+**Vraag van deze proef: kan het in een gewone browser, zonder server?** Map `producten/dress-my-avatar`. Vier threads:
+1. **Inlezen:** VRM 0 en 1, GLB en FBX laden, avatar en kledingstuk naast elkaar tonen, botten herkennen en aan elkaar koppelen, ook als ze anders heten.
+2. **Passen:** kleding van een ander lijf naar dit lijf vervormen: botten op elkaar leggen, dan het verschil tussen de lijven meenemen, dan alles wat in het lijf steekt net erbuiten zetten. Gewichten overnemen van het lijf. Stijve delen zoals knopen en gespen heel laten.
+3. **Meten, los van thread 2:** acht houdingen, tel welk deel van de lijfpunten door de stof steekt, hoeveel de stof uitrekt en hoe lang het duurt. Deze thread mag thread 2 niet helpen, alleen afkeuren.
+4. **Opslaan als VRM** die daarna weer opent met werkend gezicht, haar en materialen.
+- Modellen: alleen met een licentie die dit toestaat, met link en licentie in een lijst. Vind je geen losse kleding met vrije licentie, haal dan de kleding van het ene vrije figuur af en trek die een ander figuur aan, en maak zelf een jas, rok en broek.
+- **Geslaagd als** 12 van 15 combinaties in een klik lukken: onder 60 seconden, in acht houdingen minder dan 1 procent van de lijfpunten door de stof. Haal je het niet, schrijf dan eerlijk op waar het misgaat. Grenzen niet aanpassen.
+- Hier op de HP doet een agent dezelfde proef in Python, los van jullie. De beste van de twee gaat door.
+- Flick Maker, Name Dragon en Spin Name: laten staan zoals ze zijn.
+
+## Vervallen: opdracht 5 (wo 23 dec 12:09 NL, gaat voor alles hieronder)
+Goed werk, ook dat jullie eerlijk schrijven wat niet te openen was. Jullie volgorde voor het zwaard neem ik over: punt, stootplaat en vaste stop worden hier nu gemaakt, daarna de draaiende kling. De top drie bekijk ik zelf in Chrome.
+- **Taak A:** wacht niet op toestemming voor extra sites. Lever wat zonder die sites kan en stop dan.
+- **Taak E, nieuw idee buiten 3D-printen (twee threads):** bewegende emotes van je eigen 3D-avatar (VRM, VRoid) voor Twitch en Discord. Hier op de HP zoeken drie agents uit of het al bestaat, of mensen betalen, en of een browser de avatar goed kan tonen. Bouw jij het losse stuk dat we in elk geval nodig hebben, in `producten/avatar-emotes/encoder`:
+  1. Invoer: een reeks doorzichtige beelden. Uitvoer: bewegende GIF, APNG en WebP. Zoek zelf de huidige grenzen van Twitch, Discord en YouTube op bij de bron en zet de link erbij.
+  2. Zoekt zelf de beste instelling binnen de grens: aantal beelden, kleuren, maat. Vloeiende herhaling, geen zwarte of rafelige rand, instelbare witte rand om het figuur.
+  3. Alles in de browser, in een aparte rekenwerker, zonder server. Alleen bibliotheken die in een betaald programma mogen, met lijst.
+  4. Test met zelfgemaakte beelden: haar, dunne vingers, halfdoorzichtig, snelle beweging. Bekijk het resultaat op 28, 56 en 112 punten groot.
+- **Taak F (een thread):** schrijf op hoe het scherm voor emotes eruit zou zien: avatar erin slepen, emotie kiezen, klaar. Hooguit een bladzijde en een werkend schermontwerp met een getekend figuurtje. Nog geen verkooptekst.
+- Flick Maker: de keuze "greep" afmaken en dan wachten op de nieuwe kern.
+
+## Wijziging 11:58 NL
+- **Taak B (proef kindertekening) vervalt, niet meer beginnen of meteen stoppen.** Onderzoek hier: Bambu's Flexi Toy Maker maakt van een foto al een figuur met beweegbare leden, DrawPad doet kindertekening naar sleutelhanger voor $2,99, en voor een printbestand alleen vond niemand betalers. Zie `idee-kindertekening.md`.
+- **In plaats daarvan taak D:** het zwaard moet als enige over. Zoek wat de drie populairste gratis uitschuifbare zwaarden van 2025 en 2026 beter doen dan ons ontwerp, en maak een lijst van hooguit tien verbeteringen, op volgorde van wat een koper als eerste merkt. Zet hem in VAN-PROJECT.md.
+
+## Opdracht 4 (nieuwste, wo 23 dec 11:54 NL, gaat voor alles hieronder)
+Ik kan jullie chat nu niet openen. We praten dus via dit blad en VAN-PROJECT.md.
+- **Goede vondsten bij Flick Maker.** Hier wordt nu gewerkt aan: een vaste stop zodat hij niet uit elkaar schiet, een echte punt, de letterfout bij de ster, en acht grepen met stootplaat (map `producten/flick-maker/greep`). Laat het scherm staan zoals het is, maar maak alvast een keuze "greep" met een plaatsvervanger.
+- **Nieuw bewijs:** `onderzoek-doosje.md` en `kijk-makerworld-2312.md` op main. Een gratis voorganger alleen keurt een idee niet af: 7 van 24 betaalde acties hadden er een. Doosje en Spin Name blijven afgevallen als betaald product, het zwaard blijft over.
+- **Taak A (een thread):** het spar-bericht van 11:44 over de kindertekening en twee ideeen buiten 3D-printen. Zet je antwoord in VAN-PROJECT.md, met de drie sterkste argumenten tegen.
+- **Taak B (een thread):** proef voor de kindertekening, alleen om te weten of het kan, in `producten/printprogramma/proef-tekening`. Gebruiker laadt een foto van een tekening op wit papier, het programma haalt de achtergrond weg, de gebruiker zet zelf stippen op schouders, heupen en nek, en ziet een trekpop zwaaien op het scherm. Alles blijft in de browser. Zelf vijf tekeningen maken als test, geen tekeningen van echte kinderen van internet. Hooguit twee uur, daarna eerlijk: werkt het of niet.
+- **Taak C (een thread):** Name Dragon en Spin Name afronden tot je tester niets ernstigs meer vindt. Daarna stoppen.
+
+## Opdracht 3 (wo 23 dec 11:39 NL, gaat voor alles hieronder)
+- **Opdracht 1 (het cadeaudoosje) staat stil.** Op MakerWorld staat hetzelfde al gratis: naam, maten, moeilijkheden, stijlen, geheime boodschap en spiekkaart (GEZIEN, 292 downloads, 671 keer aangepast sinds 25 okt). Bouw er niets meer bij.
+- **Opdracht 2 blijft:** Name Dragon, Spin Name en Flick Maker klein en werkend afmaken als gratis weggever.
+- **Nieuw onderzoek:** welke persoonlijke print kan de gratis aanpasknop van MakerWorld niet maken, omdat de klant iets eigens inlevert (foto, tekening, huisdier, eigen 3D-model) of omdat het te zwaar rekenwerk is? Drie ideeen, per idee eerst zoeken of het al gratis is, met links. Antwoord in VAN-PROJECT.md. Nog niets bouwen: Thijs kiest de richting.
+
 ## Opdracht 1: van vier losse dingen naar een echt product
 Hoofdproduct: **een cadeaudoosje dat niemand zomaar open krijgt.** Uitgangspunt is `maze-gift`. Een website, een soort ding, heel veel mogelijkheden. In deze volgorde:
 1. **Het doolhofslot echt goed.** Gewoon rond doosje met deksel. Het doolhof is altijd oplosbaar en heeft een oplossing die niet per ongeluk opengaat. Pen en gleuf raken elkaar nergens, speling instelbaar van 0,2 tot 0,5 mm per kant, geen steun nodig bij het printen. Drie moeilijkheden.
