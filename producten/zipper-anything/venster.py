@@ -4,6 +4,7 @@ blender --factory-startup --enable-event-simulate --window-geometry 0 0 1600 100
 Schrijft schermfoto's en uitslag.txt in de uitmap.
 """
 import os
+import subprocess
 import sys
 import traceback
 
@@ -33,15 +34,16 @@ def beeld():
 
 
 def foto(naam):
-    win, area, _ = beeld()
-    with bpy.context.temp_override(window=win, area=area):
-        bpy.ops.screen.screenshot(filepath=os.path.join(UIT, naam + ".png"))
+    win, area, region = beeld()
+    with bpy.context.temp_override(window=win, area=area, region=region):
+        bpy.ops.wm.redraw_timer(type="DRAW_WIN_SWAP", iterations=1)
+    subprocess.run(["import", "-window", "root", os.path.join(UIT, naam + ".png")], check=False)
 
 
 def doe(op, **kw):
     win, area, region = beeld()
     with bpy.context.temp_override(window=win, area=area, region=region):
-        return op("INVOKE_DEFAULT", **kw)
+        return op("INVOKE_DEFAULT", True, **kw)              # True: met stap voor ongedaan maken, zoals een klik
 
 
 def muis(soort, waarde, x, y, **kw):

@@ -150,13 +150,38 @@ def on_surface(bvh, p, n, lift):
     return out
 
 
-def finish(bvh, p, n, lo, hi, trim=0.05, width=1.0):
+def up_to_edge(bvh, p, n, diag):
+    """Lengthen the start of a line over the surface until the cloth stops, if that is close by."""
+    k = max(2, len(p) // 12)
+    step = diag * 0.004
+    most = 0.12 * float(np.linalg.norm(np.diff(p, axis=0), axis=1).sum())
+    go = unit(p[0] - p[k])
+    more, spot, nn = [], p[0], unit(n[:k].mean(0))
+    for _ in range(int(most / step)):
+        hit = shoot(bvh, spot + go * step + nn * diag * 0.02, -nn, diag * 0.04)
+        if hit is None:
+            break                                      # this is the edge
+        spot = hit[0]
+        more.append(spot)
+        go = unit(go - (go @ hit[1]) * hit[1])
+    else:
+        return p, n                                    # no edge nearby, keep the line as drawn
+    if not more:
+        return p, n
+    return np.vstack([more[::-1], p]), np.vstack([np.repeat(nn[None], len(more), 0), n])
+
+
+def finish(bvh, p, n, lo, hi, trim=0.05, width=1.0, open_top=False):
     """Even, smooth route with a frame, a usable width and a sideways curvature."""
     diag = float(np.linalg.norm(hi - lo))
     p, n = resample(np.asarray(p, float), STEPS, np.asarray(n, float))
     if trim:
         a = int(round(STEPS * trim))
-        p, n = resample(p[a:STEPS - a], STEPS, n[a:STEPS - a])
+        first = 0 if open_top else a
+        p, n = resample(p[first:STEPS - a], STEPS, n[first:STEPS - a])
+    if open_top:
+        p, n = up_to_edge(bvh, p, n, diag)
+        p, n = resample(p, STEPS, n)
     n = unit(smooth(unit(n), 260))
     for _ in range(3):
         p = on_surface(bvh, smooth(p, 60), n, diag * 0.05)

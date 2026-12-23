@@ -80,16 +80,17 @@ def zip_up(context, obj, look=None, line=None):
         diag = float(np.linalg.norm(hi - lo))
         if diag < 1e-6:
             raise rt.RouteError('"%s" is too small to work on. Scale it up first' % obj.name)
+        top = look["ends"] == "OPEN"
         if line is not None:
             p = np.asarray(line[0], float) - np.array(place)
-            route = rt.finish(bvh, p, np.asarray(line[1], float), lo, hi, 0.0, look["width"])
+            route = rt.finish(bvh, p, np.asarray(line[1], float), lo, hi, 0.0, look["width"], top)
         else:
             p, n = rt.from_view(bvh, lo, hi, look["where"])
-            route = rt.finish(bvh, p, n, lo, hi, look["trim"], look["width"])
+            route = rt.finish(bvh, p, n, lo, hi, look["trim"], look["width"], top)
         med = float(np.median(route.half))
         sizes(look, med, route)
-        if look["ends"] == "OPEN":
-            route = rt.stretch_start(route, look["size"] * 0.8)
+        if top:
+            route = rt.stretch_start(route, look["size"] * 0.2)
         out = shell.build(mesh, route, look, obj.name + " Zipper", bvh)
         out.materials.append(hardware.material(obj.name + " Lining", look["lining_color"], 0.0, 0.75, 0.3))
         new = assemble(context, obj, out, route, look, med, place)
