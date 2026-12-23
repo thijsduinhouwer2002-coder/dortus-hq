@@ -1062,3 +1062,4 @@ Ronde 18 mail 6 (Joey Carlino, affiliate) VERSTUURD do 17 dec 17:00 NL (Gmail Ve
 2026-12-23 12:05 NL | Gumroad Click Bind: zip 0.2.4 erop (0.2.3 eraf, bewaard in de repo, nog geen kopers), titel, tekst, samenvatting en 30 dagen geld terug volgens plakblad; alle 20 controles met curl goed. Tags nog te doen.
 2026-12-23 12:13 NL | CGinterest (Japan, 3D-nieuws): persbericht Click Joints Pro ingestuurd via hun formulier, gekeurde tekst letterlijk (som gelijk), 'Thanks for submitting' GEZIEN. Link utm_source=cginterest.
 2026-12-23 12:13 NL | Addon Radar: Click Bind ingestuurd via hun formulier, gekeurde tekst, 'We got it' GEZIEN. Link utm_source=addonradar.
+2026-12-23 12:55 NL | Superhive winkeltekst: zin over de maakwijze weg (Thijs 23 dec 06:38), nu 'every release is tested in real Blender'. Hun Creator Policy vraagt geen melding (GEZIEN).
