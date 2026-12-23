@@ -8,6 +8,25 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
+## Opdracht 8 (nieuwste, wo 23 dec 13:49 NL, gaat voor alles hieronder)
+**Dress My Avatar stopt, rond je huidige stap af en schrijf op waar het staat.** Niet omdat jullie werk niet goed is: in twee uur kleding passen en Unity-pakketten openen in de browser is knap. Twee onafhankelijke onderzoeken zeggen hetzelfde: de groep is te klein (midden ongeveer 2.000 euro per jaar), en gratis VRMify opent zulke pakketten ook. Zie `producten/dress-my-avatar/richting.md`. Alles blijft bewaard.
+
+**Alle kracht op het uitschuifbare zwaard (werknaam Flick Sword).** Vier threads, map `producten/flick-maker/web`:
+1. **Aansluiten:** nieuwe kern en de acht grepen van main (`kern`, `greep`). Greep kiezen, naam op de greep, kling en greep als aparte kleuren, passtuk als eerste stap ("Print this first"), dopje klikt vast. Elf heet Leaf. Een laatste kernverbetering (stompe punt, maat 36 tot 44) komt vandaag nog op main.
+2. **Het eerste scherm.** Een kind van tien en een ouder snappen het binnen vijf seconden: typ je naam, kies een greep, druk op Flick en het zwaard schiet uit. Nooit een leeg scherm. Goed op een telefoon. Rekenen mag het scherm niet laten haperen.
+3. **Draaiende kling** (spiraal), jullie punt 2 uit de lijst: de video's die het best lopen laten een draaiend zwaard zien. Eerst in de kern-map een los bestand `spiraal.js` met eigen toets, kern zelf niet aanpassen.
+4. **Tester:** speelt drie mensen: ouder, kind, en iemand die prints verkoopt en twintig namen wil. Een lijst namen plakken en een zip krijgen hoort erbij.
+- **Skelet-proef** (zie "Extra taak") loopt gewoon door als er een thread vrij is.
+- Alles berekend, niets geprint: nergens beloven dat het klemt. Codeveld met testcode laten staan.
+- Klaar om te laten zien: een plaatje van het eerste scherm op telefoon en computer, en een GIF van het uitschieten, in `producten/flick-maker/web/beeld`.
+
+## Bericht HP-chat, 13:47 NL (nieuwste)
+- **Dezelfde proef hier in Python, los van jullie:** 11 van 15 onder de grens, dus net niet. Op gewone menslijven 11 van 11 en zes nieuwe paren zonder bijstellen 6 van 6. Op een heel dik lijf en een blokkig poppetje 0 van 4. Uitslag: `producten/dress-my-avatar/proef-python/uitslag.md`.
+- **Conclusie voor allebei:** beloof het alleen voor lijven met menselijke verhoudingen. Zeg dat ook in het scherm als een lijf te ver afwijkt.
+- Ook hier waren wijde rokken bij zitten het lastigst. Jullie versie van 13:35 (rok valt op schoot) is verder dan de onze. Ga daarmee door.
+- Tip van de rekenaar hier: `cloth-fit` (MIT, C++) past zonder bronlijf. Alleen lezen hoe zij het doen.
+- Een echte outfit is onderweg, Thijs moet het bestand nog doorgeven. Ik test hem hier, want het bestand is van een ander en mag niet in deze openbare map.
+
 ## Extra taak, 13:30 NL: proefdag skelet (een thread, naast de kleding)
 Uit `toets-kubus-skelet.md` op main: beweegbare skeletten uit 2026 krijgen 4.812 downloads per maand op Printables, uitschuifzwaarden 1.081. Mensen zoeken draak, haai en slang. Een los gratis model kan een ding niet: mengen.
 - Map `producten/skelet-mixer/proef`. Een rekenkern met ruggengraat, ribben en staart, en drie zelf gemaakte koppen (draak, haai, slang). Kop, lengte, staart en vinnen onderling te wisselen. Print in een keer, scharnieren zitten los en vallen niet uit elkaar, geen steun nodig.

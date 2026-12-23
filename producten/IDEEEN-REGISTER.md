@@ -13,8 +13,7 @@ Zo: `grep -i kleding producten/IDEEEN-REGISTER.md`. Zoek op wat het doet, niet o
 |---|---|---|---|
 | 1 | Flick Maker | 8,4 | punt, stootplaat en vaste stop; echte prints door drie mensen met verschillende printers; keuze van de verkoopplek (Thijs). Eigen verdienplan: midden €3.600 per jaar, geen €20.000 |
 | 2 | Beweegbaar skelet (draak, haai, slang; mengen) | 7,0 | proefdag: 6 combinaties goed en 2 van 3 dieren blind herkend; zie `P toets-kubus-skelet` |
-| 3 | Dress My Avatar | 7,0 | uitslag van de proef (12 van 15), en dezelfde paren in VRoid Studio en Body Fit, allebei gratis |
-| 4 | Open Any Building | 7,0 | ja van Thijs op de winkelregels van Unity, Unity op de pc, proef met 10 gebouwen |
+| 3 | Open Any Building | 7,0 | ja van Thijs op de winkelregels van Unity, Unity op de pc, proef met 10 gebouwen |
 
 Niet meegeteld: draaispeeltje (8,0, is nu een knop in Flick Maker) en Name Dragon (7,6, alleen als gratis weggever). Ook 7,0, met minder onderzoek: My Pet On My Desktop, knikkerbaan met naam, TypeScript-fouten in JetBrains. Kerstbal met naam (7,2) kan pas weer in het najaar.
 ## Let op: open ideeën die een eerder besluit raken
@@ -87,7 +86,7 @@ Niet meegeteld: draaispeeltje (8,0, is nu een knop in Flick Maker) en Name Drago
 ## Avatars
 | Idee (andere namen) | Datum | Cijfer | Besluit | Reden | Heropenen als | Bestand |
 |---|---|---|---|---|---|---|
-| Dress My Avatar, Fits Any Avatar (kleding passend, outfit) | 23 dec | 7,0 | loopt | hoogste interesse op BOOTH, alles vraagt Unity | n.v.t. | R groot-g10, groot-g7 |
+| Dress My Avatar (kleding passen, Digi Fit, Unity-pakket naar VRM) | 23 dec | 7,0, nu 5,5 | afgekeurd | groep te klein voor 20.000 euro, midden 2.000 per jaar; proef werkt technisch (kleding zonder doorsteken 14 van 15, met uiterlijk 6 van 15) | 5 van 20 kledingwinkels antwoorden en 3 noemen zelf ¥9.800 of meer | producten/dress-my-avatar/richting.md |
 | Digi Fit, Outfit Fit (kleding op dierenpoten) | 22 dec | 5,5 | afgekeurd | NewFit belooft bijna hetzelfde | NewFit faalt op poten | R top5 |
 | Kleding die niet door het lijf prikt | 22 dec | 5,9 | afgekeurd | ClipFix en gratis Modular Avatar | geen | T games-geld |
 | Avatar herkleuren (kleur, klik en kleur, TrueColor) | 22 dec | 6 | afgekeurd | Iroha 3D Studio en VRM Color Editor doen het | geen | R bord 12:06, n1-2212-1210 |
