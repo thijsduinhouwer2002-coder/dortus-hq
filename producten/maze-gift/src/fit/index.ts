@@ -4,7 +4,7 @@ import { carveMaze, ROUND } from "../shape/box";
 import { makePin } from "../shape/cover";
 import { toPart, withWorkshop, type Solid, type Vec2, type Workshop } from "../shape/kernel";
 import type { Maze } from "../shape/maze";
-import { measure, SLOPE, type Size } from "../shape/size";
+import { measure, ROOF_SLOPE, SLOPE, type Size } from "../shape/size";
 import { layOutName } from "../shape/text";
 
 /**
@@ -50,6 +50,8 @@ const loop: Maze = {
 function measurePost(gap: number): Size {
   const grooveFloor = PIN_TIP + gap * Math.hypot(1, SLOPE) - SLOPE * gap;
   const grooveTop = grooveFloor + SLOPE * PIN_LENGTH;
+  const roofFloor = PIN_TIP + gap * Math.hypot(1, ROOF_SLOPE) - ROOF_SLOPE * gap;
+  const roofTop = roofFloor + ROOF_SLOPE * PIN_LENGTH;
   const firstRow = PLATE + UNDER_RING + ringHeight / 2;
   return {
     ...measure({}),
@@ -59,7 +61,9 @@ function measurePost(gap: number): Size {
     depth: PIN_LENGTH,
     grooveFloor,
     grooveTop,
-    top: firstRow + grooveTop + 1.6,
+    roofFloor,
+    roofTop,
+    top: firstRow + roofTop + 1.6,
     cavity: SLEEVE - PIN_LENGTH - Math.max(...FIT_GAPS) - 1.6,
     columns: COLUMNS,
     rows: 1,

@@ -33,7 +33,7 @@ function explore(values: Values) {
     const row = Math.round((pin.height + lift - heights[0]!) / step);
     return row * angles + (((column % angles) + angles) % angles);
   };
-  const escapes = (blocked: Set<number>): boolean => {
+  const escapes = (blocked: Set<number>, down = true): boolean => {
     const seen = new Uint8Array(free.length);
     const list = [cellAt(0, 0)];
     seen[list[0]!] = 1;
@@ -42,6 +42,7 @@ function explore(values: Values) {
       const column = at % angles, row = at - column;
       if (at >= free.length - angles) return true;
       for (const next of [row + ((column + 1) % angles), row + ((column + angles - 1) % angles), at + angles, at - angles]) {
+        if (!down && next === at - angles) continue;
         if (next < 0 || seen[next] || !free[next] || blocked.has(next)) continue;
         seen[next] = 1;
         list.push(next);
@@ -74,7 +75,7 @@ for (const size of [30, 36, 44, 52, 60]) {
   for (let i = 0; i < 20; i++) {
     cases.push({
       ...start, size, seed: 100 * size + i, difficulty: (i % 3) + 1,
-      height: [40, 60, 80, 120][i % 4]!, gap: [0.3, 0.4, 0.5, 0.6, 0.45][i % 5]!,
+      height: [40, 60, 80, 120][i % 4]!, gap: [0.2, 0.3, 0.4, 0.5, 0.45][i % 5]!,
     });
   }
 }
@@ -86,6 +87,8 @@ describe("100 doosjes in vijf maten", () => {
       const { escapes, gate, path, free, cellAt } = explore(values);
       expect(free[cellAt(0, 0)], label).toBe(1);
       expect(escapes(new Set()), label).toBe(true);
+      // Wie alleen trekt en draait, en nooit terug omlaag gaat, komt er niet uit.
+      expect(escapes(new Set(), false), label).toBe(false);
       // Zet één plek van de oplossing dicht: dan mag er geen enkele andere uitweg zijn.
       for (let i = 1; i < path.length; i++) {
         const blocked = gate(i);
@@ -97,7 +100,7 @@ describe("100 doosjes in vijf maten", () => {
 });
 
 test("de pen blijft ook bij de grootste speling minstens 1 mm in de groef", () => {
-  for (const gap of [0.3, 0.45, 0.6]) {
+  for (const gap of [0.2, 0.35, 0.5]) {
     const values = { ...start, gap };
     const model = mazeGift(text).build(values);
     const { closed } = assembly(text, values);

@@ -3,6 +3,7 @@ import type { Model, Setting, Values } from "../model";
 import type { GiftText } from "../shape";
 import { fileName } from "./file-name";
 import { Maker, type Info } from "./maker";
+import { isUnlocked, unlock } from "./unlock";
 import { Viewer, type View } from "./viewer";
 
 /** Kleuren van het voorbeeld: het deksel en het doosje, met een achtergrond die erbij past. */
@@ -39,9 +40,27 @@ export async function startApp(host: HTMLElement): Promise<void> {
   const stage = element("section", { className: "stage", ariaLabel: "3D preview" });
   const message = element("p", { className: "message", role: "alert" });
   const downloadButton = element("button", { type: "button", className: "download", disabled: true }, "Download STL");
-  const form = element("form", { className: "panel" });
-  form.addEventListener("submit", (event) => event.preventDefault());
-  downloadButton.addEventListener("click", download);
+  const form = element("section", { className: "panel", ariaLabel: "Your box" });
+  downloadButton.addEventListener("click", () => (isUnlocked() ? download() : askCode()));
+  const codeInput = element("input", { type: "text", autocomplete: "off", spellcheck: false, ariaLabel: "Download code" });
+  const codeHint = element("p", { className: "message", role: "alert" });
+  const codeForm = element(
+    "form",
+    { className: "code", hidden: true },
+    element("p", {}, "Enter your code to download the file."),
+    element("div", {}, codeInput, element("button", { type: "submit" }, "Unlock")),
+    codeHint,
+  );
+  codeForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!unlock(codeInput.value)) {
+      codeHint.textContent = "This code is not right. Check it and try again.";
+      return;
+    }
+    codeForm.hidden = true;
+    downloadButton.hidden = false;
+    if (!downloadButton.disabled) download();
+  });
   form.append(
     element(
       "header",
@@ -51,7 +70,7 @@ export async function startApp(host: HTMLElement): Promise<void> {
       element("p", { className: "lead" }, "The lid only comes off when they find the way through."),
     ),
     message,
-    element("div", { className: "downloads" }, downloadButton),
+    element("div", { className: "downloads" }, downloadButton, codeForm),
   );
   host.append(stage, form);
   host.style.setProperty("--stage", wrap.stage);
@@ -239,6 +258,12 @@ export async function startApp(host: HTMLElement): Promise<void> {
       part.color = moving.includes(part.name) ? wrap.moving : wrap.still;
       viewer?.setColor(part.name, part.color);
     }
+  }
+
+  function askCode(): void {
+    downloadButton.hidden = true;
+    codeForm.hidden = false;
+    codeInput.focus();
   }
 
   function download(): void {

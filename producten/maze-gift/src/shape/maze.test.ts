@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { isOpen, makeMaze, type Maze } from "./maze";
+import { countDown, countTurns, isOpen, makeMaze, type Maze } from "./maze";
 
 const sizes: [columns: number, rows: number][] = [[16, 4], [17, 9], [20, 10], [25, 5], [31, 16]];
 
@@ -64,4 +64,16 @@ test("hetzelfde nummer geeft hetzelfde doolhof, een ander nummer een ander", () 
   expect(makeMaze(20, 10, 2, 7)).toEqual(makeMaze(20, 10, 2, 7));
   const different = new Set(Array.from({ length: 200 }, (_, seed) => JSON.stringify(makeMaze(20, 10, 2, seed))));
   expect(different.size).toBe(200);
+});
+
+test("alleen trekken en draaien is nooit genoeg: elke oplossing gaat ook omlaag", () => {
+  for (const [columns, rows] of sizes) {
+    for (let seed = 1; seed <= 200; seed++) {
+      for (const [level, down] of [[1, 1], [2, 2], [3, 3]] as const) {
+        const { solution } = makeMaze(columns, rows, level, seed);
+        expect(countDown(solution), `${columns}x${rows}, level ${level}, seed ${seed}`).toBeGreaterThanOrEqual(down);
+        expect(countTurns(solution)).toBeGreaterThanOrEqual(4);
+      }
+    }
+  }
 });

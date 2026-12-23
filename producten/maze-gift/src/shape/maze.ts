@@ -21,9 +21,18 @@ export type Maze = {
 
 const DRAWS = 6;
 
+/** Per moeilijkheid: waar hij staat tussen de kortste en de langste weg, en hoe vaak je minstens terug omlaag moet. */
+const LEVELS = [
+  { place: 0, down: 1 },
+  { place: 0.4, down: 2 },
+  { place: 1, down: 3 },
+];
+/** Minder vaak van richting wisselen dan dit is geen puzzel. */
+const TURNS = 4;
+
 /**
- * Tussen elk paar vakjes loopt precies één weg, dus er is altijd één oplossing.
- * `difficulty` 1 kiest een korte weg, 3 de langste die er te vinden is.
+ * Tussen elk paar vakjes loopt precies één weg, dus er is altijd één oplossing. Die gaat altijd ergens
+ * terug omlaag. Wie alleen trekt en draait, krijgt het doosje dus niet per ongeluk open.
  */
 export function makeMaze(columns: number, rows: number, difficulty: number, seed: number): Maze {
   const random = dice(seed);
@@ -36,12 +45,27 @@ export function makeMaze(columns: number, rows: number, difficulty: number, seed
     }
   }
   options.sort((a, b) => a.solution.length - b.solution.length);
+  const { place, down } = LEVELS[Math.min(3, Math.max(1, Math.round(difficulty))) - 1]!;
   // Bijna recht omhoog is geen puzzel.
   const shortest = rows + Math.ceil(columns / 2);
-  const puzzles = options.filter((option) => option.solution.length >= shortest);
-  const list = puzzles.length > 0 ? puzzles : options;
-  const place = [0, 0.4, 1][Math.min(3, Math.max(1, Math.round(difficulty))) - 1]!;
-  return list[Math.round(place * (list.length - 1))]!;
+  const list = options.filter(({ solution }) =>
+    solution.length >= shortest && countTurns(solution) >= TURNS && countDown(solution) >= LEVELS[0]!.down);
+  // Vanaf de gekozen plek de eerste die vaak genoeg omlaag gaat, eerst langere wegen en dan kortere.
+  const from = Math.round(place * (list.length - 1));
+  const choice = [...list.slice(from), ...list.slice(0, Math.max(0, from)).reverse()].find(({ solution }) => countDown(solution) >= down);
+  if (!choice) throw new Error("There is no room for a maze in this size. Make the box taller or wider.");
+  return choice;
+}
+
+/** Hoe vaak de weg een rij terug omlaag gaat. */
+export function countDown(solution: Cell[]): number {
+  return solution.filter((cell, i) => i > 0 && cell.row < solution[i - 1]!.row).length;
+}
+
+/** Hoe vaak de weg van richting wisselt. */
+export function countTurns(solution: Cell[]): number {
+  const direction = (i: number) => `${solution[i]!.column - solution[i - 1]!.column},${solution[i]!.row - solution[i - 1]!.row}`;
+  return solution.filter((_, i) => i > 1 && direction(i) !== direction(i - 1)).length;
 }
 
 type Open = Pick<Maze, "columns" | "rows" | "right" | "up">;

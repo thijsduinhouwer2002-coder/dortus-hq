@@ -59,15 +59,15 @@ function worstOverhang({ positions: p, indices }: Part): number {
   return worst;
 }
 
-test("ook met een naam hangt niets verder over dan 60 graden, dus er is geen steun nodig", () => {
+test("ook met een naam hangt niets verder over dan 45 graden, dus er is geen steun nodig", () => {
   const named = { name: "Emma & Zoë", message: "" };
-  for (const values of [start, { ...start, size: 60, gap: 0.6 }, { ...start, size: 30, gap: 0.3 }]) {
-    for (const part of mazeGift(named).build(values).parts) expect(worstOverhang(part), part.name).toBeLessThan(60);
+  for (const values of [start, { ...start, size: 60, gap: 0.5 }, { ...start, size: 30, gap: 0.2 }]) {
+    for (const part of mazeGift(named).build(values).parts) expect(worstOverhang(part), part.name).toBeLessThan(46);
   }
 });
 
 test("de wanden zijn overal minstens 1,3 mm dik", () => {
-  for (const values of [start, { ...start, size: 60, gap: 0.6 }, { ...start, size: 30, gap: 0.3 }]) {
+  for (const values of [start, { ...start, size: 60, gap: 0.5 }, { ...start, size: 30, gap: 0.2 }]) {
     const model = mazeGift(empty).build(values);
     const { closed } = assembly(empty, values);
     for (const name of [BOX, COVER]) {
