@@ -1,6 +1,6 @@
-# Gumroad stil: oorzaak en plakteksten · wo 23 dec 2026, 23:45 NL · NIETS geplaatst
+# Gumroad stil: oorzaak en plakteksten · wo 23 dec 2026, 23:45 NL · gekeurd door aparte keurder, moet-punten verwerkt, NIETS geplaatst
 
-**Uitslag:** te weinig bezoek is de beste verklaring, geen bewezen storing. Rond 13 bezoeken per dag en 1 betaalde verkoop per 100 bezoeken geeft ongeveer één verkoop per 7 tot 8 dagen. De laatste betaalde Gumroad-verkoop was 16 dec, dus 7,3 dagen geleden.
+**Uitslag:** toeval bij weinig bezoek is genoeg om de stilte te verklaren. We zien geen bewijs van een storing, maar sluiten een lek in de kassa niet uit. Rond 13 bezoeken per dag en 1 betaalde verkoop per 100 bezoeken geeft ongeveer één verkoop per 7 tot 8 dagen. De laatste betaalde Gumroad-verkoop was 16 dec, dus 7,3 dagen geleden.
 
 ## De cijfers (alle producten samen, uit `meters/winkels-2026-12-22.md` en `organisatie/meten/verkopen.csv`)
 | Periode | Bezoeken op Gumroad | Per dag | Betaalde verkopen |
@@ -10,7 +10,9 @@
 | 17 t/m 21 dec | 67 | 13 | 0 |
 | 21 nov t/m 21 dec | 699 | 23 | 7 |
 
-- **Toeval?** Ja, dat kan goed. 7 verkopen in 31 dagen: 20% kans op 7 stille dagen. Reken je met het lagere bezoek (67 bezoeken, 1 op 100), dan is 0 verkopen 51% kans. Dit sluit een echte daling niet uit.
+- **Toeval?** Ja, dat kan goed. 7 verkopen in 31 dagen: 20% kans op 7 stille dagen. Reken je met het lagere bezoek (13 per dag, 1 op 100), dan is de kans op 0 verkopen 51% over de 5 gemeten dagen en ongeveer 38% over de hele 7,3 dagen (bezoek van 22 en 23 dec is een GOK).
+- **Niet in de tabel:** 7 t/m 13 dec, want het bezoek is toen niet genoteerd. Daar vielen 3 van de 7 verkopen.
+- **Kassa van Pro:** sinds 16 dec 18:00 15 keer geopend, 0 gekocht. Daarvoor 63 keer geopend en 10 afgerond, waarvan 4 betaald. Reken je met die 4, dan is 0 op 15 ongeveer 37% kans; met alle 10 is het 7%. Eigen controles tellen mee.
 - **Bezoek van 22 en 23 dec:** niet gezien, staat achter de inlog.
 - **Winkels samen:** de teller ging van 9 naar 12, maar dat zijn drie oudere verkopen die later zijn geteld (Superhive 2 en 13 dec, BOOTH 19 dec). Geen nieuwe opleving.
 
@@ -22,8 +24,8 @@
 - De kassa vraagt "Add a tip?" bij software.
 
 ## Doen, op volgorde
-### 1. Click Cuts: één keuze (kan nu)
-Product > Versions: verwijder **Supporter** ($29, zelfde download). Beide betaalde verkopen waren onder of op $19, dus niet Supporter. Standard blijft $19. Kijk daarna zonder `option=` in een venster zonder inlog: staat er nog "Choose an option", zeg dat dan in het logboek. Of Gumroad één versie vanzelf kiest, weet ik niet.
+### 1. Click Cuts: één keuze (na ja van Daan of Lotte, het raakt het prijsaanbod)
+Product > Versions: verwijder **Supporter** ($29, zelfde download). Beide betaalde verkopen waren onder of op $19, dus niet Supporter. Standard blijft $19. Kijk daarna zonder `option=` in een venster zonder inlog: staat er nog "Choose an option", zeg dat dan in het logboek. Of Gumroad één versie vanzelf kiest, weet ik niet. Open daarna één link van dortus.com met `option=`. Staat Standard niet meer gekozen, dan moeten 56 links worden aangepast.
 
 ### 2. Fooi uit (kan nu)
 Checkout > Form: zet de vraag om een fooi uit, als die schakelaar er staat (niet gezien, wij waren niet ingelogd).
@@ -37,16 +39,16 @@ Waarom: op een telefoon zie je maar ongeveer 400 beeldpunten tekst voor "Read mo
 
 **Extra, onder "Pick your printer. Click once.", na de vier stappen (eerste zin vet):**
 ```
-Want to split a figure STL with pegs? Click Cuts makes printed pins (pegs) with matching holes where there is room, and exports one STL per part. It cuts along straight lines first. Want the cut at the neck or shoulder? Click that part and draw the line yourself.
+Want to split a figure STL with pegs? Click Cuts makes printed pins (pegs) with matching holes where there is room, and exports one STL per part. Split to fit makes straight cuts along three axes. Want a cut at the neck or shoulder instead? After the split, click that part and drag a line where you want it.
 ```
-De woorden "split figure STL with pegs" komen uit een betaalde klus van een klant bij een ander (`nachtwerk/JURY.md`). Gebruik ze als zoekwoorden, niet als citaat over ons. Gumroad zoekt ook in de beschrijving.
+De woorden "split figure STL with pegs" komen uit een betaalde klus van een klant bij een ander (`nachtwerk/JURY.md` in de projectbestanden, niet in deze repo). Gebruik ze als zoekwoorden, niet als citaat over ons. Gumroad zoekt ook in de beschrijving.
 
 ### 4. Click Joints Pro (tegelijk met het weghalen van de korting, zo 27 dec 07:00)
-Eén keer wijzigen, zodat de vergelijking van deze week niet nog eens verandert.
+Samen met `m61-kerst-weg-2312.md`: ook "Automatically apply discount code" uit. Eén keer wijzigen, zodat de vergelijking van deze week niet nog eens verandert.
 a. Haal weg: `30% off Personal and Studio through December 26. Already applied at checkout.`
 b. Plak op die plek (eerste zin vet):
 ```
-Already use the free version? There you place one joint at a time. Pro reads your character's rig and places the joints in one click. It adds hinges with end stops for elbows and knees, and small fit tests for your printer. Results vary by model.
+Already use the free version? There you place one joint at a time. Pro reads a supported rig and places the joints in one click. It adds hinges with end stops for elbows and knees, and small fit tests for your printer. Results vary by model.
 ```
 c. Zet de alinea "Read about it in Digital Production [...]" daar direct onder, en de belastingzin daar weer onder.
 d. Onder "Your character, in parts that move." haal weg (staat al bij "Will it work on yours?"):
@@ -56,7 +58,7 @@ On another, the one in the gallery, it placed 8 and skipped the neck, so the hea
 Waarom: gratis gebruikers zijn onze grootste groep (1.317 downloads) en het verschil met gratis staat nu pas onder "Pick yours.".
 
 ## Prijs: niet veranderen
-7 van de 10 Pro-verkopen gingen zonder korting. De 30% korting gaf t/m 23 dec geen betaalde Gumroad-verkoop. Een lagere prijs heeft dus geen steun in onze cijfers. Dat is te weinig om een hogere prijs te bewijzen. Na 26 dec gewoon terug naar $19 en $49.
+7 van de 10 Pro-verkopen (alle winkels samen) gingen zonder korting. De 30% korting gaf in twee dagen nog geen betaalde Gumroad-verkoop; te vroeg voor een oordeel. Er is nu dus geen reden voor een lagere prijs, en ook geen bewijs voor een hogere. Na 26 dec gewoon terug naar $19 en $49.
 
-## De grootste hefboom
-Gumroad toont ons nog niet in zijn eigen winkelzoeker (Discover). Op 22 dec stond het saldo op $97.24, en $100 is nodig. **Eén gewone kaartverkoop is genoeg; via onze PayPal-koppeling telt niet mee** (`m58-discover-2312.md`). Daarna volgt een controle van gemiddeld 3 weken. Niet zelf kopen en niet via bekenden: dat kan de controle laten mislukken.
+## De grootste hefboom (GOK)
+Gumroad toont ons nog niet in zijn eigen winkelzoeker (Discover). Op 22 dec stond het saldo op $97.24, en $100 is nodig. **Eén gewone kaartverkoop is genoeg; via onze PayPal-koppeling telt niet mee** (`m58-discover-2312.md`). Daarna volgt een controle van gemiddeld 3 weken, zonder garantie. Omzet bepaalt daar de plek en Gumroad houdt 30% van zo'n verkoop. Niet zelf kopen en niet via bekenden: dat kan de controle laten mislukken.
