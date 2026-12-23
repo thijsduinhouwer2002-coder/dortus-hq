@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bone Heat Weighting check: why Automatic Weights fail on your mesh</title>
+<meta name="description" content="Drop your .glb, .obj or .stl and see which parts of the mesh are likely to make Blender's Automatic Weights fail, with the free fixes in order. Nothing is uploaded.">
+<link rel="stylesheet" href="pagina.css">
+</head>
+<body>
+<main>
+  <h1>Why does Bone Heat Weighting fail on my mesh?</h1>
+  <p class="in">Drop your character here. You get the likely cause of <q>Bone Heat Weighting: failed to find solution</q> and the free fixes in Blender, in the order to try them.</p>
+
+  <label id="vak" class="vak" for="kies">
+    <input id="kies" type="file" accept=".glb,.vrm,.obj,.stl">
+    <strong>Drop a .glb, .obj or .stl here</strong>
+    <span>or click to choose a file. It stays on your computer: nothing is uploaded.</span>
+  </label>
+  <p class="tip">Best result: export the mesh together with its armature as .glb. Then the check can use your real bones.</p>
+  <p id="stand" role="status" aria-live="polite"></p>
+
+  <section id="uit" hidden>
+    <h2 id="kop"></h2>
+    <p id="uitleg"></p>
+    <p id="eigenrij"><label><input type="checkbox" id="eigen"> I exported this .glb from Blender myself (the export cuts seams open that are closed in your scene)</label></p>
+    <figure id="fig"><canvas id="beeld" width="900" height="520" role="img" aria-label="Front and side view of your model. Hidden parts are orange."></canvas><figcaption>Front and side. <span class="o">Orange</span>: parts that cannot see a bone.</figcaption></figure>
+    <p id="cijfers"></p>
+    <h3>What to do, in this order</h3>
+    <p>Save a copy of your file first, and press Ctrl+Z until the failed parenting is gone.</p>
+    <ol id="stappen"></ol>
+    <div id="wetenvak"><h3>Also seen</h3><ul id="weten"></ul></div>
+  </section>
+
+  <h2>How sure is this?</h2>
+  <p>Likely, not certain. We ran the check on 17 rigged models that we had already bound in Blender 5.3. It found hidden parts in 13 of them. Blender gave the error on 10 of those, and on the other 3 it left points without weights and said nothing. In the 4 where the check found nothing hidden, every point got a weight.</p>
+  <p>Blender can fail for other reasons too. A .glb does not store where a bone ends, so the check estimates that the way Blender's importer can. Without bones in the file it is a rougher estimate, and it can miss small closed parts.</p>
+  <p>The steps in full, with the voxel copy: <a href="https://dortus.com/click-bind/gids/bone-heat-weighting-failed/">our free guide to this error</a>.</p>
+  <p class="cb">Rather not do the voxel copy by hand? We make <a href="https://dortus.com/click-bind/?utm_source=bone-heat-check">Click Bind</a>, a paid Blender add-on that does those steps for you.</p>
+</main>
+<script src="kern.js"></script>
+<script src="advies.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>

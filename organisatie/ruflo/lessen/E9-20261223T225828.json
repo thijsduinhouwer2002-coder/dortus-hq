@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E9-20261223T225828",
+   "namespace": "dortus",
+   "value": "Betaald handwerk: klanten van klusjessites kopen overnemen en uitleg, geen programma; lees robots.txt voor de eerste pagina, niet tegelijk ermee",
+   "tags": [
+    "E9"
+   ],
+   "createdAt": 1798066709995,
+   "updatedAt": 1798066709995
+  }
+ ]
+}

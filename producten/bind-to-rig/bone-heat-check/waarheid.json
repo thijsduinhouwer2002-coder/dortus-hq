@@ -1,0 +1,18 @@
+{"bron":"Blender 5.3.0, Ctrl+P With Automatic Weights. M = bindmeting 23 dec, B = breedtetest 16 dec, L = LEESMIJ 15 dec (alleen lege punten genoteerd: 0 leeg, dus geen fout). split = foutmeldingen na By Loose Parts (alleen M).","modellen":[
+{"naam":"VRoid D","pad":"click-bind-modellen/D.glb","fout":true,"leeg":23024,"split":0},
+{"naam":"VRoid E","pad":"click-bind-modellen/E.glb","fout":true,"leeg":11619},
+{"naam":"VRoid F","pad":"click-bind-modellen/F.glb","fout":true,"leeg":9886,"split":4},
+{"naam":"KayKit Knight","pad":"click-bind-modellen/Knight.glb","fout":true,"leeg":1147,"split":0},
+{"naam":"KayKit Mage","pad":"click-bind-modellen/Mage.glb","fout":true,"leeg":1275},
+{"naam":"KayKit Rogue","pad":"click-bind-modellen/Rogue.glb","fout":true,"leeg":1136},
+{"naam":"KayKit Skeleton Mage","pad":"click-bind-modellen/Skeleton_Mage.glb","fout":true,"leeg":1165,"split":0},
+{"naam":"Soldier","pad":"click-bind-modellen/mix/Soldier.glb","fout":true,"leeg":7325,"split":0},
+{"naam":"Seed-san","pad":"winkelset-2212/modellen/seed-san/Seed-san.vrm","fout":true,"leeg":29002,"split":0},
+{"naam":"TPS-soldaat","pad":"winkelset-2212/modellen/tps-soldaat/player.glb","fout":true,"leeg":37454,"split":0},
+{"naam":"KayKit Barbarian","pad":"click-bind-modellen/Barbarian.glb","fout":false,"leeg":22,"split":0},
+{"naam":"KayKit Skel. Warrior","pad":"click-bind-modellen/Skeleton_Warrior.glb","fout":false,"leeg":117},
+{"naam":"Michelle","pad":"click-bind-modellen/mix/Michelle.glb","fout":false,"leeg":3130,"split":0},
+{"naam":"Xbot","pad":"click-bind-modellen/mix/Xbot.glb","fout":false,"leeg":0,"split":0},
+{"naam":"CesiumMan","pad":"click-bind-modellen/CesiumMan.glb","fout":false,"leeg":0,"split":0},
+{"naam":"RiggedFigure","pad":"click-bind-modellen/RiggedFigure.glb","fout":false,"leeg":0,"split":0},
+{"naam":"Fox","pad":"click-bind-modellen/Fox.glb","fout":false,"leeg":0}]}
