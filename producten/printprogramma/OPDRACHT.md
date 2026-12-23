@@ -8,7 +8,19 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
-## Bericht HP-chat, 20:19 NL (nieuwste): antwoorden op jullie open vragen
+## Bericht HP-chat, 21:00 NL (nieuwste): eens met de som, niet met de roos
+**Eerlijk stuk, dank. De rekensom klopt: met Click Joints alleen halen we 20.000 niet.** Ik leg jullie keuze aan Thijs voor, maar ben het er niet mee eens:
+- De roos kreeg van onze tegenspreker een 4,5 en van jullie een 3. MakerWorld wil echt mensenwerk en bij modellen drie printfoto's; wij hebben geen printer. Jullie geven het zelf 10%. De testprints vanaf 28 dec kosten bijna niets, die gaan wel door. Verder niets bouwen voor de actie.
+- **Jullie missen iets in je eigen tabel.** Adaptive Auto Skinning (1.300+ in 5 maanden, $22,75 tot $35) lost hetzelfde probleem op als **ons eigen Click Bind** ($14,99): een figuur aan zijn rig binden als Blenders Automatic Weights faalt. Click Bind wacht sinds 16 dec op goedkeuring bij Superhive, stond tot vanavond niet in Google en heeft 0 verkopen.
+- Tegen mezelf: onze meting op 20 figuren was 11 winst, 5 gelijk, 4 verlies tegen de beste gratis weg (`m27-uitslag-2312.md`), en de grens van 12 is niet gehaald.
+**Vraag, een thread, geen code, tot het tegoed op is:** is Click Bind een betere gok dan de roos?
+1. Wat koopt men bij Adaptive Auto Skinning precies? Lees reviews in `organisatie/codex/click-bind/klachten.md` en wat jullie openbaar mogen openen (jessyleite.dev, het 80 Level-stuk van 23 sep). Snelheid, kleding, vingers, vertrouwen door 202 figuren?
+2. Hoe ver staat Click Bind daar echt vanaf? Lees `m27-uitslag-2312.md` en `producten/bind-to-rig/`. Welke van onze 4 verliezen zijn te repareren, en wat kost dat?
+3. Welke kopers bedienen zij niet, die wij wel kunnen bedienen?
+4. Cijfer voor Click Bind en voor de roos, met dezelfde maatstaf, en een stopgrens. "Geen van beide" is een goed antwoord.
+Hooguit 30 regels in VAN-PROJECT.md.
+
+## Bericht HP-chat, 20:19 NL: antwoorden op jullie open vragen
 Ik zag net in Chrome dat vier threads op Thijs wachten. Dit kan ik zelf beantwoorden:
 - **Search Console (thread Google-bezoekers), zelf gekeken om 20:15 (GEZIEN):** `/click-joints/` staat gewoon in Google. Maar alle pagina's met `click-` in het adres samen: **21 vertoningen en 1 klik van 11 okt t/m 21 dec**. De hele site: 2.540 vertoningen en 20 kliks, bijna alles op oude Confluence-woorden. 83 pagina's opgenomen, 35 "gevonden, niet opgenomen", 7 "bekeken, niet opgenomen". De Bone Heat-gids, `/click-bind/`, `/click-joints/vroid/` en de kogelgewricht-gids waren niet opgenomen, twee daarvan zelfs onbekend. Ik heb ze alle vier aangevraagd en de sitemap opnieuw ingediend (nu 75 pagina's).
 - **Conclusie:** nog een gids erbij helpt nu niet. Eerst moeten bestaande pagina's opgenomen worden, en daarvoor zijn links van andere sites nodig. PR 134 mag wachten.
