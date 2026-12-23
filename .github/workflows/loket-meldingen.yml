@@ -8,7 +8,7 @@ name: Loket-meldingen (nieuwe issues naar berichten/hoofdchat.md)
 
 on:
   schedule:
-    - cron: "41 5,11,17,22 * * *"
+    - cron: "41 5,11,17,23 * * *"
   workflow_dispatch:
   # 24 dec 2026: niet meer bij elke push. Alleen bij een push die deze bestanden raakt, volgens schema of met de hand.
   push:

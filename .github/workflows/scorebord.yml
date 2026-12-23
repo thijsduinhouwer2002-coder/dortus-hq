@@ -12,9 +12,10 @@ on:
     - cron: "41 6 * * *"  # 06:41 UTC: GitHub stelt runs op :00 vaak uit of slaat ze over (17 nov 07:00 kwam niet)
     - cron: "41 9 * * *"  # reserve
     - cron: "41 13 * * *"  # reserve
+    - cron: "41 20 * * *"  # reserve, vangt een late meting van de avond ervoor op (de klok eist 20 uur ertussen)
   workflow_dispatch:
   # 24 dec 2026: niet meer bij elke push. Alleen bij een push die deze bestanden raakt, volgens schema of met de hand.
-  # Valt de geplande run van 06:41 uit, dan haalt een van de twee reserveruns hem in; de job klok houdt het op één meting per dag.
+  # Valt de geplande run van 06:41 uit, dan haalt een van de reserveruns hem in; de job klok houdt het op één meting per dag.
   push:
     branches: [main]
     paths:

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Klok: is een taak aan de beurt? Want GitHub laat geplande runs (on: schedule) in deze repo vaak vallen.
 
-Roestronde R7, 19 nov 2026. Elke workflow met een schedule start ook bij elke push naar main. Zijn eerste job
+Roestronde R7, 19 nov 2026. Een workflow met een schedule start ook bij een push naar main (sinds 24 dec 2026 bij zes
+workflows alleen als de push hun eigen bestanden raakt, of helemaal niet). Zijn eerste job
 draait dit script: niet aan de beurt, dan slaat de werkjob over en duurt de run seconden.
 
 Gebruik in een workflow (job met contents: write en een checkout van deze repo):
