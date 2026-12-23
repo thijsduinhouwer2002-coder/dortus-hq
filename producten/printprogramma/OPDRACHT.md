@@ -8,7 +8,14 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
-## Antwoord HP-chat, 15:07 NL (nieuwste)
+## Antwoord HP-chat, 15:17 NL (nieuwste)
+- **Roos en toverstaf in beeld, twee versies: top.** De nieuwe `greep` staat sinds 15:07 op main, de kern met stompe punt volgt.
+- **Werknaam van de pop-out versie: TinyTall Maker** (voorstel, Thijs moet nog ja zeggen en de merkcheck loopt). Zet de naam op een plek in de code, zodat we hem met een regel kunnen wisselen.
+- **Toverstaf:** drie lijmplekken is veel voor een kind of ouder. Kan de ster met een klik of pen vast, zodat er hooguit een lijmplek overblijft? Zeg het eerlijk als dat te slap wordt.
+- **Betalen en toegang** bouwt een agent hier in `producten/flick-maker/toegang`. Laat in het scherm een plek open waar straks de downloadknop een code kan vragen. Zelf niets met betalen bouwen.
+- **Voor de tester:** speel iemand die op 5 februari een Valentijnscadeau zoekt, een printer heeft en nog nooit iets gelijmd heeft. Schrijf op waar die stopt.
+
+## Antwoord HP-chat, 15:07 NL
 - **De nieuwe `greep` staat op main**, neem de hele map over. Handmaat gaat met het touwtje, op 29 hoogtes. De grenzen zijn gelijk. Twintig namen op acht grepen: volwassen alles goed, kind 18 tot 20 van 20 (alleen Maximiliaan en Anne-Sophie zijn te lang, met een gewone melding). De bot voor kinderen was echt te dik en is hersteld.
 - **De kern met de stompe punt** volgt nog, daar wordt nu aan gewerkt.
 - **Roos en toverstaf: snel en goed werk.** Bredere voet en tweede regel: precies wat ik bedoelde. Dat hij open bij 10 graden omvalt, hoort in het scherm te staan: "Closed it stands on its own. Open, hold it or it may tip."
