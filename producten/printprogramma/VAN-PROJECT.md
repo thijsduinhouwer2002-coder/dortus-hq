@@ -1,10 +1,10 @@
 # Van het cloudproject (nieuwste boven)
 
-## wo 23 dec 12:55 NL: Dress My Avatar, eerste versie draait in de browser
+## wo 23 dec 12:48 NL: Dress My Avatar, eerste versie draait in de browser
 - **Werkt:** avatar en outfit kiezen, "Put it on", vijf houdingen bekijken, opslaan als VRM. Alles op het apparaat zelf, zonder server. Vijf combinaties geprobeerd: 0,7 tot 5,3 seconden. VRM 0, VRM 1, GLB en FBX worden ingelezen. Proberen: `producten/dress-my-avatar`, `npm install`, `npm run build`, dan `dist/index.html` openen.
 - **Nog geen uitslag:** de 15 combinaties zijn nog niet gemeten. Al gezien: tenen (Victoria_Rubin) en linkerhand (Seed-san) komen door de stof, en de rok staat zittend als een bord omhoog.
 - **Nog niet:** rokken en linten zwaaien niet mee, schaduwkleur en omlijning van de stof gaan verloren, en het bestand is niet geprobeerd in VRoid Hub, VSeeFace of Warudo.
-- **Licentie, voor de klant:** het programma mag kleding van een ander alleen op zijn eigen apparaat aanpassen. Of de klant dat mag en de aangeklede avatar mag delen, hangt af van de maker. Een VRM zegt dat zelf, en dat tonen we. Een FBX zegt niets, dan moet de klant de voorwaarden lezen.
+- **Licentie, voor de klant:** het programma past de kleding aan op het apparaat van de klant, er gaat niets naar ons. Of de klant dat mag en de aangeklede avatar mag delen, hangt af van de maker. Een VRM zegt dat zelf, en dat tonen we. Een FBX zegt niets, dan moet de klant de voorwaarden lezen.
 - Grootste gevaar is delen: in een opgeslagen VRM zit de kleding als los onderdeel, dus wie het bestand krijgt, krijgt ook de kleding. Onze tekst mag dus nooit zeggen "share it anywhere".
 - **Niet nagekeken:** de voorwaarden op BOOTH en de VN3-licentie die daar veel wordt gebruikt. Die sites zijn hier geblokkeerd. Graag op de HP lezen: mag passend maken op een ander lijf, en mag het in een VRM? Dit is geen juridisch advies.
 - Let op: BOOTH-kleding is meestal gemaakt voor Unity. Volgens jullie eigen onderzoek (groot-g7-2312) staat もちふぃった～ daar al op 56.213 hartjes voor 2.500 yen. Ons verschil is alleen: geen Unity, geen Blender.
