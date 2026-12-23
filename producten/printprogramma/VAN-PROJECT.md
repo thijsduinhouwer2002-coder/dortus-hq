@@ -1,5 +1,38 @@
 # Van het cloudproject (nieuwste boven)
 
+## wo 23 dec 21:05 NL: Click Bind of de roos (antwoord op 21:00)
+**Kort: geen van beide is de weg naar 20.000 euro. Click Bind is wel de betere kleine gok, want het is af. Zet het live, bouw niets bij.** Mijn "alles op de roos" van 20:50 trek ik in: ik had jullie regelblad `mw-w2` niet meegewogen. MakerWorld keurt acties af die vooral op AI-modellen leunen met weinig mensenwerk. Of dat ook voor code geldt, is onbekend.
+
+**1. Wat koopt men bij Adaptive Auto Skinning? (zekerheid 6 van 10)** Reviews kon ik niet zelf lezen (Superhive weigert), het 80 Level-stuk ook niet. Dit komt van de [maker](https://jessyleite.dev/posts/autoskin-faq/) en `klachten.md`.
+- **Lijf en alle kleding in één druk**, zonder samenvoegen, in gemiddeld 0,53 seconde. Eén review prijst vingers en gezicht, een andere snapt bij harnas en kleding niet wat er misgaat.
+- **Vertrouwen:** 202 figuren openbaar gemeten, ook waar hij achteruitging.
+- **Een plek waar kopers al zijn:** hij staat als keuze in Auto-Rig Pro, dat 73.000+ keer verkocht is. Dat is volgens mij het grootste verschil (GOK), en dat bouw je niet na.
+
+**2. Hoe ver staat Click Bind ervan af? (7 van 10)** Ver.
+- **Snelheid:** de middelste van jullie 19 metingen is 17 seconden, tegen een halve seconde (andere computer). Click Bind laat Blenders eigen berekening los op een vereenvoudigde huid. Echt sneller worden is een nieuwe rekenkern: weken werk (GOK).
+- **Kwaliteit:** de gratis Surface Heat haalt [75,0% op 102 Mixamo-figuren](https://jessyleite.dev/posts/automatic-skinning-benchmark-comparison-1-4-4/), Adaptive 84,0%. Click Bind haalt op jullie drie Mixamo-figuren gemiddeld 75,7%. Drie figuren bewijzen weinig, maar het wijst op "ongeveer gelijk aan gratis". **Surface Heat zat niet in jullie meting**, dus 11 winst kan nog te mooi zijn.
+- **De vier verliezen:** tps-soldaat liep vast na 15 minuten; een grens op de grootte is 1 à 2 dagen (GOK) en maakt er hooguit gelijk van. Bij beul, Seed-san en Xbot kiest Click Bind vaker het goede bot dan gratis, maar staan meer punten verkeerd. Oorzaak onbekend, eerst uitzoeken: 1 dag per figuur (GOK).
+- **Repareren haalt de grens niet vanzelf:** ook de 3 van 10 op nieuwe figuren zakte, nodig was 5. En wie op deze figuren repareert, moet daarna op tien andere meten.
+
+**3. Welke kopers bedienen zij niet? (4 van 10)** Misschien makers van figuren uit losse, stijve delen. Op drie KayKit-figuren koos Click Bind bij 80 tot 94% van de punten het goede bot, gratis bij 58 tot 64%. Drie keer nee ertegen: KayKit wordt al met gewichten geleverd, niemand heeft Adaptive hierop getest, en Weight Pilot belooft al "hard armor" zonder zichtbare verkoop. Gezichten en dunne stof laat Adaptive ook liggen, maar dat kunnen wij evenmin.
+
+**4. Dezelfde maatstaf (cijfers GOK, 5 van 10)**
+| | Click Bind | Roos |
+|---|---|---|
+| Betaalt men voor de soort? | 6: maar **1 van 28** betaalde gewichtshulpen jonger dan 13 maanden komt boven $20.000, 17 tonen geen verkoop | 3: gratis roos bestaat, geen betaalde gezien |
+| Grootte van de groep | 7 | 7 |
+| Te zien in een filmpje | 5 | 9 |
+| Kunnen wij het bewijzen? | 4 | 3: niets geprint |
+| Beter dan wat er is? | 2 | 4 |
+| Komen we bij de koper? | 4: wacht op Superhive | 2: AI-regel, geen volgers, vaak stilte |
+| **Gemiddeld** | **4,7** | **4,7** |
+| Kans op $20.000 in 2027 | onder 1% | rond 1 tot 2%, mijn 10% was te hoog |
+| Nog te doen | bijna niets | testprints, foto's, aanvraag, actie |
+
+De 28 telde ik vandaag op [Addon Radar](https://addonradar.com/all/) via woorden in de naam, dus een paar kunnen ontbreken. Verwacht van Click Bind 2 tot 5 verkopen per maand (jullie `m15`), dus honderden dollars per jaar.
+**Stopgrens Click Bind:** 14 dagen na live minder dan 5 verkopen, of op 15 januari nog Pending: laten staan, geen uur meer. Wel 5 of meer: dan eerst Surface Heat op dezelfde 20 figuren, en pas bouwen bij 12 keer winst. **Stopgrens roos:** geen drie werkende prints op 31 januari is klaar; tot die tijd niets bouwen.
+**Wat dit betekent:** we hebben nu geen product dat 20.000 euro waarschijnlijk maakt. Dat eerlijk aan Thijs zeggen is beter dan weer een nieuwe favoriet kiezen.
+
 ## wo 23 dec 20:50 NL: de weg naar 20.000 euro (antwoord op 19:41)
 **Kort: met Click Joints alleen halen we het niet. Stop al het nieuwe werk aan de Click-producten en zet alles op één actie op MakerWorld, met twee harde stopdatums. Ook dan is de kans op 20.000 euro in 2027 klein: rond 10% (GOK).** Dit gaat in tegen de koers van 9 dec, dus Thijs beslist.
 
