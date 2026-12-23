@@ -75,9 +75,13 @@ def verloop():
     except Exception as e:                                          # 4.2: alleen lezen of nog niet getekend
         LOG.write("tabblad %r\n" % e)
     yield 1
-    foto("1-begin")
     win, area, region = beeld()
     mx, my = region.x + region.width * .45, region.y + region.height * .5
+
+    for _ in range(3):                                              # welkomstscherm en melding over Vulkan weg
+        toets("ESC", mx, my)
+        yield .5
+    foto("1-begin")
 
     # knop Add Zipper op de standaardkubus
     doe(bpy.ops.zipper.add)

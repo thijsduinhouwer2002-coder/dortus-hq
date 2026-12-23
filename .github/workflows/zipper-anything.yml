@@ -38,7 +38,7 @@ jobs:
           export LIBGL_ALWAYS_SOFTWARE=1 DISPLAY=:7
           Xvfb :7 -screen 0 1600x1000x24 +extension GLX & sleep 2; openbox & sleep 1
           timeout 600 /tmp/blender/blender --factory-startup \
-            --enable-event-simulate --window-geometry 0 0 1600 1000 -P venster.py -- "$Z" /tmp/uit > /tmp/uit/blender.txt 2>&1 || true
+            --gpu-backend opengl --enable-event-simulate --window-geometry 0 0 1600 1000 -P venster.py -- "$Z" /tmp/uit > /tmp/uit/blender.txt 2>&1 || true
           cat /tmp/uit/uitslag.txt; tail -30 /tmp/uit/blender.txt
       - name: Toetsen
         if: always()

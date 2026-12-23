@@ -51,16 +51,16 @@ class ZipperSettings(bpy.types.PropertyGroup):
                                                  ("RING", "Ring", "Round ring")])
     metal: EnumProperty(name="Metal", items=[("GOLD", "Gold", ""), ("SILVER", "Silver", ""),
                                              ("BLACK", "Black", ""), ("COPPER", "Copper", "")])
-    tape_color: FloatVectorProperty(name="Tape", description="Colour of the fabric strip that holds the teeth",
+    tape_color: FloatVectorProperty(name="Tape", description="Color of the fabric strip that holds the teeth",
                                     subtype="COLOR", size=4, min=0, max=1, default=make.DEFAULTS["tape_color"])
-    lining_color: FloatVectorProperty(name="Lining", description="Colour of the back of the opened skin",
+    lining_color: FloatVectorProperty(name="Lining", description="Color of the back of the opened skin",
                                       subtype="COLOR", size=4, min=0, max=1, default=make.DEFAULTS["lining_color"])
     inside: EnumProperty(
         name="Inside", description="What you see when the zipper opens",
-        items=[("COPY", "Same Shape", "The same model a little smaller, in another colour"),
+        items=[("COPY", "Same Shape", "The same model a little smaller, in another color"),
                ("OBJECT", "My Object", "Another object from your scene, sized to fit"),
                ("NONE", "Empty", "Nothing, only the lining. For clothes and bags")])
-    inside_color: FloatVectorProperty(name="Inside Colour", subtype="COLOR", size=4, min=0, max=1,
+    inside_color: FloatVectorProperty(name="Inside Color", subtype="COLOR", size=4, min=0, max=1,
                                       default=make.DEFAULTS["inside_color"])
     inside_object: PointerProperty(name="Object", type=bpy.types.Object, description="Object to put inside",
                                    poll=lambda self, ob: ob.type in KINDS and make.TAG not in ob)
