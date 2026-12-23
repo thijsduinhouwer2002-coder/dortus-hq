@@ -6,70 +6,85 @@ import { ontwerp, naarSTL, leesSTL } from '../../kern/index.js';
 import { naamStreken, afstandTotStreken } from '../../kern/letters.js';
 import { BLOEM, maakBloem, vast } from './bloem.js';
 
+// de voet is bijna zo breed als de buik: open is hij lang, en dan moet hij blijven staan
 export const HAND = {
-  volwassen: { lengte: 450, wand: 2.1, buik: 33, voet: 27 },
-  kind: { lengte: 380, wand: 1.6, buik: 30, voet: 25 },
+  volwassen: { lengte: 450, wand: 2.1, buik: 38, voet: 37 },
+  kind: { lengte: 380, wand: 1.6, buik: 35, voet: 34 },
 };
 const VLOER = 4;      // zo dik is de bodem van de vaas
 const NAAD = 0.15;    // lucht onder de dop, alleen op het scherm
 const RAND = 14;      // zo ver steekt de vaas boven de buitenste buis uit; daarachter zitten de andere buizen
-const SCHOUDER = 56, LIP = 12; // tussen die twee is de hals recht, daar houd je hem vast
+const BUIK = 30, SCHOUDER = 60, LIP = 12; // tussen die twee is de hals recht, daar houd je hem vast
 const PEN = { in: 14, uit: 13, ruim: 0.2 }; // de pen zit 14 mm om de punt van de steel en 13 mm in de bloem
 const REST = 0.4;     // zo hoog blijft de bloem boven de buizen als hij dicht is
+const LETTERTOP = 50; // hoger zit nooit een letter
 const LETTER = 1.2;   // zo ver steken de letters uit
 
 const BLOEMEN = new Map();
 
 export class NaamTeLang extends Error {}
 
-/** De naam ligt om de buik van de vaas. Een kwart van de omtrek lees je in een keer.
- *  Alleen een lange naam in kleine letters mag tot een derde. */
-function naamPlan(naam, buik) {
-  if (!naam?.trim()) return null;
-  const s = naamStreken(naam.trim()), rond = 2 * Math.PI * buik;
-  for (let h = 17; h >= 7; h -= 0.25) {
-    const k = h / 10, half = Math.max(0.85, 0.1 * h);
-    if (s.breedte * k + 2 * half <= rond * (h > 9 ? 0.26 : 1 / 3) && (s.boven - s.onder) * k <= 27) return { ...s, k, half, h };
+/** Letters met wat extra lucht ertussen: op een bolle vaas lopen ze anders in elkaar. */
+function streken(tekst) {
+  const uit = { streken: [], breedte: 0, onder: 0, boven: 10 };
+  for (const t of tekst.normalize('NFC').match(/\P{M}\p{M}*/gu) ?? []) {
+    const s = naamStreken(t), x = uit.breedte + (uit.streken.length ? 4.3 : 0);
+    uit.streken.push(...s.streken.map((lijn) => lijn.map(([a, b]) => [a + x, b])));
+    uit.breedte = x + s.breedte; uit.onder = Math.min(uit.onder, s.onder); uit.boven = Math.max(uit.boven, s.boven);
   }
-  throw new NaamTeLang(`De naam "${naam}" is te lang voor deze vaas.`);
+  return uit;
 }
 
-export function maakRoos({ naam = '', hand = 'volwassen', speling = 0.4, cel = 0.5 } = {}) {
+/** Een regel om de buik van de vaas. Een kwart van de omtrek lees je in een keer.
+ *  Alleen een lange tekst in kleine letters mag tot een derde. `hoog` is de grootste letter, `z` het midden. */
+function regelPlan(tekst, buik, hoog, z) {
+  if (!tekst?.trim()) return null;
+  const s = streken(tekst.trim()), rond = 2 * Math.PI * buik;
+  for (let h = hoog; h >= 7; h -= 0.25) {
+    const k = h / 10, half = Math.max(0.65, 0.075 * h);
+    if (s.breedte * k + 2 * half <= rond * (h > 9 ? 0.29 : 1 / 3) && (s.boven - s.onder) * k <= 1.6 * hoog) return { ...s, k, half, h, z };
+  }
+  throw new NaamTeLang(`De naam "${tekst}" is te lang voor deze vaas.`);
+}
+
+/** `onder` is een korte tweede regel onder de naam, zoals een datum. */
+export function maakRoos({ naam = '', onder = '', hand = 'volwassen', speling = 0.4, cel = 0.5 } = {}) {
   const maat = HAND[hand];
   if (!maat) throw new Error('Kies hand kind of volwassen.');
   const steel = ontwerp({ vorm: 'rond', lengte: maat.lengte, schalen: 4, naam: '', speling });
   const omtrek = steel.aansluiting.omtrek, L = steel.maten.schaalLengte;
   const buis = Math.max(...omtrek.map(([x, y]) => hyp(x, y)));
-  const plan = naamPlan(naam, maat.buik);
+  const klein = regelPlan(onder, maat.buik, 10, 13), groot = regelPlan(naam, maat.buik, klein ? 15 : 18, klein ? 33 : 28);
+  const regels = [groot, klein].filter(Boolean);
 
   // ---- vaas ----
   const bodem = VLOER, top = bodem + DOPMATEN.voet + 0.05 + NAAD + L + RAND;
-  const hals = buis + 0.25 + maat.wand, buikHoog = 27;
+  const hals = buis + 0.25 + maat.wand;
   /** Buitenkant van de vaas: voet, bolle buik, rechte hals om vast te houden, en een lip. */
   const buiten = (z) => {
-    if (z < buikHoog) return maat.voet + (maat.buik - maat.voet) * Math.sin((klem(z / buikHoog) * Math.PI) / 2);
-    const naarHals = hals + (maat.buik - hals) * (1 - zacht(buikHoog, SCHOUDER, z));
+    if (z < BUIK) return maat.voet + (maat.buik - maat.voet) * Math.sin((klem(z / BUIK) * Math.PI) / 2);
+    const naarHals = hals + (maat.buik - hals) * (1 - zacht(BUIK, SCHOUDER, z));
     return naarHals + 6.5 * zacht(top - LIP, top, z) ** 1.4;
   };
   const vaasveld = (x, y, z) => {
     const r = hyp(x, y);
     let d = Math.max((r - buiten(klem(z, 0, top))) * 0.8, z - top);
-    if (plan && z < 48 && d < 4 && d > -3 && y < 4) {
-      const u = Math.atan2(x, -y) * maat.buik, midden = (plan.boven + plan.onder) / 2;
-      const weg = afstandTotStreken(plan.streken, u / plan.k + plan.breedte / 2, (z - buikHoog) / plan.k + midden) * plan.k;
-      d -= klem(plan.half + LETTER - weg, 0, LETTER);
+    if (z < LETTERTOP && d < 4 && d > -3 && y < 4) {
+      const u = Math.atan2(x, -y) * maat.buik;
+      let uit = 0;
+      for (const q of regels) {
+        const weg = afstandTotStreken(q.streken, u / q.k + q.breedte / 2, (z - q.z) / q.k + (q.boven + q.onder) / 2) * q.k;
+        uit = Math.max(uit, klem(2 * (q.half + LETTER / 2 - weg), 0, LETTER) /* steile kant: dan lopen letters niet in elkaar */);
+      }
+      d -= uit;
     }
     return d;
   };
   const R = maat.buik + 4;
   const gat = (x, y, z) => Math.max((hyp(x, y) - buis - 0.25 - 2.6 * zacht(top - 6, top, z)) * 0.85, bodem - z);
-  // de letters staan achteraan in de lijst, vanaf `letters`. Zo kan het scherm ze een eigen kleur geven.
-  const net = vast(vaasveld, { x0: -R, x1: R, y0: -R, y1: R, z1: top }, cel, gat), glad = [], letter = [];
-  for (let i = 0; i < net.length; i += 3) {
-    const [x, y, z] = [0, 1, 2].map((k) => (net[i][k] + net[i + 1][k] + net[i + 2][k]) / 3);
-    (plan && y < 0 && z > 2 && z < 48 && hyp(x, y) > buiten(z) + 0.35 * LETTER ? letter : glad).push(net[i], net[i + 1], net[i + 2]);
-  }
-  const vaas = [...glad, ...letter];
+  const vaas = vast(vaasveld, { x0: -R, x1: R, y0: -R, y1: R, z1: top }, cel, gat);
+  /** Negatief op de letters. Zo kan het scherm ze een eigen kleur geven. */
+  const opLetter = ([x, y, z]) => (regels.length && y < 0 && z > 1.5 && z < LETTERTOP ? buiten(z) + 0.4 * LETTER - hyp(x, y) : 1);
 
   // ---- pen en bloem ----
   const kern = leesSTL(naarSTL([steel.delen[3]]))[0];
@@ -89,10 +104,10 @@ export function maakRoos({ naam = '', hand = 'volwassen', speling = 0.4, cel = 0
 
   const opSteel = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, L + REST];
   return {
-    steel, naamhoogte: plan?.h ?? null,
+    steel, naamhoogte: groot?.h ?? null,
     maten: { top, buis, hals, pen, handvat: [SCHOUDER, top - LIP], rust: REST, bloem: BLOEM.hoog },
     // `stand` zet een deel van de printplaat op zijn plek: de vaas om de buitenste buis, pen en bloem op de binnenste
-    vaas: { naam: 'Vase', driehoeken: vaas, letters: glad.length, stand: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -(bodem + DOPMATEN.voet + 0.05 + NAAD)], koker: { omtrek, van: bodem, tot: bodem + DOPMATEN.voet + L } },
+    vaas: { naam: 'Vase', driehoeken: vaas, opLetter, stand: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -(bodem + DOPMATEN.voet + 0.05 + NAAD)], koker: { omtrek, van: bodem, tot: bodem + DOPMATEN.voet + L } },
     bloem: { naam: 'Rose', driehoeken: bloem, stand: opSteel },
     pen: { naam: 'Pin', driehoeken: penNet, stand: [1, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, L + dicht] },
   };

@@ -6,7 +6,7 @@ import { leesSTL, naarSTL } from "../../../kern/stl.js";
 import { doorsnede } from "../../../kern/toetsen.js";
 import { checkModel } from "../check";
 import type { Part } from "../model";
-import { toPart } from "./core";
+import { colorLast, toPart } from "./core";
 import type { Point } from "./mend";
 import type { GripJob, MadeGrip } from "./types";
 
@@ -15,7 +15,7 @@ const AIR = 0.15;
 /** Iets dikker dan de standaard van 1,8 mm. Daarmee komen er meer grepen door de keuring. */
 const WALL = 2.1;
 /** Fijnheid van het rekenrooster in mm. Heel soms vouwt het net ergens over zichzelf; een iets ander rooster heeft dat dan niet. */
-const ROUGH = [1];
+const ROUGH = [0.7];
 const FINE = [0.5, 0.47, 0.44];
 
 /** `fine` is voor het bestand en wordt gekeurd. Anders is het een grover voorbeeld voor het scherm. */
@@ -32,7 +32,7 @@ export function makeGrip(job: GripJob, fine: boolean): MadeGrip {
 function makeOnce(job: GripJob, grid: number, checked: boolean): MadeGrip {
   const made = maakGreep({ stijl: job.style, hand: job.hand, naam: job.name, koker: job.tube, wand: WALL, cel: grid });
   const file = naarSTL(made.delen);
-  const { corners, from } = lettersLast(job, made);
+  const { corners, from } = lettersLast(job, made, !checked);
   const part = toPart("Grip", job.color, corners);
   part.accent = from < corners.length ? [[from, corners.length]] : [];
   part.accentColor = isLight(job.color) ? "#2b2140" : "#ffd76a";
@@ -52,7 +52,7 @@ function makeOnce(job: GripJob, grid: number, checked: boolean): MadeGrip {
  * Zet de driehoeken van de naam achteraan, zodat ze op het scherm een eigen kleur krijgen. De greep geeft zelf niet door
  * waar de letters zitten. Daarom leggen we de streken hier net zo neer als `naamPlan` in `greep/index.js`.
  */
-function lettersLast(job: GripJob, made: ReturnType<typeof maakGreep>): { corners: Point[]; from: number } {
+function lettersLast(job: GripJob, made: ReturnType<typeof maakGreep>, cut: boolean): { corners: Point[]; from: number } {
   const all = made.delen[0]!.driehoeken as Point[];
   const { letter, handruimte } = made.maten;
   if (!letter) return { corners: all, from: all.length };
@@ -60,14 +60,10 @@ function lettersLast(job: GripJob, made: ReturnType<typeof maakGreep>): { corner
   const scale = letter / 10;
   const start = handruimte / 2 - (breedte * scale) / 2, middle = ((boven + onder) / 2) * scale;
   const reach = Math.max(0.8, 0.1 * letter) + (made.instellingen.letterDiepte * (job.hand === "kind" ? 0.85 : 1)) / 2;
-  const plain: Point[] = [], marked: Point[] = [];
-  for (let t = 0; t < all.length; t += 3) {
-    const [a, b, c] = [all[t]!, all[t + 1]!, all[t + 2]!];
-    const [x, y, z] = made.naarHand([0, 1, 2].map((k) => (a[k]! + b[k]! + c[k]!) / 3) as Point) as Point;
-    const away = afstandTotStreken(streken, (z - start) / scale, ((y < 0 ? -x : x) + middle) / scale) * scale;
-    (away < reach ? marked : plain).push(a, b, c);
-  }
-  return { corners: [...plain, ...marked], from: plain.length };
+  return colorLast(all, (point) => {
+    const [x, y, z] = made.naarHand(point) as Point;
+    return afstandTotStreken(streken, (z - start) / scale, ((y < 0 ? -x : x) + middle) / scale) * scale - reach;
+  }, cut);
 }
 
 function isLight(color: string): boolean {

@@ -5,7 +5,7 @@ import { build, NameTooLong, shapes, type Options } from "./toys";
 
 const options: Options = { shape: "rose", text: "Emma", size: "medium", fit: "normal", grip: "smooth" };
 const cases: Partial<Options>[] = [
-  {}, { text: "Zoë", hand: "kind", fit: "tight" }, { text: "Anne-Fleur", gap: 0.7 }, { text: "", hand: "kind", gap: 0.2 },
+  {}, { text: "Zoë", second: "14-02-2027", hand: "kind", fit: "tight" }, { text: "Anne-Fleur", gap: 0.7 }, { text: "", hand: "kind", gap: 0.2 },
 ];
 
 describe("speelgoed", () => {
@@ -42,6 +42,7 @@ describe("speelgoed", () => {
 
   it("weigert een naam die niet leesbaar op de vaas past", () => {
     expect(() => build({ ...options, text: "Wilhelmina-Maximiliaan" })).toThrow(NameTooLong);
+    expect(() => build({ ...options, second: "Forever and ever and ever" })).toThrow(NameTooLong);
   });
 
   it("heeft voor elke vorm een plaatje", () => {

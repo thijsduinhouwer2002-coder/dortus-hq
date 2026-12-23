@@ -2,7 +2,7 @@ import { maakRoos, NaamTeLang } from "../../../speelgoed/roos/index.js";
 import { toets } from "../../../speelgoed/roos/toets.js";
 import { naarSTL } from "../../../kern/stl.js";
 import { checkModel, type Matrix } from "../check";
-import { assemble, GAP, NameTooLong, readable, toPart, type Point } from "./core";
+import { assemble, colorLast, GAP, NameTooLong, readable, toPart, type Point } from "./core";
 import type { Flick, Options, Shape } from "./types";
 
 export { GAP, NameTooLong } from "./core";
@@ -36,23 +36,25 @@ const PLACE: Record<string, [number, number]> = { Vase: [-54, 0], Rose: [0, 58],
 const GLUE = 0.15;
 
 /** `size` telt niet mee: de maat volgt uit de hand. */
-export function build({ shape, text, fit, hand = "volwassen", gap = GAP[fit] }: Options, fine = false): Toy {
+export function build({ shape, text, second = "", fit, hand = "volwassen", gap = GAP[fit] }: Options, fine = false): Toy {
   if (shape !== "rose") throw new Error(`Unknown shape: ${shape}`);
-  const { name, skipped } = readable(text);
-  const made = makeRose(name, hand, gap, fine ? FINE : ROUGH);
+  const first = readable(text), under = readable(second);
+  const skipped = [...new Set([...first.skipped, ...under.skipped])];
+  const made = makeRose(first.name, under.name, hand, gap, fine ? FINE : ROUGH);
 
   const stem = assemble(made.steel, { colors: ["#2c7a3f", "#5cbf62"], named: false, skipped });
+  // De letters krijgen op het scherm een eigen kleur, daarvoor staan ze achteraan.
+  const seen = colorLast(made.vaas.driehoeken as Point[], made.vaas.opLetter as (p: Point) => number, !fine);
   const loose = [
     { deel: made.vaas, color: "#f3efe6" },
     { deel: made.bloem, color: "#d3203f" },
     { deel: made.pen, color: "#5cbf62" },
   ].map(({ deel, color }) => {
     const [x, y] = PLACE[deel.naam]!;
-    return { deel, x, y, part: toPart(deel.naam, color, moved(deel.driehoeken as Point[], x, y)) };
+    return { deel, x, y, part: toPart(deel.naam, color, moved(deel === made.vaas ? seen.corners : deel.driehoeken as Point[], x, y)) };
   });
   const [vase, rose, pin] = loose as [typeof loose[0], typeof loose[0], typeof loose[0]];
-  const end = made.vaas.driehoeken.length;
-  if (made.vaas.letters < end) vase.part.accent = [[made.vaas.letters, end]];
+  if (seen.from < seen.corners.length) vase.part.accent = [[seen.from, seen.corners.length]];
   vase.part.accentColor = "#c2183a";
 
   const top = made.steel.maten.schaalLengte + made.maten.rust + made.maten.bloem;
@@ -93,9 +95,9 @@ export function build({ shape, text, fit, hand = "volwassen", gap = GAP[fit] }: 
 
 const tipUp = (pose: Record<string, Matrix>): number => pose.Tip![11]!;
 
-function makeRose(naam: string, hand: "volwassen" | "kind", speling: number, cel: number) {
+function makeRose(naam: string, onder: string, hand: "volwassen" | "kind", speling: number, cel: number) {
   try {
-    return maakRoos({ naam, hand, speling, cel });
+    return maakRoos({ naam, onder, hand, speling, cel });
   } catch (error) {
     if (error instanceof NaamTeLang) throw new NameTooLong(error.message);
     throw error;
