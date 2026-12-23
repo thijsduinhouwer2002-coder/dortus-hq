@@ -80,9 +80,11 @@ export function build({ shape, text, size, fit, grip, hand = "volwassen", gap = 
   const count = made.instellingen.schalen;
   const pieces = made.delen.map((deel) => ({ ...deel, driehoeken: mendFlat(deel.driehoeken as Point[]) }));
   const parts: Part[] = pieces.map((deel, i) => {
-    if (deel.soort === "dop") return toPart("Cap", HANDLE, deel.driehoeken);
-    if (i === 0) return toPart("Handle", HANDLE, deel.driehoeken);
-    return toPart(i === count - 1 ? "Tip" : `Piece ${i}`, mix(source.colors, (i - 1) / (count - 2)), deel.driehoeken);
+    // Met een losse greep hoort de koker bij de kling. Zonder is hij zelf het handvat.
+    const handleColor = handleKind.style ? source.colors[0] : HANDLE;
+    if (deel.soort === "dop") return toPart("Cap", handleColor, deel.driehoeken);
+    if (i === 0) return toPart("Handle", handleColor, deel.driehoeken);
+    return toPart(i === count - 1 ? "Tip" : `Piece ${i}`, mix(source.colors, handleKind.style ? i / (count - 1) : (i - 1) / (count - 2)), deel.driehoeken);
   });
   const handle = parts[0]!;
   if (name && !handleKind.style) {
