@@ -1,7 +1,9 @@
 import { missingBones, readFigure } from "../load";
-import type { Figure, Fitted } from "../model";
+import type { Figure, Fitted, Surface } from "../model";
+import { readPackage, type Outfit } from "../package";
 import { permissionWarnings, save } from "../save";
 import { POSES } from "./poses";
+import { replaced } from "./regions";
 import { Viewer, type Slot } from "./viewer";
 import type { Answer, Ask } from "./worker";
 import FitWorker from "./worker?worker&inline";
@@ -16,7 +18,7 @@ function element<K extends keyof HTMLElementTagNameMap>(
 
 const TEXT: Record<Slot, { label: string; hint: string }> = {
   avatar: { label: "Your avatar", hint: "VRM file" },
-  outfit: { label: "The outfit", hint: "VRM, GLB or FBX file" },
+  outfit: { label: "The outfit", hint: "Unity package, FBX, VRM or GLB" },
 };
 
 /** Rekent buiten beeld, zodat de pagina blijft reageren. Plaatjes blijven hier. */
@@ -30,7 +32,33 @@ function fitAside(avatar: Figure, garment: Figure): Promise<Fitted> {
   }).finally(() => worker.terminate());
 }
 
-type Loaded = { name: string; bytes: Uint8Array; figure: Figure };
+type Loaded = { name: string; bytes: Uint8Array; figure: Figure; notes: string[] };
+
+const isClothes = (s: Surface) => s.kind === "clothes";
+
+/** Een lijstje met vinkjes. Eén vinkje zegt niets, dus dan blijft het weg. */
+class Checklist {
+  readonly host: HTMLElement;
+  private boxes: HTMLInputElement[] = [];
+
+  constructor(private readonly title: string, private readonly smallest: number, private readonly changed: () => void) {
+    this.host = element("fieldset", { className: "checks", hidden: true });
+  }
+
+  fill(items: { label: string; on: boolean }[]): void {
+    this.boxes = items.map(({ on }) => {
+      const box = element("input", { type: "checkbox", checked: on });
+      box.addEventListener("change", this.changed);
+      return box;
+    });
+    this.host.replaceChildren(element("legend", {}, this.title), ...items.map(({ label }, i) => element("label", {}, this.boxes[i]!, label)));
+    this.host.hidden = items.length < this.smallest;
+  }
+
+  get on(): boolean[] {
+    return this.boxes.map((box) => box.checked);
+  }
+}
 
 export function startApp(host: HTMLElement): void {
   const stage = element("section", { className: "stage", ariaLabel: "3D preview" });
@@ -38,18 +66,22 @@ export function startApp(host: HTMLElement): void {
   const result = element("p", { className: "lead", role: "status" });
   const dress = element("button", { type: "button", disabled: true }, "Put it on");
   const poses = element("fieldset", { className: "poses", hidden: true }, element("legend", {}, "Try a pose"));
-  const own = element("input", { type: "checkbox" });
-  const keep = element("label", { className: "keep", hidden: true }, own, "Keep the clothes my avatar already wears");
+  const versions = element("select", { ariaLabel: "Version" });
+  const version = element("label", { className: "version", hidden: true }, "This package has more than one version. Pick the body closest to yours.", versions);
+  const parts = new Checklist("Wear these parts", 2, () => preview());
+  const keep = new Checklist("Keep from your avatar", 1, () => dressed && showDressed());
   const download = element("button", { type: "button", hidden: true }, "Save as VRM");
   const panel = element(
     "section", { className: "panel" },
     element("h1", {}, "Dress My Avatar"),
     element("p", { className: "lead" }, "Test version. Your files stay on this device."),
-    picker("avatar"), picker("outfit"), keep, dress, message, result, poses, download,
+    picker("avatar"), picker("outfit"), version, parts.host, keep.host, dress, message, result, poses, download,
   );
   host.append(stage, panel);
   const viewer = new Viewer(stage);
   const loaded = new Map<Slot, Loaded>();
+  /** Wat er in het gekozen Unity-pakket zit. */
+  let pack: { name: string; bytes: Uint8Array; outfits: Outfit[] } | undefined;
   let dressed: { avatar: Loaded; outfit: Loaded; fitted: Fitted } | undefined;
 
   POSES.forEach(({ name, turns }, i) => {
@@ -58,27 +90,31 @@ export function startApp(host: HTMLElement): void {
     poses.append(element("label", {}, choice, name));
   });
   dress.addEventListener("click", () => void putOn());
-  own.addEventListener("change", () => dressed && showDressed());
+  versions.addEventListener("change", () => void attempt(() => openVersion(Number(versions.value))));
   download.addEventListener("click", () => saveFile());
 
   async function putOn(): Promise<void> {
-    const avatar = loaded.get("avatar"), outfit = loaded.get("outfit");
-    if (!avatar || !outfit) return;
+    const avatar = loaded.get("avatar"), chosen = loaded.get("outfit");
+    if (!avatar || !chosen) return;
+    const outfit = { ...chosen, figure: worn(chosen.figure) };
     dress.disabled = true;
     dress.textContent = "Fitting the clothes";
     message.textContent = "";
     try {
       const fitted = await fitAside(avatar.figure, outfit.figure);
       // Intussen kan er een ander bestand gekozen zijn.
-      if (loaded.get("avatar") !== avatar || loaded.get("outfit") !== outfit) return;
+      if (loaded.get("avatar") !== avatar || loaded.get("outfit") !== chosen) return;
       dressed = { avatar, outfit, fitted };
       viewer.hide("outfit");
+      const gone = replaced(avatar.figure, outfit.figure);
+      keep.fill(clothesOf(avatar.figure).map((i) => ({ label: avatar.figure.surfaces[i]!.name, on: !gone.has(i) })));
       showDressed();
       poses.hidden = false;
       download.hidden = !avatar.figure.format.startsWith("vrm");
       result.replaceChildren(...[
-        `Done in ${(fitted.milliseconds / 1000).toFixed(1)} seconds.`, ...fitted.warnings,
+        `Done in ${(fitted.milliseconds / 1000).toFixed(1)} seconds.`, ...fitted.warnings, ...outfit.notes,
         ...[avatar, outfit].flatMap(({ bytes, name }) => permissionWarnings(bytes, name)),
+        ...(outfit.figure.format === "fbx" ? ["Read the shop's terms before you share this avatar. The clothes are inside the file."] : []),
       ].map((line) => element("span", {}, line)));
     } catch (error) {
       message.textContent = error instanceof Error ? error.message : "This outfit could not be fitted.";
@@ -88,9 +124,17 @@ export function startApp(host: HTMLElement): void {
     }
   }
 
-  /** Nummers van de kleding die de avatar zelf al aan had en die weg moet. */
+  const clothesOf = (figure: Figure) => figure.surfaces.flatMap((s, i) => (isClothes(s) ? [i] : []));
+
+  /** De outfit zonder de delen die uit staan. */
+  function worn(figure: Figure): Figure {
+    const off = new Set(clothesOf(figure).filter((_, i) => !parts.on[i]));
+    return { ...figure, surfaces: figure.surfaces.filter((_, i) => !off.has(i)) };
+  }
+
+  /** Nummers van de eigen kleding van de avatar die weg moet. */
   function leftOut(avatar: Figure): number[] {
-    return own.checked ? [] : avatar.surfaces.flatMap((s, i) => (s.kind === "clothes" ? [i] : []));
+    return clothesOf(avatar).filter((_, i) => !keep.on[i]);
   }
 
   function showDressed(): void {
@@ -118,24 +162,36 @@ export function startApp(host: HTMLElement): void {
     }
   }
 
+  async function attempt(work: () => Promise<void>): Promise<void> {
+    message.textContent = "";
+    try {
+      await work();
+    } catch (error) {
+      console.error(error);
+      message.textContent = error instanceof Error ? error.message : "This file could not be read.";
+    }
+  }
+
   function picker(slot: Slot): HTMLElement {
     const { label, hint } = TEXT[slot];
     const status = element("span", { className: "status" }, hint);
-    const input = element("input", { type: "file", accept: ".vrm,.glb,.fbx", ariaLabel: label });
+    const input = element("input", { type: "file", accept: slot === "avatar" ? ".vrm,.glb,.fbx" : ".unitypackage,.vrm,.glb,.fbx", ariaLabel: label });
     const box = element("label", { className: "drop" }, element("strong", {}, label), status, input);
     const take = async (file?: File) => {
       if (!file) return;
-      message.textContent = "";
+      const before = status.textContent;
       status.textContent = "Reading the file";
-      try {
-        const bytes = new Uint8Array(await file.arrayBuffer());
-        load(slot, { name: file.name, bytes, figure: readFigure(bytes, file.name) });
-        status.textContent = file.name;
-      } catch (error) {
-        console.error(error);
-        status.textContent = hint;
-        message.textContent = error instanceof Error ? error.message : "This file could not be read.";
-      }
+      await attempt(async () => {
+        try {
+          await open(slot, file.name, new Uint8Array(await file.arrayBuffer()));
+          status.textContent = file.name;
+        } catch (error) {
+          status.textContent = before;
+          throw error;
+        }
+      });
+      // Zo kan hetzelfde bestand nog eens gekozen worden.
+      input.value = "";
     };
     input.addEventListener("change", () => void take(input.files?.[0]));
     box.addEventListener("dragover", (event) => event.preventDefault());
@@ -146,23 +202,60 @@ export function startApp(host: HTMLElement): void {
     return box;
   }
 
-  function load(slot: Slot, file: Loaded): void {
-    const { figure } = file;
+  async function open(slot: Slot, name: string, bytes: Uint8Array): Promise<void> {
+    if (slot === "outfit" && bytes[0] === 0x1f && bytes[1] === 0x8b) {
+      const before = pack;
+      pack = { name, bytes, outfits: await readPackage(bytes) };
+      try {
+        await openVersion(0);
+      } catch (error) {
+        pack = before;
+        throw error;
+      }
+      versions.replaceChildren(...pack.outfits.map(({ label }, i) => element("option", { value: String(i) }, label)));
+      version.hidden = pack.outfits.length < 2;
+      return;
+    }
+    const figure = readFigure(bytes, name);
     if (slot === "avatar" && missingBones(figure).length > 0) {
       throw new Error("This avatar has no skeleton we recognise. Try a VRM file.");
     }
-    const isClothes = (s: Figure["surfaces"][number]) => s.kind === "clothes";
-    if (slot === "outfit" && !figure.surfaces.some(isClothes)) throw new Error("We found no clothes in this file.");
-    loaded.set(slot, file);
-    dressed = undefined;
-    // Na een nieuw bestand staan beide weer los naast elkaar.
-    for (const [place, { figure: shown }] of loaded) {
-      const surfaces = place === "avatar" ? shown.surfaces : shown.surfaces.filter(isClothes);
-      viewer.show(place, shown, [{ surfaces, materials: shown.materials }]);
+    if (slot === "outfit" && !figure.surfaces.some(isClothes)) {
+      // Zonder herkenbare naam is alles wat geen lijf, gezicht of haar is kleding.
+      for (const s of figure.surfaces) if (s.kind === "other") s.kind = "clothes";
     }
-    keep.hidden = !loaded.get("avatar")?.figure.surfaces.some(isClothes);
-    poses.hidden = download.hidden = true;
+    load(slot, { name, bytes, figure, notes: [] });
+    if (slot === "outfit") {
+      pack = undefined;
+      version.hidden = true;
+    }
+  }
+
+  async function openVersion(index: number): Promise<void> {
+    const { name, bytes, outfits } = pack!;
+    const { figure, on, notes } = await outfits[index]!.load();
+    load("outfit", { name, bytes, figure, notes }, on);
+  }
+
+  function load(slot: Slot, file: Loaded, on?: boolean[]): void {
+    if (slot === "outfit") {
+      const clothes = clothesOf(file.figure);
+      if (clothes.length === 0) throw new Error("We found no clothes in this file.");
+      parts.fill(clothes.map((i) => ({ label: file.figure.surfaces[i]!.name, on: on?.[i] ?? true })));
+    }
+    loaded.set(slot, file);
+    preview();
+  }
+
+  /** Avatar en outfit los naast elkaar, voor het aantrekken. */
+  function preview(): void {
+    dressed = undefined;
+    for (const [place, { figure }] of loaded) {
+      const surfaces = place === "avatar" ? figure.surfaces : worn(figure).surfaces.filter(isClothes);
+      viewer.show(place, figure, [{ surfaces, materials: figure.materials }]);
+    }
+    keep.host.hidden = poses.hidden = download.hidden = true;
     result.textContent = "";
-    dress.disabled = loaded.size < 2;
+    dress.disabled = loaded.size < 2 || !parts.on.includes(true);
   }
 }

@@ -9,3 +9,4 @@
 - **Zwakke plek van deze set:** vier van de vijf outfits en alle drie de lijven komen uit VRoid. Die lijken op elkaar. Alleen Seed-san is echt voor een ander lijf gemaakt. Een goede uitslag hier bewijst dus nog niet dat gekochte kleding van BOOTH lukt.
 - **Zelf gemaakt:** `node modellen/maak.mjs` maakt de jas, rok en broek in `modellen/eigen`. Ze hebben geen lijf erin en eigen botnamen, en tellen apart mee, buiten de 15.
 - MoonGirl.fbx is alleen om het inlezen van FBX te testen.
+- **Testpakket:** `python modellen/pakket.py` maakt `testpakket.unitypackage` van de jurk van Victoria_Rubin, de kleding van HairSample_Male (beide CC0) en onze eigen jas. Vraagt bpy, xxhash en pillow.

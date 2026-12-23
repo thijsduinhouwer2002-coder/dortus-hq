@@ -6,13 +6,26 @@ import { compact } from "./glb";
 import { kindOf } from "./kind";
 import { multiply } from "./matrix";
 
+/** Een FBX met erbij waar alles in het bestand zat. Een pakket uit Unity wijst daarnaar. */
+export type FbxModel = {
+  figure: Figure;
+  /** De naam van elk bot zoals hij in het bestand staat. FBXLoader haalt er zelf tekens uit. */
+  names: string[];
+  /** Per oppervlak het nummer van zijn eigen onderdeel in `figure.bones`, en de hoeveelste stof daarvan het is. */
+  places: { node: number; slot: number }[];
+};
+
 /** Leest FBX. Dat bestand zegt niet altijd in welke maat het staat, dus de lengte wordt nagekeken. */
-export function readFbx(file: Uint8Array, name: string): Figure {
+export const readFbx = (file: Uint8Array, name: string): Figure => readFbxModel(file, name).figure;
+
+export function readFbxModel(file: Uint8Array, name: string): FbxModel {
   const buffer = file.slice().buffer;
   const root = new FBXLoader().parse(buffer, "");
   root.updateMatrixWorld(true);
 
   const bones: Bone[] = [];
+  const names: string[] = [];
+  const places: FbxModel["places"] = [];
   const boneOf = new Map<THREE.Object3D, number>();
   // Botten staan in de bindhouding, want de losse stand in het bestand kan een andere houding zijn.
   const bind = new Map<THREE.Object3D, THREE.Matrix4>();
@@ -28,6 +41,7 @@ export function readFbx(file: Uint8Array, name: string): Figure {
     const rest = bind.get(node) ?? above.multiply(node.matrix);
     const at = bones.length;
     boneOf.set(node, at);
+    names.push(node.userData.originalName ?? node.name);
     bones.push({ name: node.name || `node ${at}`, parent, rest: new Float32Array(rest.elements) });
     for (const child of node.children) visit(child, at);
   };
@@ -68,6 +82,7 @@ export function readFbx(file: Uint8Array, name: string): Figure {
           alpha: material.transparent ? "blend" : "opaque", doubleSided: true,
         });
       }
+      places.push({ node: boneOf.get(node)!, slot });
       surfaces.push({
         name: `${node.name} ${material.name}`.trim(), kind: kindOf(material.name, node.name), material: number,
         ...weld(compact({
@@ -80,7 +95,7 @@ export function readFbx(file: Uint8Array, name: string): Figure {
   const figure: Figure = { name, format: "fbx", bones, surfaces, materials };
   toMetres(figure);
   faceForward(figure);
-  return figure;
+  return { figure, names, places };
 }
 
 type Points = Omit<Surface, "name" | "kind" | "material">;
