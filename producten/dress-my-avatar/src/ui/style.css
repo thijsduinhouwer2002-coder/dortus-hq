@@ -20,9 +20,12 @@ button:disabled { opacity: 0.45; cursor: default; }
   .panel { padding: 18px 16px; }
 }
 .poses { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; }
-.poses[hidden] { display: none; }
 .poses legend { margin-bottom: 8px; font-weight: 600; }
 .poses label { position: relative; padding: 10px 14px; border: 2px solid #a99fc4; border-radius: 12px; cursor: pointer; }
 .poses label:has(:checked) { border-color: #4b2fb0; background: #ece7fa; }
 .poses label:has(:focus-visible) { outline: 2px solid #4b2fb0; outline-offset: 2px; }
 .poses input { position: absolute; opacity: 0; }
+.lead span { display: block; }
+.keep { display: flex; gap: 10px; align-items: center; min-height: 44px; }
+.keep input { width: 20px; height: 20px; margin: 0; }
+[hidden] { display: none !important; }

@@ -1,5 +1,6 @@
 import { missingBones, readFigure } from "../load";
 import type { Figure, Fitted } from "../model";
+import { permissionWarnings, save } from "../save";
 import { POSES } from "./poses";
 import { Viewer, type Slot } from "./viewer";
 import type { Answer, Ask } from "./worker";
@@ -29,21 +30,27 @@ function fitAside(avatar: Figure, garment: Figure): Promise<Fitted> {
   }).finally(() => worker.terminate());
 }
 
+type Loaded = { name: string; bytes: Uint8Array; figure: Figure };
+
 export function startApp(host: HTMLElement): void {
   const stage = element("section", { className: "stage", ariaLabel: "3D preview" });
   const message = element("p", { className: "message", role: "alert" });
   const result = element("p", { className: "lead", role: "status" });
   const dress = element("button", { type: "button", disabled: true }, "Put it on");
   const poses = element("fieldset", { className: "poses", hidden: true }, element("legend", {}, "Try a pose"));
+  const own = element("input", { type: "checkbox" });
+  const keep = element("label", { className: "keep", hidden: true }, own, "Keep the clothes my avatar already wears");
+  const download = element("button", { type: "button", hidden: true }, "Save as VRM");
   const panel = element(
     "section", { className: "panel" },
     element("h1", {}, "Dress My Avatar"),
     element("p", { className: "lead" }, "Test version. Your files stay on this device."),
-    picker("avatar"), picker("outfit"), dress, message, result, poses,
+    picker("avatar"), picker("outfit"), keep, dress, message, result, poses, download,
   );
   host.append(stage, panel);
   const viewer = new Viewer(stage);
-  const loaded = new Map<Slot, Figure>();
+  const loaded = new Map<Slot, Loaded>();
+  let dressed: { avatar: Loaded; outfit: Loaded; fitted: Fitted } | undefined;
 
   POSES.forEach(({ name, turns }, i) => {
     const choice = element("input", { type: "radio", name: "pose", checked: i === 0 });
@@ -51,31 +58,63 @@ export function startApp(host: HTMLElement): void {
     poses.append(element("label", {}, choice, name));
   });
   dress.addEventListener("click", () => void putOn());
+  own.addEventListener("change", () => dressed && showDressed());
+  download.addEventListener("click", () => saveFile());
 
   async function putOn(): Promise<void> {
-    const avatar = loaded.get("avatar"), garment = loaded.get("outfit");
-    if (!avatar || !garment) return;
+    const avatar = loaded.get("avatar"), outfit = loaded.get("outfit");
+    if (!avatar || !outfit) return;
     dress.disabled = true;
     dress.textContent = "Fitting the clothes";
     message.textContent = "";
     try {
-      const fitted = await fitAside(avatar, garment);
+      const fitted = await fitAside(avatar.figure, outfit.figure);
       // Intussen kan er een ander bestand gekozen zijn.
-      if (loaded.get("avatar") !== avatar || loaded.get("outfit") !== garment) return;
+      if (loaded.get("avatar") !== avatar || loaded.get("outfit") !== outfit) return;
+      dressed = { avatar, outfit, fitted };
       viewer.hide("outfit");
-      viewer.show("avatar", avatar, [
-        { surfaces: avatar.surfaces.filter((s) => s.kind !== "clothes"), materials: avatar.materials },
-        { surfaces: fitted.surfaces, materials: garment.materials },
-      ]);
+      showDressed();
       poses.hidden = false;
-      const chosen = [...poses.querySelectorAll("input")].findIndex((input) => input.checked);
-      viewer.pose("avatar", POSES[chosen]!.turns);
-      result.textContent = [`Done in ${(fitted.milliseconds / 1000).toFixed(1)} seconds.`, ...fitted.warnings].join(" ");
+      download.hidden = !avatar.figure.format.startsWith("vrm");
+      result.replaceChildren(...[
+        `Done in ${(fitted.milliseconds / 1000).toFixed(1)} seconds.`, ...fitted.warnings,
+        ...[avatar, outfit].flatMap(({ bytes, name }) => permissionWarnings(bytes, name)),
+      ].map((line) => element("span", {}, line)));
     } catch (error) {
       message.textContent = error instanceof Error ? error.message : "This outfit could not be fitted.";
     } finally {
       dress.textContent = "Put it on";
       dress.disabled = loaded.size < 2;
+    }
+  }
+
+  /** Nummers van de kleding die de avatar zelf al aan had en die weg moet. */
+  function leftOut(avatar: Figure): number[] {
+    return own.checked ? [] : avatar.surfaces.flatMap((s, i) => (s.kind === "clothes" ? [i] : []));
+  }
+
+  function showDressed(): void {
+    const { avatar: { figure: avatar }, outfit, fitted } = dressed!;
+    const gone = leftOut(avatar);
+    viewer.show("avatar", avatar, [
+      { surfaces: avatar.surfaces.filter((_, i) => !gone.includes(i)), materials: avatar.materials },
+      { surfaces: fitted.surfaces, materials: outfit.figure.materials },
+    ]);
+    const chosen = [...poses.querySelectorAll("input")].findIndex((input) => input.checked);
+    viewer.pose("avatar", POSES[chosen]!.turns);
+  }
+
+  function saveFile(): void {
+    const { avatar, outfit, fitted } = dressed!;
+    message.textContent = "";
+    try {
+      const bytes = save(avatar.bytes, avatar.figure, outfit.figure, fitted, leftOut(avatar.figure));
+      const url = URL.createObjectURL(new Blob([bytes.slice()], { type: "model/gltf-binary" }));
+      element("a", { href: url, download: `${avatar.name.replace(/\.[^.]+$/, "")}-dressed.vrm` }).click();
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    } catch (error) {
+      console.error(error);
+      message.textContent = error instanceof Error ? error.message : "The file could not be saved.";
     }
   }
 
@@ -89,8 +128,8 @@ export function startApp(host: HTMLElement): void {
       message.textContent = "";
       status.textContent = "Reading the file";
       try {
-        const figure = readFigure(new Uint8Array(await file.arrayBuffer()), file.name);
-        load(slot, figure);
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        load(slot, { name: file.name, bytes, figure: readFigure(bytes, file.name) });
         status.textContent = file.name;
       } catch (error) {
         console.error(error);
@@ -107,18 +146,22 @@ export function startApp(host: HTMLElement): void {
     return box;
   }
 
-  function load(slot: Slot, figure: Figure): void {
+  function load(slot: Slot, file: Loaded): void {
+    const { figure } = file;
     if (slot === "avatar" && missingBones(figure).length > 0) {
       throw new Error("This avatar has no skeleton we recognise. Try a VRM file.");
     }
-    if (slot === "outfit" && !figure.surfaces.some((s) => s.kind === "clothes")) throw new Error("We found no clothes in this file.");
-    loaded.set(slot, figure);
+    const isClothes = (s: Figure["surfaces"][number]) => s.kind === "clothes";
+    if (slot === "outfit" && !figure.surfaces.some(isClothes)) throw new Error("We found no clothes in this file.");
+    loaded.set(slot, file);
+    dressed = undefined;
     // Na een nieuw bestand staan beide weer los naast elkaar.
-    for (const [place, { surfaces, materials, ...rest }] of loaded) {
-      const visible = place === "avatar" ? surfaces : surfaces.filter((s) => s.kind === "clothes");
-      viewer.show(place, { surfaces, materials, ...rest }, [{ surfaces: visible, materials }]);
+    for (const [place, { figure: shown }] of loaded) {
+      const surfaces = place === "avatar" ? shown.surfaces : shown.surfaces.filter(isClothes);
+      viewer.show(place, shown, [{ surfaces, materials: shown.materials }]);
     }
-    poses.hidden = true;
+    keep.hidden = !loaded.get("avatar")?.figure.surfaces.some(isClothes);
+    poses.hidden = download.hidden = true;
     result.textContent = "";
     dress.disabled = loaded.size < 2;
   }
