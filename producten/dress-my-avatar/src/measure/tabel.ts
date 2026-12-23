@@ -5,7 +5,7 @@ import { LIMITS, measure, trial, type Report } from ".";
 
 type Row = { name: string; report?: Report; error?: string };
 
-const percent = (part: number) => `${(part * 100).toFixed(1)}%`;
+const percent = (part: number) => `${(part * 100).toFixed(2)}%`;
 
 function print(rows: Row[]) {
   console.log("| Combinatie | Slechtste houding | Door de stof | Tussen de punten | Bloot | Rek midden / 99% / ergste | Tijd | Uitslag |");
