@@ -1,0 +1,177 @@
+diff --git a/avatar/gids/vrm-to-stl/index.html b/avatar/gids/vrm-to-stl/index.html
+index 001c37c..b4df785 100644
+--- a/avatar/gids/vrm-to-stl/index.html
++++ b/avatar/gids/vrm-to-stl/index.html
+@@ -146,6 +146,7 @@
+             <li><strong>Clearance: start at 0.20 mm.</strong> Every printer is different: before printing the whole figure, print one joint from your model and check how it fits.</li>
+             <li><strong>Try before you buy:</strong> the free Click Joints on Blender Extensions makes ball and pin joints one at a time. Figure from rig and hinges with end stops are in Pro only.</li>
+           </ul>
++          <p>No .vrm file yet? <a href="/click-joints/vroid/">Make your character in the free VRoid Studio</a> first.</p>
+           <p>More guides: <a href="/avatar/gids/vroid-vrm-to-3d-print/">VRoid and VRM avatars</a>, <a href="/avatar/gids/vrchat-avatar-3d-print/">VRChat avatars</a>, <a href="/avatar/gids/mmd-model-3d-print/">MMD models</a>. Or see <a href="/avatar/">your avatar as a poseable figure</a>, step by step.</p>
+         </div>
+ 
+diff --git a/avatar/gids/vroid-vrm-to-3d-print/index.html b/avatar/gids/vroid-vrm-to-3d-print/index.html
+index d462818..237e326 100644
+--- a/avatar/gids/vroid-vrm-to-3d-print/index.html
++++ b/avatar/gids/vroid-vrm-to-3d-print/index.html
+@@ -92,7 +92,7 @@
+ 
+           <h3 id="export">Step 1: get a .vrm file</h3>
+           <ul>
+-            <li><strong>VRoid Studio:</strong> open your avatar and export it as VRM. The export window lets you lower the polygon count; for a print, keep it high.</li>
++            <li><strong>VRoid Studio:</strong> open your avatar and export it as VRM. The export window lets you lower the polygon count; for a print, keep it high. No avatar yet? <a href="/click-joints/vroid/">Make one in VRoid Studio</a>.</li>
+             <li><strong>VRChat:</strong> VRChat itself does not give you a file. Use the source file of your avatar: the .vrm, or the .fbx or .blend it was made from. For an avatar from BOOTH or Unity, see <a href="/avatar/gids/vrchat-avatar-3d-print/">how to 3D print your VRChat avatar</a>.</li>
+           </ul>
+           <p>A 3D VTuber model is a .vrm too: see <a href="/avatar/gids/vtuber-model-3d-print/">how to 3D print your VTuber model</a>. Have an MMD model (.pmx) instead? See <a href="/avatar/gids/mmd-model-3d-print/">how to 3D print an MMD model</a>.</p>
+diff --git a/click-joints/gids/articulated-figure-3d-print-blender/index.html b/click-joints/gids/articulated-figure-3d-print-blender/index.html
+index ea8dda4..201a354 100644
+--- a/click-joints/gids/articulated-figure-3d-print-blender/index.html
++++ b/click-joints/gids/articulated-figure-3d-print-blender/index.html
+@@ -146,7 +146,8 @@
+           <p>These numbers are measured in Blender. Every printer is different: before printing the whole figure, print one joint from your model and check how it fits.</p>
+ 
+           <h3 id="more">One joint at a time</h3>
+-          <p>No rig? Put the 3D cursor on a joint and click Shoulder, Elbow, Hip, Knee, Ankle or Neck in the same panel. More about each joint type: <a href="/click-joints/gids/hinge-joint-3d-print-blender/">a hinge with an end stop</a> (Pro) and <a href="/click-joints/gids/ball-joint-3d-print-blender/">a ball joint</a> (free version).</p>
++          <p>No rig? Put the 3D cursor on a joint and click Shoulder, Elbow, Hip, Knee, Ankle or Neck in the same panel. More about each joint type: <a href="/click-joints/gids/hinge-joint-3d-print-blender/">a hinge with an end stop</a> (Pro) and <a href="/click-joints/gids/ball-joint-3d-print-blender/">a ball joint</a> (free version). New to the free version? <a href="/click-joints/free/">Make two moving knees on a sample character</a>, in 9 steps.</p>
++          <p>Does Blender say &ldquo;Bone Heat Weighting: failed to find solution&rdquo; when you parent your mesh to a rig? Try <a href="/click-bind/gids/bone-heat-weighting-failed/">the free fixes</a>, in order.</p>
+         </div>
+ 
+         <div class="prose" style="padding-block: 0; margin-top: 2rem">
+diff --git a/click-joints/gids/ball-joint-3d-print-blender/index.html b/click-joints/gids/ball-joint-3d-print-blender/index.html
+index e505f6b..4828b1e 100644
+--- a/click-joints/gids/ball-joint-3d-print-blender/index.html
++++ b/click-joints/gids/ball-joint-3d-print-blender/index.html
+@@ -158,7 +158,7 @@
+         </div>
+         <p class="sale-xmas" style="margin-top: 0.8rem"><a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-gids&amp;utm_medium=ball-joint-3d-print-blender&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="ball-joint-3d-print-blender" data-umami-event-plek="xmas-30"><strong>Christmas sale: Click Joints Pro is 30% off on Gumroad through December 26.</strong></a></p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">Prices exclude tax. Sales tax or VAT is added at checkout where it applies.</p>
+-        <p style="margin-top: 0.8rem; font-size: 0.9rem">Free: ball and pin joints, one at a time. Pro: hinges with end stops, Figure from rig for a rigged character, and Fit test buttons that build a test strip in Blender.</p>
++        <p style="margin-top: 0.8rem; font-size: 0.9rem">Free: ball and pin joints, one at a time (<a href="/click-joints/free/">first steps with the free version</a>). Pro: hinges with end stops, Figure from rig for a rigged character, and Fit test buttons that build a test strip in Blender.</p>
+       </div>
+     </section>
+ 
+diff --git a/click-joints/gids/index.html b/click-joints/gids/index.html
+index 873ca71..e8a19ce 100644
+--- a/click-joints/gids/index.html
++++ b/click-joints/gids/index.html
+@@ -71,7 +71,7 @@
+             <li style="margin: 0 0 1.1rem"><a href="/click-joints/gids/print-in-place-joints/"><strong>Print-in-place joints, or separate parts?</strong></a><br />When a joint can come off the printer already together, and when separate parts hold a pose better.</li>
+             <li style="margin: 0 0 1.1rem"><a href="/click-bind/gids/bone-heat-weighting-failed/"><strong>Character won&rsquo;t follow its rig?</strong></a><br />&ldquo;Bone Heat Weighting: failed to find solution&rdquo;: free fixes in Blender, in the order to try them. Or see <a href="/click-bind/gids/automatic-weights-alternatives/">seven free and paid ways to weight a character</a>.</li>
+           </ul>
+-          <p>Click Joints is free: it places one joint at a time where you put the 3D cursor. <a href="/click-joints/click-joints-free.zip" download data-umami-event="gratis-zip" data-umami-event-pagina="click-joints-gids" data-umami-event-plek="gids-tekst" data-umami-event-versie="0.1.14">Download the free zip</a>, also on <a href="https://extensions.blender.org/add-ons/click-joints/">Blender Extensions</a>. Click Joints Pro reads your character's rig and places the joints in one click. Results vary by model. <a href="/click-joints/#pro">See Pro</a>.</p>
++          <p>Click Joints is free: it places one joint at a time where you put the 3D cursor. New to it? <a href="/click-joints/free/">Make two moving knees in 9 steps</a>. <a href="/click-joints/click-joints-free.zip" download data-umami-event="gratis-zip" data-umami-event-pagina="click-joints-gids" data-umami-event-plek="gids-tekst" data-umami-event-versie="0.1.14">Download the free zip</a>, also on <a href="https://extensions.blender.org/add-ons/click-joints/">Blender Extensions</a>. Click Joints Pro reads your character's rig and places the joints in one click. Results vary by model. <a href="/click-joints/#pro">See Pro</a>.</p>
+         </div>
+       </div>
+     </section>
+diff --git a/click-joints/index.html b/click-joints/index.html
+index 123c271..f4b26a7 100644
+--- a/click-joints/index.html
++++ b/click-joints/index.html
+@@ -179,7 +179,7 @@
+         <li><p><strong>Export:</strong> click <em>Export STL</em>. One file per part, in millimetres. Made a fit test? First hide every <em>Fit test</em> collection (the eye in the Outliner) and pick an empty <em>Folder</em>.</p><img src="media/results/vroid-exploded.jpg" alt="Render of the same avatar with the parts pulled apart at the neck, shoulder and hip joints." width="800" height="1000" loading="lazy" /></li>
+         <li><p><strong>Print and pose:</strong> your character, on your desk, in your hand.</p><img src="media/results/vroid-pose.jpg" alt="Render, not a print: a VRoid sample avatar as a figure, posed on its joints." width="800" height="1000" loading="lazy" /></li>
+       </ol>
+-      <p class="qs-after">VRoid? Rename the .vrm to .glb and use <em>File &gt; Import &gt; glTF 2.0</em> (Bone Dir: Temperance). On one VRoid sample avatar Pro placed 9 of 9 joints in Blender 5.3. On the posed one above it placed 8 and skipped the neck; results differ per model. Pictures are renders in Blender, not prints. Every click in detail: <a href="docs/#first-figure">Click Joints docs</a>. Want to pose it on screen too, but the mesh won't follow the rig (&ldquo;Bone Heat Weighting: failed to find solution&rdquo;)? Try <a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="click-joints" data-umami-event-plek="quick-start">Click Bind</a>.</p>
++      <p class="qs-after">VRoid? Rename the .vrm to .glb and use <em>File &gt; Import &gt; glTF 2.0</em> (Bone Dir: Temperance). On one VRoid sample avatar Pro placed 9 of 9 joints in Blender 5.3. On the posed one above it placed 8 and skipped the neck; results differ per model. Pictures are renders in Blender, not prints. Every click in detail: <a href="docs/#first-figure">Click Joints docs</a>. Want to pose it on screen too, but the mesh won't follow the rig (&ldquo;Bone Heat Weighting: failed to find solution&rdquo;)? Try <a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="click-joints" data-umami-event-plek="quick-start">Click Bind</a>, or <a href="/click-bind/gids/bone-heat-weighting-failed/">the free fixes</a> first.</p>
+       <div class="cta left">
+         <a class="btn gold" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-quickstart&amp;utm_medium=click-joints&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="quick-start">Get Click Joints Pro, $19</a>
+       </div>
+@@ -375,7 +375,7 @@
+     <div class="wrap">
+       <div>&copy; 2026 Dortus</div>
+       <nav aria-label="Footer"><a href="/">Home</a><a href="/click-joints/docs/">Docs</a><a href="/click-joints/press/">Press kit</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="#support">Support</a><a href="/ja/avatar/" hreflang="ja" lang="ja">日本語</a><a href="/ko/click-joints/" hreflang="ko" lang="ko">한국어</a></nav>
+-      <p class="other">Guides: <a href="/click-joints/gids/ball-joint-3d-print-blender/">ball joint in Blender</a> &middot; <a href="/click-joints/gids/articulated-figure-3d-print-blender/">articulated figure from your rig</a> &middot; <a href="/click-joints/gids/mixamo-character-3d-print/">Mixamo character</a> &middot; <a href="/click-joints/gids/ai-3d-model-poseable/">Meshy or Tripo character</a> &middot; <a href="/avatar/gids/vroid-vrm-to-3d-print/">VRoid avatar to 3D print</a> &middot; <a href="/avatar/vroid-figure/" data-umami-event="naar-vroid-figure" data-umami-event-pagina="click-joints">VRoid figure that moves</a> &middot; <a href="/click-joints/gids/">all guides</a> &middot; <a href="/click-joints/docs/" data-umami-event="naar-docs" data-umami-event-pagina="click-joints">documentation</a></p>
++      <p class="other">Guides: <a href="/click-joints/gids/ball-joint-3d-print-blender/">ball joint in Blender</a> &middot; <a href="/click-joints/gids/articulated-figure-3d-print-blender/">articulated figure from your rig</a> &middot; <a href="/click-joints/gids/mixamo-character-3d-print/">Mixamo character</a> &middot; <a href="/click-joints/gids/ai-3d-model-poseable/">Meshy or Tripo character</a> &middot; <a href="/click-joints/vroid/">no 3D model yet? Start in VRoid Studio</a> &middot; <a href="/avatar/gids/vroid-vrm-to-3d-print/">VRoid avatar to 3D print</a> &middot; <a href="/avatar/vroid-figure/" data-umami-event="naar-vroid-figure" data-umami-event-pagina="click-joints">VRoid figure that moves</a> &middot; <a href="/click-joints/gids/">all guides</a> &middot; <a href="/click-joints/docs/" data-umami-event="naar-docs" data-umami-event-pagina="click-joints">documentation</a></p>
+       <p class="tm">Blender is a trademark of the Blender Foundation. Dortus is not affiliated with the Blender Foundation.</p>
+     </div>
+   </footer>
+diff --git a/index.html b/index.html
+index 549a230..19d760d 100644
+--- a/index.html
++++ b/index.html
+@@ -204,7 +204,7 @@
+           <p>With a supported rig, use Figure from rig. Without a rig, put the 3D cursor on a joint and click Shoulder, Elbow, Hip, Knee, Ankle or Neck.</p>
+         </div>
+       </div>
+-      <p class="plans-note">Character won't follow its rig in Blender (&ldquo;Bone Heat Weighting: failed to find solution&rdquo;)? <a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="home" data-umami-event-plek="werkt">Click Bind</a> binds it to the rig you already have.</p>
++      <p class="plans-note">Character won't follow its rig in Blender (&ldquo;Bone Heat Weighting: failed to find solution&rdquo;)? <a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="home" data-umami-event-plek="werkt">Click Bind</a> binds it to the rig you already have. Or try <a href="/click-bind/gids/bone-heat-weighting-failed/">the free fixes</a> first.</p>
+     </section>
+ 
+     <section aria-labelledby="vragen">
+@@ -249,7 +249,7 @@
+       <div>&copy; 2026 Dortus</div>
+       <nav aria-label="Footer"><a href="/click-joints/">Click Joints</a><a href="/click-joints/docs/">Docs</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/click-joints/#support">Support</a><a href="mailto:thijs@dortus.com">thijs@dortus.com</a><a href="/ja/avatar/" hreflang="ja" lang="ja" data-umami-event="naar-ja" data-umami-event-pagina="home" data-umami-event-plek="footer">日本語</a></nav>
+       <p class="other">For creators: <a href="/click-joints/#creators" data-umami-event="naar-affiliate" data-umami-event-pagina="home" data-umami-event-plek="footer">earn 40% of every Click Joints Pro sale you bring in</a>.</p>
+-      <p class="other"><a href="/click-joints/gids/">Guides</a>: <a href="/avatar/gids/vroid-vrm-to-3d-print/">VRoid to 3D print</a> &middot; <a href="/avatar/gids/vrchat-avatar-3d-print/">VRChat avatar to 3D print</a> &middot; <a href="/click-joints/gids/mixamo-character-3d-print/">Mixamo character to 3D print</a> &middot; <a href="/click-joints/gids/make-model-poseable-3d-print/">Make a model poseable</a> &middot; <a href="/click-joints/gids/ball-joint-3d-print-blender/">Ball joints in Blender</a> &middot; <a href="/click-joints/gids/print-in-place-joints/">Print-in-place joints</a></p>
++      <p class="other"><a href="/click-joints/gids/">Guides</a>: <a href="/avatar/gids/vroid-vrm-to-3d-print/">VRoid to 3D print</a> &middot; <a href="/avatar/gids/vrchat-avatar-3d-print/">VRChat avatar to 3D print</a> &middot; <a href="/click-joints/gids/mixamo-character-3d-print/">Mixamo character to 3D print</a> &middot; <a href="/click-joints/gids/make-model-poseable-3d-print/">Make a model poseable</a> &middot; <a href="/click-joints/gids/ball-joint-3d-print-blender/">Ball joints in Blender</a> &middot; <a href="/click-joints/gids/print-in-place-joints/">Print-in-place joints</a> &middot; <a href="/click-joints/vroid/">No 3D model yet? Start in VRoid Studio</a> &middot; <a href="/click-joints/free/">First steps with the free version</a></p>
+       <p class="other">Other tools: <a href="/click-cuts/">Click Cuts</a> &middot; <a href="/tools/" data-umami-event="naar-tools" data-umami-event-pagina="home" data-umami-event-plek="footer">free 3D printing tools</a></p>
+       <p class="tm">Blender is a trademark of the Blender Foundation. VRoid is a trademark of its owner. Meshy and Tripo are named only as examples of tools; Dortus is not affiliated with the Blender Foundation, pixiv (VRoid), Meshy or Tripo.</p>
+     </div>
+diff --git a/sitemap.xml b/sitemap.xml
+index 7d9edef..4df1d97 100644
+--- a/sitemap.xml
++++ b/sitemap.xml
+@@ -1,23 +1,23 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+-  <url><loc>https://dortus.com/</loc><lastmod>2026-12-11</lastmod></url>
++  <url><loc>https://dortus.com/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/click-bind/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/click-bind/gids/bone-heat-weighting-failed/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/click-bind/gids/automatic-weights-alternatives/</loc><lastmod>2026-12-23</lastmod></url>
+-  <url><loc>https://dortus.com/click-joints/</loc><lastmod>2026-12-11</lastmod></url>
++  <url><loc>https://dortus.com/click-joints/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/free/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/docs/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/press/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/gids/ball-joint-3d-print-blender/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/gids/hinge-joint-3d-print-blender/</loc><lastmod>2026-12-08</lastmod></url>
+-  <url><loc>https://dortus.com/click-joints/gids/articulated-figure-3d-print-blender/</loc><lastmod>2026-12-08</lastmod></url>
++  <url><loc>https://dortus.com/click-joints/gids/articulated-figure-3d-print-blender/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/click-cuts/gids/split-model-3d-print-blender/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/click-cuts/gids/model-too-big-for-3d-printer/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/gids/make-model-poseable-3d-print/</loc><lastmod>2026-12-23</lastmod></url>
+-  <url><loc>https://dortus.com/click-joints/vroid/</loc><lastmod>2026-12-14</lastmod></url>
++  <url><loc>https://dortus.com/click-joints/vroid/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/merch/</loc><lastmod>2026-12-15</lastmod></url>
+   <url><loc>https://dortus.com/ja/click-joints/merch/</loc><lastmod>2026-12-15</lastmod></url>
+-  <url><loc>https://dortus.com/click-joints/gids/</loc><lastmod>2026-12-11</lastmod></url>
++  <url><loc>https://dortus.com/click-joints/gids/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/creators/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/prints/</loc><lastmod>2026-12-13</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/gids/print-in-place-joints/</loc><lastmod>2026-12-08</lastmod></url>
+@@ -32,11 +32,11 @@
+   <url><loc>https://dortus.com/avatar/vroid-figure/</loc><lastmod>2026-12-15</lastmod></url>
+   <url><loc>https://dortus.com/ja/click-cuts/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/ja/click-cuts/gids/cosplay-prop-3d-print/</loc><lastmod>2026-12-23</lastmod></url>
+-  <url><loc>https://dortus.com/avatar/gids/vroid-vrm-to-3d-print/</loc><lastmod>2026-12-08</lastmod></url>
++  <url><loc>https://dortus.com/avatar/gids/vroid-vrm-to-3d-print/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/avatar/gids/vrchat-avatar-3d-print/</loc><lastmod>2026-12-08</lastmod></url>
+   <url><loc>https://dortus.com/avatar/gids/vrchat-avatar-figure/</loc><lastmod>2026-12-14</lastmod></url>
+   <url><loc>https://dortus.com/avatar/gids/mmd-model-3d-print/</loc><lastmod>2026-12-08</lastmod></url>
+-  <url><loc>https://dortus.com/avatar/gids/vrm-to-stl/</loc><lastmod>2026-12-08</lastmod></url>
++  <url><loc>https://dortus.com/avatar/gids/vrm-to-stl/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/avatar/gids/vtuber-model-3d-print/</loc><lastmod>2026-12-08</lastmod></url>
+   <url><loc>https://dortus.com/click-cuts/gids/3d-print-connectors-blender/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/click-cuts/gids/cosplay-prop-3d-print-blender/</loc><lastmod>2026-12-23</lastmod></url>
+@@ -52,7 +52,7 @@
+   <url><loc>https://dortus.com/tools/split/split-stl-in-slicer/</loc><lastmod>2026-12-08</lastmod></url>
+   <url><loc>https://dortus.com/tools/pins/</loc><lastmod>2026-12-08</lastmod></url>
+   <url><loc>https://dortus.com/tools/scale/</loc><lastmod>2026-12-08</lastmod></url>
+-  <url><loc>https://dortus.com/tools/joint/</loc><lastmod>2026-12-08</lastmod></url>
++  <url><loc>https://dortus.com/tools/joint/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/tools/hinge-box/</loc><lastmod>2026-12-08</lastmod></url>
+   <url><loc>https://dortus.com/tools/repair/</loc><lastmod>2026-12-08</lastmod></url>
+   <url><loc>https://dortus.com/tools/fit/</loc><lastmod>2026-12-08</lastmod></url>
+diff --git a/tools/joint/index.html b/tools/joint/index.html
+index 9b3e475..f11b6a9 100644
+--- a/tools/joint/index.html
++++ b/tools/joint/index.html
+@@ -153,6 +153,7 @@
+           <p>The socket side is cut back as a shallow cone around the joint, so the ball side can tilt as far as you chose in every direction. Past that angle the two parts meet, which works as a stop. A wider tilt needs a longer neck, so the ball sits a little deeper below the cut.</p>
+           <p>The ball sticks out past the cut face, so the ball part cannot stand on that face. Print it on another flat side, or let your slicer add support under the ball. Every printer is different, so print one joint first and check the fit. Too tight? Make it again with a larger clearance.</p>
+           <h2>Want more control?</h2>
++          <p>Prefer to do it in Blender? See <a href="/click-joints/gids/ball-joint-3d-print-blender/">how to make a ball joint in Blender for 3D printing</a>, or <a href="/click-joints/free/">make two moving knees on a sample character</a> with the free Click Joints add-on.</p>
+           <p>Click Joints Pro for Blender places joints from your rig in one click, at the hips, knees, shoulders and elbows where they fit: hinges for knees and elbows, a fit check before you print, and a fit test strip for your printer. Results vary by model.</p>
+           <p><a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=jointtool&amp;utm_medium=meer-controle&amp;utm_campaign=tools-joint" data-umami-event="koop-gumroad-click-joints-pro" data-umami-event-pagina="tools-joint" data-umami-event-plek="meer-controle">Click Joints Pro for Blender</a> &nbsp; <a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="tools-joint">Read more</a></p>
+         </div>

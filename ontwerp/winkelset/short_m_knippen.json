@@ -1,0 +1,31 @@
+{
+ "uitleg": "Knippenlijst voor short_m_montage.sh, robot, 23,7 s. bron = begin, knop of buigen. deel en van (s) zeggen waar de knip begint, duur (s) hoe lang. houd = zoveel van de duur is het laatste beeld dat blijft staan. vak = [x, y, breedte]. sprong_ok = een echte sprong van de opname (de klik en zijn gevolg) mag in de knip zitten. teksten: tijden in de film; elke regel in 'zin' is een regel in beeld.",
+ "fps": 30,
+ "wacht_s": 110,
+ "plank_s": 6,
+ "maat": 54,
+ "knippen": [
+  {"bron": "knop", "deel": "dichtbij", "van": 0.0, "duur": 2.4, "houd": 0.6, "vak": [250, 440, 770]},
+  {"bron": "begin", "deel": "start", "van": 0.1, "duur": 1.0},
+  {"bron": "begin", "deel": "naar_knop", "van": 0.0, "duur": 1.5, "vak": [200, 0, 864]},
+  {"bron": "knop", "deel": "voor_klik", "van": 1.1, "duur": 0.9, "vak": [330, 0, 720], "klik": "klik_rig"},
+  {"bron": "knop", "deel": "resultaat", "van": 0.0, "duur": 2.1},
+  {"bron": "buigen", "deel": "arm_buigt", "van": 0.2, "duur": 2.3, "vak": [0, 380, 540]},
+  {"bron": "buigen", "deel": "nek", "van": 0.2, "duur": 1.9},
+  {"bron": "buigen", "deel": "naar_los", "van": 0.9, "duur": 1.3, "vak": [200, 0, 864], "klik": "klik_los", "sprong_ok": true},
+  {"bron": "buigen", "deel": "los_draai", "van": 0.0, "duur": 2.8},
+  {"bron": "buigen", "deel": "losse_kop", "van": 0.0, "duur": 1.5}
+ ],
+ "teksten": [
+  {"zin": "@open", "van": 0.0, "tot": 2.4, "x": 560, "y": 170},
+  {"zin": "1 min 50 of waiting,\ncut out", "van": 5.8, "tot": 7.9, "x": 64, "y": 1400},
+  {"zin": "it makes room\nto bend", "van": 7.9, "tot": 10.2, "x": 600, "y": 1380},
+  {"zin": "@slot", "van": 13.4, "tot": 17.7, "x": 64, "y": 250},
+  {"zin": "3D render", "van": 17.7, "tot": 23.7, "x": 64, "y": 1400}
+ ],
+ "varianten": {
+  "hide": {"open": "would you hide\nthis cut\nor leave it?", "slot": "so, hide it\nor leave it?"},
+  "trade": {"open": "flat forearm,\nbut he bends.\ngood trade?", "slot": "so,\ngood trade?"},
+  "ugly": {"open": "flat cut\nat the elbow.\nugly or fine?", "slot": "so, ugly\nor fine?"}
+ }
+}
