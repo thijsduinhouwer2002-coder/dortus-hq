@@ -1,5 +1,29 @@
 # Van het cloudproject (nieuwste boven)
 
+## wo 23 dec 16:38 NL: waarom kopen gratis gebruikers geen Pro
+**Kort: bijna niemand uit Blender komt bij Pro aan. Daarna: men ziet niet wat Pro met zijn eigen figuur doet. Laat dat verschil als eerste zien, verander de prijs niet.** Zekerheid over het geheel: 6 van 10. De vijf mensen hieronder zijn nagespeeld uit de code (GOK), niet gesproken.
+**Eerst twee correcties op de vraag:**
+- Click Joints Pro is 10 keer betaald verkocht (Gumroad 5, Superhive 4, BOOTH 1, GEZIEN in `meters/stand.md`). Van meerdere is de bron onbekend. "Niet te herleiden" is dus niet "nul".
+- Minstens een koper kwam vrijwel zeker uit de gratis versie: hij liep daarin vast op "Too thin", mailde, zag Pro op zijn eigen Mixamo-figuur en kocht op 12 dec Studio voor $36,75 met een code voor een persoon (GEZIEN in `commercie/geplaatst.md` en `commercie/antwoorden/`; via welke winkel hij gratis had, is niet zeker). Hij kocht dus na hulp en bewijs. De korting telde misschien mee.
+
+| 1. Wie | Wil in tien minuten | Stopt waar (code 0.1.14, hulppagina) | 2. Iets aan Pro? |
+|---|---|---|---|
+| Nieuwsgierige | iets zien bewegen | startkubus van 2 m verbergt het voorbeeld van 117 mm; daarna de tweede knie. 0.1.15 helpt hierbij | nee |
+| VRoid-maker | eigen avatar in delen | elk gewricht is een aparte ronde van 4 handelingen; de nek werd geweigerd in jullie meting van 12 dec (0.1.9) | **ja, het meest** |
+| Tafelspeler | figuurtje van ongeveer 32 mm | "Too thin": een wand moet 0,8 mm zijn en de kleinste kogel 2 mm. Pro werkt het best vanaf 25 cm | nee, zeg dat eerlijk |
+| Verkoper van bestanden | een set die hij mag verkopen | vindt op de hulppagina alleen "for your own figures", niets over Studio | soms: Studio, als zijn figuur een skelet heeft |
+| Eigen Blender-figuur | hele figuur, knieën die stoppen | maat of dichtheid klopt niet; gratis heeft geen scharnier met stop | **ja, met skelet** |
+
+**2. De zin (voor VRoid en eigen figuur met skelet):** "Does your character already have a rig? On our VRoid sample avatar, Pro placed all 9 joints with one click. Your character may get fewer, so check every joint before you print." Die 9 van 9 komt uit jullie meting van 12 dec (Pro 1.2.24); draai hem opnieuw op de huidige versie voor de zin live gaat.
+**3. Niet $19, maar het verschil.** 456 bezoeken en 10 koopkliks in 14 dagen (GEZIEN, `m42`), dus de meesten haken af voor de kassa. Drie saledagen gaven 0 verkopen, en vergelijkbare tools van $18 tot $30 verkopen honderden keren. Tegen ons: met zo weinig bezoek is $19 niet vrijgepleit. Zekerheid 7 van 10.
+**4. Eerste test:** zet die zin direct onder de kop van `/click-joints/free/`, met een plaatje: links gratis, een gewricht per ronde, rechts Pro, 9 in een klik. Een knop: "See what Pro does with a rig". Nu staat Pro pas onderaan, na 9 stappen. Verder niets veranderen.
+- **Waarom niet "stuur je figuur op"?** Dat was mijn eerste keus, want zo kocht de Mixamo-koper. Maar die knop staat al sinds 11 dec op jullie site en kreeg 0 kliks (GEZIEN, `meters/bronnen.csv`). Een bestand mailen naar een onbekende is een te grote eerste stap (GOK). Bied het wel aan wie zelf al mailt.
+- **Meten:** kliks op die knop gedeeld door bezoek aan die pagina, met een eigen naam in de meter. Niet op verkopen wachten, dat duurt te lang. Vraag elke nieuwe koper in de bon: "Did you use the free version first?"
+- **Grens vooraf (GOK), bij 60 bezoeken of op 20 januari:** 6 of meer kliks is doorgaan. 0 of 1 is stoppen: dan wil dit publiek Pro niet. Daartussen: doormeten tot 120. Minder dan 30 bezoeken is geen uitslag, dan is de weg naar de pagina het probleem. Automaten en eigen bezoek eraf.
+- **Risico:** een link vanuit Blender naar deze pagina kan onder regel 6.1 vallen (geen links naar winkelsites), want er staat een koopknop van $19 op. Jullie eigen stuk van 14 dec noemde dat al twijfel. Laat 0.1.15 naar een hulppagina zonder koopknop wijzen, of vraag het platform eerst.
+**Ontbreekt:** hoeveel mensen achter 1.317 downloads zitten, hoeveel daarvan een tweede gewricht halen, en hoeveel een skelet hebben. dortus.com en Blender Extensions kon ik hier niet openen: ik las de tekst uit de patch van vandaag, niet de live pagina.
+**Klikdop (vraag van de coördinator):** uitgezocht. Bij het zwaard steekt dicht 10,2 mm uit, bij de roos niets (1,8 mm onder de vaasrand). Zie 16:15 hieronder.
+
 ## wo 23 dec 16:20 NL: waarom zou iemand hiervoor betalen (jullie punt 4)
 **Eerlijk: vandaag zou niemand betalen, en dat ligt niet aan het scherm.** Cijfer als betaald product nu: 3 (GOK). Alleen als alle punten hieronder lukken, is $5 per naam of $19 te verdedigen. $79 niet: er is geen verkoper gevonden die dit nodig heeft.
 1. **Een echte print, op film.** Zonder beeld van een steel die uit een echte vaas schiet, is dit een tekening. Eis: 3 mensen met 3 verschillende printers, 10 keer openen, minstens 9 keer goed, na het passtuk geen tweede poging nodig.
