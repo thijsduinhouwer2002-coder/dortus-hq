@@ -18,7 +18,7 @@ def put(n,loc,rot=0,size=None,k=None):
         if o.parent is None: o.matrix_world=M@o.matrix_world
     bpy.context.view_layer.update(); return ms
 def mimic(n,loc,rot=0,size=2,**kw):
-    ms=put(n,(0,0,0),0,size); rig,i=build.make_mimic(bpy.context,ms,opt(**kw),n)
+    ms=put(n,(0,0,0),0,size); rig,i=build.make_mimic(bpy.context,ms,opt(**{'detail':'HIGH',**kw}),n)
     for o in ms: o.hide_render=True; o.hide_set(True)
     rig.matrix_world=Matrix.Translation(loc)@Matrix.Rotation(math.radians(rot),4,'Z')@rig.matrix_world
     return rig

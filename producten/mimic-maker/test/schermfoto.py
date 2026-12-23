@@ -1,5 +1,6 @@
 """Echte schermfoto van het paneel, in Blender met venster (xvfb). Wordt gestart door de workflow."""
 import os
+import subprocess
 import sys
 import bpy
 
@@ -14,9 +15,9 @@ def view():
 
 
 def foto(n):
-    w, a, r = view()
-    with bpy.context.temp_override(window=w, area=a, region=r):
-        bpy.ops.screen.screenshot(filepath=os.path.join(UIT, n + '.png'))
+    # van het scherm zelf: de eigen schermfoto van Blender is zwart zonder echte videokaart
+    bpy.ops.wm.redraw_timer(type='DRAW_WIN_SWAP', iterations=3)
+    subprocess.run(['import', '-window', 'root', os.path.join(UIT, n + '.png')], check=False)
 
 
 def ga():
@@ -64,9 +65,17 @@ def ga():
         elif stap == 10:
             foto('3-schuif')
             print('SCHUIF OK' if 'eye_5' in bpy.context.object.data.bones else 'SCHUIF FOUT')
-            bpy.ops.ed.undo()
+            for hoe in ({'window': w}, {'window': w, 'screen': w.screen, 'area': a}, {}):
+                try:
+                    with bpy.context.temp_override(**hoe):
+                        bpy.ops.ed.undo()
+                    print('ONGEDAAN gelukt met', list(hoe))
+                    break
+                except RuntimeError as e:
+                    print('ongedaan', list(hoe), e)
         elif stap == 12:
             foto('4-ongedaan')
+            print('NA ONGEDAAN', [o.name for o in bpy.data.objects], bpy.context.scene.mimic.eyes)
             print('KLAAR SCHERM')
             bpy.ops.wm.quit_blender()
             return None
