@@ -20,6 +20,7 @@ const PALETTES: Palette[] = [
 
 /** Uitleg bij schuiven die voor zichzelf niet duidelijk genoeg zijn. */
 const HELP: Record<string, string> = {
+  size: "Set the size here, not in your slicer. Scaling later also shrinks the gap in the joints.",
   tail: "Number of plain links behind the name.",
   clearance: "Space inside each joint. Raise it if your joints print stuck, lower it if they feel loose.",
 };
