@@ -2,7 +2,8 @@
 blender start.blend --python e2e/scherm_wegwijs.py -- <map> <zip> <avatar.glb> <robot.glb>
 Draait met de oude zip (voor) en de nieuwe (na); de plaatjes zijn dus naast elkaar te leggen.
 1 skelet gekozen na import (niets doen) · 2 klik op het lijf, daarna Convert to mm · 3 model van losse stukken na Check
-mesh · 4 geweigerde tweede snede. Klikken op het figuur gaan met de muis, de knoppen in de zijbalk via hun operator."""
+mesh · 4 geweigerde tweede snede. Klikken op het figuur, Check mesh en de eerste Place joint gaan met de muis; Convert to mm en de tweede
+Place joint via hun operator, want hun plek in het paneel verschilt per versie."""
 import os
 import subprocess
 import sys
@@ -28,22 +29,35 @@ def hoofdregio():
     return gebied, next(r for r in gebied.regions if r.type == "WINDOW")
 
 
-def klik(x, y, *toetsen):
+def eis(goed, wat):
+    """Stopt de proef hoorbaar: een plaatje van een klik die niet aankwam bewijst niets."""
+    log(f"{'OK' if goed else 'FOUT'} {wat}")
+    if not goed:
+        raise RuntimeError(wat)
+
+
+def klik(x, y, knop="1"):
     xdo("mousemove", str(x), str(y))
     time.sleep(0.2)
-    for t in toetsen:
-        xdo("keydown", t)
-    xdo("click", "3" if toetsen else "1")
-    for t in toetsen:
-        xdo("keyup", t)
+    xdo("click", knop)
 
 
-def klik_op(punt, *toetsen):
+def klik_knop(y):
+    """Klik op een brede knop in de zijbalk. y is de hoogte op het scherm (1920x1080), afgelezen van de plaatjes."""
+    venster, _, ui = zijbalk()
+    klik(int(venster.x + ui.x + ui.width * 0.45), y)
+
+
+def aantal_delen():
+    return len([o for o in bpy.context.scene.objects if o.get("cj_deel")])
+
+
+def klik_op(punt, knop="1"):
     gebied, regio = hoofdregio()
     p = location_3d_to_region_2d(regio, gebied.spaces.active.region_3d, Vector(punt))
     x, y = venster_punt(regio, p.x, p.y)
-    log(f"klik op {tuple(round(v, 2) for v in punt)} is beeldpunt {x},{y} {toetsen}")
-    klik(x, y, *toetsen)
+    log(f"klik op {tuple(round(v, 2) for v in punt)} is beeldpunt {x},{y} knop {knop}")
+    klik(x, y, knop)
 
 
 def schiet(naam):
@@ -109,7 +123,7 @@ def stappen():
     schiet("2b-na-convert.png")
     yield 0.3
 
-    # 3. Model van losse stukken. Check mesh met de muis: de plek zoeken we op.
+    # 3. Model van losse stukken, met de muis op Check mesh.
     leeg()
     bpy.ops.import_scene.gltf(filepath=ROBOT)
     r = lijf()
@@ -117,8 +131,10 @@ def stappen():
     r.select_set(True)
     voorkant(r)
     yield 1.5
-    bpy.ops.click_joints.controleer()
-    yield 1.0
+    voor = set(r.keys())
+    klik_knop(281)  # Check mesh
+    yield 3.0
+    eis(set(r.keys()) - voor, f"Check mesh met de muis, nieuw op het model: {sorted(set(r.keys()) - voor)}")
     schiet("3-na-check-mesh.png")
     yield 0.3
 
@@ -130,23 +146,32 @@ def stappen():
     u = v.dimensions.z / 117.0
     voorkant(v)
     yield 1.5
-    klik_op((11 * u, -7 * u, 28 * u), "shift")
-    yield 1.0
-    log(f"MUIS cursor: {tuple(round(c / u, 1) for c in bpy.context.scene.cursor.location)} mm")
+    # Blender kijkt pas bij het verwerken of shift is ingedrukt: houd hem dus vast tot na de volgende tik.
+    xdo("keydown", "shift")
+    yield 0.4
+    klik_op((11 * u, -7 * u, 28 * u), "3")
+    yield 0.6
+    xdo("keyup", "shift")
+    yield 0.4
+    cursor = bpy.context.scene.cursor.location
+    eis(cursor.length > u, f"MUIS cursor: {tuple(round(c / u, 1) for c in cursor)} mm")
+    klik_knop(532)  # Place joint
+    yield 4.0
+    eis(aantal_delen() == 2, f"snede 1 met de muis: {aantal_delen()} delen")
+    schiet("4a-na-snede-1.png")
+    yield 0.3
     w, g, ui = zijbalk()
-    with bpy.context.temp_override(window=w, area=g, region=ui):
-        log(f"snede 1: {bpy.ops.click_joints.plaats()}")
-    yield 1.0
-    with bpy.context.temp_override(window=w, area=g, region=ui):
+    with bpy.context.temp_override(window=w, area=g, region=ui):  # het onderbeen is nog gekozen, zoals bij een beginner
         log(f"snede 2: {bpy.ops.click_joints.plaats()} actief={bpy.context.view_layer.objects.active.name}")
-    log(f"delen: {len([o for o in bpy.context.scene.objects if o.get('cj_deel')])}")
+    eis(aantal_delen() == 2, f"snede 2 geweigerd: nog steeds {aantal_delen()} delen")
+    ui.tag_redraw()
     # Stap 3 van het paneel staat onder de rand: scrol met het muiswiel.
     x, y = venster_punt(ui, ui.width // 2, ui.height // 2)
     xdo("mousemove", str(x), str(y))
     for _ in range(12):
         xdo("click", "5")
     yield 1.0
-    schiet("4-geweigerde-snede.png")
+    schiet("4b-geweigerde-snede.png")
     yield 0.3
     log("WEGWIJS KLAAR")
 
