@@ -51,11 +51,12 @@ function regelPlan(tekst, buik, hoog, z) {
   throw new NaamTeLang(`De naam "${tekst}" is te lang voor deze vaas.`);
 }
 
-/** `onder` is een korte tweede regel onder de naam, zoals een datum. */
-export function maakRoos({ naam = '', onder = '', hand = 'volwassen', speling = 0.4, cel = 0.5 } = {}) {
+/** `onder` is een korte tweede regel onder de naam, zoals een datum. `maat` en `pen` zetten de buitenste buis en de pen
+ *  vast, dan passen dezelfde vaas en bloem op stelen met een andere speling. */
+export function maakRoos({ naam = '', onder = '', hand = 'volwassen', speling = 0.4, cel = 0.5, maat: buismaat, pen: penmaat } = {}) {
   const maat = HAND[hand];
   if (!maat) throw new Error('Kies hand kind of volwassen.');
-  const steel = ontwerp({ vorm: 'rond', lengte: maat.lengte, schalen: 4, naam: '', speling });
+  const steel = ontwerp({ vorm: 'rond', lengte: maat.lengte, schalen: 4, naam: '', speling, ...(buismaat && { maat: buismaat }) });
   const omtrek = steel.aansluiting.omtrek, L = steel.maten.schaalLengte;
   const buis = Math.max(...omtrek.map(([x, y]) => hyp(x, y)));
   const klein = regelPlan(onder, maat.buik, 9, 13), groot = regelPlan(naam, maat.buik, klein ? 17 : 22, klein ? 37 : 32);
@@ -92,7 +93,7 @@ export function maakRoos({ naam = '', onder = '', hand = 'volwassen', speling = 
 
   // ---- pen, bloem en blaadjes ----
   // de pen zit vast aan de binnenste buis en blijft daar overal binnen, dan past hij altijd door de andere buizen
-  const binnen = steel.delen.findLastIndex((d) => d.soort !== 'dop'), van = L - KOP, pen = binnenstraal(steel.delen[binnen], [0, 0], van) - 0.1;
+  const binnen = steel.delen.findLastIndex((d) => d.soort !== 'dop'), van = L - KOP, pen = Math.min(penmaat ?? Infinity, binnenstraal(steel.delen[binnen], [0, 0], van) - 0.1);
   const delen = steel.delen.map((d, i) => (i === binnen ? metPen(d, { as: [0, 0], van, straal: pen, top: L + REST + PEN.lang }) : d));
   // de bloem hangt niet van de naam af, dus die hoeft maar een keer
   const soort = `${pen} ${cel}`, bloem = BLOEMEN.get(soort) ?? maakBloem({ pen, diep: PEN.lang, cel });
