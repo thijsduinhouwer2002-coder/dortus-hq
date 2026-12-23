@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-M43-20261223T072449",
+   "namespace": "dortus",
+   "value": "ffprobe met bbox op een tekststrook meet welke tekst wanneer in een film staat; met PIL en het lettertype toets je de woorden aan de breedte, zonder ffmpeg",
+   "tags": [
+    "M43"
+   ],
+   "createdAt": 1798010691033,
+   "updatedAt": 1798010691033
+  }
+ ]
+}

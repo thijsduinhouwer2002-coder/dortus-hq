@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-m42-20261223T072130",
+   "namespace": "dortus",
+   "value": "Meter bewaart bezoek per paginagroep, niet per pagina; Click Bind en Japans zitten in overig; sinds 19 dec komt twee derde van de bezoekers uit CN/HK/SG; index.html van de site is CRLF, patch met --ignore-whitespace",
+   "tags": [
+    "m42"
+   ],
+   "createdAt": 1798010490538,
+   "updatedAt": 1798010490538
+  }
+ ]
+}

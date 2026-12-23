@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-kwaliteit-20261223T073058",
+   "namespace": "dortus",
+   "value": "3MF: Click Cuts maakt platte driehoeken (drie_mf.py), webknipper (Manifold) niet; site-HEAD vlak voor het maken van een patch opnieuw ophalen",
+   "tags": [
+    "kwaliteit"
+   ],
+   "createdAt": 1798011060020,
+   "updatedAt": 1798011060020
+  }
+ ]
+}
