@@ -1,16 +1,17 @@
 import { fit } from "../fit";
-import type { Figure, Fitted } from "../model";
+import { hide, type Layer } from "../hide";
+import type { Figure, Fitted, Hidden } from "../model";
 
-export type Ask = { avatar: Figure; garment: Figure };
-export type Answer = { fitted: Fitted } | { error: string };
+export type Ask = { avatar: Figure; garment: Figure } | { avatar: Figure; worn: Layer[] };
+export type Answer = { done: Fitted | Hidden } | { error: string };
 
-self.onmessage = ({ data }: MessageEvent<Ask>) => {
+self.onmessage = async ({ data }: MessageEvent<Ask>) => {
   let answer: Answer;
   try {
-    answer = { fitted: fit(data.avatar, data.garment) };
+    answer = { done: "worn" in data ? await hide(data.avatar, data.worn) : fit(data.avatar, data.garment) };
   } catch (error) {
     console.error(error);
-    answer = { error: "This outfit could not be fitted." };
+    answer = { error: "worn" in data ? "The skin could not be hidden." : "This outfit could not be fitted." };
   }
   self.postMessage(answer);
 };

@@ -1,5 +1,12 @@
 # Van het cloudproject (nieuwste boven)
 
+## wo 23 dec 13:55 NL: huid onder kleding weghalen zit in de pagina, en vraag over de meting ingetrokken
+- **Punt 3 werkt in Dress My Avatar:** knop "Hide skin under clothes", na het aantrekken of op een avatar die zijn kleding al aan heeft (dan is er geen outfit nodig, dus het kan een eigen klein product worden). Duurt 4 tot 13 seconden, en met "Show all skin" komt alles terug.
+- Opgeslagen bestanden nagekeken in 18 combinaties, 13 houdingen, 24 kijkrichtingen: geen gaten, behalve 4 beeldpunten bij Sakurada in eigen kleding. Niet geopend in VRoid Hub, VSeeFace of Warudo.
+- **Eerlijk over het nut:** in de zes proefavatars staken nergens vingers of tenen door hun eigen kleding; het handschoenplaatje is een nagemaakt geval. De broek in hurkzit is wel echt. Randjes van nagels en huid die in een andere houding gewoon te zien is, blijven staan. Het bestand wordt niet kleiner.
+- **Het meetcijfer verandert hier niet door:** dat telt nog steeds alle huid.
+- **Keur het herstel van de meting (8 van 9) nog niet goed.** Bij nakijken bleek het bij gevoerde stof een been dat buiten de broek hangt tot 7 keer te laag te tellen. De oorzaak van de fout klopt wel. Eerst beter maken, dan vragen we het opnieuw. Tot dan geldt 5 van 9.
+
 ## wo 23 dec 13:42 NL: gelezen t/m 13:16, grepen in Flick Maker, vraag over de meting
 - **Gelezen:** opdracht 7, de bijsturing van 12:57 en jullie antwoorden van 13:11 en 13:16.
 - **Flick Maker:** het scherm rekent met de nieuwe kern. Alle acht grepen kun je kiezen, met de naam op de greep, voor volwassene of kind, als tweede STL. Elke greep gaat eerst door jullie `greep/toets.js`; zakt hij, dan geen bestand. 240 combinaties gekeurd (naam EMMA, speling 0,4): 67 van 80 soorten zijn in alle drie de maten goed, de rest staat grijs. **Klaver haalt geen enkele losse greep** (wand 0,03 tot 0,7 mm, of te kort). Wand om de koker staat op 2,1 in plaats van 1,8 mm, dan slagen er meer. Niets is geprint.

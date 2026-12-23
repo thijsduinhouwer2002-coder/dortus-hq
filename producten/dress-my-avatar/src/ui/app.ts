@@ -1,5 +1,6 @@
 import { missingBones, readFigure } from "../load";
-import type { Figure, Fitted, Surface } from "../model";
+import { ownClothes, without, type Layer } from "../hide";
+import type { Figure, Fitted, Hidden, Surface } from "../model";
 import { readPackage, type Outfit } from "../package";
 import { openZip } from "../package/zip";
 import { permissionWarnings, save } from "../save";
@@ -22,16 +23,18 @@ const TEXT: Record<Slot, { label: string; hint: string }> = {
   outfit: { label: "The outfit", hint: "Unity package, zip, FBX, VRM or GLB" },
 };
 
-/** Rekent buiten beeld, zodat de pagina blijft reageren. Plaatjes blijven hier. */
-function fitAside(avatar: Figure, garment: Figure): Promise<Fitted> {
-  const bare = (figure: Figure): Figure => ({ ...figure, materials: figure.materials.map(({ image: _, toon: __, ...rest }) => rest) });
+/** Rekent buiten beeld, zodat de pagina blijft reageren. */
+function aside<T extends Fitted | Hidden>(ask: Ask): Promise<T> {
   const worker = new FitWorker();
-  return new Promise<Fitted>((resolve, reject) => {
-    worker.onmessage = ({ data }: MessageEvent<Answer>) => ("fitted" in data ? resolve(data.fitted) : reject(new Error(data.error)));
-    worker.onerror = () => reject(new Error("This outfit could not be fitted."));
-    worker.postMessage({ avatar: bare(avatar), garment: bare(garment) } satisfies Ask);
+  return new Promise<T>((resolve, reject) => {
+    worker.onmessage = ({ data }: MessageEvent<Answer>) => ("done" in data ? resolve(data.done as T) : reject(new Error(data.error)));
+    worker.onerror = () => reject(new Error("Something went wrong. Please try again."));
+    worker.postMessage(ask);
   }).finally(() => worker.terminate());
 }
+
+/** Zonder plaatjes, want die zijn groot en bij het passen niet nodig. */
+const bare = (figure: Figure): Figure => ({ ...figure, materials: figure.materials.map(({ image: _, toon: __, ...rest }) => rest) });
 
 type Loaded = { name: string; bytes: Uint8Array; figure: Figure; notes: string[] };
 
@@ -70,20 +73,28 @@ export function startApp(host: HTMLElement): void {
   const versions = element("select", { ariaLabel: "Version" });
   const version = element("label", { className: "version", hidden: true }, "This package has more than one version. Pick the body closest to yours.", versions);
   const parts = new Checklist("Wear these parts", 2, () => preview());
-  const keep = new Checklist("Keep from your avatar", 1, () => dressed && showDressed());
+  const keep = new Checklist("Keep from your avatar", 1, () => {
+    hidden = undefined;
+    tidied.textContent = "";
+    if (look) showLook();
+  });
+  const tidy = element("button", { type: "button", className: "second", hidden: true });
+  const tidied = element("p", { className: "lead", role: "status" });
   const download = element("button", { type: "button", hidden: true }, "Save as VRM");
   const panel = element(
     "section", { className: "panel" },
     element("h1", {}, "Dress My Avatar"),
     element("p", { className: "lead" }, "Test version. Your files stay on this device."),
-    picker("avatar"), picker("outfit"), version, parts.host, keep.host, dress, message, result, poses, download,
+    picker("avatar"), picker("outfit"), version, parts.host, keep.host, dress, message, result, poses, tidy, tidied, download,
   );
   host.append(stage, panel);
   const viewer = new Viewer(stage);
   const loaded = new Map<Slot, Loaded>();
   /** Wat er in het gekozen Unity-pakket zit. */
   let pack: { name: string; bytes: Uint8Array; outfits: Outfit[] } | undefined;
-  let dressed: { avatar: Loaded; outfit: Loaded; fitted: Fitted } | undefined;
+  /** Wat er nu op het scherm staat: de avatar, eventueel met de aangetrokken outfit. */
+  let look: { avatar: Loaded; outfit?: Loaded; fitted: Fitted } | undefined;
+  let hidden: Hidden | undefined;
 
   POSES.forEach(({ name, turns }, i) => {
     const choice = element("input", { type: "radio", name: "pose", checked: i === 0 });
@@ -91,6 +102,7 @@ export function startApp(host: HTMLElement): void {
     poses.append(element("label", {}, choice, name));
   });
   dress.addEventListener("click", () => void putOn());
+  tidy.addEventListener("click", () => void tidyUp());
   versions.addEventListener("change", () => void attempt(() => openVersion(Number(versions.value))));
   download.addEventListener("click", () => saveFile());
 
@@ -102,16 +114,16 @@ export function startApp(host: HTMLElement): void {
     dress.textContent = "Fitting the clothes";
     message.textContent = "";
     try {
-      const fitted = await fitAside(avatar.figure, outfit.figure);
+      const fitted = await aside<Fitted>({ avatar: bare(avatar.figure), garment: bare(outfit.figure) });
       // Intussen kan er een ander bestand gekozen zijn.
       if (loaded.get("avatar") !== avatar || loaded.get("outfit") !== chosen) return;
-      dressed = { avatar, outfit, fitted };
+      look = { avatar, outfit, fitted };
+      hidden = undefined;
+      tidied.textContent = "";
       viewer.hide("outfit");
       const gone = replaced(avatar.figure, outfit.figure);
       keep.fill(clothesOf(avatar.figure).map((i) => ({ label: avatar.figure.surfaces[i]!.name, on: !gone.has(i) })));
-      showDressed();
-      poses.hidden = false;
-      download.hidden = !avatar.figure.format.startsWith("vrm");
+      showLook();
       result.replaceChildren(...[
         `Done in ${(fitted.milliseconds / 1000).toFixed(1)} seconds.`, ...fitted.warnings, ...outfit.notes,
         ...[avatar, outfit].flatMap(({ bytes, name }) => permissionWarnings(bytes, name)),
@@ -134,28 +146,72 @@ export function startApp(host: HTMLElement): void {
   }
 
   /** Nummers van de eigen kleding van de avatar die weg moet. */
-  function leftOut(avatar: Figure): number[] {
-    return clothesOf(avatar).filter((_, i) => !keep.on[i]);
+  function leftOut(): number[] {
+    return !look?.outfit ? [] : clothesOf(look.avatar.figure).filter((_, i) => !keep.on[i]);
   }
 
-  function showDressed(): void {
-    const { avatar: { figure: avatar }, outfit, fitted } = dressed!;
-    const gone = leftOut(avatar);
+  /** Alles wat de avatar nu aan heeft. */
+  function wornNow(): Layer[] {
+    const { avatar: { figure }, outfit, fitted } = look!;
+    const gone = leftOut();
+    const own = ownClothes({ ...figure, surfaces: figure.surfaces.filter((_, i) => !gone.includes(i)) });
+    return [own, { surfaces: fitted.surfaces, materials: outfit?.figure.materials ?? [] }];
+  }
+
+  function showLook(): void {
+    const { avatar: { figure: avatar }, outfit, fitted } = look!;
+    const gone = leftOut();
+    const surfaces = hidden ? without(avatar.surfaces, hidden) : avatar.surfaces;
     viewer.show("avatar", avatar, [
-      { surfaces: avatar.surfaces.filter((_, i) => !gone.includes(i)), materials: avatar.materials },
-      { surfaces: fitted.surfaces, materials: outfit.figure.materials },
+      { surfaces: surfaces.filter((_, i) => !gone.includes(i)), materials: avatar.materials },
+      { surfaces: fitted.surfaces, materials: outfit?.figure.materials ?? [] },
     ]);
+    poses.hidden = false;
+    tidy.hidden = !avatar.surfaces.some((s) => s.kind === "body") || wornNow().every((layer) => layer.surfaces.length === 0);
+    tidy.textContent = hidden ? "Show all skin" : "Hide skin under clothes";
+    // Zonder outfit en zonder weggehaalde huid is er niets veranderd om op te slaan.
+    download.hidden = !avatar.format.startsWith("vrm") || (!outfit && !hidden?.triangles.size);
     const chosen = [...poses.querySelectorAll("input")].findIndex((input) => input.checked);
     viewer.pose("avatar", POSES[chosen]!.turns);
   }
 
+  /** Haalt huid weg die je onder de kleding nooit hoort te zien, of zet alles terug. */
+  async function tidyUp(): Promise<void> {
+    const before = look!;
+    if (hidden) {
+      hidden = undefined;
+      tidied.textContent = "";
+      return showLook();
+    }
+    tidy.disabled = dress.disabled = true;
+    tidy.textContent = "Looking for hidden skin";
+    message.textContent = "";
+    const kept = leftOut().join();
+    try {
+      const found = await aside<Hidden>({ avatar: bare(before.avatar.figure), worn: wornNow() });
+      // Intussen kan er iets anders gekozen zijn.
+      if (look !== before || leftOut().join() !== kept) return;
+      if (found.triangles.size) hidden = found;
+      tidied.replaceChildren(...[
+        hidden ? "The skin that stays covered in ten poses is gone. Try the poses, then save." : "We found no skin to hide here.", ...found.warnings,
+        ...(before.outfit ? [] : permissionWarnings(before.avatar.bytes, before.avatar.name)),
+      ].map((line) => element("span", {}, line)));
+    } catch (error) {
+      message.textContent = error instanceof Error ? error.message : "The skin could not be hidden.";
+    } finally {
+      tidy.disabled = false;
+      dress.disabled = loaded.size < 2 || !parts.on.includes(true);
+      if (look) showLook();
+    }
+  }
+
   function saveFile(): void {
-    const { avatar, outfit, fitted } = dressed!;
+    const { avatar, outfit, fitted } = look!;
     message.textContent = "";
     try {
-      const bytes = save(avatar.bytes, avatar.figure, outfit.figure, fitted, leftOut(avatar.figure));
+      const bytes = save(avatar.bytes, avatar.figure, (outfit ?? avatar).figure, fitted, leftOut(), hidden);
       const url = URL.createObjectURL(new Blob([bytes.slice()], { type: "model/gltf-binary" }));
-      element("a", { href: url, download: `${avatar.name.replace(/\.[^.]+$/, "")}-dressed.vrm` }).click();
+      element("a", { href: url, download: `${avatar.name.replace(/\.[^.]+$/, "")}-${outfit ? "dressed" : "tidy"}.vrm` }).click();
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
     } catch (error) {
       console.error(error);
@@ -258,13 +314,19 @@ export function startApp(host: HTMLElement): void {
 
   /** Avatar en outfit los naast elkaar, voor het aantrekken. */
   function preview(): void {
-    dressed = undefined;
+    look = hidden = undefined;
+    viewer.hide("outfit");
     for (const [place, { figure }] of loaded) {
       const surfaces = place === "avatar" ? figure.surfaces : worn(figure).surfaces.filter(isClothes);
       viewer.show(place, figure, [{ surfaces, materials: figure.materials }]);
     }
-    keep.host.hidden = poses.hidden = download.hidden = true;
-    result.textContent = "";
+    keep.host.hidden = poses.hidden = download.hidden = tidy.hidden = true;
+    result.textContent = tidied.textContent = "";
+    const avatar = loaded.get("avatar");
+    if (avatar && loaded.size === 1) {
+      look = { avatar, fitted: { surfaces: [], milliseconds: 0, warnings: [] } };
+      showLook();
+    }
     dress.disabled = loaded.size < 2 || !parts.on.includes(true);
   }
 }

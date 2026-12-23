@@ -14,7 +14,8 @@ const SKIM = 0.006;
 const FAR = 5;
 
 type V = [number, number, number];
-type Layer = { surfaces: Surface[]; materials: Material[] };
+/** Kleding met de materialen erbij. */
+export type Layer = { surfaces: Surface[]; materials: Material[] };
 
 /** De kleding die een figuur in zijn eigen bestand al aan heeft. */
 export const ownClothes = ({ surfaces, materials }: Figure): Layer => ({ surfaces: surfaces.filter((s) => s.kind === "clothes"), materials });
