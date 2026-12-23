@@ -1,0 +1,68 @@
+name: "Pro-film robot: echte schermopnames (pro-robot)"
+
+# 24 dec 2026. Echte Blender 5.3.0 met venster onder Xvfb, Click Joints Pro 1.2.30 precies zoals verkocht (inhoud-hash
+# gecontroleerd), eigen robot. Drie opnames naast elkaar. Uitvoer gaat naar een concept-release (niet openbaar), zonder
+# de Pro-zip. Niets geplaatst.
+on:
+  push:
+    branches: ["claude/project-thread-cvskac"]
+    paths: ["commercie/filmpjes/pro-robot/start.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  opname:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix:
+        soort: [hoofd, vooraf, installeren]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/apt-snel
+        with:
+          pakketten: xvfb openbox libgl1 libegl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 zip unzip ffmpeg tesseract-ocr x11-xserver-utils
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install -q --target /tmp/pylib mss==9.0.2 python-xlib
+      - name: Blender 5.3.0
+        run: |
+          B="release/Blender5.3/blender-5.3.0-linux-x64.tar.xz"
+          for u in "https://download.blender.org/$B" "https://ftp.nluug.nl/pub/graphics/blender/$B" "https://mirrors.ocf.berkeley.edu/blender/$B"; do
+            curl -fsSL --retry 3 --retry-delay 10 -o /tmp/b.tar.xz "$u" && break
+            rm -f /tmp/b.tar.xz
+          done
+          mkdir -p /tmp/blender && tar -xf /tmp/b.tar.xz -C /tmp/blender --strip-components=1
+      - name: Verkochte Pro 1.2.30 nabouwen en controleren
+        run: |
+          C=b49f7bbcf86a9f1b0e46e8e4f3c7a8f3a90efa77; P=producten/blender-gewrichten
+          git fetch -q --depth=1 origin $C
+          mkdir -p /tmp/k && cp -r $P /tmp/k/
+          git show $C:$P/click_joints/gesloten.py > /tmp/k/blender-gewrichten/click_joints/gesloten.py
+          rm -f /tmp/k/blender-gewrichten/click_joints/betaald/glad.py
+          (cd /tmp/k/blender-gewrichten && PRO_VERSIE=1.2.30 bash e2e/maak_zip.sh betaald >/dev/null)
+          mkdir -p /tmp/zip && cp /tmp/click_joints_betaald.zip /tmp/zip/click_joints_pro-1.2.30.zip
+          bash $P/winkel/pro-zip-vast.sh inhoud /tmp/zip/click_joints_pro-1.2.30.zip | tee /tmp/hash.txt
+          grep -q "^f6dd712e6b033e55a27c74165f5e32551d3efa7c6c5e5546e6c360a1375e2d37 67$" /tmp/hash.txt
+      - name: Robot klaarzetten
+        run: |
+          sudo mkdir -p /home/maker/Documents/Robot /home/maker/Downloads && sudo chown -R "$(id -u):$(id -g)" /home/maker
+          BLENDER_USER_RESOURCES=/tmp/ub /tmp/blender/blender -b --python commercie/filmpjes/pro-robot/begin.py -- /tmp/zip/click_joints_pro-1.2.30.zip /home/maker/Documents/Robot/robot.blend 2>&1 | grep -E "KORT|rror|robot" 
+          cp /home/maker/Documents/Robot/robot.blend /home/maker/Downloads/ && cp /tmp/zip/*.zip /home/maker/Downloads/
+      - name: Opnemen
+        run: |
+          bash commercie/filmpjes/pro-robot/neem.sh ${{ matrix.soort }} /tmp/op_${{ matrix.soort }} /tmp/zip/click_joints_pro-1.2.30.zip || true
+          grep -vE "Draw window" /tmp/op_${{ matrix.soort }}.log | tail -60 | cut -c1-300
+      - name: Naar concept-release (niet openbaar)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp; S=${{ matrix.soort }}; mkdir -p op_$S
+          cp op_$S.log op_$S/log.txt; cp -r /home/maker/Documents/Robot/click_joints op_$S/stl 2>/dev/null || true
+          rm -f op_$S/*.pgm; tar -czf pro-robot-$S.tgz op_$S
+          gh release create "pro-robot-$S-${{ github.run_number }}" --draft -R "$GITHUB_REPOSITORY" --title "Concept: opname $S" --notes "Ruwe opname, niet geplaatst." "pro-robot-$S.tgz"
