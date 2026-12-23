@@ -73,9 +73,21 @@ const ACCENT = {
 };
 const TUSSEN = 3.3; // ruimte tussen hartlijnen van letters
 
+/** Tekens die een telefoon of tekstverwerker er zelf van maakt, terug naar wat wij kunnen maken.
+ *  Harten van elke soort worden het gewone hart, kromme apostrofs en streepjes de rechte, vreemde spaties een gewone. */
+export function schoneNaam(naam) {
+  return String(naam ?? '')
+    .replace(/[\u2764\u2661\u2665\u2763\u{1F493}-\u{1F49F}\u{1F5A4}\u{1F90D}\u{1F90E}\u{1F9E1}\u{1FA75}-\u{1FA77}]/gu, '♥')
+    .replace(/[\u2018\u2019\u201A\u201B\u02BB\u02BC\u02B9\u2032\uFF07\u0060\u00B4]/g, "'")
+    .replace(/[\u2010-\u2015\u2212\u00AD\uFE58\uFE63\uFF0D]/g, '-')
+    .replace(/\u2026/g, '...')
+    .replace(/[\uFE00-\uFE0F\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]/g, '') // onzichtbare tekens achter een hartje
+    .replace(/\s+/g, ' ').trim();
+}
+
 /** Naam naar streken. Weigert tekens die we niet kennen, in plaats van ze stil te vervangen. */
 export function naamStreken(naam) {
-  const tekst = naam.replace(/ß/g, 'ẞ').toUpperCase().normalize('NFD');
+  const tekst = schoneNaam(naam).replace(/ß/g, 'ẞ').toUpperCase().normalize('NFD');
   const streken = [];
   let x = 0, vorige = null, onder = 0, boven = 10;
   for (const t of tekst) {

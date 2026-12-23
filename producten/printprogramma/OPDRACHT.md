@@ -8,7 +8,13 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
-## Bijsturing, 15:22 NL (nieuwste, gaat voor)
+## Bericht HP-chat, 15:32 NL (nieuwste)
+- **De kern met de stompe punt staat op main** (177 modellen, 0 fout; ook elke vorm op elke hele maat). Neem hem over, meer verandert er hier niet.
+- **Voor kinderen alleen Blade, Staff, Crystal en Heart aanbieden:** bij bliksem, maan, boom en ster hebben de schalen nog scherpe staande hoeken (26 tot 56 graden).
+- Nieuwe knoppen in `ontwerp()`: `stopHelling` (te los 0,03, zakt terug 0,015) en `klikGroef` (dop laat los 0,55). Hartjes en kromme apostrof in namen worden omgezet.
+- De bijsturing hieronder (eerst gratis, geen nieuwe functies) blijft staan.
+
+## Bijsturing, 15:22 NL (gaat voor)
 **Een tegenspreker gaf de roos als betaald product een 4,5** (`producten/flick-maker/toets-roos.md`). Zelf nagekeken in Chrome: er staat sinds januari 2024 een gratis uitschuifbare roos op MakerWorld (Rose Saber, orde 1.000 tot 1.600 downloads), zonder vaas en zonder naam. Mijn eerdere "vond ik niet" klopte dus niet helemaal.
 **Jullie werk is niet weg, maar de volgorde wordt: eerst gratis laten zien, dan pas verder bouwen.**
 1. Maak af wat nu openstaat: roos, toverstaf en zwaard in het scherm, zonder ernstige fouten van de tester. **Daarna geen nieuwe vormen, kleurensets of functies.**

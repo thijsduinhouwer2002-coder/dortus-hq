@@ -1,8 +1,10 @@
 // node test.js : bouwt elk model, schrijft de STL en keurt daarna alleen dat bestand.
+// node test.js 2/4 : alleen het tweede van vier stukken. Er draaien hooguit twee werkers, samen ruim onder 2 GB.
 import { Worker, isMainThread, parentPort } from 'node:worker_threads';
 import { availableParallelism } from 'node:os';
-import { ontwerp, naarSTL, leesSTL, toets, teststuk, spelingUitTest, gevoeligheid, TESTSPELING } from './index.js';
+import { INSTELBAAR, schoneNaam, ontwerp, naarSTL, leesSTL, toets, teststuk, spelingUitTest, gevoeligheid, TESTSPELING } from './index.js';
 import { doorsnede, ruimte } from './toetsen.js';
+import { alleMaten, SETS } from './toets-maten.js';
 
 const KAT = [[0, -1], [0.7, -0.8], [1, -0.1], [0.95, 0.95], [0.4, 0.6], [-0.4, 0.6], [-0.95, 0.95], [-1, -0.1], [-0.7, -0.8]];
 const W3 = ['rond', 'hart', 'ster', 'poot', 'bliksem', 'boom', 'zeshoek', 'klaver', 'maan', 'tekening'];
@@ -33,13 +35,22 @@ const RUIM = { af: 0.3, overlap: 8, langer: 80 };
 // Advies uit het passtuk voor wie ruim print: moet gewoon werken op de standaardmaat.
 const LAAG = [0.2, 0.22, 0.25, 0.28].flatMap((speling) => ['kling', 'rond'].map((vorm) => ({ vorm, speling }))).concat([{ vorm: 'hart', speling: 0.2, naam: 'Noor' }, { vorm: 'poot', speling: 0.2 }]);
 
-const taken = [
+// De twee knoppen voor een tester, elk op de uiterste stand, ook als de printer 0,1 mm afwijkt.
+const KNOP = ['kling', 'hart', 'ster', 'rond'].flatMap((vorm) => Object.entries(INSTELBAAR).flatMap(([k, g]) => g.map((x) => ({ vorm, [k]: x }))))
+  .concat(['stopHelling', 'klikGroef'].flatMap((k) => INSTELBAAR[k].map((x) => ({ vorm: 'kling', lengte: 350, schalen: 4, maat: 45, [k]: x }))));
+
+const alle = [
   ...W3.concat('kling').map((vorm) => ({ soort: 'ruim', c: { vorm, ...(vorm === 'tekening' ? { punten: KAT } : {}) } })),
   ...LAAG.map((c) => ({ soort: 'laag', af: 0, c })),
   ...COMBI.flatMap((c, nr) => [0, -0.1, 0.1].map((af) => ({ soort: 'model', nr, af, c }))),
   ...TESTSPELING.flatMap((g) => [0, -0.1, 0.1].map((af) => ({ soort: 'teststuk', g, af }))),
-  ...['gat', 'raakt', 'krap', 'eruit', 'overlap', 'dun', 'steil', 'zweeft', 'zelf', 'lip'].map((k) => ({ soort: 'fout', k })),
+  ...['gat', 'raakt', 'krap', 'eruit', 'overlap', 'dun', 'steil', 'zweeft', 'zelf', 'lip', 'spits', 'stekel'].map((k) => ({ soort: 'fout', k })),
+  ...KNOP.flatMap((c) => [0, -0.1, 0.1].map((af) => ({ soort: 'knop', af, c }))),
 ];
+const [stuk, stukken] = (process.argv[2] ?? '1/1').split('/').map(Number);
+if (!(stuk >= 1 && stuk <= stukken)) throw new Error('Gebruik: node test.js 2/4');
+// de drie proeven van een model blijven bij elkaar, anders is de grens van W3 niet te beoordelen
+const taken = alle.filter((t, n) => (t.soort === 'model' ? t.nr : n) % stukken === stuk - 1);
 
 function voer(t) {
   if (t.soort === 'fout') return foutModel(t.k);
@@ -74,6 +85,8 @@ function foutModel(k) {
   if (k === 'zweeft') { for (const p of punten(d[1])) p[2] += 0.5; verwacht = 'zweeft'; }
   if (k === 'zelf') { const v = d[1].driehoeken[0], [x, y] = v; for (const p of punten(d[1])) if (p[2] < 1 && Math.hypot(p[0] - x, p[1] - y) < 0.6) { p[0] *= 0.7; p[1] *= 0.7; } verwacht = 'door zichzelf'; }
   if (k === 'lip') { const q = d.at(-1), X = [...punten(q)].map((p) => p[0]), Y = [...punten(q)].map((p) => p[1]), mx = (Math.min(...X) + Math.max(...X)) / 2, my = (Math.min(...Y) + Math.max(...Y)) / 2; for (const p of punten(q)) if (p[2] > 3.01) { p[0] = mx + (p[0] - mx) * 0.95; p[1] = my + (p[1] - my) * 0.95; } verwacht = 'dop houdt niet'; }
+  if (k === 'spits') { const q = d[2], L = Math.max(...q.driehoeken.map((p) => p[2])), v = q.driehoeken.filter((p) => p[2] === L), m = [0, 1].map((c) => v.reduce((a, p) => a + p[c], 0) / v.length); for (const p of new Set(v)) for (const c of [0, 1]) p[c] = m[c] + (p[c] - m[c]) * 0.3; verwacht = 'punt te spits'; }
+  if (k === 'stekel') { const q = d[1].driehoeken, L = Math.max(...q.map((p) => p[2])), v = q.find((p) => p[2] === L), [x, y] = v; for (const p of new Set(q)) if (p[2] === L && p[0] === x && p[1] === y) p[2] += 3; verwacht = 'punt te spits'; }
   const r = toets(naarSTL(d), nodig);
   return { ok: !r.ok && r.fouten.some((f) => f.includes(verwacht)), fouten: r.fouten, verwacht };
 }
@@ -88,22 +101,22 @@ if (!isMainThread) {
   const uit = new Array(taken.length), start = performance.now();
   let volgende = 0, klaar = 0;
   await new Promise((af) => {
-    const n = Math.max(1, Math.min(4, availableParallelism() - 1));
+    const n = Math.max(1, Math.min(2, availableParallelism() - 1));
     for (let k = 0; k < n; k++) {
-      const w = new Worker(new URL(import.meta.url)), geef = () => (volgende < taken.length ? w.postMessage({ n: volgende, t: taken[volgende++] }) : w.terminate());
+      const w = new Worker(new URL(import.meta.url), { argv: process.argv.slice(2), resourceLimits: { maxOldGenerationSizeMb: 700 } }), geef = () => (volgende < taken.length ? w.postMessage({ n: volgende, t: taken[volgende++] }) : w.terminate());
       w.on('message', ({ n: nr, r }) => { uit[nr] = r; klaar++; geef(); if (klaar === taken.length) af(); });
       geef();
     }
   });
   const f = (x, d = 1) => (Number.isFinite(x) ? x.toFixed(d) : '-');
   let mis = 0;
-  console.log('MODELLEN: speling in het echt / uitgeschoven / overlap / wand / overhang / tijd');
+  console.log('MODELLEN: speling in het echt / uitgeschoven / overlap / wand / overhang / dikte van de kop / tijd');
   taken.forEach((t, n) => {
     const r = uit[n], m = r.meet ?? {};
     if (!r.ok) mis++;
     if (t.soort === 'fout') return;
     const wat = t.soort !== 'teststuk' ? `${t.soort === 'ruim' ? '+0,3 ' : t.c.w3 ? 'W3 ' : '   '}${t.c.vorm} ${JSON.stringify({ ...t.c, vorm: undefined, w3: undefined, punten: undefined }).replace(/["{}]/g, '')}` : `   teststuk ${t.g}`;
-    console.log(`${r.ok ? 'goed' : 'FOUT'} ${wat.padEnd(58)} ${f(m.speling, 3)}  ${f(m.lengte, 0).padStart(4)} mm  ${f(m.overlap).padStart(5)} mm  ${f(m.wand, 2)}  ${f(m.overhang)}  ${f(r.sec)} s${r.ok ? '' : '  ' + r.fouten.join('; ')}`);
+    console.log(`${r.ok ? 'goed' : 'FOUT'} ${wat.padEnd(58)} ${f(m.speling, 3)}  ${f(m.lengte, 0).padStart(4)} mm  ${f(m.overlap).padStart(5)} mm  ${f(m.wand, 2)}  ${f(m.overhang)}  ${f(m.punt)}  ${f(r.sec)} s${r.ok ? '' : '  ' + r.fouten.join('; ')}`);
   });
   console.log('\nEXPRES FOUTE MODELLEN (moeten zakken)');
   taken.forEach((t, n) => { if (t.soort === 'fout') console.log(`${uit[n].ok ? 'goed' : 'FOUT'} ${t.k.padEnd(9)} afgekeurd op: ${uit[n].fouten.join('; ')}`); });
@@ -117,6 +130,14 @@ if (!isMainThread) {
   zeg(weigert({ lengte: 1500 }, 'hoog'), 'te lang voor de printer wordt geweigerd');
   zeg(weigert({ wand: 0.6 }, '0,8'), 'te dunne wand wordt geweigerd');
   zeg(weigert({ maat: 20 }, 'pas vanaf'), 'te kleine maat wordt geweigerd');
+  zeg(weigert({ stopHelling: 0.1 }, 'stopHelling') && weigert({ stopHelling: 0.01 }, 'stopHelling') && weigert({ stopHelling: 'veel' }, 'stopHelling'), 'te steile, te vlakke of onleesbare stop wordt geweigerd');
+  zeg(weigert({ klikGroef: 0.8 }, 'klikGroef') && weigert({ klikGroef: 0.2 }, 'klikGroef'), 'te diepe of te ondiepe klik wordt geweigerd');
+  zeg(weigert({ naam: '🦄' }, 'kan nog niet'), 'plaatje in de naam wordt geweigerd met uitleg');
+  const zelfde = (a, b) => Buffer.compare(naarSTL(ontwerp({ vorm: 'rond', naam: a }).delen), naarSTL(ontwerp({ vorm: 'rond', naam: b }).delen)) === 0;
+  zeg(['❤️', '❤', '♡', '💙', '💖', '🖤', '🤍', '🧡', '🩷', '❣️'].every((h) => schoneNaam(`Noor ${h}`) === 'Noor ♥') && zelfde('Noor ❤️', 'Noor ♥'), 'elk hartje van een telefoon wordt het gewone hart');
+  zeg(["’", "‘", "ʼ", "´", "`", "′"].every((h) => schoneNaam(`d${h}Arc`) === "d'Arc") && zelfde('d’Arc', "d'Arc"), 'kromme apostrof wordt een rechte');
+  zeg(schoneNaam(' Jan\u00a0–\u200b Piet\ufe0f ') === 'Jan - Piet' && !ontwerp({ vorm: 'rond', naam: '\ufe0f ' }).tekst, 'lang streepje, vreemde spatie en onzichtbare tekens gaan goed');
+  for (const set of SETS) { const m = alleMaten('kling', set); zeg(m.gemaakt > 50 && !m.fouten.length, `kling ${JSON.stringify(set)} werkt op elke hele maat vanaf ${m.begin} mm${m.fouten.length ? ': ' + m.fouten[0].join(' ') : ''}`); }
   const s = spelingUitTest([{ nominaal: 0.3, mm: 11 }, { nominaal: 0.4, mm: 16 }, { nominaal: 0.5, mm: 21 }]);
   zeg(s.ok && s.zeker && Math.abs(s.speling - 0.48) < 1e-9, `printer die 0,08 mm krapper print krijgt advies ${s.speling} mm`);
 
@@ -129,13 +150,15 @@ if (!isMainThread) {
 
   // de grens van W3, per vorm over drie werkelijke spelingen: 0,4 en 0,3 en 0,5
   const gezakt = [];
+  const W3HIER = W3.filter((_, nr) => nr % stukken === stuk - 1);
   W3.forEach((vorm, nr) => {
+    if (!W3HIER.includes(vorm)) return;
     const r = taken.map((t, n) => [t, uit[n]]).filter(([t]) => t.soort === 'model' && t.nr === nr).map(([, x]) => x);
     const ok = r.length === 3 && r.every((x) => x.ok && x.sec <= W3GRENS.seconden && x.meet.lengte >= W3GRENS.lengte && x.meet.overlap >= W3GRENS.overlap
       && Math.max(...x.meet.bed, x.meet.hoogte) <= W3GRENS.bak);
     if (!ok) gezakt.push(vorm);
   });
-  console.log(`\nGRENS W3: ${10 - gezakt.length} van 10 vormen goed${gezakt.length ? ' (gezakt: ' + gezakt.join(', ') + ')' : ''} -> ${gezakt.length <= W3GRENS.zakkenMag ? 'JA' : gezakt.length === 1 ? 'NOG NIET: deze vorm schrappen en opnieuw meten' : 'NEE'}`);
-  console.log(`${taken.length} modellen, ${mis} fout, ${f((performance.now() - start) / 1000, 0)} s`);
+  console.log(`\nGRENS W3: ${W3HIER.length - gezakt.length} van ${W3HIER.length} vormen goed${stukken > 1 ? ` in stuk ${stuk} van ${stukken}` : ''}${gezakt.length ? ' (gezakt: ' + gezakt.join(', ') + ')' : ''} -> ${gezakt.length <= W3GRENS.zakkenMag ? 'JA' : gezakt.length === 1 ? 'NOG NIET: deze vorm schrappen en opnieuw meten' : 'NEE'}`);
+  console.log(`${taken.length} modellen, ${mis} fout, ${f((performance.now() - start) / 1000, 0)} s, geheugen hooguit ${f(process.resourceUsage().maxRSS / 1024, 0)} MB`);
   process.exit(mis || gezakt.length ? 1 : 0);
 }
