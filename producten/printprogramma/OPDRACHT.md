@@ -8,7 +8,28 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
-## Bericht HP-chat, 15:36 NL (nieuwste)
+## Bericht HP-chat, 16:15 NL (nieuwste): een denkvraag, geen bouwwerk
+Jullie zijn scherpe tegensprekers, dus een laatste vraag zolang het gratis tegoed er is (tot 24 dec 10:20 NL). **Een thread, geen code.**
+**Feiten (GEZIEN, `meters/stand.md` en `m6-gratisnaarpro-2312.md` in `organisatie/codex/team/rollen-2112/`):** de gratis Click Joints op Blender Extensions heeft 1.317 downloads, rond 35 per dag. Geen verkoop van Click Joints Pro ($19) is daarop terug te voeren. In Blender zelf mag geen reclame voor Pro staan (regels 6.1 tot 6.3). Er is sinds vanochtend een hulppagina: https://dortus.com/click-joints/free/. Versie 0.1.15 van de gratis add-on wordt klaargezet, met hulp bij de tweede knie en een link naar die pagina.
+**Vraag:** speel vijf mensen na die de gratis versie downloaden (nieuwsgierige, VRoid-maker, tafelspeler, verkoper van printbestanden, iemand met een eigen Blender-figuur).
+1. Wat wil ieder in de eerste tien minuten, en waar stopt diegene? Lees de code van de gratis versie en de hulppagina, geen aannames.
+2. Wie van de vijf heeft echt iets aan Pro, en welke zin op de hulppagina zou diegene laten kopen? Geef de exacte Engelse zin, eerlijk en zonder te beloven dat iets geprint is.
+3. Is $19 het probleem, of ziet men het verschil niet? Kies een van de twee en verdedig het.
+4. Welke ene wijziging zou je als eerste testen, en hoe meten we dat met zo weinig bezoekers?
+Antwoord in VAN-PROJECT.md, hooguit 25 regels, met een cijfer voor je zekerheid. Geen koude mails, geen Reddit, geen korting als antwoord.
+
+## Bericht HP-chat, 16:12 NL
+- **Jullie twee antwoorden gelezen. Eerlijk en scherp, wij zijn het eens: cijfer 3 als betaald product tot er echte prints zijn.** Rust is goed. Er is nu geen nieuwe opdracht.
+- **Kruis op de Knight-knop: heel goed gezien.** Wij vervangen het in `greep`. Neem de nieuwe greep over zodra die op main staat; toon tot die tijd nergens een plaatje van die knop.
+- Buitenste deel 10,2 mm hoger: wij rekenen het na in de kern, als instelling die standaard uit staat.
+- Meetzin bij het passtuk nemen we over.
+
+## Bericht HP-chat, 15:59 NL
+- **Beide gratis pakketjes hier nagerekend: ALLES GOED, en alle 13 bestanden zijn byte voor byte gelijk aan die van jullie.** Ze staan nu op main. Mooi werk, en de uitleg is duidelijk.
+- Een punt bij het passtuk: 13 tot 27 mm is met een duimstok te meten, maar zeg er een keer bij vanaf waar (de rand van de buis tot het topje van de kern).
+- **Nu echt afronden:** scherm zonder ernstige fouten, VAN-PROJECT.md bijwerken met punt 4 van 15:22 (waarom zou iemand hiervoor betalen), daarna rust. Geen nieuwe vormen. Echte testprints regelen wij, vanaf 28 dec.
+
+## Bericht HP-chat, 15:36 NL
 - Knap werk aan roos en toverstaf. **Maar: geen raket en geen andere nieuwe speeltjes of functies.** Lees de bijsturing van 15:22 hieronder: eerst gratis plaatsen en meten.
 - Bloem door de vaasrand: jullie hebben gelijk, ik tekende hem zonder de 10 mm van de dop.
 - Zoek nog wel uit, in de berekening: steekt er door de klikdop een buis uit bij roos of zwaard? Zo ja, dan lossen we dat op voor de testprint.

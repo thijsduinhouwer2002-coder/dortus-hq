@@ -5,13 +5,15 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, rename
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { ontwerp, naarSTL } from '../kern/index.js';
+import { pathToFileURL } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import { ontwerp, naarSTL, leesSTL } from '../kern/index.js';
 import { naamStreken } from '../kern/letters.js';
 import { maakGreep, kokerUit, HAND } from '../greep/index.js';
 import { vorm } from '../vormen/index.js';
 
 const hier = fileURLToPath(new URL('.', import.meta.url)), [werk, film = 'alles', celTekst = '0.5'] = process.argv.slice(2), cel = Number(celTekst);
-if (!werk || !(cel >= 0.4 && cel <= 1.5)) { console.error('gebruik: node delen.mjs <werkmap> [1|2|3|alles] [cel 0.5 tot 1]'); process.exit(2); }
+if (!werk || !(cel >= 0.4 && cel <= 1.5)) { console.error('gebruik: node delen.mjs <werkmap> [filmnummer|alles] [cel 0.5 tot 1]'); process.exit(2); }
 const L = JSON.parse(readFileSync(join(hier, 'films.json'), 'utf8'));
 if (film !== 'alles' && !L.films[film]) { console.error(`onbekende film: ${film}`); process.exit(2); }
 const ids = [...new Set((film === 'alles' ? Object.values(L.films) : [L.films[film]]).flatMap((f) => f.modellen))];
@@ -57,18 +59,71 @@ function gewoonDing(m) {
   return { greep: null, dop: dopDelen, kokers, knop, naam: null, midden: 40, slag: z.maten.slag, lengte: z.maten.totaal };
 }
 
+/** De roos in het vaasje staat nog op de tak printprogramma en verandert daar vaak. We werken altijd met een kopie in de werkmap, van de tak of (als hij daar ooit staat) van ../speelgoed.
+ *  In die kopie krijgt de roos een regel erbij die ook het letterplan teruggeeft: zo liggen kleur en letters ook na een aanpassing vanzelf goed. De tak zelf blijft zoals hij is. */
+const TAK = process.env.FLICK_TAK ?? 'origin/printprogramma', PAD = 'producten/flick-maker', MAPPEN = ['kern', 'greep', 'speelgoed', 'vormen'];
+let roosBron = null;
+function zoekRoos() {
+  if (roosBron) return roosBron;
+  const naast = !process.env.FLICK_TAK && existsSync(join(hier, '..', 'speelgoed', 'roos', 'index.js')), repo = join(hier, '..', '..', '..'), git = (...a) => execFileSync('git', ['-C', repo, ...a], { maxBuffer: 1 << 29 });
+  const lijst = naast ? MAPPEN.flatMap((m) => readdirSync(join(hier, '..', m), { recursive: true }).map((f) => `${m}/${String(f).replaceAll('\\', '/')}`)) : git('ls-tree', '-r', '--name-only', TAK, '--', ...MAPPEN.map((m) => `${PAD}/${m}`)).toString().split('\n').map((f) => f.trim().slice(PAD.length + 1));
+  const lees = (f) => (naast ? readFileSync(join(hier, '..', f)) : git('show', `${TAK}:${PAD}/${f}`)), inhoud = lijst.filter((f) => /\.(js|json)$/.test(f)).map((f) => [f, lees(f)]);
+  const h = createHash('sha1'); for (const [f, d] of inhoud) h.update(f).update(d);
+  const code = h.digest('hex').slice(0, 12), map = join(werk, 'roosbron', code);
+  if (!existsSync(join(map, 'klaar'))) {
+    for (const [f, d] of inhoud) { mkdirSync(join(map, f, '..'), { recursive: true }); writeFileSync(join(map, f), d); }
+    const bron = readFileSync(join(map, 'speelgoed', 'roos', 'index.js'), 'utf8'), haak = 'steel, delen, naamhoogte:';
+    if (bron.split(haak).length !== 2 || !/function streken\(/.test(bron) || !/const LETTERTOP = /.test(bron)) throw new Error('maakRoos is anders opgebouwd; pas zoekRoos() in delen.mjs aan');
+    writeFileSync(join(map, 'speelgoed', 'roos', 'film.js'), bron.replace(haak, `steel, regels, ${haak.slice(7)}`) + '\nexport { streken as filmStreken, LETTERTOP as FILMTOP };\n');
+    writeFileSync(join(map, 'klaar'), '');
+  }
+  console.log(`[delen] roos: ${naast ? 'speelgoed/roos naast deze map' : `${TAK} ${git('log', '-1', '--format=%h van %ci', TAK, '--', `${PAD}/speelgoed/roos`).toString().trim()}`}`);
+  return (roosBron = { map, code });
+}
+async function roosVaas(m) {
+  const haal = (...p) => import(pathToFileURL(join(zoekRoos().map, ...p))), { maakRoos, HAND: RH, filmStreken, FILMTOP } = await haal('speelgoed', 'roos', 'film.js'), { snede } = await haal('greep', 'toets.js'), { DOPMATEN } = await haal('kern', 'ontwerp.js');
+  const r = maakRoos({ naam: m.naam, onder: m.onder ?? '', cel }), leg = ({ driehoeken: d, stand: q }) => d.map(([x, y, z]) => [0, 4, 8].map((i) => q[i] * x + q[i + 1] * y + q[i + 2] * z + q[i + 3]));
+  const buik = RH.volwassen.buik, dz = r.vaas.stand[11];
+  const regels = r.regels.map((q, i) => {                      // letterlijnen in mm: X langs de buik, Y omhoog
+    const tekst = [...(i ? m.onder : m.naam).trim().normalize('NFC')], eind = tekst.map((_, j) => filmStreken(tekst.slice(0, j + 1).join('')).breedte);
+    return { tekst: tekst.join(''), h: q.h, half: q.half, lijnen: q.streken.map((l) => l.map(([a, b]) => [(a - q.breedte / 2) * q.k, dz + q.z + (b - (q.boven + q.onder) / 2) * q.k])), grenzen: eind.map((e) => (e + 2.15 - q.breedte / 2) * q.k) };
+  });
+  // liggen de lijnen echt op de letters? opLetter komt van de roos zelf
+  const weg = (X, Y) => Math.min(...regels.flatMap((q) => q.lijnen.flatMap((l) => l.slice(1).map((b, i) => { const a = l[i], vx = b[0] - a[0], vy = b[1] - a[1], t = Math.max(0, Math.min(1, ((X - a[0]) * vx + (Y - a[1]) * vy) / (vx * vx + vy * vy || 1))); return Math.hypot(X - a[0] - t * vx, Y - a[1] - t * vy) - q.half; }))));
+  let op = 0, mis = 0; for (const p of r.vaas.driehoeken) if (p[1] < 0 && r.vaas.opLetter(p) < -0.2) { op++; if (weg(Math.atan2(p[0], -p[1]) * buik, p[2] + dz) > 1.2) mis++; }
+  if (op < 200 || mis / op > 0.03) throw new Error(`de letters op de vaas liggen anders dan verwacht (${mis} van ${op}); kijk naar maakRoos`);
+  const profiel = []; for (let z = 2; z < FILMTOP - 0.1; z += 0.5) profiel.push([z + dz, r.vaas.opLetter([0, -1, z]) + 1 - 0.48]); // gladde buitenkant van de vaas, zodat een letter eruit kan groeien
+  const hoogte = Math.max(...regels[0].lijnen.flat().map((p) => p[1])) - Math.min(...regels[0].lijnen.flat().map((p) => p[1]));
+  const extra = [['vaas', leg(r.vaas)], ...[['bloem', r.bloem], ['blad', r.blaadjes], ['pen', r.pen]].filter(([, d]) => d).map(([n, d]) => [n, leg(d)])], z0 = Math.min(...extra[0][1].map((p) => p[2]));
+  // dicht rusten de binnenste buizen op de pen van de dop, net als op het scherm van het programma (web/src/kern/toys.ts). Raken bloem of blaadjes de vaasrand nog eerder, dan rusten ze daar: nooit door elkaar heen
+  const opDop = DOPMATEN.pen + 0.2;
+  const net = (d) => leesSTL(naarSTL([{ driehoeken: d }]))[0], vn = net(extra[0][1]), hoogst = Math.max(...vn.p.map((p) => p[2])), stap = 0.4;
+  const straal = (n, z, binnen) => { const l = snede(n, z).filter((q) => (binnen ? q.opp < 0 : q.opp > 0)); return l.length ? (binnen ? Math.min : Math.max)(...l.flatMap((q) => q.l.map(([x, y]) => Math.hypot(x, y)))) : null; };
+  const binnen = []; for (let h = 0.2; h < 30; h += stap) binnen.push(straal(vn, hoogst - h, true) ?? 99);
+  let rust = 0; const wie = [];
+  for (const [n, d] of extra.filter(([n]) => n === 'bloem' || n === 'blad')) {
+    const q = net(d), laag = Math.min(...q.p.map((p) => p[2])), punten = []; for (let z = laag + 0.2; z < hoogst; z += stap) punten.push([z, straal(q, z, false) ?? 0]);
+    let op_ = 0; while (op_ < 30 && punten.some(([z, s]) => { const h = hoogst - z - op_; return h > 0.2 && s > binnen[Math.min(binnen.length - 1, Math.round((h - 0.2) / stap))]; })) op_ += 0.2;
+    wie.push(`${n} ${op_.toFixed(1)} mm`); rust = Math.max(rust, op_);
+  }
+  const klem = Math.max(0, rust - opDop);
+  console.log(`[delen] ${m.naam}: dicht staan de binnenste buizen ${opDop.toFixed(1)} mm omhoog op de dop; nodig om vrij te blijven van de vaasrand: ${wie.join(', ')}`);
+  if (klem > 0) console.log(`[delen] LET OP ${m.naam}: bloem of blaadjes raken de vaasrand ${klem.toFixed(1)} mm te vroeg; meld dit aan de maker van de roos`);
+  return { rust: [opDop, klem], extra, kokers: r.delen.filter((d) => d.soort === 'schaal').map((d) => d.driehoeken), naam: { soort: 'vaas', tekst: m.naam, buik, hoogte, half: regels[0].half, regels, profiel }, midden: z0, slag: r.steel.maten.slag, lengte: r.steel.maten.totaal + r.maten.bloem + (r.maten.rust ?? 0) - z0 };
+}
+
 let fout = 0;
 for (const id of ids) {
-  const m = L.modellen[id], map = join(werk, 'delen', id), stempel = createHash('sha1').update(kernStempel + cel + JSON.stringify([m.greep, m.ding, m.naam])).digest('hex').slice(0, 12);
+  const m = L.modellen[id], map = join(werk, 'delen', id), stempel = createHash('sha1').update(kernStempel + cel + JSON.stringify([m.greep, m.ding, m.naam, m.onder, m.roos && zoekRoos().code])).digest('hex').slice(0, 12);
   if (existsSync(join(map, 'model.json')) && JSON.parse(readFileSync(join(map, 'model.json'), 'utf8')).stempel === stempel) { console.log(`[delen] ${id}: staat er al`); continue; }
   const t0 = Date.now();
   try {
-    const r = m.greep ? metGreep(m) : gewoonDing(m);
+    const r = m.roos ? await roosVaas(m) : m.greep ? metGreep(m) : gewoonDing(m);
     mkdirSync(map, { recursive: true });
     const bewaar = (naam, driehoeken) => { writeFileSync(join(map, `${naam}.stl`), naarSTL([{ driehoeken }])); return { naam, kader: kader(driehoeken) }; };
-    const delen = [...(r.greep ? [bewaar('greep', r.greep)] : []), ...(r.dop ? [bewaar('dop', r.dop)] : []), ...r.kokers.map((d, i) => bewaar(`koker${i}`, d))];
+    const delen = [...(r.greep ? [bewaar('greep', r.greep)] : []), ...(r.dop ? [bewaar('dop', r.dop)] : []), ...(r.extra ?? []).map(([n, d]) => bewaar(n, d)), ...r.kokers.map((d, i) => bewaar(`koker${i}`, d))];
     if (r.kokers.length < 3 || !(r.slag > 20)) throw new Error('te weinig kokers of geen slag');
-    writeFileSync(join(map, 'model.deel.json'), JSON.stringify({ stempel, id, cel, aantal: r.kokers.length, slag: r.slag, lengte: r.lengte, midden: r.midden, naam: r.naam, knop: r.knop ?? null, delen }));
+    writeFileSync(join(map, 'model.deel.json'), JSON.stringify({ stempel, id, cel, aantal: r.kokers.length, slag: r.slag, lengte: r.lengte, midden: r.midden, rust: r.rust ?? [0, 0], naam: r.naam, knop: r.knop ?? null, delen }));
     renameSync(join(map, 'model.deel.json'), join(map, 'model.json')); // pas geldig als alles er staat
     console.log(`[delen] ${id}: ${delen.length} delen, slag ${r.slag.toFixed(1)} mm, uitgeschoven ${r.lengte.toFixed(0)} mm, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   } catch (e) { fout++; console.error(`[delen] FOUT ${id}: ${e.message}`); }

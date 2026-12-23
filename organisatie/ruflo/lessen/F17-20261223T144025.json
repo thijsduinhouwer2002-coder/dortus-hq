@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-F17-20261223T144025",
+   "namespace": "dortus",
+   "value": "Filmscript dat uit een tak in beweging leest: letterplan uit de bron zelf halen en natoetsen, constanten overtypen brak binnen een uur",
+   "tags": [
+    "F17"
+   ],
+   "createdAt": 1798036825535,
+   "updatedAt": 1798036825535
+  }
+ ]
+}

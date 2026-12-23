@@ -1,0 +1,8 @@
+{
+  "name": "flick-maker-toegang",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "toegang.js",
+  "scripts": { "test": "node toets.js", "echt": "node toets.js --echt" }
+}

@@ -1065,3 +1065,4 @@ Ronde 18 mail 6 (Joey Carlino, affiliate) VERSTUURD do 17 dec 17:00 NL (Gmail Ve
 2026-12-23 12:55 NL | Superhive winkeltekst: zin over de maakwijze weg (Thijs 23 dec 06:38), nu 'every release is tested in real Blender'. Hun Creator Policy vraagt geen melding (GEZIEN).
 2026-12-23 13:42 NL | Superhive support gemaild (gekeurde tekst): Click Bind staat sinds 16 dec op Pending, 0.2.4 klaar. Automatische ontvangst GEZIEN.
 2026-12-23 13:47 NL | Blender-gids zei 13:27 ja op het artikel; artikel 'Bone Heat Weighting failed: what to try first' VERSTUURD als Word-bestand (gekeurde tekst plus een zin met de uitslag op 20 figuren: 11 beter, 5 gelijk, 4 slechter). Link utm_source=cgdive-article.
+- 23 dec 15:45 NL YouTube Short Knie (utm yt-knie-2312): NIET geplaatst, in Metricool op concept, uuid -7416318740223537255. Prijscontrole goed: 30% zichtbaar op Gumroad en Superhive.

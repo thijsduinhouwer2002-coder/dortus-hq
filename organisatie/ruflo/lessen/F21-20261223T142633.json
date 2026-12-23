@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-F21-20261223T142633",
+   "namespace": "dortus",
+   "value": "Gumroad: licentiecontrole mag direct uit de browser, geeft custom_fields en sale_timestamp terug; tekstveld is via de link in te vullen, dus los ontwerp verkopen kan zonder server; testaankoop als ingelogde verkoper is gratis, nooit met eigen kaart kopen",
+   "tags": [
+    "F21"
+   ],
+   "createdAt": 1798035994079,
+   "updatedAt": 1798035994079
+  }
+ ]
+}

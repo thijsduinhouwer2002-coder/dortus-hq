@@ -9,6 +9,8 @@
     "bot-rex":      { "greep": "bot",     "naam": "REX",  "kleur": "#eadfc4", "letter": "#5b3a24", "kling": "#dfe2e6" },
     "kristal-mila": { "greep": "kristal", "naam": "MILA", "kleur": "#3f8fc4", "letter": "#ffffff", "kling": "#d7ecf6" },
     "raket-noah":   { "greep": "raket",   "naam": "NOAH", "kleur": "#c4511d", "letter": "#fff3dc", "kling": ["#fcce40", "#fbb038", "#f58f2c", "#ea6a24", "#d9481f"] },
+    "roos-emma":    { "roos": true, "naam": "EMMA", "kleur": "#f6efdf", "letter": "#c2183a", "bloem": "#d3203f", "blad": "#4cab57", "kling": ["#2c7a3f", "#3c914b", "#4ca856", "#5cbf62"] },
+    "roos-bemine":  { "roos": true, "naam": "EMMA", "onder": "BE MINE", "kleur": "#f6efdf", "letter": "#c2183a", "bloem": "#d3203f", "blad": "#4cab57", "kling": ["#2c7a3f", "#3c914b", "#4ca856", "#5cbf62"] },
     "wortel":       { "ding": "wortel",   "kleur": "#ec7424", "knop": "#4f9a3c", "kling": "#ec7424" },
     "potlood":      { "ding": "potlood",  "kleur": "#f0a52e", "knop": "#e58c97", "kling": "#f0a52e" },
     "paraplu":      { "ding": "paraplu",  "kleur": "#2a8f84", "knop": "#7a4a2a", "kling": "#2a8f84" }
@@ -19,6 +21,10 @@
     "2": { "naam": "acht", "regie": "acht", "seconden": 11.8, "modellen": ["ridder-sam", "katana-yuki", "piraat-finn", "elf-luna", "hart-noor", "bot-rex", "kristal-mila", "raket-noah"],
            "tekst": [ { "zin": "Which one is yours?", "van": 0.0, "tot": 11.8 } ] },
     "3": { "naam": "wortel", "regie": "ding", "seconden": 8.0, "modellen": ["wortel"],
-           "tekst": [ { "zin": "This carrot is\nhiding something", "van": 0.0, "tot": 8.0 } ] }
+           "tekst": [ { "zin": "This carrot is\nhiding something", "van": 0.0, "tot": 8.0 } ] },
+    "4": { "naam": "roos", "regie": "roos", "seconden": 9.0, "modellen": ["roos-emma"], "decor": "tafeltje",
+           "tekst": [ { "zin": "Type a name.", "van": 0.0, "tot": 2.15 }, { "zin": "One flick and\nit shoots up.", "van": 2.75, "tot": 5.75 } ] },
+    "5": { "naam": "roos-valentijn", "regie": "roos", "seconden": 9.0, "modellen": ["roos-bemine"], "decor": "valentijn",
+           "tekst": [ { "zin": "Type a name.", "van": 0.0, "tot": 2.15 }, { "zin": "A rose that\nnever wilts.", "van": 2.75, "tot": 5.75 } ] }
   }
 }
