@@ -53,7 +53,7 @@ def flood(free, seed):
 class Slice:
     """Filled raster of a slice. mask[ix, iy]; cell centre = lo + (i + .5) * px."""
 
-    def __init__(self, segs, res=160):
+    def __init__(self, segs, res=200):
         self.ok = False
         if len(segs) < 3:
             return
@@ -112,7 +112,7 @@ class Slice:
     def contour(self, spacing, inset=0.0):
         """Smooth closed outline, counter clockwise, evenly spaced points."""
         m = self.mask.astype(float)
-        for _ in range(3):
+        for _ in range(2):
             q = np.pad(m, 1)
             m = (q[1:-1, 1:-1] * 4 + q[:-2, 1:-1] + q[2:, 1:-1] + q[1:-1, :-2] + q[1:-1, 2:]) / 8
         loops = trace(m, .5)
@@ -123,7 +123,7 @@ class Slice:
         if poly_area(p) < 0:
             p = p[::-1]
         p = resample(p, spacing)
-        for _ in range(2):
+        for _ in range(1):
             p = p * .5 + (np.roll(p, 1, 0) + np.roll(p, -1, 0)) * .25
         if inset:
             p = p - normals2(p) * inset

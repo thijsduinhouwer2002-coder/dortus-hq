@@ -188,7 +188,7 @@ def find_mouth(co, tris, bvh, opt):
     if s2.ok:
         s = s2.largest()
     m.lip = .028 * m.S * opt.lips
-    m.outline = s.contour(m.S * .035)
+    m.outline = s.contour(m.S * .028)
     m.inner = s.contour(m.S * .035, inset=.02 * m.S)
     if m.inner is None or m.outline is None:
         raise MimicError("No room for a mouth at this height. Move the Mouth Height slider")
@@ -336,7 +336,7 @@ def grow_mouth(P, m, bvh, opt, rng):
     k = 8
     wob = 1 + .16 * np.sin(np.arange(len(o)) * 2 * math.pi * max(3, round(len(o) / 9)) / len(o)) + rng.uniform(-.1, .1, len(o))
     r = m.lip * wob
-    mid = o - nrm * (r * .55)[:, None]
+    mid = o - nrm * (r * .25)[:, None]
     a = np.arange(k) * 2 * math.pi / k
     for sg, bone in ((-1, 'gum_low'), (1, 'gum_up')):
         ring = np.empty((len(o), k, 3))
@@ -543,17 +543,22 @@ def place_eyes(m, co, up, bvh, opt, rng):
         hit = bvh.ray_cast(Vector((x, m.yfront - m.S * 3, z)), Vector((0, 1, 0)))
         if hit[0] is None or hit[1].y > -.25 and abs(hit[1].y) < .25 or hit[0].y > m.yfront + .42 * m.d:
             return None
-        return np.array([x, hit[0].y + r * .30, z])
+        # asleep, an eye sinks into the prop, but never so far that it comes out on the other side
+        thru = bvh.ray_cast(hit[0] + Vector((0, m.S * 1e-3, 0)), Vector((0, 1, 0)))
+        deep = min(.5 * r, .5 * thru[3]) if thru[0] is not None else .3 * r
+        return np.array([x, hit[0].y + r * .30, z]), (0, deep - r * .30, 0)
 
     def above(x, r):
         for q in (.18, .28, .4, .55):
             hit = bvh.ray_cast(Vector((x, m.yfront + q * m.d, top + m.S)), Vector((0, 0, -1)))
             if hit[0] is not None and hit[0].z > m.h + m.lip:
-                return np.array([x, hit[0].y, hit[0].z + r * .45])
+                thru = bvh.ray_cast(hit[0] - Vector((0, 0, m.S * 1e-3)), Vector((0, 0, -1)))
+                deep = min(.5 * r, .5 * thru[3]) if thru[0] is not None else .3 * r
+                return np.array([x, hit[0].y, hit[0].z + r * .45]), (0, 0, -deep - r * .45)
         return None
 
     def free(p, r):
-        return all(np.linalg.norm(p - q) > (r + s) * 1.22 for q, s in found)
+        return all(np.linalg.norm(p - q) > (r + s) * 1.22 for q, s, _ in found)
     r = base
     low_z = m.h + m.lip * 1.6
     fits = min(r, .40 * hu)
@@ -562,13 +567,13 @@ def place_eyes(m, co, up, bvh, opt, rng):
         z = max(m.h + .52 * hu, low_z + fits * 1.15) if hu < 1.2 * m.S else m.h + .45 * m.S
         for dx in (.23, .17, .30, .11):
             a, b = front(m.xc - dx * m.w, z, fits), front(m.xc + dx * m.w, z, fits)
-            if a is not None and b is not None and abs(a[1] - b[1]) < .5 * m.S:
+            if a is not None and b is not None and abs(a[0][1] - b[0][1]) < .5 * m.S:
                 pair, r = (a, b), fits
                 break
     if pair is None:
         for dx in (.23, .16, .30, .1):
             a, b = above(m.xc - dx * m.w, base), above(m.xc + dx * m.w, base)
-            if a is not None and b is not None and abs(a[2] - b[2]) < .4 * m.S:
+            if a is not None and b is not None and abs(a[0][2] - b[0][2]) < .4 * m.S:
                 pair, r = (a, b), base
                 break
     if want == 1:
@@ -579,9 +584,9 @@ def place_eyes(m, co, up, bvh, opt, rng):
             R = base * 1.4
             p = above(x, R)
         if p is not None:
-            found.append((p, R))
+            found.append((p[0], R, p[1]))
     elif pair:
-        found += [(pair[0], r), (pair[1], r)]
+        found += [(a[0], r, a[1]) for a in pair]
     tries = 0
     zmax = min(top, m.h + 1.1 * m.S)
     while len(found) < want and tries < 500:
@@ -589,13 +594,13 @@ def place_eyes(m, co, up, bvh, opt, rng):
         rr = base * rng.uniform(.38, .75)
         x = m.xc + rng.uniform(-.45, .45) * m.w
         p = front(x, rng.uniform(low_z + rr, max(zmax - rr * .5, low_z + rr * 1.01)), rr) if rng.random() < .75 else above(x, rr)
-        if p is not None and p[2] > low_z + rr * .8 and free(p, rr):
-            found.append((p, rr))
+        if p is not None and p[0][2] > low_z + rr * .8 and free(p[0], rr):
+            found.append((p[0], rr, p[1]))
     m.eyes = found
 
 
 def grow_eyes(P, m, opt):
-    for i, (p, r) in enumerate(m.eyes, 1):
+    for i, (p, r, _) in enumerate(m.eyes, 1):
         v, f = ball(r)
         P.add(v + p, f, WHITE, f'eye_{i}_ball')
         q = {'ROUND': (.30, .30), 'SLIT': (.13, .52), 'GOAT': (.50, .15)}[opt.pupil]
@@ -649,7 +654,7 @@ def bone_list(m, opt):
     if opt.tongue:
         for i in range(TONGUE):
             out.append((f'tongue_{i + 1}', f'tongue_{i}' if i else 'body', (m.xc, m.ty - m.tl * i / TONGUE, m.tz), s * .5))
-    for i, (p, r) in enumerate(m.eyes, 1):
+    for i, (p, r, _) in enumerate(m.eyes, 1):
         e = f'eye_{i}'
         out += [(e, 'jaw', tuple(p), r), (e + '_ball', e, tuple(p), r * .7), (e + '_lid_up', e, tuple(p), r * .6), (e + '_lid_low', e, tuple(p), r * .5)]
     return out

@@ -1,8 +1,11 @@
 """Toetsen voor Mimic Maker. Draai: blender -b --factory-startup --python test/toets.py   (of met python en de bpy-module)
 Extra eigen modellen: zet MIMIC_MODELLEN op een map met .glb of .gltf bestanden."""
 import glob
+import json
 import math
 import os
+import random
+import struct
 import sys
 import tempfile
 import time
@@ -254,9 +257,12 @@ def alles():
     ok('opnieuw: niets blijft achter', n0 == (len(bpy.data.objects), len(bpy.data.actions), len(bpy.data.armatures)), (n0, len(bpy.data.objects), len(bpy.data.actions)))
     ok('opnieuw: zelfde plek', max(abs(a - b) for x, y in zip(plek, r.matrix_world) for a, b in zip(x, y)) < 1e-5)
     ok('opnieuw: vijf ogen', 'eye_5' in r.data.bones)
-    for q in range(6):
+    echt = random.Random
+    for q in range(16):
+        mimic_maker.random.Random = lambda q=q: echt(q)      # elke keer dezelfde zestien
         bpy.ops.mimic.random()
         keur(f'verrassing {q}', bpy.context.object)
+    mimic_maker.random.Random = echt
     bpy.ops.mimic.back()
     ok('terug naar het voorwerp', not obs[0].hide_get() and not [o for o in bpy.data.objects if o.get('mimic')] and not bpy.data.actions)
 
@@ -290,12 +296,17 @@ def alles():
         ok(soort + ': bewaard', bpy.ops.mimic.export() == {'FINISHED'})
         ok(soort + ': scene ongewijzigd', voor == (len(bpy.data.actions), len(r.animation_data.nla_tracks), r.location.copy()))
         pad = os.path.join(d, os.listdir(d)[0])
+        if soort == 'GLB':
+            with open(pad, 'rb') as b:
+                n = struct.unpack('<I', b.read(20)[12:16])[0]
+                kop = json.loads(b.read(n))
+            ok('GLB: namen in het bestand', [a['name'] for a in kop['animations']] == [c[0] for c in clips.CLIPS], [a['name'] for a in kop['animations']])
         leeg()
         bpy.context.scene.render.fps = 24
         (bpy.ops.import_scene.gltf if soort == 'GLB' else bpy.ops.import_scene.fbx)(filepath=pad)
         r2 = next(o for o in bpy.data.objects if o.type == 'ARMATURE')
         m2 = next(o for o in bpy.data.objects if o.type == 'MESH' and o.find_armature() == r2)
-        namen = {a.name.split('|')[1 if soort == 'FBX' and '|' in a.name else 0].split('_Armature')[0].split('.')[0]: a for a in bpy.data.actions}
+        namen = {a.name.split('|')[1 if soort == 'FBX' and '|' in a.name else 0].split('_')[0].split('.')[0]: a for a in bpy.data.actions}
         ok(soort + ': acht clips met nette namen', {c[0] for c in clips.CLIPS} <= set(namen), list(namen))
         for (c, deel), p in mt.items():
             a = next((x for n, x in namen.items() if n == c), None)

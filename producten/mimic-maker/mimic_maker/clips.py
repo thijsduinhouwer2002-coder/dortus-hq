@@ -63,10 +63,10 @@ def pose(m, opt, jaw=1.0, alive=1.0, eyes=None, sq=1.0, hop=0.0, fwd=0.0, tilt=0
             k = max(grow, .02)
             p.put(f'tongue_{i + 1}', rot=(a - last, 0, z), scale=(k, k, k) if i == 0 else (1, 1, 1))
             last = a
-    for i, (c, r) in enumerate(m.eyes, 1):
+    for i, (c, r, sink) in enumerate(m.eyes, 1):
         e = f'eye_{i}'
         k = max(eyes, .01)
-        p.put(e, loc=(0, r * 1.5 * (1 - min(eyes, 1)), -r * .9 * (1 - min(eyes, 1))), scale=(k, k, k))
+        p.put(e, loc=tuple(q * (1 - min(eyes, 1)) for q in sink), scale=(k, k, k))
         side = -1 if c[0] < m.xc else 1
         p.put(e + '_ball', rot=(look[1] - 3, 0, look[0]))
         brow = 13 * side if abs(c[0] - m.xc) > r * .3 else 0
