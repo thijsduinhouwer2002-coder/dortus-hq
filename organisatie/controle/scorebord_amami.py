@@ -3,6 +3,7 @@
 De sleutel komt alleen uit de omgeving (AMAMI_API_KEY, GitHub-secret) en wordt nooit geprint of
 opgeslagen. API: Umami-compatibel, adres en paden uit het npm-pakket amami-analytics-mcp.
 """
+import csv
 import datetime as dt
 import json
 import os
@@ -13,6 +14,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import check  # patronen voor persoonsgegevens en sleutels, zie pad_schoon
+
 UA = "Mozilla/5.0 (Dortus scorebord; 1 keer per dag)"
 AMAMI_API = "https://analytics.amami.dev/api"  # uit het npm-pakket amami-analytics-mcp (Umami-API)
 AMAMI_DAGEN = 6
@@ -21,8 +24,9 @@ AMAMI_PAUZE = 7
 # productpagina's op dortus.com; alles eronder telt bij dat product
 # Meter 5 dec: /avatar (de zet, live 4 dec 22:47) en /click-cuts apart, stonden onder overig.
 # Meter 21 dec: /avatar/free-kit en /click-joints/docs apart (meetgat 4); staan vóór /avatar en /click-joints, want de eerste passende regel telt.
+# M51 23 dec: /click-bind, /ja en /ko apart, stonden onder overig. Oude dagen worden niet opnieuw gehaald (daar staat "?").
 # Meter 8 dec: /tools/split (gratis knipper, trechter naar Split Pro, voorrang Verspreider) apart, stond onder overig.
-PAGINAS = {"/avatar/free-kit": "free-kit", "/click-joints/docs": "docs", "/click-joints": "Click Joints", "/avatar": "Avatar", "/click-cuts": "Click Cuts", "/tools/split": "Knipper", "/ebb": "Ebb", "/rollwright": "Rollwright", "/bison-flex": "Bison & Flex", "/tt": "TikTok-adres", "/yt": "YouTube-adres"}
+PAGINAS = {"/avatar/free-kit": "free-kit", "/click-joints/docs": "docs", "/click-joints": "Click Joints", "/avatar": "Avatar", "/click-cuts": "Click Cuts", "/tools/split": "Knipper", "/ebb": "Ebb", "/rollwright": "Rollwright", "/bison-flex": "Bison & Flex", "/tt": "TikTok-adres", "/yt": "YouTube-adres", "/click-bind": "Click Bind", "/ja": "Japans", "/ko": "Koreaans"}
 
 
 # Bezoekcijfers dortus.com: (datum, product, maat, waarde); datum is de bezoekdag, niet de meetdag
@@ -214,7 +218,8 @@ def bezoek_tabel(alles):
     regels = kop + [
         "Bezoekers, bezoeken en weergaven gelden voor de hele site. Per pagina: het getal dat Amami per pad geeft "
         "(Umami-metrics), opgeteld per product inclusief subpagina's. Amami bewaart cijfers 7 dagen; "
-        "oudere dagen staan alleen hier en in de csv.",
+        "oudere dagen staan alleen hier en in de csv. Click Bind, Japans en Koreaans staan sinds 23 dec apart; "
+        "daarvoor telden ze mee bij overig. Per losse pagina: `organisatie/meten/paginas.csv`.",
         "",
         "| Dag | Bezoekers | Bezoeken | Weergaven | " + " | ".join(kolommen) + " |",
         "|---|---|---|---|" + "---|" * len(kolommen),
@@ -359,3 +364,95 @@ def trechter_tabel():
                for s in ("utm", "plek")]
         regels.append(f"| {d} | {cel[0]} | {cel[1]} |")
     return regels
+
+
+# Per losse pagina per dag (M51, 23 dec): alleen tellingen per pad, alleen hele dagen, in organisatie/meten/paginas.csv.
+# Umami geeft bezoekers, bezoeken en weergaven per pad in één verzoek (metrics/expanded, bron: umami-software/umami).
+PAGINAS_CSV = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "meten", "paginas.csv")
+PAGINA_KOLOMMEN = ["datum", "pad", "bezoekers", "bezoeken", "weergaven"]
+
+
+def pad_schoon(pad):
+    """Pad zonder query, zoals pagina_van. De 404-pagina telt ook mee, dus een bezoeker kan zelf een pad verzinnen:
+    alles wat niet op een gewoon pad van onze site lijkt, telt mee als "(anders)" en komt niet letterlijk in de repo."""
+    pad = (pad or "").split("?")[0].split("#")[0]
+    pad = re.sub(r"/index\.html?$", "/", pad).rstrip("/") or "/"
+    if not re.fullmatch(r"/[a-z0-9/._-]{0,120}", pad) or re.search(r"\d{6}|[a-z0-9_.]{25}", pad) \
+            or any(patroon.search(pad) for _, patroon, _ in check.REGELS):
+        return "(anders)"
+    return pad
+
+
+def pagina_rijen(d, rijen):
+    """Antwoord van metrics/expanded (name, visitors, visits, pageviews) of metrics (x, y = bezoekers) naar csv-rijen.
+    Wat Amami niet geeft blijft leeg. Altijd minstens één regel, zodat de dag als gemeten telt."""
+    per = {}
+    for r in rijen:
+        if not isinstance(r, dict):
+            continue
+        tel = [getal_uit(r.get(k)) if "name" in r else None for k in ("visitors", "visits", "pageviews")]
+        if "name" not in r:
+            tel[0] = getal_uit(r.get("y"))
+        else:  # Umami geeft grote getallen soms als tekst
+            tel = [int(r[k]) if t is None and str(r.get(k, "")).isdigit() else t
+                   for k, t in zip(("visitors", "visits", "pageviews"), tel)]
+        if all(t is None for t in tel):
+            continue
+        pad = pad_schoon(r.get("name", r.get("x")))
+        oud = per.get(pad, [None] * 3)
+        per[pad] = [o if t is None else int(t) + (o or 0) for o, t in zip(oud, tel)]
+    if not per:
+        # rijen die we niet begrijpen zijn geen nul bezoek
+        return [] if rijen else [dict(zip(PAGINA_KOLOMMEN, (d, "(geen)", 0, 0, 0)))]
+    return [dict(zip(PAGINA_KOLOMMEN, (d, pad, *("" if t is None else t for t in tel)))) for pad, tel in sorted(per.items())]
+
+
+def lees_paginas(bestand=PAGINAS_CSV):
+    if not os.path.exists(bestand):
+        return []
+    with open(bestand, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def dortus_paginas(haal, noten, bestand=PAGINAS_CSV, droog=False):
+    """Vult de hele dagen aan die nog niet in paginas.csv staan, zolang Amami ze heeft. Bestaande regels blijven staan."""
+    sleutel = os.environ.get("AMAMI_API_KEY", "").strip()
+    if not sleutel:
+        return []
+    m = re.search(r'data-website-id="([0-9a-f-]{36})"', haal("https://dortus.com/", json_=False) or "")
+    if not m:
+        return []
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo("Europe/Amsterdam")
+    vandaag = dt.datetime.now(tz).date()
+    oud = lees_paginas(bestand)
+    al = {r["datum"] for r in oud}
+    nieuw, uitgebreid = [], True
+    for terug in range(AMAMI_DAGEN, 0, -1):
+        dag = vandaag - dt.timedelta(days=terug)
+        d = dag.isoformat()
+        if d in al or d < AMAMI_START:
+            continue
+        begin = dt.datetime.combine(dag, dt.time(0), tz)
+        eind = dt.datetime.combine(dag + dt.timedelta(days=1), dt.time(0), tz)
+        vraag = {"startAt": int(begin.timestamp() * 1000), "endAt": int(eind.timestamp() * 1000) - 1, "type": "path", "limit": 500}
+        uit = []
+        for soort in (("metrics/expanded", "metrics") if uitgebreid else ("metrics",)):
+            r = amami_get(f"/websites/{m.group(1)}/{soort}", vraag, sleutel)
+            rijen = r.get("data") if isinstance(r, dict) else r
+            uit = pagina_rijen(d, rijen) if isinstance(rijen, list) else []
+            if uit:
+                break
+            if soort != "metrics":  # niet elke dag opnieuw proberen: de workflow heeft 15 minuten
+                uitgebreid = False
+                noten.append("dortus.com: bezoeken en weergaven per losse pagina niet leesbaar, alleen bezoekers.")
+        if not uit:  # Amami weigert: volgende run opnieuw
+            noten.append(f"dortus.com: losse pagina's van {d} niet leesbaar, dag niet opgeslagen.")
+            break
+        nieuw += uit
+    if nieuw and not droog:
+        with open(bestand, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=PAGINA_KOLOMMEN, lineterminator="\n")
+            w.writeheader()
+            w.writerows(sorted(oud + nieuw, key=lambda r: (r["datum"], r["pad"])))
+    return nieuw

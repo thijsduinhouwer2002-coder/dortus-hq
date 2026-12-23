@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-m51-20261223T074403",
+   "namespace": "dortus",
+   "value": "Amami/Umami: metrics type=path geeft bezoekers per pad, niet bezoeken; metrics/expanded geeft bezoekers, bezoeken en weergaven per pad in een verzoek. De 404-pagina telt mee, dus paden schoonmaken voor de openbare repo.",
+   "tags": [
+    "m51"
+   ],
+   "createdAt": 1798011844653,
+   "updatedAt": 1798011844653
+  }
+ ]
+}

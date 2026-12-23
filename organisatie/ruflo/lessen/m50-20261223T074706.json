@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-m50-20261223T074706",
+   "namespace": "dortus",
+   "value": "extensions.blender.org sluit Claude uit in robots.txt (Claude-User, ClaudeBot): niet meer met curl ophalen tot de hoofdchat of Thijs beslist; telling van 23 dec staat in de kladmap lst/ en API-kopie 8 nov in platformen/blender-2/data",
+   "tags": [
+    "m50"
+   ],
+   "createdAt": 1798012028011,
+   "updatedAt": 1798012028011
+  }
+ ]
+}

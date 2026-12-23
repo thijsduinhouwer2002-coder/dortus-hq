@@ -1,0 +1,89 @@
+diff --git a/click-joints/index.html b/click-joints/index.html
+index 0983386..cda250a 100644
+--- a/click-joints/index.html
++++ b/click-joints/index.html
+@@ -274,6 +274,10 @@
+           </div>
+           <p>Blender 4.2 or newer. Install the zip as in step 1 above; remove the Blender Extensions copy first. Or drag <a href="https://extensions.blender.org/download/sha256:00280f6862d0847597abbfc20efaa12147f676ff31bea774411d66e1716f6f6c/add-on-click-joints-v0.1.14.zip?repository=%2Fapi%2Fv1%2Fextensions%2F&amp;blender_version_min=4.2.0" data-umami-event="gratis-sleeplink" data-umami-event-pagina="click-joints">this link</a> into Blender; that version updates itself.</p>
+           <p class="small">No account. GPL, <a href="https://github.com/thijsduinhouwer2002-coder/click-joints">source on GitHub</a>. Happy with it? A rating on <a href="https://extensions.blender.org/add-ons/click-joints/reviews/new/" data-umami-event="beoordeel-extensions" data-umami-event-pagina="click-joints" data-umami-event-plek="install">Blender Extensions</a> helps.</p>
++          <p style="margin-top: 28px"><strong>Does your character have a rig?</strong> Free adds one joint at a time. Pro reads a supported rig and adds the joints in one click. Results vary by model, so check every joint before you print.</p>
++          <div class="cta">
++            <a class="btn" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus&amp;utm_medium=click-joints&amp;utm_campaign=install" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="install">Get Pro Personal · $19</a>
++          </div>
+         </div>
+         <div id="fit-test">
+           <h3>Fit test strip</h3>
+diff --git a/click-joints/press/index.html b/click-joints/press/index.html
+index 2d58d00..41cd180 100644
+--- a/click-joints/press/index.html
++++ b/click-joints/press/index.html
+@@ -71,6 +71,13 @@
+             Everything on this page may be used in articles and videos about Click Joints. Questions, a free Pro
+             licence to review it, or other images: <a href="mailto:thijs@dortus.com?subject=Click%20Joints%20press">thijs@dortus.com</a>.
+           </p>
++          <p style="margin-top: 1.2rem"><strong>Came here from an article?</strong> Click Joints Pro is a one-time purchase. The Gumroad price excludes tax.</p>
++          <div class="btns" style="margin-top: 0.8rem">
++            <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=press-kit&amp;utm_medium=press&amp;utm_campaign=hero" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="press" data-umami-event-plek="press-boven">Get Pro Personal · $19</a>
++            <a class="btn btn-line" lang="ja" href="https://dortus.booth.pm/items/9296907?utm_source=press-kit&amp;utm_medium=press&amp;utm_campaign=hero" data-umami-event="koop-booth-pro" data-umami-event-pagina="press" data-umami-event-plek="press-boven">BOOTHで購入（¥3,000）</a>
++            <a class="btn btn-line" lang="ja" hreflang="ja" href="/ja/avatar/" data-umami-event="naar-ja" data-umami-event-pagina="press" data-umami-event-plek="press-boven">日本語ページ</a>
++          </div>
++          <p class="pk-note sale-xmas" style="margin-top: 0.8rem">Christmas sale: Click Joints Pro is 30% off on Gumroad, Dec 22 to Dec 26.</p>
+         </div>
+       </div>
+     </section>
+@@ -98,10 +105,10 @@
+             <tr><th>Pro version</th><td>Click Joints Pro 1.2.25</td></tr>
+             <tr><th>Prices</th><td>Free: $0. Pro Personal: $19 once, for one person and their own figures. Studio: $49 once, the same download with a commercial licence (sell the figures and STLs you make), up to 5 people. Prices exclude tax. Sales tax or VAT is added at checkout where it applies. On BOOTH: &yen;3,000 and &yen;7,800.</td></tr>
+             <tr><th>Where to buy</th><td>
+-              <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=press-kit">Gumroad</a>,
+-              <a href="https://superhivemarket.com/products/click-joints-pro?utm_source=press-kit">Superhive</a>,
++              <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=press-kit" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="press" data-umami-event-plek="press-feiten">Gumroad</a>,
++              <a href="https://superhivemarket.com/products/click-joints-pro?utm_source=press-kit" data-umami-event="koop-superhive-pro" data-umami-event-pagina="press" data-umami-event-plek="press-feiten">Superhive</a>,
+               <a href="https://thijs-dortus.itch.io/click-joints-pro?utm_source=press-kit">itch.io</a> and
+-              <a href="https://dortus.booth.pm/items/9296907?utm_source=press-kit">BOOTH</a> (Japanese page)
++              <a href="https://dortus.booth.pm/items/9296907?utm_source=press-kit" data-umami-event="koop-booth-pro" data-umami-event-pagina="press" data-umami-event-plek="press-feiten">BOOTH</a> (Japanese page)
+             </td></tr>
+             <tr><th>What the free version does</th><td>Places a ball or pin joint where you point, picks a size that fits, sets the clearance in mm, checks the wall thickness, shows the bend range of a ball joint in 8 directions on the model, makes a model watertight and exports one STL or 3MF per part.</td></tr>
+             <tr><th>What Pro adds</th><td>Figure from rig: joints from your rig in one click, with end stops taken from the rig where it has them. Results vary by model. Reads bone names from Mixamo, VRoid, Rigify and more; VRChat avatars when they use CATS or Unity humanoid bone names. Make figurine: your character in a pose as one statue with a magnet base.</td></tr>
+@@ -166,5 +173,6 @@
+   </footer>
+ 
+   <script src="/site.js" defer></script>
++  <script src="/sale-2212.js" defer></script>
+ </body>
+ </html>
+diff --git a/index.html b/index.html
+index 33974ca..549a230 100644
+--- a/index.html
++++ b/index.html
+@@ -111,7 +111,7 @@
+         <p class="lead">Pro adds ball joints and hinges to supported rigs in Blender. Preview the bend and export STL or 3MF parts.</p>
+         <div class="cta">
+           <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=hero" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="home" data-umami-event-plek="hero">Get Pro · $19</a>
+-          <a class="btn" href="https://extensions.blender.org/add-ons/click-joints/" data-umami-event="gratis-extensions" data-umami-event-pagina="home" data-umami-event-plek="hero">Try it free</a>
++          <a class="btn" href="/click-joints/#install" data-umami-event="naar-gratis" data-umami-event-pagina="home" data-umami-event-plek="hero">Try it free</a>
+         </div>
+         <p class="note">One payment on Gumroad. <a href="#pricing">Compare licences</a></p>
+         <p class="note sale-xmas"><a style="color:#ffd25c;font-weight:700" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-home&amp;utm_medium=home&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="home" data-umami-event-plek="xmas-30">Pro Personal and Studio · 30% off on Gumroad · Dec 22–26</a></p>
+@@ -235,7 +235,7 @@
+       <h2>Ready to add your first joint?</h2>
+       <div class="cta">
+         <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus&amp;utm_medium=home&amp;utm_campaign=bottom" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="home" data-umami-event-plek="onder">Get Pro, $19</a>
+-        <a class="btn" href="https://extensions.blender.org/add-ons/click-joints/" data-umami-event="gratis-extensions" data-umami-event-pagina="home" data-umami-event-plek="onder">Try it free</a>
++        <a class="btn" href="/click-joints/#install" data-umami-event="naar-gratis" data-umami-event-pagina="home" data-umami-event-plek="onder">Try it free</a>
+       </div>
+     </section>
+ 
+diff --git a/yt/index.html b/yt/index.html
+index 2a9ad24..b868079 100644
+--- a/yt/index.html
++++ b/yt/index.html
+@@ -44,7 +44,7 @@
+         <div class="btns enter enter-2">
+           <a class="btn btn-light" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=youtube&amp;utm_medium=short&amp;utm_content=pagina" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="yt" data-umami-event-plek="boven">Get Click Joints Pro, 30% off <span class="arrow" aria-hidden="true">&rarr;</span></a>
+           <a class="btn btn-line mail-link" data-umami-event="mail-link" href="mailto:?subject=Click%20Joints%20Pro&amp;body=https%3A%2F%2Fdortus.com%2Fyt%2F">On your phone? Email yourself the link</a>
+-          <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/" data-umami-event="gratis-extensions" data-umami-event-pagina="yt">Try the free version first</a>
++          <a class="btn btn-line" href="/click-joints/#install" data-umami-event="naar-gratis" data-umami-event-pagina="yt" data-umami-event-plek="boven">Try the free version first</a>
+         </div>
+         <p class="small vat-note">Pro: price excl. tax; VAT or sales tax is added at checkout where required. Works in Blender 4.2 or newer. We recommend 4.5 or newer: in 4.2 Pro can skip many joints.</p>
+         <p class="small sale-xmas">Christmas sale: Click Joints Pro is 30% off on Gumroad and Superhive, Dec 22 to Dec 26. <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=youtube&amp;utm_medium=short&amp;utm_campaign=gumroad-xmas-30&amp;utm_content=yt-note" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="yt" data-umami-event-plek="xmas-30">See it on Gumroad</a></p>

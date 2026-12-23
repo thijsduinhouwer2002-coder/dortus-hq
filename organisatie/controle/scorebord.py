@@ -395,6 +395,10 @@ def main():
         amami.dortus_trechter(haal, NOTEN)
     except Exception as e:  # noqa: BLE001
         NOTEN.append(f"dortus_bezoek: fout tijdens meten ({type(e).__name__}).")
+    try:  # M51 23 dec: per losse pagina naar organisatie/meten/paginas.csv, los van de rest zodat een fout niets anders raakt
+        amami.dortus_paginas(haal, NOTEN, droog=droog)
+    except Exception as e:  # noqa: BLE001
+        NOTEN.append(f"dortus_paginas: fout tijdens meten ({type(e).__name__}).")
     # bezoekrijen hebben de bezoekdag als datum; ze blijven staan, behalve een dag die opnieuw gehaald is
     oud = [r for r in geschiedenis
            if (r["platform"] == "dortus.com" and r["datum"] not in amami.BEZOEK_DAGEN)
