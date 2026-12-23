@@ -6,6 +6,7 @@ export { flavor } from "./words";
 
 /** Speelgoed heeft geen losse grepen: de naam staat op het ding zelf. */
 export const grips: Grip[] = [{ id: "smooth", name: "Smooth" }];
+export const shapeFits = (_shape: string, _hand: string): boolean => true;
 export const gripFits = (_grip: string, _shape: string, _hand: string): boolean => true;
 
 /** Plaatjes van het speelgoed, gemaakt met `beeld/maak.mjs`. */

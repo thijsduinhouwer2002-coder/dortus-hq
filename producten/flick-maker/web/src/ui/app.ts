@@ -1,5 +1,5 @@
 import { MAX_NAMES, readNames, startBatch, zipFiles, type RunningBatch } from "../batch";
-import { flavor, gripFits, grips, paint, palettes, pictures, shapes } from "#flavor";
+import { flavor, gripFits, grips, paint, palettes, pictures, shapeFits, shapes } from "#flavor";
 import type { About } from "../flavor/type";
 import { fileName, type Failure, type Made, type View } from "../flavor/result";
 import { GAP } from "../kern/core";
@@ -165,6 +165,9 @@ export function startApp(host: HTMLElement): void {
 
   const colorPick = element("div", { className: "field" });
 
+  const shapeNote = element("p", { className: "note", role: "status" });
+  shapePick.append(shapeNote);
+
   const panel = element(
     "aside", { className: "panel" },
     element(
@@ -270,6 +273,7 @@ export function startApp(host: HTMLElement): void {
     failure = undefined;
     message.textContent = "";
     ready();
+    offerShapes();
     offerGrips();
     clearTimeout(patience);
     patience = window.setTimeout(() => { busy.hidden = false; }, PATIENCE);
@@ -347,6 +351,20 @@ export function startApp(host: HTMLElement): void {
     else open();
   }
 
+  /** Niet elke vorm is er voor kinderen. */
+  function offerShapes(): void {
+    const fits = (id: string) => shapeFits(id, options.hand!);
+    if (!fits(options.shape)) {
+      options.shape = shapes.find(({ id }) => fits(id))!.id;
+      turnNext = true;
+    }
+    for (const input of shapePick.querySelectorAll("input")) {
+      input.disabled = !fits(input.value);
+      input.checked = input.value === options.shape;
+    }
+    shapeNote.textContent = shapes.every(({ id }) => fits(id)) ? "" : "Gray ones only come in the adult size, under Size.";
+  }
+
   /** Alleen grepen aanbieden die voor deze vorm en hand door de keuring kwamen. */
   function offerGrips(): void {
     const fits = (id: string) => gripFits(id, options.shape, options.hand!);
@@ -361,7 +379,7 @@ export function startApp(host: HTMLElement): void {
     const shape = shapes.find(({ id }) => id === options.shape)!.name;
     const others = grips.slice(1).filter(({ id }) => fits(id));
     gripNote.textContent = others.length === grips.length - 1 ? ""
-      : others.length ? `Gray handles don't go with this ${flavor.thing}${options.hand === "volwassen" ? " in the adult size. Try Kid under Size." : " in the kid size."}`
+      : others.length ? `Gray handles don't go with this ${flavor.thing}${options.hand === "kind" ? " in the kid size." : shapeFits(options.shape, "kind") ? " in the adult size. Try Kid under Size." : "."}`
         : `${shape} only comes with the smooth handle.`;
     steps.replaceChildren(...about().steps.map((text) => element("li", {}, text)));
     notes.replaceChildren(...about().notes.map((text) => element("p", { className: "note" }, text)));

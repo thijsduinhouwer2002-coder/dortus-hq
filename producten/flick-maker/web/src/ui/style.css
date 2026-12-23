@@ -247,6 +247,15 @@ fieldset label:has(:checked) {
   font-weight: 600;
 }
 
+.shapes .note {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.shapes .note:empty {
+  display: none;
+}
+
 .colors {
   grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
 }
