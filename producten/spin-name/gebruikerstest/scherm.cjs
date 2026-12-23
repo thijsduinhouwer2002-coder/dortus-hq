@@ -21,13 +21,16 @@ const jobs={
    if(!dis){const [d]=await Promise.all([p.waitForEvent('download',{timeout:8000}).catch(e=>null),dl.click()]);if(d){await d.saveAs('stl_'+k+'.stl');sz=d.suggestedFilename()}}
    await p.screenshot({path:'n_'+k+'.png'});
    console.log(k,'| val=',await inp.inputValue(),'| dis',dis,'|',sz,'|',await p.evaluate(()=>[...document.querySelectorAll('.note,.size,.message')].map(e=>e.className+':'+e.textContent).join(' ; ')));}
-  // Alle schuiven en printbedden op hun uitersten.
-  const maak=async(k,v,bed,letter,gap)=>{await inp.fill(v);await p.locator('.beds label').nth(bed).click();
-   const r=p.locator('.slider input');await r.nth(0).fill(String(letter));await r.nth(1).fill(String(gap));await p.waitForTimeout(400);
-   await p.waitForFunction(()=>!document.querySelector('.download').disabled,null,{timeout:20000});
-   const [d]=await Promise.all([p.waitForEvent('download'),p.locator('.download').click()]);await d.saveAs('stl_'+k+'.stl');console.log(k,'|',await p.locator('.size').textContent());};
-  await maak('v_klein180','Bartholomeus',0,14,0.35);await maak('v_groot','Emma',1,22,0.3);await maak('v_ruim','Emma',1,14,0.6);await maak('v_krap','Sophie',0,14,0.3);
   console.log('LOG',log);await c.close();},
+ async maten(){// Alle schuiven en printbedden op hun uitersten.
+  const c=await b.newContext({acceptDownloads:true});const p=await c.newPage();await p.goto(F);await p.locator('.slider input').first().waitFor({state:'attached'});
+  await p.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+  const maak=async(k,v,bed,letter,gap)=>{await p.locator('#name').fill(v);await p.locator('.beds label').nth(bed).click();
+   const r=p.locator('.slider input');for(const [i,w] of [[0,letter],[1,gap]]){const g=await r.nth(i).evaluate((e)=>[e.min,e.max]);await r.nth(i).fill(w==='min'?g[0]:w==='max'?g[1]:w);}
+   await p.waitForTimeout(400);await p.waitForFunction(()=>!document.querySelector('.download').disabled,null,{timeout:20000});
+   const [d]=await Promise.all([p.waitForEvent('download'),p.locator('.download').click()]);await d.saveAs('stl_'+k+'.stl');console.log(k,'|',await p.locator('.size').textContent(),'|',await p.locator('.field .note').textContent());};
+  await maak('v_klein180','Bartholomeus',0,'14','min');await maak('v_groot','Emma',1,'max','min');await maak('v_ruim','Emma',1,'14','max');
+  await maak('v_krap','Sophie',0,'min','min');await maak('v_twaalfruim','Bartholomeus',1,'max','max');await maak('v_kleinst','Emma',0,'min','max');await maak('v_wilhelmina','Wilhelminawm',1,'14','min');await c.close();},
  async phone(){for(const [n,d] of [['iPhone SE',devices['iPhone SE']],['iPhone 14',devices['iPhone 14']],['land',devices['iPhone 14 landscape']]]){const{defaultBrowserType,...o}=d;const c=await b.newContext({...o,deviceScaleFactor:1,offline:true});const p=await c.newPage();await p.goto(F);await p.waitForTimeout(2500);const s=n.replace(' ','');await p.screenshot({path:`p_${s}.png`});await p.screenshot({path:`p_${s}_full.png`,fullPage:true});
   console.log(n,await p.evaluate(()=>({sw:document.documentElement.scrollWidth,iw:innerWidth,sh:document.documentElement.scrollHeight,ih:innerHeight,btn:[...document.querySelectorAll('button,input,summary')].map(e=>{const r=e.getBoundingClientRect();return (e.textContent||e.type).trim().slice(0,14)+' '+[r.x,r.y,r.width,r.height].map(Math.round)})})));await c.close();}}
 };
