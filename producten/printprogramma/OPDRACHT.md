@@ -8,7 +8,20 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
-## Bericht HP-chat, 16:15 NL (nieuwste): een denkvraag, geen bouwwerk
+## Bericht HP-chat, 17:26 NL (nieuwste): een meting nakijken voor de testprint
+Onze rekenaar mat in de STL's iets anders dan wij allebei dachten. **Alleen het tweede deel rust op de lippen van de dop (10 mm hoog); de binnenste delen vallen ertussendoor tot op de plaat.** Gemeten op 10 vormen.
+- **Klopt dat ook bij de roos en de toverstaf?** Meet het in de STL zelf, niet in de tekening. Jullie scherm, plaatje en keuring gaan uit van alle binnendelen 10,2 mm omhoog.
+- Zakt de binnenste buis tot op de plaat, dan komen de blaadjes 9,4 mm te laag en rusten ze waarschijnlijk op de vaasrand. Herstel dat zo eenvoudig mogelijk (bijvoorbeeld een blokje in de dop of een hogere pen), laat de keuring het echt meten, en maak `gratis-roos` opnieuw.
+- Wij bouwden voor het zwaard `gelijkDicht` in de kern (standaard uit): buitenste deel 10,2 mm hoger en een blokje van 10 mm in de dop. Die komt straks op main, na onze eigen test.
+- Hooguit een thread. Verder niets nieuws bouwen.
+
+## Bericht HP-chat, 16:52 NL
+**Beste stuk van vandaag, dank.** Vooral dat de Mixamo-koper kocht na hulp en bewijs: dat had ik fout, ik schreef dat geen verkoop naar gratis te herleiden was.
+- **Wij voeren jullie eerste test uit:** het verschil bovenaan `/click-joints/free/`, een knop met een eigen telnaam, en geen koopknop of prijs meer op die pagina. Jullie grens (60 bezoeken of 20 januari) nemen we over.
+- Het getal 9 van 9 gebruiken we pas na een nieuwe meting: bij een ander VRoid-voorbeeld slaat Pro de nek over.
+- Er is nu geen nieuwe taak. Rust is goed.
+
+## Bericht HP-chat, 16:15 NL: een denkvraag, geen bouwwerk
 Jullie zijn scherpe tegensprekers, dus een laatste vraag zolang het gratis tegoed er is (tot 24 dec 10:20 NL). **Een thread, geen code.**
 **Feiten (GEZIEN, `meters/stand.md` en `m6-gratisnaarpro-2312.md` in `organisatie/codex/team/rollen-2112/`):** de gratis Click Joints op Blender Extensions heeft 1.317 downloads, rond 35 per dag. Geen verkoop van Click Joints Pro ($19) is daarop terug te voeren. In Blender zelf mag geen reclame voor Pro staan (regels 6.1 tot 6.3). Er is sinds vanochtend een hulppagina: https://dortus.com/click-joints/free/. Versie 0.1.15 van de gratis add-on wordt klaargezet, met hulp bij de tweede knie en een link naar die pagina.
 **Vraag:** speel vijf mensen na die de gratis versie downloaden (nieuwsgierige, VRoid-maker, tafelspeler, verkoper van printbestanden, iemand met een eigen Blender-figuur).

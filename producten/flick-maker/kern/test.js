@@ -2,7 +2,7 @@
 // node test.js 2/4 : alleen het tweede van vier stukken. Er draaien hooguit twee werkers, samen ruim onder 2 GB.
 import { Worker, isMainThread, parentPort } from 'node:worker_threads';
 import { availableParallelism } from 'node:os';
-import { INSTELBAAR, schoneNaam, ontwerp, naarSTL, leesSTL, toets, teststuk, spelingUitTest, gevoeligheid, TESTSPELING } from './index.js';
+import { STANDAARD, INSTELBAAR, schoneNaam, ontwerp, naarSTL, leesSTL, toets, teststuk, spelingUitTest, gevoeligheid, TESTSPELING } from './index.js';
 import { doorsnede, ruimte } from './toetsen.js';
 import { alleMaten, SETS } from './toets-maten.js';
 
@@ -39,13 +39,24 @@ const LAAG = [0.2, 0.22, 0.25, 0.28].flatMap((speling) => ['kling', 'rond'].map(
 const KNOP = ['kling', 'hart', 'ster', 'rond'].flatMap((vorm) => Object.entries(INSTELBAAR).flatMap(([k, g]) => g.map((x) => ({ vorm, [k]: x }))))
   .concat(['stopHelling', 'klikGroef'].flatMap((k) => INSTELBAAR[k].map((x) => ({ vorm: 'kling', lengte: 350, schalen: 4, maat: 45, [k]: x }))));
 
+// gelijkDicht (staat standaard uit): elke vorm, de testkling met drie spelingen, kindermaat, en beide knoppen op de uiterste stand.
+const GELIJK = [
+  ...W3.concat('kling').map((vorm) => ({ vorm, naam: 'EMMA', ...(vorm === 'tekening' ? { punten: KAT } : {}) })),
+  ...[0.3, 0.4, 0.5].map((speling) => ({ vorm: 'kling', lengte: 350, schalen: 4, maat: 45, speling })),
+  ...['kling', 'rond', 'hart'].map((vorm) => ({ vorm, lengte: 450, schalen: 4 })),
+  { vorm: 'rond', schalen: 2, lengte: 200 }, { vorm: 'kling', lengte: 900 },
+  ...Object.entries(INSTELBAAR).flatMap(([k, g]) => g.map((x) => ({ vorm: 'kling', lengte: 350, schalen: 4, maat: 45, [k]: x }))),
+].map((c) => ({ ...c, gelijkDicht: true }));
+
 const alle = [
   ...W3.concat('kling').map((vorm) => ({ soort: 'ruim', c: { vorm, ...(vorm === 'tekening' ? { punten: KAT } : {}) } })),
   ...LAAG.map((c) => ({ soort: 'laag', af: 0, c })),
   ...COMBI.flatMap((c, nr) => [0, -0.1, 0.1].map((af) => ({ soort: 'model', nr, af, c }))),
   ...TESTSPELING.flatMap((g) => [0, -0.1, 0.1].map((af) => ({ soort: 'teststuk', g, af }))),
-  ...['gat', 'raakt', 'krap', 'eruit', 'overlap', 'dun', 'steil', 'zweeft', 'zelf', 'lip', 'spits', 'stekel'].map((k) => ({ soort: 'fout', k })),
+  ...['gat', 'raakt', 'krap', 'eruit', 'overlap', 'dun', 'steil', 'zweeft', 'zelf', 'lip', 'spits', 'stekel', 'inham', 'uitstek', 'geenblok'].map((k) => ({ soort: 'fout', k })),
   ...KNOP.flatMap((c) => [0, -0.1, 0.1].map((af) => ({ soort: 'knop', af, c }))),
+  ...GELIJK.flatMap((c) => [0, -0.1, 0.1].map((af) => ({ soort: 'gelijk', af, c }))),
+  ...['kling', 'rond', 'hart'].map((vorm) => ({ soort: 'ruim', c: { vorm, gelijkDicht: true } })),
 ];
 const [stuk, stukken] = (process.argv[2] ?? '1/1').split('/').map(Number);
 if (!(stuk >= 1 && stuk <= stukken)) throw new Error('Gebruik: node test.js 2/4');
@@ -71,7 +82,7 @@ function voer(t) {
 
 /** Expres kapotte modellen: elke toets moet ze ook echt afkeuren. */
 function foutModel(k) {
-  const basis = { vorm: 'hart', schalen: 3, lengte: 400 };
+  const basis = { vorm: 'hart', schalen: 3, lengte: 400, gelijkDicht: k === 'uitstek' || k === 'geenblok' };
   const o = ontwerp(basis, { afwijking: { eruit: 0.6, overlap: 0.1, dun: 0.45 }[k] ?? 0 });
   const nodig = { ...o.instellingen }, d = o.delen, punten = (q) => new Set(q.driehoeken);
   let verwacht;
@@ -87,6 +98,10 @@ function foutModel(k) {
   if (k === 'lip') { const q = d.at(-1), X = [...punten(q)].map((p) => p[0]), Y = [...punten(q)].map((p) => p[1]), mx = (Math.min(...X) + Math.max(...X)) / 2, my = (Math.min(...Y) + Math.max(...Y)) / 2; for (const p of punten(q)) if (p[2] > 3.01) { p[0] = mx + (p[0] - mx) * 0.95; p[1] = my + (p[1] - my) * 0.95; } verwacht = 'dop houdt niet'; }
   if (k === 'spits') { const q = d[2], L = Math.max(...q.driehoeken.map((p) => p[2])), v = q.driehoeken.filter((p) => p[2] === L), m = [0, 1].map((c) => v.reduce((a, p) => a + p[c], 0) / v.length); for (const p of new Set(v)) for (const c of [0, 1]) p[c] = m[c] + (p[c] - m[c]) * 0.3; verwacht = 'punt te spits'; }
   if (k === 'stekel') { const q = d[1].driehoeken, L = Math.max(...q.map((p) => p[2])), v = q.find((p) => p[2] === L), [x, y] = v; for (const p of new Set(q)) if (p[2] === L && p[0] === x && p[1] === y) p[2] += 3; verwacht = 'punt te spits'; }
+  // gelijkDicht: gewoon model voor gelijk uitgeven, gelijk model voor gewoon, en de dop zonder blokje eronder
+  if (k === 'inham') { nodig.gelijkDicht = true; verwacht = 'mm onder de rand'; }
+  if (k === 'uitstek') { nodig.gelijkDicht = false; verwacht = 'mm hoger'; }
+  if (k === 'geenblok') { d[d.length - 1] = ontwerp({ ...basis, gelijkDicht: false, maat: o.maten.breed }).delen.at(-1); nodig.maat = o.maten.breed; verwacht = 'mm2 van de dop'; }
   const r = toets(naarSTL(d), nodig);
   return { ok: !r.ok && r.fouten.some((f) => f.includes(verwacht)), fouten: r.fouten, verwacht };
 }
@@ -132,6 +147,7 @@ if (!isMainThread) {
   zeg(weigert({ maat: 20 }, 'pas vanaf'), 'te kleine maat wordt geweigerd');
   zeg(weigert({ stopHelling: 0.1 }, 'stopHelling') && weigert({ stopHelling: 0.01 }, 'stopHelling') && weigert({ stopHelling: 'veel' }, 'stopHelling'), 'te steile, te vlakke of onleesbare stop wordt geweigerd');
   zeg(weigert({ klikGroef: 0.8 }, 'klikGroef') && weigert({ klikGroef: 0.2 }, 'klikGroef'), 'te diepe of te ondiepe klik wordt geweigerd');
+  zeg(STANDAARD.gelijkDicht === false && weigert({ gelijkDicht: true, dop: false }, 'met de dop') && weigert({ gelijkDicht: true, conus: 0.25, schalen: 7, lengte: 700 }, 'vaste stop') && weigert({ gelijkDicht: true, lengte: 920 }, 'hoog') && !weigert({ lengte: 920 }, 'hoog'), 'gelijkDicht staat standaard uit en wordt geweigerd zonder dop, zonder vaste stop of boven 180 mm');
   zeg(weigert({ naam: '🦄' }, 'kan nog niet'), 'plaatje in de naam wordt geweigerd met uitleg');
   const zelfde = (a, b) => Buffer.compare(naarSTL(ontwerp({ vorm: 'rond', naam: a }).delen), naarSTL(ontwerp({ vorm: 'rond', naam: b }).delen)) === 0;
   zeg(['❤️', '❤', '♡', '💙', '💖', '🖤', '🤍', '🧡', '🩷', '❣️'].every((h) => schoneNaam(`Noor ${h}`) === 'Noor ♥') && zelfde('Noor ❤️', 'Noor ♥'), 'elk hartje van een telefoon wordt het gewone hart');

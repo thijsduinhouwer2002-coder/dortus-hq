@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-rekenaar-20261223T141541",
+   "namespace": "dortus",
+   "value": "Flick Maker kern: 'vlak niet te vullen' kwam door overlappende kliklippen (alleen hoekpunten vergeleken); een toets op elke hele maat vond daarna nog drie randgevallen (platte driehoeken, weggevallen lijntjes onder de dop). Alleen hoekpunten vergelijken is nooit genoeg voor afstand tussen veelhoeken.",
+   "tags": [
+    "rekenaar"
+   ],
+   "createdAt": 1798035342261,
+   "updatedAt": 1798035342261
+  }
+ ]
+}

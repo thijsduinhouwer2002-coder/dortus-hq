@@ -30,3 +30,17 @@ Printindruk: de film zegt of suggereert nergens dat wij printten. Elke render he
 2:25 cijfers op de strook onleesbaar, witte bogen rommelig · 0:49 de 3D-cursor zelf is niet te zien · 2:17 alleen scharniertest; de schouders zijn kogels en vragen Fit test: ball · 1:10 "wherever you click" liever "wherever it fits" · 4:53 tot 5:04 stil draaiend venster, alleen nuttig met eindscherm.
 ## Niet gecontroleerd
 De film in beweging (tempo, haperingen, overgangen), de stappen zelf in Blender, kijkgedrag, Engels door een moedertaalspreker, lengte van de avatar voor en na schalen (1,5 m en 30 cm). Vergeleken met drie YouTube-miniaturen over VRoid en VRChat printen: die tonen model en resultaat meteen; de films zelf niet bekeken. Blinde test van de miniatuur: uitslag niet gezien.
+
+# D21 nakeuring van `d22/vroid-zonderstem.mp4` (298,3 s), wo 23 dec 2026, zelfde keurder
+**Akkoord: ja. Cijfer 8.** GEZIEN: 169 stilstaande beelden, alle 62 ondertitels minstens twee keer. Niets blokkeert meer.
+1. Startkubus en zoomen: weg. 0:27 kubus en H, 0:31 voorbeeld geladen, 0:33 kader op View, 0:35 tot 0:37 zoom.
+2. Verdwenen voorbeeld: weg. 1:24 File, New, General en H; 1:28 Import.
+3. Ctrl+A: weg. 1:51 S en 0.2, 1:56 tot 1:59 menu met kader om All Transforms, 2:00 kader op View, 2:03 groot in beeld.
+4. Opslaan: weg. 2:33 en 4:18; kader om Export STL op 4:20. De map `click_joints` naast het bestand klopt met `exporteer.py`.
+5. Thin clothing: weg. 2:15 kader om de keuze, Add thickness staat echt aan; de foute zin op 3:08 is eruit.
+6. Knie: weg. 3:54 grijs op 125 graden, 3:55 rood op 146 bij "Go past the stop".
+7. Betaald: weg. 0:11, 1:08 en 4:32. Geen prijs of korting in beeld.
+8. Opening: weg. 0:00 render met "3D render", 0:04 buigende knie zonder panelen, deel 1 begint op 0:15.
+Leestijd nagerekend: hoogste 16,8 tekens per seconde. "Body_gesloten" staat niet meer groot in beeld (3:01), alleen nog klein in Blender. Geen nieuwe fouten, geen printindruk.
+Kan later: 1:07 herhaalt de plaat van 0:00; op 2:33 is Export STL zelf niet te zien (de tekst zegt wel "lower in the panel"); strook en figuur komen in dezelfde map.
+Niet gecontroleerd: de film in beweging, de stappen in Blender, de blinde test van de miniatuur.

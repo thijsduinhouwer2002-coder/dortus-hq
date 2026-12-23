@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-bindfilm-20261223T163332",
+   "namespace": "dortus",
+   "value": "Filmmontage: zet stappen die het opnamescript buiten beeld doet (op het lijf klikken, terug naar Object Mode, origineel verbergen) altijd als toets in beeld, en reken zin plus toets samen op 17 tekens per seconde",
+   "tags": [
+    "bindfilm"
+   ],
+   "createdAt": 1798043613854,
+   "updatedAt": 1798043613854
+  }
+ ]
+}

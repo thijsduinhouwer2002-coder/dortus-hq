@@ -21,9 +21,9 @@ export const GREPEN = {
         d = Math.min(d, rond(kant - 2.2 * s, Math.min(tussen(z, 0, 4.5 * s), tussen(z, H - 4.5 * s, H)), 1.6));
         // dwarsstang, breder naar de punten
         d = smelt(d, rond(rond(Math.abs(x) - W, top - h - z, 3) * 0.8, rond(Math.abs(y) - dik, z - top, 2), 2.5), 3);
-        // ronde schijf met kruis
-        const q = hyp(x, z + 17 * s), kruis = Math.max(q - 12.5 * s, Math.min(Math.abs(x), Math.abs(z + 17 * s)) - 1.6 * s - 0.16 * q);
-        const diep = 8.5 * s + Math.min(1.4, Math.max(0, 1.4 - Math.max(kruis, 0))) + Math.min(1.4, Math.max(0, q - 14.5 * s));
+        // ronde schijf met een rand en een gladde ronde steen in het midden; expres geen kruis, ster of ander teken
+        const q = hyp(x, z + 17 * s), steen = Math.max(0, q - 6.5 * s);
+        const diep = 8.5 * s + Math.max(0, 1.4 - steen) + klem(q - 14.5 * s, 0, 1.4);
         return Math.min(d, rond(q - R, (Math.abs(y) - diep) * 0.75, 2));
       };
     },

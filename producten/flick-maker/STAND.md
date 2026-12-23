@@ -19,6 +19,7 @@
 
 - `node test.js`: 177 modellen, 0 fout, 10 van 10 vormen (gedraaid in acht stukken, hooguit 0,6 GB).
 - `node toets-maten.js`: 2171 modellen op hele maten, 11 vormen, 0 fout. Duurt samen ruim 20 minuten.
+- **17:15:** nieuwe instelling `gelijkDicht` (standaard uit, zie `LEESMIJ.md`); bestanden zonder die instelling zijn op de byte gelijk. `test.js` nu 252 modellen, 0 fout.
 - Geen toets verruimd. Nieuw erbij: elke hele maat, spitse kop, de twee knoppen, telefoontekens. `test.js` draait nu met twee werkers en kan in stukken (`node test.js 2/8`).
 - De testers kunnen `testpakket/maak.js` gewoon blijven gebruiken, ook met de twee nieuwe knoppen. De tabel in `testpakket/ANTWOORDEN.md` noemt nog de oude weg.
 - **Scherp blijft:** de staande hoeken van bliksem (26 graden), maan (50), boom (55) en ster (56), langs elke schaal. Voor kinderen eerst kling, rond, zeshoek of hart.

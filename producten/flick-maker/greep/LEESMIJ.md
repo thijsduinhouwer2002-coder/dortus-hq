@@ -15,6 +15,8 @@ const stl = naarSTL(g.delen);   // staat al in printstand
 - **Naam:** letters 13,8 tot 20 mm hoog bij korte namen, minstens 6,5 mm. Past hij niet, dan volgt een duidelijke fout.
 - `cel: 0.5` is de echte kwaliteit, `cel: 1` is een snel voorbeeld voor het scherm. Zet het rekenen in de browser in een Worker.
 
+**Knop van de ridder (23 dec, 16:20):** het kruis leek op het IJzeren Kruis en is vervangen door een gladde ronde steen in een rand. Zet er geen kruis, ster of ander teken voor terug.
+
 ## In elkaar zetten
 Eerst de dop in de koker klikken, dan koker met dop in de greep schuiven en lijmen. Hij zit er 34 mm in (kind 30), volgens de `aansluiting` van kern. De hand houdt dus de greep vast en niet de koker; daardoor blijft de koker als kling zichtbaar.
 

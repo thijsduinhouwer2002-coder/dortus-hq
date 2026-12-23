@@ -27,7 +27,7 @@ STEP 2. PRINT one blade (A, B or C) and 3-grip-hero. The grip fits all three.
 STEP 3. PUT IT TOGETHER. Try everything without glue first.
 1. Push the blade sections up from below, one at a time, until all of them
    move. Slide them back in and press the cap into the bottom.
-   The inner sections stay about 10 mm out. That's normal.
+   The second section stays about 10 mm out. That's normal.
 2. Put a little super glue inside the grip, low down, and push the blade in,
    cap first. Keep glue off the inner sections. Let it dry for a day.
 3. Pull on the blade. It must not move in the grip. Only then flick it, at an
