@@ -1,0 +1,13 @@
+schema_version = "1.0.0"
+id = "mimic_maker"
+version = "1.0.0"
+name = "Mimic Maker"
+tagline = "Turn any prop into a biting monster, rigged and animated"
+maintainer = "Dortus <thijs@dortus.com>"
+type = "add-on"
+tags = ["Animation", "Rigging", "Game Engine"]
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+files = "Export your mimics as GLB or FBX"
