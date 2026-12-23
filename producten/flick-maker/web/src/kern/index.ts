@@ -14,30 +14,35 @@ export * from "./types";
  */
 
 type Point = [number, number, number];
-type Source = Shape & { vorm: keyof typeof VORMEN; colors: [string, string]; extra?: { maat: number; letterDiepte: number } };
+type Source = Shape & { vorm: keyof typeof VORMEN; colors: [string, string]; extra?: { maat: number; letterDiepte?: number } };
 
 /** Alleen vormen met een greep die in een hand past. Poot, bliksem en boom worden 7 tot 11 cm breed. */
 const sources: Source[] = [
   {
-    id: "sword", name: "Sword", vorm: "kling", colors: ["#f06a3a", "#ffcd5c"],
-    icon: "M12 1.5 14.6 5v9.5h4v2.6h-4.8V22h-3.600v-4.900H5.400v-2.600h4V5z",
+    id: "blade", name: "Blade", vorm: "kling", colors: ["#f06a3a", "#ffcd5c"], icon: outline("kling"),
   },
   {
-    id: "staff", name: "Staff", vorm: "rond", colors: ["#2f7de0", "#8fe3f2"],
-    icon: "M12 2a4 4 0 0 1 2 7.500V22h-4V9.500A4 4 0 0 1 12 2z",
+    id: "staff", name: "Staff", vorm: "rond", colors: ["#2f7de0", "#8fe3f2"], icon: outline("rond"),
   },
-  { id: "heart", name: "Heart", vorm: "hart", colors: ["#d81e4e", "#ff9db4"], icon: outline("hart"), showEnd: true },
+  { id: "heart", name: "Heart", vorm: "hart", colors: ["#d81e4e", "#ff9db4"], icon: outline("hart"), showEnd: true, extra: { maat: 50 } },
   {
     id: "star", name: "Star", vorm: "ster", colors: ["#7a3fe0", "#ffc94d"], icon: outline("ster"), showEnd: true,
     // Op de standaardmaat lopen de letters in de kuil tussen twee punten door elkaar.
-    extra: { maat: 50, letterDiepte: 0.6 },
+    extra: { maat: 52, letterDiepte: 0.6 },
   },
-  { id: "clover", name: "Clover", vorm: "klaver", colors: ["#1f8f4d", "#b5e868"], icon: outline("klaver"), showEnd: true },
+  { id: "clover", name: "Clover", vorm: "klaver", colors: ["#1f8f4d", "#b5e868"], icon: outline("klaver"), showEnd: true, extra: { maat: 50 } },
   { id: "crystal", name: "Crystal", vorm: "zeshoek", colors: ["#1aa3a3", "#d3b8ff"], icon: outline("zeshoek") },
 ];
 export const shapes: Shape[] = sources;
 
 const LENGTH: Record<SizeId, number> = { small: 470, medium: 600, large: 770 };
+const PIECES = 6;
+/**
+ * Met zes delen blijft er van een hart, ster of klaver in het midden alleen een streepje over.
+ * Met vier delen is de punt nog echt een hartje. Hij wordt wel korter: elk deel past net op een bed van 180 mm.
+ */
+const SHORT_LENGTH: Record<SizeId, number> = { small: 350, medium: 450, large: 540 };
+const SHORT_PIECES = 4;
 export const GAP: Record<FitId, number> = { tight: 0.3, normal: 0.4, loose: 0.5 };
 
 /** Zo ver blijven de delen op het scherm van klemmen af, in mm speling. */
@@ -54,7 +59,10 @@ export function build({ shape, text, size, fit }: Options): Flick {
   const { name, skipped } = readable(text);
   let made: ReturnType<typeof ontwerp>;
   try {
-    made = ontwerp({ vorm: source.vorm, naam: name, lengte: LENGTH[size], speling: GAP[fit], ...source.extra });
+    made = ontwerp({
+      vorm: source.vorm, naam: name, lengte: (source.showEnd ? SHORT_LENGTH : LENGTH)[size],
+      schalen: source.showEnd ? SHORT_PIECES : PIECES, speling: GAP[fit], ...source.extra,
+    });
   } catch (error) {
     if (error instanceof Error && error.message.includes("past niet leesbaar")) throw new NameTooLong(error.message);
     throw error;
@@ -72,6 +80,12 @@ export function build({ shape, text, size, fit }: Options): Flick {
   const handle = parts[0]!;
   if (name) handle.accent = findLetters(handle, height, made.maten.helling);
 
+  handle.accentColor = "#ffd76a";
+  // De kopse kant krijgt een lichte kleur, daaraan herken je de vorm als hij open is.
+  const tip = parts[count - 1]!;
+  tip.accent = findTop(tip);
+  tip.accentColor = "#fff6e0";
+
   const turn = turnToFront(handle);
   const [asideX, asideY] = made.dopVerschuiving as [number, number];
   const lift = CAP_PLUG + 0.2;
@@ -83,6 +97,7 @@ export function build({ shape, text, size, fit }: Options): Flick {
       for (let i = 1; i < count; i++) result[parts[i]!.name] = place(turn, 0, 0, lift + extended * (i * slide - lift));
       return result;
     },
+    turn,
     clearance: gap,
     closedLength: CAP_PLATE + CAP_PLUG + height,
     openLength: CAP_PLATE + made.maten.totaal,
@@ -149,6 +164,16 @@ function findLetters({ positions: p, indices }: Part, height: number, slope: num
     const last = ranges.at(-1);
     if (last && last[1] === t) last[1] = t + 3;
     else ranges.push([t, t + 3]);
+  }
+  return ranges;
+}
+
+/** De platte bovenkant van het binnenste deel. */
+function findTop({ positions: p, indices }: Part): [number, number][] {
+  const height = p.reduce((high, v, i) => (i % 3 === 2 ? Math.max(high, v) : high), 0);
+  const ranges: [number, number][] = [];
+  for (let t = 0; t < indices.length; t += 3) {
+    if ([0, 1, 2].every((k) => p[indices[t + k]! * 3 + 2]! > height - 1e-3)) ranges.push([t, t + 3]);
   }
   return ranges;
 }

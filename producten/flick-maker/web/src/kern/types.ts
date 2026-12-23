@@ -6,7 +6,7 @@ export type Shape = {
   name: string;
   /** SVG-pad in een vlak van 24 x 24, voor de keuzeknop. */
   icon: string;
-  /** Is de vorm vooral aan de kopse kant te zien, zoals een hart, dan kijkt het beeld daar meer tegenaan. */
+  /** Is de vorm vooral aan de kopse kant te zien, zoals een hart, dan wijst die open naar de kijker. */
   showEnd?: boolean;
 };
 
@@ -28,6 +28,8 @@ export type Flick = {
    * De matrix verplaatst een onderdeel vanaf zijn plek op het printbed.
    */
   pose(extended: number): Record<string, Matrix>;
+  /** Zoveel is hij om zijn lengteas gedraaid om de naam naar voren te krijgen, in radialen. */
+  turn: number;
   /** Ruimte tussen de delen op het printbed, in mm. */
   clearance: number;
   closedLength: number;

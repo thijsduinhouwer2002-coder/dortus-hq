@@ -74,6 +74,13 @@ h1 {
   font-size: 15px;
 }
 
+.tagline {
+  display: none;
+  width: 100%;
+  margin: 0;
+  font-size: 15px;
+}
+
 .actions {
   position: absolute;
   inset: auto 0 20px;
@@ -303,6 +310,10 @@ fieldset label:has(:focus-visible) {
 
   .promise {
     display: none;
+  }
+
+  .tagline {
+    display: block;
   }
 
   .shapes label {

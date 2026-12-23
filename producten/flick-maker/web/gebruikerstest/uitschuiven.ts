@@ -18,11 +18,11 @@ export function klemmen(stukken: Shell[], krapper = 0): Klem[] {
     .map((s) => ({ boom: new Tree(s.triangles), maat: maat(s.triangles) }))
     .sort((a, b) => b.maat.size[0]! * b.maat.size[1]! - a.maat.size[0]! * a.maat.size[1]!);
   const uit: Klem[] = [];
-  for (let i = 0; i + 1 < rij.length; i++) {
-    const buiten = rij[i]!, binnen = rij[i + 1]!;
-    // Alleen stukken die echt in elkaar zitten; een los passtuk ernaast telt niet mee.
-    const erin = [0, 1].every((k) => binnen.maat.min[k]! >= buiten.maat.min[k]! && binnen.maat.max[k]! <= buiten.maat.max[k]!);
-    if (!erin) continue;
+  for (const [i, binnen] of rij.entries()) {
+    // Het krapste stuk dat er echt omheen zit. Een losse dop of passtuk ernaast telt zo niet mee.
+    const buiten = rij.slice(0, i).reverse().find((b) =>
+      [0, 1].every((k) => binnen.maat.min[k]! >= b.maat.min[k]! && binnen.maat.max[k]! <= b.maat.max[k]!));
+    if (!buiten) continue;
     const top = buiten.maat.max[2]! - binnen.maat.min[2]!;
     const kopie = binnen.boom.clone();
     const klemt = (z: number) => {
