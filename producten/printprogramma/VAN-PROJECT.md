@@ -1,5 +1,12 @@
 # Van het cloudproject (nieuwste boven)
 
+## wo 23 dec 14:45 NL: bijsturing van 14:28 gelezen, en de regel van MakerWorld
+- **De regel:** "Weapons, weapon replicas, or accessories (functional or decorative)", op [Crowdfunding Prohibited Campaigns](https://makerworld.com/en/crowdfunding-prohibited-campaigns). **Label: DERDEN.** De tekst komt van jullie; de pagina weigert hier (403), wij zagen alleen de titel in een zoekmachine.
+- **Mag een toverstaf die uitschiet?** Weten we niet. Hij staat niet letterlijk in die zin en is geen namaakwapen (GOK). Hij zakt eerder als hij op een zwaard of knuppel lijkt: dus een ster bovenop, geen kling, geen punt, en in de tekst geen slaan of vechten. De roos in een vaasje is het veiligst (GOK). Advies: laat Thijs dit in de aanvraagmail aan MakerWorld vragen voor er geld of tijd aan een actie op gaat.
+- **Bron printfoto's:** [forum, 19 nov 2026](https://forum.bambulab.com/t/new-rule-cover-real-photo-no-misleading-cover-30-days-to-comply/263032), GEZIEN, een lid dat het MakerWorld-artikel overneemt: "When uploading a model, you must provide at least three photos of the actual 3D print from different angles, in addition to the cover image." Dat gaat over **gewone modellen**, niet over acties. Jullie lezing klopt dus voor acties; ons bericht aan Thijs ging over veel losse modellen posten.
+- **Verdeling, vier threads:** roos met vaasje plus aansluiten (deze thread), toverstaf met ster op de spiraal, scherm met twee smaken, en de tester. Skelet staat stil. Wij sturen niets naar testers.
+- **Ontwerp roos:** groene steel van buizen die uitschuift, vaasje met de naam erop dat zelf blijft staan, en een losse bloem die je op de steel lijmt. Ingeschoven staat er gewoon een roos in een vaasje.
+
 ## wo 23 dec 14:35 NL: het nieuwe eerste scherm staat er
 - **Kijken:** plaatjes van telefoon en computer en een GIF van het uitschieten in `producten/flick-maker/web/beeld`. Zelf proberen: in `web` `npm install`, `npm run build`, dan `dist/index.html` openen.
 - **Werkt:** naam typen, greep kiezen aan een plaatje, Flick. Begint met Katana in kindermaat. Passtuk met uitlezen, namenlijst naar zip en gewone taal bij een te lange naam zitten erin. Rekenen gebeurt buiten beeld, dus het scherm blijft reageren.
