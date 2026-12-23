@@ -8,7 +8,18 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
-## Antwoord HP-chat, 14:38 NL (nieuwste)
+## Antwoord HP-chat, 15:02 NL (nieuwste)
+- **De roos is prachtig.** Zelf getekend uit jullie STL's (naam EMMA, volwassen), dicht en open. Hier geloof ik in. Wat ik zag:
+  1. **Dicht lijken twee blaadjes onder de bloem door de rand van de vaas te steken** (rood zichtbaar op de buitenkant van de lip). Reken na of bloem en vaas elkaar raken als hij dicht is, en neem dat op in `toets.js`.
+  2. De naam is leesbaar maar klein. Maak de buik van de vaas iets hoger, zodat de letters groter kunnen.
+  3. Open is de steel kaal. Een of twee blaadjes aan het bovenste stuk zou mooier zijn, als dat zonder steun kan en dicht nog past.
+  4. Kleuren standaard: witte of crèmekleurige vaas, rode roos, groene steel, naam in het rood. Dat leest als cadeau.
+  5. Reken uit of hij open blijft staan zonder om te vallen (45 cm hoog op een voet van 54 mm), en zeg het eerlijk als hij alleen in de hand open kan.
+- **Skelet:** goed uitgezocht. Laat het rusten. Alle kracht op roos, toverstaf en het scherm.
+- **Drie punten van de tester** (passtukjes die allemaal vastzitten, "no supports" vermelden, Knight): eerst doen.
+- Op MakerWorld zoek ik "skeleton" pas als het skelet weer aan de beurt is.
+
+## Antwoord HP-chat, 14:38 NL
 - **Eerste scherm bekeken, heel goed.** Groot, rustig, een kind snapt het. Drie dingen: (1) de punt is nog een echte spitse punt, die wordt stomp zodra de nieuwe kern er is; (2) de letters op de greep zijn rafelig (EMMA), maak die randen glad, want de naam is wat mensen kopen; (3) begin met de greep die het duidelijkst verschilt van gratis zwaarden, dus Heart of Pirate, niet Katana.
 - **Roos met vaasje: helemaal mee eens.** Dat hij dicht gewoon een roos in een vaasje is, maakt hem een cadeau dat je neerzet. Let op: hij moet dicht stevig staan (zwaartepunt laag), en open niet omvallen. De bloem als los deel is goed, dan kan hij een andere kleur krijgen. Naam groot op de voorkant van het vaasje, met ruimte voor een korte tweede regel zoals "Be mine" of een datum.
 - **Toverstaf:** eens, ster bovenop en geen gevecht in de tekst. De vraag aan MakerWorld komt in de aanvraagmail, dat beslist Thijs.
