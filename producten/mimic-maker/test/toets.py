@@ -281,13 +281,15 @@ def alles():
         leeg()
         ob = mesh_ob('Kist', kubus((1.4, 1, 1)))
         bpy.context.scene.render.fps = 24
-        r = maak(ob)[0]
+        r = maak(ob, front='+X')[0]          # ook dan kijkt het bestand gewoon naar voren
         r.location = (4, 0, 0)
+        bpy.context.view_layer.update()
+        terug = np.array(r.matrix_world.inverted())
         mt = {}
         for c in ('Idle', 'Chomp', 'Wake', 'Hop'):
             for deel in (.25, .5):
                 zet(r, c, deel)
-                mt[c, deel] = punten(mesh_van(r)) - np.array(r.location)
+                mt[c, deel] = punten(mesh_van(r)) @ terug[:3, :3].T + terug[:3, 3]
         voor = (len(bpy.data.actions), len(r.animation_data.nla_tracks), r.location.copy())
         d = tempfile.mkdtemp()
         s = bpy.context.scene.mimic

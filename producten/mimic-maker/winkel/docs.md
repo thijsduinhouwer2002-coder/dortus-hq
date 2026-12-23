@@ -39,6 +39,7 @@ Wake, Hop, Chomp and Hurt end in the first pose of Idle. Hide ends in Disguise. 
 Hop stays on the spot: move the mimic from your own code. The bite in Chomp lands at about half the clip.
 
 ## Good to know
+- In the file every mimic looks the same way, whatever you picked under Front: +Z in a GLB file.
 - Works best on props with some body: chests, crates, barrels, furniture, pots, fridges, cars. On very thin things, like a lamp post or a bare tree, the mouth is tiny. The add-on tells you.
 - A flat plane can't get a mouth.
 - Two things inside one mesh: only the biggest one gets the mouth, the other is cut too. Split them first (Edit Mode, P, By Loose Parts).

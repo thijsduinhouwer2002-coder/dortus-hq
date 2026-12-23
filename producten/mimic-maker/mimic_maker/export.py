@@ -3,6 +3,7 @@
 import os
 import re
 import bpy
+from mathutils import Matrix
 from . import clips
 
 
@@ -47,8 +48,8 @@ def export(context, rig, folder, kind):
         for o in [rig] + meshes:
             o.select_set(True)
         vl.objects.active = rig
-        # the mimic stands on the zero point in the file, that is what a game wants
-        rig.location = (0, 0, 0)
+        # in the file every mimic stands on the zero point and looks the same way, that is what a game wants
+        rig.matrix_world = Matrix.Diagonal((*rig.matrix_world.to_scale(), 1))
         vl.update()
         if kind == 'GLB':
             bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', use_selection=True, export_animations=True,
