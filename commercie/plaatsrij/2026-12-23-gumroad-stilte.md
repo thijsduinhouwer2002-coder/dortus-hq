@@ -88,4 +88,4 @@ De knop zegt $13.30, een Europeaan betaalt tot 21% meer. Dat staat al op de pagi
 - **Voor de teller:** deze ronde één keer de kassa met product geopend, en één keer leeg. Met de keer hierboven dus 2 eigen openingen op 23 dec; trek die eraf.
 
 ## Koopknoppen op dortus.com
-81 pagina's met een winkellink op telefoonmaat nagelopen. De fout van Click Cuts zat nergens anders in de bovenste knop. Click Cuts staat live sinds 23:26 NL (dortus #135). Klaar in dortus #136: Koreaanse en twee Chinese avatarpagina's (eerste winkelknop stond 2400 tot 2800 pixels diep) en de onderste bundelknop van Click Bind. Click Bind, de bundel en Split Pro hebben geen versies, dus daar hoeft geen `option=` in de link.
+81 pagina's met een winkellink op telefoonmaat nagelopen. De fout van Click Cuts zat nergens anders in de bovenste knop. Click Cuts staat live sinds 23:26 NL (dortus #135). Ook live sinds 23:38 NL (dortus #136): Koreaanse en twee Chinese avatarpagina's (eerste winkelknop stond 2400 tot 2800 pixels diep) en de onderste bundelknop van Click Bind. Click Bind, de bundel en Split Pro hebben geen versies, dus daar hoeft geen `option=` in de link.
