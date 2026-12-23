@@ -20,6 +20,8 @@ export type Bone = {
   parent: number;
   /** Stand in de wereld in de ruststand. */
   rest: Float32Array;
+  /** Nummer in `nodes` van het GLB- of VRM-bestand. Ontbreekt bij FBX en zelfgemaakte figuren. */
+  node?: number;
 };
 
 export type Kind = "body" | "face" | "hair" | "clothes" | "other";
