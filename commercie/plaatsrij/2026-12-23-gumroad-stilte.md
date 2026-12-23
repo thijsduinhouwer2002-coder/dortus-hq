@@ -1,0 +1,62 @@
+# Gumroad stil: oorzaak en plakteksten · wo 23 dec 2026, 23:45 NL · NIETS geplaatst
+
+**Uitslag:** te weinig bezoek is de beste verklaring, geen bewezen storing. Rond 13 bezoeken per dag en 1 betaalde verkoop per 100 bezoeken geeft ongeveer één verkoop per 7 tot 8 dagen. De laatste betaalde Gumroad-verkoop was 16 dec, dus 7,3 dagen geleden.
+
+## De cijfers (alle producten samen, uit `meters/winkels-2026-12-22.md` en `organisatie/meten/verkopen.csv`)
+| Periode | Bezoeken op Gumroad | Per dag | Betaalde verkopen |
+|---|---|---|---|
+| 2 t/m 6 dec | 160 | 32 | 1 |
+| 14 t/m 16 dec | 51 | 17 | 2 |
+| 17 t/m 21 dec | 67 | 13 | 0 |
+| 21 nov t/m 21 dec | 699 | 23 | 7 |
+
+- **Toeval?** Ja, dat kan goed. 7 verkopen in 31 dagen: 20% kans op 7 stille dagen. Reken je met het lagere bezoek (67 bezoeken, 1 op 100), dan is 0 verkopen 51% kans. Dit sluit een echte daling niet uit.
+- **Bezoek van 22 en 23 dec:** niet gezien, staat achter de inlog.
+- **Winkels samen:** de teller ging van 9 naar 12, maar dat zijn drie oudere verkopen die later zijn geteld (Superhive 2 en 13 dec, BOOTH 19 dec). Geen nieuwe opleving.
+
+## Zelf bekeken als koper (23 dec, ingebouwde browser, telefoonmaat, niet ingelogd, niets gekocht)
+- Kassa van Pro Personal opent. $19 min XMAS30 is $13.30, plus $2.79 btw voor Nederland: $16.09. PayPal, kaart en een Google Pay-onderdeel laden. **Niet getest: een echte betaling.** Sinds de wijziging van 16 dec 18:00 is er ook geen betaalde Gumroad-verkoop die dat bewijst.
+- Dit was één kassa-opening van ons. Trek die van de telling van 23 dec af.
+- **Zonder voorgekozen versie staat op de roze knop "Choose an option".** Met `option=` in de link staat er "I want this!". Gezien bij Click Cuts. Op dortus.com misten alle 54 links naar Click Cuts die keuze.
+- **/click-cuts/ op dortus.com:** beide koopknoppen bovenaan sprongen naar beneden in de pagina. De eerste echte winkellink stond op een telefoon 12.000 beeldpunten lager. Terwijl juist hier de twee betaalde verkopen met bron dortus.com vandaan komen (5 koopkliks, 13 t/m 18 dec).
+- De kassa vraagt "Add a tip?" bij software.
+
+## Doen, op volgorde
+### 1. Click Cuts: één keuze (kan nu)
+Product > Versions: verwijder **Supporter** ($29, zelfde download). Beide betaalde verkopen waren onder of op $19, dus niet Supporter. Standard blijft $19. Kijk daarna zonder `option=` in een venster zonder inlog: staat er nog "Choose an option", zeg dat dan in het logboek. Of Gumroad één versie vanzelf kiest, weet ik niet.
+
+### 2. Fooi uit (kan nu)
+Checkout > Form: zet de vraag om een fooi uit, als die schakelaar er staat (niet gezien, wij waren niet ingelogd).
+
+### 3. Click Cuts, alinea onder de eerste zin (kan nu)
+Plak direct onder "Click Cuts is a Blender add-on that splits [...] part numbers." en zet de belastingzin eronder:
+```
+Pick your printer and click Split to fit. It plans all the cuts for you. Most slicers cut one plane at a time. If it doesn't work for you, you have 14 days to get your money back.
+```
+Waarom: op een telefoon zie je maar ongeveer 400 beeldpunten tekst voor "Read more". Nu gaat die plek naar belasting en een uitleg bij het plaatje.
+
+**Extra, onder "Pick your printer. Click once.", na de vier stappen (eerste zin vet):**
+```
+Want to split a figure STL with pegs? Click Cuts makes printed pins (pegs) with matching holes where there is room, and exports one STL per part. It cuts along straight lines first. Want the cut at the neck or shoulder? Click that part and draw the line yourself.
+```
+De woorden "split figure STL with pegs" komen uit een betaalde klus van een klant bij een ander (`nachtwerk/JURY.md`). Gebruik ze als zoekwoorden, niet als citaat over ons. Gumroad zoekt ook in de beschrijving.
+
+### 4. Click Joints Pro (tegelijk met het weghalen van de korting, zo 27 dec 07:00)
+Eén keer wijzigen, zodat de vergelijking van deze week niet nog eens verandert.
+a. Haal weg: `30% off Personal and Studio through December 26. Already applied at checkout.`
+b. Plak op die plek (eerste zin vet):
+```
+Already use the free version? There you place one joint at a time. Pro reads your character's rig and places the joints in one click. It adds hinges with end stops for elbows and knees, and small fit tests for your printer. Results vary by model.
+```
+c. Zet de alinea "Read about it in Digital Production [...]" daar direct onder, en de belastingzin daar weer onder.
+d. Onder "Your character, in parts that move." haal weg (staat al bij "Will it work on yours?"):
+```
+On another, the one in the gallery, it placed 8 and skipped the neck, so the head stays fixed.
+```
+Waarom: gratis gebruikers zijn onze grootste groep (1.317 downloads) en het verschil met gratis staat nu pas onder "Pick yours.".
+
+## Prijs: niet veranderen
+7 van de 10 Pro-verkopen gingen zonder korting. De 30% korting gaf t/m 23 dec geen betaalde Gumroad-verkoop. Een lagere prijs heeft dus geen steun in onze cijfers. Dat is te weinig om een hogere prijs te bewijzen. Na 26 dec gewoon terug naar $19 en $49.
+
+## De grootste hefboom
+Gumroad toont ons nog niet in zijn eigen winkelzoeker (Discover). Op 22 dec stond het saldo op $97.24, en $100 is nodig. **Eén gewone kaartverkoop is genoeg; via onze PayPal-koppeling telt niet mee** (`m58-discover-2312.md`). Daarna volgt een controle van gemiddeld 3 weken. Niet zelf kopen en niet via bekenden: dat kan de controle laten mislukken.
