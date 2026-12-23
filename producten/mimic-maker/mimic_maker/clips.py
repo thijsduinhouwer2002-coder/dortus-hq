@@ -98,7 +98,7 @@ def above_floor(m, bend, sq, tilt, lift):
         return True
     if fits(1):
         return bend
-    lo, hi = 0, 1
+    lo, hi = -.4, 1                       # below zero: curl up, for a mouth close to the floor
     for _ in range(9):
         k = (lo + hi) / 2
         lo, hi = (k, hi) if fits(k) else (lo, k)

@@ -187,7 +187,15 @@ def vormen():
             for y in (-.45, .45):
                 kubus((.05, .05, .5), (x, y, .25))(bm)
     def zwaar(bm): bmesh.ops.create_icosphere(bm, subdivisions=7, radius=.5)
-    return {'kubus': kubus(), 'cilinder': cil, 'kegel': kegel, 'bol': bol, 'open kom': kom, 'open doos': open_doos, 'dunne stoel': stoel, 'zwaar model': zwaar}
+    def zwaar_vol(bm):                              # veel kleine vlakken die niemand kan zien
+        bmesh.ops.create_cube(bm, size=1)
+        for i in range(12):
+            bmesh.ops.create_icosphere(bm, subdivisions=5, radius=.1, matrix=Matrix.Translation(((i % 4) * .22 - .33, (i // 4) * .22 - .22, .05)))
+    def stoel_poot(bm):                             # poot begint in de zitting en komt er boven uit
+        kubus((1, 1, .2), (0, 0, .5))(bm)
+        kubus((.1, .1, 1), (.3, .3, .95))(bm)
+        kubus((.1, .1, 1), (-.3, .3, .95))(bm)
+    return {'zwaar en vol': zwaar_vol, 'stijl uit zitting': stoel_poot, 'kubus': kubus(), 'cilinder': cil, 'kegel': kegel, 'bol': bol, 'open kom': kom, 'open doos': open_doos, 'dunne stoel': stoel, 'zwaar model': zwaar}
 
 
 def alles():
@@ -355,6 +363,20 @@ def alles():
             ok(f'{soort}: {c} op {deel} staat gelijk', af < .012, round(af, 4))
 
 
+def binnenkant():
+    """In de open bek mag geen stuk van een poot of inhoud hangen."""
+    leeg()
+    r = maak(mesh_ob('z', vormen()['stijl uit zitting']))
+    ob = mesh_van(r[0])
+    zet(r[0], 'Disguise', 0)
+    me = ob.data
+    nmat = len(me.materials) - 8
+    vlees = [f for f in me.polygons if f.material_index >= nmat]
+    h = np.mean([f.center.z for f in vlees])
+    n = sum(1 for f in me.polygons if f.material_index < nmat and abs(f.center.x) < .4 and f.center.y > .2 and f.center.y < .4 and abs(f.normal.z) < .1 and abs(f.center.z - h) < .04)
+    ok('stijl uit zitting: niets in de bek', n == 0, n)
+
+
 def modellen(map_):
     for f in sorted(glob.glob(os.path.join(map_, '**', '*.gl*'), recursive=True)):
         if not f.endswith(('.glb', '.gltf')):
@@ -461,5 +483,6 @@ if os.environ.get('MIMIC_MODELLEN'):
     modellen(os.environ['MIMIC_MODELLEN'])
 else:
     meubels()
+    binnenkant()
     alles()
 print(f'KLAAR: {len(fout)} FOUT, {goed} goed, Blender {bpy.app.version_string}')

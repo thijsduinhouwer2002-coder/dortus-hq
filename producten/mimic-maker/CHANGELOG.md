@@ -1,3 +1,10 @@
+# 1.1.1 (niet uitgebracht)
+Na de tweede testronde:
+- Zware modellen met veel losse delen zijn weer snel. Een koelkast van 209.000 driehoeken kwam in 1.1.0 niet klaar.
+- Een stijl of poot die in een zitting begint, steekt niet meer in de open bek.
+- Bij een kop op een schotel komt de bek in de kop.
+- Een bril wordt netjes geweigerd in plaats van doormidden geknipt.
+
 # 1.1.0 (niet uitgebracht)
 Na de keuring van 24 december:
 - Tafels, krukken, banken en open kasten: de bek komt in het blad, niet in een poot.

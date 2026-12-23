@@ -1,7 +1,7 @@
 # Mimic Maker: getting started
 
 ## Install (one minute)
-1. Download `mimic_maker-1.1.0.zip`. Do not unzip it.
+1. Download `mimic_maker-1.1.1.zip`. Do not unzip it.
 2. Open Blender 4.2 or newer.
 3. Drag the zip file into the Blender window and click OK.
    No luck? Go to Edit > Preferences > Get Extensions, click the small arrow at the top right, choose Install from Disk, and pick the zip.

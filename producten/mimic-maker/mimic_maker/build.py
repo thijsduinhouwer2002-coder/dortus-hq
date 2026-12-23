@@ -164,7 +164,8 @@ def find_mouth(co, tris, bvh, opt):
                     r = []
                     for sg in (1, -1):
                         hit = bvh.ray_cast(Vector((x, y, H * k)), Vector((0, 0, sg)))
-                        r.append(hit[3] if hit[0] is not None else 0)
+                        # nothing above, like in a cup, is room as well
+                        r.append(hit[3] if hit[0] is not None else H * (1 - k if sg > 0 else k))
                     room.append(min(r))
                 a = s.area()
                 whole = min(1, s.solid() / .6)      # an open cabinet gives a U, and a U is no mouth
@@ -208,6 +209,9 @@ def find_mouth(co, tris, bvh, opt):
             s = s2
             break
     m.slice = s
+    thin = s.area() < .02 * np.ptp(co[:, 0]) * np.ptp(co[:, 1]) and s.solid() < .5      # like the frame of glasses
+    if thin or m.S < .06 * max(H, np.ptp(co[:, 0]), np.ptp(co[:, 1])):
+        raise MimicError("Too thin here for a mouth you can see. Move the Mouth Height slider, or turn the prop")
     m.lip = .028 * m.S * opt.lips
     # flat, wide props have a long outline: a limit on the points keeps them light
     rim = 2 * (m.w + m.d) * .9
@@ -485,37 +489,70 @@ def depth_at(bvh, m, pts, sg):
 
 def clear_inside(bm, m, bvh):
     """Legs and planks that end inside the prop would stick into the open mouth. Take them out, but only what nobody could see."""
-    faces = list(bm.faces)
-    c = np.array([f.calc_center_median() for f in faces])
-    near = np.abs(c[:, 2] - m.f(c[:, 0], c[:, 1])) < m.S
-    ids = np.flatnonzero(near)
-    ids = ids[shape.inside(m.inner, c[ids, :2])] if len(ids) else ids
-    ids = ids[shape.dist_to(m.inner, c[ids, :2]) > .03 * m.S] if len(ids) else ids
-    if not len(ids):
-        return
-    gone = []
-    # first the quick look for all: does it reach into the hollow of the mouth?
-    vs = [[v.co[:] for v in faces[i].verts] for i in ids]
-    n = np.array([len(q) for q in vs])
-    p = np.array([v for q in vs for v in q])
-    d = p[:, 2] - m.f(p[:, 0], p[:, 1])
-    at = np.concatenate([[0], np.cumsum(n)[:-1]])
-    away, up = np.minimum.reduceat(np.abs(d), at), np.add.reduceat(d, at) > 0
-    deep = np.zeros(len(ids))
-    for sg in (-1, 1):
-        pv, dep, _ = m.room[sg]
-        for k in np.array_split(np.flatnonzero(up == (sg > 0)), max(1, len(ids) // 2000)):
-            if len(k):
-                deep[k] = dep[((pv[None] - c[ids[k], None, :2]) ** 2).sum(2).argmin(1)]
-    for i in ids[away <= deep + .01 * m.S]:
-        f = faces[i]
-        p = f.calc_center_median()
+    def reaching(faces):
+        """The faces that come into the hollow of the mouth, with their half (-1 or 1)."""
+        if not faces:
+            return []
+        c = np.array([f.calc_center_median() for f in faces])
+        ids = np.flatnonzero(np.abs(c[:, 2] - m.f(c[:, 0], c[:, 1])) < m.S)
+        ids = ids[shape.inside(m.inner, c[ids, :2])] if len(ids) else ids
+        ids = ids[shape.dist_to(m.inner, c[ids, :2]) > .03 * m.S] if len(ids) else ids
+        if not len(ids):
+            return []
+        vs = [[v.co[:] for v in faces[i].verts] for i in ids]
+        n = np.array([len(q) for q in vs])
+        p = np.array([v for q in vs for v in q])
+        d = p[:, 2] - m.f(p[:, 0], p[:, 1])
+        at = np.concatenate([[0], np.cumsum(n)[:-1]])
+        away, up = np.minimum.reduceat(np.abs(d), at), np.add.reduceat(d, at) > 0
+        deep = np.zeros(len(ids))
+        for sg in (-1, 1):
+            pv, dep, _ = m.room[sg]
+            for k in np.array_split(np.flatnonzero(up == (sg > 0)), max(1, len(ids) // 2000)):
+                if len(k):
+                    deep[k] = dep[((pv[None] - c[ids[k], None, :2]) ** 2).sum(2).argmin(1)]
+        ok = away <= deep + .01 * m.S
+        return [(faces[i], 1 if u else -1) for i, u in zip(ids[ok], up[ok])]
+
+    def hidden(f, spots):
         f.normal_update()
-        spots = [p] + [p.lerp(v.co, .8) for v in f.verts]
-        if not any(bvh.ray_cast(q + n * m.S * 1e-4, w)[0] is None for w in LOOK for n in (f.normal, -f.normal) if w.dot(n) > 0 for q in spots):
-            gone.append(f)
-    if gone and len(gone) < len(faces) * .5:
-        bmesh.ops.delete(bm, geom=gone, context='FACES')
+        return not any(bvh.ray_cast(q + n * m.S * 1e-4, w)[0] is None for w in LOOK for n in (f.normal, -f.normal) if w.dot(n) > 0 for q in spots)
+
+    def sort(found):
+        """Split into faces nobody can see and faces that have to stay."""
+        gone, stay, crowd = [], [], {}
+        for f, sg in found:
+            p = f.calc_center_median()
+            if max(e.calc_length() for e in f.edges) < .04 * m.S:       # many small ones: look at a few for each spot
+                crowd.setdefault((sg, *(int(q // (m.S / 15)) for q in p)), []).append((f, sg))
+            elif hidden(f, [p] + [p.lerp(v.co, .8) for v in f.verts]):
+                gone.append(f)
+            else:
+                stay.append((f, sg))
+        for group in crowd.values():
+            step = max(1, len(group) // 4)
+            if all(hidden(f, [f.calc_center_median()]) for f, _ in group[::step]):
+                gone += [f for f, _ in group]
+            else:
+                stay += group
+        return gone, stay
+    total = len(bm.faces)
+    gone, stay = sort(reaching(list(bm.faces)))
+    # a leg that starts inside and comes out at the other end: split it just past the gums, and look again at the inner end
+    for sg in (-1, 1):
+        fs = [f for f, q in stay if q == sg]
+        if not fs or len(fs) > 5000:
+            continue
+        pv, dep, _ = m.room[sg]
+        z = m.f(pv[:, 0], pv[:, 1]) + sg * dep
+        z = (z.max() if sg > 0 else z.min()) + sg * .012 * m.S
+        fs = [f for f in fs if min(v.co.z for v in f.verts) < z < max(v.co.z for v in f.verts)]
+        if fs:
+            geom = list({v for f in fs for v in f.verts}) + list({e for f in fs for e in f.edges}) + fs
+            new = bmesh.ops.bisect_plane(bm, geom=geom, dist=m.H * 1e-6, plane_co=(0, 0, float(z)), plane_no=(0, 0, 1))['geom']
+            gone += sort(reaching([f for f in new if isinstance(f, bmesh.types.BMFace) and (f.calc_center_median().z - z) * sg < 0]))[0]
+    if gone and len(gone) < total * .5:
+        bmesh.ops.delete(bm, geom=list(set(gone)), context='FACES')
 
 
 # 160 directions, spread evenly
