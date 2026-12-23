@@ -4,8 +4,10 @@ import { naarSTL } from "../../../kern/stl.js";
 import { VORMEN } from "../../../kern/vormen.js";
 import type { Matrix } from "../check";
 import type { Part } from "../model";
+import { grips } from "./grips";
 import type { FitId, Flick, Options, Shape, SizeId } from "./types";
 
+export { grips } from "./grips";
 export * from "./types";
 
 /**
@@ -53,15 +55,17 @@ const CAP_PLUG = 6;
 
 export class NameTooLong extends Error {}
 
-export function build({ shape, text, size, fit }: Options): Flick {
+export function build({ shape, text, size, fit, grip }: Options): Flick {
   const source = sources.find((s) => s.id === shape);
   if (!source) throw new Error(`Unknown shape: ${shape}`);
+  const handleKind = grips.find((g) => g.id === grip);
+  if (!handleKind) throw new Error(`Unknown grip: ${grip}`);
   const { name, skipped } = readable(text);
   let made: ReturnType<typeof ontwerp>;
   try {
     made = ontwerp({
       vorm: source.vorm, naam: name, lengte: (source.showEnd ? SHORT_LENGTH : LENGTH)[size],
-      schalen: source.showEnd ? SHORT_PIECES : PIECES, speling: GAP[fit], ...source.extra,
+      schalen: source.showEnd ? SHORT_PIECES : PIECES, speling: GAP[fit], ...source.extra, ...handleKind.settings,
     });
   } catch (error) {
     if (error instanceof Error && error.message.includes("past niet leesbaar")) throw new NameTooLong(error.message);

@@ -1,11 +1,11 @@
 import { describe, expect, test } from "vitest";
 import { toets } from "../../../kern/toetsen.js";
 import { checkModel, type Motion } from "../check";
-import { build, NameTooLong, shapes, type FitId, type Options, type SizeId } from "./index";
+import { build, grips, NameTooLong, shapes, type FitId, type Options, type SizeId } from "./index";
 
 const sizes: SizeId[] = ["small", "medium", "large"];
 const fits: FitId[] = ["tight", "normal", "loose"];
-const base: Options = { shape: "blade", text: "EMMA", size: "medium", fit: "normal" };
+const base: Options = { shape: "blade", text: "EMMA", size: "medium", fit: "normal", grip: "smooth" };
 
 /** Alleen echte fouten, met uitleg als het misgaat. */
 const errors = (report: ReturnType<typeof checkModel>) =>
@@ -48,6 +48,29 @@ for (const shape of shapes) {
     }, 30_000);
   });
 }
+
+describe("grips", () => {
+  test("every grip has its own name", () => {
+    expect(new Set(grips.map(({ id }) => id)).size).toBe(grips.length);
+    expect(new Set(grips.map(({ name }) => name)).size).toBe(grips.length);
+  });
+
+  for (const grip of grips) {
+    test(`${grip.name}: closed on every shape, and really in the file`, () => {
+      for (const { id } of shapes) {
+        const flick = build({ ...base, shape: id, grip: grip.id });
+        expect(errors(checkModel(flick.print, { minClearance: flick.clearance - 0.002 })), id).toEqual([]);
+        if (grip.id === "smooth") continue;
+        const smooth = build({ ...base, shape: id }).file();
+        expect(flick.file(), id).not.toEqual(smooth);
+      }
+    }, 30_000);
+  }
+
+  test("refuses a grip that is not in the list", () => {
+    expect(() => build({ ...base, grip: "guard" })).toThrow("Unknown grip");
+  });
+});
 
 describe("names", () => {
   for (const text of ["", "I", "Bo", "Zoë", "Łukasz", "MAXIMILIAAN", "Noor ♥", "Şükrü"]) {

@@ -1,5 +1,5 @@
 import { checkModel } from "../check";
-import { build, GAP, MAX_LETTERS, NameTooLong, shapes, type Choice, type FitId, type Flick, type Options, type SizeId } from "../kern";
+import { build, GAP, grips, MAX_LETTERS, NameTooLong, shapes, type Choice, type FitId, type Flick, type Options, type SizeId } from "../kern";
 import licenses from "../licenses.txt?raw";
 import { Viewer } from "./viewer";
 
@@ -26,7 +26,7 @@ function element<K extends keyof HTMLElementTagNameMap>(
 }
 
 export function startApp(host: HTMLElement): void {
-  const options: Options = { shape: shapes[0]!.id, text: "EMMA", size: "medium", fit: "normal" };
+  const options: Options = { shape: shapes[0]!.id, text: "EMMA", size: "medium", fit: "normal", grip: grips[0]!.id };
   let flick: Flick | undefined;
   let timer = 0;
 
@@ -61,7 +61,11 @@ export function startApp(host: HTMLElement): void {
     element("div", { className: "field" }, element("label", { htmlFor: "name" }, "Name on the handle"), nameInput, nameNote),
     element(
       "details", {},
-      element("summary", {}, "Size and fit"),
+      element("summary", {}, "Grip, size and fit"),
+      pick("Grip", "row", grips, options.grip, (id) => {
+        options.grip = id;
+        rebuild();
+      }),
       pick("Size", "row", SIZES, options.size, (id) => {
         options.size = id;
         rebuild();
