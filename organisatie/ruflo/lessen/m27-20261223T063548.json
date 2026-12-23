@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-m27-20261223T063548",
+   "namespace": "dortus",
+   "value": "Bindmeting eerlijk: stilstaand punt heeft rek 0, dus eerst foute punten t.o.v. de maker tellen, dan rek; open naden als rand meetellen; vergelijk met de beste gratis route en leg grens vast voor de run",
+   "tags": [
+    "m27"
+   ],
+   "createdAt": 1798007748722,
+   "updatedAt": 1798007748722
+  }
+ ]
+}

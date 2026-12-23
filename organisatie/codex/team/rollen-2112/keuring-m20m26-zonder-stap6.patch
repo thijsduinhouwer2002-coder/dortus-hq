@@ -1,0 +1,132 @@
+diff --git a/click-bind/gids/bone-heat-weighting-failed/index.html b/click-bind/gids/bone-heat-weighting-failed/index.html
+index 025bfd7..afb81e5 100644
+--- a/click-bind/gids/bone-heat-weighting-failed/index.html
++++ b/click-bind/gids/bone-heat-weighting-failed/index.html
+@@ -6,7 +6,7 @@
+   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+   <meta name="referrer" content="strict-origin-when-cross-origin" />
+   <title>Fix &ldquo;Bone Heat Weighting: failed to find solution&rdquo; in Blender</title>
+-  <meta name="description" content="Automatic weights failed in Blender and your character stands still? Free fixes in order: loose parts, doubles, normals, bones, scale and a voxel copy." />
++  <meta name="description" content="Automatic weights failed in Blender and your character stands still? Free fixes in order: loose parts, doubles, normals, bones, scale and envelope weights." />
+   <meta name="theme-color" content="#13213a" />
+   <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+   <link rel="alternate icon" href="/assets/app-icon.png" />
+@@ -16,7 +16,7 @@
+   <link rel="alternate" hreflang="ja" href="https://dortus.com/ja/click-bind/gids/bone-heat-weighting-failed/" />
+   <link rel="alternate" hreflang="x-default" href="https://dortus.com/click-bind/gids/bone-heat-weighting-failed/" />
+   <meta property="og:title" content="Fix &ldquo;Bone Heat Weighting: failed to find solution&rdquo; in Blender" />
+-  <meta property="og:description" content="Automatic weights failed in Blender and your character stands still? Free fixes in order: loose parts, doubles, normals, bones, scale and a voxel copy." />
++  <meta property="og:description" content="Automatic weights failed in Blender and your character stands still? Free fixes in order: loose parts, doubles, normals, bones, scale and envelope weights." />
+   <meta property="og:type" content="article" />
+   <meta property="og:url" content="https://dortus.com/click-bind/gids/bone-heat-weighting-failed/" />
+   <meta property="og:site_name" content="Dortus" />
+@@ -74,12 +74,6 @@
+       "text": "Select both, scale them up 10 times, parent with Automatic Weights, then scale the armature back by 0.1.",
+       "url": "https://dortus.com/click-bind/gids/bone-heat-weighting-failed/#scale"
+     },
+-    {
+-      "@type": "HowToStep",
+-      "name": "Calculate the weights on a voxel copy",
+-      "text": "Apply the scale, duplicate and join the character, voxel remesh the copy, delete closed pieces left inside it, parent the copy with Automatic Weights and transfer the weights to the original.",
+-      "url": "https://dortus.com/click-bind/gids/bone-heat-weighting-failed/#voxel"
+-    },
+     {
+       "@type": "HowToStep",
+       "name": "Fall back to envelope weights",
+@@ -126,14 +120,6 @@
+         "text": "No. Blender stops at the first bone it cannot solve, so the bones after it get no weights in that run. Press Ctrl+Z, fix the cause and parent again."
+       }
+     },
+-    {
+-      "@type": "Question",
+-      "name": "Will a voxel remesh ruin my character's textures?",
+-      "acceptedAnswer": {
+-        "@type": "Answer",
+-        "text": "Not if you remesh a copy. In the voxel method you calculate the weights on the copy and transfer only the weights to your original mesh. The original keeps its shape, UV map and materials."
+-      }
+-    },
+     {
+       "@type": "Question",
+       "name": "Does the error still happen in Blender 5?",
+@@ -147,7 +133,7 @@
+       "name": "Do I need a paid add-on to fix this?",
+       "acceptedAnswer": {
+         "@type": "Answer",
+-        "text": "No. Every fix in the numbered steps is free and uses only Blender. Click Bind is our paid add-on for people who do not want to do the voxel copy and the weight transfer by hand."
++        "text": "No. Every fix in the numbered steps is free and uses only Blender. Click Bind is our paid add-on for characters where these steps are not enough."
+       }
+     }
+   ]
+@@ -198,7 +184,6 @@
+             <li><a href="#normals">Turn the normals outwards</a></li>
+             <li><a href="#bones">Check the bones</a></li>
+             <li><a href="#scale">Make mesh and rig bigger together</a></li>
+-            <li><a href="#voxel">Calculate the weights on a voxel copy</a></li>
+             <li><a href="#envelope">Fall back to envelope weights</a></li>
+           </ol>
+           <p><strong>Before every new try:</strong> save a copy of your file, press Ctrl+Z until the failed parenting is gone, and select in the right order: first the mesh, then Shift-click the armature. Then press Ctrl+P and choose <em>With Automatic Weights</em>.</p>
+@@ -209,9 +194,8 @@
+             <li><strong>Separating the loose parts (step 1)</strong> worked on both: every vertex got a weight.</li>
+             <li><strong>Merging doubles (step 2)</strong> worked on the model with split seams, where it merged 40 vertices. On the other model there was nothing to merge and the warning stayed.</li>
+             <li><strong>Normals, applying the scale and making everything 10 times bigger (steps 3 and 5)</strong> did not clear the warning on either model.</li>
+-            <li><strong>The voxel copy (step 6)</strong> worked on both. On one of them we first had to delete a loose crumb from the copy. We started the transfer from Weight Paint mode there; the steps below do the same transfer from Object Mode. It takes the most work, so it comes later in the list. Steps 1 and 2 did not help? Then you can go straight to it.</li>
+           </ul>
+-          <p>We did not test steps 4 and 7 on these models. Two simple models are not your character, so your result can differ.</p>
++          <p>We did not test steps 4 and 6 on these models. Two simple models are not your character, so your result can differ.</p>
+ 
+           <h3 id="meaning">What the error means</h3>
+           <p>Automatic Weights treats every bone as a heat source and lets the heat spread over the skin of your model. For that, every loose part of the mesh needs at least one point with a clear line to its nearest bone. If one part has no such point, the calculation can fail for the whole mesh, also for the parts that were fine. A Blender developer explains this in <a href="https://projects.blender.org/blender/blender/issues/45493?utm_source=gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">bug report 45493</a>, which was still open on 23 December 2026.</p>
+@@ -250,7 +234,7 @@
+             <li>Press Tab for Object Mode. Select all the parts, Shift-click the armature last, press Ctrl+P and choose <em>With Automatic Weights</em>. Blender works out the weights for each part on its own.</li>
+             <li>Warning again? Press Ctrl+Z and parent the parts one by one, the body first, to find the part that fails.</li>
+             <li><strong>A small hard part fails</strong>, such as an eye, a tooth or a button? It only needs one bone. Parent it with <em>Ctrl+P &gt; With Empty Groups</em>. In Edit Mode press A, open <em>Object Data &gt; Vertex Groups</em> in the Properties editor, pick the group with the name of the bone (the head bone for an eye), set <em>Weight</em> to 1 and click <em>Assign</em>.</li>
+-            <li><strong>A coat, skirt or hair part fails?</strong> Use the voxel copy in step 6.</li>
++            <li><strong>A coat, skirt or hair part fails?</strong> Do steps 2 and 3 on that part. If it still fails, use envelope weights (step 6) for that part and paint the rest.</li>
+             <li>Want one mesh again? Select all parts, Shift-click the body last and press Ctrl+J. Blender combines the vertex groups by name and keeps the Armature modifier of the body.</li>
+           </ol>
+           <p class="small">Manual: <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/separate.html?utm_source=gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Separate</a>, <a href="https://docs.blender.org/manual/en/latest/scene_layout/object/editing/join.html?utm_source=gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Join</a>, <a href="https://docs.blender.org/manual/en/latest/animation/armatures/skinning/parenting.html?utm_source=gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Armature Deform Parent</a>.</p>
+@@ -296,21 +280,7 @@
+           <p>Many answers say that applying the scale is the fix. The calculation already uses the size in the scene, so applying the scale does not change that size. In our test the warning stayed, with the scale applied and without.</p>
+           <p class="small">Manual: <a href="https://docs.blender.org/manual/en/latest/scene_layout/object/editing/apply.html?utm_source=gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Apply</a>.</p>
+ 
+-          <h3 id="voxel">6. Calculate the weights on a voxel copy</h3>
+-          <p>This is the thorough one, for characters made of many layers. You make a simple closed copy, let Blender weight that, and copy the weights to the real character. Your original keeps its shape, UV map and materials.</p>
+-          <ol>
+-            <li><strong>Make the copy.</strong> In Object Mode select the armature and all meshes of the character, press Ctrl+A and choose <em>Scale</em>. Voxel Size is measured in the mesh&rsquo;s own units, so a rig that still has a scale of 0.01 makes the voxels 100 times too small, and Blender can freeze. Already animated? Work on a copy of the file, because applying the scale does not adjust existing animation. Then select only the meshes, press Shift+D and Enter, and Ctrl+J to join the copies into one object. Call it <em>proxy</em>.</li>
+-            <li><strong>Remesh it.</strong> With the proxy selected, open <em>Object Data &gt; Remesh</em> in the Properties editor, choose <em>Voxel</em>, set the <em>Voxel Size</em> and click <em>Voxel Remesh</em>. For a character of about 1.7 m, start at 0.01 m. That size worked on our two test models, which are about 1.8 m tall and have no fingers. Blender&rsquo;s default of 0.1 m also gave every vertex a weight there, but those weights were further off. Fingers or legs stuck together? Undo and go smaller. Smaller also means a heavier mesh.</li>
+-            <li><strong>Remove what is left inside.</strong> Eyeballs or the inside of the mouth can survive as closed pieces inside the body, and they can trigger the same error again. In Edit Mode press Alt+A, hover over the outside of the body, press L and then H to hide it. What you still see is loose. Delete the pieces inside the body and the ones with no bone in them (A, then X &gt; Vertices). Keep a piece outside the body that does have a bone in it, such as a head that is not joined to the neck: hover over it and press L and H first. Press Alt+H to show the body again. Do not skip this: in our test one crumb of 8 vertices next to the body gave no warning, but left 3 vertices of the original without a weight. Thin single-layer parts such as hair or a skirt can come out with holes or go missing. Those parts then take their weights from the nearest piece of the proxy.</li>
+-            <li><strong>Weight the proxy.</strong> Select the proxy, Shift-click the armature, Ctrl+P, <em>With Automatic Weights</em>. Turn a few bones in Pose Mode to check, then clear the pose again.</li>
+-            <li><strong>Prepare the original.</strong> Select the original meshes, Shift-click the armature, Ctrl+P, <em>With Empty Groups</em>. That adds the Armature modifier and an empty group for each deforming bone.</li>
+-            <li><strong>Transfer.</strong> In the Outliner, Ctrl-click the original meshes and Ctrl-click the proxy last, so the proxy is the active object. Choose <em>Object &gt; Link/Transfer Data &gt; Transfer Mesh Data</em> and pick <em>Vertex Group(s)</em> from the list. Then, in the panel at the bottom left, set <em>Vertex Mapping</em> to <em>Nearest Face Interpolated</em>, <em>Source Layers Selection</em> to <em>All Layers</em> and <em>Destination Layers Matching</em> to <em>By Name</em>. This fills all selected meshes in one go.</li>
+-            <li><strong>Tidy up.</strong> Hide the proxy. On each original mesh, in Weight Paint mode, use <em>Weights &gt; Limit Total</em> (4 is a common limit for game engines) and then <em>Weights &gt; Normalize All</em>.</li>
+-          </ol>
+-          <p>Expect some painting afterwards. Weights can jump between parts that are close together, such as an arm against the body or two legs under a skirt. The free add-on <a href="https://github.com/sentfromspacevr/robust-weight-transfer?utm_source=gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Robust Weight Transfer</a> can do the transfer part instead. We have not compared it with Click Bind.</p>
+-          <p class="small">Manual: <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/retopology.html?utm_source=gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Remeshing</a>, <a href="https://docs.blender.org/manual/en/latest/scene_layout/object/editing/link_transfer/transfer_mesh_data.html?utm_source=gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Transfer Mesh Data</a>, <a href="https://docs.blender.org/manual/en/latest/sculpt_paint/weight_paint/editing.html?utm_source=gids-bone-heat&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Weights menu</a>.</p>
+-
+-          <h3 id="envelope">7. Fall back to envelope weights</h3>
++          <h3 id="envelope">6. Fall back to envelope weights</h3>
+           <p>Choose <em>Ctrl+P &gt; With Envelope Weights</em>. This looks only at the distance around each bone and skips the bone heat calculation, so it cannot give this error. The result is rough. See it as a start for weight painting, not as a finished bind.</p>
+ 
+           <h3 id="check">Did it work? Check it in two ways</h3>
+@@ -321,8 +291,8 @@
+           </ul>
+           <p>Then pose: raise an arm, bend a knee, turn the head. A weight on every vertex does not mean that every weight is right.</p>
+ 
+-          <h2 id="click-bind">Rather not do step 6 by hand? Click Bind</h2>
+-          <p>We make <a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="gids-bone-heat" data-umami-event-plek="onder">Click Bind</a>, a Blender add-on for characters where Automatic Weights fail. It does the voxel copy, the weights and the transfer from one button, <em>Bind to rig</em>, with a finer copy around the hands. Your character needs a rig that already fits: Click Bind does not build one.</p>
++          <h2 id="click-bind">Still stuck? Click Bind</h2>
++          <p>We make <a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="gids-bone-heat" data-umami-event-plek="onder">Click Bind</a>, a Blender add-on for characters where Automatic Weights fail. From one button, <em>Bind to rig</em>, it calculates the weights on a temporary voxel copy, finer around the hands, and puts them on your own mesh. Your character needs a rig that already fits: Click Bind does not build one.</p>
+           <p>On the VRoid sample avatar below, imported with the glTF importer&rsquo;s Bone Dir set to Temperance, Automatic Weights left most of the vertices without weights in Blender 5.3.0. Click Bind gave all 25,152 a weight, and the arm followed the bone. With the importer&rsquo;s default Bone Dir, Click Bind warned about stretching around the knees on two of our three VRoid samples. Deep knee bends still tore the shoe, and you may still need to paint some weights. On our clean test models it did no better than Automatic Weights, so try the free steps first.</p>
+           <figure class="frame" style="margin: 1.2rem 0">
+             <span class="frame-media"><img src="/click-bind/media/hero-960.jpg" alt="Render in Blender of the VRoid sample avatar twice. Left, Automatic Weights: the arm bone rises, the mesh stays put. Right, Click Bind: the arm follows the rig." width="960" height="540" loading="lazy" /></span>
+@@ -339,9 +309,8 @@
+           <details><summary>What does &ldquo;Bone Heat Weighting: failed to find solution for one or more bones&rdquo; mean?</summary><p>Blender&rsquo;s Automatic Weights could not work out the weights for at least one bone, and it stopped there. The Armature modifier is on your mesh, but weights are missing, so the character or parts of it stay still when you move the bones. The cause is usually in the mesh: parts that no bone can see, doubled vertices or very small faces. Normals that point inwards can also make the weights wrong, even without a warning.</p></details>
+           <details><summary>Does applying the scale with Ctrl+A fix it?</summary><p>Not on its own. The calculation uses the size your character has in the scene, applied or not, and in our test on two small models we made for this error, applying the scale did not help. Apply it anyway before you rig, because the Blender manual recommends it.</p></details>
+           <details><summary>Can I ignore the warning?</summary><p>No. Blender stops at the first bone it cannot solve, so the bones after it get no weights in that run. Press Ctrl+Z, fix the cause and parent again.</p></details>
+-          <details><summary>Will a voxel remesh ruin my character&rsquo;s textures?</summary><p>Not if you remesh a copy. In the voxel method you calculate the weights on the copy and transfer only the weights to your original mesh. The original keeps its shape, UV map and materials.</p></details>
+           <details><summary>Does the error still happen in Blender 5?</summary><p>Yes. We got it in Blender 5.3.0 with a VRoid sample avatar. The report on Blender&rsquo;s bug tracker about parts that no bone can see, number 45493, was still open on 23 December 2026.</p></details>
+-          <details><summary>Do I need a paid add-on to fix this?</summary><p>No. Every fix in the numbered steps is free and uses only Blender. Click Bind is our paid add-on for people who do not want to do the voxel copy and the weight transfer by hand.</p></details>
++          <details><summary>Do I need a paid add-on to fix this?</summary><p>No. Every fix in the numbered steps is free and uses only Blender. Click Bind is our paid add-on for characters where these steps are not enough.</p></details>
+         </div>
+       </div>
+     </section>

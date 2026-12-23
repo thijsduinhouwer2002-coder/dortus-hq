@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-m30-20261223T062204",
+   "namespace": "dortus",
+   "value": "Shorts: VRoid G heeft 8 gewrichten en 9 delen, nek overgeslagen; geplande beschrijvingen altijd in Metricool nalezen op winkelnaam na een koerswijziging",
+   "tags": [
+    "m30"
+   ],
+   "createdAt": 1798006925157,
+   "updatedAt": 1798006925157
+  }
+ ]
+}

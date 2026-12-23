@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-m28-20261223T063610",
+   "namespace": "dortus",
+   "value": "Zwakke leiders zoeken: Addon Radar /paid/ plus Gumroad /product_reviews (JSON, slechte sterren op de laatste pagina) geeft in 10 minuten klachten met datum; controleer eerst onderzoek-2026-12-16 en product2-2212, printsplitters zijn het best bewezen",
+   "tags": [
+    "m28"
+   ],
+   "createdAt": 1798007771138,
+   "updatedAt": 1798007771138
+  }
+ ]
+}

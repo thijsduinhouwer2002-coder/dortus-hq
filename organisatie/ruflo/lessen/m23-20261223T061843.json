@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-m23-20261223T061843",
+   "namespace": "dortus",
+   "value": "Bindfilm: waarschuwing Automatic Weights staat alleen in de statusbalk (screen_full_area use_hide_panels=False) en verdwijnt in echte tijd; popup-menu onthoudt laatste keuze per titel; droogloop met nagemaakt bpy toetst knippenlijst zonder Blender",
+   "tags": [
+    "m23"
+   ],
+   "createdAt": 1798006724273,
+   "updatedAt": 1798006724273
+  }
+ ]
+}

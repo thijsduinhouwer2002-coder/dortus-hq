@@ -1,0 +1,384 @@
+[
+ {
+  "id": "vroid-d",
+  "groep": "bekend",
+  "reserve": false,
+  "pad": "dortus-uitgaven/click-bind-modellen/D.glb",
+  "licentie": "CC0 (VRoid AvatarSample_D)",
+  "bovenarm": "J_Bip_L_UpperArm",
+  "onderarm": "J_Bip_L_LowerArm",
+  "dij": "J_Bip_R_UpperLeg",
+  "knie": "J_Bip_R_LowerLeg",
+  "voet": "J_Bip_R_Foot",
+  "teen": "J_Bip_R_ToeBase"
+ },
+ {
+  "id": "vroid-f",
+  "groep": "bekend",
+  "reserve": false,
+  "pad": "dortus-uitgaven/click-bind-modellen/F.glb",
+  "licentie": "CC0 (VRoid AvatarSample_F)",
+  "bovenarm": "J_Bip_L_UpperArm",
+  "onderarm": "J_Bip_L_LowerArm",
+  "dij": "J_Bip_R_UpperLeg",
+  "knie": "J_Bip_R_LowerLeg",
+  "voet": "J_Bip_R_Foot",
+  "teen": "J_Bip_R_ToeBase"
+ },
+ {
+  "id": "kaykit-barbarian",
+  "groep": "bekend",
+  "reserve": false,
+  "pad": "dortus-uitgaven/click-bind-modellen/Barbarian.glb",
+  "licentie": "CC0 (KayKit, licentiebestand in de GitHub-repo van de maker)",
+  "bovenarm": "upperarm.l",
+  "onderarm": "lowerarm.l",
+  "dij": "upperleg.r",
+  "knie": "lowerleg.r",
+  "voet": "foot.r",
+  "teen": "toes.r"
+ },
+ {
+  "id": "kaykit-knight",
+  "groep": "bekend",
+  "reserve": false,
+  "pad": "dortus-uitgaven/click-bind-modellen/Knight.glb",
+  "licentie": "CC0 (KayKit, licentiebestand in de GitHub-repo van de maker)",
+  "bovenarm": "upperarm.l",
+  "onderarm": "lowerarm.l",
+  "dij": "upperleg.r",
+  "knie": "lowerleg.r",
+  "voet": "foot.r",
+  "teen": "toes.r"
+ },
+ {
+  "id": "kaykit-skeleton-mage",
+  "groep": "bekend",
+  "reserve": false,
+  "pad": "dortus-uitgaven/click-bind-modellen/Skeleton_Mage.glb",
+  "licentie": "CC0 (KayKit, licentiebestand in de GitHub-repo van de maker)",
+  "bovenarm": "upperarm.l",
+  "onderarm": "lowerarm.l",
+  "dij": "upperleg.r",
+  "knie": "lowerleg.r",
+  "voet": "foot.r",
+  "teen": "toes.r"
+ },
+ {
+  "id": "cesiumman",
+  "groep": "bekend",
+  "reserve": false,
+  "pad": "dortus-uitgaven/click-bind-modellen/CesiumMan.glb",
+  "licentie": "CC BY 4.0, Khronos/Cesium",
+  "bovenarm": "Skeleton_arm_joint_L__4_",
+  "onderarm": "Skeleton_arm_joint_L__3_",
+  "dij": "leg_joint_R_1",
+  "knie": "leg_joint_R_2",
+  "voet": "leg_joint_R_3",
+  "teen": "leg_joint_R_5"
+ },
+ {
+  "id": "riggedfigure",
+  "groep": "bekend",
+  "reserve": false,
+  "pad": "dortus-uitgaven/click-bind-modellen/RiggedFigure.glb",
+  "licentie": "CC BY 4.0, Khronos",
+  "bovenarm": "arm_joint_L_1",
+  "onderarm": "arm_joint_L_2",
+  "dij": "leg_joint_R_1",
+  "knie": "leg_joint_R_2",
+  "voet": "leg_joint_R_3",
+  "teen": "leg_joint_R_5"
+ },
+ {
+  "id": "michelle",
+  "groep": "bekend",
+  "reserve": false,
+  "pad": "dortus-uitgaven/click-bind-modellen/mix/Michelle.glb",
+  "licentie": "three.js-voorbeeld, Mixamo-skelet; herkomst GOK, alleen lokaal meten",
+  "bovenarm": "mixamorig:LeftArm",
+  "onderarm": "mixamorig:LeftForeArm",
+  "dij": "mixamorig:RightUpLeg",
+  "knie": "mixamorig:RightLeg",
+  "voet": "mixamorig:RightFoot",
+  "teen": "mixamorig:RightToeBase"
+ },
+ {
+  "id": "soldier",
+  "groep": "bekend",
+  "reserve": false,
+  "pad": "dortus-uitgaven/click-bind-modellen/mix/Soldier.glb",
+  "licentie": "Mixamo (three.js-voorbeeld); alleen lokaal meten",
+  "bovenarm": "mixamorig:LeftArm",
+  "onderarm": "mixamorig:LeftForeArm",
+  "dij": "mixamorig:RightUpLeg",
+  "knie": "mixamorig:RightLeg",
+  "voet": "mixamorig:RightFoot",
+  "teen": "mixamorig:RightToeBase"
+ },
+ {
+  "id": "xbot",
+  "groep": "bekend",
+  "reserve": false,
+  "pad": "dortus-uitgaven/click-bind-modellen/mix/Xbot.glb",
+  "licentie": "Mixamo (three.js-voorbeeld); alleen lokaal meten",
+  "bovenarm": "mixamorig:LeftArm",
+  "onderarm": "mixamorig:LeftForeArm",
+  "dij": "mixamorig:RightUpLeg",
+  "knie": "mixamorig:RightLeg",
+  "voet": "mixamorig:RightFoot",
+  "teen": "mixamorig:RightToeBase"
+ },
+ {
+  "id": "barbaar",
+  "groep": "nieuw",
+  "reserve": false,
+  "pad": "dortus-uitgaven/winkelset-2212/modellen/barbaar/bron/LOW_barbarian_rig_051.blend",
+  "licentie": "CC BY 3.0, thecubber, OpenGameArt.org",
+  "bovenarm": "upper_arm.L",
+  "onderarm": "forearm.L",
+  "dij": "thigh.R",
+  "knie": "shin.R",
+  "voet": "tarsal.R",
+  "teen": "toe.R",
+  "objecten": [
+   "LOW_body",
+   "LOW_cloth",
+   "LOW_cloth_underpants",
+   "LOW_eyes",
+   "LOW_hair",
+   "LOW_leather_belt",
+   "LOW_leather_boots",
+   "LOW_leather_forearm",
+   "LOW_leather_sbelts",
+   "LOW_metal_belt",
+   "LOW_metal_belt_01",
+   "LOW_metal_chains",
+   "LOW_metal_shoulder",
+   "LOW_metal_sphere",
+   "LOW_metal_torso_big",
+   "LOW_metal_torso_smal"
+  ]
+ },
+ {
+  "id": "beul",
+  "groep": "nieuw",
+  "reserve": false,
+  "pad": "dortus-uitgaven/winkelset-2212/modellen/beul/bron/exec_rigged.blend",
+  "licentie": "CC BY 3.0, thecubber, OpenGameArt.org",
+  "bovenarm": "upper_arm.L",
+  "onderarm": "forearm.L",
+  "dij": "thigh.R",
+  "knie": "shin.R",
+  "voet": "tarsal.R",
+  "teen": "toe.R",
+  "objecten": [
+   "Exec_mesh"
+  ]
+ },
+ {
+  "id": "dwerg",
+  "groep": "nieuw",
+  "reserve": false,
+  "pad": "dortus-uitgaven/winkelset-2212/modellen/dwerg/dwerg.blend",
+  "licentie": "CC BY 3.0, thecubber, OpenGameArt.org",
+  "bovenarm": "upper_arm.L",
+  "onderarm": "forearm.L",
+  "dij": "thigh.R",
+  "knie": "shin.R",
+  "voet": "tarsal.R",
+  "teen": "toe.R",
+  "objecten": [
+   "armor",
+   "body",
+   "cloth",
+   "leather"
+  ]
+ },
+ {
+  "id": "bosmonster",
+  "groep": "nieuw",
+  "reserve": false,
+  "pad": "dortus-uitgaven/winkelset-2212/modellen/bosmonster/bron/forest-monster-final.blend",
+  "licentie": "CC0, CDmir, OpenGameArt.org",
+  "bovenarm": "Arm_L",
+  "onderarm": "Forearm_L",
+  "dij": "Thigh_R",
+  "knie": "Leg_R",
+  "voet": "Foot_R",
+  "teen": "Footfinger21_R",
+  "ouders": {
+   "Foot_R": "Leg_R"
+  },
+  "objecten": [
+   "Monster",
+   "Tree"
+  ]
+ },
+ {
+  "id": "imp",
+  "groep": "nieuw",
+  "reserve": false,
+  "pad": "dortus-uitgaven/winkelset-2212/modellen/imp/imp.blend",
+  "licentie": "CC BY 3.0, piacenti, OpenGameArt.org",
+  "bovenarm": "arm.L",
+  "onderarm": "forearm.L",
+  "dij": "thigh.R",
+  "knie": "shin.R",
+  "voet": "foot.R",
+  "teen": null,
+  "objecten": [
+   "Male_degrade.002"
+  ]
+ },
+ {
+  "id": "trol",
+  "groep": "nieuw",
+  "reserve": false,
+  "pad": "dortus-uitgaven/winkelset-2212/modellen/trol/trol.blend",
+  "licentie": "CC BY 3.0, piacenti, OpenGameArt.org",
+  "bovenarm": "arm.L",
+  "onderarm": "forearm.L",
+  "dij": "thigh.R",
+  "knie": "shin.R",
+  "voet": "foot.R",
+  "teen": "foot_tip.R",
+  "objecten": [
+   "med",
+   "eye med",
+   "cloth",
+   "cloth.001"
+  ]
+ },
+ {
+  "id": "scifi-soldaat",
+  "groep": "nieuw",
+  "reserve": false,
+  "pad": "dortus-uitgaven/winkelset-2212/modellen/scifi-soldaat/bron/Sci-fi Soldiers 2/Mesh.blend",
+  "licentie": "CC0, Irondust, OpenGameArt.org",
+  "bovenarm": "upper_arm.L",
+  "onderarm": "forearm.L",
+  "dij": "thigh.R",
+  "knie": "shin.R",
+  "voet": "foot.R",
+  "teen": "toe.R",
+  "objecten": [
+   "Body",
+   "HandSimple",
+   "Head1"
+  ]
+ },
+ {
+  "id": "quaternius-knight",
+  "groep": "nieuw",
+  "reserve": false,
+  "pad": "dortus-hq/commercie/filmpjes/monsters/blends/Knight.blend",
+  "licentie": "CC0, Quaternius (Single Knight Pack)",
+  "bovenarm": "UpperArm.L",
+  "onderarm": "LowerArm.L",
+  "dij": "UpperLeg.R",
+  "knie": "LowerLeg.R",
+  "voet": "Foot.R",
+  "teen": null,
+  "voor": [
+   0,
+   -1,
+   0
+  ],
+  "ouders": {
+   "Foot.R": "LowerLeg.R"
+  },
+  "objecten": [
+   "Knight"
+  ]
+ },
+ {
+  "id": "quaternius-mike",
+  "groep": "nieuw",
+  "reserve": false,
+  "pad": "dortus-hq/commercie/filmpjes/monsters/blends/Mike.blend",
+  "licentie": "CC0, Quaternius (Animated Mech Pack)",
+  "bovenarm": "UpperArm.L",
+  "onderarm": "LowerArm.L",
+  "dij": "UpperLeg.R",
+  "knie": "LowerLeg.R",
+  "voet": "Foot.R",
+  "teen": null,
+  "voor": [
+   0,
+   -1,
+   0
+  ],
+  "ouders": {
+   "Foot.R": "LowerLeg.R"
+  },
+  "objecten": [
+   "Mike"
+  ]
+ },
+ {
+  "id": "seed-san",
+  "groep": "nieuw",
+  "reserve": false,
+  "pad": "dortus-uitgaven/winkelset-2212/modellen/seed-san/Seed-san.vrm",
+  "licentie": "VRM Public License 1.0, VirtualCast (naam noemen)",
+  "bovenarm": "upper_arm.L",
+  "onderarm": "forearm.L",
+  "dij": "thigh.R",
+  "knie": "shin.R",
+  "voet": "foot.R",
+  "teen": "toe.R"
+ },
+ {
+  "id": "vroid-e",
+  "groep": "bekend",
+  "reserve": true,
+  "pad": "dortus-uitgaven/click-bind-modellen/E.glb",
+  "licentie": "CC0 (VRoid AvatarSample_E)",
+  "bovenarm": "J_Bip_L_UpperArm",
+  "onderarm": "J_Bip_L_LowerArm",
+  "dij": "J_Bip_R_UpperLeg",
+  "knie": "J_Bip_R_LowerLeg",
+  "voet": "J_Bip_R_Foot",
+  "teen": "J_Bip_R_ToeBase"
+ },
+ {
+  "id": "kaykit-mage",
+  "groep": "bekend",
+  "reserve": true,
+  "pad": "dortus-uitgaven/click-bind-modellen/Mage.glb",
+  "licentie": "CC0 (KayKit, licentiebestand in de GitHub-repo van de maker)",
+  "bovenarm": "upperarm.l",
+  "onderarm": "lowerarm.l",
+  "dij": "upperleg.r",
+  "knie": "lowerleg.r",
+  "voet": "foot.r",
+  "teen": "toes.r"
+ },
+ {
+  "id": "vroid-g",
+  "groep": "bekend",
+  "reserve": true,
+  "pad": "dortus-uitgaven/recept-video/avatars/avatar_g.glb",
+  "licentie": "CC0 (VRoid AvatarSample_G)",
+  "bovenarm": "J_Bip_L_UpperArm",
+  "onderarm": "J_Bip_L_LowerArm",
+  "dij": "J_Bip_R_UpperLeg",
+  "knie": "J_Bip_R_LowerLeg",
+  "voet": "J_Bip_R_Foot",
+  "teen": "J_Bip_R_ToeBase"
+ },
+ {
+  "id": "tps-soldaat",
+  "groep": "nieuw",
+  "reserve": true,
+  "pad": "dortus-uitgaven/winkelset-2212/modellen/tps-soldaat/player.glb",
+  "licentie": "CC BY 3.0, Linietsky en Calabro, Godot TPS demo",
+  "bovenarm": "upper_arm.L",
+  "onderarm": "forearm.L",
+  "dij": "thigh.R",
+  "knie": "shin.R",
+  "voet": "foot.R",
+  "teen": "toe.R"
+ }
+]
