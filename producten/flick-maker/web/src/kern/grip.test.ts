@@ -24,6 +24,17 @@ describe("loose grips", () => {
     }
   }
 
+  // Op het eerste rooster liep hier een vlakje door een ander heen.
+  for (const [grip, shape, hand] of [["katana", "staff", "kind"], ["pirate", "staff", "volwassen"]] as const) {
+    for (const text of ["EMMA", "", "Noah"]) {
+      test(`${grip} on ${shape}, ${hand}, "${text}": no face goes through another`, () => {
+        const made = makeGrip(build({ ...base, shape, grip, hand, text }).grip!, true);
+        expect(made.faults).toEqual([]);
+        expect(checkModel({ parts: [made.part] }).ok).toBe(true);
+      }, 60_000);
+    }
+  }
+
   test("the name moves from the handle to the grip", () => {
     const flick = build(base);
     expect(flick.grip!.name).toBe("EMMA");
