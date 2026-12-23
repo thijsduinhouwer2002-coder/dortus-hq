@@ -36,8 +36,8 @@ type Line = { at: number; cell: number; side: -1 | 0 | 1; deep: boolean };
  * Een massieve cilinder met de groeven erin. Het oppervlak is een raster: elke rand van een groef
  * ligt precies op een lijn van het raster, dus de schuine kanten zijn overal zuiver vlak.
  */
-function carveMaze(shop: Workshop, size: Size, maze: Maze): Solid {
-  const { outer, depth, grooveFloor, grooveTop, columnStep, rowStep, firstRow, front, base, top } = size;
+export function carveMaze(shop: Workshop, size: Size, maze: Maze): Solid {
+  const { outer, depth, grooveFloor, grooveTop, roofFloor, roofTop, columnStep, rowStep, firstRow, front, base, top } = size;
   const { columns, rows } = maze;
 
   const across: Line[] = [];
@@ -58,8 +58,8 @@ function carveMaze(shop: Workshop, size: Size, maze: Maze): Solid {
     along.push(
       { at: middle - grooveTop, cell, side: -1, deep: false },
       { at: middle - grooveFloor, cell, side: -1, deep: true },
-      { at: middle + grooveFloor, cell, side: 1, deep: true },
-      { at: middle + grooveTop, cell, side: 1, deep: false },
+      { at: middle + roofFloor, cell, side: 1, deep: true },
+      { at: middle + roofTop, cell, side: 1, deep: false },
     );
   }
   along.push({ at: top, cell: rows - 1, side: 1, deep: false });

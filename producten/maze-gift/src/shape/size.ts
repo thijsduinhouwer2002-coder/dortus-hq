@@ -5,11 +5,13 @@ export const settings: Setting[] = [
   { key: "height", label: "Inside height", min: 40, max: 120, step: 5, default: 80, unit: "mm" },
   { key: "difficulty", label: "Difficulty", min: 1, max: 3, step: 1, default: 2 },
   { key: "seed", label: "Maze number", min: 1, max: 9999, step: 1, default: 1 },
-  { key: "gap", label: "Gap between parts", min: 0.3, max: 0.6, step: 0.05, default: 0.4, unit: "mm" },
+  { key: "gap", label: "Gap on each side", min: 0.2, max: 0.5, step: 0.05, default: 0.4, unit: "mm" },
 ];
 
-/** Hoeveel de zijkant van een groef wijkt per mm diepte. Zo heeft de bovenkant geen steun nodig bij het printen. */
+/** Hoeveel de zijkanten en de onderkant van een groef wijken per mm diepte. */
 export const SLOPE = 0.6;
+/** Hetzelfde voor de bovenkant. Die hangt bij het printen over, 45 graden kan zonder steun. */
+export const ROOF_SLOPE = 1;
 /** Straal van de punt van de pen. */
 const PIN_TIP = 1;
 /** Zo diep steekt de pen in de groef als de deksel precies in het midden zit. */
@@ -39,6 +41,8 @@ export function measure(values: Values) {
   const depth = PIN_DEPTH + gap;
   const grooveFloor = PIN_TIP + sideways - SLOPE * gap;
   const grooveTop = grooveFloor + SLOPE * depth;
+  const roofFloor = PIN_TIP + gap * Math.hypot(1, ROOF_SLOPE) - ROOF_SLOPE * gap;
+  const roofTop = roofFloor + ROOF_SLOPE * depth;
   const outer = cavity + INNER_WALL + depth;
   const top = floor + read("height");
 
@@ -51,8 +55,8 @@ export function measure(values: Values) {
   const pitch = 2 * grooveTop + RIDGE;
   const columns = Math.floor((2 * Math.PI * outer) / pitch);
   const firstRow = mouth + pinHeight;
-  const room = top - grooveTop - RIDGE - firstRow;
-  const rows = Math.floor(room / pitch) + 1;
+  const room = top - roofTop - RIDGE - firstRow;
+  const rows = Math.floor(room / (grooveTop + roofTop + RIDGE)) + 1;
 
   return {
     gap,
@@ -66,9 +70,12 @@ export function measure(values: Values) {
     /** Buitenstraal van het doolhof. */
     outer,
     depth,
-    /** Halve breedte van een groef, op de bodem en aan de buitenkant. */
+    /** Van het midden van een groef naar de zijkant of onderkant, op de bodem en aan de buitenkant. */
     grooveFloor,
     grooveTop,
+    /** Hetzelfde naar de bovenkant. */
+    roofFloor,
+    roofTop,
     /** Bovenkant van de doos. */
     top,
     /** Binnen- en buitenstraal van de deksel. */

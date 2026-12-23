@@ -24,15 +24,22 @@ const DEFLATE = 8;
 const DATE = 0x0021;
 
 export async function zip(files: { path: string; text: string }[], type: string): Promise<Blob> {
-  const encoder = new TextEncoder();
-  const body: Uint8Array<ArrayBuffer>[] = [];
-  const directory: Uint8Array<ArrayBuffer>[] = [];
-  let offset = 0;
-  let directorySize = 0;
+  const writer = new ZipWriter();
+  for (const { path, text } of files) await writer.add(path, text);
+  return writer.finish(type);
+}
 
-  for (const { path, text } of files) {
+/** Pakt bestanden één voor één in, zodat ze niet allemaal tegelijk uitgepakt in het geheugen staan. */
+export class ZipWriter {
+  private readonly body: Uint8Array<ArrayBuffer>[] = [];
+  private readonly directory: Uint8Array<ArrayBuffer>[] = [];
+  private offset = 0;
+  private directorySize = 0;
+
+  async add(path: string, content: string | Uint8Array<ArrayBuffer>): Promise<void> {
+    const encoder = new TextEncoder();
     const name = encoder.encode(path);
-    const data = encoder.encode(text);
+    const data = typeof content === "string" ? encoder.encode(content) : content;
     const packed = await deflate(data);
 
     // Deze 26 bytes staan zowel voor het bestand zelf als in de inhoudsopgave achterin.
@@ -57,21 +64,22 @@ export async function zip(files: { path: string; text: string }[], type: string)
     entryView.setUint32(0, 0x02014b50, true);
     entryView.setUint16(4, VERSION, true);
     entry.set(sharedBytes, 6);
-    entryView.setUint32(42, offset, true);
+    entryView.setUint32(42, this.offset, true);
     entry.set(name, 46);
 
-    body.push(local, packed);
-    directory.push(entry);
-    offset += local.length + packed.length;
-    directorySize += entry.length;
+    this.body.push(local, packed);
+    this.directory.push(entry);
+    this.offset += local.length + packed.length;
+    this.directorySize += entry.length;
   }
 
-  const end = new DataView(new ArrayBuffer(22));
-  end.setUint32(0, 0x06054b50, true);
-  end.setUint16(8, files.length, true);
-  end.setUint16(10, files.length, true);
-  end.setUint32(12, directorySize, true);
-  end.setUint32(16, offset, true);
-
-  return new Blob([...body, ...directory, end], { type });
+  finish(type: string): Blob {
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true);
+    end.setUint16(8, this.directory.length, true);
+    end.setUint16(10, this.directory.length, true);
+    end.setUint32(12, this.directorySize, true);
+    end.setUint32(16, this.offset, true);
+    return new Blob([...this.body, ...this.directory, end], { type });
+  }
 }

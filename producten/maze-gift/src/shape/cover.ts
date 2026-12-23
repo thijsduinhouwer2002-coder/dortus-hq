@@ -1,13 +1,13 @@
 import { makeGrip, ROUND } from "./box";
 import type { Solid, Vec2, Workshop } from "./kernel";
-import { SLOPE, type Size } from "./size";
+import { ROOF_SLOPE, SLOPE, type Size } from "./size";
 import { layOutMessage, layOutName, type GiftText } from "./text";
 
 /** Hoe ver de naam uitsteekt en hoe diep de boodschap in het dak zit. */
 const RAISED = 1.2;
 const SUNK = 0.8;
 /** Hoeveel de letters van de naam per mm naar buiten schuin aflopen. */
-const LEAN = 0.7;
+const LEAN = 1;
 
 /** De deksel in de dichte stand: naam op de voorkant, boodschap bovenop, pen aan de binnenkant onderaan. */
 export function makeCover(shop: Workshop, size: Size, text: GiftText): Solid {
@@ -50,14 +50,20 @@ function wrapName(shop: Workshop, { cover, front }: Size, name: Vec2[][], middle
   return shop.overlap(bent, shop.lathe([[inner, low], [outer, low], [outer, high], [inner, high]], ROUND));
 }
 
-/** Een afgeplatte kegel die vanuit de wand naar binnen wijst. */
-function makePin(shop: Workshop, { sleeve, mouth, pinTip, pinReach, pinBase, firstRow, front }: Size): Solid {
+/** Een afgeplatte kegel die vanuit de wand naar binnen wijst. De bovenkant loopt schuiner af, net als bij de groeven. */
+export function makePin(shop: Workshop, { sleeve, mouth, pinTip, pinReach, pinBase, firstRow, front }: Size): Solid {
   const inWall = 0.8;
   const length = sleeve + inWall - pinReach;
   const thick = pinBase + SLOPE * inWall;
   const cone = shop.lathe([[0, 0], [thick, 0], [pinTip, length], [0, length]], 48);
-  // De kegel wijst eerst omhoog. Hierna wijst hij van de voorkant naar de as.
-  const lying = shop.turn(cone, [0, 90, (front * 180) / Math.PI + 180]);
+  // De kegel wijst eerst omhoog, met de latere bovenkant aan de kant van -x.
+  const leaning = shop.bend(cone, (point) => {
+    if (point[0] >= 0) return;
+    const deep = length - point[2];
+    point[0] *= (pinTip + ROOF_SLOPE * deep) / (pinTip + SLOPE * deep);
+  });
+  // Hierna wijst hij van de voorkant naar de as.
+  const lying = shop.turn(leaning, [0, 90, (front * 180) / Math.PI + 180]);
   const from = sleeve + inWall;
   if (firstRow - thick <= mouth) throw new Error("The pin does not fit in the cover.");
   return shop.move(lying, [from * Math.cos(front), from * Math.sin(front), firstRow]);
