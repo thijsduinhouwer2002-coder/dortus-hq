@@ -10,11 +10,12 @@ on:
   schedule:
     - cron: "41 5,11,17,22 * * *"
   workflow_dispatch:
-  # Roestronde R7: GitHub laat geplande runs in deze repo vallen, daarom ook bij elke push naar main. De job klok
-  # (organisatie/controle/klok.py) geeft hoogstens elke 6 uur een beurt, en altijd als de push de workflow of
-  # organisatie/loket/ raakt, of bij een handmatige start (keuring R5, moet 1).
+  # 24 dec 2026: niet meer bij elke push. Alleen bij een push die deze bestanden raakt, volgens schema of met de hand.
   push:
     branches: [main]
+    paths:
+      - ".github/workflows/loket-meldingen.yml"
+      - "organisatie/loket/**"
 
 permissions:
   contents: write

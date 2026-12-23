@@ -32,7 +32,7 @@ Je ziet de status, elke job en stap, en welke stap faalde (`FOUT`). Code 1 = mis
 ## Log van een mislukte run
 `python3 organisatie/controle/actions.py <run_id> --log` laat de laatste 200 regels van de mislukte stap zien. Die komen uit `organisatie/actions-logs/<workflow>-<run>.txt`, gemaakt door `.github/workflows/actions-log.yml`:
 - binnen ±1 minuut als de run door een push startte;
-- bij de veegronde als de run uit een opdrachtbestand kwam (GitHub start `workflow_run` niet voor runs die met de workflow-sleutel zijn gestart). Vegen gebeurt bij elke push naar main door wie dan ook, en volgens schema (dat schema laat GitHub hier vaak vallen);
+- bij de veegronde als de run uit een opdrachtbestand kwam (GitHub start `workflow_run` niet voor runs die met de workflow-sleutel zijn gestart). Vegen gebeurt alleen volgens schema, en dat laat GitHub hier vaak vallen: het kan uren duren;
 - meteen als je wilt: opdrachtbestand met `{"workflow": "actions-log.yml", "invoer": {"run": "<run_id>"}}`.
 
 Persoonsgegevens en sleutels worden eruit gepoetst (patronen uit `organisatie/controle/check.py` plus mailadressen, webhooks, Bearer- en Authorization-koppen, JWT, lange sleutelachtige reeksen en `token=`/`key=`/`secret=`). Van workflows met secrets of klantgegevens (`steam-uitbrengen`, `scorebord`, `keurder`, uploads en uitgaves) komen alleen de foutregels in het bestand. Logs ouder dan 7 dagen ruimt de workflow zelf op. Lees het log voor je iets repareert: de fout staat meestal in de laatste regels voor `##[error]`.

@@ -10,12 +10,17 @@ name: Scorebord (elke dag 06:41 UTC)
 on:
   schedule:
     - cron: "41 6 * * *"  # 06:41 UTC: GitHub stelt runs op :00 vaak uit of slaat ze over (17 nov 07:00 kwam niet)
+    - cron: "41 9 * * *"  # reserve
+    - cron: "41 13 * * *"  # reserve
   workflow_dispatch:
-  # Roestronde R7 (19 nov): GitHub laat geplande runs hier vallen (1 geplande run ooit), daarom ook bij elke push
-  # naar main. De job klok (organisatie/controle/klok.py) laat hem één keer per dag na 06:30 UTC meten, en altijd
-  # als de push de scorebordbestanden raakt (het oude paths-filter) of bij een handmatige start.
+  # 24 dec 2026: niet meer bij elke push. Alleen bij een push die deze bestanden raakt, volgens schema of met de hand.
+  # Valt de geplande run van 06:41 uit, dan haalt een van de twee reserveruns hem in; de job klok houdt het op één meting per dag.
   push:
     branches: [main]
+    paths:
+      - ".github/workflows/scorebord.yml"
+      - "organisatie/controle/scorebord*.py"
+      - "meters/bronnen.py"
 
 permissions:
   contents: write
