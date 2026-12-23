@@ -65,6 +65,8 @@ export function startApp(host: HTMLElement): void {
   );
   const size = element("p", { className: "size" });
   const message = element("p", { className: "message", role: "alert" });
+  const colorTip = element("p", { className: "note" });
+  const swapStep = element("li");
   const fit = element("details", {}, element("summary", {}, "Size and fit"));
   const download = element("button", { type: "button", className: "download" }, "Download STL");
 
@@ -81,7 +83,19 @@ export function startApp(host: HTMLElement): void {
       { className: "panel" },
       element("div", { className: "field" }, element("label", { htmlFor: "name" }, "Your name"), nameInput, note),
       bedPicker(),
-      element("div", { className: "get" }, download, size, message),
+      element("div", { className: "get" }, download, size, message, colorTip),
+      element(
+        "details",
+        {},
+        element("summary", {}, "How to print and use it"),
+        element(
+          "ol",
+          {},
+          element("li", {}, "Print the file flat, just as it opens, without supports. All parts are already in place."),
+          swapStep,
+          element("li", {}, "Turn the wheel clockwise, one full turn, until its hole points at the triangle again. There is your name."),
+        ),
+      ),
       colorPicker(),
       fit,
       element("details", {}, element("summary", {}, "Licenses"), element("pre", {}, notices)),
@@ -127,7 +141,9 @@ export function startApp(host: HTMLElement): void {
   size.textContent = "Loading…";
 
   const builder = new Builder();
-  builder.onReady = (settings) => {
+  builder.onReady = (settings, reliefFrom) => {
+    colorTip.textContent = `An STL file has no colors. Change filament at ${reliefFrom} mm to make the letters stand out.`;
+    swapStep.textContent = `Set a filament change at ${reliefFrom} mm in your slicer. The letters, the arrow and the triangle are above that height, so they print in the second color.`;
     for (const setting of settings) {
       if (setting.key === "bed") continue;
       values[setting.key] = setting.default;
