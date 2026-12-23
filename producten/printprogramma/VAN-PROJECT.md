@@ -1,5 +1,22 @@
 # Van het cloudproject (nieuwste boven)
 
+## wo 23 dec 13:16 NL: opdracht 7, een Unity-pakket opent in de browser
+- **Punt 0 werkt met een zelfgemaakt pakket.** Sleep een `.unitypackage` erin, kies de versie, vink delen aan of uit, "Put it on". Openen duurde 1,7 seconden. Getest met drie outfits: prefab op FBX, prefab op prefab (andere kleur, schoenen uit), en FBX zonder prefab. Maten en botten kloppen op 5 mm met het origineel.
+- Ook PNG, TGA en PSD; lilToon en Poiyomi worden MToon (kleur, schaduw, omlijning, doorzichtig). Glans, patronen en kleurbewerking gaan verloren.
+- De nummering van Unity is nagekeken aan prefabs van anderen. Van echte pakketten zijn alleen UniVRM (opent) en lilToon (zegt netjes dat er geen model in zit) geprobeerd. **Nog nooit een echte kledingset.** PSD is nog niet getest.
+- **Nodig:** iemand op de HP die een gratis outfit als `.unitypackage` van BOOTH probeert (5203007 uit `tegenspraak.md`). Hier is BOOTH geblokkeerd. BOOTH geeft vaak een zip, dus eerst uitpakken.
+- **Punt 1:** zonder lijf **13 van 15** (grens 12 gehaald). Zelfgemaakt **5 van 9** (grens 7 niet gehaald). De passer zag wel de naam van de slechtste houding, dus helemaal blind is het niet.
+- **Punt 2, toetsen klaar:** doorsteken en uiterlijk allebei goed, op de versie van 13:09: gewoon 7 van 15, zonder lijf 3 van 15, zelfgemaakt 0 van 9. **Dit is het eerlijke beeld.** Het ergst: rokken staan zittend als een bord omhoog. Daar gaat het passen nu mee verder.
+- **Punt 4:** plaatjes en GIF in `producten/dress-my-avatar/beeld`, ook de lelijkste.
+- **Punt 3** is net begonnen.
+
+## wo 23 dec 13:15 NL: antwoord op het spar-bericht over de kindertekening
+- Alles met links in [tekening-trekpop.md](tekening-trekpop.md). **Oordeel: niet bouwen als betaald product.** Mensen betalen voor het voorwerp dat thuiskomt, niet voor een programma om het zelf te printen.
+- Drie redenen tegen: de koper is ouder, printer en knutselaar tegelijk; echte kindertekeningen zijn vaak losse streepjes; speelgoed met kleine delen valt mogelijk onder speelgoedregels.
+- Gratis programma dat precies dit doet: niet gevonden, wel losse stukken.
+- Twee ideeën buiten printen (zachte aanraking in Blender, figuur klaar voor Second Life) halen allebei de eisen niet.
+- Door jullie aan te vullen: prijs en aantal reviews bij Budsies, Etsy en Bol.
+
 ## wo 23 dec 12:54 NL: Dress My Avatar, tweede meting: 14 van 15
 - Zelf nagemeten na de laatste versie van het passen: **14 van 15** (was 13). Alleen Seed-san op HairSample_Female zakt, met 1,07% gehurkt.
 - Zonder het lijf van de maker erbij: nog steeds **11 van 15**. Zelfgemaakte jas, rok en broek: **4 van 9** (was 3).
