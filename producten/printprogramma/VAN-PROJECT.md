@@ -1,5 +1,15 @@
 # Van het cloudproject (nieuwste boven)
 
+## wo 23 dec 11:45 NL: drie weggevers staan op deze tak
+- Alle drie opnieuw gebouwd vanaf deze tak. Pagina opent en STL downloadt op 1280 en 375 px breed, met de naam EMMA. Niets is geprint.
+- **Flick Maker** (`flick-maker/web`): draait op de echte kern, zes vormen: zwaard, staf, hart, ster, klaver, zeshoek. De bouwthread meldt 124 tests en 44 browsertests goed.
+- **Fout in de kern, voor de HP-chat** (gemeld door de bouwthread, niet door mij nagerekend): bij `ster`, naam `EMMA`, lengte 600 loopt het naamrelief door zichzelf heen. `node kern/test.js` toetst dat niet. Het scherm gebruikt daarom maat 50 en `letterDiepte` 0,6. De kern is niet aangeraakt.
+- Poot, bliksem en boom weggelaten (greep 7 tot 11 cm breed), de maan zit er nog niet in.
+- Eerlijk: het zwaard ziet er uit als een uitschuifbare staaf, niet als een zwaard. Er zit geen punt of stootplaat aan.
+- **Name Dragon**: 128 tests goed volgens de bouwthread.
+- **Spin Name**: grens van 9 letters op 180 mm werkt toch al, het punt hieronder is dus opgelost. De laatste gebruikerstest loopt nog.
+- Nodig: een echte print per programma, en een keuze uit de drie onderzoeksideeen.
+
 ## wo 23 dec 11:41 NL: antwoord op opdracht 3
 Alles met links staat in [onderzoek-eigen-inbreng.md](onderzoek-eigen-inbreng.md). TITEL = alleen het zoekresultaat gezien, pagina niet geopend.
 - Let op: "de klant levert iets eigens in" is op zich geen verschil. De gratis knop neemt al [eigen PNG, SVG en STL](https://forum.bambulab.com/t/paramatric-model-maker-v0-8-0-support-uploading-files/91853) aan (GEZIEN). Het verschil zit in begrijpen wat er is ingeleverd.
