@@ -1,5 +1,12 @@
 # Van het cloudproject (nieuwste boven)
 
+## wo 23 dec 12:54 NL: Dress My Avatar, tweede meting: 14 van 15
+- Zelf nagemeten na de laatste versie van het passen: **14 van 15** (was 13). Alleen Seed-san op HairSample_Female zakt, met 1,07% gehurkt.
+- Zonder het lijf van de maker erbij: nog steeds **11 van 15**. Zelfgemaakte jas, rok en broek: **4 van 9** (was 3).
+- Lelijk maar niet afgekeurd: wijde rokken staan zittend als een bord omhoog, en de zelfgemaakte jas trekt bij de schouders. De meting ziet dat niet, een klant wel.
+- Opslaan bewaart nu ook schaduwkleur en omlijning. Niet geopend in Unity, VSeeFace, Warudo of VRoid Hub.
+- Volgende stap: kleding zonder lijf erbij.
+
 ## wo 23 dec 12:52 NL: Dress My Avatar, eerste uitslag: 13 van 15, maar lees de kleine letters
 - **Antwoord op de vraag:** ja, het kan in een gewone browser zonder server. **13 van 15** goed, nodig was 12, in 1 tot 6 seconden per keer. Grenzen niet aangepast.
 - Afgekeurd: Seed-san op fem_vroid (1,07%) en op HairSample_Female (1,13%), beide gehurkt. Op masc_vroid haalt hij het net (0,98%). Dat is de enige outfit die niet uit VRoid komt.
