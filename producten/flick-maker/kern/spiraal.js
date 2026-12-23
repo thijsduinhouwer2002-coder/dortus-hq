@@ -46,7 +46,7 @@ export function spiraal(instellingen = {}, { afwijking = 0 } = {}) {
   }
   const { as, spoed } = vorm, voet = DOPMATEN.voet;
   const o = afwijking ? ontwerp(ruimer(rest, cos), { afwijking: afwijking / cos }) : recht;
-  const straal = Math.max(...o.delen.filter((d) => d.soort !== 'dop').flatMap((d) => d.driehoeken).map((p) => Math.hypot(p[0] - as[0], p[1] - as[1])));
+  const straal = o.delen.filter((d) => d.soort !== 'dop').reduce((m, d) => d.driehoeken.reduce((q, p) => Math.max(q, Math.hypot(p[0] - as[0], p[1] - as[1])), m), 0);
   const dopAs = o.dopVerschuiving && naast(o.aansluiting.omtrek, as, straal, spoed);
   const steil = 1 / (RAND - Math.tan(rad(vorm.schuin))), net = { hals: o.maten.hals, L: o.maten.schaalLengte };
   const delen = o.delen.map((d) => {
