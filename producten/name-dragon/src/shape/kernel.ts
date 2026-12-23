@@ -9,13 +9,40 @@ function decode(url: string): ArrayBuffer {
   return bytes.buffer;
 }
 
-const wasmBinary = decode(wasm);
-const load = Module as unknown as (options: { wasmBinary: ArrayBuffer; locateFile(): string }) => ReturnType<typeof Module>;
-const kernel = await load({ wasmBinary, locateFile: () => "manifold.wasm" });
+type Ready = (instance: WebAssembly.Instance, module: WebAssembly.Module) => void;
+type Options = { instantiateWasm(imports: WebAssembly.Imports, ready: Ready): object };
+
+let used: WebAssembly.Memory | undefined;
+const load = Module as unknown as (options: Options) => ReturnType<typeof Module>;
+const kernel = await new Promise<Awaited<ReturnType<typeof Module>>>((resolve, reject) => {
+  const instantiateWasm: Options["instantiateWasm"] = (imports, ready) => {
+    WebAssembly.instantiate(decode(wasm), imports).then(({ instance, module }) => {
+      used = Object.values(instance.exports).find((item) => item instanceof WebAssembly.Memory);
+      ready(instance, module);
+    }, reject);
+    return {};
+  };
+  load({ instantiateWasm }).then(resolve, reject);
+});
 kernel.setup();
 
-export const Solid = kernel.Manifold;
-export const Flat = kernel.CrossSection;
+/** `isDeleted` bestaat wel, maar staat niet in de types van het pakket. */
+type Disposable = { delete(): void; isDeleted?(): boolean };
+let open: Set<Disposable> | undefined;
+
+/** Ook vormen die met `new` ontstaan, moeten later weer weg. */
+function counted<T extends new (...args: never[]) => Disposable>(type: T): T {
+  return new Proxy(type, {
+    construct(target, args) {
+      const made = Reflect.construct(target, args) as Disposable;
+      open?.add(made);
+      return made;
+    },
+  });
+}
+
+export const Solid = counted(kernel.Manifold);
+export const Flat = counted(kernel.CrossSection);
 /** Maakt van driehoeken weer een vorm om mee te rekenen. */
 export function solidFrom(positions: Float32Array, indices: Uint32Array): Solid {
   const mesh = new kernel.Mesh({ numProp: 3, vertProperties: positions, triVerts: indices });
@@ -25,9 +52,6 @@ export function solidFrom(positions: Float32Array, indices: Uint32Array): Solid 
 
 export type Solid = Manifold;
 export type Flat = CrossSection;
-
-type Disposable = { delete(): void };
-let open: Set<Disposable> | undefined;
 
 /** Onthoudt elke tussenvorm, want het rekenprogramma ruimt zijn geheugen niet zelf op. */
 function track(target: object): void {
@@ -48,6 +72,8 @@ function track(target: object): void {
   }
 }
 for (const type of [Solid, Flat]) {
+  // De meeste functies staan een laag dieper dan de klasse zelf.
+  track(Object.getPrototypeOf(type.prototype) as object);
   track(type.prototype);
   track(type);
 }
@@ -59,7 +85,10 @@ export function scope<T>(work: () => T): T {
   try {
     return work();
   } finally {
-    for (const item of open) item.delete();
+    for (const item of open) if (!item.isDeleted?.()) item.delete();
     open = undefined;
   }
 }
+
+/** Hoeveel geheugen het rekenprogramma in gebruik heeft genomen, in bytes. Dat groeit alleen. */
+export const memory = (): number => used!.buffer.byteLength;
