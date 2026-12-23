@@ -36,3 +36,19 @@ In `looks.ts`. Ze veranderen niets aan de uitslag op doorsteken, die blijft er l
 - De jurken van Victoria_Rubin (45,8) en HairSample_Female (44,0) staan ook op hun eigen lijf als een bord omhoog, want deze meting kent geen zwaartekracht en geen zwaaiende botten. Ze zijn geen voorbeeld voor de grens en worden gewoon afgekeurd.
 - De grenzen zijn gekozen voordat deze toetsen op gepaste kleding zijn gedraaid. Plaatjes van gepaste kleding uit de eerste meting waren toen al wel gezien.
 - In de tabel staat tussen haakjes hoe dezelfde outfit op zijn eigen lijf scoort.
+
+## Bekende fout: een broek bij het hurken
+Uitgezocht op fc19eb89d. De telling en de grens zijn hiervoor **niet** aangepast. Alles hieronder is in de hurkhouding.
+
+| | Geteld | Van buiten zichtbaar | Waar |
+|---|---|---|---|
+| broek op HairSample_Female | 28 van 880, 3,18% | 16 | 16 enkel en voet onder de zoom, 10 knieholte, 2 bovenbeen |
+| broek op fem_vroid | 22 van 1233, 1,78% | 14 | 14 enkel en voet onder de zoom, 8 knieholte |
+| broek op masc_vroid | 17 van 1231, 1,38% | 10 | 10 enkel en voet onder de zoom, 6 knieholte, 1 bovenbeen |
+| Seed-san op HairSample_Female | 21 van 1769, 1,19% | 11 | 9 kruis (zichtbaar), 2 bij de zoom (zichtbaar), 6 knieholte, 4 heup en bovenbeen |
+
+- Geen enkel punt zit in het andere been of in de andere pijp.
+- **De enkels bij de broek steken nergens doorheen.** Ze komen onder de zoom vandaan en horen onder "bloot".
+- Oorzaak: bij diep hurken loopt de lijn van het bovenbeenbot door een plooi in de knieholte, er eerst in en dan weer uit. De meting ziet alleen "eruit" en rekent dan het hele onderbeen en de voet als buiten de stof.
+- Mogelijk herstel, alleen op een losse kopie geprobeerd: tel erin en eruit tegen elkaar weg. De broeken komen dan op 0,23, 0,00 en 0,08 procent en zelfgemaakt gaat van 5 naar 8 van 9. De gewone tabel blijft 14 van 15 en zonder lijf 13 van 15. Alle 14 tests blijven goed. Op het eigen lijf gaat Sakurada van 1,16 naar 0,87 procent.
+- Seed-san op HairSample_Female blijft ook met dat herstel op 1,19 procent. Het gat in het kruis is echt en van voren te zien.
