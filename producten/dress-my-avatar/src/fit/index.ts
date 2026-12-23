@@ -6,6 +6,9 @@ import { TRY } from "./poses";
 import { hardParts, keepShape, oneWeight } from "./rigid";
 import { boneMoves, fillWeights, poseMoves, skin } from "./skeleton";
 
+/** Hoever de stof hooguit opschuift voor beweging, als deel van de lengte van de figuur. */
+const POSE_ROOM = 0.004;
+
 /** Trekt kleding aan een ander lijf aan. Stap voor stap: botten, verschil tussen de lijven, naar buiten zetten, gewichten. */
 export const fit: Fit = (avatar, garment) => {
   const begin = performance.now();
@@ -75,6 +78,7 @@ export const fit: Fit = (avatar, garment) => {
   });
   const posed = new Float64Array(cloth.count * 3);
   const total = new Float64Array(body.count);
+  const moving = new Float64Array(body.count);
   for (let round = 0; round < 14; round++) {
     const need = new Float64Array(body.count);
     const cover = new Int32Array(body.count).fill(-1);
@@ -119,7 +123,8 @@ export const fit: Fit = (avatar, garment) => {
     }
     let any = false;
     for (let i = 0; i < body.count; i++) {
-      need[i] = Math.min(need[i], height * 0.035 - total[i]);
+      // In rust mag de stof ver opzij. In beweging een klein beetje, anders krijgt de ruststand bulten voor een plooi in de oksel of lies.
+      need[i] = last === 1 ? Math.min(need[i], height * 0.035 - total[i]) : Math.min(need[i], height * POSE_ROOM - moving[i]);
       if (need[i] > 1e-5) any = true;
       else need[i] = 0;
     }
@@ -137,6 +142,7 @@ export const fit: Fit = (avatar, garment) => {
     const shift = new Float64Array(body.count * 3);
     for (let i = 0; i < body.count; i++) {
       total[i] += push[i];
+      if (last > 1) moving[i] += push[i];
       for (let c = 0; c < 3; c++) shift[i * 3 + c] = outward[i * 3 + c] * push[i];
     }
     follow(field, shift, points);
