@@ -1,0 +1,28 @@
+import { GREPEN } from "../../../greep/index.js";
+import type { Choice, HandId } from "./types";
+
+/**
+ * Een greep. `smooth` is de koker zelf, met de naam erop. De andere zijn een los deel dat je eromheen lijmt;
+ * dan staat de naam daarop en blijft de koker glad.
+ */
+export type Grip = Choice & { style?: string; color: string };
+
+const hex = (rgb: number[]) => `#${rgb.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+
+export const grips: Grip[] = [
+  { id: "smooth", name: "Smooth", color: "#2f3b52" },
+  ...Object.entries(GREPEN).map(([style, { en, kleur }]) => ({ id: en.toLowerCase(), name: en, style, color: hex(kleur) })),
+];
+
+/** Kwamen niet in alle drie de maten door de keuring van de grepen: te kort, te dun of een stuk dat in de lucht begint. */
+const FAILED: Record<string, Partial<Record<HandId, string[]>>> = {
+  blade: { volwassen: ["elf", "heart", "crystal"] },
+  crystal: { volwassen: ["crystal"] },
+  heart: { kind: ["bone", "crystal"] },
+  star: { volwassen: ["elf", "heart", "bone", "crystal"], kind: ["elf", "bone", "crystal"] },
+};
+
+/** Past deze greep bij deze vorm en hand? Om een klaver wordt de wand van elke losse greep te dun. */
+export function gripFits(grip: string, shape: string, hand: HandId): boolean {
+  return grip === "smooth" || (shape !== "clover" && !FAILED[shape]?.[hand]?.includes(grip));
+}

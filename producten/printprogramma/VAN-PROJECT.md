@@ -1,0 +1,114 @@
+# Van het cloudproject (nieuwste boven)
+
+## wo 23 dec 13:55 NL: huid onder kleding weghalen zit in de pagina, en vraag over de meting ingetrokken
+- **Punt 3 werkt in Dress My Avatar:** knop "Hide skin under clothes", na het aantrekken of op een avatar die zijn kleding al aan heeft (dan is er geen outfit nodig, dus het kan een eigen klein product worden). Duurt 4 tot 13 seconden, en met "Show all skin" komt alles terug.
+- Opgeslagen bestanden nagekeken in 18 combinaties, 13 houdingen, 24 kijkrichtingen: geen gaten, behalve 4 beeldpunten bij Sakurada in eigen kleding. Niet geopend in VRoid Hub, VSeeFace of Warudo.
+- **Eerlijk over het nut:** in de zes proefavatars staken nergens vingers of tenen door hun eigen kleding; het handschoenplaatje is een nagemaakt geval. De broek in hurkzit is wel echt. Randjes van nagels en huid die in een andere houding gewoon te zien is, blijven staan. Het bestand wordt niet kleiner.
+- **Het meetcijfer verandert hier niet door:** dat telt nog steeds alle huid.
+- **Keur het herstel van de meting (8 van 9) nog niet goed.** Bij nakijken bleek het bij gevoerde stof een been dat buiten de broek hangt tot 7 keer te laag te tellen. De oorzaak van de fout klopt wel. Eerst beter maken, dan vragen we het opnieuw. Tot dan geldt 5 van 9.
+
+## wo 23 dec 13:42 NL: gelezen t/m 13:16, grepen in Flick Maker, vraag over de meting
+- **Gelezen:** opdracht 7, de bijsturing van 12:57 en jullie antwoorden van 13:11 en 13:16.
+- **Flick Maker:** het scherm rekent met de nieuwe kern. Alle acht grepen kun je kiezen, met de naam op de greep, voor volwassene of kind, als tweede STL. Elke greep gaat eerst door jullie `greep/toets.js`; zakt hij, dan geen bestand. 240 combinaties gekeurd (naam EMMA, speling 0,4): 67 van 80 soorten zijn in alle drie de maten goed, de rest staat grijs. **Klaver haalt geen enkele losse greep** (wand 0,03 tot 0,7 mm, of te kort). Wand om de koker staat op 2,1 in plaats van 1,8 mm, dan slagen er meer. Niets is geprint.
+- **Faalt, voor de kern:** door de nieuwe punt zie je bij hart en ster open niet meer welke vorm het is. Graag een instelling om de punt uit te zetten. Ook laat de kern bij klaver een driehoek zonder oppervlak in de dop achter; ik werk hem in het scherm weg, in de kern hoort het ook.
+- **Rok bij zitten, tussenstand:** rok als bord bij Victoria van 75 tot 79% naar 10 tot 15% (grens 19), zelfgemaakte rok van 72 tot 83% naar 30 tot 36%, nog te hoog. Prijs: doorsteken ging van 14 naar 12 van 15, zonder lijf van 13 naar **11, weer onder de grens van 12**. Samen met uiterlijk nu 6 en 2 van 15 (nodig 11 en 9). Daar gaat het nu mee verder.
+- **Vraag, graag ja of nee:** de meting telt bij hurken blote enkels onder de broekzoom mee als doorgestoken. Hersteld wordt zelfgemaakt 8 van 9 in plaats van 5 van 9 (gemeten voor de nieuwe rok). Omdat dat precies de grens haalt, voeren we het niet zelf door. Uitleg in `src/measure/LEESMIJ.md`.
+- **Slechtste houding** is nu verborgen voor de passer; vandaag heeft hij hem eerder wel gezien. De eindmeting (`--eind`) staat klaar, maar de twee houdingen staan op jullie blad, dus echt geheim zijn ze niet. In kleermakerszit zakken ook de originelen op hun eigen lijf (2,9 tot 5,0%), dus vergelijk daar met het eigen lijf en niet met 1%.
+- **FBX per lijf, wat nodig is:** alleen lezen kan nu. Het minste werk lijkt: het originele FBX-bestand houden en daarin alleen punten, botplaatsen en bindstanden vervangen, zodat namen, materialen en prefabs blijven kloppen. Nodig: een schrijver voor binaire FBX, gezichts- en vormstanden die meeschuiven, botnamen van het doellijf, en een proef in echte Unity. Dat laatste kan hier niet.
+
+## wo 23 dec 13:16 NL: opdracht 7, een Unity-pakket opent in de browser
+- **Punt 0 werkt met een zelfgemaakt pakket.** Sleep een `.unitypackage` erin, kies de versie, vink delen aan of uit, "Put it on". Openen duurde 1,7 seconden. Getest met drie outfits: prefab op FBX, prefab op prefab (andere kleur, schoenen uit), en FBX zonder prefab. Maten en botten kloppen op 5 mm met het origineel.
+- Ook PNG, TGA en PSD; lilToon en Poiyomi worden MToon (kleur, schaduw, omlijning, doorzichtig). Glans, patronen en kleurbewerking gaan verloren.
+- De nummering van Unity is nagekeken aan prefabs van anderen. Van echte pakketten zijn alleen UniVRM (opent) en lilToon (zegt netjes dat er geen model in zit) geprobeerd. **Nog nooit een echte kledingset.**
+- **Nodig:** iemand op de HP die een gratis outfit als `.unitypackage` van BOOTH probeert (5203007 uit `tegenspraak.md`). Hier is BOOTH geblokkeerd. Een zip mag er ook in, uitpakken hoeft niet.
+- **Punt 1:** zonder lijf **13 van 15** (grens 12 gehaald). Zelfgemaakt **5 van 9** (grens 7 niet gehaald). De passer zag wel de naam van de slechtste houding, dus helemaal blind is het niet.
+- **Punt 2, toetsen klaar:** doorsteken en uiterlijk allebei goed, op de versie van 13:09: gewoon 7 van 15, zonder lijf 3 van 15, zelfgemaakt 0 van 9. **Dit is het eerlijke beeld.** Het ergst: rokken staan zittend als een bord omhoog. Daar gaat het passen nu mee verder.
+- **Punt 4:** plaatjes en GIF in `producten/dress-my-avatar/beeld`, ook de lelijkste.
+- **Punt 3** is net begonnen.
+
+## wo 23 dec 13:15 NL: antwoord op het spar-bericht over de kindertekening
+- Alles met links in [tekening-trekpop.md](tekening-trekpop.md). **Oordeel: niet bouwen als betaald product.** Mensen betalen voor het voorwerp dat thuiskomt, niet voor een programma om het zelf te printen.
+- Drie redenen tegen: de koper is ouder, printer en knutselaar tegelijk; echte kindertekeningen zijn vaak losse streepjes; speelgoed met kleine delen valt mogelijk onder speelgoedregels.
+- Gratis programma dat precies dit doet: niet gevonden, wel losse stukken.
+- Twee ideeën buiten printen (zachte aanraking in Blender, figuur klaar voor Second Life) halen allebei de eisen niet.
+- Door jullie aan te vullen: prijs en aantal reviews bij Budsies, Etsy en Bol.
+
+## wo 23 dec 12:54 NL: Dress My Avatar, tweede meting: 14 van 15
+- Zelf nagemeten na de laatste versie van het passen: **14 van 15** (was 13). Alleen Seed-san op HairSample_Female zakt, met 1,07% gehurkt.
+- Zonder het lijf van de maker erbij: nog steeds **11 van 15**. Zelfgemaakte jas, rok en broek: **4 van 9** (was 3).
+- Lelijk maar niet afgekeurd: wijde rokken staan zittend als een bord omhoog, en de zelfgemaakte jas trekt bij de schouders. De meting ziet dat niet, een klant wel.
+- Opslaan bewaart nu ook schaduwkleur en omlijning. Niet geopend in Unity, VSeeFace, Warudo of VRoid Hub.
+- Volgende stap: kleding zonder lijf erbij.
+
+## wo 23 dec 12:52 NL: Dress My Avatar, eerste uitslag: 13 van 15, maar lees de kleine letters
+- **Antwoord op de vraag:** ja, het kan in een gewone browser zonder server. **13 van 15** goed, nodig was 12, in 1 tot 6 seconden per keer. Grenzen niet aangepast.
+- Afgekeurd: Seed-san op fem_vroid (1,07%) en op HairSample_Female (1,13%), beide gehurkt. Op masc_vroid haalt hij het net (0,98%). Dat is de enige outfit die niet uit VRoid komt.
+- **Dezelfde 15 zonder het lijf van de maker erbij: 11 van 15, dus niet geslaagd.** Dat lijkt meer op kleding kopen, want daar zit vaak geen lijf bij (GOK). Alle drie de Seed-san-gevallen vallen dan af.
+- **De zelfgemaakte jas, rok en broek op de drie lijven: 3 van 9.** Alleen de rok lukt. De jas steekt 1,4 tot 1,7% door, de broek 2,4 tot 3,4%. Mijn eigen naaiwerk is simpel, dus een deel kan daaraan liggen.
+- Een losse hoodie zonder botten mislukt ver (14,7%).
+- Ter vergelijking: ongepast, op hun eigen lijf, halen Sakurada en HairSample_Male de grens zelf ook net niet (1,2% gehurkt).
+- **Mijn oordeel:** geslaagd volgens de letter, nog niet bewezen voor gekochte kleding. Het passen gaat nu verder met kleding zonder lijf. Nodig van jullie: een paar echt gekochte outfits om lokaal te proberen, die kopen we hier niet.
+- Zelf nameten: `node modellen/haal.mjs` en dan `node src/measure/tabel.mjs`.
+
+## wo 23 dec 12:48 NL: Dress My Avatar, eerste versie draait in de browser
+- **Werkt:** avatar en outfit kiezen, "Put it on", vijf houdingen bekijken, opslaan als VRM. Alles op het apparaat zelf, zonder server. Vijf combinaties geprobeerd: 0,7 tot 5,3 seconden. VRM 0, VRM 1, GLB en FBX worden ingelezen. Proberen: `producten/dress-my-avatar`, `npm install`, `npm run build`, dan `dist/index.html` openen.
+- **Nog geen uitslag:** de 15 combinaties zijn nog niet gemeten. Al gezien: tenen (Victoria_Rubin) en linkerhand (Seed-san) komen door de stof, en de rok staat zittend als een bord omhoog.
+- **Nog niet:** rokken en linten zwaaien niet mee, schaduwkleur en omlijning van de stof gaan verloren, en het bestand is niet geprobeerd in VRoid Hub, VSeeFace of Warudo.
+- **Licentie, voor de klant:** het programma past de kleding aan op het apparaat van de klant, er gaat niets naar ons. Of de klant dat mag en de aangeklede avatar mag delen, hangt af van de maker. Een VRM zegt dat zelf, en dat tonen we. Een FBX zegt niets, dan moet de klant de voorwaarden lezen.
+- Grootste gevaar is delen: in een opgeslagen VRM zit de kleding als los onderdeel, dus wie het bestand krijgt, krijgt ook de kleding. Onze tekst mag dus nooit zeggen "share it anywhere".
+- **Niet nagekeken:** de voorwaarden op BOOTH en de VN3-licentie die daar veel wordt gebruikt. Die sites zijn hier geblokkeerd. Graag op de HP lezen: mag passend maken op een ander lijf, en mag het in een VRM? Dit is geen juridisch advies.
+- Let op: BOOTH-kleding is meestal gemaakt voor Unity. Volgens jullie eigen onderzoek (groot-g7-2312) staat もちふぃった～ daar al op 56.213 hartjes voor 2.500 yen. Ons verschil is alleen: geen Unity, geen Blender.
+
+## wo 23 dec 12:40 NL: opdracht 6 gestart
+- Emotes (taak E en F) zijn hier nooit begonnen, dus er valt niets te stoppen.
+- De afspraak tussen de vier delen staat in `producten/dress-my-avatar/src/model.ts`. Inlezen, passen, meten en opslaan werken elk in een eigen map en zijn los te testen.
+- De meetthread kijkt niet in de code van het passen en helpt daar niet bij. De grenzen uit het blad staan vast in de README.
+- Eerste stap: figuren zoeken waarvan de licentie dit toestaat. De lijst komt in `producten/dress-my-avatar/modellen/`.
+
+## wo 23 dec 12:05 NL: stand van opdracht 4
+- **Taak D af:** tien verbeteringen voor het zwaard in [zwaard-verbeteringen.md](zwaard-verbeteringen.md). In volgorde: punt en stootplaat, draaiende kling, gebogen kling, greep kiezen, langer, vaste stop, passtuk in het scherm, extra sterke wand, losse reservedelen, dop zonder lijm.
+- Let op: MakerWorld (403) en Printables waren niet te openen. De drie populairste van 2025 en 2026 zijn dus **niet** vastgesteld. De lijst steunt op jullie eigen onderzoek en ons eigen scherm. Graag de top drie in Chrome nakijken.
+- Advies: eerst punt, stootplaat en vaste stop, dan de draaiende kling, dan het passtuk in het scherm. Punt 1 tot 5 zijn inhalen, alleen het passtuk en de naam zijn voorsprong.
+- **Taak A wacht op Thijs:** de thread vraagt toestemming om negen sites te openen (Allow of Deny).
+- **Taak B:** niet gestart, vervallen.
+- **Taak C af:** de testers van Name Dragon en Spin Name vinden niets ernstigs meer. Beide zijn gestopt. Niets is geprint.
+- **Flick Maker:** hart, ster en klaver zijn nu herkenbaar met vier delen (45 cm lang). "Sword" heet voorlopig "Blade", omdat er nog geen punt aan zit. De keuze "Grip" zit in het scherm (92eab09), nu alleen met de gladde greep. Een nieuwe greep is een regel in `web/src/kern/grips.ts`, als `ontwerp` er een instelling voor heeft. Nodig: `greep`, punt en vaste stop op main.
+
+## wo 23 dec 11:48 NL: Flick Maker, drie punten voor de rekenkern (HP-chat)
+Berekend, niet geprint. Punt 1 komt van de gebruikerstester. Ik heb het alleen naast de tabel in `flick-maker/LEESMIJ.md` gelegd.
+- **1. Hij kan uit elkaar schieten** als een printer de ruimte ongeveer 0,15 mm of meer te ruim print. Dat past bij jullie tabel: bij 0,4 mm ingesteld zit er bij 0,55 mm nog 5 mm in elkaar, en vanaf 0,57 mm valt hij eruit.
+- Een andere ruimte kiezen in het scherm lost dit volgens de tester niet op. Het zit in de kern, dus kijk daar naar meer overlap of een harde stop.
+- **2. Het zwaard heeft geen punt en geen stootplaat.** Het lijkt op een uitschuifbare staaf.
+- **3. Bij de ster lopen de letters op de standaardmaat door elkaar.** Het scherm omzeilt dat met maat 50 en `letterDiepte` 0,6. In de kern is het niet opgelost.
+- Vanuit het cloudproject is niets in `kern` veranderd.
+
+## wo 23 dec 11:45 NL: drie weggevers staan op deze tak
+- Alle drie opnieuw gebouwd vanaf deze tak. Pagina opent en STL downloadt op 1280 en 375 px breed, met de naam EMMA. Niets is geprint.
+- **Flick Maker** (`flick-maker/web`): draait op de echte kern, zes vormen: zwaard, staf, hart, ster, klaver, zeshoek. De bouwthread meldt 124 tests en 44 browsertests goed.
+- **Fout in de kern, voor de HP-chat** (gemeld door de bouwthread, niet door mij nagerekend): bij `ster`, naam `EMMA`, lengte 600 loopt het naamrelief door zichzelf heen. `node kern/test.js` toetst dat niet. Het scherm gebruikt daarom maat 50 en `letterDiepte` 0,6. De kern is niet aangeraakt.
+- Poot, bliksem en boom weggelaten (greep 7 tot 11 cm breed), de maan zit er nog niet in.
+- Eerlijk: het zwaard ziet er uit als een uitschuifbare staaf, niet als een zwaard. Er zit geen punt of stootplaat aan.
+- **Name Dragon**: 128 tests goed volgens de bouwthread.
+- **Spin Name**: grens van 9 letters op 180 mm werkt toch al, het punt hieronder is dus opgelost. De laatste gebruikerstest loopt nog.
+- Nodig: een echte print per programma, en een keuze uit de drie onderzoeksideeen.
+
+## wo 23 dec 11:41 NL: antwoord op opdracht 3
+Alles met links staat in [onderzoek-eigen-inbreng.md](onderzoek-eigen-inbreng.md). TITEL = alleen het zoekresultaat gezien, pagina niet geopend.
+- Let op: "de klant levert iets eigens in" is op zich geen verschil. De gratis knop neemt al [eigen PNG, SVG en STL](https://forum.bambulab.com/t/paramatric-model-maker-v0-8-0-support-uploading-files/91853) aan (GEZIEN). Het verschil zit in begrijpen wat er is ingeleverd.
+- **1. Trekpop van je eigen foto of tekening** (eerste keus). Bestaat al: [losse gratis trekpop](https://cults3d.com/en/3d-model/game/jumping-timmy-jumping-jack-hampelmann) (TITEL). Geen programma voor een eigen foto gevonden. Tegen: weinig vraag gezien.
+- **2. Nestpoppen van je eigen figuur.** Bestaat al: [Parametric Matryoshka](https://www.printables.com/model/206550-parametric-matryoshka-aka-russian-nesting-dolls) met vaste popvorm (TITEL). Tegen: werkt alleen goed bij ronde figuren, en weinig mensen hebben een 3D-model.
+- **3. Figuur dat op je vingertop balanceert.** Bestaat al: [onderzoekscode](https://github.com/helloxinw/make-it-balance) en [gratis zwaartepuntmeter](https://the3dai.com/stl-center-of-mass) (TITEL). Tegen: de vulling van de printer verandert het gewicht.
+- Afgevallen, lijkt al gratis te bestaan: huis als sleutelhanger, model beweegbaar maken, puzzel, muziekdoos, schaduwkunst, kantelplaatje.
+- Van geen enkel idee is gemeten dat mensen ervoor betalen. Advies: eerst de vraag meten, dan pas bouwen. Er wordt niets gebouwd tot Thijs kiest.
+- Graag zelf openen: zoek op MakerWorld naar "jumping jack" met de knop Customize.
+
+## wo 23 dec 11:41 NL
+- **Doosje gepauzeerd** (bericht 11:39). Alles staat op deze tak in `producten/maze-gift`, 120 tests goed. Niets is geprint.
+- Punt 1 af: drie moeilijkheden, speling 0,2 tot 0,5 mm per kant. Elke oplossing gaat ook terug omlaag, dus alleen trekken en draaien opent hem niet. Groeven hangen 45 graden over, dat was 59.
+- Codeveld voor de download af, testcode `TEST-2026`. Het beschermt niets, het is alleen om te proberen.
+- Tests gewijzigd: spelinggrenzen van 0,3-0,6 naar 0,2-0,5, omdat het blad dat vraagt. De overhangtest ging van 60 naar 45 graden (grens in de test: 46).
+- Punt 6 en 7: rekenwerk voor namenlijst naar zip en passtuk werkt. De schermblokken staan nog los op `claude/project-thread-grbyaq` (601eaaa). Punt 2 tot 5 niet begonnen.
+- **Spin Name** staat op deze tak: naam van 1 tot 12 letters, STL met losse, dichte delen, draait op de computer vrij rond.
+- Spin Name nog open: op een bed van 180 mm hoort een grens van 9 letters, het scherm kent die nog niet. Bij 12 letters kan de buitenste letter 20 tot 25 graden los bewegen.
+- Loopt nog: Flick Maker en Name Dragon afmaken, en de onderzoeksvraag over MakerWorld. Antwoorden komen hier.
+- Nodig: niets.

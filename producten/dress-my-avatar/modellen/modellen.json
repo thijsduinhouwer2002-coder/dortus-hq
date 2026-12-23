@@ -1,0 +1,82 @@
+[
+  {
+    "role": "avatar",
+    "name": "fem_vroid",
+    "file": "fem_vroid.vrm",
+    "url": "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/fem_vroid.vrm",
+    "sha256": "983631034570b7a70e2f158e48f12fe7f0fe3ebcba763363efd6e85a2fbbacb8",
+    "license": "in het bestand: gebruik door iedereen en commercieel toegestaan, naam van de licentie \"Other\" zonder link"
+  },
+  {
+    "role": "avatar",
+    "name": "masc_vroid",
+    "file": "masc_vroid.vrm",
+    "url": "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/masc_vroid.vrm",
+    "sha256": "ac5e30b9f875b54b13cddbe86d6351b4a8d2d418c2f885d89199281ad5c937cb",
+    "license": "in het bestand: gebruik door iedereen en commercieel toegestaan, naam van de licentie \"Other\" zonder link"
+  },
+  {
+    "role": "avatar",
+    "name": "HairSample_Female",
+    "file": "HairSample_Female.vrm",
+    "url": "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/beta/HairSample_Female.vrm",
+    "sha256": "adfd242317aaabc773f31f7fff7b013979fbb5baa47e97427a78913d9cb4e979",
+    "license": "CC0, in het bestand"
+  },
+  {
+    "role": "outfit",
+    "name": "Sendagaya_Shibu",
+    "file": "Sendagaya_Shibu.vrm",
+    "url": "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/beta/Sendagaya_Shibu.vrm",
+    "sha256": "b7bcad5e5890abc4d7c65f9afc31da2445db03197d44f1ec10447f9db5abeaff",
+    "license": "CC0, in het bestand"
+  },
+  {
+    "role": "outfit",
+    "name": "Sakurada_Fumiriya",
+    "file": "Sakurada_Fumiriya.vrm",
+    "url": "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/beta/Sakurada_Fumiriya.vrm",
+    "sha256": "d8fb05f33e377df028cb6b9d58c441ce68326c41fa23f6c735d40c65ae3dc710",
+    "license": "CC0, in het bestand"
+  },
+  {
+    "role": "outfit",
+    "name": "Victoria_Rubin",
+    "file": "Victoria_Rubin.vrm",
+    "url": "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/beta/Victoria_Rubin.vrm",
+    "sha256": "b1372131bdbf233f46320146d565f342a7e4f6f4b8f2aefb301f1a283ec07e1e",
+    "license": "CC0, in het bestand"
+  },
+  {
+    "role": "outfit",
+    "name": "HairSample_Male",
+    "file": "HairSample_Male.vrm",
+    "url": "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/beta/HairSample_Male.vrm",
+    "sha256": "7aeca142dabbc26ba0f5b9c998c8f3cb6df341287d67788427ac837223785a3f",
+    "license": "CC0, in het bestand"
+  },
+  {
+    "role": "outfit",
+    "name": "Seed-san",
+    "file": "Seed-san.vrm",
+    "url": "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/Seed-san/vrm/Seed-san.vrm",
+    "sha256": "d24a5473a53f5ab76228da7c49a3f6fc2e1a0561566123859311df1e40b26490",
+    "license": "VRM Public License 1.0, VirtualCast, Inc.; in het bestand: aanpassen, verspreiden en commercieel gebruik toegestaan"
+  },
+  {
+    "role": "extra",
+    "name": "whitehoodie",
+    "file": "whitehoodie_tpose.glb",
+    "url": "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/beta/clothes/whitehoodie_tpose.glb",
+    "sha256": "e4880d07f783d8a85e1e569b99f81ffc549c41a396d4e240a84842d638843da8",
+    "license": "niet vastgesteld voor dit losse bestand, alleen lokaal testen"
+  },
+  {
+    "role": "fbx",
+    "name": "MoonGirl.fbx",
+    "file": "MoonGirl.fbx",
+    "url": "https://raw.githubusercontent.com/madjin/100avatars/8537d8c12771245c2b6563836d77b7e052881e42/100Avatars_177/100Avatars_177_MoonGirl.fbx",
+    "sha256": "7eca86ded1e3bf5589e9eb87d4cc28a290e3a6de4c16ecc8acf4c7bbc6726198",
+    "license": "README van Polygonal Mind: vrij te gebruiken en aan te passen, niet ongewijzigd verkopen"
+  }
+]

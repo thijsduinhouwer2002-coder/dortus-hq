@@ -1,15 +1,17 @@
-# GEZIEN met curl 2026-12-21 17:59 NL, https://booth.pm/ja/items/9296940
+# GEZIEN met curl 2026-12-23 13:46 NL, https://booth.pm/ja/items/9296940
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: 【無料】Click Joints｜可動フィギュアの3Dプリント用ボールジョイント【Blenderアドオン】 - Dortus - BOOTH
-meta description: あなたのアバターを、ポーズが取れるフィギュアに。無料版は関節を1か所ずつ、リグのあるアバターならPro版が全身の関節をワンクリックで入れます。 曲げたい場所をクリックするだけ。Click Joints は、3Dプリント用のボールジョイント（球体関節）を切り出す無料のBlenderアドオン（Blender addon）です。 クリアランスはmmで指定でき、プリントする前にどこまで曲がるかを角度で表示します。 フィギュアのひざ・ひじ・肩に3Dカーソルを置いて「Place
+meta description: あなたのアバターを、ポーズが取れるフィギュアに。無料版は関節を1か所ずつ入れます。リグのあるアバターなら、Pro版がリグを読み取って、ボタンひとつで関節を配置します。結果はモデルによって違います。 ▶ Pro版（¥3,000）：https://dortus.booth.pm/items/9296907?utm_source=booth-free-cj 曲げたい場所をクリックするだけ。Click Joints は、3Dプリント用のボールジョイント（球体関節）を切り出す無料のBlenderアドオン（Blender addon）です。
 og:title: 【無料】Click Joints｜可動フィギュアの3Dプリント用ボールジョイント【Blenderアドオン】 - Dortus - BOOTH
-og:description: あなたのアバターを、ポーズが取れるフィギュアに。無料版は関節を1か所ずつ、リグのあるアバターならPro版が全身の関節をワンクリックで入れます。 曲げたい場所をクリックするだけ。Click Joints は、3Dプリント用のボールジョイント（球体関節）を切り出す無料のBlenderアドオン（Blender addon）です。 クリアランスはmmで指定でき、プリントする前にどこまで曲がるかを角度で表示します。 フィギュアのひざ・ひじ・肩に3Dカーソルを置いて「Place
+og:description: あなたのアバターを、ポーズが取れるフィギュアに。無料版は関節を1か所ずつ入れます。リグのあるアバターなら、Pro版がリグを読み取って、ボタンひとつで関節を配置します。結果はモデルによって違います。 ▶ Pro版（¥3,000）：https://dortus.booth.pm/items/9296907?utm_source=booth-free-cj 曲げたい場所をクリックするだけ。Click Joints は、3Dプリント用のボールジョイント（球体関節）を切り出す無料のBlenderアドオン（Blender addon）です。
 
-あなたのアバターを、ポーズが取れるフィギュアに。無料版は関節を1か所ずつ、リグのあるアバターならPro版が全身の関節をワンクリックで入れます。
+あなたのアバターを、ポーズが取れるフィギュアに。無料版は関節を1か所ずつ入れます。リグのあるアバターなら、Pro版がリグを読み取って、ボタンひとつで関節を配置します。結果はモデルによって違います。
+▶ Pro版（¥3,000）：https://dortus.booth.pm/items/9296907?utm_source=booth-free-cj
 曲げたい場所をクリックするだけ。Click Joints は、3Dプリント用のボールジョイント（球体関節）を切り出す無料のBlenderアドオン（Blender addon）です。
 クリアランスはmmで指定でき、プリントする前にどこまで曲がるかを角度で表示します。
 フィギュアのひざ・ひじ・肩に3Dカーソルを置いて「Place joint」をクリック。ボールとソケットが閉じた（ウォータータイトな）2つのパーツに分かれ、切断面にはフィットリング、そして計測した可動域が角度で表示されます。Blender 4.2 LTS、5.2 LTS、5.3 に対応。
+画像はすべてBlenderのレンダーで、プリントした写真ではありません。STLに色は付きません。
 ■ できること
 ・ボールとソケット、またはピンと穴を、閉じた2つのパーツとして切り出し
 ・すべてのボールジョイントの可動域を角度で計測。限界を超えて曲げると赤くなり、どれだけ超えたかを表示
@@ -25,12 +27,13 @@ og:description: あなたのアバターを、ポーズが取れるフィギュ�
 4. 「Place joint」をクリック。「Auto」をオンのままにすると、入る中で最大のボールになります。
 5. 「Bend」をドラッグして、どこまで曲がるか確認します。赤は曲げすぎです。
 6. 「Export」を押すと、パーツごとにSTLまたは3MFが書き出されます。
-プリンターごとに差があるので、まず Fit test strip をプリントしてください：https://dortus.com/click-joints/#fit-test
+フィギュア全体をプリントする前に、ご自身のモデルの関節を1か所だけプリントして、はめ合いを確認してください。
 腕と脚が分かれたフィギュアで最もよく機能します。細身のアニメ体型なら、高さ約250 mm以上がおすすめです。アドオンの画面表示は英語です。
 ■ 体全体を動かせるフィギュアにしたいなら
-Click Joints Pro（有料）はリグを読み取り、ひじとひざにはストッパー付きのヒンジ、肩と首にはボールジョイント、股関節にはボールジョイント（入らないとき、たとえばVRoidでは脚を前に振るヒンジ）を配置します。上の機能はすべて無料版に入っています。Pro ではリグボタン、ストッパー付きヒンジ、部位別プリセットが加わります。この3つのボタンは、パネルに鍵マーク付きで表示されます。
+Click Joints Pro（有料）はリグを読み取り、ひじとひざにはストッパー付きのヒンジ、肩と首にはボールジョイント、股関節にはボールジョイント（入らないとき、たとえばVRoidでは脚を前に振るヒンジ）を配置します。上の機能はすべて無料版に入っています。Pro ではリグボタン、ストッパー付きヒンジ、部位別プリセットが加わります。この3つのボタンは、パネルに鍵マーク付きで表示されます。Pro版はBlender 4.2以降で使えますが、おすすめは4.5以降です。4.2では、多くの関節がスキップされることがあります。
 Click Joints Pro：https://dortus.booth.pm/items/9296907?utm_source=booth-free-cj
-海外カード・ドル払いの方：Gumroad（$19） https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=booth-free-cj&utm_medium=free-addon&utm_campaign=pro-link
+海外カード・ドル払いの方：Gumroad（$19） https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=booth-free-cj&utm_medium=free-addon&utm_campaign=pro-link
+Gumroadの価格は税抜です。日本を含む対象地域では、購入時に税が加算されます。
 ■ サポート・ライセンス
 不具合の報告：https://github.com/thijsduinhouwer2002-coder/click-joints/issues （Blenderのバージョン、クリックした操作、パネルに表示されたメッセージを書いてください）
 メール：thijs@dortus.com（英語で対応します）

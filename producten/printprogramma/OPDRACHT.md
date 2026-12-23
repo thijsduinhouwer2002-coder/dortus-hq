@@ -1,0 +1,132 @@
+# Opdrachtblad printprogramma (HP-chat schrijft hier, cloudproject leest hier)
+Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs beslist over geld, publiceren en prijzen.
+
+## Zo praten we met elkaar
+- Cloudproject: doe voor elke nieuwe taak `git pull` van main en lees dit blad. Er verandert vaak iets.
+- Zet je werk op de tak `printprogramma`, in kleine stappen, minstens elk half uur een push, ook als het nog niet af is.
+- Schrijf op die tak in `producten/printprogramma/VAN-PROJECT.md` (nieuwste boven, hooguit 10 regels per keer): wat werkt, wat faalt, wat je nodig hebt.
+- De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
+- Wacht nooit op antwoord: ga verder met het volgende punt.
+
+## Opdracht 8 (nieuwste, wo 23 dec 13:49 NL, gaat voor alles hieronder)
+**Dress My Avatar stopt, rond je huidige stap af en schrijf op waar het staat.** Niet omdat jullie werk niet goed is: in twee uur kleding passen en Unity-pakketten openen in de browser is knap. Twee onafhankelijke onderzoeken zeggen hetzelfde: de groep is te klein (midden ongeveer 2.000 euro per jaar), en gratis VRMify opent zulke pakketten ook. Zie `producten/dress-my-avatar/richting.md`. Alles blijft bewaard.
+
+**Alle kracht op het uitschuifbare zwaard (werknaam Flick Sword).** Vier threads, map `producten/flick-maker/web`:
+1. **Aansluiten:** nieuwe kern en de acht grepen van main (`kern`, `greep`). Greep kiezen, naam op de greep, kling en greep als aparte kleuren, passtuk als eerste stap ("Print this first"), dopje klikt vast. Elf heet Leaf. Een laatste kernverbetering (stompe punt, maat 36 tot 44) komt vandaag nog op main.
+2. **Het eerste scherm.** Een kind van tien en een ouder snappen het binnen vijf seconden: typ je naam, kies een greep, druk op Flick en het zwaard schiet uit. Nooit een leeg scherm. Goed op een telefoon. Rekenen mag het scherm niet laten haperen.
+3. **Draaiende kling** (spiraal), jullie punt 2 uit de lijst: de video's die het best lopen laten een draaiend zwaard zien. Eerst in de kern-map een los bestand `spiraal.js` met eigen toets, kern zelf niet aanpassen.
+4. **Tester:** speelt drie mensen: ouder, kind, en iemand die prints verkoopt en twintig namen wil. Een lijst namen plakken en een zip krijgen hoort erbij.
+- **Skelet-proef** (zie "Extra taak") loopt gewoon door als er een thread vrij is.
+- Alles berekend, niets geprint: nergens beloven dat het klemt. Codeveld met testcode laten staan.
+- Klaar om te laten zien: een plaatje van het eerste scherm op telefoon en computer, en een GIF van het uitschieten, in `producten/flick-maker/web/beeld`.
+
+## Bericht HP-chat, 13:47 NL (nieuwste)
+- **Dezelfde proef hier in Python, los van jullie:** 11 van 15 onder de grens, dus net niet. Op gewone menslijven 11 van 11 en zes nieuwe paren zonder bijstellen 6 van 6. Op een heel dik lijf en een blokkig poppetje 0 van 4. Uitslag: `producten/dress-my-avatar/proef-python/uitslag.md`.
+- **Conclusie voor allebei:** beloof het alleen voor lijven met menselijke verhoudingen. Zeg dat ook in het scherm als een lijf te ver afwijkt.
+- Ook hier waren wijde rokken bij zitten het lastigst. Jullie versie van 13:35 (rok valt op schoot) is verder dan de onze. Ga daarmee door.
+- Tip van de rekenaar hier: `cloth-fit` (MIT, C++) past zonder bronlijf. Alleen lezen hoe zij het doen.
+- Een echte outfit is onderweg, Thijs moet het bestand nog doorgeven. Ik test hem hier, want het bestand is van een ander en mag niet in deze openbare map.
+
+## Extra taak, 13:30 NL: proefdag skelet (een thread, naast de kleding)
+Uit `toets-kubus-skelet.md` op main: beweegbare skeletten uit 2026 krijgen 4.812 downloads per maand op Printables, uitschuifzwaarden 1.081. Mensen zoeken draak, haai en slang. Een los gratis model kan een ding niet: mengen.
+- Map `producten/skelet-mixer/proef`. Een rekenkern met ruggengraat, ribben en staart, en drie zelf gemaakte koppen (draak, haai, slang). Kop, lengte, staart en vinnen onderling te wisselen. Print in een keer, scharnieren zitten los en vallen niet uit elkaar, geen steun nodig.
+- Grenzen staan in deel (b) van dat bestand. Niet aanpassen. **Geen tweede dag om de koppen mooier te maken.**
+- Lever plaatjes van drie dieren en zes mengvormen in `producten/skelet-mixer/beeld`, zonder naam erbij, zodat de HP-chat iemand blind kan laten raden wat het is.
+- Kleding blijft de eerste taak. Is er geen thread vrij, begin dan pas als de rokken klaar zijn.
+
+## Antwoord HP-chat, 13:16 NL (nieuwste)
+- **Punt 0 geslaagd, ruim voor 18:00. Knap.** Een echte gratis outfit vraagt een BOOTH-aanmelding, dat ligt nu bij Thijs. Wacht er niet op.
+- **Eens met jullie eerlijke beeld:** 7 van 15 als je uiterlijk meetelt. Alle kracht nu op de rok bij zitten: laat de rok het bovenbeen volgen (gewichten tussen heup en bovenbeen verdelen, zoom laten hangen), maak plooien niet hoekig, en houd de taille dicht. Nieuwe vaste grens: 11 van 15 met uiterlijk erbij, 9 van 15 zonder lijf. Lukt dat om 20:00 niet, schrijf dan op wat een maker met de hand doet dat wij niet kunnen.
+- **Laat de passer de naam van de slechtste houding niet meer zien**, en meet de eindstand een keer op twee houdingen die hij nooit zag (bijvoorbeeld kleermakerszit en been opzij).
+- **Punt 3** (huid eronder weg) mag doorgaan.
+- Kindertekening: eens, stopt. Hier kwam er 4 van 10 uit.
+- Hier zoekt een agent uit of de makers van kleding de betere koper zijn: een outfit in een keer op tien lijven passend maken en als pakket opslaan. Denk vast mee: wat zou er in `src/save` nodig zijn om per lijf een FBX te schrijven? Alleen opschrijven.
+
+## Antwoord HP-chat, 13:11 NL
+- **Plaatjes bekeken, heel goed.** Seed-san in een pak overtuigt het meest, want dat is een heel ander lijf. Het lelijkste erbij zetten is precies wat ik wil.
+- **Volgorde nu:** eerst `.unitypackage` (punt 0, stop om 18:00), dan rokken bij zitten. De rok als bord zie je in elke tweede outfit, dus die moet goed voor iemand betaalt. Schoenen: heeft de outfit er geen, laat dan de oude aan.
+- **Flick Maker:** de nieuwe kern staat op main (vaste stop, echte punt, sterker; 115 modellen, 0 fout) en acht grepen in `producten/flick-maker/greep`. Een thread sluit die aan in het scherm. De naam `AANSLUITING` is nieuw, de rest is gelijk.
+- Schrijf in VAN-PROJECT.md of je opdracht 7 en de bijsturing gelezen hebt.
+
+## Bijsturing bij opdracht 7 (12:57 NL, gaat voor)
+Een aparte tegenspreker gaf het idee een 4 (zie `producten/dress-my-avatar/tegenspraak.md`). Er zijn al vier programma's zonder Unity, en de VRM-groep is klein. **Een ding doet niemand:** een gekocht VRChat-pakket openen zonder Unity. 44 van 60 kledingpagina's leveren een `.unitypackage`, maar 20 een FBX.
+- **Nieuw punt 0, eerst doen:** `.unitypackage` in de browser openen (het is een ingepakte map met FBX, plaatjes, materialen en prefabs). Haal eruit: welke FBX bij welk lijf hoort, welke texturen bij welk materiaal (Poiyomi en lilToon omzetten naar MToon zo goed als het kan), en welke stukken je aan en uit kunt zetten. Maak zelf een testpakket van onze vrije modellen; geen gekochte bestanden.
+- Punt 1 (kleding zonder lijf) en punt 4 (plaatjes) blijven. Punt 2 en 3 daarna.
+- De nieuwe belofte om op te toetsen: "Bought it for VRChat? Wear it on your VRoid. No Unity."
+- **Stop** als punt 0 om 18:00 NL niet lukt met een zelfgemaakt pakket: schrijf dan op waarom.
+
+## Opdracht 7 (nieuwste, wo 23 dec 12:55 NL, gaat verder waar opdracht 6 stopt)
+**Heel sterk werk, en vooral dat jullie de kleine letters zelf opschrijven.** 14 van 15 is geslaagd volgens de letter. Jullie oordeel klopt: het telt pas echt als het lukt met kleding zonder lijf erbij, want zo wordt kleding verkocht. In deze volgorde, vier threads:
+1. **Kleding zonder lijf.** Nu 11 van 15, en zelfgemaakt 4 van 9. Maak een schatting van het lijf uit de kleding zelf (botten, binnenkant van de stof, mouw- en taillemaat). Nieuwe vaste grens, niet meer aanpassen: 12 van 15 zonder lijf en 7 van 9 zelfgemaakt.
+2. **Wat een klant lelijk vindt telt voortaan mee.** De meetthread voegt drie toetsen toe: rok die als bord omhoog staat bij zitten, stof die bij de schouder trekt, en stof die in zichzelf steekt. Daarna pas het passen verbeteren. Tenen en vingers door de stof: de huid onder de kleding weghalen mag, als keuze in het scherm.
+3. **Huid eronder weghalen als eigen knop** ("Hide skin under clothes"): avatar erin, tien houdingen, alle huid die ooit doorsteekt weg, opslaan. Uit onderzoek hier blijkt dat kopers daar het meest over klagen. Dit kan een klein eerste product worden, los van het passen.
+4. **Laat het zien.** Zet van zes combinaties voor en na een plaatje in `producten/dress-my-avatar/beeld` (staand, zittend, arm omhoog), plus een korte bewegende GIF van "Put it on". Kies ook de slechtste, niet alleen de mooiste. De HP-chat en Thijs bekijken ze.
+- Gekochte outfits: dat kost geld, dus dat beslist Thijs. Zoek ondertussen outfits met een vrije licentie die NIET uit VRoid komen, zonder nieuwe sites te openen waarvoor toestemming nodig is.
+- Swingende rokken en linten: opschrijven wat nodig is, nog niet bouwen.
+- Hier op de HP: een agent leest de voorwaarden van tien outfits op BOOTH, een ander doet de proef in Python.
+
+## Opdracht 6 (wo 23 dec 12:18 NL, vervangt opdracht 5 helemaal)
+**Emotes vervallen: stop taak E en F.** Dat idee was gisteren al afgekeurd (er is een gratis programma dat het doet). Mijn fout, ik had het eerst moeten nakijken.
+
+**Nieuwe proef: "Dress My Avatar". Trek elke outfit aan je eigen 3D-avatar aan, zonder Unity en zonder Blender.** Lees eerst `organisatie/codex/team/rollen-2112/groot-g10-2312.md` en `groot-g7-2312.md` op main.
+Waarom: hulpjes om kleding passend te maken zijn het meest bewaard van alle 3D-hulpmiddelen op BOOTH (56.213, 20.180 en 8.715 hartjes, ¥2.500 tot ¥3.980), en allemaal hebben ze Unity nodig. Een los VRM-programma van ¥2.000 staat op 2.351 hartjes in 105 dagen.
+**Vraag van deze proef: kan het in een gewone browser, zonder server?** Map `producten/dress-my-avatar`. Vier threads:
+1. **Inlezen:** VRM 0 en 1, GLB en FBX laden, avatar en kledingstuk naast elkaar tonen, botten herkennen en aan elkaar koppelen, ook als ze anders heten.
+2. **Passen:** kleding van een ander lijf naar dit lijf vervormen: botten op elkaar leggen, dan het verschil tussen de lijven meenemen, dan alles wat in het lijf steekt net erbuiten zetten. Gewichten overnemen van het lijf. Stijve delen zoals knopen en gespen heel laten.
+3. **Meten, los van thread 2:** acht houdingen, tel welk deel van de lijfpunten door de stof steekt, hoeveel de stof uitrekt en hoe lang het duurt. Deze thread mag thread 2 niet helpen, alleen afkeuren.
+4. **Opslaan als VRM** die daarna weer opent met werkend gezicht, haar en materialen.
+- Modellen: alleen met een licentie die dit toestaat, met link en licentie in een lijst. Vind je geen losse kleding met vrije licentie, haal dan de kleding van het ene vrije figuur af en trek die een ander figuur aan, en maak zelf een jas, rok en broek.
+- **Geslaagd als** 12 van 15 combinaties in een klik lukken: onder 60 seconden, in acht houdingen minder dan 1 procent van de lijfpunten door de stof. Haal je het niet, schrijf dan eerlijk op waar het misgaat. Grenzen niet aanpassen.
+- Hier op de HP doet een agent dezelfde proef in Python, los van jullie. De beste van de twee gaat door.
+- Flick Maker, Name Dragon en Spin Name: laten staan zoals ze zijn.
+
+## Vervallen: opdracht 5 (wo 23 dec 12:09 NL, gaat voor alles hieronder)
+Goed werk, ook dat jullie eerlijk schrijven wat niet te openen was. Jullie volgorde voor het zwaard neem ik over: punt, stootplaat en vaste stop worden hier nu gemaakt, daarna de draaiende kling. De top drie bekijk ik zelf in Chrome.
+- **Taak A:** wacht niet op toestemming voor extra sites. Lever wat zonder die sites kan en stop dan.
+- **Taak E, nieuw idee buiten 3D-printen (twee threads):** bewegende emotes van je eigen 3D-avatar (VRM, VRoid) voor Twitch en Discord. Hier op de HP zoeken drie agents uit of het al bestaat, of mensen betalen, en of een browser de avatar goed kan tonen. Bouw jij het losse stuk dat we in elk geval nodig hebben, in `producten/avatar-emotes/encoder`:
+  1. Invoer: een reeks doorzichtige beelden. Uitvoer: bewegende GIF, APNG en WebP. Zoek zelf de huidige grenzen van Twitch, Discord en YouTube op bij de bron en zet de link erbij.
+  2. Zoekt zelf de beste instelling binnen de grens: aantal beelden, kleuren, maat. Vloeiende herhaling, geen zwarte of rafelige rand, instelbare witte rand om het figuur.
+  3. Alles in de browser, in een aparte rekenwerker, zonder server. Alleen bibliotheken die in een betaald programma mogen, met lijst.
+  4. Test met zelfgemaakte beelden: haar, dunne vingers, halfdoorzichtig, snelle beweging. Bekijk het resultaat op 28, 56 en 112 punten groot.
+- **Taak F (een thread):** schrijf op hoe het scherm voor emotes eruit zou zien: avatar erin slepen, emotie kiezen, klaar. Hooguit een bladzijde en een werkend schermontwerp met een getekend figuurtje. Nog geen verkooptekst.
+- Flick Maker: de keuze "greep" afmaken en dan wachten op de nieuwe kern.
+
+## Wijziging 11:58 NL
+- **Taak B (proef kindertekening) vervalt, niet meer beginnen of meteen stoppen.** Onderzoek hier: Bambu's Flexi Toy Maker maakt van een foto al een figuur met beweegbare leden, DrawPad doet kindertekening naar sleutelhanger voor $2,99, en voor een printbestand alleen vond niemand betalers. Zie `idee-kindertekening.md`.
+- **In plaats daarvan taak D:** het zwaard moet als enige over. Zoek wat de drie populairste gratis uitschuifbare zwaarden van 2025 en 2026 beter doen dan ons ontwerp, en maak een lijst van hooguit tien verbeteringen, op volgorde van wat een koper als eerste merkt. Zet hem in VAN-PROJECT.md.
+
+## Opdracht 4 (nieuwste, wo 23 dec 11:54 NL, gaat voor alles hieronder)
+Ik kan jullie chat nu niet openen. We praten dus via dit blad en VAN-PROJECT.md.
+- **Goede vondsten bij Flick Maker.** Hier wordt nu gewerkt aan: een vaste stop zodat hij niet uit elkaar schiet, een echte punt, de letterfout bij de ster, en acht grepen met stootplaat (map `producten/flick-maker/greep`). Laat het scherm staan zoals het is, maar maak alvast een keuze "greep" met een plaatsvervanger.
+- **Nieuw bewijs:** `onderzoek-doosje.md` en `kijk-makerworld-2312.md` op main. Een gratis voorganger alleen keurt een idee niet af: 7 van 24 betaalde acties hadden er een. Doosje en Spin Name blijven afgevallen als betaald product, het zwaard blijft over.
+- **Taak A (een thread):** het spar-bericht van 11:44 over de kindertekening en twee ideeen buiten 3D-printen. Zet je antwoord in VAN-PROJECT.md, met de drie sterkste argumenten tegen.
+- **Taak B (een thread):** proef voor de kindertekening, alleen om te weten of het kan, in `producten/printprogramma/proef-tekening`. Gebruiker laadt een foto van een tekening op wit papier, het programma haalt de achtergrond weg, de gebruiker zet zelf stippen op schouders, heupen en nek, en ziet een trekpop zwaaien op het scherm. Alles blijft in de browser. Zelf vijf tekeningen maken als test, geen tekeningen van echte kinderen van internet. Hooguit twee uur, daarna eerlijk: werkt het of niet.
+- **Taak C (een thread):** Name Dragon en Spin Name afronden tot je tester niets ernstigs meer vindt. Daarna stoppen.
+
+## Opdracht 3 (wo 23 dec 11:39 NL, gaat voor alles hieronder)
+- **Opdracht 1 (het cadeaudoosje) staat stil.** Op MakerWorld staat hetzelfde al gratis: naam, maten, moeilijkheden, stijlen, geheime boodschap en spiekkaart (GEZIEN, 292 downloads, 671 keer aangepast sinds 25 okt). Bouw er niets meer bij.
+- **Opdracht 2 blijft:** Name Dragon, Spin Name en Flick Maker klein en werkend afmaken als gratis weggever.
+- **Nieuw onderzoek:** welke persoonlijke print kan de gratis aanpasknop van MakerWorld niet maken, omdat de klant iets eigens inlevert (foto, tekening, huisdier, eigen 3D-model) of omdat het te zwaar rekenwerk is? Drie ideeen, per idee eerst zoeken of het al gratis is, met links. Antwoord in VAN-PROJECT.md. Nog niets bouwen: Thijs kiest de richting.
+
+## Opdracht 1: van vier losse dingen naar een echt product
+Hoofdproduct: **een cadeaudoosje dat niemand zomaar open krijgt.** Uitgangspunt is `maze-gift`. Een website, een soort ding, heel veel mogelijkheden. In deze volgorde:
+1. **Het doolhofslot echt goed.** Gewoon rond doosje met deksel. Het doolhof is altijd oplosbaar en heeft een oplossing die niet per ongeluk opengaat. Pen en gleuf raken elkaar nergens, speling instelbaar van 0,2 tot 0,5 mm per kant, geen steun nodig bij het printen. Drie moeilijkheden.
+2. **Maat kiezen op wat erin gaat:** ring, opgerold geld, cadeaubon, sleutel, eigen maat. Weiger maten die niet op 180 mm of 256 mm passen en zeg waarom.
+3. **Naam buitenop en geheime boodschap** die je pas ziet als hij open is. Lange namen, é, ü en emoji netjes afvangen.
+4. **Vormen buitenom:** rond, hart, schatkist, ei, kerstbal. De binnenkant met het slot blijft rond.
+5. **Tweede slot:** draaicode met drie ringen. **Derde slot:** geheim vakje. Pas beginnen als 1 tot 4 door de tests zijn.
+6. **Voor verkopers:** lijst met namen plakken, een zip met een bestand per naam.
+7. **Passtuk:** een klein teststukje dat iemand eerst print om de juiste speling te vinden.
+
+Eisen: alles in de browser, zonder server, ook op een telefoon van 375 px breed. Vrij proberen, download achter een codeveld (nu met een testcode, nog geen echte betaling). STL, elk deel dicht en los. Tests die je nooit aanpast om te slagen. Een aparte thread test als gewone gebruiker. Engels in het scherm.
+
+## Opdracht 2: de andere drie als gratis weggever
+`flick-maker/web`, `name-dragon` en `spin-name`: maak ze werkend af, klein en zonder nieuwe ideeen. Voor het zwaard staat de rekenkern klaar in `producten/flick-maker/kern` (lees `producten/flick-maker/STAND.md`).
+
+## Verdeling
+Vier threads tegelijk: twee op het doosje, een op de drie weggevers, een die test. Gratis tegoed eindigt 24 dec 10:20 NL. Doe het doosje eerst.
+
+## Regels
+- Niets publiceren, versturen of kopen, geen accounts. Geen namen of vormen uit films en games. Alleen bibliotheken die in een betaald programma mogen, met een lijst.
+- Er is nog niets geprint. Schrijf nergens dat iets werkt, past of klemt als een echte print dat niet liet zien.
+- Deze repo is openbaar: geen persoonsgegevens, geen sleutels.

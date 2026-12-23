@@ -1056,3 +1056,12 @@ Ronde 18 mail 6 (Joey Carlino, affiliate) VERSTUURD do 17 dec 17:00 NL (Gmail Ve
 - 23 dec 09:44 NL · dortus.com live: eerlijkere tekst over knie en schoen bij Click Bind, 8 pagina's (site 63cd2e7). Gekeurd door aparte keurder.
 - 23 dec 10:04 NL · dortus.com live: perskit bijgewerkt met Click Bind, vijf nieuwe beelden en nieuwe beeldenzip (site 4ce9d5f). Gekeurd door aparte keurder.
 - 23 dec 10:12 NL · dortus.com live: prijs op /yt/ springt na 27 dec vanzelf terug, dode knop op /atlassian.html en te brede tabel in de docs hersteld (site 960ca82).
+2026-12-23 11:01 NL | Antwoord aan de Blender-gids (vroeg om een artikel over Click Bind) VERSTUURD in de bestaande draad vanaf thijs@dortus.com, gekeurde tekst 1 uit keuring-m57 letterlijk; 'Bericht gestuurd' en draad GEZIEN. Vraagt alleen naar het bestandsformaat.
+2026-12-23 10:56 NL | Gumroad Click Joints Pro: afgekapte Personal-tekst hersteld (245 tekens), live met curl GEZIEN.
+2026-12-23 11:49 NL | Gumroad Click Cuts: tags, titel en exportregel bijgewerkt volgens plakblad (ja van Thijs), 3MF-belofte weg, live met curl GEZIEN.
+2026-12-23 12:05 NL | Gumroad Click Bind: zip 0.2.4 erop (0.2.3 eraf, bewaard in de repo, nog geen kopers), titel, tekst, samenvatting en 30 dagen geld terug volgens plakblad; alle 20 controles met curl goed. Tags nog te doen.
+2026-12-23 12:13 NL | CGinterest (Japan, 3D-nieuws): persbericht Click Joints Pro ingestuurd via hun formulier, gekeurde tekst letterlijk (som gelijk), 'Thanks for submitting' GEZIEN. Link utm_source=cginterest.
+2026-12-23 12:13 NL | Addon Radar: Click Bind ingestuurd via hun formulier, gekeurde tekst, 'We got it' GEZIEN. Link utm_source=addonradar.
+2026-12-23 12:55 NL | Superhive winkeltekst: zin over de maakwijze weg (Thijs 23 dec 06:38), nu 'every release is tested in real Blender'. Hun Creator Policy vraagt geen melding (GEZIEN).
+2026-12-23 13:42 NL | Superhive support gemaild (gekeurde tekst): Click Bind staat sinds 16 dec op Pending, 0.2.4 klaar. Automatische ontvangst GEZIEN.
+2026-12-23 13:47 NL | Blender-gids zei 13:27 ja op het artikel; artikel 'Bone Heat Weighting failed: what to try first' VERSTUURD als Word-bestand (gekeurde tekst plus een zin met de uitslag op 20 figuren: 11 beter, 5 gelijk, 4 slechter). Link utm_source=cgdive-article.
