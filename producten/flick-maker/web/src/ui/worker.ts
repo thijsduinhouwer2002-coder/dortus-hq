@@ -1,5 +1,6 @@
-import { makeFiles, makeTest, makeView, type Failure, type Made, type View } from "./make";
-import type { Options } from "../kern";
+import type { Failure, Made, View } from "../flavor/result";
+import { makeFiles, makeTest, makeView } from "./make";
+import type { Options } from "../kern/types";
 
 export type Job = { id: number; options: Options; want: "view" | "files" | "test" };
 export type Answer = { id: number } & ({ view: View } | { made: Made } | { failure: Failure });

@@ -1,5 +1,5 @@
-import type { Options } from "../kern";
-import type { Failure, Made, View } from "./make";
+import type { Options } from "../kern/types";
+import type { Failure, Made, View } from "../flavor/result";
 import type { Answer, Job } from "./worker";
 import CalcWorker from "./worker?worker&inline";
 

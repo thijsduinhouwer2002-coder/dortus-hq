@@ -1,12 +1,11 @@
 import { MAX_NAMES, readNames, startBatch, zipFiles, type RunningBatch } from "../batch";
 import { flavor, gripFits, grips, pictures, shapes } from "#flavor";
-import {
-  GAP, gapFromTest, MAX_LETTERS,
-  type Choice, type FitId, type HandId, type Options, type SizeId,
-} from "../kern";
+import { fileName, type Failure, type Made, type View } from "../flavor/result";
+import { GAP } from "../kern/core";
+import { gapFromTest } from "../kern/fit-test";
+import { MAX_LETTERS, type Choice, type FitId, type HandId, type Options, type SizeId } from "../kern/types";
 import licenses from "../licenses.txt?raw";
 import { Calculator, type Result } from "./calculator";
-import { plain, type Failure, type Made, type View } from "./make";
 import { Viewer } from "./viewer";
 
 const SIZES: Choice<SizeId>[] = [
@@ -60,6 +59,8 @@ export function startApp(host: HTMLElement): void {
   let typing = 0, patience = 0;
   /** Na het rekenen meteen laten uitschieten. */
   let flickNext = true;
+  /** Een andere vorm: de camera weer recht ervoor zetten. */
+  let turnNext = false;
   /** Telt elke andere keuze. Zo weten we of een bestand nog bij het scherm hoort. */
   let version = 0;
 
@@ -143,26 +144,25 @@ export function startApp(host: HTMLElement): void {
 
   const nameField = element("div", { className: "field" }, element("label", { htmlFor: "name" }, "Your name"), nameInput, nameNote);
   const gripField = element("div", { className: "field" }, element("h2", { id: "grip-title" }, "Pick a handle"), gripList, gripNote);
-  const shapePick = pick(flavor.shapeTitle, flavor.shapePictures ? "shapes toys" : "shapes", shapes, options.shape, (id) => {
+  const shapePick = pick(flavor.shapeTitle, flavor.toys ? "shapes toys" : "shapes", shapes, options.shape, (id) => {
     options.shape = id;
-    viewer?.face(shapes.find((shape) => shape.id === id)?.showEnd ?? false);
-    flickNext = true;
+    turnNext = flickNext = true;
     change();
-  }, (shape) => photo(shape.id) ?? icon(shape.icon));
+  }, (shape) => (flavor.toys && photo(shape.id)) || icon(shape.icon));
 
   const panel = element(
     "aside", { className: "panel" },
     element(
       "div", { className: "choose" },
-      ...(flavor.shapePictures ? [shapePick, nameField] : [nameField, gripField, shapePick]),
+      ...(flavor.toys ? [shapePick, nameField] : [nameField, gripField, shapePick]),
       element(
         "details", {},
-        element("summary", {}, grips.length > 1 ? "Size: kid or adult" : "Size"),
+        element("summary", {}, "Size: kid or adult"),
         handPick,
-        pick("Length", "row", SIZES, options.size, (id) => {
+          ...(flavor.toys ? [] : [pick("Length", "row", SIZES, options.size, (id) => {
           options.size = id;
           change();
-        }),
+        })]),
       ),
     ),
     element(
@@ -302,11 +302,13 @@ export function startApp(host: HTMLElement): void {
     if (!viewer) return;
     const first = !stage.classList.contains("ready");
     viewer.setView(view);
+    if (turnNext) viewer.face(shapes.find(({ id }) => id === options.shape)?.showEnd ?? false);
+    turnNext = false;
     stage.classList.add("ready");
     if (!flickNext) return;
     flickNext = false;
     // De eerste keer kort dicht laten zien, dan is duidelijk dat hij uitschiet.
-    if (first) setTimeout(() => { if (document.activeElement !== nameInput && !viewer?.isOpen) open(); }, 500);
+    if (first) setTimeout(() => { if (document.activeElement !== nameInput && !viewer?.isOpen) open(); }, flavor.pause);
     else open();
   }
 
@@ -319,18 +321,15 @@ export function startApp(host: HTMLElement): void {
       button.disabled = !fits(id);
       button.setAttribute("aria-pressed", String(id === options.grip));
     }
-    handPick.hidden = pointsNote.hidden = !loose;
+    handPick.hidden = !loose && !flavor.toys;
+    pointsNote.hidden = !loose;
     printNote.textContent = `Print it the way it opens: 100% size, no supports.${flavor.brim.includes(options.grip) ? " This handle is tall and thin, so turn on a brim." : ""}`;
     const shape = shapes.find(({ id }) => id === options.shape)!.name;
     const others = grips.slice(1).filter(({ id }) => fits(id));
     gripNote.textContent = others.length === grips.length - 1 ? ""
       : others.length ? `Gray handles don't go with this ${flavor.thing}${options.hand === "volwassen" ? " in the adult size. Try Kid under Size." : " in the kid size."}`
         : `${shape} only comes with the smooth handle.`;
-    steps.replaceChildren(...[
-      "Slide the pieces free, one by one.",
-      "Put the cap in the bottom and press it all the way in.",
-      ...(loose ? [flavor.glueStep] : []),
-    ].map((text) => element("li", {}, text)));
+    steps.replaceChildren(...flavor.steps(loose).map((text) => element("li", {}, text)));
   }
 
   function ready(): void {
@@ -348,7 +347,7 @@ export function startApp(host: HTMLElement): void {
     if (asked !== version) return;
     ready();
     message.textContent = "failure" in result ? WRONG[result.failure] : "";
-    if ("made" in result) await saveFiles(result.made, ["flick", options.shape, options.grip, plain(options.text)].filter(Boolean).join("-"));
+    if ("made" in result) await saveFiles(result.made, fileName("flick", options.shape, options.grip, options.text));
   }
 
   async function downloadTest(): Promise<void> {
@@ -391,7 +390,7 @@ export function startApp(host: HTMLElement): void {
       showProblems([...refused, ...skipped]);
       if (made) save(zip, `flick-${made}-names.zip`);
       namesNote.textContent = made
-        ? `${made} of ${names.length + refused.length} names made.${options.grip === grips[0]!.id ? "" : ` ${flavor.listNote}`}`
+        ? `${made} of ${names.length + refused.length} names made.${options.grip === grips[0]!.id && !flavor.toys ? "" : ` ${flavor.listNote}`}`
         : "None of these names could be made. Try another choice above.";
     } catch (error) {
       console.error(error);

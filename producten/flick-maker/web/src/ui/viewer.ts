@@ -3,7 +3,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Part } from "../model";
-import type { View } from "./make";
+import type { View } from "../flavor/result";
 import { CLOSE_MS, closeAt, FLICK_MS, flickAt, type Moment } from "./flick";
 
 const CREASE_ANGLE = Math.PI / 6;
