@@ -14,6 +14,7 @@ export const TRY: Pose[] = [
   { name: "armen omhoog", turns: { leftUpperArm: about("z", 60), rightUpperArm: about("z", -60) } },
   { name: "armen naar voren, ellebogen gebogen", turns: { leftUpperArm: about("y", -70), rightUpperArm: about("y", 70), leftLowerArm: about("y", -80), rightLowerArm: about("y", 80) } },
   { name: "zitten", turns: { leftUpperLeg: about("x", -85), rightUpperLeg: about("x", -85), leftLowerLeg: about("x", 85), rightLowerLeg: about("x", 85) } },
+  { name: "diep gehurkt", turns: { leftUpperLeg: about("x", -115), rightUpperLeg: about("x", -115), leftLowerLeg: about("x", 130), rightLowerLeg: about("x", 130), spine: about("x", 15) } },
   { name: "grote stap links", turns: { leftUpperLeg: about("x", -50), rightUpperLeg: about("x", 30), rightLowerLeg: about("x", 35), leftUpperArm: about("z", -60), rightUpperArm: about("z", 60) } },
   { name: "grote stap rechts", turns: { rightUpperLeg: about("x", -50), leftUpperLeg: about("x", 30), leftLowerLeg: about("x", 35), leftUpperArm: about("z", -60), rightUpperArm: about("z", 60) } },
   { name: "benen wijd", turns: { leftUpperLeg: about("z", 35), rightUpperLeg: about("z", -35) } },

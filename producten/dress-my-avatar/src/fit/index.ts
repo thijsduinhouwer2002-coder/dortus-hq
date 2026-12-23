@@ -1,6 +1,6 @@
 import type { Figure, Fit, Fitted, Surface } from "../model";
 import { TriangleTree } from "./bvh";
-import { follow, influences, takeWeights } from "./field";
+import { follow, influences, putTop, takeWeights } from "./field";
 import { gather, humanOf, type Mesh, normalsOf, partsOf, triangleParts, unlike } from "./mesh";
 import { TRY } from "./poses";
 import { hardParts, keepShape, oneWeight } from "./rigid";
@@ -8,6 +8,9 @@ import { boneMoves, fillWeights, poseMoves, skin } from "./skeleton";
 
 /** Hoever de stof hooguit opschuift voor beweging, als deel van de lengte van de figuur. */
 const POSE_ROOM = 0.008;
+
+/** Hoeveel een stukje stof per ronde hooguit overneemt van het punt dat erdoor stak. */
+const LEAN = 0.4;
 
 /** Trekt kleding aan een ander lijf aan. Stap voor stap: botten, verschil tussen de lijven, naar buiten zetten, gewichten. */
 export const fit: Fit = (avatar, garment) => {
@@ -27,7 +30,7 @@ export const fit: Fit = (avatar, garment) => {
   if (garment.bones.length === 0 || humanOf(garment.bones).every((h) => h < 0))
     warnings.push("The clothes have no known bones, so they may sit in the wrong place.");
   const old = gather(garment, ["body"]);
-  fitFeet(garment, avatar, old, body, moves);
+  fitFeet(garment, avatar, old, body, cloth, moves);
   const points = new Float64Array(cloth.count * 3);
   if (garment.bones.length) skin(cloth.positions, cloth.joints, cloth.weights, moves, points);
   else points.set(cloth.positions);
@@ -79,19 +82,24 @@ export const fit: Fit = (avatar, garment) => {
   const posed = new Float64Array(cloth.count * 3);
   const total = new Float64Array(body.count);
   const moving = new Float64Array(body.count);
-  for (let round = 0; round < 14; round++) {
+  let foreign = new Uint8Array(cloth.count);
+  let resting = true;
+  let round = 0;
+  for (; round < (resting ? 10 : 12); round++) {
     const need = new Float64Array(body.count);
+    const lean = new Map<number, Map<number, number>>();
     const cover = new Int32Array(body.count).fill(-1);
     const coverV = new Float64Array(body.count);
     const coverW = new Float64Array(body.count);
     // Eerst alleen in rust, dan pas in beweging.
-    const last = round < 4 ? 1 : poses.length;
+    const last = resting ? 1 : poses.length;
     for (let k = 0; k < last; k++) {
       skin(points, taken.joints, taken.weights, poses[k], posed);
       const tree = new TriangleTree(posed, cloth.indices);
       const { p, n } = posedBody[k];
       for (let i = 0; i < body.count; i++) {
         if (k > 0 && cover[i] < 0) continue;
+        if (k > 0 && (bodyParts[i] & (foreign[cloth.indices[cover[i] * 3]] | foreign[cloth.indices[cover[i] * 3 + 1]] | foreign[cloth.indices[cover[i] * 3 + 2]]))) continue;
         const a = i * 3;
         const e = height * 1e-4;
         const out = tree.ray(p[a] - n[a] * e, p[a + 1] - n[a + 1] * e, p[a + 2] - n[a + 2] * e, n[a], n[a + 1], n[a + 2], height * 0.12);
@@ -100,10 +108,11 @@ export const fit: Fit = (avatar, garment) => {
           if (out < margin) need[i] = Math.max(need[i], margin - out);
           continue;
         }
-        const deep = tree.ray(p[a], p[a + 1], p[a + 2], -n[a], -n[a + 1], -n[a + 2], Math.min(height * 0.03, inside[i] * 0.45));
+        const deep = tree.ray(p[a], p[a + 1], p[a + 2], -n[a], -n[a + 1], -n[a + 2], Math.min(height * (k === 0 ? 0.06 : 0.03), inside[i] * 0.45));
         if (deep >= 0) {
           if (k === 0) remember(i);
           need[i] = Math.max(need[i], deep + margin);
+          if (k > 0) leanOn(i);
         } else if (k > 0) {
           // De stof die in rust boven dit punt lag, kan ver achter het lijf gebleven zijn, zoals een rok bij een opgetild been.
           const t = cover[i] * 3;
@@ -112,7 +121,23 @@ export const fit: Fit = (avatar, garment) => {
             const at = (corner: number) => posed[cloth.indices[t + corner] * 3 + c];
             above += (at(0) * (1 - coverV[i] - coverW[i]) + at(1) * coverV[i] + at(2) * coverW[i] - p[a + c]) * n[a + c];
           }
-          if (above < 0) need[i] = Math.max(need[i], margin - above);
+          if (above < 0) {
+            need[i] = Math.max(need[i], margin - above);
+            leanOn(i);
+          }
+        }
+        /** De stof boven dit punt moet meer meebewegen met dit punt. */
+        function leanOn(point: number): void {
+          const share = [1 - coverV[point] - coverW[point], coverV[point], coverW[point]];
+          for (let corner = 0; corner < 3; corner++) {
+            const at = cloth.indices[cover[point] * 3 + corner];
+            let mass = lean.get(at);
+            if (!mass) lean.set(at, (mass = new Map()));
+            for (let c = 0; c < 4; c++) {
+              const bone = body.joints[point * 4 + c];
+              mass.set(bone, (mass.get(bone) ?? 0) + share[corner] * body.weights[point * 4 + c]);
+            }
+          }
         }
         function remember(point: number): void {
           cover[point] = tree.struck.tri;
@@ -121,22 +146,34 @@ export const fit: Fit = (avatar, garment) => {
         }
       }
     }
+    for (const [at, mass] of lean) {
+      const sum = [...mass.values()].reduce((a, b) => a + b, 0);
+      if (sum <= 0) continue;
+      const pull = Math.min(LEAN, sum) / sum;
+      const mix = new Map([...mass].map(([bone, w]) => [bone, w * pull]));
+      for (let c = 0; c < 4; c++) {
+        const bone = taken.joints[at * 4 + c];
+        mix.set(bone, (mix.get(bone) ?? 0) + (1 - pull * sum) * taken.weights[at * 4 + c]);
+      }
+      putTop(mix, taken.joints, taken.weights, at);
+    }
+    if (lean.size) oneWeight(hard, taken.joints, taken.weights);
     let any = false;
     for (let i = 0; i < body.count; i++) {
       // In rust mag de stof ver opzij. In beweging een klein beetje, anders krijgt de ruststand bulten voor een plooi in de oksel of lies.
-      need[i] = last === 1 ? Math.min(need[i], height * 0.035 - total[i]) : Math.min(need[i], height * POSE_ROOM - moving[i]);
+      need[i] = last === 1 ? Math.min(need[i], height * 0.06 - total[i]) : Math.min(need[i], height * POSE_ROOM - moving[i]);
       if (need[i] > 1e-5) any = true;
       else need[i] = 0;
     }
     if (!any) {
-      if (round >= 4) break;
-      round = 3;
+      if (!resting) break;
+      settle();
       continue;
     }
     for (let i = 0; i < body.count; i++) {
       const a = i * 3;
       const straight = outward[a] * body.normals[a] + outward[a + 1] * body.normals[a + 1] + outward[a + 2] * body.normals[a + 2];
-      need[i] = Math.min(need[i] / Math.max(straight, 0.4), height * 0.035);
+      need[i] = Math.min(need[i] / Math.max(straight, 0.4), height * 0.06);
     }
     const push = spread(body, need);
     const shift = new Float64Array(body.count * 3);
@@ -147,13 +184,21 @@ export const fit: Fit = (avatar, garment) => {
     }
     follow(field, shift, points);
     keepShape(hard, cloth.positions, points);
-    if (round === 3) {
-      field = influences(points, cloth.count, skip, body, bodyParts, bodyTree, height);
-      taken = takeWeights(field, body, cloth.count);
-      oneWeight(hard, taken.joints, taken.weights);
-    }
+    if (resting && round === 9) settle();
+    else if (resting && round % 2 === 1) field = influences(points, cloth.count, skip, body, bodyParts, bodyTree, height);
   }
   return finish(taken.joints, taken.weights);
+
+  /** De ruststand klopt: gewichten opnieuw overnemen op de plek waar de stof nu zit, en door naar de houdingen. */
+  function settle(): void {
+    field = influences(points, cloth.count, skip, body, bodyParts, bodyTree, height);
+    taken = takeWeights(field, body, cloth.count);
+    oneWeight(hard, taken.joints, taken.weights);
+    // Stof van de rechterbroekspijp mag niet aan het linkerbeen gaan trekken, ook al ligt die er recht tegenover.
+    foreign = partsOf({ ...cloth, joints: taken.joints, weights: taken.weights }, avatar.bones).map(unlike);
+    resting = false;
+    round = -1;
+  }
 
   function finish(joints: Uint16Array, weights: Float64Array): Fitted {
     return { surfaces: write(), milliseconds: performance.now() - begin, warnings };
@@ -228,11 +273,15 @@ function toesOf(figure: Figure, mesh: Mesh): Uint8Array {
 }
 
 /** Voeten verschillen in lengte en breedte zonder dat een bot dat vertelt. Schoenen krijgen daarom de maat van de hele voet. */
-function fitFeet(garment: Figure, avatar: Figure, old: Mesh, body: Mesh, moves: Float64Array): void {
+function fitFeet(garment: Figure, avatar: Figure, old: Mesh, body: Mesh, cloth: Mesh, moves: Float64Array): void {
   for (const side of ["left", "right"]) {
     const a = footOf(garment, old, side);
     const b = footOf(avatar, body, side);
-    if (!a || !b) continue;
+    if (!b) continue;
+    if (!a) {
+      placeShoe(garment, avatar, b, side, cloth, body, moves);
+      continue;
+    }
     const m = new Float64Array(12);
     for (let c = 0; c < 3; c++) {
       m[c * 5] = (b.high[c] - b.low[c]) / (a.high[c] - a.low[c]);
@@ -240,6 +289,58 @@ function fitFeet(garment: Figure, avatar: Figure, old: Mesh, body: Mesh, moves: 
     }
     for (const bone of a.bones) moves.set(m, bone * 12);
   }
+}
+
+/**
+ * Zonder de voet van de maker: zoek waar de schoen als geheel het best om de voet zit, en hoe veel groter hij daarvoor moet zijn.
+ * Zo blijft het een schoen, in plaats van een schoen met een deuk naar buiten voor elke teen.
+ */
+function placeShoe(garment: Figure, avatar: Figure, foot: { low: number[]; high: number[] }, side: string, cloth: Mesh, body: Mesh, moves: Float64Array): void {
+  const shoe = footOf(garment, cloth, side);
+  if (!shoe) return;
+  const m = moves.slice(shoe.bones[0] * 12, shoe.bones[0] * 12 + 12);
+  const length = foot.high[2] - foot.low[2];
+  // Een broekzoom hangt ook aan de voet, maar is geen schoen.
+  if ((shoe.high[2] - shoe.low[2]) * m[10] < 0.6 * length) return;
+  const worn = toesOf(garment, cloth);
+  const indices: number[] = [];
+  for (let t = 0; t < cloth.indices.length; t += 3) {
+    const [a, b, c] = cloth.indices.subarray(t, t + 3);
+    if (worn[a] && worn[b] && worn[c] && cloth.positions[a * 3] > 0 === (shoe.low[0] + shoe.high[0] > 0)) indices.push(a, b, c);
+  }
+  const placed = new Float64Array(cloth.count * 3);
+  skin(cloth.positions, new Uint16Array(cloth.count * 4), onlyFirst(cloth.count), m, placed);
+  const tree = new TriangleTree(placed, indices);
+  const isFoot = toesOf(avatar, body);
+  const points: number[] = [];
+  for (let i = 0; i < body.count; i++) if (isFoot[i] && body.positions[i * 3] > 0 === (foot.low[0] + foot.high[0] > 0)) points.push(i);
+  const heel = foot.low[2];
+  const middle = (foot.low[0] + foot.high[0]) / 2;
+  const { positions: p, normals: n } = body;
+  let best = { cost: Infinity, grow: 1, up: 0, ahead: 0 };
+  for (const grow of [1, 1.07, 1.14, 1.21, 1.28])
+    for (let up = -0.1; up <= 0.101; up += 0.04)
+      for (let ahead = -0.12; ahead <= 0.121; ahead += 0.04) {
+        let cost = (grow - 1) * 40 + Math.abs(up) * 30 + Math.abs(ahead) * 30;
+        for (const i of points) {
+          // De voet terugschuiven in plaats van de schoen vooruit: dan hoeft de zoekboom maar een keer gebouwd te worden.
+          const x = middle + (p[i * 3] - middle) / grow;
+          const y = foot.low[1] + (p[i * 3 + 1] - foot.low[1] - up * length) / grow;
+          const z = heel + (p[i * 3 + 2] - heel - ahead * length) / grow;
+          if (tree.ray(x, y, z, n[i * 3], n[i * 3 + 1], n[i * 3 + 2], length * 0.4) >= 0) continue;
+          if (tree.ray(x, y, z, -n[i * 3], -n[i * 3 + 1], -n[i * 3 + 2], length * 0.15) >= 0) cost += 100 / points.length;
+          // Niet bedekt telt ook, anders wint een schoen die helemaal naast de voet staat.
+          else cost += 80 / points.length;
+        }
+        if (cost < best.cost) best = { cost, grow, up, ahead };
+      }
+  const center = [middle, foot.low[1], heel];
+  const shift = [0, best.up * length, best.ahead * length];
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 4; c++) m[r * 4 + c] *= best.grow;
+    m[r * 4 + 3] += center[r] * (1 - best.grow) + shift[r];
+  }
+  for (const bone of shoe.bones) moves.set(m, bone * 12);
 }
 
 function footOf(figure: Figure, mesh: Mesh, side: string): { bones: number[]; low: number[]; high: number[] } | undefined {

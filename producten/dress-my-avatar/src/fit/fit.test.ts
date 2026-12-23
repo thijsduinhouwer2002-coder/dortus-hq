@@ -77,4 +77,31 @@ describe.skipIf(!existsSync(`${folder}bestanden`))("echte figuren", () => {
     },
     60_000,
   );
+
+  test.each(outfits)("%s zonder lijf erbij: links blijft aan links", (outfitName) => {
+    const avatar = load("masc_vroid");
+    const garment = load(outfitName);
+    garment.surfaces = garment.surfaces.filter((s) => s.kind === "clothes");
+    const fitted = fit(avatar, garment);
+    // Per punt hoeveel gewicht er aan het linker- en rechterbeen hangt.
+    const legs = (bones: typeof avatar.bones, joints: Uint16Array, weights: Float32Array, i: number) => {
+      const sum = { left: 0, right: 0 };
+      for (let k = 0; k < 4; k++) {
+        let b = joints[i * 4 + k]!;
+        while (b >= 0 && !bones[b]!.human) b = bones[b]!.parent;
+        const leg = b >= 0 ? /^(left|right)(LowerLeg|Foot|Toes)/.exec(bones[b]!.human!) : null;
+        if (leg) sum[leg[1] as "left" | "right"] += weights[i * 4 + k]!;
+      }
+      return sum;
+    };
+    fitted.surfaces.forEach((s, n) => {
+      const from = garment.surfaces[n]!;
+      for (const i of new Set(from.indices)) {
+        const old = legs(garment.bones, from.joints, from.weights, i);
+        const now = legs(avatar.bones, s.joints, s.weights, i);
+        if (old.left > 0.9) expect(now.right).toBeLessThan(0.2);
+        if (old.right > 0.9) expect(now.left).toBeLessThan(0.2);
+      }
+    });
+  }, 60_000);
 });
