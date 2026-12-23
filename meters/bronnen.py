@@ -106,6 +106,8 @@ BRONNEN = {
     "dortus-gratis-hulp": ("Hulppagina voor de gratis Click Joints, naar Pro op Gumroad (23 dec)", "gumroad"),
     "gids-bone-heat": ("Hulppagina Bone Heat Weighting, Engels, naar Click Bind op Gumroad (23 dec)", "gumroad"),
     "yt-knie-2312": ("YouTube Short Knie, link naar dortus.com/yt (23 dec)", "dortus"),
+    "yt-lang-vroid": ("YouTube, lange VRoid-film zonder stem (24 dec 13:30)", "dortus"),
+    "yt-fab-robot": ("YouTube Short Robot, hero or henchman (24 dec 20:00)", "dortus"),
     "yt-schaal-2412": ("YouTube Short Schaal, link naar dortus.com/yt (24 dec)", "dortus"),
     "yt-arm-2612": ("YouTube Short Arm, link naar dortus.com/yt (26 dec)", "dortus"),
     "yt-schaal-ja": ("YouTube Short Schaal in het Japans, link naar dortus.com/ja/avatar (27 dec)", "dortus"),
