@@ -37,14 +37,15 @@ function streken(tekst) {
   return uit;
 }
 
-/** Een regel om de buik van de vaas. Hooguit een derde van de omtrek, anders loopt hij uit beeld.
+/** Een regel om de buik van de vaas. Hooguit een derde van de omtrek, anders loopt hij uit beeld. Alleen een lange zin
+ *  in kleine letters mag verder om de vaas heen.
  *  De letters zijn smal en hoog, zo worden ze groter. `hoog` is de grootste maat, `z` het midden. */
 function regelPlan(tekst, buik, hoog, z) {
   if (!tekst?.trim()) return null;
   const s = streken(tekst.trim()), rond = 2 * Math.PI * buik;
-  for (let h = hoog; h >= 7; h -= 0.25) {
+  for (let h = hoog; h >= 5.75; h -= 0.25) {
     const k = h / 10, half = Math.max(0.65, 0.075 * h);
-    if (s.breedte * k + 2 * half <= rond / 3 && (s.boven - s.onder) * k <= 1.6 * hoog) return { ...s, k, half, h, z };
+    if (s.breedte * k + 2 * half <= rond * (h < 7 ? 0.42 : 1 / 3) && (s.boven - s.onder) * k <= 1.6 * hoog) return { ...s, k, half, h, z };
   }
   throw new NaamTeLang(`De naam "${tekst}" is te lang voor deze vaas.`);
 }
