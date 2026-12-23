@@ -1,0 +1,64 @@
+# Zipper Anything in een echt Blender-venster: installeren, knoppen, tekenen, ongedaan maken, en alle toetsen.
+# De uitslag en de schermfoto's komen op de tak zipper-anything-uitslag.
+name: Zipper Anything in Blender
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/project-thread-7v7n6k"]
+    paths: ["producten/zipper-anything/**", ".github/workflows/zipper-anything.yml"]
+permissions:
+  contents: write
+jobs:
+  venster:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        blender: ["4.2.23", "4.5.0", "5.0.0", "5.3.0"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Blender ${{ matrix.blender }} ophalen
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libgl1 libegl1 libgl1-mesa-dri xvfb zip >/dev/null
+          V="${{ matrix.blender }}"; KORT="${V%.*}"
+          B="release/Blender${KORT}/blender-${V}-linux-x64.tar.xz"
+          for u in "https://download.blender.org/$B" "https://ftp.nluug.nl/pub/graphics/blender/$B" "https://mirrors.ocf.berkeley.edu/blender/$B"; do
+            curl -fsSL --retry 3 --retry-delay 10 -o /tmp/blender.tar.xz "$u" && break
+            echo "niet gelukt: $u"; rm -f /tmp/blender.tar.xz
+          done
+          [ -s /tmp/blender.tar.xz ] || { echo "FOUT: Blender $V niet te downloaden"; exit 1; }
+          mkdir -p /tmp/blender /tmp/uit && tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1 && rm /tmp/blender.tar.xz
+      - name: Venster
+        working-directory: producten/zipper-anything
+        run: |
+          bash maak_zip.sh
+          Z="$(ls "$PWD"/dist/*.zip | head -1)"
+          /tmp/blender/blender --command extension validate "$Z" > /tmp/uit/keur-zip.txt 2>&1 || echo "FOUT validate" >> /tmp/uit/keur-zip.txt
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 600 xvfb-run -a -s "-screen 0 1600x1000x24" /tmp/blender/blender --factory-startup \
+            --enable-event-simulate --window-geometry 0 0 1600 1000 -P venster.py -- "$Z" /tmp/uit > /tmp/uit/blender.txt 2>&1 || true
+          cat /tmp/uit/uitslag.txt; tail -30 /tmp/uit/blender.txt
+      - name: Toetsen
+        if: always()
+        working-directory: producten/zipper-anything
+        run: |
+          timeout 900 /tmp/blender/blender -b --factory-startup -P controle.py > /tmp/uit/controle.txt 2>&1 || true
+          tail -60 /tmp/uit/controle.txt
+      - name: Uitslag op tak zipper-anything-uitslag
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+          V: ${{ matrix.blender }}
+        run: |
+          URL="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898233+github-actions[bot]@users.noreply.github.com"
+          for poging in 1 2 3 4 5 6; do
+            rm -rf /tmp/s
+            git clone -q --depth 1 --branch zipper-anything-uitslag "$URL" /tmp/s 2>/dev/null || { mkdir -p /tmp/s && git -C /tmp/s init -q -b zipper-anything-uitslag && git -C /tmp/s remote add origin "$URL"; }
+            rm -rf "/tmp/s/$V"; mkdir -p "/tmp/s/$V" && cp /tmp/uit/* "/tmp/s/$V/"
+            echo "run ${GITHUB_RUN_ID}, commit ${GITHUB_SHA}" > "/tmp/s/$V/RUN.txt"
+            git -C /tmp/s add -A && git -C /tmp/s commit -q -m "Venstertest $V run ${GITHUB_RUN_ID}"
+            git -C /tmp/s push -q origin zipper-anything-uitslag && break
+            sleep $((poging * 3 + RANDOM % 7))
+          done
