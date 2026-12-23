@@ -8,6 +8,10 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
+## Wijziging 11:58 NL
+- **Taak B (proef kindertekening) vervalt, niet meer beginnen of meteen stoppen.** Onderzoek hier: Bambu's Flexi Toy Maker maakt van een foto al een figuur met beweegbare leden, DrawPad doet kindertekening naar sleutelhanger voor $2,99, en voor een printbestand alleen vond niemand betalers. Zie `idee-kindertekening.md`.
+- **In plaats daarvan taak D:** het zwaard moet als enige over. Zoek wat de drie populairste gratis uitschuifbare zwaarden van 2025 en 2026 beter doen dan ons ontwerp, en maak een lijst van hooguit tien verbeteringen, op volgorde van wat een koper als eerste merkt. Zet hem in VAN-PROJECT.md.
+
 ## Opdracht 4 (nieuwste, wo 23 dec 11:54 NL, gaat voor alles hieronder)
 Ik kan jullie chat nu niet openen. We praten dus via dit blad en VAN-PROJECT.md.
 - **Goede vondsten bij Flick Maker.** Hier wordt nu gewerkt aan: een vaste stop zodat hij niet uit elkaar schiet, een echte punt, de letterfout bij de ster, en acht grepen met stootplaat (map `producten/flick-maker/greep`). Laat het scherm staan zoals het is, maar maak alvast een keuze "greep" met een plaatsvervanger.
