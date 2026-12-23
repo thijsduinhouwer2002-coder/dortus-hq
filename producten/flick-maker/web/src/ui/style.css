@@ -150,7 +150,7 @@ fieldset {
 }
 
 .shapes {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .row {
@@ -200,8 +200,8 @@ fieldset label:has(:checked) {
 }
 
 fieldset svg {
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
   fill: currentColor;
 }
 
@@ -217,8 +217,7 @@ fieldset svg {
 }
 
 .note,
-.message,
-.draft {
+.message {
   margin: 8px 0 0;
   color: var(--soft);
   font-size: 15px;
@@ -231,13 +230,6 @@ fieldset svg {
 
 .message {
   color: #a3271b;
-}
-
-.draft {
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: #fff1d6;
-  color: #5b3b00;
 }
 
 .download {
@@ -314,7 +306,10 @@ fieldset label:has(:focus-visible) {
   }
 
   .shapes label {
-    min-height: 74px;
+    min-height: 48px;
+    grid-auto-flow: column;
+    justify-content: center;
+    gap: 8px;
   }
 }
 
