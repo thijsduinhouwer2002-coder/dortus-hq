@@ -134,6 +134,18 @@ header p {
   accent-color: var(--ink);
 }
 
+.slider small {
+  grid-column: 1 / -1;
+  color: var(--soft);
+  font-size: 14px;
+}
+
+summary {
+  min-height: 44px;
+  padding: 10px 0;
+  cursor: pointer;
+}
+
 fieldset {
   margin: 0;
   padding: 0;
@@ -239,7 +251,30 @@ button:disabled {
   outline-offset: 3px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 950px) and (orientation: landscape) and (max-height: 500px) {
+  #app {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+
+  .panel {
+    gap: 14px;
+    padding: 14px 18px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  header p {
+    display: none;
+  }
+
+  .field input {
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 760px) and (orientation: portrait), (max-width: 480px) {
   #app {
     grid-template-columns: 1fr;
     grid-template-rows: 44dvh auto;
@@ -278,11 +313,24 @@ button:disabled {
   }
 
   .finish {
-    position: sticky;
-    bottom: 0;
     margin-inline: -18px;
     padding: 10px 18px 14px;
     border-top: 1px solid var(--line);
     background: white;
+  }
+}
+
+/* Alleen vast onderaan als er genoeg ruimte is, dus niet boven een open toetsenbord. */
+@media (max-width: 760px) and (min-height: 600px) {
+  .finish {
+    position: sticky;
+    bottom: 0;
+  }
+}
+
+/* Met een open toetsenbord is het voorbeeld laag, dan gaat de draak voor de knoppen. */
+@media (max-width: 480px) and (max-height: 500px) {
+  .tools {
+    display: none;
   }
 }
