@@ -47,6 +47,10 @@ export class Viewer {
     this.camera.up.set(0, 0, 1);
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enablePan = false;
+    // De naam blijft altijd van voren te zien.
+    this.controls.maxPolarAngle = THREE.MathUtils.degToRad(72);
+    this.controls.minAzimuthAngle = THREE.MathUtils.degToRad(-70);
+    this.controls.maxAzimuthAngle = THREE.MathUtils.degToRad(70);
     this.controls.addEventListener("start", () => this.setTouched(true));
     this.controls.addEventListener("change", () => this.requestRender());
 
@@ -119,8 +123,11 @@ export class Viewer {
     this.camera.lookAt(center);
     this.camera.updateMatrixWorld();
 
-    // De knoppen onderin mogen niet over het model vallen.
-    const reserved = Math.min(0.35, 96 / Math.max(1, this.host.clientHeight));
+    // De tekst bovenin en de knoppen onderin mogen niet over het model vallen.
+    const { clientWidth: width, clientHeight: height } = this.host;
+    const above = Math.min(48, height * 0.2);
+    const below = Math.min(height < 420 ? 80 : 96, height * 0.35);
+    const reserved = (above + below) / Math.max(1, height);
     const tanY = Math.tan(THREE.MathUtils.degToRad(this.camera.fov) / 2);
     const tanX = tanY * this.camera.aspect;
     const roomX = tanX * 0.92;
@@ -140,8 +147,7 @@ export class Viewer {
     this.controls.maxDistance = distance * 3;
     this.controls.target.copy(center);
     this.camera.position.copy(center).addScaledVector(VIEW_DIRECTION, distance);
-    const { clientWidth: width, clientHeight: height } = this.host;
-    this.camera.setViewOffset(width, height, 0, (height * reserved) / 2, width, height);
+    this.camera.setViewOffset(width, height, 0, (below - above) / 2, width, height);
     this.controls.update();
     this.requestRender();
   }

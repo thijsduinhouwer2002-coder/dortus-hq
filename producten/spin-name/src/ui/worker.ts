@@ -1,5 +1,5 @@
 import type { Setting, Values } from "../model";
-import { design, ready, settings, type Design } from "../shape";
+import { design, ready, settings, THICKNESS, type Design } from "../shape";
 
 /** Zoveel standen per draai rekenen we vooraf uit. */
 export const STEPS = 720;
@@ -8,7 +8,7 @@ export type Order = { id: number; name: string; values: Values };
 /** Een ontwerp zonder functies, want die kunnen niet naar een andere draad. */
 export type Built = Omit<Design, "angles"> & { angles: Record<string, Float32Array> };
 export type Answer =
-  | { kind: "ready"; settings: Setting[] }
+  | { kind: "ready"; settings: Setting[]; reliefFrom: number }
   | { kind: "built"; id: number; built: Built }
   | { kind: "failed"; id: number; reason: string };
 
@@ -31,4 +31,4 @@ self.addEventListener("message", ({ data }: MessageEvent<Order>) => {
   }
 });
 
-ready.then(() => send({ kind: "ready", settings }));
+ready.then(() => send({ kind: "ready", settings, reliefFrom: THICKNESS }));

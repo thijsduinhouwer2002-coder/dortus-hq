@@ -6,7 +6,8 @@ export type { Built } from "./worker";
 
 /** Rekent op de achtergrond, zodat de pagina soepel blijft tijdens het typen. */
 export class Builder {
-  onReady: (settings: Setting[]) => void = () => {};
+  /** `reliefFrom` is de hoogte in mm waar de letters beginnen uit te steken. */
+  onReady: (settings: Setting[], reliefFrom: number) => void = () => {};
   onBuilt: (built: Built) => void = () => {};
   onFailed: (reason: string) => void = () => {};
   /** De rekenaar zelf doet het niet, bijvoorbeeld omdat de browser te oud is. */
@@ -42,7 +43,7 @@ export class Builder {
 
   private receive(answer: Answer): void {
     if (answer.kind === "ready") {
-      this.onReady(answer.settings);
+      this.onReady(answer.settings, answer.reliefFrom);
       return;
     }
     this.busy = false;
