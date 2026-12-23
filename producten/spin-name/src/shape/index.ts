@@ -1,5 +1,5 @@
 import type { Generator, Model, Part, Setting, Values } from "../model";
-import { baseRadius, gearOutline, meshedPhase, pitchRadius, rootRadius, tipRadius, type Point2 } from "./gear";
+import { baseRadius, gearOutline, meshedPhase, moduleForRoot, pitchRadius, rootRadius, tipRadius, type Point2 } from "./gear";
 import { toPart, withKit, type CrossSection, type Kit, type Manifold } from "./solid";
 import { cleanName, letterOutline, readsUpsideDown, skippedCharacters } from "./text";
 
@@ -10,6 +10,7 @@ export { cleanName, MAX_LETTERS, skippedCharacters } from "./text";
 export const THICKNESS = 7;
 /** Zo ver steken letters en tekens boven de tandwielen uit. */
 export const RELIEF = 1;
+const LEVELS = [0, THICKNESS, THICKNESS + RELIEF];
 /** Naam van de lijst waar alles in draait. */
 export const FRAME = "Frame";
 /** Naam van het wiel waar je aan draait. */
@@ -43,7 +44,7 @@ const CIRCLE = 128;
 
 export const settings: Setting[] = [
   { key: "letter", label: "Letter height", min: 10, max: 22, step: 1, default: 14, unit: "mm" },
-  { key: "gap", label: "Space between parts", min: 0.3, max: 0.6, step: 0.05, default: 0.35, unit: "mm" },
+  { key: "gap", label: "Space between parts", min: 0.3, max: 0.45, step: 0.05, default: 0.35, unit: "mm" },
   { key: "bed", label: "Longest size", min: 170, max: 350, step: 10, default: 250, unit: "mm" },
 ];
 
@@ -134,10 +135,10 @@ function chooseTeeth(letters: string[]): number[] {
   return chosen;
 }
 
-const letterRadius = (teeth: number, module: number, gap: number) => rootRadius(teeth, module) - gap / 2 - LETTER_MARGIN;
+const letterRadius = (teeth: number, module: number, gap: number) => rootRadius(teeth, module, gap) - gap / 2 - LETTER_MARGIN;
 const letterHeight = (module: number, gap: number) => LETTER_PER_RADIUS * letterRadius(FEWEST_TEETH, module, gap);
 const moduleFor = (height: number, gap: number) =>
-  (height / LETTER_PER_RADIUS + gap / 2 + LETTER_MARGIN) / rootRadius(FEWEST_TEETH, 1);
+  moduleForRoot(FEWEST_TEETH, height / LETTER_PER_RADIUS + gap / 2 + LETTER_MARGIN, gap);
 
 /** De middelste letter hangt laag, met het draaiwiel eronder. */
 const middleOf = (count: number) => Math.floor((count - 1) / 2);
@@ -210,13 +211,13 @@ function build(
     keep(keep(shape.extrude(THICKNESS + RELIEF - from)).translate(0, 0, from));
   /** Tekent `shape` als reliëf op `body`: vast in het printbestand, los op het scherm. */
   const finish = (part: string, color: string, body: Manifold, reliefName: string | undefined, shape: CrossSection | undefined) => {
-    view.push(toPart(part, color, body));
+    view.push(toPart(part, color, body, LEVELS));
     if (!reliefName || !shape) {
-      model.push(toPart(part, color, body));
+      model.push(toPart(part, color, body, LEVELS));
       return;
     }
-    view.push(toPart(reliefName, COLORS.letter, raised(shape, THICKNESS)));
-    model.push(toPart(part, color, keep(body.add(raised(shape, THICKNESS - 1)))));
+    view.push(toPart(reliefName, COLORS.letter, raised(shape, THICKNESS), LEVELS));
+    model.push(toPart(part, color, keep(body.add(raised(shape, THICKNESS - 1))), LEVELS));
   };
 
   const frame = buildFrame(kit, placed, module, gap);
@@ -252,8 +253,8 @@ function build(
 
 function buildGear({ lib: { CrossSection, Manifold }, keep }: Kit, gear: Placed, module: number, gap: number): Manifold {
   // Iedereen geeft de helft van de speling, dan blijft tussen twee tanden overal de hele speling over.
-  const exact = keep(new CrossSection([gearOutline(gear.teeth, module, gear.phase)]));
-  const outline = keep(keep(exact.offset(-gap / 2, "Round", 2, 24)).simplify(0.002));
+  const exact = keep(new CrossSection([gearOutline(gear.teeth, module, gear.phase, gap)]));
+  const outline = keep(keep(exact.offset(-gap / 2, "Miter", 2)).simplify(0.002));
   const tip = tipRadius(gear.teeth, module) - gap / 2;
   const cone = keep(Manifold.revolve([[
     [0, 0], [tip - LIP, 0], [tip + 0.5, LIP + 0.5], [tip + 0.5, THICKNESS - LIP - 0.5], [tip - LIP, THICKNESS], [0, THICKNESS],
