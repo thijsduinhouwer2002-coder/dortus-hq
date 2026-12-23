@@ -1,0 +1,136 @@
+{
+ "id": "vroid-fumiriya",
+ "groep": "nieuw",
+ "reserve": false,
+ "licentie": "CC0 (VRM-metadata in het bestand)",
+ "heur": "TEMPERANCE",
+ "blender": "5.3.0",
+ "status": "KLAAR",
+ "routes": {
+  "automatisch": {
+   "leeg": 22323,
+   "leeg_deel": 0.76053,
+   "fout_pct": 31.94,
+   "rek_max_pct": 15.41,
+   "rek_extra_pct": 15.41,
+   "afwijking_gem_pct": 0.228,
+   "afwijking_max_pct": 20.5,
+   "pp": 11.3,
+   "tv": 49.4,
+   "tijd_s": 0.39,
+   "foutmeldingen": 2
+  },
+  "splitsen": {
+   "leeg": 156,
+   "leeg_deel": 0.00531,
+   "fout_pct": 17.97,
+   "rek_max_pct": 8.77,
+   "rek_extra_pct": 8.77,
+   "afwijking_gem_pct": 0.11,
+   "afwijking_max_pct": 15.37,
+   "pp": 30.4,
+   "tv": 31.9,
+   "tijd_s": 0.8,
+   "foutmeldingen": 7,
+   "delen": 549,
+   "eerst_gelast": false,
+   "leeg_zonder_lassen": 156
+  },
+  "surface_heat": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 16.58,
+   "rek_max_pct": 23.4,
+   "rek_extra_pct": 23.4,
+   "afwijking_gem_pct": 0.129,
+   "afwijking_max_pct": 20.5,
+   "pp": 42.8,
+   "tv": 42.4,
+   "tijd_s": 0.92
+  },
+  "surface_heat_zonder_hulpbotten": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 17.93,
+   "rek_max_pct": 35.24,
+   "rek_extra_pct": 35.24,
+   "afwijking_gem_pct": 0.126,
+   "afwijking_max_pct": 35.24,
+   "pp": 44.4,
+   "tv": 44.0,
+   "tijd_s": 0.92
+  },
+  "voxelkopie": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 39.1,
+   "rek_max_pct": 8.66,
+   "rek_extra_pct": 8.66,
+   "afwijking_gem_pct": 0.213,
+   "afwijking_max_pct": 16.16,
+   "pp": 34.2,
+   "tv": 32.9,
+   "tijd_s": 1.8,
+   "foutmeldingen": 0,
+   "leeg_kopie": 0
+  },
+  "click_bind": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 15.95,
+   "rek_max_pct": 6.77,
+   "rek_extra_pct": 6.58,
+   "afwijking_gem_pct": 0.087,
+   "afwijking_max_pct": 6.94,
+   "pp": 35.1,
+   "tv": 35.1,
+   "tijd_s": 5.05,
+   "delen": "off",
+   "delen_fout": null,
+   "hulpbotten": [
+    "Root"
+   ],
+   "handen": [
+    {
+     "bot": "J_Bip_L_Hand",
+     "voxel_m": 0.0032,
+     "vlakken": 4658,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 0.37
+    },
+    {
+     "bot": "J_Bip_R_Hand",
+     "voxel_m": 0.0032,
+     "vlakken": 4630,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 0.36
+    }
+   ],
+   "pose_waarschuwingen": [],
+   "oppervlak_fout": null
+  }
+ },
+ "piek_ram_mb": 492.3,
+ "punten": 29352,
+ "meshes": 3,
+ "botten": 107,
+ "hoogte": 1.9214,
+ "naden": 9065,
+ "maker": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 0.0,
+  "rek_max_pct": 2.91,
+  "rek_extra_pct": 0.0,
+  "afwijking_gem_pct": 0.0,
+  "afwijking_max_pct": 0.0,
+  "pp": 100.0,
+  "tv": 100.0,
+  "leeg_deel_maker": 0.0
+ },
+ "beweegt_deel": 0.0809
+}
