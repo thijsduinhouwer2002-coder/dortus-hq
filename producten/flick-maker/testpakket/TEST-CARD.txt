@@ -1,0 +1,67 @@
+COLLAPSING SWORD: TEST PRINT CARD
+
+I don't own a 3D printer. These files passed my software checks, but I
+haven't seen one printed yet. You may be the first, so it can fail.
+A failed print is a useful answer too.
+
+SAFETY. This is a test print for people aged 18 and over, not a finished toy
+and not safety certified. Never hit anyone or anything with it. Flick it away
+from faces, people and animals. The tip is blunt, but it slides out fast.
+Broken plastic can be sharp: stop when something cracks. Small parts: not for
+children under 3, and please keep this test version away from all children.
+
+SETTINGS. PLA, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 15% infill, scale 100%.
+No supports. Prints 1 and 2: set Brim type to "No-brim". Many slicers start
+on "Auto", and a brim can glue the loose parts together. Clean the bed first:
+the blade parts are tall and stand on thin edges. An outer brim on print 3 is
+fine. Keep every file standing the way it loads. My times are rough
+estimates, so check your slicer before you start.
+
+PRINT 1: 1-fit-test-0.4.stl  (11 g, about 30 min, slow printers 1 h)
+A small tube with a loose core. Push the core up from below with your finger
+until it stops, then pull it once, firmly. Measure in whole mm how far it
+sticks out of the tube.
+   23 to 27 mm: print blade A        18 to 22 mm: print blade B
+   13 to 17 mm: print blade C        anything else: stop and tell me
+Core stuck? Print 1-fit-test-0.5.stl and send me that number instead.
+I'll make a blade for your printer.
+
+PRINT 2: your blade, A, B or C  (65 g, about 2 to 5 h)
+1. Push the sections up from below, one at a time, until all of them move.
+2. Slide them back in. Press the loose cap into the bottom until it clicks.
+   With the cap on, the second section stays about 10 mm out. That's normal.
+3. Hold the outer section, point it at an empty space and flick your wrist.
+   Designed length: 35 cm.
+4. To close it, try pressing the blunt tip down on a table.
+
+PRINT 3: 3-grip.stl, only if print 2 works  (37 g, about 1.5 to 3 h)
+Push the capped blade into the grip. Pull on the blade before you flick it.
+If it moves at all, fix it with tape or a little glue first, or the blade can
+fly out. The grip is short, so it may feel small in an adult hand. Total
+length is about 47 cm. Want your own name on it? Ask me before you print it.
+
+SEND IT BACK: reply in the message or thread where you got these files.
+Please don't post a print, rating or review on MakerWorld or another model
+site for me.
+
+THREE QUESTIONS   Printer: ________  Filament: ________
+1. How many mm did the core stick out? (0.4 tube: ___   0.5 tube: ___)
+2. Flick it ten times. How often does it open fully and stay open?  ___ / 10
+3. What went wrong or annoyed you? (too loose, stuck, broke, cap came off)
+
+ONE PHOTO of what you printed, also if it failed.
+ONE SHORT VIDEO, 5 to 10 seconds, of the sword sliding open.
+Straight from your phone, no filters, no faces and no children.
+
+MAY I SHOW YOUR PHOTO AND VIDEO?  Pick one letter:
+A  Yes, with this name: ____________
+B  Yes, without my name
+C  No, only for you to look at
+A and B cover my website, shop pages, videos and social posts, always
+labelled as a test print by someone who got free access. You keep your
+rights. Write me any time and I'll take them off my own pages.
+No letter means C. Your free access doesn't depend on this choice.
+
+THANK YOU. The tool isn't finished yet, and it will be paid later. If I
+confirmed you as a tester, you get free access for your own prints when it's
+ready, even if your test failed.

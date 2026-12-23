@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Collapsing sword: test print</title>
+<meta name="theme-color" content="#8fd3ff">
+<link rel="icon" href="data:,">
+<style>
+:root { --ink: #16203c; --soft: #4a5470; --line: #cfd6e4; --sky: #8fd3ff; --warn: #fff1c2; }
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { color: var(--ink); background: #fff; font: 1.0625rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: break-word; }
+header { background: var(--sky); }
+.in { max-width: 760px; margin: 0 auto; padding: 32px 20px; }
+main.in { padding-bottom: 72px; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: 1.5rem; line-height: 1.2; margin: 48px 0 12px; }
+p + p, .row + p, ol, ul { margin-top: 12px; }
+table + p, main > ul + p { margin-top: 20px; }
+h1 + p { font-size: 1.15rem; margin-top: 14px; }
+ol, ul { padding-left: 1.4em; }
+li + li { margin-top: 8px; }
+a { color: inherit; text-underline-offset: .18em; }
+.warn { background: var(--warn); border-radius: 12px; padding: 18px 20px; }
+.warn ul { margin-top: 8px; }
+.warn li + li { margin-top: 4px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 24px; border: 2px solid var(--ink); border-radius: 10px; background: var(--ink); color: #fff; font: inherit; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
+.btn:hover { background: #2a3965; }
+.btn.plain { background: #fff; color: var(--ink); }
+.btn.plain:hover { background: #eef1f7; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.small { font-size: .95rem; color: var(--soft); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+figure { margin-top: 20px; }
+svg { display: block; width: 100%; max-width: 420px; height: auto; }
+figcaption { margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; max-width: 420px; margin-top: 16px; }
+th, td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); }
+label { display: block; font-weight: 700; margin-top: 20px; }
+textarea { display: block; width: 100%; height: 31em; margin-top: 8px; padding: 14px; border: 2px solid var(--ink); border-radius: 10px; font: inherit; font-size: 1rem; color: inherit; background: #fff; resize: vertical; }
+[hidden] { display: none; }
+@media (max-width: 480px) { .row .btn { width: 100%; } textarea { height: 36em; } }
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>Test a collapsing sword on your 3D printer</h1>
+  <p>Free files, three short questions. I don't own a 3D printer and I haven't seen this one printed yet, so it can fail. A failed print is a useful answer too.</p>
+  <div class="row"><a class="btn" href="sword-test-print.zip" download>Download the test files (zip)</a></div>
+</div></header>
+
+<main class="in">
+  <section class="warn" aria-label="Safety">
+    <strong>For testers aged 18 and over.</strong>
+    <ul>
+      <li>This is a test print, not a finished toy, and it isn't safety certified.</li>
+      <li>Small parts: not for children under 3. Please keep this test version away from all children.</li>
+      <li>Never hit anyone or anything with it, and flick it away from faces, people and animals.</li>
+      <li>Stop when something cracks. Broken plastic can be sharp.</li>
+    </ul>
+  </section>
+
+  <h2>How it works</h2>
+  <ol>
+    <li><strong>Read TEST-CARD.txt first.</strong> It has the settings and every step.</li>
+    <li><strong>Print only 1-fit-test-0.4.stl.</strong> PLA, 0.4 mm nozzle, no supports, and Brim type set to "No-brim". About 11 g and 30 minutes on a fast printer, 1 hour on a slow one.</li>
+    <li><strong>Push the core up from below until it stops, then pull it once, firmly.</strong> Measure how far it sticks out. That number tells you which blade fits your printer.</li>
+  </ol>
+  <figure>
+    <svg viewBox="0 0 420 210" role="img" aria-label="Drawing: a tube with a core sticking out of the top. Measure from the top of the tube to the top of the core.">
+      <g stroke="#16203c" stroke-width="3" stroke-linejoin="round">
+        <path d="M88 60h64v60h-64z" fill="#fff"/>
+        <path d="M70 100h100v92h-100z" fill="#8fd3ff"/>
+      </g>
+      <path d="M120 186v-66m-9 11 9-11 9 11" fill="none" stroke="#16203c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M160 60h52M178 100h34M200 63v34" fill="none" stroke="#16203c" stroke-width="2"/>
+      <g fill="#16203c" font-family="system-ui, Segoe UI, sans-serif" font-size="18">
+        <text x="222" y="86" font-weight="700">Measure this in mm</text>
+        <text x="186" y="152">Tube</text>
+        <text x="120" y="46" text-anchor="middle">Core</text>
+      </g>
+    </svg>
+    <figcaption class="small">A drawing, not to scale.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th scope="col">Core sticks out</th><th scope="col">Print next</th></tr></thead>
+    <tbody>
+      <tr><td>23 to 27 mm</td><td>Blade A</td></tr>
+      <tr><td>18 to 22 mm</td><td>Blade B</td></tr>
+      <tr><td>13 to 17 mm</td><td>Blade C</td></tr>
+      <tr><td>Anything else</td><td>Stop and tell me</td></tr>
+      <tr><td>Core is stuck</td><td>1-fit-test-0.5.stl, then send me that number</td></tr>
+    </tbody>
+  </table>
+  <p>The blade is about 65 g and 2 to 5 hours. If it works, there's a grip of about 37 g and 1.5 to 3 hours. My times are rough estimates, so check your slicer before you start.</p>
+
+  <h2>Send me your answers</h2>
+  <p>Stopped after print 1? That counts as a full test. Fill in what you know and leave the rest empty. If you got the files in a forum thread or a message, you can also just reply there.</p>
+  <label for="answers">Your answers</label>
+  <textarea id="answers" spellcheck="false">Printer:
+Filament:
+
+1. How many mm did the core stick out?
+0.4 tube:
+0.5 tube (only if you printed it):
+
+2. Flick it ten times. How often does it open fully and stay open?
+... out of 10
+
+3. What went wrong or annoyed you? (too loose, stuck, broke, cap came off)
+
+
+May I show your photo and video? Pick A, B or C:
+A = yes, with this name:
+B = yes, without my name
+C = no, only for you to look at
+My choice:</textarea>
+  <div class="row">
+    <a class="btn" id="mail" href="mailto:thijs@dortus.com?subject=Sword%20test%20print&amp;body=Printer%3A%0D%0AFilament%3A%0D%0A%0D%0A1.%20How%20many%20mm%20did%20the%20core%20stick%20out%3F%0D%0A0.4%20tube%3A%0D%0A0.5%20tube%20(only%20if%20you%20printed%20it)%3A%0D%0A%0D%0A2.%20Flick%20it%20ten%20times.%20How%20often%20does%20it%20open%20fully%20and%20stay%20open%3F%0D%0A...%20out%20of%2010%0D%0A%0D%0A3.%20What%20went%20wrong%20or%20annoyed%20you%3F%20(too%20loose%2C%20stuck%2C%20broke%2C%20cap%20came%20off)%0D%0A%0D%0A%0D%0AMay%20I%20show%20your%20photo%20and%20video%3F%20Pick%20A%2C%20B%20or%20C%3A%0D%0AA%20%3D%20yes%2C%20with%20this%20name%3A%0D%0AB%20%3D%20yes%2C%20without%20my%20name%0D%0AC%20%3D%20no%2C%20only%20for%20you%20to%20look%20at%0D%0AMy%20choice%3A">Open in my email app</a>
+    <button class="btn plain" id="copy" type="button" hidden>Copy the text</button>
+  </div>
+  <p class="small" id="status" role="status"></p>
+  <p><strong>Add one photo</strong> of what you printed, also if it failed, and <strong>one short video</strong> of 5 to 10 seconds of the sword sliding open, if you got that far. Attach them in your email app. Straight from your phone, no faces and no children.</p>
+  <p>Does nothing open? Copy the text and send it to <a href="mailto:thijs@dortus.com">thijs@dortus.com</a>.</p>
+
+  <h2>Good to know</h2>
+  <ul>
+    <li>No choice means C: I won't show your photo or video to anyone. With A or B I may use them on my website, shop pages, videos and social posts, always labelled as a test print by someone who got free access. You keep your rights. Write me any time and I'll take them off my own pages.</li>
+    <li>The files are free. The tool that makes these swords isn't finished yet, and it will be paid later. If I confirmed you as a tester, you get free access for your own prints when it's ready, even if your test failed and whatever you choose above.</li>
+    <li>Please don't post a print, rating or review on MakerWorld or another model site for me.</li>
+    <li>What you type here stays in your browser until you send the email yourself.</li>
+  </ul>
+  <p>Thank you! Thijs, Dortus</p>
+</main>
+
+<script>
+const box = document.getElementById('answers'), mail = document.getElementById('mail'), copy = document.getElementById('copy'), status = document.getElementById('status');
+const link = () => { mail.href = 'mailto:thijs@dortus.com?subject=' + encodeURIComponent('Sword test print') + '&body=' + encodeURIComponent(box.value.replace(/\r?\n/g, '\r\n')); };
+box.addEventListener('input', link);
+link(); // a browser can bring back earlier text after a reload
+copy.hidden = false;
+copy.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(box.value); status.textContent = 'Copied. Paste it into an email to thijs@dortus.com.'; }
+  catch { box.focus(); box.select(); status.textContent = 'The text is selected. Copy it and paste it into an email to thijs@dortus.com.'; }
+});
+</script>
+</body>
+</html>

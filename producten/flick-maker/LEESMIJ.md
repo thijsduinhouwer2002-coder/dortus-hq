@@ -4,7 +4,9 @@ Werknaam. Kies een vorm, typ een naam, en je krijgt een STL met losse schalen in
 ## Gebruik
 ```
 cd producten/flick-maker/kern
-node test.js                # bouwt en keurt 115 modellen, ongeveer 5 minuten
+node test.js                # bouwt en keurt alles, twee werkers, onder 2 GB
+node test.js 2/8            # alleen het tweede van acht stukken
+node toets-maten.js kling   # een vorm op elke hele maat tot 110 mm; zonder naam: alle vormen (lang)
 node maak-voorbeelden.js    # schrijft de STL's in ../voorbeelden
 ```
 ```js
@@ -35,8 +37,25 @@ Onderaan elk deel zit een rand die 0,58 mm dikker is, bovenaan in de holte eromh
 
 Print iemand meer dan 0,15 mm te krap, dan klemt hij al op de wand voor hij de stop haalt (regel 0,2). Daarom blijft het passtuk (`TESTKAART.md`) verstandig.
 
-## Punt
-De kern loopt over de bovenste 40 mm spits toe naar een bolle top van 2 tot 3 mm. Elke laag is kleiner dan de vorige, dus zonder steun. `maten.spits` zegt of het een echte punt is: **ja** bij kling, ster, rond, zeshoek, boom en maan, **nee** bij hart, poot, bliksem en klaver. Daar steekt een versmalde punt door de holle zijkant heen en raakt hij de koker eromheen; die krijgen een afgeronde top.
+## Kop: stomp, geen punt
+De kern loopt over de bovenste 12 mm bol toe naar een plat vlak: 11,8 x 5,0 mm bij de standaardkling, 11,2 x 5,4 mm bij de testkling (350 mm, maat 45). Elke laag is kleiner dan de vorige, dus zonder steun. `maten.top` geeft breed, diep en de dikte (grootste cirkel die erin past); `maten.spits` bestaat nog en is altijd `false`.
+- De toets eist een cirkel van minstens 4,5 mm in de top (3,4 mm bij een zelfgekozen maat), en geen hoek die meer dan 0,8 mm voorbij een cirkel van 1,5 mm steekt. Scherpe hoeken van ster, maan, boom en bliksem worden bovenaan stomper gemaakt.
+- Daardoor is de **kleinste maat iets groter**: de testkling kan vanaf 38 mm (was 35), de standaardkling vanaf 56. Kleiner geeft de melding "past pas vanaf".
+- **Nog wel scherp:** de staande hoeken van de vorm zelf, over de hele lengte en aan de bovenrand van elke schaal: bliksem 26 graden, maan 50, boom 55, ster 56 (van bovenaf gezien). De kling heeft 97, het hart 101.
+
+## Twee knoppen voor een tester
+Geef ze mee aan `ontwerp()`, met dezelfde `maat`, dan past dezelfde greep nog. Grenzen staan in `INSTELBAAR`, daarbuiten volgt een duidelijke melding.
+| Klacht | Knop | Standaard | Probeer | Wat verandert er (kling 350 mm, maat 45) |
+|---|---|---|---|---|
+| Te los, een deel schiet eruit | `stopHelling` | 0,02 | 0,03 (grens 0,033) | valt pas uit bij 0,70 mm ruimer in plaats van 0,50; kern wordt iets dunner (41 in plaats van 46 N) |
+| Zakt terug | `stopHelling` | 0,02 | 0,015 (grens 0,0143) | vlakkere stop, 33 in plaats van 25 mm in elkaar |
+| Wil niet meer dicht | `stopHelling` | 0,02 | 0,025 tot 0,03 | steilere stop, klemt minder vast |
+| Dop laat los | `klikGroef` | 0,45 | 0,55 (grens 0,35 tot 0,6) | neus grijpt 0,56 in plaats van 0,47 mm |
+
+Welke kant echt helpt, weten we pas na een print.
+
+## Namen
+`schoneNaam()` zet telefoontekens om: elk soort hartje wordt ♥, kromme apostrofs worden ', lange streepjes -, vreemde spaties een gewone, onzichtbare tekens verdwijnen. Andere plaatjes en tekens krijgen de melding welke tekens wel kunnen. `tekst.naam` is de naam zoals hij op de greep staat.
 
 ## Aansluitmaat voor een losse stootplaat of handgreep
 Vast vanaf nu, uit `ontwerp(...).aansluiting` (en `AANSLUITING` in `index.js`):
@@ -46,14 +65,17 @@ Vast vanaf nu, uit `ontwerp(...).aansluiting` (en `AANSLUITING` in `index.js`):
 - De dop heeft dezelfde buitenlijn en een voet van 3 mm. Sluit de handgreep de onderkant zelf, zet dan `dop: false`; de koker wordt dan 0,5 mm dunner, dus neem altijd `omtrek` uit hetzelfde ontwerp.
 
 ## Toetsen (23 dec)
-`node test.js` keurt alleen het STL-bestand, los van de code die het maakt: 115 modellen, 0 fout, 10 van 10 vormen.
+`node test.js` keurt alleen het STL-bestand, los van de code die het maakt: 177 modellen, 0 fout, 10 van 10 vormen (gedraaid in acht stukken, hooguit 0,6 GB).
+`node toets-maten.js`: 2171 modellen op hele maten, 11 vormen, 0 fout. Duurt samen ruim 20 minuten.
+- **nieuw: elke hele maat** van de kleinste tot 110 mm, elke vorm, 6, 4 en 3 schalen. Oorzaak van "Het vlak van deze vorm is niet te vullen": bij smalle vormen lagen twee kliklippen van de dop over elkaar, omdat alleen hun hoekpunten werden vergeleken. Ze houden nu langs hun hele omtrek 2 mm afstand;
+- **nieuw: nergens een spitse kop**, en beide knoppen op hun uiterste stand, ook als de printer 0,1 mm afwijkt;
 - elk deel dicht, juiste aantal delen, alles op het bed, delen raken nergens, overal minstens de ingestelde speling;
-- **nieuw: geen deel loopt door zichzelf heen.** Dit keurde de oude ster met naam EMMA af (600 en 770 mm). Oorzaak: letters over een krappe holle hoek. De naam mijdt die nu;
-- **nieuw: bij 0,3 mm ruimer** blijft bij alle elf vormen minstens 8 mm in elkaar;
-- **nieuw: speling 0,20 tot 0,28** op de standaardmaat;
-- **nieuw: de dop** heeft minstens drie lippen en grijpt minstens 0,1 mm achter de rand;
+- **geen deel loopt door zichzelf heen.** Dit keurde de oude ster met naam EMMA af (600 en 770 mm). Oorzaak: letters over een krappe holle hoek. De naam mijdt die nu;
+- **bij 0,3 mm ruimer** blijft bij alle elf vormen minstens 8 mm in elkaar;
+- **speling 0,20 tot 0,28** op de standaardmaat;
+- **de dop** heeft minstens drie lippen en grijpt minstens 0,1 mm achter de rand;
 - klemvlak ligt over de hele overlap aan, wand minstens 0,8 mm, overhang hooguit 50 graden;
-- tien expres kapotte modellen worden alle tien afgekeurd, zes onmogelijke instellingen geweigerd.
+- twaalf expres kapotte modellen worden alle twaalf afgekeurd, onmogelijke instellingen geweigerd.
 
 Geen grens is verruimd. Drie toetsen zijn wel aangeraakt: het model dat expres te ruim is staat op 0,6 in plaats van 0,4 mm (bij 0,4 houdt hij nu gewoon), de dikte van de kern wordt fijner gemeten (het grove raster zag een scherpe hoek als los stuk), en bij de proef van 0,3 mm telt de ruimte rond de pen van de dop niet mee (de lippen wel).
 
@@ -62,7 +84,7 @@ Geen grens is verruimd. Drie toetsen zijn wel aangeraakt: het model dat expres t
 2. **Of hij blijft staan en niet doorschiet.** Geschat voor de ronde vorm: 330 N om een deel door te trekken bij 0,4 mm, 210 N bij 0,5 mm (was 50 N) en 50 N bij 0,7 mm. Dat is een bovengrens met aangenomen stijfheid en wrijving.
 3. Of hart, ster en kling even goed klemmen als rond. Vlakke en holle wanden buigen mee, dus waarschijnlijk minder.
 4. Of een zwiep genoeg is om alles uit te schuiven, en hoe je hem weer inschuift (tik op tafel).
-5. Slijtage, breken na een val, scherpe punten bij kinderen, en of de hoge smalle kern op het bed blijft staan.
+5. Slijtage, breken na een val, scherpe hoeken bij kinderen, en of de hoge smalle kern op het bed blijft staan.
 6. Scheef uitschuiven: de toets schuift alleen recht omhoog.
 7. Of de kliklippen van de dop houden en na vaker openen niet breken.
 
