@@ -4,6 +4,7 @@ import { follow, influences, putTop, takeWeights } from "./field";
 import { gather, humanOf, type Mesh, normalsOf, partsOf, triangleParts, unlike } from "./mesh";
 import { TRY } from "./poses";
 import { hardParts, keepShape, oneWeight } from "./rigid";
+import { hang, hangingCloth, type Hanging } from "./skirt";
 import { boneMoves, fillWeights, poseMoves, skin } from "./skeleton";
 
 /** Hoever de stof hooguit opschuift voor beweging, als deel van de lengte van de figuur. */
@@ -11,6 +12,8 @@ const POSE_ROOM = 0.012;
 
 /** Hoeveel een stukje stof per ronde hooguit overneemt van het punt dat erdoor stak. */
 const LEAN = 0.7;
+/** Hetzelfde voor een rok, die daar al zelf op rekent. */
+const SKIRT_LEAN = 0.3;
 
 /** Trekt kleding aan een ander lijf aan. Stap voor stap: botten, verschil tussen de lijven, naar buiten zetten, gewichten. */
 export const fit: Fit = (avatar, garment) => {
@@ -84,6 +87,7 @@ export const fit: Fit = (avatar, garment) => {
   const moving = new Float64Array(body.count);
   let foreign = new Uint8Array(cloth.count);
   let resting = true;
+  let hanging: Hanging | undefined;
   let round = 0;
   for (; round < (resting ? 10 : 12); round++) {
     const need = new Float64Array(body.count);
@@ -149,6 +153,11 @@ export const fit: Fit = (avatar, garment) => {
     for (const [at, mass] of lean) {
       const sum = [...mass.values()].reduce((a, b) => a + b, 0);
       if (sum <= 0) continue;
+      if (hanging && hanging.skirt[at] > 0) {
+        // Een rok gaat als geheel mee: een enkel punt dat het been volgt wordt een piek in de zoom.
+        hanging.toward(at, mass, SKIRT_LEAN * Math.min(1, sum));
+        continue;
+      }
       const pull = Math.min(LEAN, sum) / sum;
       const mix = new Map([...mass].map(([bone, w]) => [bone, w * pull]));
       for (let c = 0; c < 4; c++) {
@@ -157,6 +166,7 @@ export const fit: Fit = (avatar, garment) => {
       }
       putTop(mix, taken.joints, taken.weights, at);
     }
+    if (lean.size) hanging?.done();
     if (lean.size) oneWeight(hard, taken.joints, taken.weights);
     let any = false;
     for (let i = 0; i < body.count; i++) {
@@ -193,6 +203,7 @@ export const fit: Fit = (avatar, garment) => {
   function settle(): void {
     field = influences(points, cloth.count, skip, body, bodyParts, bodyTree, height);
     taken = takeWeights(field, body, cloth.count);
+    hanging = hang(points, cloth, hangingCloth(points, cloth, avatar, body, height), avatar, body, poses.map((moves, k) => ({ moves, body: posedBody[k].p })), taken.joints, taken.weights, height);
     oneWeight(hard, taken.joints, taken.weights);
     // Stof van de rechterbroekspijp mag niet aan het linkerbeen gaan trekken, ook al ligt die er recht tegenover.
     foreign = partsOf({ ...cloth, joints: taken.joints, weights: taken.weights }, avatar.bones).map(unlike);
