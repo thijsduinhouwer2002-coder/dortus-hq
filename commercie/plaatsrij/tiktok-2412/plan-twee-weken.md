@@ -29,7 +29,7 @@ De stand van ArtStation, Itch en YouTube komt uit het logboek in de repo, niet v
 | do 31 dec en vr 1 jan | niets | rust |
 | za 2 jan, 18:00 | TikTok-serie "Robot, avatar or dog?" | al gepland |
 | zo 3 jan | ArtStation, tweede werk: `click-joints-voor-na`, 1920x1080 | voorstel, HP-chat plaatst met de hand |
-| ma 4 jan | Bambu-forum, tekst uit `forum-joints.md` | wacht op besluit over ons dubbele bericht 10, daarna eerst de regels lezen |
+| ma 4 jan | Bambu-forum, Thijs schrijft zelf met de feiten uit `forum-joints.md` | wacht op besluit over ons dubbele bericht 10, daarna eerst de regels lezen |
 | di 5 jan, 16:00 | YouTube Short "From T-Pose to Hands at Her Hips" (8 s) | voorstel |
 | di 5 jan, 18:00 | Zelfde filmpje op TikTok, met link dortus.com/tt | voorstel, eerste vergelijking met de fotoseries |
 | wo 6 jan, 15:00 | YouTube-film Bone Heat, verbeterde versie | voorstel |
