@@ -51,6 +51,7 @@ jobs:
   # De beelden als kleine jpg's op deze tak, zodat ze ook zonder de bijlage-opslag van GitHub te bekijken zijn.
   bewaar:
     needs: scherm
+    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

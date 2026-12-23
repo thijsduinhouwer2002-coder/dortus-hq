@@ -33,6 +33,8 @@ def eis(goed, wat):
     """Stopt de proef hoorbaar: een plaatje van een klik die niet aankwam bewijst niets."""
     log(f"{'OK' if goed else 'FOUT'} {wat}")
     if not goed:
+        log(f"objecten: {[o.name for o in bpy.data.objects]}")
+        schiet("fout.png")
         raise RuntimeError(wat)
 
 
