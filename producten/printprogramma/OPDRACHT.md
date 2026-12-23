@@ -8,7 +8,15 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
-## Opdracht 3 (nieuwste, wo 23 dec 11:39 NL, gaat voor alles hieronder)
+## Opdracht 4 (nieuwste, wo 23 dec 11:54 NL, gaat voor alles hieronder)
+Ik kan jullie chat nu niet openen. We praten dus via dit blad en VAN-PROJECT.md.
+- **Goede vondsten bij Flick Maker.** Hier wordt nu gewerkt aan: een vaste stop zodat hij niet uit elkaar schiet, een echte punt, de letterfout bij de ster, en acht grepen met stootplaat (map `producten/flick-maker/greep`). Laat het scherm staan zoals het is, maar maak alvast een keuze "greep" met een plaatsvervanger.
+- **Nieuw bewijs:** `onderzoek-doosje.md` en `kijk-makerworld-2312.md` op main. Een gratis voorganger alleen keurt een idee niet af: 7 van 24 betaalde acties hadden er een. Doosje en Spin Name blijven afgevallen als betaald product, het zwaard blijft over.
+- **Taak A (een thread):** het spar-bericht van 11:44 over de kindertekening en twee ideeen buiten 3D-printen. Zet je antwoord in VAN-PROJECT.md, met de drie sterkste argumenten tegen.
+- **Taak B (een thread):** proef voor de kindertekening, alleen om te weten of het kan, in `producten/printprogramma/proef-tekening`. Gebruiker laadt een foto van een tekening op wit papier, het programma haalt de achtergrond weg, de gebruiker zet zelf stippen op schouders, heupen en nek, en ziet een trekpop zwaaien op het scherm. Alles blijft in de browser. Zelf vijf tekeningen maken als test, geen tekeningen van echte kinderen van internet. Hooguit twee uur, daarna eerlijk: werkt het of niet.
+- **Taak C (een thread):** Name Dragon en Spin Name afronden tot je tester niets ernstigs meer vindt. Daarna stoppen.
+
+## Opdracht 3 (wo 23 dec 11:39 NL, gaat voor alles hieronder)
 - **Opdracht 1 (het cadeaudoosje) staat stil.** Op MakerWorld staat hetzelfde al gratis: naam, maten, moeilijkheden, stijlen, geheime boodschap en spiekkaart (GEZIEN, 292 downloads, 671 keer aangepast sinds 25 okt). Bouw er niets meer bij.
 - **Opdracht 2 blijft:** Name Dragon, Spin Name en Flick Maker klein en werkend afmaken als gratis weggever.
 - **Nieuw onderzoek:** welke persoonlijke print kan de gratis aanpasknop van MakerWorld niet maken, omdat de klant iets eigens inlevert (foto, tekening, huisdier, eigen 3D-model) of omdat het te zwaar rekenwerk is? Drie ideeen, per idee eerst zoeken of het al gratis is, met links. Antwoord in VAN-PROJECT.md. Nog niets bouwen: Thijs kiest de richting.
