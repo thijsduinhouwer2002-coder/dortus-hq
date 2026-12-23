@@ -36,6 +36,13 @@ export function snede({ p, t }, z) {
 }
 const omvang = (l) => l.reduce((s, q, i) => { const r = l[(i + 1) % l.length]; return s + Math.hypot(q[0] - r[0], q[1] - r[1]); }, 0);
 
+/** Omtrek zoals een hand of een touwtje hem voelt: strak om de buitenste punten, niet elk randje van een letter in. */
+export function touwtje(l) {
+  const p = [...l].sort((a, b) => a[0] - b[0] || a[1] - b[1]), kr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const helft = (q) => { const u = []; for (const x of q) { while (u.length > 1 && kr(u[u.length - 2], u[u.length - 1], x) <= 0) u.pop(); u.push(x); } u.pop(); return u; };
+  return omvang([...helft(p), ...helft(p.reverse())]);
+}
+
 /** Straal recht naar binnen: afstand tot de overkant, als die er ongeveer tegenover ligt. */
 function wandMeter({ p, t }, N) {
   const V = 4, vak = new Map(), sl = (a, b, c) => (a + 200) * 160000 + (b + 200) * 400 + c + 200;
@@ -63,6 +70,7 @@ export function toets(stl, { koker, hand, handvat }) {
   const fouten = [], metingen = {}, zeg = (t) => fouten.push(t);
   let delen;
   try { delen = leesSTL(stl); } catch (e) { return { fouten: [`onleesbaar bestand: ${e.message}`], metingen }; }
+  if (!delen.length) return { fouten: ['leeg bestand'], metingen };
   if (delen.length !== 1) zeg(`${delen.length} losse stukken in plaats van een`);
   const d = delen.sort((a, b) => b.t.length - a.t.length)[0], { p, t } = d;
 
@@ -143,11 +151,11 @@ export function toets(stl, { koker, hand, handvat }) {
   if (krap >= 0 && los > GRENS.passingMax + 0.35) zeg(`koker zit te los: ${los.toFixed(2)} mm`);
   if (bus < GRENS.wand - GRENS.meet) zeg(`wand om de koker is ${bus.toFixed(2)} mm`);
 
-  // 6. handmaat: vrije lengte, en omtrek halverwege
-  const g = GRENS[hand], om = [0.3, 0.5, 0.7].map((f) => omvang(snede(d, handvat[0] + (handvat[1] - handvat[0]) * f).filter((q) => q.opp > 0)[0]?.l ?? []));
-  metingen.omtrek = Math.max(...om); metingen.lang = handvat[1] - handvat[0];
+  // 6. handmaat: vrije lengte, en omtrek op 29 hoogtes tussen 15 en 85 procent van het handvat
+  const g = GRENS[hand], sneden = Array.from({ length: 29 }, (_, i) => snede(d, handvat[0] + (handvat[1] - handvat[0]) * (0.15 + (0.7 * i) / 28)).filter((q) => q.opp > 0)[0]?.l ?? []), om = sneden.map(touwtje);
+  metingen.omtrek = Math.max(...om); metingen.randjes = Math.max(...sneden.map(omvang)); metingen.lang = handvat[1] - handvat[0]; // randjes: oude maat, volgt elke letterrand
   if (metingen.lang < g.lang - 0.01) zeg(`handvat is ${metingen.lang.toFixed(0)} mm lang, te kort voor ${hand}`);
-  if (Math.min(...om) < g.omtrek[0] || metingen.omtrek > g.omtrek[1]) zeg(`handvat is ${metingen.omtrek.toFixed(0)} mm rond, past niet bij ${hand}`);
+  if (Math.min(...om) < g.omtrek[0] || metingen.omtrek > g.omtrek[1]) zeg(`handvat is ${metingen.omtrek.toFixed(1)} mm rond, past niet bij ${hand} (${g.omtrek[0]} tot ${g.omtrek[1]})`);
   return { fouten, metingen };
 }
 function diepte(l, x, y) { // positief binnen

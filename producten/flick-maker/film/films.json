@@ -1,0 +1,24 @@
+{
+  "modellen": {
+    "ridder-emma":  { "greep": "ridder",  "naam": "EMMA", "kleur": "#8f2f3f", "letter": "#fff3dc", "kling": "#e9e2d3" },
+    "ridder-sam":   { "greep": "ridder",  "naam": "SAM",  "kleur": "#56627a", "letter": "#fff3dc", "kling": "#dfe2e6" },
+    "katana-yuki":  { "greep": "katana",  "naam": "YUKI", "kleur": "#b3262f", "letter": "#fff3dc", "kling": "#dfe2e6" },
+    "piraat-finn":  { "greep": "piraat",  "naam": "FINN", "kleur": "#c78a1c", "letter": "#fffaf0", "kling": "#dfe2e6" },
+    "elf-luna":     { "greep": "elf",     "naam": "LUNA", "kleur": "#3b7f48", "letter": "#fff3dc", "kling": "#f0e6cf" },
+    "hart-noor":    { "greep": "hart",    "naam": "NOOR", "kleur": "#cf3f63", "letter": "#fff3f0", "kling": "#f6dfe2" },
+    "bot-rex":      { "greep": "bot",     "naam": "REX",  "kleur": "#eadfc4", "letter": "#5b3a24", "kling": "#dfe2e6" },
+    "kristal-mila": { "greep": "kristal", "naam": "MILA", "kleur": "#3f8fc4", "letter": "#ffffff", "kling": "#d7ecf6" },
+    "raket-noah":   { "greep": "raket",   "naam": "NOAH", "kleur": "#c4511d", "letter": "#fff3dc", "kling": ["#fcce40", "#fbb038", "#f58f2c", "#ea6a24", "#d9481f"] },
+    "wortel":       { "ding": "wortel",   "kleur": "#ec7424", "knop": "#4f9a3c", "kling": "#ec7424" },
+    "potlood":      { "ding": "potlood",  "kleur": "#f0a52e", "knop": "#e58c97", "kling": "#f0a52e" },
+    "paraplu":      { "ding": "paraplu",  "kleur": "#2a8f84", "knop": "#7a4a2a", "kling": "#2a8f84" }
+  },
+  "films": {
+    "1": { "naam": "naam", "regie": "naam", "seconden": 9.0, "modellen": ["ridder-emma"],
+           "tekst": [ { "zin": "Type a name.", "van": 0.0, "tot": 2.3 }, { "zin": "Get a sword.", "van": 2.85, "tot": 6.2 } ] },
+    "2": { "naam": "acht", "regie": "acht", "seconden": 11.8, "modellen": ["ridder-sam", "katana-yuki", "piraat-finn", "elf-luna", "hart-noor", "bot-rex", "kristal-mila", "raket-noah"],
+           "tekst": [ { "zin": "Which one is yours?", "van": 0.0, "tot": 11.8 } ] },
+    "3": { "naam": "wortel", "regie": "ding", "seconden": 8.0, "modellen": ["wortel"],
+           "tekst": [ { "zin": "This carrot is\nhiding something", "van": 0.0, "tot": 8.0 } ] }
+  }
+}

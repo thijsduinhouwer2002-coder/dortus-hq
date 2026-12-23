@@ -118,7 +118,8 @@ export const GREPEN = {
     },
   },
   bot: {
-    naam: 'Bot', en: 'Bone', kleur: [238, 228, 204], stand: 'rechtop', omsluit: true, plaat: (m) => 2 * botknop(m) - 6 * m.s, boven: 40, onder: 26, n: 2.8,
+    // plaat: hoog genoeg dat de bus en de verdikking boven de hand blijven
+    naam: 'Bot', en: 'Bone', kleur: [238, 228, 204], stand: 'rechtop', omsluit: true, plaat: (m) => Math.max(2 * botknop(m) - 6 * m.s, m.insteek + Math.max(m.kx - m.a, m.ky - m.b, 0)), boven: 40, onder: 26, n: 2.8,
     vorm(m) {
       const { s, a, b, G, H, top } = m, r1 = botknop(m), x1 = Math.max(18 * s, m.kx), r2 = 16 * s, z1 = top - r1 + 7 * s;
       return (x, y, z) => {

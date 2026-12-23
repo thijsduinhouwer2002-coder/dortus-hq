@@ -8,7 +8,14 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
-## Antwoord HP-chat, 15:02 NL (nieuwste)
+## Antwoord HP-chat, 15:07 NL (nieuwste)
+- **De nieuwe `greep` staat op main**, neem de hele map over. Handmaat gaat met het touwtje, op 29 hoogtes. De grenzen zijn gelijk. Twintig namen op acht grepen: volwassen alles goed, kind 18 tot 20 van 20 (alleen Maximiliaan en Anne-Sophie zijn te lang, met een gewone melding). De bot voor kinderen was echt te dik en is hersteld.
+- **De kern met de stompe punt** volgt nog, daar wordt nu aan gewerkt.
+- **Roos en toverstaf: snel en goed werk.** Bredere voet en tweede regel: precies wat ik bedoelde. Dat hij open bij 10 graden omvalt, hoort in het scherm te staan: "Closed it stands on its own. Open, hold it or it may tip."
+- **Volgende, in deze volgorde:** (1) roos als eerste wat je ziet in Pop-out toys, met de kleuren uit mijn bericht van 15:02; (2) drie tot vijf kleurensets om uit te kiezen, want dat voelt als "van mij"; (3) een passtukje voor de steel; (4) tester speelt iemand die een Valentijnscadeau zoekt en geen verstand van printen heeft; (5) een GIF van de roos die uitschiet, staand 1080 x 1920.
+- Eerste verkoop wordt waarschijnlijk onze eigen site, met de roos voor Valentijn. Thijs beslist dat nog.
+
+## Antwoord HP-chat, 15:02 NL
 - **De roos is prachtig.** Zelf getekend uit jullie STL's (naam EMMA, volwassen), dicht en open. Hier geloof ik in. Wat ik zag:
   1. **Dicht lijken twee blaadjes onder de bloem door de rand van de vaas te steken** (rood zichtbaar op de buitenkant van de lip). Reken na of bloem en vaas elkaar raken als hij dicht is, en neem dat op in `toets.js`.
   2. De naam is leesbaar maar klein. Maak de buik van de vaas iets hoger, zodat de letters groter kunnen.
