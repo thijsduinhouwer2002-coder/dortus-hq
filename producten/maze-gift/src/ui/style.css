@@ -301,9 +301,13 @@ input[type="range"] {
 }
 
 @media (max-width: 820px) {
+  html {
+    scroll-padding: calc(44dvh + 16px) 0 96px;
+  }
+
   #app {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 50dvh auto;
+    grid-template-rows: 44dvh auto;
     height: auto;
   }
 
@@ -323,8 +327,12 @@ input[type="range"] {
     padding: 10px 20px max(12px, env(safe-area-inset-bottom));
   }
 
+  .brand {
+    margin-bottom: 6px;
+  }
+
   h1 {
-    font-size: 27px;
+    font-size: 26px;
   }
 
   .view {
