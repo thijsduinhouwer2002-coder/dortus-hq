@@ -16,7 +16,7 @@ export type SizeId = "small" | "medium" | "large";
 /** Ruimte tussen de delen. */
 export type FitId = "tight" | "normal" | "loose";
 
-export type Options = { shape: string; text: string; size: SizeId; fit: FitId };
+export type Options = { shape: string; text: string; size: SizeId; fit: FitId; grip: string };
 
 export type Flick = {
   /** Alles zoals het op het printbed ligt. */
