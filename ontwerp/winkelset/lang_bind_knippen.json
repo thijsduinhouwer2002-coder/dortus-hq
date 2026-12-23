@@ -1,0 +1,251 @@
+{
+ "uitleg": "Knippenlijst voor lang_bind_montage.py. Een blok = een of meer teksten over een of meer knippen; de seconden van beide moeten gelijk zijn. deel t/m tot = scenes uit opname.json van die run. sec = lengte in de film: is de opname langer, dan tot 2x versneld en daarna afgekapt; korter, dan blijft het laatste beeld staan. zoom = menu (zoekt zelf waar het menu verscheen), outliner, eigenschappen, hud, paneel. loep = melding uit de statusbalk van die scene. teksten met als: tekst volgt de meting uit opname.json. beeld = vaste uitsnede [x, y, breedte] in opnamepunten, 16:9. kader = [x, y, breedte, hoogte] om een regel in het opnamebeeld: staat op de opname van 23 dec, dus na een nieuwe opname op het blad nakijken. toets = wat de kijker zelf moet doen, ook stappen die het script buiten beeld zette. Blokken met alleen=ridder komen er alleen in als die extra run in de werkmap staat, blokken met alleen=geen ridder juist niet; duur telt de film zonder die run.",
+ "venster": [
+  1920,
+  1080
+ ],
+ "fps": 30,
+ "crf": 18,
+ "min_tekst_s": 3.5,
+ "min_toets_s": 1.5,
+ "titel": "Fix \"Bone Heat Weighting: Failed to Find Solution\" in Blender 5 (Free Fixes)",
+ "miniatuur": {
+  "links": [
+   "los",
+   "arm_stil",
+   2.2
+  ],
+  "rechts": [
+   "los",
+   "fix1_arm",
+   2.2
+  ],
+  "melding": [
+   "los",
+   "fout_melding"
+  ],
+  "woorden": [
+   "FAILED?",
+   "FIXED."
+  ]
+ },
+ "beschrijving": [
+  "Automatic Weights failed and your character stays put? Three free fixes, step by step, in Blender 5.3.",
+  "",
+  "We make Click Bind, the paid add-on at the end, so we're biased: try the free fixes first. The plain grey figures are simple models we made for this error, so your result can differ.",
+  "",
+  "{hoofdstukken}",
+  "",
+  "All steps in text (free): https://dortus.com/click-bind/gids/bone-heat-weighting-failed/?utm_source=youtube-bone-heat&utm_medium=video&utm_campaign=bind",
+  "Click Bind, $14.99 before tax: https://dortus.com/click-bind/?utm_source=youtube-bone-heat-bind&utm_medium=video&utm_campaign=bind",
+  "",
+  {
+   "met": "How we compared: we removed the avatar's own weights, bound it again and put it in one pose (arm up, thigh forward, knee bent). A point counts as out of place when it ends up more than 2% of the avatar's height from where the original weights put it. Fix 1 gave 19 per 100 points that should move, Click Bind 0.2.4 gave 13. We did not measure fix 3. The knight was measured the same way. Across 20 characters, against the best of Automatic Weights and fix 1, Click Bind was clearly better on 11, about even on 5 and worse on 4 (one of those it refused to bind). On the ten we had never tested it on before, that was 3, 4 and 3. Both examples in this video are among the 11, so try the free fixes first. On another VRoid sample, fix 1 did not clear the warning. Knight from KayKit Adventurers by Kay Lousberg (CC0).",
+   "zonder": "How we compared: we removed the avatar's own weights, bound it again and put it in one pose (arm up, thigh forward, knee bent). A point counts as out of place when it ends up more than 2% of the avatar's height from where the original weights put it. Fix 1 gave 19 per 100 points that should move, Click Bind 0.2.4 gave 13. We did not measure fix 3. Across 20 characters, against the best of Automatic Weights and fix 1, Click Bind was clearly better on 11, about even on 5 and worse on 4 (one of those it refused to bind). On the ten we had never tested it on before, that was 3, 4 and 3. The avatar in this video is among the 11, so try the free fixes first. On another VRoid sample, fix 1 did not clear the warning."
+  },
+  "",
+  "Click Bind limits: in a deep knee bend, the thigh flattened just above the knee and the shoe stretched out of shape. You may still need to paint some weights by hand, and your character needs a rig that already fits.",
+  "",
+  "How this was recorded: a script moved the mouse and camera, posed the characters and filled in a few settings, such as Face Orientation and the three transfer fields. Blender really ran every bind, merge and weight transfer you see. Some clips are sped up and processing time is cut.",
+  "",
+  "Recorded in Blender 5.3 with Click Bind {click_bind}. VRoid model: AvatarSample_D by VRoid Project, with its own weights removed first."
+ ],
+ "eisen": [
+  [
+   "los",
+   "geen_enkel_gewicht",
+   true
+  ],
+  [
+   "los",
+   "f1_objecten",
+   6
+  ],
+  [
+   "los",
+   "j_objecten",
+   1
+  ],
+  [
+   "kopie",
+   "k_verborgen",
+   true
+  ],
+  [
+   "bind",
+   "splitsen_delen",
+   417
+  ]
+ ],
+ "duur": 347.5,
+ "blokken": [
+  {"hoofdstuk": "The error",
+   "teksten": [["The bones move. The character doesn't.", 6.5]],
+   "knippen": [
+    {"run": "los", "deel": "arm_stil", "sec": 6.5, "loep": "fout_melding"}]},
+  {"teksten": [["You can fix this for free.\nFix 1 cleared the warning on both simple test models.", 6.0]],
+   "knippen": [
+    {"run": "los", "deel": "fix1_arm", "sec": 6.0}]},
+  {"teksten": [{"als": ["los", "ungrouped_kan"], "keuze": {"True": "Not one vertex got a weight.\nUngrouped Vertices selects them all.", "False": "Ungrouped Vertices is greyed out:\nthe mesh has no weights at all."}, "sec": 10.0}],
+   "knippen": [
+    {"run": "los", "deel": "kijk_tab", "sec": 2.2, "toets": "Object Mode: click the body, Tab"},
+    {"run": "los", "deel": "trait_menu", "sec": 3.7, "zoom": "menu", "toets": "Select > Select All by Trait"},
+    {"run": "los", "deel": "trait_klik", "tot": "alles_op", "sec": 4.1}]},
+  {"teksten": [["Five loose plates.\nThe body sits between them and the bone.", 4.7], ["A few blocked parts can make the whole mesh fail.", 4.3]],
+   "knippen": [
+    {"run": "los", "deel": "plaatjes", "sec": 9.0}]},
+  {"teksten": [["Save a copy. Then press Ctrl+Z\nuntil the parenting is gone.", 8.8]],
+   "knippen": [
+    {"run": "los", "deel": "bewaar_menu", "sec": 4.1, "zoom": "menu", "toets": "File > Save Copy", "kader": [18, 283, 282, 28]},
+    {"run": "los", "deel": "ongedaan", "sec": 4.7, "toets": "Ctrl + Z"}]},
+  {"hoofdstuk": "Fix 1: separate loose parts",
+   "teksten": [["Fix 1: separate the loose parts.", 8.2], ["One object becomes six.", 4.7]],
+   "knippen": [
+    {"run": "los", "deel": "f1_tab", "sec": 4.1, "toets": "Click the body, Tab, A"},
+    {"run": "los", "deel": "f1_los_menu", "sec": 4.1, "zoom": "menu", "toets": "P"},
+    {"run": "los", "deel": "f1_los_klik", "tot": "f1_delen", "sec": 4.7, "zoom": "outliner", "toets": "Tab: back to Object Mode"}]},
+  {"teksten": [["Meshes first, armature last. The order matters.", 9.4]],
+   "knippen": [
+    {"run": "los", "deel": "f1_eerste", "sec": 2.6, "zoom": "outliner", "toets": "Click"},
+    {"run": "los", "deel": "f1_laatste", "sec": 3.3, "zoom": "outliner", "toets": "Shift + click"},
+    {"run": "los", "deel": "f1_rig", "sec": 3.5, "zoom": "outliner", "toets": "Ctrl + click"}]},
+  {"teksten": [["Bind again. No warning this time.", 7.4]],
+   "knippen": [
+    {"run": "los", "deel": "fix1_menu", "sec": 3.3, "zoom": "menu", "toets": "Ctrl + P"},
+    {"run": "los", "deel": "fix1_klik", "tot": "fix1_goed", "sec": 4.1}]},
+  {"teksten": [["Now the body follows.", 5.0]],
+   "knippen": [
+    {"run": "los", "deel": "fix1_arm", "sec": 5.0}]},
+  {"teksten": [["Want one mesh again?\nJoin them, body last. The weights stay.", 14.5]],
+   "knippen": [
+    {"run": "los", "deel": "j_eerste", "tot": "j_laatste", "sec": 4.1, "zoom": "outliner", "toets": "Object Mode: click, Shift + click"},
+    {"run": "los", "deel": "j_lijf", "sec": 3.5, "toets": "Shift + click"},
+    {"run": "los", "deel": "j_klaar", "sec": 2.9, "toets": "Ctrl + J"},
+    {"run": "los", "deel": "j_arm", "sec": 4.0}]},
+  {"teksten": [["Does one small hard part still fail?\nGive it to one bone by hand, before you join.", 9.0], ["Object Data (green triangle) > Vertex Groups:\npick the bone, keep Weight at 1, click Assign.", 12.0]],
+   "knippen": [
+    {"run": "los", "deel": "hand_menu", "sec": 5.6, "zoom": "menu", "toets": "Click the part, Shift + click the rig, Ctrl + P"},
+    {"run": "los", "deel": "hand_tab", "sec": 3.4, "toets": "Click the part, Tab, A"},
+    {"run": "los", "deel": "hand_bot", "sec": 3.5, "zoom": "eigenschappen", "toets": "Click"},
+    {"run": "los", "deel": "hand_assign", "sec": 3.5, "zoom": "eigenschappen", "toets": "Click Assign"},
+    {"run": "los", "deel": "hand_mee", "sec": 5.0}]},
+  {"hoofdstuk": "Fix 2: merge doubles",
+   "teksten": [["Another model, the same error.\nThis one has split seams.", 7.2]],
+   "knippen": [
+    {"run": "naden", "deel": "b_fout_kies", "tot": "b_fout_menu", "sec": 3.2, "toets": "Ctrl + P"},
+    {"run": "naden", "deel": "b_fout_melding", "sec": 4.0, "loep": "b_fout_melding"}]},
+  {"teksten": [["Fix 2: merge doubles.\nExports often split the mesh at the seams.", 10.5]],
+   "knippen": [
+    {"run": "naden", "deel": "b_ongedaan", "sec": 2.9, "toets": "Ctrl + Z"},
+    {"run": "naden", "deel": "b_tab", "sec": 2.9, "toets": "Click the body, Tab, A"},
+    {"run": "naden", "deel": "b_afstand_menu", "sec": 4.7, "zoom": "menu", "toets": "M"}]},
+  {"teksten": [["Keep the distance small,\nor lips and fingers melt together.", 6.4]],
+   "knippen": [
+    {"run": "naden", "deel": "b_afstand_klik", "tot": "b_veld", "sec": 6.4, "zoom": "hud"}]},
+  {"teksten": [["It worked on this model.\nOn the first one there was nothing to merge.", 10.0]],
+   "knippen": [
+    {"run": "naden", "deel": "fix2_menu", "sec": 3.2, "zoom": "menu", "toets": "Tab, Shift + click the rig, Ctrl + P"},
+    {"run": "naden", "deel": "fix2_klik", "tot": "fix2_goed", "sec": 2.5},
+    {"run": "naden", "deel": "fix2_arm", "sec": 4.3}]},
+  {"hoofdstuk": "Scale and normals",
+   "teksten": [["Applying the scale did not clear it in our test.", 9.4]],
+   "knippen": [
+    {"run": "naden", "deel": "s_schaal_menu", "sec": 3.0, "zoom": "menu", "toets": "Click the body, Ctrl + A"},
+    {"run": "naden", "deel": "s_kies", "tot": "s_menu", "sec": 2.4, "toets": "Ctrl + P"},
+    {"run": "naden", "deel": "s_melding", "sec": 4.0, "loep": "s_melding"}]},
+  {"teksten": [["No warning, but a bad result? Check your normals.", 5.0]],
+   "knippen": [
+    {"run": "naden", "deel": "c_slecht", "sec": 5.0}]},
+  {"teksten": [["Red outside means the faces point inwards.", 7.6], ["Shift+N turns them. Then bind again.", 11.1]],
+   "knippen": [
+    {"run": "naden", "deel": "c_overlay", "sec": 3.5, "beeld": [900, 480, 960], "kader": [1070, 747, 172, 32], "toets": "Overlays > Face Orientation"},
+    {"run": "naden", "deel": "c_rood", "sec": 4.1, "beeld": [0, 190, 1056], "zoom_in": false},
+    {"run": "naden", "deel": "c_tab", "sec": 2.9, "toets": "Object Mode: click the body, Tab, A"},
+    {"run": "naden", "deel": "c_keer", "tot": "c_blauw", "sec": 4.1, "toets": "Shift + N, then Tab"},
+    {"run": "naden", "deel": "c_goed", "sec": 4.1}]},
+  {"hoofdstuk": "Fix 3: voxel copy",
+   "teksten": [["Fix 3, for layered characters:\ncalculate the weights on a simple copy.", 5.9], ["Several meshes? Shift+D them all,\nthen join the copies with Ctrl+J.", 6.1]],
+   "knippen": [
+    {"run": "kopie", "deel": "k_schaal_menu", "sec": 5.9, "zoom": "menu", "toets": "Object Mode: A, then Ctrl + A"},
+    {"run": "kopie", "deel": "k_klik", "tot": "k_dubbel", "sec": 6.1, "toets": "Click the body, Shift + D, Enter"}]},
+  {"teksten": [["Hide the original for now.", 3.6], ["Object Data (green triangle) > Remesh > Voxel.\nVoxel Size 0.01 m for a human-sized character.", 10.5]],
+   "knippen": [
+    {"run": "kopie", "deel": "k_paneel", "sec": 3.6, "zoom": "outliner", "kader": [1840, 139, 34, 34], "toets": "Click the original's eye icon"},
+    {"run": "kopie", "deel": "k_paneel", "sec": 2.2, "zoom": "eigenschappen"},
+    {"run": "kopie", "deel": "k_maat", "sec": 3.4, "zoom": "eigenschappen"},
+    {"run": "kopie", "deel": "k_remesh", "sec": 2.3, "zoom": "eigenschappen", "toets": "Click Voxel Remesh"},
+    {"run": "kopie", "deel": "k_dicht", "sec": 2.6}]},
+  {"teksten": [["Point at the body: L selects it, H hides it.", 8.8], ["Delete the crumbs that are left.\nAlt+H brings the body back.", 8.1]],
+   "knippen": [
+    {"run": "kopie", "deel": "k_tab", "sec": 2.9, "toets": "Tab, Alt + A"},
+    {"run": "kopie", "deel": "k_l", "sec": 2.9, "toets": "L"},
+    {"run": "kopie", "deel": "k_kruimel", "sec": 3.5, "toets": "H"},
+    {"run": "kopie", "deel": "k_weg_menu", "sec": 4.1, "zoom": "menu", "toets": "A, then X"},
+    {"run": "kopie", "deel": "k_weg_klik", "tot": "k_terug", "sec": 3.5, "toets": "Alt + H"}]},
+  {"teksten": [["Press Tab and show the original again.\nBind the copy: With Automatic Weights.", 11.1], ["Bind the original: With Empty Groups.", 8.2]],
+   "knippen": [
+    {"run": "kopie", "deel": "k_kies1", "tot": "k_kies2", "sec": 4.7, "zoom": "outliner", "toets": "Click the copy, Ctrl + click the rig"},
+    {"run": "kopie", "deel": "k_auto_menu", "sec": 3.5, "zoom": "menu", "toets": "Ctrl + P"},
+    {"run": "kopie", "deel": "k_auto_klik", "tot": "k_auto_goed", "sec": 2.9},
+    {"run": "kopie", "deel": "k_kies3", "tot": "k_kies4", "sec": 4.1, "zoom": "outliner", "toets": "Click the original, Ctrl + click the rig"},
+    {"run": "kopie", "deel": "k_leeg_menu", "sec": 4.1, "zoom": "menu", "toets": "Ctrl + P"}]},
+  {"teksten": [["Original first, copy last.\nThen transfer the vertex groups.", 14.1]],
+   "knippen": [
+    {"run": "kopie", "deel": "k_kies5", "tot": "k_kies6", "sec": 4.7, "zoom": "outliner", "toets": "Click the original, Ctrl + click the copy"},
+    {"run": "kopie", "deel": "k_overzet_menu", "sec": 4.7, "zoom": "menu", "toets": "Object > Link/Transfer Data"},
+    {"run": "kopie", "deel": "k_soort_menu", "sec": 4.7, "zoom": "menu", "toets": "Transfer Mesh Data"}]},
+  {"teksten": [["Set these three: Nearest Face Interpolated,\nAll Layers, By Name.", 8.2], ["Then hide the copy.", 4.7]],
+   "knippen": [
+    {"run": "kopie", "deel": "k_velden", "sec": 8.2, "zoom": "hud"},
+    {"run": "kopie", "deel": "k_kies7", "tot": "k_verberg", "sec": 4.7, "toets": "Click the copy, then H"}]},
+  {"hoofdstuk": "Check your weights",
+   "teksten": [["Check it: nothing selected\nmeans every vertex has a weight.", 10.5], ["Press Tab, then pose it.\nYou may still need to paint.", 7.0]],
+   "knippen": [
+    {"run": "kopie", "deel": "k_controle_tab", "sec": 2.3, "toets": "Click the original, Tab"},
+    {"run": "kopie", "deel": "k_trait_menu", "sec": 4.1, "zoom": "menu", "toets": "Select > Select All by Trait"},
+    {"run": "kopie", "deel": "k_trait_klik", "tot": "k_niets", "sec": 4.1},
+    {"run": "kopie", "deel": "k_arm", "sec": 7.0}]},
+  {"hoofdstuk": "One button: Click Bind",
+   "teksten": [["A VRoid avatar, its own weights removed first.", 5.4], {"als": ["bind", "splitsen_helpt"], "keuze": {"True": "Automatic Weights failed here too. Fix 1 clears it,\nbut splits the avatar into 417 parts to bind and rejoin.", "False": "Automatic Weights failed here too.\nSplitting the loose parts was not enough."}, "sec": 7.6}],
+   "knippen": [
+    {"run": "bind", "deel": "heel", "sec": 2.7},
+    {"run": "bind", "deel": "menu", "sec": 2.7, "zoom": "menu", "toets": "Ctrl + P"},
+    {"run": "bind", "deel": "melding", "sec": 4.1, "loep": "melding"},
+    {"run": "bind", "deel": "stil", "sec": 3.5}]},
+  {"teksten": [["We make Click Bind, a paid add-on.\nOne button for the idea behind fix 3.", 6.5], ["No splitting, no rejoining.\nProcessing time cut.", 4.7]],
+   "knippen": [
+    {"run": "bind", "deel": "paneel", "tot": "naar_knop", "sec": 5.0, "zoom": "paneel"},
+    {"run": "bind", "deel": "klik_bind", "sec": 1.5, "zoom": "paneel", "toets": "Click"},
+    {"run": "bind", "deel": "verslag", "sec": 4.7, "zoom": "paneel"}]},
+  {"teksten": [["The arm follows the rig.\nThe fingers follow their own bones.", 6.0]],
+   "knippen": [
+    {"run": "bind", "deel": "arm", "tot": "elleboog", "sec": 3.5},
+    {"run": "bind", "deel": "vingers", "sec": 2.5}]},
+  {"teksten": [["We measured one pose. Per 100 points that should move:\n19 out of place after fix 1, 13 with Click Bind.", 7.0]],
+   "knippen": [
+    {"run": "bind", "deel": "schouder", "tot": "rond", "sec": 7.0}]},
+  {"alleen": "ridder",
+   "teksten": [["A knight in loose armor, its own weights removed first.\nAutomatic Weights gave the same warning.", 7]],
+   "knippen": [
+    {"run": "ridder", "deel": "r_menu", "sec": 2.8, "zoom": "menu", "toets": "Ctrl + P"},
+    {"run": "ridder", "deel": "r_melding", "sec": 4.2, "loep": "r_melding"}]},
+  {"alleen": "ridder",
+   "teksten": [["After fix 1 the warning is gone, but 73 of every\n100 points that should move are out of place.", 6.5]],
+   "knippen": [
+    {"run": "ridder", "deel": "r_fix1", "sec": 6.5}]},
+  {"alleen": "ridder",
+   "teksten": [["Same pose with Click Bind: 0 of 100.", 4.0], ["We tested 20 characters. Against the best of Automatic\nWeights and fix 1: 11 better, 5 about even, 4 worse.", 6.8]],
+   "knippen": [
+    {"run": "ridder", "deel": "r_cb", "sec": 10.8}]},
+  {"alleen": "geen ridder",
+   "teksten": [["We tested 20 characters. Against the best of Automatic\nWeights and fix 1: 11 better, 5 about even, 4 worse.", 6.8]],
+   "knippen": [
+    {"run": "bind", "deel": "knie", "tot": "rond", "sec": 6.8}]},
+  {"teksten": [["In a deep knee bend, the thigh flattened just above\nthe knee and the shoe stretched out of shape.", 6.2], ["Expect some weight painting there.", 3.5]],
+   "knippen": [
+    {"run": "bind", "deel": "knie_diep", "sec": 9.7}]},
+  {"teksten": [["Try the free fixes first.\nWhich one worked for you?", 4.3], ["Want it with one button?\ndortus.com/click-bind", 5.0]],
+   "knippen": [
+    {"run": "bind", "deel": "zwaai", "sec": 9.3}]}
+ ]
+}
