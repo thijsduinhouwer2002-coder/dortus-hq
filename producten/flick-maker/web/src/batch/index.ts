@@ -30,7 +30,7 @@ export function startBatch(
       reject(new Error(event.message || "The worker stopped"));
     };
   });
-  const { shape, size, fit, grip, hand } = options;
-  worker.postMessage({ names, options: { shape, size, fit, grip, hand } } satisfies BatchJob);
+  // Alles gaat mee, ook keuzes die er later bij komen, zoals de ruimte uit het passtuk.
+  worker.postMessage({ names, options: { ...options } } satisfies BatchJob);
   return { done, cancel: () => worker.terminate() };
 }
