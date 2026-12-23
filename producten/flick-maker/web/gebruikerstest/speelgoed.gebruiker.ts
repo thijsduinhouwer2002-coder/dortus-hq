@@ -53,9 +53,19 @@ describe.skipIf(!/<title>[^<]*toys/i.test(html))("speelgoed", () => {
     });
   }
 
-  test("een te lange tekst geeft uitleg, en daarna werkt een korte weer", async () => {
+  test("een aanzoek past helemaal op de vaas en wordt niet stil afgekapt", async () => {
     const { page, context } = await open(wereld.browser, wereld.url, TELEFOON);
     await typNaam(page, "Will you marry me");
+    expect(await naamveld(page).inputValue()).toBe("Will you marry me");
+    const [bestand] = (await download(page, 60_000)).flatMap(uitpakken).filter((b) => b.naam.startsWith("vase"));
+    expect(bestand!.naam).toBe("vase-willyoumarryme.stl");
+    expect(fouten([leesStl(bestand!)])).toEqual([]);
+    await context.close();
+  });
+
+  test("een te lange tekst geeft uitleg, en daarna werkt een korte weer", async () => {
+    const { page, context } = await open(wereld.browser, wereld.url, TELEFOON);
+    await typNaam(page, "Will you marry me tomorrow");
     await page.getByText(/too long/i).first().waitFor({ state: "visible", timeout: 15_000 });
     await naamveld(page).fill("Mia");
     expect((await download(page, 60_000)).length).toBe(1);
