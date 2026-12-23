@@ -7,7 +7,7 @@ import type { Flick, MadeGrip, Options, Shape, SizeId } from "./types";
 
 export { GAP, NameTooLong, toPart } from "./core";
 export { fitTest, gapFromTest } from "./fit-test";
-export { gripFits, grips } from "./grips";
+export { gripFits, grips, shapeFits } from "./grips";
 export * from "./types";
 
 /**

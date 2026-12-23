@@ -11,7 +11,7 @@ import { snede, toets as greepToets } from '../../greep/toets.js';
 import { maakToverstaf, plaats, HAND } from './index.js';
 
 const GRENS = { lijm: 0.1, lijmRuim: 0.45, los: 0.4, bestand: 20, punt: 2 }; // mm ruimte bij lijmen (minst, meest), mm tussen losse delen, MB samen, straal van de sterpunten
-const LIJM = [['Pin', 'Star'], ['Pin', 'buis 1'], ['Handle', 'buis 0']]; // buis 0 is de buitenste, buis 1 hier de binnenste
+const LIJM = [['Star', 'buis 1'], ['Handle', 'buis 0']]; // buis 0 is de buitenste, buis 1 hier de binnenste
 
 export const zet = (d, m, h) => ({ p: plaats(d.p, m, h), t: d.t });
 const laagste = (d) => d.p.reduce((a, q) => Math.min(a, q[2]), Infinity);
@@ -37,22 +37,22 @@ function krapsteBocht(l) {
 
 export function toets(staf, hand, speling) {
   const fouten = [], meet = {}, eis = (ok, t) => { if (!ok) fouten.push(t); };
-  const { steel, maten } = staf, n = steel.instellingen.schalen, bestand = { steel: naarSTL(steel.delen) };
+  const { steel, maten } = staf, n = steel.instellingen.schalen, bestand = { steel: naarSTL(staf.delen) };
   // 1. de buizen: alle eisen van de draaiende kling, met draaien erbij
-  const b = toetsSpiraal(bestand.steel, steel.instellingen, steel.spiraal);
+  const b = toetsSpiraal(naarSTL(steel.delen), steel.instellingen, steel.spiraal);
   fouten.push(...b.fouten.map((f) => `buizen: ${f}`));
   Object.assign(meet, { speling: b.meet.speling, wandBuis: b.meet.wand, overhangBuis: b.meet.overhang, uit: b.meet.lengte });
 
   // 2. de losse delen: dicht, een stuk, op het bed, geen steun, wand 1,2 mm, nergens door zichzelf
-  const los = {};
-  for (const k of ['handvat', 'ster', 'pen']) {
-    const deel = staf[k], stl = bestand[k] = naarSTL([deel]), d = los[deel.naam] = leesSTL(stl)[0];
+  const los = {}, top = { ...staf.delen[n - 1], naam: 'Tip' };
+  for (const k of ['handvat', 'ster', 'top']) {
+    const deel = k === 'top' ? top : staf[k], stl = naarSTL([deel]), d = los[deel.naam] = leesSTL(stl)[0];
     // het handvat krijgt de ronde buis als proef, de andere twee worden hieronder in de ruimte op passen gekeurd
     const rondom = Array.from({ length: 72 }, (_, i) => [maten.buis * Math.cos((i * Math.PI) / 36), maten.buis * Math.sin((i * Math.PI) / 36)]);
     const g = greepToets(stl, { koker: { lijn: rondom, van: 22, tot: maten.top }, hand, handvat: k === 'handvat' ? maten.handvat : [1, 2] });
-    // de pen staat op een klein voetje: daar geldt een eigen ondergrens
-    fouten.push(...g.fouten.filter((f) => k === 'handvat' || !/^(koker|wand om de koker|handvat)/.test(f)).filter((f) => k !== 'pen' || !f.endsWith('op het bed')).map((f) => `${deel.naam}: ${f}`));
-    if (k === 'pen') eis(g.metingen.voet > 45, `Pin: maar ${g.metingen.voet?.toFixed(0)} mm2 op het bed`);
+    if (k !== 'top') bestand[k] = stl; // de top zit al bij de buizen
+    // de binnenste buis staat smal, tussen de andere in: daar telt het voetje niet
+    fouten.push(...g.fouten.filter((f) => k === 'handvat' || !/^(koker|wand om de koker|handvat)/.test(f)).filter((f) => k !== 'top' || !f.endsWith('op het bed')).map((f) => `${deel.naam}: ${f}`));
     const x = lagen(d).reduce((m, t) => m + doorZichzelf({ p: d.p, t }), 0);
     eis(x === 0, `${deel.naam}: loopt door zichzelf heen, ${x} plekken`);
     eis(dicht(d).fout === 0, `${deel.naam}: niet dicht`);
@@ -69,7 +69,7 @@ export function toets(staf, hand, speling) {
     const h = houding(steel, n - 1, f);
     const op = { Handle: zet(los.Handle, staf.handvat.stand) };
     schalen.forEach((d, k) => { op[`buis ${k === n - 1 ? 1 : k === 0 ? 0 : `m${k}`}`] = zet(d, staf.buizen.stand, houding(steel, k, f)); });
-    op.Star = zet(los.Star, staf.ster.stand, h); op.Pin = zet(los.Pin, staf.pen.stand, h);
+    op.Star = zet(los.Star, staf.ster.stand, h);
     const namen = Object.keys(op);
     namen.forEach((a, i) => namen.slice(i + 1).forEach((c) => {
       if (a.startsWith('buis') && c.startsWith('buis')) return; // al gekeurd bij 1
@@ -104,10 +104,11 @@ function voer(t) {
   const elk = (d, f) => { for (const p of new Set(d)) f(p); };
   let verwacht;
   if (t.kapot === 'sterlaag') { staf.ster.stand = staf.ster.stand.slice(); staf.ster.stand[11] -= 3; verwacht = 'Star'; }
-  if (t.kapot === 'pendik') { elk(staf.pen.driehoeken, (p) => { p[0] *= 1.2; p[1] *= 1.2; }); verwacht = 'en Pin'; }
+  const as = staf.steel.spiraal.as, top = staf.delen.at(-1), pen = staf.steel.maten.schaalLengte;
+  if (t.kapot === 'pendik') { elk(top.driehoeken, (p) => { if (p[2] > pen) for (const k of [0, 1]) p[k] = as[k] + (p[k] - as[k]) * 1.2; }); verwacht = 'buis 1 en Star'; }
   if (t.kapot === 'handkrap') { elk(staf.handvat.driehoeken, (p) => { p[0] *= 0.97; p[1] *= 0.97; }); verwacht = 'Handle: koker'; }
   if (t.kapot === 'gat') { staf.ster.driehoeken = staf.ster.driehoeken.slice(3); verwacht = 'Star: niet dicht'; }
-  if (t.kapot === 'pensteil') { elk(staf.pen.driehoeken, (p) => { p[2] *= 0.5; }); verwacht = 'Pin: overhang'; }
+  if (t.kapot === 'pensteil') { elk(top.driehoeken, (p) => { if (p[2] > pen) for (const k of [0, 1]) p[k] = as[k] + (p[k] - as[k]) * 12; }); verwacht = 'Tip: overhang'; }
   const r = toets(staf, t.hand, t.speling ?? 0.4);
   return t.kapot ? { ...r, ok: r.fouten.some((f) => f.includes(verwacht)) } : { ...r, sec };
 }

@@ -12,12 +12,22 @@ export function toetsDeel(deel, { lijn, van, tot }, vast) {
 /** Buitenlijn van een deel op een hoogte, uit het bestand gelezen. */
 export const lijnOp = (deel, z) => snede(leesSTL(naarSTL([deel]))[0], z).filter((q) => q.opp > 0)[0].l;
 
+/** De ronde pen boven op de binnenste buis, om de as van de roos. */
+export const penOp = ({ delen, steel, maten }) => lijnOp(delen.findLast((d) => d.soort !== 'dop'), steel.maten.schaalLengte + maten.rust + 6);
+
+/** De binnenste buis met zijn pen. Zijn voet is smal: hij staat tussen de andere buizen in, dus daar kijken we niet naar. */
+export function toetsTop(delen) {
+  const { fouten, metingen } = toetsDeel(delen.findLast((d) => d.soort !== 'dop'), { lijn: [[1, 0], [0, 1], [-1, 0], [0, -1]], van: 1, tot: 5 });
+  return { fouten: fouten.filter((f) => !/^(koker|wand om de koker)|op het bed$/.test(f)), metingen };
+}
+
 /** Alle delen. De hals van de vaas is het handvat. */
 export function toets(roos, hand) {
-  const { vaas, bloem, pen, steel, maten } = roos;
-  const penlijn = lijnOp(pen, 6);
+  const { vaas, bloem, steel, maten } = roos;
+  const penlijn = penOp(roos);
   return {
     Vase: toetsDeel(vaas, { lijn: lijnOp(steel.delen[0], 1.1), van: vaas.koker.van, tot: vaas.koker.tot }, { hand, handvat: maten.handvat }),
     Rose: toetsDeel(bloem, { lijn: penlijn, van: 0, tot: 13 }),
+    Tip: toetsTop(roos.delen),
   };
 }

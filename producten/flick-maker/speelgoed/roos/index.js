@@ -1,9 +1,9 @@
 // Een roos die uit een vaasje schiet. De steel zijn de ronde buizen van kern, de vaas en de bloem zijn losse delen.
 import { hyp, klem, zacht, smelt } from '../../greep/basis.js';
-import { snede } from '../../greep/toets.js';
 import { DOPMATEN } from '../../kern/ontwerp.js';
-import { ontwerp, naarSTL, leesSTL } from '../../kern/index.js';
+import { ontwerp } from '../../kern/index.js';
 import { naamStreken, afstandTotStreken } from '../../kern/letters.js';
+import { binnenstraal, metPen } from '../stengel.js';
 import { BLOEM, maakBloem, vast } from './bloem.js';
 
 // de voet is bijna zo breed als de buik: open is hij lang, en dan moet hij blijven staan
@@ -15,7 +15,8 @@ const VLOER = 14;     // dikke bodem: gewicht onderin, en meer hoogte voor de na
 const NAAD = 0.15;    // lucht onder de dop, alleen op het scherm
 const RAND = 12;      // zo ver steekt de vaas boven de buitenste buis uit; daarachter zitten de andere buizen
 const BUIK = 40, SCHOUDER = 68, LIP = 12; // tussen die twee is de hals recht, daar houd je hem vast
-const PEN = { in: 14, uit: 13, ruim: 0.2 }; // de pen zit 14 mm om de punt van de steel en 13 mm in de bloem
+const PEN = { lang: 13, ruim: 0.2 }; // zo ver steekt de pen in de bloem
+const KOP = 13;       // de stompe kop van kern begint 12 mm onder de top; de pen komt daarvoor in de plaats
 const REST = 5.2;     // zo hoog begint de bloem boven de punt van de steel; daartussen liggen de blaadjes
 const BLAD = { op: 2.3, dik: 2.4, lang: 34, breed: 9 }; // de blaadjes liggen dicht net boven de rand van de vaas
 const LETTERTOP = 62; // hoger zit nooit een letter
@@ -89,20 +90,12 @@ export function maakRoos({ naam = '', onder = '', hand = 'volwassen', speling = 
   /** Negatief op de letters. Zo kan het scherm ze een eigen kleur geven. */
   const opLetter = ([x, y, z]) => (regels.length && y < 0 && z > 1.5 && z < LETTERTOP ? buiten(z) + 0.4 * LETTER - hyp(x, y) : 1);
 
-  // ---- pen en bloem ----
-  const kern = leesSTL(naarSTL([steel.delen[3]]))[0];
-  const dikte = (z) => Math.max(...snede(kern, z).flatMap((q) => q.l.map(([x, y]) => hyp(x, y))));
-  const pen = dikte(L - 40) - 0.3; // smaller dan de steel, dan past hij altijd door de buizen
-  const punt = Array.from({ length: PEN.in + 1 }, (_, i) => dikte(L - Math.max(i, 0.05)));
-  const puntOp = (diep) => { const i = Math.min(PEN.in - 1, Math.floor(diep)); return punt[i] + (punt[i + 1] - punt[i]) * (diep - i); };
-  // de pen print met de dichte kant op het bed, dus op zijn kop
-  const penLang = PEN.in + REST + PEN.uit, dicht = PEN.uit + REST;
-  const penveld = (x, y, z) => Math.max(hyp(x, y) - pen + 0.5 * klem(1 - z, 0, 1), z - penLang);
-  const pengat = (x, y, z) => (z < dicht - 0.3 ? 9 : Math.max((hyp(x, y) - PEN.ruim - puntOp(klem(z - dicht, 0, PEN.in))) * 0.9, dicht - 0.3 - z));
-  const fijn = Math.min(cel, 0.4);
-  const penNet = vast(penveld, { x0: -pen - 1, x1: pen + 1, y0: -pen - 1, y1: pen + 1, z1: penLang }, fijn, pengat);
+  // ---- pen, bloem en blaadjes ----
+  // de pen zit vast aan de binnenste buis en blijft daar overal binnen, dan past hij altijd door de andere buizen
+  const binnen = steel.delen.findLastIndex((d) => d.soort !== 'dop'), van = L - KOP, pen = binnenstraal(steel.delen[binnen], [0, 0], van) - 0.1;
+  const delen = steel.delen.map((d, i) => (i === binnen ? metPen(d, { as: [0, 0], van, straal: pen, top: L + REST + PEN.lang }) : d));
   // de bloem hangt niet van de naam af, dus die hoeft maar een keer
-  const soort = `${pen} ${cel}`, bloem = BLOEMEN.get(soort) ?? maakBloem({ pen, diep: PEN.uit, cel });
+  const soort = `${pen} ${cel}`, bloem = BLOEMEN.get(soort) ?? maakBloem({ pen, diep: PEN.lang, cel });
   BLOEMEN.set(soort, bloem);
 
   // twee blaadjes aan een ring. De ring ligt op het bed, daarna lopen de blaadjes schuin omhoog langs de bloem.
@@ -124,12 +117,12 @@ export function maakRoos({ naam = '', onder = '', hand = 'volwassen', speling = 
 
   const opSteel = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, L + REST];
   return {
-    steel, naamhoogte: groot?.h ?? null,
+    // `steel` komt rechtstreeks uit kern, in `delen` heeft de binnenste buis zijn pen
+    steel, delen, naamhoogte: groot?.h ?? null,
     maten: { top, buis, hals, pen, handvat: [SCHOUDER, top - LIP], rust: REST, bloem: BLOEM.hoog },
-    // `stand` zet een deel van de printplaat op zijn plek: de vaas om de buitenste buis, pen en bloem op de binnenste
+    // `stand` zet een deel van de printplaat op zijn plek: de vaas om de buitenste buis, bloem en blaadjes op de binnenste
     vaas: { naam: 'Vase', driehoeken: vaas, opLetter, stand: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -(bodem + DOPMATEN.voet + 0.05 + NAAD)], koker: { omtrek, van: bodem, tot: bodem + DOPMATEN.voet + L } },
     bloem: { naam: 'Rose', driehoeken: bloem, stand: opSteel },
     blaadjes: { naam: 'Leaves', driehoeken: blaadjes, stand: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, L + BLAD.op] },
-    pen: { naam: 'Pin', driehoeken: penNet, stand: [1, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, L + dicht] },
   };
 }

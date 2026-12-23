@@ -29,3 +29,9 @@ const FAILED: Record<string, Partial<Record<HandId, string[]>>> = {
 export function gripFits(grip: string, shape: string, hand: HandId): boolean {
   return grip === "smooth" || (shape !== "clover" && !FAILED[shape]?.[hand]?.includes(grip));
 }
+
+/** Bij kinderen alleen vormen zonder scherpe staande hoeken: aan een ster zijn die 26 tot 56 graden, gemeten in de rekenkern. */
+const FOR_KIDS = ["blade", "staff", "crystal", "heart"];
+export function shapeFits(shape: string, hand: HandId): boolean {
+  return hand !== "kind" || FOR_KIDS.includes(shape);
+}
