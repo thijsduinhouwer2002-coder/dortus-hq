@@ -250,7 +250,96 @@ def t_kapot():
     goed("lamp: knop staat uit", not bpy.ops.zipper.add.poll())
 
 
-for toets in (t_basis, t_bewaren, t_schaal, t_soorten, t_lijnen, t_binnen, t_kapot):
+def plekken(ob):
+    dg = bpy.context.evaluated_depsgraph_get()
+    ev = ob.evaluated_get(dg)
+    me = ev.to_mesh()
+    uit = [ev.matrix_world @ v.co for v in me.vertices]
+    ev.to_mesh_clear()
+    return uit
+
+
+def verschil(a, b):
+    """Grootste afstand van punten van a tot het dichtste punt van b."""
+    from mathutils.kdtree import KDTree
+    boom = KDTree(len(b))
+    for i, p in enumerate(b):
+        boom.insert(p, i)
+    boom.balance()
+    return max(boom.find(p)[2] for p in a)
+
+
+def t_beweging():
+    leeg()
+    ob = bol()
+    ob.keyframe_insert("location", frame=1)
+    ob.location.x = 5
+    ob.keyframe_insert("location", frame=20)
+    bpy.context.scene.frame_set(1)
+    n, w = rits()
+    nodes.put(nodes.modifier(n), "Open", 0.0)
+    n.update_tag()
+    bpy.context.scene.frame_set(20)
+    goed("beweegt mee met een model dat beweegt", verschil(plekken(ob), plekken(n)) < .1, verschil(plekken(ob), plekken(n)))
+    leeg()                                                          # armature, rits gemaakt terwijl het model gebogen is
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=32)
+    ob = bpy.context.object
+    ob.scale = (1, .8, 2)
+    bpy.ops.object.transform_apply(scale=True)
+    data = bpy.data.armatures.new("a")
+    arm = bpy.data.objects.new("a", data)
+    bpy.context.collection.objects.link(arm)
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode="EDIT")
+    onder, boven = data.edit_bones.new("onder"), data.edit_bones.new("boven")
+    onder.head, onder.tail = (0, 0, -2), (0, 0, 0)
+    boven.head, boven.tail, boven.parent = (0, 0, 0), (0, 0, 2), onder
+    bpy.ops.object.mode_set(mode="OBJECT")
+    a, b = ob.vertex_groups.new(name="onder"), ob.vertex_groups.new(name="boven")
+    for v in ob.data.vertices:
+        k = min(1, max(0, v.co.z * .5 + .5))
+        a.add([v.index], 1 - k, "REPLACE")
+        b.add([v.index], k, "REPLACE")
+    ob.modifiers.new("arm", "ARMATURE").object = arm
+    bot = arm.pose.bones["boven"]
+    bot.rotation_mode = "XYZ"
+    bot.rotation_euler = (.5, 0, .3)
+    bpy.context.view_layer.objects.active = ob
+    ob.select_set(True)
+    n, w = rits()
+    goed("armature komt mee", n is not None and [m.type for m in n.modifiers] == ["ARMATURE", "NODES"], w)
+    nodes.put(nodes.modifier(n), "Open", 0.0)
+    n.update_tag()
+    for hoek in ((.5, 0, .3), (-.8, .2, 0), (0, .9, -.5)):
+        bot.rotation_euler = hoek
+        bpy.context.view_layer.update()
+        ver = verschil(plekken(ob), plekken(n))
+        goed("rits volgt het gebogen model", ver < .12, round(ver, 3))
+    n.location.x += 3                                               # met de hand verschoven, dan Update
+    bpy.context.view_layer.update()
+    n2, w = rits()
+    goed("verschoven rits blijft na Update op zijn plek", n2 is not None and abs(n2.matrix_world.translation.x - 3) < .01, w)
+    bpy.ops.zipper.remove()
+    goed("na weghalen is de armature nog op het origineel", [m.type for m in ob.modifiers] == ["ARMATURE"])
+
+
+def t_binnenstebuiten():
+    leeg()
+    ob = bol()
+    ob.data.flip_normals()
+    n, w = rits()
+    maat = max(p.length for p in plekken(n))
+    goed("binnenstebuiten model blijft klein", n is not None and maat < 1.6, maat)
+    leeg()
+    ob = bol()
+    ob.data.normals_split_custom_set([tuple(-x for x in (0, 0, -1))] * len(ob.data.loops))
+    n, w = rits()
+    zelf = [c.vector.z for p, c in ((p, n.data.corner_normals[p.loop_start]) for p in n.data.polygons)
+            if p.material_index == 0]
+    goed("eigen schaduw van een spelmodel blijft", sorted(zelf)[len(zelf) // 2] > .99)
+
+
+for toets in (t_beweging, t_binnenstebuiten, t_basis, t_bewaren, t_schaal, t_soorten, t_lijnen, t_binnen, t_kapot):
     if len(sys.argv) > 1 and toets.__name__ in ("",):
         continue
     try:

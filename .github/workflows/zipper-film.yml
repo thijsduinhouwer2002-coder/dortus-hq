@@ -1,0 +1,36 @@
+# Rekent de beelden van de demofilm van Zipper Anything, verdeeld over veel machines, en bewaart ze als artefact bij de run.
+name: Zipper Anything film
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/project-thread-7v7n6k"]
+    paths: ["producten/zipper-anything/voorbeeld/film.start"]
+permissions:
+  contents: read
+jobs:
+  beelden:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        scene: [eend, tas, jas, kubus]
+        deel: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Beelden
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libgl1 libegl1 >/dev/null
+          pip install -q bpy==5.3.1 numpy --extra-index-url https://download.blender.org/pypi/ || pip install -q bpy numpy
+          cd producten/zipper-anything/voorbeeld
+          python film.py ${{ matrix.scene }} /tmp/uit --deel ${{ matrix.deel }}/5 --samples 48 > /tmp/log.txt 2>&1 || { tail -30 /tmp/log.txt; exit 1; }
+          ls /tmp/uit | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film-${{ matrix.scene }}-${{ matrix.deel }}
+          path: /tmp/uit/*.jpg
+          retention-days: 7

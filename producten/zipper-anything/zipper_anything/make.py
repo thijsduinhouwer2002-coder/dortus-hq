@@ -6,6 +6,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
+from mathutils.interpolate import poly_3d_calc
 
 from . import hardware, nodes, route as rt, shell
 
@@ -26,6 +27,8 @@ def plain_mesh(obj, depsgraph):
     Returns (mesh, location). Works for meshes, text, curves, surfaces and metaballs.
     """
     ev = obj.evaluated_get(depsgraph)
+    if obj.type == "MESH" and obj.mode == "EDIT":
+        obj.update_from_editmode()
     try:
         mesh = bpy.data.meshes.new_from_object(ev, preserve_all_data_layers=True, depsgraph=depsgraph)
     except RuntimeError:
@@ -54,6 +57,98 @@ def plain_mesh(obj, depsgraph):
     return mesh, place
 
 
+def bends(obj):
+    """Modifiers that bend the model while it plays. The result gets its own copy of these."""
+    if obj.type != "MESH":
+        return []
+    return [m for m in obj.modifiers if m.type in {"ARMATURE", "LATTICE"} and m.show_viewport and m.object]
+
+
+def straight_mesh(context, obj, line=None):
+    """The model without its armature: (mesh, place, line laid on that straight model)."""
+    mods = bends(obj)
+    posed, place = plain_mesh(obj, context.evaluated_depsgraph_get())
+    if not mods:
+        return posed, place, line
+    try:
+        for m in mods:
+            m.show_viewport = False
+        mesh, place = plain_mesh(obj, context.evaluated_depsgraph_get())
+    finally:
+        for m in mods:
+            m.show_viewport = True
+        context.view_layer.update()
+    if line is not None and len(mesh.polygons) == len(posed.polygons):
+        line = moved_line(posed, mesh, place, line)
+    bpy.data.meshes.remove(posed)
+    return mesh, place, line
+
+
+def moved_line(a, b, place, line):
+    """Take a line on mesh a to the same spots on mesh b (same faces, other pose)."""
+    tree, _lo, _hi = tree_of(a)
+    p, n = [], []
+    for x, m in zip(np.asarray(line[0], float) - np.array(place), line[1]):
+        spot, normal, i, _d = tree.find_nearest(Vector(x))
+        ids = a.polygons[i].vertices
+        w = poly_3d_calc([a.vertices[v].co for v in ids], spot)
+        p.append(sum((b.vertices[v].co * k for v, k in zip(ids, w)), Vector()))
+        turn = normal.rotation_difference(b.polygons[i].normal)
+        n.append(turn @ Vector(m))
+    return np.array(p) + np.array(place), np.array(n)
+
+
+def outward(mesh, bvh, run):
+    """True when the faces under the zipper look inward, so the model is inside out."""
+    p, n = run
+    back = 0
+    for x, m in zip(p[::4], n[::4]):
+        _s, normal, _i, _d = bvh.find_nearest(Vector(x))
+        back += normal is not None and np.array(normal) @ m < 0
+    return back > 0.6 * len(p[::4])
+
+
+def hollow(bvh, route, med):
+    """True for cloth, cups and lampshades: right behind the surface there is no room for something inside."""
+    need = 0.35 * med
+    far = float(np.linalg.norm(np.ptp(route.p, axis=0))) * 4
+    thin = count = 0
+    for i in range(10, len(route.p) - 9, 6):
+        for d in (-0.5, 0.0, 0.5):
+            p = route.p[i] + route.b[i] * route.half[i] * d + route.n[i] * med * 0.5
+            hit = rt.shoot(bvh, p, -route.n[i], med * 1.5)
+            if hit is None:
+                continue
+            inner = bvh.ray_cast(Vector(hit[0] - route.n[i] * med * 0.01), Vector(-route.n[i]), far)
+            count += 1
+            thin += inner[0] is None or inner[3] < need
+    return count > 0 and thin > 0.5 * count
+
+
+def open_top(mesh, lo, hi):
+    """True for boxes, bowls and vases: you can look in from above, so a copy inside would show."""
+    corner = np.empty(len(mesh.loops), np.int32)
+    mesh.loops.foreach_get("edge_index", corner)
+    co = coords_of(mesh)
+    size = max(float(np.max(hi - lo)), 1e-12)
+    _u, spot = np.unique(np.round(co / (size * 1e-5)).astype(np.int64), axis=0, return_inverse=True)
+    ends = np.empty(len(mesh.edges) * 2, np.int32)
+    mesh.edges.foreach_get("vertices", ends)
+    ends = np.sort(spot.reshape(-1)[ends.reshape(-1, 2)], axis=1)
+    _u, same = np.unique(ends, axis=0, return_inverse=True)
+    faces = np.bincount(same.reshape(-1)[corner])            # faces per edge, split points taken together
+    _u, first = np.unique(same.reshape(-1), return_index=True)
+    rim = first[:len(faces)][faces == 1]
+    if not len(rim):
+        return False
+    pair = np.empty(len(mesh.edges) * 2, np.int32)
+    mesh.edges.foreach_get("vertices", pair)
+    pair = co[pair.reshape(-1, 2)[rim]]
+    high = pair[:, :, 2].mean(1) > (lo[2] + hi[2]) / 2
+    long = np.linalg.norm(pair[:, 0] - pair[:, 1], axis=1)
+    return float(long[high].sum()) > 0.8 * float(np.max(hi - lo))
+
+
 def tree_of(mesh):
     co = np.empty(len(mesh.vertices) * 3)
     mesh.vertices.foreach_get("co", co)
@@ -73,7 +168,8 @@ def clean_attributes(mesh):
 def zip_up(context, obj, look=None, line=None):
     """Put a zipper on obj. line: optional (points, normals) in world space."""
     look = {**DEFAULTS, **(look or {})}
-    mesh, place = plain_mesh(obj, context.evaluated_depsgraph_get())
+    mesh, place, line = straight_mesh(context, obj, line)
+    look["follow"] = bool(bends(obj))
     try:
         clean_attributes(mesh)
         bvh, lo, hi = tree_of(mesh)
@@ -82,38 +178,75 @@ def zip_up(context, obj, look=None, line=None):
             raise rt.RouteError('"%s" is too small to work on. Scale it up first' % obj.name)
         top = look["ends"] == "OPEN"
         if line is not None:
-            p = np.asarray(line[0], float) - np.array(place)
-            route = rt.finish(bvh, p, np.asarray(line[1], float), lo, hi, 0.0, look["width"], top)
+            p, n = np.asarray(line[0], float) - np.array(place), np.asarray(line[1], float)
+            route = rt.finish(bvh, p, n, lo, hi, 0.0, look["width"], top)
         else:
-            p, n = rt.from_view(bvh, lo, hi, look["where"])
+            p, n = rt.from_view(bvh, mesh, lo, hi, look["where"])
             route = rt.finish(bvh, p, n, lo, hi, look["trim"], look["width"], top)
+        if outward(mesh, bvh, (route.p, route.n)):
+            mesh.flip_normals()
+            bvh, lo, hi = tree_of(mesh)
         med = float(np.median(route.half))
         sizes(look, med, route)
+        look["told"] = []
+        if look["size"] < diag * 0.006:
+            look["told"].append("The zipper came out very small, because there is little room here. "
+                                "Try another Side or a bigger Zipper Size")
+        if look["inside"] == "COPY" and (hollow(bvh, route, med) or open_top(mesh, lo, hi)):
+            look["inside"] = "NONE"
+            look["told"].append("This model is hollow or has thin walls, so nothing was put inside")
         if top:
             route = rt.stretch_start(route, look["size"] * 0.2)
         out = shell.build(mesh, route, look, obj.name + " Zipper", bvh)
-        out.materials.append(hardware.material(obj.name + " Lining", look["lining_color"], 0.0, 0.75, 0.3))
+        out.materials.append(hardware.material(obj.name + " Lining", look["lining_color"], 0.0, 0.75, 0.3,
+                                               one_sided=True))
         new = assemble(context, obj, out, route, look, med, place)
+        new["uz_place"] = place
+        new.parent = obj                     # moves along with the original, also when that is animated
+        new.matrix_parent_inverse = obj.matrix_world.inverted_safe()
+        bend_along(obj, new)
         inner = None
         if look["inside"] == "COPY":
             inner = shrunk_copy(mesh, bvh, route, look, med, obj.name + " Inside")
-            inner.location = place
+            if inner is not None:
+                inner.location = place
+                bend_along(obj, inner)
         elif look["inside"] == "OBJECT" and look["inside_object"] is not None:
-            inner = fitted(look["inside_object"], lo, hi, place, obj.name + " Inside", context)
+            inner = fitted(look["inside_object"], lo, hi, place, obj.name + " Inside", context, route,
+                           look["thickness"] * 2)
         if inner is not None:
             new.users_collection[0].objects.link(inner)
             inner[INSIDE] = new.name
             inner.parent = new
             inner.matrix_parent_inverse = Matrix.Translation(-Vector(place))
+        new["uz_told"] = look["told"]
         return new
     finally:
         if mesh.users == 0:
             bpy.data.meshes.remove(mesh)
 
 
+def bend_along(obj, new):
+    """Bone weights and armature of the original on the result."""
+    mods = bends(obj)
+    if not mods:
+        return
+    for g in obj.vertex_groups:
+        new.vertex_groups.new(name=g.name)
+    for i, m in enumerate(mods):
+        copy = new.modifiers.new(m.name, m.type)
+        for prop in m.bl_rna.properties:
+            if not prop.is_readonly and prop.identifier not in {"name", "rna_type"}:
+                try:
+                    setattr(copy, prop.identifier, getattr(m, prop.identifier))
+                except (AttributeError, TypeError):
+                    pass
+        new.modifiers.move(len(new.modifiers) - 1, i)
+
+
 def zip_line(context, curve, look=None):
     """A zipper on its own along a curve."""
-    look = {**DEFAULTS, **(look or {})}
+    look = {**DEFAULTS, **(look or {}), "follow": False}
     p, n = curve_line(context, curve)
     place = curve.matrix_world.to_translation()
     p = p - np.array(place)
@@ -242,7 +375,7 @@ def assemble(context, obj, mesh, route, look, med, place):
     slider = hardware.part_object("slider", look["slider"], metal)
     for name, value in (("Open", 0.6), ("Spread", 1.0), ("V Length", max(med * 2.6, size * 3)),
                         ("Length", route.length), ("Teeth", tooth), ("Slider", slider),
-                        ("Tooth Size", size), ("Pull Swing", 0.0)):
+                        ("Tooth Size", size), ("Pull Swing", 0.0), ("Follow", bool(look.get("follow")))):
         nodes.put(mod, name, value)
     new[TAG] = obj.name
     new["uz_original"] = obj
@@ -250,66 +383,102 @@ def assemble(context, obj, mesh, route, look, med, place):
 
 
 def shrunk_copy(mesh, bvh, route, look, med, name):
-    """The same model a little smaller, in one clear colour."""
-    me = mesh.copy()
-    me.name = name
-    n = len(me.vertices)
-    co = np.empty(n * 3)
-    me.vertices.foreach_get("co", co)
-    co = co.reshape(-1, 3)
-    nor = np.empty(n * 3)
-    me.vertices.foreach_get("normal", nor)
-    nor = nor.reshape(-1, 3)
-    # neighbours pull along, so split corners of low poly models stay together
-    keys = np.round(co / max(med * 1e-4, 1e-9)).astype(np.int64)
-    _u, back = np.unique(keys, axis=0, return_inverse=True)
-    back = back.reshape(-1)
-    total = np.zeros((back.max() + 1, 3))
-    np.add.at(total, back, nor)
-    nor = rt.unit(total[back])
-    gap = look["thickness"] * 2.2 + look["size"] * 0.12
-    # beside the opening it sinks away deeper, there the fabric needs the room
-    f = rt.field(route, co)
+    """The same model a little smaller, in one clear colour. Only the part you can see through the opening."""
+    f = rt.field(route, coords_of(mesh))
     half = f["half"] * look["width"]
-    u = np.clip((np.abs(f["d"]) - half * 0.75) / half, 0, 1)
-    step = gap + u * u * (3 - 2 * u) * half * 0.55
-    for i in range(n):          # thin parts shrink less
-        hit = bvh.ray_cast(Vector(co[i] - nor[i] * gap * 0.02), Vector(-nor[i]), float(step[i]) * 3.4)
-        if hit[0] is not None:
-            step[i] = min(step[i], hit[3] * 0.3)
-    me.vertices.foreach_set("co", (co - nor * step[:, None]).ravel())
-    # only what can be seen through the opening
-    hide = (np.abs(f["d"]) > half * 1.8) | (shell.deep_enough(f) <= 0)
-    if not hide.all():
-        bm = bmesh.new()
-        bm.from_mesh(me)
+    near = (np.abs(f["d"]) < half * 1.8) & (shell.deep_enough(f) > 0)
+    reach = f["dist"] < half * 2.5
+    bm = bmesh.new()
+    try:
+        bm.from_mesh(mesh)
+        for e in [k for k in bm.loops.layers.float_vector.keys() if k == shell.NORMALS]:
+            bm.loops.layers.float_vector.remove(bm.loops.layers.float_vector[e])
         bm.faces.ensure_lookup_table()
-        gone = [fc for fc in bm.faces if all(hide[v.index] for v in fc.verts)]
+        if len(bm.faces) > 5000:                     # far away faces are never seen
+            keep = near | reach
+            bmesh.ops.delete(bm, geom=[fc for fc in bm.faces if not any(keep[v.index] for v in fc.verts)],
+                             context="FACES")
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=med * 1e-4)
+        shell.refine(bm, route, look["width"], 0.5, len(bm.faces), med / 6)
+        bm.normal_update()
+        bm.verts.index_update()
+        co = shell.coords(bm)
+        nor = np.array([v.normal for v in bm.verts], float).reshape(-1, 3)
+        # neighbours pull along, so split corners of low poly models stay together
+        keys = np.round(co / max(med * 1e-4, 1e-9)).astype(np.int64)
+        _u, back = np.unique(keys, axis=0, return_inverse=True)
+        back = back.reshape(-1)
+        total = np.zeros((back.max() + 1, 3))
+        np.add.at(total, back, nor)
+        nor = rt.unit(total[back])
+        gap = look["thickness"] * 2.2 + look["size"] * 0.12
+        # beside the opening it sinks away deeper, there the fabric needs the room
+        f = rt.field(route, co)
+        half = f["half"] * look["width"]
+        u = np.clip((np.abs(f["d"]) - half * 0.75) / half, 0, 1)
+        want = gap + u * u * (3 - 2 * u) * half * 0.55
+        step = want.copy()
+        flat = np.zeros(len(co), bool)               # no room behind this point
+        for i in range(len(co)):
+            hit = bvh.ray_cast(Vector(co[i] - nor[i] * gap * 0.02), Vector(-nor[i]), float(want[i]) * 3.4)
+            if hit[0] is not None:
+                step[i] = min(want[i], hit[3] * 0.3)
+                flat[i] = step[i] < look["thickness"] * 0.8
+        new = co - nor * step[:, None]
+        # a point that still comes out of the model is not used
+        for i in range(len(co)):
+            spot, normal, _i, _d = bvh.find_nearest(Vector(new[i]))
+            if spot is not None and (Vector(new[i]) - spot).dot(normal) > -gap * 0.1:
+                flat[i] = True
+        flat &= np.abs(f["d"]) > half * 0.7          # right behind the opening nothing sticks out
+        far = (np.abs(f["d"]) > half * 1.8) | (shell.deep_enough(f) <= 0)
+        for v, x in zip(bm.verts, new):
+            v.co = x
+        gone = [fc for fc in bm.faces if all(far[v.index] for v in fc.verts) or any(flat[v.index] for v in fc.verts)]
         bmesh.ops.delete(bm, geom=gone, context="FACES")
+        if not bm.faces:
+            return None
+        for fc in bm.faces:
+            fc.material_index, fc.smooth = 0, True
+        me = bpy.data.meshes.new(name)
         bm.to_mesh(me)
+    finally:
         bm.free()
-    me.materials.clear()
+    if me.has_custom_normals:                        # those belong to the uncut model
+        me.normals_split_custom_set(np.zeros((len(me.loops), 3)).tolist())
     me.materials.append(hardware.material(name, look["inside_color"], 0.0, 0.35))
-    me.polygons.foreach_set("material_index", np.zeros(len(me.polygons), int))
-    me.update()
     return bpy.data.objects.new(name, me)
 
 
-def fitted(thing, lo, hi, place, name, context):
-    """A linked copy of the chosen object, sized to sit inside the model."""
+def coords_of(mesh):
+    co = np.empty(len(mesh.vertices) * 3)
+    mesh.vertices.foreach_get("co", co)
+    return co.reshape(-1, 3)
+
+
+def fitted(thing, lo, hi, place, name, context, route, back):
+    """A linked copy of the chosen object, sized to sit inside the model, right behind the opening."""
     ev = thing.evaluated_get(context.evaluated_depsgraph_get())
     box = np.array([tuple(c) for c in ev.bound_box])
     turn = np.array(thing.matrix_world.to_3x3().normalized())
     box = box * np.array(thing.scale)
     box = box @ turn.T
     blo, bhi = box.min(0), box.max(0)
-    room = (hi - lo) * 0.74
-    f = float(np.min(room / np.maximum(bhi - blo, 1e-9)))
+    size = np.maximum(bhi - blo, 1e-9)
+    k = int(len(route.p) * 0.48)
+    along, out = np.abs(route.t[k]), route.n[k]
+    f = min(float(np.min((hi - lo) * 0.74 / size)), route.length * 0.8 / float(along @ size))
+    front = f * float(np.abs(out) @ size) / 2 + back           # half its depth, and a little room
+    centre = route.p[k] - out * front
+    # not further back than the middle of the model
+    middle = (lo + hi) / 2
+    if (centre - middle) @ out < 0:
+        centre = centre - out * ((centre - middle) @ out)
     new = thing.copy()
     new.name = name
     new.animation_data_clear()
     new.parent = None
-    new.matrix_world = Matrix.Translation(Vector(place) + Vector((lo + hi) / 2) - Vector((blo + bhi) / 2 * f)) @ \
+    new.matrix_world = Matrix.Translation(Vector(place) + Vector(centre) - Vector((blo + bhi) / 2 * f)) @ \
         Matrix(turn.tolist()).to_4x4() @ Matrix.Diagonal((*(Vector(thing.scale) * f), 1.0))
     return new
 

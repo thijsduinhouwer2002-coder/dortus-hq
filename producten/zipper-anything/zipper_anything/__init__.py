@@ -5,6 +5,7 @@ import traceback
 
 import bpy
 import numpy as np
+from mathutils import Matrix
 from bpy.props import BoolProperty, EnumProperty, FloatProperty, FloatVectorProperty, IntProperty, PointerProperty
 
 from . import make, nodes, route
@@ -28,7 +29,7 @@ def look_of(st):
 class ZipperSettings(bpy.types.PropertyGroup):
     where: EnumProperty(
         name="Side", description="Where the zipper goes when you do not draw a line yourself",
-        items=[("AUTO", "Automatic", "Picks the side with the most room, the front first"),
+        items=[("AUTO", "Automatic", "The front, unless there is no room for a zipper there"),
                ("FRONT", "Front", "From top to bottom over the front (the -Y side)"),
                ("BACK", "Back", "From top to bottom over the back"),
                ("TOP", "Top", "Over the top, along the longest direction"),
@@ -120,7 +121,7 @@ def keep_state(old):
     return {"values": {k: nodes.read(mod, k) for k in ("Open", "Spread", "Pull Swing")},
             "action": ad.action if ad else None,
             "slot": getattr(ad, "action_slot", None) if ad else None,
-            "matrix": old.matrix_world.copy(), "name": old.name}
+            "basis": old.matrix_basis.copy(), "name": old.name}
 
 
 def put_state(new, state):
@@ -148,6 +149,9 @@ def run(op, context, ob, line=None, old=None, loose=False):
     state = keep_state(old) if old is not None else None
     if old is not None and line is None and not loose:
         line = make.stored_line(old, ob.matrix_world.to_translation())
+    window = context.window
+    if window is not None:
+        window.cursor_set("WAIT")
     try:
         new = make.zip_line(context, ob, look) if loose else make.zip_up(context, ob, look, line)
     except route.RouteError as err:
@@ -158,11 +162,19 @@ def run(op, context, ob, line=None, old=None, loose=False):
         op.report({"ERROR"}, "This model gave trouble (%s). Nothing was changed. Try drawing the line on another spot"
                   % (str(err).split("\n")[0][:120] or type(err).__name__))
         return {"CANCELLED"}
+    finally:
+        if window is not None:
+            window.cursor_set("DEFAULT")
+    for text in new.get("uz_told") or []:
+        op.report({"INFO"}, text)
     make.store_line(new, line, ob.matrix_world.to_translation())
     if loose:
         new["uz_loose"] = True
     if state is not None:
         put_state(new, state)
+        # moved by hand since then: keep that
+        new.matrix_basis = new.matrix_basis @ (Matrix.Translation(old.get("uz_place", (0, 0, 0))).inverted()
+                                               @ state["basis"])
         make.take_off(old)
         new.name = state["name"]
     else:
@@ -207,6 +219,10 @@ class ZIPPER_OT_add(bpy.types.Operator):
             return run(self, context, models[0], line=line)
         if curves:
             return run(self, context, curves[0], loose=True)
+        family = [o for o in ob.parent.children if o.type == "MESH" and o != ob] if ob.parent else []
+        if others or family:
+            self.report({"INFO"}, 'Only "%s" gets the zipper. To zip all parts as one, select them and join them first '
+                                  "(Ctrl J)" % ob.name)
         return run(self, context, ob)
 
 

@@ -120,7 +120,6 @@ def tas(kleur=(.045, .16, .17), rand=(.42, .17, .05)):
     x = L * .97
     pts = [Vector((x + .02 + .34 * math.sin(t) ** .8, 0, .16 + .26 * math.cos(t))) for t in np.linspace(.0, math.pi, 40)]
     lus = buis("Handle", pts, .014, leer, flat=.09)
-    lus.data.twist_mode = "Z_UP"
     delen.append(lus)
     # onderkant van leer: schil net buiten de tas
     lijn = np.array([huid(u, 0) for u in np.linspace(-.86, .86, 90)]) + (0, 0, .001)

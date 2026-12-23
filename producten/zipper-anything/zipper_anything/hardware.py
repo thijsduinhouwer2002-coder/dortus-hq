@@ -153,8 +153,11 @@ METALS = {
 }
 
 
-def material(name, color, metallic=0.0, rough=0.6, sheen=0.0, keep=False):
-    """A simple material. keep: leave an existing one alone, the user may have changed it."""
+def material(name, color, metallic=0.0, rough=0.6, sheen=0.0, keep=False, one_sided=False):
+    """A simple material. keep: leave an existing one alone, the user may have changed it.
+
+    one_sided: the back of the faces is see-through, so cloth on the inside never shows on the outside.
+    """
     mat = bpy.data.materials.get(name)
     if mat is not None and keep:
         return mat
@@ -169,6 +172,15 @@ def material(name, color, metallic=0.0, rough=0.6, sheen=0.0, keep=False):
         bsdf.inputs["Roughness"].default_value = rough
         if "Sheen Weight" in bsdf.inputs:
             bsdf.inputs["Sheen Weight"].default_value = sheen
+    if one_sided and bsdf and not any(n.type == "MIX_SHADER" for n in mat.node_tree.nodes):
+        nodes, links = mat.node_tree.nodes, mat.node_tree.links
+        out = next((n for n in nodes if n.type == "OUTPUT_MATERIAL"), None) or nodes.new("ShaderNodeOutputMaterial")
+        mix, clear = nodes.new("ShaderNodeMixShader"), nodes.new("ShaderNodeBsdfTransparent")
+        links.new(nodes.new("ShaderNodeNewGeometry").outputs["Backfacing"], mix.inputs[0])
+        links.new(bsdf.outputs[0], mix.inputs[1])
+        links.new(clear.outputs[0], mix.inputs[2])
+        links.new(mix.outputs[0], out.inputs["Surface"])
+        mat.use_backface_culling = True
     mat.diffuse_color = color
     mat.metallic, mat.roughness = metallic, rough
     return mat

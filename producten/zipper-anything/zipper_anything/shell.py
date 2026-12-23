@@ -10,11 +10,13 @@ import bmesh
 import bpy
 import numpy as np
 from mathutils import Vector
+from mathutils.kdtree import KDTree
 
 from . import route as rt
 
 REACH = 2.7           # how far the fabric gives way, in opening half widths
-FABRIC, LINING, TOOTH, PATH, TAPE = 0, 1, 2, 3, 4
+FABRIC, LINING, TOOTH, PATH, TAPE, HELP = 0, 1, 2, 3, 4, 5
+NORMALS = "uz_corner"  # shading of the original, carried along while cutting
 
 
 def coords(bm):
@@ -48,8 +50,9 @@ def inside_reach(f, width):
 
 def refine(bm, route, width, detail, begin, seam_step):
     """Smaller faces near the zipper only, so the fabric can bend."""
-    limit = 130000 * detail
-    med = float(np.median(route.half))
+    limit = 70000 * detail
+    # a long thin zipper does not need finer faces than its own length asks for
+    med = max(float(np.median(route.half)), route.length / 25)
     for _round in range(14):
         bm.verts.ensure_lookup_table()
         bm.edges.ensure_lookup_table()
@@ -65,7 +68,7 @@ def refine(bm, route, width, detail, begin, seam_step):
             return
         f = rt.field(route, mid[cand])
         gap = np.maximum(f["dist"] - long[cand] / 2, 0)
-        half = f["half"] * width
+        half = np.maximum(f["half"] * width, route.length / 25)
         want = np.maximum(half / (6.0 * detail), med / (12 * detail)) * (1 + 1.6 * np.clip(gap / (REACH * half), 0, 1))
         want = np.where(gap < 0.35 * half, np.minimum(want, max(seam_step, med / 18.0)), want)
         front = (f["h"] > -np.maximum(1.1 * f["half"], 0) - long[cand] / 2)
@@ -166,9 +169,10 @@ def build(source, route, look, name, bvh):
             uvs = fabric(bm, source, route, look, bvh, parts, mats)
         else:
             uvs = bm.loops.layers.uv.new("UVMap")
-        tape(bm, bvh, route, look, mats + 1 if source is not None else 0, uvs, parts)
-        teeth(bm, bvh, route, look, parts)
-        track(bm, route, parts)
+        add = point_maker(bm, route, look["follow"])
+        tape(bm, bvh, route, look, mats + 1 if source is not None else 0, uvs, parts, add)
+        teeth(bvh, route, look, parts, add)
+        track(bm, route, parts, add)
         mesh = bpy.data.meshes.new(name)
         bm.to_mesh(mesh)
     finally:
@@ -178,24 +182,67 @@ def build(source, route, look, name, bvh):
             mesh.materials.append(m)
         while len(mesh.materials) < mats:
             mesh.materials.append(None)
-    write(mesh, parts)
+    write(mesh, parts, look["follow"])
+    old_shading(mesh)
     return mesh
+
+
+def point_maker(bm, route, follow):
+    """Adds points. With an armature they take the bone weights of the nearest skin point."""
+    if not follow or not len(bm.verts):
+        return lambda x, like=None: bm.verts.new(x)
+    bm.verts.ensure_lookup_table()
+    co = coords(bm)
+    _place, dist = rt.nearest(route, co)
+    near = np.nonzero(dist < 1.5 * float(np.median(route.half)))[0]
+    if len(near) < 4:
+        near = np.argsort(dist)[:200]
+    tree = KDTree(len(near))
+    for i in near:
+        tree.insert(co[i], int(i))
+    tree.balance()
+    skin = [bm.verts[i] for i in range(len(bm.verts))]
+    return lambda x, like=None: bm.verts.new(x, skin[tree.find(Vector(x if like is None else like))[1]])
+
+
+def keep_shading(mesh):
+    """Models from games and shops often bring their own shading. Note it on the corners."""
+    if not mesh.has_custom_normals:
+        return
+    value = np.empty(len(mesh.loops) * 3, np.float32)
+    mesh.corner_normals.foreach_get("vector", value)
+    mesh.attributes.new(NORMALS, "FLOAT_VECTOR", "CORNER").data.foreach_set("vector", value)
+
+
+def old_shading(mesh):
+    layer = mesh.attributes.get(NORMALS)
+    if layer is None:
+        return
+    value = np.empty(len(mesh.loops) * 3, np.float32)
+    layer.data.foreach_get("vector", value)
+    mesh.attributes.remove(layer)
+    value = value.reshape(-1, 3)
+    long = np.linalg.norm(value, axis=1, keepdims=True)
+    value = np.where(long > 0.05, value / np.maximum(long, 1e-9), 0)
+    mesh.normals_split_custom_set(value.tolist())
 
 
 def fabric(bm, source, route, look, bvh, parts, lining_slot):
     """The model itself: finer near the zipper, cut open, with a lining behind the moving part."""
     width, lift, thick, detail = look["width"], look["lift"], look["thickness"], look["detail"]
+    keep_shading(source)
+    own = NORMALS in source.attributes
     bm.from_mesh(source)
     loose = [v for v in bm.verts if not v.link_faces]
     if loose:
         bmesh.ops.delete(bm, geom=loose, context="VERTS")
     # flat shaded models keep their look: sharp edges instead of flat faces
     for e in bm.edges:
-        if any(not fc.smooth for fc in e.link_faces) and e.calc_face_angle(0) > 0.01:
+        if not own and any(not fc.smooth for fc in e.link_faces) and e.calc_face_angle(0) > 0.01:
             e.smooth = False
     for fc in bm.faces:
         fc.smooth = True
-    refine(bm, route, width, detail, len(bm.faces), look["size"] * 0.8 / detail)
+    refine(bm, route, width, detail, len(bm.faces), max(look["size"] * 0.8, route.length / 400) / detail)
     if not slit(bm, route, width):
         raise rt.RouteError("The zipper line does not touch the surface. Draw it again, a bit longer")
 
@@ -220,7 +267,8 @@ def fabric(bm, source, route, look, bvh, parts, lining_slot):
                 side[i] = 1.0 if sum(ds) > 0 else -1.0
     normal = np.array([v.normal for v in bm.verts], dtype=float).reshape(-1, 3)
     data = motion(route, f, side, width, lift, look)
-    data.update(kind=np.zeros(len(co), int), off=np.zeros((len(co), 3)), nrm=f["n"], tan=f["t"], fwd=f["fwd"], co=co)
+    data.update(kind=np.zeros(len(co), int), off=np.zeros((len(co), 3)), nrm=f["n"], tan=f["t"], fwd=f["fwd"], co=co,
+                place=f["place"])
     # models from games often have loose faces that only look joined: treat points
     # on the same spot (and the same side of the cut) as one
     at_cut = np.where(np.abs(f["d"]) < med * 0.02, side, 0)
@@ -253,10 +301,10 @@ def fabric(bm, source, route, look, bvh, parts, lining_slot):
     used = sorted({v.index for fc in below for v in fc.verts})
     low = {k: v[used].copy() for k, v in data.items()}
     low["kind"][:] = LINING
-    low["off"] = -normal[used] * thick
+    low["off"] = -normal[used] * room_inside(bvh, co[used], normal[used], thick)[:, None]
     uvs = bm.loops.layers.uv.active or bm.loops.layers.uv.new("UVMap")
     old = {i: bm.verts[i] for i in used}
-    twin = {i: bm.verts.new(co[i]) for i in used}
+    twin = {i: bm.verts.new(co[i], old[i]) for i in used}
     parts.append(low)
     del old
     for fc in below:
@@ -272,6 +320,16 @@ def fabric(bm, source, route, look, bvh, parts, lining_slot):
             continue
         nf.material_index, nf.smooth = lining_slot, False
     return uvs
+
+
+def room_inside(bvh, co, normal, want):
+    """How far a point can go inward without coming out on the other side of a thin part."""
+    step = np.full(len(co), float(want))
+    for i in range(len(co)):
+        hit = bvh.ray_cast(Vector(co[i] - normal[i] * want * 0.02), Vector(-normal[i]), want * 3.4)
+        if hit[0] is not None:
+            step[i] = min(want, hit[3] * 0.3)
+    return step
 
 
 def edge_spots(bm, spot):
@@ -381,7 +439,7 @@ def follow(route, look, bvh, s, d, sign, height):
         own = (data["up"] * f["n"]).sum(1)
         want = np.interp(s, grid, extra)
         data["up"] = f["n"] * np.maximum(own, want)[:, None]
-    data.update(off=np.zeros((len(s), 3)), nrm=f["n"], tan=f["t"], fwd=f["fwd"], co=co)
+    data.update(off=np.zeros((len(s), 3)), nrm=f["n"], tan=f["t"], fwd=f["fwd"], co=co, place=f["place"])
     return data, co
 
 
@@ -423,7 +481,7 @@ def strip_field(route, s, d, h=0.0):
             "b": b, "c": c, "r": r, "half": rt.at(route.half, place), "d": d, "h": zero + h}, co
 
 
-def tape(bm, bvh, route, look, mat, uvs, parts):
+def tape(bm, bvh, route, look, mat, uvs, parts, add):
     size = look["size"]
     rows = max(40, min(600, int(route.length / (size * 0.7))))
     cols = (0.0, 0.5, 1.0)
@@ -437,7 +495,7 @@ def tape(bm, bvh, route, look, mat, uvs, parts):
                 data, co = follow(route, look, bvh, ss, d, side, h)
                 data["kind"] = np.full(rows, TAPE)
                 parts.append(data)
-                grid.append([bm.verts.new(x) for x in co])
+                grid.append([add(x) for x in co])
         # top layer 0..2, bottom 3..5
         order = [grid[0], grid[1], grid[2], grid[5], grid[4], grid[3]]
         for q in range(6):
@@ -452,7 +510,7 @@ def tape(bm, bvh, route, look, mat, uvs, parts):
                     lp[uvs].uv = uv
 
 
-def teeth(bm, bvh, route, look, parts):
+def teeth(bvh, route, look, parts, add):
     size = look["size"]
     pitch = size * 0.82
     count = max(4, int(route.length / pitch))
@@ -463,21 +521,31 @@ def teeth(bm, bvh, route, look, parts):
         data, co = follow(route, look, bvh, s, d, side, np.full(count, size * 0.22))
         data["kind"] = np.full(count, TOOTH)
         for x in co:
-            bm.verts.new(x)
+            add(x)
         parts.append(data)
 
 
-def track(bm, route, parts):
+def track(bm, route, parts, add):
+    """The line the slider runs over: in threes, with a point ahead and one outward to measure bending."""
     n = len(route.p)
     f, co = strip_field(route, route.s, np.zeros(n), np.zeros(n))
     data = motion(route, f, np.zeros(n), 1.0, 0.0, {"taper": 0.1, "ends": "CLOSED"})
-    data.update(kind=np.full(n, PATH), off=np.zeros((n, 3)), nrm=f["n"], tan=f["t"], fwd=f["fwd"], co=co)
+    data.update(off=np.zeros((n, 3)), nrm=f["n"], tan=f["t"], fwd=f["fwd"], co=co, place=f["place"])
+    arm = float(np.median(route.half)) * 0.3
+    data = {k: np.repeat(v, 3, axis=0) for k, v in data.items()}
+    data["co"][1::3] += f["t"] * arm
+    data["co"][2::3] += f["n"] * arm
+    data["kind"] = np.tile((PATH, HELP, HELP), n)
     prev = None
-    for x in co:
-        v = bm.verts.new(x)
-        if prev is not None:
-            bm.edges.new((prev, v))
-        prev = v
+    for i, x in enumerate(data["co"]):
+        if not i % 3:
+            home = x
+            v = add(x)
+            if prev is not None:
+                bm.edges.new((prev, v))
+            prev = v
+        else:
+            add(x, home)
     parts.append(data)
 
 
@@ -492,11 +560,19 @@ NAMES = {"s": ("uz_s", "FLOAT"), "ang": ("uz_ang", "FLOAT"), "lean": ("uz_lean",
          "fwd": ("uz_fwd", "FLOAT_VECTOR")}
 
 
-def write(mesh, parts):
+BENT = {"co": ("uz_co", "FLOAT_VECTOR"), "place": ("uz_place", "FLOAT"), "base": ("uz_base", "FLOAT")}
+
+
+def write(mesh, parts, follow):
     data = join(parts)
+    names = dict(NAMES)
+    if follow:                                   # only needed for models that bend
+        data["base"] = np.full(len(data["s"]), len(data["s"]) - len(parts[-1]["s"]))
+        data["place"] = np.minimum(data["place"], len(parts[-1]["s"]) // 3 - 1.001)
+        names.update(BENT)
     if len(data["s"]) != len(mesh.vertices):
         raise RuntimeError("Zipper: %d points noted, %d in the mesh" % (len(data["s"]), len(mesh.vertices)))
-    for key, (name, kind) in NAMES.items():
+    for key, (name, kind) in names.items():
         old = mesh.attributes.get(name)
         if old:
             mesh.attributes.remove(old)

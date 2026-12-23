@@ -98,7 +98,7 @@ def eend():
     lijn = op_model(groot, None, (0, 1, 0), [(0, -5, z) for z in np.linspace(.70, -.62, 100)])
     n, mod = rits(groot, dict(inside="NONE", teeth="METAL", metal="SILVER", slider="RING", width=1.4, scale=.8,
                               tape_color=(.02, .02, .025, 1), lining_color=(.75, .03, .06, 1)), lijn)
-    cam = studio((.93, .42, .36), (2.6, -9.6, 2.3), (0, 0, .45), 62, -.80)
+    cam = studio((.93, .42, .36), (2.6, -9.6, 2.3), (0, 0, .45), 55, -.80)
 
     def stap(f):                                                     # 168 beelden = 7 seconden op 24
         o = soepel(f, 14, 58) - soepel(f, 118, 156)
@@ -106,10 +106,10 @@ def eend():
         uit = soepel(f, 52, 72) - soepel(f, 100, 118)
         wip = .10 * math.sin((f - 72) * .42) * math.exp(-max(0, f - 72) * .07) if f > 72 else 0
         houder.scale = [.43 + .02 * uit] * 3
-        houder.location = (0, .02 - .66 * uit, -.12 + .04 * uit + wip * .3)
+        houder.location = (0, .02 - .95 * uit, -.12 + .04 * uit + wip * .3)
         houder.rotation_euler = (wip * .5 - .1 * uit, 0, .35 * math.sin((f - 66) * .16) * uit)
         a = -.10 + .16 * f / 168
-        richt(cam, (9.9 * math.sin(.26 + a), -9.9 * math.cos(.26 + a), 2.2), (0, 0, .42))
+        richt(cam, (9.9 * math.sin(.26 + a), -9.9 * math.cos(.26 + a), 2.2), (0, 0, .55))
     return stap, 168
 
 
@@ -117,12 +117,12 @@ def tas():
     ob, lijn, _ = M.tas()
     n, mod = rits(ob, dict(inside="NONE", teeth="METAL", metal="GOLD", slider="LONG", tape_color=(.02, .02, .02, 1),
                            lining_color=(.62, .40, .16, 1), scale=.75, width=1.2), lijn)
-    cam = studio((.80, .70, .56), (3, -8, 5), (0, 0, 0), 60, -.70)
+    cam = studio((.80, .70, .56), (3, -8, 5), (0, 0, 0), 47, -.70)
 
     def stap(f):                                                     # 144 beelden = 6 seconden
         zet(n, mod, Open=.0 + soepel(f, 14, 72) - soepel(f, 92, 134))
         a = .30 + .24 * f / 144
-        richt(cam, (9.0 * math.sin(a), -9.0 * math.cos(a), 5.4), (0, 0, .02))
+        richt(cam, (9.0 * math.sin(a), -9.0 * math.cos(a), 5.4), (0, 0, .08))
     return stap, 144
 
 
@@ -131,7 +131,7 @@ def jas():
     n, mod = rits(ob, dict(inside="NONE", ends="OPEN", teeth="PLASTIC", metal="SILVER", slider="LONG", scale=.65,
                            tape_color=(.02, .02, .02, 1), lining_color=(.72, .26, .04, 1), width=1.1), lijn)
     ob.location.z = 0
-    cam = studio((.42, .52, .60), (3, -8, 1), (0, 0, 0), 60, -1.9)
+    cam = studio((.42, .52, .60), (3, -8, 1), (0, 0, 0), 54, -1.9)
 
     def stap(f):                                                     # 120 beelden = 5 seconden
         zet(n, mod, Open=.92 * (soepel(f, 10, 62) - soepel(f, 78, 112)))
@@ -176,8 +176,8 @@ def main():
     s.render.engine = "CYCLES"
     s.cycles.samples, s.cycles.use_denoising, s.cycles.max_bounces = a.samples, True, 5
     s.cycles.seed = 7
-    s.view_settings.view_transform, s.view_settings.look = "AgX", "AgX - Medium High Contrast"
-    s.view_settings.exposure = .1
+    s.view_settings.view_transform, s.view_settings.look = "AgX", "AgX - High Contrast"
+    s.view_settings.exposure = -.35
     s.render.use_persistent_data = True
     s.render.resolution_x, s.render.resolution_y = (960, 540) if a.klein else (1920, 1080)
     s.render.image_settings.file_format, s.render.image_settings.quality = "JPEG", 95

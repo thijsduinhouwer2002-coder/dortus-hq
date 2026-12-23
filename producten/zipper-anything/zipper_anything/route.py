@@ -60,21 +60,21 @@ def resample(p, count, extra=None):
     return out, np.stack([np.interp(goal, s, extra[:, k]) for k in range(3)], 1)
 
 
-def shoot(bvh, origin, direction, reach):
-    hit, normal, _i, _d = bvh.ray_cast(Vector(origin), Vector(direction), reach)
+def shoot(bvh, origin, direction, reach, part=None):
+    hit, normal, i, _d = bvh.ray_cast(Vector(origin), Vector(direction), reach)
     if hit is None:
         return None
     normal = np.array(normal)
     if normal @ np.asarray(direction) > 0:      # inside-out face: turn it to the viewer
         normal = -normal
-    return np.array(hit), normal
+    return (np.array(hit), normal) if part is None else (np.array(hit), normal, part[i], i)
 
 
-def longest_run(hits, jump):
-    """Longest stretch of neighbouring hits without a big leap in depth."""
+def longest_run(hits, jump, hop):
+    """Longest stretch of neighbouring hits without a big leap in depth, or a small one between loose parts."""
     best, run = [], []
     for h in hits:
-        if h is None or (run and np.linalg.norm(h[0] - run[-1][0]) > jump):
+        if h is None or (run and np.linalg.norm(h[0] - run[-1][0]) > (jump if h[2] == run[-1][2] else hop)):
             best, run = max(best, run, key=len), []
         if h is not None:
             run.append(h)
@@ -90,7 +90,37 @@ VIEWS = {
 }
 
 
-def scan(bvh, lo, hi, view, rows=161):
+def islands(mesh):
+    """Number of the loose part per face. Points on the same spot count as joined."""
+    co = np.empty(len(mesh.vertices) * 3, np.float32)
+    mesh.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    size = max(float(np.ptp(co, axis=0).max()), 1e-12)
+    _u, spot = np.unique(np.round(co / (size * 1e-5)).astype(np.int64), axis=0, return_inverse=True)
+    spot = spot.reshape(-1)
+    edges = np.empty(len(mesh.edges) * 2, np.int32)
+    mesh.edges.foreach_get("vertices", edges)
+    edges = spot[edges.reshape(-1, 2)]
+    label = np.arange(spot.max() + 1)
+    while True:
+        a, b = label[edges[:, 0]], label[edges[:, 1]]
+        go = a != b
+        if not go.any():
+            break
+        np.minimum.at(label, np.maximum(a[go], b[go]), np.minimum(a[go], b[go]))
+        while True:
+            up = label[label]
+            if (up == label).all():
+                break
+            label = up
+    first = np.empty(len(mesh.polygons), np.int32)
+    mesh.polygons.foreach_get("loop_start", first)
+    corner = np.empty(len(mesh.loops), np.int32)
+    mesh.loops.foreach_get("vertex_index", corner)
+    return label[spot[corner[first]]]
+
+
+def scan(bvh, part, lo, hi, view, rows=161):
     """Best straight line over the model as seen from one side: (hits, score)."""
     look, travel = VIEWS[view]
     look = np.array(look, float)
@@ -112,8 +142,8 @@ def scan(bvh, lo, hi, view, rows=161):
         start = mid + across * (off * float(size @ across)) - look * diag
         hits = []
         for f in np.linspace(-0.5, 0.5, rows):
-            hits.append(shoot(bvh, start + travel * f * reach, look, diag * 3))
-        run = longest_run(hits, max(diag * 0.07, 6 * reach / rows))
+            hits.append(shoot(bvh, start + travel * f * reach, look, diag * 3, part))
+        run = longest_run(hits, max(diag * 0.07, 6 * reach / rows), max(diag * 0.02, 2.5 * reach / rows))
         if len(run) < 8:
             continue
         long = np.linalg.norm(run[-1][0] - run[0][0])
@@ -123,16 +153,18 @@ def scan(bvh, lo, hi, view, rows=161):
     return best, best_score / max(diag, 1e-9)
 
 
-def from_view(bvh, lo, hi, view):
+def from_view(bvh, mesh, lo, hi, view):
+    part = islands(mesh)
     if view == "AUTO":
-        run, score = scan(bvh, lo, hi, "FRONT")
-        if score < 0.35:
-            for other in ("TOP", "SIDE", "BACK"):
-                r2, s2 = scan(bvh, lo, hi, other)
-                if s2 > score * 1.25:
-                    run, score = r2, s2
+        run, score = scan(bvh, part, lo, hi, "FRONT")
+        for other, worth in (("TOP", 0.4), ("SIDE", 0.25), ("BACK", 0.25)):
+            if score > worth:
+                break
+            r2, s2 = scan(bvh, part, lo, hi, other)
+            if s2 * worth > score:
+                run, score = r2, s2 * worth
     else:
-        run, score = scan(bvh, lo, hi, view)
+        run, score = scan(bvh, part, lo, hi, view)
     if len(run) < 8:
         raise RouteError("No room for a zipper on this side. Pick another side or draw your own line")
     p = np.array([h[0] for h in run])

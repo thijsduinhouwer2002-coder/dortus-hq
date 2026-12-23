@@ -5,7 +5,7 @@ plays and renders on any computer, also without this add-on."""
 import bpy
 
 GROUP = "Zipper Anything"
-VERSION = 1
+VERSION = 2
 
 
 class Tree:
@@ -55,6 +55,48 @@ class Tree:
             inputs["Center"] = centre
         return self.node("ShaderNodeVectorRotate", inputs, rotation_type="AXIS_ANGLE").outputs[0]
 
+    def switch(self, test, no, yes, kind="VECTOR"):
+        n = self.node("GeometryNodeSwitch", input_type=kind)
+        socks = [s for s in n.inputs if s.enabled]
+        for value, sock in zip((test, no, yes), socks):
+            self.tree.links.new(value, sock)
+        return next(o for o in n.outputs if o.enabled)
+
+    def at(self, geo, value, index):
+        """Value of another point, by its number."""
+        n = self.node("GeometryNodeSampleIndex", data_type="FLOAT_VECTOR", domain="POINT")
+        self.tree.links.new(geo, n.inputs["Geometry"])
+        self.tree.links.new(value, next(i for i in n.inputs if i.enabled and i.name == "Value"))
+        self.tree.links.new(index, n.inputs["Index"])
+        return next(o for o in n.outputs if o.enabled)
+
+    def frame(self, geo, value, base, place):
+        """Three directions of the zipper line beside this point, measured on the points of the line."""
+        low = self.math("FLOOR", place)
+        part = self.math("SUBTRACT", place, low)
+        got = []
+        for k in range(3):
+            # points of the line are stored in threes: on it, a bit ahead, a bit outward
+            one = self.math("ADD", self.math("ADD", base, self.math("MULTIPLY", low, 3.0)), float(k) + 0.01)
+            a = self.at(geo, value, one)
+            b = self.at(geo, value, self.math("ADD", one, 3.0))
+            got.append(self.vec("ADD", a, self.vec("SCALE", self.vec("SUBTRACT", b, a), scale=part)))
+        t = self.vec("NORMALIZE", self.vec("SUBTRACT", got[1], got[0]))
+        n = self.vec("SUBTRACT", got[2], got[0])
+        n = self.vec("NORMALIZE", self.vec("SUBTRACT", n, self.vec("SCALE", t, scale=self.dot(n, t))))
+        return t, n, self.vec("CROSS_PRODUCT", t, n)
+
+    def dot(self, a, b):
+        return self.node("ShaderNodeVectorMath", [a, b], operation="DOT_PRODUCT").outputs["Value"]
+
+    def carry(self, v, old, new):
+        """Turn a vector along with the frame."""
+        out = None
+        for a, b in zip(old, new):
+            part = self.vec("SCALE", b, scale=self.dot(v, a))
+            out = part if out is None else self.vec("ADD", out, part)
+        return out
+
     def pick(self, geo, kind_attr, value, op="EQUAL"):
         same = self.node("FunctionNodeCompare", data_type="INT", operation=op)
         ints = [s for s in same.inputs if s.enabled]
@@ -77,6 +119,7 @@ SOCKETS = [
     ("Tooth Size", "NodeSocketFloat", 0.1, 0.0, 1000.0, "DISTANCE", "Size of the teeth and the slider"),
     ("Pull Swing", "NodeSocketFloat", 0.0, -1.5, 1.5, "ANGLE", "Turn the slider and its pull tab a little"),
     ("One Mesh", "NodeSocketBool", False, None, None, None, "Teeth and slider as real faces, for exporting"),
+    ("Follow", "NodeSocketBool", False, None, None, None, "The model is bent by an armature or lattice first"),
 ]
 
 
@@ -113,20 +156,32 @@ def group():
     g = t.math("MULTIPLY", g, inp["Spread"])
     a1 = t.math("MULTIPLY", ang, g)
     a2 = t.math("MULTIPLY", t.math("ADD", ang, lean), g)
-    pos = t.node("GeometryNodeInputPosition").outputs[0]
+    now = t.node("GeometryNodeInputPosition").outputs[0]
+    # with an armature the points arrive bent: work out the movement on the straight
+    # model (uz_co) and turn it along with the zipper line
+    rest_co, follow = t.attr("uz_co", "FLOAT_VECTOR"), inp["Follow"]
+    pos = t.switch(follow, now, rest_co)
+    base, place = t.attr("uz_base"), t.attr("uz_place")
+    old = t.frame(inp["Geometry"], rest_co, base, place)
+    new = t.frame(inp["Geometry"], now, base, place)
+
+    def along(v):
+        return t.switch(follow, v, t.carry(v, old, new))
     p1 = t.turn(pos, tan, a1, cen)
     p2 = t.vec("SCALE", t.turn(up, tan, a1), scale=g)
     p3 = t.turn(off, tan, a2)
     goal = t.vec("ADD", t.vec("ADD", p1, p2), p3)
+    goal = t.switch(follow, goal, t.vec("ADD", now, t.carry(t.vec("SUBTRACT", goal, rest_co), old, new)))
     moved = t.node("GeometryNodeSetPosition", {"Geometry": inp["Geometry"], "Position": goal}).outputs[0]
 
     toothp, rest = t.pick(moved, kind, 2)
-    path, body = t.pick(rest, kind, 3)
+    path, rest = t.pick(rest, kind, 3)
+    _help, body = t.pick(rest, kind, 5)
 
     size = t.node("ShaderNodeCombineXYZ", [inp["Tooth Size"]] * 3).outputs[0]
     # teeth: up is the turned normal, forward is the zipper line, mirrored per side
-    up_dir = t.turn(nrm, tan, a2)
-    fwd = t.vec("SCALE", t.turn(ahead, tan, a1), scale=side)
+    up_dir = along(t.turn(nrm, tan, a2))
+    fwd = along(t.vec("SCALE", t.turn(ahead, tan, a1), scale=side))
     rot = t.node("FunctionNodeAxesToRotation", {"Primary Axis": up_dir, "Secondary Axis": fwd},
                  primary_axis="Z", secondary_axis="X").outputs[0]
     tooth = t.node("GeometryNodeObjectInfo", {"Object": inp["Teeth"], "As Instance": True})
@@ -139,7 +194,7 @@ def group():
     spot = t.math("MINIMUM", t.math("MAXIMUM", z, margin), far)
     sample = t.node("GeometryNodeSampleCurve", mode="LENGTH", data_type="FLOAT_VECTOR", use_all_curves=True)
     t.tree.links.new(curve, sample.inputs["Curves"])
-    t.tree.links.new(nrm, next(i for i in sample.inputs if i.enabled and i.name == "Value"))
+    t.tree.links.new(along(nrm), next(i for i in sample.inputs if i.enabled and i.name == "Value"))
     t.tree.links.new(spot, sample.inputs["Length"])
     val = next(o for o in sample.outputs if o.enabled and o.name == "Value")
     swing = t.turn(sample.outputs["Tangent"], val, inp["Pull Swing"])

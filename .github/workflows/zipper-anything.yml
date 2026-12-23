@@ -1,5 +1,5 @@
 # Zipper Anything in een echt Blender-venster: installeren, knoppen, tekenen, ongedaan maken, en alle toetsen.
-# De uitslag en de schermfoto's komen op de tak zipper-anything-uitslag.
+# De uitslag en de schermfoto's zitten als artefact bij de run.
 name: Zipper Anything in Blender
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ on:
     branches: ["claude/project-thread-7v7n6k"]
     paths: ["producten/zipper-anything/**", ".github/workflows/zipper-anything.yml"]
 permissions:
-  contents: write
+  contents: read
 jobs:
   venster:
     runs-on: ubuntu-latest
@@ -46,21 +46,9 @@ jobs:
         run: |
           timeout 900 /tmp/blender/blender -b --factory-startup -P controle.py > /tmp/uit/controle.txt 2>&1 || true
           tail -60 /tmp/uit/controle.txt
-      - name: Uitslag op tak zipper-anything-uitslag
+      - uses: actions/upload-artifact@v4
         if: always()
-        env:
-          TOKEN: ${{ github.token }}
-          V: ${{ matrix.blender }}
-        run: |
-          URL="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898233+github-actions[bot]@users.noreply.github.com"
-          for poging in 1 2 3 4 5 6; do
-            rm -rf /tmp/s
-            git clone -q --depth 1 --branch zipper-anything-uitslag "$URL" /tmp/s 2>/dev/null || { mkdir -p /tmp/s && git -C /tmp/s init -q -b zipper-anything-uitslag && git -C /tmp/s remote add origin "$URL"; }
-            rm -rf "/tmp/s/$V"; mkdir -p "/tmp/s/$V" && cp /tmp/uit/* "/tmp/s/$V/"
-            echo "run ${GITHUB_RUN_ID}, commit ${GITHUB_SHA}" > "/tmp/s/$V/RUN.txt"
-            git -C /tmp/s add -A && git -C /tmp/s commit -q -m "Venstertest $V run ${GITHUB_RUN_ID}"
-            git -C /tmp/s push -q origin zipper-anything-uitslag && break
-            sleep $((poging * 3 + RANDOM % 7))
-          done
+        with:
+          name: venster-${{ matrix.blender }}
+          path: /tmp/uit/*
+          retention-days: 14
