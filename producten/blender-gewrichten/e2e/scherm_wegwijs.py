@@ -76,7 +76,6 @@ def voorkant(ob, afstand=2.6):
     hoeken = [ob.matrix_world @ Vector(h) for h in ob.bound_box]
     r.view_location = sum(hoeken, Vector()) / 8
     r.view_distance = max((a - b).length for a in hoeken for b in hoeken) * afstand / 1.8
-    gebied.spaces.active.clip_end = 1e5
     gebied.tag_redraw()
 
 
