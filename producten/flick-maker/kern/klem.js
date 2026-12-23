@@ -14,7 +14,7 @@ export const schuif = (speling, helling) => speling / helling;
 export function gevoeligheid(maten, i, afwijkingen = [-0.2, -0.1, -0.05, 0, 0.05, 0.1, 0.15, 0.2, 0.3]) {
   return afwijkingen.map((a) => {
     const slag = slagBij(maten, i.speling + a), overlap = maten.schaalLengte - slag;
-    return { speling: i.speling + a, slag, overlap, lengte: overlap > 0 ? maten.schaalLengte + (i.schalen - 1) * slag : null, valt: overlap <= 0 };
+    return { speling: i.speling + a, slag, overlap, lengte: overlap > 0 ? maten.schaalLengte + (maten.hoger ?? 0) + (i.schalen - 1) * slag : null, valt: overlap <= 0 };
   });
 }
 

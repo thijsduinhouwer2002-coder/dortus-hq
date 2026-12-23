@@ -20,12 +20,16 @@ export const STANDAARD = {
   dopSpeling: 0.2,
   letterDiepte: 0.8,
   stopHelling: 1 / 50,  // hoe schuin de vaste stop is. Steiler: valt er minder snel uit. Vlakker: zakt minder snel terug
+  gelijkDicht: false,   // aan: buitenste deel hoger en een blokje in de dop, dan liggen dicht alle delen boven gelijk. Alleen met dop en vaste stop
   klikGroef: 0.45,      // zo diep grijpen de kliklippen van de dop. Dieper: laat minder snel los
 };
 /** Grenzen voor de twee knoppen waarmee een tester een ander bestand kan krijgen. */
 export const INSTELBAAR = { stopHelling: [1 / 70, 1 / 30], klikGroef: [0.35, 0.6] };
 const BASIS = 0.5;      // eerste krimp, maakt holle hoeken al aan de buitenkant rond
 const DOP_VOET = 3, DOP_PEN = 10;
+// Dicht staat alleen het tweede deel op de lippen (10 mm hoog); de rest valt ertussen door tot op de plaat. Met gelijkDicht
+// staat er een blokje van 10 mm tussen de lippen, zodat alles even hoog rust, en is het buitenste deel 10,2 mm hoger.
+const GELIJK = { hoger: DOP_PEN + 0.2, vrij: 1 }; // vrij: ruimte achter de lippen om te veren
 // Vaste stop: onderaan elk deel een dikkere rand, bovenaan in elke holte een nauwere hals, met dezelfde
 // helling. Daar loopt hij vast. De rest van de wand is bijna recht en raakt onderweg niets.
 export const STOP = { helling: 1 / 50, ruim: 0.3, rest: 0.2, lucht: 0.05 };
@@ -48,14 +52,14 @@ const mm = (x) => Math.round(x * 100) / 100;
  *  Met stop: slag = (speling + (helling - loop) * (L - hals)) / helling. Zonder stop zijn beide hellingen gelijk
  *  en is slag = speling / helling. 0,1 mm printerafwijking is dus 0,1 / helling mm per deel. */
 export function maten(i) {
-  const n = i.schalen;
+  const n = i.schalen, E = i.gelijkDicht ? GELIJK.hoger : 0;
   let Q, L, loop, hals = 0;
   if (i.conus === 'auto') {
     Q = i.stopHelling ?? STOP.helling;
     const over = Math.max(i.overlap + i.marge / Q, (STOP.ruim + STOP.rest) / Q);
     // zoveel van de speling mag de wand onderweg opeten; ook krap geprint raakt hij dan pas bij de stop
     const eet = Math.max(0, i.speling - i.marge - STOP.lucht);
-    L = (i.lengte + (n - 1) * over) / n;
+    L = (i.lengte - E + (n - 1) * over) / n;
     hals = over + (i.speling - eet) / Q;
     loop = eet / (L - hals);
     if (L - hals < 20) throw new Error('Deze lengte is te kort voor deze overlap. Kies meer lengte of minder schalen.');
@@ -63,11 +67,11 @@ export function maten(i) {
     Q = loop = Math.tan((i.conus * Math.PI) / 180);
     L = i.lengte - (n - 1) * i.speling / Q;
   }
-  const m = { helling: Q, loop, hals, rand: (Q - loop) * hals, conus: (Math.atan(Q) * 180) / Math.PI, schaalLengte: L };
+  const m = { ...(E ? { hoger: E } : {}), helling: Q, loop, hals, rand: (Q - loop) * hals, conus: (Math.atan(Q) * 180) / Math.PI, schaalLengte: L };
   const slag = slagBij(m, i.speling), krap = slagBij(m, Math.max(0, i.speling - i.marge));
   return {
     ...m, slag, overlap: L - slag, overlapRuim: L - slagBij(m, i.speling + i.marge),
-    totaal: L + (n - 1) * slag, totaalKrap: L + (n - 1) * krap, perTiendeMm: 0.1 / Q,
+    totaal: L + E + (n - 1) * slag, totaalKrap: L + E + (n - 1) * krap, perTiendeMm: 0.1 / Q,
     vastTot: L * Q - (Q - loop) * (L - hals) - i.speling, // zoveel mm ruimer mag de printer zijn voor hij eruit valt
   };
 }
@@ -88,7 +92,9 @@ function controleer(i, m) {
   if (i.speling < 0.15) fout('Onder 0,15 mm speling smelten de delen aan elkaar.');
   if (i.marge >= i.speling) fout('De marge moet kleiner zijn dan de speling.');
   if (!(m.helling > 0)) fout('Deze lengte is te kort voor deze overlap.');
-  if (m.schaalLengte > i.maxHoogte + 1e-9) fout(`Elk deel zou ${mm(m.schaalLengte)} mm hoog worden, meer dan ${i.maxHoogte} mm. Kies meer schalen of minder lengte.`);
+  if (i.gelijkDicht && (!i.dop || i.conus !== 'auto')) fout('Dicht alles gelijk kan alleen met de dop en de vaste stop.');
+  const hoogst = m.schaalLengte + (m.hoger ?? 0);
+  if (hoogst > i.maxHoogte + 1e-9) fout(`Elk deel zou ${mm(hoogst)} mm hoog worden, meer dan ${i.maxHoogte} mm. Kies meer schalen of minder lengte.`);
   if (m.overlapRuim < i.overlap - 1e-6) fout(`Er blijft maar ${mm(m.overlapRuim)} mm in elkaar als de printer ruim print, gevraagd is ${i.overlap} mm. Kies een grotere conus of meer schalen.`);
 }
 
@@ -98,6 +104,8 @@ function controleer(i, m) {
 function kanalen(lijnen, i, m, e2 = 0) {
   const f = Math.hypot(1, m.helling), w = i.wand * f, g = i.speling * f, F = m.rand;
   const L = m.schaalLengte, t = m.loop, T = t * L, c = voetrand(i), n = i.schalen, groef = i.dop ? i.klikGroef + 0.03 : 0, GROEF = groefHoogtes(i.klikGroef);
+  // het buitenste deel mag hoger zijn: in de holte komt onder de hals een recht stuk erbij, dus dop, klik en stop blijven precies gelijk
+  const Lo = L + (m.hoger ?? 0);
   if (T >= w - 0.05) throw new Error('De conus is te groot voor deze wand. Kies een dikkere wand of een kleinere conus.');
   // begin van holte k en van de buitenkant van deel k + 1, allebei onderaan; de greep is een groef dikker
   const holteBij = (k) => BASIS + groef + w + k * (w + g + F), buitenBij = (k) => holteBij(k - 1) + g;
@@ -135,13 +143,14 @@ function kanalen(lijnen, i, m, e2 = 0) {
         .filter((x) => x > z + 0.05 && x < z1 - 0.05).sort((x, y) => x - y);
       return [z, ...tussen.filter((x, q) => !q || x - tussen[q - 1] > 0.005)].map((x) => ({ wat, z: x, d: x === z ? d : d + ((d1 - d) * (x - z)) / (z1 - z) }));
     });
-    const voor = [[0, holte0]];
+    const voor = [[0, holte0]], Lk = k === 1 ? Lo : L;
     if (dop) {
       const [g0, g1, g2, g3] = GROEF;
       voor.push([g0, holte0 + t * g0], [g1, diep.d], [g2, diep.d], [g3, holte0 + t * g3]);
     }
-    if (F > 0) voor.push([L - m.hals, holte0 + t * (L - m.hals)]);
-    voor.push([L, holte0 + T + F]);
+    if (Lk > L) voor.push([L - m.hals, holte0 + t * (L - m.hals)]);
+    if (F > 0) voor.push([Lk - m.hals, holte0 + t * (L - m.hals)]);
+    voor.push([Lk, holte0 + T + F]);
     const om = [[c, buiten0 + m.helling * c]];
     if (F > 0) om.push([m.hals, buiten0 + t * m.hals + F]);
     om.push([top, buiten0 + t * top + F]);
@@ -150,6 +159,7 @@ function kanalen(lijnen, i, m, e2 = 0) {
     const inGroef = dop ? [{ z: GROEF[1], d: diep.d, set: diep.set }, { z: GROEF[2], d: diep.d, set: diep.set }] : [];
     if (c > 0) vraag.push({ wat: 'voet', z: 0, d: buiten0 + c });
     if (dop) vraag.push({ wat: 'dop0', d: dop.d }, { wat: 'dop1', d: dop.d + 0.6 });
+    if (dop && m.hoger) vraag.push({ wat: 'blok', d: dop.d + KLIK.dik + GELIJK.vrij });
     vraag.sort((x, y) => x.d - y.d);
     for (const v of vraag) { const r = naar(v.d); if (!r) return null; v.set = r.set; }
     const eerste = vraag.find((v) => v.wat === 'buiten');
@@ -160,7 +170,7 @@ function kanalen(lijnen, i, m, e2 = 0) {
     if (!ok) return null;
     vorigeLus = lus(eerste.set, eerste.d); vorigeLus.d0 = eerste.d;
     const kies = (wat) => vraag.filter((v) => v.wat === wat).sort((x, y) => x.z - y.z);
-    lagen.push({ holte: kies('holte').concat(inGroef).sort((x, y) => x.z - y.z), buiten: kies('buiten'), voet: kies('voet')[0] ?? eerste, dop: kies('dop0').concat(kies('dop1')) });
+    lagen.push({ holte: kies('holte').concat(inGroef).sort((x, y) => x.z - y.z), buiten: kies('buiten'), voet: kies('voet')[0] ?? eerste, dop: kies('dop0').concat(kies('dop1')), blok: vraag.find((v) => v.wat === 'blok') });
   }
   if (F > 0) {
     const eind = lagen[n - 2].buiten.at(-1), rest = naar(Math.max(d, eind.d + KERN_REST));
@@ -199,7 +209,7 @@ function breekKracht(q, m, n) {
   let laagst = Infinity;
   for (let k = 0; k < n; k++) {
     const b = k ? q.lagen[k - 1].buiten.find((v) => v.z >= m.hals) : { set: q.greep, d: BASIS }, h = q.lagen[k]?.holte[0];
-    const arm = m.totaal - (k ? k * m.slag + m.overlap : 0);
+    const arm = m.totaal - (k ? k * m.slag + m.overlap + (m.hoger ?? 0) : 0);
     laagst = Math.min(laagst, (STERK.mpa * moment(lus(b.set, b.d), h && lus(h.set, h.d))) / arm);
   }
   return laagst;
@@ -672,20 +682,20 @@ export function ontwerp(instellingen = {}, { afwijking = 0 } = {}) {
   // op maat 1 brengen, zodat elke tekening met dezelfde zoektocht werkt
   eenheid = schaal(eenheid, 2 / Math.max(1e-9, breedte(omvang(punten))));
   const { ketting, lijnen, minst } = kiesMaat(eenheid, i, m);
-  const L = m.schaalLengte, t = m.loop, e2 = (afwijking / 2) * Math.hypot(1, m.helling), n = i.schalen;
+  const L = m.schaalLengte, Lo = L + (m.hoger ?? 0), t = m.loop, tg = m.hoger ? (t * (L - m.hals)) / (Lo - m.hals) : t /* buitenkant van het buitenste deel */, e2 = (afwijking / 2) * Math.hypot(1, m.helling), n = i.schalen;
   const q = afwijking ? kanalen(lijnen, i, m, e2) : ketting;
   if (!q) throw new Error('Rekenproef met deze afwijking past niet in deze maat.');
   const delen = [];
   let plan = null, top = null;
-  if (naam) plan = naamPlan(q.greep, { ...i, naam }, L);
+  if (naam) plan = naamPlan(q.greep, { ...i, naam }, Lo);
 
   const r = (v) => rand(v.set, v.d, v.z);
   for (let k = 0; k < n; k++) {
     const net = new Net(), kern = k === n - 1;
     let voet, kop;
     if (k === 0) {
-      const dOp = (z) => BASIS + e2 + (z < q.c ? q.c - z * (1 - t) : t * z);
-      const randen = greepBuiten(net, q.greep, dOp, L, q.c, plan);
+      const dOp = (z) => BASIS + e2 + (z < q.c ? q.c - z * (1 - tg) : tg * z);
+      const randen = greepBuiten(net, q.greep, dOp, Lo, q.c, plan);
       voet = randen[0]; kop = randen[randen.length - 1];
     } else {
       const { buiten, voet: vt } = q.lagen[k - 1], b = buiten.map(r);
@@ -722,7 +732,11 @@ export function ontwerp(instellingen = {}, { afwijking = 0 } = {}) {
     deksel(net, rb, false);
     if (onder.length < V.length) { ring(net, r0, rb, false); muur(net, [r0, r1], true); } else muur(net, [rb, r0, r1], true);
     if (klik) {
-      const voeten = lippen.map((l) => lip(net, l.op, DOP_VOET, i.dopSpeling, i.klikGroef));
+      const voeten = lippen.map((l) => lip(net, l.op, DOP_VOET, i.dopSpeling, i.klikGroef)), blok = q.lagen[0].blok;
+      if (blok) { // blokje waar de binnenste delen dicht op staan, even hoog als de lippen
+        const b0 = rand(blok.set, blok.d, DOP_VOET), b1 = rand(blok.set, blok.d, DOP_VOET + DOP_PEN);
+        muur(net, [b0, b1], true); deksel(net, b1, true); voeten.push(b0.map((l) => l.p[0]));
+      }
       vul(net, metGaten(r1.flatMap((l) => l.p.slice(0, -1)), voeten.map((v) => v.reverse())), true);
     } else { // geen plek voor lippen: een volle pen om te lijmen
       const p0 = rand(a.set, a.d, DOP_VOET), p1 = rand(a.set, a.d, DOP_VOET + 5), p2 = rand(b.set, b.d, DOP_VOET + 6);
@@ -746,10 +760,11 @@ export function ontwerp(instellingen = {}, { afwijking = 0 } = {}) {
   return {
     instellingen: i, delen, tekst, dopVerschuiving,
     // buitenlijn onderaan in mm, in dezelfde stand als de STL; hij wijkt tot hoogte nergens meer dan verloop af
-    aansluiting: { ...AANSLUITING, omtrek: lus(q.greep, BASIS + e2), vrij: !plan || L / 2 - plan.lang / 2 - 0.4 >= AANSLUITING.hoogte },
+    aansluiting: { ...AANSLUITING, omtrek: lus(q.greep, BASIS + e2), vrij: !plan || Lo / 2 - plan.lang / 2 - 0.4 >= AANSLUITING.hoogte },
     waarschuwingen: [
       q.c < 0.2 && 'Wand onder 1,1 mm: het schuine randje onderaan is klein. Print met een goed afgestelde eerste laag, anders smelten de delen daar vast.',
       i.dop && !klik && 'De dop kan bij deze vorm niet klikken. Lijm hem vast, anders vallen de delen er onderaan uit.',
+      m.hoger && !klik && 'Bij deze vorm heeft de dop geen lippen: dicht liggen de delen dan niet gelijk.',
       i.conus !== 'auto' && i.dop && 'Met een eigen conus is er geen vaste stop: print je printer ruimer dan gedacht, dan valt een deel eruit.',
       m.hals && sterkte < STERK.let && 'Deze maat is slank en breekt eerder. Kies een grotere maat, minder schalen of minder lengte.',
     ].filter(Boolean),

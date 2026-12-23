@@ -1,5 +1,5 @@
 # Testpakket (F15, bijgewerkt door F19 na `KEURING.md`, wo 23 dec 2026)
-**Teksten en kaart zijn klaar. De zip hier is OUD (13:38, oude kern en oude kaart): niet versturen.** Alles is berekend, niets is geprint. Niets is verstuurd, geplaatst of live gezet.
+**Teksten en kaart zijn klaar. De zip hier is OUD (13:38, oude kern, oude kaart, en op de greep nog het kruis dat op het IJzeren Kruis lijkt): niet versturen.** Alles is berekend, niets is geprint. Niets is verstuurd, geplaatst of live gezet.
 
 | Bestand | Wat |
 |---|---|

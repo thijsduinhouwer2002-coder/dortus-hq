@@ -1,7 +1,7 @@
 // Keurt alleen het STL-bestand zelf. Gebruikt geen enkele tussenuitkomst van ontwerp.js.
 import { leesSTL } from './stl.js';
 
-export const GRENS = { wand: 0.8, overhang: 50, meet: 0.001, laagUitloop: 0.2, punt: 4.5, puntEigen: 3.4, uitsteek: 0.8 }; // punt: zo'n cirkel (mm) past overal in de kop; eigen: bij een zelfgekozen maat
+export const GRENS = { wand: 0.8, overhang: 50, meet: 0.001, laagUitloop: 0.2, punt: 4.5, puntEigen: 3.4, uitsteek: 0.8, steun: 8, veer: 0.8 }; // punt: zo'n cirkel (mm) past overal in de kop; eigen: bij een zelfgekozen maat. steun (mm2) en veer (mm): alleen met gelijkDicht
 
 // ---------- meetgereedschap ----------
 const plat = (p) => { let a = 0; for (let i = 0; i < p.length; i++) { const q = p[(i + 1) % p.length]; a += p[i][0] * q[1] - q[0] * p[i][1]; } return a / 2; };
@@ -260,10 +260,10 @@ export function sorteer(bytes) {
 
 /** Schuift deel b omhoog in deel a en meet waar het vastloopt en of het daarna nog kan ontsnappen. */
 export function uitschuiven(a, b, snee = geheugen(doorsnede)) {
-  const [, L] = zBereik(a), rand = 0.37;
+  const [, L] = zBereik(a), [, Lb] = zBereik(b), rand = 0.37;
   const holte = (z) => snee(a, z).lussen[1], buiten = (z) => snee(b, z).lussen[0];
-  const gat = (h, z) => ruimte(holte(z), buiten(z - h));
-  const minste = (h) => Math.min(gat(h, L - 0.05), gat(h, h + rand), gat(h, (h + rand + L) / 2));
+  const gat = (h, z) => (z - h < Lb ? ruimte(holte(z), buiten(z - h)) : Infinity); // boven het binnendeel zit niets
+  const minste = (h) => Math.min(gat(h, Math.min(L, h + Lb) - 0.05), gat(h, h + rand), gat(h, (h + rand + Math.min(L, h + Lb)) / 2));
   let vrij = 0, vast = null;
   const einde = L - rand - 0.1;
   for (let h = 0; h <= einde; h += 5) { if (minste(h) <= 0) { vast = h; break; } vrij = h; }
@@ -319,8 +319,12 @@ export function toets(bytes, nodig) {
   eis(meet.top >= punt, `punt te spits: ${meet.top.toFixed(1)} mm, minstens ${punt}`);
   if (fouten.length) return { ok: false, fouten, meet };
 
-  const L = zBereik(schalen[0])[1];
+  // alle delen even hoog; met gelijkDicht mag alleen het buitenste hoger zijn, zoveel als de rest dicht op de dop rust
+  const H = schalen.map((d) => zBereik(d)[1]), L = H[0];
   meet.hoogte = L;
+  const rust = rest[0] ? zBereik(rest[0])[1] - 3 : 0; // de voet van de dop is 3 mm
+  eis(H.slice(1).every((h) => Math.abs(h - H[1]) < 1e-3), 'de binnenste delen zijn niet even hoog');
+  if (!nodig.gelijkDicht) eis(Math.abs(L - H[1]) < 1e-3, `buitenste deel is ${(L - H[1]).toFixed(2)} mm hoger`);
   const grenzen = new Set();
   schalen.forEach((d) => d.p.forEach((p) => grenzen.add(p[2])));
   const hoeken = [...grenzen].sort((a, b) => a - b);
@@ -329,14 +333,15 @@ export function toets(bytes, nodig) {
   const zs = [...new Set([...keus.flatMap((z) => [z - 0.0007, z + 0.0007]), ...Array.from({ length: 12 }, (_, k) => ((k + 0.513) * L) / 12)])].filter((z) => z > 0 && z < L);
 
   // doorsneden kloppen: een holle schaal heeft 2 randen, de kern 1
-  schalen.forEach((d, k) => zs.forEach((z) => { const s = snee(d, z); eis(!s.open && s.lussen.length === (k === schalen.length - 1 ? 1 : 2), `deel ${k + 1} heeft op ${z.toFixed(2)} mm ${s.lussen.length} randen`); }));
+  const zsVan = H.map((h) => zs.filter((z) => z < h));
+  schalen.forEach((d, k) => zsVan[k].forEach((z) => { const s = snee(d, z); eis(!s.open && s.lussen.length === (k === schalen.length - 1 ? 1 : 2), `deel ${k + 1} heeft op ${z.toFixed(2)} mm ${s.lussen.length} randen`); }));
   if (fouten.length) return { ok: false, fouten: fouten.slice(0, 5), meet };
 
   // 2 en 3. los in geprinte stand, met overal minstens de ingestelde speling (in de ruimte gemeten)
   meet.speling = Infinity; meet.eersteLaag = Infinity;
   for (let k = 0; k + 1 < schalen.length; k++) {
     const d = afstand3D(schalen[k], schalen[k + 1]);
-    const inElkaar = Math.min(...zs.map((z) => ruimte(snee(schalen[k], z).lussen[1], snee(schalen[k + 1], z).lussen[0])));
+    const inElkaar = Math.min(...zsVan[k + 1].map((z) => ruimte(snee(schalen[k], z).lussen[1], snee(schalen[k + 1], z).lussen[0])));
     meet.speling = Math.min(meet.speling, d, inElkaar);
     meet.eersteLaag = Math.min(meet.eersteLaag, ruimte(snee(schalen[k], 0.0007).lussen[1], snee(schalen[k + 1], 0.0007).lussen[0]) - 2 * GRENS.laagUitloop);
   }
@@ -353,24 +358,24 @@ export function toets(bytes, nodig) {
   eis(meet.gelijkmatig < 0.01, `klemvlak ligt niet overal aan: ${meet.gelijkmatig.toFixed(3)} mm`);
   meet.rondom = Math.min(...s.map((x) => x.rondom ?? 0));
   meet.haak = Math.min(...s.map((x) => x.haak ?? 0));
-  meet.lengte = L + s.reduce((a, x) => a + (x.slag ?? 0), 0);
+  meet.lengte = H.at(-1) + s.reduce((a, x) => a + (x.slag ?? 0), 0);
 
   // 6. wanddikte: holle delen buitenrand tot holte; volle delen moeten na 0,4 mm afpellen één geheel blijven
   meet.wand = Infinity;
-  schalen.slice(0, -1).forEach((d) => zs.forEach((z) => { const [b, h] = snee(d, z).lussen; meet.wand = Math.min(meet.wand, ruimte(b, h)); }));
+  schalen.slice(0, -1).forEach((d, k) => zsVan[k].forEach((z) => { const [b, h] = snee(d, z).lussen; meet.wand = Math.min(meet.wand, ruimte(b, h)); }));
   eis(meet.wand >= GRENS.wand - GRENS.meet, `wand ${meet.wand.toFixed(3)} mm`);
-  const kern = schalen[schalen.length - 1];
-  for (const z of [0.0007, L / 2, L - 0.0007]) {
+  const kern = schalen[schalen.length - 1], Lk = H.at(-1);
+  for (const z of [0.0007, Lk / 2, Lk - 0.0007]) {
     const st = eilanden(snee(kern, z).lussen[0], GRENS.wand / 2);
     eis(st === 1, `kern heeft op ${z.toFixed(1)} mm ${st} stukken dikker dan 0,8 mm`);
   }
 
   // 6b. nergens een scherpe punt: in de kop past overal een ruime cirkel
   meet.punt = Infinity;
-  for (let z = L - 0.0007; z > Math.max(0, L - 45); z -= z > L - 13 ? 0.5 : 4) meet.punt = Math.min(meet.punt, grootsteCirkel(snee(kern, z).lussen[0]));
+  for (let z = Lk - 0.0007; z > Math.max(0, Lk - 45); z -= z > Lk - 13 ? 0.5 : 4) meet.punt = Math.min(meet.punt, grootsteCirkel(snee(kern, z).lussen[0]));
   eis(meet.punt >= punt, `punt te spits: ${meet.punt.toFixed(1)} mm, minstens ${punt}`);
 
-  meet.uitsteek = uitsteeksel(snee(kern, L - 0.0007).lussen[0]);
+  meet.uitsteek = uitsteeksel(snee(kern, Lk - 0.0007).lussen[0]);
   eis(meet.uitsteek <= GRENS.uitsteek, `punt te spits: een hoek van de top steekt ${meet.uitsteek.toFixed(1)} mm uit, hooguit ${GRENS.uitsteek}`);
 
   // 7. overhang, 0 = rechtop, 90 = plat plafond; vlakken op het bed tellen niet mee
@@ -389,13 +394,25 @@ export function toets(bytes, nodig) {
   eis(om.every((x) => x <= nodig.bed) && L <= nodig.maxHoogte + 0.001, `past niet: ${om.map((x) => x.toFixed(0)).join(' x ')} x ${L.toFixed(0)}`);
 
   // 9. dop past in de greep, zonder te raken
-  if (rest[0]) meet.dop = dopRuimte(schalen[0], rest[0]);
+  if (rest[0]) meet.dop = dopRuimte(schalen[0], rest[0], nodig.gelijkDicht);
   if (rest[0]) eis(meet.dop > 0.05 && meet.dop < 0.3, `dop heeft ${meet.dop.toFixed(3)} mm ruimte in de greep`);
   if (rest[0]) {
-    const k = dopKlik(schalen[0], rest[0]);
+    const k = dopKlik(schalen[0], rest[0], nodig.gelijkDicht);
     Object.assign(meet, { klik: k.houdt, klikRust: k.rust, lippen: k.lippen });
     eis(k.lippen >= 3 && k.rust > -0.12, `dop zit klem voor hij klikt: ${k.rust.toFixed(2)} mm, ${k.lippen} lippen`);
     eis(k.houdt >= 0.1, `dop houdt niet: neus grijpt ${k.houdt.toFixed(2)} mm`);
+  }
+  // 10. dicht: elk binnendeel staat echt op de lippen of het blokje, en steekt dan boven niet uit
+  if (nodig.gelijkDicht) {
+    eis(!!rest[0], 'gelijk dicht zonder dop');
+    if (rest[0]) {
+      const g = dichtOpDop(schalen, rest[0]);
+      Object.assign(meet, { steun: g.steun, veer: g.veer, verzonken: L - H[1] - rust });
+      eis(g.steun >= GRENS.steun, `een deel staat dicht maar op ${g.steun.toFixed(1)} mm2 van de dop, minstens ${GRENS.steun}`);
+      eis(g.veer >= GRENS.veer, `lippen hebben ${g.veer.toFixed(2)} mm om te veren, minstens ${GRENS.veer}`);
+      eis(meet.verzonken >= 0 && meet.verzonken <= 0.3, `dicht liggen de delen ${meet.verzonken.toFixed(2)} mm onder de rand, gevraagd 0 tot 0,3`);
+      eis(Math.min(...schalen.slice(0, -1).map((d, k) => dichtRuimte(d, schalen[k + 1], k ? 0 : rust, snee))) > 0.05, 'delen klemmen al in dichte stand');
+    }
   }
   return { ok: fouten.length === 0, fouten, meet, schuif: s };
 }
@@ -414,9 +431,32 @@ function eilanden(l, d) {
   return n;
 }
 
+/** De lussen van de dop zonder het blokje in het midden (alleen met gelijkDicht: dat is altijd de grootste). */
+const lipLussen = (dop, z, blok) => doorsnede(dop, z).lussen.slice(blok ? 1 : 0);
+/** Kleinste oppervlak waarmee een binnendeel dicht op de dop staat, en de ruimte achter de lippen. */
+function dichtOpDop(schalen, dop) {
+  const [, hoog] = zBereik(dop), mid = (l) => [0, 1].map((c) => { const q = l.map((p) => p[c]); return (Math.min(...q) + Math.max(...q)) / 2; });
+  const a = mid(doorsnede(dop, 1.5).lussen[0]), b = mid(doorsnede(schalen[0], 1.5).lussen[0]), zet = (l) => l.map(([x, y]) => [x + b[0] - a[0], y + b[1] - a[1]]);
+  const top = doorsnede(dop, hoog - 0.01).lussen.map(zet), st = 0.2;
+  const steun = schalen.slice(1).map((d) => {
+    const [r, h] = doorsnede(d, 0.01).lussen; let n = 0;
+    for (const l of top) { const X = l.map((p) => p[0]), Y = l.map((p) => p[1]); for (let x = Math.min(...X) + st / 2; x < Math.max(...X); x += st) for (let y = Math.min(...Y) + st / 2; y < Math.max(...Y); y += st) if (binnen(l, x, y) && binnen(r, x, y) && !(h && binnen(h, x, y))) n++; }
+    return n * st * st;
+  });
+  let veer = Infinity;
+  for (let z = 3.1; z < hoog; z += 0.7) { const [blok, ...lippen] = doorsnede(dop, z).lussen; for (const l of lippen) { for (const [x, y] of l) veer = Math.min(veer, -diepte(blok, x, y)); for (const [x, y] of blok) veer = Math.min(veer, -diepte(l, x, y)); } }
+  return { steun: Math.min(...steun), veer };
+}
+/** Ruimte tussen twee delen als het binnenste h mm hoger staat. */
+function dichtRuimte(a, b, h, snee) {
+  const top = Math.min(zBereik(a)[1], zBereik(b)[1] + h); let m = Infinity;
+  for (let k = 0; k < 30; k++) { const z = h + 0.01 + ((top - h - 0.02) * k) / 29; m = Math.min(m, ruimte(snee(a, z).lussen[1], snee(b, z - h).lussen[0])); }
+  return m;
+}
+
 /** Legt de dop in gedachten onder de greep (zelfde vorm, alleen verschoven) en meet de ruimte rond de pen. */
-function dopRuimte(greep, dop) {
-  const voet = doorsnede(greep, 1.0137).lussen[1], pen = doorsnede(dop, 3 + 1.0137).lussen[0];
+function dopRuimte(greep, dop, blok) {
+  const voet = doorsnede(greep, 1.0137).lussen[1], pen = lipLussen(dop, 3 + 1.0137, blok)[0];
   const vlak = doorsnede(dop, 1.5).lussen[0], buiten = doorsnede(greep, 1.0137).lussen[0];
   const mid = (l) => [0, 1].map((c) => { const q = l.map((p) => p[c]); return (Math.min(...q) + Math.max(...q)) / 2; });
   const a = mid(vlak), b = mid(buiten), dx = b[0] - a[0], dy = b[1] - a[1];
@@ -424,11 +464,11 @@ function dopRuimte(greep, dop) {
 }
 
 /** Dop op zijn plek: hoeveel ruimte houden de lippen (rust), en hoe ver grijpt de neus achter de rand als je hem lostrekt? */
-function dopKlik(greep, dop) {
+function dopKlik(greep, dop, blok) {
   const [, hoog] = zBereik(dop), mid = (l) => [0, 1].map((c) => { const q = l.map((p) => p[c]); return (Math.min(...q) + Math.max(...q)) / 2; });
   const a = mid(doorsnede(dop, 1.5).lussen[0]), b = mid(doorsnede(greep, 1.5).lussen[0]), dx = b[0] - a[0], dy = b[1] - a[1];
-  const lippen = doorsnede(dop, 4.0137).lussen.length, holte = geheugen((d, z) => doorsnede(d, z).lussen[1]);
-  const zs = Array.from({ length: 60 }, (_, k) => 3.05 + ((hoog - 3.1) * k) / 59), pen = zs.map((z) => doorsnede(dop, z).lussen.map((l) => l.map(([x, y]) => [x + dx, y + dy])));
+  const lippen = lipLussen(dop, 4.0137, blok).length, holte = geheugen((d, z) => doorsnede(d, z).lussen[1]);
+  const zs = Array.from({ length: 60 }, (_, k) => 3.05 + ((hoog - 3.1) * k) / 59), pen = zs.map((z) => lipLussen(dop, z, blok).map((l) => l.map(([x, y]) => [x + dx, y + dy])));
   const los = (neer) => Array.from({ length: lippen }, (_, n) => Math.min(...zs.map((z, k) => (z - 3 - neer > 0.01 && pen[k][n] ? ruimte(holte(greep, z - 3 - neer), pen[k][n]) : Infinity))));
   let houdt = Infinity;
   const grepen = Array.from({ length: 8 }, (_, k) => los(0.5 * (k + 1))); // tot 4 mm lostrekken

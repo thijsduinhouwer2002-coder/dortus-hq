@@ -57,6 +57,12 @@ Welke kant echt helpt, weten we pas na een print.
 ## Namen
 `schoneNaam()` zet telefoontekens om: elk soort hartje wordt ♥, kromme apostrofs worden ', lange streepjes -, vreemde spaties een gewone, onzichtbare tekens verdwijnen. Andere plaatjes en tekens krijgen de melding welke tekens wel kunnen. `tekst.naam` is de naam zoals hij op de greep staat.
 
+## Dicht alles gelijk (`gelijkDicht`, staat standaard uit)
+Gewoon steekt dicht alleen het **tweede** deel 10 mm uit: dat staat op de lippen van de dop. De delen daarbinnen vallen tussen de lippen door tot op de plaat (gemeten in de STL, alle tien vormen). Alleen het buitenste deel hoger maken zou die dus 10 mm laten wegzakken. Daarom doet `gelijkDicht: true` twee dingen: het buitenste deel wordt 10,2 mm hoger en tussen de lippen komt een blokje van 10 mm. Dan rust alles even hoog, 0,2 mm onder de rand.
+- Lengte open, overlap (25 mm), stop, klem, speling en aansluitmaat blijven gelijk; de binnenste delen worden 1,7 tot 2,6 mm korter. De dop is anders: niet ruilen met een gewone.
+- Hoogste deel bij de standaard 158 mm, bij de testkling 114 mm. Boven 180 mm, zonder dop of met een eigen conus volgt een nette weigering.
+- Niet geprint. Nadeel: dicht is er geen randje meer om aan te trekken als een zwiep niet genoeg is.
+
 ## Aansluitmaat voor een losse stootplaat of handgreep
 Vast vanaf nu, uit `ontwerp(...).aansluiting` (en `AANSLUITING` in `index.js`):
 - **De onderste 34 mm van de greepkoker is glad**, zonder naam of uitstulping, mits `vrij` waar is. Met een lange naam op de koker is `vrij` onwaar: zet de naam dan op de handgreep.
