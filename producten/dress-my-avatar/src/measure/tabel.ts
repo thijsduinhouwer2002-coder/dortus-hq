@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { readFigure } from "../load";
 import type { Figure, Fit } from "../model";
 import { LIMITS, measure, trial, type Report } from ".";
@@ -26,7 +26,7 @@ function print(rows: Row[]) {
   }
 }
 
-export async function run(root: string, own: boolean, loadFit: () => Promise<Record<string, unknown>>) {
+export async function run(root: string, flags: Set<string>, loadFit: () => Promise<Record<string, unknown>>) {
   const list = JSON.parse(readFileSync(`${root}modellen/modellen.json`, "utf8")) as { role: string; name: string; file: string }[];
   const read = (role: string) =>
     list.filter((m) => m.role === role).map((m) => readFigure(new Uint8Array(readFileSync(`${root}modellen/bestanden/${m.file}`)), m.name));
@@ -37,9 +37,15 @@ export async function run(root: string, own: boolean, loadFit: () => Promise<Rec
       return { name, error: String(error) };
     }
   };
-  const outfits = read("outfit");
-  if (own) {
-    const clothes = (g: Figure) => g.surfaces.filter((s) => s.kind === "clothes");
+  const clothes = (g: Figure) => g.surfaces.filter((s) => s.kind === "clothes");
+  const folder = `${root}modellen/eigen/`;
+  let outfits = flags.has("--zelfgemaakt")
+    ? readdirSync(folder)
+        .filter((file) => /\.(glb|vrm|fbx)$/.test(file))
+        .map((file) => readFigure(new Uint8Array(readFileSync(folder + file)), file.replace(/\.\w+$/, "")))
+    : read("outfit");
+  if (flags.has("--zonder-lijf")) outfits = outfits.map((g) => ({ ...g, surfaces: clothes(g) }));
+  if (flags.has("--eigen")) {
     print(outfits.map((g) => attempt(g.name, () => measure(g, g, { surfaces: clothes(g), milliseconds: 0, warnings: [] }))));
     return;
   }
@@ -49,5 +55,6 @@ export async function run(root: string, own: boolean, loadFit: () => Promise<Rec
   const rows = read("avatar").flatMap((a) => outfits.map((g) => attempt(`${g.name} op ${a.name}`, () => trial(fit, a, g))));
   print(rows);
   const passed = rows.filter((row) => row.report?.passed).length;
-  console.log(`\n${passed} van ${rows.length} goed. Nodig: 12 van 15. Grens: onder ${percent(LIMITS.through)} en onder ${LIMITS.milliseconds / 1000} seconden.`);
+  const needed = flags.size ? "" : " Nodig: 12 van 15.";
+  console.log(`\n${passed} van ${rows.length} goed.${needed} Grens: onder ${percent(LIMITS.through)} en onder ${LIMITS.milliseconds / 1000} seconden.`);
 }

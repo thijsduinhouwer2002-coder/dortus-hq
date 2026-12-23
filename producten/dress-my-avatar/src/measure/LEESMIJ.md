@@ -3,6 +3,7 @@
 `measure(avatar, garment, fitted)` in `index.ts` geeft wat `Measured` in `../model.ts` afspreekt, met extra uitleg erbij. Los van het passen gemaakt: de code van `src/fit` is niet gelezen.
 
 - `node src/measure/tabel.mjs` meet alle 15 combinaties. Met `--eigen` meet hij de outfits op hun eigen lijf.
+- `--zonder-lijf` geeft het passen alleen de kleding mee, niet het lijf waarvoor die gemaakt is. `--zelfgemaakt` meet de jas, rok en broek uit `modellen/eigen`.
 - Eerst `node modellen/haal.mjs`. Zonder die modellen slaat `npm test` deze tests over.
 
 **Grenzen, vast:** in elke houding onder 1 procent, en onder 60 seconden.
@@ -20,3 +21,4 @@
 - Stof die door andere stof steekt, en of het mooi zit.
 - Kleding die netjes meebeweegt maar op de verkeerde plek zit, bijvoorbeeld een te hoge broekrand.
 - Bij oksels, lies en zomen kan een paar tiende procent te veel geteld worden. Rond 1 procent dus ook kijken.
+- Steekt een losse mouw in de romp van een jas, dan telt de oksel te veel. Bij de zelfgemaakte jas met de armen naar voren was 50 tot 67 procent van de getelde punten van buiten niet te zien. De telling is daar niet op aangepast.
