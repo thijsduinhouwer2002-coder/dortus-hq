@@ -1,8 +1,8 @@
 import type { Generator, Model, Part, Values } from "../model";
 import { buildHead, buildTip } from "./ends";
-import { MAX_ANGLE } from "./joint";
+import { joint, MAX_ANGLE } from "./joint";
 import { scope, type Solid } from "./kernel";
-import { buildLink, linkLength, type Kind, type Point } from "./link";
+import { buildLink, legReach, linkLength, type Kind, type Point } from "./link";
 import { readName } from "./name";
 import { tidy, type Tidied } from "./tidy";
 
@@ -182,7 +182,7 @@ function build(text: string, values: Values): Dragon {
     },
   ];
 
-  const { pins, angles } = coil(pieces.slice(1, -1).map((piece) => piece.length), 42 * scale);
+  const { pins, angles } = coil(pieces.slice(1, -1).map((piece) => piece.length), 2 * legReach(joint(scale, clearance), scale) + 1.5);
   const half = (MAX_REST * Math.PI) / 360;
   const turnAt = (i: number) => (bend(angles[i]!, angles[i + 1]!) >= 0 ? half : -half);
   const headings = [angles[0]! - turnAt(0) * 0.6, ...angles, angles.at(-1)! + turnAt(angles.length - 2)];

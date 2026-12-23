@@ -87,13 +87,16 @@ export function buildLink(shape: LinkShape): { body: Solid; accents: Solid[]; tr
       [to - 1.2 * mid, 0, b.top + 5.4 * back], [to - 2.6 * mid, 0, b.top + 5 * back],
     ));
   }
-  const accents = kind === "letter" && shape.sign ? [letter(shape.sign, length, a, b)] : [];
+  const accents = kind === "letter" && shape.sign ? [letter(shape.sign, length, a, b, back)] : [];
   const trims = [Solid.union(trim).asOriginal()];
   body = Solid.union([body, ...trims, ...accents]).subtract(before)
     .subtract(pocket(b).translate(length, 0, 0))
     .add(ring(a, lead + 1.2)).add(pin(b).translate(length, 0, 0));
   return { body, accents, trims, length };
 }
+
+/** Zo ver steekt een poot opzij, vanaf het midden. De stekels van de kop komen niet verder. */
+export const legReach = (j: Joint, size: number) => j.half + 11.4 * size;
 
 /** Een korte poot met drie tenen, plat op het bed. */
 function leg(length: number, b: Joint, s: number): Solid {
@@ -119,15 +122,15 @@ function leg(length: number, b: Joint, s: number): Solid {
 }
 
 /** Het vlak op de rug waar een letter past. */
-export function letterBox(length: number, a: Joint, b: Joint): { center: number; width: number; height: number } {
-  const height = 2 * (b.half - 3) - 3.2;
+export function letterBox(length: number, a: Joint, b: Joint, size: number): { center: number; width: number; height: number } {
+  const height = 2 * (b.half - 3 * size) - 3.2 * size;
   const from = a.round + a.gap + 1.9;
   const to = length + Math.sqrt(b.round ** 2 - (height / 2) ** 2) - 0.5;
   return { center: (from + to) / 2, width: to - from, height };
 }
 
-function letter(sign: string, length: number, a: Joint, b: Joint): Solid {
-  const box = letterBox(length, a, b);
+function letter(sign: string, length: number, a: Joint, b: Joint, size: number): Solid {
+  const box = letterBox(length, a, b, size);
   const flat = Flat.nonZero(outline(sign));
   const { min, max } = flat.bounds();
   const wide = max[0] - min[0], high = max[1] - min[1];
