@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-m1-20261223T053754",
+   "namespace": "dortus",
+   "value": "Losse delen splitsen helpt bij bone heat, maar eerst By Distance en achterblijvers met de hand wegen",
+   "tags": [
+    "keurder-m1"
+   ],
+   "createdAt": 1798004275643,
+   "updatedAt": 1798004275643
+  }
+ ]
+}

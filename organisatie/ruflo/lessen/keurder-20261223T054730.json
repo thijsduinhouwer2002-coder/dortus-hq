@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261223T054730",
+   "namespace": "dortus",
+   "value": "Keuring site: styles.css zet ol op padding 0, dus elke nieuwe pagina met genummerde stappen heeft een eigen .prose ol-regel nodig; Bisect rekent in wereldcoordinaten, kopie na Shift D met rechtsklik laten liggen",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1798004850862,
+   "updatedAt": 1798004850862
+  }
+ ]
+}

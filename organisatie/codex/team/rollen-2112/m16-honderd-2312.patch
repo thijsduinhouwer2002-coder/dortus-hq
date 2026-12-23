@@ -1,0 +1,380 @@
+diff --git a/avatar/free-kit/index.html b/avatar/free-kit/index.html
+index 88f3369..671eb50 100644
+--- a/avatar/free-kit/index.html
++++ b/avatar/free-kit/index.html
+@@ -30,6 +30,7 @@
+   </style>
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+   <script defer src="/utm-door.js"></script>
++  <script src="/sale-2212.js" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#main">Skip to content</a>
+@@ -88,6 +89,7 @@
+           <li><strong>Pro Personal ($19):</strong> make your own figures for personal use. Figure from rig placed nine joints on this sample. Results vary by model. <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=dortus-free-kit&amp;utm_medium=free-kit&amp;utm_campaign=gratis-kit-d&amp;option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="free-kit" data-umami-event-plek="lijst-pro">Pro on Gumroad</a></li>
+           <li><strong>Studio ($49):</strong> the same download with a commercial licence: sell the figures, prints and STLs you make, also on commission. <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&amp;utm_source=dortus-free-kit&amp;utm_medium=free-kit&amp;utm_campaign=gratis-kit-d&amp;utm_content=studio" data-umami-event="koop-gumroad-studio" data-umami-event-pagina="free-kit" data-umami-event-plek="lijst-studio">Studio on Gumroad</a></li>
+         </ul>
++        <p class="sale-xmas" style="margin-top: 0.8rem"><a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-gids&amp;utm_medium=free-kit&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="free-kit" data-umami-event-plek="xmas-30"><strong>Christmas sale: Click Joints Pro is 30% off on Gumroad through December 26.</strong></a></p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">Prices exclude tax. Sales tax or VAT is added at checkout where it applies.</p>
+         <p class="honest">No Blender? Want a figure like this of your own VRoid avatar? <a href="/avatar/" data-umami-event="naar-avatar" data-umami-event-pagina="free-kit" data-umami-event-plek="tekst">How it works</a>.</p>
+       </div>
+diff --git a/avatar/gids/mmd-model-3d-print/index.html b/avatar/gids/mmd-model-3d-print/index.html
+index 1db55b2..53967b5 100644
+--- a/avatar/gids/mmd-model-3d-print/index.html
++++ b/avatar/gids/mmd-model-3d-print/index.html
+@@ -47,6 +47,7 @@
+   </script>
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+   <script defer src="/utm-door.js"></script>
++  <script src="/sale-2212.js" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#main">Skip to content</a>
+@@ -154,6 +155,7 @@
+           <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-mmd&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-mmd">Get Click Joints Pro, $19</a>
+           <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-mmd-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="gids-mmd">Try the free Click Joints</a>
+         </div>
++        <p class="sale-xmas" style="margin-top: 0.8rem"><a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-gids&amp;utm_medium=mmd-model-3d-print&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="mmd-model-3d-print" data-umami-event-plek="xmas-30"><strong>Christmas sale: Click Joints Pro is 30% off on Gumroad through December 26.</strong></a></p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">Prices exclude tax. Sales tax or VAT is added at checkout where it applies.</p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">More: <a href="/avatar/">your avatar as a poseable figure</a>.</p>
+       </div>
+diff --git a/avatar/gids/vrchat-avatar-3d-print/index.html b/avatar/gids/vrchat-avatar-3d-print/index.html
+index 535ebe6..7a2119a 100644
+--- a/avatar/gids/vrchat-avatar-3d-print/index.html
++++ b/avatar/gids/vrchat-avatar-3d-print/index.html
+@@ -47,6 +47,7 @@
+   </script>
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+   <script defer src="/utm-door.js"></script>
++  <script src="/sale-2212.js" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#main">Skip to content</a>
+@@ -149,6 +150,7 @@
+           <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-vrchat&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-vrchat">Get Click Joints Pro, $19</a>
+           <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-vrchat-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="gids-vrchat">Try the free Click Joints</a>
+         </div>
++        <p class="sale-xmas" style="margin-top: 0.8rem"><a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-gids&amp;utm_medium=vrchat-avatar-3d-print&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="vrchat-avatar-3d-print" data-umami-event-plek="xmas-30"><strong>Christmas sale: Click Joints Pro is 30% off on Gumroad through December 26.</strong></a></p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">Prices exclude tax. Sales tax or VAT is added at checkout where it applies.</p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">Want to try your printer first? The <a href="/avatar/free-kit/" data-umami-event="gratis-kit-link" data-umami-event-pagina="gids-vrchat">free print kit of a VRoid figure</a> is a ready figure to print. <a href="/avatar/">See how it works</a>.</p>
+       </div>
+diff --git a/avatar/gids/vrchat-avatar-figure/index.html b/avatar/gids/vrchat-avatar-figure/index.html
+index fb8d3dd..81d6861 100644
+--- a/avatar/gids/vrchat-avatar-figure/index.html
++++ b/avatar/gids/vrchat-avatar-figure/index.html
+@@ -96,6 +96,7 @@
+   </script>
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+   <script defer src="/utm-door.js"></script>
++  <script src="/sale-2212.js" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#main">Skip to content</a>
+@@ -223,6 +224,7 @@
+           <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-vrchat-figure&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-vrchat-figure">Get Click Joints Pro, $19</a>
+           <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-vrchat-figure-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="gids-vrchat-figure">Try the free Click Joints</a>
+         </div>
++        <p class="sale-xmas" style="margin-top: 0.8rem"><a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-gids&amp;utm_medium=vrchat-avatar-figure&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="vrchat-avatar-figure" data-umami-event-plek="xmas-30"><strong>Christmas sale: Click Joints Pro is 30% off on Gumroad through December 26.</strong></a></p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">Prices exclude tax. Sales tax or VAT is added at checkout where it applies.</p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">More: <a href="/avatar/">your avatar as a poseable figure</a>.</p>
+         <div class="prose faq" style="margin-top: 2.2rem">
+diff --git a/avatar/gids/vrm-to-stl/index.html b/avatar/gids/vrm-to-stl/index.html
+index 276c154..001c37c 100644
+--- a/avatar/gids/vrm-to-stl/index.html
++++ b/avatar/gids/vrm-to-stl/index.html
+@@ -47,6 +47,7 @@
+   </script>
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+   <script defer src="/utm-door.js"></script>
++  <script src="/sale-2212.js" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#main">Skip to content</a>
+@@ -157,6 +158,7 @@
+           <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-vrm-stl&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-vrm-stl">Get Click Joints Pro, $19</a>
+           <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-vrm-stl-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="gids-vrm-stl">Try the free Click Joints</a>
+         </div>
++        <p class="sale-xmas" style="margin-top: 0.8rem"><a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-gids&amp;utm_medium=vrm-to-stl&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="vrm-to-stl" data-umami-event-plek="xmas-30"><strong>Christmas sale: Click Joints Pro is 30% off on Gumroad through December 26.</strong></a></p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">Prices exclude tax. Sales tax or VAT is added at checkout where it applies.</p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">More: <a href="/avatar/">your avatar as a poseable figure</a>.</p>
+       </div>
+diff --git a/avatar/gids/vroid-vrm-to-3d-print/index.html b/avatar/gids/vroid-vrm-to-3d-print/index.html
+index 2c3e791..d462818 100644
+--- a/avatar/gids/vroid-vrm-to-3d-print/index.html
++++ b/avatar/gids/vroid-vrm-to-3d-print/index.html
+@@ -50,6 +50,7 @@
+   </script>
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+   <script defer src="/utm-door.js"></script>
++  <script src="/sale-2212.js" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#main">Skip to content</a>
+@@ -152,6 +153,7 @@
+           <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-vroid&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-vroid">Get Click Joints Pro, $19</a>
+           <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-vroid-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="gids-vroid">Try the free Click Joints</a>
+         </div>
++        <p class="sale-xmas" style="margin-top: 0.8rem"><a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-gids&amp;utm_medium=vroid-vrm-to-3d-print&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="vroid-vrm-to-3d-print" data-umami-event-plek="xmas-30"><strong>Christmas sale: Click Joints Pro is 30% off on Gumroad through December 26.</strong></a></p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">Prices exclude tax. Sales tax or VAT is added at checkout where it applies.</p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">Want to try your printer first? The <a href="/avatar/free-kit/" data-umami-event="gratis-kit-link" data-umami-event-pagina="gids-vroid">free print kit of a VRoid figure</a> is a ready figure to print. <a href="/avatar/">See how it works</a>.</p>
+       </div>
+diff --git a/avatar/gids/vtuber-model-3d-print/index.html b/avatar/gids/vtuber-model-3d-print/index.html
+index 3620843..4bd62ba 100644
+--- a/avatar/gids/vtuber-model-3d-print/index.html
++++ b/avatar/gids/vtuber-model-3d-print/index.html
+@@ -47,6 +47,7 @@
+   </script>
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+   <script defer src="/utm-door.js"></script>
++  <script src="/sale-2212.js" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#main">Skip to content</a>
+@@ -156,6 +157,7 @@
+           <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-vtuber&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-vtuber">Get Click Joints Pro, $19</a>
+           <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-vtuber-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="gids-vtuber">Try the free Click Joints</a>
+         </div>
++        <p class="sale-xmas" style="margin-top: 0.8rem"><a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-gids&amp;utm_medium=vtuber-model-3d-print&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="vtuber-model-3d-print" data-umami-event-plek="xmas-30"><strong>Christmas sale: Click Joints Pro is 30% off on Gumroad through December 26.</strong></a></p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">Prices exclude tax. Sales tax or VAT is added at checkout where it applies.</p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">More: <a href="/avatar/">your avatar as a poseable figure</a>.</p>
+       </div>
+diff --git a/avatar/vroid-figure/index.html b/avatar/vroid-figure/index.html
+index f92a757..17c6f70 100644
+--- a/avatar/vroid-figure/index.html
++++ b/avatar/vroid-figure/index.html
+@@ -92,6 +92,7 @@
+   </script>
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+   <script defer src="/utm-door.js"></script>
++  <script src="/sale-2212.js" defer></script>
+   <link rel="stylesheet" href="/avatar/figure-view.css" />
+   <script defer src="/avatar/figure-view.js"></script>
+ </head>
+@@ -132,6 +133,7 @@
+         <div class="avatar-actions">
+           <div class="actions-row"><a class="btn btn-light" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-vroid-figure&amp;utm_medium=landing&amp;utm_campaign=hero" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="vroid-figure" data-umami-event-plek="hero">Get Pro · $19 <span aria-hidden="true">→</span></a>
+           <a class="btn trial" href="/avatar/free-kit/" data-umami-event="gratis-kit-link" data-umami-event-pagina="vroid-figure" data-umami-event-plek="hero">Free kit (the one in school uniform)</a></div>
++          <p class="sale-xmas" style="margin-top: 0.8rem"><a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-gids&amp;utm_medium=vroid-figure&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="vroid-figure" data-umami-event-plek="xmas-30"><strong>Christmas sale: Click Joints Pro is 30% off on Gumroad through December 26.</strong></a></p>
+           <p>Personal · One payment · Pro 1.x updates included. Prices exclude tax. Sales tax or VAT is added at checkout where it applies. <a href="/click-joints/#compare">Compare licences</a></p>
+           <p>Results vary by rig. Check every joint before printing.</p>
+           <div class="more-links"><a class="btn btn-line" href="#ways">Other ways, free too</a> </div>
+diff --git a/click-joints/free/index.html b/click-joints/free/index.html
+index a278815..01e1367 100644
+--- a/click-joints/free/index.html
++++ b/click-joints/free/index.html
+@@ -23,6 +23,7 @@
+   <style>.prose ol { padding-left: 1.6rem; margin: 0 0 1rem; } .prose ol li { margin-bottom: 0.5rem; }</style>
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+   <script defer src="/utm-door.js"></script>
++  <script src="/sale-2212.js" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#main">Skip to content</a>
+@@ -88,6 +89,7 @@
+           <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gratis-hulp&amp;utm_medium=click-joints&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gratis-hulp" data-umami-event-plek="gratis-hulp">Get Click Joints Pro, $19</a>
+           <a class="btn btn-line" href="/click-joints/#pro-demo" data-umami-event="gids-demo" data-umami-event-pagina="gratis-hulp">Not sure? Send us your character first</a>
+         </div>
++        <p class="sale-xmas" style="margin-top: 0.8rem"><a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-gids&amp;utm_medium=free&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="free" data-umami-event-plek="xmas-30"><strong>Christmas sale: Click Joints Pro is 30% off on Gumroad through December 26.</strong></a></p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">$19 once, for your own figures. 14-day money back guarantee on Gumroad. Price excludes tax.</p>
+       </div>
+     </section>
+diff --git a/click-joints/gids/ai-3d-model-poseable/index.html b/click-joints/gids/ai-3d-model-poseable/index.html
+index f7f6cb5..ebd0e5a 100644
+--- a/click-joints/gids/ai-3d-model-poseable/index.html
++++ b/click-joints/gids/ai-3d-model-poseable/index.html
+@@ -46,6 +46,7 @@
+   </script>
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+   <script defer src="/utm-door.js"></script>
++  <script src="/sale-2212.js" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#main">Skip to content</a>
+@@ -151,6 +152,7 @@
+           <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=gids-ai3d&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="gids-ai3d">Try the free Click Joints</a>
+           <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=gids-ai3d&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-ai3d">Get Click Joints Pro, $19</a>
+         </div>
++        <p class="sale-xmas" style="margin-top: 0.8rem"><a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-gids&amp;utm_medium=ai-3d-model-poseable&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="ai-3d-model-poseable" data-umami-event-plek="xmas-30"><strong>Christmas sale: Click Joints Pro is 30% off on Gumroad through December 26.</strong></a></p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">Prices exclude tax. Sales tax or VAT is added at checkout where it applies.</p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">Pro: hinges with end stops, Figure from rig for a rigged character, and fit test buttons. More guides: <a href="/click-joints/gids/articulated-figure-3d-print-blender/">articulated figure from any rig</a>, <a href="/click-joints/gids/make-model-poseable-3d-print/">how to make a 3D model poseable</a>, <a href="/avatar/gids/vroid-vrm-to-3d-print/">VRoid to 3D print</a>.</p>
+       </div>
+diff --git a/click-joints/gids/articulated-figure-3d-print-blender/index.html b/click-joints/gids/articulated-figure-3d-print-blender/index.html
+index 69c70b3..ea8dda4 100644
+--- a/click-joints/gids/articulated-figure-3d-print-blender/index.html
++++ b/click-joints/gids/articulated-figure-3d-print-blender/index.html
+@@ -45,6 +45,7 @@
+   </script>
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+   <script defer src="/utm-door.js"></script>
++  <script src="/sale-2212.js" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#main">Skip to content</a>
+@@ -157,6 +158,7 @@
+           <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-articulated&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-articulated">Get Click Joints Pro, $19</a>
+           <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-articulated-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="gids-articulated">Try the free Click Joints</a>
+         </div>
++        <p class="sale-xmas" style="margin-top: 0.8rem"><a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-gids&amp;utm_medium=articulated-figure-3d-print-blender&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="articulated-figure-3d-print-blender" data-umami-event-plek="xmas-30"><strong>Christmas sale: Click Joints Pro is 30% off on Gumroad through December 26.</strong></a></p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">Prices exclude tax. Sales tax or VAT is added at checkout where it applies.</p>
+       </div>
+     </section>
+diff --git a/click-joints/gids/ball-joint-3d-print-blender/index.html b/click-joints/gids/ball-joint-3d-print-blender/index.html
+index 2ab69af..0830a9b 100644
+--- a/click-joints/gids/ball-joint-3d-print-blender/index.html
++++ b/click-joints/gids/ball-joint-3d-print-blender/index.html
+@@ -45,6 +45,7 @@
+   </script>
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+   <script defer src="/utm-door.js"></script>
++  <script src="/sale-2212.js" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#main">Skip to content</a>
+@@ -155,6 +156,7 @@
+           <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-ball-joint&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-ball-joint">Get Click Joints Pro, $19</a>
+           <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-ball-joint-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="gids-ball-joint">Try the free Click Joints</a>
+         </div>
++        <p class="sale-xmas" style="margin-top: 0.8rem"><a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-gids&amp;utm_medium=ball-joint-3d-print-blender&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="ball-joint-3d-print-blender" data-umami-event-plek="xmas-30"><strong>Christmas sale: Click Joints Pro is 30% off on Gumroad through December 26.</strong></a></p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">Prices exclude tax. Sales tax or VAT is added at checkout where it applies.</p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">Free: ball and pin joints, one at a time. Pro: hinges with end stops, Figure from rig for a rigged character, and Fit test buttons that build a test strip in Blender.</p>
+       </div>
+diff --git a/click-joints/gids/hinge-joint-3d-print-blender/index.html b/click-joints/gids/hinge-joint-3d-print-blender/index.html
+index b3f755e..c977432 100644
+--- a/click-joints/gids/hinge-joint-3d-print-blender/index.html
++++ b/click-joints/gids/hinge-joint-3d-print-blender/index.html
+@@ -45,6 +45,7 @@
+   </script>
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+   <script defer src="/utm-door.js"></script>
++  <script src="/sale-2212.js" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#main">Skip to content</a>
+@@ -150,6 +151,7 @@
+           <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-hinge&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-hinge">Get Click Joints Pro, $19</a>
+           <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-hinge-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="gids-hinge">Try the free Click Joints</a>
+         </div>
++        <p class="sale-xmas" style="margin-top: 0.8rem"><a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-gids&amp;utm_medium=hinge-joint-3d-print-blender&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="hinge-joint-3d-print-blender" data-umami-event-plek="xmas-30"><strong>Christmas sale: Click Joints Pro is 30% off on Gumroad through December 26.</strong></a></p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">Prices exclude tax. Sales tax or VAT is added at checkout where it applies.</p>
+       </div>
+     </section>
+diff --git a/click-joints/gids/make-model-poseable-3d-print/index.html b/click-joints/gids/make-model-poseable-3d-print/index.html
+index 73114c6..bb07029 100644
+--- a/click-joints/gids/make-model-poseable-3d-print/index.html
++++ b/click-joints/gids/make-model-poseable-3d-print/index.html
+@@ -45,6 +45,7 @@
+   </script>
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+   <script defer src="/utm-door.js"></script>
++  <script src="/sale-2212.js" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#main">Skip to content</a>
+@@ -160,6 +161,7 @@
+           <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-poseable&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-poseable">Get Click Joints Pro, $19</a>
+           <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-poseable-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="gids-poseable">Try the free Click Joints</a>
+         </div>
++        <p class="sale-xmas" style="margin-top: 0.8rem"><a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-gids&amp;utm_medium=make-model-poseable-3d-print&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="make-model-poseable-3d-print" data-umami-event-plek="xmas-30"><strong>Christmas sale: Click Joints Pro is 30% off on Gumroad through December 26.</strong></a></p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">Prices exclude tax. Sales tax or VAT is added at checkout where it applies.</p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">Free: ball and pin joints, one at a time. Pro: hinges with end stops, Figure from rig for a rigged character, and Fit test buttons that build a test strip in Blender.</p>
+       </div>
+diff --git a/click-joints/gids/mixamo-character-3d-print/index.html b/click-joints/gids/mixamo-character-3d-print/index.html
+index 627a010..a861f49 100644
+--- a/click-joints/gids/mixamo-character-3d-print/index.html
++++ b/click-joints/gids/mixamo-character-3d-print/index.html
+@@ -99,6 +99,7 @@
+   </script>
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+   <script defer src="/utm-door.js"></script>
++  <script src="/sale-2212.js" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#main">Skip to content</a>
+@@ -215,6 +216,7 @@
+           <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=gids-mixamo&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-mixamo">Get Click Joints Pro, $19</a>
+           <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=gids-mixamo&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="gids-mixamo">Try the free Click Joints</a>
+         </div>
++        <p class="sale-xmas" style="margin-top: 0.8rem"><a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-gids&amp;utm_medium=mixamo-character-3d-print&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="mixamo-character-3d-print" data-umami-event-plek="xmas-30"><strong>Christmas sale: Click Joints Pro is 30% off on Gumroad through December 26.</strong></a></p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">Prices exclude tax. Sales tax or VAT is added at checkout where it applies.</p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">Free: ball and pin joints, one at a time. Pro: hinges with end stops, Figure from rig for a rigged character, and Fit test buttons that build a test strip in Blender.</p>
+         <div class="prose faq" style="margin-top: 2.2rem">
+diff --git a/click-joints/gids/print-in-place-joints/index.html b/click-joints/gids/print-in-place-joints/index.html
+index 150fa02..52c2ea8 100644
+--- a/click-joints/gids/print-in-place-joints/index.html
++++ b/click-joints/gids/print-in-place-joints/index.html
+@@ -47,6 +47,7 @@
+   </script>
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+   <script defer src="/utm-door.js"></script>
++  <script src="/sale-2212.js" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#main">Skip to content</a>
+@@ -163,6 +164,7 @@
+           <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-print-in-place&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-print-in-place">Get Click Joints Pro, $19</a>
+           <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-print-in-place-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="gids-print-in-place">Try the free Click Joints</a>
+         </div>
++        <p class="sale-xmas" style="margin-top: 0.8rem"><a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-gids&amp;utm_medium=print-in-place-joints&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="print-in-place-joints" data-umami-event-plek="xmas-30"><strong>Christmas sale: Click Joints Pro is 30% off on Gumroad through December 26.</strong></a></p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">Prices exclude tax. Sales tax or VAT is added at checkout where it applies.</p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">Free: ball and pin joints, one at a time. Pro: hinges with end stops, Figure from rig for a rigged character, and Fit test buttons that build a test strip in Blender.</p>
+       </div>
+diff --git a/click-joints/merch/index.html b/click-joints/merch/index.html
+index 2383e7c..32ad730 100644
+--- a/click-joints/merch/index.html
++++ b/click-joints/merch/index.html
+@@ -66,6 +66,7 @@
+   </script>
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+   <script defer src="/utm-door.js"></script>
++  <script src="/sale-2212.js" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#main">Skip to content</a>
+@@ -98,6 +99,7 @@
+             <a class="btn btn-primary" href="mailto:thijs@dortus.com?subject=Pro%20demo&amp;body=Hi%2C%0D%0A%0D%0AMy%20character%20%28attached%2C%20or%20a%20download%20link%29%3A%0D%0A%0D%0AI%20want%20to%20sell%20it%20as%20a%20figure%20to%20my%20fans.%20Where%20they%20know%20me%20from%3A%0D%0A" data-umami-event="pro-demo-mail" data-umami-event-pagina="merch" data-umami-event-plek="hero">Try it free on my character <span class="arrow" aria-hidden="true">&rarr;</span></a>
+             <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&amp;utm_source=merch_page&amp;utm_medium=click-joints&amp;utm_campaign=studio&amp;utm_content=hero" data-umami-event="koop-gumroad-studio" data-umami-event-pagina="merch" data-umami-event-plek="hero">Get Studio, $49 once</a>
+           </div>
++          <p class="sale-xmas" style="margin-top: 0.8rem"><a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&amp;utm_source=dortus-kerst-gids&amp;utm_medium=merch&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-studio" data-umami-event-pagina="merch" data-umami-event-plek="xmas-30"><strong>Christmas sale: Click Joints Pro is 30% off on Gumroad through December 26.</strong></a></p>
+           <p style="margin-top: 0.8rem; font-size: 0.9rem">Prices exclude tax. Sales tax or VAT is added at checkout where it applies.</p>
+         </div>
+         <div class="merch-fig">
+diff --git a/click-joints/vroid/index.html b/click-joints/vroid/index.html
+index 203f27c..b7fd7e4 100644
+--- a/click-joints/vroid/index.html
++++ b/click-joints/vroid/index.html
+@@ -103,6 +103,7 @@
+   </script>
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+   <script defer src="/utm-door.js"></script>
++  <script src="/sale-2212.js" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#main">Skip to content</a>
+@@ -196,6 +197,7 @@
+           <a class="btn btn-primary" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=vroid-gids&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="vroid-gids">Get the free Click Joints <span class="arrow" aria-hidden="true">&rarr;</span></a>
+           <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=vroid-gids&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="vroid-gids">Get Click Joints Pro, $19</a>
+         </div>
++        <p class="sale-xmas" style="margin-top: 0.8rem"><a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-gids&amp;utm_medium=vroid&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="vroid" data-umami-event-plek="xmas-30"><strong>Christmas sale: Click Joints Pro is 30% off on Gumroad through December 26.</strong></a></p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">Prices exclude tax. Sales tax or VAT is added at checkout where it applies.</p>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">Want to test your printer first? The <a href="/avatar/free-kit/" data-umami-event="gratis-kit-link" data-umami-event-pagina="vroid-gids">free print kit of a VRoid sample figure</a> is a ready figure to print. Already have a .vrm? See <a href="/avatar/gids/vroid-vrm-to-3d-print/">how to 3D print your VRoid or VRM avatar</a>, with tips for thin hair and clothes. 日本語: <a href="/ja/click-joints/vroid/" lang="ja" hreflang="ja">VRoid Studioから可動フィギュアへ</a>. 中文: <a href="/zh-hans/avatar/" lang="zh-Hans" hreflang="zh-Hans">简体</a>, <a href="/zh-hant/avatar/" lang="zh-Hant" hreflang="zh-Hant">繁體</a>. 한국어: <a href="/ko/avatar/" lang="ko" hreflang="ko">아바타를 관절 피규어로</a>.</p>
+ 
+diff --git a/tt/index.html b/tt/index.html
+index 9302266..beab3cb 100644
+--- a/tt/index.html
++++ b/tt/index.html
+@@ -16,6 +16,7 @@
+   <link rel="stylesheet" href="/styles.css" />
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+   <script defer src="/utm-door.js"></script>
++  <script src="/sale-2212.js" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#main">Skip to content</a>
+@@ -39,6 +40,7 @@
+           <a class="btn btn-light" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=tiktok&amp;utm_medium=landing&amp;utm_campaign=top">Get Click Joints Pro, $19 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+           <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/">Try the free version first</a>
+         </div>
++        <p class="sale-xmas" style="margin-top: 0.8rem"><a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-gids&amp;utm_medium=tt&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="tt" data-umami-event-plek="xmas-30"><strong>Christmas sale: Click Joints Pro is 30% off on Gumroad through December 26.</strong></a></p>
+         <p class="small" style="margin: 0.7rem 0 0">Prices exclude tax. Sales tax or VAT is added at checkout where it applies. Works in Blender 4.2 or newer. We recommend 4.5 or newer: in 4.2 Pro can skip many joints.</p>
+         <p class="lede enter enter-3" style="margin-top: 1rem">Made your avatar in VRoid Studio, also the one you wear in VRChat? <a href="/avatar/?utm_source=tiktok&amp;utm_medium=avatar&amp;utm_campaign=tt-landing">See what Pro does with your avatar</a>, or <a href="/avatar/free-kit/?utm_source=tiktok&amp;utm_medium=avatar&amp;utm_campaign=tt-landing">download the free print kit</a> of a VRoid sample figure (CC0).</p>
+         <figure class="frame enter enter-3" style="margin: 2.4rem 0 0">

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-m8-20261223T053206",
+   "namespace": "dortus",
+   "value": "Gumroad: gewone curl op products/search (JSON) en product_reviews?product_id=..&page=1 geeft teller, cijfer en datum per beoordeling zonder 429 bij 3 tot 7 seconden tussenpauze; Jinxxy geeft met curl alleen hartjes. Klachten na een Blender-versie zijn het beste gat-signaal.",
+   "tags": [
+    "m8"
+   ],
+   "createdAt": 1798003927606,
+   "updatedAt": 1798003927606
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-M15-20261223T055322",
+   "namespace": "dortus",
+   "value": "Click Bind: de schoen scheurt bij VRoid waarschijnlijk doordat vloerbot Position (onder Root > Global) niet wordt overgeslagen in hulp.py; nieuwkomers met dezelfde belofte verkopen ook bijna niets, alleen Adaptive Auto Skinning wel",
+   "tags": [
+    "M15"
+   ],
+   "createdAt": 1798005203216,
+   "updatedAt": 1798005203216
+  }
+ ]
+}

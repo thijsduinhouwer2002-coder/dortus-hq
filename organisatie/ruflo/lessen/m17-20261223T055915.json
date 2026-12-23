@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-m17-20261223T055915",
+   "namespace": "dortus",
+   "value": "Click Bind 0.2.4: extensie-zip bouwen en valideren kan zonder Blender te starten met blender_ext.py uit bl_pkg/cli en gewone Python; proef/bron_gelijk.py bewijst dat twee zips dezelfde code hebben; intern commentaar hoort in notities-0.2.3.md, nooit in click_bind/",
+   "tags": [
+    "m17"
+   ],
+   "createdAt": 1798005556246,
+   "updatedAt": 1798005556246
+  }
+ ]
+}

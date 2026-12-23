@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-M12-20261223T054048",
+   "namespace": "dortus",
+   "value": "magictools: eerst een eerlijke gamezin op /click-bind/, dan de aanvraag; AGENTS.md daar bevat de echte regels; Click Bind max 4 botten = standaard in glTF-export, Unity en Unreal; import in engine nog niet getest",
+   "tags": [
+    "M12"
+   ],
+   "createdAt": 1798004451812,
+   "updatedAt": 1798004451812
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V1b-20261223T054638",
+   "namespace": "dortus",
+   "value": "Transfer Weights via het Weight Paint-menu heeft omgewisselde velden: Source=By Name, Destination=All Layers; bone heat telt achterkanten niet als blokkade",
+   "tags": [
+    "V1b"
+   ],
+   "createdAt": 1798004798980,
+   "updatedAt": 1798004798980
+  }
+ ]
+}

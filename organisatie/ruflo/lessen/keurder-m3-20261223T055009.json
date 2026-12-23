@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-m3-20261223T055009",
+   "namespace": "dortus",
+   "value": "Blender-hulptekst: Select Non Manifold voegt standaard toe (eerst Alt+A), Voxel Size rekent in meshmaat (ook armature-schaal toepassen), Transfer Mesh Data opent eerst een keuzelijst",
+   "tags": [
+    "keurder-m3"
+   ],
+   "createdAt": 1798005010252,
+   "updatedAt": 1798005010252
+  }
+ ]
+}
