@@ -32,6 +32,17 @@ describe.skipIf(!existsSync(`${folder}bestanden`))("echte figuren", () => {
       }
       expect(s.material).toBeLessThan(figure.materials.length);
     }
+    if (figure.format.startsWith("vrm")) {
+      const toons = figure.materials.flatMap((m) => m.toon ?? []);
+      expect(toons.length).toBeGreaterThan(0);
+      for (const { toony, shift, shade } of toons) {
+        expect(toony).toBeGreaterThanOrEqual(0);
+        expect(toony).toBeLessThanOrEqual(1);
+        expect(Math.abs(shift)).toBeLessThanOrEqual(2);
+        expect(shade.every((c) => c >= 0 && c <= 1)).toBe(true);
+      }
+      expect(toons.some((t) => t.shadeImage)).toBe(true);
+    }
     figure.bones.forEach((bone, i) => expect(bone.parent).toBeLessThan(i));
   });
 });

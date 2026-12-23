@@ -48,10 +48,22 @@ export type Material = {
   /** Rood, groen, blauw en dekking, van 0 tot 1, lineair zoals in glTF. */
   color: [number, number, number, number];
   /** Plaatje als PNG of JPG, zoals het in het bestand zat. */
-  image?: { mime: string; data: Uint8Array };
+  image?: Picture;
   alpha: "opaque" | "mask" | "blend";
   doubleSided: boolean;
+  toon?: Toon;
 };
+
+/** Tekenfilmschaduw (MToon) in de maten van VRM 1: kleuren lineair, breedte in meters. */
+export type Toon = {
+  shade: [number, number, number];
+  shadeImage?: Picture;
+  shift: number;
+  toony: number;
+  outline?: { width: number; color: [number, number, number] };
+};
+
+export type Picture = { mime: string; data: Uint8Array };
 
 export type Figure = {
   name: string;

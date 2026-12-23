@@ -1,4 +1,4 @@
-import type { Bone, Figure, Material, Surface } from "../model";
+import type { Bone, Figure, Material, Picture, Surface, Toon } from "../model";
 import { recogniseAll } from "./bones";
 import { kindOf } from "./kind";
 import { compose, identity, movePoint, multiply, turnPoint, type Matrix } from "./matrix";
@@ -93,7 +93,7 @@ export function readGlb(file: Uint8Array, name: string): Figure {
     recogniseAll(bones).forEach((human, i) => (bones[i]!.human = human));
   }
 
-  const materials = (json.materials ?? []).map((m: Json) => readMaterial(json, bin, m)) as Material[];
+  const materials = (json.materials ?? []).map((m: Json, i: number) => readMaterial(json, bin, m, vrm0?.materialProperties?.[i])) as Material[];
   const plain = materials.length;
 
   const surfaces: Surface[] = [];
@@ -206,16 +206,50 @@ function finishNormals(p: Float32Array, n: Float32Array, indices: Uint32Array, m
   }
 }
 
-function readMaterial(json: Json, bin: Uint8Array, m: Json): Material {
+function readMaterial(json: Json, bin: Uint8Array, m: Json, old?: Json): Material {
   const pbr = m.pbrMetallicRoughness ?? {};
-  const source = json.textures?.[pbr.baseColorTexture?.index]?.source;
-  const picture = source === undefined ? undefined : json.images[source];
-  const b = picture?.bufferView === undefined ? undefined : json.bufferViews[picture.bufferView];
   return {
     name: m.name ?? "Material",
     color: pbr.baseColorFactor ?? [1, 1, 1, 1],
-    image: b && { mime: picture.mimeType ?? "image/png", data: bin.slice(b.byteOffset ?? 0, (b.byteOffset ?? 0) + b.byteLength) },
+    image: readPicture(json, bin, pbr.baseColorTexture?.index),
     alpha: m.alphaMode === "BLEND" ? "blend" : m.alphaMode === "MASK" ? "mask" : "opaque",
     doubleSided: m.doubleSided ?? false,
+    toon: readToon(json, bin, m, old),
+  };
+}
+
+function readPicture(json: Json, bin: Uint8Array, texture: number | undefined): Picture | undefined {
+  const picture = json.images?.[json.textures?.[texture ?? -1]?.source];
+  const b = json.bufferViews?.[picture?.bufferView];
+  if (!b) return undefined;
+  const start = b.byteOffset ?? 0;
+  return { mime: picture.mimeType ?? "image/png", data: bin.slice(start, start + b.byteLength) };
+}
+
+function readToon(json: Json, bin: Uint8Array, m: Json, old?: Json): Toon | undefined {
+  const mtoon = m.extensions?.VRMC_materials_mtoon;
+  if (mtoon) {
+    return {
+      shade: mtoon.shadeColorFactor ?? [0, 0, 0],
+      shadeImage: readPicture(json, bin, mtoon.shadeMultiplyTexture?.index),
+      shift: mtoon.shadingShiftFactor ?? 0,
+      toony: mtoon.shadingToonyFactor ?? 0.9,
+      outline: mtoon.outlineWidthMode === "worldCoordinates" && mtoon.outlineWidthFactor > 0
+        ? { width: mtoon.outlineWidthFactor, color: mtoon.outlineColorFactor ?? [0, 0, 0] } : undefined,
+    };
+  }
+  if (old?.shader !== "VRM/MToon") return undefined;
+  // VRM 0 bewaart dezelfde stof met andere getallen: kleuren in sRGB en breedte in centimeters.
+  const { floatProperties: f = {}, vectorProperties: v = {}, textureProperties: t = {} } = old;
+  const linear = (color: number[] = [0, 0, 0]) =>
+    color.slice(0, 3).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)) as [number, number, number];
+  const shift = f._ShadeShift ?? 0, sharp = f._ShadeToony ?? 0.9;
+  const toony = sharp + (1 - sharp) * (0.5 + 0.5 * shift);
+  return {
+    shade: linear(v._ShadeColor),
+    shadeImage: readPicture(json, bin, t._ShadeTexture),
+    shift: -shift - (1 - toony),
+    toony,
+    outline: f._OutlineWidthMode === 1 && f._OutlineWidth > 0 ? { width: f._OutlineWidth * 0.01, color: linear(v._OutlineColor) } : undefined,
   };
 }

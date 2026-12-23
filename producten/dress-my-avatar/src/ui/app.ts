@@ -21,7 +21,7 @@ const TEXT: Record<Slot, { label: string; hint: string }> = {
 
 /** Rekent buiten beeld, zodat de pagina blijft reageren. Plaatjes blijven hier. */
 function fitAside(avatar: Figure, garment: Figure): Promise<Fitted> {
-  const bare = (figure: Figure): Figure => ({ ...figure, materials: figure.materials.map(({ image: _, ...rest }) => rest) });
+  const bare = (figure: Figure): Figure => ({ ...figure, materials: figure.materials.map(({ image: _, toon: __, ...rest }) => rest) });
   const worker = new FitWorker();
   return new Promise<Fitted>((resolve, reject) => {
     worker.onmessage = ({ data }: MessageEvent<Answer>) => ("fitted" in data ? resolve(data.fitted) : reject(new Error(data.error)));
