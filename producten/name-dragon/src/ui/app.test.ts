@@ -11,6 +11,7 @@ test("de bestandsnaam is veilig en herkenbaar", () => {
 
 test("de maat waarschuwt als hij niet op een groot bed past", () => {
   expect(sizeText([172, 153, 34], 401)).toBe("40 cm long. Prints curled up: 172 × 153 mm.");
+  expect(sizeText([179, 154, 34], 450)).toContain("Too big for a 180 mm bed");
   expect(sizeText([180, 254, 34], 900)).toContain("Too big for a 256 mm bed");
 });
 

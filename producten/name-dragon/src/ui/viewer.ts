@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Dragon } from "../shape";
-import { anglesAt, poseFrom, settle, straightHeading } from "./pose";
+import { anglesAt, poseFrom, readingHeading, settle, straightHeading } from "./pose";
 
 export type Poser = (dragon: Dragon, angles: number[]) => Record<string, ArrayLike<number>>;
 type Frame = { center: THREE.Vector3; half: THREE.Vector3 };
@@ -25,6 +25,7 @@ export class Viewer {
   private model: Dragon | undefined;
   private poser: Poser = () => ({});
   private heading = 0;
+  private reading = 0;
   private printed: Frame = { center: new THREE.Vector3(), half: new THREE.Vector3(50, 50, 10) };
   private stretched: Frame = this.printed;
   private frame = 0;
@@ -95,6 +96,7 @@ export class Viewer {
 
     const straight = poseFrom(poser(model, model.joints.map(() => 0)));
     this.heading = straightHeading(model, straight);
+    this.reading = readingHeading(model);
     this.printed = this.frameAt(0);
     this.stretched = this.frameAt(1);
     this.placeSun();
@@ -149,9 +151,10 @@ export class Viewer {
     const half = this.printed.half.clone().lerp(this.stretched.half, t);
     // Op een smal scherm ligt een lange draak schuin de diepte in, dan blijft hij groot.
     const narrow = this.camera.aspect < 1;
-    const direction = new THREE.Vector3(-0.22, -1, 1.15)
-      .lerp(narrow ? new THREE.Vector3(-0.62, -0.62, 0.95) : new THREE.Vector3(-0.22, -1, 0.95), t)
-      .normalize();
+    // In de printstand kijkt de camera zo dat de naam rechtop staat.
+    const side = THREE.MathUtils.lerp(this.reading, narrow ? -Math.PI / 4 : -0.22, t);
+    const height = THREE.MathUtils.lerp(1.15, 0.95, t);
+    const direction = new THREE.Vector3(Math.sin(side), -Math.cos(side), height).normalize();
     this.camera.position.copy(center).add(direction);
     this.camera.lookAt(center);
     this.camera.updateMatrixWorld();

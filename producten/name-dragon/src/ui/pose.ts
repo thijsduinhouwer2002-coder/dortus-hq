@@ -72,3 +72,19 @@ export function settle(dragon: Dragon, pose: Pose, angles: number[], heading: nu
     .multiply(new Matrix4().makeRotationZ(-(heading + mean) * strength))
     .multiply(new Matrix4().makeTranslation(-now.x, -now.y, 0));
 }
+
+/** Richting waarin je de naam leest in de printstand, in radialen. Zonder letters gewoon naar rechts. */
+export function readingHeading({ joints }: Dragon): number {
+  let x = 0;
+  let y = 0;
+  joints.forEach((joint, i) => {
+    const next = joints[i + 1];
+    if (!next || !joint.part.startsWith("Letter")) return;
+    const dx = next.origin[0] - joint.origin[0];
+    const dy = next.origin[1] - joint.origin[1];
+    const length = Math.hypot(dx, dy) || 1;
+    x += dx / length;
+    y += dy / length;
+  });
+  return Math.hypot(x, y) < 1e-6 ? 0 : Math.atan2(y, x);
+}

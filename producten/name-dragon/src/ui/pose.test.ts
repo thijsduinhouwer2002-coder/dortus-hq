@@ -2,7 +2,7 @@ import { Vector3 } from "three";
 import { expect, test } from "vitest";
 import { createDragon, poseDragon } from "../shape";
 import { defaultValues } from "../model";
-import { anglesAt, poseFrom, settle, straightHeading, waveAngles, type Pose } from "./pose";
+import { anglesAt, poseFrom, readingHeading, settle, straightHeading, waveAngles, type Pose } from "./pose";
 
 const generator = createDragon("EMMA");
 const dragon = generator.build(defaultValues({ ...generator }));
@@ -50,4 +50,11 @@ test("de draak blijft op dezelfde plek", () => {
   const middle = (points: Vector3[]) => points.reduce((sum, p) => sum.add(p), new Vector3()).divideScalar(points.length);
   const home = middle(spots(poseAt(0, 0)));
   for (const t of moments) expect(middle(spots(poseAt(t, 1))).distanceTo(home)).toBeLessThan(1e-6);
+});
+
+test("de leesrichting volgt de letters in de printstand", () => {
+  const first = joints.find((j) => j.part === "Letter 1")!.origin;
+  const last = joints.find((j) => j.part === "Letter 4")!.origin;
+  const along = Math.atan2(last[1] - first[1], last[0] - first[0]);
+  expect(Math.cos(readingHeading(dragon) - along)).toBeGreaterThan(0.95);
 });

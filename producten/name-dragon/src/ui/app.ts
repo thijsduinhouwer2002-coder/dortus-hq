@@ -61,6 +61,8 @@ export function startApp(host: HTMLElement): void {
   let saveWhenReady = false;
   let timer = 0;
   let ready = false;
+  /** De uitleg onder het naamveld gaat over tekens die zijn weggevallen. */
+  let dropped = false;
   const values: Values = {};
 
   const stage = element("section", { className: "stage", ariaLabel: "3D preview" });
@@ -187,7 +189,10 @@ export function startApp(host: HTMLElement): void {
     }
     // Blijf uitleggen wat er wegviel, ook als je gewoon doortypt.
     const problem = nameHint(typed);
-    if (problem || clean.length < name.length) hint.textContent = problem;
+    if (problem || !dropped || clean.length < name.length) {
+      hint.textContent = problem;
+      dropped = problem !== "" && clean.trim() !== "";
+    }
     if (clean === name) return;
     name = clean;
     if (ready) schedule();
@@ -274,7 +279,9 @@ export function nameHint(typed: string): string {
 /** Lengte en hoeveel plek hij op het printbed inneemt. */
 export function sizeText([width, depth]: [number, number, number], length: number): string {
   const text = `${Math.round(length / 10)} cm long. Prints curled up: ${Math.round(width)} × ${Math.round(depth)} mm.`;
-  return Math.max(width, depth) > 250 ? `${text} Too big for a 256 mm bed.` : text;
+  const longest = Math.max(width, depth);
+  if (longest > 250) return `${text} Too big for a 256 mm bed.`;
+  return longest > 176 ? `${text} Too big for a 180 mm bed.` : text;
 }
 
 /**
