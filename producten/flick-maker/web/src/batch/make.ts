@@ -1,30 +1,26 @@
-import { checkModel } from "../check";
-import { build, grips, NameTooLong, type Flick, type Options } from "../kern";
-import { makeGrip } from "../kern/grip";
-import { numberedFileName } from "./names";
+import { files, flavor } from "#flavor";
+import { Failed, type MadeFile } from "../flavor/result";
+import { NameTooLong } from "../kern/core";
+import type { Options } from "../kern/types";
+import { cannotPrint, numberedFileName } from "./names";
 import { ZipWriter } from "./zip";
 
 export type Skipped = { name: string; reason: string };
 export type BatchResult = { zip: Blob; made: number; skipped: Skipped[] };
 
-/** Bij een losse greep staat de naam op de greep. De kling is dan voor iedereen gelijk en zit er één keer in. */
-export const BLADE_FILE = "blade-for-every-handle.stl";
-
 export type BatchOptions = Omit<Options, "text">;
-/** Eén bestand maken: dat van een naam, of zonder naam de kling die bij elke greep hoort. */
-export type Task = { name?: string; options: BatchOptions };
-export type TaskResult = { bytes: Uint8Array<ArrayBuffer> } | { reason: string };
+export type Task = { name: string; options: BatchOptions };
+export type TaskResult = { files: MadeFile[] } | { reason: string };
 
-/** Een fout met een uitleg die zo op het scherm mag. */
-class Refused extends Error {}
-
-/** Elk bestand krijgt dezelfde controle als bij één naam. Gooit nooit een fout. */
+/** De bestanden van één naam, met dezelfde keuring als bij één naam op het scherm. Gooit nooit een fout. */
 export function runTask({ name, options }: Task): TaskResult {
+  const wrong = cannotPrint(name);
+  if (wrong) return { reason: wrong };
   try {
-    const flick = build({ ...options, text: name ?? "" });
-    if (name === undefined) return { bytes: checkedFile(flick) };
-    if (flick.skipped.length > 0) throw new Refused(`${flick.skipped.join(" ")} can't go on the handle`);
-    return { bytes: flick.grip ? gripFile(flick) : checkedFile(flick) };
+    const made = files({ ...options, text: name });
+    // Op het scherm zie je dat de naam ontbreekt, in een zip met twintig bestanden niet.
+    if (made.view?.nameless) return { reason: `Too long for this ${flavor.nameOn}` };
+    return { files: made.files };
   } catch (error) {
     return { reason: explain(error) };
   }
@@ -43,11 +39,10 @@ export async function makeBatch(
   const writer = new ZipWriter();
   const rows = [["File", "Name", "Result"]];
   const skipped: Skipped[] = [];
-  const loose = options.grip !== grips[0]!.id;
-  const blade = loose ? await run({ options }) : undefined;
-  let done = 0, bladeAdded = false;
+  const shared = new Set<string>();
+  let done = 0;
   const results = names.map(async (name) => {
-    const result = blade && "reason" in blade ? blade : await run({ name, options });
+    const result = await run({ name, options });
     onProgress(++done);
     return result;
   });
@@ -62,37 +57,28 @@ export async function makeBatch(
       rows.push(["", name, result.reason]);
       continue;
     }
-    if (blade && "bytes" in blade && !bladeAdded) {
-      await writer.add(BLADE_FILE, blade.bytes);
-      rows.push([BLADE_FILE, "", "Print one for every handle"]);
-      bladeAdded = true;
+    // Wat voor iedereen gelijk is, zit er één keer in en staat vooraan.
+    for (const file of result.files.filter((file) => file.shared && !shared.has(file.name))) {
+      shared.add(file.name);
+      await writer.add(file.name, file.bytes);
+      rows.push([file.name, "", `Print one for every ${flavor.nameOn}`]);
     }
-    const file = numberedFileName(index, names.length, name);
-    await writer.add(file, result.bytes);
-    rows.push([file, name, "Made"]);
+    const own = result.files.filter((file) => !file.shared);
+    for (const { name: part, bytes } of own) {
+      const file = numberedFileName(index, names.length, own.length > 1 ? part.replace(/\.stl$/, "") : name);
+      await writer.add(file, bytes);
+      rows.push([file, name, "Made"]);
+    }
   }
   await writer.add("list.csv", toCsv(rows));
   return { zip: writer.finish(), made: names.length - skipped.length, skipped };
 }
 
-function checkedFile(flick: Flick): Uint8Array<ArrayBuffer> {
-  const report = checkModel(flick.print, { minClearance: flick.clearance - 0.002 });
-  if (!report.ok) throw new Refused("Did not pass our check");
-  return flick.file();
-}
-
-function gripFile(flick: Flick): Uint8Array<ArrayBuffer> {
-  const made = makeGrip(flick.grip!, true);
-  if (made.faults.length > 0) throw new Refused("Does not fit this handle. Try another handle");
-  return made.file;
-}
-
 function explain(error: unknown): string {
-  if (error instanceof Refused) return error.message;
-  if (error instanceof NameTooLong) return "Too long for this shape and size";
-  if (error instanceof Error && error.message.startsWith("De naam")) return "Too long for this handle";
-  console.error(error);
-  return "Could not be made";
+  if (error instanceof NameTooLong) return `Too long for this ${flavor.thing}`;
+  if (error instanceof Failed && error.failure === "misfit") return `Does not fit this ${flavor.nameOn}. Try another ${flavor.nameOn}`;
+  console.error(error instanceof Failed ? error.details : error);
+  return error instanceof Failed && error.failure === "check" ? "Did not pass our check" : "Could not be made";
 }
 
 function toCsv(rows: string[][]): string {

@@ -1,3 +1,4 @@
+import { flavor } from "#flavor";
 import { naamStreken } from "../../../kern/letters.js";
 import { MAX_LETTERS } from "../kern/types";
 
@@ -12,7 +13,7 @@ export type NameLine = {
 
 /**
  * Leest een geplakte lijst: namen onder elkaar of met komma's ertussen, ook uit een rekenblad of genummerd.
- * Een komma kan niet op een greep, dus die scheidt altijd twee namen. Dubbele namen blijven dubbel staan.
+ * Een komma kan niet in een naam, dus die scheidt altijd twee namen. Dubbele namen blijven dubbel staan.
  */
 export function readNames(pasted: string): NameLine[] {
   const lines = pasted.split(/[\r\n]+/).filter((line) => line.trim() !== "");
@@ -40,11 +41,14 @@ function tidyName(text: string): string {
 
 /** Een letter stil weglaten mag hier niet: de verkoper ziet de twintig namen niet één voor één op het scherm. */
 function problemWith(name: string): string {
+  return cannotPrint(name) || (name.length > MAX_LETTERS ? `Longer than ${MAX_LETTERS} letters` : "");
+}
+
+/** Welke tekens niet kunnen, als zin voor op het scherm. Leeg als alles kan. */
+export function cannotPrint(name: string): string {
   const signs = name.match(/\P{M}\p{M}*/gu) ?? [];
   const wrong = [...new Set(signs.filter((sign) => !printable(sign)))];
-  if (wrong.length > 0) return `${wrong.join(" ")} can't go on the handle`;
-  if (name.length > MAX_LETTERS) return `Longer than ${MAX_LETTERS} letters`;
-  return "";
+  return wrong.length > 0 ? `${wrong.join(" ")} can't go on the ${flavor.nameOn}` : "";
 }
 
 function printable(sign: string): boolean {
