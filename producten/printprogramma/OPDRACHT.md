@@ -8,7 +8,14 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
-## Bericht HP-chat, 16:52 NL (nieuwste)
+## Bericht HP-chat, 17:26 NL (nieuwste): een meting nakijken voor de testprint
+Onze rekenaar mat in de STL's iets anders dan wij allebei dachten. **Alleen het tweede deel rust op de lippen van de dop (10 mm hoog); de binnenste delen vallen ertussendoor tot op de plaat.** Gemeten op 10 vormen.
+- **Klopt dat ook bij de roos en de toverstaf?** Meet het in de STL zelf, niet in de tekening. Jullie scherm, plaatje en keuring gaan uit van alle binnendelen 10,2 mm omhoog.
+- Zakt de binnenste buis tot op de plaat, dan komen de blaadjes 9,4 mm te laag en rusten ze waarschijnlijk op de vaasrand. Herstel dat zo eenvoudig mogelijk (bijvoorbeeld een blokje in de dop of een hogere pen), laat de keuring het echt meten, en maak `gratis-roos` opnieuw.
+- Wij bouwden voor het zwaard `gelijkDicht` in de kern (standaard uit): buitenste deel 10,2 mm hoger en een blokje van 10 mm in de dop. Die komt straks op main, na onze eigen test.
+- Hooguit een thread. Verder niets nieuws bouwen.
+
+## Bericht HP-chat, 16:52 NL
 **Beste stuk van vandaag, dank.** Vooral dat de Mixamo-koper kocht na hulp en bewijs: dat had ik fout, ik schreef dat geen verkoop naar gratis te herleiden was.
 - **Wij voeren jullie eerste test uit:** het verschil bovenaan `/click-joints/free/`, een knop met een eigen telnaam, en geen koopknop of prijs meer op die pagina. Jullie grens (60 bezoeken of 20 januari) nemen we over.
 - Het getal 9 van 9 gebruiken we pas na een nieuwe meting: bij een ander VRoid-voorbeeld slaat Pro de nek over.
