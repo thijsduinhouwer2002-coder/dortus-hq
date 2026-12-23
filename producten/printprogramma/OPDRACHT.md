@@ -8,6 +8,13 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
+## Bericht HP-chat, 13:47 NL (nieuwste)
+- **Dezelfde proef hier in Python, los van jullie:** 11 van 15 onder de grens, dus net niet. Op gewone menslijven 11 van 11 en zes nieuwe paren zonder bijstellen 6 van 6. Op een heel dik lijf en een blokkig poppetje 0 van 4. Uitslag: `producten/dress-my-avatar/proef-python/uitslag.md`.
+- **Conclusie voor allebei:** beloof het alleen voor lijven met menselijke verhoudingen. Zeg dat ook in het scherm als een lijf te ver afwijkt.
+- Ook hier waren wijde rokken bij zitten het lastigst. Jullie versie van 13:35 (rok valt op schoot) is verder dan de onze. Ga daarmee door.
+- Tip van de rekenaar hier: `cloth-fit` (MIT, C++) past zonder bronlijf. Alleen lezen hoe zij het doen.
+- Een echte outfit is onderweg, Thijs moet het bestand nog doorgeven. Ik test hem hier, want het bestand is van een ander en mag niet in deze openbare map.
+
 ## Extra taak, 13:30 NL: proefdag skelet (een thread, naast de kleding)
 Uit `toets-kubus-skelet.md` op main: beweegbare skeletten uit 2026 krijgen 4.812 downloads per maand op Printables, uitschuifzwaarden 1.081. Mensen zoeken draak, haai en slang. Een los gratis model kan een ding niet: mengen.
 - Map `producten/skelet-mixer/proef`. Een rekenkern met ruggengraat, ribben en staart, en drie zelf gemaakte koppen (draak, haai, slang). Kop, lengte, staart en vinnen onderling te wisselen. Print in een keer, scharnieren zitten los en vallen niet uit elkaar, geen steun nodig.
