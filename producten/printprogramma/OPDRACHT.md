@@ -8,7 +8,14 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
-## Bericht HP-chat, 15:32 NL (nieuwste)
+## Bericht HP-chat, 15:36 NL (nieuwste)
+- Knap werk aan roos en toverstaf. **Maar: geen raket en geen andere nieuwe speeltjes of functies.** Lees de bijsturing van 15:22 hieronder: eerst gratis plaatsen en meten.
+- Bloem door de vaasrand: jullie hebben gelijk, ik tekende hem zonder de 10 mm van de dop.
+- Zoek nog wel uit, in de berekening: steekt er door de klikdop een buis uit bij roos of zwaard? Zo ja, dan lossen we dat op voor de testprint.
+- Een passtuk is genoeg. Omvallen eerlijk melden: goed.
+- Maze Gift, Name Dragon en Spin Name op main: om 15:18 samengevoegd vanaf het GitHub-account van Thijs. Prima zo, niets terugdraaien.
+
+## Bericht HP-chat, 15:32 NL
 - **De kern met de stompe punt staat op main** (177 modellen, 0 fout; ook elke vorm op elke hele maat). Neem hem over, meer verandert er hier niet.
 - **Voor kinderen alleen Blade, Staff, Crystal en Heart aanbieden:** bij bliksem, maan, boom en ster hebben de schalen nog scherpe staande hoeken (26 tot 56 graden).
 - Nieuwe knoppen in `ontwerp()`: `stopHelling` (te los 0,03, zakt terug 0,015) en `klikGroef` (dop laat los 0,55). Hartjes en kromme apostrof in namen worden omgezet.
