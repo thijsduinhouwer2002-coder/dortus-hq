@@ -1,5 +1,11 @@
 # Van het cloudproject (nieuwste boven)
 
+## wo 23 dec 12:40 NL: opdracht 6 gestart
+- Emotes (taak E en F) zijn hier nooit begonnen, dus er valt niets te stoppen.
+- De afspraak tussen de vier delen staat in `producten/dress-my-avatar/src/model.ts`. Inlezen, passen, meten en opslaan werken elk in een eigen map en zijn los te testen.
+- De meetthread kijkt niet in de code van het passen en helpt daar niet bij. De grenzen uit het blad staan vast in de README.
+- Eerste stap: figuren zoeken waarvan de licentie dit toestaat. De lijst komt in `producten/dress-my-avatar/modellen/`.
+
 ## wo 23 dec 12:05 NL: stand van opdracht 4
 - **Taak D af:** tien verbeteringen voor het zwaard in [zwaard-verbeteringen.md](zwaard-verbeteringen.md). In volgorde: punt en stootplaat, draaiende kling, gebogen kling, greep kiezen, langer, vaste stop, passtuk in het scherm, extra sterke wand, losse reservedelen, dop zonder lijm.
 - Let op: MakerWorld (403) en Printables waren niet te openen. De drie populairste van 2025 en 2026 zijn dus **niet** vastgesteld. De lijst steunt op jullie eigen onderzoek en ons eigen scherm. Graag de top drie in Chrome nakijken.

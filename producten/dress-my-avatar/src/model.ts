@@ -1,0 +1,96 @@
+/**
+ * De afspraak tussen inlezen, passen, meten en opslaan. Alleen gewone getallenlijsten, dus elk deel
+ * is los te testen en kan in een rekenwerker draaien.
+ *
+ * - Maten in meter, Y omhoog, de figuur kijkt naar +Z, voeten rond y = 0. Inlezen zet alles zo neer.
+ * - Alles staat in de ruststand (T-houding of bijna). Punten staan al in de wereld, niet per bot.
+ * - Driehoeken staan van buitenaf gezien tegen de klok in.
+ * - Matrixen zijn 16 getallen, kolom voor kolom, net als in three.js.
+ */
+
+/** Namen van menselijke botten volgens VRM 1.0, bijvoorbeeld "hips", "leftUpperArm" of "rightFoot". */
+export type HumanBone = string;
+
+export type Bone = {
+  /** Naam in het bestand. */
+  name: string;
+  /** Welk menselijk bot dit is. Leeg voor haar, rokken en andere extra botten. */
+  human?: HumanBone;
+  /** Nummer van het bot erboven in dezelfde lijst, -1 voor het bovenste. Een ouder staat altijd eerder in de lijst. */
+  parent: number;
+  /** Stand in de wereld in de ruststand. */
+  rest: Float32Array;
+};
+
+export type Kind = "body" | "face" | "hair" | "clothes" | "other";
+
+export type Surface = {
+  name: string;
+  kind: Kind;
+  /** Nummer in `Figure.materials`. */
+  material: number;
+  /** x, y, z per punt. */
+  positions: Float32Array;
+  normals: Float32Array;
+  /** u, v per punt, of leeg. */
+  uvs: Float32Array;
+  indices: Uint32Array;
+  /** Vier botnummers per punt, uit `Figure.bones`. */
+  joints: Uint16Array;
+  /** Vier gewichten per punt, samen 1. */
+  weights: Float32Array;
+};
+
+export type Material = {
+  name: string;
+  /** Rood, groen, blauw en dekking, van 0 tot 1. */
+  color: [number, number, number, number];
+  /** Plaatje als PNG of JPG, zoals het in het bestand zat. */
+  image?: { mime: string; data: Uint8Array };
+  alpha: "opaque" | "mask" | "blend";
+  doubleSided: boolean;
+};
+
+export type Figure = {
+  name: string;
+  format: "vrm0" | "vrm1" | "glb" | "fbx";
+  bones: Bone[];
+  surfaces: Surface[];
+  materials: Material[];
+};
+
+/**
+ * Een kledingstuk is een figuur waarvan alleen `kind: "clothes"` wordt aangetrokken. Zit het lijf waarvoor
+ * het gemaakt is er ook in ("body"), dan mag het passen dat gebruiken. Het moet ook zonder kunnen.
+ */
+export type Fit = (avatar: Figure, garment: Figure) => Fitted;
+
+export type Fitted = {
+  /** Alleen de aangetrokken kleding. `joints` wijst naar `avatar.bones`, `material` naar `garment.materials`. */
+  surfaces: Surface[];
+  /** Hoelang het rekenen duurde. */
+  milliseconds: number;
+  /** Wat de gebruiker moet weten, bijvoorbeeld een bot dat niet herkend is. */
+  warnings: string[];
+};
+
+/**
+ * Eén houding: per menselijk bot een draaiing (quaternion x, y, z, w) om de assen van de wereld, om het gewricht heen,
+ * vanuit de ruststand. Kinderen draaien mee met hun ouder.
+ */
+export type Pose = { name: string; turns: Record<HumanBone, [number, number, number, number]> };
+
+export type Measured = {
+  /** Per houding welk deel (0 tot 1) van de lijfpunten onder de kleding door de stof steekt. */
+  poses: { name: string; through: number }[];
+  /** Grootste en middelste rek van de randen van de stof, 1 is ongewijzigd. */
+  stretch: { worst: number; median: number };
+  milliseconds: number;
+  /** Onder 60 seconden en in elke houding onder 0,01. Deze grenzen staan vast. */
+  passed: boolean;
+};
+
+export type Measure = (avatar: Figure, garment: Figure, fitted: Fitted) => Measured;
+
+/** Maakt van het oorspronkelijke avatarbestand een nieuw VRM met de kleding erbij. De rest van het bestand blijft zoals het was. */
+export type Save = (avatarFile: Uint8Array, garment: Figure, fitted: Fitted) => Uint8Array;
