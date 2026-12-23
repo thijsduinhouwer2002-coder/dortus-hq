@@ -55,6 +55,7 @@ def ga():
             bpy.ops.view3d.view_selected()
         elif stap == 4:
             foto('1-voor')
+            bpy.ops.ed.undo_push(message='voor')
             print(bpy.ops.mimic.make('EXEC_DEFAULT', True))           # True: met een stap om ongedaan te maken
         elif stap == 5:
             bpy.context.scene.frame_set(10)
