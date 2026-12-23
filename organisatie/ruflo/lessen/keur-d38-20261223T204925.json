@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keur-d38-20261223T204925",
+   "namespace": "dortus",
+   "value": "Linkpatch keuren: vergelijk de volgorde en aantallen op de doelpagina met de tekst waar de link in komt",
+   "tags": [
+    "keur-d38"
+   ],
+   "createdAt": 1798058965390,
+   "updatedAt": 1798058965390
+  }
+ ]
+}

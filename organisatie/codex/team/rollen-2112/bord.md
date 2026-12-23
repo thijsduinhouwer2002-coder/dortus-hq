@@ -485,3 +485,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 23 dec 21:20 NL D37: kat-piloot stopte doordat het Blender-venster van buiten werd gesloten (vrijwel zeker), niet door de figuur. Patch d37-fabriek-2312.patch klaar: pas toepassen als fabriek.log 'einde' toont en draait.pid weg is, daarna fabriek.sh een kat-piloot.
 - 23 dec 21:30 NL V2: proef-Short 'would you hide this cut or leave it?' gemaakt (23,7 s, stil), naar Thijs gestuurd. D38: bijna alle links naar ons zijn nofollow, pagina's zijn jong; kleine patch klaar (nog keuren), effect laag; echte winst zit in links van Blender-sites bij elke plaatsing.
 - 23 dec 21:41 NL agentronde: alleen D39 (linkpatch keuren). Bewust geen nieuwe ideeen of bouwwerk: eerst antwoord van Thijs op proef-Short, muziek, uitgave 0.1.15 en de koers.
+- 23 dec 21:52 NL D38/D39 live. CGDive: een herinnering met extra link na 28 dec, tekst in keuring-d38-2312.md; eerst de draad lezen.
