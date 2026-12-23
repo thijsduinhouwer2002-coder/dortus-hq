@@ -1,4 +1,4 @@
-import { beforeAll, expect, test } from "vitest";
+import { beforeAll, test } from "vitest";
 import { ready } from "./index";
 import { NAMES, checkFullTurn } from "./testing";
 

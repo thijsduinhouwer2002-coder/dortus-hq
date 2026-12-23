@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, test } from "vitest";
 import { checkModel, rotation } from "../check";
-import { cleanName, design, MAX_LETTERS, ready, RELIEF, skippedCharacters, THICKNESS, WHEEL } from "./index";
+import { cleanName, design, MAX_LETTERS, maxLetters, ready, RELIEF, skippedCharacters, THICKNESS, WHEEL } from "./index";
 import { GLYPHS } from "./letters/glyphs";
 import { distanceToLines, NAMES, partOf, start } from "./testing";
 import { letterOutline } from "./text";
@@ -56,6 +56,15 @@ describe("maat", () => {
           const values = part.positions.filter((_, i) => i % 3 === k);
           expect(values.reduce((most, value) => Math.max(most, Math.abs(value)), 0)).toBeLessThanOrEqual(bed / 2 + 0.01);
         }
+      }
+    }
+  });
+
+  test("de losste letter kan niet verder dan 25 graden zakken", { timeout: 60_000 }, () => {
+    for (const bed of [170, 240]) {
+      for (const letters of ["ABCDEFGPQRTU", "HHHHHHHHHHHH", "AHAHAHAHAHAH", "BARTHOLOMEUS"]) {
+        const name = letters.slice(0, maxLetters(bed));
+        expect(design(name, { ...start, bed }).play, `${name} ${bed}`).toBeLessThan(25);
       }
     }
   });

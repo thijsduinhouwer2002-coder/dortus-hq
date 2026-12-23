@@ -5,7 +5,7 @@ export const MAX_LETTERS = 12;
 
 const HEART = "♥";
 /** Tekens die mensen typen voor iets wat we wel hebben. */
-const SAME: Record<string, string> = { "❤": HEART, "♡": HEART, "’": "'", "‘": "'", "–": "-", "—": "-", "ß": "SS", "ẞ": "SS" };
+const SAME: Record<string, string> = { "❤": HEART, "♡": HEART, "’": "'", "‘": "'", "–": "-", "—": "-" };
 /** Tekens die op hun kop hetzelfde zijn. */
 const HALF_TURN = new Set("HINOSXZ0689%:-+=/ИОФХЖ");
 

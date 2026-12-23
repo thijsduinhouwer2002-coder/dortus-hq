@@ -1,5 +1,6 @@
 import Module, { type CrossSection, type Manifold, type ManifoldToplevel } from "manifold-3d";
 import wasmUrl from "manifold-3d/manifold.wasm?url";
+import { Tree } from "../check/tree";
 import type { Part } from "../model";
 
 let library: ManifoldToplevel | undefined;
@@ -60,8 +61,13 @@ export function toPart(name: string, color: string, solid: Manifold, levels: num
 
 /** Punten die dichter bij elkaar liggen dan dit (in mm) worden er één. */
 const SHORT = 1e-3;
-/** Lager dan dit (in mm) is een driehoek zo plat dat een slicer hem kan laten vallen. */
+/** Lager dan dit (in mm) keurt src/check een driehoek af: een slicer kan hem laten vallen. */
+const TOO_FLAT = 1e-4;
+/** Ruim daarboven beginnen we al met herstellen. */
 const FLAT = 5e-4;
+
+/** Een net met een driehoek die we niet konden herstellen. Met een iets andere maat lukt het dan wel. */
+export class SplinterError extends Error {}
 
 /**
  * Door afronding blijven er soms driehoeken zonder oppervlak over: twee punten op bijna dezelfde plek,
@@ -70,11 +76,24 @@ const FLAT = 5e-4;
 function withoutSplinters(positions: Float32Array, indices: Uint32Array): Pick<Part, "positions" | "indices"> {
   const net = new Net(positions, indices);
   for (let round = 0; round < 10; round++) {
+    const dropped = net.dropLoosePoints();
     const joined = net.joinClosePoints();
     const turned = net.turnFlatTriangles();
-    if (!joined && !turned) break;
+    if (!dropped && !joined && !turned) break;
+    net.changed = true;
   }
-  return net.result();
+  if (net.hasSplinters()) throw new SplinterError("A triangle without any area is left.");
+  const mended = net.result();
+  if (net.changed && crossesItself(mended)) throw new SplinterError("Mending made the surface cross itself.");
+  return mended;
+}
+
+function crossesItself({ positions, indices }: Pick<Part, "positions" | "indices">): boolean {
+  const triangles = new Float64Array(indices.length * 3);
+  indices.forEach((point, i) => {
+    for (let k = 0; k < 3; k++) triangles[i * 3 + k] = positions[point * 3 + k]!;
+  });
+  return new Tree(triangles).crossesItself(indices) !== undefined;
 }
 
 type Triangle = [number, number, number];
@@ -85,6 +104,9 @@ class Net {
   private readonly triangles: (Triangle | undefined)[] = [];
   /** Bij elke gerichte rand het nummer van zijn driehoek. */
   private readonly edges = new Map<number, number>();
+
+  /** Is er iets hersteld? */
+  changed = false;
 
   constructor(private readonly positions: Float32Array, indices: Uint32Array) {
     this.points = positions.length / 3;
@@ -157,6 +179,43 @@ class Net {
     return changed;
   }
 
+  /** Haalt een punt weg dat midden in een vlak ligt, met maar drie driehoeken eromheen waarvan er een plat is. */
+  dropLoosePoints(): boolean {
+    let around: Map<number, Set<number>> | undefined;
+    let changed = false;
+    for (let at = 0; at < this.triangles.length; at++) {
+      const flat = this.triangles[at];
+      if (!flat || this.height(...flat) >= FLAT) continue;
+      around ??= this.trianglesPerPoint();
+      for (const point of flat) {
+        const three = [...around.get(point)!];
+        if (three.length !== 3) continue;
+        // De buitenrand van de drie driehoeken samen is de nieuwe driehoek.
+        const next = new Map(three.map((t) => {
+          const triangle = this.triangles[t]!, k = triangle.indexOf(point);
+          return [triangle[(k + 1) % 3]!, triangle[(k + 2) % 3]!] as const;
+        }));
+        const a = flat.find((other) => other !== point)!, b = next.get(a), c = b === undefined ? undefined : next.get(b);
+        if (b === undefined || c === undefined || next.get(c) !== a) continue;
+        // De nieuwe driehoek kan zelf ook plat zijn, dus het vlak lezen we af aan de grootste oude.
+        const wall = three.map((t) => this.normal(...this.triangles[t]!)).sort((u, v) => Math.hypot(...v) - Math.hypot(...u))[0]!;
+        const size = Math.hypot(...wall);
+        const p = this.positions;
+        const away = [0, 1, 2].reduce((sum, k) => sum + (p[point * 3 + k]! - p[a * 3 + k]!) * wall[k]!, 0) / size;
+        if (!(Math.abs(away) < FLAT)) continue;
+        for (const t of three) {
+          for (const corner of this.triangles[t]!) around.get(corner)!.delete(t);
+          this.put(t, undefined);
+        }
+        this.put(at, [a, b, c]);
+        for (const corner of [a, b, c]) around.get(corner)!.add(at);
+        changed = true;
+        break;
+      }
+    }
+    return changed;
+  }
+
   private trianglesPerPoint(): Map<number, Set<number>> {
     const around = new Map<number, Set<number>>();
     this.triangles.forEach((triangle, t) => triangle?.forEach((point) => {
@@ -202,6 +261,11 @@ class Net {
       changed = true;
     }
     return changed;
+  }
+
+  /** Zit er nog een driehoek in die te plat is om te bewaren? */
+  hasSplinters(): boolean {
+    return this.triangles.some((triangle) => triangle && this.height(...triangle) < 1.5 * TOO_FLAT);
   }
 
   result(): Pick<Part, "positions" | "indices"> {
