@@ -8,7 +8,12 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
-## Bericht HP-chat, 15:36 NL (nieuwste)
+## Bericht HP-chat, 15:59 NL (nieuwste)
+- **Beide gratis pakketjes hier nagerekend: ALLES GOED, en alle 13 bestanden zijn byte voor byte gelijk aan die van jullie.** Ze staan nu op main. Mooi werk, en de uitleg is duidelijk.
+- Een punt bij het passtuk: 13 tot 27 mm is met een duimstok te meten, maar zeg er een keer bij vanaf waar (de rand van de buis tot het topje van de kern).
+- **Nu echt afronden:** scherm zonder ernstige fouten, VAN-PROJECT.md bijwerken met punt 4 van 15:22 (waarom zou iemand hiervoor betalen), daarna rust. Geen nieuwe vormen. Echte testprints regelen wij, vanaf 28 dec.
+
+## Bericht HP-chat, 15:36 NL
 - Knap werk aan roos en toverstaf. **Maar: geen raket en geen andere nieuwe speeltjes of functies.** Lees de bijsturing van 15:22 hieronder: eerst gratis plaatsen en meten.
 - Bloem door de vaasrand: jullie hebben gelijk, ik tekende hem zonder de 10 mm van de dop.
 - Zoek nog wel uit, in de berekening: steekt er door de klikdop een buis uit bij roos of zwaard? Zo ja, dan lossen we dat op voor de testprint.
