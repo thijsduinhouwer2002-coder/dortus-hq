@@ -1,0 +1,63 @@
+00:00.972  blend            | Read blend: "/tmp/tmppzedsiki/rits.blend"
+goed  bol krijgt een rits {'FINISHED'}
+goed  origineel verborgen en ongewijzigd 
+goed  dicht = vorm van het origineel 
+goed  open beweegt echt 
+goed  geen kapotte getallen 
+Info: Frames 1 to 73. Press Space to play
+goed  animatie staat erop 
+goed  animatie loopt van 0 naar 1 (0.0, 1.0)
+goed  bijwerken houdt animatie en geeft geen dubbele {'FINISHED'}
+goed  animatie werkt na bijwerken 
+Info: "Sphere Zipper Mesh" added on the same spot
+goed  kopie als gewoon model 
+goed  rits eraf geeft origineel terug 
+Info: Frames 1 to 73. Press Space to play
+Info: Saved as "rits.blend"
+goed  opslaan en openen houdt de animatie 
+goed  bijwerken na openen {'FINISHED'}
+goed  schaal (1, 1, 1) zit op zijn plek 2.579
+goed  schaal (0.01, 0.01, 0.01) zit op zijn plek 2.579
+goed  schaal (250, 250, 250) zit op zijn plek 2.579
+goed  schaal (1, 2, 0.5) zit op zijn plek 1.75
+goed  schaal (-1, 1, 1) zit op zijn plek 2.579
+goed  rits even groot bij elke gelijke schaal [2.578643321990967, 2.5786420330405235, 2.578641845703125]
+goed  tekst {'FINISHED'}
+goed  kubus {'FINISHED'}
+goed  ring {'FINISHED'}
+goed  aap {'FINISHED'}
+goed  kegel {'FINISHED'}
+goed  vlak {'FINISHED'}
+goed  cilinder {'FINISHED'}
+goed  metabal {'FINISHED'}
+goed  losse rits langs een curve {'FINISHED'}
+goed  losse rits bijwerken {'FINISHED'}
+goed  curve op een model {'FINISHED'}
+goed  bijwerken houdt de eigen lijn {'FINISHED'}
+Error: Select a row of edges where the zipper should go
+goed  een enkele rand geeft uitleg 
+goed  gekozen randen 
+goed  open bovenkant gaat uit elkaar 
+Error: Pick an object to put inside first, or set Inside to Same Shape
+goed  zonder gekozen voorwerp komt er uitleg Error: Pick an object to put inside first, or set Inside to Same Shape
+
+goed  eigen voorwerp past erin 1.61
+goed  voorwerp zelf blijft staan 
+goed  leeg van binnen {'FINISHED'}
+goed  voorwerp bestaat nog na verwijderen 
+Error: "niets" has no surface to put a zipper on
+goed  leeg model geeft uitleg Error: "niets" has no surface to put a zipper on
+
+Error: "Sphere" is scaled to nothing. Give it a normal size first
+goed  schaal nul geeft uitleg Error: "Sphere" is scaled to nothing. Give it a normal size first
+
+goed  rare naam {'FINISHED'}
+Info: Frames 1 to 73. Press Space to play
+goed  model met bewerker erop {'FINISHED'}
+Error: The original model is gone, so this zipper cannot be changed any more
+goed  origineel weggegooid geeft uitleg Error: The original model is gone, so this zipper cannot be changed any more
+
+Warning: Zipper removed. The original model was no longer in this file
+goed  lamp: knop staat uit 
+
+Blender 5.3.0 | FOUT: 0 []
