@@ -157,7 +157,7 @@ def stappen():
     yield 0.4
     cursor = bpy.context.scene.cursor.location
     eis(cursor.length > u, f"MUIS cursor: {tuple(round(c / u, 1) for c in cursor)} mm")
-    klik_knop(532)  # Place joint
+    klik_knop(597)  # Place joint, onder de tip bij het voorbeeldfiguur
     yield 4.0
     eis(aantal_delen() == 2, f"snede 1 met de muis: {aantal_delen()} delen")
     schiet("4a-na-snede-1.png")
