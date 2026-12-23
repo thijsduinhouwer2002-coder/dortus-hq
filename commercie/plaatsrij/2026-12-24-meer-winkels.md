@@ -57,7 +57,7 @@ Click Joints Pro is a Blender add-on that turns a rigged character into parts fo
 
 **Will it work on your character?**
 
-Pro needs a rig, two arms and two legs, and works best from about 25 cm tall. It tries nine joints. In our tests it placed all 9 on one VRoid sample avatar. On another it skipped the neck, so that head does not turn. On our test figure with a Mixamo rig it placed 7 of 9, without the hips. On one buyer's own model an earlier version placed only the two elbows. Results vary by model, so check every joint before you print, even if you see no warning.
+Pro needs a rig, two arms and two legs, and works best from about 25 cm tall. It tries nine joints. In our tests it placed all 9 on one VRoid sample avatar. On another it skipped the neck, so that head does not turn. On our test figure with a Mixamo rig it placed 7 of 9, without the hips. On one buyer's Mixamo model, Pro 1.2.24 placed 4 of 9: both elbows and both knees. Results vary by model, so check every joint before you print, even if you see no warning.
 
 **Good to know**
 
