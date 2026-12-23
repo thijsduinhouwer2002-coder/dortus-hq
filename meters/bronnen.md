@@ -1,6 +1,6 @@
 # Meting per bron en per knop (sinds 10 dec 2026)
 
-Gemeten 2026-12-23 18:12 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
+Gemeten 2026-12-23 19:05 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
 
 ## Per bron (utm_source): sinds 10 dec, en vandaag (2026-12-23)
 
@@ -74,6 +74,8 @@ Gemeten 2026-12-23 18:12 (Amsterdamse tijd) met `meters/bronnen.py` (workflows S
 | dortus-gratis-hulp | Hulppagina voor de gratis Click Joints, naar Pro op Gumroad (23 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
 | gids-bone-heat | Hulppagina Bone Heat Weighting, Engels, naar Click Bind op Gumroad (23 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
 | yt-knie-2312 | YouTube Short Knie, link naar dortus.com/yt (23 dec) | 0 | 0 | 0.00 | 0 | 0 |
+| yt-lang-vroid | YouTube, lange VRoid-film zonder stem (24 dec 13:30) | 0 | 0 | 0.00 | 0 | 0 |
+| yt-fab-robot | YouTube Short Robot, hero or henchman (24 dec 20:00) | 0 | 0 | 0.00 | 0 | 0 |
 | yt-schaal-2412 | YouTube Short Schaal, link naar dortus.com/yt (24 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | yt-arm-2612 | YouTube Short Arm, link naar dortus.com/yt (26 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | yt-schaal-ja | YouTube Short Schaal in het Japans, link naar dortus.com/ja/avatar (27 dec) | 0 | 0 | 0.00 | 0 | 0 |
