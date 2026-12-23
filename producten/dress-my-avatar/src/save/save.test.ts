@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { readFigure } from "../load/index";
-import type { Figure, Fitted, Surface } from "../model";
+import type { Figure, Fitted, Surface, Toon } from "../model";
 import { detach } from "./detach";
 import { readGlb, writeGlb } from "./glb";
 import { permissionWarnings, save } from "./index";
@@ -93,7 +93,13 @@ describe.skipIf(!existsSync(folder))("opslaan met echte figuren", () => {
       expect(pull(avatar, s, again, t)).toBeLessThan(1e-6);
       const cloth = garment.materials[s.material]!;
       const back = again.materials[t.material]!;
-      expect({ ...back, image: undefined }).toEqual({ ...cloth, image: undefined });
+      expect({ ...back, image: undefined, toon: undefined }).toEqual({ ...cloth, image: undefined, toon: undefined });
+      // Stof zonder tekenfilmschaduw krijgt onze eigen, met een schaduwkant van 60 procent.
+      const plain = { shade: cloth.color.slice(0, 3).map((c) => c * 0.6), shadeImage: cloth.image, shift: -0.05, toony: 0.9 } as Toon;
+      const [was, is] = [cloth.toon ?? plain, back.toon!];
+      const flat = (toon: typeof was) => [...toon.shade, toon.shift, toon.toony, ...(toon.outline ? [toon.outline.width, ...toon.outline.color] : [])];
+      expect(far(flat(is), flat(was))).toBeLessThan(1e-5);
+      expect(Buffer.compare(is.shadeImage?.data ?? new Uint8Array(), was.shadeImage?.data ?? new Uint8Array())).toBe(0);
       expect(Buffer.compare(back.image?.data ?? new Uint8Array(), cloth.image?.data ?? new Uint8Array())).toBe(0);
     });
   });

@@ -1,17 +1,19 @@
-import type { Material } from "../model";
+import type { Material, Picture, Toon } from "../model";
 import type { Appender, Json } from "./glb";
 
-/** Hoe donker de schaduwkant van de stof is, vergeleken met de lichte kant. */
-const SHADE = 0.6;
+/** Voor stof die zelf niets over schaduw zegt: de schaduwkant is iets donkerder dan de lichte kant. */
+const plainToon = ({ color: [r, g, b], image }: Material): Toon => ({ shade: [r * 0.6, g * 0.6, b * 0.6], shadeImage: image, shift: -0.05, toony: 0.9 });
 
 const REPEAT_LINEAR = { magFilter: 9729, minFilter: 9987, wrapS: 10497, wrapT: 10497 };
 
 /** Voegt een stof toe die in VRM 0 en VRM 1 als tekenfilmstof (MToon) wordt getoond, en elders als gewone stof. */
 export function addMaterial(json: Json, out: Appender, material: Material, name: string, version: 0 | 1): number {
+  const toon = material.toon ?? plainToon(material);
   const texture = material.image && addTexture(out, material.image, name);
+  // Vaak is het schaduwplaatje hetzelfde als het gewone. Dan hoeft het maar een keer in het bestand.
+  const shadeTexture = toon.shadeImage && material.image && same(toon.shadeImage, material.image) ? texture : toon.shadeImage && addTexture(out, toon.shadeImage, `${name} shade`);
   const base = texture === undefined ? {} : { baseColorTexture: { index: texture } };
   const [r, g, b, a] = material.color;
-  const shade = [r * SHADE, g * SHADE, b * SHADE];
   const item: Json = {
     name,
     pbrMetallicRoughness: { ...base, baseColorFactor: [r, g, b, a], metallicFactor: 0, roughnessFactor: 0.9 },
@@ -28,12 +30,14 @@ export function addMaterial(json: Json, out: Appender, material: Material, name:
       specVersion: "1.0",
       transparentWithZWrite: false,
       renderQueueOffsetNumber: 0,
-      shadeColorFactor: shade,
-      ...(texture !== undefined && { shadeMultiplyTexture: { index: texture } }),
-      shadingShiftFactor: -0.05,
-      shadingToonyFactor: 0.9,
+      shadeColorFactor: toon.shade,
+      ...(shadeTexture !== undefined && { shadeMultiplyTexture: { index: shadeTexture } }),
+      shadingShiftFactor: toon.shift,
+      shadingToonyFactor: toon.toony,
       giEqualizationFactor: 0.9,
-      outlineWidthMode: "none",
+      ...(toon.outline
+        ? { outlineWidthMode: "worldCoordinates", outlineWidthFactor: toon.outline.width, outlineColorFactor: toon.outline.color, outlineLightingMixFactor: 1 }
+        : { outlineWidthMode: "none" }),
     };
   }
 
@@ -42,13 +46,14 @@ export function addMaterial(json: Json, out: Appender, material: Material, name:
     // VRM 0 zoekt de stof op met hetzelfde nummer als in de gewone lijst, dus die twee moeten gelijk lopen.
     const list: Json[] = (json.extensions.VRM.materialProperties ??= []);
     if (list.length !== index) throw new Error("The material list in this VRM file is damaged.");
-    list.push(mtoon0(material, name, shade, texture));
+    list.push(mtoon0(material, name, toon, texture, shadeTexture));
   }
   return index;
 }
 
-function mtoon0(material: Material, name: string, shade: number[], texture: number | undefined): Json {
+function mtoon0(material: Material, name: string, toon: Toon, texture?: number, shadeTexture?: number): Json {
   const mode = { opaque: 0, mask: 1, blend: 2 }[material.alpha];
+  const { shift, sharp } = shading0(toon);
   const blend = material.alpha === "blend";
   return {
     name,
@@ -59,16 +64,16 @@ function mtoon0(material: Material, name: string, shade: number[], texture: numb
       _BumpScale: 1,
       _ReceiveShadowRate: 1,
       _ShadingGradeRate: 1,
-      _ShadeShift: -0.05,
-      _ShadeToony: 0.9,
+      _ShadeShift: shift,
+      _ShadeToony: sharp,
       _LightColorAttenuation: 0,
       _IndirectLightIntensity: 0.1,
-      _OutlineWidth: 0,
+      _OutlineWidth: (toon.outline?.width ?? 0) * 100,
       _OutlineScaledMaxDistance: 1,
       _OutlineLightingMix: 1,
       _DebugMode: 0,
       _BlendMode: mode,
-      _OutlineWidthMode: 0,
+      _OutlineWidthMode: toon.outline ? 1 : 0,
       _OutlineColorMode: 0,
       _CullMode: material.doubleSided ? 0 : 2,
       _OutlineCullMode: 1,
@@ -78,24 +83,38 @@ function mtoon0(material: Material, name: string, shade: number[], texture: numb
     },
     vectorProperties: {
       _Color: [...material.color.slice(0, 3).map(toGamma), material.color[3]],
-      _ShadeColor: [...shade.map(toGamma), 1],
+      _ShadeColor: [...toon.shade.map(toGamma), 1],
       _MainTex: [0, 0, 1, 1],
       _ShadeTexture: [0, 0, 1, 1],
       _EmissionColor: [0, 0, 0, 1],
-      _OutlineColor: [0, 0, 0, 1],
+      _OutlineColor: [...(toon.outline?.color ?? [0, 0, 0]).map(toGamma), 1],
     },
-    textureProperties: texture === undefined ? {} : { _MainTex: texture, _ShadeTexture: texture },
-    keywordMap: { ...(material.alpha === "mask" && { _ALPHATEST_ON: true }), ...(blend && { _ALPHABLEND_ON: true }) },
+    textureProperties: { ...(texture !== undefined && { _MainTex: texture }), ...(shadeTexture !== undefined && { _ShadeTexture: shadeTexture }) },
+    keywordMap: {
+      ...(toon.outline && { MTOON_OUTLINE_WIDTH_WORLD: true, MTOON_OUTLINE_COLOR_FIXED: true }),
+      ...(material.alpha === "mask" && { _ALPHATEST_ON: true }), ...(blend && { _ALPHABLEND_ON: true }),
+    },
     tagMap: { RenderType: ["Opaque", "TransparentCutout", "Transparent"][mode] },
   };
 }
 
-function addTexture(out: Appender, image: NonNullable<Material["image"]>, name: string): number {
+function addTexture(out: Appender, image: Picture, name: string): number {
   if (image.mime !== "image/png" && image.mime !== "image/jpeg") throw new Error(`The picture of "${name}" is not a PNG or JPG.`);
   const source = out.push("images", { name, mimeType: image.mime, bufferView: out.view(image.data) });
   const sampler = out.push("samplers", { ...REPEAT_LINEAR });
   return out.push("textures", { name, sampler, source });
 }
+
+/** VRM 0 rekent de schaduwgrens anders uit. Dit is de omgekeerde som van het inlezen. */
+function shading0({ shift, toony }: Toon) {
+  const old = clamp(-shift - (1 - toony), -1, 1);
+  const part = 0.5 + 0.5 * old;
+  return { shift: old, sharp: part < 1 ? clamp((toony - part) / (1 - part), 0, 1) : 1 };
+}
+
+const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
+
+const same = (a: Picture, b: Picture) => a.data.length === b.data.length && a.data.every((byte, i) => byte === b.data[i]);
 
 /** VRM 0 bewaart kleuren zoals ze op het scherm staan, glTF bewaart de hoeveelheid licht. */
 const toGamma = (value: number) => (value <= 0.0031308 ? value * 12.92 : 1.055 * value ** (1 / 2.4) - 0.055);
