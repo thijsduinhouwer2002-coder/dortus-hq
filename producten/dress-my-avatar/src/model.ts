@@ -34,7 +34,7 @@ export type Surface = {
   /** x, y, z per punt. */
   positions: Float32Array;
   normals: Float32Array;
-  /** u, v per punt, of leeg. */
+  /** u, v per punt met de oorsprong linksboven, zoals in glTF. Mag leeg zijn. */
   uvs: Float32Array;
   indices: Uint32Array;
   /** Vier botnummers per punt, uit `Figure.bones`. */
@@ -45,7 +45,7 @@ export type Surface = {
 
 export type Material = {
   name: string;
-  /** Rood, groen, blauw en dekking, van 0 tot 1. */
+  /** Rood, groen, blauw en dekking, van 0 tot 1, lineair zoals in glTF. */
   color: [number, number, number, number];
   /** Plaatje als PNG of JPG, zoals het in het bestand zat. */
   image?: { mime: string; data: Uint8Array };
@@ -94,5 +94,8 @@ export type Measured = {
 
 export type Measure = (avatar: Figure, garment: Figure, fitted: Fitted) => Measured;
 
-/** Maakt van het oorspronkelijke avatarbestand een nieuw VRM met de kleding erbij. De rest van het bestand blijft zoals het was. */
-export type Save = (avatarFile: Uint8Array, garment: Figure, fitted: Fitted) => Uint8Array;
+/**
+ * Maakt van het oorspronkelijke avatarbestand een nieuw VRM met de kleding erbij. De rest van het bestand blijft
+ * zoals het was. `avatar` is hetzelfde bestand zoals het is ingelezen: `Bone.node` wijst terug naar het bestand.
+ */
+export type Save = (avatarFile: Uint8Array, avatar: Figure, garment: Figure, fitted: Fitted) => Uint8Array;

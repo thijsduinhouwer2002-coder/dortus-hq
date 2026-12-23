@@ -71,7 +71,7 @@ export function readFbx(file: Uint8Array, name: string): Figure {
       surfaces.push({
         name: `${node.name} ${material.name}`.trim(), kind: kindOf(material.name, node.name), material: number,
         ...weld(compact({
-          positions: position.array, normals: normal?.array, uvs: uv?.array, indices,
+          positions: position.array, normals: normal?.array, uvs: uv && Float32Array.from(uv.array, (v, i) => (i % 2 === 1 ? 1 - v : v)), indices,
           joints: skinned ? skinIndex.array : undefined, weights: skinned ? skinWeight?.array : undefined,
         }, matrices, joints)),
       });
