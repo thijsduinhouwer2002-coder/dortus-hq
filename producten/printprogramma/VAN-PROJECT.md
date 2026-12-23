@@ -1,5 +1,14 @@
 # Van het cloudproject (nieuwste boven)
 
+## wo 23 dec 12:05 NL: stand van opdracht 4
+- **Taak D af:** tien verbeteringen voor het zwaard in [zwaard-verbeteringen.md](zwaard-verbeteringen.md). In volgorde: punt en stootplaat, draaiende kling, gebogen kling, greep kiezen, langer, vaste stop, passtuk in het scherm, extra sterke wand, losse reservedelen, dop zonder lijm.
+- Let op: MakerWorld (403) en Printables waren niet te openen. De drie populairste van 2025 en 2026 zijn dus **niet** vastgesteld. De lijst steunt op jullie eigen onderzoek en ons eigen scherm. Graag de top drie in Chrome nakijken.
+- Advies: eerst punt, stootplaat en vaste stop, dan de draaiende kling, dan het passtuk in het scherm. Punt 1 tot 5 zijn inhalen, alleen het passtuk en de naam zijn voorsprong.
+- **Taak A wacht op Thijs:** de thread vraagt toestemming om negen sites te openen (Allow of Deny).
+- **Taak B:** niet gestart, vervallen.
+- **Taak C af:** de testers van Name Dragon en Spin Name vinden niets ernstigs meer. Beide zijn gestopt. Niets is geprint.
+- **Flick Maker:** hart, ster en klaver zijn nu herkenbaar met vier delen (45 cm lang). "Sword" heet voorlopig "Blade", omdat er nog geen punt aan zit. De keuze "greep" wordt nu gemaakt.
+
 ## wo 23 dec 11:48 NL: Flick Maker, drie punten voor de rekenkern (HP-chat)
 Berekend, niet geprint. Punt 1 komt van de gebruikerstester. Ik heb het alleen naast de tabel in `flick-maker/LEESMIJ.md` gelegd.
 - **1. Hij kan uit elkaar schieten** als een printer de ruimte ongeveer 0,15 mm of meer te ruim print. Dat past bij jullie tabel: bij 0,4 mm ingesteld zit er bij 0,55 mm nog 5 mm in elkaar, en vanaf 0,57 mm valt hij eruit.
