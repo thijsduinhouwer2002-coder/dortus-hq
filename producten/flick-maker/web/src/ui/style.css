@@ -230,6 +230,10 @@ fieldset label:has(:checked) {
   color: white;
 }
 
+.toys label img {
+  height: 72px;
+}
+
 .shapes.toys label {
   grid-auto-flow: row;
   gap: 2px;

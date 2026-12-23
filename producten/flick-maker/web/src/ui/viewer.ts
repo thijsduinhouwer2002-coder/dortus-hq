@@ -148,10 +148,12 @@ export class Viewer {
   private show(moment: Moment): void {
     this.moment = moment;
     if (!this.view) return;
-    const { closed, open, turn } = this.view;
+    const { poses, turn } = this.view;
+    const step = Math.min(poses.length - 2, Math.floor(moment.extended * (poses.length - 1)));
+    const part = moment.extended * (poses.length - 1) - step;
     for (const { mesh } of this.pieces) {
-      const from = closed[mesh.name], to = open[mesh.name];
-      const m = from && to && from.map((v, i) => v + (to[i]! - v) * moment.extended);
+      const from = poses[step]![mesh.name], to = poses[step + 1]![mesh.name];
+      const m = from && to && from.map((v, i) => v + (to[i]! - v) * part);
       if (m) mesh.matrix.set(m[0]!, m[1]!, m[2]!, m[3]!, m[4]!, m[5]!, m[6]!, m[7]!, m[8]!, m[9]!, m[10]!, m[11]!, 0, 0, 0, 1);
       else mesh.matrix.identity();
     }

@@ -5,9 +5,8 @@ import type { Part } from "../model";
 /** Wat het 3D-beeld nodig heeft. Alleen gegevens, geen functies, want het komt uit een Worker. */
 export type View = {
   parts: Part[];
-  /** Plek van elk onderdeel, ingeschoven en uitgeschoven. Daartussen gaat het in een rechte lijn. */
-  closed: Record<string, Matrix>;
-  open: Record<string, Matrix>;
+  /** Plek van elk onderdeel, van ingeschoven naar uitgeschoven. Tussen twee standen gaat het in een rechte lijn. */
+  poses: Record<string, Matrix>[];
   turn: number;
   closedLength: number;
   openLength: number;
@@ -35,9 +34,10 @@ export class Failed extends Error {
   }
 }
 
-export function viewOf(flick: Flick, nameless = false): View {
+/** `steps`: draait er iets tijdens het uitschieten, dan zijn er meer standen nodig dan alleen begin en eind. */
+export function viewOf(flick: Flick, { nameless = false, steps = 1 } = {}): View {
   return {
-    parts: flick.print.parts, closed: flick.pose(0), open: flick.pose(1), turn: flick.turn,
+    parts: flick.print.parts, poses: Array.from({ length: steps + 1 }, (_, i) => flick.pose(i / steps)), turn: flick.turn,
     closedLength: flick.closedLength, openLength: flick.openLength, skipped: flick.skipped, nameless,
   };
 }

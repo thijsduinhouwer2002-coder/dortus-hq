@@ -1,5 +1,6 @@
 import { MAX_NAMES, readNames, startBatch, zipFiles, type RunningBatch } from "../batch";
 import { flavor, gripFits, grips, pictures, shapes } from "#flavor";
+import type { About } from "../flavor/type";
 import { fileName, type Failure, type Made, type View } from "../flavor/result";
 import { GAP } from "../kern/core";
 import { gapFromTest } from "../kern/fit-test";
@@ -34,7 +35,7 @@ const LOOSE = "Grip";
 const STUCK = "Then your printer puts down a bit too much plastic. Look for \"flow\" in the settings of your print app, set it a little lower and print the tubes again.";
 
 const WRONG: Record<Failure, string> = {
-  name: `This name is too long for this ${flavor.thing}. Try a shorter name or a larger size.`,
+  name: `This name is too long for this ${flavor.thing}. Try a shorter name${flavor.toys ? ", a shorter second line or the adult size" : " or a larger size"}.`,
   shape: `This one can't be made. Pick another ${flavor.thing} or size.`,
   grip: "This handle can't be made here. Pick another handle or size.",
   misfit: "This name doesn't fit on this handle. Try another handle or name.",
@@ -128,7 +129,7 @@ export function startApp(host: HTMLElement): void {
 
   const downloadButton = element("button", { type: "button", className: "download" }, "Download");
   const message = element("p", { className: "message", role: "alert" });
-  const pointsNote = element("p", { className: "note" }, "Thin points on a handle can be sharp. Not for small children.");
+  const notes = element("div", {});
   const steps = element("ol", { className: "steps" });
 
   const namesInput = element("textarea", { id: "names", rows: 6, spellcheck: false, placeholder: "Emma\nNoah\nMila" });
@@ -146,6 +147,9 @@ export function startApp(host: HTMLElement): void {
   let batch: RunningBatch | undefined;
 
   const nameField = element("div", { className: "field" }, element("label", { htmlFor: "name" }, "Your name"), nameInput, nameNote);
+  const secondInput = element("input", { type: "text", id: "second", maxLength: MAX_LETTERS, autocomplete: "off", spellcheck: false });
+  secondInput.setAttribute("enterkeyhint", "done");
+  const secondField = element("div", { className: "field" }, element("label", { htmlFor: "second" }, "Second line, if you like"), secondInput);
   const gripField = element("div", { className: "field" }, element("h2", { id: "grip-title" }, "Pick a handle"), gripList, gripNote);
   const shapePick = pick(flavor.shapeTitle, flavor.toys ? "shapes toys" : "shapes", shapes, options.shape, (id) => {
     options.shape = id;
@@ -157,7 +161,7 @@ export function startApp(host: HTMLElement): void {
     "aside", { className: "panel" },
     element(
       "div", { className: "choose" },
-      ...(flavor.toys ? [shapePick, nameField] : [nameField, gripField, shapePick]),
+      ...(flavor.toys ? [shapePick, nameField, secondField] : [nameField, gripField, shapePick]),
       element(
         "details", {},
         element("summary", {}, "Size: kid or adult"),
@@ -184,7 +188,7 @@ export function startApp(host: HTMLElement): void {
         element("p", { className: "note" }, "Pieces stuck together? Pick Loose. Too wobbly? Pick Tight."),
       ),
       list,
-      element("section", { className: "after" }, element("h2", {}, "After printing"), steps, pointsNote,
+      element("section", { className: "after" }, element("h2", {}, "After printing"), steps, notes,
         element("p", { className: "note" }, "Preview colors. The file has no colors. Lengths are calculated, and how far it opens depends on your printer.")),
       element("details", { className: "licenses" }, element("summary", {}, "Open source licenses"), element("pre", {}, licenses)),
     ),
@@ -205,19 +209,22 @@ export function startApp(host: HTMLElement): void {
   closeButton.addEventListener("click", close);
   downloadButton.addEventListener("click", () => void download());
   testButton.addEventListener("click", () => void downloadTest());
-  nameInput.addEventListener("focus", () => {
-    nameInput.select();
-    flickNext = false;
-    close();
-  });
-  nameInput.addEventListener("input", () => {
-    options.text = nameInput.value;
-    clearTimeout(typing);
-    typing = window.setTimeout(change, TYPING_PAUSE);
-  });
-  nameInput.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") nameInput.blur();
-  });
+  for (const input of [nameInput, secondInput]) {
+    input.addEventListener("focus", () => {
+      input.select();
+      flickNext = false;
+      close();
+    });
+    input.addEventListener("input", () => {
+      options.text = nameInput.value;
+      options.second = secondInput.value;
+      clearTimeout(typing);
+      typing = window.setTimeout(change, TYPING_PAUSE);
+    });
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") input.blur();
+    });
+  }
   namesInput.addEventListener("input", readList);
   namesButton.addEventListener("click", () => void makeList());
   namesStop.addEventListener("click", () => {
@@ -279,7 +286,7 @@ export function startApp(host: HTMLElement): void {
       ? options.hand === "kind"
         ? "Too long for the kids handle, so the name is left off. Try the adult size, or a shorter name."
         : "Too long for this handle, so the name is left off. Try another handle, or a shorter name."
-      : view.skipped.length ? `${view.skipped.join(" ")} can't go on the ${flavor.nameOn}. Use letters, numbers and simple signs.`
+      : view.skipped.length ? `${view.skipped.join(" ")} can't go on the ${about().nameOn}. Use letters, numbers and simple signs.`
         : [...options.text].length >= MAX_LETTERS ? `${MAX_LETTERS} letters is the longest name that fits.` : "";
     show(view);
     void prepare();
@@ -307,7 +314,7 @@ export function startApp(host: HTMLElement): void {
     if (!shown || !old) return;
     show({
       ...view, parts: [...view.parts, old],
-      closed: { ...view.closed, [LOOSE]: shown.closed[LOOSE]! }, open: { ...view.open, [LOOSE]: shown.open[LOOSE]! },
+      poses: view.poses.map((pose, i) => ({ ...pose, [LOOSE]: shown!.poses[i]![LOOSE]! })),
     });
   }
 
@@ -335,14 +342,20 @@ export function startApp(host: HTMLElement): void {
       button.setAttribute("aria-pressed", String(id === options.grip));
     }
     handPick.hidden = !loose && !flavor.toys;
-    pointsNote.hidden = !loose;
-    printNote.textContent = `Print it the way it opens: 100% size, no supports.${flavor.brim.includes(options.grip) ? " This handle is tall and thin, so turn on a brim." : ""}`;
+    printNote.textContent = ["Print it the way it opens, at 100% size. Designed to print without supports.", about().printing ?? ""].join(" ");
     const shape = shapes.find(({ id }) => id === options.shape)!.name;
     const others = grips.slice(1).filter(({ id }) => fits(id));
     gripNote.textContent = others.length === grips.length - 1 ? ""
       : others.length ? `Gray handles don't go with this ${flavor.thing}${options.hand === "volwassen" ? " in the adult size. Try Kid under Size." : " in the kid size."}`
         : `${shape} only comes with the smooth handle.`;
-    steps.replaceChildren(...flavor.steps(loose).map((text) => element("li", {}, text)));
+    steps.replaceChildren(...about().steps.map((text) => element("li", {}, text)));
+    notes.replaceChildren(...about().notes.map((text) => element("p", { className: "note" }, text)));
+    secondField.hidden = !about().second;
+    secondInput.placeholder = about().second ?? "";
+  }
+
+  function about(): About {
+    return flavor.about(options.shape, options.grip);
   }
 
   function ready(): void {
@@ -403,7 +416,7 @@ export function startApp(host: HTMLElement): void {
       showProblems([...refused, ...skipped]);
       if (made) save(zip, `flick-${made}-names.zip`);
       namesNote.textContent = made
-        ? `${made} of ${names.length + refused.length} names made.${options.grip === grips[0]!.id && !flavor.toys ? "" : ` ${flavor.listNote}`}`
+        ? `${made} of ${names.length + refused.length} names made.${` ${about().listNote}`.trimEnd()}`
         : "None of these names could be made. Try another choice above.";
     } catch (error) {
       console.error(error);

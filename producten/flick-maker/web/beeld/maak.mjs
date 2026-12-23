@@ -30,12 +30,10 @@ if (only !== "scherm") {
       if (what.text === undefined) {
         view.parts = view.parts.filter(({ name }) => name === (what.grip === "smooth" ? "Handle" : "Grip"));
         // Liggend past een greep het best op de knop.
-        for (const key in view.closed) view.closed[key] = turned(view.closed[key]);
-        view.open = view.closed;
+        for (const pose of view.poses) for (const key in pose) pose[key] = turned(pose[key]);
       }
       const viewer = new Viewer(document.querySelector("#foto"), { top: 2, bottom: 2, side: 2 });
       viewer.setView(view);
-      if (what.open) await viewer.play();
       await new Promise((done) => setTimeout(done, 300));
 
       function turned(m) {
@@ -69,7 +67,7 @@ if (only !== "scherm") {
     return { first: flavor.first, grips: grips.map(({ id }) => id), shapes: shapes.map(({ id }) => id) };
   }, `/src/flavor/${mode}/index.ts`);
   const picture = (id) => join(home, "pictures", `${id}.webp`);
-  if (mode === "toys") for (const shape of shapes) await draw({ shape, grip: grips[0], text: "", open: true }, 120, 100, picture(shape));
+  if (mode === "toys") for (const shape of shapes) await draw({ shape, grip: grips[0], text: "" }, 120, 100, picture(shape));
   else for (const grip of grips) await draw({ grip }, 120, 64, picture(grip));
   await draw({ ...first, text: "EMMA" }, 150, 420, join(home, "poster.webp"));
   await page.close();

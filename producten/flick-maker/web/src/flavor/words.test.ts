@@ -12,7 +12,7 @@ async function page(mode: string): Promise<string> {
 
 test("the toys page has no word or code from the other version", async () => {
   // Plaatjes en lettertypen zijn een brij van letters, daar staat geen tekst in.
-  const text = (await page("toys")).replace(/data:(?:image|font)/[\w+-]+;base64,[A-Za-z0-9+/=]+/g, "");
+  const text = (await page("toys")).replace(/data:(?:image|font)\/[\w+-]+;base64,[A-Za-z0-9+/=]+/g, "");
   expect([...text.matchAll(FORBIDDEN)].map(({ index }) => text.slice(index - 30, index + 30))).toEqual([]);
 }, 60_000);
 

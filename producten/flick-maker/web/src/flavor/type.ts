@@ -1,5 +1,21 @@
 export type Grip = { id: string; name: string };
 
+/** Uitleg bij één keuze. */
+export type About = {
+  /** Waar de naam op staat. */
+  nameOn: string;
+  /** In elkaar zetten na het printen. */
+  steps: string[];
+  /** Waar je op moet letten als hij af is. */
+  notes: string[];
+  /** Extra bij het printen, zoals een rand (brim) voor iets dat hoog en smal staat. */
+  printing?: string;
+  /** Voorbeeld voor een tweede regel onder de naam. Leeg: er is geen plek voor. */
+  second?: string;
+  /** Na een namenlijst met delen die voor elke naam gelijk zijn. */
+  listNote: string;
+};
+
 /** Wat er per uitvoering anders is op het scherm. Alles wat hier staat, komt letterlijk op de pagina. */
 export type Flavor = {
   title: string;
@@ -13,14 +29,9 @@ export type Flavor = {
   shapeTitle: string;
   /** Wat het is, midden in een zin: "too long for this …". */
   thing: string;
-  /** Waar de naam op staat. */
+  /** Waar de naam op staat, in woorden die voor elke keuze kloppen. */
   nameOn: string;
   /** Zo lang staat hij de eerste keer dicht voordat hij uitschiet, in ms. */
   pause: number;
-  /** Grepen die hoog en smal staan en met een rand (brim) geprint moeten worden. */
-  brim: string[];
-  /** In elkaar zetten. `loose`: er is een losse greep. */
-  steps(loose: boolean): string[];
-  /** Na een namenlijst met delen die voor elke naam gelijk zijn. */
-  listNote: string;
+  about(shape: string, grip: string): About;
 };

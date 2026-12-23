@@ -9,7 +9,7 @@ const ASIDE = 128;
 export function preview(options: Options): View {
   const flick = build(options);
   const { made, nameless } = gripFor(flick, false);
-  return viewOf(made ? withGrip(flick, made) : flick, nameless);
+  return viewOf(made ? withGrip(flick, made) : flick, { nameless });
 }
 
 /** Alleen de kling, die is er meteen. Zonder losse greep is dat al alles, dan hoeft het niet apart. */
@@ -35,7 +35,7 @@ export function files(options: Options): Made {
       file(fileName("blade", options.shape), flick.file(), true),
       file(fileName("handle", options.grip, options.text), aside(grip.file), false),
     ],
-    view: viewOf(withGrip(flick, grip), nameless),
+    view: viewOf(withGrip(flick, grip), { nameless }),
   };
 }
 
