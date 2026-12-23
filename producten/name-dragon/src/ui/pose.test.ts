@@ -1,23 +1,25 @@
-import { Matrix4, Vector3 } from "three";
+import { Vector3 } from "three";
 import { expect, test } from "vitest";
-import type { Dragon } from "../dragon";
-import { anglesAt, matrixFrom, settle, straightHeading, waveAngles } from "./pose";
-import { createDragon, poseDragon } from "./stub";
+import { createDragon, poseDragon } from "../shape";
+import { defaultValues } from "../model";
+import { anglesAt, poseFrom, settle, straightHeading, waveAngles, type Pose } from "./pose";
 
-const dragon: Dragon = createDragon("EMMA").build({ size: 100 });
+const generator = createDragon("EMMA");
+const dragon = generator.build(defaultValues({ ...generator }));
 const { joints } = dragon;
 const moments = Array.from({ length: 60 }, (_, i) => i / 10);
-const straight = poseDragon(dragon, joints.map(() => 0)).map(matrixFrom);
+const straight = poseFrom(poseDragon(dragon, joints.map(() => 0)));
 const heading = straightHeading(dragon, straight);
 
-function poseAt(seconds: number, strength: number): Matrix4[] {
+function poseAt(seconds: number, strength: number): Pose {
   const angles = anglesAt(joints, seconds, strength);
-  const pose = poseDragon(dragon, angles).map(matrixFrom);
+  const pose = poseFrom(poseDragon(dragon, angles));
   const place = settle(dragon, pose, angles, heading, strength);
-  return pose.map((m) => m.premultiply(place));
+  for (const matrix of Object.values(pose)) matrix.premultiply(place);
+  return pose;
 }
 
-const spots = (pose: Matrix4[]) => joints.map((j) => new Vector3(...j.origin).applyMatrix4(pose[j.part]!));
+const spots = (pose: Pose) => joints.map((j) => new Vector3(...j.origin).applyMatrix4(pose[j.part]!));
 
 test("geen gewricht draait verder dan zijn eigen grens", () => {
   for (const t of moments) {
@@ -29,7 +31,7 @@ test("geen gewricht draait verder dan zijn eigen grens", () => {
 });
 
 test("op stand 0 staat de draak precies in de printstand", () => {
-  for (const matrix of poseAt(3, 0)) {
+  for (const matrix of Object.values(poseAt(3, 0))) {
     const point = new Vector3(30, 4, 8);
     expect(point.clone().applyMatrix4(matrix).distanceTo(point)).toBeLessThan(1e-6);
   }

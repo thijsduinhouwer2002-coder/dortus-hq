@@ -1,10 +1,10 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
-import type { Dragon, Matrix12 } from "../dragon";
-import { anglesAt, matrixFrom, settle, straightHeading } from "./pose";
+import type { Dragon } from "../shape";
+import { anglesAt, poseFrom, settle, straightHeading } from "./pose";
 
-export type Poser = (dragon: Dragon, angles: number[]) => Matrix12[];
+export type Poser = (dragon: Dragon, angles: number[]) => Record<string, ArrayLike<number>>;
 type Frame = { center: THREE.Vector3; half: THREE.Vector3 };
 
 const CREASE_ANGLE = Math.PI / 5;
@@ -21,8 +21,9 @@ export class Viewer {
   private readonly sun = new THREE.DirectionalLight(0xffffff, 2.6);
   private readonly body = new THREE.MeshStandardMaterial({ roughness: 0.55 });
   private readonly accent = new THREE.MeshStandardMaterial({ roughness: 0.45 });
+  private readonly trim = new THREE.MeshStandardMaterial({ roughness: 0.5 });
   private model: Dragon | undefined;
-  private poser: Poser = () => [];
+  private poser: Poser = () => ({});
   private heading = 0;
   private printed: Frame = { center: new THREE.Vector3(), half: new THREE.Vector3(50, 50, 10) };
   private stretched: Frame = this.printed;
@@ -74,20 +75,25 @@ export class Viewer {
       indexed.setIndex(new THREE.BufferAttribute(part.indices, 1));
       // De volgorde van de driehoeken blijft gelijk, dus de kleurgroepen kloppen daarna nog.
       const geometry = toCreasedNormals(indexed, CREASE_ANGLE);
+      const runs = [
+        ...(model.accents[part.name] ?? []).map(([start, count]) => ({ start, count, material: 1 })),
+        ...(model.trims[part.name] ?? []).map(([start, count]) => ({ start, count, material: 2 })),
+      ].sort((a, b) => a.start - b.start);
       let done = 0;
-      for (const [start, count] of model.accents[part.name] ?? []) {
+      for (const { start, count, material } of runs) {
         if (start > done) geometry.addGroup(done, start - done, 0);
-        if (count > 0) geometry.addGroup(start, count, 1);
+        geometry.addGroup(start, count, material);
         done = start + count;
       }
       if (done < part.indices.length) geometry.addGroup(done, part.indices.length - done, 0);
-      const mesh = new THREE.Mesh(geometry, [this.body, this.accent]);
+      const mesh = new THREE.Mesh(geometry, [this.body, this.accent, this.trim]);
+      mesh.name = part.name;
       mesh.matrixAutoUpdate = false;
       mesh.castShadow = mesh.receiveShadow = true;
       this.dragon.add(mesh);
     }
 
-    const straight = poser(model, model.joints.map(() => 0)).map(matrixFrom);
+    const straight = poseFrom(poser(model, model.joints.map(() => 0)));
     this.heading = straightHeading(model, straight);
     this.printed = this.frameAt(0);
     this.stretched = this.frameAt(1);
@@ -96,9 +102,10 @@ export class Viewer {
     this.requestRender();
   }
 
-  setColors(body: string, accent: string): void {
+  setColors(body: string, accent: string, trim: string): void {
     this.body.color.set(body);
     this.accent.color.set(accent);
+    this.trim.color.set(trim);
     this.requestRender();
   }
 
@@ -119,13 +126,12 @@ export class Viewer {
     const { model } = this;
     if (!model) return;
     const angles = anglesAt(model.joints, this.seconds, strength);
-    const pose = this.poser(model, angles).map(matrixFrom);
+    const pose = poseFrom(this.poser(model, angles));
     const spot = settle(model, pose, angles, this.heading, strength);
-    pose.forEach((matrix, i) => {
-      const mesh = this.dragon.children[i]!;
-      mesh.matrix.multiplyMatrices(spot, matrix);
+    for (const mesh of this.dragon.children) {
+      mesh.matrix.multiplyMatrices(spot, pose[mesh.name]!);
       mesh.matrixWorldNeedsUpdate = true;
-    });
+    }
   }
 
   private frameAt(strength: number): Frame {

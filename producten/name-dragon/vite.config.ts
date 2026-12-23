@@ -5,6 +5,8 @@ import { viteSingleFile } from "vite-plugin-singlefile";
 export default defineConfig({
   base: "./",
   plugins: [viteSingleFile()],
+  // Ook het rekenwerk moet in één stuk mee, anders zoekt de pagina losse bestanden.
+  worker: { format: "es", rolldownOptions: { output: { codeSplitting: false } } },
   build: { target: "es2022" },
   test: { include: ["src/**/*.test.ts"] },
 });
