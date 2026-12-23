@@ -106,7 +106,17 @@ def turn_parts(mesh, part):
     total = np.maximum(np.bincount(part, area), 1e-30)
     middle = np.stack([np.bincount(part, area * centre[:, k]) for k in range(3)], 1) / total[:, None]
     volume = np.bincount(part, ((centre - middle[part]) * normal).sum(1) * area) / 3
-    wrong = (volume < -0.02 * total ** 1.5)[part]
+    from . import shell
+    wrong = volume < -0.02 * total ** 1.5
+    if wrong.any():
+        # the inner wall of a hollow model looks inward, and that is right
+        low, high = np.full((len(total), 3), np.inf), np.full((len(total), 3), -np.inf)
+        np.minimum.at(low, part, centre)
+        np.maximum.at(high, part, centre)
+        good = np.nonzero(volume > 0.02 * total ** 1.5)[0]
+        for i in np.nonzero(wrong)[0]:
+            wrong[i] = not ((low[good] <= low[i]) & (high[good] >= high[i])).all(1).any()
+    wrong = wrong[part]
     if wrong.any():
         bm = bmesh.new()
         bm.from_mesh(mesh)
@@ -114,6 +124,7 @@ def turn_parts(mesh, part):
         bmesh.ops.reverse_faces(bm, faces=[bm.faces[i] for i in np.nonzero(wrong)[0]])
         bm.to_mesh(mesh)
         bm.free()
+        shell.turn_shading(mesh, wrong)
     return int(wrong.sum())
 
 

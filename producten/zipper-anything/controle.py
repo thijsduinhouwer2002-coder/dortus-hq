@@ -369,6 +369,10 @@ def t_ballen():
     bpy.ops.mesh.primitive_monkey_add()
     bpy.context.object.modifiers.new("dik", "SOLIDIFY").thickness = .02
     n, w = rits(inside="BALLS")
+    goed("ballen achter een dubbele wand", len(n.children) == 1, list(n["uz_told"]))
+    leeg()
+    bpy.ops.mesh.primitive_cube_add(scale=(1, .004, 1))
+    n, w = rits(inside="BALLS")
     goed("geen ruimte voor ballen geeft uitleg", not n.children and "room for balls" in str(list(n["uz_told"])))
 
 
@@ -388,7 +392,34 @@ def t_binnenstebuiten():
     goed("eigen schaduw van een spelmodel blijft", sorted(zelf)[len(zelf) // 2] > .99)
 
 
-for toets in (t_beweging, t_ballen, t_meteen, t_binnenstebuiten, t_basis, t_bewaren, t_schaal, t_soorten, t_lijnen, t_binnen, t_kapot):
+def t_losse_vlakjes():
+    """Hoekige modellen uit een GLB: elk vlakje zit los van zijn buren."""
+    import bmesh
+    for naam, maak in (("bol", bpy.ops.mesh.primitive_uv_sphere_add), ("cilinder", bpy.ops.mesh.primitive_cylinder_add),
+                       ("ring", bpy.ops.mesh.primitive_torus_add), ("kubus", bpy.ops.mesh.primitive_cube_add)):
+        leeg()
+        maak()
+        ob = bpy.context.object
+        bm = bmesh.new()
+        bm.from_mesh(ob.data)
+        bmesh.ops.split_edges(bm, edges=bm.edges[:])
+        bm.to_mesh(ob.data)
+        bm.free()
+        n, w = rits()
+        goed("losse vlakjes: " + naam, n is not None)
+
+
+def t_dubbele_wand():
+    """Een wand met dikte: de binnenwand mag niet voor de opening hangen, de buitenwand blijft heel."""
+    leeg()
+    ob = bol()
+    m = ob.modifiers.new("Solidify", "SOLIDIFY")
+    m.thickness = 0.05
+    n, w = rits()
+    goed("dubbele wand: geen melding dat het model hol is", not list(n["uz_told"]), list(n["uz_told"]))
+
+
+for toets in (t_losse_vlakjes, t_dubbele_wand, t_beweging, t_ballen, t_meteen, t_binnenstebuiten, t_basis, t_bewaren, t_schaal, t_soorten, t_lijnen, t_binnen, t_kapot):
     if len(sys.argv) > 1 and toets.__name__ in ("",):
         continue
     try:

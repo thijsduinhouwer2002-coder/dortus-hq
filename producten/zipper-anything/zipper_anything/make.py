@@ -126,6 +126,47 @@ def hollow(bvh, route, med):
     return count > 0 and thin > 0.5 * count
 
 
+def clear_out(mesh, bvh, route, width):
+    """Take away what sits hidden right behind the opening, such as a second wall or the back of an eye.
+
+    Only faces that are covered on both sides, so nothing you could see before is gone.
+    """
+    n = len(mesh.polygons)
+    centre, normal = np.empty(n * 3), np.empty(n * 3)
+    mesh.polygons.foreach_get("center", centre)
+    mesh.polygons.foreach_get("normal", normal)
+    centre, normal = centre.reshape(-1, 3), normal.reshape(-1, 3)
+    _place, dist = rt.nearest(route, centre)
+    maybe = np.nonzero(dist < 2.2 * width * float(route.half.max()))[0]
+    if not len(maybe):
+        return 0
+    f = rt.field(route, centre[maybe])
+    half = f["half"] * width
+    go = (np.abs(f["d"]) < half * 1.5) & (f["h"] < 0) & (f["h"] > -1.5 * half) & (np.abs(f["along"]) < half * 0.5)
+    gone = []
+    ways = np.array([(x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1) if x or y or z], float)
+    ways = ways @ np.array(((0.8, 0.36, -0.48), (-0.6, 0.48, -0.64), (0, 0.8, 0.6)))
+    for i, out, wide in zip(maybe[go], f["n"][go], half[go]):
+        side = 1.0 if normal[i] @ out > 0 else -1.0
+        spot = np.array(bvh.find_nearest(Vector(centre[i]))[0])      # the middle of a bent face can lie beside it
+        start, behind = spot + normal[i] * wide * 0.01, spot - normal[i] * wide * 0.01
+        front, back = (start, behind) if side > 0 else (behind, start)
+        if bvh.ray_cast(Vector(front), Vector(out), wide * 1.6)[0] is None:
+            continue
+        if any(bvh.ray_cast(Vector(front if way @ out > 0 else back), Vector(way))[0] is None for way in ways):
+            continue
+        gone.append(i)
+    if not gone or len(gone) == n:
+        return 0
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bm.faces.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[bm.faces[i] for i in gone], context="FACES")
+    bm.to_mesh(mesh)
+    bm.free()
+    return len(gone)
+
+
 def open_top(mesh, part, here, lo, hi):
     """True for boxes, bowls and vases: you can look in from above, so a copy inside would show.
 
@@ -207,6 +248,7 @@ def zip_up(context, obj, look=None, line=None):
     try:
         clean_attributes(mesh)
         part = rt.islands(mesh)
+        shell.keep_shading(mesh)
         turned = rt.turn_parts(mesh, part)
         bvh, lo, hi = tree_of(mesh)
         diag = float(np.linalg.norm(hi - lo))
@@ -226,6 +268,7 @@ def zip_up(context, obj, look=None, line=None):
             route = rt.finish(bvh, p, n, lo, hi, look["trim"], look["width"], top)
         if outward(mesh, bvh, (route.p, route.n)):
             mesh.flip_normals()
+            shell.turn_shading(mesh)
             bvh, lo, hi = tree_of(mesh)
         med = float(np.median(route.half))
         sizes(look, med, route)
@@ -236,7 +279,10 @@ def zip_up(context, obj, look=None, line=None):
                                 "Try another Side or a bigger Zipper Size")
         under = [part[bvh.find_nearest(Vector(x))[2]] for x in route.p[::6]]
         here = max(set(under), key=under.count)
-        if look["inside"] == "COPY" and (hollow(bvh, route, med) or open_top(mesh, part, here, lo, hi)):
+        bowl = open_top(mesh, part, here, lo, hi)
+        if look["inside"] in {"COPY", "BALLS"} and not bowl and clear_out(mesh, bvh, route, look["width"]):
+            bvh, _lo, _hi = tree_of(mesh)
+        if look["inside"] == "COPY" and (bowl or hollow(bvh, route, med)):
             look["inside"] = "THIN"
             look["told"].append("This model is hollow or has thin walls, so nothing was put inside")
         if top:
@@ -475,21 +521,25 @@ def shrunk_copy(mesh, bvh, route, look, med, name):
         want = gap + u * u * (3 - 2 * u) * half * 0.55
         step = want.copy()
         flat = np.zeros(len(co), bool)               # no room behind this point
+        most = np.full(len(co), np.inf)
         for i in range(len(co)):
             hit = bvh.ray_cast(Vector(co[i] - nor[i] * gap * 0.02), Vector(-nor[i]), float(want[i]) * 3.4)
             if hit[0] is not None:
                 step[i] = min(want[i], hit[3] * 0.3)
-                flat[i] = step[i] < look["thickness"] * 0.8
+                # a fin or an ear moves away with the fabric, so its copy would be left in plain view
+                flat[i] = step[i] < look["thickness"] * 0.8 or hit[3] < half[i] * 0.3
+                most[i] = hit[3] * 0.4
         new = co - nor * step[:, None]
         # a point that still comes out of the model is not used
-        for i in range(len(co)):
+        beside = (np.abs(f["d"]) > half * 0.7) & (np.abs(f["d"]) < half * 2.4)      # behind the opening it does no harm
+        for i in np.nonzero(beside)[0]:
             spot, normal, _i, _d = bvh.find_nearest(Vector(new[i]))
             if spot is not None and (Vector(new[i]) - spot).dot(normal) > -gap * 0.1:
                 flat[i] = True
-        flat &= np.abs(f["d"]) > half * 0.7          # right behind the opening nothing sticks out
-        step = even(bm, step)
+        flat &= np.abs(f["d"]) > half * 0.7
+        step = np.minimum(even(bm, step), most)
         new = co - nor * step[:, None]
-        far = (np.abs(f["d"]) > half * 1.8) | (shell.deep_enough(f) <= 0)
+        far = (np.abs(f["d"]) > half * 1.8) | (shell.deep_enough(f) <= 0) | (np.abs(f["along"]) > half * 0.8)
         for v, x in zip(bm.verts, new):
             v.co = x
         gone = [fc for fc in bm.faces if all(far[v.index] for v in fc.verts) or any(flat[v.index] for v in fc.verts)]
@@ -525,12 +575,25 @@ def balls(mesh, bvh, route, look, med, name):
     skin = look["thickness"] * 1.6
     lo, hi = route.p.min(0) - half * 2.4, route.p.max(0) + half * 2.4
 
+    floor, top = float(coords_of(mesh)[:, 2].min()), float(coords_of(mesh)[:, 2].max())
+
     def room(p):
         """Space around a point up to the skin; below zero is outside."""
         spot, normal, _i, dist = bvh.find_nearest(Vector(p))
         if spot is None:
             return -1.0
-        return (dist if (Vector(p) - spot).dot(normal) < 0 else -dist) - skin
+        if (Vector(p) - spot).dot(normal) >= 0:
+            return -1.0
+        # a cup without a bottom or a jacket: the balls lie on something, or are held on the sides
+        if bvh.ray_cast(Vector(p), Vector((0, 0, -1)))[0] is None:
+            held = sum(bvh.ray_cast(Vector(p), Vector(d))[0] is not None
+                       for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0)))
+            if held < 3:
+                return -1.0
+            dist = min(dist, float(p[2]) - floor)
+        if p[2] > top + big:                         # a small heap on top of a cup, no tower
+            return -1.0
+        return dist - skin
 
     def close(points):
         f = rt.field(route, points)
@@ -568,6 +631,16 @@ def balls(mesh, bvh, route, look, med, name):
         if free > big * 0.35:
             put.append(p)
             size.append(min(free, big * 0.9))
+    if len(put) < 3:
+        return None
+    # a ball or two on their own, in a handle or under a lampshade, look like a mistake
+    spots, wide = np.array(put), np.array(size)
+    group = np.arange(len(put))
+    for i in range(len(put)):
+        touch = np.linalg.norm(spots - spots[i], axis=1) < wide + wide[i] + big * 0.35
+        group[np.isin(group, group[touch])] = group[touch].min()
+    stay = np.bincount(group)[group] >= max(3, len(put) * 0.1)
+    put, size = [x for x, y in zip(put, stay) if y], [x for x, y in zip(size, stay) if y]
     if len(put) < 3:
         return None
     one = bmesh.new()

@@ -137,19 +137,20 @@ def slit(bm, route, width):
                         done = True
     bm.verts.index_update()
 
-    def side_of(face):
-        c = np.array(face.calc_center_median())[None]
-        return float(rt.field(route, c)["d"][0])
-
-    for v in zero:
-        for e in v.link_edges:
-            if e.other_vert(v) in zero and e not in seam and len(e.link_faces) >= 2:
-                sides = [side_of(fc) for fc in e.link_faces]
-                if min(sides) < 0 < max(sides):
-                    seam.add(e)
+    maybe = list({e for v in zero for e in v.link_edges
+                  if e.other_vert(v) in zero and e not in seam and len(e.link_faces) >= 2})
+    if maybe:
+        spots = np.array([fc.calc_center_median() for e in maybe for fc in e.link_faces]).reshape(-1, 3)
+        sides, at = rt.field(route, spots)["d"], 0
+        for e in maybe:
+            own = sides[at:at + len(e.link_faces)]
+            at += len(own)
+            if own.min() < 0 < own.max():
+                seam.add(e)
     seam = [e for e in seam if e.is_valid]
     if not seam:
-        return 0
+        # flat shaded GLB files have loose faces: the line can run over a joint that is open already
+        return sum(e.other_vert(v) in zero for v in zero for e in v.link_edges if e.is_boundary) // 2
     bmesh.ops.split_edges(bm, edges=seam)
     return len(seam)
 
@@ -214,6 +215,21 @@ def keep_shading(mesh):
     mesh.attributes.new(NORMALS, "FLOAT_VECTOR", "CORNER").data.foreach_set("vector", value)
 
 
+def turn_shading(mesh, faces=None):
+    """The noted shading of faces that were turned around. faces: True per turned face, or None for all."""
+    layer = mesh.attributes.get(NORMALS)
+    if layer is None:
+        return
+    value = np.empty(len(mesh.loops) * 3, np.float32)
+    layer.data.foreach_get("vector", value)
+    sign = np.full(len(mesh.loops), -1.0, np.float32)
+    if faces is not None:
+        first = np.empty(len(mesh.polygons), np.int32)
+        mesh.polygons.foreach_get("loop_start", first)
+        sign = np.repeat(np.where(faces, -1.0, 1.0), np.diff(np.append(first, len(mesh.loops)))).astype(np.float32)
+    layer.data.foreach_set("vector", value * np.repeat(sign, 3))
+
+
 def old_shading(mesh):
     layer = mesh.attributes.get(NORMALS)
     if layer is None:
@@ -230,7 +246,8 @@ def old_shading(mesh):
 def fabric(bm, source, route, look, bvh, parts, lining_slot):
     """The model itself: finer near the zipper, cut open, with a lining behind the moving part."""
     width, lift, thick, detail = look["width"], look["lift"], look["thickness"], look["detail"]
-    keep_shading(source)
+    if NORMALS not in source.attributes:
+        keep_shading(source)
     own = NORMALS in source.attributes
     bm.from_mesh(source)
     loose = [v for v in bm.verts if not v.link_faces]
@@ -297,7 +314,10 @@ def fabric(bm, source, route, look, bvh, parts, lining_slot):
     moving = (np.abs(data["full"]) > 1e-4 * med)
     # with nothing inside you look at the back of the model: then line all of it
     whole = look["inside"] == "NONE" and len(bm.faces) < 300000
-    below = [fc for fc in bm.faces if whole or any(moving[v.index] for v in fc.verts)]
+    # models for printing have an inner wall that looks the other way: that needs no lining
+    inner = moving & ((normal * f["n"]).sum(1) < -0.2)
+    below = [fc for fc in bm.faces if (whole or any(moving[v.index] for v in fc.verts))
+             and not all(inner[v.index] for v in fc.verts)]
     border = edge_spots(bm, spot) if whole else set()
     seam_vert = np.abs(f["d"]) < med * 0.03
     rim = []

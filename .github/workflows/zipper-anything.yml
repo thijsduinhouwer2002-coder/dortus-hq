@@ -46,6 +46,15 @@ jobs:
         run: |
           timeout 900 /tmp/blender/blender -b --factory-startup -P controle.py > /tmp/uit/controle.txt 2>&1 || true
           tail -60 /tmp/uit/controle.txt
+      - name: Schermfoto's voor de winkel
+        if: matrix.blender == '5.3.0'
+        working-directory: producten/zipper-anything
+        run: |
+          export LIBGL_ALWAYS_SOFTWARE=1 DISPLAY=:8
+          Xvfb :8 -screen 0 1920x1080x24 +extension GLX & sleep 2; openbox & sleep 1
+          timeout 500 /tmp/blender/blender --factory-startup --gpu-backend opengl --enable-event-simulate \
+            --window-geometry 0 0 1920 1080 -P winkelfoto.py -- "$(ls "$PWD"/dist/*.zip | head -1)" /tmp/uit > /tmp/uit/winkelfoto.txt 2>&1 || true
+          tail -20 /tmp/uit/winkelfoto.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
