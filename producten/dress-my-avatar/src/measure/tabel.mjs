@@ -15,10 +15,10 @@ const server = await createServer({
 });
 try {
   const { run } = await server.ssrLoadModule("/src/measure/tabel.ts");
-  const known = ["--eigen", "--zonder-lijf", "--zelfgemaakt"];
+  const known = ["--eigen", "--zonder-lijf", "--zelfgemaakt", "--houdingen", "--eind"];
   const flags = process.argv.slice(2);
   const wrong = flags.find((flag) => !known.includes(flag));
-  if (wrong) throw new Error(`Onbekende keuze ${wrong}. Kies uit ${known.join(", ")}.`);
+  if (wrong) throw new Error(`Onbekende keuze ${wrong}. Zie LEESMIJ.md.`);
   await run(root, new Set(flags), () => server.ssrLoadModule("/src/fit/index.ts"));
 } finally {
   await server.close();

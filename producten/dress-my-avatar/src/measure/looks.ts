@@ -1,7 +1,7 @@
-import type { Figure, Fitted } from "../model";
+import type { Figure, Fitted, Pose } from "../model";
 import { at, dot, join, minus, plus, size, type Joined, type Vec } from "./cloth";
 import { Cloth } from "./crossings";
-import { moves, posesFor, skin } from "./poses";
+import { moves, posesFor, SEATED, skin } from "./poses";
 
 /** Wat een klant lelijk vindt, los van huid die door de stof steekt. Steeds een deel van 0 tot 1. */
 export type Looks = {
@@ -87,7 +87,7 @@ function skirt(cloth: Joined, mesh: Cloth, figure: Figure): number[] {
   return found;
 }
 
-export function looks(avatar: Figure, garment: Figure, fitted: Fitted): Looks {
+export function looks(avatar: Figure, garment: Figure, fitted: Fitted, poses: Pose[] = posesFor(avatar)): Looks {
   const cloth = join(fitted.surfaces);
   const source = join(garment.surfaces.filter((s) => s.kind === "clothes"));
   const same = source.points.length === cloth.points.length && source.triangles.length === cloth.triangles.length;
@@ -161,7 +161,7 @@ export function looks(avatar: Figure, garment: Figure, fitted: Fitted): Looks {
   const all = free.reduce((sum, edge) => sum + edge[2], 0);
 
   const result: Looks = { pull: 0, self: 0, pose: { pull: "", self: "" } };
-  for (const { name, turns } of posesFor(avatar)) {
+  for (const { name, turns } of poses) {
     const matrices = moves(avatar.bones, turns);
     const points = skin(cloth.points, cloth.joints, cloth.weights, matrices);
 
@@ -186,7 +186,7 @@ export function looks(avatar: Figure, garment: Figure, fitted: Fitted): Looks {
       result.pose.self = name;
     }
 
-    if (name !== "sit" || !isSkirt) continue;
+    if (!SEATED.includes(name) || !isSkirt) continue;
     const posed = skin(body.points, body.joints, body.weights, matrices);
     const nearBody = (p: Vec) => {
       for (let i = 0; i < posed.length; i += 3)
@@ -199,7 +199,7 @@ export function looks(avatar: Figure, garment: Figure, fitted: Fitted): Looks {
       const down = change(rest, now)?.carry([0, -1, 0]);
       return down && size(down) > 0 && down[1] / size(down) > -FLAT && !nearBody(middle(now));
     });
-    result.board = surfaceOf(stiff) / surfaceOf(hanging);
+    result.board = Math.max(result.board ?? 0, surfaceOf(stiff) / surfaceOf(hanging));
   }
   return result;
 }

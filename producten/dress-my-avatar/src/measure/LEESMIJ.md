@@ -52,3 +52,6 @@ Uitgezocht op fc19eb89d. De telling en de grens zijn hiervoor **niet** aangepast
 - Oorzaak: bij diep hurken loopt de lijn van het bovenbeenbot door een plooi in de knieholte, er eerst in en dan weer uit. De meting ziet alleen "eruit" en rekent dan het hele onderbeen en de voet als buiten de stof.
 - Mogelijk herstel, staat sinds kort als tweede getal naast de officiële telling (`repaired`, laatste kolom voor uiterlijk). **De officiële uitslag verandert er niet door**, tot Thijs of de HP-chat het goedkeurt: tel erin en eruit tegen elkaar weg. De broeken komen dan op 0,23, 0,00 en 0,08 procent en zelfgemaakt gaat van 5 naar 8 van 9. De gewone tabel blijft 14 van 15 en zonder lijf 13 van 15. Alle 14 tests blijven goed. Op het eigen lijf gaat Sakurada van 1,16 naar 0,87 procent.
 - Seed-san op HairSample_Female blijft ook met dat herstel op 1,19 procent. Het gat in het kruis is echt en van voren te zien.
+
+## Samen
+De tabel telt ook hoeveel combinaties op doorsteken en uiterlijk allebei goed zijn. **Vaste grens, van het opdrachtblad:** 11 van 15 gewoon en 9 van 15 zonder lijf. Dat telt met de officiële uitslag, niet met het tweede getal.

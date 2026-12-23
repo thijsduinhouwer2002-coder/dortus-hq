@@ -12,7 +12,9 @@ const both = (...turns: Quaternion[]) => turns.reduce((all, one) => all.multiply
 
 // De figuur kijkt naar +Z, links is dus +X. Alles hieronder gaat uit van armen recht opzij.
 // Armen omlaag is links -Z en rechts +Z, armen en ellebogen naar voren is links -Y en rechts +Y, benen naar voren is -X.
-const POSES: { name: string; turns: Turns }[] = [
+type Plan = { name: string; turns: Turns };
+
+const POSES: Plan[] = [
   {
     name: "stand",
     turns: { leftUpperArm: turn(Z, -72), rightUpperArm: turn(Z, 72), leftLowerArm: turn(Y, -12), rightLowerArm: turn(Y, 12) },
@@ -101,10 +103,36 @@ export const NEEDED: HumanBone[] = [...new Set(POSES.flatMap((pose) => Object.ke
   (bone) => !["leftShoulder", "rightShoulder", "chest", "neck"].includes(bone),
 );
 
+/** Alleen voor de eindmeting met een eigen vlag. Tellen nergens anders mee. */
+const LAST: Plan[] = [
+  {
+    name: "cross-legged",
+    turns: {
+      leftUpperArm: both(turn(X, -25), turn(Z, -60)),
+      rightUpperArm: both(turn(X, -25), turn(Z, 60)),
+      leftLowerArm: turn(Y, -40),
+      rightLowerArm: turn(Y, 40),
+      leftUpperLeg: both(turn(Y, 55), turn(Z, -80), turn(X, -84)),
+      rightUpperLeg: both(turn(Y, -48), turn(Z, 80), turn(X, -84)),
+      leftLowerLeg: turn(X, 135),
+      rightLowerLeg: turn(X, 125),
+    },
+  },
+  {
+    name: "leg-aside",
+    turns: { leftUpperArm: turn(Z, -45), rightUpperArm: turn(Z, 60), leftUpperLeg: turn(Z, 55), rightUpperLeg: turn(Z, -4) },
+  },
+];
+
 const place = (bone: Bone) => new Vector3(bone.rest[12], bone.rest[13], bone.rest[14]);
 
 /** De acht houdingen voor deze figuur. Staan de armen in de ruststand schuin omlaag, dan telt dat mee. */
-export function posesFor(figure: Figure): Pose[] {
+export const posesFor = (figure: Figure): Pose[] => turned(figure, POSES);
+export const lastPosesFor = (figure: Figure): Pose[] => turned(figure, LAST);
+/** Houdingen waarin een rok over de benen hoort te vallen. */
+export const SEATED = ["sit", "cross-legged"];
+
+function turned(figure: Figure, plans: Plan[]): Pose[] {
   const find = (name: HumanBone) => figure.bones.find((bone) => bone.human === name);
   const level: Turns = {};
   for (const side of ["left", "right"]) {
@@ -120,7 +148,7 @@ export function posesFor(figure: Figure): Pose[] {
       above = whole;
     }
   }
-  return POSES.map(({ name, turns }) => {
+  return plans.map(({ name, turns }) => {
     const all: Pose["turns"] = {};
     for (const bone of new Set([...Object.keys(turns), ...Object.keys(level)])) {
       // De draaiing van de onderarm staat in de assen van de rechte bovenarm.

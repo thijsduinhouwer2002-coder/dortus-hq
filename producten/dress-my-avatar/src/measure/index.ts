@@ -1,4 +1,4 @@
-import type { Figure, Fit, Fitted, Measured, Surface } from "../model";
+import type { Figure, Fit, Fitted, Measured, Pose, Surface } from "../model";
 import { Cloth, type Crossing } from "./crossings";
 import { at, dot, join, minus, plus, size, type Vec } from "./cloth";
 import { moves, NEEDED, posesFor, skin } from "./poses";
@@ -90,8 +90,7 @@ type Spot = {
 
 type State = "covered" | "through" | "bare";
 
-export function measure(avatar: Figure, garment: Figure, fitted: Fitted): Report {
-  const poses = posesFor(avatar);
+export function measure(avatar: Figure, garment: Figure, fitted: Fitted, poses: Pose[] = posesFor(avatar)): Report {
   const reasons: string[] = [];
   const failed = (reason: string): Report => ({
     poses: poses.map(({ name }) => ({ name, through: 1 })),
@@ -317,9 +316,9 @@ export function measure(avatar: Figure, garment: Figure, fitted: Fitted): Report
 }
 
 /** Laat het passen draaien met een eigen klok, zodat de tijd niet van het passen zelf hoeft te komen. */
-export function trial(fit: Fit, avatar: Figure, garment: Figure): Report & { fitted: Fitted } {
+export function trial(fit: Fit, avatar: Figure, garment: Figure, poses?: Pose[]): Report & { fitted: Fitted } {
   const start = performance.now();
   const result = fit(avatar, garment);
   const fitted = { ...result, milliseconds: Math.max(performance.now() - start, result.milliseconds) };
-  return { ...measure(avatar, garment, fitted), fitted };
+  return { ...measure(avatar, garment, fitted, poses), fitted };
 }
