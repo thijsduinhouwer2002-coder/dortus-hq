@@ -1015,6 +1015,11 @@ def deel_met(context, kandidaten, punt):
     return None if beste is None else beste[0]
 
 
+def gewricht_koppen(arm, lijst):
+    """{naam: plek van het gewricht (botkop) in wereldmaat} voor de lijst van gewrichten()."""
+    return {naam: (arm.matrix_world @ arm.pose.bones[b].matrix).to_translation() for b, _k, naam in lijst}
+
+
 class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
     bl_idname = "click_joints.figuur_uit_rig"
     bl_label = "Figure from rig"
@@ -1062,7 +1067,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 inst.as_bron = oud_as
 
     def _uit_rig(self, context):
-        from . import figuur
+        from . import figuur, kogel_schuin, snede_vooraf
         from ..eigenschappen import eenheid_per_mm
         mesh = context.active_object
         arm = zoek_armature(mesh)
@@ -1112,6 +1117,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         lijst = sorted(lijst, key=lambda x: figuur.PER_SLEUTEL[x[1]][2] != "HINGE")
         fig = figuur.figuur_naam(mesh)
         mesh["cj_figuur"] = fig
+        vooraf_fig = mesh.get("cj_bron", fig) if snede_vooraf.schijven(context.scene, mesh.get("cj_bron", fig)) else fig
         cursor = context.scene.cursor
         oud_cursor = cursor.matrix.copy()
         gelukt, overgeslagen = [], []
@@ -1124,6 +1130,9 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         per_naam = spiegel_stops(stops)
         voorkant = figuur_voor(arm, lijst)
         uit_voeten = heeft_voeten(arm, lijst)
+        koppen = gewricht_koppen(arm, lijst)
+        schuin_bvh = {}  # per soort gewricht de mesh van voor de eerste schuine snede
+        schuin_eerst = {}  # per soort gewricht de stand die aan de ene kant lukte, voor een gelijke andere kant
         for i_stap, (botnaam, sleutel, naam) in enumerate(lijst):
             self._stap(1 + int(98 * i_stap / len(lijst)))  # Mixamo-proef 10 dec (punt 5): 745 s zonder voortgang
             pb = arm.pose.bones.get(botnaam)
@@ -1161,6 +1170,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 overgeslagen.append(f"{naam} (joint outside the mesh)")
                 continue
             kandidaten, schuin, precies_vanaf = [(m, 0.0)], None, None
+            schuin_kogel, schuin_n, eigen_helft = [], 0, None
             lengte = ((arm.matrix_world @ pb.tail) - (arm.matrix_world @ pb.head)).length
             vang_lengte = ((arm.matrix_world @ vang_bot.tail) - (arm.matrix_world @ vang_bot.head)).length
             if soort != "HINGE":
@@ -1168,6 +1178,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 # Eerst met de hele bolnaad buiten de romp (vol bereik); is het daar te dicht bij de knie, dan de
                 # oude plek (bereik kleiner, eerlijk in de lijst door de beweegproef).
                 kandidaten = kogel_schuif(context, doel, m, lengte)
+                gewoon = kandidaten[0][0]
                 # 8 dec (VRChat-FBX, elk bot omhoog): wijkt de lidas een beetje af van de lijn naar het kind, dan
                 # daarna dezelfde plekken met de lidas precies naar het kind. Komt alleen aan de beurt na een
                 # weigering, dus een rig waar het al lukte merkt niets.
@@ -1181,6 +1192,23 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                     eerst = [kandidaten[precies_vanaf]] if precies_vanaf is not None else []
                     from .nek_ruim import nek_ruim_plekken
                     kandidaten = kandidaten + nek_ruim_plekken(context, doel, eerst + [kandidaten[0]])
+                if sleutel in ("HIP", "SHOULDER") and ander_kant(naam) in koppen:
+                    # Proef 23 dec: eerst een schuin vlak langs lies of oksel, dicht bij het echte gewricht. Weigert de
+                    # snede of buigt hij te weinig, dan de gewone plekken hierboven, precies zoals voorheen.
+                    tussen = (koppen[naam] + koppen[ander_kant(naam)]) / 2
+                    eigen_helft = (tussen, (koppen[naam] - tussen).normalized())
+                    schuin_kogel = kogel_schuin.plekken(context, doel, m, eigen_helft[1], lengte, gewoon, tussen,
+                                                        schuin_eerst.get(sleutel), schuin_bvh.get(sleutel))
+                    if sleutel not in schuin_bvh:
+                        schuin_bvh[sleutel] = bvh_van(doel, context.evaluated_depsgraph_get())
+                    eigen_m = snede_vooraf.eigen_plek(context.scene, vooraf_fig, naam, eenheid_per_mm(context.scene))
+                    if eigen_m is not None:  # de gebruiker verzette de schijf van Preview cuts: die plek eerst
+                        eigen_k = kogel_schuin.eigen_kandidaat(context, doel, eigen_m, *eigen_helft)
+                        schuin_kogel = ([eigen_k] if eigen_k else []) + schuin_kogel
+                    schuin_n = len(schuin_kogel)
+                    kandidaten = [k[:2] for k in schuin_kogel] + kandidaten
+                    if precies_vanaf is not None:
+                        precies_vanaf += schuin_n
             else:
                 kandidaten = scharnier_plekken(context, doel, m, lengte) or [(m, 0.0)]
                 if sleutel == "KNEE":
@@ -1235,7 +1263,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                             afstand.kk_uit[0] = True
                         sla_tot, voor_sprong = 0, None
                         for i, (m, _mm) in enumerate(kandidaten):
-                            if i < sla_tot:
+                            if i < sla_tot or (i < schuin_n and (poging_kk or kleiner)):  # schuin: alleen de eerste ronde
                                 continue
                             # Run 19 (CI 2569d26, 4.2.23): na een mislukte snede kan de lijst van de view layer in 4.2 nog een
                             # leeg plekje (None) hebben voor een weggehaald object; dat liet de knop vastlopen.
@@ -1253,10 +1281,13 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                         context, sleutel, naam, KNIE_SCHUIN_GRADEN, herkomst,
                                         soort_over=("HINGE", KNIE_SCHUIN_STAND))
                                 else:
-                                    ok, melding, nieuw = figuur.plaats_gewricht(context, sleutel, naam, stop[0] if stop else 0, herkomst)
+                                    with kogel_schuin.snijregels(
+                                            eigen_helft, schuin_kogel[i][2] if i < schuin_n else None, i < schuin_n):
+                                        ok, melding, nieuw = figuur.plaats_gewricht(
+                                            context, sleutel, naam, stop[0] if stop else 0, herkomst)
                             finally:
                                 een_lid_diep.ALTIJD_H[0] = False
-                            if i == 0 and not ok and eerste_kand is None:
+                            if i == schuin_n and not ok and eerste_kand is None:
                                 eerste_kand = melding
                             if ok:
                                 # Run 27: ook zonder H (een_lid) kan een snede een kruimel van 0,1 mm achterlaten, ver van het
@@ -1284,7 +1315,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 fout = "the cut lost part of the model here, place it by hand"
                             elif ok and sleutel == "HIP" and _beide_dijen(context, arm, nieuw):
                                 fout = "the cut would take both legs (they touch here), place it by hand"
-                            elif ok and soort != "HINGE" and kogel_te_klein(
+                            elif ok and soort != "HINGE" and i >= schuin_n and kogel_te_klein(
                                     nieuw, eenheid_per_mm(context.scene), KOGEL_MIN_DEEL_NEK if sleutel == "NECK" else None):
                                 fout = "only a tiny ball fits here (the bone sits near the skin), place it by hand"
                             elif ok and soort != "HINGE" and steel_te_dun(nieuw, eenheid_per_mm(context.scene)):
@@ -1292,11 +1323,22 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                         "when printed, place it by hand")
                             else:
                                 fout = kogel_fout(context, arm, naam, nieuw) if ok and soort != "HINGE" else None
+                                if ok and not fout and i < schuin_n and not kogel_schuin.bereik_ok(nieuw):
+                                    fout = "the slanted cut bends less than the straight one"
+                                elif ok and not fout and i < schuin_n and not all(
+                                        kogel_heel(context, fig, b) for b in kogels_van_figuur(context.scene, fig)
+                                        if b not in nieuw):
+                                    fout = "the slanted cut touches another joint"
                             if soort != "HINGE":
                                 _log_maat(naam, nieuw, eenheid_per_mm(context.scene), fout)
                             if fout:
                                 draai_terug(context, doel, voor)
                                 ok, melding, vangnet = False, fout, fout
+                                continue
+                            if i < schuin_n:
+                                if ok:
+                                    schuin_eerst[sleutel] = (schuin_kogel[i][2]["graden"], schuin_kogel[i][2]["ruimte"])
+                                    break
                                 continue
                             laag = (melding or "").lower()
                             # 23 nov (Olaf, studio-figuur: CI 8 gewrichten, lokaal 9): "no watertight parts" is vaak één
@@ -1396,6 +1438,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 o["cj_rig_overgeslagen"] = "; ".join(overgeslagen)
         if mesh_of_deel is not None:
             context.view_layer.objects.active = mesh_of_deel
+            snede_vooraf.ruim(vooraf_fig)  # de schijven hebben hun werk gedaan; lukte er niets, dan blijven ze staan
         if gelukt:
             # Daan punt 1: na de knop de hele figuur met zijn bereiken in beeld (scharnierbogen en kogelwaaiers).
             context.scene.click_joints.toon_bereik = True

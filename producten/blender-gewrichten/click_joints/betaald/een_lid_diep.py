@@ -20,6 +20,10 @@ from .. import een_lid as _l
 # voren buigt, sneed de wig zo de hele voorkant van romp en hoofd weg (Quaternius Yeti 150 mm: 18 tot 21% van de
 # punten kwijt, y van -38 tot 10 mm, GEZIEN). rig.py zet dit alleen aan voor de gedraaide plekken.
 ALTIJD_H = [False]
+# Proef 23 dec (kogel_schuin.py): (punt, richting) in wereldmaat, of None. Het omhulsel blijft dan aan de kant waar
+# richting heen wijst. Twee schuine heupen liggen vlak naast elkaar; zonder deze grens sneed de tweede heup de steel van
+# de eerste door (GEZIEN, MakeHuman-man 200 mm).
+HELFT = [None]
 
 
 def bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp):
@@ -161,6 +165,17 @@ def bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp):
     for v in hb.verts:
         v.co += v.normal * m
     hb.normal_update()
+    if HELFT[0] is not None:
+        punt, richting = HELFT[0]
+        inv = frame.inverted()
+        randen = bmesh.ops.bisect_plane(hb, geom=hb.verts[:] + hb.edges[:] + hb.faces[:], plane_co=inv @ punt,
+                                        plane_no=inv.to_3x3() @ richting, clear_inner=True)["geom_cut"]
+        randen = [e for e in randen if isinstance(e, bmesh.types.BMEdge)]
+        if randen:
+            bmesh.ops.holes_fill(hb, edges=randen, sides=0)
+            bmesh.ops.triangulate(hb, faces=[f for f in hb.faces if len(f.verts) > 3])
+            bmesh.ops.recalc_face_normals(hb, faces=hb.faces[:])
+        hb.normal_update()
     # Het lid zelf: zijn vlakken, het gat bij het snijvlak dicht, `m` naar buiten.
     lb = bmesh.new()
     kaart = {}
