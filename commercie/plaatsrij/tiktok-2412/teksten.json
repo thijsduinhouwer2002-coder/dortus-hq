@@ -1,0 +1,30 @@
+[
+ {
+  "set": "1-tel",
+  "tijd": "2026-12-24T18:00:00",
+  "titel": "How many parts is this robot?",
+  "slides": 3,
+  "tekst": "Did you get it right before you swiped?\n\nThe cuts were made with Click Joints Pro, the Blender add-on we make. Each part can be exported as its own STL. Other characters can end up with fewer parts, because some joints may be skipped. Check every joint before you print.\n\nWhat would you turn into parts?\n\nClick Joints Pro is 30% off on Gumroad through December 26. Type dortus.com/tt in your browser.\n\n3D renders and a still from Blender. The robot is our own model. STL files have no color.\n#blender #3dprinting #robot #articulated #b3d"
+ },
+ {
+  "set": "2-pose",
+  "tijd": "2026-12-27T18:00:00",
+  "titel": "Your avatar, Monday to Friday",
+  "slides": 3,
+  "tekst": "Are you more of a Monday or a Friday today?\n\nThis is a VRoid sample avatar, posed on the joints that Click Joints Pro cut in Blender. On this one it placed 8 joints and skipped the neck, so the head stays still. Results vary by model. Check every joint before you print.\n\nWe make the add-on. See it at dortus.com/tt\n\n3D renders, STL files have no color. Avatar: VRoid sample by VRoid Project.\n#vroid #vtuber #blender #3dprinting #articulated"
+ },
+ {
+  "set": "3-maat",
+  "tijd": "2026-12-30T18:00:00",
+  "titel": "Printing a jointed figure at half size?",
+  "slides": 3,
+  "tekst": "A 0.20 mm gap becomes 0.10 mm at half size. If the gap gets too small for your printer, the joint can fuse.\n\nSo scale your character to its final size first and add the joints after that. Then the gap stays what you set. And print one joint before the whole figure, because every printer is different.\n\nThe robot was cut with Click Joints Pro, the Blender add-on we make. The free version cuts one ball or pin joint at a time. Get it inside Blender: Edit > Preferences > Get Extensions, search \"Click Joints\". Both work best on figures of about 25 cm or taller.\n\n3D renders and a drawing. STL files have no color.\n#blender #3dprinting #3dprintingtips #articulated #b3d"
+ },
+ {
+  "set": "4-wie",
+  "tijd": "2027-01-02T18:00:00",
+  "titel": "Robot, avatar or dog?",
+  "slides": 3,
+  "tekst": "Robot, avatar or dog: who goes on your desk first?\n\nAll three were cut into parts with Click Joints Pro, the Blender add-on we make. It reads the rig of your character and tries to place the joints for you. Results vary by model: some joints may be skipped, so check every joint before you print.\n\nSee it at dortus.com/tt\n\n3D renders, STL files have no color. Dog and robot are our own models. The dog works because its front legs use arm bone names. The avatar is a VRoid sample by VRoid Project.\n#blender #3dprinting #vroid #articulated #b3d"
+ }
+]
