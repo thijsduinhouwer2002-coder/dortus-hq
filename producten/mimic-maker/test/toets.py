@@ -113,9 +113,29 @@ def zichtbaar(rig):
     return n / max(1, len(ids))
 
 
+def tong(rig):
+    """Laagste punt van de tong over alle clips, als deel van de hoogte."""
+    ob = mesh_van(rig)
+    vg = {g.index for g in ob.vertex_groups if g.name.startswith('tongue')}
+    ids = [v.index for v in ob.data.vertices if any(g.group in vg for g in v.groups)]
+    if not ids:
+        return 0
+    zet(rig, 'Disguise', 0)
+    vloer, hoog = punten(ob)[:, 2].min(), np.ptp(punten(ob), axis=0).max()
+    laag = 9
+    for c in ('Idle', 'Wake', 'Hop', 'Chomp', 'Hurt', 'Hide', 'Death'):
+        for d in np.linspace(0, 1, 9):
+            zet(rig, c, d)
+            laag = min(laag, (punten(ob)[ids, 2].min() - vloer) / hoog)
+    return laag
+
+
 def keur(naam, rig, streng=True):
     ob = mesh_van(rig)
     me = ob.data
+    if streng:
+        t = tong(rig)
+        ok(naam + ': tong boven de vloer', t > -.01, f'{t:.1%}')
     ok(naam + ': gewichten', all(v.groups and len(v.groups) <= 4 and abs(sum(g.weight for g in v.groups) - 1) < 1e-4 for v in me.vertices))
     ok(naam + ': acht clips', set(clips.of_rig(rig)) == {c[0] for c in clips.CLIPS})
     ok(naam + ': getallen heel', np.isfinite(punten(ob)).all())
@@ -302,6 +322,8 @@ def alles():
             with open(pad, 'rb') as b:
                 n = struct.unpack('<I', b.read(20)[12:16])[0]
                 kop = json.loads(b.read(n))
+            ok('GLB: een materiaal voor al het vlees', len(kop['materials']) == 2 and len(kop['meshes'][0]['primitives']) == 2, [m['name'] for m in kop['materials']])
+            ok('GLB: niets blijft achter', not bpy.data.images and len(bpy.data.meshes) == 2, len(bpy.data.meshes))
             ok('GLB: namen in het bestand', [a['name'] for a in kop['animations']] == [c[0] for c in clips.CLIPS], [a['name'] for a in kop['animations']])
         leeg()
         bpy.context.scene.render.fps = 24
@@ -347,8 +369,97 @@ def modellen(map_):
             print(f'  {n}: vermomd zichtbaar {keur(n, r[0], streng=False):.1%}', flush=True)
 
 
+def stukken(ob, groep):
+    """Hoeveel losse stukken van het voorwerp hangen aan dit bot, en hoe groot is elk?"""
+    me = ob.data
+    gi = ob.vertex_groups[groep].index
+    nmat = len(me.materials) - 8
+    ouder = {}
+
+    def top(a):
+        while ouder.setdefault(a, a) != a:
+            a = ouder[a]
+        return a
+    sleutel = [tuple(round(x, 4) for x in v.co) for v in me.vertices]
+    for f in me.polygons:
+        if f.material_index < nmat and me.vertices[f.vertices[0]].groups[0].group == gi:
+            for v in f.vertices:
+                ouder[top(sleutel[v])] = top(sleutel[f.vertices[0]])
+    uit = {}
+    for k in list(ouder):
+        uit.setdefault(top(k), []).append(k)
+    return [np.array(q) for q in uit.values()]
+
+
+def meubels():
+    """Gewone spelmeubels die in versie 1.0 misgingen (keuring van 24 december)."""
+    def poten(b, d, h, t):
+        return [((t, t, h), (x * (b / 2 - t), y * (d / 2 - t), h / 2)) for x in (-1, 1) for y in (-1, 1)]
+
+    def uit(*delen):
+        return lambda bm: [kubus(s, p)(bm) for s, p in delen]
+    tafel = uit(((1.6, .8, .05), (0, 0, .73)), *poten(1.6, .8, .71, .06))
+    kruk = uit(((.42, .42, .05), (0, 0, .62)), *poten(.42, .42, .6, .05))
+    kast = uit(((.04, .3, 1.8), (-.43, 0, .9)), ((.04, .3, 1.8), (.43, 0, .9)), ((.86, .02, 1.8), (0, .14, .9)),
+               *[((.84, .28, .03), (0, 0, z)) for z in (.03, .45, .9, 1.35, 1.78)])
+    for n, m, breed in (('tafel', tafel, 1.6), ('kruk', kruk, .42), ('open kast', kast, .86)):
+        leeg()
+        r = maak(mesh_ob(n, m))
+        ok(n + ': gelukt', len(r) == 1)
+        keur(n, r[0])
+        ob = mesh_van(r[0])
+        tand = {g.index for g in ob.vertex_groups if g.name.startswith('teeth')}
+        x = [v.co.x for v in ob.data.vertices if v.groups[0].group in tand]
+        ok(n + ': bek over de volle breedte', x and max(x) - min(x) > .8 * breed, max(x) - min(x) if x else 0)
+        ok(n + ': twee ogen', 'eye_2' in r[0].data.bones)
+        if n != 'open kast':
+            ok(n + ': poten heel, blad open', all(q[:, 2].max() > .3 for q in stukken(ob, 'body')) and all(q[:, 2].min() > .3 for q in stukken(ob, 'jaw')))
+    # mouwen: hangen alleen aan de schouder, dus gaan heel mee omhoog
+    leeg()
+    jas = mesh_ob('jas', uit(((.6, .4, 1), (0, 0, .5)), ((.12, .12, .7), (-.5, 0, .55)), ((.12, .12, .7), (.5, 0, .55)), ((1.1, .12, .1), (0, 0, .92))))
+    r = maak(jas)[0]
+    st = stukken(mesh_van(r), 'jaw')
+    ok('jas: mouwen heel aan de bovenkant', sum(q[:, 2].min() < .25 and abs(q[:, 0]).min() > .4 for q in st) == 2, [q[:, 2].min() for q in st])
+    # oor van een mok: zit aan beide helften, dus wordt doorgesneden en netjes dicht gemaakt
+    leeg()
+    def mok(bm):
+        kubus((.8, .8, 1), (0, 0, .5))(bm)
+        for s, p in (((.3, .1, .1), (.5, 0, .85)), ((.3, .1, .1), (.5, 0, .15)), ((.1, .1, .8), (.65, 0, .5))):
+            kubus(s, p)(bm)
+    r = maak(mesh_ob('mok', mok), smile=0)[0]
+    ob = mesh_van(r)
+    nmat = len(ob.data.materials) - 8
+    dop = [f for f in ob.data.polygons if f.material_index < nmat and abs(f.normal.z) > .99 and .3 < f.center.z < .8]
+    ok('mok: oor dicht aan beide kanten', abs(sum(f.area for f in dop) - 2 * .01) < 1e-3, sum(f.area for f in dop))
+    # letters
+    leeg()
+    obs = [mesh_ob(f'L{i}', kubus((.8 if i else 1.2, .3, 1), (i * 1.3, 0, 0))) for i in range(3)]
+    r = maak(*obs, together=True)[0]
+    ok('losse delen ernaast blijven heel', sum(abs(np.ptp(q[:, 2]) - 1) < 1e-3 for q in stukken(mesh_van(r), 'body')) == 2)
+    # kist met een deksel als kind
+    for klik in ('romp', 'deksel', 'beide'):
+        leeg()
+        a, b = mesh_ob('romp', kubus((1.4, 1, .6), (0, 0, .3))), mesh_ob('deksel', kubus((1.4, 1, .3), (0, 0, .75)))
+        b.parent = a
+        bpy.context.view_layer.update()
+        r = maak(*{'romp': [a], 'deksel': [b], 'beide': [a, b]}[klik])
+        ok(f'kist met deksel, {klik} aangeklikt: een monster met beide delen', len(r) == 1 and len(r[0].mimic_sources) == 2, len(r))
+        ok(f'kist met deksel, {klik}: beide verborgen', a.hide_get() and b.hide_get())
+        bpy.ops.mimic.back()
+        ok(f'kist met deksel, {klik}: beide terug', not a.hide_get() and not b.hide_get())
+    # licht genoeg
+    leeg()
+    ob = mesh_ob('Kist', kubus((1.4, 1, 1)))
+    for d, top in (('LOW', 1800), ('MEDIUM', 4500)):
+        r = maak(ob, detail=d)[0]
+        ok(f'{d}: hooguit {top} driehoeken', r['mimic_tris'] <= top, r['mimic_tris'])
+        print('  driehoeken', d, r['mimic_tris'])
+        bpy.ops.mimic.back()
+
+
 if os.environ.get('MIMIC_MODELLEN'):
     modellen(os.environ['MIMIC_MODELLEN'])
 else:
+    meubels()
     alles()
 print(f'KLAAR: {len(fout)} FOUT, {goed} goed, Blender {bpy.app.version_string}')

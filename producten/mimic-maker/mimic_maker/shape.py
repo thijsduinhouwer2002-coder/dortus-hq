@@ -103,6 +103,20 @@ class Slice:
         self.mask = best
         return self
 
+    def solid(self):
+        """How much of its own box the slice fills: 1 for a square, little for a U or a ring of posts."""
+        x, y = self.mask.any(1), self.mask.any(0)
+        nx, ny = len(x) - x.argmax() - x[::-1].argmax(), len(y) - y.argmax() - y[::-1].argmax()
+        return float(self.mask.sum()) / (nx * ny)
+
+    def near(self, pts, cells):
+        """True for points in the slice, or at most so many cells next to it."""
+        m = dilate(self.mask, cells)
+        ij = np.floor((pts - self.lo) / self.px).astype(int)
+        ok = ((ij >= 0) & (ij < m.shape)).all(1)
+        ij = np.clip(ij, 0, np.array(m.shape) - 1)
+        return ok & m[ij[:, 0], ij[:, 1]]
+
     def points(self, n, seed=0):
         ij = np.argwhere(self.mask)
         r = np.random.default_rng(seed)
@@ -195,3 +209,29 @@ def dist_to(poly, pts):
     q = pts[:, None]
     t = np.clip(((q - a) * d).sum(2) / np.maximum((d * d).sum(2), 1e-18), 0, 1)
     return np.linalg.norm(q - a - d * t[..., None], axis=2).min(1)
+
+
+def scatter(co, tris, step):
+    """Points spread over triangles, at most step apart. Returns points and their triangle."""
+    p = co[tris]
+    long = np.linalg.norm(p - np.roll(p, 1, 1), axis=2).max(1)
+    n = np.clip(np.ceil(long / step).astype(int), 1, 200)
+    out, idx = [], []
+    for k in np.unique(n):
+        i, j = np.meshgrid(np.arange(k + 1), np.arange(k + 1), indexing='ij')
+        keep = i + j <= k
+        a, b = i[keep] / k, j[keep] / k
+        t = np.flatnonzero(n == k)
+        q = p[t]
+        out.append((q[:, None, 0] * (1 - a - b)[None, :, None] + q[:, None, 1] * a[None, :, None] + q[:, None, 2] * b[None, :, None]).reshape(-1, 3))
+        idx.append(np.repeat(t, len(a)))
+    return np.vstack(out), np.concatenate(idx)
+
+
+def one_key(k):
+    """One whole number for each row, the same for equal rows."""
+    k = k - k.min(0)
+    out = np.zeros(len(k), np.int64)
+    for c, size in zip(k.T, k.max(0) + 1):
+        out = np.unique(out * size + c, return_inverse=True)[1].ravel() if size > 2 ** 20 else out * size + c
+    return np.unique(out, return_inverse=True)[1].ravel()

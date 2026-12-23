@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "mimic_maker"
-version = "1.0.0"
+version = "1.1.0"
 name = "Mimic Maker"
 tagline = "Turn any prop into a biting monster, rigged and animated"
 maintainer = "Dortus <thijs@dortus.com>"

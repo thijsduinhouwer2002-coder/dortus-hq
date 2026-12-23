@@ -26,6 +26,8 @@ def ga():
     w, a, r = view()
     with bpy.context.temp_override(window=w, area=a, region=r):
         if stap == 1:
+            w.event_simulate(type='ESC', value='PRESS', x=a.x + 200, y=a.y + 200)      # welkomstscherm weg
+            w.event_simulate(type='ESC', value='RELEASE', x=a.x + 200, y=a.y + 200)
             for o in list(bpy.data.objects):
                 bpy.data.objects.remove(o)
             a.spaces.active.show_region_ui = True
@@ -53,7 +55,7 @@ def ga():
             bpy.ops.view3d.view_selected()
         elif stap == 4:
             foto('1-voor')
-            print(bpy.ops.mimic.make())
+            print(bpy.ops.mimic.make('EXEC_DEFAULT', True))           # True: met een stap om ongedaan te maken
         elif stap == 5:
             bpy.context.scene.frame_set(10)
             bpy.ops.view3d.view_selected()
@@ -65,17 +67,15 @@ def ga():
         elif stap == 10:
             foto('3-schuif')
             print('SCHUIF OK' if 'eye_5' in bpy.context.object.data.bones else 'SCHUIF FOUT')
-            for hoe in ({'window': w}, {'window': w, 'screen': w.screen, 'area': a}, {}):
-                try:
-                    with bpy.context.temp_override(**hoe):
-                        bpy.ops.ed.undo()
-                    print('ONGEDAAN gelukt met', list(hoe))
-                    break
-                except RuntimeError as e:
-                    print('ongedaan', list(hoe), e)
-        elif stap == 12:
+        elif stap == 11:
+            # echte toetsen: net zo vaak Ctrl+Z tot het voorwerp terug is
+            w.event_simulate(type='Z', value='PRESS', ctrl=True, x=a.x + 300, y=a.y + 300)
+            w.event_simulate(type='Z', value='RELEASE', x=a.x + 300, y=a.y + 300)
+        elif stap == 13:
             foto('4-ongedaan')
-            print('NA ONGEDAAN', [o.name for o in bpy.data.objects], bpy.context.scene.mimic.eyes)
+            nog = [o.name for o in bpy.data.objects]
+            print('NA ONGEDAAN', nog, [o.hide_get() for o in bpy.data.objects])
+            print('ONGEDAAN OK' if nog == ['Crate'] and not bpy.data.objects['Crate'].hide_get() else 'ONGEDAAN FOUT')
             print('KLAAR SCHERM')
             bpy.ops.wm.quit_blender()
             return None

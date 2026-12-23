@@ -45,20 +45,25 @@ def pose(m, opt, jaw=1.0, alive=1.0, eyes=None, sq=1.0, hop=0.0, fwd=0.0, tilt=0
     w = 1 / math.sqrt(max(sq, .2))
     p.put('body', rot=(tilt, roll, yaw), scale=(w, w, sq))
     p.put('jaw', rot=(-m.open * jaw, 0, 0))
-    g = .02 + .98 * ease(alive * 3)       # asleep, all flesh shrinks to a dot inside the prop
+    g = .003 + .997 * ease(alive * 3)     # asleep, all flesh shrinks to a dot inside the prop
     for b in ('gum_low', 'gum_up'):
         p.put(b, scale=(g, g, g))
     for b in ('teeth_low', 'teeth_up'):
         p.put(b, scale=(1, 1, max(teeth, .02)))
     if opt.tongue:
         n = 8
-        lip = .74 * m.d / m.tl            # part of the tongue that lies in the mouth
+        lip = m.tlip / m.tl               # part of the tongue that lies in the mouth
         last = 0
+        bend = []
         for i in range(n):
             t = (i + .5) / n
             a = -13 * (1 - limp) * min(1, t / max(lip * .6, .1)) if t < lip * .75 else 78 * ease((t - lip * .75) / .30) + limp * 8
             if t > lip:
                 a -= lick * 95 * ease((t - lip) / (1 - lip + 1e-6))
+            bend.append(a)
+        bend = above_floor(m, bend, sq, tilt, hop * S)
+        for i, a in enumerate(bend):
+            t = (i + .5) / n
             z = sway * 9 * math.sin(TAU * (t * .55 - .12)) * t
             k = max(grow, .02)
             p.put(f'tongue_{i + 1}', rot=(a - last, 0, z), scale=(k, k, k) if i == 0 else (1, 1, 1))
@@ -75,6 +80,29 @@ def pose(m, opt, jaw=1.0, alive=1.0, eyes=None, sq=1.0, hop=0.0, fwd=0.0, tilt=0
         p.put(e + '_lid_up', rot=(up, brow * (1 - b), 0))
         p.put(e + '_lid_low', rot=(40 * (1 - b), 0, 0))
     return p
+
+
+def above_floor(m, bend, sq, tilt, lift):
+    """Bend the tongue up until it stays above the floor and above what sticks out below the mouth."""
+    step, thick = m.tl / len(bend), .05 * m.S
+    si, co = math.sin(math.radians(tilt)), math.cos(math.radians(tilt))
+    mid = (m.yback + m.yfront) / 2
+
+    def fits(k):
+        y, z = m.ty, m.tz
+        for a in bend:
+            a = math.radians(a if a < 0 else a * k)
+            y, z = y - math.cos(a) * step, z - math.sin(a) * step
+            if z < m.floor + (thick if m.floor else 0) or (z * co * sq + (y - mid) * si + lift) < thick:
+                return False
+        return True
+    if fits(1):
+        return bend
+    lo, hi = 0, 1
+    for _ in range(9):
+        k = (lo + hi) / 2
+        lo, hi = (k, hi) if fits(k) else (lo, k)
+    return [a if a < 0 else a * lo for a in bend]
 
 
 def clip_pose(name, t, m, opt):

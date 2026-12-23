@@ -72,7 +72,8 @@ class MimicSettings(bpy.types.PropertyGroup):
         ('LOW', "Low", "For phones, or a room full of mimics"), ('MEDIUM', "Medium", "For most games"), ('HIGH', "High", "For close-ups and film")])
     live: BoolProperty(name="Update While I Drag", default=True, description="Rebuild the selected mimic when you change a setting. Changes you made to the mimic by hand are lost")
     together: BoolProperty(name="Selection Is One Prop", default=False, description="On: all selected parts become one mimic. Off: every selected object becomes its own mimic")
-    folder: StringProperty(name="Folder", subtype='DIR_PATH', default='//', description="Where the files go")
+    attached: BoolProperty(name="Include Attached Parts", default=True, description="A lid, door or drawer that is parented to the prop comes along, also when you did not click it")
+    folder: StringProperty(name="Folder", subtype='DIR_PATH', default='', description="Where the files go. Empty: next to your Blender file, or in Downloads if you did not save it yet")
     kind: EnumProperty(name="File", items=[('GLB', "GLB", "For Godot, web and most engines"), ('FBX', "FBX", "For Unity and Unreal")])
 
 
@@ -96,6 +97,36 @@ def restore(rig, s):
                 setattr(s, k, bool(v) if k in {'auto_height', 'tongue'} else v)
     finally:
         _quiet = False
+
+
+def families(context, obs):
+    """Split a selection into props. Meshes that are parented to each other are one prop."""
+    def top(o):
+        while o.parent and o.parent.type in SOURCES and usable(context, o.parent):
+            o = o.parent
+        return o
+    out = {}
+    for o in obs:
+        out.setdefault(top(o), []).append(o)
+    jobs = []
+    for t, picked in out.items():
+        rest = [c for c in t.children_recursive if c.type in SOURCES and usable(context, c) and top(c) == t]
+        jobs.append([t] + rest)
+    return jobs
+
+
+def usable(context, o):
+    return o.name in context.view_layer.objects and o.visible_get() and not rig_of(o)
+
+
+def export_folder(s):
+    if s.folder.strip():
+        return bpy.path.abspath(s.folder) if bpy.data.filepath or not s.folder.startswith('//') else ''
+    if bpy.data.filepath:
+        return os.path.dirname(bpy.data.filepath)
+    home = os.path.expanduser('~')
+    down = os.path.join(home, 'Downloads')
+    return down if os.path.isdir(down) else home
 
 
 def object_mode(context):
@@ -147,7 +178,7 @@ class MIMIC_OT_make(bpy.types.Operator):
         s = context.scene.mimic
         object_mode(context)
         obs = [o for o in context.selected_objects if o.type in SOURCES and not rig_of(o)]
-        jobs = [obs] if s.together else [[o] for o in obs]
+        jobs = [obs] if s.together else families(context, obs) if s.attached else [[o] for o in obs]
         made, bad, weak = [], [], []
         wm = context.window_manager
         wm.progress_begin(0, len(jobs))
@@ -320,10 +351,10 @@ class MIMIC_OT_export(bpy.types.Operator):
     def execute(self, context):
         object_mode(context)
         s = context.scene.mimic
-        if s.folder.startswith('//') and not bpy.data.filepath:
+        folder = export_folder(s)
+        if not folder:
             self.report({'ERROR'}, "Save your Blender file first, or pick a folder")
             return {'CANCELLED'}
-        folder = bpy.path.abspath(s.folder)
         if not os.path.isdir(folder):
             self.report({'ERROR'}, "That folder does not exist. Pick another one")
             return {'CANCELLED'}
@@ -379,14 +410,17 @@ class MIMIC_PT_main(Side, bpy.types.Panel):
             else:
                 L.prop(s, 'live')
         else:
-            n = sum(o.type in SOURCES for o in context.selected_objects)
+            obs = [o for o in context.selected_objects if o.type in SOURCES and not rig_of(o)]
+            n = len(families(context, obs)) if s.attached else len(obs)
             if not n:
                 L.label(text="1. Click a prop, like a chest", icon='RESTRICT_SELECT_OFF')
             col = L.column()
             col.scale_y = 1.8
             col.operator('mimic.make', text="Make Mimic" if n < 2 or s.together else f"Make {n} Mimics", icon='GHOST_ENABLED')
-            if n > 1:
+            if len(obs) > 1:
                 L.prop(s, 'together')
+            if not s.together and any(o.parent or o.children for o in obs):
+                L.prop(s, 'attached')
         L.prop(s, 'front')
 
 
@@ -455,7 +489,7 @@ class MIMIC_PT_export(Side, bpy.types.Panel):
     def draw(self, context):
         L, s = self.layout, context.scene.mimic
         L.row().prop(s, 'kind', expand=True)
-        L.prop(s, 'folder', text="")
+        L.prop(s, 'folder', text="", placeholder="Next to your file" if bpy.data.filepath else "Downloads folder")
         L.operator('mimic.export', icon='EXPORT')
 
 
