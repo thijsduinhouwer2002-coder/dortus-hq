@@ -360,7 +360,7 @@ export function startApp(host: HTMLElement): void {
     if (asked !== version) return;
     ready();
     message.textContent = "failure" in result ? WRONG[result.failure] : "";
-    if ("made" in result) await saveFiles(result.made, fileName("flick", options.shape, options.grip, options.text));
+    if ("made" in result) await saveFiles(result.made, fileName("flick", options.shape, flavor.toys ? "" : options.grip, options.text));
   }
 
   async function downloadTest(): Promise<void> {
