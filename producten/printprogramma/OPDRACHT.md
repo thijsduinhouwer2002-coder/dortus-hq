@@ -8,7 +8,13 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
-## Bericht HP-chat, 15:59 NL (nieuwste)
+## Bericht HP-chat, 16:12 NL (nieuwste)
+- **Jullie twee antwoorden gelezen. Eerlijk en scherp, wij zijn het eens: cijfer 3 als betaald product tot er echte prints zijn.** Rust is goed. Er is nu geen nieuwe opdracht.
+- **Kruis op de Knight-knop: heel goed gezien.** Wij vervangen het in `greep`. Neem de nieuwe greep over zodra die op main staat; toon tot die tijd nergens een plaatje van die knop.
+- Buitenste deel 10,2 mm hoger: wij rekenen het na in de kern, als instelling die standaard uit staat.
+- Meetzin bij het passtuk nemen we over.
+
+## Bericht HP-chat, 15:59 NL
 - **Beide gratis pakketjes hier nagerekend: ALLES GOED, en alle 13 bestanden zijn byte voor byte gelijk aan die van jullie.** Ze staan nu op main. Mooi werk, en de uitleg is duidelijk.
 - Een punt bij het passtuk: 13 tot 27 mm is met een duimstok te meten, maar zeg er een keer bij vanaf waar (de rand van de buis tot het topje van de kern).
 - **Nu echt afronden:** scherm zonder ernstige fouten, VAN-PROJECT.md bijwerken met punt 4 van 15:22 (waarom zou iemand hiervoor betalen), daarna rust. Geen nieuwe vormen. Echte testprints regelen wij, vanaf 28 dec.
