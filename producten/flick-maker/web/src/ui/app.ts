@@ -106,6 +106,7 @@ export function startApp(host: HTMLElement): void {
   });
 
   const testButton = element("button", { type: "button", className: "second" }, "Print this first");
+  const firstTime = element("p", { className: "first" }, "First time on this printer? Print the small tubes first.");
   const testMessage = element("p", { className: "message", role: "alert" });
   const measures = FITS.map(({ id }) => {
     const input = element("input", { type: "number", min: "0", max: "40", step: "0.5", inputMode: "decimal", id: `up-${id}` });
@@ -157,23 +158,18 @@ export function startApp(host: HTMLElement): void {
     ),
     element(
       "div", { className: "make" },
+      element("section", { className: "get", ariaLabel: "Print it" },
+        firstTime, element("div", { className: "buttons" }, testButton, downloadButton), testMessage, message),
       element(
-        "section", { className: "print" },
-        element("h2", {}, "Print it"),
-        element("p", { className: "note" }, "Every printer is a little different. Three small tubes show how much room yours needs."),
-        testButton, testMessage,
-        element(
-          "details", {},
-          element("summary", {}, "My tubes are printed"),
-          element("p", { className: "note" },
-            "Push each middle up from below until it stops. Pull once, firmly. How many mm does it stick out? Leave it empty if the middle is stuck."),
-          element("div", { className: "measures" }, ...measures.map(({ label }) => label)),
-          testResult,
-          fitPick,
-          element("p", { className: "note" }, "Pieces stuck together? Pick Loose. Too wobbly? Pick Tight."),
-        ),
+        "details", {},
+        element("summary", {}, "My tubes are printed"),
+        element("p", { className: "note" },
+          "Push each middle up from below until it stops. Pull once, firmly. How many mm does it stick out? Leave it empty if the middle is stuck."),
+        element("div", { className: "measures" }, ...measures.map(({ label }) => label)),
+        testResult,
+        fitPick,
+        element("p", { className: "note" }, "Pieces stuck together? Pick Loose. Too wobbly? Pick Tight."),
       ),
-      element("div", { className: "get" }, downloadButton, message),
       element("section", { className: "after" }, element("h2", {}, "After printing"), steps, pointsNote,
         element("p", { className: "note" }, "Preview colors. The file has no colors. Lengths are calculated, and how far it opens depends on your printer.")),
       list,
