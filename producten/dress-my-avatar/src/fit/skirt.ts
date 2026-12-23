@@ -4,8 +4,11 @@ import { putTop } from "./field";
 import { humanOf, normalsOf, type Mesh } from "./mesh";
 import { jointsOf } from "./skeleton";
 
-/** Hoeveel ruimte de stof boven het bovenbeen houdt, als deel van de lengte van de figuur. */
-const ROOM = 0.008;
+/**
+ * Hoeveel ruimte de rok om het been houdt, als deel van de lengte van de figuur.
+ * Minder: de rok ligt platter op schoot maar het been prikt er eerder door. Meer: andersom.
+ */
+const ROOM = 0.027;
 
 /** Over deze afstand, als deel van de lengte van de figuur, mag de stof van stil hangen naar helemaal meedraaien gaan. */
 const BLEND = 0.17;
