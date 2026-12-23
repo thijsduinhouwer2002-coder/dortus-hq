@@ -1,0 +1,136 @@
+diff --git a/click-cuts/gids/3d-print-connectors-blender/index.html b/click-cuts/gids/3d-print-connectors-blender/index.html
+index 8f54771..ef0c8f8 100644
+--- a/click-cuts/gids/3d-print-connectors-blender/index.html
++++ b/click-cuts/gids/3d-print-connectors-blender/index.html
+@@ -109,11 +109,11 @@
+             <li><strong>Pin diameter:</strong> the pictures below use 5 mm round pins on a statue. Smaller cut faces need a smaller pin, or glue only.</li>
+             <li><strong>Wall around the hole:</strong> leave material around every hole, so the wall does not split or show through. For magnets, leave at least about 1.2 mm.</li>
+             <li><strong>Depth:</strong> make each hole a little deeper than half the pin, so the pin bottoms out in neither hole and the cut faces close flat.</li>
+-            <li><strong>Magnet holes:</strong> the magnet size plus your clearance on the diameter, and a little extra depth for glue (0.3 mm is a good start).</li>
++            <li><strong>Magnet holes:</strong> the magnet size plus your clearance on the diameter, half on each side, and a little extra depth for glue (0.3 mm is a good start). That is tighter than a pin hole.</li>
+           </ul>
+ 
+           <h3 id="clearance">How loose: the clearance</h3>
+-          <p>Clearance is the gap between pin and hole, here counted on the diameter. Too small and the pin does not go in; too big and the parts wobble.</p>
++          <p>Clearance is the gap between pin and hole on every side. 0.2 mm all round means the hole is 0.4 mm wider than the pin: a 5 mm pin gets a 5.4 mm hole. Too small and the pin does not go in; too big and the parts wobble.</p>
+           <ul>
+             <li><strong>Start points:</strong> about 0.10 mm for resin, 0.20 mm for PLA, up to 0.30 mm for TPU.</li>
+             <li><strong>Every printer is different.</strong> The same file fits on one printer and is stuck on the next. Before you print ten parts, print one small block with your pin at four clearances, try them, and use the one that fits on every cut.</li>
+@@ -124,7 +124,7 @@
+           <p>Start with the parts already cut. Our guide <a href="/click-cuts/gids/split-model-3d-print-blender/">How to split a model for 3D printing in Blender</a> shows the cut itself.</p>
+           <ol>
+             <li>Set the scene unit to millimetres (Scene properties, Units: Unit Scale 0.001, Length Millimeters).</li>
+-            <li>Shift A, Mesh, Cylinder. In the panel that opens, set Radius to half of the pin plus the clearance (for a 5 mm pin and 0.20 mm clearance: Radius 2.6 mm) and Depth to two holes. The panel asks for the radius, not the diameter.</li>
++            <li>Shift A, Mesh, Cylinder. In the panel that opens, set Radius to half of the pin plus the clearance (for a 5 mm pin and 0.20 mm clearance: Radius 2.7 mm) and Depth to two holes. The panel asks for the radius, not the diameter.</li>
+             <li>Move it so it stands across the cut, half in each part, at right angles to the cut face. Snapping to the face helps.</li>
+             <li>On the first part, add a Boolean modifier, set it to Difference, and pick the cylinder. Do the same on the second part. Apply both, then delete the cylinder so it is not exported with the parts.</li>
+             <li>Make the pin: one more cylinder with Radius 2.5 mm (a 5 mm pin), a little shorter than both holes together. Export it with the parts.</li>
+@@ -156,7 +156,7 @@
+           <span class="frame-media">
+             <img src="/click-cuts/magnets.jpg" alt="The horse statue in 12 parts with 90 magnet holes. A close-up of the cut face where part 9 sits on part 5: a 6 x 2 mm magnet in a 6.2 mm hole, next to the engraved number 5-9. 5 sizes, 5x2 to 10x3 mm, magnets not included." width="1600" height="900" loading="lazy" style="display:block; width:100%; height:auto" />
+           </span>
+-          <figcaption><strong>Or magnets.</strong> A 6 x 2 mm magnet in a 6.2 mm hole: the magnet plus 0.2 mm clearance.</figcaption>
++          <figcaption><strong>Or magnets.</strong> A 6 x 2 mm magnet in a 6.2 mm hole: the magnet plus 0.2 mm on the diameter, 0.1 mm on each side.</figcaption>
+         </figure>
+ 
+         <figure class="frame" style="margin: 0 0 3rem">
+diff --git a/click-cuts/gids/cosplay-prop-3d-print-blender/index.html b/click-cuts/gids/cosplay-prop-3d-print-blender/index.html
+index 5f45320..9de5fb5 100644
+--- a/click-cuts/gids/cosplay-prop-3d-print-blender/index.html
++++ b/click-cuts/gids/cosplay-prop-3d-print-blender/index.html
+@@ -116,10 +116,10 @@
+ 
+           <h3 id="clearance">Step 4: clearance, so the pins go in</h3>
+           <ul>
+-            <li><strong>Clearance</strong> is the gap between pin and hole. Too small and the pin does not go in; too big and the parts shift while the glue sets.</li>
++            <li><strong>Clearance</strong> is the gap between pin and hole on every side. 0.2 mm all round means the hole is 0.4 mm wider than the pin. Too small and the pin does not go in; too big and the parts shift while the glue sets.</li>
+             <li><strong>Start values</strong> that suit the material: about 0.10 mm for resin, 0.20 mm for PLA, 0.30 mm for TPU.</li>
+             <li><strong>Print a test first.</strong> Every printer and filament is a little different. A small block with the same pin at a few clearances tells you which one fits, before you print a whole helmet.</li>
+-            <li><strong>Magnet holes</strong> get the clearance on the diameter and a little extra depth for glue.</li>
++            <li><strong>Magnet holes</strong> get the clearance on the diameter, half on each side, and a little extra depth for glue.</li>
+           </ul>
+ 
+           <h3 id="glue">Step 5: number the parts and glue them</h3>
+diff --git a/click-cuts/gids/model-too-big-for-3d-printer/index.html b/click-cuts/gids/model-too-big-for-3d-printer/index.html
+index 7e1800a..40ac6e8 100644
+--- a/click-cuts/gids/model-too-big-for-3d-printer/index.html
++++ b/click-cuts/gids/model-too-big-for-3d-printer/index.html
+@@ -115,8 +115,8 @@
+ 
+           <h3 id="connect">Step 4: pins or magnets, then export</h3>
+           <ul>
+-            <li><strong>Pins</strong> keep the parts lined up while the glue sets. Give the hole a small clearance: about 0.10 mm for resin, 0.20 mm for PLA. Every printer is different, so print a small test first.</li>
+-            <li><strong>Magnets</strong> let you take a big statue apart to move or store it. The hole gets your clearance on the diameter and a little extra depth for glue.</li>
++            <li><strong>Pins</strong> keep the parts lined up while the glue sets. Give the hole a small clearance on every side: about 0.10 mm for resin, 0.20 mm for PLA. 0.2 mm all round means the hole is 0.4 mm wider than the pin. Every printer is different, so print a small test first.</li>
++            <li><strong>Magnets</strong> let you take a big statue apart to move or store it. The hole gets your clearance on the diameter, half on each side, and a little extra depth for glue.</li>
+             <li><strong>Export</strong> every part as STL or 3MF in millimetres, with a flat cut face down on the bed.</li>
+           </ul>
+ 
+diff --git a/click-cuts/gids/split-model-3d-print-blender/index.html b/click-cuts/gids/split-model-3d-print-blender/index.html
+index 36c9e29..b3051b3 100644
+--- a/click-cuts/gids/split-model-3d-print-blender/index.html
++++ b/click-cuts/gids/split-model-3d-print-blender/index.html
+@@ -120,10 +120,10 @@
+ 
+           <h3 id="numbers">How loose a pin or magnet hole should be</h3>
+           <ul>
+-            <li><strong>Clearance</strong> is the gap between pin and hole. Too small and the pin does not go in; too big and it wobbles.</li>
++            <li><strong>Clearance</strong> is the gap between pin and hole on every side. 0.2 mm all round means the hole is 0.4 mm wider than the pin. Too small and the pin does not go in; too big and it wobbles.</li>
+             <li><strong>Start points:</strong> about 0.10 mm for resin, 0.20 mm for PLA, up to 0.30 mm for TPU. Every printer is different.</li>
+             <li><strong>Print a test first.</strong> A small block with the same pin at four clearances tells you which one fits your printer and material. Then use that number on every cut.</li>
+-            <li><strong>Magnets:</strong> give the hole your clearance on the diameter and a little extra depth for glue. Glue matching magnets with the right poles: stick the new magnet to the one already glued before you press it in.</li>
++            <li><strong>Magnets:</strong> give the hole your clearance on the diameter, half on each side, and a little extra depth for glue. Glue matching magnets with the right poles: stick the new magnet to the one already glued before you press it in.</li>
+             <li><strong>More on connectors:</strong> <a href="/click-cuts/gids/3d-print-connectors-blender/">pins, magnets and how to make the holes</a>.</li>
+           </ul>
+ 
+diff --git a/click-joints/gids/ball-joint-3d-print-blender/index.html b/click-joints/gids/ball-joint-3d-print-blender/index.html
+index 0830a9b..e505f6b 100644
+--- a/click-joints/gids/ball-joint-3d-print-blender/index.html
++++ b/click-joints/gids/ball-joint-3d-print-blender/index.html
+@@ -126,7 +126,7 @@
+         <div class="prose">
+           <h3 id="numbers">What gap and wall to use</h3>
+           <ul>
+-            <li><strong>Clearance: start at 0.20 mm.</strong> That is the default in Click Joints. Between 0.1 and 0.3 mm is typical for FDM and resin; a looser printer needs more. Before printing the whole figure, print one joint from your model and check how it fits. Every printer is different. Pro can also build a fit test strip in Blender with its Fit test buttons.</li>
++            <li><strong>Clearance: start at 0.20 mm.</strong> That is the default in Click Joints. It is the gap all round, so the socket is 0.4 mm wider than the ball. Between 0.1 and 0.3 mm is typical for FDM and resin; a looser printer needs more. Before printing the whole figure, print one joint from your model and check how it fits. Every printer is different. Pro can also build a fit test strip in Blender with its Fit test buttons.</li>
+             <li><strong>Wall: aim for 1.5 mm or more next to the socket.</strong> Click Joints marks a wall under 1.5 mm as <em>Tight</em> and under 0.8 mm as <em>Too thin</em>, and tells you the number.</li>
+             <li><strong>Ball size: about 60% of the narrowest width at the cut.</strong> That is what Auto starts from. It then picks the largest ball that still gives a good fit, in steps of 0.5 mm.</li>
+           </ul>
+diff --git a/click-joints/gids/make-model-poseable-3d-print/index.html b/click-joints/gids/make-model-poseable-3d-print/index.html
+index bb07029..f5eae65 100644
+--- a/click-joints/gids/make-model-poseable-3d-print/index.html
++++ b/click-joints/gids/make-model-poseable-3d-print/index.html
+@@ -113,14 +113,14 @@
+           <ol>
+             <li>Cut the limb at the knee or elbow.</li>
+             <li>Model a tongue on one part and a fork on the other, with a hole across both for a pin.</li>
+-            <li>Make the pin a little thinner than the hole, by your clearance.</li>
++            <li>Make the pin thinner than the hole, with your clearance on every side. 0.2 mm all round means the hole is 0.4 mm wider than the pin: a 5 mm hole gets a 4.6 mm pin.</li>
+             <li>Add a block behind the joint so it stops before it bends backwards. Rotate it in Blender to check where it stops.</li>
+           </ol>
+           <p>Full walk-through: <a href="/click-joints/gids/hinge-joint-3d-print-blender/">hinge joint with an end stop</a>.</p>
+ 
+           <h3 id="numbers">What gap to use</h3>
+           <ul>
+-            <li><strong>Clearance: start at 0.20 mm.</strong> Between 0.1 and 0.3 mm is typical for FDM and resin; a looser printer needs more.</li>
++            <li><strong>Clearance: start at 0.20 mm on every side.</strong> Between 0.1 and 0.3 mm is typical for FDM and resin; a looser printer needs more.</li>
+             <li><strong>Wall around the socket.</strong> A wall under about 1 mm next to a socket breaks easily.</li>
+             <li><strong>Print a test first.</strong> A small strip with the same joint at several clearances tells you which one fits your printer, before you print the whole figure.</li>
+           </ul>
+diff --git a/ja/click-cuts/gids/cosplay-prop-3d-print/index.html b/ja/click-cuts/gids/cosplay-prop-3d-print/index.html
+index 89daf07..a0b9670 100644
+--- a/ja/click-cuts/gids/cosplay-prop-3d-print/index.html
++++ b/ja/click-cuts/gids/cosplay-prop-3d-print/index.html
+@@ -116,10 +116,10 @@
+ 
+           <h3 id="clearance">手順4：クリアランス（ピンがちゃんと入るように）</h3>
+           <ul>
+-            <li><strong>クリアランス</strong>は、ピンと穴のすき間です。小さすぎるとピンが入らず、大きすぎると接着剤が固まるまでにパーツがずれます。</li>
++            <li><strong>クリアランス</strong>は、ピンと穴の間の、片側あたりのすき間です。全周に0.2&nbsp;mmのすき間をつけると、穴の直径はピンより0.4&nbsp;mm大きくなります。小さすぎるとピンが入らず、大きすぎると接着剤が固まるまでにパーツがずれます。</li>
+             <li><strong>素材ごとの目安</strong>は、レジンで約0.10&nbsp;mm、PLAで約0.20&nbsp;mm、TPUで約0.30&nbsp;mmです。</li>
+             <li><strong>先にテストをプリントする。</strong>プリンターやフィラメントごとに少しずつ違います。同じピンをいくつかのすき間で入れた小さなブロックをプリントすれば、ヘルメット全体をプリントする前に合う値がわかります。</li>
+-            <li><strong>マグネットの穴</strong>は、直径にクリアランスを足し、接着剤の分だけ少し深くします。</li>
++            <li><strong>マグネットの穴</strong>は、直径にクリアランスを足し（片側はその半分）、接着剤の分だけ少し深くします。</li>
+           </ul>
+ 
+           <h3 id="glue">手順5：パーツに番号を付けて接着する</h3>

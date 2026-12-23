@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-m41-20261223T065846",
+   "namespace": "dortus",
+   "value": "Speling is bij onze pennen per kant (gat = pen + 2x speling); alleen Click Cuts-magneten rekenen op de diameter",
+   "tags": [
+    "m41"
+   ],
+   "createdAt": 1798009126475,
+   "updatedAt": 1798009126475
+  }
+ ]
+}

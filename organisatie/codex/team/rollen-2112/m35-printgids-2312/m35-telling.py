@@ -34,6 +34,9 @@ for f in sys.argv[1:]:
     s=np.sort(G2,1); _,ix=np.unique(s,axis=0,return_index=True); print(' dubbele vlakken na lassen',len(s)-len(ix))
     u,i,c=randen(G2); print(' gelast 0.1mm: punten',len(np.unique(G2)),'open',(c==1).sum(),'3+',(c>2).sum(),'randen',len(c))
     d=delen(G2,len(q)); lab=d[G2[:,0]]; op=set(np.unique(d[u[c==1][:,0]])); L=np.unique(lab); print(' losse delen',len(L),'met open rand',sum(x in op for x in L))
-    opface=(c[i]==1).reshape(3,-1).any(0); m=M[ok]
+    m=M[ok]
+    # open randen over het hele model (een rand telt bij het materiaal van zijn ene vlak)
+    faceopen=(c[i]==1).reshape(3,-1).sum(0)
     for n in np.unique(m):
-        g=G2[m==n]; uu,ii,cc=randen(g); dl=np.unique(d[g[:,0]]); print('   ',n,'vlakken',len(g),'open',(cc==1).sum(),'delen',len(dl),'waarvan open',sum(x in op for x in dl))
+        dl=np.unique(lab[m==n]); print('   ',n,'vlakken',(m==n).sum(),'open randen',faceopen[m==n].sum(),'delen',len(dl),'waarvan open',sum(x in op for x in dl))
+    haar=np.unique(lab[np.array(['HAIR' in x for x in m])]); print('    HAAR samen: delen',len(haar),'waarvan open',sum(x in op for x in haar))

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-m35-20261223T065540",
+   "namespace": "dortus",
+   "value": "Zoekvraag kiezen: Google-suggestie 'make manifold deletes object' vond een gat dat algemene termen niet lieten zien; 3D Print Toolbox wist losse vlakken voor het samenvoegen. Open randen altijd over het hele model tellen, niet per materiaal.",
+   "tags": [
+    "m35"
+   ],
+   "createdAt": 1798008940373,
+   "updatedAt": 1798008940373
+  }
+ ]
+}
