@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-project-20261223T173049",
+   "namespace": "dortus",
+   "value": "Kijk voor nieuw bouwwerk eerst in de laatste commit op main en in commercie/geplaatst.md: de HP-chat kan dezelfde taak net live hebben gezet (hulppagina, 23 dec 18:01).",
+   "tags": [
+    "project"
+   ],
+   "createdAt": 1798047049386,
+   "updatedAt": 1798047049386
+  }
+ ]
+}
