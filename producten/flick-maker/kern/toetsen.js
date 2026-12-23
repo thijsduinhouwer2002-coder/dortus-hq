@@ -177,6 +177,40 @@ export function afstand3D(a, b) {
   return m;
 }
 
+/** Loopt het oppervlak van een deel ergens door zichzelf heen? Geeft het aantal echte doorsnijdingen, stopt bij 20. */
+export function doorZichzelf(deel) {
+  const T = deel.t.map((t) => t.map((i) => deel.p[i])), V = 1.5, vak = new Map();
+  const doos = T.map((q) => [0, 1, 2].flatMap((c) => [Math.min(q[0][c], q[1][c], q[2][c]), Math.max(q[0][c], q[1][c], q[2][c])]));
+  const vlak = T.map((q) => { const n = kruis(min(q[1], q[0]), min(q[2], q[0])), l = Math.hypot(...n); return n.map((x) => x / l); });
+  const door = (P, i, j) => { // prikt een ribbe van P[i] echt door het midden van driehoek j?
+    const A = P[i], Q = P[j], n = vlak[j], h = A.map((p) => dot(min(p, Q[0]), n));
+    return [0, 1, 2].some((k) => {
+      const a = h[k], b = h[(k + 1) % 3];
+      if (!(a * b < 0) || Math.min(Math.abs(a), Math.abs(b)) < 1e-4) return false;
+      const f = a / (a - b), d = min(A[(k + 1) % 3], A[k]), x = [0, 1, 2].map((c) => A[k][c] + d[c] * f);
+      return [0, 1, 2].every((e) => { const u = min(Q[(e + 1) % 3], Q[e]); return dot(kruis(u, min(x, Q[e])), n) / Math.hypot(...u) > 1e-4; });
+    });
+  };
+  let aantal = 0;
+  const gezien = new Int32Array(T.length).fill(-1);
+  for (let i = 0; i < T.length && aantal < 20; i++) {
+    const b = doos[i];
+    for (let x = Math.floor(b[0] / V); x <= Math.floor(b[1] / V); x++) for (let y = Math.floor(b[2] / V); y <= Math.floor(b[3] / V); y++) {
+      const s = x * 100003 + y, l = vak.get(s);
+      if (!l) { vak.set(s, [i]); continue; }
+      for (const j of l) {
+        if (gezien[j] === i) continue;
+        gezien[j] = i;
+        const c = doos[j];
+        if (b[0] > c[1] || c[0] > b[1] || b[2] > c[3] || c[2] > b[3] || b[4] > c[5] || c[4] > b[5]) continue;
+        if (door(T, i, j) || door(T, j, i)) aantal++;
+      }
+      l.push(i);
+    }
+  }
+  return aantal;
+}
+
 const zBereik = (d) => { let a = Infinity, b = -Infinity; for (const p of d.p) { if (p[2] < a) a = p[2]; if (p[2] > b) b = p[2]; } return [a, b]; };
 const geheugen = (f) => { const m = new Map(); return (d, z) => { const k = z.toFixed(6); if (!m.has(d)) m.set(d, new Map()); const q = m.get(d); if (!q.has(k)) q.set(k, f(d, z)); return q.get(k); }; };
 
@@ -239,6 +273,8 @@ export function toets(bytes, nodig) {
     eis(fout === 0 && vol > 0, `deel ${n + 1} niet dicht: ${fout} foute randen of platte driehoeken, inhoud ${vol.toFixed(1)}`);
     meet.inhoud = (meet.inhoud ?? 0) + vol;
   });
+  // geen enkel deel loopt door zichzelf heen (naam op een holle hoek, lip door de wand)
+  if (!fouten.length) alle.forEach((d, n) => { const x = doorZichzelf(d); eis(x === 0, `deel ${n + 1} loopt door zichzelf heen: ${x} plekken`); });
   // alles staat op het bed
   eis(alle.every((d) => Math.abs(zBereik(d)[0]) < 1e-6), 'een deel zweeft boven het bed');
   if (fouten.length) return { ok: false, fouten, meet };
@@ -307,12 +343,18 @@ export function toets(bytes, nodig) {
   // 9. dop past in de greep, zonder te raken
   if (rest[0]) meet.dop = dopRuimte(schalen[0], rest[0]);
   if (rest[0]) eis(meet.dop > 0.05 && meet.dop < 0.3, `dop heeft ${meet.dop.toFixed(3)} mm ruimte in de greep`);
+  if (rest[0]) {
+    const k = dopKlik(schalen[0], rest[0]);
+    Object.assign(meet, { klik: k.houdt, klikRust: k.rust, lippen: k.lippen });
+    eis(k.lippen >= 3 && k.rust > -0.12, `dop zit klem voor hij klikt: ${k.rust.toFixed(2)} mm, ${k.lippen} lippen`);
+    eis(k.houdt >= 0.1, `dop houdt niet: neus grijpt ${k.houdt.toFixed(2)} mm`);
+  }
   return { ok: fouten.length === 0, fouten, meet, schuif: s };
 }
 
 function eilanden(l, d) {
   const x0 = Math.min(...l.map((p) => p[0])), x1 = Math.max(...l.map((p) => p[0])), y0 = Math.min(...l.map((p) => p[1])), y1 = Math.max(...l.map((p) => p[1]));
-  const st = Math.max(0.15, Math.max(x1 - x0, y1 - y0) / 160), nx = Math.ceil((x1 - x0) / st), ny = Math.ceil((y1 - y0) / st), g = new Uint8Array(nx * ny);
+  const st = Math.max(0.15, Math.max(x1 - x0, y1 - y0) / 400), nx = Math.ceil((x1 - x0) / st), ny = Math.ceil((y1 - y0) / st), g = new Uint8Array(nx * ny);
   for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const x = x0 + (i + 0.5) * st, y = y0 + (j + 0.5) * st; g[i + j * nx] = binnen(l, x, y) && totLus(l, x, y) >= d ? 1 : 0; }
   let n = 0;
   for (let k = 0; k < g.length; k++) {
@@ -331,4 +373,17 @@ function dopRuimte(greep, dop) {
   const mid = (l) => [0, 1].map((c) => { const q = l.map((p) => p[c]); return (Math.min(...q) + Math.max(...q)) / 2; });
   const a = mid(vlak), b = mid(buiten), dx = b[0] - a[0], dy = b[1] - a[1];
   return ruimte(voet, pen.map(([x, y]) => [x + dx, y + dy]));
+}
+
+/** Dop op zijn plek: hoeveel ruimte houden de lippen (rust), en hoe ver grijpt de neus achter de rand als je hem lostrekt? */
+function dopKlik(greep, dop) {
+  const [, hoog] = zBereik(dop), mid = (l) => [0, 1].map((c) => { const q = l.map((p) => p[c]); return (Math.min(...q) + Math.max(...q)) / 2; });
+  const a = mid(doorsnede(dop, 1.5).lussen[0]), b = mid(doorsnede(greep, 1.5).lussen[0]), dx = b[0] - a[0], dy = b[1] - a[1];
+  const lippen = doorsnede(dop, 4.0137).lussen.length, holte = geheugen((d, z) => doorsnede(d, z).lussen[1]);
+  const zs = Array.from({ length: 60 }, (_, k) => 3.05 + ((hoog - 3.1) * k) / 59), pen = zs.map((z) => doorsnede(dop, z).lussen.map((l) => l.map(([x, y]) => [x + dx, y + dy])));
+  const los = (neer) => Array.from({ length: lippen }, (_, n) => Math.min(...zs.map((z, k) => (z - 3 - neer > 0.01 && pen[k][n] ? ruimte(holte(greep, z - 3 - neer), pen[k][n]) : Infinity))));
+  let houdt = Infinity;
+  const grepen = Array.from({ length: 8 }, (_, k) => los(0.5 * (k + 1))); // tot 4 mm lostrekken
+  for (let n = 0; n < lippen; n++) houdt = Math.min(houdt, -Math.min(...grepen.map((g) => g[n])));
+  return { lippen, rust: Math.min(...los(0)), houdt };
 }

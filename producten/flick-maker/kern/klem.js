@@ -1,17 +1,19 @@
 // Waarom hij klemt, in formules. Alle maten in mm, krachten in newton.
 //
-// Holte en binnendeel lopen even schuin toe (helling t = mm per mm hoogte) en staan overal
-// evenwijdig, met speling g. Schuift het binnendeel h omhoog, dan wordt de spleet g - t * h.
-// Bij h = g / t is hij nul, rondom en over de hele overlap tegelijk: daar loopt hij vast.
-// Verder kan alleen als de wand oprekt. Terugzakken gaat niet vanzelf zolang t kleiner is dan
-// de wrijving (kunststof op kunststof rond 0,2; onze t is rond 0,003).
+// Vaste stop: onderaan elk deel zit een dikkere rand, bovenaan in de holte eromheen een nauwere hals,
+// allebei even schuin (1 mm op 50 mm). Schuift het binnendeel ver genoeg, dan ligt de rand rondom
+// tegen de hals en loopt hij vast. Is de speling 0,1 mm groter, dan is dat maar 5 mm verder.
+// Verder kan alleen als de wand oprekt. Terugzakken gaat niet vanzelf zolang de helling (0,02) kleiner is
+// dan de wrijving (kunststof op kunststof rond 0,2, aanname).
+// Met een eigen conus is er geen stop: dan is de hele wand het klemvlak en geldt slag = speling / helling.
+import { slagBij } from './ontwerp.js';
 
 export const schuif = (speling, helling) => speling / helling;
 
 /** Lengte per printer: wat gebeurt er als de speling in het echt anders uitvalt. */
-export function gevoeligheid(maten, i, afwijkingen = [-0.2, -0.1, -0.05, 0, 0.05, 0.1, 0.15, 0.2]) {
+export function gevoeligheid(maten, i, afwijkingen = [-0.2, -0.1, -0.05, 0, 0.05, 0.1, 0.15, 0.2, 0.3]) {
   return afwijkingen.map((a) => {
-    const slag = Math.max(0, (i.speling + a) / maten.helling), overlap = maten.schaalLengte - slag;
+    const slag = slagBij(maten, i.speling + a), overlap = maten.schaalLengte - slag;
     return { speling: i.speling + a, slag, overlap, lengte: overlap > 0 ? maten.schaalLengte + (i.schalen - 1) * slag : null, valt: overlap <= 0 };
   });
 }

@@ -4,7 +4,7 @@ Werknaam. Kies een vorm, typ een naam, en je krijgt een STL met losse schalen in
 ## Gebruik
 ```
 cd producten/flick-maker/kern
-node test.js                # bouwt en keurt 86 modellen, ongeveer 2,5 minuut
+node test.js                # bouwt en keurt 115 modellen, ongeveer 5 minuten
 node maak-voorbeelden.js    # schrijft de STL's in ../voorbeelden
 ```
 ```js
@@ -13,47 +13,57 @@ const o = ontwerp({ vorm: 'hart', naam: 'NOOR ♥', lengte: 770, schalen: 6, wan
 const bytes = naarSTL(o.delen);
 ```
 - **Vormen:** kling, hart, ster, rond, zeshoek, poot, bliksem, boom, klaver, maan, of `tekening` met eigen punten.
-- **Lengte** is uitgeschoven, in mm. **Conus** mag in graden; `auto` rekent hem uit bij lengte, schalen en speling.
+- **Lengte** is uitgeschoven, in mm. **Conus** op `auto` geeft de vaste stop. Een getal in graden geeft de oude gladde kegel zonder stop (de teststukjes gebruiken dat); daar staat een waarschuwing bij.
+- **Maat** op `auto` groeit tot de zwakste plek rekenkundig 25 N aan de punt houdt (`maten.breekKracht`, alleen om te vergelijken). Een eigen maat onder 15 N geeft een waarschuwing.
 - **Bibliotheken: geen.** Alles is eigen code, ook de letters. `index.js` en alles wat hij laadt gebruikt niets van Node; in een echte browser is hij nog niet geopend.
-- De losse **dop** ligt naast het model. Zonder dop vallen de schalen er aan de onderkant uit. Hij heeft 0,2 mm ruimte, dus lijmen, nadat het model los is geschoven.
+- De losse **dop** ligt naast het model en klikt met vier lippen in een groef in de greep. Druk hem erin nadat het model los is geschoven. Zonder dop vallen de schalen er aan de onderkant uit.
 
-## Waarom hij klemt
-Holte en binnendeel lopen even schuin toe: 1 mm op 300 mm hoogte (0,19 graden). De spleet is overal even breed, 0,4 mm. Elke mm uitschuiven maakt hem 1/300 mm smaller, dus na 0,4 x 300 = **120 mm** is hij nul, rondom en over de hele 50 mm die nog in elkaar zit. Terugzakken gaat niet vanzelf: de helling (0,003) is veel kleiner dan de wrijving van kunststof (rond 0,2, aanname).
+## Waarom hij vastloopt: een vaste stop
+Onderaan elk deel zit een rand die 0,58 mm dikker is, bovenaan in de holte eromheen een hals die 0,58 mm nauwer is. Allebei lopen ze over 32 mm schuin, 1 mm op 50. De wand ertussen is bijna recht en raakt onderweg niets. Ver genoeg uitgeschoven ligt de rand rondom tegen de hals, over 25 mm hoogte. Terugzakken gaat niet vanzelf: de helling (0,02) is kleiner dan de wrijving van kunststof (rond 0,2, aanname).
 
-**Uitgeschoven lengte = hoogte van een deel + (schalen min 1) x speling / helling.** Standaard: 170 + 5 x 120 = 770 mm.
+**Uitgeschoven lengte = hoogte van een deel + (schalen min 1) x (hoogte min overlap).** Standaard: 149 + 5 x 124 = 770 mm. De hoogte hangt niet meer van de speling af, dus elke speling vanaf 0,15 mm past onder 180 mm.
 
-## Hoe gevoelig: 0,1 mm is 30 mm per schaal
-| Echte speling | Uitschuiven per deel | Nog in elkaar | Totale lengte |
-|---|---|---|---|
-| 0,2 mm | 60 mm | 110 mm | 470 mm |
-| 0,3 mm | 90 mm | 80 mm | 620 mm |
-| **0,4 mm** | **120 mm** | **50 mm** | **770 mm** |
-| 0,5 mm | 150 mm | 20 mm | 920 mm |
-| 0,55 mm | 165 mm | 5 mm | 995 mm |
-| vanaf 0,57 mm | valt eruit | 0 | geen |
+## Hoe gevoelig: 0,1 mm is 5 mm per schaal (was 30)
+| Echte speling | Uitschuiven per deel | Nog in elkaar | Totale lengte | Lengte vroeger |
+|---|---|---|---|---|
+| 0,2 mm | 93 mm | 56 mm | 616 mm | 470 mm |
+| 0,3 mm | 119 mm | 30 mm | 745 mm | 620 mm |
+| **0,4 mm** | **124 mm** | **25 mm** | **770 mm** | 770 mm |
+| 0,5 mm | 129 mm | 20 mm | 795 mm | 920 mm |
+| 0,7 mm | 139 mm | 10 mm | 845 mm | valt eruit |
+| vanaf 0,9 mm | valt eruit | 0 | geen | valt eruit |
 
-Meer schalen helpt een beetje: bij 8 schalen en 770 mm is het 23 mm per 0,1 mm, maar de greep wordt dikker. Daarom eerst de teststukjes (`TESTKAART.md`), daarna de gevonden speling invullen.
+Print iemand meer dan 0,15 mm te krap, dan klemt hij al op de wand voor hij de stop haalt (regel 0,2). Daarom blijft het passtuk (`TESTKAART.md`) verstandig.
 
-## Grens van W3: JA, 10 van 10 vormen (23 dec)
-Rond, hart, ster, poot, bliksem, boom, zeshoek, klaver, maan en een eigen tekening, elk bij 0,3, 0,4 en 0,5 mm werkelijke speling: dicht, los van elkaar, binnen 180 mm, 620 tot 920 mm lang, minstens 20 mm in elkaar (eis 15), en ruim binnen 10 seconden gemaakt.
+## Punt
+De kern loopt over de bovenste 40 mm spits toe naar een bolle top van 2 tot 3 mm. Elke laag is kleiner dan de vorige, dus zonder steun. `maten.spits` zegt of het een echte punt is: **ja** bij kling, ster, rond, zeshoek, boom en maan, **nee** bij hart, poot, bliksem en klaver. Daar steekt een versmalde punt door de holle zijkant heen en raakt hij de koker eromheen; die krijgen een afgeronde top.
 
-`node test.js` keurt alleen het STL-bestand, los van de code die het maakt. Gedraaid op 23 combinaties en 3 teststukjes, elk ook 0,1 mm krapper en ruimer:
-- elk deel dicht, juiste aantal delen, alles staat op het bed;
-- delen raken nergens, overal minstens de ingestelde speling (meetgrens 0,001 mm);
-- geen deel kan er aan de bovenkant uit, het klemvlak ligt over de hele gekozen overlap aan;
-- wand minstens 0,8 mm, overhang hooguit 50 graden (hoogste gemeten: rond 47), dop past;
-- acht expres kapotte modellen worden alle acht afgekeurd, zes onmogelijke instellingen geweigerd.
+## Aansluitmaat voor een losse stootplaat of handgreep
+Vast vanaf nu, uit `ontwerp(...).aansluiting` (en `AANSLUITING` in `index.js`):
+- **De onderste 34 mm van de greepkoker is glad**, zonder naam of uitstulping, mits `vrij` waar is. Met een lange naam op de koker is `vrij` onwaar: zet de naam dan op de handgreep.
+- **`omtrek`**: de buitenlijn in mm, in dezelfde stand als de STL. Dit is de grootste maat; de koker wijkt er over die 34 mm hooguit 0,1 mm naar binnen van af.
+- Houd zelf 0,2 mm ruimte rondom aan. Onderaan zit een schuin randje van 0,3 mm.
+- De dop heeft dezelfde buitenlijn en een voet van 3 mm. Sluit de handgreep de onderkant zelf, zet dan `dop: false`; de koker wordt dan 0,5 mm dunner, dus neem altijd `omtrek` uit hetzelfde ontwerp.
 
-Een tweede programma (trimesh) noemt de zes STL's in `voorbeelden` ook dicht.
+## Toetsen (23 dec)
+`node test.js` keurt alleen het STL-bestand, los van de code die het maakt: 115 modellen, 0 fout, 10 van 10 vormen.
+- elk deel dicht, juiste aantal delen, alles op het bed, delen raken nergens, overal minstens de ingestelde speling;
+- **nieuw: geen deel loopt door zichzelf heen.** Dit keurde de oude ster met naam EMMA af (600 en 770 mm). Oorzaak: letters over een krappe holle hoek. De naam mijdt die nu;
+- **nieuw: bij 0,3 mm ruimer** blijft bij alle elf vormen minstens 8 mm in elkaar;
+- **nieuw: speling 0,20 tot 0,28** op de standaardmaat;
+- **nieuw: de dop** heeft minstens drie lippen en grijpt minstens 0,1 mm achter de rand;
+- klemvlak ligt over de hele overlap aan, wand minstens 0,8 mm, overhang hooguit 50 graden;
+- tien expres kapotte modellen worden alle tien afgekeurd, zes onmogelijke instellingen geweigerd.
 
-**Onderweg gebeurd:** de eerste ronde gaf 3 van 10. Drie ontwerpfouten zijn hersteld (te dunne wand bij scherpe punten, te krappe dop, te groot randje bij dunne wand). In de meetcode zat één echte fout: een hoekpunt viel soms weg uit een doorsnede, waardoor goede modellen zakten. Ook staat de toets "op het bed" nu eerder in de rij. Geen enkele grens is verruimd.
+Geen grens is verruimd. Drie toetsen zijn wel aangeraakt: het model dat expres te ruim is staat op 0,6 in plaats van 0,4 mm (bij 0,4 houdt hij nu gewoon), de dikte van de kern wordt fijner gemeten (het grove raster zag een scherpe hoek als los stuk), en bij de proef van 0,3 mm telt de ruimte rond de pen van de dop niet mee (de lippen wel).
 
 ## Pas zeker na een echte print
 1. Of de speling uitkomt, en of ruwe laagjes eerder klemmen dan de rekensom.
-2. **Of hij blijft staan en niet doorschiet.** Geschat voor de ronde vorm: ongeveer 330 N om een deel door te trekken bij 0,4 mm, maar nog maar 50 N bij 0,5 mm. Dat is een bovengrens met aangenomen stijfheid en wrijving.
+2. **Of hij blijft staan en niet doorschiet.** Geschat voor de ronde vorm: 330 N om een deel door te trekken bij 0,4 mm, 210 N bij 0,5 mm (was 50 N) en 50 N bij 0,7 mm. Dat is een bovengrens met aangenomen stijfheid en wrijving.
 3. Of hart, ster en kling even goed klemmen als rond. Vlakke en holle wanden buigen mee, dus waarschijnlijk minder.
 4. Of een zwiep genoeg is om alles uit te schuiven, en hoe je hem weer inschuift (tik op tafel).
 5. Slijtage, breken na een val, scherpe punten bij kinderen, en of de hoge smalle kern op het bed blijft staan.
 6. Scheef uitschuiven: de toets schuift alleen recht omhoog.
+7. Of de kliklippen van de dop houden en na vaker openen niet breken.
 
 **Volgende stap:** drie mensen met verschillende printers doen `TESTKAART.md`, daarna de ronde vorm op volle lengte, dan pas hart en ster.

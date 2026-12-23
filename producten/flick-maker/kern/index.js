@@ -1,4 +1,4 @@
-export { ontwerp, maten, STANDAARD } from './ontwerp.js';
+export { ontwerp, maten, STANDAARD, AANSLUITING } from './ontwerp.js';
 export { VORMEN } from './vormen.js';
 export { naarSTL, leesSTL } from './stl.js';
 export { gevoeligheid, kracht, doortrekKracht } from './klem.js';
