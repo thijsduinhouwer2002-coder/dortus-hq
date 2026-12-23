@@ -1,6 +1,5 @@
 // Een roos die uit een vaasje schiet. De steel zijn de ronde buizen van kern, de vaas en de bloem zijn losse delen.
 import { hyp, klem, zacht, smelt } from '../../greep/basis.js';
-import { kokerUit } from '../../greep/index.js';
 import { snede } from '../../greep/toets.js';
 import { DOPMATEN } from '../../kern/ontwerp.js';
 import { ontwerp, naarSTL, leesSTL } from '../../kern/index.js';
@@ -19,15 +18,18 @@ const PEN = { in: 14, uit: 13, ruim: 0.2 }; // de pen zit 14 mm om de punt van d
 const REST = 0.4;     // zo hoog blijft de bloem boven de buizen als hij dicht is
 const LETTER = 1.2;   // zo ver steken de letters uit
 
+const BLOEMEN = new Map();
+
 export class NaamTeLang extends Error {}
 
-/** De naam ligt om de buik van de vaas. Hooguit een derde van de omtrek, dan lees je hem in een keer. */
+/** De naam ligt om de buik van de vaas. Een kwart van de omtrek lees je in een keer.
+ *  Alleen een lange naam in kleine letters mag tot een derde. */
 function naamPlan(naam, buik) {
   if (!naam?.trim()) return null;
-  const s = naamStreken(naam.trim()), ruimte = (2 * Math.PI * buik) / 3;
+  const s = naamStreken(naam.trim()), rond = 2 * Math.PI * buik;
   for (let h = 17; h >= 7; h -= 0.25) {
     const k = h / 10, half = Math.max(0.85, 0.1 * h);
-    if (s.breedte * k + 2 * half <= ruimte && (s.boven - s.onder) * k <= 27) return { ...s, k, half, h };
+    if (s.breedte * k + 2 * half <= rond * (h > 9 ? 0.26 : 1 / 3) && (s.boven - s.onder) * k <= 27) return { ...s, k, half, h };
   }
   throw new NaamTeLang(`De naam "${naam}" is te lang voor deze vaas.`);
 }
@@ -36,8 +38,8 @@ export function maakRoos({ naam = '', hand = 'volwassen', speling = 0.4, cel = 0
   const maat = HAND[hand];
   if (!maat) throw new Error('Kies hand kind of volwassen.');
   const steel = ontwerp({ vorm: 'rond', lengte: maat.lengte, schalen: 4, naam: '', speling });
-  const koker = kokerUit(steel), L = steel.maten.schaalLengte;
-  const buis = Math.max(...koker.omtrek.map(([x, y]) => hyp(x, y)));
+  const omtrek = steel.aansluiting.omtrek, L = steel.maten.schaalLengte;
+  const buis = Math.max(...omtrek.map(([x, y]) => hyp(x, y)));
   const plan = naamPlan(naam, maat.buik);
 
   // ---- vaas ----
@@ -61,7 +63,13 @@ export function maakRoos({ naam = '', hand = 'volwassen', speling = 0.4, cel = 0
   };
   const R = maat.buik + 4;
   const gat = (x, y, z) => Math.max((hyp(x, y) - buis - 0.25 - 2.6 * zacht(top - 6, top, z)) * 0.85, bodem - z);
-  const vaas = vast(vaasveld, { x0: -R, x1: R, y0: -R, y1: R, z1: top }, cel, gat);
+  // de letters staan achteraan in de lijst, vanaf `letters`. Zo kan het scherm ze een eigen kleur geven.
+  const net = vast(vaasveld, { x0: -R, x1: R, y0: -R, y1: R, z1: top }, cel, gat), glad = [], letter = [];
+  for (let i = 0; i < net.length; i += 3) {
+    const [x, y, z] = [0, 1, 2].map((k) => (net[i][k] + net[i + 1][k] + net[i + 2][k]) / 3);
+    (plan && y < 0 && z > 2 && z < 48 && hyp(x, y) > buiten(z) + 0.35 * LETTER ? letter : glad).push(net[i], net[i + 1], net[i + 2]);
+  }
+  const vaas = [...glad, ...letter];
 
   // ---- pen en bloem ----
   const kern = leesSTL(naarSTL([steel.delen[3]]))[0];
@@ -75,14 +83,16 @@ export function maakRoos({ naam = '', hand = 'volwassen', speling = 0.4, cel = 0
   const pengat = (x, y, z) => (z < dicht - 0.3 ? 9 : Math.max((hyp(x, y) - PEN.ruim - puntOp(klem(z - dicht, 0, PEN.in))) * 0.9, dicht - 0.3 - z));
   const fijn = Math.min(cel, 0.4);
   const penNet = vast(penveld, { x0: -pen - 1, x1: pen + 1, y0: -pen - 1, y1: pen + 1, z1: penLang }, fijn, pengat);
-  const bloem = maakBloem({ pen, diep: PEN.uit, cel });
+  // de bloem hangt niet van de naam af, dus die hoeft maar een keer
+  const soort = `${pen} ${cel}`, bloem = BLOEMEN.get(soort) ?? maakBloem({ pen, diep: PEN.uit, cel });
+  BLOEMEN.set(soort, bloem);
 
   const opSteel = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, L + REST];
   return {
     steel, naamhoogte: plan?.h ?? null,
-    maten: { top, buis, hals, pen, handvat: [SCHOUDER, top - LIP], hoogDicht: top + BLOEM.hoog, uit: 3 * steel.maten.slag },
+    maten: { top, buis, hals, pen, handvat: [SCHOUDER, top - LIP], rust: REST, bloem: BLOEM.hoog },
     // `stand` zet een deel van de printplaat op zijn plek: de vaas om de buitenste buis, pen en bloem op de binnenste
-    vaas: { naam: 'Vase', driehoeken: vaas, stand: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -(bodem + DOPMATEN.voet + 0.05 + NAAD)], koker: { omtrek: koker.omtrek, van: bodem, tot: bodem + DOPMATEN.voet + L } },
+    vaas: { naam: 'Vase', driehoeken: vaas, letters: glad.length, stand: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -(bodem + DOPMATEN.voet + 0.05 + NAAD)], koker: { omtrek, van: bodem, tot: bodem + DOPMATEN.voet + L } },
     bloem: { naam: 'Rose', driehoeken: bloem, stand: opSteel },
     pen: { naam: 'Pin', driehoeken: penNet, stand: [1, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, L + dicht] },
   };

@@ -6,7 +6,7 @@ import { leesSTL, naarSTL } from "../../../kern/stl.js";
 import { doorsnede } from "../../../kern/toetsen.js";
 import { checkModel } from "../check";
 import type { Part } from "../model";
-import { toPart } from "./index";
+import { toPart } from "./core";
 import type { Point } from "./mend";
 import type { GripJob, MadeGrip } from "./types";
 

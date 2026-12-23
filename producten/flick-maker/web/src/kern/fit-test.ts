@@ -2,7 +2,7 @@ import { naarSTL } from "../../../kern/stl.js";
 import { spelingUitTest, teststuk, TESTSPELING } from "../../../kern/teststukjes.js";
 import type { Model } from "../model";
 import { mendFlat, type Point } from "./mend";
-import { toPart } from "./index";
+import { toPart } from "./core";
 
 /** Hart op hart, in mm. De buisjes zijn 27 mm breed. */
 const APART = 36;

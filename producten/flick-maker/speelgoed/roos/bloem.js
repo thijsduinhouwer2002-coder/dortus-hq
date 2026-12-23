@@ -11,7 +11,7 @@ const RIJEN = [
   { straal: 19, hoog: 35, half: 0.86, krul: 4.4, tal: 5, van: 0.2 },
   { straal: 24.5, hoog: 29, half: 0.8, krul: 5.8, tal: 5, van: 0.85 },
 ];
-const BLADEN = RIJEN.flatMap((r, rij) => Array.from({ length: r.tal }, (_, i) => ({ ...r, rij, midden: r.van + (i * 2 * Math.PI) / r.tal, hoog: r.hoog + (i % 2) * 1.2 })));
+const BLAADJES = RIJEN.flatMap((r, rij) => Array.from({ length: r.tal }, (_, i) => ({ ...r, rij, midden: r.van + (i * 2 * Math.PI) / r.tal, hoog: r.hoog + (i % 2) * 1.2 })));
 
 /** Een blad: een kom die onderaan bij de steel begint, bol wordt en bovenaan naar buiten krult. */
 function blad(b, r, hoek, z) {
@@ -44,7 +44,7 @@ export function bloemveld(x, y, z) {
   // onderin is alles dicht: daar komen de blaadjes samen en zit het gat voor de pen
   let d = Math.max(r - (BLOEM.voet + 1.05 * Math.min(z, 7) + 0.35 * klem(z - 7, 0, 9)), z - 17);
   d = Math.min(d, Math.max(r - 6.2, z - 30), smeltMax(r - 1.7, z - 41, 0.8), hart(x, y, r, hoek, z));
-  if (r < 36 && z < 46) for (const b of BLADEN) d = smelt(d, blad(b, r, hoek, z), 1.4); // rond de kieren af, anders blijven er haardunne spleten
+  if (r < 36 && z < 46) for (const b of BLAADJES) d = smelt(d, blad(b, r, hoek, z), 1.4); // rond de kieren af, anders blijven er haardunne spleten
   // vijf groene kelkblaadjes tegen de onderkant
   const k = Math.cos(5 * hoek);
   d = smelt(d, Math.max(r - (BLOEM.voet + 1.35 + 1.08 * z), z - 5 - 5.5 * k, -z), 0.8);
