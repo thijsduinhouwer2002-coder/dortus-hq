@@ -65,7 +65,8 @@ export class Viewer {
     return this.moment.extended > 0.5;
   }
 
-  setView(view: View): void {
+  /** `finer`: hetzelfde ding, alleen mooier. Dan blijft de camera staan waar hij stond. */
+  setView(view: View, finer = false): void {
     for (const { mesh } of this.pieces) {
       mesh.geometry.dispose();
       for (const material of [mesh.material].flat()) material.dispose();
@@ -82,7 +83,7 @@ export class Viewer {
       return { mesh, corners };
     });
     this.show(this.moment);
-    if (!this.playing) this.look(1);
+    if (!this.playing && !finer) this.look(1);
   }
 
   /** Speelt de zwiep af. Staat hij al open, dan gaat hij eerst dicht. */

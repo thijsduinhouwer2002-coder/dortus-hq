@@ -1,7 +1,7 @@
 import { defineConfig } from "vitest/config";
 import { viteSingleFile } from "vite-plugin-singlefile";
-import { flavor as swords } from "./src/flavor/swords/words";
-import { flavor as toys } from "./src/flavor/toys/words";
+import { flavor as swords } from "./src/flavor/swords/words.ts";
+import { flavor as toys } from "./src/flavor/toys/words.ts";
 
 /**
  * Twee uitvoeringen van hetzelfde scherm: `vite build` maakt de zwaarden in `dist`, `vite build --mode toys`

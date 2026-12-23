@@ -355,6 +355,14 @@ fieldset svg {
   background: white;
 }
 
+.drawing svg {
+  display: block;
+  width: 220px;
+  margin: 12px auto 0;
+  font: 15px system-ui, sans-serif;
+  fill: currentColor;
+}
+
 .measures {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

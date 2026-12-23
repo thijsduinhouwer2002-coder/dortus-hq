@@ -8,7 +8,11 @@ onmessage = ({ data: { id, options, want } }: MessageEvent<Job>) => {
   const result = want === "view" ? makeView(options) : want === "test" ? makeTest() : makeFiles(options);
   const answer: Answer = { id, ...result };
   const buffers = "view" in result
-    ? result.view.parts.flatMap(({ positions, indices }) => [positions.buffer, indices.buffer])
-    : "made" in result ? result.made.files.map(({ bytes }) => bytes.buffer) : [];
+    ? buffersOf(result.view)
+    : "made" in result ? [...result.made.files.map(({ bytes }) => bytes.buffer), ...(result.made.view ? buffersOf(result.made.view) : [])] : [];
   postMessage(answer, { transfer: buffers as ArrayBuffer[] });
 };
+
+function buffersOf({ parts }: View): ArrayBufferLike[] {
+  return parts.flatMap(({ positions, indices }) => [positions.buffer, indices.buffer]);
+}

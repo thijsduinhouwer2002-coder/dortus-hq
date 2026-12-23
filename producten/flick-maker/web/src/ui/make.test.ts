@@ -21,7 +21,7 @@ describe("what the screen asks for", () => {
     const result = makeFiles(base);
     if (!("made" in result)) throw new Error(result.failure);
     const [blade, handle] = result.made.files;
-    expect([blade!.name, handle!.name]).toEqual(["blade-blade-emma.stl", "handle-pirate-emma.stl"]);
+    expect([blade!.name, handle!.name]).toEqual(["blade.stl", "handle-pirate-emma.stl"]);
     const range = (stl: Uint8Array) => {
       const view = new DataView(stl.buffer), x: number[] = [];
       for (let at = 84; at < stl.length; at += 50) for (const corner of [12, 24, 36]) x.push(view.getFloat32(at + corner, true));

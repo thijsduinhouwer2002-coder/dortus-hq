@@ -29,10 +29,13 @@ const TYPING_PAUSE = 140;
 /** Duurt het rekenen langer dan dit, dan zeggen we dat we bezig zijn. */
 const PATIENCE = 250;
 
+const STUCK = "Then your printer puts down a bit too much plastic. Look for \"flow\" in the settings of your print app, set it a little lower and print the tubes again.";
+
 const WRONG: Record<Failure, string> = {
   name: `This name is too long for this ${flavor.thing}. Try a shorter name or a larger size.`,
   shape: `This one can't be made. Pick another ${flavor.thing} or size.`,
   grip: "This handle can't be made here. Pick another handle or size.",
+  misfit: "This name doesn't fit on this handle. Try another handle or name.",
   check: "This one did not pass our check, so there is no file. Try another name, handle or size.",
 };
 
@@ -103,12 +106,19 @@ export function startApp(host: HTMLElement): void {
   });
 
   const testButton = element("button", { type: "button", className: "second" }, "Print this first");
+  const printNote = element("p", { className: "note" });
   const firstTime = element("p", { className: "first" }, "First time on this printer? Print the small tubes first.");
   const testMessage = element("p", { className: "message", role: "alert" });
   const measures = FITS.map(({ id }) => {
     const input = element("input", { type: "number", min: "0", max: "40", step: "0.5", inputMode: "decimal", id: `up-${id}` });
     input.addEventListener("input", readTest);
     return { gap: GAP[id], input, label: element("label", { htmlFor: input.id }, `Tube ${GAP[id]}`, input) };
+  });
+  const stuckButton = element("button", { type: "button", className: "second" }, "None came loose");
+  stuckButton.addEventListener("click", () => {
+    for (const { input } of measures) input.value = "";
+    readTest();
+    testResult.textContent = STUCK;
   });
   const testResult = element("p", { className: "note", role: "status" });
 
@@ -158,20 +168,21 @@ export function startApp(host: HTMLElement): void {
     element(
       "div", { className: "make" },
       element("section", { className: "get", ariaLabel: "Print it" },
-        firstTime, element("div", { className: "buttons" }, testButton, downloadButton), testMessage, message),
+        firstTime, element("div", { className: "buttons" }, testButton, downloadButton), printNote, testMessage, message),
       element(
         "details", {},
         element("summary", {}, "My tubes are printed"),
         element("p", { className: "note" },
-          "Push each middle up from below until it stops. Pull once, firmly. How many mm does it stick out? Leave it empty if the middle is stuck."),
+          "Push each middle up from below until it stops, then pull it up once, firmly. How many mm does it stick out? Leave a tube empty if its middle is stuck."),
+        tubeDrawing(),
         element("div", { className: "measures" }, ...measures.map(({ label }) => label)),
-        testResult,
+        stuckButton, testResult,
         fitPick,
         element("p", { className: "note" }, "Pieces stuck together? Pick Loose. Too wobbly? Pick Tight."),
       ),
+      list,
       element("section", { className: "after" }, element("h2", {}, "After printing"), steps, pointsNote,
         element("p", { className: "note" }, "Preview colors. The file has no colors. Lengths are calculated, and how far it opens depends on your printer.")),
-      list,
       element("details", { className: "licenses" }, element("summary", {}, "Open source licenses"), element("pre", {}, licenses)),
     ),
   );
@@ -268,7 +279,23 @@ export function startApp(host: HTMLElement): void {
       : view.skipped.length ? `${view.skipped.join(" ")} can't go on the ${flavor.nameOn}. Use letters, numbers and simple signs.`
         : [...options.text].length >= MAX_LETTERS ? `${MAX_LETTERS} letters is the longest name that fits.` : "";
     show(view);
-    void calculator.getFiles(options);
+    void prepare();
+  }
+
+  /** Maakt het bestand alvast. Zo weten we meteen of het lukt, en wordt de greep op het scherm mooier. */
+  async function prepare(): Promise<void> {
+    const asked = version;
+    const result = await calculator.getFiles(options);
+    if (asked !== version) return;
+    if ("failure" in result) {
+      message.textContent = WRONG[result.failure];
+      if (result.failure !== "misfit") return;
+      nameNote.textContent = WRONG.misfit;
+      nameNote.classList.add("wrong");
+    } else if (result.made.view) {
+      shown = result.made.view;
+      viewer?.setView(shown, true);
+    }
   }
 
   function show(view: View): void {
@@ -293,6 +320,7 @@ export function startApp(host: HTMLElement): void {
       button.setAttribute("aria-pressed", String(id === options.grip));
     }
     handPick.hidden = pointsNote.hidden = !loose;
+    printNote.textContent = `Print it the way it opens: 100% size, no supports.${flavor.brim.includes(options.grip) ? " This handle is tall and thin, so turn on a brim." : ""}`;
     const shape = shapes.find(({ id }) => id === options.shape)!.name;
     const others = grips.slice(1).filter(({ id }) => fits(id));
     gripNote.textContent = others.length === grips.length - 1 ? ""
@@ -382,16 +410,18 @@ export function startApp(host: HTMLElement): void {
   function readTest(): void {
     const measured = measures.filter(({ input }) => input.value !== "").map(({ gap, input }) => ({ gap, up: input.valueAsNumber }));
     const result = measured.length ? gapFromTest(measured) : undefined;
-    const gap = result && "gap" in result ? result.gap : undefined;
+    // Meer dan 40 mm kan niet, zo hoog is een buisje. En twee metingen moeten ongeveer hetzelfde zeggen.
+    const clash = measured.some(({ up }) => !(up >= 0 && up <= 40)) || (measured.length > 1 && !!result && "gap" in result && !result.sure);
+    const gap = !clash && result && "gap" in result ? result.gap : undefined;
     if (gap !== options.gap) {
       options.gap = gap;
       change();
     }
     showGap();
     testResult.textContent = !result ? ""
-      : "gap" in result ? `Got it. Your next file uses the size for your printer (${result.gap}).${result.sure ? "" : " Measure another tube to be more sure."}`
-        : result.problem === "nothing-moved" ? "Nothing came loose? Then your printer lays down too much plastic. Lower the flow and print the tubes again."
-          : "These numbers are too far off. Measure again, or lower the flow and print the tubes again.";
+      : clash ? "These don't match. Measure again. Leave a tube empty if its middle is stuck."
+        : "gap" in result ? `Got it. Your next file uses the size for your printer (${result.gap}).${result.sure ? "" : " Measure another tube to be more sure."}`
+          : result.problem === "nothing-moved" ? STUCK : "These numbers are too far off. Measure again.";
   }
 
   function showGap(): void {
@@ -435,6 +465,17 @@ function pick<T extends Choice>(
 function photo(id: string): HTMLImageElement | undefined {
   const src = pictures[`./pictures/${id}.webp`];
   return src ? element("img", { src, alt: "", width: 120, height: 64 }) : undefined;
+}
+
+/** Buisje met het midden eruit, en waar je meet. */
+function tubeDrawing(): HTMLElement {
+  const drawing = element("div", { className: "drawing" });
+  drawing.innerHTML = `<svg viewBox="0 0 220 120" role="img" aria-label="Measure from the top of the tube to the top of the middle.">
+    <path d="M62 24h36v46H62z" fill="#ffcd5c"/><path d="M50 62h60v50H50z" fill="#2f3b52"/>
+    <path d="M80 118v-9m-5 4 5-5 5 5" fill="none" stroke="#fff" stroke-width="2.5"/>
+    <path d="M118 24h22m-22 38h22m-11-36v34m-4-30 4-4 4 4m-8 26 4 4 4-4" fill="none" stroke="#d9481c" stroke-width="2.5"/>
+    <text x="148" y="48">mm</text><text x="4" y="92">tube</text><text x="4" y="42">middle</text></svg>`;
+  return drawing;
 }
 
 function icon(path: string): SVGSVGElement {

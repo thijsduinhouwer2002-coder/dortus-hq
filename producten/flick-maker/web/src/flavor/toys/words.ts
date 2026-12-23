@@ -11,6 +11,7 @@ export const flavor: Flavor = {
   thing: "toy",
   nameOn: "toy",
   partFile: "toy",
+  brim: [],
   glueStep: "",
   listNote: "",
 };

@@ -15,6 +15,8 @@ export type Flavor = {
   nameOn: string;
   /** Bestandsnaam van het deel dat voor elke naam gelijk is, bij een losse greep. */
   partFile: string;
+  /** Grepen die hoog en smal staan en met een rand (brim) geprint moeten worden. */
+  brim: string[];
   glueStep: string;
   /** Na een namenlijst met een losse greep. */
   listNote: string;

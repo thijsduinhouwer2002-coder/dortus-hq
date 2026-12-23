@@ -24,8 +24,9 @@ export type View = {
 };
 
 export type MadeFile = { name: string; bytes: Uint8Array<ArrayBuffer> };
-export type Made = { files: MadeFile[] };
-export type Failure = "name" | "shape" | "grip" | "check";
+/** `view` is er bij een losse greep: hetzelfde beeld, maar met de fijne greep uit het bestand. */
+export type Made = { files: MadeFile[]; view?: View };
+export type Failure = "name" | "shape" | "grip" | "check" | "misfit";
 
 /** Zo ver ligt de greep in het bestand naast de kling, in mm. Open je ze samen, dan liggen ze niet door elkaar. */
 const ASIDE = 128;
@@ -35,13 +36,15 @@ export function makeView(options: Options): { view: View } | { failure: Failure 
     const flick = build(options);
     const { made, nameless } = gripFor(flick, false);
     const shown = made ? withGrip(flick, made) : flick;
-    return {
-      view: {
-        parts: shown.print.parts, closed: shown.pose(0), open: shown.pose(1), turn: shown.turn,
-        closedLength: shown.closedLength, openLength: shown.openLength, skipped: shown.skipped, nameless,
-      },
-    };
+    return { view: viewOf(shown, nameless) };
   });
+}
+
+function viewOf(flick: Flick, nameless: boolean): View {
+  return {
+    parts: flick.print.parts, closed: flick.pose(0), open: flick.pose(1), turn: flick.turn,
+    closedLength: flick.closedLength, openLength: flick.openLength, skipped: flick.skipped, nameless,
+  };
 }
 
 /** De printbestanden. Komt een deel niet door de keuring, dan is er geen bestand. */
@@ -53,17 +56,25 @@ export function makeFiles(options: Options): { made: Made } | { failure: Failure
       console.warn(report.issues);
       return { failure: "check" };
     }
-    const { made: grip } = gripFor(flick, true);
+    const { made: grip, nameless } = gripFor(flick, true);
     if (grip?.faults.length) {
       console.warn(grip.faults);
-      return { failure: "check" };
+      // Ligt het aan de naam, dan helpt het om dat te zeggen.
+      const named = flick.grip!.name !== "" && !nameless;
+      return { failure: named && !makeGrip({ ...flick.grip!, name: "" }, true).faults.length ? "misfit" : "check" };
     }
     const name = plain(options.text);
     const file = (what: string[], bytes: Uint8Array<ArrayBuffer>) =>
       ({ name: `${[...what, name].filter(Boolean).join("-")}.stl`, bytes });
     if (!grip) return { made: { files: [file(["flick", options.shape], flick.file())] } };
     return {
-      made: { files: [file([flavor.partFile, options.shape], flick.file()), file(["handle", options.grip], aside(grip.file))] },
+      made: {
+        files: [
+          { name: `${[...new Set([flavor.partFile, options.shape])].join("-")}.stl`, bytes: flick.file() },
+          file(["handle", options.grip], aside(grip.file)),
+        ],
+        view: viewOf(withGrip(flick, grip), nameless),
+      },
     };
   });
 }

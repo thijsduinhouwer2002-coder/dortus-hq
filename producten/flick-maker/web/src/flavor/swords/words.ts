@@ -11,6 +11,7 @@ export const flavor: Flavor = {
   thing: "blade",
   nameOn: "handle",
   partFile: "blade",
+  brim: ["leaf", "heart", "bone", "crystal"],
   glueStep: "Glue the blade into the handle.",
   listNote: "Print the blade once for every handle.",
 };
