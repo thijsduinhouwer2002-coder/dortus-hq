@@ -1,4 +1,4 @@
-import type { Setting, Values } from "../model";
+import type { Values } from "../model";
 import type { Answer, Built, Order } from "./worker";
 import BuildWorker from "./worker?worker&inline";
 
@@ -6,8 +6,7 @@ export type { Built } from "./worker";
 
 /** Rekent op de achtergrond, zodat de pagina soepel blijft tijdens het typen. */
 export class Builder {
-  /** `reliefFrom` is de hoogte in mm waar de letters beginnen uit te steken. */
-  onReady: (settings: Setting[], reliefFrom: number) => void = () => {};
+  onReady: (facts: Extract<Answer, { kind: "ready" }>) => void = () => {};
   onBuilt: (built: Built) => void = () => {};
   onFailed: (reason: string) => void = () => {};
   /** De rekenaar zelf doet het niet, bijvoorbeeld omdat de browser te oud is. */
@@ -43,7 +42,7 @@ export class Builder {
 
   private receive(answer: Answer): void {
     if (answer.kind === "ready") {
-      this.onReady(answer.settings, answer.reliefFrom);
+      this.onReady(answer);
       return;
     }
     this.busy = false;

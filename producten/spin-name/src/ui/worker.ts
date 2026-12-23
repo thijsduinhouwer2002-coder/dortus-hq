@@ -1,5 +1,6 @@
 import type { Setting, Values } from "../model";
-import { design, ready, settings, THICKNESS, type Design } from "../shape";
+import { design, maxLetters, ready, settings, THICKNESS, type Design } from "../shape";
+import { BEDS } from "./beds";
 
 /** Zoveel standen per draai rekenen we vooraf uit. */
 export const STEPS = 720;
@@ -8,7 +9,14 @@ export type Order = { id: number; name: string; values: Values };
 /** Een ontwerp zonder functies, want die kunnen niet naar een andere draad. */
 export type Built = Omit<Design, "angles"> & { angles: Record<string, Float32Array> };
 export type Answer =
-  | { kind: "ready"; settings: Setting[]; reliefFrom: number }
+  | {
+      kind: "ready";
+      settings: Setting[];
+      /** Hoogte in mm waar de letters beginnen uit te steken. */
+      reliefFrom: number;
+      /** Hoeveel letters er op elk bed uit `BEDS` passen. */
+      limits: number[];
+    }
   | { kind: "built"; id: number; built: Built }
   | { kind: "failed"; id: number; reason: string };
 
@@ -31,4 +39,4 @@ self.addEventListener("message", ({ data }: MessageEvent<Order>) => {
   }
 });
 
-ready.then(() => send({ kind: "ready", settings, reliefFrom: THICKNESS }));
+ready.then(() => send({ kind: "ready", settings, reliefFrom: THICKNESS, limits: BEDS.map(({ longest }) => maxLetters(longest)) }));

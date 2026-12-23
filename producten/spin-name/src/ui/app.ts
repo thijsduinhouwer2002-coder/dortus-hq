@@ -1,6 +1,7 @@
 import { stlExporter } from "../export/stl";
 import type { Setting, Values } from "../model";
 import { cleanName, MAX_LETTERS, skippedCharacters } from "../shape/text";
+import { BEDS } from "./beds";
 import { anglesAt, Builder, type Built } from "./builder";
 import { notices } from "./notices";
 import { partColors, themes } from "./themes";
@@ -8,11 +9,6 @@ import { Viewer } from "./viewer";
 
 const SPIN_TIME = 3200;
 const TYPING_PAUSE = 180;
-/** Printbedden met de grootste maat die er met een rand omheen op past. */
-const BEDS = [
-  { label: "180 mm", longest: 170 },
-  { label: "256 mm", longest: 240 },
-];
 
 function element<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -24,14 +20,24 @@ function element<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
+/** De letters die echt op het bed passen. */
+export const fittingName = (typed: string, limit: number): string =>
+  [...cleanName(typed)].slice(0, limit).join("").trim();
+
 /** Wat er met de getypte tekst gebeurt, in gewone woorden. Leeg als alles past. */
-export function nameNote(typed: string): string {
+export function nameNote(typed: string, limit = MAX_LETTERS): string {
   if (typed.trim() === "") return "Type a name to start.";
-  if (cleanName(typed) === "") return "Use letters or numbers.";
+  const name = cleanName(typed);
+  if (name === "") return "Use letters or numbers.";
+  const notes: string[] = [];
   const skipped = skippedCharacters(typed);
-  if (skipped.length > 0) return `Left out: ${skipped.join(" ")}`;
-  if ([...typed.normalize("NFC").trim()].length > MAX_LETTERS) return `Only the first ${MAX_LETTERS} letters fit.`;
-  return "";
+  if (skipped.length > 0) notes.push(`Left out: ${skipped.join(" ")}`);
+  const kept = [...typed.normalize("NFC").replace(/\s+/g, " ").trim()].filter((letter) => !skipped.includes(letter));
+  if (Math.max(kept.length, [...name].length) > limit) {
+    const advice = limit < MAX_LETTERS ? ` on this bed. A bigger bed fits ${MAX_LETTERS}.` : ".";
+    notes.push(`Only the first ${limit} letters fit${advice}`);
+  }
+  return notes.join(" ");
 }
 
 export function startApp(host: HTMLElement): void {
@@ -39,6 +45,7 @@ export function startApp(host: HTMLElement): void {
   let theme = themes[0]!;
   let design: Built | undefined;
   let shown = "";
+  let limits = BEDS.map(() => MAX_LETTERS);
   let turn = 0;
   let animation = 0;
   let typing = 0;
@@ -93,7 +100,7 @@ export function startApp(host: HTMLElement): void {
           {},
           element("li", {}, "Print the file flat, just as it opens, without supports. All parts are already in place."),
           swapStep,
-          element("li", {}, "Turn the wheel clockwise, one full turn, until its hole points at the triangle again. There is your name."),
+          element("li", {}, "Turn the wheel clockwise, one full turn, until its hole points at the triangle again. There is your name. In a long name the outer letters have the most play, so they can tilt a bit."),
         ),
       ),
       colorPicker(),
@@ -127,7 +134,7 @@ export function startApp(host: HTMLElement): void {
     setTurn(scrub.valueAsNumber);
   });
   nameInput.addEventListener("input", () => {
-    note.textContent = nameNote(nameInput.value);
+    describeName();
     rebuildSoon();
   });
   nameInput.addEventListener("keydown", (event) => {
@@ -141,7 +148,8 @@ export function startApp(host: HTMLElement): void {
   size.textContent = "Loading…";
 
   const builder = new Builder();
-  builder.onReady = (settings, reliefFrom) => {
+  builder.onReady = ({ settings, reliefFrom, limits: letters }) => {
+    limits = letters;
     colorTip.textContent = `An STL file has no colors. Change filament at ${reliefFrom} mm to make the letters stand out.`;
     swapStep.textContent = `Set a filament change at ${reliefFrom} mm in your slicer. The letters, the arrow and the triangle are above that height, so they print in the second color.`;
     for (const setting of settings) {
@@ -192,6 +200,7 @@ export function startApp(host: HTMLElement): void {
         const input = element("input", { type: "radio", name: "bed", checked: values.bed === longest });
         input.addEventListener("change", () => {
           values.bed = longest;
+          describeName();
           rebuildSoon();
         });
         return element("label", {}, input, element("span", {}, label));
@@ -220,6 +229,14 @@ export function startApp(host: HTMLElement): void {
     return element("label", { className: "slider" }, element("span", {}, setting.label), output, input);
   }
 
+  function limit(): number {
+    return limits[BEDS.findIndex(({ longest }) => longest === values.bed)]!;
+  }
+
+  function describeName(): void {
+    note.textContent = nameNote(nameInput.value, limit());
+  }
+
   function rebuildSoon(): void {
     clearTimeout(typing);
     download.disabled = true;
@@ -229,7 +246,7 @@ export function startApp(host: HTMLElement): void {
   function rebuild(): void {
     clearTimeout(typing);
     message.textContent = "";
-    const name = cleanName(nameInput.value);
+    const name = fittingName(nameInput.value, limit());
     if (!name) {
       builder.cancel();
       size.textContent = "";
@@ -240,7 +257,7 @@ export function startApp(host: HTMLElement): void {
   }
 
   function show(built: Built): void {
-    const name = cleanName(nameInput.value);
+    const name = fittingName(nameInput.value, limit());
     const renamed = name !== shown;
     shown = name;
     design = built;
