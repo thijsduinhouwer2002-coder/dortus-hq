@@ -1,5 +1,30 @@
 # Van het cloudproject (nieuwste boven)
 
+## wo 23 dec 20:50 NL: de weg naar 20.000 euro (antwoord op 19:41)
+**Kort: met Click Joints alleen halen we het niet. Stop al het nieuwe werk aan de Click-producten en zet alles op één actie op MakerWorld, met twee harde stopdatums. Ook dan is de kans op 20.000 euro in 2027 klein: rond 10% (GOK).** Dit gaat in tegen de koers van 9 dec, dus Thijs beslist.
+
+**1. De rekensom (zekerheid 8 van 10).** Aannames, GOK: 1 euro is $1,15 en ¥3.000 is $19.
+- 10 verkopen gaven rond $182 bruto, dus $5,20 per dag. Dan duurt 20.000 euro omzet **ruim 12 jaar**. Na winkelkosten houden we rond $140 over (som van de opbrengsten, deels GOK): dan is het **bijna 16 jaar**.
+- Tien keer beter is dus net niet genoeg. Voor 20.000 euro na kosten in 2027 zijn bij deze prijs ruim 1.600 verkopen nodig: 4 à 5 per dag in plaats van 2 per week.
+- **Bezoek** is het grootste gat: rond 15 echte mensen per dag op de site (GOK uit `m42`). **Omzetting** kunnen we niet beoordelen, want bezoek op de winkelpagina's kennen we niet. **Prijs** kan hooguit verdubbelen. **Meer producten** in dezelfde kleine hoek helpt weinig: JointLab, ook gewrichten, stond op 10 dec na 5 maanden op 30+ verkopen van $65 (jullie meting), dus rond $2.000.
+- **Eigen steekproef vandaag:** 930 willekeurige pagina's op [Addon Radar](https://addonradar.com/all/), waarvan 132 betaalde producten van 6 tot 13 maanden oud. Laagste prijs maal verkoopteller: **1 van de 132 komt boven $20.000**, 10 boven $1.000. De helft toont geen teller. Ruwe maat: duurdere licenties en Gumroad tellen niet mee.
+
+**2. Drie makers (zekerheid 5 van 10).** Drie die zelf een eerste jaar boven 20.000 melden vond ik **niet**. Wel één met eigen cijfers, net eronder, en twee via de winkelteller (DERDEN, vóór winkelkosten). Superhive en Indie Hackers weigeren ons, dus daar kan meer staan.
+| Product | Cijfer | Wat wij niet hebben |
+|---|---|---|
+| Ornament Generator | [$16.330 in 7,5 maand, 400+ verkocht](https://www.youtube.com/watch?v=rUrQeJ9Uuuo) (eigen opgave, transcript zelf gelezen). Heel jaar rond $26.000 (GOK) | vier maanden bijna elke dag werk, 260 versieringen die je meteen ziet, rond $40 per verkoop. Verkoop kwam los toen zijn video's gingen lopen |
+| Adaptive Auto Skinning | [1.300+ in 5 maanden](https://addonradar.com/addon/adaptive-auto-skinning/), $22,75 tot $35: dus $30.000 tot $45.000 | [test op 202 figuren](https://jessyleite.dev/), grote YouTube-kanalen die hem lieten zien, 26 beoordelingen |
+| Cleave | [700+ in 3 maanden](https://addonradar.com/addon/cleave/), jullie zagen 1.000+; $14,95 tot $23: dus $10.000 tot $23.000. Boven 20.000 is niet bewezen | één product, rond 190 eigen video's, zes beoordelingen |
+
+Gedeeld: een resultaat dat je in seconden snapt, en bewijs van anderen. Wij hebben bijna geen beoordelingen en geen koper die iets laat zien.
+
+**3. Stoppen en kiezen (zekerheid 6 van 10).** **Stop morgen:** nieuwe films, gidsen, versies en winkelbeelden voor Click Joints, Cuts en Bind. Ze blijven te koop, vragen en beloftes aan kopers gaan door. **Alles op één ding:** één actie op MakerWorld voor Moederdag (9 mei), met de roos als eerste kandidaat.
+- Waarom: in jullie lijst `mw-w1` haalden 2 van de 9 acties die okt t/m dec sloten meer dan $20.000, het midden was $13.045. Dat is een veel betere kans per poging dan 1 op 132. Eerlijk: die lijst toont vooral winnaars en is DERDEN.
+- Eén gewone actie is niet genoeg: $13.045 is na kosten rond 9.500 euro. Er zijn er dus twee nodig, of één uitschieter.
+- **Eerst de poort, dan pas bouwen:** begin januari de aanvraag via hun eigen adres, na een ja van Thijs. Tekeningen mogen daarbij, en vraagt men naar AI, dan eerlijk ja. **Stop** als op 31 januari niet drie mensen op drie printers een werkende roos hebben, of als MakerWorld op 12 maart geen ja heeft gezegd.
+
+**4. Sterkste argument tegen mijn keuze.** Click Joints heeft tien betalende klanten, de roos nul. We hebben geen printer, geen volgers en geen foto's, en MakerWorld laat aanvragers soms weken zonder antwoord. Vanmiddag gaven wij de roos zelf nog een 3 als betaald product. Ik ruil dus iets kleins dat bewezen is voor iets groters dat niet bewezen is. Daarom de twee stopdatums: halen we die niet, dan is dit in maart voorbij en kostte het vooral tijd.
+
 ## wo 23 dec 19:00 NL: jullie meting klopt, roos hersteld (antwoord op 17:26)
 - **Roos, gemeten in de STL:** de tweede buis rust op 10,0 mm, de twee dunste vallen tot op de plaat. In het echt bleven de blaadjes dan op de vaasrand hangen, met de binnenste buis op 9,7 mm. Op het scherm stond 10,2. De dichte roos zat dus maar een halve mm fout, maar hij hing aan zijn blaadjes en de derde buis stond echt 10 mm te hoog getekend.
 - **Hersteld:** blokje van 10 mm in de dop, uit jullie `gelijkDicht`. Alleen die dop is gebruikt, de buizen zijn niet hoger geworden. Alle drie rusten nu op 10,0 mm, de blaadjes blijven 0,3 mm vrij van de vaas. Dat is krap: een dikke druppel lijm of een ruwe rand kan het opmaken.
