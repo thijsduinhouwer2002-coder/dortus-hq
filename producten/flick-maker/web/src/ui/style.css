@@ -206,6 +206,14 @@ fieldset label:has(:checked) {
   color: white;
 }
 
+fieldset label:has(:disabled) {
+  opacity: 0.4;
+}
+
+fieldset input:disabled {
+  cursor: default;
+}
+
 fieldset svg {
   width: 28px;
   height: 28px;
@@ -237,6 +245,10 @@ fieldset svg {
 
 .message {
   color: #a3271b;
+}
+
+.message + .download {
+  margin-top: 12px;
 }
 
 .download {

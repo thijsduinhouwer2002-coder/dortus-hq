@@ -1,5 +1,5 @@
 import type { Matrix } from "../check";
-import type { Model } from "../model";
+import type { Model, Part } from "../model";
 
 export type Shape = {
   id: string;
@@ -16,7 +16,31 @@ export type SizeId = "small" | "medium" | "large";
 /** Ruimte tussen de delen. */
 export type FitId = "tight" | "normal" | "loose";
 
-export type Options = { shape: string; text: string; size: SizeId; fit: FitId; grip: string };
+export type Options = { shape: string; text: string; size: SizeId; fit: FitId; grip: string; hand?: HandId };
+
+export type HandId = "volwassen" | "kind";
+
+/** Wat er nodig is om de losse greep te maken. */
+export type GripJob = {
+  style: string;
+  hand: HandId;
+  name: string;
+  /** De koker waar hij omheen moet. */
+  tube: { omtrek: number[][]; midden: number[]; hoogte: number };
+  color: string;
+  /** Het handvat als STL. Daarmee keuren we of de greep er echt omheen past. */
+  handle: Uint8Array<ArrayBuffer>;
+};
+
+export type MadeGrip = {
+  part: Part;
+  pose: Matrix;
+  /** Zoveel mm steekt de greep onder de dop uit. */
+  below: number;
+  file: Uint8Array<ArrayBuffer>;
+  /** Wat de keuring van de greep vond. Een voorbeeld wordt niet gekeurd. */
+  faults: string[];
+};
 
 export type Flick = {
   /** Alles zoals het op het printbed ligt. */
@@ -36,6 +60,8 @@ export type Flick = {
   openLength: number;
   /** Letters die niet op het handvat kunnen. */
   skipped: string[];
+  /** De losse greep die hierbij hoort. Het rekenen daaraan duurt lang en gebeurt apart. */
+  grip?: GripJob;
 };
 
 export const MAX_LETTERS = 12;

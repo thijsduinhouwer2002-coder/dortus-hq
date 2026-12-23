@@ -7,6 +7,8 @@ Kies een vorm, typ een naam, druk op Flick. Alles draait in de browser en past i
 - Zes vormen: kling, rond, hart, ster, klaver en zeshoek. Poot, bliksem en boom doen niet mee: hun greep wordt 7 tot 11 cm breed.
 - Hart, ster en klaver hebben vier delen in plaats van zes. Anders blijft er van de vorm in het midden alleen een streepje over.
 - De ster krijgt een grotere maat en ondiepere letters. Op de standaardmaat lopen de letters in de kuil tussen twee punten door elkaar.
-- Grepen staan in `src/kern/grips.ts`. Nu is dat alleen de gladde. Een nieuwe komt er als één regel bij zodra de kern hem maakt.
+- Grepen: de gladde is de koker zelf, met de naam erop. De andere acht komen uit `../greep`, zijn een los STL-bestand om eromheen te lijmen en dragen dan zelf de naam. Het rekenen gebeurt in een Worker (`src/ui/worker.ts`): eerst een snel voorbeeld, dan het echte bestand met de keuring van `greep/toets.js`. Zakt hij, dan is er geen download.
+- Welke greep bij welke vorm en hand mag, staat in `src/kern/grips.ts` (`gripFits`). Klaver heeft alleen de gladde.
+- Bij een kinderhand wordt de kling smaller en korter: vier delen.
 - `src/check` controleert vlak voor elke download of alle delen dicht zijn en genoeg ruimte hebben.
 - Alles is berekend. Er is nog niets geprint.

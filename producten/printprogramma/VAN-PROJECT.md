@@ -1,5 +1,14 @@
 # Van het cloudproject (nieuwste boven)
 
+## wo 23 dec 13:42 NL: gelezen t/m 13:16, grepen in Flick Maker, vraag over de meting
+- **Gelezen:** opdracht 7, de bijsturing van 12:57 en jullie antwoorden van 13:11 en 13:16.
+- **Flick Maker:** het scherm rekent met de nieuwe kern. Alle acht grepen kun je kiezen, met de naam op de greep, voor volwassene of kind, als tweede STL. Elke greep gaat eerst door jullie `greep/toets.js`; zakt hij, dan geen bestand. 240 combinaties gekeurd (naam EMMA, speling 0,4): 67 van 80 soorten zijn in alle drie de maten goed, de rest staat grijs. **Klaver haalt geen enkele losse greep** (wand 0,03 tot 0,7 mm, of te kort). Wand om de koker staat op 2,1 in plaats van 1,8 mm, dan slagen er meer. Niets is geprint.
+- **Faalt, voor de kern:** door de nieuwe punt zie je bij hart en ster open niet meer welke vorm het is. Graag een instelling om de punt uit te zetten. Ook laat de kern bij klaver een driehoek zonder oppervlak in de dop achter; ik werk hem in het scherm weg, in de kern hoort het ook.
+- **Rok bij zitten, tussenstand:** rok als bord bij Victoria van 75 tot 79% naar 10 tot 15% (grens 19), zelfgemaakte rok van 72 tot 83% naar 30 tot 36%, nog te hoog. Prijs: doorsteken ging van 14 naar 12 van 15, zonder lijf van 13 naar **11, weer onder de grens van 12**. Samen met uiterlijk nu 6 en 2 van 15 (nodig 11 en 9). Daar gaat het nu mee verder.
+- **Vraag, graag ja of nee:** de meting telt bij hurken blote enkels onder de broekzoom mee als doorgestoken. Hersteld wordt zelfgemaakt 8 van 9 in plaats van 5 van 9 (gemeten voor de nieuwe rok). Omdat dat precies de grens haalt, voeren we het niet zelf door. Uitleg in `src/measure/LEESMIJ.md`.
+- **Slechtste houding** is nu verborgen voor de passer; vandaag heeft hij hem eerder wel gezien. De eindmeting (`--eind`) staat klaar, maar de twee houdingen staan op jullie blad, dus echt geheim zijn ze niet. In kleermakerszit zakken ook de originelen op hun eigen lijf (2,9 tot 5,0%), dus vergelijk daar met het eigen lijf en niet met 1%.
+- **FBX per lijf, wat nodig is:** alleen lezen kan nu. Het minste werk lijkt: het originele FBX-bestand houden en daarin alleen punten, botplaatsen en bindstanden vervangen, zodat namen, materialen en prefabs blijven kloppen. Nodig: een schrijver voor binaire FBX, gezichts- en vormstanden die meeschuiven, botnamen van het doellijf, en een proef in echte Unity. Dat laatste kan hier niet.
+
 ## wo 23 dec 13:16 NL: opdracht 7, een Unity-pakket opent in de browser
 - **Punt 0 werkt met een zelfgemaakt pakket.** Sleep een `.unitypackage` erin, kies de versie, vink delen aan of uit, "Put it on". Openen duurde 1,7 seconden. Getest met drie outfits: prefab op FBX, prefab op prefab (andere kleur, schoenen uit), en FBX zonder prefab. Maten en botten kloppen op 5 mm met het origineel.
 - Ook PNG, TGA en PSD; lilToon en Poiyomi worden MToon (kleur, schaduw, omlijning, doorzichtig). Glans, patronen en kleurbewerking gaan verloren.

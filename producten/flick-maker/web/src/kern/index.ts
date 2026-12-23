@@ -1,21 +1,22 @@
 import { naamStreken } from "../../../kern/letters.js";
-import { ontwerp } from "../../../kern/ontwerp.js";
+import { kokerUit } from "../../../greep/index.js";
+import { DOPMATEN, ontwerp } from "../../../kern/ontwerp.js";
 import { naarSTL } from "../../../kern/stl.js";
 import { VORMEN } from "../../../kern/vormen.js";
 import type { Matrix } from "../check";
 import type { Part } from "../model";
+import { mendFlat, type Point } from "./mend";
 import { grips } from "./grips";
-import type { FitId, Flick, Options, Shape, SizeId } from "./types";
+import type { FitId, Flick, MadeGrip, Options, Shape, SizeId } from "./types";
 
-export { grips } from "./grips";
+export { gripFits, grips } from "./grips";
 export * from "./types";
 
 /**
  * Koppelt het scherm aan de rekenkern in `producten/flick-maker/kern`. Hier wordt niets aan de vorm
- * veranderd: het bestand is precies wat de kern maakt.
+ * veranderd. Alleen een driehoek zonder oppervlak wordt weggewerkt, zie `mend.ts`.
  */
 
-type Point = [number, number, number];
 type Source = Shape & { vorm: keyof typeof VORMEN; colors: [string, string]; extra?: { maat: number; letterDiepte?: number } };
 
 /** Alleen vormen met een greep die in een hand past. Poot, bliksem en boom worden 7 tot 11 cm breed. */
@@ -50,22 +51,23 @@ export const GAP: Record<FitId, number> = { tight: 0.3, normal: 0.4, loose: 0.5 
 /** Zo ver blijven de delen op het scherm van klemmen af, in mm speling. */
 const ALMOST = 0.02;
 const HANDLE = "#2f3b52";
-const CAP_PLATE = 3;
-const CAP_PLUG = 6;
+const { voet: CAP_PLATE, pen: CAP_PLUG } = DOPMATEN;
 
 export class NameTooLong extends Error {}
 
-export function build({ shape, text, size, fit, grip }: Options): Flick {
+export function build({ shape, text, size, fit, grip, hand = "volwassen" }: Options): Flick {
   const source = sources.find((s) => s.id === shape);
   if (!source) throw new Error(`Unknown shape: ${shape}`);
   const handleKind = grips.find((g) => g.id === grip);
   if (!handleKind) throw new Error(`Unknown grip: ${grip}`);
   const { name, skipped } = readable(text);
+  // Een losse greep voor een kinderhand krijgt een smallere kling: korter en met minder delen.
+  const short = source.showEnd || (handleKind.style !== undefined && hand === "kind");
   let made: ReturnType<typeof ontwerp>;
   try {
     made = ontwerp({
-      vorm: source.vorm, naam: name, lengte: (source.showEnd ? SHORT_LENGTH : LENGTH)[size],
-      schalen: source.showEnd ? SHORT_PIECES : PIECES, speling: GAP[fit], ...source.extra, ...handleKind.settings,
+      vorm: source.vorm, naam: handleKind.style ? "" : name, lengte: (short ? SHORT_LENGTH : LENGTH)[size],
+      schalen: short ? SHORT_PIECES : PIECES, speling: GAP[fit], ...source.extra,
     });
   } catch (error) {
     if (error instanceof Error && error.message.includes("past niet leesbaar")) throw new NameTooLong(error.message);
@@ -74,15 +76,21 @@ export function build({ shape, text, size, fit, grip }: Options): Flick {
 
   const height = made.maten.schaalLengte;
   const gap = GAP[fit];
-  const slide = (gap - ALMOST) / made.maten.helling;
+  const slide = made.maten.slag - ALMOST / made.maten.helling;
   const count = made.instellingen.schalen;
-  const parts: Part[] = made.delen.map((deel, i) => {
-    if (deel.soort === "dop") return toPart("Cap", HANDLE, deel.driehoeken as Point[]);
-    if (i === 0) return toPart("Handle", HANDLE, deel.driehoeken as Point[]);
-    return toPart(i === count - 1 ? "Tip" : `Piece ${i}`, mix(source.colors, (i - 1) / (count - 2)), deel.driehoeken as Point[]);
+  const pieces = made.delen.map((deel) => ({ ...deel, driehoeken: mendFlat(deel.driehoeken as Point[]) }));
+  const parts: Part[] = pieces.map((deel, i) => {
+    if (deel.soort === "dop") return toPart("Cap", HANDLE, deel.driehoeken);
+    if (i === 0) return toPart("Handle", HANDLE, deel.driehoeken);
+    return toPart(i === count - 1 ? "Tip" : `Piece ${i}`, mix(source.colors, (i - 1) / (count - 2)), deel.driehoeken);
   });
   const handle = parts[0]!;
-  if (name) handle.accent = findLetters(handle, height, made.maten.helling);
+  if (name && !handleKind.style) {
+    // Onderaan is de koker dikker, daar loopt hij steiler. Zo ver staat de wand op elke hoogte naar binnen.
+    const { helling, loop, hals, rand } = made.maten;
+    const inset = (z: number) => (z < hals ? helling * z : loop * z + rand);
+    handle.accent = findLetters(handle, height, (z) => inset(height) - inset(z));
+  }
 
   handle.accentColor = "#ffd76a";
   // De kopse kant krijgt een lichte kleur, daaraan herken je de vorm als hij open is.
@@ -95,7 +103,7 @@ export function build({ shape, text, size, fit, grip }: Options): Flick {
   const lift = CAP_PLUG + 0.2;
   return {
     print: { parts },
-    file: () => naarSTL(made.delen),
+    file: () => naarSTL(pieces),
     pose(extended) {
       const result: Record<string, Matrix> = { Handle: place(turn, 0, 0, 0), Cap: place(turn, -asideX, -asideY, -CAP_PLATE - 0.05) };
       for (let i = 1; i < count; i++) result[parts[i]!.name] = place(turn, 0, 0, lift + extended * (i * slide - lift));
@@ -106,6 +114,18 @@ export function build({ shape, text, size, fit, grip }: Options): Flick {
     closedLength: CAP_PLATE + CAP_PLUG + height,
     openLength: CAP_PLATE + made.maten.totaal,
     skipped,
+    grip: handleKind.style ? { style: handleKind.style, hand, name, tube: kokerUit(made), color: handleKind.color, handle: naarSTL([pieces[0]!]) } : undefined,
+  };
+}
+
+/** Voegt de losse greep toe aan wat er op het scherm staat. In het bestand van de kling komt hij niet. */
+export function withGrip(flick: Flick, { part, pose, below }: MadeGrip): Flick {
+  return {
+    ...flick,
+    print: { parts: [...flick.print.parts, part] },
+    pose: (extended) => ({ ...flick.pose(extended), [part.name]: pose }),
+    closedLength: flick.closedLength + below,
+    openLength: flick.openLength + below,
   };
 }
 
@@ -125,7 +145,7 @@ function readable(text: string): { name: string; skipped: string[] } {
   return { name: good.join("").replace(/\s+/g, " ").trim(), skipped: [...skipped] };
 }
 
-function toPart(name: string, color: string, corners: Point[]): Part {
+export function toPart(name: string, color: string, corners: Point[]): Part {
   const seen = new Map<Point, number>();
   const positions: number[] = [];
   const indices = new Uint32Array(corners.length);
@@ -142,7 +162,7 @@ function toPart(name: string, color: string, corners: Point[]): Part {
 }
 
 /** De letters zitten vast aan het handvat. Alles wat duidelijk buiten de gladde wand uitsteekt, is een letter. */
-function findLetters({ positions: p, indices }: Part, height: number, slope: number): [number, number][] {
+function findLetters({ positions: p, indices }: Part, height: number, wall: (z: number) => number): [number, number][] {
   const onTop = (i: number) => p[i * 3 + 2]! > height - 1e-4;
   const edges: [number, number, number, number][] = [];
   for (let t = 0; t < indices.length; t += 3) {
@@ -158,7 +178,7 @@ function findLetters({ positions: p, indices }: Part, height: number, slope: num
       const t = Math.min(1, Math.max(0, ((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy || 1)));
       nearest = Math.min(nearest, (x - ax - t * vx) ** 2 + (y - ay - t * vy) ** 2);
     }
-    out[i] = Math.sqrt(nearest) - slope * (height - p[i * 3 + 2]!);
+    out[i] = Math.sqrt(nearest) - wall(p[i * 3 + 2]!);
   }
   const ranges: [number, number][] = [];
   for (let t = 0; t < indices.length; t += 3) {
