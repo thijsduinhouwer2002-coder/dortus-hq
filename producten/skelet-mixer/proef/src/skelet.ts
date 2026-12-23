@@ -42,7 +42,7 @@ function wervel(voor: Maten, na: Maten, steek: number, rib: number, extra: Extra
     delen.push(staaf([x + 0.5, 0, 4], [x - 1, 0, voor.hoog + 0.9], 1.9 * na.s, 0.9));
   }
   const zij: Vorm[] = [
-    boog([p + 1, na.kom - 2, 1.2], [p + 1.5, rib * 0.75, 1.2], [p - rib * 0.42, rib, 0.7], 2.3 * na.s, 1.05, 10),
+    boog([p + 1, na.kom - 2, 1.2], [p + 1, rib * 0.62, 1.2], [p - rib * 0.34, rib, 0.7], 2.2 * na.s, 1.05, 10),
   ];
   let breed = rib + 4, vooruit = 2;
   if (extra === "vleugel") {
@@ -65,10 +65,10 @@ function wervel(voor: Maten, na: Maten, steek: number, rib: number, extra: Extra
     breed = 84; vooruit = 30 + p;
   }
   if (extra === "borstvin") {
-    const tip = (i: number): V3 => [p - 6 - i * 4.6, 40 - i * i * 1.15 - i * 2.2, 0.8];
+    const tip = (i: number): V3 => [p - 5 - i * 3, 40 - i * 4.4, 0.8];
     zij.push(
-      ...[0, 1, 2, 3, 4].map((i) => boog([p + 1.5 - i * 0.6, 5, 1.4], [p + 4 - i * 3, 21 - i, 1.4], tip(i), 2.2, 0.9)),
-      vel([[p + 2, 5], [p + 3, 18], [p - 1, 31], [p - 6, 40], ...[1, 2, 3, 4].map((i) => [tip(i)[0], tip(i)[1]] as [number, number]), [p - 4, 6]], 1.2),
+      ...[0, 1, 2, 3].map((i) => boog([p + 1.5 - i * 0.6, 5, 1.4], [p + 4 - i * 3, 21 - i, 1.4], tip(i), 2.2, 0.9)),
+      vel([[p + 2, 5], [p + 3, 18], [p - 1, 31], [p - 6, 40], ...[1, 2, 3].map((i) => [tip(i)[0], tip(i)[1]] as [number, number]), [p - 3, 7]], 1.2),
     );
     breed = 44;
   }
@@ -86,14 +86,15 @@ function wervel(voor: Maten, na: Maten, steek: number, rib: number, extra: Extra
     }
     hoog = 36;
   }
-  const achter = p - Math.max(na.kom + 2, rib * 0.42 + 4, extra === "vleugel" ? 23 : 0, extra === "borstvin" ? 30 : 0, extra === "rugvin" ? 16 : 0);
-  return afwerken(giet(samen(1.6, ...delen), [achter, -breed, 0], [vooruit, breed, hoog]), voor, na, p);
+  const achter = p - Math.max(na.kom + 2, rib * 0.42 + 4, extra === "vleugel" ? 23 : 0, extra === "borstvin" ? 22 : 0, extra === "rugvin" ? 16 : 0);
+  return afwerken(() => giet(samen(1.6, ...delen), [achter, -breed, 0], [vooruit, breed, hoog]), voor, na, p);
 }
 
-function afwerken(lijf: Lijf, voor: Maten, na?: Maten, p = 0): Lijf {
-  let uitkomst = Lijf.union([lijf.subtract(rondom(voor)), knop(voor)]);
-  if (na) uitkomst = uitkomst.subtract(holte(na).translate([p, 0, 0]));
-  return opschonen(uitkomst);
+function afwerken(maak: () => Lijf, voor: Maten, na?: Maten, p = 0): Lijf {
+  return opschonen(() => {
+    const uitkomst = Lijf.union([maak().subtract(rondom(voor)), knop(voor)]);
+    return na ? uitkomst.subtract(holte(na).translate([p, 0, 0])) : uitkomst;
+  });
 }
 
 function staartpunt(soort: Keuze["staart"], voor: Maten): Lijf {
@@ -106,7 +107,7 @@ function staartpunt(soort: Keuze["staart"], voor: Maten): Lijf {
         boog([x - 9, 1, 1.2], [x - 11, 7, 1.2], [x - 13, 15, 0.7], 2.1, 0.9),
         boog([x - 13, 15, 0.7], [x - 20, 9, 1.2], [x - 35, 0, 0.7], 1, 1),
       )));
-    return afwerken(giet(vorm, [x - 39, -18, 0], [0, 18, 10]), voor);
+    return afwerken(() => giet(vorm, [x - 39, -18, 0], [0, 18, 10]), voor);
   }
   if (soort === "vin") {
     const vorm = samen(1.2, steel,
@@ -114,7 +115,7 @@ function staartpunt(soort: Keuze["staart"], voor: Maten): Lijf {
       staaf([x - 3, 0, 3], [x - 27, 0, 35], 2.4, 1.1),
       staaf([x - 6, 0, 3], [x - 23, 0, 23], 1.9, 1.1),
       staaf([x - 6, 0, 1.2], [x - 28, 0, 0.7], 2.4, 1.1));
-    return afwerken(giet(vorm, [x - 33, -6, 0], [0, 6, 39]), voor);
+    return afwerken(() => giet(vorm, [x - 33, -6, 0], [0, 6, 39]), voor);
   }
   const kralen = [4.9, 4.6, 4.2, 3.7, 3.1, 2.4];
   let plek = x - 5;
@@ -123,7 +124,14 @@ function staartpunt(soort: Keuze["staart"], voor: Maten): Lijf {
     plek -= r * 1.12;
     return kraal;
   }));
-  return afwerken(giet(vorm, [plek - 5, -8, 0], [0, 8, 9]), voor);
+  return afwerken(() => giet(vorm, [plek - 5, -8, 0], [0, 8, 9]), voor);
+}
+
+function naast(keuze: Keuze, i: number): number {
+  if (i === 0) return 9;
+  if (keuze.vinnen === "vleugels") return i === 1 ? 11 : i === 3 ? 13 : Infinity;
+  if (keuze.vinnen === "vinnen") return i === 2 ? 11 : i === 3 ? 15 : Infinity;
+  return Infinity;
 }
 
 export function maakSkelet(keuze: Keuze): Skelet {
@@ -133,7 +141,7 @@ export function maakSkelet(keuze: Keuze): Skelet {
   // Gewrichten worden naar de staart toe kleiner, de ruimte blijft overal gelijk.
   const gewrichten = Array.from({ length: n + 1 }, (_, i) => maten(1 - 0.24 * zacht(0.45, 1, i / n)));
   const kop = koppen[keuze.kop];
-  const stukken: Stuk[] = [{ naam: "kop", lijf: opschonen(giet(kop.vorm, kop.laag, kop.hoog).subtract(holte(gewrichten[0]!))), as: [0, 0, 0] }];
+  const stukken: Stuk[] = [{ naam: "kop", lijf: opschonen(() => giet(kop.vorm, kop.laag, kop.hoog).subtract(holte(gewrichten[0]!))), as: [0, 0, 0] }];
   const assen: V3[] = [[0, 0, 0]];
   const rugvin = Math.round(n * 0.4);
   let x = 0;
@@ -145,7 +153,9 @@ export function maakSkelet(keuze: Keuze): Skelet {
     if (keuze.vinnen === "vinnen" && i === rugvin) extra = "rugvin";
     const voor = gewrichten[i]!, na = gewrichten[i + 1]!;
     const steek = extra === "rugvin" ? 21 : extra === "vleugel" ? 17 : 13.6 * (voor.s + na.s) / 2;
-    const rib = na.kom + 1 + (keuze.ribben - na.kom - 1) * zacht(-0.12, 0.22, t) * (1 - zacht(0.42, 0.95, t));
+    const vol = na.kom + 1 + (keuze.ribben - na.kom - 1) * zacht(-0.12, 0.22, t) * (1 - zacht(0.42, 0.95, t));
+    // Naast een vleugel of borstvin is minder plaats, dus daar zijn de ribben korter.
+    const rib = Math.min(vol, naast(keuze, i));
     stukken.push({ naam: `wervel ${i + 1}`, lijf: wervel(voor, na, steek, rib, extra).translate([x, 0, 0]), as: [x, 0, 0] });
     x -= steek;
     assen.push([x, 0, 0]);
@@ -166,4 +176,16 @@ export function buig(skelet: Skelet, hoeken: number[]): Lijf[] {
     }
     return stuk.lijf.translate([-stuk.as[0], 0, 0]).rotate([0, 0, hoek]).translate(plek);
   });
+}
+
+/** Kleinste gelijke bocht per gewricht waarmee het hele dier op het bed past, of niets als dat niet lukt. */
+export function bedstand(skelet: Skelet, bed = 250): { hoek: number; lijven: Lijf[] } | undefined {
+  for (let hoek = 0; hoek <= 18; hoek++) {
+    const lijven = buig(skelet, skelet.assen.map(() => hoek));
+    const dozen = lijven.map((l) => l.boundingBox());
+    const past = [0, 1].every((i) => Math.max(...dozen.map((d) => d.max[i]!)) - Math.min(...dozen.map((d) => d.min[i]!)) <= bed);
+    if (past) return { hoek, lijven };
+    for (const l of lijven) l.delete();
+  }
+  return undefined;
 }
