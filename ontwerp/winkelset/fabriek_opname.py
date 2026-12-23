@@ -194,7 +194,7 @@ def knop():
     log(f"Figure from rig klaar na {INFO['rekentijd_s']} s: {len(st)} delen; overgeslagen: {INFO['overgeslagen'] or 'niets'}")
     if len(st) < 1 + int(os.environ.get("FAB_MIN", "4")):
         raise RuntimeError(f"VALT AF: {len(st)} delen, te weinig gewrichten voor een film")
-    INFO["scharnieren"] = sum(o.get("cj_soort") == "SCHARNIER" for o in st)
+    INFO["scharnieren"] = sum(o.get("cj_soort") == "SCHARNIER" and not o.name.lower().split(".")[0].endswith("body") for o in st)      # romp draagt ook gegevens van een gewricht, telt niet mee
     INFO["kogels"] = len(st) - 1 - INFO["scharnieren"]
     fout, INFO["let_op"] = scheef()
     bewaar("na-knop.blend")                             # eerst bewaren: het rekenwerk is het duurste van de nacht
