@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
+import { files as alone } from "../flavor/swords";
 import { build, type Options } from "../kern";
-import { makeGrip } from "../kern/grip";
-import { BLADE_FILE, makeBatch } from "./make";
+import { makeBatch } from "./make";
 import { numberedFileName, readNames } from "./names";
 import { zipFiles } from "./zip";
 
@@ -79,8 +79,8 @@ test("twenty names give twenty files, each the same as making that name alone", 
   const files = await unzip(zip);
   expect([...files.keys()]).toEqual([...TWENTY.map((name, i) => numberedFileName(i, 20, name)), "list.csv"]);
   for (const i of [0, 2, 11, 19]) {
-    const alone = build({ ...options, text: TWENTY[i]! }).file();
-    expect(same(files.get(numberedFileName(i, 20, TWENTY[i]!))!, alone)).toBe(true);
+    const single = build({ ...options, text: TWENTY[i]! }).file();
+    expect(same(files.get(numberedFileName(i, 20, TWENTY[i]!))!, single)).toBe(true);
   }
   expect(same(files.get("01-emma.stl")!, files.get("02-noah.stl")!)).toBe(false);
   expect(same(files.get("01-emma.stl")!, files.get("14-emma.stl")!)).toBe(true);
@@ -91,10 +91,10 @@ test("a loose grip gives one grip for each name and the blade once", async () =>
   const { zip, made } = await makeBatch(["Emma", "Noah"], loose);
   expect(made).toBe(2);
   const files = await unzip(zip);
-  expect([...files.keys()]).toEqual([BLADE_FILE, "01-emma.stl", "02-noah.stl", "list.csv"]);
-  const noah = build({ ...loose, text: "Noah" });
-  expect(same(files.get(BLADE_FILE)!, noah.file())).toBe(true);
-  expect(same(files.get("02-noah.stl")!, makeGrip(noah.grip!, true).file)).toBe(true);
+  expect([...files.keys()]).toEqual(["blade.stl", "01-emma.stl", "02-noah.stl", "list.csv"]);
+  const [blade, handle] = alone({ ...loose, text: "Noah" }).files;
+  expect(same(files.get("blade.stl")!, blade!.bytes)).toBe(true);
+  expect(same(files.get("02-noah.stl")!, handle!.bytes)).toBe(true);
 }, 120_000);
 
 test("a name that fails does not stop the others and is in the list", async () => {
@@ -102,7 +102,7 @@ test("a name that fails does not stop the others and is in the list", async () =
   expect(made).toBe(2);
   expect(skipped).toEqual([
     { name: "Liam 😀", reason: "😀 can't go on the handle" },
-    { name: "W".repeat(40), reason: "Too long for this shape and size" },
+    { name: "W".repeat(40), reason: "Too long for this blade" },
   ]);
   const files = await unzip(zip);
   expect([...files.keys()]).toEqual(["02-bo.stl", "04-emma.stl", "list.csv"]);
@@ -111,6 +111,21 @@ test("a name that fails does not stop the others and is in the list", async () =
   expect(list).toContain(`"02-bo.stl","'-Bo","Made"`);
   expect(list).toContain(`"","Liam 😀","😀 can't go on the handle"`);
 }, 60_000);
+
+test("a name that a loose handle can't hold is skipped, never left out in silence", async () => {
+  const { made, skipped } = await makeBatch(["Maximiliaan", "Emma"], { ...options, grip: "knight", hand: "kind" });
+  expect(made).toBe(1);
+  expect(skipped).toEqual([{ name: "Maximiliaan", reason: "Too long for this handle" }]);
+}, 120_000);
+
+test("several files of one name all get their own place", async () => {
+  const part = (name: string, shared = false) => ({ name, bytes: new Uint8Array(4), shared });
+  const { zip } = await makeBatch(["Emma", "Emma"], options, undefined,
+    () => ({ files: [part("rose.stl", true), part("vase-emma.stl"), part("letters-emma.stl")] }));
+  expect([...(await unzip(zip)).keys()]).toEqual([
+    "rose.stl", "01-vase-emma.stl", "01-letters-emma.stl", "02-vase-emma.stl", "02-letters-emma.stl", "list.csv",
+  ]);
+});
 
 test("the room measured with the test piece ends up in the files", async () => {
   const measured = { ...options, gap: 0.5 };
