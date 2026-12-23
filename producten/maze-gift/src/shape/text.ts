@@ -33,10 +33,14 @@ export function readText(text: GiftText): GiftText {
   const name = tidy(text.name), message = tidy(text.message);
   if ([...name].length > maxName) throw new Error(`Please keep the name to ${maxName} characters.`);
   if ([...message].length > maxMessage) throw new Error(`Please keep the message to ${maxMessage} characters.`);
-  for (const letter of name + message) {
-    if (!glyphOf(letter)) throw new Error(`Sorry, "${letter}" can't be printed. Please leave it out.`);
-  }
+  const [letter] = unsupported(name + message);
+  if (letter !== undefined) throw new Error(`Sorry, "${letter}" can't be printed. Please leave it out.`);
   return { name, message };
+}
+
+/** De tekens uit deze tekst die niet geprint kunnen worden, elk één keer. Leeg als alles kan. */
+export function unsupported(text: string): string[] {
+  return [...new Set(tidy(text))].filter((letter) => !glyphOf(letter));
 }
 
 type Glyph = { width: number; outlines: Vec2[][] };
@@ -83,11 +87,19 @@ function place(line: Line, scale: number, y: number): Vec2[][] {
   );
 }
 
-/** De naam op één regel, zo groot als past. */
-export function layOutName(name: string, width: number, capital: number): Vec2[][] {
+/** Deel van de omtrek dat je van voren goed ziet, en het deel dat een lange naam hooguit krijgt. */
+const IN_VIEW = 0.29;
+const AT_MOST = 0.88;
+/** Een naam wordt kleiner om in beeld te blijven, maar hoofdletters niet kleiner dan dit (in mm). */
+const READABLE = 7;
+
+/** De naam op één regel rond een deksel, zo groot als past en liefst van voren in één keer te lezen. */
+export function layOutName(name: string, around: number, capital: number): Vec2[][] {
   if (name === "") return [];
   const line = setLine(name);
-  const scale = Math.min(capital / CAPITAL, width / (line.right - line.left));
+  const width = line.right - line.left;
+  const inView = Math.max(READABLE / CAPITAL, (around * IN_VIEW) / width);
+  const scale = Math.min(capital / CAPITAL, inView, (around * AT_MOST) / width);
   if (scale * CAPITAL < SMALLEST) {
     throw new Error("This name is too long for this box. Make the box wider or the name shorter.");
   }
