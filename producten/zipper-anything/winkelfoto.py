@@ -73,6 +73,10 @@ def verloop():
         yield .5
     leeg()
     lijf, los = M.beer()
+    kies(lijf)
+    for deel in los:
+        deel.select_set(True)
+    bpy.ops.object.join()
     ruimte.shading.type = "MATERIAL"
     ruimte.overlay.show_cursor = False
     kijk((.0, 0, .25), (1.42, 0, .22), 8.2)
