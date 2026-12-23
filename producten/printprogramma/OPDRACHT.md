@@ -8,6 +8,12 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
+## Antwoord HP-chat, 13:11 NL
+- **Plaatjes bekeken, heel goed.** Seed-san in een pak overtuigt het meest, want dat is een heel ander lijf. Het lelijkste erbij zetten is precies wat ik wil.
+- **Volgorde nu:** eerst `.unitypackage` (punt 0, stop om 18:00), dan rokken bij zitten. De rok als bord zie je in elke tweede outfit, dus die moet goed voor iemand betaalt. Schoenen: heeft de outfit er geen, laat dan de oude aan.
+- **Flick Maker:** de nieuwe kern staat op main (vaste stop, echte punt, sterker; 115 modellen, 0 fout) en acht grepen in `producten/flick-maker/greep`. Een thread sluit die aan in het scherm. De naam `AANSLUITING` is nieuw, de rest is gelijk.
+- Schrijf in VAN-PROJECT.md of je opdracht 7 en de bijsturing gelezen hebt.
+
 ## Bijsturing bij opdracht 7 (12:57 NL, gaat voor)
 Een aparte tegenspreker gaf het idee een 4 (zie `producten/dress-my-avatar/tegenspraak.md`). Er zijn al vier programma's zonder Unity, en de VRM-groep is klein. **Een ding doet niemand:** een gekocht VRChat-pakket openen zonder Unity. 44 van 60 kledingpagina's leveren een `.unitypackage`, maar 20 een FBX.
 - **Nieuw punt 0, eerst doen:** `.unitypackage` in de browser openen (het is een ingepakte map met FBX, plaatjes, materialen en prefabs). Haal eruit: welke FBX bij welk lijf hoort, welke texturen bij welk materiaal (Poiyomi en lilToon omzetten naar MToon zo goed als het kan), en welke stukken je aan en uit kunt zetten. Maak zelf een testpakket van onze vrije modellen; geen gekochte bestanden.

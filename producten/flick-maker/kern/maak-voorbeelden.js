@@ -1,4 +1,4 @@
-// node maak-voorbeelden.js : schrijft de drie voorbeelden en de drie teststukjes als STL.
+// node maak-voorbeelden.js : schrijft de vier voorbeelden en de drie teststukjes als STL.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { ontwerp, naarSTL, toets, teststuk, TESTSPELING } from './index.js';
 
@@ -13,4 +13,5 @@ const schrijf = (naam, o) => {
 schrijf('kling-emma.stl', ontwerp({ vorm: 'kling', naam: 'EMMA' }));
 schrijf('hart-noor.stl', ontwerp({ vorm: 'hart', naam: 'NOOR ♥' }));
 schrijf('ster-sam.stl', ontwerp({ vorm: 'ster', naam: 'SAM' }));
+schrijf('rond-jan.stl', ontwerp({ vorm: 'rond', naam: 'JAN' }));
 for (const g of TESTSPELING) schrijf(`teststuk-${g.toFixed(1)}.stl`, teststuk(g));
