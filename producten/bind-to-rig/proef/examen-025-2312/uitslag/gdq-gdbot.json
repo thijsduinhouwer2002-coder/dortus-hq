@@ -1,0 +1,211 @@
+{
+ "id": "gdq-gdbot",
+ "groep": "nieuw",
+ "reserve": false,
+ "licentie": "CC BY-NC-SA 4.0 (LICENSE in de repo; niet-commercieel)",
+ "heur": "TEMPERANCE",
+ "blender": "5.3.0",
+ "status": "KLAAR",
+ "routes": {
+  "automatisch": {
+   "leeg": 499,
+   "leeg_deel": 0.07177,
+   "fout_pct": 65.7,
+   "rek_max_pct": 24.84,
+   "rek_extra_pct": 24.84,
+   "afwijking_gem_pct": 1.164,
+   "afwijking_max_pct": 30.43,
+   "pp": 36.2,
+   "tv": 36.0,
+   "tijd_s": 0.11,
+   "foutmeldingen": 0
+  },
+  "splitsen": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 56.35,
+   "rek_max_pct": 28.77,
+   "rek_extra_pct": 28.77,
+   "afwijking_gem_pct": 0.809,
+   "afwijking_max_pct": 30.33,
+   "pp": 40.3,
+   "tv": 38.0,
+   "tijd_s": 0.14,
+   "foutmeldingen": 0,
+   "delen": 176,
+   "eerst_gelast": false,
+   "leeg_zonder_lassen": 0
+  },
+  "surface_heat": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 60.49,
+   "rek_max_pct": 24.19,
+   "rek_extra_pct": 24.19,
+   "afwijking_gem_pct": 0.954,
+   "afwijking_max_pct": 34.74,
+   "pp": 47.9,
+   "tv": 46.0,
+   "tijd_s": 1.16
+  },
+  "surface_heat_zonder_hulpbotten": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 51.85,
+   "rek_max_pct": 24.5,
+   "rek_extra_pct": 24.5,
+   "afwijking_gem_pct": 0.685,
+   "afwijking_max_pct": 33.67,
+   "pp": 54.7,
+   "tv": 54.8,
+   "tijd_s": 1.05
+  },
+  "voxelkopie": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 62.87,
+   "rek_max_pct": 23.79,
+   "rek_extra_pct": 23.79,
+   "afwijking_gem_pct": 0.862,
+   "afwijking_max_pct": 25.62,
+   "pp": 38.5,
+   "tv": 33.4,
+   "tijd_s": 5.68,
+   "foutmeldingen": 0,
+   "leeg_kopie": 0
+  },
+  "click_bind_024": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 64.81,
+   "rek_max_pct": 17.57,
+   "rek_extra_pct": 17.57,
+   "afwijking_gem_pct": 0.702,
+   "afwijking_max_pct": 24.24,
+   "pp": 49.4,
+   "tv": 41.7,
+   "tijd_s": 8.99,
+   "delen": "off",
+   "delen_fout": null,
+   "hulpbotten": [
+    "foot_IK.L",
+    "foot_IK.L.001",
+    "foot_IK.R",
+    "foot_IK.R.001",
+    "hand_IK.L",
+    "hand_IK.R",
+    "hand_IK_target.L",
+    "hand_IK_target.R",
+    "lowerarm_IK.L",
+    "lowerarm_IK.R",
+    "upperarm_IK.L",
+    "upperarm_IK.R"
+   ],
+   "handen": [
+    {
+     "bot": "hand.L",
+     "voxel_m": 0.0045,
+     "vlakken": 21698,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 1.98
+    },
+    {
+     "bot": "hand.R",
+     "voxel_m": 0.0045,
+     "vlakken": 16006,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 1.24
+    }
+   ],
+   "pose_waarschuwingen": [
+    "check the area around hand_FK.R when the right arm is raised (stretches 18% of the height)",
+    "check the area around finger_2_1.R when the right elbow bends (stretches 13% of the height)",
+    "check the area around hand_FK.L when the left arm is raised (stretches 18% of the height)",
+    "check the area around finger_2_1.L when the left elbow bends (stretches 13% of the height)"
+   ],
+   "oppervlak_fout": null,
+   "huid_pogingen": null,
+   "huid_lege_punten": 0
+  },
+  "click_bind": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 64.81,
+   "rek_max_pct": 17.57,
+   "rek_extra_pct": 17.57,
+   "afwijking_gem_pct": 0.702,
+   "afwijking_max_pct": 24.24,
+   "pp": 49.4,
+   "tv": 41.7,
+   "tijd_s": 9.25,
+   "delen": "off",
+   "delen_fout": null,
+   "hulpbotten": [
+    "foot_IK.L",
+    "foot_IK.L.001",
+    "foot_IK.R",
+    "foot_IK.R.001",
+    "hand_IK.L",
+    "hand_IK.R",
+    "hand_IK_target.L",
+    "hand_IK_target.R",
+    "lowerarm_IK.L",
+    "lowerarm_IK.R",
+    "upperarm_IK.L",
+    "upperarm_IK.R"
+   ],
+   "handen": [
+    {
+     "bot": "hand.L",
+     "voxel_m": 0.0045,
+     "vlakken": 21698,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 2.0
+    },
+    {
+     "bot": "hand.R",
+     "voxel_m": 0.0045,
+     "vlakken": 16006,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 1.33
+    }
+   ],
+   "pose_waarschuwingen": [
+    "check the area around hand_FK.R when the right arm is raised (stretches 18% of the height)",
+    "check the area around finger_2_1.R when the right elbow bends (stretches 13% of the height)",
+    "check the area around hand_FK.L when the left arm is raised (stretches 18% of the height)",
+    "check the area around finger_2_1.L when the left elbow bends (stretches 13% of the height)"
+   ],
+   "oppervlak_fout": null,
+   "huid_pogingen": 1,
+   "huid_lege_punten": 0
+  }
+ },
+ "piek_ram_mb": 711.7,
+ "punten": 6953,
+ "meshes": 1,
+ "botten": 63,
+ "hoogte": 1.6368,
+ "naden": 1648,
+ "maker": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 0.0,
+  "rek_max_pct": 9.41,
+  "rek_extra_pct": 0.0,
+  "afwijking_gem_pct": 0.0,
+  "afwijking_max_pct": 0.0,
+  "pp": 100.0,
+  "tv": 100.0,
+  "leeg_deel_maker": 0.0
+ },
+ "beweegt_deel": 0.1631
+}

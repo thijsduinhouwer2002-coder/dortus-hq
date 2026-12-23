@@ -2,6 +2,11 @@
 
 Eerste versie die als gratis extensie kan, nog niet uitgebracht en niets naar buiten. Naam van de hoofdchat: Click Bind (familie van Click Joints en Click Cuts). Tagline: "Fixes Bone Heat Weighting: failed to find solution". Achtergrond: kans 1 in `organisatie/onderzoek-2026-12-16/volgend-product.md` (de foutmelding heeft één Stack Exchange-vraag met 320.007 weergaven, DERDEN: https://blender.stackexchange.com/questions/15964, geteld 15 dec).
 
+## Concept v0.2.5 (23 dec, niet uitgebracht)
+
+- Hersteld: lijf dat los blijft van het skelet, en "Separate parts" dat arm- en beengewicht weghaalde. Uitslag op 34 nieuwe figuren, met wat niet lukt: `proef/examen-025-2312/UITSLAG.md`. Tests: `proef/herstel_025.py`.
+- Verkoop niet op "losse, stijve delen": 1 winst, 1 gelijk, 8 verlies tegen het gratis Surface Heat.
+
 ## Nieuw in v0.2.4 (23 dec): schone broncode, zelfde werking
 
 - Alleen commentaar en docstrings: kort Engels voor kopers. Code, schermteksten en uitkomst gelijk aan 0.2.3, bewezen met `python proef/bron_gelijk.py dist/click_bind-0.2.3.zip dist/click_bind-0.2.4.zip` (GOED). De metingen van 0.2.3 hieronder gelden dus ook voor 0.2.4.

@@ -1,4 +1,6 @@
 # Click Bind 0.2.4 tegen gratis Surface Heat · wo 23 dec 2026
+> **Correctie, later dezelfde avond:** de winst bij losse, stijve delen houdt geen stand op nieuwe figuren van andere makers (1 winst, 2 gelijk, 7 verlies). Zie `../examen-025-2312/UITSLAG.md`.
+
 **Uitslag: nee, Click Bind is in het algemeen niet beter dan gratis.** Op 22 figuren die niet in de proeven van Click Bind zaten: 6 winst, 3 gelijk, 13 verlies tegen Surface Heat. Wel beter bij figuren uit losse, stijve delen en bij robots.
 
 Alles hier is GEZIEN: zelf gedraaid in Blender 5.3.0 op Linux, met dezelfde maat en grenzen als M27 (`maat.py`, niet veranderd). Op de elf figuren die M27 ook had, komen de cijfers van Click Bind overeen. Een aparte controleur rekende alles na met eigen code en vond geen fout die de uitslag omdraait.

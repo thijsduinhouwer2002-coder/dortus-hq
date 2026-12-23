@@ -107,12 +107,16 @@ def _eilanden(me, botpunten, minimum_deel=None):
     return len(namen)
 
 
-def _huid(bm, v, naam, botpunten=(), minimum_deel=None):
+def _huid(bm, v, naam, botpunten=(), minimum_deel=None, dik=0.0):
+    """dik: give every face this thickness first, for open meshes that do not enclose a volume."""
     me = bpy.data.meshes.new(naam + "_bron")
     bm.to_mesh(me)
     bm.free()
     tmp = bpy.data.objects.new(naam, me)
     bpy.context.scene.collection.objects.link(tmp)
+    if dik > 0:
+        md = tmp.modifiers.new("cb_dik", "SOLIDIFY")
+        md.thickness, md.offset = dik, 0.0
     mod = tmp.modifiers.new("cb_voxel", "REMESH")
     mod.mode, mod.voxel_size, mod.adaptivity = "VOXEL", v, 0.0
     dg = bpy.context.evaluated_depsgraph_get()

@@ -26,6 +26,7 @@ MIN_PUNTEN = 8         # smaller parts get no bone of their own, but follow the 
 LOS = 0.12            # farther than this from its parent (share of the height): a loose control bone
 BOOM = 0.3             # a second bone tree in a part counts from this share of the largest one's length
 KLEIN = 0.08          # a loose piece smaller than this (share of the height) is a joint piece, not a cloak
+VREEMD = 0.95          # a part without bones keeps the skin weights if this share of them lies on other parts
 AANSLUIT = 0.03        # touching another part: within this share of the model height
 
 
@@ -228,12 +229,17 @@ def bescherm(objs, arm, botten, Ws, hoogte, auto=False):
     uit = [W.copy() for W in Ws]
     rapport = {"delen": len(delen), "delen_met_botten": len(met), "modulair": modulair, "delen_aangesloten": rapport_aan,
                "punten_beperkt": 0, "indeling": [sorted(botten[j] for j in eigen[d])[:6] for d in met][:12]}
+    # bones that no part owns, such as an upper arm inside a wide sleeve, are not held back: weight is only removed
+    # for a bone that clearly belongs to another part
+    van_deel = {j for di in met for j in eigen[di]}
+    vrije = [j for j in range(len(botten)) if j not in van_deel and not STUUR.search(botten[j])]
     for di, B in eigen.items():
         oi, idx = delen[di][:2]
         _lab, w = labels[oi]
         P = w[idx]
         A = np.zeros((len(idx), len(botten)), dtype=np.float32)
         A[:, sorted(B)] = 1
+        A[:, vrije] = 1
         for j in range(len(botten)):
             if j in B:
                 o = ouder[j]
@@ -246,6 +252,8 @@ def bescherm(objs, arm, botten, Ws, hoogte, auto=False):
         Wd = uit[oi][idx] * A
         som = Wd.sum(axis=1)
         tekort = np.clip(1 - som, 0, 1)
+        if di not in met and tekort.mean() > VREEMD:  # it touches that part, but the skin says it hangs elsewhere
+            continue
         if (tekort > 1e-4).any():
             Bl = sorted(B)
             D = np.stack([_segafstand(P, np.array(kop[j][:]), np.array(staart[j][:])) for j in Bl], axis=1)

@@ -1,0 +1,183 @@
+{
+ "id": "wv-ann",
+ "groep": "nieuw",
+ "reserve": false,
+ "licentie": "niet herverspreiden (VRM-metadata Redistribution_Prohibited); alleen lokaal meten",
+ "heur": "TEMPERANCE",
+ "blender": "5.3.0",
+ "status": "KLAAR",
+ "routes": {
+  "automatisch": {
+   "leeg": 15893,
+   "leeg_deel": 0.89467,
+   "fout_pct": 100.0,
+   "rek_max_pct": 0.0,
+   "rek_extra_pct": 0.0,
+   "afwijking_gem_pct": 3.132,
+   "afwijking_max_pct": 43.13,
+   "pp": 0.0,
+   "tv": 44.8,
+   "tijd_s": 0.18,
+   "foutmeldingen": 1
+  },
+  "splitsen": {
+   "leeg": 3,
+   "leeg_deel": 0.00017,
+   "fout_pct": 21.42,
+   "rek_max_pct": 7.28,
+   "rek_extra_pct": 7.28,
+   "afwijking_gem_pct": 0.216,
+   "afwijking_max_pct": 13.52,
+   "pp": 37.0,
+   "tv": 37.6,
+   "tijd_s": 0.58,
+   "foutmeldingen": 1,
+   "delen": 223,
+   "eerst_gelast": false,
+   "leeg_zonder_lassen": 3
+  },
+  "surface_heat": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 24.89,
+   "rek_max_pct": 12.59,
+   "rek_extra_pct": 12.59,
+   "afwijking_gem_pct": 0.262,
+   "afwijking_max_pct": 13.73,
+   "pp": 36.1,
+   "tv": 36.1,
+   "tijd_s": 0.72
+  },
+  "surface_heat_zonder_hulpbotten": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 25.4,
+   "rek_max_pct": 12.38,
+   "rek_extra_pct": 12.38,
+   "afwijking_gem_pct": 0.26,
+   "afwijking_max_pct": 14.24,
+   "pp": 36.6,
+   "tv": 36.5,
+   "tijd_s": 0.72
+  },
+  "voxelkopie": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 26.06,
+   "rek_max_pct": 8.87,
+   "rek_extra_pct": 8.87,
+   "afwijking_gem_pct": 0.256,
+   "afwijking_max_pct": 11.58,
+   "pp": 31.8,
+   "tv": 31.9,
+   "tijd_s": 6.41,
+   "foutmeldingen": 0,
+   "leeg_kopie": 0
+  },
+  "click_bind_024": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 52.26,
+   "rek_max_pct": 12.12,
+   "rek_extra_pct": 12.12,
+   "afwijking_gem_pct": 0.776,
+   "afwijking_max_pct": 19.35,
+   "pp": 20.5,
+   "tv": 20.2,
+   "tijd_s": 6.29,
+   "delen": "off",
+   "delen_fout": null,
+   "hulpbotten": [],
+   "handen": [
+    {
+     "bot": "Hand_L",
+     "voxel_m": 0.0029,
+     "vlakken": 15316,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 2.39
+    },
+    {
+     "bot": "Hand_R",
+     "voxel_m": 0.0038,
+     "vlakken": 9072,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 1.37
+    }
+   ],
+   "pose_waarschuwingen": [
+    "check the area around LowerArm_L when the left arm is raised (stretches 12% of the height)",
+    "check the area around LowerArm_R when the right arm is raised (stretches 12% of the height)",
+    "check the area around Foot_L when the left knee bends (stretches 12% of the height)",
+    "check the area around Foot_L when the right knee bends (stretches 11% of the height)"
+   ],
+   "oppervlak_fout": null,
+   "huid_pogingen": null,
+   "huid_lege_punten": 0
+  },
+  "click_bind": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 22.88,
+   "rek_max_pct": 10.17,
+   "rek_extra_pct": 9.5,
+   "afwijking_gem_pct": 0.259,
+   "afwijking_max_pct": 17.06,
+   "pp": 27.5,
+   "tv": 27.6,
+   "tijd_s": 18.45,
+   "delen": "off",
+   "delen_fout": null,
+   "hulpbotten": [],
+   "handen": [
+    {
+     "bot": "Hand_L",
+     "voxel_m": 0.0029,
+     "vlakken": 15316,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 2.44
+    },
+    {
+     "bot": "Hand_R",
+     "voxel_m": 0.0038,
+     "vlakken": 9072,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 1.44
+    }
+   ],
+   "pose_waarschuwingen": [
+    "check the area around Scarf_L when the left knee bends (stretches 11% of the height)",
+    "check the area around Scarf_R when the right knee bends (stretches 10% of the height)"
+   ],
+   "oppervlak_fout": null,
+   "huid_pogingen": 5,
+   "huid_lege_punten": 0
+  }
+ },
+ "piek_ram_mb": 773.7,
+ "punten": 17764,
+ "meshes": 2,
+ "botten": 127,
+ "hoogte": 1.5883,
+ "naden": 2692,
+ "maker": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 0.0,
+  "rek_max_pct": 5.65,
+  "rek_extra_pct": 0.0,
+  "afwijking_gem_pct": 0.0,
+  "afwijking_max_pct": 0.0,
+  "pp": 100.0,
+  "tv": 100.0,
+  "leeg_deel_maker": 0.0
+ },
+ "beweegt_deel": 0.1542
+}
