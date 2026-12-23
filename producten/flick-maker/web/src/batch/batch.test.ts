@@ -127,6 +127,11 @@ test("several files of one name all get their own place", async () => {
   ]);
 });
 
+test("a name without a file of its own is an error, not a success", async () => {
+  const shared = { files: [{ name: "handle.stl", bytes: new Uint8Array(4), shared: true }] };
+  await expect(makeBatch(["Emma", "Noah"], options, undefined, () => shared)).rejects.toThrow("Emma");
+});
+
 test("the room measured with the test piece ends up in the files", async () => {
   const measured = { ...options, gap: 0.5 };
   const { zip } = await makeBatch(["Emma"], measured);

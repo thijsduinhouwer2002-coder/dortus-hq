@@ -223,7 +223,7 @@ function place(turn: number, x: number, y: number, z: number): Matrix {
   return [c, -s, 0, c * x - s * y, s, c, 0, s * x + c * y, 0, 0, 1, z];
 }
 
-function mix([from, to]: [string, string], t: number): string {
+export function mix([from, to]: [string, string], t: number): string {
   const read = (color: string) => [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16));
   const end = read(to);
   return `#${read(from).map((v, k) => Math.round(v + (end[k]! - v) * t).toString(16).padStart(2, "0")).join("")}`;

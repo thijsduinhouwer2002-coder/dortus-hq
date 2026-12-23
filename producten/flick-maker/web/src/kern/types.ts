@@ -16,7 +16,7 @@ export type SizeId = "small" | "medium" | "large";
 /** Ruimte tussen de delen. */
 export type FitId = "tight" | "normal" | "loose";
 
-export type Options = { shape: string; text: string; size: SizeId; fit: FitId; grip: string; hand?: HandId; /** Uit het passtuk, in mm. Gaat voor `fit`. */ gap?: number; /** Korte tweede regel onder de naam. Alleen op de vaas. */ second?: string };
+export type Options = { shape: string; text: string; size: SizeId; fit: FitId; grip: string; hand?: HandId; /** Uit het passtuk, in mm. Gaat voor `fit`. */ gap?: number; /** Korte tweede regel onder de naam. Alleen op de vaas. */ second?: string; /** Kleurenset, alleen voor het speelgoed. */ palette?: string };
 
 export type HandId = "volwassen" | "kind";
 
