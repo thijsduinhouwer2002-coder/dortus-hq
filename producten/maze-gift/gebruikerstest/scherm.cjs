@@ -67,14 +67,27 @@ async function save(p, name) {
     const { defaultBrowserType, ...options } = devices[device];
     const q = await open(browser, options);
     await q.waitForTimeout(400);
-    await q.screenshot({ path: path.join(out, `telefoon-${label}.png`) });
+    const shot = await q.screenshot({ path: path.join(out, `telefoon-${label}.png`), scale: "css" });
     const seen = await q.evaluate(() => {
       const box = (s) => document.querySelector(s).getBoundingClientRect();
       const field = box("input[type=text]");
-      return { wide: document.documentElement.scrollWidth > innerWidth, free: box(".player").top - box(".view").bottom, field: field.bottom <= box(".downloads").top };
+      return { wide: document.documentElement.scrollWidth > innerWidth, stage: box(".stage").right, bar: box(".player").top, field: field.bottom <= box(".downloads").top };
     });
     eis(!seen.wide, `${label}: niets valt buiten beeld`);
-    eis(seen.free >= 100, `${label}: minstens 100 px vrij voor het doosje`, `${Math.round(seen.free)} px`);
+    // Meet het rode deksel in het beeld zelf, boven de knoppenbalk. Waar de andere knoppen staan, maakt dan niet uit.
+    const tall = await q.evaluate(async ({ url, stage, bar }) => {
+      const image = Object.assign(new Image(), { src: url });
+      await image.decode();
+      const canvas = Object.assign(document.createElement("canvas"), { width: image.width, height: image.height });
+      const context = canvas.getContext("2d");
+      context.drawImage(image, 0, 0);
+      const wide = Math.floor(stage), { data } = context.getImageData(0, 0, wide, Math.floor(bar));
+      const rows = new Set();
+      for (let i = 0; i < data.length; i += 4) if (data[i] > 120 && data[i + 1] < 95 && data[i + 2] < 120) rows.add(Math.floor(i / 4 / wide));
+      return rows.size;
+    }, { url: `data:image/png;base64,${shot.toString("base64")}`, ...seen });
+    eis(tall >= 100, `${label}: het deksel is minstens 100 px hoog in beeld`, `${tall} px`);
+    console.log(`     ${label}: deksel ${tall} px hoog in beeld`);
     if (label !== "liggend") eis(seen.field, `${label}: naamveld is meteen helemaal te zien`);
   }
   await browser.close();
