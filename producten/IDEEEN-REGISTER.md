@@ -12,10 +12,9 @@ Zo: `grep -i kleding producten/IDEEEN-REGISTER.md`. Zoek op wat het doet, niet o
 | # | Idee | Cijfer | Wat ontbreekt |
 |---|---|---|---|
 | 1 | Flick Maker | 8,4 | punt, stootplaat en vaste stop; echte prints door drie mensen met verschillende printers; keuze van de verkoopplek (Thijs). Eigen verdienplan: midden €3.600 per jaar, geen €20.000 |
-| 2 | Oneindige kubus met foto of naam | 7,4 | nooit gezocht of het al gratis bestaat; eerst de vijf vragen uit `P onderzoek-doosje.md` deel 4 |
-| 3 | Beweegbaar skelet van elk dier | 7,2 | zelfde toets, en wie de botten mooi boetseert (haalbaar kreeg een 4) |
-| 4 | Dress My Avatar | 7,0 | uitslag van de proef (12 van 15), en dezelfde paren in VRoid Studio en Body Fit, allebei gratis |
-| 5 | Open Any Building | 7,0 | ja van Thijs op de winkelregels van Unity, Unity op de pc, proef met 10 gebouwen |
+| 2 | Beweegbaar skelet (draak, haai, slang; mengen) | 7,0 | proefdag: 6 combinaties goed en 2 van 3 dieren blind herkend; zie `P toets-kubus-skelet` |
+| 3 | Dress My Avatar | 7,0 | uitslag van de proef (12 van 15), en dezelfde paren in VRoid Studio en Body Fit, allebei gratis |
+| 4 | Open Any Building | 7,0 | ja van Thijs op de winkelregels van Unity, Unity op de pc, proef met 10 gebouwen |
 
 Niet meegeteld: draaispeeltje (8,0, is nu een knop in Flick Maker) en Name Dragon (7,6, alleen als gratis weggever). Ook 7,0, met minder onderzoek: My Pet On My Desktop, knikkerbaan met naam, TypeScript-fouten in JetBrains. Kerstbal met naam (7,2) kan pas weer in het najaar.
 ## Let op: open ideeën die een eerder besluit raken
@@ -30,9 +29,9 @@ Niet meegeteld: draaispeeltje (8,0, is nu een knop in Flick Maker) en Name Drago
 | Draaispeeltje uit elke vorm (fidget, kegel) | 23 dec | 8,0 | wacht | opgegaan in Flick Maker als tweede knop | Flick Maker verkoopt | R mw-w3 |
 | Cadeaudoos met doolhof en naam (Maze Gift, puzzeldoos) | 23 dec | 7,8, nu 6,0 | afgekeurd | staat compleet en gratis op MakerWorld | iemand betaalt aantoonbaar voor zo'n generator | P onderzoek-doosje |
 | Name Dragon (draak of slang met naam) | 23 dec | 7,6 | wacht | alleen als gratis weggever; CuteFlexiMaker kan naam toevoegen | veel downloads als weggever | P onderzoek-doosje |
-| Oneindige kubus met foto of naam | 23 dec | 7,4 | wacht | nooit verder onderzocht | zie boven | R mw-w3 |
+| Oneindige kubus met foto of naam | 23 dec | 7,4, nu 6,0 | afgekeurd | foto onherkenbaar op geprint vlak, geen koper voor zo'n programma gevonden | geprinte kubus met foto haalt 1.000 downloads, of 100 betalers | P toets-kubus-skelet |
 | Spin Name (naam op tandwielen) | 23 dec | 7,2, W3 7,0 | afgekeurd | draaiende naam bestaat gratis, weinig verse vraag; mag weggever zijn | model uit 2026 boven 1.000 downloads | R groot-g8, P onderzoek-doosje |
-| Beweegbaar skelet van elk dier | 23 dec | 7,2 | wacht | nooit verder onderzocht | zie boven | R mw-w3 |
+| Beweegbaar skelet (draak, haai, slang; koppen en staarten mengen) | 23 dec | 7,2, nu 7,0 | wacht | veel verse vraag, maar 148 gratis modellen en de kop moet mooi | proefdag: 6 combinaties goed en 2 van 3 dieren blind bij de beste drie | P toets-kubus-skelet |
 | Kerstbal met naam die beweegt | 23 dec | 7,2 | wacht | seizoen voorbij, veel losse | najaar 2027 | R mw-w3 |
 | Eigen actiefiguur kiezen (gewricht, Dummy 13) | 23 dec | 7,0 | wacht | DummyForge doet het gratis | eindstand Build your figurine op 30 dec is hoog | R mw-w3 |
 | Knikkerbaan in de vorm van je naam | 23 dec | 7,0 | wacht | nooit verder onderzocht | vijf vragen gehaald | R mw-w3 |
