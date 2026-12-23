@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-d37-20261223T201938",
+   "namespace": "dortus",
+   "value": "Blender dat netjes stopt (code 0, Blender quit) zonder KLAAR of FOUT binnen 2 s na laden is een gesloten venster: event-simulate houdt WM_CLOSE niet tegen",
+   "tags": [
+    "d37"
+   ],
+   "createdAt": 1798057178652,
+   "updatedAt": 1798057178652
+  }
+ ]
+}
