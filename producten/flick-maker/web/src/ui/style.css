@@ -30,7 +30,7 @@ body {
 
 #app {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 372px;
+  grid-template-columns: minmax(0, 1fr) 400px;
   height: 100dvh;
 }
 
@@ -75,10 +75,34 @@ h1 {
 }
 
 .tagline {
-  display: none;
   width: 100%;
   margin: 0;
+  font-size: 17px;
+}
+
+/* Staat er al voordat het 3D-beeld klaar is. */
+.poster {
+  position: absolute;
+  inset: 76px 20px 92px;
+  width: calc(100% - 40px);
+  height: calc(100% - 168px);
+  object-fit: contain;
+}
+
+.ready .poster {
+  display: none;
+}
+
+.busy {
+  position: absolute;
+  inset: auto 0 92px;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: white;
   font-size: 15px;
+  pointer-events: none;
 }
 
 .actions {
@@ -133,18 +157,17 @@ button:disabled {
   padding: 72px 24px;
 }
 
-.panel {
+.panel,
+.choose,
+.make {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding: 24px;
-  overflow-y: auto;
 }
 
-.promise {
-  margin: 0;
-  font: 600 21px/1.3 var(--round);
-  text-wrap: balance;
+.panel {
+  padding: 24px;
+  overflow-y: auto;
 }
 
 fieldset {
@@ -164,12 +187,13 @@ fieldset {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+h2,
 legend,
 .field > label {
   display: block;
-  margin-bottom: 8px;
+  margin: 0 0 8px;
   padding: 0;
-  font-weight: 600;
+  font: 600 18px/1.3 var(--round);
 }
 
 fieldset label {
@@ -184,10 +208,6 @@ fieldset label {
   cursor: pointer;
   font-size: 15px;
   touch-action: manipulation;
-}
-
-.shapes label {
-  min-height: 84px;
 }
 
 fieldset input {
@@ -212,6 +232,41 @@ fieldset label:has(:disabled) {
 
 fieldset input:disabled {
   cursor: default;
+}
+
+.grips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.grip {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  min-height: 84px;
+  padding: 4px;
+  border: 2px solid var(--line);
+  background: white;
+  font: 15px/1.3 system-ui, sans-serif;
+}
+
+.grip img {
+  width: 100%;
+  height: 50px;
+  object-fit: contain;
+}
+
+.grip[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: #eaf0ff;
+  box-shadow: inset 0 0 0 1px var(--ink);
+  font-weight: 600;
+}
+
+.grip:disabled {
+  opacity: 0.35;
 }
 
 fieldset svg {
@@ -243,12 +298,74 @@ fieldset svg {
   display: none;
 }
 
-.message {
+.message,
+.note.wrong {
   color: #a3271b;
 }
 
-.message + .download {
+.get {
+  position: sticky;
+  bottom: 0;
+  margin: 0 -24px;
+  padding: 12px 24px 16px;
+  background: linear-gradient(transparent, white 12px);
+}
+
+.second {
+  width: 100%;
   margin-top: 12px;
+  border: 2px solid var(--ink);
+  background: white;
+}
+
+.measures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.measures label {
+  font-size: 15px;
+}
+
+.measures input {
+  width: 100%;
+  height: 48px;
+  margin-top: 4px;
+  padding: 0 12px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: white;
+  color: inherit;
+  font: 600 18px/1 var(--round);
+}
+
+textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: white;
+  color: inherit;
+  font: 16px/1.5 system-ui, sans-serif;
+  resize: vertical;
+}
+
+.problems {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: #a3271b;
+  font-size: 15px;
+}
+
+.problems:empty {
+  display: none;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 20px;
 }
 
 .download {
@@ -265,12 +382,18 @@ summary {
   cursor: pointer;
 }
 
-details fieldset {
+details fieldset,
+details .field {
   margin-top: 12px;
 }
 
+.shapes label {
+  grid-auto-flow: column;
+  justify-content: center;
+  gap: 8px;
+}
+
 .licenses {
-  margin-top: auto;
   color: var(--soft);
   font-size: 14px;
 }
@@ -295,7 +418,7 @@ fieldset label:has(:focus-visible) {
 @media (max-width: 800px) {
   #app {
     grid-template-columns: 1fr;
-    grid-template-rows: 46dvh auto;
+    grid-template-rows: max(46dvh, 240px) auto auto;
     height: auto;
   }
 
@@ -303,6 +426,10 @@ fieldset label:has(:focus-visible) {
     position: sticky;
     top: 0;
     z-index: 1;
+    /* Blijft staan zolang je kiest, en schuift mee weg bij het printen. */
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: start;
+    height: 46dvh;
     min-height: 240px;
   }
 
@@ -315,24 +442,41 @@ fieldset label:has(:focus-visible) {
   }
 
   .panel {
-    gap: 18px;
-    padding: 16px 16px 28px;
-    overflow: visible;
+    display: contents;
   }
 
-  .promise {
-    display: none;
+  .choose,
+  .make {
+    gap: 18px;
+    min-width: 0;
+    padding: 16px 16px 0;
+  }
+
+  .choose {
+    grid-area: 2 / 1;
+  }
+
+  .make {
+    grid-area: 3 / 1;
+    padding-bottom: 28px;
   }
 
   .tagline {
-    display: block;
+    font-size: 15px;
   }
 
-  .shapes label {
-    min-height: 48px;
-    grid-auto-flow: column;
-    justify-content: center;
-    gap: 8px;
+  .grip {
+    min-height: 74px;
+  }
+
+  .grip img {
+    height: 42px;
+  }
+
+  .get {
+    position: static;
+    margin: 0;
+    padding: 0;
   }
 }
 

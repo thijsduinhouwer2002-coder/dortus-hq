@@ -1,12 +1,12 @@
-import { checkModel } from "../check";
+import { MAX_NAMES, readNames, startBatch, zipFiles, type RunningBatch } from "../batch";
 import {
-  build, GAP, gripFits, grips, MAX_LETTERS, NameTooLong, shapes, withGrip,
-  type Choice, type FitId, type Flick, type HandId, type MadeGrip, type Options, type SizeId,
+  GAP, gapFromTest, gripFits, grips, MAX_LETTERS, shapes,
+  type Choice, type FitId, type HandId, type Options, type SizeId,
 } from "../kern";
 import licenses from "../licenses.txt?raw";
+import { Calculator, type Result } from "./calculator";
+import { plain, type Failure, type Made, type View } from "./make";
 import { Viewer } from "./viewer";
-import type { GripAnswer } from "./worker";
-import GripWorker from "./worker?worker&inline";
 
 const SIZES: Choice<SizeId>[] = [
   { id: "small", name: "Small" },
@@ -14,16 +14,26 @@ const SIZES: Choice<SizeId>[] = [
   { id: "large", name: "Large" },
 ];
 const FITS: Choice<FitId>[] = (["tight", "normal", "loose"] as const).map((id) => ({ id, name: `${GAP[id]} mm` }));
-
 const HANDS: Choice<HandId>[] = [
-  { id: "volwassen", name: "Adult" },
   { id: "kind", name: "Kid" },
+  { id: "volwassen", name: "Adult" },
 ];
-
-const PROMISE = "Pick a shape, add a name, flick your wrist.";
+const FIRST_GRIP = "katana";
 
 /** Even wachten met rekenen tot iemand klaar is met typen. */
 const TYPING_PAUSE = 140;
+/** Duurt het rekenen langer dan dit, dan zeggen we dat we bezig zijn. */
+const PATIENCE = 250;
+
+const WRONG: Record<Failure, string> = {
+  name: "This name is too long for this blade. Try a shorter name or a larger size.",
+  blade: "This one can't be made. Pick another blade or size.",
+  grip: "This handle can't be made here. Pick another handle or size.",
+  check: "This one did not pass our check, so there is no file. Try another name, handle or size.",
+};
+
+/** Plaatjes van de grepen, gemaakt met `beeld/maak.mjs`. */
+const pictures = import.meta.glob<string>("./grips/*.webp", { eager: true, query: "?inline", import: "default" });
 
 function element<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -35,111 +45,184 @@ function element<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
+/** `host` bevat al een titel, een plaatje van het zwaard en de knop, zodat er meteen iets staat. */
 export function startApp(host: HTMLElement): void {
-  const options: Options = { shape: shapes[0]!.id, text: "EMMA", size: "medium", fit: "normal", grip: grips[0]!.id, hand: HANDS[0]!.id };
-  let flick: Flick | undefined;
-  /** De losse greep op het scherm. `file` pas als hij af en gekeurd is. */
-  let grip: { made?: MadeGrip; file?: Uint8Array<ArrayBuffer>; key: string } = { key: "" };
-  let gripWorker: Worker | undefined;
-  let timer = 0;
+  const options: Options = {
+    shape: shapes[0]!.id, text: "EMMA", size: "medium", fit: "normal", hand: "kind",
+    grip: grips.some(({ id }) => id === FIRST_GRIP) ? FIRST_GRIP : grips[0]!.id,
+  };
+  let shown: View | undefined;
+  let failure: Failure | undefined;
+  let typing = 0, patience = 0;
+  /** Na het rekenen meteen laten uitschieten. */
+  let flickNext = true;
+  /** Telt elke andere keuze. Zo weten we of een bestand nog bij het scherm hoort. */
+  let version = 0;
 
-  const stage = element("section", { className: "stage", ariaLabel: "3D preview" });
-  const flickButton = element("button", { type: "button", className: "flick" }, "Flick");
+  const stage = host.querySelector<HTMLElement>(".stage")!;
+  const flickButton = stage.querySelector<HTMLButtonElement>(".flick")!;
   const closeButton = element("button", { type: "button", className: "quiet", hidden: true }, "Close");
   const length = element("p", { className: "length" });
-  stage.append(
-    element("header", {}, element("h1", {}, "Flick Maker"), length, element("p", { className: "tagline" }, PROMISE)),
-    element("div", { className: "actions" }, flickButton, closeButton),
-  );
+  const busy = element("p", { className: "busy", hidden: true }, "Making it…");
+  flickButton.after(closeButton);
+  stage.querySelector("h1")!.after(length);
+  stage.append(busy);
 
   const nameInput = element("input", {
     type: "text", id: "name", value: options.text, maxLength: MAX_LETTERS, autocomplete: "off", spellcheck: false,
   });
   nameInput.setAttribute("aria-describedby", "name-note");
+  nameInput.setAttribute("enterkeyhint", "done");
   const nameNote = element("p", { className: "note", id: "name-note", role: "status" });
-  const message = element("p", { className: "message", role: "alert" });
-  const downloadButton = element(
-    "button", { type: "button", className: "download" }, "Download STL",
-  );
-  const gripButton = element("button", { type: "button", className: "download", hidden: true }, "Download grip STL");
-  const gripMessage = element("p", { className: "message", role: "alert" });
-  const capNote = element("p", { className: "note" });
-  const gripPick = pick("Grip", "row", grips, options.grip, (id) => {
-    options.grip = id;
-    rebuild();
-  });
+
+  const gripButtons = new Map(grips.map(({ id, name }) => {
+    const picture = pictures[`./grips/${id}.webp`];
+    const button = element("button", { type: "button", className: "grip" },
+      ...(picture ? [element("img", { src: picture, alt: "", width: 120, height: 64 })] : []), element("span", {}, name));
+    button.addEventListener("click", () => {
+      options.grip = id;
+      change();
+    });
+    return [id, button] as const;
+  }));
+  const gripList = element("div", { className: "grips" }, ...gripButtons.values());
+  gripList.setAttribute("role", "group");
+  gripList.setAttribute("aria-labelledby", "grip-title");
+  const gripNote = element("p", { className: "note", role: "status" });
+
   const handPick = pick("Hand", "row", HANDS, options.hand!, (id) => {
     options.hand = id;
-    rebuild();
+    change();
   });
-  const gripNote = element("p", { className: "note" });
+  const fitPick = pick("Room between the pieces", "row", FITS, options.fit, (id) => {
+    options.fit = id;
+    options.gap = undefined;
+    change();
+    showGap();
+  });
+
+  const testButton = element("button", { type: "button", className: "second" }, "Print this first");
+  const testMessage = element("p", { className: "message", role: "alert" });
+  const measures = FITS.map(({ id, name }) => {
+    const input = element("input", { type: "number", min: "0", max: "40", step: "0.5", inputMode: "decimal", id: `up-${id}` });
+    input.addEventListener("input", readTest);
+    return { gap: GAP[id], input, label: element("label", { htmlFor: input.id }, `Tube ${name.replace(" mm", "")}`, input) };
+  });
+  const testResult = element("p", { className: "note", role: "status" });
+
+  const downloadButton = element("button", { type: "button", className: "download" }, "Download");
+  const message = element("p", { className: "message", role: "alert" });
+  const steps = element("ol", { className: "steps" });
+
+  const namesInput = element("textarea", { id: "names", rows: 6, spellcheck: false, placeholder: "Emma\nNoah\nMila" });
+  const namesNote = element("p", { className: "note", role: "status" });
+  const namesProblems = element("ul", { className: "problems" });
+  const namesButton = element("button", { type: "button", className: "second", disabled: true }, "Make all files");
+  const namesStop = element("button", { type: "button", className: "second", hidden: true }, "Stop");
+  const list = element(
+    "details", {},
+    element("summary", {}, "Many names at once"),
+    element("p", { className: "note" }, "Paste one name per line. You get a zip with a file for every name, all with the handle and size you picked above."),
+    element("div", { className: "field" }, element("label", { htmlFor: "names" }, "Names"), namesInput),
+    namesNote, namesProblems, namesButton, namesStop,
+  );
+  let batch: RunningBatch | undefined;
 
   const panel = element(
     "aside", { className: "panel" },
-    element("p", { className: "promise" }, PROMISE),
-    pick("Shape", "shapes", shapes, options.shape, (id) => {
-      options.shape = id;
-      rebuild();
-      viewer?.face(shapes.find((shape) => shape.id === id)?.showEnd ?? false);
-      open();
-    }, (shape) => icon(shape.icon)),
-    element("div", { className: "field" }, element("label", { htmlFor: "name" }, "Name on the handle"), nameInput, nameNote),
-    element("div", { className: "field" }, gripPick, gripNote),
-    handPick,
     element(
-      "details", {},
-      element("summary", {}, "Size and fit"),
-      pick("Size", "row", SIZES, options.size, (id) => {
-        options.size = id;
-        rebuild();
-      }),
-      pick("Room between the pieces", "row", FITS, options.fit, (id) => {
-        options.fit = id;
-        rebuild();
-      }),
-      element("p", { className: "note" }, "Pieces stuck together after printing? Try 0.5 mm."),
+      "div", { className: "choose" },
+      element("div", { className: "field" }, element("label", { htmlFor: "name" }, "Your name"), nameInput, nameNote),
+      element("div", { className: "field" }, element("h2", { id: "grip-title" }, "Pick a handle"), gripList, gripNote),
+      pick("Shape", "shapes", shapes, options.shape, (id) => {
+        options.shape = id;
+        viewer?.face(shapes.find((shape) => shape.id === id)?.showEnd ?? false);
+        flickNext = true;
+        change();
+      }, (shape) => icon(shape.icon)),
+      element(
+        "details", {},
+        element("summary", {}, "Size"),
+        handPick,
+        pick("Length", "row", SIZES, options.size, (id) => {
+          options.size = id;
+          change();
+        }),
+      ),
     ),
-    element("div", { className: "field" }, downloadButton, message, gripButton, gripMessage,
-      element("p", { className: "note" }, "Preview colors. The file has no colors."),
-      capNote,
-      element("p", { className: "note" }, "Lengths are calculated. How far it opens depends on your printer.")),
-    element("details", { className: "licenses" }, element("summary", {}, "Open source licenses"), element("pre", {}, licenses)),
+    element(
+      "div", { className: "make" },
+      element(
+        "section", { className: "print" },
+        element("h2", {}, "Print it"),
+        element("p", { className: "note" }, "Every printer is a little different. Three small tubes show how much room yours needs."),
+        testButton, testMessage,
+        element(
+          "details", {},
+          element("summary", {}, "My tubes are printed"),
+          element("p", { className: "note" },
+            "Push each middle up from below until it stops. Pull once, firmly. How many mm does it stick out? Leave it empty if the middle is stuck."),
+          element("div", { className: "measures" }, ...measures.map(({ label }) => label)),
+          testResult,
+          fitPick,
+          element("p", { className: "note" }, "More room makes it looser."),
+        ),
+      ),
+      element("div", { className: "get" }, downloadButton, message),
+      element("section", { className: "after" }, element("h2", {}, "After printing"), steps,
+        element("p", { className: "note" }, "Preview colors. The file has no colors. Lengths are calculated, and how far it opens depends on your printer.")),
+      list,
+      element("details", { className: "licenses" }, element("summary", {}, "Open source licenses"), element("pre", {}, licenses)),
+    ),
   );
-  host.append(stage, panel);
-  const viewer = createViewer(stage);
-  if (!viewer) flickButton.disabled = true;
+  host.append(panel);
+
+  let viewer: Viewer | undefined;
+  const calculator = new Calculator(receive);
 
   flickButton.addEventListener("click", () => {
-    if (timer) rebuild();
-    open();
+    if (typing) {
+      flickNext = true;
+      change();
+    } else {
+      open();
+    }
   });
   closeButton.addEventListener("click", close);
-  downloadButton.addEventListener("click", download);
-  gripButton.addEventListener("click", () => {
-    if (timer) rebuild();
-    if (grip.file) save(grip.file, fileName(options, "grip"));
-  });
+  downloadButton.addEventListener("click", () => void download());
+  testButton.addEventListener("click", () => void downloadTest());
   nameInput.addEventListener("focus", () => {
     nameInput.select();
+    flickNext = false;
     close();
   });
   nameInput.addEventListener("input", () => {
     options.text = nameInput.value;
-    clearTimeout(timer);
-    timer = window.setTimeout(rebuild, TYPING_PAUSE);
+    clearTimeout(typing);
+    typing = window.setTimeout(change, TYPING_PAUSE);
   });
   nameInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter") nameInput.blur();
   });
-
-  // Meteen één keer voordoen, dan is zonder uitleg duidelijk wat het is.
-  rebuild();
-  setTimeout(() => {
-    if (document.activeElement !== nameInput && viewer && !viewer.isOpen) open();
-  }, 500);
+  namesInput.addEventListener("input", readList);
+  namesButton.addEventListener("click", () => void makeList());
+  namesStop.addEventListener("click", () => {
+    batch?.cancel();
+    endList();
+    namesNote.textContent = "Stopped. There is no file.";
+  });
+  change();
+  // Het 3D-beeld starten kost even. Eerst mag de browser het scherm met het plaatje tekenen.
+  requestAnimationFrame(() => setTimeout(() => {
+    viewer = createViewer(stage);
+    if (shown) show(shown);
+  }));
 
   function open(): void {
-    if (!viewer || !flick) return;
+    if (!viewer || !shown) {
+      flickNext = true;
+      return;
+    }
     closeButton.hidden = false;
     void viewer.play();
   }
@@ -149,28 +232,57 @@ export function startApp(host: HTMLElement): void {
     if (viewer?.isOpen) void viewer.close();
   }
 
-  function rebuild(): void {
-    clearTimeout(timer);
-    timer = 0;
+  /** Er is iets anders gekozen: opnieuw rekenen. Tot het klaar is blijft het vorige zwaard staan. */
+  function change(): void {
+    clearTimeout(typing);
+    typing = 0;
+    version++;
+    failure = undefined;
+    message.textContent = "";
+    ready();
     offerGrips();
-    try {
-      flick = build(options);
-      message.textContent = "";
-      startGrip(flick);
-      show();
-      nameNote.textContent = flick.skipped.length
-        ? `${flick.skipped.join(" ")} can't go on the handle. Use letters, numbers and simple signs.`
-        : [...options.text].length >= MAX_LETTERS ? `${MAX_LETTERS} letters is the longest name that fits.` : "";
-    } catch (error) {
-      flick = undefined;
-      if (!(error instanceof NameTooLong)) console.error(error);
-      message.textContent = error instanceof NameTooLong
-        ? "This name is too long for this shape. Try a shorter name or a larger size."
-        : "This one can't be made. Pick another shape or size.";
-      stopGrip();
-      gripButton.disabled = true;
+    clearTimeout(patience);
+    patience = window.setTimeout(() => { busy.hidden = false; }, PATIENCE);
+    calculator.view(options);
+  }
+
+  function receive(result: Result<{ view: View }>): void {
+    clearTimeout(patience);
+    busy.hidden = true;
+    if ("failure" in result) {
+      failure = result.failure;
+      message.textContent = nameNote.textContent = WRONG[failure];
+      nameNote.classList.add("wrong");
+      downloadButton.disabled = true;
+      return;
     }
-    downloadButton.disabled = !flick;
+    const { view } = result;
+    shown = view;
+    downloadButton.disabled = false;
+    length.textContent = `${cm(view.closedLength)} closed, ${cm(view.openLength)} open`;
+    nameNote.classList.toggle("wrong", view.nameless);
+    nameNote.textContent = view.nameless
+      ? `This name is too long for the ${gripName()} handle, so it is left off. Try a shorter name or another handle.`
+      : view.skipped.length ? `${view.skipped.join(" ")} can't go on the handle. Use letters, numbers and simple signs.`
+        : [...options.text].length >= MAX_LETTERS ? `${MAX_LETTERS} letters is the longest name that fits.` : "";
+    show(view);
+    void calculator.getFiles(options);
+  }
+
+  function show(view: View): void {
+    if (!viewer) return;
+    const first = !stage.classList.contains("ready");
+    viewer.setView(view);
+    stage.classList.add("ready");
+    if (!flickNext) return;
+    flickNext = false;
+    // De eerste keer kort dicht laten zien, dan is duidelijk dat hij uitschiet.
+    if (first) setTimeout(() => { if (document.activeElement !== nameInput && !viewer?.isOpen) open(); }, 500);
+    else open();
+  }
+
+  function gripName(): string {
+    return grips.find(({ id }) => id === options.grip)!.name;
   }
 
   /** Alleen grepen aanbieden die voor deze vorm en hand door de keuring kwamen. */
@@ -178,95 +290,115 @@ export function startApp(host: HTMLElement): void {
     const fits = (id: string) => gripFits(id, options.shape, options.hand!);
     if (!fits(options.grip)) options.grip = grips[0]!.id;
     const loose = options.grip !== grips[0]!.id;
-    for (const input of gripPick.querySelectorAll("input")) {
-      input.disabled = !fits(input.value);
-      input.checked = input.value === options.grip;
+    for (const [id, button] of gripButtons) {
+      button.disabled = !fits(id);
+      button.setAttribute("aria-pressed", String(id === options.grip));
     }
     handPick.hidden = !loose;
-    gripButton.hidden = !loose;
-    downloadButton.textContent = loose ? "Download blade STL" : "Download STL";
     const shape = shapes.find(({ id }) => id === options.shape)!.name;
-    gripNote.textContent = grips.every(({ id }) => fits(id)) ? ""
-      : grips.some(({ id }) => id !== grips[0]!.id && fits(id)) ? `Grayed out grips don't go with ${shape} in this hand size.` : `${shape} only comes with the smooth grip.`;
-    capNote.textContent = "The cap is a loose piece next to the handle. Slide the pieces free first, then press the cap all the way into the bottom."
-      + (loose ? " Then glue the handle into the grip. Thin points on a grip can be sharp, so not for small children." : "");
+    const others = grips.slice(1).filter(({ id }) => fits(id));
+    gripNote.textContent = others.length === grips.length - 1 ? ""
+      : others.length ? `Gray handles don't go with this blade${options.hand === "volwassen" ? " in the adult size. Try Kid under Size." : " in the kid size."}`
+        : `${shape} only comes with the smooth handle.`;
+    steps.replaceChildren(...[
+      "Slide the pieces free, one by one.",
+      "Put the cap in the bottom and press it all the way in.",
+      ...(loose ? ["Glue the blade into the handle.", "Thin points on a handle can be sharp. Not for small children."] : []),
+    ].map((text) => element("li", {}, text)));
   }
 
-  function show(): void {
-    if (!flick) return;
-    const shown = flick.grip && grip.made ? withGrip(flick, grip.made) : flick;
-    viewer?.setFlick(shown);
-    length.textContent = `${cm(shown.closedLength)} closed, ${cm(shown.openLength)} open`;
+  function ready(): void {
+    downloadButton.textContent = "Download";
+    downloadButton.disabled = false;
   }
 
-  function stopGrip(): void {
-    gripWorker?.terminate();
-    gripWorker = undefined;
-    gripMessage.textContent = "";
-    grip = { key: "" };
-  }
-
-  /** Rekent de losse greep uit in de achtergrond. Bij een andere naam blijft de vorige zolang staan. */
-  function startGrip({ grip: job }: Flick): void {
-    if (!job) return stopGrip();
-    const { handle: _, name, ...rest } = job;
-    const key = JSON.stringify([rest, options.fit, options.size]);
-    const wanted = `${key} ${name}`;
-    if (grip.key === wanted) return;
-    const kept = grip.key.startsWith(`${key} `) ? grip.made : undefined;
-    stopGrip();
-    grip = { key: wanted, made: kept };
-    gripButton.disabled = true;
-    gripButton.textContent = "Making the grip…";
-    const failed = (text: string) => {
-      stopGrip();
-      grip.key = wanted;
-      gripButton.textContent = "Download grip STL";
-      gripMessage.textContent = text;
-      show();
-    };
-    const worker = gripWorker = new GripWorker();
-    worker.onerror = () => failed("The grip could not be made. Try another grip.");
-    worker.onmessage = ({ data }: MessageEvent<GripAnswer>) => {
-      if (worker !== gripWorker) return;
-      if ("error" in data) {
-        return failed(data.error.startsWith("De naam")
-          ? "This name is too long for this grip. Try a shorter name." : "This grip can't be made here. Pick another grip or size.");
-      }
-      if (data.grip.faults.length) {
-        console.error(data.grip.faults);
-        return failed("This grip did not pass our check, so there is no file. Try another grip, name or size.");
-      }
-      grip.made = data.grip;
-      show();
-      if (!data.fine) return;
-      grip.file = data.grip.file;
-      gripButton.textContent = "Download grip STL";
-      gripButton.disabled = false;
-      worker.terminate();
-    };
-    worker.postMessage(job);
-  }
-
-  function download(): void {
+  async function download(): Promise<void> {
+    if (typing) change();
+    const asked = version;
     downloadButton.disabled = true;
-    message.textContent = "";
+    downloadButton.textContent = "Making your file…";
+    const result = await calculator.getFiles(options);
+    // Intussen iets anders gekozen: dan hoort dit bestand niet meer bij het scherm.
+    if (asked !== version) return;
+    ready();
+    message.textContent = "failure" in result ? WRONG[result.failure] : "";
+    if ("made" in result) await saveFiles(result.made, ["flick", options.shape, options.grip, plain(options.text)].filter(Boolean).join("-"));
+  }
+
+  async function downloadTest(): Promise<void> {
+    testButton.disabled = true;
+    const result = await calculator.getTest(options);
+    testButton.disabled = false;
+    testMessage.textContent = "failure" in result ? "The test piece could not be made. Please try again." : "";
+    if ("made" in result) await saveFiles(result.made, "print-this-first");
+  }
+
+  function readList(): string[] {
+    const lines = readNames(namesInput.value);
+    const good = lines.filter(({ problem }) => !problem).map(({ name }) => name);
+    const tooMany = good.length > MAX_NAMES;
+    showProblems(lines.filter(({ problem }) => problem).map(({ name, problem }) => ({ name, reason: problem })));
+    namesNote.textContent = !lines.length ? ""
+      : tooMany ? `That is ${good.length} names. ${MAX_NAMES} is the most at once.`
+        : `${good.length} ${good.length === 1 ? "name" : "names"} ready.`;
+    namesButton.disabled = !good.length || tooMany;
+    return good;
+  }
+
+  function showProblems(problems: { name: string; reason: string }[]): void {
+    namesProblems.replaceChildren(...problems.map(({ name, reason }) => element("li", {}, `${name}: ${reason}`)));
+  }
+
+  /** Maakt de hele lijst met de keuzes van dit moment. Het scherm blijft intussen gewoon werken. */
+  async function makeList(): Promise<void> {
+    const names = readList();
+    if (!names.length) return;
+    const refused = readNames(namesInput.value).filter(({ problem }) => problem).map(({ name, problem }) => ({ name, reason: problem }));
+    const progress = (done: number) => { namesNote.textContent = `${done} of ${names.length} done…`; };
+    progress(0);
+    namesButton.hidden = namesInput.disabled = true;
+    namesStop.hidden = false;
+    batch = startBatch(names, options, progress);
     try {
-      if (timer) rebuild();
-      if (!flick) return;
-      const report = checkModel(flick.print, { minClearance: flick.clearance - 0.002 });
-      if (!report.ok) {
-        console.error(report.issues);
-        message.textContent = "This one did not pass our check, so there is no file. Try another name or size.";
-        return;
-      }
-      save(flick.file(), fileName(options));
+      const { zip, made, skipped } = await batch.done;
+      endList();
+      showProblems([...refused, ...skipped]);
+      if (made) save(zip, `flick-${made}-names.zip`);
+      namesNote.textContent = made
+        ? `${made} of ${names.length + refused.length} names made.${options.grip === grips[0]!.id ? "" : " Print the blade once for every handle."}`
+        : "None of these names could be made. Try another handle.";
     } catch (error) {
       console.error(error);
-      message.textContent = "The file could not be made. Please try again.";
-    } finally {
-      downloadButton.disabled = !flick;
+      endList();
+      namesNote.textContent = "The files could not be made. Please try again.";
     }
+  }
+
+  function endList(): void {
+    batch = undefined;
+    namesButton.hidden = namesInput.disabled = false;
+    namesStop.hidden = true;
+  }
+
+  /** Rekent uit wat iemand aan de buisjes heeft gemeten en gebruikt dat meteen. */
+  function readTest(): void {
+    const measured = measures.filter(({ input }) => input.value !== "").map(({ gap, input }) => ({ gap, up: input.valueAsNumber }));
+    const result = measured.length ? gapFromTest(measured) : undefined;
+    const gap = result && "gap" in result ? result.gap : undefined;
+    if (gap !== options.gap) {
+      options.gap = gap;
+      change();
+    }
+    showGap();
+    testResult.textContent = !result ? ""
+      : "gap" in result ? `Your sword now has ${result.gap} mm of room between the pieces.${result.sure ? "" : " Measure another tube to be more sure."}`
+        : result.problem === "nothing-moved" ? "Nothing came loose? Then your printer lays down too much plastic. Lower the flow and print the tubes again."
+          : "These numbers are too far off. Measure again, or lower the flow and print the tubes again.";
+  }
+
+  function showGap(): void {
+    for (const input of fitPick.querySelectorAll("input")) input.checked = options.gap === undefined && input.value === options.fit;
+    if (options.gap === undefined) testResult.textContent = "";
   }
 }
 
@@ -274,15 +406,17 @@ function cm(mm: number): string {
   return `${Math.round(mm / 10)} cm`;
 }
 
-function save(bytes: Uint8Array<ArrayBuffer>, name: string): void {
-  const url = URL.createObjectURL(new Blob([bytes], { type: "model/stl" }));
-  element("a", { href: url, download: name }).click();
-  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+/** Eén bestand gaat los, meer bestanden gaan samen in een zip. */
+async function saveFiles({ files }: Made, name: string): Promise<void> {
+  const [first] = files;
+  if (files.length === 1) save(new Blob([first!.bytes], { type: "model/stl" }), first!.name);
+  else save(await zipFiles(files), `${name}.zip`);
 }
 
-function fileName(options: Options, what = "flick"): string {
-  const name = options.text.normalize("NFD").replace(/[^a-z0-9]+/gi, "").toLowerCase();
-  return `${[what, what === "grip" ? options.grip : options.shape, name].filter(Boolean).join("-")}.stl`;
+function save(blob: Blob, name: string): void {
+  const url = URL.createObjectURL(blob);
+  element("a", { href: url, download: name }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
 /** Een rij keuzes waarvan er één aan staat. */

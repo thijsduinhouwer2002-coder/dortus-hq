@@ -2,8 +2,8 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
-import type { Flick } from "../kern";
 import type { Part } from "../model";
+import type { View } from "./make";
 import { CLOSE_MS, closeAt, FLICK_MS, flickAt, type Moment } from "./flick";
 
 const CREASE_ANGLE = Math.PI / 6;
@@ -13,10 +13,9 @@ const FRONT = new THREE.Vector3(0.3, -1, 0.42).normalize();
 const TOWARD = 1;
 const TOWARD_LEAN = 0.55;
 
-/** Ruimte in pixels die de titel boven en de knop onder in beeld innemen. */
-const TOP = 56;
-const BOTTOM = 92;
-const SIDE = 20;
+/** Ruimte in pixels die vrij blijft, boven voor de titel en onder voor de knop. */
+export type Margins = { top: number; bottom: number; side: number };
+const MARGINS: Margins = { top: 60, bottom: 92, side: 20 };
 
 type Piece = { mesh: THREE.Mesh; corners: THREE.Vector3[] };
 
@@ -28,14 +27,14 @@ export class Viewer {
   private readonly controls: OrbitControls;
   private readonly pivot = new THREE.Group();
   private pieces: Piece[] = [];
-  private flick?: Flick;
+  private view?: View;
   private moment: Moment = { lean: 0, extended: 0 };
   private frame = 0;
   private playing = 0;
   private showEnd = false;
   private readonly calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  constructor(private readonly host: HTMLElement) {
+  constructor(private readonly host: HTMLElement, private readonly margins = MARGINS) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     host.prepend(this.renderer.domElement);
@@ -66,14 +65,14 @@ export class Viewer {
     return this.moment.extended > 0.5;
   }
 
-  setFlick(flick: Flick): void {
+  setView(view: View): void {
     for (const { mesh } of this.pieces) {
       mesh.geometry.dispose();
       for (const material of [mesh.material].flat()) material.dispose();
     }
     this.pivot.clear();
-    this.flick = flick;
-    this.pieces = flick.print.parts.map((part) => {
+    this.view = view;
+    this.pieces = view.parts.map((part) => {
       const mesh = makeMesh(part);
       mesh.matrixAutoUpdate = false;
       this.pivot.add(mesh);
@@ -142,20 +141,21 @@ export class Viewer {
   private restingLean(): number {
     if (this.showEnd) return TOWARD_LEAN;
     const { clientWidth, clientHeight } = this.host;
-    return THREE.MathUtils.clamp(Math.atan2(clientWidth - 2 * SIDE, clientHeight - TOP - BOTTOM), 0.3, 1.1);
+    return THREE.MathUtils.clamp(Math.atan2(clientWidth - 2 * this.margins.side, clientHeight - this.margins.top - this.margins.bottom), 0.3, 1.1);
   }
 
   private show(moment: Moment): void {
     this.moment = moment;
-    if (!this.flick) return;
-    const pose = this.flick.pose(moment.extended);
+    if (!this.view) return;
+    const { closed, open, turn } = this.view;
     for (const { mesh } of this.pieces) {
-      const m = pose[mesh.name];
+      const from = closed[mesh.name], to = open[mesh.name];
+      const m = from && to && from.map((v, i) => v + (to[i]! - v) * moment.extended);
       if (m) mesh.matrix.set(m[0]!, m[1]!, m[2]!, m[3]!, m[4]!, m[5]!, m[6]!, m[7]!, m[8]!, m[9]!, m[10]!, m[11]!, 0, 0, 0, 1);
       else mesh.matrix.identity();
     }
     const toward = this.showEnd ? moment.extended : 0;
-    this.pivot.rotation.set(toward * TOWARD, moment.lean, -toward * Math.atan2(Math.sin(this.flick.turn), Math.cos(this.flick.turn)));
+    this.pivot.rotation.set(toward * TOWARD, moment.lean, -toward * Math.atan2(Math.sin(turn), Math.cos(turn)));
     this.pivot.updateMatrixWorld(true);
     this.requestRender();
   }
@@ -174,14 +174,15 @@ export class Viewer {
       return [Math.min(...values), Math.max(...values)] as const;
     };
     const [left, rightmost] = range(right), [low, high] = range(up), [near, far] = range(back);
+    const { top, bottom, side } = this.margins;
     const tan = Math.tan(THREE.MathUtils.degToRad(this.camera.fov) / 2);
-    const usableHeight = Math.max(0.3, (height - TOP - BOTTOM) / height);
-    const usableWidth = Math.max(0.3, (width - 2 * SIDE) / width);
+    const usableHeight = Math.max(0.3, (height - top - bottom) / height);
+    const usableWidth = Math.max(0.3, (width - 2 * side) / width);
     const distance = 1.04 * Math.max(
       (high - low) / 2 / (tan * usableHeight),
       (rightmost - left) / 2 / (tan * this.camera.aspect * usableWidth),
     ) + (far - near) / 2;
-    const raise = ((TOP - BOTTOM) / height) * tan * distance;
+    const raise = ((top - bottom) / height) * tan * distance;
     const target = new THREE.Vector3()
       .addScaledVector(right, (left + rightmost) / 2)
       .addScaledVector(up, (low + high) / 2 + raise)
