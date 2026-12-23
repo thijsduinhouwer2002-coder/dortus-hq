@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D43-20261223T224239",
+   "namespace": "dortus",
+   "value": "BOOTH: GIF mag in de galerij; de zoekkaart bevat de hele naam (alleen een meetveld kapt af na 22 tekens); MoguLive schreef 14 dec over Pro en dat stond niet op onze pagina.",
+   "tags": [
+    "D43"
+   ],
+   "createdAt": 1798065761283,
+   "updatedAt": 1798065761283
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E8-20261223T223213",
+   "namespace": "dortus",
+   "value": "Testers: het passtuk 0.4 is in zwaard en roos op de byte gelijk; stuur een los bestand als bijlage en kies zelf de volgende STL",
+   "tags": [
+    "E8"
+   ],
+   "createdAt": 1798065136013,
+   "updatedAt": 1798065136013
+  }
+ ]
+}

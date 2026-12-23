@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E10-20261223T223314",
+   "namespace": "dortus",
+   "value": "Meeliften: MPFB neemt pagina's van buitenstaanders op (PR 21 dec, live 22 dec); lees eerst hun AI-beleid. Auto-Rig Pro werkt met partnerlinks.",
+   "tags": [
+    "E10"
+   ],
+   "createdAt": 1798065196164,
+   "updatedAt": 1798065196164
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+Q: Why pay if Blender can do this for free?
+A: You pay for the characters where the free route still looks wrong, and for one button instead of a list of steps. On three low-poly KayKit characters made of loose parts, 73 to 91 of every 100 points that should move were out of place after the free fix below, and 0 to 2 with Click Bind. On two VRoid avatars the gap was smaller, and on 4 of our 20 test characters the free fixes did better. We did not compare with the free voxel remesh route or other add-ons. So try the free fix first.
+
+Q: Can I fix the error for free?
+A: Try that first, using only Blender. Save a copy and undo the failed bind. In Edit Mode, select all, merge doubles (M, By Distance), then separate the loose parts (P, By Loose Parts). Back in Object Mode, select all the parts, then the armature last, and press Ctrl+P > With Automatic Weights. If that gives good results, keep using it.
+
+Q: Will it work on my model?
+A: You need a rig that already fits. It did best on characters built from separate rigid parts: on nine KayKit characters the raised arm and bent knee followed the rig. Other low-poly kits can turn out differently. On three VRoid sample avatars, every vertex got a weight and the raised arm followed the rig, but a deep knee bend pinched the leg and stretched the shoe, so expect some weight painting there. Of five characters with a Mixamo skeleton, two followed the rig, two needed a touch-up on small parts, and on one a jacket flap under the arm still stretches a little. Scanned statues are not a fit. If it is not usable on yours, you get your money back within 30 days.
+
+Q: How long does it take?
+A: Usually under a minute in our tests, and two minutes on one detailed character. On one game soldier with about 39,000 vertices we stopped it after 15 minutes. Save your file before you start.
+
+Q: Which Blender versions?
+A: Blender 4.2 or newer. We tested it on 4.2 LTS, 4.3 and 5.3.
+
+Q: What happens to the weights I have now?
+A: Click Bind replaces them for deform bones, so save a copy. Ctrl+Z puts your old weights back.
+
+Q: When does it refuse?
+A: If a mesh shares its data with another object, has a Mirror modifier or has a locked vertex group for a deform bone. Then it changes nothing and tells you why.
+
+Q: Does it build the rig for me?
+A: No. Click Bind binds your meshes to an armature you already have.
+
+Q: What if it doesn't work for me?
+A: Not usable on your character? Message us through Superhive within 30 days and we will approve a full refund.

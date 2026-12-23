@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E7-20261223T221840",
+   "namespace": "dortus",
+   "value": "Bij printgeneratoren eerst Google-suggesties op 'generator' en 'maker' vergelijken met 'stl free': wie een bestand zoekt gaat naar Printables, wie een generator zoekt kan bij ons landen",
+   "tags": [
+    "E7"
+   ],
+   "createdAt": 1798064323817,
+   "updatedAt": 1798064323817
+  }
+ ]
+}

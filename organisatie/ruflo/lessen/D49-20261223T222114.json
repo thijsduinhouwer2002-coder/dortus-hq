@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D49-20261223T222114",
+   "namespace": "dortus",
+   "value": "Japanse gids VRoid naar figuur bestond al drie keer; de gratis versie had geen Japanse eerste stappen. Menunamen uit blender.mo halen; site-kopie met autocrlf false voor een schone patch.",
+   "tags": [
+    "D49"
+   ],
+   "createdAt": 1798064474737,
+   "updatedAt": 1798064474737
+  }
+ ]
+}

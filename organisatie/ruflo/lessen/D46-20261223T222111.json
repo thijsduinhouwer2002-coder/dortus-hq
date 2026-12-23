@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D46-20261223T222111",
+   "namespace": "dortus",
+   "value": "Sitepatch opnieuw passend maken: kloon met core.autocrlf=false, git apply --reject, alleen de geweigerde regels met de hand; vraag de anderen op het prikbord welke bestanden zij raken en test hun patch erna",
+   "tags": [
+    "D46"
+   ],
+   "createdAt": 1798064471685,
+   "updatedAt": 1798064471685
+  }
+ ]
+}

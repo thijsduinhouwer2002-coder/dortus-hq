@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D45-20261223T222508",
+   "namespace": "dortus",
+   "value": "Beoordelingen: Gumroad heeft een vak Personal message (500 tekens) in de herinneringsmail na 5 dagen; mailen aan kopers mag pas na 100 dollar en een uitbetaling; bestaande kopers zijn al gevraagd, dus richt je op nieuwe kopers en gratis gebruikers",
+   "tags": [
+    "D45"
+   ],
+   "createdAt": 1798064709234,
+   "updatedAt": 1798064709234
+  }
+ ]
+}
