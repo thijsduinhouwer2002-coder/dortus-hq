@@ -1056,3 +1056,5 @@ Ronde 18 mail 6 (Joey Carlino, affiliate) VERSTUURD do 17 dec 17:00 NL (Gmail Ve
 - 23 dec 09:44 NL · dortus.com live: eerlijkere tekst over knie en schoen bij Click Bind, 8 pagina's (site 63cd2e7). Gekeurd door aparte keurder.
 - 23 dec 10:04 NL · dortus.com live: perskit bijgewerkt met Click Bind, vijf nieuwe beelden en nieuwe beeldenzip (site 4ce9d5f). Gekeurd door aparte keurder.
 - 23 dec 10:12 NL · dortus.com live: prijs op /yt/ springt na 27 dec vanzelf terug, dode knop op /atlassian.html en te brede tabel in de docs hersteld (site 960ca82).
+2026-12-23 11:01 NL | Antwoord aan de Blender-gids (vroeg om een artikel over Click Bind) VERSTUURD in de bestaande draad vanaf thijs@dortus.com, gekeurde tekst 1 uit keuring-m57 letterlijk; 'Bericht gestuurd' en draad GEZIEN. Vraagt alleen naar het bestandsformaat.
+2026-12-23 10:56 NL | Gumroad Click Joints Pro: afgekapte Personal-tekst hersteld (245 tekens), live met curl GEZIEN.

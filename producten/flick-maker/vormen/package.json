@@ -1,0 +1,8 @@
+{
+  "name": "flick-maker-vormen",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "scripts": { "test": "node test.js", "overzicht": "node maak-overzicht.js" }
+}
