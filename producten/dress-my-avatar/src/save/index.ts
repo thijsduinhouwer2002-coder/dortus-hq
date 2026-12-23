@@ -1,5 +1,6 @@
 import { Matrix3, Matrix4, Quaternion, Vector3 } from "three";
 import type { Bone, Save, Surface } from "../model";
+import { detach } from "./detach";
 import { Appender, readGlb, type Json } from "./glb";
 import { addMaterial } from "./material";
 
@@ -11,10 +12,10 @@ const INDICES = 34963;
 
 /**
  * Zet de aangetrokken kleding als extra onderdeel achter in het oorspronkelijke VRM-bestand.
- * Er wordt alleen iets toegevoegd en nooit iets verschoven. Daardoor blijven gezicht, haar, stoffen
+ * Er wordt achteraan toegevoegd en nooit iets verschoven. Wat weg moet wordt losgekoppeld, niet uitgeknipt. Daardoor blijven gezicht, haar, stoffen
  * en licentie precies zoals ze waren.
  */
-export const save: Save = (avatarFile, avatar, garment, fitted) => {
+export const save: Save = (avatarFile, avatar, garment, fitted, leaveOut = []) => {
   const glb = readGlb(avatarFile);
   const { json } = glb;
   const version = json.extensions?.VRMC_vrm ? 1 : json.extensions?.VRM ? 0 : undefined;
@@ -27,6 +28,8 @@ export const save: Save = (avatarFile, avatar, garment, fitted) => {
   const world = worldMatrices(json);
   const toFile = placement(avatar.bones, nodes, world).invert();
   const turn = new Matrix3().getNormalMatrix(toFile);
+
+  if (leaveOut.length) detach(json, avatar, new Set(leaveOut));
 
   const out = new Appender(glb);
 

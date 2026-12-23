@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { readFigure } from "../load/index";
 import type { Figure, Fitted, Surface } from "../model";
+import { detach } from "./detach";
 import { readGlb, writeGlb } from "./glb";
 import { permissionWarnings, save } from "./index";
 
@@ -97,6 +98,25 @@ describe.skipIf(!existsSync(folder))("opslaan met echte figuren", () => {
     });
   });
 
+  test.each(["HairSample_Female", "Seed-san"])("%s zonder de eigen kleding", (a) => {
+    const file = read(`${a}.vrm`);
+    const avatar = readFigure(file, a);
+    const own = avatar.surfaces.flatMap((s, i) => (s.kind === "clothes" ? [i] : []));
+    expect(own.length).toBeGreaterThan(0);
+    const fitted = putOn(avatar, readFigure(read("Sakurada_Fumiriya.vrm"), "o"));
+    const saved = save(file, avatar, avatar, { ...fitted, surfaces: fitted.surfaces.map((s) => ({ ...s, material: 0 })) }, own);
+    const kept = avatar.surfaces.filter((_, i) => !own.includes(i));
+    const again = readFigure(saved, a);
+    expect(again.surfaces.length).toBe(kept.length + fitted.surfaces.length);
+    kept.forEach((s, i) => expect({ ...again.surfaces[i]!, name: "" }).toEqual({ ...s, name: "" }));
+    // Niets wijst nog naar een vorm die niet meer getoond wordt, en elke vorm heeft minstens een deel.
+    const { json } = readGlb(saved);
+    const shown = new Set(json.nodes.map((n: { mesh?: number }) => n.mesh));
+    for (const g of json.extensions.VRM?.blendShapeMaster.blendShapeGroups ?? []) for (const b of g.binds ?? []) expect(shown).toContain(b.mesh);
+    expect(json.meshes.every((m: { primitives: unknown[] }) => m.primitives.length > 0)).toBe(true);
+    expect(() => save(file, avatar, avatar, fitted, [999])).toThrow();
+  });
+
   test("weigert een bestand dat niet bij het figuur hoort", () => {
     const avatar = readFigure(read("fem_vroid.vrm"), "fem");
     expect(() => save(read("masc_vroid.vrm"), avatar, avatar, putOn(avatar, readFigure(read("Seed-san.vrm"), "s")))).toThrow();
@@ -105,6 +125,30 @@ describe.skipIf(!existsSync(folder))("opslaan met echte figuren", () => {
   test("zegt wat de maker heeft vastgelegd", () => {
     expect(permissionWarnings(read("HairSample_Male.vrm"), "it")).toEqual([]);
     expect(permissionWarnings(read("Seed-san.vrm"), "it")).toEqual(["Please credit the maker of it: VirtualCast, Inc."]);
+  });
+});
+
+describe("loskoppelen", () => {
+  const bind = { node: 1, index: 0, weight: 1 };
+  const json = () => ({
+    nodes: [{ mesh: 0 }, { mesh: 1, skin: 0, children: [2] }, {}],
+    meshes: [{ primitives: [{ attributes: { POSITION: 0 }, material: 0 }] }, { primitives: [{ attributes: { POSITION: 0 }, material: 0 }] }],
+    extensions: {
+      VRMC_vrm: {
+        expressions: { preset: { happy: { morphTargetBinds: [{ ...bind, node: 0 }, bind] } } },
+        firstPerson: { meshAnnotations: [{ node: 1, type: "both" }] },
+      },
+      VRMC_springBone: { springs: [{ joints: [{ node: 2 }] }] },
+    },
+  });
+  const figure = { bones: [0, 1, 2].map((node) => ({ node })), surfaces: [{ material: 0 }, { material: 0 }] } as unknown as Figure;
+  test("uitdrukkingen verliezen alleen de verwijzing naar het weggelaten deel, zwaaiende botten blijven", () => {
+    const file = json();
+    detach(file, figure, new Set([1]));
+    expect(file.nodes).toEqual([{ mesh: 0 }, { children: [2] }, {}]);
+    expect(file.extensions.VRMC_vrm.expressions.preset.happy.morphTargetBinds).toEqual([{ ...bind, node: 0 }]);
+    expect(file.extensions.VRMC_vrm.firstPerson.meshAnnotations).toEqual([]);
+    expect(file.extensions.VRMC_springBone).toEqual(json().extensions.VRMC_springBone);
   });
 });
 
