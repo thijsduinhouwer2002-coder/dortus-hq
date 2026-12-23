@@ -62,3 +62,30 @@ Waarom: gratis gebruikers zijn onze grootste groep (1.317 downloads) en het vers
 
 ## De grootste hefboom (GOK)
 Gumroad toont ons nog niet in zijn eigen winkelzoeker (Discover). Op 22 dec stond het saldo op $97.24, en $100 is nodig. **Eén gewone kaartverkoop is genoeg; via onze PayPal-koppeling telt niet mee** (`m58-discover-2312.md`). Daarna volgt een controle van gemiddeld 3 weken, zonder garantie. Omzet bepaalt daar de plek en Gumroad houdt 30% van zo'n verkoop. Niet zelf kopen en niet via bekenden: dat kan de controle laten mislukken.
+
+## Vervolg 23:50 NL: kassa van Pro 15 keer geopend, 0 verkocht
+**Er is geen fout in de kassa gevonden. De teller betekent sinds 16 dec iets anders.**
+
+| Periode | Kassa geopend | Afgerond | Waarvan betaald |
+|---|---|---|---|
+| 2 dec tot 16 dec 18:00 | 63 | 10 | 4 (rest $0 met code) |
+| 17 tot 21 dec | 15 | 0 | 0 |
+
+- **Wat er op 16 dec veranderde (GEZIEN in `commercie/geplaatst.md`):** om 18:00 haalden we op dortus.com `wanted=true` uit 41 koopknoppen op 12 pagina's. Voor die tijd opende een klik (ook van bots en van onszelf) meteen de kassa, nu eerst de productpagina. Oude en nieuwe cijfers zijn dus niet eerlijk te vergelijken. Begin met tellen op 17 dec. Dezelfde dag gingen de upsells aan en weer uit en kregen alle producten een nieuwe titel.
+- **Toeval?** Bij het oude betaalde tempo (4 op 63) is 0 op 15 zo'n 37% kans. Bij alle afgeronde bestellingen (10 op 63) zo'n 7%. Toeval kan dus goed, bewezen is het niet. Met 0 op 15 kan het echte percentage nog overal tussen 0 en 18% liggen. Pas bij 45 openingen zonder verkoop is het bij het oude tempo echt verdacht (kans 5%).
+- **Verlopen kortingscode:** tot 21 dec 21:42 stond een verlopen code automatisch aan en zag Gumroad er in de voorvertoning uit met "Sorry, the discount code ... inactive". Die code verliep op 6 dec; op 10, 12 en 16 dec werd er wel verkocht. Het kan kopers hebben afgeschrikt (GOK), maar het verklaart de stilte niet alleen.
+- **Zelf nagelopen op telefoonmaat, tot vlak voor betalen (GEZIEN):** niets schuift buiten beeld, korting komt vanzelf, PayPal en betaalknop staan er. Alleen het land gekozen, niets ingevuld. De echte betaling is niet getest.
+
+| Land | Totaal Pro Personal met XMAS30 |
+|---|---|
+| VS, Brazilië | $13.30 |
+| Japan, Zuid-Korea | $14.63 |
+| Duitsland | $15.83 |
+| VK | $15.96 |
+| Nederland | $16.09 |
+
+De knop zegt $13.30, een Europeaan betaalt tot 21% meer. Dat staat al op de pagina ("excluding tax"), dus geen fout, wel een moment waarop iemand kan afhaken (GOK).
+- **Voor de teller:** deze ronde één keer de kassa met product geopend, en één keer leeg. Met de keer hierboven dus 2 eigen openingen op 23 dec; trek die eraf.
+
+## Koopknoppen op dortus.com
+81 pagina's met een winkellink op telefoonmaat nagelopen. De fout van Click Cuts zat nergens anders in de bovenste knop. Click Cuts staat live sinds 23:26 NL (dortus #135). Klaar in dortus #136: Koreaanse en twee Chinese avatarpagina's (eerste winkelknop stond 2400 tot 2800 pixels diep) en de onderste bundelknop van Click Bind. Click Bind, de bundel en Split Pro hebben geen versies, dus daar hoeft geen `option=` in de link.
