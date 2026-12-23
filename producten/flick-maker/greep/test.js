@@ -2,7 +2,7 @@
 import { ontwerp, naarSTL } from '../kern/index.js';
 import { doorsnede } from '../kern/toetsen.js';
 import { leesSTL } from '../kern/stl.js';
-import { maakGreep, kokerUit, STIJLEN } from './index.js';
+import { maakGreep, kokerUit, STIJLEN, HAND } from './index.js';
 import { toets } from './toets.js';
 
 const kies = process.argv.slice(2).filter((a) => STIJLEN.includes(a)); // node test.js snel hart bot: alleen die twee
@@ -33,7 +33,7 @@ for (const stijl of kies.length ? kies : STIJLEN) for (const n of Object.keys(KO
     const g = maakGreep({ stijl, hand: KOKERS[n][0], naam: 'EMMA', koker: kern(n).k, cel }), stl = naarSTL(g.delen), geg = gegevens(g, n), r = toets(stl, geg);
     if (stijl === 'ridder' && n === 'volwassen kling') bewaar = { g, geg };
     const m = r.metingen;
-    klaar(!r.fouten.length, `${stijl}, ${n}: ${f1(m.maat)} mm, wand ${f1(m.wand)}, bus ${f1(m.bus)}, passing ${f1(m.krap)}, steil ${f1(m.steil)} mm2, voet ${f1(m.voet)} mm2, hand ${f1(m.lang)} lang ${f1(m.omtrek)} rond, letter ${g.maten.letter} mm, ${(stl.length / 1e6).toFixed(1)} MB, ${((Date.now() - t) / 1000).toFixed(1)} s${r.fouten.length ? `  >> ${r.fouten.join('; ')}` : ''}`);
+    klaar(!r.fouten.length, `${stijl}, ${n}: ${f1(m.maat)} mm, wand ${f1(m.wand)}, bus ${f1(m.bus)}, passing ${f1(m.krap)}, steil ${f1(m.steil)} mm2, voet ${f1(m.voet)} mm2, hand ${f1(m.lang)} lang ${f1(m.omtrek)} rond (langs elk letterrandje ${f1(m.randjes)}), letter ${g.maten.letter} mm, ${(stl.length / 1e6).toFixed(1)} MB, ${((Date.now() - t) / 1000).toFixed(1)} s${r.fouten.length ? `  >> ${r.fouten.join('; ')}` : ''}`);
   } catch (e) { klaar(false, `${stijl}, ${n}: ${e.message}`); }
 }
 
@@ -44,6 +44,7 @@ const { g, geg } = bewaar, D = g.delen[0].driehoeken, hoog = g.maten.hoog;
 const net = (d) => naarSTL([{ driehoeken: d }]), punt = (f) => { const m = new Map(); return D.map((p) => m.get(p) ?? m.set(p, f(p)).get(p)); };
 const blokje = (x, y, z, r) => { const h = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => [x + (i & 1 ? r : -r), y + (i & 2 ? r : -r), z + (i & 4 ? r : -r)]); return [0, 2, 1, 1, 2, 3, 4, 5, 6, 5, 7, 6, 0, 1, 4, 1, 5, 4, 2, 6, 3, 3, 6, 7, 0, 4, 2, 2, 4, 6, 1, 3, 5, 3, 7, 5].map((i) => h[i]); };
 const kapot = {
+  'leeg bestand': [net([]), /leeg/],
   'driehoek weg': [net(D.slice(3)), /niet dicht/],
   'driehoek omgedraaid': [net([D[0], D[2], D[1], ...D.slice(3)]), /niet dicht/],
   'binnenstebuiten': [net(D.flatMap((p, i) => (i % 3 ? [] : [D[i], D[i + 2], D[i + 1]]))), /binnenstebuiten/],
@@ -64,6 +65,15 @@ for (const [n, [stl, reden]] of Object.entries(kapot)) { const r = toets(stl, ge
   klaar(q.fouten.some((x) => /overhang|lucht/.test(x)), `kapot model afgekeurd, zonder 45 graden regel: ${q.fouten.join('; ').slice(0, 110) || 'NIET GEZIEN'}`);
   const k = toets(naarSTL(maakGreep({ stijl: 'ridder', hand: 'kind', koker: kern('kind kling').k, cel: 0.7 }).delen), { ...gegevens(maakGreep({ stijl: 'ridder', hand: 'kind', koker: kern('kind kling').k, cel: 1 }), 'kind kling'), hand: 'volwassen' });
   klaar(k.fouten.some((x) => /handvat/.test(x)), `kindermaat afgekeurd voor volwassene: ${k.fouten.join('; ').slice(0, 110) || 'NIET GEZIEN'}`);
+}
+{ // echt te dikke handvatten, verder heel: alleen de handmaat mag erop zakken
+  const dik = (basis, erbij) => { HAND.proef = { ...HAND[basis], a: HAND[basis].a + erbij, b: HAND[basis].b + erbij }; };
+  for (const [basis, n, erbij, naam] of [['volwassen', 'volwassen kling', 1.2, ''], ['volwassen', 'volwassen kling', 1.2, 'SEM'], ['volwassen', 'volwassen kling', 4, ''], ['kind', 'kind kling', 1.2, '']]) {
+    dik(basis, erbij);
+    const d = maakGreep({ stijl: 'ridder', hand: 'proef', naam, koker: kern(n).k, cel: 0.7 }), r = toets(naarSTL(d.delen), gegevens(d, n));
+    klaar(r.fouten.length === 1 && /mm rond, past niet/.test(r.fouten[0]), `te dikke greep afgekeurd, ${basis} ${erbij} mm dikker per kant${naam && ` met ${naam}`}: ${r.fouten.join('; ') || `NIET GEZIEN (${f1(r.metingen.omtrek)})`}`);
+  }
+  delete HAND.proef;
 }
 for (const [n, k] of Object.entries({ 'veel te lange naam': { naam: 'ALEXANDER MAXIMILIAAN' }, 'onbekend teken': { naam: 'A@B' }, 'wand 0,8': { wand: 0.8 }, 'zonder koker': { koker: null }, 'onbekende greep': { stijl: 'x' }, 'koker breder dan het bed aankan': { koker: { omtrek: [[-70, -70], [70, -70], [70, 70], [-70, 70]] } } })) {
   let m; try { maakGreep({ stijl: 'ridder', koker: kern('volwassen kling').k, cel: 1, ...k }); } catch (e) { m = e.message; }
