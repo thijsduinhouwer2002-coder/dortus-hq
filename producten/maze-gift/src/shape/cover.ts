@@ -51,7 +51,7 @@ function wrapName(shop: Workshop, { cover, front }: Size, name: Vec2[][], middle
 }
 
 /** Een afgeplatte kegel die vanuit de wand naar binnen wijst. */
-function makePin(shop: Workshop, { sleeve, mouth, pinTip, pinReach, pinBase, firstRow, front }: Size): Solid {
+export function makePin(shop: Workshop, { sleeve, mouth, pinTip, pinReach, pinBase, firstRow, front }: Size): Solid {
   const inWall = 0.8;
   const length = sleeve + inWall - pinReach;
   const thick = pinBase + SLOPE * inWall;

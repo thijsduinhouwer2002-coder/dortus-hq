@@ -57,6 +57,10 @@ export class Workshop {
     return this.move(solid, [0, 0, bottom]);
   }
 
+  box(low: Vec3, high: Vec3): Solid {
+    return this.prism([[low[0], low[1]], [high[0], low[1]], [high[0], high[1]], [low[0], high[1]]], low[2], high[2]);
+  }
+
   /** Halve doorsnede als [straal, hoogte], tegen de klok in, rondgedraaid om de z-as. */
   lathe(outline: Vec2[], segments: number): Solid {
     return this.keep(kernel.Manifold.revolve([outline], segments));
