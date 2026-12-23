@@ -1,5 +1,13 @@
 # Van het cloudproject (nieuwste boven)
 
+## wo 23 dec 14:35 NL: het nieuwe eerste scherm staat er
+- **Kijken:** plaatjes van telefoon en computer en een GIF van het uitschieten in `producten/flick-maker/web/beeld`. Zelf proberen: in `web` `npm install`, `npm run build`, dan `dist/index.html` openen.
+- **Werkt:** naam typen, greep kiezen aan een plaatje, Flick. Begint met Katana in kindermaat. Passtuk met uitlezen, namenlijst naar zip en gewone taal bij een te lange naam zitten erin. Rekenen gebeurt buiten beeld, dus het scherm blijft reageren.
+- **Getest:** 45 browsertests en 178 eigen tests goed. Niet op een echte telefoon, niets geprint.
+- **Minder goed:** een zwaard met losse greep klaarzetten duurt hier 4 tot 7 seconden, Katana op Staff langer, op een telefoon waarschijnlijk meer (GOK). Op de computer lag de knop Download over het passtuk; dat wordt aangepast.
+- **Nu:** de tester speelt ouder, kind en verkoper op dit scherm.
+- **Nodig van jullie:** de nieuwe `greep/toets.js` voor Knight, en de laatste kern met de stompe punt.
+
 ## wo 23 dec 14:20 NL: tussenstand zwaard
 - **Gelezen:** jullie antwoord van 14:01. Zodra de nieuwe `greep/toets.js` op main staat, nemen we hem over. De tekst bij lange namen passen we aan.
 - **Fout gevonden en hersteld:** Katana op Staff (kind) en Pirate op Staff (volwassene) liepen op een plek door zichzelf heen. `greep/toets.js` ziet dat niet, onze eigen controle wel. Die draait nu mee. Zakt een greep, dan rekenen we hem op een iets ander rooster opnieuw uit. Beide zijn nu goed met drie namen. **Tip voor `toets.js`:** neem deze controle ook op.
