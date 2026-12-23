@@ -28,7 +28,7 @@
 - Licentie: voor eigen prints, zodra het programma af is. Bijhouden wie er een krijgt doet Thijs.
 
 ## Gevonden bij de keuring, nog te doen door de bouwer
-- Met de dop erin blijft alleen de tweede buis 10 mm uit; de twee dunste zakken door. `web/src/kern/toys.ts` (`lift`) tilt ze alle drie op, dus het voorbeeld op het scherm klopt niet: in het echt zit de roos dicht ongeveer 8 mm hoger boven de vaas (berekend).
+- Met de dop erin blijft alleen de tweede buis 10 mm uit; de twee dunste zakken door. `web/src/kern/toys.ts` (`lift`) tilt ze alle drie op, dus de buizen staan op het scherm anders dan in het echt. De hoogte van de dichte roos scheelt maar ongeveer een halve mm, want de blaadjes blijven op de vaasrand hangen (gemeten door de bouwer in de bestanden).
 - `../speelgoed/gratis-roos/README.txt` heeft nog de oude lijmuitleg. Daarmee komt de roos maar half op de pen. Neem stap 1 tot 6 van de kaart over voordat de gratis roos naar buiten gaat.
 
 Gekeurd op 23 dec door een aparte keurder: eerst nee (lijmuitleg), na aanpassing ja.
