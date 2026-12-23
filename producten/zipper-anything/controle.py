@@ -1,0 +1,264 @@
+"""Toetsen voor Zipper Anything. Draai met: python controle.py (met bpy) of blender -b -P controle.py"""
+import math
+import os
+import sys
+import tempfile
+import traceback
+
+import bpy
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HIER)
+import zipper_anything as za  # noqa: E402
+from zipper_anything import make, nodes  # noqa: E402
+
+fout = []
+
+
+def leeg():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    if not hasattr(bpy.types.Scene, "zipper_anything"):
+        za.register()
+
+
+def goed(naam, ok, extra=""):
+    print(("goed  " if ok else "FOUT  ") + naam, extra)
+    if not ok:
+        fout.append(naam)
+
+
+def bol(**k):
+    bpy.ops.mesh.primitive_uv_sphere_add(**k)
+    return bpy.context.object
+
+
+def rits(**k):
+    st = bpy.context.scene.zipper_anything
+    for a, b in k.items():
+        setattr(st, a, b)
+    try:
+        r = bpy.ops.zipper.add()
+    except RuntimeError as e:
+        return None, str(e)
+    return (bpy.context.active_object if r == {"FINISHED"} else None), str(r)
+
+
+def punten(ob, stand):
+    """Plaats van alle punten van het model zelf bij een stand van de schuiver."""
+    nodes.put(nodes.modifier(ob), "Open", stand)
+    ob.update_tag()
+    dg = bpy.context.evaluated_depsgraph_get()
+    dg.update()
+    me = ob.evaluated_get(dg).to_mesh()
+    return [v.co.copy() for v in me.vertices], me
+
+
+def t_basis():
+    leeg()
+    ob = bol()
+    voor = [tuple(v.co) for v in ob.data.vertices]
+    n, w = rits()
+    goed("bol krijgt een rits", n is not None and make.TAG in n, w)
+    goed("origineel verborgen en ongewijzigd", ob.hide_render and [tuple(v.co) for v in ob.data.vertices] == voor)
+    dicht, _ = punten(n, 0.0)
+    goed("dicht = vorm van het origineel", max(abs(p.length - 1) for p in dicht) < 0.2)
+    op, _ = punten(n, 1.0)
+    goed("open beweegt echt", max((a - b).length for a, b in zip(dicht, op)) > 0.15)
+    goed("geen kapotte getallen", all(math.isfinite(x) for p in op for x in p))
+    bpy.ops.zipper.animate()
+    ad = n.animation_data
+    goed("animatie staat erop", ad is not None and ad.action is not None)
+    bpy.context.scene.frame_set(1)
+    a = nodes.read(nodes.modifier(n), "Open")
+    bpy.context.scene.frame_set(73)
+    b = nodes.read(nodes.modifier(n), "Open")
+    goed("animatie loopt van 0 naar 1", a < 0.01 and b > 0.99, (a, b))
+    m, w = rits(teeth="PLASTIC")
+    goed("bijwerken houdt animatie en geeft geen dubbele", m is not None and m.animation_data and
+         m.animation_data.action and sum(make.TAG in o for o in bpy.data.objects) == 1, w)
+    bpy.context.scene.frame_set(1)
+    c = nodes.read(nodes.modifier(m), "Open")
+    bpy.context.scene.frame_set(73)
+    goed("animatie werkt na bijwerken", c < 0.01 and nodes.read(nodes.modifier(m), "Open") > 0.99)
+    k = len(bpy.data.objects)
+    goed("kopie als gewoon model", bpy.ops.zipper.freeze() == {"FINISHED"} and len(bpy.data.objects) == k + 1 and
+         len(bpy.context.object.data.polygons) > len(m.data.polygons) and not bpy.context.object.modifiers)
+    bpy.context.view_layer.objects.active = m
+    bpy.ops.zipper.remove()
+    goed("rits eraf geeft origineel terug", not ob.hide_render and not ob.hide_get() and
+         bpy.context.active_object == ob and not any(make.TAG in o or make.INSIDE in o for o in bpy.data.objects))
+
+
+def t_bewaren():
+    leeg()
+    bol()
+    n, _ = rits()
+    bpy.ops.zipper.animate()
+    naam = n.name
+    pad = os.path.join(tempfile.mkdtemp(), "rits.blend")
+    bpy.ops.wm.save_as_mainfile(filepath=pad)
+    bpy.ops.wm.open_mainfile(filepath=pad)
+    n = bpy.data.objects[naam]
+    bpy.context.scene.frame_set(73)
+    goed("opslaan en openen houdt de animatie", nodes.read(nodes.modifier(n), "Open") > 0.99)
+    bpy.context.view_layer.objects.active = n
+    m, w = rits(metal="SILVER")
+    goed("bijwerken na openen", m is not None, w)
+
+
+def t_schaal():
+    maten = []
+    for schaal in ((1, 1, 1), (0.01, 0.01, 0.01), (250, 250, 250), (1, 2, 0.5), (-1, 1, 1)):
+        leeg()
+        ob = bol()
+        ob.scale = schaal
+        ob.rotation_euler = (0.3, 0.2, 0.1)
+        ob.location = (12, -7, 3)
+        bpy.context.view_layer.update()
+        n, w = rits(where="FRONT")
+        if n is None:
+            goed("schaal %s" % (schaal,), False, w)
+            continue
+        mod = nodes.modifier(n)
+        g = max(abs(x) for x in schaal)
+        maten.append(nodes.read(mod, "Length") / g)
+        doos = [n.matrix_world @ v.co for v in n.data.vertices]
+        mid = sum(doos, doos[0] * 0) / len(doos)
+        goed("schaal %s zit op zijn plek" % (schaal,), (mid - ob.location).length < g, round(maten[-1], 3))
+    goed("rits even groot bij elke gelijke schaal", max(maten[:3]) - min(maten[:3]) < 0.02 * maten[0], maten[:3])
+
+
+def t_soorten():
+    leeg()
+    bpy.ops.object.text_add()
+    t = bpy.context.object
+    t.data.extrude = 0.2
+    n, w = rits()
+    goed("tekst", n is not None, w)
+    for naam, maak in (("kubus", bpy.ops.mesh.primitive_cube_add), ("ring", bpy.ops.mesh.primitive_torus_add),
+                       ("aap", bpy.ops.mesh.primitive_monkey_add), ("kegel", bpy.ops.mesh.primitive_cone_add),
+                       ("vlak", bpy.ops.mesh.primitive_plane_add), ("cilinder", bpy.ops.mesh.primitive_cylinder_add),
+                       ("metabal", bpy.ops.object.metaball_add)):
+        leeg()
+        maak()
+        n, w = rits()
+        goed(naam, n is not None, w)
+
+
+def t_lijnen():
+    leeg()
+    bpy.ops.curve.primitive_bezier_curve_add()
+    c = bpy.context.object
+    c.scale = (3, 3, 3)
+    bpy.context.view_layer.update()
+    n, w = rits()
+    goed("losse rits langs een curve", n is not None and n.get("uz_loose"), w)
+    m, w = rits(slider="RING")
+    goed("losse rits bijwerken", m is not None and m.get("uz_loose"), w)
+    leeg()
+    ob = bol()
+    bpy.ops.curve.primitive_bezier_curve_add(location=(0, -1.3, 0), rotation=(math.pi / 2, 0, 0))
+    bpy.context.object.scale = (0.6,) * 3
+    ob.select_set(True)
+    bpy.context.view_layer.update()
+    n, w = rits()
+    goed("curve op een model", n is not None and "uz_line" in n and make.original_of(n) == ob, w)
+    lang = nodes.read(nodes.modifier(n), "Length")
+    m, w = rits(width=0.8)
+    goed("bijwerken houdt de eigen lijn", abs(nodes.read(nodes.modifier(m), "Length") - lang) < 0.02 * lang, w)
+    # gekozen randen op een open koker, met open bovenkant
+    leeg()
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, end_fill_type="NOTHING")
+    ob = bpy.context.object
+    for e in ob.data.edges:
+        a, b = (ob.data.vertices[i].co for i in e.vertices)
+        e.select = False
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_mode(type="EDGE")
+    bpy.ops.mesh.select_all(action="DESELECT")
+    bpy.ops.object.mode_set(mode="OBJECT")
+    ob.data.edges.foreach_set("select", [False] * len(ob.data.edges))
+    e = next(e for e in ob.data.edges if abs(ob.data.vertices[e.vertices[0]].co.z - ob.data.vertices[e.vertices[1]].co.z) > 1)
+    e.select = True
+    bpy.ops.object.mode_set(mode="EDIT")
+    try:
+        bpy.ops.zipper.edges()
+        goed("een enkele rand geeft uitleg", False)
+    except RuntimeError as err:
+        goed("een enkele rand geeft uitleg", "row of edges" in str(err))
+    bpy.ops.mesh.subdivide(number_cuts=6)
+    st = bpy.context.scene.zipper_anything
+    st.ends, st.inside = "OPEN", "NONE"
+    goed("gekozen randen", bpy.ops.zipper.edges() == {"FINISHED"})
+    n = bpy.context.object
+    p, me = punten(n, 1.0)
+    boven = [q for q in p if q.z > 0.98]
+    goed("open bovenkant gaat uit elkaar", len(boven) > 10)
+
+
+def t_binnen():
+    leeg()
+    bpy.ops.mesh.primitive_monkey_add(location=(9, 9, 9))
+    aap = bpy.context.object
+    ob = bol(radius=2)
+    n, w = rits(inside="OBJECT")
+    goed("zonder gekozen voorwerp komt er uitleg", n is None and "Pick an object" in w, w[:80])
+    n, w = rits(inside="OBJECT", inside_object=aap)
+    kind = [c for c in n.children if make.INSIDE in c]
+    bpy.context.view_layer.update()
+    ver = max((kind[0].matrix_world @ v.co).length for v in kind[0].data.vertices)
+    goed("eigen voorwerp past erin", len(kind) == 1 and ver < 2, round(ver, 2))
+    goed("voorwerp zelf blijft staan", tuple(aap.location) == (9, 9, 9))
+    n, w = rits(inside="NONE")
+    goed("leeg van binnen", not n.children, w)
+    bpy.ops.zipper.remove()
+    goed("voorwerp bestaat nog na verwijderen", aap.name in bpy.data.objects and len(aap.data.vertices) > 0)
+    del ob
+
+
+def t_kapot():
+    leeg()
+    me = bpy.data.meshes.new("niets")
+    ob = bpy.data.objects.new("niets", me)
+    bpy.context.collection.objects.link(ob)
+    bpy.context.view_layer.objects.active = ob
+    n, w = rits()
+    goed("leeg model geeft uitleg", n is None and "no surface" in w, w[:80])
+    leeg()
+    ob = bol()
+    ob.scale = (0, 0, 0)
+    bpy.context.view_layer.update()
+    n, w = rits()
+    goed("schaal nul geeft uitleg", n is None and "Error" in w, w[:80])
+    leeg()
+    ob = bol()
+    ob.name = "Ünïcode \"naam\" \\ met 'tekens' en een heel erg lange staart die niet past in 63"
+    n, w = rits()
+    goed("rare naam", n is not None, w)
+    bpy.ops.zipper.animate()
+    leeg()
+    ob = bol()
+    ob.modifiers.new("s", "SUBSURF")
+    n, w = rits()
+    goed("model met bewerker erop", n is not None and len(ob.modifiers) == 1, w)
+    bpy.data.objects.remove(ob)
+    n2, w = rits()
+    goed("origineel weggegooid geeft uitleg", n2 is None and "original" in w, w[:80])
+    bpy.ops.zipper.remove()
+    leeg()
+    bpy.ops.object.light_add()
+    goed("lamp: knop staat uit", not bpy.ops.zipper.add.poll())
+
+
+for toets in (t_basis, t_bewaren, t_schaal, t_soorten, t_lijnen, t_binnen, t_kapot):
+    if len(sys.argv) > 1 and toets.__name__ in ("",):
+        continue
+    try:
+        toets()
+    except Exception:
+        traceback.print_exc()
+        fout.append(toets.__name__)
+        print("FOUT  " + toets.__name__)
+print("\nBlender", bpy.app.version_string, "| FOUT: %d" % len(fout), fout)
+sys.stdout.flush()
+os._exit(1 if fout else 0)
