@@ -92,7 +92,9 @@ async function bewaar(page, als) {
   for (const in_ of VREEMD) {
     await typ(c.page, in_);
     const s = await staat(c.page);
-    meld(s.uitleg !== "", `"${in_}" geeft uitleg`, `veld: "${s.veld}", uitleg: "${s.uitleg}", download ${s.uit ? "uit" : "aan"}`);
+    // Alles blijft staan, of er staat bij wat er niet kan. Nooit stilletjes iets weglaten.
+    const heel = in_.trim() !== "" && s.veld.trim() === in_.trim().toUpperCase();
+    meld(heel || s.uitleg !== "", `"${in_}" blijft heel of geeft uitleg`, `veld: "${s.veld}", uitleg: "${s.uitleg}", download ${s.uit ? "uit" : "aan"}`);
   }
   await c.page.locator("#name").fill("Christopher-Alexander van den Berg");
   await c.page.waitForTimeout(500);
