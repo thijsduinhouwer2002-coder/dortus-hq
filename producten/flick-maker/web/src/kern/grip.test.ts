@@ -31,6 +31,18 @@ describe("loose grips", () => {
     expect(makeGrip(flick.grip!, false).file).not.toEqual(makeGrip({ ...flick.grip!, name: "" }, false).file);
   }, 30_000);
 
+  test("the letters on the grip get their own color, on both sides", () => {
+    const { part } = makeGrip(build(base).grip!, false);
+    const [[from, to]] = part.accent as [[number, number]];
+    expect(to).toBe(part.indices.length);
+    expect(to - from).toBeGreaterThan(300);
+    expect(part.accentColor).not.toBe(part.color);
+    const depth = Array.from(part.indices.subarray(from, to), (i) => part.positions[i * 3 + 1]!);
+    expect(Math.min(...depth)).toBeLessThan(-10);
+    expect(Math.max(...depth)).toBeGreaterThan(10);
+    expect(makeGrip(build({ ...base, text: "" }).grip!, false).part.accent).toEqual([]);
+  }, 30_000);
+
   test("the inspection notices a grip that is made for another handle", () => {
     const thin = build({ ...base, size: "small" }).grip!, wide = build({ ...base, size: "large" }).grip!;
     expect(makeGrip({ ...thin, handle: wide.handle }, true).faults).not.toEqual([]);
