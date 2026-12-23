@@ -41,6 +41,11 @@ test("reads names from lines, commas and a spreadsheet", () => {
   expect(names("Emma\nNoah\r\n\r\n  Zoë  \n")).toEqual(["Emma", "Noah", "Zoë"]);
   expect(names("Emma, Noah; Zoë")).toEqual(["Emma", "Noah", "Zoë"]);
   expect(names("Emma\tNoah")).toEqual(["Emma", "Noah"]);
+  expect(names("Emma, Noah,\nZoë; Liam")).toEqual(["Emma", "Noah", "Zoë", "Liam"]);
+  expect(names("Emma\t2 pcs\n\tNoah\t1")).toEqual(["Emma", "Noah"]);
+  expect(names("1. Emma\n2) Noah\n- Mila\n• Sem\n-Bo\n2 Fast")).toEqual(["Emma", "Noah", "Mila", "Sem", "-Bo", "2 Fast"]);
+  expect(names("Emma\nemma\nEmma")).toEqual(["Emma", "emma", "Emma"]);
+  expect(names("\ufeffEm\u200bma\nAnne–Fleur\n\u00a0Zoe\u0308\u00a0")).toEqual(["Emma", "Anne-Fleur", "Zoë"]);
   expect(names('"Emma"\nMila,,\nO’Neill\n')).toEqual(["Emma", "Mila", "O'Neill"]);
   expect(names(" \n\t\n")).toEqual([]);
 });

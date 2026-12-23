@@ -10,19 +10,32 @@ export type NameLine = {
   problem: string;
 };
 
-/** Leest een geplakte lijst: één naam per regel, of alles op één regel met komma's ertussen. */
+/**
+ * Leest een geplakte lijst: namen onder elkaar of met komma's ertussen, ook uit een rekenblad of genummerd.
+ * Een komma kan niet op een greep, dus die scheidt altijd twee namen. Dubbele namen blijven dubbel staan.
+ */
 export function readNames(pasted: string): NameLine[] {
-  let lines = pasted.split(/[\r\n]+/).filter((line) => line.trim() !== "");
-  if (lines.length === 1) lines = lines[0]!.split(/[,;\t]/);
-  return lines.map(tidyName).filter((name) => name !== "").map((name) => ({ name, problem: problemWith(name) }));
+  const lines = pasted.split(/[\r\n]+/).filter((line) => line.trim() !== "");
+  const names = lines.flatMap((line) => {
+    // In een rekenblad staat de naam vooraan en daarachter vaak een aantal of adres.
+    const cells = lines.length > 1 && line.includes("\t") ? [line.split("\t").find((cell) => cell.trim() !== "")!] : line.split("\t");
+    return cells.flatMap((cell) => cell.split(/[,;]/));
+  });
+  return names.map(tidyName).filter((name) => name !== "").map((name) => ({ name, problem: problemWith(name) }));
 }
 
-function tidyName(line: string): string {
-  // Wie uit een rekenblad plakt, krijgt soms aanhalingstekens om de naam en lege kolommen erachter.
-  const cell = line.replace(/\s+/g, " ").trim().replace(/[,;\s]+$/, "");
-  const quoted = /^"(.*)"$/.exec(cell);
-  // Tekstverwerkers maken van een ' een kromme, en die kent de kern niet.
-  return (quoted ? quoted[1]!.replaceAll('""', '"') : cell).replace(/[‘’]/g, "'").normalize("NFC").trim();
+function tidyName(text: string): string {
+  return text
+    .replace(/[\u200b-\u200d\u2060\ufeff]/g, "")
+    .replace(/["“”„]/g, "")
+    // Tekstverwerkers maken van een ' en een - een ander teken, en dat kent de kern niet.
+    .replace(/[‘’]/g, "'")
+    .replace(/[‐-–]/g, "-")
+    .replace(/\s+/g, " ")
+    .trim()
+    // Een nummer of streepje van een lijst hoort niet bij de naam.
+    .replace(/^(?:\d{1,3}[.)]|[-*•·]) +/, "")
+    .normalize("NFC");
 }
 
 /** Een letter stil weglaten mag hier niet: de verkoper ziet de twintig namen niet één voor één op het scherm. */
