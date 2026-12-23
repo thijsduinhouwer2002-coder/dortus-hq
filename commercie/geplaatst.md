@@ -1076,3 +1076,4 @@ Ronde 18 mail 6 (Joey Carlino, affiliate) VERSTUURD do 17 dec 17:00 NL (Gmail Ve
 - 23 dec 20:09 NL YouTube INGEPLAND: lange film actiefiguur (robot) ma 28 dec 16:00, utm yt-lang-figuur, eigen muziek, gekeurd 8 (D30).
 - 23 dec 20:28 NL Google Search Console: opname aangevraagd voor zes pagina's (bone-heat-gids, /click-bind/, /click-joints/vroid/, kogelgewricht-gids, /click-joints/free/, /click-cuts/); sitemap opnieuw ingediend. /click-joints/ en articulated-figure-gids stonden er al in. Nakijken op 30 dec.
 - 23 dec 20:30 NL YouTube Short Knie LIVE: https://www.youtube.com/shorts/auF7GxdMjmw (utm yt-knie-2312, eigen muziek, geen stem, geen AI-label nodig). Gecontroleerd 20:38: PUBLISHED, oembed.
+- 23 dec 20:42 NL YouTube Short Schaal (24 dec 16:00) op CONCEPT gezet: zelfde paarse sjabloon als Knie, en Thijs vindt dat te veel op AI-werk lijken. Knie blijft staan (Thijs).
