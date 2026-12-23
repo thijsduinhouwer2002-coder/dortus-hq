@@ -19,7 +19,7 @@ export type Vorm = keyof typeof VORMEN;
 export const GAP: Record<FitId, number> = { tight: 0.3, normal: 0.4, loose: 0.5 };
 
 /** Zo ver blijven de delen op het scherm van klemmen af, in mm speling. */
-const ALMOST = 0.02;
+export const ALMOST = 0.02;
 const { voet: CAP_PLATE, pen: CAP_PLUG } = DOPMATEN;
 
 export class NameTooLong extends Error {}
@@ -70,7 +70,7 @@ export function assemble(made: Design, { colors, handleColor, named, skipped }: 
   tip.accentColor = "#fff6e0";
 
   const turn = turnToFront(handle);
-  const [asideX, asideY] = made.dopVerschuiving as [number, number];
+  const [asideX, asideY] = (made.dopVerschuiving ?? [0, 0]) as [number, number];
   const lift = CAP_PLUG + 0.2;
   return {
     print: { parts },

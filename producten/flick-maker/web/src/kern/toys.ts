@@ -1,9 +1,12 @@
 import { maakRoos, NaamTeLang } from "../../../speelgoed/roos/index.js";
-import { toets } from "../../../speelgoed/roos/toets.js";
+import { lijnOp, toetsDeel } from "../../../speelgoed/roos/toets.js";
+import { maakToverstaf, NaamTeLang as StafNaamTeLang } from "../../../speelgoed/toverstaf/index.js";
+import { houding } from "../../../kern/spiraal.js";
+import { DOPMATEN } from "../../../kern/ontwerp.js";
 import { naarSTL } from "../../../kern/stl.js";
 import { checkModel, type Matrix } from "../check";
-import { assemble, colorLast, GAP, NameTooLong, readable, toPart, type Point } from "./core";
-import type { Flick, Options, Shape } from "./types";
+import { ALMOST, assemble, colorLast, GAP, NameTooLong, readable, toPart, type Design, type Point } from "./core";
+import type { Flick, HandId, Options, Shape } from "./types";
 
 export { GAP, NameTooLong } from "./core";
 export { fitTest, gapFromTest } from "./fit-test";
@@ -18,6 +21,10 @@ export const shapes: Shape[] = [
     id: "rose", name: "Rose",
     icon: "M12 2.5c3.6 0 6 2 6 4.6 0 3-2.6 5.2-5.3 5.5v2.6l3.4-1.9c.2 2.2-1.1 3.6-3.4 3.9V22h-1.4v-4.8c-2.3-.3-3.6-1.7-3.4-3.9l3.4 1.9v-2.6C8.6 12.3 6 10.1 6 7.1c0-2.6 2.4-4.6 6-4.6z",
   },
+  {
+    id: "wand", name: "Magic wand",
+    icon: "M15.5 2.5l1.7 3.4 3.8.55-2.75 2.7.65 3.8-3.4-1.8-3.4 1.8.65-3.8-2.75-2.7 3.8-.55zM11 11.5l1.5 1.5-8 8-1.5-1.5z",
+  },
 ];
 
 export type ToyFile = { what: string; bytes: Uint8Array<ArrayBuffer> };
@@ -30,76 +37,146 @@ export type Toy = Flick & {
 
 /** Fijnheid van het rekenrooster in mm, voor het bestand en voor het voorbeeld op het scherm. */
 const FINE = 0.5, ROUGH = 0.8;
-/** Hier liggen de losse delen op het printbed, met de buizen in het midden. */
-const PLACE: Record<string, [number, number]> = { Vase: [-54, 0], Rose: [0, 58], Pin: [0, -30] };
-/** De bloem en de pen zitten met deze ruimte op de steel, in mm per kant. Daar komt lijm tussen. */
+/** Wat je lijmt, heeft deze ruimte per kant. */
 const GLUE = 0.15;
 
-/** `size` telt niet mee: de maat volgt uit de hand. */
+type Solid = { naam: string; driehoeken: Point[] };
+/** Een los deel naast de buizen. */
+type Loose = {
+  deel: Solid & { stand: Matrix };
+  color: string;
+  /** Hier ligt hij op het printbed, met de buizen in het midden. */
+  at: [number, number];
+  /** Gaat mee omhoog met de binnenste buis. */
+  moves: boolean;
+  /** Komt in hetzelfde bestand als de buizen. */
+  withStem?: boolean;
+  /** Negatief waar een letter zit. */
+  letters?: (p: Point) => number;
+  letterColor?: string;
+};
+/** Alles waarin het ene speelgoed van het andere verschilt. */
+type Plan = {
+  tubes: Design;
+  colors: [string, string];
+  /** Van printstand naar de plek in het speelgoed, voor alle buizen. */
+  stand: Matrix;
+  loose: Loose[];
+  /** Hoever buis `k` omhoog staat en gedraaid is. */
+  place(k: number, extended: number): { up: number; spin: number };
+  /** Hoogte als hij dicht is, in mm. */
+  closed: number;
+  faults(): string[];
+};
+
+const STILL: Matrix = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0];
+
+/** `size` en `grip` tellen niet mee: de maat volgt uit de hand. */
 export function build({ shape, text, second = "", fit, hand = "volwassen", gap = GAP[fit] }: Options, fine = false): Toy {
-  if (shape !== "rose") throw new Error(`Unknown shape: ${shape}`);
-  const first = readable(text), under = readable(second);
-  const skipped = [...new Set([...first.skipped, ...under.skipped])];
-  const made = makeRose(first.name, under.name, hand, gap, fine ? FINE : ROUGH);
+  const plan = plans[shape];
+  if (!plan) throw new Error(`Unknown shape: ${shape}`);
+  const name = readable(text), under = readable(shape === "rose" ? second : "");
+  const made = named(() => plan(name.name, under.name, hand, gap, fine ? FINE : ROUGH));
 
-  const stem = assemble(made.steel, { colors: ["#2c7a3f", "#5cbf62"], named: false, skipped });
-  // De letters krijgen op het scherm een eigen kleur, daarvoor staan ze achteraan.
-  const seen = colorLast(made.vaas.driehoeken as Point[], made.vaas.opLetter as (p: Point) => number, !fine);
-  const loose = [
-    { deel: made.vaas, color: "#f3efe6" },
-    { deel: made.bloem, color: "#d3203f" },
-    { deel: made.pen, color: "#5cbf62" },
-  ].map(({ deel, color }) => {
-    const [x, y] = PLACE[deel.naam]!;
-    return { deel, x, y, part: toPart(deel.naam, color, moved(deel === made.vaas ? seen.corners : deel.driehoeken as Point[], x, y)) };
+  const stem = assemble(made.tubes, { colors: made.colors, named: false, skipped: [...new Set([...name.skipped, ...under.skipped])] });
+  // Hier is de buitenste buis geen handvat maar gewoon een buis. Elke naam mag maar een keer voorkomen.
+  const [outer] = stem.print.parts;
+  outer!.name = "Tube";
+  const loose = made.loose.map((one) => {
+    const { deel, color, at, letters, letterColor } = one;
+    const solid = { naam: deel.naam, driehoeken: moved(deel.driehoeken, ...at) };
+    // De letters krijgen op het scherm een eigen kleur, daarvoor staan ze achteraan.
+    const seen = letters ? colorLast(deel.driehoeken, letters, !fine) : undefined;
+    const part = toPart(deel.naam, color, seen ? moved(seen.corners, ...at) : solid.driehoeken);
+    if (seen && seen.from < seen.corners.length) part.accent = [[seen.from, seen.corners.length]];
+    part.accentColor = letterColor;
+    return { ...one, solid, part };
   });
-  const [vase, rose, pin] = loose as [typeof loose[0], typeof loose[0], typeof loose[0]];
-  if (seen.from < seen.corners.length) vase.part.accent = [[seen.from, seen.corners.length]];
-  vase.part.accentColor = "#c2183a";
-
-  const top = made.steel.maten.schaalLengte + made.maten.rust + made.maten.bloem;
-  const below = -(made.vaas.stand[11] as number);
+  const tubes = made.tubes.delen as Solid[], tubeNames = stem.print.parts.map((part) => part.name).filter((part) => part !== "Cap");
   const parts = [...stem.print.parts, ...loose.map(({ part }) => part)];
-  const file = (...delen: { naam: string; driehoeken: Point[] }[]) => naarSTL(delen) as Uint8Array<ArrayBuffer>;
-  const tubes = () => made.steel.delen as { naam: string; driehoeken: Point[] }[];
-  const placed = ({ deel, x, y }: typeof vase) => ({ naam: deel.naam, driehoeken: moved(deel.driehoeken as Point[], x, y) });
+  const file = (delen: Solid[]) => naarSTL(delen) as Uint8Array<ArrayBuffer>;
+  const capped = tubeNames.length < stem.print.parts.length;
+  const inner = tubeNames.length - 1;
 
-  const toy: Toy = {
+  return {
     ...stem,
     print: { parts },
     pose(extended) {
-      const result = stem.pose(extended), up = result.Tip![11]!;
-      for (const { deel, x, y } of loose) {
-        result[deel.naam] = fromPlate(deel.stand as Matrix, x, y, deel === made.vaas ? 0 : up);
-      }
+      const result: Record<string, Matrix> = capped ? { Cap: stem.pose(extended).Cap! } : {};
+      tubeNames.forEach((part, k) => { result[part] = placed(made.stand, [0, 0], made.place(k, extended)); });
+      for (const { deel, at, moves } of loose) result[deel.naam] = placed(deel.stand, at, moves ? made.place(inner, extended) : { up: 0, spin: 0 });
       return result;
     },
-    file: () => file(...tubes(), ...loose.map(placed)),
+    file: () => file([...tubes, ...loose.map(({ solid }) => solid)]),
     files: () => [
-      { what: "stem", bytes: file(...tubes(), placed(pin)) },
-      { what: "vase", bytes: file(placed(vase)) },
-      { what: "rose", bytes: file(placed(rose)) },
+      { what: "stem", bytes: file([...tubes, ...loose.filter(({ withStem }) => withStem).map(({ solid }) => solid)]) },
+      ...loose.filter(({ withStem }) => !withStem).map(({ solid }) => ({ what: solid.naam.toLowerCase(), bytes: file([solid]) })),
     ],
     faults() {
       const own = checkModel({ parts }, { minClearance: Math.min(gap - 0.002, GLUE) });
-      return [
-        ...Object.entries(toets(made, hand)).flatMap(([part, { fouten }]) => fouten.map((fault) => `${part}: ${fault}`)),
-        ...own.issues.filter(({ severity }) => severity === "error").map(({ message }) => message),
-      ];
+      return [...made.faults(), ...own.issues.filter(({ severity }) => severity === "error").map(({ message }) => message)];
     },
-    closedLength: below + tipUp(stem.pose(0)) + top,
-    openLength: below + tipUp(stem.pose(1)) + top,
+    closedLength: made.closed,
+    openLength: made.closed + made.place(inner, 1).up - made.place(inner, 0).up,
   };
-  return toy;
 }
 
-const tipUp = (pose: Record<string, Matrix>): number => pose.Tip![11]!;
+const plans: Record<string, (naam: string, onder: string, hand: HandId, speling: number, cel: number) => Plan> = {
+  rose(naam, onder, hand, speling, cel) {
+    const { steel, vaas, bloem, pen, maten } = maakRoos({ naam, onder, hand, speling, cel });
+    // Met de dop erin staan de binnenste buizen ook dicht al een stukje omhoog, op de pen van de dop.
+    const lift = DOPMATEN.pen + 0.2, slide = steel.maten.slag - ALMOST / steel.maten.helling;
+    return {
+      tubes: steel, colors: ["#2c7a3f", "#5cbf62"], stand: STILL,
+      loose: [
+        { deel: vaas as Loose["deel"], color: "#f3efe6", at: [-60, 0], moves: false, letters: vaas.opLetter as Loose["letters"], letterColor: "#c2183a" },
+        { deel: bloem as Loose["deel"], color: "#d3203f", at: [0, 58], moves: true },
+        { deel: pen as Loose["deel"], color: "#5cbf62", at: [0, -30], moves: true, withStem: true },
+      ],
+      place: (k, extended) => ({ up: k ? lift + extended * (k * slide - lift) : 0, spin: 0 }),
+      closed: lift + steel.maten.schaalLengte + maten.rust + maten.bloem - vaas.stand[11]!,
+      faults: () => [
+        ...inspect(vaas, { lijn: lijnOp(steel.delen[0], 1.1), van: vaas.koker.van, tot: vaas.koker.tot }, { hand, handvat: maten.handvat }),
+        ...inspect(bloem, { lijn: lijnOp(pen, 6), van: 0, tot: 13 }),
+      ],
+    };
+  },
+  wand(naam, _onder, hand, speling, cel) {
+    const { steel, buizen, handvat, ster, pen, maten } = maakToverstaf({ naam, hand, speling, cel });
+    // Gedraaide buizen lopen ook met hun ribben op elkaar, vandaar twee keer zoveel ruimte tot het klemmen.
+    const most = 1 - (2 * ALMOST) / steel.maten.helling / steel.maten.slag;
+    const round = Array.from({ length: 72 }, (_, i) => [maten.buis * Math.cos((i * Math.PI) / 36), maten.buis * Math.sin((i * Math.PI) / 36)]);
+    return {
+      tubes: steel, colors: ["#e0a93b", "#fff0b8"], stand: buizen.stand as Matrix,
+      loose: [
+        { deel: handvat as Loose["deel"], color: "#6a3fc0", at: [-50, 0], moves: false, letters: handvat.opLetter as Loose["letters"], letterColor: "#ffd76a" },
+        { deel: ster as Loose["deel"], color: "#ffc62e", at: [0, 60], moves: true },
+        { deel: pen as Loose["deel"], color: "#ffe9a3", at: [0, -40], moves: true, withStem: true },
+      ],
+      place(k, extended) {
+        const { omhoog, draai } = houding(steel, k, extended * most);
+        return { up: omhoog, spin: draai };
+      },
+      closed: maten.hoogDicht,
+      faults: () => [
+        ...inspect(handvat, { lijn: round, van: 22, tot: maten.top }, { hand, handvat: maten.handvat }),
+        // De ster en de pen hebben geen rechte koker. Of ze passen, ziet de controle van het hele model.
+        ...inspect(ster, { lijn: round, van: 1, tot: 5 }).filter((fault) => !/: (koker|wand om de koker)/.test(fault)),
+        ...inspect(pen, { lijn: round, van: 1, tot: 5 }).filter((fault) => !/: (koker|wand om de koker)|op het bed$/.test(fault)),
+      ],
+    };
+  },
+};
 
-function makeRose(naam: string, onder: string, hand: "volwassen" | "kind", speling: number, cel: number) {
+function inspect(deel: { naam: string }, koker: { lijn: number[][]; van: number; tot: number }, held?: { hand: HandId; handvat: number[] }): string[] {
+  return toetsDeel(deel, koker, held).fouten.map((fault) => `${deel.naam}: ${fault}`);
+}
+
+function named<T>(work: () => T): T {
   try {
-    return maakRoos({ naam, onder, hand, speling, cel });
+    return work();
   } catch (error) {
-    if (error instanceof NaamTeLang) throw new NameTooLong(error.message);
+    if (error instanceof NaamTeLang || error instanceof StafNaamTeLang) throw new NameTooLong(error.message);
     throw error;
   }
 }
@@ -110,8 +187,10 @@ function moved(corners: Point[], x: number, y: number): Point[] {
   return corners.map((p) => seen.get(p) ?? (seen.set(p, [p[0] + x, p[1] + y, p[2]]), seen.get(p)!));
 }
 
-/** Eerst terug van zijn plek op het bed naar het midden, dan de stand, dan omhoog. */
-function fromPlate(m: Matrix, x: number, y: number, up: number): Matrix {
-  const at = (row: number) => m[row + 3]! - m[row]! * x - m[row + 1]! * y;
-  return [m[0]!, m[1]!, m[2]!, at(0), m[4]!, m[5]!, m[6]!, at(4), m[8]!, m[9]!, m[10]!, at(8) + up];
+/** Eerst terug van zijn plek op het bed naar het midden, dan de stand, dan draaien om het midden en omhoog. */
+function placed(m: Matrix, [x, y]: [number, number], { up, spin }: { up: number; spin: number }): Matrix {
+  const c = Math.cos(spin), s = Math.sin(spin);
+  const row = (at: number) => [m[at]!, m[at + 1]!, m[at + 2]!, m[at + 3]! - m[at]! * x - m[at + 1]! * y];
+  const [u, v, w] = [row(0), row(4), row(8)] as [number[], number[], number[]];
+  return [...u.map((a, k) => a * c - v[k]! * s), ...u.map((a, k) => a * s + v[k]! * c), w[0]!, w[1]!, w[2]!, w[3]! + up];
 }

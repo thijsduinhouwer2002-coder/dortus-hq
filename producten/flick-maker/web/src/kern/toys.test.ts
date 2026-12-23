@@ -5,13 +5,17 @@ import { build, NameTooLong, shapes, type Options } from "./toys";
 
 const options: Options = { shape: "rose", text: "Emma", size: "medium", fit: "normal", grip: "smooth" };
 const cases: Partial<Options>[] = [
+  { shape: "wand" }, { shape: "wand", text: "Zoë", hand: "kind", fit: "tight" }, { shape: "wand", text: "Alexander", fit: "loose" },
   {}, { text: "Zoë", second: "14-02-2027", hand: "kind", fit: "tight" }, { text: "Anne-Fleur", gap: 0.7 }, { text: "", hand: "kind", gap: 0.2 },
 ];
 
 describe("speelgoed", () => {
-  it.each(cases)("de roos komt door de keuring en raakt niets bij het uitschuiven: %o", (change) => {
+  it.each(cases)("komt door de keuring en raakt niets bij het uitschuiven: %o", (change) => {
     const toy = build({ ...options, ...change }, true);
     expect(toy.faults()).toEqual([]);
+    const names = toy.print.parts.map(({ name }) => name);
+    expect(new Set(names).size).toBe(names.length);
+    expect(Object.keys(toy.pose(0)).sort()).toEqual([...names].sort());
     const poses = Array.from({ length: 21 }, (_, i) => ({ label: `${i / 20}`, parts: toy.pose(i / 20) }));
     const report = checkModel(toy.print, { minClearance: 0.01, motions: [{ name: "Popping out", poses }] });
     expect(report.issues).toEqual([]);

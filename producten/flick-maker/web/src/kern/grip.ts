@@ -15,7 +15,7 @@ const AIR = 0.15;
 /** Iets dikker dan de standaard van 1,8 mm. Daarmee komen er meer grepen door de keuring. */
 const WALL = 2.1;
 /** Fijnheid van het rekenrooster in mm. Heel soms vouwt het net ergens over zichzelf; een iets ander rooster heeft dat dan niet. */
-const ROUGH = [0.7];
+const ROUGH = [1];
 const FINE = [0.5, 0.47, 0.44];
 
 /** `fine` is voor het bestand en wordt gekeurd. Anders is het een grover voorbeeld voor het scherm. */

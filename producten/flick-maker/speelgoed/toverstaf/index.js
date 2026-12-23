@@ -9,11 +9,12 @@ import { sterlijn } from '../../vormen/ster.js';
 import { opMaat } from '../../vormen/gereedschap.js';
 import { vast } from '../roos/bloem.js';
 
+// `draai` is in graden per buis. Bij volwassen maakt de ster van dicht naar open precies een rondje en kijkt hij weer naar
+// voren. Bij kind kan dat niet: boven 180 past het niet meer strak. Daar staat hij dicht en open even scheef, elk naar een kant.
 export const HAND = {
-  volwassen: { schalen: 4, lengte: 450, maat: 'auto', wand: 1.6, ster: 62 },
-  kind: { schalen: 3, lengte: 320, maat: 24, wand: 1.6, ster: 54 },
+  volwassen: { schalen: 4, lengte: 450, maat: 'auto', wand: 1.6, ster: 62, draai: 148.3 },
+  kind: { schalen: 3, lengte: 320, maat: 24, wand: 1.6, ster: 54, draai: 180 },
 };
-export const DRAAI = 180;                      // graden per buis
 const PAS = 0.25;                              // ruimte per kant om alles wat je lijmt; pen in ster en punt in pen iets krapper
 const VLOER = 4, NAAD = 0.05, ZAK = 12;        // bodem van het handvat; de onderste 12 mm heeft de vorm van de buis, dan draait hij niet los
 const RAND = 1;                                // het handvat steekt net boven de buizen uit
@@ -42,7 +43,7 @@ export function maakToverstaf({ naam = '', hand = 'volwassen', speling = 0.4, ce
   const maat = HAND[hand];
   if (!maat) throw new Error('Kies hand kind of volwassen.');
   // Zonder dop: het handvat is van onderen dicht. De lippen van de dop zouden ook de tweede buis omhoog duwen.
-  const steel = spiraal({ vorm: 'zeshoek', lengte: maat.lengte, schalen: maat.schalen, maat: maat.maat, naam: '', speling, draai: DRAAI, dop: false });
+  const steel = spiraal({ vorm: 'zeshoek', lengte: maat.lengte, schalen: maat.schalen, maat: maat.maat, naam: '', speling, draai: maat.draai, dop: false });
   const { spoed, as } = steel.spiraal, L = steel.maten.schaalLengte, buis = steel.aansluiting.straal;
 
   // ---- handvat ----
@@ -67,13 +68,9 @@ export function maakToverstaf({ naam = '', hand = 'volwassen', speling = 0.4, ce
     return Math.max(Math.min(zak, Math.max(rondom, nul + ZAK - z)), VLOER - z);
   };
   const R = straal + RING + 2;
-  // de letters staan achteraan in de lijst, vanaf `letters`. Zo kan het scherm ze een eigen kleur geven.
-  const net = vast(handveld, { x0: -R, x1: R, y0: -R, y1: R, z1: top }, cel, handgat), glad = [], letter = [];
-  for (let i = 0; i < net.length; i += 3) {
-    const [x, y, z] = [0, 1, 2].map((k) => (net[i][k] + net[i + 1][k] + net[i + 2][k]) / 3);
-    (plan && y < 0 && z > 16 && z < top - 16 && hyp(x, y) > buiten(z) + 0.35 * LETTER ? letter : glad).push(net[i], net[i + 1], net[i + 2]);
-  }
-  const handvat = [...glad, ...letter];
+  const handvat = vast(handveld, { x0: -R, x1: R, y0: -R, y1: R, z1: top }, cel, handgat);
+  /** Negatief op de letters. Zo kan het scherm ze een eigen kleur geven. */
+  const opLetter = ([x, y, z]) => (plan && y < 0 && z > 16 && z < top - 16 ? buiten(z) + 0.4 * LETTER - hyp(x, y) : 1);
 
   // ---- ster, plat op zijn rug geprint ----
   const lijn = opMaat(sterlijn(5, 0.62, 0.3), maat.ster, true), veld = lijnveld(lijn);
@@ -115,12 +112,14 @@ export function maakToverstaf({ naam = '', hand = 'volwassen', speling = 0.4, ce
   const P = PEN.kraal + 2, pen = vast(penveld, { x0: -P, x1: P, y0: -P, y1: P, z1: lang }, Math.min(cel, 0.4), pengat);
 
   // `stand`: van printstand naar zijn plek, 3 rijen van 4. Alles staat om de as van de buizen (0, 0); de buizen beginnen op z = 0.
+  const rondje = spoed * steel.maten.slag * (maat.schalen - 1), scheef = (2 * Math.PI * Math.round(rondje / (2 * Math.PI)) - rondje) / 2;
+  const c = Math.cos(scheef), s = Math.sin(scheef);
   return {
     steel, naamhoogte: plan?.h ?? null,
     maten: { top, buis, straal, pen: dun, handvat: [15, top - 15], hoogDicht: nul + L + RAND + kraalHoog + oksel + Math.max(...lijn.map((p) => p[1])), uit: (maat.schalen - 1) * steel.maten.slag },
     buizen: { stand: [1, 0, 0, -as[0], 0, 1, 0, -as[1], 0, 0, 1, 0] },
-    handvat: { naam: 'Handle', driehoeken: handvat, letters: glad.length, stand: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -nul], koker: { van: VLOER, tot: top } },
-    ster: { naam: 'Star', driehoeken: ster, stand: [1, 0, 0, 0, 0, 0, -1, hart, 0, 1, 0, L + RAND + kraalHoog + oksel] },
+    handvat: { naam: 'Handle', driehoeken: handvat, opLetter, stand: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -nul], koker: { van: VLOER, tot: top } },
+    ster: { naam: 'Star', driehoeken: ster, stand: [c, 0, s, -s * hart, s, 0, -c, c * hart, 0, 1, 0, L + RAND + kraalHoog + oksel] },
     pen: { naam: 'Pin', driehoeken: pen, stand: [1, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, L + dicht] },
   };
 }
