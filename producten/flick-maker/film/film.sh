@@ -1,5 +1,5 @@
 #!/bin/bash
-# Staande filmpjes van het uitschuifzwaard uit de echte STL's. Films staan in films.json: 1 naam, 2 acht grepen, 3 wortel.
+# Staande filmpjes van het uitschuifzwaard uit de echte STL's. Films staan in films.json: 1 naam, 2 acht grepen, 3 wortel, 4 roos, 5 roos voor Valentijn.
 #   bash film.sh kijk 1           geen Blender: rekent alles door en tekent een grove schets, 1 tot 3 min per film
 #   bash film.sh proef 1          10 beelden op halve maat in Blender, met keuring en overzichtsblad
 #   bash film.sh vol 1            alle beelden, keuring en mp4. Afgebroken? Zelfde regel nog eens: beelden die er zijn slaat hij over
@@ -10,9 +10,9 @@
 set -u
 HIER="$(cd "$(dirname "$0")" && pwd -W)"; B=C:/Users/thijs/tools/blender/blender-5.3.0-windows-x64/blender.exe
 W=${FLICK_WERK:-C:/Users/thijs/Projects/dortus-uitgaven/flick-film}; SLOT=C:/Users/thijs/dortus-lokaal/blender-slot; HEB=0; WAKKER=; export PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1
-OPDRACHT=${1:-}; shift || true; FILMS="${*:-alles}"; [ "$FILMS" = alles ] && FILMS="1 2 3"
+OPDRACHT=${1:-}; shift || true; FILMS="${*:-alles}"; [ "$FILMS" = alles ] && FILMS="4 5 1 2 3"
 case $OPDRACHT in kijk|proef|vol|nacht|montage) ;; *) sed -n '2,10p' "$0"; exit 2;; esac
-for f in $FILMS; do case $f in 1|2|3) ;; *) echo "onbekende film: $f"; exit 2;; esac; done
+for f in $FILMS; do case $f in 1|2|3|4|5) ;; *) echo "onbekende film: $f"; exit 2;; esac; done
 mkdir -p "$W/log" || exit 2
 zeg() { echo "$(date +%H:%M) $*" | tee -a "$W/log/film.log"; }
 geef_slot() { [ "$HEB" = 1 ] && rmdir "$SLOT" 2>/dev/null; HEB=0; return 0; }

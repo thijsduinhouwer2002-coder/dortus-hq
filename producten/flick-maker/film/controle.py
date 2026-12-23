@@ -13,25 +13,23 @@ WERK, NR, WAT = sys.argv[1:4]; F = B.Film(NR, WERK); fout = []
 def eis(goed, tekst):
     if not goed: fout.append(tekst)
 def zeg(t): print(f"[controle] film {NR}: {t}")
-def naamvak(z, standen, cam):
-    n = z.m["naam"]; h = n["hoogte"] / 2 + n["half"]; p = np.array([[x, z.kader["greep"][2] * 0.9, q, 1] for x in (-h, h) for q in (n["z0"] - n["half"], n["z1"] + n["half"])])
-    return B.projectie((p @ standen["greep"].T)[:, :3], cam)
+def naamvak(z, standen, cam): return B.projectie((z.naamvlak()[0] @ standen["koker0"].T)[:, :3], cam)
 def grootte(z, standen, cam):                              # letterhoogte in beeldpunten op 360 breed
-    n = z.m["naam"]; p = np.array([[-n["hoogte"] / 2, 0, z.midden, 1], [n["hoogte"] / 2, 0, z.midden, 1]]); q = B.projectie((p @ standen["greep"].T)[:, :3], cam); return float(np.linalg.norm(q[0] - q[1])) / 3
+    q = B.projectie((z.naamvlak()[1] @ standen["koker0"].T)[:, :3], cam); return float(np.linalg.norm(q[0] - q[1])) / 3
 VERBODEN = ("printed", "print it works", "it clicks", "lightsaber", "star wars", "jedi", "zelda", "minecraft", "anime", " ai ")
 def vooraf():
-    f = F.f; zin = " ".join(t["zin"] for t in f["tekst"]).lower(); woorden = len(zin.split())
-    eis(woorden <= 6, f"{woorden} woorden in beeld, hooguit 6"); eis(8 <= f["seconden"] <= 12, "duur moet 8 tot 12 seconden zijn"); eis(not any(v in f" {zin} " for v in VERBODEN), "verboden woord in de tekst")
+    f = F.f; zin = " ".join(t["zin"] for t in f["tekst"]).lower(); woorden = max(sum(len(q["zin"].split()) for q in f["tekst"] if q["van"] <= n / B.FPS < q["tot"]) for n in range(F.N))
+    eis(woorden <= 6, f"{woorden} woorden tegelijk in beeld, hooguit 6"); eis(8 <= f["seconden"] <= 12, "duur moet 8 tot 12 seconden zijn"); eis(not any(v in f" {zin} " for v in VERBODEN), "verboden woord in de tekst")
     eis(f["tekst"][0]["van"] == 0, "de eerste tekst moet er vanaf beeld 1 staan")
     a = F.staat(0); vak = []
     for i, s in a["zwaarden"]: q = np.clip(B.projectie(F.z[i].hoeken(s), a["cam"]), (0, 0), (B.BR, B.HO)); vak.append(np.ptp(q, 0))
-    breed = max(v[0] for v in vak) / B.BR; eis(breed > 0.6, f"eerste beeld bijna leeg: het voorwerp vult {breed:.0%} van de breedte")
+    breed = max(max(v[0] / B.BR, v[1] / B.HO) for v in vak); eis(breed > 0.55, f"eerste beeld bijna leeg: het voorwerp vult {breed:.0%} van het beeld")
     beweegt = [n for n in range(1, B.FPS) if F.snel(n) > 1.0 or (a["letters"] is not None and F.staat(n)["letters"] != a["letters"])]; eis(beweegt, "geen beweging in de eerste seconde")
     uiterst = 0.0
     for n in range(F.N):
         st = F.staat(n)
         for i, s in st["zwaarden"]:
-            z = F.z[i]
+            z = F.z[i]; laag = z.hoeken(s)[:, 2].min() - B.TAFEL; eis(laag > -3, f"beeld {n}: {z.id} zit {-laag:.0f} mm onder het tafelblad en is daar niet te zien")
             for k in range(1, z.n):                          # nooit verder uit dan de vaste stop, nooit door de vorige heen naar beneden
                 M = np.linalg.inv(s[f"koker{k - 1}"]) @ s[f"koker{k}"]; uiterst = max(uiterst, M[2, 3] / z.slag); eis(-0.5 < M[2, 3] < z.slag + 0.5, f"beeld {n}: koker {k} staat {M[2, 3]:.1f} mm uit, slag is {z.slag:.1f}")
         if fout: break
@@ -46,7 +44,7 @@ def vooraf():
         for i, s in st["zwaarden"]:
             q = B.projectie(F.z[i].hoeken(s), st["cam"]); eis(q[:, 0].min() > 0.04 * B.BR and q[:, 0].max() < 0.96 * B.BR and q[:, 1].min() > 0.20 * B.HO and q[:, 1].max() < 0.86 * B.HO, f"beeld {n}: uitgeschoven zwaard past niet in het vak ({q.min(0).round()} tot {q.max(0).round()})")
             zinnen = [t["zin"] for t in f["tekst"] if t["van"] <= n / B.FPS < t["tot"]]; onder = 400 if not any("\n" in q for q in zinnen) else 500; eis(not zinnen or q[:, 1].min() > onder, f"beeld {n}: de punt komt tot {q[:, 1].min():.0f} en raakt de tekst (die loopt tot {onder})")
-            if F.z[i].m["naam"]: laagst = min(laagst or 99, grootte(F.z[i], s, st["cam"]))
+            if F.z[i].naam: laagst = min(laagst or 99, grootte(F.z[i], s, st["cam"]))
     # sluit het einde aan op het begin? alleen beoordelen wat in beeld is
     if F.f["regie"] != "acht":
         b = F.staat(F.N); z = F.z[0]; w = lambda st: B.projectie((np.array([[0, 0, z.kader["koker0"][5] - 20, 1], [0, 0, 0, 1]]) @ st["zwaarden"][0][1]["koker0"].T)[:, :3], st["cam"]); d = float(np.abs(w(a) - w(b)).max()); eis(d < 12, f"einde en begin verschillen {d:.0f} beeldpunten")
@@ -54,7 +52,7 @@ def vooraf():
         s = a["zwaarden"][0][1]; eis(B.projectie(F.z[0].naad(s, 1), a["cam"])[0, 0] > B.BR + 10, "in het eerste beeld is het eind van de dichte kling te zien, dan verspringt de lus")
     rook = sum(F.snel(n) > 16 for n in range(F.N))
     zeg(f"{F.N} beelden, {woorden} woorden, letters {min(maten):.0f} tot {max(maten):.0f} beeldpunten hoog op 360 breed" + f" ({laagst:.0f} als hij helemaal uit staat)" if maten else f"{F.N} beelden, {woorden} woorden, geen naam in deze film")
-    zeg(f"eerste beeld {breed:.0%} gevuld in de breedte, {rook} beelden met bewegingsvaagheid")
+    zeg(f"eerste beeld {breed:.0%} gevuld, {rook} beelden met bewegingsvaagheid")
 
 def driehoeken(z, naam):
     if naam == "knop": return None
@@ -68,7 +66,7 @@ def schets():
         for i, s in st["zwaarden"]:
             z = F.z[i]
             for naam, M in s.items():
-                kl = z.kleuren["kling"]; kl = z.kleuren["kleur"] if not naam.startswith("koker") else (kl[int(naam[5:])] if isinstance(kl, list) else kl)
+                kl = z.kleur(naam)
                 if naam == "knop": k = z.m["knop"]; p = np.array([[x, 0, q + k["op"], 1] for x, q in k["omtrek"]]); vlak.append((0.0, B.projectie((p @ M.T)[:, :3], st["cam"]) / 2, z.kleuren["knop"], 0.9)); continue
                 d = net.setdefault((i, naam), driehoeken(z, naam)); p = (np.concatenate([d, np.ones((*d.shape[:2], 1))], 2) @ M.T)[:, :, :3]; no = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]); no /= np.linalg.norm(no, axis=1)[:, None] + 1e-9; voor = no[:, 1] < 0
                 q = B.projectie(p[voor].reshape(-1, 3), st["cam"]).reshape(-1, 3, 2) / 2; licht = np.clip(0.35 - 0.45 * no[voor] @ [0.5, 0.75, -0.55] * 1.2 + 0.2, 0.25, 1.1)

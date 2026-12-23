@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-F17-20261223T132001",
+   "namespace": "dortus",
+   "value": "Zwaardfilms: beweging en camera los van Blender in gewone Python zetten, dan zijn compositie, leesbaarheid op 360 breed en de lus te keuren met een grove schets en een nep-bpy, zonder Blender",
+   "tags": [
+    "F17"
+   ],
+   "createdAt": 1798032002057,
+   "updatedAt": 1798032002057
+  }
+ ]
+}
