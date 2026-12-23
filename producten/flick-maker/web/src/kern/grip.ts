@@ -4,6 +4,8 @@ import { afstandTotStreken, naamStreken } from "../../../kern/letters.js";
 import { DOPMATEN } from "../../../kern/ontwerp.js";
 import { leesSTL, naarSTL } from "../../../kern/stl.js";
 import { doorsnede } from "../../../kern/toetsen.js";
+import { checkModel } from "../check";
+import type { Part } from "../model";
 import { toPart } from "./index";
 import type { Point } from "./mend";
 import type { GripJob, MadeGrip } from "./types";
@@ -12,10 +14,23 @@ import type { GripJob, MadeGrip } from "./types";
 const AIR = 0.15;
 /** Iets dikker dan de standaard van 1,8 mm. Daarmee komen er meer grepen door de keuring. */
 const WALL = 2.1;
+/** Fijnheid van het rekenrooster in mm. Heel soms vouwt het net ergens over zichzelf; een iets ander rooster heeft dat dan niet. */
+const ROUGH = [1];
+const FINE = [0.5, 0.47, 0.44];
 
 /** `fine` is voor het bestand en wordt gekeurd. Anders is het een grover voorbeeld voor het scherm. */
 export function makeGrip(job: GripJob, fine: boolean): MadeGrip {
-  const made = maakGreep({ stijl: job.style, hand: job.hand, naam: job.name, koker: job.tube, wand: WALL, cel: fine ? 0.5 : 1 });
+  let grip: MadeGrip | undefined;
+  for (const grid of fine ? FINE : ROUGH) {
+    grip = makeOnce(job, grid, fine);
+    // Een verkeerde handmaat wordt met een ander rooster niet beter.
+    if (!grip.faults.length || grip.faults.some((fault) => fault.startsWith("handvat"))) break;
+  }
+  return grip!;
+}
+
+function makeOnce(job: GripJob, grid: number, checked: boolean): MadeGrip {
+  const made = maakGreep({ stijl: job.style, hand: job.hand, naam: job.name, koker: job.tube, wand: WALL, cel: grid });
   const file = naarSTL(made.delen);
   const { corners, from } = lettersLast(job, made);
   const part = toPart("Grip", job.color, corners);
@@ -30,7 +45,7 @@ export function makeGrip(job: GripJob, fine: boolean): MadeGrip {
     ? [1, 0, 0, x, 0, -1, 0, y, 0, 0, -1, seat + made.koker.tot]
     : [1, 0, 0, x, 0, 1, 0, y, 0, 0, 1, seat - made.koker.van];
   const below = upsideDown ? made.maten.hoog - made.koker.tot : made.koker.van;
-  return { part, pose, below, file, faults: fine ? inspect(job, made, file) : [] };
+  return { part, pose, below, file, faults: checked ? [...inspect(job, made, file), ...ownCheck(part)] : [] };
 }
 
 /**
@@ -59,6 +74,10 @@ function isLight(color: string): boolean {
   const [r, g, b] = [1, 3, 5].map((at) => parseInt(color.slice(at, at + 2), 16)) as Point;
   return 0.3 * r + 0.59 * g + 0.11 * b > 125;
 }
+
+/** Onze eigen controle ziet ook een vlak dat door een ander vlak heen loopt. */
+const ownCheck = (part: Part): string[] =>
+  checkModel({ parts: [part] }).issues.filter(({ severity }) => severity === "error").map(({ message }) => message);
 
 /** De keuring die bij de grepen hoort. Hij leest alleen de twee bestanden. */
 function inspect(job: GripJob, made: ReturnType<typeof maakGreep>, file: Uint8Array): string[] {

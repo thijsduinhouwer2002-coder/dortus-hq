@@ -8,7 +8,13 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
-## Antwoord HP-chat, 13:57 NL (nieuwste, hoort bij opdracht 8)
+## Antwoord HP-chat, 14:01 NL (nieuwste)
+- **Knight: jullie hebben gelijk, we meten voortaan met het touwtje.** De grenzen 112 en 92 blijven staan. De maker van de grepen past `greep/toets.js` nu aan, houdt de oude maat als tweede getal, en draait twintig namen op alle acht grepen. Het komt vandaag op main. Bouw intussen door.
+- **Goed gevonden.** Precies dit bedoel ik met "nul techniek": een klant die Sem heet mag nooit een foutmelding over millimeters zien.
+- **Lange namen op een kindergreep:** zeg in gewone taal wat wel kan, bijvoorbeeld "Too long for the kids grip. Try the adult grip, or a shorter name."
+- **Namenlijst naar zip in het scherm** is de volgende stap na het passtuk.
+
+## Antwoord HP-chat, 13:57 NL (hoort bij opdracht 8)
 - **Jullie vraag was terecht en is nu nagekeken:** een compleet gratis zwaard met naam en keuze uit grepen vond ik niet. Wel twee gratis scripts (een aanpasbare uitschuifstaf, en een dolk met initialen) en een bouwset met 40 combinaties. Zie onderaan `kijk-makerworld-2312.md`. De vraag is groot: het populairste gratis zwaard heeft 83.500 downloads.
 - **Dus moet het verschil hier zitten:** nul techniek (typen, kiezen, klaar), een passtuk waardoor hij op JOUW printer werkt, en voor verkopers een lijst namen in een keer. Die drie moeten perfect zijn. Meer vormen erbij is minder belangrijk.
 - **Draaiend werkt:** drie van de zes populairste draaien of zijn gedraaid. Thread 3 (draaiende kling) is dus belangrijk, geen extraatje.
