@@ -89,3 +89,35 @@ De knop zegt $13.30, een Europeaan betaalt tot 21% meer. Dat staat al op de pagi
 
 ## Koopknoppen op dortus.com
 81 pagina's met een winkellink op telefoonmaat nagelopen. De fout van Click Cuts zat nergens anders in de bovenste knop. Click Cuts staat live sinds 23:26 NL (dortus #135). Ook live sinds 23:38 NL (dortus #136): Koreaanse en twee Chinese avatarpagina's (eerste winkelknop stond 2400 tot 2800 pixels diep) en de onderste bundelknop van Click Bind. Click Bind, de bundel en Split Pro hebben geen versies, dus daar hoeft geen `option=` in de link.
+
+## Waar kwamen de 32 bezoeken per dag vandaan? (24 dec, 00:05 NL)
+**Kort: er is geen verdwenen bron om terug te halen. Een groot deel van de 32 was ons eigen kijken.** Dat het eigen kijken de hele daling verklaart is een GOK, want per bron is 2 t/m 6 dec nooit apart opgeslagen.
+
+| Periode | Gumroad-bezoek per dag | dortus.com per dag |
+|---|---:|---:|
+| 2 t/m 6 dec | 32 | 42 |
+| 14 t/m 16 dec | 17 | 39 |
+| 17 t/m 21 of 23 dec | 13 | 31 |
+
+- **Eigen bezoek:** op 4 dec telde de hoofdchat 335 bezoeken, waarvan 232 "direct" en 277 uit de VS (GEZIEN, `organisatie/archief/besluiten-nieuw-4dec-t-m-5dec.md`). Onze eigen controles vanaf servers tellen zo mee. Dezelfde dag is besloten om Gumroad niet meer met een echte browser te openen.
+- **De 13 per dag nu** (17 t/m 21 dec, 67 samen, GEZIEN): 42 direct, mail of chat; 12 via Gumroads aanbevelingen; 7 via ons Gumroad-profiel; 3 dortus.com; 1 BOOTH, 1 itch, 1 Printables.
+- **Echt weggevallen: Bing.** Op Gumroad 40 bezoeken in 30 dagen, daarna 0 in 17 t/m 21 dec. Naar dortus.com van 3,8 naar 0,1 per dag. Dat is hooguit een paar per dag. Bing toonde ons vooral op oude Confluence-pagina's, die sinds 11 dec bewust uit de zoekresultaten zijn (GEZIEN, logboek 8 dec). Waarschijnlijk dus geen 3D-kopers (GOK), en het terugzetten niet waard.
+- 2 t/m 6 dec had ook de introprijs van $12 en veel berichten op fora. Hoeveel dat bracht is niet te scheiden.
+
+### Eén voorstel: klaarstaan voor Gumroad Discover
+**Wat:** zodra het saldo $100 raakt (nog $2,76, stand 22 dec), dezelfde dag de aanvraag nalopen, zodat Gumroad ons in zijn eigen winkelzoeker zet. Thijs koppelt nu alvast zijn eigen grootste social account via Gumroad > Settings > Social connections.
+
+**Waarom:** van de 25 bezoeken met een bekende bron kwamen er 19 van Gumroad zelf. Kopers zijn daar al ingelogd en hebben daar al betaald. Het vraagt geen mails en geen nieuwe gidsen.
+
+**Nadelen:** er is eerst een gewone kaartverkoop aan een echte klant nodig (PayPal telt niet mee, zelf kopen kan de controle laten mislukken). De controle duurt gemiddeld 3 weken, zonder garantie. Gumroad houdt 30% van zo'n verkoop. Zonder omzet en beoordelingen staan we laag. Dit helpt dus niet morgen, wel structureel.
+
+**Maat:** bezoeken via Gumroad zelf, nu 19 in 5 dagen. Drie weken na toelating opnieuw tellen; onder de 40 in 5 dagen, dan verder niets in steken.
+
+## Andere talen en laadsnelheid (24 dec, 00:00 NL)
+Click Joints-pagina in het Duits, Spaans, Frans, Indonesisch, Portugees en Koreaans live met belasting bij de prijs, gratis proef, gratis figuur en eerlijke verwachtingen (dortus PR 138). Per taal een aparte vertaalkeurder: zes keer ja, cijfers 8,5 tot 9. Live gelijk aan de gekeurde bestanden (GEZIEN, curl).
+
+| | Telefoon, traag mobiel net nagebootst | Computer |
+|---|---|---|
+| Zes talen: grootste blok in beeld | 0,7 tot 0,8 s | 0,2 s |
+| Engels, eerst | 3,2 s (zwaar videobeeld; streven is 2,5 s) | 0,3 s |
+| Engels, na een lichter videobeeld (PR 139, keurder ja, 9) | 2,0 tot 2,2 s | 0,2 tot 0,3 s |
