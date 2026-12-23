@@ -31,7 +31,7 @@ function naamPlan(naam, H, a, D) {
     if (lang > H - 13 || hoog > 1.62 * a) continue;
     return { streken: s.streken, k, h, half, arm, lang, hoog, D, z0: H / 2 - (s.breedte * k) / 2, z1: H / 2 + (s.breedte * k) / 2, om: ((s.boven + s.onder) / 2) * k };
   }
-  throw new Error(`De naam "${naam}" is te lang om leesbaar op deze greep te zetten. Kies een kortere naam.`);
+  throw new Error(`De naam "${naam}" is te lang om leesbaar op deze greep te zetten. Kies een kortere naam${a < HAND.volwassen.a ? ', of de maat volwassen' : ''}.`);
 }
 
 export function maakGreep(keuzes = {}) {
@@ -42,7 +42,7 @@ export function maakGreep(keuzes = {}) {
   if (!(i.passing >= 0.1 && i.passing <= 0.6)) throw new Error('Kies een passing van 0,1 tot 0,6 mm per kant.');
   if (!i.koker?.omtrek) throw new Error('Geef de buitenlijn van de koker mee, bijvoorbeeld kokerUit(ontwerp(...)).');
   const { s, a, b, insteek } = hand, o = i.koker.omtrek, rand = i.passing + i.wand;
-  const m = { s, a, b, kx: Math.max(...o.map((p) => Math.abs(p[0]))) + rand, ky: Math.max(...o.map((p) => Math.abs(p[1]))) + rand };
+  const m = { s, a, b, insteek, kx: Math.max(...o.map((p) => Math.abs(p[0]))) + rand, ky: Math.max(...o.map((p) => Math.abs(p[1]))) + rand };
   const plaat = g.plaat(m), over = Math.max(m.kx - a, m.ky - b, 0), extra = g.omsluit || over < 2.5 ? 0 : Math.max(0, insteek - plaat) + 1.3 * over;
   const lang = (g.lang ?? 0) * s, onder = g.onder * s, boven = Math.max(plaat, (g.boven ?? 0) * s);
   const H = Math.min(hand.ruimte + lang, i.maxHoogte - onder - boven - extra);
