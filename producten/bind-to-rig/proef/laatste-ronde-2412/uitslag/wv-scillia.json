@@ -1,0 +1,287 @@
+{
+ "id": "wv-scillia",
+ "groep": "nieuw",
+ "reserve": false,
+ "licentie": "niet herverspreiden (VRM-metadata Redistribution_Prohibited); alleen lokaal meten",
+ "heur": "TEMPERANCE",
+ "blender": "5.3.0",
+ "status": "KLAAR",
+ "routes": {
+  "automatisch": {
+   "leeg": 23038,
+   "leeg_deel": 1.0,
+   "fout_pct": 100.0,
+   "rek_max_pct": 0.0,
+   "rek_extra_pct": 0.0,
+   "afwijking_gem_pct": 6.975,
+   "afwijking_max_pct": 43.01,
+   "pp": 0.0,
+   "tv": 50.0,
+   "tijd_s": 0.17,
+   "foutmeldingen": 2
+  },
+  "splitsen": {
+   "leeg": 177,
+   "leeg_deel": 0.00768,
+   "fout_pct": 6.8,
+   "rek_max_pct": 10.5,
+   "rek_extra_pct": 10.5,
+   "afwijking_gem_pct": 0.106,
+   "afwijking_max_pct": 10.51,
+   "pp": 43.7,
+   "tv": 43.7,
+   "tijd_s": 1.02,
+   "foutmeldingen": 9,
+   "delen": 983,
+   "eerst_gelast": false,
+   "leeg_zonder_lassen": 177
+  },
+  "surface_heat": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 6.65,
+   "rek_max_pct": 14.04,
+   "rek_extra_pct": 14.04,
+   "afwijking_gem_pct": 0.124,
+   "afwijking_max_pct": 14.2,
+   "pp": 46.2,
+   "tv": 45.6,
+   "tijd_s": 1.05
+  },
+  "surface_heat_zonder_hulpbotten": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 5.97,
+   "rek_max_pct": 5.08,
+   "rek_extra_pct": 5.03,
+   "afwijking_gem_pct": 0.11,
+   "afwijking_max_pct": 7.06,
+   "pp": 47.3,
+   "tv": 46.4,
+   "tijd_s": 1.04
+  },
+  "voxelkopie": {
+   "leeg": 22,
+   "leeg_deel": 0.00095,
+   "fout_pct": 8.12,
+   "rek_max_pct": 9.23,
+   "rek_extra_pct": 9.23,
+   "afwijking_gem_pct": 0.164,
+   "afwijking_max_pct": 12.95,
+   "pp": 39.1,
+   "tv": 37.7,
+   "tijd_s": 4.32,
+   "foutmeldingen": 0,
+   "leeg_kopie": 24
+  },
+  "click_bind_024": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 7.66,
+   "rek_max_pct": 0.97,
+   "rek_extra_pct": 0.97,
+   "afwijking_gem_pct": 0.132,
+   "afwijking_max_pct": 8.32,
+   "pp": 35.0,
+   "tv": 33.7,
+   "tijd_s": 4.64,
+   "delen": "on",
+   "delen_fout": null,
+   "hulpbotten": [
+    "Root"
+   ],
+   "handen": [
+    {
+     "bot": "Hand_L",
+     "voxel_m": 0.0025,
+     "vlakken": 8716,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 0.81
+    },
+    {
+     "bot": "Hand_R",
+     "voxel_m": 0.0025,
+     "vlakken": 8350,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 0.72
+    }
+   ],
+   "pose_waarschuwingen": [],
+   "oppervlak_fout": null,
+   "huid_pogingen": null,
+   "huid_lege_punten": 10964
+  },
+  "click_bind_025": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 6.33,
+   "rek_max_pct": 6.75,
+   "rek_extra_pct": 6.62,
+   "afwijking_gem_pct": 0.118,
+   "afwijking_max_pct": 6.84,
+   "pp": 49.3,
+   "tv": 46.2,
+   "tijd_s": 6.37,
+   "delen": "on",
+   "delen_fout": null,
+   "hulpbotten": [
+    "Root"
+   ],
+   "handen": [
+    {
+     "bot": "Hand_L",
+     "voxel_m": 0.0025,
+     "vlakken": 8716,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 0.86
+    },
+    {
+     "bot": "Hand_R",
+     "voxel_m": 0.0025,
+     "vlakken": 8350,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 0.73
+    }
+   ],
+   "pose_waarschuwingen": [
+    "check the area around LowerArm_R when the right arm is raised (stretches 16% of the height)",
+    "check the area around LowerArm_R when the right elbow bends (stretches 18% of the height)"
+   ],
+   "oppervlak_fout": null,
+   "huid_pogingen": 4,
+   "huid_lege_punten": 0
+  },
+  "click_bind": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 6.33,
+   "rek_max_pct": 6.75,
+   "rek_extra_pct": 6.62,
+   "afwijking_gem_pct": 0.118,
+   "afwijking_max_pct": 6.84,
+   "pp": 49.3,
+   "tv": 46.2,
+   "tijd_s": 6.62,
+   "delen": "on",
+   "delen_fout": null,
+   "hulpbotten": [
+    "Root"
+   ],
+   "handen": [
+    {
+     "bot": "Hand_L",
+     "voxel_m": 0.0025,
+     "vlakken": 8716,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 0.85
+    },
+    {
+     "bot": "Hand_R",
+     "voxel_m": 0.0025,
+     "vlakken": 8350,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 0.72
+    }
+   ],
+   "pose_waarschuwingen": [
+    "check the area around LowerArm_R when the right arm is raised (stretches 16% of the height)",
+    "check the area around LowerArm_R when the right elbow bends (stretches 18% of the height)"
+   ],
+   "oppervlak_fout": null,
+   "huid_pogingen": 4,
+   "huid_lege_punten": 0,
+   "stijve_stukken": null,
+   "stijf_fout": null,
+   "delen_info": {
+    "delen": 105,
+    "delen_met_botten": 45,
+    "modulair": true,
+    "delen_aangesloten": 60,
+    "punten_beperkt": 22530,
+    "indeling": [
+     [
+      "Hips",
+      "UpperLeg_L",
+      "UpperLeg_R"
+     ],
+     [
+      "Neck",
+      "Rear Left Upper",
+      "Rear Right Upper"
+     ],
+     [
+      "Center Bang"
+     ],
+     [
+      "Left Bang"
+     ],
+     [
+      "Left Long Front",
+      "Left Long Front.001",
+      "Left Long Front.002"
+     ],
+     [
+      "Left Mid Underlayer"
+     ],
+     [
+      "Mid Left"
+     ],
+     [
+      "Mid Right",
+      "Mid Right Flair"
+     ],
+     [
+      "Rear Center "
+     ],
+     [
+      "Rear Left Bottom Layer"
+     ],
+     [
+      "Rear Left Bottom Layer.001",
+      "Rear Left Mid Layer.001",
+      "Rear Left Upper.004",
+      "Rear Right Bottom Layer.001",
+      "Rear Right Mid Layer.001",
+      "Rear Right Upper.004"
+     ],
+     [
+      "Rear Left Mid Layer"
+     ]
+    ],
+    "stijf": 0.559,
+    "stukken": 105
+   }
+  }
+ },
+ "piek_ram_mb": 603.5,
+ "punten": 23038,
+ "meshes": 2,
+ "botten": 123,
+ "hoogte": 1.46,
+ "naden": 6985,
+ "maker": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 0.0,
+  "rek_max_pct": 1.92,
+  "rek_extra_pct": 0.0,
+  "afwijking_gem_pct": 0.0,
+  "afwijking_max_pct": 0.0,
+  "pp": 100.0,
+  "tv": 100.0,
+  "leeg_deel_maker": 0.0
+ },
+ "beweegt_deel": 0.2625
+}

@@ -1,0 +1,209 @@
+{
+ "id": "cc-scavenger",
+ "groep": "nieuw",
+ "reserve": false,
+ "licentie": "alle rechten voorbehouden (LICENSE in de repo); alleen lokaal meten",
+ "heur": "TEMPERANCE",
+ "blender": "5.3.0",
+ "status": "KLAAR",
+ "routes": {
+  "automatisch": {
+   "leeg": 3450,
+   "leeg_deel": 1.0,
+   "fout_pct": 100.0,
+   "rek_max_pct": 0.0,
+   "rek_extra_pct": 0.0,
+   "afwijking_gem_pct": 3.07,
+   "afwijking_max_pct": 37.12,
+   "pp": 0.0,
+   "tv": 50.0,
+   "tijd_s": 0.01,
+   "foutmeldingen": 1
+  },
+  "splitsen": {
+   "leeg": 12,
+   "leeg_deel": 0.00348,
+   "fout_pct": 109.72,
+   "rek_max_pct": 56.62,
+   "rek_extra_pct": 56.62,
+   "afwijking_gem_pct": 3.023,
+   "afwijking_max_pct": 56.62,
+   "pp": 54.2,
+   "tv": 54.7,
+   "tijd_s": 0.31,
+   "foutmeldingen": 1,
+   "delen": 955,
+   "eerst_gelast": false,
+   "leeg_zonder_lassen": 12
+  },
+  "surface_heat": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 38.22,
+   "rek_max_pct": 36.54,
+   "rek_extra_pct": 36.54,
+   "afwijking_gem_pct": 0.694,
+   "afwijking_max_pct": 36.81,
+   "pp": 72.8,
+   "tv": 72.9,
+   "tijd_s": 0.07
+  },
+  "surface_heat_zonder_hulpbotten": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 35.09,
+   "rek_max_pct": 36.54,
+   "rek_extra_pct": 36.54,
+   "afwijking_gem_pct": 0.585,
+   "afwijking_max_pct": 36.81,
+   "pp": 73.7,
+   "tv": 73.7,
+   "tijd_s": 0.07
+  },
+  "voxelkopie": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 21.25,
+   "rek_max_pct": 6.34,
+   "rek_extra_pct": 6.34,
+   "afwijking_gem_pct": 0.25,
+   "afwijking_max_pct": 6.77,
+   "pp": 77.3,
+   "tv": 72.7,
+   "tijd_s": 1.06,
+   "foutmeldingen": 0,
+   "leeg_kopie": 0
+  },
+  "click_bind_024": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 20.92,
+   "rek_max_pct": 6.66,
+   "rek_extra_pct": 6.66,
+   "afwijking_gem_pct": 0.228,
+   "afwijking_max_pct": 7.09,
+   "pp": 77.6,
+   "tv": 72.8,
+   "tijd_s": 1.29,
+   "delen": "off",
+   "delen_fout": null,
+   "hulpbotten": [
+    "root"
+   ],
+   "handen": [],
+   "pose_waarschuwingen": [],
+   "oppervlak_fout": null,
+   "huid_pogingen": null,
+   "huid_lege_punten": 0
+  },
+  "click_bind_025": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 20.92,
+   "rek_max_pct": 6.66,
+   "rek_extra_pct": 6.66,
+   "afwijking_gem_pct": 0.228,
+   "afwijking_max_pct": 7.09,
+   "pp": 77.6,
+   "tv": 72.8,
+   "tijd_s": 1.32,
+   "delen": "off",
+   "delen_fout": null,
+   "hulpbotten": [
+    "root"
+   ],
+   "handen": [],
+   "pose_waarschuwingen": [],
+   "oppervlak_fout": null,
+   "huid_pogingen": 1,
+   "huid_lege_punten": 0
+  },
+  "click_bind": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 0.0,
+   "rek_max_pct": 0.0,
+   "rek_extra_pct": 0.0,
+   "afwijking_gem_pct": 0.0,
+   "afwijking_max_pct": 0.0,
+   "pp": 87.3,
+   "tv": 87.3,
+   "tijd_s": 1.36,
+   "delen": "on",
+   "delen_fout": null,
+   "hulpbotten": [
+    "root"
+   ],
+   "handen": [],
+   "pose_waarschuwingen": [],
+   "oppervlak_fout": null,
+   "huid_pogingen": 1,
+   "huid_lege_punten": 0,
+   "stijve_stukken": 61,
+   "stijf_fout": null,
+   "delen_info": {
+    "delen": 61,
+    "delen_met_botten": 11,
+    "modulair": false,
+    "delen_aangesloten": 44,
+    "punten_beperkt": 2840,
+    "indeling": [
+     [
+      "pelvis"
+     ],
+     [
+      "neck"
+     ],
+     [
+      "head"
+     ],
+     [
+      "upper_arm.L"
+     ],
+     [
+      "forearm.L"
+     ],
+     [
+      "hand.L"
+     ],
+     [
+      "upper_arm.R"
+     ],
+     [
+      "forearm.R"
+     ],
+     [
+      "hand.R"
+     ],
+     [
+      "shin.L"
+     ],
+     [
+      "shin.R"
+     ]
+    ],
+    "stijf": 0.82,
+    "stukken": 61
+   }
+  }
+ },
+ "piek_ram_mb": 461.4,
+ "punten": 3450,
+ "meshes": 1,
+ "botten": 18,
+ "hoogte": 2.451,
+ "naden": 2558,
+ "maker": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 0.0,
+  "rek_max_pct": 0.0,
+  "rek_extra_pct": 0.0,
+  "afwijking_gem_pct": 0.0,
+  "afwijking_max_pct": 0.0,
+  "pp": 100.0,
+  "tv": 100.0,
+  "leeg_deel_maker": 0.0
+ },
+ "beweegt_deel": 0.1759
+}

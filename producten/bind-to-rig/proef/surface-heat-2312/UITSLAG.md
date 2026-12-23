@@ -1,4 +1,6 @@
 # Click Bind 0.2.4 tegen gratis Surface Heat · wo 23 dec 2026
+> **Correctie 24 dec, 01:00:** de telling hieronder was scheef. Click Bind moest bruikbaar zijn om te winnen, Surface Heat niet. Met een regel voor allebei: 0.2.4 zit op deze 30 figuren 13 keer dichter bij het origineel, 3 gelijk, 14 niet; bruikbaar 19 tegen 12. "Slechter dan gratis" klopt dus niet, "beter dan gratis" ook niet: het is een ruil. Zie `../laatste-ronde-2412/UITSLAG.md`.
+
 > **Correctie, later dezelfde avond:** de winst bij losse, stijve delen houdt geen stand op nieuwe figuren van andere makers (1 winst, 2 gelijk, 7 verlies). Zie `../examen-025-2312/UITSLAG.md`.
 
 **Uitslag: nee, Click Bind is in het algemeen niet beter dan gratis.** Op 22 figuren die niet in de proeven van Click Bind zaten: 6 winst, 3 gelijk, 13 verlies tegen Surface Heat. Wel beter bij figuren uit losse, stijve delen en bij robots.

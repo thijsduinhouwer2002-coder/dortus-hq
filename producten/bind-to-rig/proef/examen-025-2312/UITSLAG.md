@@ -1,4 +1,6 @@
 # Click Bind 0.2.5 (concept) op 34 nieuwe figuren · 23 dec 2026
+> **Correctie 24 dec, 01:00:** de telling hieronder was scheef. Click Bind moest bruikbaar zijn om te winnen, Surface Heat niet. Met een regel voor allebei: op deze 34 figuren zit 0.2.4 15 keer dichter bij het origineel, 2 gelijk, 17 niet, en 0.2.5 18, 2 en 14; bruikbaar 13 en 16 tegen 12. "Slechter dan gratis" klopt dus niet, "beter dan gratis" ook niet: het is een ruil. Zie `../laatste-ronde-2412/UITSLAG.md`.
+
 **De reparatie helpt, maar Click Bind is nog steeds niet beter dan gratis. En de belofte "goed voor losse, stijve delen" houdt geen stand.** Alles GEZIEN, zelf gedraaid in Blender 5.3.0, zelfde maat en grenzen als M27 (`maat.py` niet veranderd). Lijst en code stonden vast voor de eerste meting. Geen figuur kwam eerder in onze metingen voor.
 
 | Tegen gratis Surface Heat | 0.2.4 (nu te koop) | 0.2.5 (concept) |
