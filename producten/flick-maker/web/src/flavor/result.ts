@@ -8,6 +8,8 @@ export type View = {
   /** Plek van elk onderdeel, van ingeschoven naar uitgeschoven. Tussen twee standen gaat het in een rechte lijn. */
   poses: Record<string, Matrix>[];
   turn: number;
+  /** De naam loopt om iets ronds heen. */
+  round: boolean;
   closedLength: number;
   openLength: number;
   /** Letters die niet kunnen. */
@@ -35,9 +37,9 @@ export class Failed extends Error {
 }
 
 /** `steps`: draait er iets tijdens het uitschieten, dan zijn er meer standen nodig dan alleen begin en eind. */
-export function viewOf(flick: Flick, { nameless = false, steps = 1 } = {}): View {
+export function viewOf(flick: Flick, { nameless = false, steps = 1, round = false } = {}): View {
   return {
-    parts: flick.print.parts, poses: Array.from({ length: steps + 1 }, (_, i) => flick.pose(i / steps)), turn: flick.turn,
+    parts: flick.print.parts, poses: Array.from({ length: steps + 1 }, (_, i) => flick.pose(i / steps)), turn: flick.turn, round,
     closedLength: flick.closedLength, openLength: flick.openLength, skipped: flick.skipped, nameless,
   };
 }

@@ -1,9 +1,11 @@
 import { flavor } from "#flavor";
 import { naamStreken } from "../../../kern/letters.js";
-import { MAX_LETTERS } from "../kern/types";
 
 /** Meer namen dan dit in één keer maakt de download te groot. */
 export const MAX_NAMES = 200;
+
+/** Wat er gekozen is. Daaruit volgt waar de naam op komt. */
+type Choice = { shape: string; grip: string };
 
 export type NameLine = {
   name: string;
@@ -15,14 +17,14 @@ export type NameLine = {
  * Leest een geplakte lijst: namen onder elkaar of met komma's ertussen, ook uit een rekenblad of genummerd.
  * Een komma kan niet in een naam, dus die scheidt altijd twee namen. Dubbele namen blijven dubbel staan.
  */
-export function readNames(pasted: string): NameLine[] {
+export function readNames(pasted: string, { shape, grip }: Choice = flavor.first): NameLine[] {
   const lines = pasted.split(/[\r\n]+/).filter((line) => line.trim() !== "");
   const names = lines.flatMap((line) => {
     // In een rekenblad staat de naam vooraan en daarachter vaak een aantal of adres.
     const cells = lines.length > 1 && line.includes("\t") ? [line.split("\t").find((cell) => cell.trim() !== "")!] : line.split("\t");
     return cells.flatMap((cell) => cell.split(/[,;]/));
   });
-  return names.map(tidyName).filter((name) => name !== "").map((name) => ({ name, problem: problemWith(name) }));
+  return names.map(tidyName).filter((name) => name !== "").map((name) => ({ name, problem: problemWith(name, flavor.about(shape, grip).nameOn) }));
 }
 
 function tidyName(text: string): string {
@@ -40,15 +42,15 @@ function tidyName(text: string): string {
 }
 
 /** Een letter stil weglaten mag hier niet: de verkoper ziet de twintig namen niet één voor één op het scherm. */
-function problemWith(name: string): string {
-  return cannotPrint(name) || (name.length > MAX_LETTERS ? `Longer than ${MAX_LETTERS} letters` : "");
+function problemWith(name: string, nameOn: string): string {
+  return cannotPrint(name, nameOn) || (name.length > flavor.longest ? `Longer than ${flavor.longest} letters` : "");
 }
 
 /** Welke tekens niet kunnen, als zin voor op het scherm. Leeg als alles kan. */
-export function cannotPrint(name: string): string {
+export function cannotPrint(name: string, nameOn: string): string {
   const signs = name.match(/\P{M}\p{M}*/gu) ?? [];
   const wrong = [...new Set(signs.filter((sign) => !printable(sign)))];
-  return wrong.length > 0 ? `${wrong.join(" ")} can't go on the ${flavor.nameOn}` : "";
+  return wrong.length > 0 ? `${wrong.join(" ")} can't go on the ${nameOn}` : "";
 }
 
 function printable(sign: string): boolean {

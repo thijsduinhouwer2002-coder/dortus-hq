@@ -14,15 +14,16 @@ export type TaskResult = { files: MadeFile[] } | { reason: string };
 
 /** De bestanden van één naam, met dezelfde keuring als bij één naam op het scherm. Gooit nooit een fout. */
 export function runTask({ name, options }: Task): TaskResult {
-  const wrong = cannotPrint(name);
+  const { nameOn } = flavor.about(options.shape, options.grip);
+  const wrong = cannotPrint(name, nameOn);
   if (wrong) return { reason: wrong };
   try {
     const made = files({ ...options, text: name });
     // Op het scherm zie je dat de naam ontbreekt, in een zip met twintig bestanden niet.
-    if (made.view?.nameless) return { reason: `Too long for this ${flavor.nameOn}` };
+    if (made.view?.nameless) return { reason: `Too long for this ${nameOn}` };
     return { files: made.files };
   } catch (error) {
-    return { reason: explain(error) };
+    return { reason: explain(error, nameOn) };
   }
 }
 
@@ -61,7 +62,7 @@ export async function makeBatch(
     for (const file of result.files.filter((file) => file.shared && !shared.has(file.name))) {
       shared.add(file.name);
       await writer.add(file.name, file.bytes);
-      rows.push([file.name, "", `Print one for every ${flavor.nameOn}`]);
+      rows.push([file.name, "", `Print one for every ${flavor.about(options.shape, options.grip).nameOn}`]);
     }
     const own = result.files.filter((file) => !file.shared);
     // Anders telt een naam als gemaakt terwijl hij in geen enkel bestand staat.
@@ -76,9 +77,9 @@ export async function makeBatch(
   return { zip: writer.finish(), made: names.length - skipped.length, skipped };
 }
 
-function explain(error: unknown): string {
+function explain(error: unknown, nameOn: string): string {
   if (error instanceof NameTooLong) return `Too long for this ${flavor.thing}`;
-  if (error instanceof Failed && error.failure === "misfit") return `Does not fit this ${flavor.nameOn}. Try another ${flavor.nameOn}`;
+  if (error instanceof Failed && error.failure === "misfit") return `Does not fit this ${nameOn}. Try another ${nameOn}`;
   console.error(error instanceof Failed ? error.details : error);
   return error instanceof Failed && error.failure === "check" ? "Did not pass our check" : "Could not be made";
 }

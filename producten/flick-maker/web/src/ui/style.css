@@ -247,6 +247,27 @@ fieldset label:has(:checked) {
   font-weight: 600;
 }
 
+.colors {
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+}
+
+.dots {
+  display: flex;
+  gap: 4px;
+}
+
+.dots i {
+  width: 18px;
+  height: 18px;
+  border: 1px solid #0003;
+  border-radius: 50%;
+}
+
+.colors label:has(:checked) {
+  background: #eaf0ff;
+  color: inherit;
+}
+
 fieldset label:has(:disabled) {
   opacity: 0.4;
 }

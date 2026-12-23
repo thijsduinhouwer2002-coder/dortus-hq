@@ -1,6 +1,6 @@
 import type { Grip } from "../type";
 
-export { shapes } from "../../kern/toys";
+export { paint, palettes, shapes } from "../../kern/toys";
 export { early, files, preview } from "./make";
 export { flavor } from "./words";
 

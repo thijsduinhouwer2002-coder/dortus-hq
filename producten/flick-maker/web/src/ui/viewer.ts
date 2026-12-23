@@ -9,6 +9,8 @@ import { CLOSE_MS, closeAt, FLICK_MS, flickAt, type Moment } from "./flick";
 const CREASE_ANGLE = Math.PI / 6;
 /** Kijkrichting: schuin van voren. */
 const FRONT = new THREE.Vector3(0.3, -1, 0.42).normalize();
+/** Zo ver draait iets ronds, zodat de naam recht naar de kijker wijst. */
+const FACING = Math.atan2(FRONT.x, -FRONT.y);
 /** Zo ver buigt een vorm die je aan de kopse kant herkent naar de kijker toe. Hij draait dan ook rechtop. */
 const TOWARD = 1;
 const TOWARD_LEAN = 0.55;
@@ -86,6 +88,16 @@ export class Viewer {
     if (!this.playing && !finer) this.look(1);
   }
 
+  /** De onderdelen hebben andere kleuren gekregen. */
+  recolor(): void {
+    for (const [i, part] of (this.view?.parts ?? []).entries()) {
+      const [main, second] = this.pieces[i]!.mesh.material as THREE.MeshStandardMaterial[];
+      main!.color.set(part.color);
+      second!.color.set(part.accentColor ?? part.color);
+    }
+    this.requestRender();
+  }
+
   /** Speelt de zwiep af. Staat hij al open, dan gaat hij eerst dicht. */
   async play(): Promise<void> {
     this.stop();
@@ -148,7 +160,7 @@ export class Viewer {
   private show(moment: Moment): void {
     this.moment = moment;
     if (!this.view) return;
-    const { poses, turn } = this.view;
+    const { poses, turn, round } = this.view;
     const step = Math.min(poses.length - 2, Math.floor(moment.extended * (poses.length - 1)));
     const part = moment.extended * (poses.length - 1) - step;
     for (const { mesh } of this.pieces) {
@@ -158,7 +170,7 @@ export class Viewer {
       else mesh.matrix.identity();
     }
     const toward = this.showEnd ? moment.extended : 0;
-    this.pivot.rotation.set(toward * TOWARD, moment.lean, -toward * Math.atan2(Math.sin(turn), Math.cos(turn)));
+    this.pivot.rotation.set(toward * TOWARD, moment.lean, (round ? FACING : 0) - toward * Math.atan2(Math.sin(turn), Math.cos(turn)));
     this.pivot.updateMatrixWorld(true);
     this.requestRender();
   }

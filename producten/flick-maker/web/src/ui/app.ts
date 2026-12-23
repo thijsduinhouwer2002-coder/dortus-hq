@@ -1,10 +1,10 @@
 import { MAX_NAMES, readNames, startBatch, zipFiles, type RunningBatch } from "../batch";
-import { flavor, gripFits, grips, pictures, shapes } from "#flavor";
+import { flavor, gripFits, grips, paint, palettes, pictures, shapes } from "#flavor";
 import type { About } from "../flavor/type";
 import { fileName, type Failure, type Made, type View } from "../flavor/result";
 import { GAP } from "../kern/core";
 import { gapFromTest } from "../kern/fit-test";
-import { MAX_LETTERS, type Choice, type FitId, type HandId, type Options, type SizeId } from "../kern/types";
+import { type Choice, type FitId, type HandId, type Options, type SizeId } from "../kern/types";
 import licenses from "../licenses.txt?raw";
 import { Calculator, type Result } from "./calculator";
 import { Viewer } from "./viewer";
@@ -35,7 +35,7 @@ const LOOSE = "Grip";
 const STUCK = "Then your printer puts down a bit too much plastic. Look for \"flow\" in the settings of your print app, set it a little lower and print the tubes again.";
 
 const WRONG: Record<Failure, string> = {
-  name: `This name is too long for this ${flavor.thing}. Try a shorter name${flavor.toys ? ", a shorter second line or the adult size" : " or a larger size"}.`,
+  name: `This name is too long for this ${flavor.thing}. ${flavor.toys ? "Use fewer letters" : "Try a shorter name or a larger size"}.`,
   shape: `This one can't be made. Pick another ${flavor.thing} or size.`,
   grip: "This handle can't be made here. Pick another handle or size.",
   misfit: "This name doesn't fit on this handle. Try another handle or name.",
@@ -55,10 +55,14 @@ function element<K extends keyof HTMLElementTagNameMap>(
 /** `host` bevat al een titel, een plaatje van het zwaard en de knop, zodat er meteen iets staat. */
 export function startApp(host: HTMLElement): void {
   const options: Options = {
-    shape: flavor.first.shape, text: "EMMA", size: "medium", fit: "normal", hand: "kind",
+    shape: flavor.first.shape, text: "EMMA", size: "medium", fit: "normal", hand: flavor.first.hand,
     grip: flavor.first.grip,
   };
   let shown: View | undefined;
+  /** Van welke vorm dat beeld is. */
+  let shownShape = options.shape;
+  /** De gekozen kleurenset per vorm. */
+  const colors: Record<string, string> = {};
   let failure: Failure | undefined;
   let typing = 0, patience = 0;
   /** Na het rekenen meteen laten uitschieten. */
@@ -78,7 +82,7 @@ export function startApp(host: HTMLElement): void {
   stage.append(busy);
 
   const nameInput = element("input", {
-    type: "text", id: "name", value: options.text, maxLength: MAX_LETTERS, autocomplete: "off", spellcheck: false,
+    type: "text", id: "name", value: options.text, maxLength: flavor.longest, autocomplete: "off", spellcheck: false,
   });
   nameInput.setAttribute("aria-describedby", "name-note");
   nameInput.setAttribute("enterkeyhint", "done");
@@ -99,7 +103,7 @@ export function startApp(host: HTMLElement): void {
   gripList.setAttribute("aria-labelledby", "grip-title");
   const gripNote = element("p", { className: "note", role: "status" });
 
-  const handPick = pick("Hand", "row", HANDS, options.hand!, (id) => {
+  const handPick = pick(flavor.toys ? "Size" : "Hand", "row", HANDS, options.hand!, (id) => {
     options.hand = id;
     change();
   });
@@ -130,6 +134,7 @@ export function startApp(host: HTMLElement): void {
   const downloadButton = element("button", { type: "button", className: "download" }, "Download");
   const message = element("p", { className: "message", role: "alert" });
   const notes = element("div", {});
+  const colorNote = element("p", { className: "note" });
   const steps = element("ol", { className: "steps" });
 
   const namesInput = element("textarea", { id: "names", rows: 6, spellcheck: false, placeholder: "Emma\nNoah\nMila" });
@@ -146,8 +151,9 @@ export function startApp(host: HTMLElement): void {
   );
   let batch: RunningBatch | undefined;
 
-  const nameField = element("div", { className: "field" }, element("label", { htmlFor: "name" }, "Your name"), nameInput, nameNote);
-  const secondInput = element("input", { type: "text", id: "second", maxLength: MAX_LETTERS, autocomplete: "off", spellcheck: false });
+  const nameLabel = element("label", { htmlFor: "name" }, "Your name");
+  const nameField = element("div", { className: "field" }, nameLabel, nameInput, nameNote);
+  const secondInput = element("input", { type: "text", id: "second", maxLength: flavor.longest, autocomplete: "off", spellcheck: false });
   secondInput.setAttribute("enterkeyhint", "done");
   const secondField = element("div", { className: "field" }, element("label", { htmlFor: "second" }, "Second line, if you like"), secondInput);
   const gripField = element("div", { className: "field" }, element("h2", { id: "grip-title" }, "Pick a handle"), gripList, gripNote);
@@ -157,11 +163,13 @@ export function startApp(host: HTMLElement): void {
     change();
   }, (shape) => (flavor.toys && photo(shape.id)) || icon(shape.icon));
 
+  const colorPick = element("div", { className: "field" });
+
   const panel = element(
     "aside", { className: "panel" },
     element(
       "div", { className: "choose" },
-      ...(flavor.toys ? [shapePick, nameField, secondField] : [nameField, gripField, shapePick]),
+      ...(flavor.toys ? [shapePick, nameField, secondField, colorPick] : [nameField, gripField, shapePick]),
       element(
         "details", {},
         element("summary", {}, "Size: kid or adult"),
@@ -189,7 +197,8 @@ export function startApp(host: HTMLElement): void {
       ),
       list,
       element("section", { className: "after" }, element("h2", {}, "After printing"), steps, notes,
-        element("p", { className: "note" }, "Preview colors. The file has no colors. Lengths are calculated, and how far it opens depends on your printer.")),
+        colorNote,
+        element("p", { className: "note" }, "Lengths are calculated, and how far it opens depends on your printer.")),
       element("details", { className: "licenses" }, element("summary", {}, "Open source licenses"), element("pre", {}, licenses)),
     ),
   );
@@ -279,15 +288,19 @@ export function startApp(host: HTMLElement): void {
     }
     const { view } = result;
     shown = view;
+    shownShape = options.shape;
+    recolor();
     downloadButton.disabled = false;
     length.textContent = `${cm(view.closedLength)} closed, ${cm(view.openLength)} open`;
     nameNote.classList.toggle("wrong", view.nameless);
     nameNote.textContent = view.nameless
-      ? options.hand === "kind"
+      ? flavor.toys
+        ? `This text is too long for the ${about().nameOn}, so it is left off. Use fewer letters${options.hand === "kind" ? ", or try the adult size" : ""}.`
+        : options.hand === "kind"
         ? "Too long for the kids handle, so the name is left off. Try the adult size, or a shorter name."
         : "Too long for this handle, so the name is left off. Try another handle, or a shorter name."
       : view.skipped.length ? `${view.skipped.join(" ")} can't go on the ${about().nameOn}. Use letters, numbers and simple signs.`
-        : [...options.text].length >= MAX_LETTERS ? `${MAX_LETTERS} letters is the longest name that fits.` : "";
+        : [...options.text].length >= flavor.longest ? `${flavor.longest} letters is the longest name that fits.` : "";
     show(view);
     void prepare();
   }
@@ -299,11 +312,13 @@ export function startApp(host: HTMLElement): void {
     if (asked !== version) return;
     if ("failure" in result) {
       message.textContent = WRONG[result.failure];
+      if (result.failure === "name") downloadButton.disabled = true;
       if (result.failure !== "misfit") return;
       nameNote.textContent = WRONG.misfit;
       nameNote.classList.add("wrong");
     } else if (result.made.view) {
       shown = result.made.view;
+      recolor();
       viewer?.setView(shown, true);
     }
   }
@@ -342,7 +357,7 @@ export function startApp(host: HTMLElement): void {
       button.setAttribute("aria-pressed", String(id === options.grip));
     }
     handPick.hidden = !loose && !flavor.toys;
-    printNote.textContent = ["Print it the way it opens, at 100% size. Designed to print without supports.", about().printing ?? ""].join(" ");
+    printNote.textContent = ["Print it the way it opens, at 100% size. Designed to print without supports.", about().printing ?? "", about().youGet ?? ""].filter(Boolean).join(" ");
     const shape = shapes.find(({ id }) => id === options.shape)!.name;
     const others = grips.slice(1).filter(({ id }) => fits(id));
     gripNote.textContent = others.length === grips.length - 1 ? ""
@@ -350,8 +365,33 @@ export function startApp(host: HTMLElement): void {
         : `${shape} only comes with the smooth handle.`;
     steps.replaceChildren(...about().steps.map((text) => element("li", {}, text)));
     notes.replaceChildren(...about().notes.map((text) => element("p", { className: "note" }, text)));
+    colorNote.textContent = about().colors;
+    if (flavor.toys) nameLabel.textContent = `Name on the ${about().nameOn}`;
+    offerColors();
     secondField.hidden = !about().second;
     secondInput.placeholder = about().second ?? "";
+  }
+
+  function offerColors(): void {
+    const sets = palettes[options.shape];
+    if (!sets || colorPick.dataset.shape === options.shape) return;
+    colorPick.dataset.shape = options.shape;
+    colorPick.replaceChildren(pick("Colors", "colors", sets, colors[options.shape] ?? sets[0]!.id, (id) => {
+      colors[options.shape] = id;
+      recolor();
+      viewer?.recolor();
+    }, ({ holder, top, stem }) => element("span", { className: "dots", ariaHidden: "true" },
+      ...[holder, top, stem[1]].map((color) => {
+        const dot = element("i");
+        dot.style.background = color;
+        return dot;
+      }))));
+  }
+
+  /** Alleen verf, er wordt niets opnieuw uitgerekend. */
+  function recolor(): void {
+    const palette = palettes[shownShape]?.find(({ id }) => id === colors[shownShape]);
+    if (shown && palette) paint(shown.parts, palette);
   }
 
   function about(): About {
@@ -385,7 +425,7 @@ export function startApp(host: HTMLElement): void {
   }
 
   function readList(): string[] {
-    const lines = readNames(namesInput.value);
+    const lines = readNames(namesInput.value, options);
     const good = lines.filter(({ problem }) => !problem).map(({ name }) => name);
     const tooMany = good.length > MAX_NAMES;
     showProblems(lines.filter(({ problem }) => problem).map(({ name, problem }) => ({ name, reason: problem })));
@@ -404,7 +444,7 @@ export function startApp(host: HTMLElement): void {
   async function makeList(): Promise<void> {
     const names = readList();
     if (!names.length) return;
-    const refused = readNames(namesInput.value).filter(({ problem }) => problem).map(({ name, problem }) => ({ name, reason: problem }));
+    const refused = readNames(namesInput.value, options).filter(({ problem }) => problem).map(({ name, problem }) => ({ name, reason: problem }));
     const progress = (done: number) => { namesNote.textContent = `${done} of ${names.length} done…`; };
     progress(0);
     namesButton.hidden = namesInput.disabled = true;

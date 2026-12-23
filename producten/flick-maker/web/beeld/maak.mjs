@@ -2,6 +2,7 @@
 // Zwaarden, of het speelgoed met `node beeld/maak.mjs toys`.
 // 1. de grepen op de keuzeknoppen en het zwaard dat er al staat voor het 3D-beeld klaar is (src/flavor)
 // 2. het eerste scherm op telefoon en computer, en het uitschieten als GIF (beeld), uit het gebouwde programma
+// 3. alleen met `node beeld/maak.mjs toys staand`: de roos die uitschiet, staand 1080 x 1920, als GIF en MP4
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -11,11 +12,11 @@ import { pathToFileURL } from "node:url";
 import { build, createServer } from "vite";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
-const root = join(import.meta.dirname, ".."), mode = process.argv.includes("toys") ? "toys" : "swords", only = process.argv.find((word) => ["knoppen", "scherm"].includes(word));
+const root = join(import.meta.dirname, ".."), mode = process.argv.includes("toys") ? "toys" : "swords", only = process.argv.find((word) => ["knoppen", "scherm", "staand"].includes(word));
 const home = join(root, "src/flavor", mode), end = mode === "toys" ? "-toys" : "", temp = mkdtempSync(join(tmpdir(), "flick-"));
 const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 
-if (only !== "scherm") {
+if (only !== "scherm" && only !== "staand") {
   mkdirSync(join(home, "pictures"), { recursive: true });
   const server = await createServer({ root, mode, server: { port: 5199, hmr: false, watch: null }, logLevel: "error" });
   await server.listen();
@@ -74,7 +75,7 @@ if (only !== "scherm") {
   await server.close();
 }
 
-if (only !== "knoppen") {
+if (only !== "knoppen" && only !== "staand") {
   await build({ root, mode: mode === "toys" ? "toys" : "production", logLevel: "error" });
   const address = pathToFileURL(join(root, mode === "toys" ? "dist-toys/index.html" : "dist/index.html")).href;
   for (const [name, viewport] of [["telefoon", { width: 375, height: 812 }], ["computer", { width: 1440, height: 900 }]]) {
@@ -123,5 +124,50 @@ if (only !== "knoppen") {
   await film(62);
   execFileSync("ffmpeg", ["-v", "error", "-y", "-framerate", "25", "-i", join(temp, "beeld-%03d.png"),
     "-vf", "split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4", join(root, "beeld", `uitschieten${end}.gif`)]);
+}
+if (only === "staand") {
+  const server = await createServer({ root, mode, server: { port: 5199, hmr: false, watch: null }, logLevel: "error" });
+  await server.listen();
+  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+  // Ook hier gaat de klok per beeldje.
+  await page.addInitScript(() => {
+    let time = 0, queue = new Map(), next = 1;
+    window.requestAnimationFrame = (work) => (queue.set(next, work), next++);
+    window.cancelAnimationFrame = (id) => queue.delete(id);
+    window.step = (ms) => {
+      time += ms;
+      const now = [...queue.values()];
+      queue = new Map();
+      for (const work of now) work(time);
+    };
+  });
+  await page.goto("http://localhost:5199/beeld/leeg.html");
+  await page.evaluate(async (path) => {
+    const [{ files, flavor }, { Viewer }] = await Promise.all([import(path), import("/src/ui/viewer.ts")]);
+    document.body.innerHTML = `<div id="foto" style="width:1080px;height:1920px;background:radial-gradient(#fff,#dfe7ff)"></div>`;
+    const { view } = files({ ...flavor.first, text: "EMMA", size: "medium", fit: "normal" });
+    window.viewer = new Viewer(document.querySelector("#foto"), { top: 170, bottom: 170, side: 90 });
+    window.viewer.setView(view);
+  }, `/src/flavor/${mode}/index.ts`);
+  await page.waitForTimeout(500);
+  let count = 0;
+  const film = async (frames) => {
+    for (let i = 0; i < frames; i++) {
+      await page.evaluate(() => { window.step(40); window.step(0); });
+      await page.screenshot({ path: join(temp, `staand-${String(count++).padStart(3, "0")}.jpg`), type: "jpeg", quality: 95 });
+    }
+  };
+  await film(2);
+  await page.evaluate(() => void window.viewer.play());
+  await film(50);
+  await page.evaluate(() => void window.viewer.close());
+  await film(30);
+  await server.close();
+  // Dicht en open blijven even staan, zodat je de naam kunt lezen.
+  const input = ["-v", "error", "-y", "-framerate", "25", "-i", join(temp, "staand-%03d.jpg")];
+  const hold = "loop=30:1:0,setpts=N/25/TB,loop=30:1:81,setpts=N/25/TB";
+  const to = (kind) => join(root, "beeld", `staand${end}.${kind}`);
+  execFileSync("ffmpeg", [...input, "-vf", `${hold},split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle`, to("gif")]);
+  execFileSync("ffmpeg", [...input, "-vf", hold, "-pix_fmt", "yuv420p", "-crf", "18", "-movflags", "+faststart", to("mp4")]);
 }
 await browser.close();
