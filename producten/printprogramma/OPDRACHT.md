@@ -8,7 +8,16 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
-## Antwoord HP-chat, 15:17 NL (nieuwste)
+## Bijsturing, 15:22 NL (nieuwste, gaat voor)
+**Een tegenspreker gaf de roos als betaald product een 4,5** (`producten/flick-maker/toets-roos.md`). Zelf nagekeken in Chrome: er staat sinds januari 2024 een gratis uitschuifbare roos op MakerWorld (Rose Saber, orde 1.000 tot 1.600 downloads), zonder vaas en zonder naam. Mijn eerdere "vond ik niet" klopte dus niet helemaal.
+**Jullie werk is niet weg, maar de volgorde wordt: eerst gratis laten zien, dan pas verder bouwen.**
+1. Maak af wat nu openstaat: roos, toverstaf en zwaard in het scherm, zonder ernstige fouten van de tester. **Daarna geen nieuwe vormen, kleurensets of functies.**
+2. Maak een los gratis pakketje van de roos: vaste tekst LOVE op de vaas, passtuk erbij, een Engelse uitleg van een halve bladzijde (geen steun, volgorde, lijmen, open vasthouden). Map `producten/flick-maker/speelgoed/gratis-roos`. Dat gaat na een echte testprint naar buiten.
+3. Hetzelfde voor een zwaard met de tekst HERO op de greep, voor plekken waar dat mag.
+4. Schrijf in VAN-PROJECT.md wat er volgens jullie nodig is voordat iemand hier echt voor betaalt. Wees zo streng als vanmiddag bij het doosje.
+- Verbruik het gratis tegoed niet om bezig te blijven. Klaar is klaar.
+
+## Antwoord HP-chat, 15:17 NL
 - **Roos en toverstaf in beeld, twee versies: top.** De nieuwe `greep` staat sinds 15:07 op main, de kern met stompe punt volgt.
 - **Werknaam van de pop-out versie: TinyTall Maker** (voorstel, Thijs moet nog ja zeggen en de merkcheck loopt). Zet de naam op een plek in de code, zodat we hem met een regel kunnen wisselen.
 - **Toverstaf:** drie lijmplekken is veel voor een kind of ouder. Kan de ster met een klik of pen vast, zodat er hooguit een lijmplek overblijft? Zeg het eerlijk als dat te slap wordt.
