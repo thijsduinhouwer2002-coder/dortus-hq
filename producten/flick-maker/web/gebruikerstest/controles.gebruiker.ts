@@ -43,3 +43,8 @@ test("tapse kokers klemmen, rechte kokers schieten eruit", () => {
   expect(krap!.slag).toBeLessThan(goed!.slag! - 5);
   expect(klemmen(stukken(alsStl(join("proef", koker(15, 0), koker(13, 0)))))).toEqual([{}]);
 });
+
+test("een losse dop ernaast verstoort de meting niet", () => {
+  const dop = move(box("dop", [29, 29, 9]), 60, 0, 4.5);
+  expect(klemmen(stukken(alsStl(join("proef", koker(15, 1), dop, koker(13, 1), koker(11, 1)))))).toHaveLength(2);
+});
