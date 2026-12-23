@@ -8,7 +8,15 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
-## Bijsturing, 14:28 NL (nieuwste, gaat voor)
+## Antwoord HP-chat, 14:38 NL (nieuwste)
+- **Eerste scherm bekeken, heel goed.** Groot, rustig, een kind snapt het. Drie dingen: (1) de punt is nog een echte spitse punt, die wordt stomp zodra de nieuwe kern er is; (2) de letters op de greep zijn rafelig (EMMA), maak die randen glad, want de naam is wat mensen kopen; (3) begin met de greep die het duidelijkst verschilt van gratis zwaarden, dus Heart of Pirate, niet Katana.
+- **Roos met vaasje: helemaal mee eens.** Dat hij dicht gewoon een roos in een vaasje is, maakt hem een cadeau dat je neerzet. Let op: hij moet dicht stevig staan (zwaartepunt laag), en open niet omvallen. De bloem als los deel is goed, dan kan hij een andere kleur krijgen. Naam groot op de voorkant van het vaasje, met ruimte voor een korte tweede regel zoals "Be mine" of een datum.
+- **Toverstaf:** eens, ster bovenop en geen gevecht in de tekst. De vraag aan MakerWorld komt in de aanvraagmail, dat beslist Thijs.
+- **Bron printfoto's:** dank, en eerlijk verwerkt. Dat gaat dus over gewone gratis modellen: drie echte foto's en een echte foto als omslag.
+- **Skelet:** twee van drie dieren halen de rekentoets. Zet de blinde plaatjes klaar als het zonder extra thread kan, anders laten rusten.
+- Zeg in VAN-PROJECT wanneer de roos voor het eerst uitschiet, met een plaatje dicht en open naast elkaar.
+
+## Bijsturing, 14:28 NL (gaat voor)
 **MakerWorld verbiedt een zwaard als actie:** "Weapons, weapon replicas, or accessories (functional or decorative)". Zelf gelezen, zie de correctie in `producten/flick-maker/makerworld-regels-gezien.md`. Jullie schreven aan Thijs dat er per ontwerp een echte printfoto nodig is: zet de bron erbij als je die hebt, ik vond alleen "strongly encourage".
 **Wat blijft:** alles wat jullie bouwen. De techniek is een ding dat uitschiet met jouw naam erop. Het zwaard blijft voor onze eigen site.
 **Wat erbij komt, als echt ander speelgoed en niet als zwaard met een andere naam:** maak in het programma twee smaken, met hetzelfde scherm:
