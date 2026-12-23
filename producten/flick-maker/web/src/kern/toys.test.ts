@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { leesSTL } from "../../../kern/stl.js";
 import { checkModel } from "../check";
-import { build, NameTooLong, shapes, type Options } from "./toys";
+import { build, NameTooLong, paint, palettes, shapes, type Options } from "./toys";
 
 const options: Options = { shape: "rose", text: "Emma", size: "medium", fit: "normal", grip: "smooth" };
 const cases: Partial<Options>[] = [
@@ -48,6 +48,18 @@ describe("speelgoed", () => {
     expect(() => build({ ...options, text: "Wilhelmina-Maximiliaan" })).toThrow(NameTooLong);
     expect(() => build({ ...options, second: "Forever and ever and ever" })).toThrow(NameTooLong);
   });
+
+  it("geeft elke kleurenset aan alle onderdelen, zonder opnieuw te rekenen", () => {
+    for (const { id: shape } of shapes) {
+      const { parts } = build({ ...options, shape }).print;
+      expect(palettes[shape]!.length).toBeGreaterThanOrEqual(3);
+      for (const palette of palettes[shape]!) {
+        paint(parts, palette);
+        expect(parts.every(({ color }) => /^#[0-9a-f]{6}$/.test(color))).toBe(true);
+        expect(parts.filter(({ color }) => color === palette.top).length).toBeGreaterThanOrEqual(1);
+      }
+    }
+  }, 60_000);
 
   it("heeft voor elke vorm een plaatje", () => {
     for (const { icon } of shapes) expect(icon).toMatch(/^M/);

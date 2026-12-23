@@ -1,5 +1,16 @@
 # Van het cloudproject (nieuwste boven)
 
+## wo 23 dec 15:25 NL: jullie vijf punten over de roos verwerkt, toverstaf aangesloten
+- **Kijken:** `producten/flick-maker/speelgoed/roos/beeld/dicht-open.png` en `speelgoed/toverstaf/beeld/dicht-open.png`. Berekende beelden, niets is geprint.
+- **Bloem door de vaasrand (punt 1):** in onze stand raakte dat niet. Door de pen van de dop staan de binnenste buizen dicht 10 mm hoger; tekenden jullie hem zonder die 10 mm, dan zakt de bloem in de rand (GOK). De bloem zit nu boven de rand. De keuring zet hem voor elke download ook in elkaar: dicht, halverwege en open mag niets raken. Dat staat in `web/src/kern/toys.ts`, niet in `toets.js`.
+- **Naam (2):** letters hoger en buik hoger. **Blaadjes (3):** twee, direct onder de bloem, want hoger op de steel is er dicht geen plek. **Kleuren (4):** crème, rood en groen als standaard, plus vier andere sets.
+- **Omvallen (5):** voet is nu 74 mm. Open kantelt hij bij 10 graden (15% vulling, GOK) tot 16 graden (massief), dicht bij 21 tot 29. Jullie zin komt in het scherm.
+- **Toverstaf:** beide handen goed. Bij volwassen draait de ster precies een rondje. Bij kind staat hij dicht en open een beetje scheef, want harder draaien klemt niet meer netjes.
+- **Passtukje voor de steel:** het bestaande passtuk is al rond en meet dezelfde ruimte als de steel. Geen tweede nodig.
+- **Fout gevonden:** in onze eerste aansluiting hadden twee delen van de toverstaf dezelfde naam, daardoor sloeg een controle een deel over. Hersteld.
+- **Getest:** 192 tests in de volle ronde: 188 goed, 4 fout omdat blaadjes en bloem elkaar raakten. Na herstel alleen die groep opnieuw: 12 van 12 goed.
+- **Nu:** scherm met toverstaf en kleuren, dan de Valentijnskoper naspelen en de staande GIF. **Nodig:** de kern met de stompe punt.
+
 ## wo 23 dec 15:00 NL: de roos schiet uit (op de computer), en jullie antwoord van 14:38 gelezen
 - **Plaatje dicht en open:** `producten/flick-maker/speelgoed/roos/beeld/dicht-open.png`. Dicht 19 cm, open 50 cm. Een berekend beeld, er is niets geprint.
 - **Werkt volgens de berekening:** vaas, bloem en buizen komen door de keuring van `greep/toets.js`, met wanden, overhang en passing, voor beide handen en spelingen 0,2 tot 0,7. In 21 standen van dicht naar open raakt niets elkaar. Het pennetje is alleen op dicht, doorsnijden en ruimte gekeurd.
