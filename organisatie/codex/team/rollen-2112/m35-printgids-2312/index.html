@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Make Manifold deletes your object in Blender? The free fix</title>
+  <meta name="description" content="Make Manifold removed half your mesh or all of it? Undo, merge the split seams first and try again. Free steps for hair, skirts and faces before you 3D print." />
+  <meta name="theme-color" content="#13213a" />
+  <link rel="icon" href="/assets/dortus-mark.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://dortus.com/click-joints/gids/make-manifold-deletes-object/" />
+  <meta property="og:title" content="Make Manifold deletes your object in Blender? The free fix" />
+  <meta property="og:description" content="Make Manifold removed half your mesh or all of it? Undo, merge the split seams first and try again. Free steps for hair, skirts and faces before you 3D print." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dortus.com/click-joints/gids/make-manifold-deletes-object/" />
+  <meta property="og:site_name" content="Dortus" />
+  <meta property="og:image" content="https://dortus.com/click-joints/media/results/vroid-exploded.jpg" />
+  <meta property="og:image:alt" content="Render of the free VRoid sample avatar cut into coloured parts by Click Joints Pro 1.2.25, with the parts pulled apart at the neck, shoulder and hip joints." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .faq details { margin: 0 0 0.7rem; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .prose ol { padding-left: 1.4rem; margin: 0 0 1.1rem; }
+    .prose ol li { margin: 0 0 0.45rem; }
+    .prose h3 { scroll-margin-top: 5rem; }
+    .tel { overflow-x: auto; margin: 0 0 1.1rem; }
+    .tel table { border-collapse: collapse; width: 100%; min-width: 26rem; }
+    .tel th, .tel td { text-align: left; padding: 0.45rem 0.7rem 0.45rem 0; border-bottom: 1px solid #d5d9df; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to close a mesh for 3D printing when Make Manifold deletes your object in Blender",
+  "description": "Free steps in Blender, from quick to thorough.",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "Blender 4.2 or newer"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Merge the split seams, then try again",
+      "text": "In Edit Mode press A, then M and choose By Distance with 0.0001 m. Then run Make Manifold again and read the face count it reports.",
+      "url": "https://dortus.com/click-joints/gids/make-manifold-deletes-object/#merge"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "See what is still open",
+      "text": "In Edit Mode choose Select, Select All by Trait, Non Manifold to highlight open edges and edges with three or more faces.",
+      "url": "https://dortus.com/click-joints/gids/make-manifold-deletes-object/#look"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Close the real holes",
+      "text": "Use Mesh, Clean Up, Fill Holes on small holes, or Alt-click the edge of one hole and press Alt+F.",
+      "url": "https://dortus.com/click-joints/gids/make-manifold-deletes-object/#holes"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Give single sheets a thickness",
+      "text": "Scale the figure to millimetres and add a Solidify modifier in Complex mode to open hair, skirts and sleeves.",
+      "url": "https://dortus.com/click-joints/gids/make-manifold-deletes-object/#sheets"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Fuse the layers on a copy",
+      "text": "Join a copy of all parts and use Voxel Remesh, so overlapping layers become one closed mesh.",
+      "url": "https://dortus.com/click-joints/gids/make-manifold-deletes-object/#fuse"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Check and export",
+      "text": "Select Non Manifold again, nothing should be selected, then export STL and check the height in your slicer.",
+      "url": "https://dortus.com/click-joints/gids/make-manifold-deletes-object/#check"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does Make Manifold delete my whole object?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In version 1.5.0 of 3D Print Toolbox the button deletes loose geometry before it merges vertices. If every face of your model has its own corners, every face counts as loose, so all of them can go. Merge by Distance first joins the faces."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe to use Make Manifold on a character?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use it on a copy, after you merge the split seams, and read the message at the bottom of the window. It tells you how many faces were added or removed. A large minus means: undo and close the model step by step."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are non-manifold edges?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a printable solid, every edge has exactly two faces. An edge with one face is the border of a hole or of a single sheet. An edge with three or more faces is a wall inside the model. Both leave a slicer guessing what is inside and what is outside."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can my slicer fix it instead?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Some slicers have a repair button, and for small holes that may be enough. Check the preview layer by layer before you print. We did not compare slicer repairs for this page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a paid add-on to fix this?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Every step on this page is free. The free Click Joints also has a button that makes a closed copy. Click Joints Pro is our paid add-on for turning a rigged character into a figure with joints."
+      }
+    }
+  ]
+}
+  </script>
+  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+  <script defer src="/utm-door.js"></script>
+  <script src="/sale-2212.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#fixes">Free fixes</a>
+        <a href="#faq">Questions</a>
+        <a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="gids-make-manifold" data-umami-event-plek="nav">Click Joints</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Guide &middot; 3D printing from Blender</p>
+          <h1 style="margin-bottom: 0.9rem">Make Manifold deletes your object? Do this first</h1>
+          <p class="droom" style="font-size: 1.4rem; line-height: 1.35; font-weight: 700; margin: 0 0 0.8rem">Get your character closed for printing, with its hair, skirt and face still on it.</p>
+          <p class="lede">
+            You clicked Make Manifold in Blender&rsquo;s 3D Print Toolbox to fix non-manifold edges, and half the model disappeared, or all of it.
+            Press Ctrl+Z. The model may only have split seams, and those take a few clicks to join. Everything on this page is free.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="prose">
+
+          <h3 id="quick">The quick fix</h3>
+          <ol>
+            <li>Press Ctrl+Z until your model is back, and save a copy of your file.</li>
+            <li>Select the model, press Tab for Edit Mode and press A to select everything.</li>
+            <li>Press M and choose <em>By Distance</em>. Blender reports how many vertices it removed.</li>
+            <li>Run <em>Make Manifold</em> again. Faces still missing? Undo, and follow the steps below.</li>
+          </ol>
+
+          <h3 id="why">Why it deletes your faces</h3>
+          <p>We read the code of <a href="https://extensions.blender.org/add-ons/print3d-toolbox/?utm_source=gids-make-manifold&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">3D Print Toolbox</a> 1.5.0. The button does five things, in this order:</p>
+          <ol>
+            <li>It deletes loose vertices, loose edges and <strong>loose faces</strong>.</li>
+            <li>It deletes faces that Blender sees as interior faces.</li>
+            <li>It merges vertices that are closer together than 0.0001 units.</li>
+            <li>It fills every hole, deletes the vertices that are still a problem, and repeats that until nothing new changes.</li>
+            <li>It turns the normals outwards.</li>
+          </ol>
+          <p>The catch is that step 1 comes before step 3. Blender calls a face loose when it does not share an edge with any other face. In a file with split seams, two faces can touch without sharing an edge. If that is true for every face, the button deletes them all before it gets to merging.</p>
+          <figure class="frame" style="margin: 1.2rem 0">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; padding: 1.1rem; background: #f4f5f7">
+              <div>
+                <svg viewBox="0 0 208 140" role="img" aria-label="Six squares with small gaps between them: none of them shares an edge." style="width: 100%; max-width: 230px; height: auto; display: block; margin: 0 auto"><rect x="16" y="12" width="52" height="52" fill="#ffffff" stroke="#c4320a" stroke-width="3" /><rect x="78" y="12" width="52" height="52" fill="#ffffff" stroke="#c4320a" stroke-width="3" /><rect x="140" y="12" width="52" height="52" fill="#ffffff" stroke="#c4320a" stroke-width="3" /><rect x="16" y="74" width="52" height="52" fill="#ffffff" stroke="#c4320a" stroke-width="3" /><rect x="78" y="74" width="52" height="52" fill="#ffffff" stroke="#c4320a" stroke-width="3" /><rect x="140" y="74" width="52" height="52" fill="#ffffff" stroke="#c4320a" stroke-width="3" /></svg>
+                <p style="margin: 0.5rem 0 0; text-align: center"><strong>Split</strong><br />Six loose faces: deleted</p>
+              </div>
+              <div>
+                <svg viewBox="0 0 208 140" role="img" aria-label="The same six squares joined into one sheet with shared edges." style="width: 100%; max-width: 230px; height: auto; display: block; margin: 0 auto"><rect x="22" y="22" width="52" height="52" fill="#ffffff" stroke="#00875a" stroke-width="3" /><rect x="74" y="22" width="52" height="52" fill="#ffffff" stroke="#00875a" stroke-width="3" /><rect x="126" y="22" width="52" height="52" fill="#ffffff" stroke="#00875a" stroke-width="3" /><rect x="22" y="74" width="52" height="52" fill="#ffffff" stroke="#00875a" stroke-width="3" /><rect x="74" y="74" width="52" height="52" fill="#ffffff" stroke="#00875a" stroke-width="3" /><rect x="126" y="74" width="52" height="52" fill="#ffffff" stroke="#00875a" stroke-width="3" /></svg>
+                <p style="margin: 0.5rem 0 0; text-align: center"><strong>Merged</strong><br />Faces share edges: not loose</p>
+              </div>
+            </div>
+            <figcaption>The gaps are drawn large here. In a real file the corners sit on the same spot, so you cannot see the split.</figcaption>
+          </figure>
+          <p>Step 4 can remove more. It deletes vertices on edges with three or more faces, and vertices that are the only link between two faces, together with the faces around them. The button cannot know which of those faces you wanted to keep.</p>
+
+          <h3 id="counted">What we counted in three characters</h3>
+          <p>We counted the open edges in the files of three VRoid sample avatars, before and after joining corners within about 0.1 mm of each other:</p>
+          <div class="tel"><table>
+            <thead><tr><th>Avatar</th><th>Open edges in the file</th><th>After merging</th></tr></thead>
+            <tbody>
+              <tr><td>AvatarSample_D</td><td>15,091</td><td>587</td></tr>
+              <tr><td>AvatarSample_E</td><td>10,108</td><td>2,816</td></tr>
+              <tr><td>AvatarSample_F</td><td>10,404</td><td>628</td></tr>
+            </tbody>
+          </table></div>
+          <p>So most of the &ldquo;holes&rdquo; were only split seams. What stayed open on all three: the eyes, brows and lashes, the edges of the face, the neck and the back layer of the hair, and also parts of the clothes. On AvatarSample_D, 30 of the 31 pieces of hair were already closed. On AvatarSample_E, 14 of the 48 were still open.</p>
+          <p>We made this count on the files, not with the Make Manifold button. We did not test the button, or steps 3 to 6 below, on these avatars. Those steps come from the Blender manual, and the sizes in them are starting points.</p>
+
+          <h3 id="fixes">The free steps, in the order to try them</h3>
+          <ol>
+            <li><a href="#merge">Merge the split seams, then try again</a></li>
+            <li><a href="#look">See what is still open</a></li>
+            <li><a href="#holes">Close the real holes</a></li>
+            <li><a href="#sheets">Give single sheets a thickness</a></li>
+            <li><a href="#fuse">Fuse the layers on a copy</a></li>
+            <li><a href="#check">Check and export</a></li>
+          </ol>
+          <p>Is your model one simple object, such as a bracket or a box? Steps 1 to 3 may be all you need. Steps 4 and 5 are for characters made of layers.</p>
+
+          <h3 id="merge">1. Merge the split seams, then try again</h3>
+          <ol>
+            <li>Is your character made of several objects? Select them all and press Ctrl+J. Blender only merges vertices inside one object.</li>
+            <li>In Edit Mode press A, then M, and choose <em>By Distance</em>. Keep <em>Merge Distance</em> at 0.0001 m in the panel at the bottom left. On a life-size avatar that is 0.1 mm. Much larger, and lips, eyelids or fingers can melt together.</li>
+            <li>Do this before you scale the figure down. Already scaled? Then make the distance smaller too: about 0.02 mm on a figure of 300 mm.</li>
+            <li>Press N, open the <em>3D Print</em> tab and run <em>Make Manifold</em> again, on a copy. Read the message it gives, <em>Modified: &hellip; vertices, &hellip; edges, &hellip; faces</em>. A large minus in front of the faces means that parts were deleted: press Ctrl+Z and go on with step 2.</li>
+          </ol>
+          <p class="small">Manual: <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/merge.html?utm_source=gids-make-manifold&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Merge</a>, <a href="https://docs.blender.org/manual/en/latest/scene_layout/object/editing/join.html?utm_source=gids-make-manifold&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Join</a>.</p>
+
+          <h3 id="look">2. See what is still open</h3>
+          <ol>
+            <li>In Edit Mode choose vertex or edge select and press Alt+A to deselect everything.</li>
+            <li>Choose <em>Select &gt; Select All by Trait &gt; Non Manifold</em>. Everything that lights up needs work.</li>
+            <li>In the panel at the bottom left, tick one kind at a time. <em>Boundaries</em> are the edges of holes and of single sheets. <em>Multiple Faces</em> are edges with three or more faces. <em>Wire</em> edges have no face at all.</li>
+            <li>Wire edges can go: <em>Mesh &gt; Clean Up &gt; Delete Loose</em>, with <em>Faces</em> unticked in the panel.</li>
+          </ol>
+          <p>Now decide for each open edge: is it a hole in something solid, or the border of a sheet? A hole you fill (step 3). A sheet needs thickness (step 4).</p>
+          <p class="small">Manual: <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/selecting/all_by_trait.html?utm_source=gids-make-manifold&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Select All by Trait</a>, <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/cleanup.html?utm_source=gids-make-manifold&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Clean Up</a>.</p>
+
+          <h3 id="holes">3. Close the real holes</h3>
+          <ol>
+            <li><strong>One hole:</strong> in edge select, Alt-click the border of the hole and press Alt+F. Blender fills the closed loop with triangles.</li>
+            <li><strong>Many small holes:</strong> select everything and choose <em>Mesh &gt; Clean Up &gt; Fill Holes</em>. <em>Sides</em> is the largest hole it will fill, counted in edges. Start low, for example at 8. At 0 it fills every hole, so an open skirt can get a lid at the waist and at the hem.</li>
+            <li><strong>The face of an avatar:</strong> brows, lashes and eye highlights are often small sheets that float on the face. For a print you can delete them and paint them on later. Then close the openings that are left in the skin.</li>
+            <li>Press A and Shift+N to turn the normals outwards.</li>
+          </ol>
+          <p class="small">Manual: <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/cleanup.html?utm_source=gids-make-manifold&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Fill Holes</a>, <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/fill.html?utm_source=gids-make-manifold&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Fill</a>, <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/normals.html?utm_source=gids-make-manifold&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Normals</a>.</p>
+
+          <h3 id="sheets">4. Give single sheets a thickness</h3>
+          <p>A skirt, a sleeve or a flat layer of hair is a surface with nothing behind it. There is no hole to fill: a printer needs a wall there.</p>
+          <ol>
+            <li>Scale the figure to its print size first, so you can work in millimetres. <a href="/avatar/gids/vrm-to-stl/#scale">How to scale a figure to millimetres</a>. Then press Ctrl+A and choose <em>Scale</em>, because Solidify measures in the object&rsquo;s own units.</li>
+            <li>In Edit Mode hover over the sheet and press L, then P and choose <em>Selection</em>. The sheet is now its own object.</li>
+            <li>Add a <em>Solidify</em> modifier to it and set <em>Mode</em> to <em>Complex</em>. The manual says this mode always gives a manifold result, also where three faces meet. It is slower than <em>Simple</em>.</li>
+            <li>Set the <em>Thickness</em>. For a figure 300 mm tall, 1 to 2 mm is a starting point. Then apply the modifier.</li>
+          </ol>
+          <p class="small">Manual: <a href="https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/solidify.html?utm_source=gids-make-manifold&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Solidify</a>.</p>
+
+          <h3 id="fuse">5. Fuse the layers on a copy</h3>
+          <p>A character is a stack of closed pieces that run through each other: hair in the head, legs in the skirt. Voxel Remesh builds one new skin around all of them. The manual lists cleaning up a mesh for 3D printing as one of its uses.</p>
+          <ol>
+            <li>Remesh ignores modifiers and shape keys, so apply those first. That includes the Armature modifier if you want to print a pose.</li>
+            <li>Select all parts, press Shift+D and Enter to copy them, and Ctrl+J to join the copies. Hide the originals.</li>
+            <li>Open <em>Object Data &gt; Remesh</em> in the Properties editor and choose <em>Voxel</em>. At 300 mm tall, 0.4 mm is a starting point. Keep it well below your thinnest wall. A smaller size keeps more detail and makes a heavier file.</li>
+            <li>Click <em>Voxel Remesh</em> and compare the copy with the original. Are hair tips or the hem gone? Undo, make them thicker in step 4 or use a smaller voxel.</li>
+          </ol>
+          <p>You lose the UV map and the clean edge flow on this copy. For a print in one colour that does not matter, and your original is still there.</p>
+          <p class="small">Manual: <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/retopology.html?utm_source=gids-make-manifold&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">Remeshing</a>.</p>
+
+          <h3 id="check">6. Check and export</h3>
+          <ol>
+            <li>Repeat step 2. No vertex or edge should light up.</li>
+            <li>Select the mesh and choose <em>File &gt; Export &gt; STL</em> with <em>Selection Only</em> ticked.</li>
+            <li>Open the file in your slicer. Check the height in millimetres and look through the layers at the hair, the fingers and the hem.</li>
+          </ol>
+          <p>A closed mesh is not yet an easy print. Thin wrists and overhangs are still up to you and your slicer.</p>
+          <p class="small">Manual: <a href="https://docs.blender.org/manual/en/latest/files/import_export/stl.html?utm_source=gids-make-manifold&amp;utm_medium=gids&amp;utm_campaign=bron" rel="noopener">STL</a>.</p>
+
+          <h2 id="click-joints">Rather have one button for the closed copy?</h2>
+          <p>Our free add-on <a href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-make-manifold-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="gids-make-manifold" data-umami-event-plek="tekst">Click Joints</a> has it: <em>Check mesh</em> tells you if the model is closed, and <em>Make watertight</em> makes a closed copy with a voxel remesh. It closes holes first and keeps your original. You can then add ball and pin joints one at a time, so an arm can move after printing.</p>
+          <p>Does your character have a rig? <a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="gids-make-manifold" data-umami-event-plek="onder">Click Joints Pro</a> places the joints from it with one click on <em>Figure from rig</em>: hinges with an end stop at elbows and knees, and joints at the neck, shoulders and hips. Then you export the parts and print a figure you can pose.</p>
+        </div>
+
+        <figure class="frame avatar-fig">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem">
+            <span class="frame-media"><img src="/click-joints/media/results/vroid-front.jpg" alt="Render of the VRoid sample avatar cut into coloured parts by Click Joints Pro, seen from the front." width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+            <span class="frame-media"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render of the same avatar with the parts pulled apart at the ball joints of neck and shoulders and at the hip hinges." width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+            <span class="frame-media"><img src="/click-joints/media/results/vroid-joints.jpg" alt="Side view render of the avatar with elbows and knees bent on their hinges." width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+          </div>
+          <figcaption>AvatarSample_D (CC0) at 30 cm, after Make watertight and Figure from rig in Click Joints Pro 1.2.25 (Blender 5.3.0): 9 of 9 joints. Renders in Blender, not prints. The hip joints cut two small notches into the front hem of the skirt. Every model is different and some joints may be skipped, so check every joint. See <a href="/click-joints/#results">all results</a>.</figcaption>
+        </figure>
+
+        <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
+          <a class="btn btn-primary" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-make-manifold&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-make-manifold" data-umami-event-plek="onder">Get Click Joints Pro, $19 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="https://extensions.blender.org/add-ons/click-joints/?utm_source=dortus-gids-make-manifold-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="gids-make-manifold" data-umami-event-plek="onder">Try the free Click Joints</a>
+        </div>
+        <p class="sale-xmas" style="margin-top: 0.8rem"><a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-gids&amp;utm_medium=make-manifold&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="gids-make-manifold" data-umami-event-plek="xmas-30"><strong>Christmas sale: Click Joints Pro is 30% off on Gumroad through December 26.</strong></a></p>
+        <p style="margin-top: 0.8rem; font-size: 0.9rem">$19 once, no subscription. We recommend Blender 4.5 or newer for Pro. Prices exclude tax. Sales tax or VAT is added at checkout where it applies.</p>
+
+        <div class="prose faq" style="margin-top: 1rem">
+          <h2 id="faq">Questions</h2>
+          <details><summary>Why does Make Manifold delete my whole object?</summary><p>In version 1.5.0 of 3D Print Toolbox the button deletes loose geometry before it merges vertices. If every face of your model has its own corners, every face counts as loose, so all of them can go. Merge by Distance first joins the faces.</p></details>
+          <details><summary>Is it safe to use Make Manifold on a character?</summary><p>Use it on a copy, after you merge the split seams, and read the message at the bottom of the window. It tells you how many faces were added or removed. A large minus means: undo and close the model step by step.</p></details>
+          <details><summary>What are non-manifold edges?</summary><p>For a printable solid, every edge has exactly two faces. An edge with one face is the border of a hole or of a single sheet. An edge with three or more faces is a wall inside the model. Both leave a slicer guessing what is inside and what is outside.</p></details>
+          <details><summary>Can my slicer fix it instead?</summary><p>Some slicers have a repair button, and for small holes that may be enough. Check the preview layer by layer before you print. We did not compare slicer repairs for this page.</p></details>
+          <details><summary>Do I need a paid add-on to fix this?</summary><p>No. Every step on this page is free. The free Click Joints also has a button that makes a closed copy. Click Joints Pro is our paid add-on for turning a rigged character into a figure with joints.</p></details>
+          <p>More guides: <a href="/avatar/gids/vrm-to-stl/">VRM to STL</a>, <a href="/avatar/gids/vroid-vrm-to-3d-print/">3D print your VRoid avatar</a>, <a href="/click-joints/gids/articulated-figure-3d-print-blender/">articulated figure from a rig</a>. No Blender? Try the <a href="/tools/repair/">free STL repair in your browser</a>.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-rule">
+      <p class="footer-legal">
+        Click Joints is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender Foundation.
+        VRoid is a trademark of pixiv. Dortus is not affiliated with the Blender Foundation or pixiv.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

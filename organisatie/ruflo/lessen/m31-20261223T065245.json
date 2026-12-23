@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-m31-20261223T065245",
+   "namespace": "dortus",
+   "value": "VRoid AvatarSample D, E, F, G van OpenGameArt zijn de oude alfa: CC0 volgens drie derden, in het bestand Other met alles toegestaan; A, B, C en de huidige D tot Z nooit CC0 noemen; Seed-san vraagt naamsvermelding",
+   "tags": [
+    "m31"
+   ],
+   "createdAt": 1798008766200,
+   "updatedAt": 1798008766200
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-m37-20261223T065117",
+   "namespace": "dortus",
+   "value": "Vertaalde click-joints-pagina's: hero is een raster, een tweede p.note valt op computerbreedte over de eerste; zet extra regel binnen de bestaande p.note en kijk altijd ook op 1280 breed",
+   "tags": [
+    "m37"
+   ],
+   "createdAt": 1798008677917,
+   "updatedAt": 1798008677917
+  }
+ ]
+}

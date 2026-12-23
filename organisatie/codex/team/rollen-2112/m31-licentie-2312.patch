@@ -1,0 +1,54 @@
+diff --git a/click-bind/index.html b/click-bind/index.html
+index aebc494..3bb26d6 100644
+--- a/click-bind/index.html
++++ b/click-bind/index.html
+@@ -204,7 +204,7 @@
+ 
+     <section class="about" aria-label="About">
+       <p>Click Bind is made by Dortus, a small company in the Netherlands, also the makers of <a href="/click-joints/">Click Joints</a>. Questions or bugs: <a href="mailto:thijs@dortus.com">thijs@dortus.com</a>.</p>
+-      <p class="small">Images: VRoid AvatarSample_D (CC0, VRoid Project). CesiumMan by Cesium, from the Khronos glTF Sample Models, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. All renders made in Blender.</p>
++      <p class="small">Images: AvatarSample_D by VRoid Project, a sample avatar from an early VRoid Studio alpha, listed as CC0 on <a href="https://opengameart.org/content/vroid-studio-cc0-models">OpenGameArt</a>. CesiumMan by Cesium, from the Khronos glTF Sample Models, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. All renders made in Blender.</p>
+     </section>
+   </main>
+ 
+diff --git a/click-joints/creators/index.html b/click-joints/creators/index.html
+index 445014e..5bbf548 100644
+--- a/click-joints/creators/index.html
++++ b/click-joints/creators/index.html
+@@ -184,8 +184,8 @@ I get a share if you buy through this link: [YOUR LINK]</p>
+   <footer class="site-footer">
+     <div class="wrap footer-rule">
+       <p class="footer-legal">
+-        Click Joints is made by <a href="/">Dortus</a>. The avatar in the images is a VRoid sample
+-        model released under CC0. The dog and the robot are our own. Blender is a trademark of the Blender Foundation. Dortus is not affiliated
++        Click Joints is made by <a href="/">Dortus</a>. The avatar in the images is a sample avatar
++        from an early VRoid Studio alpha, listed as CC0 on <a href="https://opengameart.org/content/vroid-studio-cc0-models">OpenGameArt</a>. The dog and the robot are our own. Blender is a trademark of the Blender Foundation. Dortus is not affiliated
+         with the Blender Foundation.
+       </p>
+     </div>
+diff --git a/click-joints/docs/index.html b/click-joints/docs/index.html
+index e0ea08d..cc06034 100644
+--- a/click-joints/docs/index.html
++++ b/click-joints/docs/index.html
+@@ -567,7 +567,7 @@
+           <h2 id="results" style="margin-top: 2.5rem">Test results: what Pro did on two characters <span class="pro-tag">PRO</span></h2>
+           <p>Two figures, each scaled to 30 cm, then Make watertight and Figure from rig in Click Joints Pro: the VRoid avatar in 1.2.25 (Blender 5.3.0), the Mixamo test figure in 1.2.21 (Blender 5.2.5). Nothing tuned by hand. On these figures Figure from rig tries 9 joints: neck, both shoulders, elbows, hips and knees. These are renders in Blender, not prints: every part has its own colour so you can see the cuts.</p>
+           <h3 style="margin: 1.6rem 0 0.2rem">VRoid sample avatar: 9 of 9 joints</h3>
+-          <p class="small" style="margin: 0">AvatarSample_D from an early VRoid Studio, released by VRoid under CC0.</p>
++          <p class="small" style="margin: 0">AvatarSample_D by VRoid Project, a sample avatar from an early VRoid Studio alpha, listed as CC0 on <a href="https://opengameart.org/content/vroid-studio-cc0-models">OpenGameArt</a>.</p>
+           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1rem 0">
+             <figure style="margin: 0"><img src="/click-joints/media/results/vroid-front.jpg" alt="Render of the VRoid sample avatar cut into coloured parts by Click Joints Pro, seen from the front." width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto; border-radius: 8px" /><figcaption class="small">The figure, cut into parts. Render.</figcaption></figure>
+             <figure style="margin: 0"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="Render of the same VRoid avatar with the parts pulled apart, with the head and arms off at the ball joints of neck and shoulders and the legs off at the hip hinges." width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto; border-radius: 8px" /><figcaption class="small">Parts pulled apart. Render.</figcaption></figure>
+diff --git a/click-joints/gids/ai-3d-model-poseable/index.html b/click-joints/gids/ai-3d-model-poseable/index.html
+index c056235..a3282af 100644
+--- a/click-joints/gids/ai-3d-model-poseable/index.html
++++ b/click-joints/gids/ai-3d-model-poseable/index.html
+@@ -118,7 +118,7 @@
+         </div>
+ 
+         <h3 style="margin: 2rem 0 0.2rem">What it looks like: renders, not prints</h3>
+-        <p class="small" style="margin: 0">VRoid&rsquo;s sample avatar AvatarSample_D (CC0), at 30 cm, after Make watertight and Figure from rig in Click Joints Pro 1.2.25 (Blender 5.3.0): 9 of 9 joints. Renders in Blender, every part in its own colour. This character was not made in Meshy or Tripo.</p>
++        <p class="small" style="margin: 0">The free VRoid sample avatar AvatarSample_D (CC0, from an early VRoid Studio alpha), at 30 cm, after Make watertight and Figure from rig in Click Joints Pro 1.2.25 (Blender 5.3.0): 9 of 9 joints. Renders in Blender, every part in its own colour. This character was not made in Meshy or Tripo.</p>
+         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0 2rem">
+           <figure class="frame" style="margin: 0">
+             <span class="frame-media"><img src="/click-joints/media/results/vroid-front.jpg" alt="Render of the VRoid sample avatar cut into coloured parts by Click Joints Pro, seen from the front." width="800" height="1000" loading="lazy" /></span>

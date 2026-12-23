@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261223T064015",
+   "namespace": "dortus",
+   "value": "Keuren inzendteksten: kijk eerst of dortus.com een pagina in die taal heeft (fr, es, pt onder /click-joints/, ko onder /ko/avatar/); en bij een kortingsregel horen alle plekken in de terugzetlijst van 27 dec",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1798008016413,
+   "updatedAt": 1798008016413
+  }
+ ]
+}

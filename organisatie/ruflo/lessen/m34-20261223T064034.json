@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-m34-20261223T064034",
+   "namespace": "dortus",
+   "value": "Bij een productkandidaat ook de zusterproducten van de marktleider lezen: Voxel Weight Transfer heeft al een Rigid-knop voor harnasplaten, terwijl Adaptive Auto Skinning zelf niets noemt",
+   "tags": [
+    "m34"
+   ],
+   "createdAt": 1798008035377,
+   "updatedAt": 1798008035377
+  }
+ ]
+}
