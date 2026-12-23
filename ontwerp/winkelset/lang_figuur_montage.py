@@ -67,6 +67,8 @@ _rij = M.rij
 
 def rij(info, k):
     """De renders zijn een lus: gewone snelheid, zo vaak rond als nodig."""
+    if k.get("laatste"):
+        return [M.bereik(info, k)[1] - 1] * round(k["sec"] * FPS), k["sec"], 1.0
     if k["run"] != "render":
         return _rij(info, k)
     a, e = M.bereik(info, k)

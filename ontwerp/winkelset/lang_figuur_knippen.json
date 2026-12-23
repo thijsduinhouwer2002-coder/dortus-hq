@@ -1,5 +1,5 @@
 {
- "uitleg": "Knippenlijst voor lang_figuur_montage.py. Teksten: definitief uit keuring-films-2312.md (D15), niet zelf wijzigen. deel t/m tot = scenes uit opname.json van die run; run render en rig zijn bestaande beelden. sec = lengte in de film: is de opname langer, dan tot 2x versneld en daarna afgekapt; korter, dan blijft het laatste beeld staan. zoom = menu, voorkeuren, knop (de laatst gezochte knop), paneel, outliner. zoom_in false = begint al ingezoomd. boven = tekst bovenin. Tekst met als: volgt de meting uit opname.json. eisen = metingen die gelijk moeten zijn aan wat de tekst zegt.",
+ "uitleg": "Knippenlijst voor lang_figuur_montage.py. Teksten: uit keuring-films-2312.md (D15) en keuring-robotfilm-2312.md (D30), niet zelf wijzigen. deel t/m tot = scenes uit opname.json van die run; run render en rig zijn bestaande beelden. sec = lengte in de film: is de opname langer, dan tot 2x versneld en daarna afgekapt; korter, dan blijft het laatste beeld staan. zoom = menu, voorkeuren, knop (de laatst gezochte knop), paneel, outliner. zoom_in false = begint al ingezoomd. boven = tekst bovenin. laatste = alleen het laatste beeld van die scene, stil. kader = [x, y, breed, hoog] om een knop, beeld = [x, y, breed] eigen uitsnede, allebei in schermpixels. Tekst met als: volgt de meting uit opname.json. eisen = metingen die gelijk moeten zijn aan wat de tekst zegt.",
  "venster": [1920, 1080],
  "fps": 30,
  "crf": 18,
@@ -7,13 +7,13 @@
  "min_toets_s": 1.5,
  "titel": "How to Make an Articulated Action Figure in Blender for 3D Printing",
  "miniatuur": {"regels": ["MAKE IT", "POSEABLE"]},
- "beschrijving": ["Make an articulated action figure from your own character in Blender, with ball joints and hinges for 3D printing. Click Joints Pro: https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=yt-lang-figuur&utm_medium=video&utm_campaign=action-figure", "Start free, one joint at a time: https://dortus.com/click-joints/?utm_source=yt-lang-figuur&utm_medium=video&utm_campaign=free#quick-start", "The steps in text: https://dortus.com/click-joints/gids/articulated-figure-3d-print-blender/?utm_source=yt-lang-figuur&utm_medium=video&utm_campaign=gids", "", "We make Click Joints. There is no voice: every step is written on screen.", "", "{hoofdstukken}", "", "Recorded in Blender 5.3 with Click Joints 0.1.14 (free) and Pro 1.2.30, waiting time cut. The robot is our own model. The opening and ending are 3D renders with colors painted on, not photos of a print. Results vary by model: some joints may be skipped, and hips can get a hinge where no ball fits. Check every joint before you print, even if you see no warning. Blender 4.2 or newer; for Pro we recommend 4.5 or newer. Personal is for your own figures. Want to sell prints or STLs? That needs Studio.", "", "#blender #3dprinting #actionfigure"],
+ "beschrijving": ["Make an articulated action figure from your own character in Blender, with ball joints and hinges for 3D printing. Click Joints Pro: https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&utm_source=yt-lang-figuur&utm_medium=video&utm_campaign=action-figure", "Start free, one joint at a time: https://dortus.com/click-joints/?utm_source=yt-lang-figuur&utm_medium=video&utm_campaign=free#quick-start", "The steps in text: https://dortus.com/click-joints/gids/articulated-figure-3d-print-blender/?utm_source=yt-lang-figuur&utm_medium=video&utm_campaign=gids", "", "We make Click Joints. There is no voice: every step is written on screen.", "", "{hoofdstukken}", "", "Recorded in Blender 5.3 with Click Joints 0.1.14 (free) and Pro 1.2.30, waiting time cut. The robot is our own model. The opening and ending are 3D renders with colors painted on, not photos of a print. How this was recorded: a script moved the mouse and camera, installed the add-ons and filled in a few settings. Blender really made every cut, bend check and STL you see. Some clips are sped up. Results vary by model: some joints may be skipped, and hips can get a hinge where no ball fits. Check every joint before you print, even if you see no warning. Blender 4.2 or newer; for Pro we recommend 4.5 or newer. Personal is for your own figures. Want to sell prints or STLs? That needs Studio.", "", "#blender #3dprinting #actionfigure"],
  "reactie": "Which character would you turn into a figure? Stuck on a step? Tell us the time in the video and what you see. We make Click Joints, the free version is here: https://dortus.com/click-joints/?utm_source=yt-lang-figuur&utm_medium=video&utm_campaign=vast#quick-start",
  "eisen": [["start", "gratis", "0.1.14"], ["start", "gat_gezien", true], ["start", "gat_dicht", true], ["bal", "delen", 2], ["bal", "passing", "groen"], ["proin", "pro", "1.2.30"], ["proin", "fit_opening", 6], ["proin", "fit_ball", 10], ["proin", "fit_stl", 16], ["proin", "fit_zichtbaar", 0], ["buig", "onderdelen", 10], ["buig", "gewrichten", 9], ["buig", "export_stl", 10], ["rig", "delen", 10], ["rig", "overgeslagen", ""], ["rig", "pro", "1.2.30"], ["rig", "tien_minuten", true]],
- "duur": 295,
+ "duur": 278.2,
  "blokken": [
   {"hoofdstuk": "Your own action figure",
-   "teksten": [["Your own character, as a figure you can pose.", 5]],
+   "teksten": [["Turn your Blender character into a poseable\nfigure for 3D printing.", 5]],
    "knippen": [
     {"run": "render", "deel": "zwaai", "sec": 5}]},
   {"teksten": [["10 parts, 9 joints, ready to export for a 3D printer.", 5]],
@@ -23,15 +23,12 @@
    "knippen": [
     {"run": "bal", "deel": "kogel", "sec": 2.5},
     {"run": "buig", "deel": "rondom", "sec": 2.5}]},
-  {"teksten": [["Shoulders, hips and neck turn: ball joints.\nElbows and knees bend: hinges.", 8]],
-   "knippen": [
-    {"run": "buig", "deel": "wijs", "sec": 8}]},
   {"hoofdstuk": "Install and check your model",
-   "teksten": [["Free add-on: Edit > Preferences > Get Extensions.\nSearch for Click Joints and install it.", 8.0]],
+   "teksten": [["Free add-on: Edit > Preferences > Get Extensions.\nAsked about internet? Click Allow Online Access.", 5.8], ["Search for Click Joints and click Install.", 4.2]],
    "knippen": [
-    {"run": "start", "deel": "edit_menu", "sec": 2.4, "zoom": "menu"},
-    {"run": "start", "deel": "zoek", "sec": 2.8, "zoom": "voorkeuren"},
-    {"run": "start", "deel": "staat_erin", "sec": 2.8, "zoom": "voorkeuren", "zoom_in": false}]},
+    {"run": "start", "deel": "edit_menu", "sec": 3.5, "zoom": "menu", "kader": [13, 413, 284, 28]},
+    {"run": "start", "deel": "zoek", "sec": 3.5, "zoom": "voorkeuren"},
+    {"run": "start", "deel": "staat_erin", "sec": 3.0, "zoom": "voorkeuren", "zoom_in": false}]},
   {"teksten": [["Press N and open the Click Joints tab.", 5]],
    "knippen": [
     {"run": "start", "deel": "n_voor", "tot": "n_open", "sec": 5, "toets": "N"}]},
@@ -39,43 +36,45 @@
    "knippen": [
     {"run": "start", "deel": "check_naar", "tot": "check_klik", "sec": 3.2, "zoom": "knop"},
     {"run": "start", "deel": "gat", "tot": "gat_klik", "sec": 2.3},
-    {"run": "start", "deel": "dicht_naar", "tot": "dicht_klaar", "sec": 2.5}]},
+    {"run": "start", "deel": "dicht_naar", "tot": "dicht_klik", "sec": 1.0},
+    {"run": "start", "deel": "dicht_klaar", "sec": 1.5, "beeld": [3, 40, 1136], "zoom_in": false}]},
   {"teksten": [["Size warning in the panel? Click Convert to mm.", 6]],
    "knippen": [
     {"run": "start", "deel": "mm_naar", "tot": "mm_klik", "sec": 6, "zoom": "knop"}]},
-  {"teksten": [["Start at about 30 cm tall. Our robot has thick arms,\nso 22 cm was enough.", 10]],
+  {"teksten": [["Aim for about 30 cm tall: Item tab, Dimensions.\nToo small? Press S, move the mouse and click.", 5.5], ["Does it have a rig? Scale the rig, not the mesh.\nOur robot has thick arms, so 22 cm was enough.", 5.7]],
    "knippen": [
-    {"run": "start", "deel": "maat", "sec": 10, "zoom": "knop"}]},
+    {"run": "start", "deel": "maat", "sec": 11.2, "zoom": "knop"}]},
   {"hoofdstuk": "Free: your first ball joint",
    "teksten": [["File > Save Copy first.\nThen Shift + right click on the upper arm.", 8.0]],
    "knippen": [
-    {"run": "start", "deel": "bewaar_menu", "sec": 3.2, "zoom": "menu", "toets": "File > Save Copy"},
+    {"run": "start", "deel": "bewaar_menu", "sec": 3.2, "zoom": "menu", "kader": [10, 282, 294, 29], "beeld": [0, 0, 960], "toets": "File > Save Copy"},
     {"run": "bal", "deel": "arm", "sec": 4.8, "toets": "Shift + right click"}]},
   {"teksten": [["Keep Ball and Auto on. Click Place joint.", 5]],
    "knippen": [
-    {"run": "bal", "deel": "plaats_naar", "tot": "plaats_klik", "sec": 5, "zoom": "knop"}]},
+    {"run": "bal", "deel": "plaats_naar", "tot": "plaats_klik", "sec": 5}]},
   {"teksten": [{"als": ["bal", "duur"], "keuze": {"seconden": "It cuts a ball and a socket. Waiting time cut:\nseconds here, longer on bigger models.", "minuut": "It cuts a ball and a socket.\nWaiting time cut: about a minute here."}, "sec": 7}],
    "knippen": [
     {"run": "bal", "deel": "kogel", "sec": 7}]},
   {"teksten": [["Green is a good fit, yellow is tight.\nRed is too thin: nothing gets cut.", 8]],
    "knippen": [
-    {"run": "bal", "deel": "passing", "sec": 8, "zoom": "knop"}]},
+    {"run": "bal", "deel": "passing", "sec": 8}]},
   {"teksten": [["Exploded view only moves the parts on screen.\nThe export keeps them in place.", 8]],
    "knippen": [
     {"run": "bal", "deel": "exploded", "tot": "exploded_dicht", "sec": 8}]},
   {"teksten": [["Drag Bend to test it. Red means the parts collide.", 6]],
    "knippen": [
     {"run": "bal", "deel": "bend_naar", "tot": "rood", "sec": 6}]},
-  {"teksten": [["You can do a whole figure for free, ball by ball:\nclick the next part and repeat.", 8]],
+  {"teksten": [["Next joint: click the body first,\nthen Shift + right click the other arm.", 5], ["Click Place joint again. You can do\na whole figure for free, ball by ball.", 5]],
    "knippen": [
-    {"run": "bal", "deel": "volgende", "sec": 8, "toets": "Shift + right click"}]},
+    {"run": "bal", "deel": "volgende", "sec": 5},
+    {"run": "bal", "deel": "volgende", "sec": 5, "laatste": true, "kader": [1432, 298, 412, 58]}]},
   {"hoofdstuk": "Pro: joints from your rig",
-   "teksten": [["Click Joints Pro is our paid add-on.\nIt reads the bones (the rig) inside your character.", 8]],
+   "teksten": [["Click Joints Pro is our paid add-on (link below).\nIt reads the bones (the rig) inside your character.", 8]],
    "knippen": [
     {"run": "proin", "deel": "rig", "sec": 8}]},
   {"teksten": [["Install the zip: Get Extensions, arrow at the top right,\nInstall from Disk. Don't unzip it.", 9]],
    "knippen": [
-    {"run": "proin", "deel": "disk_menu", "sec": 5, "zoom": "menu"},
+    {"run": "proin", "deel": "disk_menu", "sec": 5, "zoom": "menu", "kader": [1296, 245, 269, 28]},
     {"run": "proin", "deel": "pro_staat_erin", "sec": 4, "zoom": "voorkeuren"}]},
   {"teksten": [["Pro turns the free version off and includes all of it.", 6]],
    "knippen": [
@@ -104,7 +103,7 @@
   {"teksten": [["9 joints on this robot. Yours may get fewer,\nso check every one.", 8]],
    "knippen": [
     {"run": "buig", "deel": "lijst", "sec": 8, "zoom": "knop", "boven": true}]},
-  {"teksten": [["Ball joints at the neck, shoulders and hips.\nHinges at the elbows and knees, with a built-in stop.", 17.0]],
+  {"teksten": [["Ball joints at the neck, shoulders and hips.\nThe green marks the fit. It is not in the STL.", 8.4], ["Hinges with a built-in stop at the elbows and knees.\nThe flat cut makes room to bend.", 8.6]],
    "knippen": [
     {"run": "buig", "deel": "schouder", "sec": 4.2},
     {"run": "buig", "deel": "heup", "sec": 4.2},
@@ -135,8 +134,8 @@
   {"teksten": [["Print one joint first. Then the rest.", 6]],
    "knippen": [
     {"run": "render", "deel": "delen", "sec": 6}]},
-  {"teksten": [["Which character would you turn into a figure?", 34]],
+  {"teksten": [["Which character would you turn into a figure?", 20]],
    "knippen": [
-    {"run": "render", "deel": "zwaai2", "sec": 34}]}
+    {"run": "render", "deel": "zwaai2", "sec": 20}]}
  ]
 }

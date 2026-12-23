@@ -34,3 +34,18 @@ Beschrijving: `Pro Personal is $19, one-time.` · 2:22 zeggen dat 98% gelijk is 
 
 ## Niet gecontroleerd
 Muziek; de schaalzin over de rig (punt 5) in Blender zelf; echt installeren via Get Extensions; vergelijking met een film van een concurrent. Mijn linkcontrole opende elke meetlink een keer met curl.
+
+# Nakeuring `figuur-2312-200052` (4:38) · wo 23 dec 2026 · de enige
+**Film en YouTube-tekst akkoord: ja. Cijfer 8.** Weer een beeld per seconde bekeken (279), geluid niet beoordeeld.
+| Punt | Weg? | Gezien |
+|---|---|---|
+| 1, 2 | ja | 0:00 nieuwe eerste zin; dubbel blok weg, installeren begint op 0:15 |
+| 3, 6 | ja | kader precies om Preferences (0:15), Save Copy (0:55, nu goed leesbaar) en Install from Disk (1:55); Allow Online Access staat erbij |
+| 4 | ja | 0:36: na de klik alleen de grijze robot, geen `_gesloten` meer |
+| 5 | ja | 0:44 en 0:49: S met klik, en de rig schalen |
+| 7 | ja | 1:03 Ball en Auto blijven zichtbaar; 1:15 groen gewricht in beeld |
+| 8 | ja | 1:37 eerst klik op de romp, dan de andere arm; 1:42 kader om Place joint |
+| 9, 10 | ja | 1:47 "(link below)"; slot 20 s |
+| 11 en 2:58 | ja | zin over het script staat erin; 2:55 groen en 3:03 vlakke snede uitgelegd |
+Hoofdstukken kloppen met de film (0:00, 0:15, 0:55, 1:47, 3:12, 3:52). `yt-lang-figuur` staat in `meters/bronnen.py`. Geen nieuwe fouten.
+**Moet nog:** blinde test van de miniatuur (ongewijzigd, geen set of uitslag gevonden). **Kan:** 0:15, 0:44 en 0:49 zijn met 17 tekens per seconde de snelste teksten; 1 s langer als er toch opnieuw gemaakt wordt. De schaalzin over de rig is niet in Blender geprobeerd.
