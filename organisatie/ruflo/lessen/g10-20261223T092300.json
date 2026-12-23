@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-g10-20261223T092300",
+   "namespace": "dortus",
+   "value": "Winkels meten: Steam geeft de lijst met nieuwe software, prijs en aantal beoordelingen gewoon met curl (store.steampowered.com/search/results, category1=994, sort_by=Released_DESC); pas vanaf 10 beoordelingen staat er een cijfer. Koperteksten staan op steamcommunity.com/app/<id>/reviews; het adres appreviews stuurt door naar de voorpagina. Oude winkelcijfers staan in organisatie/archief/onderzoek en in git (f1a912ef26, onderzocht.md)",
+   "tags": [
+    "g10"
+   ],
+   "createdAt": 1798017780885,
+   "updatedAt": 1798017780885
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-webtool-20261223T092904",
+   "namespace": "dortus",
+   "value": "Ongebruikte webtools (naam-sleutelhanger, tekst, schroefdraad) staan getest op takken van de site-repo, nooit live; Bambu Studio leest kleur uit gewone 3MF via m:colorgroup",
+   "tags": [
+    "webtool"
+   ],
+   "createdAt": 1798018144272,
+   "updatedAt": 1798018144272
+  }
+ ]
+}

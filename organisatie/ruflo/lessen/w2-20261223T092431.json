@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-w2-20261223T092431",
+   "namespace": "dortus",
+   "value": "MakerWorld Crowdfunding eist openbare melding van AI-hulpmiddelen en mensenwerk; Parete meldt AI-code; aanvragen per mail blijven vaak onbeantwoord",
+   "tags": [
+    "w2"
+   ],
+   "createdAt": 1798017872100,
+   "updatedAt": 1798017872100
+  }
+ ]
+}
