@@ -1,0 +1,151 @@
+diff --git a/click-joints/index.html b/click-joints/index.html
+index cda250a..7103619 100644
+--- a/click-joints/index.html
++++ b/click-joints/index.html
+@@ -20,7 +20,7 @@
+   <link rel="alternate" hreflang="pt-BR" href="https://dortus.com/click-joints/pt/" />
+   <link rel="alternate" hreflang="x-default" href="https://dortus.com/click-joints/" />
+   <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+-  <link rel="preload" href="media/demo-pro.jpg" as="image" fetchpriority="high" />
++  <link rel="preload" href="media/results/vroid-pose.jpg" as="image" fetchpriority="high" />
+   <link rel="stylesheet" href="/dortus.css" />
+   <link rel="stylesheet" href="pro-opening.css" />
+   <meta property="og:title" content="Your character as a poseable figure on your desk · Click Joints" />
+@@ -109,9 +109,30 @@
+     <section class="pro-opening" id="pro" aria-labelledby="kop">
+       <div class="pro-intro">
+         <p class="eyebrow">Click Joints Pro <span>Blender 4.2+ add-on</span></p>
+-        <h1 id="kop">Your avatar.<br /><em>In moving parts.</em></h1>
+-        <p class="lead">Add joints to your VRoid, VRChat or Mixamo rig in one click. Preview the bend and export STL parts for 3D printing.</p>
++        <h1 id="kop">Your avatar.<br /><em>Made to pose.</em></h1>
++        <p class="lead">Your VRoid, VRChat or Mixamo character as a figure you can 3D print and pose. Pro reads its rig and adds the joints in one click.</p>
++      </div>
++      <figure class="dream">
++        <img src="media/results/vroid-pose.jpg" alt="Render, not a print: a VRoid sample avatar as a figure, waving, posed on its joints." width="800" height="1000" fetchpriority="high" />
++        <figcaption>3D render, not a print · VRoid sample avatar, cut with Pro</figcaption>
++      </figure>
++      <div class="pro-buy">
++        <div class="cta">
++          <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus&amp;utm_medium=click-joints&amp;utm_campaign=hero" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="hero">Get Pro · $19</a>
++          <a class="btn big" href="#install" data-umami-event="naar-gratis" data-umami-event-pagina="click-joints" data-umami-event-plek="hero">Free edition</a>
++        </div>
++        <p class="note">For one person. Pay once, 14-day money-back guarantee on Gumroad. Also on <a href="https://superhivemarket.com/products/click-joints-pro?utm_source=dortus&amp;utm_medium=click-joints&amp;utm_campaign=hero&amp;utm_content=superhive" data-umami-event="koop-superhive-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="hero">Superhive</a>.</p>
+         <p class="pro-check">Results vary by model. Check every joint before printing, even if you see no warning.</p>
++        <p class="note sale-xmas"><a style="color:#ffd25c;font-weight:700" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-cj&amp;utm_medium=click-joints&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="xmas-30">Pro Personal and Studio · 30% off on Gumroad · Dec 22–26</a></p>
++        <p class="note pro-press">Read about it in <a href="https://digitalproduction.com/2026/12/10/click-joints-blender-3d-printed-figures/?utm_source=dortus.com" data-umami-event="naar-digitalproduction" data-umami-event-pagina="click-joints" data-umami-event-plek="hero">Digital Production</a>. The free edition has 1,300+ downloads on <a href="https://extensions.blender.org/add-ons/click-joints/" data-umami-event="naar-extensions" data-umami-event-pagina="click-joints" data-umami-event-plek="hero">Blender Extensions</a>.</p>
++        <p class="pro-license">Selling your work? <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&amp;utm_source=dortus&amp;utm_medium=click-joints&amp;utm_campaign=hero&amp;utm_content=studio" data-umami-event="koop-gumroad-studio" data-umami-event-pagina="click-joints" data-umami-event-plek="hero">Get Studio · $49</a> <a href="#compare">Compare plans</a></p>
++        <a class="only-phone" data-umami-event="mail-link" href="mailto:?subject=Click%20Joints%20Pro&amp;body=https%3A%2F%2Fdortus.com%2Fclick-joints%2F">Email yourself the link</a>
++      </div>
++    </section>
++
++    <section class="pro-yours" id="yours" aria-labelledby="yours-title">
++      <div class="section-head">
++        <h2 id="yours-title">Will it work on your character?</h2>
+       </div>
+       <figure class="demo" id="demo-pro">
+         <div id="droom">
+@@ -126,16 +147,28 @@
+         </div>
+         <figcaption>Blender recording · Pro 1.2.25 on a VRoid sample · Processing time cut</figcaption>
+       </figure>
+-      <div class="pro-buy">
+-        <div class="cta">
+-          <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus&amp;utm_medium=click-joints&amp;utm_campaign=hero" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="hero">Get Pro Personal · $19</a>
+-          <a class="btn big" href="#install" data-umami-event="naar-gratis" data-umami-event-pagina="click-joints" data-umami-event-plek="hero">Free edition</a>
++      <div class="yours-list">
++        <div class="yours-mail">
++          <h3>See yours before you pay</h3>
++          <p>Email your rigged model. We run Pro on it and send you pictures of what it placed and what it skipped. Free, and your model stays yours.</p>
++          <a class="btn" href="mailto:thijs@dortus.com?subject=Pro%20demo&amp;body=Hi%2C%0D%0A%0D%0AMy%20character%20%28attached%2C%20or%20a%20download%20link%29%3A%0D%0A%0D%0AWhat%20I%20want%20to%20make%20with%20it%3A%0D%0A" data-umami-event="pro-demo-mail" data-umami-event-pagina="click-joints" data-umami-event-plek="yours">Email my character</a>
+         </div>
+-        <p class="note">Pay once. Gumroad offers a 14-day money-back guarantee. Also on <a href="https://superhivemarket.com/products/click-joints-pro?utm_source=dortus&amp;utm_medium=click-joints&amp;utm_campaign=hero&amp;utm_content=superhive" data-umami-event="koop-superhive-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="hero">Superhive</a>.</p>
+-        <p class="note sale-xmas"><a style="color:#ffd25c;font-weight:700" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-cj&amp;utm_medium=click-joints&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="xmas-30">Pro Personal and Studio · 30% off on Gumroad · Dec 22–26</a></p>
+-        <p class="pro-license">Selling your work? <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&amp;utm_source=dortus&amp;utm_medium=click-joints&amp;utm_campaign=hero&amp;utm_content=studio" data-umami-event="koop-gumroad-studio" data-umami-event-pagina="click-joints" data-umami-event-plek="hero">Get Studio · $49</a> <a href="#compare">Compare plans</a></p>
++        <div>
++          <h3>Which characters fit?</h3>
++          <p>Two arms, two legs and a rig, at about 30 cm. Pro placed 9 of 9 joints on one VRoid sample and 7 of 9 on a Mixamo test figure, but only the two elbows on one buyer&rsquo;s own model. <a href="#results">See the results</a>.</p>
++        </div>
++        <div>
++          <h3>What do I get?</h3>
++          <p>The Pro add-on for Blender 4.2 or newer, with all 1.x updates. It saves every part of your figure as its own STL file. Blender is free. Printing is up to you, or a print service.</p>
++        </div>
++        <div>
++          <h3>What if it doesn&rsquo;t work for me?</h3>
++          <p>Bought on Gumroad? Within 14 days you can get your money back.</p>
++        </div>
++      </div>
++      <div class="yours-buy">
++        <a class="btn gold big" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-cj-yours&amp;utm_medium=click-joints&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints" data-umami-event-plek="yours">Get Pro · $19</a>
+         <p class="note">Already have the free version? <a href="/click-joints/free/" data-umami-event="naar-gratis-hulp" data-umami-event-pagina="click-joints" data-umami-event-plek="hero">Make two moving knees in 9 steps</a>.</p>
+-        <a class="only-phone" data-umami-event="mail-link" href="mailto:?subject=Click%20Joints%20Pro&amp;body=https%3A%2F%2Fdortus.com%2Fclick-joints%2F">Email yourself the link</a>
+       </div>
+     </section>
+ 
+diff --git a/click-joints/pro-opening.css b/click-joints/pro-opening.css
+index 24ab5b2..cc94709 100644
+--- a/click-joints/pro-opening.css
++++ b/click-joints/pro-opening.css
+@@ -15,9 +15,9 @@ body.cj { background: radial-gradient(800px 490px at 67% 315px, #6c46b240, trans
+ .pro-opening h1 em { font-style: normal; color: var(--gold); }
+ .pro-opening .lead { text-wrap: pretty; font-size: 18px; color: var(--ink-2); line-height: 1.52; margin: 0; }
+ .pro-check { color: var(--ink-2); font-size: 14px; line-height: 1.45; margin: 11px 0 0; }
+-.pro-opening .demo { grid-area: video; margin: 0; scroll-margin-top: 20px; }
+-.pro-opening .demo video { border: 1px solid #816ba5; border-radius: 18px; box-shadow: 0 24px 70px -32px #000b; }
+-.pro-opening .demo figcaption { margin-top: 13px; color: var(--ink-2); font-size: 13px; line-height: 1.4; }
++.pro-yours .demo { grid-area: demo; align-self: start; margin: 0; scroll-margin-top: 20px; }
++.pro-yours .demo video { border: 1px solid #816ba5; border-radius: 18px; box-shadow: 0 24px 70px -32px #000b; }
++.pro-yours .demo figcaption { margin-top: 13px; color: var(--ink-2); font-size: 13px; line-height: 1.4; }
+ .pro-steps:not([hidden]) { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+ .pro-steps button {
+   min-height: 50px;
+@@ -33,7 +33,7 @@ body.cj { background: radial-gradient(800px 490px at 67% 315px, #6c46b240, trans
+ .pro-steps button[aria-current] { color: var(--gold); border-top-color: var(--gold); font-weight: 800; }
+ .pro-steps button[aria-current] span { color: inherit; }
+ .pro-steps button:hover { color: var(--gold-2); border-top-color: var(--gold-2); }
+-.pro-steps button:focus-visible, .pro-opening video:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
++.pro-steps button:focus-visible, .pro-yours video:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+ .pro-buy { grid-area: buy; align-self: start; }
+ .pro-buy .btn.big { font-size: 16px; border-radius: 12px; padding: 10px 20px; min-height: 50px; box-shadow: none; flex: 0 1 auto; }
+ .pro-buy .btn:not(.gold) { border-color: #8d78ad; }
+@@ -43,13 +43,34 @@ body.cj { background: radial-gradient(800px 490px at 67% 315px, #6c46b240, trans
+ .pro-license a + a { margin-left: 10px; }
+ .pro-buy .only-phone { padding: 2px 0; }
+ #quick-start .qs { margin-top: 24px; }
++.dream { grid-area: video; margin: 0; justify-self: center; width: min(100%, 440px); }
++.dream img { display: block; width: 100%; height: auto; border: 1px solid #816ba5; border-radius: 18px; box-shadow: 0 24px 70px -32px #000b; }
++.dream figcaption { margin-top: 9px; color: var(--ink-2); font-size: 13px; line-height: 1.4; }
++.pro-yours {
++  display: grid;
++  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
++  grid-template-areas: "title title" "demo list" "buy list";
++  grid-template-rows: auto auto 1fr;
++  gap: 22px 42px;
++}
++.pro-yours .section-head { grid-area: title; margin: 0; }
++.yours-list { grid-area: list; display: grid; gap: 18px; align-content: start; }
++.yours-list h3 { margin: 0 0 4px; font-size: 18px; }
++.yours-list p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
++.yours-mail { border: 1px solid #8d78ad; border-radius: 14px; padding: 16px 18px; }
++.yours-mail .btn { margin-top: 12px; }
++.yours-buy { grid-area: buy; }
++.yours-buy .note { margin: 11px 0 0; font-size: 14px; color: var(--ink-2); }
+ @media (max-width: 899px) {
+   .pro-opening { grid-template-columns: 1fr; grid-template-areas: "intro" "video" "buy"; gap: 17px; padding: 12px 0; max-width: 640px; margin-inline: auto; }
+   .pro-opening .eyebrow { font-size: 12px; margin-bottom: 8px; }
+   .pro-opening h1 { font-size: clamp(34px, 10.3vw, 48px); margin-bottom: 12px; }
+   .pro-opening .lead { font-size: 16px; line-height: 1.45; }
+   .pro-check { margin-top: 7px; }
+-  .pro-opening .demo figcaption { margin-top: 6px; text-wrap: balance; }
++  .dream img { aspect-ratio: 11 / 10; object-fit: cover; object-position: top; }
++  .dream figcaption { margin-top: 6px; }
++  .pro-yours { grid-template-columns: 1fr; grid-template-areas: "title" "list" "demo" "buy"; grid-template-rows: none; gap: 17px; max-width: 640px; margin-inline: auto; }
++  .pro-yours .demo figcaption { margin-top: 6px; text-wrap: balance; }
+   .pro-steps:not([hidden]) { gap: 5px; margin-top: 9px; }
+   .pro-steps button { font-size: 14px; padding-top: 6px; }
+   .pro-buy .cta { gap: 9px; }
+@@ -73,5 +94,4 @@ body.cj { background: radial-gradient(800px 490px at 67% 315px, #6c46b240, trans
+ @media (min-width: 386px) and (max-width: 899px) and (max-height: 760px) {
+   .site-header { padding-block: 12px; }
+   .pro-opening { padding-top: 0; gap: 12px; }
+-  .pro-opening .demo { max-width: 430px; justify-self: center; }
+ }

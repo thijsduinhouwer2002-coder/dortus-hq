@@ -1,0 +1,212 @@
+diff --git a/click-cuts/gids/3d-print-connectors-blender/index.html b/click-cuts/gids/3d-print-connectors-blender/index.html
+index ef0c8f8..975b298 100644
+--- a/click-cuts/gids/3d-print-connectors-blender/index.html
++++ b/click-cuts/gids/3d-print-connectors-blender/index.html
+@@ -43,7 +43,7 @@
+       { "@type": "HowToStep", "name": "Print a fit test", "text": "Print one small block with your pin at a few clearances and use the one that fits." },
+       { "@type": "HowToStep", "name": "Make the holes", "text": "Place a cylinder across the cut, make its radius half of the pin plus your clearance, subtract it from both parts with a Boolean Difference, then delete it." },
+       { "@type": "HowToStep", "name": "Make the pin", "text": "Make a separate cylinder at the exact pin size, a little shorter than both holes together." },
+-      { "@type": "HowToStep", "name": "Export", "text": "Export the parts and the pins as STL or 3MF in millimetres." }
++      { "@type": "HowToStep", "name": "Export", "text": "Export the parts and the pins as STL in millimetres." }
+     ],
+     "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+     "inLanguage": "en"
+@@ -140,7 +140,7 @@
+             <li><strong>Pins or magnets:</strong> round pins with your clearance, printed separately. Or switch Joint to Magnets: a hole for a disc magnet on both sides of each cut where it fits (5x2, 6x2, 6x3, 8x3 or 10x3 mm), with at least 1.2 mm wall around it and 0.3 mm extra depth for glue. Magnets are not included.</li>
+             <li><strong>Check:</strong> every part turns green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. Some cuts on thin or hollow models have no room for a pin or magnet; Click Cuts tells you which ones to glue.</li>
+             <li><strong>Draw cut:</strong> after Split to fit, click a part and drag a line where you want it cut, for example under the chin. That cut gets pins and numbers like the others.</li>
+-            <li><strong>Export:</strong> one 3MF with every part and pin plate laid out on your bed, or one STL or 3MF per part. Always in millimetres.</li>
++            <li><strong>Export:</strong> one STL per part, plus the pins. Always in millimetres.</li>
+           </ul>
+           <p>Click Cuts makes round pins and magnet holes only. No dovetails or snap keys.</p>
+         </div>
+diff --git a/click-cuts/gids/cosplay-prop-3d-print-blender/index.html b/click-cuts/gids/cosplay-prop-3d-print-blender/index.html
+index 9de5fb5..0a312f9 100644
+--- a/click-cuts/gids/cosplay-prop-3d-print-blender/index.html
++++ b/click-cuts/gids/cosplay-prop-3d-print-blender/index.html
+@@ -138,7 +138,7 @@
+             <li><strong>Pins or magnets:</strong> round pins with your own clearance, printed separately, or switch Joint to Magnets for a hole for a disc magnet on both sides of each cut where it fits (5x2, 6x2, 6x3, 8x3 or 10x3 mm), with at least 1.2 mm wall around it. Magnets are not included.</li>
+             <li><strong>Fit test:</strong> print one small block with your own pin at four clearances, pick the one that fits, and Click Cuts keeps it for that printer and material.</li>
+             <li><strong>Check:</strong> every part is green (fits, watertight, enough wall around the holes), orange or red, with the reason. On a thin shell, some joints have no room for a pin or magnet; Click Cuts tells you which ones to glue.</li>
+-            <li><strong>Export:</strong> one 3MF file with every part and pin plate already laid out on the bed of your printer, or one STL or 3MF per part. Lay parts flat (on by default) turns every part so a flat face lies on the bed, if it still fits. Always in millimetres.</li>
++            <li><strong>Export:</strong> one STL per part, plus the pins. Lay parts flat (on by default) turns every part so a flat face lies on the bed, if it still fits. Always in millimetres.</li>
+           </ul>
+         </div>
+ 
+diff --git a/click-cuts/gids/model-too-big-for-3d-printer/index.html b/click-cuts/gids/model-too-big-for-3d-printer/index.html
+index 40ac6e8..34fc3d9 100644
+--- a/click-cuts/gids/model-too-big-for-3d-printer/index.html
++++ b/click-cuts/gids/model-too-big-for-3d-printer/index.html
+@@ -37,7 +37,7 @@
+       { "@type": "HowToStep", "name": "Set the size", "text": "Set the unit to millimetres and scale the model to the height you want to print, then apply the scale." },
+       { "@type": "HowToStep", "name": "Lighten and close the mesh", "text": "Check the face count, use a Decimate modifier if it is very high, and make the mesh watertight." },
+       { "@type": "HowToStep", "name": "Split to fit", "text": "Cut the model into parts that fit the usable size of your printer bed, on seams that are easy to hide." },
+-      { "@type": "HowToStep", "name": "Connectors and export", "text": "Add pins or magnet holes with a clearance from a fit test print, then export every part as STL or 3MF in millimetres." }
++      { "@type": "HowToStep", "name": "Connectors and export", "text": "Add pins or magnet holes with a clearance from a fit test print, then export every part as STL in millimetres." }
+     ],
+     "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+     "inLanguage": "en"
+@@ -117,7 +117,7 @@
+           <ul>
+             <li><strong>Pins</strong> keep the parts lined up while the glue sets. Give the hole a small clearance on every side: about 0.10 mm for resin, 0.20 mm for PLA. 0.2 mm all round means the hole is 0.4 mm wider than the pin. Every printer is different, so print a small test first.</li>
+             <li><strong>Magnets</strong> let you take a big statue apart to move or store it. The hole gets your clearance on the diameter, half on each side, and a little extra depth for glue.</li>
+-            <li><strong>Export</strong> every part as STL or 3MF in millimetres, with a flat cut face down on the bed.</li>
++            <li><strong>Export</strong> every part as STL in millimetres, with a flat cut face down on the bed.</li>
+           </ul>
+ 
+           <h3 id="click-cuts">The quick way: Click Cuts</h3>
+@@ -129,7 +129,7 @@
+             <li><strong>Draw cut:</strong> Split to fit cuts along the X, Y and Z axes. After that, click a part and drag a line where you want it cut, for example under the chin. Click Cuts does not find those places by itself.</li>
+             <li><strong>Fit test:</strong> print one small block with your own pin at four clearances, pick the one that fits, and Click Cuts keeps it for that printer and material.</li>
+             <li><strong>Pins or magnets:</strong> round pins, or holes for disc magnets of 5x2, 6x2, 6x3, 8x3 or 10x3 mm (magnets not included).</li>
+-            <li><strong>Export:</strong> one 3MF with every part and pin plate already laid out on your bed, or one STL or 3MF per part. Always in millimetres; a wrong unit is caught at once, with Convert to mm.</li>
++            <li><strong>Export:</strong> one STL per part, plus the pins. Always in millimetres; a wrong unit is caught at once, with Convert to mm.</li>
+           </ul>
+         </div>
+ 
+diff --git a/click-cuts/gids/split-model-3d-print-blender/index.html b/click-cuts/gids/split-model-3d-print-blender/index.html
+index b3051b3..d5161da 100644
+--- a/click-cuts/gids/split-model-3d-print-blender/index.html
++++ b/click-cuts/gids/split-model-3d-print-blender/index.html
+@@ -37,7 +37,7 @@
+       { "@type": "HowToStep", "name": "Choose where to cut", "text": "Cut where a seam is easy to hide and where the cut face is big enough for a pin or magnet: under the chin, at the shoulder, at a belt line." },
+       { "@type": "HowToStep", "name": "Cut", "text": "By hand: Bisect in Edit Mode with Fill, or a Boolean with a cube. With Click Cuts: pick your printer and press Split to fit." },
+       { "@type": "HowToStep", "name": "Add connectors", "text": "Add pins or holes for disc magnets on both sides of each cut, with a clearance from a fit test print." },
+-      { "@type": "HowToStep", "name": "Export", "text": "Export every part as STL or 3MF in millimetres, with a flat cut face down on the bed." }
++      { "@type": "HowToStep", "name": "Export", "text": "Export every part as STL in millimetres, with a flat cut face down on the bed." }
+     ],
+     "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+     "inLanguage": "en"
+@@ -135,7 +135,7 @@
+             <li><strong>Fit test:</strong> print one small block with your own pin at four clearances, pick the one that fits, and Click Cuts keeps it for that printer and material.</li>
+             <li><strong>Draw cut:</strong> after the split, click a part and drag a line where you want it cut, for example under the chin. Click Cuts does not find those places by itself.</li>
+             <li><strong>Pins or magnets:</strong> round pins, or holes for disc magnets of 5x2, 6x2, 6x3, 8x3 or 10x3 mm (magnets not included). No dovetails or snap keys.</li>
+-            <li><strong>Export:</strong> all parts and pins as STL or 3MF in millimetres, each part turned with a flat face on the bed if it still fits.</li>
++            <li><strong>Export:</strong> all parts and pins as STL in millimetres, each part turned with a flat face on the bed if it still fits.</li>
+           </ul>
+         </div>
+ 
+diff --git a/click-cuts/index.html b/click-cuts/index.html
+index d910b02..77cf473 100644
+--- a/click-cuts/index.html
++++ b/click-cuts/index.html
+@@ -129,7 +129,7 @@
+           <span class="frame-media">
+             <img src="panel.jpg" alt="Three steps in one tab. The Click Cuts tab in Blender: 1 Your printer, Bambu Lab A1, with Horse (closed): 505,742 faces under it. 2 Split to fit, with the result 12 parts, all fit the bed, 48 pins, 0.20 mm clearance. 3 Export parts (STL). Under it More settings." width="1600" height="900" loading="lazy" />
+           </span>
+-          <figcaption><strong>Three steps in one tab.</strong> Pick your printer, Split to fit, Export as STL or 3MF in millimeters.</figcaption>
++          <figcaption><strong>Three steps in one tab.</strong> Pick your printer, Split to fit, Export as STL in millimeters.</figcaption>
+         </figure>
+         <div class="prose" style="padding-block: 0; margin-top: 1.8rem">
+           <p><strong>Where the files go:</strong> into a click_cuts folder next to your .blend file. Not saved yet? Then they go to a temporary folder, and the panel says so under Export parts. To pick your own folder, open More settings, step 4, Folder.</p>
+@@ -238,7 +238,7 @@
+           <h3>3 Joints and numbers</h3>
+           <p>Joint (Pins or Magnets). For pins: Pin diameter (mm) (default 5), Smaller pins on small faces (down to 3 mm, on by default) and Pin length (mm) (default 12; each hole is half this deep plus 0.3 mm). Clearance (mm) (default 0.20) and the fit test. Min. wall (mm), the least material around every hole (default 1.2). Engrave numbers: the cut faces get their part number and its neighbor, for example 3-5 on part 3 where it meets part 5, with Number depth (mm) (default 0.6). Split cuts again with these settings.</p>
+           <h3>4 Check and export</h3>
+-          <p>Every part with its size and a color. Green: it fits the bed, is watertight and has enough wall around its holes. Orange: the wall around a hole is thinner than Min. wall. Red: too big for the bed, not watertight, or less than 0.8 mm of wall; the row says which. Colors: Per piece (every part its own color, pins in gold) or Check. Exploded view shows the parts a little apart, only in the viewport. Free cut. Notes from the last split (for example a joint to glue). Glue the parts in number order: each next part fits onto one you already have. STL or 3MF, Lay parts flat, Folder, and Export. With 3MF, One file, laid out on beds (on by default) writes one file with every part laid out on the beds of your printer; switch it off for one file per part.</p>
++          <p>Every part with its size and a color. Green: it fits the bed, is watertight and has enough wall around its holes. Orange: the wall around a hole is thinner than Min. wall. Red: too big for the bed, not watertight, or less than 0.8 mm of wall; the row says which. Colors: Per piece (every part its own color, pins in gold) or Check. Exploded view shows the parts a little apart, only in the viewport. Free cut. Notes from the last split (for example a joint to glue). Glue the parts in number order: each next part fits onto one you already have. Lay parts flat, Folder, and Export. Keep the format on STL (the default): one file per part, plus the pins. There is a 3MF choice too, but its files can contain triangles with no area, so use STL for now.</p>
+         </div>
+ 
+         <div class="head" id="big" style="margin-top: 3rem">
+@@ -326,7 +326,7 @@
+           </details>
+           <details>
+             <summary>Where are my files?</summary>
+-            <p>In a click_cuts folder next to your .blend file, one file per part (piece_01.stl and so on) plus the pins, in millimeters. If the .blend is not saved yet, they go to a temporary folder: save first, or pick a Folder in More settings, step 4. With 3MF chosen, you get one file instead, with every part laid out on the beds of your printer.</p>
++            <p>In a click_cuts folder next to your .blend file, one file per part (piece_01.stl and so on) plus the pins, in millimeters. If the .blend is not saved yet, they go to a temporary folder: save first, or pick a Folder in More settings, step 4. Keep the format on STL (the default). Exported as 3MF before? Export again as STL and load all the parts into your slicer together.</p>
+           </details>
+           <details>
+             <summary>Is my original model changed?</summary>
+@@ -370,7 +370,7 @@
+           </div>
+           <div>
+             <dt>Exports</dt>
+-            <dd>STL or 3MF, in millimeters: one file per part, or one 3MF with every part laid out on your beds</dd>
++            <dd>STL, in millimeters: one file per part, plus the pins</dd>
+           </div>
+           <div>
+             <dt>Account</dt>
+@@ -394,7 +394,7 @@
+           <h2>Privacy</h2>
+         </div>
+         <div class="prose" style="padding-block: 0">
+-          <p>Click Cuts works offline. It makes no network connections, has no telemetry and needs no account. It writes files only when you press Export, as STL or 3MF, in the folder you choose or next to your .blend file. Your fit test clearance is kept in Blender's own preferences. Your original model is hidden, not changed. Nothing is sent to Dortus.</p>
++          <p>Click Cuts works offline. It makes no network connections, has no telemetry and needs no account. It writes files only when you press Export, in the folder you choose or next to your .blend file. Your fit test clearance is kept in Blender's own preferences. Your original model is hidden, not changed. Nothing is sent to Dortus.</p>
+         </div>
+       </div>
+     </section>
+diff --git a/ja/click-cuts/gids/cosplay-prop-3d-print/index.html b/ja/click-cuts/gids/cosplay-prop-3d-print/index.html
+index a0b9670..0b4ee8a 100644
+--- a/ja/click-cuts/gids/cosplay-prop-3d-print/index.html
++++ b/ja/click-cuts/gids/cosplay-prop-3d-print/index.html
+@@ -138,7 +138,7 @@
+             <li><strong>ピンまたはマグネット：</strong>自分のクリアランスに合わせた丸ピン（別にプリントします）。または Joint を Magnets に切り替えると、各切断面の両側の入る場所に円形マグネット用の穴（5x2、6x2、6x3、8x3、10x3&nbsp;mm）を開け、まわりに1.2&nbsp;mm以上の壁を残します。マグネットは付属しません。</li>
+             <li><strong>Fit test（フィットテスト）：</strong>自分のピンを4つのクリアランスで入れた小さなブロックを1つプリントし、合うものを選ぶと、そのプリンターと素材用に記憶します。</li>
+             <li><strong>Check（チェック）：</strong>すべてのパーツが緑（収まる、ウォータータイト、穴のまわりの壁が十分）、オレンジ、赤のどれかで表示され、理由もわかります。薄いモデルでピンやマグネットの余地がない接合部は、どこを接着すればよいかを表示します。</li>
+-            <li><strong>Export（書き出し）：</strong>すべてのパーツとピンのプレートをベッドに並べた3MFファイルを1つ、またはパーツごとにSTLか3MFを1つずつ。Lay parts flat（パーツを平らに置く、初期設定でオン）は、プリンターに収まる場合、平らな面がベッドに接するように向きを変えます。単位は常にmmです。</li>
++            <li><strong>Export（書き出し）：</strong>パーツごとに1つのSTLファイルを書き出します。ピンもSTLです。Lay parts flat（パーツを平らに置く、初期設定でオン）は、プリンターに収まる場合、平らな面がベッドに接するように向きを変えます。単位は常にmmです。</li>
+             <li><strong>日本語の画面：</strong>Blender の表示言語を日本語にすると、パネルのボタン、説明、メッセージも日本語になります。</li>
+           </ul>
+         </div>
+diff --git a/ja/click-cuts/index.html b/ja/click-cuts/index.html
+index 1cea8ef..2ea8715 100644
+--- a/ja/click-cuts/index.html
++++ b/ja/click-cuts/index.html
+@@ -132,7 +132,7 @@
+           <span class="frame-media">
+             <img src="/click-cuts/panel.jpg" alt="1つのタブで3ステップ。Blender の Click Cuts タブ（英語表示）：1 プリンター Bambu Lab A1、その下にモデル名と面の数。2 ベッドに合わせて分割、結果は12パーツ、すべてベッドに収まる、ピン48本、クリアランス0.20 mm。3 パーツを書き出す（STL）。その下に詳細設定。" width="1600" height="900" loading="lazy" />
+           </span>
+-          <figcaption><strong>1つのタブで3ステップ。</strong>プリンターを選び、ベッドに合わせて分割し、STLか3MFでmm単位に書き出します。画面は英語表示です。</figcaption>
++          <figcaption><strong>1つのタブで3ステップ。</strong>プリンターを選び、ベッドに合わせて分割し、mm単位のSTLで書き出します。画面は英語表示です。</figcaption>
+         </figure>
+         <div class="prose" style="padding-block: 0; margin-top: 1.8rem">
+           <p><strong>ファイルの保存先：</strong>.blend ファイルの隣の click_cuts フォルダーです。まだ保存していないときは一時フォルダーに保存され、パネルの「パーツを書き出す」の下にそう表示されます。自分でフォルダーを選ぶには、「詳細設定」の 4 の「フォルダー」を使います。</p>
+@@ -240,7 +240,7 @@
+           <h3>3  接合と番号</h3>
+           <p>「接合」（ピンかマグネット）。ピンの場合：「ピンの直径（mm）」（初期値 5）、「小さい面には細いピン」（3 mm まで、初期値オン）、「ピンの長さ（mm）」（初期値 12。各穴の深さはその半分 + 0.3 mm）。「クリアランス（mm）」（初期値 0.20）とフィットテスト。「最小の壁（mm）」：すべての穴のまわりに残す最低の厚み（初期値 1.2）。「番号を刻印」：切断面にパーツ番号と隣の番号が入ります。たとえばパーツ 3 がパーツ 5 と接する面に 3-5。「番号の深さ（mm）」は初期値 0.6。</p>
+           <h3>4  チェックと書き出し</h3>
+-          <p>すべてのパーツとそのサイズ、色。緑：ベッドに収まり、ウォータータイトで、穴のまわりの壁が十分。オレンジ：穴のまわりの壁が「最小の壁」より薄い。赤：ベッドより大きい、ウォータータイトでない、または壁が 0.8 mm 未満。どれかは行に表示されます。「色」：「パーツごと」（パーツごとに別の色、ピンは金色）か「チェック」。「分解表示」はビューポートだけでパーツを少し離して表示します。「自由切断を追加」。最後の分割の注意（たとえば接着する接合）。番号の順に接着してください：次のパーツは手元のパーツに合います。STL か 3MF、「パーツを平らに置く」、「フォルダー」、書き出し。3MF では「1ファイル、ベッドに並べる」（初期値オン）で、すべてのパーツをプリンターのベッドに並べた1ファイルになります。オフにするとパーツごとに1ファイルです。</p>
++          <p>すべてのパーツとそのサイズ、色。緑：ベッドに収まり、ウォータータイトで、穴のまわりの壁が十分。オレンジ：穴のまわりの壁が「最小の壁」より薄い。赤：ベッドより大きい、ウォータータイトでない、または壁が 0.8 mm 未満。どれかは行に表示されます。「色」：「パーツごと」（パーツごとに別の色、ピンは金色）か「チェック」。「分解表示」はビューポートだけでパーツを少し離して表示します。「自由切断を追加」。最後の分割の注意（たとえば接着する接合）。番号の順に接着してください：次のパーツは手元のパーツに合います。「パーツを平らに置く」、「フォルダー」、書き出し。形式は STL（初期値）のままにしてください。パーツごとに1ファイルで、ピンも STL です。3MF も選べますが、面積がゼロの三角形が含まれることがあるため、今は STL を使ってください。</p>
+         </div>
+ 
+         <div class="head" id="big" style="margin-top: 3rem">
+@@ -340,7 +340,7 @@
+           </div>
+           <div>
+             <dt>書き出し</dt>
+-            <dd>mm の STL か 3MF：パーツごとに1ファイル、またはすべてのパーツをベッドに並べた3MFを1つ</dd>
++            <dd>mm 単位の STL：パーツごとに1ファイル、ピンも STL</dd>
+           </div>
+           <div>
+             <dt>アカウント</dt>
+@@ -364,7 +364,7 @@
+           <h2>プライバシー</h2>
+         </div>
+         <div class="prose" style="padding-block: 0">
+-          <p>Click Cuts はオフラインで動きます。ネットワークに接続せず、テレメトリーもなく、アカウントも不要です。ファイルを書くのは書き出しを押したときだけで、選んだフォルダーか .blend の隣に STL か 3MF で保存します。フィットテストのクリアランスは Blender 自体のプリファレンスに保存されます。元のモデルは非表示になるだけで、変更されません。Dortus には何も送られません。</p>
++          <p>Click Cuts はオフラインで動きます。ネットワークに接続せず、テレメトリーもなく、アカウントも不要です。ファイルを書くのは書き出しを押したときだけで、選んだフォルダーか .blend の隣に保存します。フィットテストのクリアランスは Blender 自体のプリファレンスに保存されます。元のモデルは非表示になるだけで、変更されません。Dortus には何も送られません。</p>
+         </div>
+       </div>
+     </section>
+diff --git a/sitemap.xml b/sitemap.xml
+index 3f30b20..c67fb11 100644
+--- a/sitemap.xml
++++ b/sitemap.xml
+@@ -30,7 +30,7 @@
+   <url><loc>https://dortus.com/ja/avatar/gids/vroid-figure-3d-print/</loc><lastmod>2026-12-08</lastmod></url>
+   <url><loc>https://dortus.com/ja/avatar/gids/vroid-figure-after-pixivfactory/</loc><lastmod>2026-12-15</lastmod></url>
+   <url><loc>https://dortus.com/avatar/vroid-figure/</loc><lastmod>2026-12-15</lastmod></url>
+-  <url><loc>https://dortus.com/ja/click-cuts/</loc><lastmod>2026-12-08</lastmod></url>
++  <url><loc>https://dortus.com/ja/click-cuts/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/ja/click-cuts/gids/cosplay-prop-3d-print/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/avatar/gids/vroid-vrm-to-3d-print/</loc><lastmod>2026-12-08</lastmod></url>
+   <url><loc>https://dortus.com/avatar/gids/vrchat-avatar-3d-print/</loc><lastmod>2026-12-08</lastmod></url>
+@@ -58,7 +58,7 @@
+   <url><loc>https://dortus.com/tools/fit/</loc><lastmod>2026-12-08</lastmod></url>
+   <url><loc>https://dortus.com/tools/weight/</loc><lastmod>2026-12-08</lastmod></url>
+   <url><loc>https://dortus.com/tools/mirror/</loc><lastmod>2026-12-08</lastmod></url>
+-  <url><loc>https://dortus.com/click-cuts/</loc><lastmod>2026-12-08</lastmod></url>
++  <url><loc>https://dortus.com/click-cuts/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/ja/click-joints/docs/</loc><lastmod>2026-12-22</lastmod></url>
+   <url><loc>https://dortus.com/ja/click-joints/vroid/</loc><lastmod>2026-12-14</lastmod></url>
+   <url><loc>https://dortus.com/ja/click-bind/gids/bone-heat-weighting-failed/</loc><lastmod>2026-12-23</lastmod></url>

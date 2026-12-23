@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261223T075529",
+   "namespace": "dortus",
+   "value": "Winkeltekst droom eerst: zet in de tweede zin wat het is (Blender-add-on) plus de letterlijke foutmelding; vertaalde gidsen naast alle stappen van de Engelse gids leggen, niet alleen naast de vertaalde stappen",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1798012530405,
+   "updatedAt": 1798012530405
+  }
+ ]
+}
