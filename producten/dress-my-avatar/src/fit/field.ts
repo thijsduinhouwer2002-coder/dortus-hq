@@ -32,7 +32,7 @@ export function influences(points: ArrayLike<number>, count: number, skip: Uint8
     }
     const near = hit.distance;
     distance[i] = near;
-    const far = smooth((near / height - 0.012) / 0.03);
+    const far = smooth((near / height - 0.025) / 0.04);
     if (far < 1) {
       const t = hit.tri * 3;
       index.push(body.indices[t], body.indices[t + 1], body.indices[t + 2]);
