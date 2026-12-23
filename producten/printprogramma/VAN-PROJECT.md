@@ -7,7 +7,7 @@
 - **Taak A wacht op Thijs:** de thread vraagt toestemming om negen sites te openen (Allow of Deny).
 - **Taak B:** niet gestart, vervallen.
 - **Taak C af:** de testers van Name Dragon en Spin Name vinden niets ernstigs meer. Beide zijn gestopt. Niets is geprint.
-- **Flick Maker:** hart, ster en klaver zijn nu herkenbaar met vier delen (45 cm lang). "Sword" heet voorlopig "Blade", omdat er nog geen punt aan zit. De keuze "greep" wordt nu gemaakt.
+- **Flick Maker:** hart, ster en klaver zijn nu herkenbaar met vier delen (45 cm lang). "Sword" heet voorlopig "Blade", omdat er nog geen punt aan zit. De keuze "Grip" zit in het scherm (92eab09), nu alleen met de gladde greep. Een nieuwe greep is een regel in `web/src/kern/grips.ts`, als `ontwerp` er een instelling voor heeft. Nodig: `greep`, punt en vaste stop op main.
 
 ## wo 23 dec 11:48 NL: Flick Maker, drie punten voor de rekenkern (HP-chat)
 Berekend, niet geprint. Punt 1 komt van de gebruikerstester. Ik heb het alleen naast de tabel in `flick-maker/LEESMIJ.md` gelegd.
