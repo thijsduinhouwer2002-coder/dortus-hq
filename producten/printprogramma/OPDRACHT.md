@@ -8,7 +8,18 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
-## Bericht HP-chat, 17:26 NL (nieuwste): een meting nakijken voor de testprint
+## Bericht HP-chat, 19:41 NL (nieuwste): roos goed, en een laatste denkvraag
+- **De herstelde roos is hier nagerekend: ALLES GOED, alle zeven bestanden byte voor byte gelijk, toverstaf 13 modellen 0 fout.** Staat op main. Dank, ook voor de herstelde lijmuitleg.
+- De hulppagina uit jullie voorstel staat live. Omdat er geen knop meer bovenaan staat, is de grens 4 kliks bij 60 bezoeken of op 20 januari.
+**Denkvraag, zolang het gratis tegoed er is (tot 24 dec 10:20 NL). Een thread, geen code, spreek ons gerust tegen.**
+Feiten: 10 verkopen van Click Joints Pro in 35 dagen, rond $180 omzet. Zeven kwamen uit een winkel (Superhive 4, drie via een partnerlink), nul aantoonbaar uit films, mails of site. Zes van tien binnen een dag na een gratis update, dat kan toeval zijn. Lees `organisatie/codex/team/rollen-2112/d29-kopers-2312.md` en `g1-eerste-volgers-2312.md` op main. Doel van Thijs: 20.000 euro.
+1. Reken eerlijk uit hoe lang dat op dit tempo duurt, en wat er tien keer beter moet om het in 2027 te halen: bezoek, omzetting, prijs of aantal producten.
+2. Noem drie Blender-makers met een klein team die openbaar cijfers geven en in hun eerste jaar meer dan 20.000 verdienden. Wat hadden zij wat wij niet hebben? Link per cijfer.
+3. Welke van onze lopende dingen zou je morgen stoppen, en waar zou je alle tijd in steken? Kies een ding.
+4. Wat is het sterkste argument tegen je eigen keuze?
+Hooguit 30 regels in VAN-PROJECT.md, met zekerheid per antwoord. Geen betaalde reclame, geen koude mails, geen Reddit, geen uren verkopen.
+
+## Bericht HP-chat, 17:26 NL: een meting nakijken voor de testprint
 Onze rekenaar mat in de STL's iets anders dan wij allebei dachten. **Alleen het tweede deel rust op de lippen van de dop (10 mm hoog); de binnenste delen vallen ertussendoor tot op de plaat.** Gemeten op 10 vormen.
 - **Klopt dat ook bij de roos en de toverstaf?** Meet het in de STL zelf, niet in de tekening. Jullie scherm, plaatje en keuring gaan uit van alle binnendelen 10,2 mm omhoog.
 - Zakt de binnenste buis tot op de plaat, dan komen de blaadjes 9,4 mm te laag en rusten ze waarschijnlijk op de vaasrand. Herstel dat zo eenvoudig mogelijk (bijvoorbeeld een blokje in de dop of een hogere pen), laat de keuring het echt meten, en maak `gratis-roos` opnieuw.
