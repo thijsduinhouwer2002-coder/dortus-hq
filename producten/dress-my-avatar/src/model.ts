@@ -97,5 +97,6 @@ export type Measure = (avatar: Figure, garment: Figure, fitted: Fitted) => Measu
 /**
  * Maakt van het oorspronkelijke avatarbestand een nieuw VRM met de kleding erbij. De rest van het bestand blijft
  * zoals het was. `avatar` is hetzelfde bestand zoals het is ingelezen: `Bone.node` wijst terug naar het bestand.
+ * `leaveOut` zijn nummers in `avatar.surfaces` die niet meer mee moeten, zoals de kleding die de avatar al aan had.
  */
-export type Save = (avatarFile: Uint8Array, avatar: Figure, garment: Figure, fitted: Fitted) => Uint8Array;
+export type Save = (avatarFile: Uint8Array, avatar: Figure, garment: Figure, fitted: Fitted, leaveOut?: number[]) => Uint8Array;

@@ -63,10 +63,10 @@ function jacket() {
   const angles = steps(0.12, 2 * Math.PI - 0.12, 47);
   cloth.skin(steps(0.86, 1.53, 26).map((y) => angles.map((a) => { const p = at(y, a); return cloth.add(p, trunk(p[0], y)); })), false, true);
   for (const [side, s] of [["Left", 1], ["Right", -1]]) {
-    const rings = steps(0.13, 0.7, 22).map((x) => {
-      const [r] = table([[0.13, 0.075], [0.25, 0.07], [0.46, 0.056], [0.7, 0.046]], x);
+    const rings = steps(0.1, 0.7, 24).map((x) => {
+      const [r] = table([[0.1, 0.03], [0.22, 0.07], [0.46, 0.056], [0.7, 0.046]], x);
       const arm = smooth(0.13, 0.23, x), low = smooth(0.41, 0.51, x);
-      return steps(0, 2 * Math.PI, 20).slice(0, -1).map((a) => cloth.add([x * s, 1.42 + 0.02 * arm + r * Math.cos(a), -0.01 + r * Math.sin(a)],
+      return steps(0, 2 * Math.PI, 20).slice(0, -1).map((a) => cloth.add([x * s, 1.4 + 0.04 * arm + r * Math.cos(a), -0.01 + r * Math.sin(a)],
         { [`${side}Shoulder`]: 1 - arm, [`${side}UpperArm`]: arm * (1 - low), [`${side}LowerArm`]: arm * low }));
     });
     cloth.skin(rings, true, s > 0);
