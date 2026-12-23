@@ -1,0 +1,28 @@
+{
+  "titel": "Miniatuur lange YouTube-film VRoid zonder stem (23 dec 2026): twee kandidaten uit de winkelset tegen drie YouTube-video's over een VRoid- of VRChat-avatar printen",
+  "rol": "You made an anime avatar in VRoid Studio and you own a home 3D printer. You are new to Blender. You searched YouTube on your phone for 'vroid 3d print' and see these four thumbnails, small, in the results. Which video would you click first?",
+  "ons": [
+    {
+      "naam": "a: figuur met losse delen en zichtbare gewrichten, VRoid to poseable figure",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/winkelset/blindtest/lang-vroid-a.jpg"
+    },
+    {
+      "naam": "b: hele figuur in een houding, 3D print your VRoid",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/winkelset/blindtest/lang-vroid-b.jpg"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "How to 3d print Vroid models with Blender (YouTube, curl 200 op 23 dec)",
+      "url": "https://i.ytimg.com/vi/uGuBhhExV3U/maxresdefault.jpg"
+    },
+    {
+      "naam": "How to print a VRoid model using Blender and Chitubox (YouTube, curl 200 op 23 dec)",
+      "url": "https://i.ytimg.com/vi/4rDsPBil908/maxresdefault.jpg"
+    },
+    {
+      "naam": "How to 3D Print your VRChat Avatar (YouTube, curl 200 op 23 dec)",
+      "url": "https://i.ytimg.com/vi/9K6LxfVa7v8/maxresdefault.jpg"
+    }
+  ]
+}
