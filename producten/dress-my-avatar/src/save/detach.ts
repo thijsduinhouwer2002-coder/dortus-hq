@@ -34,6 +34,37 @@ export function detach(json: Json, avatar: Figure, surfaces: Set<number>): void 
   if (gone.size) forget(json, gone);
 }
 
+/**
+ * Laat losse driehoeken weg. De punten blijven staan, dus uitdrukkingen en botten merken er niets van.
+ * Moet voor `detach`, want daarna kloppen de nummers van de onderdelen niet meer.
+ * Geeft de onderdelen terug waar niets van overblijft: die moeten in hun geheel weg.
+ */
+export function trim(json: Json, avatar: Figure, triangles: Map<number, Uint32Array>, read: (accessor: number) => ArrayLike<number>, write: (indices: Uint32Array) => number): number[] {
+  const parts = partsInFile(json, avatar);
+  const empty: number[] = [];
+  for (const [index, list] of triangles) {
+    const part = parts[index];
+    if (!part) throw new Error(`Part ${index} of the avatar does not exist.`);
+    if (!list.length) continue;
+    const { primitive } = part;
+    if (parts.some((other) => other !== part && other.primitive === primitive)) throw new Error("Two parts of this avatar share one shape, so skin can't be left out.");
+    const all = primitive.indices === undefined ? Uint32Array.from({ length: json.accessors[primitive.attributes.POSITION].count }, (_, i) => i) : read(primitive.indices);
+    const gone = new Set(list);
+    const keep: number[] = [];
+    let number = 0;
+    for (let i = 0; i + 2 < all.length; i += 3) {
+      const [a, b, c] = [all[i], all[i + 1], all[i + 2]];
+      // Het inlezen slaat driehoeken zonder oppervlak over, dus die tellen niet mee in de nummers.
+      if (a === b || b === c || a === c) continue;
+      if (!gone.has(number++)) keep.push(a, b, c);
+    }
+    if (number * 3 !== avatar.surfaces[index].indices.length) throw new Error("This file does not belong to this avatar.");
+    if (keep.length) primitive.indices = write(Uint32Array.from(keep));
+    else empty.push(index);
+  }
+  return empty;
+}
+
 /** Zelfde volgorde als het inlezen: per punt in het bestand, en daarbinnen per deel van de vorm. */
 function partsInFile(json: Json, avatar: Figure): { node: number; primitive: Json }[] {
   const shown = new Set(avatar.bones.map((bone) => bone.node));

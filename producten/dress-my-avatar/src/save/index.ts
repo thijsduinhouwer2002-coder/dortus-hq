@@ -1,6 +1,6 @@
 import { Matrix3, Matrix4, Quaternion, Vector3 } from "three";
 import type { Bone, Save, Surface } from "../model";
-import { detach } from "./detach";
+import { detach, trim } from "./detach";
 import { Appender, readGlb, type Json } from "./glb";
 import { addMaterial } from "./material";
 
@@ -15,23 +15,26 @@ const INDICES = 34963;
  * Er wordt achteraan toegevoegd en nooit iets verschoven. Wat weg moet wordt losgekoppeld, niet uitgeknipt. Daardoor blijven gezicht, haar, stoffen
  * en licentie precies zoals ze waren.
  */
-export const save: Save = (avatarFile, avatar, garment, fitted, leaveOut = []) => {
+export const save: Save = (avatarFile, avatar, garment, fitted, leaveOut = [], hidden) => {
   const glb = readGlb(avatarFile);
   const { json } = glb;
   const version = json.extensions?.VRMC_vrm ? 1 : json.extensions?.VRM ? 0 : undefined;
   if (version === undefined) throw new Error("This avatar is not a VRM file, so it can't be saved as one.");
 
   const surfaces = fitted.surfaces.filter((surface) => surface.indices.length > 0);
-  if (!surfaces.length) throw new Error("There are no clothes to save.");
+  // Zonder nieuwe kleding kan ook: dan gaat er alleen iets weg.
+  if (!surfaces.length && !leaveOut.length && !hidden?.triangles.size) throw new Error("There are no clothes to save.");
 
   const nodes = nodeOfEachBone(avatar.bones, json);
   const world = worldMatrices(json);
   const toFile = placement(avatar.bones, nodes, world).invert();
   const turn = new Matrix3().getNormalMatrix(toFile);
 
-  if (leaveOut.length) detach(json, avatar, new Set(leaveOut));
-
   const out = new Appender(glb);
+  const write = (list: Uint32Array) => out.accessor(shortest(list), "SCALAR", INDICES);
+  const empty = hidden ? trim(json, avatar, hidden.triangles, (index) => out.integers(index), write) : [];
+  if (leaveOut.length || empty.length) detach(json, avatar, new Set([...leaveOut, ...empty]));
+  if (!surfaces.length) return out.finish();
 
   // Alleen de botten die de kleding echt gebruikt, in vaste volgorde.
   const used = new Set<number>();
@@ -58,7 +61,6 @@ export const save: Save = (avatarFile, avatar, garment, fitted, leaveOut = []) =
 
   const primitives = surfaces.map((surface) => {
     check(surface);
-    const count = surface.positions.length / 3;
     const { joints, weights } = skinning(surface, slot);
     const attributes: Json = {
       POSITION: out.accessor(move(surface.positions, (v) => v.applyMatrix4(toFile)), "VEC3", VERTICES, true),
@@ -67,8 +69,7 @@ export const save: Save = (avatarFile, avatar, garment, fitted, leaveOut = []) =
       JOINTS_0: out.accessor(joints, "VEC4", VERTICES),
       WEIGHTS_0: out.accessor(weights, "VEC4", VERTICES),
     };
-    const indices = count < 65535 ? new Uint16Array(surface.indices) : new Uint32Array(surface.indices);
-    return { attributes, indices: out.accessor(indices, "SCALAR", INDICES), material: materialOf(surface.material), mode: 4 };
+    return { attributes, indices: write(surface.indices), material: materialOf(surface.material), mode: 4 };
   });
 
   const name = garment.name || "Clothes";
@@ -126,6 +127,9 @@ function placement(bones: Bone[], nodes: (number | undefined)[], world: Matrix4[
   }
   return found;
 }
+
+/** Korte getallen als het kan. 65535 zelf mag niet voorkomen in korte lijsten. */
+const shortest = (list: Uint32Array) => (list.every((i) => i < 65535) ? new Uint16Array(list) : new Uint32Array(list));
 
 function check({ name, positions, normals, uvs, indices, joints, weights }: Surface) {
   const count = positions.length / 3;

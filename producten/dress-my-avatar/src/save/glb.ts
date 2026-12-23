@@ -108,6 +108,20 @@ export class Appender {
     return this.push("accessors", item);
   }
 
+  /** Leest een lijst hele getallen die al in het bestand stond. */
+  integers(index: number): number[] {
+    const { json, bin } = this.glb;
+    const { bufferView, byteOffset = 0, componentType, count, sparse } = json.accessors[index];
+    const size = ({ 5121: 1, 5123: 2, 5125: 4 } as Record<number, number>)[componentType];
+    if (bufferView === undefined || sparse || !size) throw new Error("This file stores its shapes in a way we can't change.");
+    const { byteOffset: start = 0, byteStride = size } = json.bufferViews[bufferView];
+    const view = new DataView(bin.buffer, bin.byteOffset + start + byteOffset);
+    return Array.from({ length: count }, (_, i) => {
+      const at = i * byteStride;
+      return size === 1 ? view.getUint8(at) : size === 2 ? view.getUint16(at, true) : view.getUint32(at, true);
+    });
+  }
+
   finish(): Uint8Array {
     const bin = new Uint8Array(pad(this.length));
     const before = this.glb.json.buffers[0].byteLength as number;

@@ -22,3 +22,7 @@ Het slechtste cijfer van alle 30 combinaties van deze zes figuren is Sendagaya_S
 
 ## Licenties
 Seed-san model by VirtualCast, Inc. (VRM Public License 1.0). De andere figuren zijn CC0 volgens het bestand zelf. Links staan in `modellen/modellen.json`. Laat de naamsvermelding op plaatje 3 en 5 staan.
+
+## Huid weglaten
+
+`huid-hurken.jpg` is een echt geval, `huid-handschoen.jpg` is nagemaakt en dat staat er ook op. Uitleg in `src/hide/LEESMIJ.md`. Deze twee komen niet uit `maak.mjs`.
