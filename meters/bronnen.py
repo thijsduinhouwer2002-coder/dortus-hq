@@ -108,6 +108,7 @@ BRONNEN = {
     "yt-knie-2312": ("YouTube Short Knie, link naar dortus.com/yt (23 dec)", "dortus"),
     "youtube-bone-heat": ("YouTube, lange film Bone Heat, link naar de gids (25 dec 15:00)", "dortus"),
     "youtube-bone-heat-bind": ("YouTube, lange film Bone Heat, link naar Click Bind (25 dec 15:00)", "dortus"),
+    "yt-lang-figuur": ("YouTube, lange film eigen actiefiguur, robot (eind dec)", "dortus"),
     "yt-lang-vroid": ("YouTube, lange VRoid-film zonder stem (24 dec 13:30)", "dortus"),
     "yt-fab-robot": ("YouTube Short Robot, hero or henchman (24 dec 20:00)", "dortus"),
     "yt-schaal-2412": ("YouTube Short Schaal, link naar dortus.com/yt (24 dec)", "dortus"),
