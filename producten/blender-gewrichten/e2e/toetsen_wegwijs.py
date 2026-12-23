@@ -16,7 +16,24 @@ def actief(ob):
 
 
 def alles():
+    """In de gratis versie staan de aanwijzingen aan, in Pro uit (init_betaald.py): Pro wijst zelf de weg. Dan toetsen
+    we eerst dat er echt niets verschijnt, en daarna de regels zelf met de schakelaar even aan."""
     w = addon("wegwijs")
+    aan = w.AAN[0]
+    if not aan:
+        ob = figuren.arm("wegwijs_uit")
+        ob["cj_gesloten"], ob["cj_stukken"] = True, 3
+        w.teken(None, ["mag niet verschijnen"])  # zou zonder layout een fout geven
+        stap("wegwijs: in Pro staan de aanwijzingen uit", w.stukken_regels(ob) == [])
+        bpy.data.objects.remove(ob)
+        w.AAN[0] = True
+    try:
+        inhoud(w)
+    finally:
+        w.AAN[0] = aan
+
+
+def inhoud(w):
     ctx, scene = bpy.context, bpy.context.scene
     gezien = []
 
