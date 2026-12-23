@@ -1,4 +1,4 @@
-00:01.291  blend            | Read blend: "/tmp/tmp67c3gxfb/rits.blend"
+00:01.003  blend            | Read blend: "/tmp/tmpnep72z9o/rits.blend"
 goed  bol krijgt een rits {'FINISHED'}
 goed  origineel verborgen en ongewijzigd 
 goed  dicht = vorm van het origineel 
