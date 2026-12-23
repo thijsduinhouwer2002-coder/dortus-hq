@@ -20,7 +20,7 @@ export function readFbx(file: Uint8Array, name: string): Figure {
     if (!(node instanceof THREE.SkinnedMesh)) return;
     node.skeleton.bones.forEach((bone, i) => {
       if (!bone || bind.has(bone)) return;
-      bind.set(bone, node.bindMatrix.clone().multiply(node.skeleton.boneInverses[i]!.clone().invert()));
+      bind.set(bone, node.skeleton.boneInverses[i]!.clone().invert());
     });
   });
   const visit = (node: THREE.Object3D, parent: number) => {
@@ -79,6 +79,7 @@ export function readFbx(file: Uint8Array, name: string): Figure {
   });
   const figure: Figure = { name, format: "fbx", bones, surfaces, materials };
   toMetres(figure);
+  faceForward(figure);
   return figure;
 }
 
@@ -121,4 +122,25 @@ function toMetres(figure: Figure): void {
   if (scale === 1) return;
   for (const bone of figure.bones) for (const i of [12, 13, 14]) bone.rest[i]! *= scale;
   for (const s of figure.surfaces) for (let i = 0; i < s.positions.length; i++) s.positions[i]! *= scale;
+}
+
+/** Zonder schaal in de botten rekent de rest makkelijker. Staat links aan de verkeerde kant, dan kijkt het figuur naar achteren. */
+function faceForward(figure: Figure): void {
+  const x = (human: string) => figure.bones.find((bone) => bone.human === human)?.rest[12] ?? 0;
+  const turned = x("leftUpperArm") < x("rightUpperArm");
+  for (const { rest } of figure.bones) {
+    for (const c of [0, 4, 8]) {
+      const length = Math.hypot(rest[c]!, rest[c + 1]!, rest[c + 2]!) || 1;
+      for (let k = 0; k < 3; k++) rest[c + k]! /= length;
+    }
+    if (turned) for (let i = 0; i < 16; i += 4) flip(rest, i);
+  }
+  if (!turned) return;
+  for (const s of figure.surfaces) for (const list of [s.positions, s.normals]) for (let i = 0; i < list.length; i += 3) flip(list, i);
+}
+
+/** Een halve draai om de Y-as. */
+function flip(list: Float32Array, at: number): void {
+  list[at]! *= -1;
+  list[at + 2]! *= -1;
 }
