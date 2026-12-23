@@ -1055,3 +1055,4 @@ Ronde 18 mail 6 (Joey Carlino, affiliate) VERSTUURD do 17 dec 17:00 NL (Gmail Ve
 - 23 dec 09:22 NL · dortus.com live: hulppagina Bone Heat in het Spaans en Braziliaans Portugees (site 1535905, utm es-gids-bone-heat en pt-gids-bone-heat). Gekeurd door aparte keurder.
 - 23 dec 09:44 NL · dortus.com live: eerlijkere tekst over knie en schoen bij Click Bind, 8 pagina's (site 63cd2e7). Gekeurd door aparte keurder.
 - 23 dec 10:04 NL · dortus.com live: perskit bijgewerkt met Click Bind, vijf nieuwe beelden en nieuwe beeldenzip (site 4ce9d5f). Gekeurd door aparte keurder.
+- 23 dec 10:12 NL · dortus.com live: prijs op /yt/ springt na 27 dec vanzelf terug, dode knop op /atlassian.html en te brede tabel in de docs hersteld (site 960ca82).

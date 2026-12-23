@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-g1-20261223T091624",
+   "namespace": "dortus",
+   "value": "Marktonderzoek add-ons: addonradar.com/for/<taak>/ geeft per taak alle betaalde add-ons met prijs en verkoopteller op een pagina; daar zie je meteen of een belofte al acht keer bestaat zonder verkoop. Lees robots.txt in een aparte stap voor je de pagina ophaalt: cgchannel.com en foro3d.com weren ClaudeBot.",
+   "tags": [
+    "g1"
+   ],
+   "createdAt": 1798017384448,
+   "updatedAt": 1798017384448
+  }
+ ]
+}

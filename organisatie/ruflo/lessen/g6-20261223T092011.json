@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-g6-20261223T092011",
+   "namespace": "dortus",
+   "value": "Blender-stadsgeneratoren: veel nieuwkomers, 10 van 137 betaalde tonen 100+ verkopen; foto-naar-gevel heeft een rivaal (RefMesh) met maar 20+ in 3 maanden. Eerst raamherkenning meten op CMP-gevelset.",
+   "tags": [
+    "g6"
+   ],
+   "createdAt": 1798017611814,
+   "updatedAt": 1798017611814
+  }
+ ]
+}

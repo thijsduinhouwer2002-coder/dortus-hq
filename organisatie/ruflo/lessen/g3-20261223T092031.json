@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-g3-20261223T092031",
+   "namespace": "dortus",
+   "value": "Effecten voor Blender: spectaculaire demofilms verkopen slecht (606.740 weergaven gaf 100+ verkopen, 67.470 gaf 30+), zachte huid verkoopt met 1.600 tot 5.100 weergaven 300 tot 500 in 2 tot 4 maanden. Kijk naar verkoop per weergave, niet naar weergaven.",
+   "tags": [
+    "g3"
+   ],
+   "createdAt": 1798017632207,
+   "updatedAt": 1798017632207
+  }
+ ]
+}

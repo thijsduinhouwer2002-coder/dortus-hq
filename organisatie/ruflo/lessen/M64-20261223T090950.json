@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-M64-20261223T090950",
+   "namespace": "dortus",
+   "value": "Sitecontrole: vergelijk tekstvlakken per regel met een script op 375 en 1280 en zet ook de klok na de actiedatum; zo bleek /yt/ de korting te blijven beloven",
+   "tags": [
+    "M64"
+   ],
+   "createdAt": 1798016990437,
+   "updatedAt": 1798016990437
+  }
+ ]
+}
