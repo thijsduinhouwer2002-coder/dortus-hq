@@ -15,6 +15,8 @@ export class TriangleTree {
   private readonly stack = new Int32Array(128);
   private readonly stackDistance = new Float64Array(128);
   readonly hit: Hit = { tri: -1, distance: Infinity, x: 0, y: 0, z: 0, u: 0, v: 0, w: 0 };
+  /** Waar de laatste straal insloeg. */
+  readonly struck = { tri: -1, v: 0, w: 0 };
   readonly positions: ArrayLike<number>;
   readonly indices: ArrayLike<number>;
   /** Eigenschappen per driehoek als bits; een zoekopdracht kan bits overslaan. */
@@ -198,6 +200,9 @@ export class TriangleTree {
         if (s >= 0 && s < best) {
           best = s;
           found = true;
+          this.struck.tri = order[i];
+          this.struck.v = u;
+          this.struck.w = v;
         }
       }
     }

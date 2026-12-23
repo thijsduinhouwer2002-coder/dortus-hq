@@ -1,4 +1,4 @@
-import type { Fit, Fitted, Surface } from "../model";
+import type { Figure, Fit, Fitted, Surface } from "../model";
 import { TriangleTree } from "./bvh";
 import { follow, influences, takeWeights } from "./field";
 import { gather, humanOf, type Mesh, normalsOf, partsOf, triangleParts, unlike } from "./mesh";
@@ -23,6 +23,8 @@ export const fit: Fit = (avatar, garment) => {
   if (lost.length) warnings.push(`Your avatar has no ${lost.join(", ")}. The nearest bone was used.`);
   if (garment.bones.length === 0 || humanOf(garment.bones).every((h) => h < 0))
     warnings.push("The clothes have no known bones, so they may sit in the wrong place.");
+  const old = gather(garment, ["body"]);
+  fitFeet(garment, avatar, old, body, moves);
   const points = new Float64Array(cloth.count * 3);
   if (garment.bones.length) skin(cloth.positions, cloth.joints, cloth.weights, moves, points);
   else points.set(cloth.positions);
@@ -39,13 +41,12 @@ export const fit: Fit = (avatar, garment) => {
   // 2. Verschil tussen het lijf waar de kleding voor gemaakt is en dit lijf.
   const bodyParts = partsOf(body, avatar.bones);
   const bodyTree = new TriangleTree(body.positions, body.indices, triangleParts(body, bodyParts));
-  const old = gather(garment, ["body"]);
   if (old.count > 200) {
     const oldParts = partsOf(old, garment.bones);
     const oldTree = new TriangleTree(old.positions, old.indices, triangleParts(old, oldParts));
     const warped = new Float64Array(old.count * 3);
     skin(old.positions, old.joints, old.weights, moves, warped);
-    const shift = register(old, oldParts, warped, bodyTree, body, height);
+    const shift = register(old, oldParts, toesOf(garment, old), warped, bodyTree, body, height);
     follow(influences(cloth.positions, cloth.count, skip, old, oldParts, oldTree, height / scale), shift, points);
   }
   keepShape(hard, cloth.positions, points);
@@ -55,6 +56,7 @@ export const fit: Fit = (avatar, garment) => {
   let taken = takeWeights(field, body, cloth.count);
   oneWeight(hard, taken.joints, taken.weights);
   const margin = height * 0.0015;
+  const outward = calm(body);
   const inside = new Float64Array(body.count);
   for (let i = 0; i < body.count; i++) {
     const p = i * 3;
@@ -75,28 +77,43 @@ export const fit: Fit = (avatar, garment) => {
   const total = new Float64Array(body.count);
   for (let round = 0; round < 14; round++) {
     const need = new Float64Array(body.count);
-    let covered: Uint8Array | undefined;
+    const cover = new Int32Array(body.count).fill(-1);
+    const coverV = new Float64Array(body.count);
+    const coverW = new Float64Array(body.count);
     // Eerst alleen in rust, dan pas in beweging.
     const last = round < 4 ? 1 : poses.length;
     for (let k = 0; k < last; k++) {
       skin(points, taken.joints, taken.weights, poses[k], posed);
       const tree = new TriangleTree(posed, cloth.indices);
       const { p, n } = posedBody[k];
-      if (k === 0) covered = new Uint8Array(body.count);
       for (let i = 0; i < body.count; i++) {
-        if (k > 0 && !covered![i]) continue;
+        if (k > 0 && cover[i] < 0) continue;
         const a = i * 3;
         const e = height * 1e-4;
         const out = tree.ray(p[a] - n[a] * e, p[a + 1] - n[a + 1] * e, p[a + 2] - n[a + 2] * e, n[a], n[a + 1], n[a + 2], height * 0.12);
         if (out >= 0) {
-          covered![i] = 1;
+          if (k === 0) remember(i);
           if (out < margin) need[i] = Math.max(need[i], margin - out);
           continue;
         }
         const deep = tree.ray(p[a], p[a + 1], p[a + 2], -n[a], -n[a + 1], -n[a + 2], Math.min(height * 0.03, inside[i] * 0.45));
         if (deep >= 0) {
-          covered![i] = 1;
+          if (k === 0) remember(i);
           need[i] = Math.max(need[i], deep + margin);
+        } else if (k > 0) {
+          // De stof die in rust boven dit punt lag, kan ver achter het lijf gebleven zijn, zoals een rok bij een opgetild been.
+          const t = cover[i] * 3;
+          let above = 0;
+          for (let c = 0; c < 3; c++) {
+            const at = (corner: number) => posed[cloth.indices[t + corner] * 3 + c];
+            above += (at(0) * (1 - coverV[i] - coverW[i]) + at(1) * coverV[i] + at(2) * coverW[i] - p[a + c]) * n[a + c];
+          }
+          if (above < 0) need[i] = Math.max(need[i], margin - above);
+        }
+        function remember(point: number): void {
+          cover[point] = tree.struck.tri;
+          coverV[point] = tree.struck.v;
+          coverW[point] = tree.struck.w;
         }
       }
     }
@@ -111,11 +128,16 @@ export const fit: Fit = (avatar, garment) => {
       round = 3;
       continue;
     }
+    for (let i = 0; i < body.count; i++) {
+      const a = i * 3;
+      const straight = outward[a] * body.normals[a] + outward[a + 1] * body.normals[a + 1] + outward[a + 2] * body.normals[a + 2];
+      need[i] = Math.min(need[i] / Math.max(straight, 0.4), height * 0.035);
+    }
     const push = spread(body, need);
     const shift = new Float64Array(body.count * 3);
     for (let i = 0; i < body.count; i++) {
       total[i] += push[i];
-      for (let c = 0; c < 3; c++) shift[i * 3 + c] = body.normals[i * 3 + c] * push[i];
+      for (let c = 0; c < 3; c++) shift[i * 3 + c] = outward[i * 3 + c] * push[i];
     }
     follow(field, shift, points);
     keepShape(hard, cloth.positions, points);
@@ -159,6 +181,22 @@ export const fit: Fit = (avatar, garment) => {
   }
 };
 
+/** Richting om stof naar buiten te duwen: de normaal zonder kleine bochten, zodat tenen en vingers geen pieken geven. */
+function calm(body: Mesh): Float64Array {
+  let now = Float64Array.from(body.normals);
+  for (let sweep = 0; sweep < 12; sweep++) {
+    const next = Float64Array.from(now);
+    for (let i = 0; i < body.count; i++)
+      for (let k = body.from[i]; k < body.from[i + 1]; k++) for (let c = 0; c < 3; c++) next[i * 3 + c] += now[body.links[k] * 3 + c];
+    for (let i = 0; i < next.length; i += 3) {
+      const l = Math.hypot(next[i], next[i + 1], next[i + 2]) || 1;
+      for (let c = 0; c < 3; c++) next[i + c] /= l;
+    }
+    now = next;
+  }
+  return now;
+}
+
 const onlyFirst = (count: number) => Float64Array.from({ length: count * 4 }, (_, i) => (i % 4 === 0 ? 1 : 0));
 
 function heightOf(wanted: Surface[], all: Surface[]): number {
@@ -172,8 +210,55 @@ function heightOf(wanted: Surface[], all: Surface[]): number {
   return high > low ? high - low : 1.6;
 }
 
+/** Punten van de voet. Die volgen de maat van de hele voet en niet elke teen apart. */
+function toesOf(figure: Figure, mesh: Mesh): Uint8Array {
+  const human = humanOf(figure.bones);
+  const foot = figure.bones.map((_, i) => human[i] >= 0 && /Foot|Toes/.test(figure.bones[human[i]].human!));
+  return Uint8Array.from({ length: mesh.count }, (_, i) => {
+    let mass = 0;
+    for (let k = 0; k < 4; k++) if (foot[mesh.joints[i * 4 + k]]) mass += mesh.weights[i * 4 + k];
+    return mass > 0.5 ? 1 : 0;
+  });
+}
+
+/** Voeten verschillen in lengte en breedte zonder dat een bot dat vertelt. Schoenen krijgen daarom de maat van de hele voet. */
+function fitFeet(garment: Figure, avatar: Figure, old: Mesh, body: Mesh, moves: Float64Array): void {
+  for (const side of ["left", "right"]) {
+    const a = footOf(garment, old, side);
+    const b = footOf(avatar, body, side);
+    if (!a || !b) continue;
+    const m = new Float64Array(12);
+    for (let c = 0; c < 3; c++) {
+      m[c * 5] = (b.high[c] - b.low[c]) / (a.high[c] - a.low[c]);
+      m[c * 4 + 3] = b.low[c] - m[c * 5] * a.low[c];
+    }
+    for (const bone of a.bones) moves.set(m, bone * 12);
+  }
+}
+
+function footOf(figure: Figure, mesh: Mesh, side: string): { bones: number[]; low: number[]; high: number[] } | undefined {
+  const human = humanOf(figure.bones);
+  const bones = figure.bones.flatMap((_, i) => (human[i] >= 0 && [`${side}Foot`, `${side}Toes`].includes(figure.bones[human[i]].human!) ? [i] : []));
+  const ankle = figure.bones.find((bone) => bone.human === `${side}Foot`)?.rest[13];
+  if (ankle === undefined) return undefined;
+  const low = [Infinity, Infinity, Infinity];
+  const high = [-Infinity, -Infinity, -Infinity];
+  let count = 0;
+  for (let i = 0; i < mesh.count; i++) {
+    let mass = 0;
+    for (let k = 0; k < 4; k++) if (bones.includes(mesh.joints[i * 4 + k])) mass += mesh.weights[i * 4 + k];
+    if (mass < 0.5 || mesh.positions[i * 3 + 1] > ankle) continue;
+    count++;
+    for (let c = 0; c < 3; c++) {
+      low[c] = Math.min(low[c], mesh.positions[i * 3 + c]);
+      high[c] = Math.max(high[c], mesh.positions[i * 3 + c]);
+    }
+  }
+  return count > 20 && high.every((h, c) => h - low[c] > 0.01) ? { bones, low, high } : undefined;
+}
+
 /** Schuift het oude lijf stap voor stap op het nieuwe, eerst stijf en dan soepeler. Geeft de verschuiving per punt. */
-function register(old: Mesh, parts: Uint8Array, warped: Float64Array, tree: TriangleTree, body: Mesh, height: number): Float64Array {
+function register(old: Mesh, parts: Uint8Array, toes: Uint8Array, warped: Float64Array, tree: TriangleTree, body: Mesh, height: number): Float64Array {
   const d = new Float64Array(old.count * 3);
   const now = new Float64Array(old.count * 3);
   const normals = new Float64Array(old.count * 3);
@@ -186,6 +271,7 @@ function register(old: Mesh, parts: Uint8Array, warped: Float64Array, tree: Tria
     normalsOf(now, old.indices, normals);
     for (let i = 0; i < old.count; i++) {
       trust[i] = 0;
+      if (toes[i]) continue;
       const a = i * 3;
       const hit = tree.closest(now[a], now[a + 1], now[a + 2], height * 0.08, unlike(parts[i]));
       if (!hit) continue;

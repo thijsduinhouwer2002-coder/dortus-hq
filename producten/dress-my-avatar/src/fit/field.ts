@@ -39,7 +39,7 @@ export function influences(points: ArrayLike<number>, count: number, skip: Uint8
       weight.push(hit.u * (1 - far), hit.v * (1 - far), hit.w * (1 - far));
     }
     if (far > 0) {
-      const spread = 0.006 * height + 0.5 * near;
+      const spread = 0.006 * height + 0.25 * near;
       const begin = index.length;
       let sum = 0;
       grid.within(x, y, z, Math.sqrt(near * near + 7 * spread * spread), (j, squared) => {
