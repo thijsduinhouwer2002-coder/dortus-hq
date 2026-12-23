@@ -8,6 +8,11 @@ Bijgewerkt: wo 23 dec 2026 11:28 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
+## Opdracht 3 (nieuwste, wo 23 dec 11:39 NL, gaat voor alles hieronder)
+- **Opdracht 1 (het cadeaudoosje) staat stil.** Op MakerWorld staat hetzelfde al gratis: naam, maten, moeilijkheden, stijlen, geheime boodschap en spiekkaart (GEZIEN, 292 downloads, 671 keer aangepast sinds 25 okt). Bouw er niets meer bij.
+- **Opdracht 2 blijft:** Name Dragon, Spin Name en Flick Maker klein en werkend afmaken als gratis weggever.
+- **Nieuw onderzoek:** welke persoonlijke print kan de gratis aanpasknop van MakerWorld niet maken, omdat de klant iets eigens inlevert (foto, tekening, huisdier, eigen 3D-model) of omdat het te zwaar rekenwerk is? Drie ideeen, per idee eerst zoeken of het al gratis is, met links. Antwoord in VAN-PROJECT.md. Nog niets bouwen: Thijs kiest de richting.
+
 ## Opdracht 1: van vier losse dingen naar een echt product
 Hoofdproduct: **een cadeaudoosje dat niemand zomaar open krijgt.** Uitgangspunt is `maze-gift`. Een website, een soort ding, heel veel mogelijkheden. In deze volgorde:
 1. **Het doolhofslot echt goed.** Gewoon rond doosje met deksel. Het doolhof is altijd oplosbaar en heeft een oplossing die niet per ongeluk opengaat. Pen en gleuf raken elkaar nergens, speling instelbaar van 0,2 tot 0,5 mm per kant, geen steun nodig bij het printen. Drie moeilijkheden.
