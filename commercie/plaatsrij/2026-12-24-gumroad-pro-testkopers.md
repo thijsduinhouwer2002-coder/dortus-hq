@@ -1,4 +1,4 @@
-# Click Joints Pro: wat vijf testkopers zeiden, en de Gumroad-teksten · do 24 dec 2026 · NIETS geplaatst op Gumroad
+# Click Joints Pro: wat vijf testkopers zeiden, en de Gumroad-teksten · do 24 dec 2026 · gekeurd door aparte keurder (8), NIETS geplaatst op Gumroad
 
 **Let op: dit waren vijf Claudes in een rol, geen echte kopers.** Ze zagen beelden en tekst, geen spelende films. Het is een manier om onduidelijkheden te vinden, geen bewijs voor meer verkoop (GOK).
 
@@ -15,7 +15,7 @@ Rollen: beginner met printer, ervaren Blender-gebruiker, gebruiker van de gratis
 | Printertest te moeilijk in Quick Start | 2 | Site: ingekort, uitleg staat in de gids |
 | "Results vary" te vaak | 2 | Site: twee van de herhalingen weg |
 | Past het op mijn printer | 2 | Site: 10 delen, langste 125 mm (zelf gemeten in de kit) |
-| Overgeslagen gewricht zelf bijzetten | 2 | **Open.** Niet beloofd: bij "too close to another joint" weigert de knop misschien ook. Eerst testen in Blender. |
+| Overgeslagen gewricht zelf bijzetten | 2 | Site: "try it by hand". Niet als belofte: bij "too close to another joint" weigert de knop misschien ook (GOK, niet getest). |
 
 ## Gumroad, voor de HP-chat
 In één keer plakken samen met punt 4 uit `2026-12-23-gumroad-stilte.md` en het weghalen van de korting (zo 27 dec 07:00). Prijzen niet wijzigen.
@@ -24,13 +24,13 @@ In één keer plakken samen met punt 4 uit `2026-12-23-gumroad-stilte.md` en het
 ```
 Prices exclude tax. VAT or sales tax is added at checkout where it applies, for example 21% in the Netherlands.
 ```
-Dit vervangt "en de belastingzin daar weer onder" uit punt 4c van dat bestand.
+Volgorde bovenaan: (1) "Click Joints Pro is a Blender add-on ...", (2) belastingzin, (3) "Already use the free version? ...", (4) "Read about it in Digital Production ...". Dit vervangt "en de belastingzin daar weer onder" uit punt 4c van dat bestand.
 
 **2. Printkit hoger.** Plak direct onder "Not sure it works on your character? Email us your model first ...":
 ```
-Want to print something first? Our free sample figure is ready to slice, no Blender needed: 30 cm tall, 10 parts, 9 joints.
+Want to print something first? Our free sample figure (not the one in the gallery) is ready to slice, no Blender needed: 30 cm tall, 10 parts, 9 joints.
 ```
-Zet op "free sample figure" de link `https://dortus.com/avatar/free-kit/?utm_source=gumroad&utm_medium=pro&utm_campaign=kit-boven`.
+Haal onderaan de vraag "Want to see a result first?" met zijn antwoord weg, anders staat de kit er dubbel. Zet op "free sample figure" de link `https://dortus.com/avatar/free-kit/?utm_source=gumroad&utm_medium=pro&utm_campaign=kit-boven`.
 
 **3. Grenzen eerder.** Haal onder "Before you buy" de twee vragen "Can it take any pose?" en "Will the face look as sharp as on screen?" weg en plak ze ongewijzigd direct onder de alinea "Will it work on yours?", met als kopje:
 ```
@@ -39,6 +39,6 @@ What to expect from the figure
 
 **4. Nieuwere meting.** Zoek `On one buyer's Mixamo model it placed only the two elbows.` en vervang door:
 ```
-On one buyer's Mixamo model Pro 1.2.24 placed 4 of 9: both elbows and both knees.
+On one buyer's Mixamo model, Pro 1.2.24 placed 4 of 9: both elbows and both knees.
 ```
 Controle na het plakken: de tekst "two elbows" komt niet meer voor, en de belastingzin staat er één keer.
