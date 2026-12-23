@@ -4,6 +4,8 @@ const THIN = 0.0006;
 const FLAT = 0.00015;
 /** Punten die zo dicht bij elkaar liggen, worden één punt. */
 const NEAR = 0.0012;
+/** Bij het schuiven van een punt mag de huid hooguit zoveel van zijn plek. */
+const SKIN = 0.002;
 /** Lukt het anders niet, dan mag een punt zoveel verschuiven. */
 const LAST_RESORT = 0.02;
 
@@ -22,11 +24,12 @@ export function tidy(source: Surface): Tidied {
   }
   const length = (a: number, b: number) =>
     Math.hypot(positions[a * 3]! - positions[b * 3]!, positions[a * 3 + 1]! - positions[b * 3 + 1]!, positions[a * 3 + 2]! - positions[b * 3 + 2]!);
-  const area = (a: number, b: number, c: number) => {
+  const normal = (a: number, b: number, c: number): number[] => {
     const u = [0, 1, 2].map((k) => positions[b * 3 + k]! - positions[a * 3 + k]!);
     const v = [0, 1, 2].map((k) => positions[c * 3 + k]! - positions[a * 3 + k]!);
-    return Math.hypot(u[1]! * v[2]! - u[2]! * v[1]!, u[2]! * v[0]! - u[0]! * v[2]!, u[0]! * v[1]! - u[1]! * v[0]!);
+    return [u[1]! * v[2]! - u[2]! * v[1]!, u[2]! * v[0]! - u[0]! * v[2]!, u[0]! * v[1]! - u[1]! * v[0]!];
   };
+  const area = (a: number, b: number, c: number) => Math.hypot(...normal(a, b, c));
   const height = (a: number, b: number, c: number) => area(a, b, c) / Math.max(length(a, b), length(b, c), length(c, a), 1e-12);
 
   /** Eén poging bij driehoek `at`. Zegt of er iets beter is geworden. */
@@ -66,10 +69,21 @@ export function tidy(source: Surface): Tidied {
       triangles[other] = [far, b, top, tag];
       return true;
     };
+    /** Schuift een punt langs een vlak of rand naar zijn buur, als de huid daarbij op zijn plek blijft. */
+    const slide = (keep: number, gone: number): boolean => around.get(gone)!.every((i) => {
+      const corners = triangles[i]!.slice(0, 3);
+      if (corners.includes(keep) || height(corners[0]!, corners[1]!, corners[2]!) < FLAT) return true;
+      const [old, fresh] = [corners, corners.map((v) => (v === gone ? keep : v))].map(([k, l, m]) => normal(k!, l!, m!)) as [number[], number[]];
+      const shift = [0, 1, 2].reduce((sum, k) => sum + old[k]! * (positions[keep * 3 + k]! - positions[gone * 3 + k]!), 0) / Math.hypot(...old);
+      const along = [0, 1, 2].reduce((sum, k) => sum + old[k]! * fresh[k]!, 0) / (Math.hypot(...old) * Math.hypot(...fresh));
+      return Math.abs(shift) < SKIN && along > 0.99 && height(...(corners.map((v) => (v === gone ? keep : v)) as [number, number, number])) > THIN;
+    }) && merge(keep, gone);
     const [a, b, c] = triangles[at]! as [number, number, number];
     const [p, q] = ([[a, b], [b, c], [c, a]] as [number, number][]).sort((s, t) => length(...s) - length(...t))[0]!;
     const short = length(p, q);
-    return (short < NEAR && merge(p, q)) || flip() || (short < LAST_RESORT && merge(p, q));
+    return (short < NEAR && merge(p, q)) || flip()
+      || ([[p, q], [q, p], [a, b], [b, a], [b, c], [c, b], [c, a], [a, c]] as [number, number][]).some(([keep, gone]) => slide(keep, gone))
+      || (short < LAST_RESORT && merge(p, q));
   };
   for (let at = 0; at < triangles.length; ) {
     const [a, b, c] = triangles[at]! as [number, number, number];

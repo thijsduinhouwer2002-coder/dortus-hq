@@ -3,6 +3,7 @@ import { rotation } from "../check";
 import { Tree, type Matrix } from "../check/tree";
 import type { Part } from "../model";
 import { createDragon, type Dragon } from "./index";
+import { joint } from "./joint";
 import { EXTREMES, label } from "./testing";
 
 /**
@@ -94,11 +95,13 @@ test("de controle ziet het als de voet van de pen te smal is", { timeout: 60_000
   const dragon = createDragon("Emma").build(EXTREMES[0]!);
   const { parent, origin } = dragon.joints[5]!;
   const pin = dragon.parts.find((p) => p.name === parent)!;
+  // De maten van dit gewricht: tot de rand van de voet alles terug naar de dikte van de pen.
+  const { pin: thin, flare } = joint(EXTREMES[0]!.size! / 100, EXTREMES[0]!.clearance!);
   for (let i = 0; i < pin.positions.length; i += 3) {
     const x = pin.positions[i]! - origin[0], y = pin.positions[i + 1]! - origin[1], r = Math.hypot(x, y);
-    if (r > 2.4 && r < 4 && pin.positions[i + 2]! < 3) {
-      pin.positions[i] = origin[0] + (x / r) * 2.4;
-      pin.positions[i + 1] = origin[1] + (y / r) * 2.4;
+    if (r > thin && r < thin + flare + 0.1 && pin.positions[i + 2]! < 3) {
+      pin.positions[i] = origin[0] + (x / r) * thin;
+      pin.positions[i + 1] = origin[1] + (y / r) * thin;
     }
   }
   expect(escapes(dragon, 5).free).toBe(true);

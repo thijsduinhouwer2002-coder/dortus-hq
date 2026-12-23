@@ -59,9 +59,9 @@ function cached(key: string, build: () => { body: Solid; accents: Solid[]; trims
   if (known) return known;
   const mesh = scope((): Mesh => {
     const { body, accents, trims } = build();
-    let clean = finish(body, [accents, trims], 0.01);
+    let clean = finish(body, [accents, trims], 0.003);
     // Blijft er een plat driehoekje over, dan lukt het bijna altijd met iets andere afronding.
-    for (const tolerance of [0.006, 0.015, 0.003, 0.02]) {
+    for (const tolerance of [0.006, 0.01, 0.015, 0.02]) {
       if (clean.flat === 0) break;
       const other = finish(body, [accents, trims], tolerance);
       if (other.flat < clean.flat) clean = other;
@@ -164,7 +164,7 @@ function build(text: string, values: Values): Dragon {
   /** De staart loopt taps toe. */
   const sizes = Array.from({ length: middle.length + 1 }, (_, i) => {
     const into = Math.max(0, i - (middle.length - tail)) / tail;
-    return Number((scale * (1 - 0.36 * into)).toFixed(4));
+    return Number((scale * (1 - 0.25 * into)).toFixed(4));
   });
 
   const pieces: Piece[] = [

@@ -33,7 +33,7 @@ export function pair(...points: Point[]): Solid {
 export function linkLength(front: number, back: number, clearance: number): number {
   const a = joint(front, clearance), b = joint(back, clearance);
   // Tussen de voorkant en de holte achterin blijft een stevige dwarsbalk over.
-  return a.round + a.gap + Math.max(1.8, 2.4 * back) + b.ring + b.clearance;
+  return a.round + a.gap + Math.max(1.7, 1.9 * back) + b.ring + b.clearance;
 }
 
 /** Doorsnede van het lijf op één plek: smal onderaan, breed op een derde, schuin naar de rug. */
