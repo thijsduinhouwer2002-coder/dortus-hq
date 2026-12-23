@@ -101,3 +101,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 24 dec 2026 ±00:16 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van e7c3649..3107dff: `platformen/blender/keuring/2026-12-24-auto-blender-gewrichten-3107dff.md`. Moet en kan: **Moet:** geen. **Kan:** - Zet `schiet("fout.png")` in een `try/except` en log een eventuele fout daarvan, zodat de oorspronkelijke `RuntimeError(wat)` altijd het laatste is wat de proef meldt (Deel A, punt 3). - Controleer in de eerstvolgende run waarin een eis faalt dat `fout.png` echt op tak `schermen` of in de artefacten terechtkomt (Deel A, punt 2). Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 24 dec 2026 ±00:18 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 3107dff..21e423c: `platformen/blender/keuring/2026-12-24-auto-blender-gewrichten-21e423c.md`. Moet en kan: **Moet:** geen. **Kan:** - Laat de e2e-run voor gratis en Pro in alle drie de Blender-versies groen zien voor het uitbrengen (zie A3 en A4). - Controleer dat `stukken_regels` echt `[]` geeft bij `AAN` uit. Anders faalt de nieuwe toets in Pro. - Controleer dat de imports van `figuren` en `stap` bovenin het bestand staan. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
