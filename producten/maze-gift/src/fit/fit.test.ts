@@ -3,7 +3,8 @@ import { checkModel, type Motion } from "../check";
 import type { Part } from "../model";
 import { ready } from "../shape";
 import { place, reach } from "../shape/probe";
-import { FIT_GAPS, fitTest, POSTS, RING, ringOnPost } from "./index";
+import { FIT_GAPS } from "./gaps";
+import { fitTest, POSTS, RING, ringOnPost } from "./index";
 
 beforeAll(() => ready);
 

@@ -6,15 +6,13 @@ import { toPart, withWorkshop, type Solid, type Vec2, type Workshop } from "../s
 import type { Maze } from "../shape/maze";
 import { measure, SLOPE, type Size } from "../shape/size";
 import { layOutName } from "../shape/text";
+import { FIT_GAPS } from "./gaps";
 
 /**
  * Een klein teststukje om eerst te printen: een ring met dezelfde pen als in de deksel, en vier
  * paaltjes met dezelfde groef als in de doos. Elk paaltje heeft een andere speling. Het kleinste
  * getal waarbij de ring soepel een heel rondje draait, is de speling voor deze printer.
  */
-
-/** De spelingen om te proberen, in mm per kant. */
-export const FIT_GAPS = [0.2, 0.3, 0.4, 0.5];
 
 export const POSTS = "Posts";
 export const RING = "Ring";
