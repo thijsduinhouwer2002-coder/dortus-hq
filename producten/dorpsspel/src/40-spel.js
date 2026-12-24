@@ -5,7 +5,7 @@
   // rust, avond en ochtend hebben geen doel: dan hoeft er even niets
   const STAPPEN = ['lamp', 'rust1', 'slijm', 'rust2', 'avond1', 'deken', 'rust3', 'kaat', 'kippen', 'rust4', 'kraam', 'rust5', 'herberg', 'avond2', 'nTruus', 'nHoed', 'nHerberg', 'nBol', 'nTerug', 'nSlaap', 'ochtend', 'rust7', 'bol3', 'beslag', 'rust8', 'goot', 'rust9', 'avond3', 'rust10', 'bol4', 'manden', 'rust11', 'avond4', 'n2In', 'n2Wekker', 'n2Muts', 'n2Luik', 'n2Terug', 'rust12', 'slot2'];
   // na welke rust komt wat, en hoeveel tellen lopen dat duurt (zitten gaat drie keer zo snel)
-  const RUST = { rust1: ['slijm', 40], rust2: ['avond1', 60], rust3: ['kaat', 45], rust4: ['kraam', 40], rust5: ['herberg', 35], rust6: ['nTruus', 25], avond2: ['nTruus', 14], rust7: ['bol3', 35], rust8: ['goot', 40], rust9: ['avond3', 70], rust10: ['bol4', 20], rust11: ['avond4', 30], avond4: ['n2In', 12], rust12: ['slot2', 45] };
+  const RUST = { rust1: ['slijm', 40], rust2: ['avond1', 60], rust3: ['kaat', 45], rust4: ['kraam', 40], rust5: ['herberg', 35], rust6: ['nTruus', 25], avond2: ['nTruus', 14], rust7: ['bol3', 22], rust8: ['goot', 24], rust9: ['avond3', 60], rust10: ['bol4', 6], rust11: ['avond4', 24], avond4: ['n2In', 12], rust12: ['slot2', 18] };
   // hoe laat het is, hangt af van hoe ver je bent: je hoeft je nooit te haasten
   const UUR = { lamp: 600, rust1: 660, slijm: 780, rust2: 1130, avond1: 1290, deken: 540, rust3: 600, kaat: 660, kippen: 900, rust4: 960, kraam: 1020, rust5: 1200, herberg: 1240, avond2: 1315, rust6: 1260, nTruus: 1330, nHoed: 1335, nHerberg: 1345, nBol: 1390, nTerug: 1740, nSlaap: 1700, ochtend: 500, rust7: 560, bol3: 600, beslag: 720, rust8: 780, goot: 930, rust9: 1200, avond3: 1290, rust10: 540, bol4: 560, manden: 1020, rust11: 1230, avond4: 1315, n2In: 1650, n2Wekker: 1674, n2Muts: 1676, n2Luik: 1680, n2Terug: 1690, rust12: 640, slot2: 640 };
   // wat er vanaf dag 3 bij komt, staat in 42-dagen.js
@@ -132,12 +132,13 @@
       k(d, d.id === 'kip' ? 34 : 28, 'oppakken', () => slok(d), !kanErin(d.id) ? -30 : wil[2]?.[0] === d.x ? 24 : st === 'kippen' && d.id === 'kip' ? 10 : 4); });
     if (st === 'slijm') PLAS.forEach(p => { if (!p.weg) k(p, 26, 'opslokken', () => likplas(p), 14); });
     if (st === 'deken') k(DEKEN, 34, 'bekijken', () => { Object.assign(wie.kaat, { binnen: false }); kijk(wie.kaat, ik.x - wie.kaat.x, ik.y - wie.kaat.y); praat(eerst(wie.kaat, G.deken), () => { S.dekenweg = 1; krijg('deken'); noteer('deken'); naar('rust3'); }); }, 20);
-    S.mensen.forEach(m => { if (!m.binnen && inKamer(m) && !(nacht() && !S.kamer)) k(m, reik(m), 'praten', () => spreek(m), NODIG[st] === m.id ? 20 : S.kamer ? 14 : 0); });
+    S.mensen.forEach(m => { if (!m.binnen && inKamer(m) && !(nacht() && !S.kamer)) k(m, reik(m), 'praten', () => spreek(m), deel()?.voor?.(m) ? 40 : NODIG[st] === m.id ? 20 : S.kamer ? 14 : 0); });
+    if (rusten() && !S.kamer && !S.zit) [P.bank, BANK2].forEach((b, i) => { if (!i || w.kapot[3].gemaakt) k(b, 30, 'zitten', () => { S.zit = b; ik.r = 'onder'; ik.links = false; }, 4); });
+    const laat = D.dagen?.laat?.(); if (laat) k(P.hol, 34, ...laat, 10);
     if (S.kamer || nacht()) return l.sort((a, b) => a.a - b.a)[0];
     REP.forEach((q, i) => { if (i ? !w.daken[q.dak].weg : !w.kapot[3].gemaakt) k(q, 24, tel('plakplank') ? 'herstellen' : 'bekijken', () => repareer(q, i), tel('plakplank') ? 6 : -10); });
     if (st === 'herberg' || st === 'avond1') k(DEUR, 36, 'aankloppen', klop, 30); else k(DEUR, 26, 'aankloppen', () => { klank.klop(); roep({ x: DEUR.x, y: DEUR.y }, 'Gesloten.', 2.5); }, -8);
     if (st === 'kraam' && !S.zakt && (tel('plakplank') || tel('plank'))) k(KRAAM, 48, 'herstellen', timmer, 30);
-    if (rusten() && !S.zit) [P.bank, BANK2].forEach((b, i) => { if (!i || w.kapot[3].gemaakt) k(b, 30, 'zitten', () => { S.zit = b; ik.r = 'onder'; ik.links = false; }, 4); });
     // rondkijken levert altijd iets op, al is het maar een gedachte
     k(P.put, 26, 'bekijken', () => denk(D.DENK.put), -8); k(P.prikbord, 26, 'lezen', () => denk(D.DENK.prikbord), -8); k(P.grot, 30, 'bekijken', () => denk(D.DENK.grot), -8); DICHT.forEach(q => k(q, 28, 'lezen', () => { S.gelezen = 1; denk([D.DENK.dicht[q.id]]); }, -6)); if (S.dag > 1) k(P.lei, 26, 'lezen', () => { denk(D.DENK.lei); noteer('lei'); }, -6);
     w.posters.forEach(q => { if (!q.weg) k({ x: q.x + (q.c.width >> 1), y: q.voet + 6 }, 24, 'bekijken', () => denk(D.DENK.affiche), -10); }); VELLEN.forEach(q => { if (!q.weg) k({ x: q.x + (q.c.width >> 1), y: q.voet + 8 }, 26, 'lezen', () => { denk(D.DENK.vel); noteer('vel'); }, -4); });

@@ -10,21 +10,28 @@
   const EI = [w.hok[0] + w.hok[2] + 16, w.hok[1] + w.hok[3] + 14], HONING = [252, 440];
 
   const T = D.dagen = {};
+  const rusttekst = () => S.tijd > 1080 && [...D.DOEL.rustlaat, null, undefined, 'rust'];
+  T.rust9 = { doel: rusttekst }; T.rust11 = { doel: rusttekst }; T.avond4 = { doel: rusttekst };
+  // wie 's avonds geen zin heeft om te wachten, kruipt vast in het hol
+  T.laat = () => { if (S.stap === 'rust9' && S.tijd > 1080) return ['slapen', () => { naar('avond3'); M.slapen(); }]; if (S.stap === 'avond4' || S.stap === 'rust11' && S.tijd > 1080) return ['wachten', () => M.overgang(() => { naar('avond4'); S.mensen.forEach(m => { m.binnen = true; m.route = null; }); S.tijd = 1500; naar('n2In'); })]; };
+  const roept = () => { if (S.riep !== S.stap && !wie.bol.binnen) { S.riep = S.stap; klank.praat('bol'); roep(wie.bol, 'Gloop?', 4); M.kijk(wie.bol, ik.x - wie.bol.x, ik.y - wie.bol.y); wie.bol.wacht = 5; } };
+  const tikt = dt => { if (w.goot.stand !== 'los' || (S.tikT = (S.tikT || 0) - dt) > 0) return; S.tikT = 1.6; if (afst(w.goot, ik) < 260) { klank.praat(); roep({ x: w.goot.x + 14, y: w.goot.y - 10 }, L.tik, .5); } };
   // ---- dag 3
-  T.bol3 = { doel: d => d('bol3', boven(wie.bol, 44)), spreek: m => m.id === 'bol' && (praat(eerst(m, G.bol3), () => naar('beslag')), true) };
+  T.bol3 = { tik: roept, doel: d => d('bol3', boven(wie.bol, 44)), spreek: m => m.id === 'bol' && (praat(eerst(m, G.bol3), () => naar('beslag')), true) };
   T.beslag = {
     doel: d => tel('beslag') ? d('beslag', boven(wie.bol, 44)) : !tel('ei') ? d('ei', boven(dichtst(losse('ei')), 18)) : !tel('honing') ? d('honing', boven(dichtst(losse('honing')), 18)) : d('beslagmeng', null),
     tik: () => { if (!tel('beslag') && !losse('beslag').length) { zorg('ei', ...EI); zorg('honing', ...HONING); } if (tel('ei') && !S.eigeteld) { S.eigeteld = 1; if (bij(wie.kaat, 110)) roep(wie.kaat, L.geteld, 4); } },
-    spuug: b => b('beslag') && bij(wie.bol) && { id: 'beslag', t: 'geven', f: () => { eruit('beslag'); M.hartje(wie.bol); praat(eerst(wie.bol, G.beslag), () => { w.broodje.weg = false; naar('rust8'); }); } } };
+    spuug: b => b('beslag') && bij(wie.bol) && { id: 'beslag', t: 'geven', f: () => { eruit('beslag'); M.hartje(wie.bol); w.broodje.weg = false; praat(eerst(wie.bol, G.beslag), () => naar('rust8')); } } };
   // een keer aan de verkeerde kant is genoeg: daarna past de plank links niet meer
   const kant = () => !S.gootfout || ik.x >= w.goot.x - 20;
   T.goot = {
     doel: d => !S.gootvraag ? d('gootvraag', boven(wie.truus, 44)) : w.goot.stand === 'links' ? d('gootkrom', [w.goot.x - 30, w.goot.y - 26]) : !w.ton.weg ? d('ton', [w.ton.plek.x, w.ton.plek.y - 26]) : tel('plakplank') ? d('goot', [w.goot.x, w.goot.y - 26]) : tel('plank') ? d('gootplank', null) : d('gootplank', boven(dichtst([...losse('plank'), ...losse('plakplank')]), 18)),
     spreek: m => m.id === 'truus' && !S.gootvraag && (praat(eerst(m, G.goot), () => { S.gootvraag = 1; S.sinds = 0; }), true),
-    tik: dt => { zorg('plank', 700, 400, ['plakplank']); if (w.goot.stand === 'los' && (S.tikT = (S.tikT || 0) - dt) <= 0) { S.tikT = 1.6; if (afst(w.goot, ik) < 170) { klank.praat(); roep({ x: w.goot.x + 14, y: w.goot.y - 10 }, L.tik, .5); } }
+    tik: dt => { zorg('plank', 700, 400, ['plakplank']); tikt(dt);
       if (S.gootlos && (S.gootlos -= dt) <= 0) { S.gootlos = 0; w.zetGoot('los'); klank.gil(); stof(w.goot); leg('plank', ...M.zoekVrij(w.goot.x - 6, w.goot.y + 14)); roep(wie.truus, L.harder, 3); } },
     kansen: k => { const p = tel('plakplank') || tel('plank'); if (!w.ton.weg) { k(w.ton.plek, 26, 'opslokken', T.ton, 26); if (p) k(w.goot, 20, 'bekijken', () => denk(D.DENK.ton), 10); return; } if (w.goot.stand === 'links') return k({ x: w.goot.x - 30, y: w.goot.y }, 40, 'losmaken', () => { w.zetGoot('los'); klank.pak(); krijg('plakplank'); }, 26); if (p && !S.gootlos && kant()) k(w.goot, 44, 'herstellen', T.gootvast, 26); },
     spuug: b => w.ton.weg && w.goot.stand === 'los' && !S.gootlos && (b('plakplank') || b('plank')) && kant() && afst(w.goot, ik) < 44 && { id: 'plakplank', t: 'herstellen', f: T.gootvast } };
+  T.rust8 = { tik: tikt };
   T.ton = () => { if (!ruimte('ton')) { klank.fout(); return meld(D.MELD.vol); } S.fx.push({ slok: 'ton', x: w.ton.plek.x, y: w.ton.plek.y - 10, t: 0 }); klank.slok(); erin('ton'); w.zetTon(false); };
   T.gootvast = () => { const id = tel('plakplank') ? 'plakplank' : 'plank'; eruit(id); timmer(); stof(w.goot); S.gootvraag = 1; if (id === 'plank') { w.zetGoot('vast'); S.gootlos = 5; return; } if (ik.x < w.goot.x - 20) { S.gootfout = 1; w.zetGoot('links'); return roep(ik, D.DENK.krom[0], 3); }
     w.zetGoot('vast'); klank.hersteld(); M.straks(.7, () => { M.hartje(wie.truus); praat(eerst(wie.truus, G.gootklaar), () => naar('rust9')); }); };
@@ -36,14 +43,15 @@
   const vissen = dt => { const v = S.vis; if (!v) return; if (ik.loopt || S.kamer) { S.vis = null; return; } v.t -= dt; if (v.beet) { if (v.t > 0) return; S.vis = null; S.vismis = (S.vismis || 0) + 1; klank.plons(); if (S.vismis >= 5) { S.vismis = 0; klank.woef(); Object.assign(hond, { wacht: 4 }); return meld(D.MELD.bobbel, 4); } if (S.vismis % 2) return krijg('laars'); return meld(D.MELD.gemist, 2); } if (v.t <= 0) { v.beet = 1; v.t = 1.1; klank.plons(); roep(ik, L.beet, 1); } };
   // ---- dag 4
   const leeg = () => { S.betrapt = Math.min(S.betrapt, 2); w.broodje.weg = true; wie.truus.hoed = wie.truus.eigen; };
-  T.dag4 = () => { if (!wie.teun) { const t = wie.teun = M.mens('teun', 'Molenaar Teun', { ...D.TEUN }, [1057, 508], [[1054, 510]], 0); t.beeld.wie = t; S.mensen.push(t); } leeg(); w.zetKar(true); M.wakker([['bol', 404, 358]], 560, 776); wie.teun.wakker = false; naar('rust10'); };
-  T.bol4 = { doel: d => d('bol4', boven(wie.bol, 44)), spreek: m => m.id === 'bol' && (praat(eerst(m, G.bol4), () => { S.manden = {}; S.mandn = 0; naar('manden'); }), true) };
+  T.dag4 = () => { if (!wie.teun) { const t = wie.teun = M.mens('teun', 'Molenaar Teun', { ...D.TEUN }, [1085, 468], [[1082, 470]], 0); t.beeld.wie = t; S.mensen.push(t); } leeg(); w.zetKar(true); M.wakker([['bol', 404, 358]], 560, 776); wie.teun.wakker = false; naar('rust10'); };
+  T.bol4 = { tik: roept, doel: d => d('bol4', boven(wie.bol, 44)), spreek: m => m.id === 'bol' && (praat(eerst(m, G.bol4), () => { S.manden = {}; S.mandn = 0; naar('manden'); }), true) };
   const geefmand = () => { while (tel('mand')) { eruit('mand'); S.mandn++; } klank.spuug(); S.sinds = 0; if (S.mandn < 6) return roep(wie.bol, `${S.mandn}.`, 2.5); M.hartje(wie.bol); praat(eerst(wie.bol, G.manden), () => { noteer('luik'); naar('rust11'); }); };
   T.manden = {
-    doel: d => { const n = `${S.mandn}/6`, nog = ZES.filter(id => !S.manden[id]).map(id => wie[id]).filter(m => !m.binnen); if (tel('mand') && (!nog.length || !M.past('mand'))) return d('mandterug', boven(wie.bol, 44), n); const l = losse('mand'); if (!nog.length && l.length) return d('manden', boven(dichtst(l), 18), n); return d('manden', boven(dichtst(nog), 44), n); },
+    voor: m => m.id === 'bol' ? tel('mand') > 0 : ZES.includes(m.id) && !S.manden[m.id],
+    doel: d => { const n = `${S.mandn}/6`, op = `${Object.keys(S.manden).length}/6`, nog = ZES.filter(id => !S.manden[id]).map(id => wie[id]).filter(m => !m.binnen); if (tel('mand') && (!nog.length || !M.past('mand'))) return d('mandterug', boven(wie.bol, 44), n); const l = losse('mand'); if (!nog.length && l.length) return d('manden', boven(dichtst(l), 18), op); return d('manden', boven(dichtst(nog), 44), op); },
     spreek: m => { if (m.id === 'bol' && tel('mand')) { geefmand(); return true; } if (!ZES.includes(m.id) || S.manden[m.id]) return; m.wacht = 3;
       if (m.id === 'teun' && !m.wakker) { m.getikt = (m.getikt || 0) + 1; klank.klop(); if (m.getikt < 3) { roep(m, m.getikt < 2 ? L.snurk : L.teun, 2); return true; } m.wakker = true; }
-      S.manden[m.id] = 1; S.hand = { id: m.id, t: 0 }; if (m.id === 'prul') noteer('gisteren', 1); praat(eerst(m, G.mand[m.id]), () => { S.hand = null; krijg('mand'); klank.pak(); S.sinds = 0; }); return true; },
+      S.manden[m.id] = 1; S.hand = { id: m.id, t: 0 }; if (m.id === 'prul') noteer('gisteren', 1); praat(eerst(m, G.mand[m.id]), () => { if (m.id === 'prul' || m.id === 'kaat') M.hartje(m); S.hand = null; krijg('mand'); klank.pak(); S.sinds = 0; }); return true; },
     spuug: b => b('mand') && bij(wie.bol) && { id: 'mand', t: 'geven', f: geefmand } };
   // ---- nacht 2: de wekker, de muts, het luik
   const op = (x, y) => ({ x: B.x0 + x, y: B.y0 + y }), KLOK = op(142, 108), HAAK = op(287, 14), LUIK = op(256, 14), thuisdoel = (d, st, p) => S.kamer === 'bakkerij' ? d(st, p) : S.kamer ? null : d(st, [384, 322]);

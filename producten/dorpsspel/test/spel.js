@@ -1,5 +1,5 @@
 // Speelt het eerste stuk helemaal uit in Chrome. De speler hier weet niets van het verhaal: hij volgt alleen de gele pijl en de knoppen op het scherm.
-// Gebruik: node test/spel.js dorp.html [map voor beelden]   (VANAF=rust7 slaat dag 1 en 2 over)
+// Gebruik: node test/spel.js dorp.html [map voor beelden]   (VANAF=rust7 slaat dag 1 en 2 over, VANAF=knop doet dat met de knop van het titelscherm)
 const { chromium } = require('playwright'), pad = require('path').resolve(process.argv[2]), uit = process.argv[3];
 let goed = true; const eis = (naam, ok, extra = '') => { if (!ok) goed = false; console.log(ok ? 'goed ' : 'FOUT ', naam, extra); };
 (async () => {
@@ -19,7 +19,7 @@ let goed = true; const eis = (naam, ok, extra = '') => { if (!ok) goed = false; 
   const lees = async () => { for (let i = 0; i < 90; i++) { const g = await p.evaluate(() => { const q = D.praatNu(); if (!q) return null; for (let i = 0; i < 60; i++) D.stap(1 / 30); return q.tekst; }); if (g === null) return; const n = g.split(' ').length; woorden += n; tijd += 1 + n / 3; if (i === 1) await foto('praat-' + (keer++)); const k = await p.evaluate(() => D.praatNu()?.keus?.findIndex(q => q[1]) ?? -1); await p.keyboard.press(k < 0 ? 'e' : String(k + 1)); } };
   // het luik: elke zin aanhoren en dan de goede zak geven
   const luik = async () => { await foto('luik'); return p.evaluate(() => { const L = D.luik; let n = 0; for (; n < 40000 && L.aan; n++) { const s = L.staat(); if (s.boek) L.toets('e'); else if (s.keus) L.toets('1'); else if (s.fase === 'vrij' && !s.bezig) { const z = Object.keys(D.LUIK.zakken).find(z => D.LUIK.zakken[z][0] === s.wie), a = L.plek.zak(z), h = L.plek.hand; L.muis(a.x, a.y, 'neer'); for (let q = 1; q <= 8; q++) { L.muis(a.x + (h.x - a.x) * q / 8, a.y + (h.y - a.y) * q / 8, 'beweeg'); D.stap(1 / 30); } L.muis(h.x, h.y, 'op'); } D.stap(1 / 30); } return n / 30; }); };
-  if (process.env.VANAF) await p.evaluate(st => { while (D.praatNu()) { D.praatNu().n = 999; D.doeE(); D.stap(1 / 30); } D.S.dag = 3; D.S.schoon = true; D.S.los = D.S.los.filter(d => d.id !== 'kip'); D.motor.naar(st); }, process.env.VANAF);
+  if (process.env.VANAF === 'knop') await p.evaluate(() => D.verder()); else if (process.env.VANAF) await p.evaluate(st => { while (D.praatNu()) { D.praatNu().n = 999; D.doeE(); D.stap(1 / 30); } D.S.dag = 3; D.S.schoon = true; D.S.los = D.S.los.filter(d => d.id !== 'kip'); D.motor.naar(st); }, process.env.VANAF);
   await lees(); await foto('begin');
   for (let i = 0; i < 400 && keren < 12; i++) { const s = await loop(); tijd += s.sec + .6; const nu = JSON.stringify([s.stap, s.doel, s.tip, s.x, s.y, s.buik]); keren = nu === net ? keren + 1 : 0; net = nu; if (s.stap !== vorig) { log[s.stap] = tijd | 0; vorig = s.stap; await foto('stap-' + s.stap); }
     const f = await p.evaluate(() => D.S.fase); if (f !== 'spel') break; if (await p.evaluate(() => !!D.praatNu())) { await lees(); continue; }
