@@ -25,7 +25,7 @@
     const rb = (x, y, w, h, k) => { g.fillStyle = k; g.fillRect(x, y, w, h); }, ry = 60, B = 116, L = mid - B / 2;
     for (const s of [0, 1]) { const x = s ? L + B - 8 : L - 10; rb(x, ry + 4, 18, 13, OUT); rb(x + 1, ry + 5, 16, 11, '#2f6c4c'); rb(x + 1, ry + 14, 16, 2, '#1d4b47'); g.clearRect(s ? x + 15 : x, ry + 8, 3, 5); }
     rb(L, ry, B, 15, OUT); rb(L + 1, ry + 1, B - 2, 13, '#4f9a50'); rb(L + 1, ry + 1, B - 2, 2, '#a4dc78'); rb(L + 1, ry + 11, B - 2, 3, '#2f6c4c');
-    const T = 'EN DE GESTOLEN', br = [...T].reduce((s, q) => s + (q === ' ' ? 5 : S5[q].split('|')[0].length + 2), -2); let x = Math.round(mid - br / 2); for (const q of T) { if (q === ' ') { x += 5; continue; } const r = S5[q].split('|'); for (const p of [1, 0]) r.forEach((z, y) => [...z].forEach((v, i) => v === '#' && rb(x + i, ry + 4 + y + p, 1, 1, p ? '#1d4b47' : '#fff6e0'))); x += r[0].length + 2; }
+    const T = 'EN DE GELEENDE', br = [...T].reduce((s, q) => s + (q === ' ' ? 5 : S5[q].split('|')[0].length + 2), -2); let x = Math.round(mid - br / 2); for (const q of T) { if (q === ' ') { x += 5; continue; } const r = S5[q].split('|'); for (const p of [1, 0]) r.forEach((z, y) => [...z].forEach((v, i) => v === '#' && rb(x + i, ry + 4 + y + p, 1, 1, p ? '#1d4b47' : '#fff6e0'))); x += r[0].length + 2; }
     const hoed = (h, i, dx, dy) => g.drawImage(D.hoeden[h], all[i].x + dx - 12, all[i].y + dy - 12); hoed('bakker', 0, 12, 2); hoed('hoog', 2, 13, 1); hoed('stro', 4, 10, 1); hoed('doek', 5, 6, 1); hoed('strik', 10, 21, 1); hoed('pad', 8, 12, 1);
     return c; };
   // lijsten in negen stukken, elke pixel zo groot als in het spel
