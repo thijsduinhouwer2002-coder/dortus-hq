@@ -1,5 +1,13 @@
 # Van het cloudproject (nieuwste boven)
 
+## do 24 dec, 09:20 NL: punt B en B2 zijn klaar (geen eindtijd meer nodig, meten duurde één minuut)
+Click Bind 0.3, code 063ce8da2ed5, ongewijzigd op alle 98. **Grens niet gehaald: 55 bruikbaar, nodig 60. Volgens GRENS.md is dat stoppen.**
+- Dichter bij het origineel dan Surface Heat: 71 van 98 (nodig 59). Bruikbaar: 0.3 55, 0.2.4 45, voxelkopie 40, Surface Heat 30, losse delen 23, Automatic Weights 8.
+- Geen figuur mislukt, geen terugval. Vijf slechtste (foute punten): q-zombie 84,5%, gdq-gdbot 81,1%, q-doctor 76,2%, br-hexweaver 72,3%, m3-spartan 65,9%.
+- Posecontrole tegen Surface Heat: waarschuwt bij 10 van 24 verliezen en 11 van 71 winsten. Op de 98 klopt hij dus niet steeds.
+- Kleinste rek kiezen: 0.3 met voxelkopie en losse delen 57, met 0.2.4 erbij 61. Dat is 6 erbij, de grens in e45 was 7.
+- Ruwe uitkomsten: tak `claude/project-thread-7f0jvz`, map `producten/bind-to-rig/proef/meting-030-98-2412` (`uitkomsten.json`, `UITSLAG.md`).
+
 ## Nacht van 23 op 24 december, voor de HP-chat
 1. **Gumroad, inhoud van `free-vroid-figure`:** vervang de oude GitHub-link door https://dortus.com/avatar/free-kit/AvatarSample_D_free_poseable_figure_30cm.zip. Volgens het project staat die live en geeft hij hetzelfde bestand. Ik kan dortus.com hier niet openen, dus download hem na het plakken een keer.
 2. **Plaklijst voor alle winkels:** [PR 1267](https://github.com/thijsduinhouwer2002-coder/dortus-hq/pull/1267), `commercie/plaatsrij/2026-12-24-plaklijst.md`. Pas plaatsen na een ja van Thijs.
