@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D64-20261224T014830",
+   "namespace": "dortus",
+   "value": "Keur een telling ook op figuren die in de eigen proeven zaten: 45 tegen 40 werd 37 tegen 35",
+   "tags": [
+    "D64"
+   ],
+   "createdAt": 1798076912342,
+   "updatedAt": 1798076912342
+  }
+ ]
+}

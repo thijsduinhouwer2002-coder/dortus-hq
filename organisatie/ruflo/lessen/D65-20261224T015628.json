@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D65-20261224T015628",
+   "namespace": "dortus",
+   "value": "Winkelteksten: leg een voorstel van buiten naast live, naast eigen concepten en naast oude meetverslagen; daar stond een tweede 9 van 9",
+   "tags": [
+    "D65"
+   ],
+   "createdAt": 1798077389226,
+   "updatedAt": 1798077389226
+  }
+ ]
+}

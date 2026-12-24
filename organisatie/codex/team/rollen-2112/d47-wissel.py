@@ -4,24 +4,32 @@
   python d47-wissel.py site2 MAP   dortus.com: sleeplink (PAS als Extensions 0.1.15 toont)
   python d47-wissel.py nood MAP    noodzips 0.1.16: de inhoud van 0.1.14 met een hoger nummer (als 0.1.15 kapot blijkt)
   python d47-wissel.py readme MAP  openbare repo click-joints: code, CHANGELOG en README (ook pas daarna)
+  python d47-wissel.py kijk run | site | sleeplink | winkels   alleen kijken (met curl); einde 0 = alles goed
 Klopt een telling niet, dan stopt het voor er iets geschreven is. Twee keer draaien kan niet per ongeluk. Datum = vandaag."""
 import datetime
 import glob
 import hashlib
+import json
 import os
 import re
+import subprocess
 import sys
 import zipfile
 
-HQ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", ".."))
-CONCEPT = os.path.join(HQ, "producten/blender-gewrichten/concept-0115-b")
-UITGAVE = os.path.join(HQ, "../dortus-uitgaven/click-joints-0.1.15")
+HIER = os.path.dirname(os.path.abspath(__file__))
+HQ = os.path.abspath(os.path.join(HIER, "..", "..", "..", ".."))
+# D47_ZIPS, D47_CONCEPT, D47_UIT en D47_REF zijn alleen voor een droge proef
+CONCEPT = os.environ.get("D47_CONCEPT", os.path.join(HQ, "producten/blender-gewrichten/concept-0115-b"))
+UITGAVE = os.environ.get("D47_UIT", os.path.join(HQ, "../dortus-uitgaven/click-joints-0.1.15"))
+with open(os.environ.get("D47_ZIPS", os.path.join(HIER, "d47-zips.json")), encoding="utf-8") as f:
+    VAST = json.load(f)
 OUD = "00280f6862d0847597abbfc20efaa12147f676ff31bea774411d66e1716f6f6c"
-NIEUW = "aeaaf85628083ffe87a96e7c68377168ba322f912c498ed879020aac2d1e219d"
-DIRECT = "2aa4a5feef68338c5252fd01132db646f80e822252005f25471e62452d732e7e"
+NIEUW, DIRECT = VAST["gratis"], VAST["direct"]
 SLEEP = (f"sha256:{OUD}/add-on-click-joints-v0.1.14.zip", f"sha256:{NIEUW}/add-on-click-joints-v0.1.15.zip")
 D = datetime.date.today()
 MAAND = "January February March April May June July August September October November December".split()[D.month - 1]
+if len(sys.argv) != 3:
+    sys.exit(__doc__)
 wat, MAP = sys.argv[1], sys.argv[2]
 klaar = {}
 
@@ -66,8 +74,8 @@ if wat == "hq":
     W, C = ".github/workflows/click-joints-uitgave.yml", "producten/blender-gewrichten/CHANGELOG.md"
     klaar["producten/blender-gewrichten/uitgave/click_joints-0.1.15.zip"] = zip_(os.path.join(CONCEPT, "click_joints-0.1.15.zip"), NIEUW)
     wissel(W, '  VERSIE: "0.1.14"\n', '  VERSIE: "0.1.15"\n')
-    wissel(W, "  TAG: click-joints-v0.1.14\n", """  # 0.1.15: hulp "First steps: two knees" en tips. NIET uit main gebouwd: de 0.1.14-zip met alleen paneel.py en het manifest
-  # anders (concept-0115-b/bouw_zip.py). Main houdt met opzet de oude paneel.py, anders komt de hulp in Pro.
+    wissel(W, "  TAG: click-joints-v0.1.14\n", """  # 0.1.15: hulp "First steps: two knees" en tips. NIET uit main gebouwd: de 0.1.14-zip met alleen andere:
+  # """ + ", ".join(VAST["anders_dan_0114"]) + """ (concept-0115-b/bouw_zip.py). Main houdt met opzet de oude paneel.py, anders komt de hulp in Pro.
   TAG: click-joints-v0.1.15
 """)
     wissel(W, "uitgave/click_joints-0.1.14.zip\n", "uitgave/click_joints-0.1.15.zip\n")
@@ -114,10 +122,41 @@ elif wat == "readme":
         for n in z.namelist():
             klaar["click_joints/" + n] = z.read(n)
     # de openbare CHANGELOG stopte bij 0.1.3: neem die van dortus-hq over, zonder de uitleg voor onszelf en zonder nieuwere versies
-    c = lees(os.path.join(HQ, "producten/blender-gewrichten/CHANGELOG.md")).decode("utf-8").replace("\r\n", "\n")
+    c = subprocess.run(["git", "-C", HQ, "show", os.environ.get("D47_REF", "origin/main") + ":producten/blender-gewrichten/CHANGELOG.md"],
+                       check=True, capture_output=True).stdout.decode("utf-8")
     if "## 0.1.15 " not in c:
-        sys.exit("FOUT: haal eerst dortus-hq op (git pull), 0.1.15 staat nog niet in de CHANGELOG")
+        sys.exit("FOUT: 0.1.15 staat nog niet in origin/main; eerst git -C $H fetch origin main")
     klaar["CHANGELOG.md"] = "# Changelog\n\nClick Joints (free) for Blender. The newest version is on top.\n\n" + c[c.index("## 0.1.15 "):]
+elif wat == "kijk":
+    def haal(url):
+        return subprocess.run(["curl", "-sL", "-m", "60", url], check=True, capture_output=True).stdout
+
+    REPO = "https://api.github.com/repos/thijsduinhouwer2002-coder/dortus-hq/"
+    site = "https://dortus.com/click-joints/"
+    if MAP == "run":
+        for r in json.loads(haal(REPO + "actions/workflows/click-joints-uitgave.yml/runs?per_page=4"))["workflow_runs"]:
+            print(r["head_branch"], r["head_sha"][:10], r["status"], r["conclusion"], r["created_at"])
+        r = json.loads(haal(REPO + "releases/tags/click-joints-v0.1.15"))
+        print("release 0.1.15:", r.get("html_url", "nog niet openbaar"))
+        sys.exit(0)
+    if MAP == "site":
+        punten = {"zip op dortus.com is de winkelzip": hashlib.sha256(haal(site + "click-joints-free.zip")).hexdigest() == DIRECT,
+                  "downloadknop zegt 0.1.15": b"Download free (zip, 0.1.15)" in haal(site),
+                  "hulppagina heeft de nieuwe stap 6": b"Click the blue <em>Exploded view</em> button" in haal(site + "free/"),
+                  "perskit zegt 0.1.15": b"Click Joints 0.1.15, GPL" in haal(site + "press/")}
+    elif MAP == "sleeplink":
+        t = haal(site)
+        punten = {"sleeplink op dortus.com is 0.1.15": SLEEP[1].encode() in t and SLEEP[0].encode() not in t}
+    elif MAP == "winkels":
+        t = haal("https://thijs-dortus.itch.io/click-joints")
+        punten = {"itch heeft de zip 0.1.15": b"click_joints_direct-0.1.15.zip" in t, "itch-tekst zegt (0.1.15)": b"latest free version (0.1.15)" in t,
+                  "itch heeft 0.1.14 nog als vorige versie": b"click_joints_direct-0.1.14.zip" in t,
+                  "BOOTH heeft de zip 0.1.15": b"click_joints_direct-0.1.15" in haal("https://dortus.booth.pm/items/9296940.json")}
+    else:
+        sys.exit(__doc__)
+    for naam, ok in punten.items():
+        print("GOED" if ok else "NOG NIET", naam)
+    sys.exit(0 if all(punten.values()) else 1)
 elif wat == "nood":
     for kort, map_ in (("", os.path.join(HQ, "producten/blender-gewrichten/uitgave")), ("_direct", os.path.join(HQ, "../dortus-uitgaven/click-joints-0.1.14"))):
         doel = os.path.join(MAP, f"click_joints{kort}-0.1.16.zip")
