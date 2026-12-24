@@ -1226,9 +1226,9 @@ Eén A4 per product, naast de zip. `nachtwerk/` is de map `/mnt/project-files/na
 | 2 | BOOTH, Pro | dezelfde drie, plus `START-HERE-click-joints-pro-ja.pdf` |
 | 3 | Superhive en itch.io, Pro | als bij Gumroad |
 | 4 | Gumroad, Click Cuts | `nachtwerk/startkaart-pro/click-cuts/START-HERE-click-cuts.pdf` |
-| 5 | Gumroad, Click Bind | **`nachtwerk/plaklijst/START-HERE-click-bind.pdf`** |
+| 5 | Gumroad, Click Bind | `nachtwerk/startkaart-pro/click-bind/START-HERE-click-bind.pdf` |
 
-**Let op bij Click Bind:** neem niet de kaart uit `startkaart-pro/click-bind/`. Daar staat nog een oude meting ("64 characters, about half"). De nieuwe noemt 98 figuren, waarvan 45 bruikbaar, net als de site.
+**Click Bind:** de kaart in `startkaart-pro/click-bind/` is op 24 dec vernieuwd en is de enige die telt. Hij noemt 98 figuren, waarvan 45 bruikbaar, net als de teksten hierboven en de site.
 
 ## 17. Op zo 27 dec om 07:00, niet eerder
 Hoort bij `organisatie/codex/team/rollen-2112/m61-kerst-weg-2312.md`. De korting stopt om 06:59.
