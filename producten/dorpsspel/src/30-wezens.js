@@ -4,8 +4,8 @@
 D.keus = (o, r, f) => Object.defineProperty(o, r, { get: f, enumerable: true, configurable: true });
 
 D.gloop = (() => {
-  const K = D.kleur, t = ['#7a1f6e', '#ad2f86', '#e0509c', '#ff80b4', '#ffbcd0'].map(K), C = {}, ZES = [0, 1, 2, 3, 4, 5];
-  // f is de golf door zijn lijf, loop: hij schuift, oog: 0 gewoon, 1 dicht, 2 naar links, 3 naar rechts, 4 half dicht
+  const K = D.kleur, t = ['#7a1f6e', '#ad2f86', '#e0509c', '#ff80b4', '#ffbcd0'].map(K), C = {}, N = 18;
+  // f is de golf door zijn lijf (0 tot 6, ook tussenstappen), loop: hij schuift, oog: 0 gewoon, 1 dicht, 2 naar links, 3 naar rechts, 4 half dicht
   const maak = (r, f, loop, oog) => { const p = new D.Doek(38, 34), s = Math.sin(f / 6 * Math.PI * 2), c = Math.cos(f / 6 * Math.PI * 2), hh = 16 - s * 1.8, bw = 9 + s, cx = 18, bot = 31, zij = r === 'rechts';
     const scheef = y => { const u = y / hh; return zij ? loop ? (1 - u) * (2.2 + c * 1.2) - (u > .75 ? 1 : 0) : (1 - u) * 1.2 : loop ? Math.sin(f / 6 * Math.PI * 2 + 1) * (1 - u) * 1.4 : 0; };
     for (let y = 0; y <= hh; y++) { const u = y / hh, b = u < .55 ? Math.sqrt(1 - (1 - u / .55) ** 2) * bw * .88 : bw * (.88 + (u - .55) * .3), o = scheef(y), L = Math.round(b) + (zij && loop && u > .8 ? Math.round((u - .8) * 7) : 0), RR = Math.round(b);
@@ -19,8 +19,10 @@ D.gloop = (() => {
     if (r === 'onder') { kijker(cx - 6 + ox, 1); kijker(cx + 1 + ox, 0); p.rect(cx - 2 + ox, top + 12, 4, 1, '#5a1454').set(cx - 1 + ox, top + 13, '#ffffff'); }
     if (zij) { const q = Math.round(scheef(8)); kijker(cx - 3 + q, 1); kijker(cx + 3 + q, 1); p.rect(cx + 2 + q, top + 12, 3, 1, '#5a1454'); }
     return p.rand(.3).klaar(); };
-  for (const r of ['onder', 'boven', 'rechts']) { const loop = ZES.map(f => maak(r, f, 1, 0)), stil = [0, 1, 2, 3, 4].map(o => ZES.map(f => maak(r, f, 0, o)));
+  for (const r of ['onder', 'boven', 'rechts']) { const rij = (l, o) => { const a = []; for (let i = 0; i < N; i++) { let c; Object.defineProperty(a, i, { get: () => c ||= maak(r, i * 6 / N, l, o), enumerable: true }); } return a; }, loop = rij(1, 0), stil = [0, 1, 2, 3, 4].map(o => rij(0, o));
     D.keus(C, r, () => { const S = D.S; if (!D.tekent || !S) return stil[0]; if (S.ik.oog != null) return stil[S.ik.oog]; if (S.ik.loopt) return loop; const q = S.t % 7.3; return q < .14 || (q > 3.9 && q < 4.04) || (q > 4.2 && q < 4.34) ? stil[1] : S.fase !== 'film' && !D.praatNu?.() && q > 5 && q < 6.6 ? stil[q < 5.8 ? 2 : 3] : stil[0]; }); }
+  // het plaatje bij golf f
+  C.nu = (r, f) => C[r][Math.floor((f || 0) * N / 6) % N];
   return C;
 })();
 
@@ -101,8 +103,10 @@ D.mens = u => {
   // Prul loopt een beetje mank: op zijn linkerbeen zakt hij een pixel, en die pas is korter en sneller voorbij
   const mank = m => { const f = m.f % 4, links = (m.r === 'boven' || m.r === 'rechts' && !m.links) ? 3 : 1, op = Math.floor(f) === links; return op && f % 1 > .65 ? { st: 0 } : op ? { st: links === 1 ? 1 : -1, y: 1, kort: 1 } : { st: [0, 1, 0, -1][f & 3] }; };
   const stap = (m, f) => { if (wie === 'prul') return { arm: 'rug', ...mank(m), ...licht() }; const st = [0, 1, 0, -1][f & 3]; return { st, arm: 'los', ...PAS(st), ...licht() }; };
-  const stil = m => { const t = D.S.t + seed, q = { adem: Math.sin(t * 1.9) > .35 ? 1 : 0, ...licht() }; if (wie === 'truus' && D.S.kamer === 'truus') return { slaap: 1, dicht: 1 }; if (wie === 'schim') return q; if (D.praatNu?.()) return q;
-    const k = t % 4.3, d = t % 11; if (k < .13) q.dicht = 1; if (d > 2 && d < 3.6) q.kijk = 1; else if (d > 3.6 && d < 5) q.kijk = -1; if (d > 7.5 && d < 9.6 && !q.lamp && !(m.rent)) { q.arm = B.doet; if (B.doet === 'doek') q.stap = (t * 4 | 0) & 1; if (B.doet === 'hurk') { q.y = (t * 3 | 0) & 1; } } return q; };
+  const stil = m => { const t = D.S.t + seed, q = { adem: Math.sin(t * 1.9) > .35 ? 1 : 0, ...licht() }; if (wie === 'truus' && D.S.kamer === 'truus') return { slaap: 1, dicht: 1 }; if (wie === 'schim') return q; const k = t % 4.3, d = t % 11; if (k < .13) q.dicht = 1;
+    // in een gesprek: wie praat beweegt mee met zijn zinnen, de rest luistert, knippert en kijkt weleens opzij
+    const gs = D.praatNu?.(); if (gs) { if (gs.regels[gs.i][0] === m.id && gs.n < gs.tekst.length) q.adem = (t * 6 | 0) & 1; else if (m.r === 'onder' && d > 2 && d < 3.4) q.kijk = 1; else if (m.r === 'onder' && d > 6 && d < 7.2) q.kijk = -1; return q; }
+    if (m.arm) q.arm = m.arm; if (d > 2 && d < 3.6) q.kijk = 1; else if (d > 3.6 && d < 5) q.kijk = -1; if (d > 7.5 && d < 9.6 && !q.lamp && !(m.rent)) { q.arm = B.doet; if (B.doet === 'doek') q.stap = (t * 4 | 0) & 1; if (B.doet === 'hurk') { q.y = (t * 3 | 0) & 1; } } return q; };
   const nu = () => { const m = zelf(); return !m || !D.tekent ? null : loopt(m) ? stap(m, Math.floor(m.f)) : stil(m); }, PORTRET = { kop: wie === 'prul' ? 0 : 1, arm: 'los' };
   for (const r of ['onder', 'boven', 'rechts']) D.keus(C, r, () => { const q = nu(); if (!q) return [beeld(r, PORTRET)]; if (q.slaap) return [beeld('onder', { dicht: 1, y: 1, arm: 'los' })]; const c = beeld(r, q); return [c, c, c, c]; });
   // iedere bewoner heeft een eigen hoed die met zijn hoofd meebeweegt
