@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D105-20261224T081329",
+   "namespace": "dortus",
+   "value": "Uitleg voor beginners naast paneel.py leggen: Make watertight verschijnt pas na Check mesh",
+   "tags": [
+    "D105"
+   ],
+   "createdAt": 1798100010465,
+   "updatedAt": 1798100010465
+  }
+ ]
+}
