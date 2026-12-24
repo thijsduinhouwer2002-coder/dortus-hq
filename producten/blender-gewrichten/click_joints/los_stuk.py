@@ -3,6 +3,8 @@
 Een gewricht maakt van elk doorgesneden stuk van het figuur er twee. Komen er meer, dan sneed de spleet of het
 omhulsel (een_lid) een brok los dat nergens aan vastzit. Elk deel is dan nog steeds een gesloten mesh, dus is_gesloten
 ziet het niet. Een kruimel gaat weg; een groter brok is een reden om niet te snijden (gewricht.py)."""
+import math
+
 import bmesh
 import bpy
 import numpy as np
@@ -14,6 +16,8 @@ KRUIMEL_MM3 = 2.0  # kleiner dan ongeveer 1,3 x 1,3 x 1,3 mm: niet te printen, n
 DUN_MM = 0.15      # volume / oppervlak: een plaatje dunner dan ongeveer 0,3 mm (zelfde grens als Pro)
 MELD_LOS = ("The cut would leave a loose piece here, so nothing was cut. Try a spot a little further along the limb, "
             "or a smaller ball.")
+MELD_PEN = ("The hole for the pin could not be cut free here, so nothing was cut. Try a spot a little further along the "
+            "limb, or a smaller pin.")
 MELD_VAST = ("The ball would end up inside the other part here, so nothing was cut. Try a spot a little further along "
              "the limb, or a smaller ball.")
 
@@ -77,7 +81,10 @@ def ruim(werk, deel_a, deel_b, u):
                 over.remove(gelijk)  # een eigen los onderdeel van het figuur dat de snede niet raakt
             else:
                 nieuw.append((s, deel))
-    te_veel = len(nieuw) - 2 * max(len(over), 1)
+    # Een kruimel uit het model zelf die in de snede verdween, is geen doorgesneden lichaam (24 dec: Seed-san hield
+    # daardoor een los brok van 13 mm3 met Good fit).
+    lijven = sum(1 for b in over if b[1] > KRUIMEL_MM3 * u ** 3)
+    te_veel = len(nieuw) - 2 * max(lijven, 1)
     if te_veel <= 0:
         return 0, []
     nieuw.sort(key=lambda x: x[0][1])
@@ -97,6 +104,19 @@ def ruim(werk, deel_a, deel_b, u):
         bm.to_mesh(deel.data)
         bm.free()
     return te_veel, []
+
+
+def pen_in_b(bvh_b, frame, maat, vlak_z, u):
+    """True als een punt van de pen boven het snijvlak in deel B ligt: het gat is daar niet uitgesneden."""
+    for i in range(1, 6):
+        z = vlak_z + (maat["top_z"] - vlak_z) * i / 6
+        for k in range(24):
+            h = (k + 0.38) * math.pi / 12
+            p = frame @ Vector((maat["r"] * math.cos(h), maat["r"] * math.sin(h), z))
+            plek, normaal, _i, afstand = bvh_b.find_nearest(p)
+            if plek is not None and afstand > 0.02 * u and (p - plek).dot(normaal) < 0:
+                return True
+    return False
 
 
 def kogel_in_b(bvh_b, centrum, r, as_, u):

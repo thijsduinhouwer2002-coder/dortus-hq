@@ -14,7 +14,8 @@ from importlib import import_module
 import bpy  # eerst: als python-module maakt bpy bmesh en mathutils pas vindbaar
 import bmesh
 import numpy as np
-from mathutils import Matrix
+from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hulp import fouten, stap  # noqa: E402
@@ -145,6 +146,55 @@ def alles():
         g._manifold_goed[0] = False
         stap("zonder werkende Manifold: Exact", g.solver_naam() == "EXACT")
         g._manifold_goed[0] = None
+
+    # Een kruimel uit het model die in de snede verdwijnt, mag geen los brok goedpraten (Seed-san, keuring 24 dec).
+    los = import_module(g.__package__ + ".los_stuk")
+
+    def blok(maat, z):
+        return lambda bm: bmesh.ops.create_cube(bm, size=1.0, matrix=Matrix.Translation((0, 0, z)) @ Matrix.Diagonal((*maat, 1)))
+
+    def met(*blokken):
+        return lambda bm: [blok(*b)(bm) for b in blokken]
+    werk = ob("werk", met(((10, 10, 60), 0), ((0.5, 0.5, 0.5), 50)))
+    a, b = ob("deel_a", met(((10, 10, 28), -16))), ob("deel_b", met(((10, 10, 28), 16), ((2.4, 2.4, 2.4), 40)))
+    stap("kruimel in het model verdwenen: los brok van 14 mm3 toch gezien", los.ruim(werk, a, b, 1.0)[1] == [13.8])
+
+    # Kleinste geval van een kogel die vastzat met Good fit: twee gladde benen onder een blok, weinig hoekpunten.
+    for x in list(bpy.data.objects):
+        bpy.data.objects.remove(x)
+    o = ob("benen", blok((50, 20, 20), 40))
+    for x in (-13, 13):
+        c = ob("been", staaf(8, 35, Matrix.Translation((x, 0, 14.5))))
+        m = o.modifiers.new("u", "BOOLEAN")
+        m.operation, m.object, m.solver = "UNION", c, "EXACT"
+        kies(o)
+        bpy.ops.object.modifier_apply(modifier="u")
+        bpy.data.objects.remove(c)
+    sc.click_joints.as_bron, sc.click_joints.uit_elkaar = "CURSOR", False
+    sc.cursor.location = (13, 0, 8)
+    kies(o)
+    bpy.ops.click_joints.plaats()
+    d = {x["cj_deel"]: x for x in bpy.data.objects if x.get("cj_deel")}
+    stap("twee gladde benen: gewricht geplaatst", len(d) == 2)
+    if len(d) == 2:
+        bm = bmesh.new()
+        bm.from_mesh(d["B"].data)
+        boom = BVHTree.FromBMesh(bm)
+        bm.free()
+        stap("twee gladde benen: de kogel is vrij in deel B",
+             not los.kogel_in_b(boom, Vector(d["A"]["cj_centrum"]), d["A"]["cj_kogel_r"], (0, 0, 1), 1.0))
+
+        # De STL-export van Blender schrijft modifiers in de stand voor renderen; de eigen schrijver ook.
+        m = d["A"].modifiers.new("Subdivision", "SUBSURF")
+        m.levels, m.render_levels = 0, 1
+        sc.click_joints.formaat, sc.click_joints.exportmap = "STL", tempfile.mkdtemp()
+        bpy.ops.click_joints.exporteer()
+        ons = os.path.getsize(d["A"]["cj_stl"])
+        kies(d["A"])
+        zelf = os.path.join(sc.click_joints.exportmap, "blender.stl")
+        bpy.ops.wm.stl_export(filepath=zelf, export_selected_objects=True, apply_modifiers=True)
+        stap("STL met Subdivision: evenveel driehoeken als de export van Blender", ons == os.path.getsize(zelf))
+        stap("STL met Subdivision: de modifier staat weer zoals hij stond", m.levels == 0)
 
 
 def dicht_van(o):

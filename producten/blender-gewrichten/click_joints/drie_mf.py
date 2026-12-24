@@ -5,6 +5,7 @@ Het model bevat één object met de hoekpunten en driehoeken in millimeter (unit
 Bambu Studio, PrusaSlicer en Cura het verwachten. Naam, vorm en plek zijn gelijk aan de STL-export:
 de geëvalueerde mesh (modifiers toegepast) in wereldcoördinaten, keer `schaal` naar mm."""
 import zipfile
+from contextlib import contextmanager
 from xml.sax.saxutils import escape
 
 import bpy
@@ -81,7 +82,29 @@ def _opdeling(polys, co, randen):
     return stellen
 
 
+@contextmanager
+def _renderstand(ob):
+    """Modifiers even in de stand voor renderen, net als de STL-export van Blender (24 dec): met Subdivision op scherm 1
+    en render 2 kwam het bestand er anders vier keer zo grof uit, zonder melding."""
+    oud = []
+    for m in ob.modifiers:
+        for eigen, bron in (("show_viewport", "show_render"), ("levels", "render_levels")):
+            if hasattr(m, eigen) and hasattr(m, bron) and getattr(m, eigen) != getattr(m, bron):
+                oud.append((m, eigen, getattr(m, eigen)))
+                setattr(m, eigen, getattr(m, bron))
+    try:
+        yield
+    finally:
+        for m, eigen, waarde in oud:
+            setattr(m, eigen, waarde)
+
+
 def driehoeken(ob, schaal):
+    with _renderstand(ob):
+        return _driehoeken(ob, schaal)
+
+
+def _driehoeken(ob, schaal):
     """(hoekpunten in mm, driehoeken als drietallen indexen) van de geëvalueerde mesh in wereldcoördinaten.
     Eigen opdeling per vlak (`_opdeling`): de loop_triangles van Blender en bmesh.ops.triangulate (BEAUTY en
     EAR_CLIP) gaven bij de holle n-hoeken uit de Boolean randen die dubbel liepen (ronde h en j).

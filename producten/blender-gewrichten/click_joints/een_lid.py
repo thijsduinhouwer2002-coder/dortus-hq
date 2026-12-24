@@ -17,11 +17,13 @@ Oplossing, alleen als het snijvlak het figuur op meer dan één plek raakt (ande
    Buiten H snijdt dus niets: het andere been blijft heel in het deel aan de andere kant.
 """
 import heapq
+import math
 
 import bmesh
 import bpy
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+from mathutils.geometry import closest_point_on_tri
 
 from . import passing
 from .maat import kraag_reik
@@ -41,6 +43,8 @@ LAATSTE = {}  # voor de toetsen: wat bereid de laatste keer besloot
 # 23 dec: (midden z, straal) van de kom met de bolnaad in het frame, gezet door gewricht.py vlak voor bereid. H moet die
 # helemaal bevatten. Op een dik lijf (kop, romp) ligt de huid verder weg dan `diepte`; het omhulsel van alleen
 # huidpunten reikte dan niet tot de kogel, en de kom werd daar niet uit het lijf gesneden (kikker 505 mm3 in elkaar).
+# Bij een pen (24 dec): (onderkant z, straal, bovenkant z) van het gat; zat een glad been naast een ander been, dan bleef
+# het gat dicht en stond er toch Good fit.
 KOM = [None]
 # 23 dec: de maat van een gewricht met kraag-naad (maat.zet_kraag), gezet door gewricht.py. `kraag_r` komt uit de eerste
 # treffer van 36 stralen; ligt de doorsnede in een plooi (oor, kin tegen de borst), dan loopt de huid daarachter verder.
@@ -212,14 +216,19 @@ def bereid(werk, frame, vlak_z, diepte, marge, solver, hulp):
         d0 = (co.xy - m0).length
         return all(d0 <= (co.xy - c).length for c in anderen)
 
+    # 24 dec: op de huid (straal rl) de hele diepte, zoals Pro al deed (een_lid_diep, run 27). Met straal `diepte` hield het
+    # omhulsel daar eerder op dan de spleet en zat de kogel bij een been met een kraag in rechte stand al vast.
+    r_bij = math.hypot(diepte, max(v.co.xy.length for e in lus0 for v in e.verts))
+
     def bij(v):
-        return (v.co - midden).length <= diepte and eigen_kant(v.co)
+        return (v.co - midden).length <= r_bij and eigen_kant(v.co)
     dicht, punten = set(afstand), set()
     for i in dicht:
         f = bm.faces[i]
         if afstand[i] <= 1.2 * diepte and max(abs(v.co.z - vlak_z) for v in f.verts) <= diepte:
             punten.update(v.index for v in f.verts if bij(v))
     bm.verts.ensure_lookup_table()
+    bm.normal_update()  # transform draait de punten, niet de normalen (passing.binnen kijkt ernaar)
     # 0.1.1 ronde 2 (Meshy man_backpack): niet het omhulsel van het hele lid, want een schuin onderbeen met voet
     # gaf een omhulsel dat het andere been raakte. H = (omhulsel van alleen het stuk rond het vlak, tot `diepte`
     # aan beide kanten) samen met (het lid zelf, dichtgemaakt). Beide een fractie groter.
@@ -233,7 +242,9 @@ def bereid(werk, frame, vlak_z, diepte, marge, solver, hulp):
     m = max(marge, 0.04 * rl)
     hb = bmesh.new()
     nieuw = [hb.verts.new(bm.verts[i].co) for i in punten]
-    nieuw += [hb.verts.new(p) for p in _kom_punten(bm)]
+    bvh_w = BVHTree.FromBMesh(bm)
+    nieuw += [hb.verts.new(p) for p in _kom_punten(bvh_w)]
+    nieuw += [hb.verts.new(p) for p in _huid_punten(bvh_w, vlak_z, diepte, rl, 1.0 if andere_kant == "B" else -1.0, eigen_kant)]
     h_uit = bmesh.ops.convex_hull(hb, input=nieuw)
     weg = [v for v in h_uit["geom_interior"] + h_uit["geom_unused"] if isinstance(v, bmesh.types.BMVert)]
     bmesh.ops.delete(hb, geom=list(set(weg)), context="VERTS")
@@ -266,8 +277,8 @@ def bereid(werk, frame, vlak_z, diepte, marge, solver, hulp):
     LAATSTE["lid_open"] = lid_open
     # Raakt H een ander deel van het figuur?
     mag = stukken[lid] | dicht
-    bvh_w = BVHTree.FromBMesh(bm)
-    vreemde = sorted({j for b in (hb, lb) for _, j in BVHTree.FromBMesh(b).overlap(bvh_w) if j not in mag})
+    vreemde = sorted({j for b in (hb, lb) for _, j in BVHTree.FromBMesh(b).overlap(bvh_w) if j not in mag
+                      and not _eigen_huid(bvh_w, bm.faces[j], vlak_z, diepte)})
     vreemd = len(vreemde)
     if vreemde:
         LAATSTE["vreemd_voorbeeld"] = [tuple(round(c, 1) for c in bm.faces[j].calc_center_median()) for j in vreemde[:4]]
@@ -285,18 +296,66 @@ def bereid(werk, frame, vlak_z, diepte, marge, solver, hulp):
     return True, None
 
 
-def _kom_punten(bm, n=200):
+def _kom_punten(bvh, n=200):
     """Punten rond de kom (KOM) voor het omhulsel: per richting tot de straal, of tot de huid als die dichterbij is.
     Zo groeit H alleen door het lijf heen en niet door de lucht naar een ander deel."""
     if KOM[0] is None:
         return []
-    z, straal = KOM[0]
-    c, bvh, uit = Vector((0.0, 0.0, z)), BVHTree.FromBMesh(bm), []
+    z, straal, *top = KOM[0]
+    c, uit = Vector((0.0, 0.0, z)), []
+    if top:  # een pen: ringen langs het gat in plaats van een bol
+        for i in range(5):
+            o = Vector((0.0, 0.0, z + (top[0] - z) * i / 4))
+            if not passing.binnen(bvh, o):
+                break
+            for k in range(24):
+                d = Vector((math.cos((k + 0.38) * math.pi / 12), math.sin((k + 0.38) * math.pi / 12), 0.0))
+                hit = passing.straal(bvh, o, d)
+                uit.append(o + d * (1.03 * straal if hit[0] is None else min(hit[3], 1.03 * straal)))
+        return uit
     straal *= 1.03  # het omhulsel van losse punten ligt net binnen de bol
     for d in passing.richtingen(n):
         hit = passing.straal(bvh, c, d)
         uit.append(c + d * (straal if hit[0] is None else min(hit[3], straal)))
     return uit
+
+
+def _huid_punten(bvh, vlak_z, diepte, rl, teken, eigen_kant, lagen=8, n=48):
+    """Punten voor H aan de andere kant van het vlak, los van de hoekpunten van de mesh. Alleen hoekpunten binnen
+    `diepte` was te weinig: een gladde staaf heeft er boven het vlak geen, en een lid dat snel breder wordt heeft ze
+    net buiten de bol. H was dan een plaatje van 0,7 mm, de kom werd niet uitgesneden en de kogel zat in deel B.
+    Nu per hoogte langs de as in elke richting de huid, maar niet verder dan 1,1 x rl (de straal van het lid in het
+    vlak): kom en naad reiken niet verder."""
+    uit = []
+    for i in range(1, lagen + 1):
+        z = teken * diepte * i / lagen
+        o = Vector((0.0, 0.0, vlak_z + z))
+        if not passing.binnen(bvh, o):
+            break  # de as komt buiten het figuur
+        for k in range(n):
+            h = 2 * math.pi * (k + 0.381966) / n  # scheef, zoals vormen.SCHEEF: anders vallen punten samen (Exact)
+            d = Vector((math.cos(h), math.sin(h), 0.0))
+            hit = passing.straal(bvh, o, d)
+            if hit[0] is None:
+                continue
+            p = o + d * min(hit[3], 1.1 * rl)
+            if eigen_kant(p):
+                uit.append(p)
+    return uit
+
+
+def _eigen_huid(bvh, f, vlak_z, diepte):
+    """Hoort vlak f bij dit lid? Ja als je het vanaf de as door het materiaal heen als eerste ziet. Bij grote vlakken
+    ligt het midden te ver weg voor `dicht`, en dan leek de eigen huid een ander been. Een ander been zie je pas
+    nadat de straal door de eigen huid naar buiten is gegaan."""
+    m = Vector((0.0, 0.0, vlak_z))
+    v = [x.co for x in f.verts]
+    p = min((closest_point_on_tri(m, v[0], v[i], v[i + 1]) for i in range(1, len(v) - 1)), key=lambda q: (q - m).length)
+    o = Vector((0.0, 0.0, min(max(p.z, vlak_z - diepte), vlak_z + diepte)))
+    if (p - o).length < 1e-9 or not passing.binnen(bvh, o):
+        return False
+    hit = bvh.ray_cast(o, (p - o).normalized())
+    return hit[0] is not None and hit[3] >= (p - o).length * (1 - 1e-4)
 
 
 def _samen(hb, lb, frame, hulp, lid_dicht):

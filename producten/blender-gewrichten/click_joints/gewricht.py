@@ -28,6 +28,10 @@ EXACT_ZELF = False
 FORCEER_SOLVER = None
 
 
+NIET_GESNEDEN = ("Nothing was cut: the Boolean solver of this Blender did nothing. Your model is unchanged. On Linux, "
+                 "use Blender from blender.org instead of the version from your distribution.")
+
+
 def solver_naam():
     if FORCEER_SOLVER:
         return FORCEER_SOLVER
@@ -45,7 +49,10 @@ def manifold_werkt():
     Manifold wel in het menu, maar gebouwd zonder die bibliotheek: de modifier doet dan niets (8 punten) en Figure from
     rig eindigde na een kwartier zonder gewrichten (23 dec). Dan liever Exact."""
     if _manifold_goed[0] is None:
-        a, b = (bpy.data.objects.new(n, bpy.data.meshes.new(n)) for n in ("cj_proef_a", "cj_proef_b"))
+        try:
+            a, b = [bpy.data.objects.new(n, bpy.data.meshes.new(n)) for n in ("cj_proef_a", "cj_proef_b")]
+        except (AttributeError, RuntimeError):
+            return True  # het paneel tekenen mag geen data maken; de eerste echte snede doet de proef
         for ob, plek in ((a, 0.0), (b, 0.5)):
             bm = bmesh.new()
             bmesh.ops.create_cube(bm, size=1.0)
@@ -447,7 +454,7 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
         if inst.soort == "KOGEL":
             een_lid.KOM[0] = (maat["midden_z"], min(maat.get("naad_r", math.inf), maat["r"] + maat["s"] + KRAAG_WAND_MM * u) + maat["s"])
         else:
-            een_lid.KOM[0] = None
+            een_lid.KOM[0] = (vlak_z + 0.05 * maat["r"], maat["r"] + 2 * maat["s"], maat["top_z"] + 2 * maat["s"])
         ok_lid, melding = een_lid.bereid(werk, frame, vlak_z, diepte, maat["s"], solver, hulp)
         heel_vlak = False
         if not ok_lid and melding == een_lid.MELD_VAST and een_lid.HEEL_VLAK[0]:
@@ -477,6 +484,11 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             meld(self, {"ERROR"}, "The cut gave no watertight parts (bad edges: part A "
                                    f"{uitslag[0][1]}, part B {uitslag[1][1]}); the mesh is unchanged.")
             return {"CANCELLED"}
+        if len(deel_a.data.vertices) == len(deel_b.data.vertices) == len(werk.data.vertices):
+            # 24 dec: de snijmethode deed niets, elk deel is nog het hele figuur. Nooit "Joint placed" zonder snede.
+            ruim_op(hulp)
+            meld(self, {"ERROR"}, NIET_GESNEDEN)
+            return {"CANCELLED"}
         # 23 dec: gesloten is niet genoeg. Geen brokken los van het figuur en geen kogel die in deel B vastzit.
         _, los = los_stuk.ruim(werk, deel_a, deel_b, u)
         if los and not los_stuk.LATER[0]:
@@ -488,17 +500,18 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             deel["cj_deel"] = letter
             if heel_vlak:
                 deel["cj_heel_vlak"] = True
+        bm = bmesh.new()
+        bm.from_mesh(deel_b.data)
+        bvh_b = BVHTree.FromBMesh(bm)
+        bm.free()
+        if (los_stuk.kogel_in_b(bvh_b, centrum, maat["r"], richting, u) if inst.soort == "KOGEL"
+                else los_stuk.pen_in_b(bvh_b, frame, maat, vlak_z, u)):
+            for d in (deel_a, deel_b):
+                hulp.objects.link(d)
+            ruim_op(hulp)
+            meld(self, {"WARNING"}, los_stuk.MELD_VAST if inst.soort == "KOGEL" else los_stuk.MELD_PEN)
+            return {"CANCELLED"}
         if inst.soort == "KOGEL":
-            bm = bmesh.new()
-            bm.from_mesh(deel_b.data)
-            bvh_b = BVHTree.FromBMesh(bm)
-            bm.free()
-            if los_stuk.kogel_in_b(bvh_b, centrum, maat["r"], richting, u):
-                for d in (deel_a, deel_b):
-                    hulp.objects.link(d)
-                ruim_op(hulp)
-                meld(self, {"WARNING"}, los_stuk.MELD_VAST)
-                return {"CANCELLED"}
             afst = passing.meet_speling(deel_a, bvh_b, centrum, maat["r"], richting, 1e-3 * maat["r"])
             if afst:
                 gegevens["cj_speling_gemeten_mm"] = round(sum(afst) / len(afst) / u, 4)
