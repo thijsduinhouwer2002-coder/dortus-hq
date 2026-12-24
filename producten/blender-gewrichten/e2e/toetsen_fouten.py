@@ -184,17 +184,18 @@ def alles():
         stap("twee gladde benen: de kogel is vrij in deel B",
              not los.kogel_in_b(boom, Vector(d["A"]["cj_centrum"]), d["A"]["cj_kogel_r"], (0, 0, 1), 1.0))
 
-        # De STL-export van Blender schrijft modifiers in de stand voor renderen; de eigen schrijver ook.
+        # Modifiers in de stand voor renderen, zoals de STL-export van Blender 5.3 (die van 4.2 nam de stand van het scherm).
         m = d["A"].modifiers.new("Subdivision", "SUBSURF")
         m.levels, m.render_levels = 0, 1
         sc.click_joints.formaat, sc.click_joints.exportmap = "STL", tempfile.mkdtemp()
         bpy.ops.click_joints.exporteer()
         ons = os.path.getsize(d["A"]["cj_stl"])
+        stap("STL met Subdivision: de modifier staat weer zoals hij stond", m.levels == 0)
         kies(d["A"])
         zelf = os.path.join(sc.click_joints.exportmap, "blender.stl")
+        m.levels = 1
         bpy.ops.wm.stl_export(filepath=zelf, export_selected_objects=True, apply_modifiers=True)
-        stap("STL met Subdivision: evenveel driehoeken als de export van Blender", ons == os.path.getsize(zelf))
-        stap("STL met Subdivision: de modifier staat weer zoals hij stond", m.levels == 0)
+        stap("STL met Subdivision: driehoeken in de stand voor renderen", ons == os.path.getsize(zelf))
 
 
 def dicht_van(o):

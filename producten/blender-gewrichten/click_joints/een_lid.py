@@ -216,12 +216,8 @@ def bereid(werk, frame, vlak_z, diepte, marge, solver, hulp):
         d0 = (co.xy - m0).length
         return all(d0 <= (co.xy - c).length for c in anderen)
 
-    # 24 dec: op de huid (straal rl) de hele diepte, zoals Pro al deed (een_lid_diep, run 27). Met straal `diepte` hield het
-    # omhulsel daar eerder op dan de spleet en zat de kogel bij een been met een kraag in rechte stand al vast.
-    r_bij = math.hypot(diepte, max(v.co.xy.length for e in lus0 for v in e.verts))
-
     def bij(v):
-        return (v.co - midden).length <= r_bij and eigen_kant(v.co)
+        return (v.co - midden).length <= diepte and eigen_kant(v.co)
     dicht, punten = set(afstand), set()
     for i in dicht:
         f = bm.faces[i]

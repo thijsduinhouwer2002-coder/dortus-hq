@@ -84,7 +84,7 @@ def _opdeling(polys, co, randen):
 
 @contextmanager
 def _renderstand(ob):
-    """Modifiers even in de stand voor renderen, net als de STL-export van Blender (24 dec): met Subdivision op scherm 1
+    """Modifiers even in de stand voor renderen, net als de STL-export van Blender 5.3 (24 dec): met Subdivision op scherm 1
     en render 2 kwam het bestand er anders vier keer zo grof uit, zonder melding."""
     oud = []
     for m in ob.modifiers:
