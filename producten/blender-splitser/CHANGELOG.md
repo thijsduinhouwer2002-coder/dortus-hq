@@ -1,6 +1,6 @@
 # Click Cuts changelog
 
-## 1.1.22 (not released yet)
+## 1.1.22
 - Fixed: Draw cut and Add free cut on a thin wall, like a helmet or a mask. Click Cuts said the pins sit in inner bosses, but the bosses were never added: the pin holes ended up beside the wall and both parts turned red. Now the bosses are there, half on each part, and they stay clear of holes the part already has. The result line counts them. Where a boss does not fit, you get the note to glue the joint, as before.
 
 ## 1.1.21
