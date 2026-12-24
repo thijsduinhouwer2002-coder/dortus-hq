@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V40-20261224T181133",
+   "namespace": "dortus",
+   "value": "Makers vinden die printfiguren verkopen: openbare Bluesky-API werkt (profielen, posts, wie-volgt-wie); volglijsten van een goede maker leveren het meest op. Gumroad en webzoeken gaven bijna geen zakelijke adressen. Nieuw-Zeeland mag bij zelf gepubliceerd zakelijk adres; Mexico niet zonder postadres.",
+   "tags": [
+    "V40"
+   ],
+   "createdAt": 1798135893342,
+   "updatedAt": 1798135893342
+  }
+ ]
+}
