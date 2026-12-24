@@ -186,6 +186,8 @@ KNOPPEN = {
     "mail-link": ("Link naar jezelf mailen (telefoon)", False),
     "naar-werkt-het": ("Naar de testuitslagen (D82, zodra geplaatst)", False),
     "pro-demo-mail": ("Mail voor een Pro demo (11 dec)", False),
+    "demo-na-check": ("Mail voor een Pro demo na de gewrichtencheck (24 dec)", False),
+    "demo-na-melding": ("Mail voor een Pro demo bij een foutmelding in de docs (24 dec)", False),
     "print-foto-mail": ("Mail met een printfoto (11 dec)", False),
     "beoordeel-extensions": ("Beoordeel op Extensions", False),
     # antwoorden op dortus.com/click-joints/feedback/ (14 dec), elke klik op een antwoord telt één keer

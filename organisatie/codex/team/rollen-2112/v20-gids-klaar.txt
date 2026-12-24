@@ -1,0 +1,27 @@
+YOUR FIRST TRY, WITH A CHARACTER THAT GOT ALL 9 JOINTS IN OUR BLENDER TESTS
+You need Blender 4.5 or newer (free, blender.org). In 4.2 this character got only 2 joints.
+
+1. Get the character. Open https://opengameart.org/content/vroid-studio-cc0-models and download avatarsample_d.zip (free, CC0; not the "darkness" one). Unzip it and rename AvatarSample_D.vrm to AvatarSample_D.glb.
+2. Install Pro. In Blender: Edit > Preferences > Get Extensions > the small arrow at the top right > Install from Disk... Pick the Click Joints Pro zip, without unzipping it.
+3. Import. File > New > General, click the cube, press Delete. Then File > Import > glTF 2.0. On the right, under Bones & Skin, set Bone Dir to Temperance. No options on the right? Click the gear at the top right of that window. Pick AvatarSample_D.glb.
+4. Make it 30 cm tall. Don't click anything first, the whole character is still selected. With the mouse over the 3D view, press S, type 0.1857, press Enter. It looks tiny now: choose View > Frame Selected.
+5. Click the body (a leg, for example, not the face or hair), keep the mouse over the 3D view and press N. Open the Click Joints tab. It says "Rig found". Click Check mesh, then Make watertight, then Figure from rig. Blender looks frozen for about five minutes on our PC. Let it work. If Windows asks, choose to wait. A slower PC can take ten minutes or more.
+6. Now you should see the character in 10 parts, and, further down in the panel under Figure joints, "9 joints": neck, shoulders, elbows, hips and knees.
+7. The fun part: turn off Exploded view, click a lower leg and drag Bend, further down under "3 Fit and export". The knee bends, up to 135 degrees.
+8. Save your file, pick STL and click Export STL. You get 10 files in a folder called click_joints, next to your file. The bend is only on your screen: the files are saved in the original pose.
+
+IF SOMETHING GOES WRONG
+- The file doesn't show up in the import window: its name probably still ends in .vrm. In Windows Explorer, turn on View > Show > File name extensions and rename it again.
+- You see "Convert to mm": don't click it. The size in step 4 didn't work. Start again from step 3.
+- You don't see "Rig found": click the body itself, not the bones.
+- Fewer than 9 joints, or still busy after 20 minutes: send me your Blender version and a screenshot, and I'll look at it.
+
+WHAT IT CAN'T DO
+- It doesn't work on every character. Six other VRoid characters got 8, 6, 3, 3, 2 and 0 joints. Long coats, and trousers whose legs touch, usually lose the knees and hips. The neck and shoulders are often skipped too.
+- Without a rig you place each joint by hand.
+- How the joints fit depends on your printer and material. Print one joint first.
+- Our pictures are 3D renders, so please don't call them prints.
+
+For your own character, step 4 needs another number: 0.3 divided by its height in meters. To see the height, click the body, press N and look at Dimensions Z in the Item tab.
+
+Your own VRoid character next? See first which joints are likely, free, in your browser: https://dortus.com/click-joints/joint-check/?utm_source=partner-[NR]&utm_medium=email

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V26-20261224T132901",
+   "namespace": "dortus",
+   "value": "Mails keuren: cijfers voor de voxelkopie komen van een script, niet met de hand; Pakistan verbiedt ongevraagde mail (PECA art. 25), India niet voor e-mail",
+   "tags": [
+    "V26"
+   ],
+   "createdAt": 1798118941278,
+   "updatedAt": 1798118941278
+  }
+ ]
+}

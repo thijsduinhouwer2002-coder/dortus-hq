@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V39-20261224T154257",
+   "namespace": "dortus",
+   "value": "Mails keuren: Kenia verbiedt reclamemail zonder toestemming (Consumer Protection Regulations 2010, regel 17(1)); bij lijst-tips de alinea in de vorm van de site zelf zetten; note-formulier vraagt waarschijnlijk een account",
+   "tags": [
+    "V39"
+   ],
+   "createdAt": 1798126977353,
+   "updatedAt": 1798126977353
+  }
+ ]
+}

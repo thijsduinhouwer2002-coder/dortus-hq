@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V41-20261224T155126",
+   "namespace": "dortus",
+   "value": "Na een ja op een gratis licentie: 6 van 18 haalden hem op, 5 van 11 bij antwoord dezelfde dag en 1 van 7 bij later; tel ook unieke codes, want mail-utm blijft vaak leeg",
+   "tags": [
+    "V41"
+   ],
+   "createdAt": 1798127486551,
+   "updatedAt": 1798127486551
+  }
+ ]
+}

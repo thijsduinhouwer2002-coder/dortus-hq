@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V27-20261224T143642",
+   "namespace": "dortus",
+   "value": "Japanse partners: note-profielen en hashtagpagina's geven bruikbare zakelijke adressen; YouTube remt gewone curl na ongeveer 1500 pagina's, dus zuinig zijn",
+   "tags": [
+    "V27"
+   ],
+   "createdAt": 1798123002711,
+   "updatedAt": 1798123002711
+  }
+ ]
+}

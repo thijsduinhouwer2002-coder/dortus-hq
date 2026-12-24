@@ -1,6 +1,6 @@
 # Meting per bron en per knop (sinds 10 dec 2026)
 
-Gemeten 2026-12-24 06:51 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
+Gemeten 2026-12-24 18:02 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
 
 ## Hoe echt is dit bezoek?
 
@@ -113,6 +113,7 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | digitalproduction.com | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | 0 |
 | itch-split-top | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | 0 |
 | mail-magnetenspecialist | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | onbekend |
+| partner-p09 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 1 | 0 |
 | pers-mogura | nieuwstips aan de pers (11 dec) | 2 | 0 | 0.00 | 0 | onbekend |
 | thangs | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | 0 |
 | vrm-dev | andere bron (niet door ons gezet of ouder) | 10 | 0 | 0.00 | 0 | 0 |
@@ -134,9 +135,9 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | koop-gumroad-pro | Koop Pro op Gumroad | ja | 9 | 0 |
 | koop-gumroad-studio | Koop Studio op Gumroad | ja | 1 | 0 |
 | koop-superhive-pro | Pro op Superhive | ja | 1 | 0 |
-| gratis-extensions | Gratis versie op Blender Extensions | ja | 8 | 0 |
+| gratis-extensions | Gratis versie op Blender Extensions | ja | 9 | 1 |
 | naar-extensions | Naar Blender Extensions | ja | 0 | 0 |
-| gratis-zip | Gratis zip downloaden | ja | 9 | 0 |
+| gratis-zip | Gratis zip downloaden | ja | 10 | 1 |
 | twijfel-gratis | Twijfelblok: naar de gratis versie (11 dec) | nee | 0 | 0 |
 | twijfel-demo | Twijfelblok: naar de Pro demo (11 dec) | nee | 0 | 0 |
 | results-demo | Real results: naar de Pro demo (11 dec) | nee | 0 | 0 |
@@ -144,13 +145,16 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | naar-resultaten | Click Joints-pagina: See the parts Pro made (23 dec) | nee | 0 | 0 |
 | hulp-pro-rig | Hulppagina gratis: See what Pro does with a rig (23 dec) | nee | 0 | 0 |
 | hulp-naar-pro | Hulppagina gratis: See what Pro does differently (23 dec) | nee | 0 | 0 |
+| hulp-begin | Hulppagina gratis: I just installed it (24 dec) | nee | 0 | 0 |
+| hulp-vast | Hulppagina gratis: I'm stuck (24 dec) | nee | 0 | 0 |
+| hulp-verder | Hulppagina gratis: My first joint worked (24 dec) | nee | 0 | 0 |
 | docs-naar-gids | Docs: eerste scherm naar de 4 stappen (11 dec) | nee | 0 | 0 |
 | naar-proef | Click Joints-pagina: Try it here, onder de film (24 dec) | nee | 0 | 0 |
-| proef-start | Proefpagina: robot aangeraakt en laden begonnen (een keer per bezoek) | nee | 0 | 0 |
-| proef-gewricht | Proefpagina: gewricht geplaatst met een tik (elk gewricht een keer per bezoek) | nee | 0 | 0 |
+| proef-start | Proefpagina: robot aangeraakt en laden begonnen (een keer per bezoek) | nee | 1 | 1 |
+| proef-gewricht | Proefpagina: gewricht geplaatst met een tik (elk gewricht een keer per bezoek) | nee | 3 | 3 |
 | proef-alles | Proefpagina: Add all 9 joints | nee | 0 | 0 |
 | proef-fout | Proefpagina: robot laden mislukt | nee | 0 | 0 |
-| naar-click-joints | Naar de Click Joints-pagina (voorpagina, Click Bind en proefpagina samen) | nee | 6 | 0 |
+| naar-click-joints | Naar de Click Joints-pagina (voorpagina, Click Bind en proefpagina samen) | nee | 7 | 1 |
 | naar-gewrichtencheck | Naar de gewrichtencheck (VRoid-gids en proefpagina samen) | nee | 0 | 0 |
 | gewrichten-check-klaar | Gewrichtencheck: eigen figuur nagekeken | nee | 0 | 0 |
 | naar-bone-heat-check | Naar de Bone Heat-check (gids en Click Bind-hulp samen) | nee | 0 | 0 |
@@ -166,12 +170,14 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | naar-tools | Naar het overzicht van de tools | nee | 0 | 0 |
 | naar-tools-hinge-box | Naar tool hinge box | nee | 0 | 0 |
 | naar-tools-fit | Naar tool fit | nee | 0 | 0 |
-| naar-gratis | Naar de gratis Click Joints (alle pagina's samen) | nee | 6 | 0 |
+| naar-gratis | Naar de gratis Click Joints (alle pagina's samen) | nee | 7 | 1 |
 | naar-click-bind | Naar de Click Bind-pagina (alle pagina's samen) | nee | 0 | 0 |
 | naar-docs | Naar de docs (alle pagina's samen) | nee | 1 | 0 |
 | mail-link | Link naar jezelf mailen (telefoon) | nee | 0 | 0 |
 | naar-werkt-het | Naar de testuitslagen (D82, zodra geplaatst) | nee | 0 | 0 |
 | pro-demo-mail | Mail voor een Pro demo (11 dec) | nee | 0 | 0 |
+| demo-na-check | Mail voor een Pro demo na de gewrichtencheck (24 dec) | nee | 0 | 0 |
+| demo-na-melding | Mail voor een Pro demo bij een foutmelding in de docs (24 dec) | nee | 0 | 0 |
 | print-foto-mail | Mail met een printfoto (11 dec) | nee | 0 | 0 |
 | beoordeel-extensions | Beoordeel op Extensions | nee | 0 | 0 |
 | naar-feedback | Link naar de vraag aan gratis gebruikers (14 dec) | nee | 0 | 0 |
@@ -197,6 +203,8 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | split-bestand-geladen | ander event | ? | 8 | 0 |
 | split-klaar | ander event | ? | 2 | 0 |
 | split-zip | ander event | ? | 1 | 0 |
+| wil-dit | ander event | ? | 1 | 1 |
+| wil-pose | ander event | ? | 1 | 1 |
 
 Kliks op koop-gumroad-pro en koop-gumroad-studio samen per plek (oude bronnen van 10 dec; Studio telt mee sinds 21 dec, was tot dan 0):
 
@@ -213,6 +221,8 @@ Kliks op koop-gumroad-pro en koop-gumroad-studio samen per plek (oude bronnen va
 **loopt nog.** Eerste hele dag is 2026-12-24.
 
 Grens, vooraf vastgelegd: oordeel bij 60 bezoeken of op 20 januari. 4 of meer kliks is doorgaan, 0 of 1 is stoppen, 2 of 3 is doormeten tot 120 bezoeken. Minder dan 30 bezoeken op 20 januari is geen uitslag. Eigen bezoek en automaten zitten in deze telling.
+
+Hoort bij de uitslag: op 24 dec kreeg de pagina bovenaan drie knoppen, zes nieuwe antwoorden en een zin over negen rondes. Start, grens en Pro-knop bleven gelijk. De uitslag gaat dus over de vernieuwde pagina, niet over het verschil met daarvoor. Tijd en stand op dat moment: commercie/geplaatst.md.
 
 ## Per dag
 
@@ -327,6 +337,15 @@ Grens, vooraf vastgelegd: oordeel bij 60 bezoeken of op 20 januari. 4 of meer kl
 | 2026-12-23 | knop:naar-gratis | kliks | 1 |
 | 2026-12-23 | knop:naar-ja | kliks | 1 |
 | 2026-12-23 | yt-knie-2312 | bezoek dortus.com | 2 |
+| 2026-12-24 | knop:gratis-extensions | kliks | 1 |
+| 2026-12-24 | knop:gratis-zip | kliks | 1 |
+| 2026-12-24 | knop:naar-click-joints | kliks | 1 |
+| 2026-12-24 | knop:naar-gratis | kliks | 1 |
+| 2026-12-24 | knop:proef-gewricht | kliks | 3 |
+| 2026-12-24 | knop:proef-start | kliks | 1 |
+| 2026-12-24 | knop:wil-dit | kliks | 1 |
+| 2026-12-24 | knop:wil-pose | kliks | 1 |
+| 2026-12-24 | partner-p09 | bezoek dortus.com | 1 |
 | 2026-12-24 | youtube-cuts-lang-comment | bezoek dortus.com | 1 |
 
 Nullen per dag staan alleen in de csv. Een dag die nog loopt, telt tot het meetmoment.

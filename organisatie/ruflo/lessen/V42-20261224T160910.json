@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V42-20261224T160910",
+   "namespace": "dortus",
+   "value": "Vervolgmail keuren: open de zip van elke versie om te zien sinds wanneer iets erin zit; de notitie noemde 1.2.28 maar het zat al in 1.2.27 en werkt alleen met Axis op 3D cursor",
+   "tags": [
+    "V42"
+   ],
+   "createdAt": 1798128550687,
+   "updatedAt": 1798128550687
+  }
+ ]
+}

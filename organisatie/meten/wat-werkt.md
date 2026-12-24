@@ -1,5 +1,12 @@
 # Wat werkt en wat niet (de Meter, elke maandag)
 
+## do 24 dec 2026, 15:13 NL: welke mails krijgen antwoord? (geteld in Gmail, map Verzonden en Inbox)
+- 343 gesprekken gelezen (alle mail sinds 22 okt, ook Jira en bedankmails); in 49 daarvan kwam iets terug, ook automatische antwoorden (GEZIEN).
+- Mails met laatste bericht 1 tot en met 21 dec, ingedeeld op onderwerpregel: eigen personage van de maker 13 van 110 (12%), overig 12 van 65 (18%), partneraanbod in het onderwerp 0 van 9 (twee andere partneraanbiedingen kregen wel antwoord, maar vallen door latere mail buiten deze dagen).
+- Dus: ongeveer 1 op de 7 of 8 antwoordt, en geen soort wint duidelijk. De indeling is grof en de aantallen zijn klein.
+- Verwachting voor de 63 ingeplande mails: 7 tot 11 antwoorden (GOK, bij hetzelfde percentage; kerst kan het lager maken).
+- Het lek zit na het antwoord. CORRECTIE 16:54 NL (V41): een betaalde verkoop hoort wel bij een mail: Studio, 12 dec, $36,75, code op 10 dec aan een persoon gemaild; die gebruiker van de gratis versie liep vast en kreeg eerst beelden van Pro op het eigen model. Van 18 mensen met een ja haalden 6 zeker de licentie op: 5 van 11 bij antwoord dezelfde dag, 1 van 7 bij later antwoord (kleine aantallen). Volgende meting: per antwoord noteren wat we binnen een dag aanboden en wat eruit kwam.
+
 ## Week 30 nov tot 6 dec (ma 7 dec 08:50 NL)
 
 Bronnen: `organisatie/scorebord-data.csv` en de scorebordrun van vandaag (47773715513), Gumroad /sales via `verkopen.csv`, mails geteld uit `commercie/geplaatst.md`. Uitgerekend in Python.

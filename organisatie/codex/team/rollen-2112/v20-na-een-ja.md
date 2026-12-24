@@ -1,4 +1,4 @@
-# V20 · Na een ja · do 24 dec 2026 · concept, eerst keuren
+# V20 · Na een ja · do 24 dec 2026 · gekeurd door V21. GIDS: gebruik `v20-gids-klaar.txt`, niet deel 1 hieronder
 **Uitslag: gids, twee antwoorden en controlelijst klaar; de proef is geschreven maar nog niet gedraaid.** Vervangt "Your first try" uit partner-pack.md. Register: geen nieuw product.
 Eerst: `python -B -X utf8 organisatie/codex/team/rollen-2112/v20-eerste-proef/proef.py --alleen 5.3`. Pas bij "KLOPT MET DE TEKST" de gids versturen.
 
@@ -34,7 +34,7 @@ Your own VRoid character next? See first which joints are likely, free, in your 
 ## 2. "What do you charge / what does a mention cost?"
 > Hi [NAME],
 >
-> Thanks for asking straight away. We don't pay for mentions or videos, so I can't offer you a fee.
+> Thanks for asking straight away. We don't pay for mentions or videos, so I can't offer you a fee. What you can get is a share: 40% of each Gumroad sale through your own link, after fees.
 >
 > The free copy is still yours to try if you're curious, with nothing expected in return. If that doesn't fit how you work, I completely understand.
 >

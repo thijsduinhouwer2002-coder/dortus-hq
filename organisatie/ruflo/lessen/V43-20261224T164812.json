@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V43-20261224T164812",
+   "namespace": "dortus",
+   "value": "Pro demo staat op bijna elke pagina maar nooit bij een foutmelding; mailonderwerp per plek laten verschillen telt echte inzendingen zonder klikteller",
+   "tags": [
+    "V43"
+   ],
+   "createdAt": 1798130892551,
+   "updatedAt": 1798130892551
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V24-20261224T131233",
+   "namespace": "dortus",
+   "value": "Click Bind: verkoop aan makers van gamefiguren uit losse delen, lesmakers als doorgeefluik; adres eerst in geplaatst.md zoeken op kanaalnaam met spaties, anders mis je eerdere mails",
+   "tags": [
+    "V24"
+   ],
+   "createdAt": 1798117953960,
+   "updatedAt": 1798117953960
+  }
+ ]
+}
