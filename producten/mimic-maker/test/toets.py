@@ -484,6 +484,44 @@ def meubels():
         ok(f'kist met deksel, {klik}: beide verborgen', a.hide_get() and b.hide_get())
         bpy.ops.mimic.back()
         ok(f'kist met deksel, {klik}: beide terug', not a.hide_get() and not b.hide_get())
+    # meer tegelijk: ieder een eigen gezicht, en een schuif verandert alleen wat je versleept
+    leeg()
+    obs = [mesh_ob(f'K{i}', kubus((1.4, 1, 1), (i * 3, 0, 0))) for i in range(5)]
+    kies(*obs)
+    S = bpy.context.scene.mimic
+    bpy.ops.mimic.make()
+    rs = [o for o in bpy.context.selected_objects if o.get('mimic')]
+    ok('vijf tegelijk: vijf kleuren', len({r['mimic_settings']['style'] for r in rs}) == 5, len(rs))
+    a, b = rs[0], rs[1]
+    oud, S.live = dict(b['mimic_settings']), False
+    kies(b)
+    S.smile = .123
+    mimic_maker.follow(bpy.context)
+    bpy.ops.mimic.rebuild()
+    nu = dict(bpy.context.object['mimic_settings'])
+    ok('schuif op een andere mimic verandert alleen die ene instelling', {k for k in nu if nu[k] != oud[k]} == {'smile'}, {k for k in nu if nu[k] != oud[k]})
+    # de naam blijft bij opnieuw bouwen, dus ook de naam van het bestand
+    naam = bpy.context.object.name
+    for _ in range(3):
+        bpy.ops.mimic.random()
+        g = bpy.context.object
+        ok('naam blijft na Surprise Me', g.name == naam and mesh_van(g).name == g['mimic_mesh'], g.name)
+        ok('namen van de clips blijven', all(q.name.endswith('_' + c) for c, q in clips.of_rig(g).items()), [q.name for q in clips.of_rig(g).values()])
+    leeg()
+    kies(*[mesh_ob(f'K{i}', kubus((1.4, 1, 1), (i * 3, 0, 0))) for i in range(3)])
+    bpy.context.scene.mimic.mix = False
+    bpy.ops.mimic.make()
+    ok('uitgezet: allemaal gelijk', len({r['mimic_settings']['style'] for r in bpy.context.selected_objects}) == 1)
+    # een dunne zitting: het tandvlees blijft in de plank
+    leeg()
+    def stoel(bm):
+        for s, p in (((1, 1, .12), (0, 0, .5)), ((1, .1, .5), (0, .45, 1.0)), ((.1, .1, .44), (0, 0, .22)), ((.1, .1, .3), (0, .45, .7))):
+            kubus(s, p)(bm)
+    r = maak(mesh_ob('stoel', stoel))[0]
+    ob = mesh_van(r)
+    keel = {i for f in ob.data.polygons if ob.data.materials[f.material_index].name.startswith('Mimic') and 'Throat' in ob.data.materials[f.material_index].name for i in f.vertices}
+    ok('stoel: keel komt niet door de zitting', keel and all(.44 < ob.data.vertices[i].co.z < .56 for i in keel), len(keel))
+    ok('stoel: heeft ogen', sum(b.name.startswith('eye') for b in r.data.bones) >= 2)
     # licht genoeg
     leeg()
     ob = mesh_ob('Kist', kubus((1.4, 1, 1)))

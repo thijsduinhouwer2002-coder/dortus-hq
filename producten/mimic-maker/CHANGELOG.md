@@ -1,3 +1,13 @@
+# 1.1.3 (niet uitgebracht)
+Na een test op 30 nieuwe voorwerpen van andere makers, een meetronde en twee keuringen:
+- De punt van de tong steekt bij happen niet meer door de lip. Hersteld door de meetploeg.
+- Een bank of bureaustoel krijgt de bek midden in de zitting. Eerst kwam het voorwerp door de keel heen.
+- Ogen komen niet meer achter een rand, lens of koepel als er een betere plek is.
+- Meer voorwerpen tegelijk: ieder krijgt een eigen gezicht. Uitzetten kan met Each One Different.
+- Een schuif verslepen bij een ander monster verandert alleen die ene instelling. Eerst nam het alles over van het vorige monster.
+- Een monster houdt zijn naam na Surprise Me, dus het bestand voor je spel ook.
+- FBX uit Blender 4.2 en 4.5 heeft de goede kleuren. Gevonden en hersteld door de keurder.
+
 # 1.1.2 (niet uitgebracht)
 - Werknaam: Props That Bite. De naam staat op één plek (`mimic_maker/naam.py`), omzetten gaat met `hernoem.py`.
 - Deze versie heeft ook de lift uit de laatste 1.1.1: een monster dat voorover leunt zakt niet meer door de vloer.

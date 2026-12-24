@@ -55,7 +55,8 @@ def pose(m, opt, jaw=1.0, alive=1.0, eyes=None, sq=1.0, hop=0.0, fwd=0.0, tilt=0
         p.put(b, scale=(1, 1, max(teeth, .02)))
     if opt.tongue:
         n = 8
-        lip = m.tlip / m.tl               # part of the tongue that lies in the mouth
+        size = max(grow, .02)
+        lip = m.tlip / (m.tl * size)      # part of the tongue that lies in the mouth: all of it while it is small
         last = 0
         bend = []
         for i in range(n):
@@ -64,7 +65,7 @@ def pose(m, opt, jaw=1.0, alive=1.0, eyes=None, sq=1.0, hop=0.0, fwd=0.0, tilt=0
             if t > lip:
                 a -= lick * 95 * ease((t - lip) / (1 - lip + 1e-6))
             bend.append(a)
-        bend = above_floor(m, bend, sq, tilt, hop * S + lift)
+        bend = above_floor(m, bend, sq, tilt, hop * S + lift, size)
         for i, a in enumerate(bend):
             t = (i + .5) / n
             z = sway * 9 * math.sin(TAU * (t * .55 - .12)) * t
@@ -85,9 +86,9 @@ def pose(m, opt, jaw=1.0, alive=1.0, eyes=None, sq=1.0, hop=0.0, fwd=0.0, tilt=0
     return p
 
 
-def above_floor(m, bend, sq, tilt, lift):
+def above_floor(m, bend, sq, tilt, lift, size=1.0):
     """Bend the tongue up until it stays above the floor and above what sticks out below the mouth."""
-    step, thick = m.tl / len(bend), .05 * m.S
+    step, thick = m.tl * size / len(bend), .05 * m.S * size
     si, co = math.sin(math.radians(tilt)), math.cos(math.radians(tilt))
     mid = (m.yback + m.yfront) / 2
 

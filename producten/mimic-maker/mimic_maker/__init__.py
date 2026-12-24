@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Turn any prop into a biting monster, rigged and animated."""
+"""Turn your props into biting monsters, rigged and animated."""
+import json
 import os
 import random
 import bpy
@@ -35,6 +36,7 @@ def changed(self, context):
 def _later():
     try:
         if bpy.context.mode == 'OBJECT' and rig_of(bpy.context.object):
+            follow(bpy.context)
             bpy.ops.mimic.rebuild('EXEC_DEFAULT')
     except RuntimeError:
         pass                              # the message is already on screen
@@ -75,6 +77,9 @@ class MimicSettings(bpy.types.PropertyGroup):
     together: BoolProperty(name="Selection Is One Prop", default=False, description="On: all selected parts become one mimic. Off: every selected object becomes its own mimic")
     attached: BoolProperty(name="Include Attached Parts", default=True, description="A lid, door or drawer that is parented to the prop comes along, also when you did not click it")
     folder: StringProperty(name="Folder", subtype='DIR_PATH', default='', description="Where the files go. Empty: next to your Blender file, or in Downloads if you did not save it yet")
+    mix: BoolProperty(name="Each One Different", default=True, description="Every mimic gets its own teeth, eyes and colors. Off: they all get the look you set below")
+    shown: StringProperty(options={'HIDDEN'})     # the mimic the sliders belong to, and how they stood
+    was: StringProperty(options={'HIDDEN'})
     kind: EnumProperty(name="File", items=[('GLB', "GLB", "For Godot, web and most engines"), ('FBX', "FBX", "For Unity and Unreal")])
 
 
@@ -82,8 +87,50 @@ class MimicSource(bpy.types.PropertyGroup):
     ob: PointerProperty(type=bpy.types.Object)
 
 
+def look(s):
+    return {k: getattr(s, k) for k in KEYS}
+
+
+def mark(rig, s):
+    s.shown, s.was = rig.get('mimic_id', ''), json.dumps(look(s))
+
+
+def follow(context):
+    """The sliders still stood on another mimic: take over the look of this one, and change only what was just dragged."""
+    global _quiet
+    s, rig = context.scene.mimic, rig_of(context.object)
+    if not s.was or s.shown == rig.get('mimic_id'):
+        return
+    was = json.loads(s.was)
+    new = {k: v for k, v in look(s).items() if v != was.get(k)}
+    restore(rig, s)
+    _quiet = True
+    try:
+        for k, v in new.items():
+            setattr(s, k, v)
+    finally:
+        _quiet = False
+
+
+def shake(s, r, style=None):
+    """Other teeth, eyes and colors."""
+    global _quiet
+    _quiet = True
+    try:
+        s.teeth = r.choice(['FANGS', 'FANGS', 'SHARK', 'NEEDLE', 'BLUNT'])
+        s.pupil = r.choice(['SLIT', 'SLIT', 'ROUND', 'GOAT'])
+        s.style = style or r.choice(list(build.STYLES))
+        s.eyes = r.choice([1, 2, 2, 2, 3, 4, 6, 9])
+        s.eye_size, s.tooth_size, s.tooth_count = r.uniform(.8, 1.3), r.uniform(.7, 1.4), r.uniform(.75, 1.3)
+        s.smile, s.tongue_size, s.lips = r.uniform(-.4, 1), r.uniform(.6, 1.5), r.uniform(.7, 1.4)
+        s.seed = r.randrange(10000)
+    finally:
+        _quiet = False
+
+
 def store(rig, s, sources):
-    rig['mimic_settings'] = {k: getattr(s, k) for k in KEYS}
+    rig['mimic_settings'] = look(s)
+    mark(rig, s)
     rig.mimic_sources.clear()
     for o in sources:
         rig.mimic_sources.add().ob = o
@@ -98,6 +145,7 @@ def restore(rig, s):
                 setattr(s, k, bool(v) if k in {'auto_height', 'tongue'} else v)
     finally:
         _quiet = False
+    mark(rig, s)
 
 
 def families(context, obs):
@@ -155,6 +203,26 @@ def purge(rig):
             bpy.data.collections.remove(c)
 
 
+def names(rig):
+    return rig.name, {c: a.name for c, a in clips.of_rig(rig).items()}
+
+
+def rename(rig, was):
+    """A rebuilt mimic keeps its name, so the file for your game keeps its name too."""
+    name, acts = was
+    rig.name = rig.data.name = name
+    for c in rig.children:
+        if c.type == 'MESH' and c.name == rig.get('mimic_mesh'):
+            c.name = name + ' Mesh'
+            c.data.name = name
+            rig['mimic_mesh'] = c.name
+    for c in rig.users_collection:
+        if c.get('mimic'):
+            c.name = name
+    for c, a in clips.of_rig(rig).items():
+        a.name = acts.get(c, a.name)
+
+
 def select(context, rigs):
     for o in context.selected_objects:
         o.select_set(False)
@@ -182,10 +250,15 @@ class MIMIC_OT_make(bpy.types.Operator):
         jobs = [obs] if s.together else families(context, obs) if s.attached else [[o] for o in obs]
         made, bad, weak = [], [], []
         wm = context.window_manager
+        mix, r, styles = s.mix and len(jobs) > 1, random.Random(), []
         wm.progress_begin(0, len(jobs))
         for i, job in enumerate(jobs):
             wm.progress_update(i)
             act = context.active_object if context.active_object in job else job[0]
+            if mix:
+                if not styles:                  # all colors come by before one comes back
+                    styles = r.sample(list(build.STYLES), len(build.STYLES))
+                shake(s, r, styles.pop())
             try:
                 rig, info = build.make_mimic(context, job, s, act.name)
             except build.MimicError as e:
@@ -255,7 +328,9 @@ class MIMIC_OT_rebuild(bpy.types.Operator):
             old = build.Matrix([moved[i * 4:i * 4 + 4] for i in range(4)])
             new.matrix_world = place @ old.inverted() @ fresh
         store(new, s, src)
+        was = names(rig)
         purge(rig)
+        rename(new, was)
         a = clips.of_rig(new)
         clips.show(context, new, a.get(clip) or a['Idle'])
         if frame <= context.scene.frame_preview_end:
@@ -271,20 +346,10 @@ class MIMIC_OT_random(bpy.types.Operator):
     bl_options = {'REGISTER', 'UNDO'}
 
     def execute(self, context):
-        global _quiet
         s = context.scene.mimic
-        r = random.Random()
-        _quiet = True
-        try:
-            s.teeth = r.choice(['FANGS', 'FANGS', 'SHARK', 'NEEDLE', 'BLUNT'])
-            s.pupil = r.choice(['SLIT', 'SLIT', 'ROUND', 'GOAT'])
-            s.style = r.choice(list(build.STYLES))
-            s.eyes = r.choice([1, 2, 2, 2, 3, 4, 6, 9])
-            s.eye_size, s.tooth_size, s.tooth_count = r.uniform(.8, 1.3), r.uniform(.7, 1.4), r.uniform(.75, 1.3)
-            s.smile, s.tongue_size, s.lips = r.uniform(-.4, 1), r.uniform(.6, 1.5), r.uniform(.7, 1.4)
-            s.seed = r.randrange(10000)
-        finally:
-            _quiet = False
+        if rig_of(context.object):
+            follow(context)
+        shake(s, random.Random())
         if rig_of(context.object):
             return bpy.ops.mimic.rebuild('EXEC_DEFAULT')
         return {'FINISHED'}
@@ -420,6 +485,8 @@ class MIMIC_PT_main(Side, bpy.types.Panel):
             col.operator('mimic.make', text="Make Mimic" if n < 2 or s.together else f"Make {n} Mimics", icon='GHOST_ENABLED')
             if len(obs) > 1:
                 L.prop(s, 'together')
+            if n > 1 and not s.together:
+                L.prop(s, 'mix')
             if not s.together and any(o.parent or o.children for o in obs):
                 L.prop(s, 'attached')
         L.prop(s, 'front')

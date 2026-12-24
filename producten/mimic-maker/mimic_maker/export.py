@@ -100,7 +100,7 @@ def export(context, rig, folder, kind):
     was_action, was_mat, frame = ad.action, rig.matrix_world.copy(), context.scene.frame_current
     preview = context.scene.use_preview_range
     rng = (context.scene.frame_start, context.scene.frame_end)
-    tracks, trash = [], []
+    tracks, trash, named = [], [], []
     own = [(o, o.data) for o in meshes]
     try:
         for o, me in own:
@@ -135,11 +135,19 @@ def export(context, rig, folder, kind):
                                       export_animation_mode='NLA_TRACKS', export_force_sampling=True, export_yup=True,
                                       export_def_bones=False, export_extras=False, export_optimize_animation_size=False)
         else:
+            # Blender 4.x names a packed picture after its path. No path means that all pictures get the same name
+            for im in {n.image for o in meshes for m in o.data.materials if m and m.node_tree
+                       for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image}:
+                if im.packed_file and not im.filepath_raw:
+                    named.append(im)
+                    im.filepath_raw = f'//{safe(rig.name)}_{len(named)}_{safe(im.name)}.png'
             bpy.ops.export_scene.fbx(filepath=path, use_selection=True, object_types={'ARMATURE', 'MESH'}, add_leaf_bones=False,
                                      bake_anim=True, bake_anim_use_nla_strips=True, bake_anim_use_all_actions=False,
                                      bake_anim_simplify_factor=0, bake_anim_force_startend_keying=True, path_mode='COPY', embed_textures=True,
                                      mesh_smooth_type='FACE', use_armature_deform_only=False)
     finally:
+        for im in named:
+            im.filepath_raw = ''
         for o, me in own:
             o.data = me
         for t in trash:

@@ -28,6 +28,7 @@ def ga():
         if stap == 1:
             w.event_simulate(type='ESC', value='PRESS', x=a.x + 200, y=a.y + 200)      # welkomstscherm weg
             w.event_simulate(type='ESC', value='RELEASE', x=a.x + 200, y=a.y + 200)
+            bpy.context.preferences.view.ui_scale = 1.2
             for o in list(bpy.data.objects):
                 bpy.data.objects.remove(o)
             a.spaces.active.show_region_ui = True

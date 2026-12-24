@@ -147,11 +147,11 @@ def find_mouth(co, tris, bvh, opt):
     eps = H * 1e-6
     if opt.auto_height:
         # a good mouth has a big closed opening and room for teeth above and below it
-        best, h, fill = -1, H * .55, 0
+        best, h, fill, slack = -1, H * .55, 0, 1
         wide = np.ptp(co[:, 0]) * np.ptp(co[:, 1])
 
         def rate(ks):
-            nonlocal best, h, fill
+            nonlocal best, h, fill, slack
             for k in ks:
                 v = co.copy()
                 v[:, 2] -= H * k
@@ -171,14 +171,15 @@ def find_mouth(co, tris, bvh, opt):
                 whole = min(1, s.solid() / .6)      # an open cabinet gives a U, and a U is no mouth
                 score = min(a / wide, .8) * whole * (.25 + min(1, np.mean(room) / (.22 * min(H, math.sqrt(a))))) * (1 - 1.1 * abs(k - .6))
                 if score > best:
-                    best, h, fill = score, H * k, a / wide * whole
+                    best, h, fill, slack = score, H * k, a / wide * whole, np.mean(room) / math.sqrt(a)
         rate((.34, .42, .5, .58, .66, .74, .82))
-        if fill < .35:
-            # only legs, posts or open sides there: try every board, seat and table top as well
+        if fill < .35 or slack < .05:
+            # only legs, posts or open sides there, or right under a surface: try the middle of every board, seat and table top as well
             z = np.unique(np.round(co[:, 2] / H * 500)) / 500
             gap = np.diff(z)
             pick = np.argsort(-gap)[:40]
-            rate([(z[i] + z[i + 1]) / 2 for i in sorted(pick) if gap[i] > .006])
+            near = 1 if fill < .35 else .27     # the height was good, only too close to a surface: stay in that part of the prop
+            rate([k for k in ((z[i] + z[i + 1]) / 2 for i in sorted(pick) if gap[i] > .006) if abs(k - h / H) < near])
     else:
         h = H * opt.height
     v = co.copy()
@@ -594,7 +595,8 @@ def grow_mouth(P, m, bvh, opt, rng):
         for _ in range(3):              # soften, but never deeper than there is room
             avg = np.array([np.mean(dep[list(k)]) if k else d for k, d in zip(nb, dep)])
             dep = np.minimum(dep * .4 + avg * .6, .7 * room) * (e > step * .2)
-        z = m.f(pv[:, 0], pv[:, 1]) + sg * (dep + m.lip * .2)
+        # just off the cut, but never through a thin top
+        z = m.f(pv[:, 0], pv[:, 1]) + sg * (dep + np.where(room > 0, np.minimum(m.lip * .2, .2 * room), m.lip * .2))
         mats = [THROAT if np.mean(e[list(f)]) > reach * 1.02 else GUM for f in fo]
         # the ring of flesh follows the gums
         P.add(np.column_stack([pv, z]), [f if sg < 0 else f[::-1] for f in fo], mats, 'gum_low' if sg < 0 else 'gum_up')
@@ -823,6 +825,10 @@ def lid(r, up, na, nb):
     return np.array(v), f
 
 
+# where people look at a prop from
+AHEAD = [Vector((x, -1, z)).normalized() for x in (-.35, 0, .35) for z in (0, .3)]
+
+
 def place_eyes(m, co, up, bvh, opt, rng):
     """Eyes on the front of the upper half, or on top when the front is too low."""
     want = opt.eyes
@@ -856,23 +862,36 @@ def place_eyes(m, co, up, bvh, opt, rng):
 
     def free(p, r):
         return all(np.linalg.norm(p - q) > (r + s) * 1.22 for q, s, _ in found)
+    def seen(p, r):
+        """How much of an eye you can see from the front: behind a turret, a lens or a rim it is lost."""
+        n = 0
+        for dx, dz in ((0, 0), (-.6, 0), (.6, 0), (0, .6), (0, -.5)):
+            q = Vector((p[0] + dx * r, p[1] - .85 * r, p[2] + dz * r))
+            n += sum(bvh.ray_cast(q, w)[0] is None for w in AHEAD)
+        return n / (5 * len(AHEAD))
+
     r = base
     low_z = m.h + m.lip * 1.6
     fits = min(r, .40 * hu)
-    pair = None
+    pairs = []
     if fits > .72 * r:
         z = max(m.h + .52 * hu, low_z + fits * 1.15) if hu < 1.2 * m.S else m.h + .45 * m.S
         for dx in (.23, .17, .30, .11):
             a, b = front(m.xc - dx * m.w, z, fits), front(m.xc + dx * m.w, z, fits)
             if a is not None and b is not None and abs(a[0][1] - b[0][1]) < .5 * m.S:
-                pair, r = (a, b), fits
-                break
-    if pair is None:
-        for dx in (.23, .16, .30, .1):
-            a, b = above(m.xc - dx * m.w, base), above(m.xc + dx * m.w, base)
-            if a is not None and b is not None and abs(a[0][2] - b[0][2]) < .4 * m.S:
-                pair, r = (a, b), base
-                break
+                pairs.append((a, b, fits))
+    for dx in (.23, .16, .30, .1):
+        a, b = above(m.xc - dx * m.w, base), above(m.xc + dx * m.w, base)
+        if a is not None and b is not None and abs(a[0][2] - b[0][2]) < .4 * m.S:
+            pairs.append((a, b, base))
+    # the first pair you can see well, or else the one you see best
+    pair, most = None, -1
+    for a, b, q in pairs:
+        see = min(seen(a[0], q), seen(b[0], q))
+        if see > most + .15:
+            pair, r, most = (a, b), q, see
+        if see > .7:
+            break
     if want == 1:
         x = m.xc
         R = min(base * 1.6, .42 * hu)

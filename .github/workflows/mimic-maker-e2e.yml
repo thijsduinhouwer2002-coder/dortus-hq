@@ -53,7 +53,7 @@ jobs:
       - name: Paneel in een echt venster, met schermfoto
         run: |
           mkdir -p /tmp/scherm
-          timeout 240 xvfb-run -a -s "-screen 0 1600x1000x24" /tmp/blender/blender --window-geometry 0 0 1600 1000 --enable-event-simulate --gpu-backend opengl --python test/schermfoto.py -- /tmp/scherm 2>&1 | tee /tmp/scherm.log || true
+          timeout 240 xvfb-run -a -s "-screen 0 2400x1200x24" /tmp/blender/blender --window-geometry 0 0 2400 1200 --enable-event-simulate --gpu-backend opengl --python test/schermfoto.py -- /tmp/scherm 2>&1 | tee /tmp/scherm.log || true
           grep -q "KLAAR SCHERM" /tmp/scherm.log && grep -q "SCHUIF OK" /tmp/scherm.log && grep -q "ONGEDAAN OK" /tmp/scherm.log
           ! grep -E "Traceback|rna_uiItem" /tmp/scherm.log
       - name: Schermfoto's ook in het log
