@@ -4,11 +4,13 @@ MakeHuman-mens (base.obj, CC0, zoals proef_mens.py), 200 mm:
 (a) Preview cuts verandert het model niet, zet per gewricht een schijf neer, en Clear preview haalt ze weer weg.
 (b) Figure from rig: 9 gewrichten, alle delen gesloten. Het kogelmidden van heup en schouder ligt hooguit 8 mm langs het
     bot van het gewricht (rechte snede: 22 en 10 mm), links en rechts dezelfde kogelmaat, en de beweegproef haalt minstens
-    BEREIK_MIN in elke richting.
+    BEREIK_MIN in elke richting. Rond de heup is de spleet overal tot door de huid open: geen scherpe punten van het
+    heupbot in de romp (24 dec).
 (c) Een verschoven schijf telt: 3 mm lager gezet, dan ligt de kogel van die heup binnen 1,5 mm van de nieuwe plek.
 Gebruik: blender -b --factory-startup --python e2e/toetsen_kogel_schuin.py -- <betaalde zip> <base.obj>
 """
 import importlib
+import math
 import os
 import sys
 
@@ -64,6 +66,27 @@ def kogel(fig, naam):
     return next((o for o in delen(fig) if o.get("cj_naam") == naam and o.get("cj_deel") == "B"), None)
 
 
+def punten_in_spleet(fig, b, n=72):
+    """In hoeveel van n richtingen nog materiaal van een ander deel in de spleet staat, halverwege de kegel van de romp.
+    Wat over het midden van het lichaam (x = 0) ligt telt niet: daar houdt de snede bewust op."""
+    c, as_ = Vector(b["cj_centrum"]), Vector(b["cj_as"]).normalized()
+    e1 = as_.orthogonal().normalized()
+    e2 = as_.cross(e1)
+    f = math.radians(b["cj_kraag_a_graden"] / 2)
+    raak = 0
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        d = (e1 * math.cos(a) + e2 * math.sin(a)) * math.cos(f) - as_ * math.sin(f)
+        start = c + d * (b["cj_naad_r"] + 1.0)
+        for o in delen(fig):
+            inv = o.matrix_world.inverted()
+            ok, plek, _n, _i = o.ray_cast(inv @ start, inv.to_3x3() @ d)
+            if o is not b and ok and (o.matrix_world @ plek).x * c.x > 0 and (o.matrix_world @ plek - c).length < 40:
+                raak += 1
+                break
+    return raak
+
+
 def main():
     zip_pad, pad = sys.argv[sys.argv.index("--") + 1:][:2]
     A["installeer"](zip_pad)
@@ -96,6 +119,9 @@ def main():
             af = (Vector(b["cj_centrum"]) - kop[naam][0]).dot(kop[naam][1])
             check(abs(af) <= 8.0, f"{naam}: kogelmidden {af:.1f} mm langs het bot, hooguit 8")
             check(min(b["cj_buig_graden"]) >= schuin.BEREIK_MIN, f"{naam}: buigt minstens {min(b['cj_buig_graden']):.1f}")
+            if soort == "hip":
+                punt = punten_in_spleet(fig, b)
+                check(punt == 0, f"{naam}: spleet overal open, {punt} van 72 richtingen met een punt")
             maten.append(round(2 * b["cj_kogel_r"], 2))
         check(len(set(maten)) == 1, f"{soort}: links en rechts dezelfde kogel {maten}")
 

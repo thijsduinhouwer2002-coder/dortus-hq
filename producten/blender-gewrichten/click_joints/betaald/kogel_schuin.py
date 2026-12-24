@@ -11,10 +11,10 @@ import math
 from contextlib import contextmanager
 
 import bpy
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 
 from .. import maat as maatmod
-from .. import passing
+from .. import gewricht, passing
 
 HOEKEN = (45, 35, 25, 15, 0)   # graden kantelen, van de botas naar buiten (weg van het andere been of de andere arm)
 DOORSNEDE_MAX = 1.45           # groter dan zo veel keer de doorsnede halverwege het bot: het vlak pakt de romp mee
@@ -27,15 +27,19 @@ MIDDEN_MM = 1.2                # zo ver blijft de bolnaad (kom, steel) van het v
 SPLEET_OVER_MM = 0.2           # de spleet zelf mag net over dat midden, anders blijft er een flinter in het kruis staan
 NEK_STERK_MM = 4.0             # is de steel zo dik, dan liever meer graden dan een nog dikkere steel
 KOGEL_DEEL = 0.3               # kogel minstens dit deel van de smalste breedte in het snijvlak
+SPLEET_MAX = 1.8               # de spleet loopt hooguit zo veel keer verder dan de gewone kraag
 HOOGSTE = 5                    # hooguit zo veel plekken echt proberen, elke snede kost seconden
 
 
 @contextmanager
-def naad_in_vlak(aan=True):
+def naad_in_vlak(aan=True, bol=None, wijd=False):
     """Zolang dit loopt meet maat.zet_naad de naad alleen in het vlak door het kogelmidden. De gewone meting kijkt ook
     ter hoogte van de cursor; die ligt bij een hoge schuine kogel in de romp, en dan werd de spleet zo wijd als de
-    romp (GEZIEN, MakeHuman-man 200 mm: straal 99 mm bij een schouder van 10 mm, de halve taille weg)."""
-    oud = maatmod.zet_naad
+    romp (GEZIEN, MakeHuman-man 200 mm: straal 99 mm bij een schouder van 10 mm, de halve taille weg).
+    bol: lijstje dat de laatste straal van de bolnaad plus speling krijgt (een_lid_diep.BOL). wijd: de spleet
+    tot door de huid laten lopen (spleet_straal). Alleen bij de heup; bij de schouder sneed dat een hap uit de flank."""
+    from . import een_lid_diep
+    oud = maatmod.zet_naad, gewricht.kraag_profielen
 
     def zet_naad(maat, bvh, frame, u):
         straal = passing.grootste_straal(bvh, frame, (maat["midden_z"],))
@@ -43,14 +47,42 @@ def naad_in_vlak(aan=True):
             return maat
         maat["naad_r"] = max(straal + maatmod.NAAD_MARGE_MM * u + maat["s"], maat["r"] + maat["s"] + 1.0 * u)
         maatmod.zet_kraag(maat, u, bvh, frame)
+        if bol is not None:
+            if "kraag_r" in maat:
+                r = spleet_straal(maat, bvh, frame, een_lid_diep.HELFT[0]) if wijd else maat["kraag_r"]
+                bol[0] = (r + maat["s"], r * math.tan(math.radians(maat["kraag_a_graden"])) + maat["s"])
+            else:
+                bol[0] = (maat["naad_r"] + maat["s"], None)
         maat["onder_z"] = min(maat["onder_z"], maat["midden_z"] - maat["naad_r"] - 0.4 * maat["r"])
         return maat
+    def kraag_profielen(maat, groot, *a):
+        if "kraag_r" in maat and bol is not None and bol[0] is not None:
+            maat = dict(maat, kraag_r=max(maat["kraag_r"], bol[0][0] - maat["s"]))
+        return oud[1](maat, groot, *a)
     if aan:
-        maatmod.zet_naad = zet_naad
+        maatmod.zet_naad, gewricht.kraag_profielen = zet_naad, kraag_profielen
     try:
         yield
     finally:
-        maatmod.zet_naad = oud
+        maatmod.zet_naad, gewricht.kraag_profielen = oud
+
+
+def spleet_straal(maat, bvh, frame, helft, n=48):
+    """Hoe ver de kegelvormige spleet moet lopen om overal door de huid te komen. De kern stopt bij kraag_r, de grootste
+    straal in het vlak zelf. Bij een schuin vlak is de romp daarboven breder (heupbot, billen) en dan bleef buiten
+    kraag_r een scherp puntje staan. Richtingen die eerst de andere lichaamshelft in gaan tellen niet."""
+    rot, c = frame.to_3x3(), frame @ Vector((0, 0, maat["midden_z"]))
+    r = maat["kraag_r"]
+    for graden in (-maat["kraag_a_graden"], maat["kraag_b_graden"]):
+        f = math.radians(graden)
+        for i in range(n):
+            a = 2 * math.pi * i / n
+            d = (rot @ Vector((math.cos(a) * math.cos(f), math.sin(a) * math.cos(f), math.sin(f)))).normalized()
+            hit = passing.straal(bvh, c, d)
+            if hit[0] is None or (helft is not None and (c + d * hit[3] - helft[0]).dot(helft[1]) < 0):
+                continue
+            r = max(r, hit[3] * math.cos(f) + maat["s"])
+    return min(r, SPLEET_MAX * maat["kraag_r"])
 
 
 def gekanteld(m, uit, graden):
@@ -131,7 +163,7 @@ def vaste_stand(graden):
 
 
 @contextmanager
-def snijregels(kant=None, gegevens=None, aan=True):
+def snijregels(kant=None, gegevens=None, aan=True, wijd=False):
     """Regels tijdens een schuine snede: naad in het vlak, altijd binnen het omhulsel van dit lid, en binnen de eigen
     helft van het lichaam. Daardoor hoeft de vaste afstand tussen twee kogels (afstand.kk_uit) niet te tellen; rig.py
     meet daarna of de andere kogels nog even ver buigen. kant: (punt midden tussen links en rechts, richting naar dit lid).
@@ -142,7 +174,7 @@ def snijregels(kant=None, gegevens=None, aan=True):
         yield
         return
     inst = bpy.context.scene.click_joints
-    oud = een_lid_diep.ALTIJD_H[0], een_lid_diep.HELFT[0], afstand.kk_uit[0]
+    oud = een_lid_diep.ALTIJD_H[0], een_lid_diep.HELFT[0], afstand.kk_uit[0], een_lid_diep.BOL[0]
     oud_kogel = inst.kogel_auto, inst.kogel_mm
     een_lid_diep.ALTIJD_H[0], afstand.kk_uit[0] = True, True
     if kant is not None:
@@ -150,12 +182,12 @@ def snijregels(kant=None, gegevens=None, aan=True):
         een_lid_diep.HELFT[0] = (punt - richting * SPLEET_OVER_MM * _eenheid(), richting)
     try:
         inst.kogel_mm = gegevens["kogel_mm"]  # zet Auto uit (eigenschappen.py)
-        with naad_in_vlak(), vaste_stand(gegevens["stand"]):
+        with naad_in_vlak(bol=een_lid_diep.BOL, wijd=wijd), vaste_stand(gegevens["stand"]):
             yield
     finally:
         inst.kogel_mm = oud_kogel[1]
         inst.kogel_auto = oud_kogel[0]
-        een_lid_diep.ALTIJD_H[0], een_lid_diep.HELFT[0], afstand.kk_uit[0] = oud
+        een_lid_diep.ALTIJD_H[0], een_lid_diep.HELFT[0], afstand.kk_uit[0], een_lid_diep.BOL[0] = oud
 
 
 def _eenheid():
@@ -200,7 +232,7 @@ def plekken(context, doel, m, uit, lengte, gewoon, midden, eerst=None, bvh=None)
     lichaam lukte, zodat links en rechts gelijk worden. bvh: van het lijf voor de eerste snede, om dezelfde reden."""
     from .rig import bvh_van
     from ..eigenschappen import eenheid_per_mm
-    from .. import gewricht, vormen
+    from .. import vormen
     u = eenheid_per_mm(context.scene)
     inst = context.scene.click_joints
     if bvh is None:

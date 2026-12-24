@@ -1283,7 +1283,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                         soort_over=("HINGE", KNIE_SCHUIN_STAND))
                                 else:
                                     with kogel_schuin.snijregels(
-                                            eigen_helft, schuin_kogel[i][2] if i < schuin_n else None, i < schuin_n):
+                                            eigen_helft, schuin_kogel[i][2] if i < schuin_n else None, i < schuin_n,
+                                            wijd=sleutel == "HIP"):
                                         ok, melding, nieuw = figuur.plaats_gewricht(
                                             context, sleutel, naam, stop[0] if stop else 0, herkomst)
                             finally:
