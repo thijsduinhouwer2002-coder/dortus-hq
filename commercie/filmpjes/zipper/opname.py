@@ -106,9 +106,9 @@ def verloop():
     st.inside_color = (.93, .70, .33, 1) if WAT == "banaan" else (.80, .05, .04, 1)
     st.lining_color = (.90, .70, .30, 1) if WAT == "banaan" else (.80, .88, .62, 1)
     if WAT == "banaan":
-        zet_weergave(Quaternion((0, 0, 1), .34) @ Quaternion((1, 0, 0), math.radians(84)), Vector((0, .3, 1.55)), 5.9)
+        zet_weergave(Quaternion((0, 0, 1), .34) @ Quaternion((1, 0, 0), math.radians(84)), Vector((0, .3, 1.6)), 4.5)
     else:
-        zet_weergave(Quaternion((0, 0, 1), .10) @ Quaternion((1, 0, 0), math.radians(74)), Vector((0, 0, 1.0)), 5.0)
+        zet_weergave(Quaternion((0, 0, 1), .10) @ Quaternion((1, 0, 0), math.radians(74)), Vector((0, 0, .95)), 3.9)
     yield .5
     for _ in range(14):
         teken()
