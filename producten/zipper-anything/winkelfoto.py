@@ -79,6 +79,7 @@ def verloop():
     bpy.ops.object.join()
     ruimte.shading.type = "MATERIAL"
     ruimte.overlay.show_cursor = False
+    ruimte.overlay.show_outline_selected = False                     # de oranje rand valt anders over de tandjes
     kijk((.0, 0, .25), (1.42, 0, .22), 8.2)
     kies(lijf)
     bpy.context.scene.zipper_anything.inside = "BALLS"
