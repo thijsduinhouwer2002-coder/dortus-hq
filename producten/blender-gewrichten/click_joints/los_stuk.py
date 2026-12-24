@@ -135,7 +135,7 @@ def kogel_in_b(bvh_b, centrum, r, as_, u):
 MELD_KWIJT = ("Part of the model would disappear with a cut here, so nothing was cut. Try a spot a little further along "
               "the limb, or click Make watertight first.")
 KWIJT_MM2 = 15.0  # zoveel oppervlak mag er ongemerkt weg
-KWIJT_MM = 0.5    # zo ver mag het figuur van de delen liggen: Pro haalt dunne snippers op de rand van de snede weg
+SNIPPER_MM = (0.5, 2.0)  # Pro haalt dunne snippers op de rand van de snede weg: tot 0,5 mm diep, binnen 2 mm van de snede
 
 
 def _in_vorm(bvh, p, marge):
@@ -180,9 +180,12 @@ def kwijt(hulp, werk, deel_a, deel_b, u, n=4000):
     weg = 0
     for co in punten:
         co = Vector(co)
-        if any(_in_vorm(b, co, KWIJT_MM * u) for b in delen):
+        if any(_in_vorm(b, co, 0.1 * u) for b in delen):
             continue
         if any(_in_vorm(b, co, 0.1 * u) for b in van_a) and any(_in_vorm(b, co, 0.1 * u) for b in van_b):
             continue  # de spleet en de kom horen weg
+        if (any(_in_vorm(b, co, SNIPPER_MM[0] * u) for b in delen)
+                and any(b.find_nearest(co)[3] <= SNIPPER_MM[1] * u for b in van_a + van_b)):
+            continue
         weg += 1
     return weg / n * totaal / u ** 2 if weg >= 3 else 0.0
