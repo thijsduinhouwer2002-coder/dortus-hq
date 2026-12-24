@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V21-20261224T113056",
+   "namespace": "dortus",
+   "value": "Herinnering met Pro nooit koppelen aan verkoop aan klanten: Personal mag dat niet",
+   "tags": [
+    "V21"
+   ],
+   "createdAt": 1798111857767,
+   "updatedAt": 1798111857767
+  }
+ ]
+}
