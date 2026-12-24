@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E51-20261224T061247",
+   "namespace": "dortus",
+   "value": "Click Joints Pro bij VRoid-broek: benen 10 tot 15 graden spreiden in Pose Mode met de voet teruggedraaid geeft volgens de voorspeller knie en heup 0 naar 4 (Fumiriya) en 0 naar 3 (AvatarSample_A); jassen onbetrouwbaar; nog in Blender te bevestigen met proef-benen-los/e51-meet-benen.py",
+   "tags": [
+    "E51"
+   ],
+   "createdAt": 1798092768017,
+   "updatedAt": 1798092768017
+  }
+ ]
+}

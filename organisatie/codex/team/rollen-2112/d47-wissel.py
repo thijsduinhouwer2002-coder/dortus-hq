@@ -23,6 +23,8 @@ CONCEPT = os.environ.get("D47_CONCEPT", os.path.join(HQ, "producten/blender-gewr
 UITGAVE = os.environ.get("D47_UIT", os.path.join(HQ, "../dortus-uitgaven/click-joints-0.1.15"))
 with open(os.environ.get("D47_ZIPS", os.path.join(HIER, "d47-zips.json")), encoding="utf-8") as f:
     VAST = json.load(f)
+# Hulpzinnen over oude versies: die blijven na 0.1.15 waar en horen te blijven staan (D89, live sinds 24 dec)
+BLIJFT = re.compile("In version 0\\.1\\.14 or older|0\\.1\\.14以前|0\\.1\\.14 이하|0\\.1\\.14 及更早版本")
 OUD = "00280f6862d0847597abbfc20efaa12147f676ff31bea774411d66e1716f6f6c"
 NIEUW, DIRECT = VAST["gratis"], VAST["direct"]
 SLEEP = (f"sha256:{OUD}/add-on-click-joints-v0.1.14.zip", f"sha256:{NIEUW}/add-on-click-joints-v0.1.15.zip")
@@ -97,7 +99,7 @@ elif wat == "site1":
         sys.exit("FOUT: perskit: twee controledatums verwacht")
     klaar[P] = re.sub(r"checked on \d+ [A-Z][a-z]+ 20\d\d", vandaag, klaar[P])
     wissel(F, "<li>Turn off <em>Exploded view</em>, so both parts are back in place.</li>",
-           "<li>Click the blue <em>Exploded view</em> button below <em>Place joint</em> to turn it off. Both parts move back.</li>")
+           "<li>Click the blue <em>Exploded view</em> button below <em>Place joint</em> to turn it off. Both parts move back. From free version 0.1.15 you can leave it on.</li>")
     wissel(F, "<li>The lower leg is still active. Left-click the chest (2) to select the body instead.</li>",
            "<li>The lower leg is still the chosen part. Left-click the chest (2) to choose the body instead.</li>")
     for pad in glob.glob(os.path.join(MAP, "**", "*.html"), recursive=True):
@@ -105,7 +107,7 @@ elif wat == "site1":
         if b'umami-event-versie="0.1.14"' in lees(pad):
             klaar[naam] = tekst(naam).replace('umami-event-versie="0.1.14"', 'umami-event-versie="0.1.15"')
         rest = (klaar.get(naam) or lees(pad).decode("utf-8")).replace(SLEEP[0], "")
-        if "0.1.14" in rest:
+        if "0.1.14" in BLIJFT.sub("", rest):
             sys.exit(f"FOUT: er blijft 0.1.14 staan in {naam}")
     for p in ("click-joints/", "click-joints/free/", "click-joints/press/"):
         klaar["sitemap.xml"], n = re.subn(rf"(<loc>https://dortus\.com/{p}</loc><lastmod>)[\d-]+", rf"\g<1>{D}", tekst("sitemap.xml"))

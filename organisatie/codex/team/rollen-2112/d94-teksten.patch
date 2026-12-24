@@ -1,0 +1,77 @@
+diff --git a/organisatie/codex/team/rollen-2112/d33-nieuws-0115-2312.md b/organisatie/codex/team/rollen-2112/d33-nieuws-0115-2312.md
+index e8f776f..41da0c3 100644
+--- a/organisatie/codex/team/rollen-2112/d33-nieuws-0115-2312.md
++++ b/organisatie/codex/team/rollen-2112/d33-nieuws-0115-2312.md
+@@ -16,6 +16,8 @@ Toon afgekeken van [Modeling Coach](https://www.blendernation.com/2026/12/20/fre
+ >
+ > The new "First steps: two knees" sits at the top of its panel. Nine steps take you from a new Blender file to three STL files: two lower legs and the rest of the figure. You don't need your own model, because the add-on loads a sample character. Short tips show where to click, what to do if the start cube hides the sample, and which part to select before the second cut.
+ >
++> This version also fixes the second joint. With the parts shown apart, as you see them right after a cut, the add-on often refused the next joint, even on a good spot. Now it cuts where you see the joint.
++>
+ > Then try your own character, one joint at a time. Each ball joint shows how far it bends before the parts collide.
+ >
+ > Also new since 0.1.4: Make watertight can join a character's body, clothes and hair into one mesh, and a slider sets how wide the socket opens, for a tighter or easier fit.
+@@ -37,13 +39,13 @@ Toon afgekeken van [Modeling Coach](https://www.blendernation.com/2026/12/20/fre
+ - **Eerder:** tip van 4 dec is wel verstuurd (geplaatst.md r253, D34). Dit is ander nieuws, dus een keer insturen mag.
+ - **Velden:** First en Last name, Email, Your Web Site `https://dortus.com`, Link for news, credited as source `Yes - using nickname` met `Dortus`, Summary. Rekenvraag en reCAPTCHA (r250). [Voorwaarden](https://cgpress.org/terms_and_conditions): niets over AI of schrijver.
+ - **Link:** `https://dortus.com/click-joints/free/?utm_source=cgpress-0115&utm_medium=nieuws`
+-> Click Joints 0.1.15 is out. The free, open-source Blender add-on cuts ball joints into a character, so it can be 3D printed as a poseable figure. New in this version is a nine-step guide inside Blender. It starts with a sample character and ends with three STL files for a figure with two moving knees. Each ball joint shows how far it bends before the parts collide. Dortus also sells a paid version. Results vary by model. Blender 4.2 or newer.
++> Click Joints 0.1.15 is out. The free, open-source Blender add-on cuts ball joints into a character, so it can be 3D printed as a poseable figure. New in this version is a nine-step guide inside Blender. It starts with a sample character and ends with three STL files for a figure with two moving knees. It also fixes a bug that often refused the second joint while the parts were shown apart. Each ball joint shows how far it bends before the parts collide. Dortus also sells a paid version. Results vary by model. Blender 4.2 or newer.
+ 
+ ### 3DPrint.com · [Contact, blok "Submit News"](https://3dprint.com/contact-us/)
+ - **Ze vragen erom:** "Submit your news for our editorial consideration." **Wie:** vooral de printindustrie, dus kleine kans (GOK); rang 52.554, de drukste die N1 mat (DERDEN). **Eerder:** nooit iets gestuurd (geplaatst.md).
+ - **Velden:** First Name, Last Name, Email, Company `Dortus`, Subject, Body, bestand tot 50 MB (F1 heel, dan zie je ook de knieen). Alles met * is verplicht; de achternaam vult de hoofdchat in, niet in de repo. Geen inzendvoorwaarden gevonden.
+ - **Subject:** `Click Joints 0.1.15: free Blender add-on adds a nine-step guide to a figure with moving knees`
+-> Click Joints is a free, open-source add-on for Blender that cuts joints into a 3D character, so it can be printed as a figure that moves. Version 0.1.15 adds a guide for people who have never made a moving part: nine steps inside Blender, from an empty file to three STL files, with a sample character included.
++> Click Joints is a free, open-source add-on for Blender that cuts joints into a 3D character, so it can be printed as a figure that moves. Version 0.1.15 adds a guide for people who have never made a moving part: nine steps inside Blender, from an empty file to three STL files, with a sample character included. It also fixes a bug that often refused the second joint.
+ >
+ > After that, users can add joints to their own character, one at a time. For ball joints, the add-on shows how far they bend before the parts collide, so the range can be checked before printing. Results vary by model.
+ >
+diff --git a/organisatie/codex/team/rollen-2112/d47-uitgave-0115-2312.md b/organisatie/codex/team/rollen-2112/d47-uitgave-0115-2312.md
+index 73411b0..c249938 100644
+--- a/organisatie/codex/team/rollen-2112/d47-uitgave-0115-2312.md
++++ b/organisatie/codex/team/rollen-2112/d47-uitgave-0115-2312.md
+@@ -73,6 +73,7 @@ Push geweigerd: `fetch`, `rebase`, `push` opnieuw. **Gelukt?** `kijk sleeplink`
+ 
+ **T4** (D45, met de zin van D61; ook in de GitHub-release):
+ > **Click Joints 0.1.15 is out.** Open "First steps: two knees" at the top of the panel: nine steps from a new Blender file to three STL files, with the sample character.
++> Also fixed: the second joint. With the parts shown apart (Exploded view) or bent, it was often refused, even on a good spot. Now it cuts where you see the joint.
+ > Tried them? [Leave an honest review on Blender Extensions](https://extensions.blender.org/add-ons/click-joints/reviews/new/), good or bad. You need a free Blender ID.
+ > Something stopped you? [Tell us in one click](https://dortus.com/click-joints/feedback/?utm_source=update-0115&utm_medium=winkel).
+ > Already have Click Joints Pro? Skip this zip: it can replace Pro.
+diff --git a/producten/blender-gewrichten/concept-0115-c/CHANGELOG-0.1.15.md b/producten/blender-gewrichten/concept-0115-c/CHANGELOG-0.1.15.md
+index 4a2f6c4..d27159d 100644
+--- a/producten/blender-gewrichten/concept-0115-c/CHANGELOG-0.1.15.md
++++ b/producten/blender-gewrichten/concept-0115-c/CHANGELOG-0.1.15.md
+@@ -1,11 +1,11 @@
+ ## 0.1.15 (unreleased)
+ 
++### Fixed
++- The second joint: with the parts shown apart (Exploded view, on by default) or bent (Bend), Place joint often refused your next joint with "Too close" or "Too thin", even on a good spot. Now you can leave both on. Set the 3D cursor on the joint where you see it now, and the cut goes there.
++
+ ### New
+ - New "First steps: two knees" at the top of the Click Joints panel: nine steps from a new Blender file to three STL files, with the sample character. It starts closed, so the panel stays short.
+ - Short tips when you need them: where to click on the sample character, what to do when the start cube hides it, and which part to select before your second cut.
+ 
+-### Fixed
+-- You can now place the next joint while the parts are shown apart (Exploded view) or bent (Bend). Before, the second joint was often refused with "Too close" or "Too thin", even on a good spot.
+-
+ ### Changed
+ - The shape of the joints, the fit and the export are the same as in 0.1.14.
+diff --git a/producten/blender-gewrichten/concept-0115-c/release-notes-0.1.15.txt b/producten/blender-gewrichten/concept-0115-c/release-notes-0.1.15.txt
+index 048f27a..d65dbe2 100644
+--- a/producten/blender-gewrichten/concept-0115-c/release-notes-0.1.15.txt
++++ b/producten/blender-gewrichten/concept-0115-c/release-notes-0.1.15.txt
+@@ -1,9 +1,9 @@
++### Fixed
++- The second joint: with the parts shown apart (Exploded view, on by default) or bent (Bend), Place joint often refused your next joint with "Too close" or "Too thin", even on a good spot. Now you can leave both on. Set the 3D cursor on the joint where you see it now, and the cut goes there.
++
+ ### New
+ - New "First steps: two knees" at the top of the Click Joints panel: nine steps from a new Blender file to three STL files, with the sample character. It starts closed, so the panel stays short.
+ - Short tips when you need them: where to click on the sample character, what to do when the start cube hides it, and which part to select before your second cut.
+ 
+-### Fixed
+-- You can now place the next joint while the parts are shown apart (Exploded view) or bent (Bend). Before, the second joint was often refused with "Too close" or "Too thin", even on a good spot.
+-
+ ### Changed
+ - The shape of the joints, the fit and the export are the same as in 0.1.14.

@@ -95,7 +95,9 @@ def in_blender(proef):
         stap("geen betaalde functies", not any(map(heeft, ("plaats_scharnier", "figuur_uit_rig", "testkaart"))))
         paneel = bpy.types.CLICK_JOINTS_PT_paneel
         nep = Nep()
-        paneel.draw(type("P", (), {"layout": nep})(), bpy.context)
+        # Elk deel rechtstreeks: bij de winkelzip is draw de verzamelaar van Blender (draw_ls), en die wil een echte layout
+        for deel in getattr(paneel.draw, "_draw_funcs", [paneel.draw]):
+            deel(type("P", (), {"layout": nep})(), bpy.context)
         labels = [r[1] for r in nep.log if r[0] == "label"]
         stap("paneel tekent met First steps", "First steps: two knees" in labels)
         haken = [f for f in getattr(paneel.draw, "_draw_funcs", []) if f.__name__ == "teken"]
