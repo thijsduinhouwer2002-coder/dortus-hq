@@ -131,6 +131,10 @@ class CLICKTOGETHER_OT_touch(bpy.types.Operator):
                 raise figure.RigError('%s is linked from another file. Make a library override or local copy' % o.name)
         if a == b:
             raise figure.RigError('Pick two different characters')
+        actions = [o.animation_data.action if o.animation_data else None for o in (a, b)]
+        if s.keyframe and actions[0] is not None and actions[0] == actions[1]:
+            raise figure.RigError('Both characters share one animation. Give the second its own copy: click the '
+                                  'number next to the action name')
         one = figure.Figure(a)
         yield .03
         two = figure.Figure(b)
@@ -303,7 +307,7 @@ class CLICKTOGETHER_PT_panel(bpy.types.Panel):
             for k, line in enumerate(textwrap.wrap(s.result, width)):
                 box.label(text=line, icon=('CHECKMARK' if s.good else 'ERROR') if k == 0 else 'BLANK1')
         col.separator()
-        col.label(text='Free trial version')
+        col.label(text='Free early version')
         col.operator('wm.url_open', text='Tell Us What You Miss', icon='URL').url = FEEDBACK
 
 

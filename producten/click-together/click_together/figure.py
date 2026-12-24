@@ -716,7 +716,8 @@ class Figure:
         pose goes on every key, so that it stays when the timeline moves. A real movement only
         gets keys on this frame.
         """
-        still = all(np.ptp([k.co[1] for k in c.keyframe_points] or [0]) < 1e-3 for c in curves_of(s.arm))
+        curves = curves_of(s.arm)
+        still = bool(curves) and all(np.ptp([k.co[1] for k in c.keyframe_points] or [0]) < 1e-3 for c in curves)
         names = {s.bn[i] for i in s.moved()}
         for n in names:
             pb = s.arm.pose.bones[n]
