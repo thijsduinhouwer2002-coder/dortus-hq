@@ -8,7 +8,8 @@ Blender's Automatic Weights can fail on models with double vertices, loose or ov
   4. the weights go back to every original vertex (nearest point on the skin, barycentric);
   5. left stays left: a vertex clearly left of the middle gets no weight from right-side bones;
   6. separate parts keep to their own bones (delen.py), and weight only spreads along the surface (oppervlak.py);
-  7. best of three (drie.py): two other ways are tried on temporary copies, the one that stretches least is kept;
+  7. three ways (drie.py): two other ways are tried on temporary copies; of the ways that bend every joint, the one
+     that stretches least is kept;
   8. at most 4 bones per vertex, normalize, pose check (posecontrole.py), parent and Armature modifier.
 """
 import time
@@ -186,7 +187,7 @@ def bind(objs, arm, **opties):
         for n in skip:
             arm.data.bones[n].use_deform = False
         r = _bind(objs, arm, skip=skip, **opties)
-    except BaseException:  # also when the user breaks it off with Ctrl+C
+    except BaseException:  # also Ctrl+C in the console
         for o in [o for o in bpy.data.objects if o.as_pointer() not in voor_o]:
             bpy.data.objects.remove(o)
         for m in [m for m in bpy.data.meshes if m.as_pointer() not in voor_m and not m.get(_bewaren.KOPIE)]:
@@ -203,13 +204,16 @@ MIN_DELEN = 3          # Auto protects separate parts if the arms are separate a
 
 
 def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=True, strikt=False, delen="AUTO",
-          langs=True, skip=(), manier="OWN", alles=False):
+          langs=True, skip=(), manier="OWN", alles=False, melden=None):
     objs = [o for o in objs if len(o.data.vertices)]
     t0 = time.perf_counter()
     if bpy.context.mode != "OBJECT":
         bpy.ops.object.mode_set(mode="OBJECT")
     botten = _vervormend(arm)
     r = {"botten_vervormend": len(botten)}
+    melden = melden or (lambda deel: None)  # progress from 0 to 1, for the cursor
+    eigen_deel = 0.5 if manier == "THREE" else 0.95
+    melden(0.02)
 
     # 1-2. coarse skin, heat weighting, smoothing
     mwa = arm.matrix_world
@@ -234,6 +238,7 @@ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=T
     W = glad(W, _randen(huid.data), glad_keer)
     grof = _boom(huid, W)
     _weg(huid)
+    melden(0.4 * eigen_deel)
 
     # 3. a finer skin per hand
     fijn = []
@@ -277,6 +282,7 @@ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=T
                                 "tijd_s": round(time.perf_counter() - t1, 2)})
             _weg(h)
 
+    melden(0.6 * eigen_deel)
     # 4-5. back to each original mesh
     kant, mid, marge = _kanten(arm, botten)
     arm_inv = arm.matrix_world.inverted()
@@ -315,6 +321,7 @@ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=T
                 Wo[houd] = Wn[houd]
         klaar.append((obj, Wo))
 
+    melden(0.75 * eigen_deel)
     # 6. separate parts: only their own bones
     r["delen"] = "off"
     hoogte = float(np.ptp(np.array([(o.matrix_world @ Vector(c)).z for o in objs for c in o.bound_box])))
@@ -338,12 +345,18 @@ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=T
             r["oppervlak_fout"] = f"{type(e).__name__}: {e}"
     klaar = [(o, beperk(W)) for o, W in klaar]
 
-    # 7. best of three. Nothing of the user's has been changed yet, and this only works on temporary copies
-    if manier == "BEST":
+    melden(eigen_deel)
+    # 7. three ways. Nothing of the user's has been changed yet, and this only works on temporary copies
+    if manier == "THREE":
+        reden = _drie.alleen_eigen(sum(len(o.data.vertices) for o in objs), delen, glad_keer != GLAD_KEER)
         fijne = [h for h in r["handen"] if "voxel_m" in h]
         try:
-            klaar, r["drie"] = _drie.beste(klaar, arm, botten, hoogte, [(h["bot"], c, rad) for h, (c, rad, _b, _v) in
-                                           zip(fijne, fijn) if h["status"] == "refined"], alles)
+            if reden:
+                r["drie"] = {"gekozen": _drie.EIGEN, "alleen_eigen": reden}
+            else:
+                klaar, r["drie"] = _drie.beste(
+                    klaar, arm, botten, hoogte, [(h["bot"], c, rad) for h, (c, rad, _b, _v) in zip(fijne, fijn) if h["status"] == "refined"],
+                    los_houden, alles, lambda deel: melden(eigen_deel + (0.95 - eigen_deel) * deel))
         except Exception as e:  # noqa: BLE001  the own weights are ready, so they stay
             r["drie"] = {"gekozen": _drie.EIGEN, "fout": f"{type(e).__name__}: {e}"}
 
@@ -365,7 +378,7 @@ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=T
     r["ouders"] = [p for p in [_bewaren.oude_ouder(o, arm, x, objs) for (o, _), x in zip(klaar, weg)] if p]
     op_socket, gewist = set(), set()
     for (obj, Wo), w, x in zip(klaar, oud, weg):
-        vast = _bewaren.vast_op(obj, w, sockets, hoogte)
+        vast = _bewaren.vast_op(obj, w, sockets)
         for p in vast.values():
             Wo[p] = 0
         gebruikt |= Wo.max(axis=0) > 1e-4
@@ -373,11 +386,14 @@ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=T
         op_socket |= set(vast)
         gewist |= _bewaren.ruim(obj, w, skip, vast)
         obj.data[_bewaren.EIGEN] = _bewaren.afdruk(_bewaren.lees(obj, alle))
-        mwc = obj.matrix_world.copy()
-        obj.parent = arm
-        obj.parent_type, obj.parent_bone = "OBJECT", ""  # a mesh parented to a bone would move twice
-        obj.matrix_parent_inverse = arm.matrix_world.inverted()
-        obj.matrix_world = mwc
+        if obj.parent != arm or obj.parent_type != "OBJECT":
+            # only if needed: on a rotated rig this moves the mesh by a rounding error, and then binding again gives
+            # slightly different weights
+            mwc = obj.matrix_world.copy()
+            obj.parent = arm
+            obj.parent_type, obj.parent_bone = "OBJECT", ""  # a mesh parented to a bone would move twice
+            obj.matrix_parent_inverse = arm.matrix_world.inverted()
+            obj.matrix_world = mwc
         _bewaren.modifier(obj, arm, x)
 
     r["op_socket"], r["hulp_gewist"] = sorted(op_socket), sorted(gewist)

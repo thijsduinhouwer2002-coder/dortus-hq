@@ -1,4 +1,4 @@
-"""E47: best of three (drie.py) in gewone Python, met de nagedane Blender van E11. Heat weighting en de voxelkopie zelf vragen echt
+"""E47: try three ways (drie.py) in gewone Python, met de nagedane Blender van E11. Heat weighting en de voxelkopie zelf vragen echt
 Blender (h_proeven.py); hier gaat het om kiezen, afvallen, opruimen, handen en gescheiden houdingen.
   python -B -X utf8 test_drie.py [ook figuren]     met "ook figuren": de keuzehoudingen op echte figuren van de HP
 Laatste regel: DRIE GOED of FOUT."""
@@ -123,10 +123,11 @@ van_klant = Ding(name="cb_try")  # een object van de gebruiker met toevallig dez
 DATA.objects.append(van_klant)
 hs = drie.houdingen(arm, NAMEN, hoogte)
 proef("twee houdingen gevonden", [h[0] for h in hs] == ["arms forward", "legs apart"], [sorted(h[1]) for h in hs])
-W, r = draai(slecht, goed, slecht)
+# zonder links/rechts-regel, want die past een andere manier aan en hier gaat het om precies dezelfde gewichten
+W, r = draai(slecht, goed, slecht, los_houden=False)
 proef("de manier met de kleinste rek wint", r["gekozen"] == "copy" and np.allclose(W, goed) and r["rek"]["copy"] < r["rek"]["own"], r["rek"])
-proef("melding noemt de winnaar in gewone taal", "kept one closed copy" in drie.regel(r) and "own way" in drie.regel(r), drie.regel(r))
-W, r = draai(goed, goed, goed)
+proef("melding noemt de winnaar in gewone taal", "Used the weights from a temporary closed copy" in drie.regel(r) and "own way 18%" in drie.regel(r), drie.regel(r))
+W, r = draai(goed, goed, goed, los_houden=False)
 proef("gelijk: de eigen manier blijft, precies dezelfde gewichten", r["gekozen"] == "own" and W is goed, drie.regel(r))
 W, r = draai(slecht, kapot, goed)
 proef("een manier die stukloopt valt af, de ander telt nog", r["gekozen"] == "parts" and "stuk" in r["afgevallen"]["copy"])
@@ -138,7 +139,42 @@ arm_l = [NAMEN.index(x) for x in ("Arm.L", "Onderarm.L", "Hand.L")]
 stil[:, 1] += stil[:, arm_l].sum(1)
 stil[:, arm_l] = 0
 W, r = draai(slecht, stil, kapot)
-proef("een arm die niet meebeweegt telt niet als goed", r["gekozen"] == "own" and r["afgevallen"]["copy"] == "a limb without weight", r["rek"])
+proef("een arm die niet meebeweegt telt niet als goed", r["gekozen"] == "own" and r["afgevallen"]["copy"].startswith("does not bend: ") and "Arm.L" in r["afgevallen"]["copy"], (r["afgevallen"]["copy"], r["rek"]))
+# de vier gevallen van keuring E56: fout, en op de rek alleen niet of nauwelijks te zien
+K = lambda *n: [NAMEN.index(x) for x in n]  # noqa: E731
+
+
+def hang(W0, van, naar, deel=1.0):
+    X = W0.copy()
+    X[:, naar] += deel * X[:, van].sum(1)
+    X[:, van] *= 1 - deel
+    return X
+
+
+lui, stijf_been, wissel, knie, elleboog = goed.copy(), stug.copy(), None, goed.copy(), goed.copy()
+for z in "LR":
+    lui = hang(hang(lui, K("Arm." + z, "Onderarm." + z, "Hand." + z), 1, .7), K("Been." + z, "Scheen." + z, "Voet." + z), 0, .7)
+    knie = hang(knie, K("Scheen." + z, "Voet." + z), NAMEN.index("Been." + z))
+    elleboog = hang(elleboog, K("Onderarm." + z, "Hand." + z), NAMEN.index("Arm." + z))
+wissel = stug.copy()
+for x in ("Been", "Scheen", "Voet"):
+    wissel[:, K(x + ".L", x + ".R")] = stug[:, K(x + ".R", x + ".L")]
+for naam, fout_, woorden in (("armen en benen gaan voor 30% mee", lui, ("shoulder", "hip")), ("benen verwisseld", wissel, ("hip Been.L", "knee Scheen.R")),
+                             ("knie buigt niet", knie, ("knee Scheen.L", "knee Scheen.R")), ("elleboog buigt niet", elleboog, ("elbow Onderarm.L", "elbow Onderarm.R"))):
+    W, r = draai(goed, fout_, kapot)
+    proef(f"E56, {naam}: valt af", r["gekozen"] == "own" and W is goed and all(w in r["afgevallen"]["copy"] for w in woorden) and not r["stijf"]["own"],
+          f"rek eigen {r['rek']['own']}, fout {r['rek']['copy']}; {r['afgevallen']['copy']}")
+    W, r = draai(fout_, goed, kapot)
+    proef(f"E56, {naam}: is de eigen manier zo, dan wint de goede", r["gekozen"] == "copy" and "own way did not bend every joint" in drie.regel(r), drie.regel(r))
+W, r = draai(goed, kapot, kapot)
+proef("beide weg: dat staat in de melding", "The other two ways did not work on this model" in drie.regel(r), drie.regel(r))
+proef("alleen de eigen manier bij Smooth, Separate parts of een groot model, en dat wordt gezegd",
+      all(w in drie.regel({"gekozen": "own", "alleen_eigen": drie.alleen_eigen(*x)}) for x, w in (((10, "ON", False), "Separate parts"), ((10, "OFF", False), "Separate parts"), ((10, "AUTO", True), "Smooth"), ((40001, "AUTO", False), "40,001 vertices")))
+      and drie.alleen_eigen(40000, "AUTO", False) == "")
+half = goed.copy()
+half[P[:, 0] > .3] = np.eye(len(NAMEN), dtype=np.float32)[NAMEN.index("Arm.R")] * .3 + .7 * half[P[:, 0] > .3]
+aan, uit_ = (draai(slecht, half, kapot, los_houden=x, alles=True)[1]["W"]["copy"] for x in (True, False))
+proef("Keep left and right apart geldt ook voor de andere manieren", aan[P[:, 0] > .3][:, NAMEN.index("Arm.R")].max() == 0 and uit_[P[:, 0] > .3][:, NAMEN.index("Arm.R")].max() > .2)
 sec, drie.MAX_SEC = drie.MAX_SEC, -1
 
 

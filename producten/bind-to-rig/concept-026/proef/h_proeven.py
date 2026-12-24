@@ -1,5 +1,5 @@
-"""E47: proeven van "Best of three" in Blender zelf, naast f1 tot en met f8 en g1, g2 van F1. Gestart door draai_026.py:
-  <blender> -b --factory-startup --python-exit-code 1 -P h_proeven.py -- <map met click_bind> <h1 .. h8>
+"""E47: proeven van "Try three ways" in Blender zelf, naast f1 tot en met f8 en g1, g2 van F1. Gestart door draai_026.py:
+  <blender> -b --factory-startup --python-exit-code 1 -P h_proeven.py -- <map met click_bind> <h1 .. h9>
 Laatste regel: E34 <versie> <proef> OK, FOUT of NIET GETEST. Test wat een gebruiker kan verliezen: zijn gewichten, meshes en modifiers."""
 import os
 import sys
@@ -35,11 +35,11 @@ def h1():
     f.leeg()
     o, arm = b.mesh("Lijf", b.LIJF), b.rig("Rig", b.MENS)  # alleen het lijf: elk stuk heeft een eigen bot
     voor = sorted(x.name for x in bpy.data.objects), sorted(x.name for x in bpy.data.meshes)
-    r = kern.bind([o], arm, manier="BEST", alles=True)
+    r = kern.bind([o], arm, manier="THREE", alles=True)
     d = r["drie"]
     na = sorted(x.name for x in bpy.data.objects), sorted(x.name for x in bpy.data.meshes)
     W1 = f.alles(o)
-    kern.bind([o], arm, manier="BEST")
+    kern.bind([o], arm, manier="THREE")
     som = {n: float(abs(w.sum(1) - 1).max()) for n, w in d.get("W", {}).items()}
     goed = set(d["rek"]) == {"own", "copy", "parts"} and not d["afgevallen"] and "fout" not in d and voor == na and f.alles(o) == W1 and max(som.values()) < 1e-3
     return goed, f"gekozen {d['gekozen']}, rek {d['rek']}, afgevallen {d['afgevallen']}, tijd {d['sec']}, houdingen {d.get('houdingen')}, fout {d.get('fout')}, opgeruimd {voor == na}"
@@ -52,7 +52,7 @@ def h2():
     bpy.ops.object.click_bind(way="OWN")
     eigen, tekst = f.alles(o), str(bpy.context.window_manager.get("click_bind_last", ""))
     o, arm = f.figuur(False)
-    r = kern.bind([o], arm, manier="BEST", alles=True)
+    r = kern.bind([o], arm, manier="THREE", alles=True)
     namen = [x.name for x in arm.data.bones if x.use_deform and x.name not in r["hulpbotten"]]
     W = r["drie"]["W"]["own"]
     zelfde = all({i: round(float(w), 3) for i, w in enumerate(W[:, j]) if w > 0} == eigen.get(n, {}) for j, n in enumerate(namen))
@@ -91,7 +91,7 @@ def h4():
     """Afbreken (Ctrl+C) midden in de tweede manier: het bestand is precies zoals het was, ook Deform en de oude gewichten."""
     o, arm, voor, terug = _breek(KeyboardInterrupt)
     try:
-        kern.bind([o], arm, manier="BEST")
+        kern.bind([o], arm, manier="THREE")
         return False, "niet afgebroken"
     except KeyboardInterrupt:
         pass
@@ -127,7 +127,7 @@ def h5():
     bpy.ops.ed.undo()
     o = bpy.data.objects["Lijf"]
     terug = f.alles(o) == oud and len(bpy.data.meshes) == 1 and not o.modifiers and len(bpy.data.objects) == 2
-    return ok and "ways and kept" in tekst and "kept Click Bind" not in tekst and slecht_punt < .1 and zwaard and kopie and terug, \
+    return ok and "Used the weights" in tekst and slecht_punt < .1 and zwaard and kopie and terug, \
         f"fout punt nog {slecht_punt}, zwaard {zwaard}, kopie {kopie}, een keer Ctrl+Z {terug}; {tekst[:300]}"
 
 
@@ -143,7 +143,7 @@ def h6():
         ok, tekst = b.knop()
     finally:
         terug()
-    return ok and f.alles(o) == eigen and "Kept Click Bind's own way" in tekst and "slow" not in tekst, tekst[:300]
+    return ok and f.alles(o) == eigen and "Kept Click Bind's own way. The other two ways did not work" in tekst and "slow" not in tekst, tekst[:300]
 
 
 def h7():
@@ -158,7 +158,7 @@ def h7():
     bpy.data.objects.remove(o)
     terug = vervang(MAX_STUKKEN=100)
     try:
-        r = kern.bind([h], arm, manier="BEST", alles=True)
+        r = kern.bind([h], arm, manier="THREE", alles=True)
     finally:
         terug()
     W = r["drie"].get("W", {}).get("parts")
@@ -194,6 +194,29 @@ def h8():
     b.kies(arm, o)
     ok, tekst = b.knop()
     return ok, f"gewrichten goed, {len(botten)} vervormbotten; {tekst[:400]}"
+
+
+def h9():
+    """Instellingen doen nooit stil niets, en na een fout is de selectie terug."""
+    uit = []
+    for k, woord in (({"smooth": 5}, "Smooth was changed: only"), ({"protect_parts": "ON"}, "Separate parts is not on Auto: only"), ({"protect_parts": "OFF"}, "Separate parts is not on Auto: only")):
+        o, arm = f.figuur(False)
+        b.kies(arm, o)
+        bpy.ops.object.click_bind(**k)
+        drie_ = f.alles(o), str(bpy.context.window_manager.get("click_bind_last", ""))
+        o, arm = f.figuur(False)
+        b.kies(arm, o)
+        bpy.ops.object.click_bind(way="OWN", **k)
+        uit.append(drie_[0] == f.alles(o) and woord in drie_[1])
+    o, arm = f.figuur(True)
+    b.kies(arm, o)
+    echt, kern._heat = kern._heat, lambda *a: 1 / 0
+    try:
+        ok, tekst = b.knop()
+    finally:
+        kern._heat = echt
+    terug = not ok and set(bpy.context.selected_objects) == {arm, o} and bpy.context.view_layer.objects.active == arm
+    return all(uit) and terug, f"Smooth, On, Off {uit}, selectie terug na een fout {terug}; {tekst[:200]}"
 
 
 if __name__ == "__main__":

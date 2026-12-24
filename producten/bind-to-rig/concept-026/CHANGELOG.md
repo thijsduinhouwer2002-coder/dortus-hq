@@ -4,10 +4,12 @@ Click Bind for Blender. The newest version is on top.
 
 ## 0.2.6 (concept, not released)
 
-- New: Way, "Best of three" or "Click Bind only". Best of three works out the weights in three ways on temporary copies and keeps the one that stretches least in two test poses. The panel says which way was kept. It takes longer.
-- "Click Bind only" gives the same weights as 0.2.5.
+- New: Way, "Try three ways" or "Click Bind only". Three ways works out the weights in three ways on temporary copies. A way that does not really bend a shoulder, elbow, hip or knee drops out; of the others, the one that stretches least in two test poses is used. The panel says which way was used and why. It takes longer.
+- "Click Bind only" gives the same weights as 0.2.5. That is also what you get, with a line in the panel, when you change Smooth, set Separate parts to On or Off, or bind a mesh of more than 40,000 vertices.
+- The number next to the mouse shows progress. The panel warns before you start when the mesh is large.
 - The pose check finds the real elbow, knee and hand when a limb is split into more bones, as in Rigify rigs. On rigs with one bone per limb nothing changes.
-- Breaking off with Ctrl+C in the console leaves the file as it was.
+- After an error your selection is back.
+- Breaking off with Ctrl+C in the console leaves the file as it was while Click Bind is calculating. During the last step, when the weights are written, it does not.
 
 ## 0.2.5 (24 Dec 2026)
 
@@ -17,6 +19,7 @@ Click Bind for Blender. The newest version is on top.
 - A mesh that also follows another rig, such as a face rig, keeps following it, and Click Bind tells you. If the two rigs share only some bone names, it stops and explains how to keep both.
 - A mesh linked from another file is refused, with the steps to fix it. Before, its new weights were gone after reopening the file.
 - Only a selected rig is used. Before, a rig you clicked earlier could be used by mistake.
+- A character that is already on its rig stays exactly where it is, so binding twice gives exactly the same weights, also on a rotated rig.
 - Characters without old weights get the same weights as in 0.2.4.
 
 ## 0.2.4 (23 Dec 2026)

@@ -32,7 +32,7 @@ def proef(naam, goed, extra=""):
 
 
 with tempfile.TemporaryDirectory() as uit:
-    a = N(uit=uit, code="c", hp=False, wolk=WOLK, nieuw=None)
+    a = N(uit=uit, code="c", hp=False, wolk=WOLK, nieuw=None, streng=False)
     d.bevroren = lambda: "c"
     lijst, bron = [], os.path.join(WOLK, "surface-heat-2312")
     sys.path.insert(0, bron)
@@ -45,7 +45,7 @@ with tempfile.TemporaryDirectory() as uit:
         eigen = dict(r.get("click_bind_024") or r["click_bind"])
         man = {"eigen": eigen, "copy": dict(r["voxelkopie"]), "parts": dict(r["splitsen"])}
         for v in man.values():
-            v["keuze_rek_pct"] = v["rek_max_pct"]
+            v["keuze_rek_pct"], v["stijf"] = v["rek_max_pct"], []
         k = min(man, key=lambda q: 1e9 if maat.mislukt(man[q]) else man[q]["rek_max_pct"])
         u["routes"] = {"automatisch": r["automatisch"], **man, "click_bind": dict(man[k], gekozen=k, tijd_s=sum(v["tijd_s"] for v in man.values()))}
         u["code"] = "c"
@@ -62,6 +62,11 @@ with tempfile.TemporaryDirectory() as uit:
     with contextlib.redirect_stdout(buf):
         proef_rc = d.oordeel(lijst, a)
     proef("een figuur mist: geen oordeel", proef_rc == 2)
+    a.streng, buf = True, io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        proef_rc = d.oordeel(lijst, a)
+    proef("--streng: dat figuur telt als mislukt en er is een besluit", proef_rc in (0, 1) and "98 figuren." in buf.getvalue() and "'click_bind': 5" in buf.getvalue(), proef_rc)
+    a.streng = False
     a.wolk, a.nieuw = None, "x"
     with contextlib.redirect_stdout(buf):
         proef("nieuwe figuren: te weinig is geen oordeel", d.oordeel(lijst[:5], a) == 2)
@@ -92,15 +97,17 @@ with tempfile.TemporaryDirectory() as uit:
     from click_bind import drie  # noqa: E402
     W1 = np.eye(14, dtype=np.float32)[np.repeat(np.arange(14), 30)]
     W2 = .7 * W1 + .3 * np.roll(W1, 1, axis=1)
+    W2 = W2.astype(np.float32)
     geschreven = {}
 
     def nepbind(objs, a_, manier, alles):
+        assert manier == "THREE"
         for x in a_.data.bones:
             x.use_deform = x.name != "IK_x"
         echt = drie._dichte_kopie, drie._losse_delen
         drie._dichte_kopie, drie._losse_delen = (lambda *a: W1.copy()), (lambda *a: 1 / 0)
         try:
-            kl, r = drie.beste([(objs[0], W2.astype(np.float32))], a_, mee, 1.6, (), alles)
+            kl, r = drie.beste([(objs[0], W2.astype(np.float32))], a_, mee, 1.6, (), False, alles)
         finally:
             drie._dichte_kopie, drie._losse_delen = echt
             for x in a_.data.bones:
@@ -119,7 +126,7 @@ with tempfile.TemporaryDirectory() as uit:
     print({k: v for k, v in info.items() if k in ("gekozen", "afgevallen", "scheiding_min_graden", "te_dicht", "houdingen")})
     print({k: (v["fout_pct"], v["rek_max_pct"], v["keuze_rek_pct"], v["tijd_s"]) for k, v in m26.KEUS.items() if k != "_gratis"})
     proef("meetscript: alleen eigen en copy, deling door nul valt af", set(m26.KEUS) == {"eigen", "copy"} and "ZeroDivision" in info["afgevallen"]["parts"])
-    proef("meetscript: gewichten van de maker geven nul fout, houdingen gescheiden", m26.KEUS["copy"]["fout_pct"] == 0 and info["te_dicht"] == [] and info["scheiding_min_graden"] >= 25)
+    proef("meetscript: gewichten van de maker geven nul fout, houdingen gescheiden", m26.KEUS["copy"]["fout_pct"] == 0 and info["te_dicht"] == [] and info["maker_stijf"] == [] and m26.KEUS["copy"]["elleboog_fout_pct"] == 0 and info["scheiding_min_graden"] >= 25)
     np.savez_compressed(os.path.join(uit, "x.npz"), **m26.NPZ)
     with np.load(os.path.join(uit, "x.npz")) as z:
         proef("npz: alles erin, zonder pickle te lezen", {"W_own", "W_copy", "P", "randen", "W0", "M", "namen", "kop", "staart", "ouder", "hoogte"} <= set(z.files) and z["W_own"].shape == (n, 15) and len(z["ouder"]) == 15, sorted(z.files))

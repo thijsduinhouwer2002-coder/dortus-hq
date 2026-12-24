@@ -1,9 +1,11 @@
-# Click Bind 0.2.6 "Best of three" (concept van E47, nog nooit in Blender gedraaid)
-Kopie van concept-025 (24 dec 06:50, zip 5ed81ff7). Niet uitbrengen en niet noemen in teksten zolang `GRENS.md` niet gehaald is.
-- `click_bind/drie.py`: drie manieren (eigen kern, dichte voxelkopie, losse delen met Automatic Weights), kleinste rek in twee keuzehoudingen wint.
+# Click Bind 0.2.6 "Try three ways" (concept van E47)
+Op basis van concept-025, zip 571f574c (24 dec 07:59). Een eerdere versie draaide 17 proeven in Blender 5.3: 16 goed, f2 fout (hersteld in 0.2.5 en hier overgenomen). Deze versie nog niet. Niet uitbrengen en niet noemen in teksten zolang `GRENS.md` niet gehaald is.
+- `click_bind/drie.py`: drie manieren (eigen kern, dichte voxelkopie, losse delen met Automatic Weights), een manier die een schouder, elleboog, heup of knie niet echt laat buigen valt af, van de rest wint de kleinste rek in twee keuzehoudingen.
+  - Grenzen van die gewichtscontrole: 35% bij schouder en heup, 50% bij elleboog en knie, en minstens de helft van wat de beste manier daar geeft. IJking (`../proef-beste-van/proef_gewrichten.py`, 27 figuren op de HP, 208 gewrichten): gewichten van de makers zelf 0,40 en 0,57 of hoger, geen enkele valt af; 467 keer met opzet stuk gemaakt, alle 467 gevangen.
+  - Boven 40.000 punten alleen de eigen manier: in de oude telling van de 98 zijn dat 5 figuren en blijft 57 bruikbaar 57, terwijl de eigen manier op de HP bij 34.000 punten al 117 s duurde.
 - `click_bind/skelet.py`: vindt het echte gewricht als een ledemaat uit meer botten bestaat (Rigify, CloudRig-achtig). Alleen voor de houdingen.
 - `kern.py` roept `drie.py` aan nadat de eigen gewichten klaar zijn en voordat er iets van de gebruiker verandert. Bewaren en schrijven zijn die van 0.2.5.
-- `kern.bind(objs, arm)` zonder meer geeft de eigen manier; de knop geeft `manier="BEST"` door.
+- `kern.bind(objs, arm)` zonder meer geeft de eigen manier; de knop geeft `manier="THREE"` door.
 
 ## Draaien
 - Alles op de HP: `python -B -X utf8 draai_026.py --wacht` (rooktest in 5.3 en 4.2, dan de 20 van M27, dan de noodrem). Uitvoer: `dortus-uitgaven/bindmeting-026/`.

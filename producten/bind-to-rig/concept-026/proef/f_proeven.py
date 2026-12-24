@@ -129,9 +129,13 @@ def f2():
     o, arm = figuur(True)
     ok, tekst = b.knop()
     na = alles(o)
-    vast = na.get("weapon_socket.R") == dict.fromkeys(zwaard, .995) and not any(i in g for n, g in na.items() if n != "weapon_socket.R" for i in zwaard)
+    socket = na.get("weapon_socket.R", {})  # b.groep rondt af op 3 cijfers, dus 32-bits gewichten vergelijken eerlijk
+    anders = {n: len(x) for n, x in ((n, [i for i in g if i in zwaard]) for n, g in na.items() if n != "weapon_socket.R") if x}
+    vast = socket == dict.fromkeys(zwaard, .995) and not anders
     ik = "IK_voet.L" not in na and "IK_voet.L" in o.vertex_groups
-    return ok and rest(na) == lijf and vast and ik, f"zwaard aan socket en alleen het zwaard {vast}, stuurbot los en groep er nog {ik}, rest gelijk {rest(na) == lijf}; {tekst[:300]}"
+    return ok and rest(na) == lijf and vast and ik, f"zwaard aan socket en alleen het zwaard {vast}, stuurbot los en groep er nog {ik}, rest gelijk {rest(na) == lijf}" + (
+        "" if vast else f"; gevonden: {len([i for i in socket if i in zwaard])} van {BUIS} zwaardpunten op de socket met {sorted(set(socket.values()))[:6]}, "
+        f"{len([i for i in socket if i not in zwaard])} andere punten op de socket, zwaardpunten in andere groepen {anders}") + f"; {tekst[:300]}"
 
 
 def tweede(botten, naam="OudeRig", oud=False):

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E47c-20261224T071502",
+   "namespace": "dortus",
+   "value": "Click Bind 0.2.6: een regel uit een keuring eerst ijken op gewichten van makers; alle punten bij een bot rekent jassen en romp mee, het midden van het ledemaat niet",
+   "tags": [
+    "E47c"
+   ],
+   "createdAt": 1798096503374,
+   "updatedAt": 1798096503374
+  }
+ ]
+}

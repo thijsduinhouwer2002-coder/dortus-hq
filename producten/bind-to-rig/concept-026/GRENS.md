@@ -1,10 +1,12 @@
-# Click Bind 0.2.6 "Best of three": de grens, vastgelegd voor de meting
-Opgeschreven door E47 op do 24 dec 2026 om 07:16:14 (NL). Op dat moment had deze code nog nooit in Blender gedraaid en was geen enkel figuur ermee gemeten. **Na dit moment niet meer veranderen.**
-Bevroren code, vingerafdruk van `click_bind/`: 6acc3194bdffad8e6c965d94198da796a8b709fa4bbc8ea5add5e994fd3ae539. Het meetprogramma weigert andere code.
+# Click Bind 0.2.6 "Try three ways": de grens, vastgelegd voor de meting
+De grenswaarden zijn opgeschreven door E47 op do 24 dec 2026 om 07:16 (NL) en sindsdien niet veranderd. **Na de eerste meting niets meer veranderen.**
+**Bevroren om 08:13:43 (NL).** Vingerafdruk van `click_bind/`, `draai_026.py` (daar staan de grenswaarden in), `meet_026.py` en `scheiding.py` samen: 391341ad849b0235a76316da87e609cd9280e9a702b26190e32707d58be21f3f. Het meetprogramma weigert andere code.
+Vervangt de vingerafdruk van 07:16 (begon met 6acc3194, alleen `click_bind/`). Reden: keuring E56 (keuze te misleiden, instellingen die stil niets deden, tijd) en twee herstellingen uit 0.2.5. Op dat moment was **geen enkel figuur gemeten**; wel had de rooktest 17 proeven gedraaid in Blender 5.3, zonder meting tegen een maker.
 Maat: `maat.py` van M27, niet veranderd. Vergeleken wordt met **0.2.5**, dus met de eigen manier uit dezelfde rekenbeurt (rekent hetzelfde als 0.2.4).
 
 ## Wat ik al wist toen ik dit opschreef
 Uit oude uitslagen van dezelfde 98, met de rek in de meethouding zelf: 57 bruikbaar tegen 45, 31 dichterbij en 5 verder, Surface Heat 59 / 5 / 34 tegen 44 / 5 / 49. De 98 zijn dus **niet blind**. Daarom bestaat deel B. Nieuw en ongemeten zijn: kiezen in andere houdingen, de eigen handen die blijven, en onze eigen uitvoering van de twee andere manieren.
+Niet blind gekozen, voor het bevriezen: een derde keuzehouding (voorover) is weggehaald na een proef op 10 figuren, en de grenzen van de gewichtscontrole (35 en 50%) zijn gekozen op de makersgewichten van 27 figuren van de HP. In beide groepen zitten figuren uit de 98 en de 20. Boven 40.000 punten rekent alleen de eigen manier: 5 van de 98, gekozen op de oude tijden en uitslagen.
 
 ## Deel A: de 98 figuren van het cloudproject. Alle vier nodig
 1. **Bruikbaar bij minstens 53**, en minstens 7 meer dan 0.2.5. 53 is een meer dan de 52 die een klant haalt door alle vier gratis wegen zelf te proberen. De 60 van E45 en E47 gold voor 0.3; met deze drie manieren was 57 het hoogst haalbare.
@@ -22,9 +24,11 @@ Minder bruikbaar dan 0.2.5, of vaker verder weg dan dichterbij: eerst uitzoeken,
 
 ## Gescheiden houdingen
 Meten: linkerarm omhoog, rechterdij naar voren, knie terug (M27). Kiezen: armen naar voren met gebogen ellebogen, en benen uit elkaar. Staat een meetbot in een keuzehouding minder dan 25 graden van de meethouding, dan telt dat figuur niet mee en is er geen oordeel tot het is uitgezocht.
+**Telt een figuur na een herhaling van het meetscript nog steeds niet mee, om welke reden ook, dan telt het als niet bruikbaar en niet dichterbij** (`--oordeel --streng`).
+Los gemeld, buiten de grens: de elleboogproef. De meethouding van M27 buigt geen elleboog en zag een stijve elleboog als 0% fout.
 
 ## Gevolg
 - Alles gehaald: 0.2.6 mag naar keuring. "Beter dan gratis" zeggen mag alleen als 3 minstens 59 is (60%) en deel B is gehaald.
 - Iets niet gehaald: 0.2.6 komt niet uit, 0.2.5 blijft, geen tweede poging op deze figuren en geen bijstelling na het zien van een uitslag.
-- Vastlopen, weigeren of langer dan 15 minuten telt als niet bruikbaar en niet dichterbij. Een kapot meetscript mag over, met dezelfde code.
+- Vastlopen, weigeren of langer dan 15 minuten telt als niet bruikbaar en niet dichterbij. Een kapot meetscript mag over: `click_bind/` en de grenswaarden blijven gelijk, en de nieuwe vingerafdruk komt hier met tijd en reden bij.
 - Staat los van 0.3: de grens in `concept-030/GRENS.md` verandert niet.

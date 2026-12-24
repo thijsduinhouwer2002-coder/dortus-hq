@@ -1,9 +1,11 @@
-"""Click Bind: best of three. The own weights are ready first. Two other ways are worked out on temporary copies in the
-scene, never on the user's meshes, and the way that stretches the character least in two test poses is kept:
+"""Click Bind: try three ways. The own weights are ready first. Two other ways are worked out on temporary copies in the
+scene, never on the user's meshes:
   own    Click Bind's own weights (kern.py)
   copy   heat weighting on one closed voxel copy of everything together, sent back to the nearest point
   parts  heat weighting on every loose part by itself
-A way that fails, leaves vertices empty or takes too long drops out. Then the own weights stay.
+A way drops out if it fails, leaves vertices empty, takes too long, or does not really bend a shoulder, elbow, hip or
+knee: skin that stays behind does not stretch either. Of the ways that are left, the one that stretches the character
+least in two test poses is used. If none is left, the own weights stay.
 The test poses here are only used to choose. The pose check with its warnings (posecontrole.py) uses other poses."""
 import time
 
@@ -13,17 +15,24 @@ from mathutils import Vector
 
 from . import posecontrole as _pose
 from . import skelet as _skelet
+from .botten import _kanten
 from .huid import DOEL_VLAKKEN, stukken
 
 EIGEN, KOPIE, LOS = "own", "copy", "parts"
-NAAM = {EIGEN: "Click Bind's own way", KOPIE: "one closed copy of the whole character", LOS: "every loose part by itself"}
+ZIN = {EIGEN: "Kept Click Bind's own way", KOPIE: "Used the weights from a temporary closed copy", LOS: "Used the weights of each loose part by itself"}
 TIJDELIJK = "cb_try"
 MAX_SEC = 30.0          # a way that needs longer than this drops out (checked between steps, a step itself cannot stop)
+MAX_PUNTEN = 40000      # above this many vertices only the own way: the wait gets too long, and the other ways rarely help
+GROOT = 20000           # from here the panel says that Blender will not respond for a while
+MAX_DEEL = 25000        # one loose part with more vertices than this cannot be stopped halfway: drop out
 MAX_STUKKEN = 2000      # more loose parts than this: weld first, still more: drop out
 GROEP_STUKKEN, GROEP_PUNTEN = 60, 6000  # loose parts weighted in one go
 FIJNHEID = 150          # voxel size of the closed copy = height / FIJNHEID
 LEEG = 0.01             # a way with a larger share of vertices without weight drops out
-MIN_DEEL = 0.25         # a way that gives a limb less than this share of the weight another way gives it drops out
+KERN, MIN_KERN = 0.4, 4  # joints: of the vertices around a limb, this share closest to the bone counts, and at least so many
+MIN_BOVEN = 0.35        # shoulder and hip: least share of the weight on the bones below (hand-made weights: 0.40 and up)
+MIN_ONDER = 0.5         # elbow and knee (hand-made weights: 0.57 and up)
+NAAST = 0.5             # and at least this share of what the best of the ways gives there
 HOEK_ARM, HOEK_ELLEBOOG, HOEK_BEEN = 60, 60, 35
 
 
@@ -148,6 +157,8 @@ def _losse_delen(P, F, arm, botten, klok):
         delen = _verdeel(len(Q), G)
         if not delen or len(delen) > MAX_STUKKEN:
             continue
+        if len(delen[0][0]) > MAX_DEEL:
+            raise ValtAf("a loose part is too large")
         W = np.zeros((len(Q), len(botten)), dtype=np.float32)
         while delen:
             groep, punten = [], 0
@@ -173,14 +184,13 @@ def _losse_delen(P, F, arm, botten, klok):
 
 # ---------------------------------------------------------------- choose
 def houdingen(arm, botten, hoogte):
-    """[(name, {bone: rotation}, bones that must carry weight)]. Two poses that the pose check does not use: arms
+    """[(name, {bone: rotation})]. Two poses that the pose check does not use: arms
     forward with bent elbows, and legs apart. A pose for a limb this rig does not have is left out."""
     arm = _skelet.beweegt_als(arm)
     mw = arm.matrix_world
     led, voor = _pose.ledematen(arm, botten, hoogte, gedeeld=True), _pose._voor(arm)
     links, op = Vector((0, 0, 1)).cross(voor), Vector((0, 0, 1))
     kop = lambda b: mw @ b.head_local  # noqa: E731
-    onder = lambda bs: {c.name for b in bs for c in [b, *b.children_recursive]} & set(botten)  # noqa: E731
     uit = []
     armen, benen = [kt for _s, kt in led["arm"]], [kt for _s, kt in led["been"]]
     armen = _skelet.voorbij_schouder(armen, lambda b: _pose._hand(b, botten), hoogte, mw)
@@ -190,7 +200,7 @@ def houdingen(arm, botten, hoogte):
             hand = rest[0] if rest else _pose._hand(el, botten)
             eigen[boven.name] = _pose._draai(kop(boven), kop(el), voor, HOEK_ARM)
             eigen[el.name] = _pose._draai(kop(el), kop(hand) if hand is not None else mw @ el.tail_local, op, HOEK_ELLEBOOG)
-        uit.append(("arms forward", eigen, [onder([kt[0]]) for kt in armen]))
+        uit.append(("arms forward", eigen))
     if len(benen) > 1:
         mid = sum((kop(kt[0]) for kt in benen[1:]), kop(benen[0][0])) / len(benen)
         eigen = {}
@@ -198,8 +208,63 @@ def houdingen(arm, botten, hoogte):
             d = kop(dij) - mid
             zij = 1 if d.x * links.x + d.y * links.y + d.z * links.z >= 0 else -1
             eigen[dij.name] = _pose._draai(kop(dij), kop(knie), links * zij, HOEK_BEEN)
-        uit.append(("legs apart", eigen, [onder([kt[0]]) for kt in benen]))
+        uit.append(("legs apart", eigen))
     return uit
+
+
+def _gewrichten(arm, botten, hoogte):
+    """[(name, bone below the joint, next bone down the limb or None, least share)] for shoulders, elbows, hips and knees."""
+    mw = arm.matrix_world
+    led, uit = _pose.ledematen(arm, botten, hoogte, gedeeld=True), []
+    armen = _skelet.voorbij_schouder([kt for _s, kt in led["arm"]], lambda b: _pose._hand(b, botten), hoogte, mw)
+    for namen, kts in ((("shoulder", "elbow"), armen), (("hip", "knee"), [kt for _s, kt in led["been"]])):
+        for boven, onder, *rest in kts:
+            eind = rest[0] if rest else _pose._hand(onder, botten)
+            uit.append((f"{namen[0]} {boven.name}", boven, onder, MIN_BOVEN))
+            uit.append((f"{namen[1]} {onder.name}", onder, eind, MIN_ONDER))
+    return uit
+
+
+def gewrichtspunten(P, arm, botten, hoogte):
+    """[(name, vertices, columns, least share)]. For each joint the vertices that surely belong to the limb below it: a
+    bone of that piece is the nearest bone, they lie around the middle of the piece, and of those only the ones closest
+    to the bone. So a coat, a belt or the torso next to a hip does not count. The columns are all bones that move along."""
+    arm = _skelet.beweegt_als(arm)
+    mw, idx = arm.matrix_world, {n: j for j, n in enumerate(botten)}
+    plek = lambda p: np.array((mw @ p)[:])  # noqa: E731
+    dichtst, bij = np.full(len(P), np.inf), np.full(len(P), -1)
+    for n, j in idx.items():  # a bone runs to its children; the tail can point anywhere after an import
+        b = arm.data.bones[n]
+        k = plek(b.head_local)
+        for s in [plek(c.head_local) for c in b.children if c.name in idx] or [plek(b.tail_local)]:
+            t = np.clip((P - k) @ (s - k) / max(float((s - k) @ (s - k)), 1e-18), 0, 1)
+            d = np.linalg.norm(P - k - t[:, None] * (s - k), axis=1)
+            m = d < dichtst
+            dichtst[m], bij[m] = d[m], j
+    uit = []
+    for naam, b, volgende, minst in _gewrichten(arm, botten, hoogte):
+        onder = {c.name for c in [b, *b.children_recursive]} & set(idx)
+        verder = {c.name for c in [volgende, *volgende.children_recursive]} if volgende is not None else set()
+        k, s = plek(b.head_local), plek(volgende.head_local if volgende is not None else b.tail_local)
+        t = (P - k) @ (s - k) / max(float((s - k) @ (s - k)), 1e-18)
+        d = np.linalg.norm(P - k - t[:, None] * (s - k), axis=1)
+        # a coarse model may only have vertices at the joints: then those at the lower end, whatever bone below is nearest
+        for randen, wie in (((.3, .5, .7, .9), onder - verder), ((.5, 1.1), onder)):
+            eigen = np.isin(bij, [idx[n] for n in wie])
+            kies = [np.flatnonzero(eigen & (t >= a) & (t < z)) for a, z in zip(randen, randen[1:])]
+            punten = np.concatenate([q[d[q] <= np.quantile(d[q], KERN)] for q in kies if len(q)] or [np.zeros(0, dtype=np.int64)])
+            if len(punten) >= MIN_KERN:
+                uit.append((naam, punten, [idx[n] for n in sorted(onder)], minst))
+                break
+    return uit
+
+
+def buigt_niet(Ws, gewrichten):
+    """{way: joints that do not really bend}. Ws: {way: weights}. A joint bends if the limb below it hangs on the bones
+    below it: for a fixed share at least, and not much less than in the way that does it best."""
+    deel = {n: [float(W[p][:, k].sum(axis=1).mean()) for _naam, p, k, _m in gewrichten] for n, W in Ws.items()}
+    best = [max(x) for x in zip(*deel.values())]
+    return {n: [f"{g[0]} {100 * x:.0f}%" for x, g, m in zip(d, gewrichten, best) if x < max(g[3], NAAST * m)] for n, d in deel.items()}, deel
 
 
 def rek(P, E, W, arm, botten, hoogte, hs):
@@ -207,7 +272,7 @@ def rek(P, E, W, arm, botten, hoogte, hs):
     arm = _skelet.beweegt_als(arm)
     H, l0 = np.concatenate([P, np.ones((len(P), 1))], axis=1), np.linalg.norm(P[E[:, 0]] - P[E[:, 1]], axis=1)
     som, uit = W.sum(axis=1, keepdims=True), []
-    for _naam, eigen, _moet in hs:
+    for _naam, eigen in hs:
         M = _pose._bot_matrices(arm, botten, eigen)
         Q = np.zeros_like(P)
         for j in np.flatnonzero(W.max(axis=0) > 0):
@@ -230,7 +295,30 @@ def _handen_houden(W, eigen, P, arm, botten, handen):
     return W.astype(np.float32)
 
 
-def beste(klaar, arm, botten, hoogte, handen=(), alles=False):
+def _links_rechts(W, P, arm, botten):
+    """Keep left and right apart, the same rule as in kern.py: a vertex clearly on one side gets no weight from bones on
+    the other side, if some weight is left."""
+    kant, mid, marge = _kanten(arm, botten)
+    inv = np.array(arm.matrix_world.inverted())
+    x = P @ inv[0, :3] + inv[0, 3] - mid
+    zij = np.where(x > marge, 1, np.where(x < -marge, -1, 0))
+    Wn = np.where((zij[:, None] * kant[None, :]) < 0, 0, W)
+    return np.where(Wn.sum(axis=1, keepdims=True) > 1e-6, Wn, W).astype(np.float32)
+
+
+def alleen_eigen(punten, delen, glad_anders):
+    """Why only the own way is used, in words for the panel, or "" to try all three. A setting that only works in the own
+    way must not be ignored without a word."""
+    if delen != "AUTO":
+        return "Separate parts is not on Auto"
+    if glad_anders:
+        return "Smooth was changed"
+    if punten > MAX_PUNTEN:
+        return f"Large mesh, {punten:,} vertices"
+    return ""
+
+
+def beste(klaar, arm, botten, hoogte, handen=(), los_houden=True, alles=False, melden=lambda deel: None):
     """klaar: [(object, own weights)]. Returns the same list with the weights of the way that stretches least, and a
     report. handen: [(bone, middle, radius)] of the hands with a finer skin. alles: also put every matrix in the report."""
     from . import kern
@@ -240,13 +328,13 @@ def beste(klaar, arm, botten, hoogte, handen=(), alles=False):
     r = {"gekozen": EIGEN, "rek": {}, "sec": {}, "afgevallen": {}}
     hs = houdingen(arm, botten, hoogte)
     r["houdingen"] = [h[0] for h in hs]
-    if not hs and not alles:  # no arms or legs found: nothing to choose with, so do not make the user wait
+    if not hs:  # no arms or legs found: nothing to choose with, so do not make the user wait
         r["afgevallen"] = {n: "no limbs found" for n in (KOPIE, LOS)}
         return klaar, r
     P, F, E = _figuur(objs)
     W = {EIGEN: eigen}
     voor_o, voor_m = {o.as_pointer() for o in bpy.data.objects}, {m.as_pointer() for m in bpy.data.meshes}
-    for naam, doe in ((KOPIE, _dichte_kopie), (LOS, _losse_delen)):
+    for nr, (naam, doe) in enumerate(((KOPIE, _dichte_kopie), (LOS, _losse_delen))):
         t = time.perf_counter()
 
         def klok():
@@ -257,6 +345,8 @@ def beste(klaar, arm, botten, hoogte, handen=(), alles=False):
             leeg = w.sum(axis=1) <= 1e-6
             if leeg.mean() > LEEG:
                 raise ValtAf(f"{100 * leeg.mean():.1f}% of the vertices without weight")
+            if los_houden:
+                w = _links_rechts(w, P, arm, botten)
             w = kern.beperk(w)
             w[leeg] = eigen[leeg]
             W[naam] = kern.beperk(_handen_houden(w, eigen, P, arm, botten, handen))
@@ -265,18 +355,18 @@ def beste(klaar, arm, botten, hoogte, handen=(), alles=False):
         finally:  # also when the user breaks it off
             _opruimen(voor_o, voor_m)
             r["sec"][naam] = round(time.perf_counter() - t, 2)
+        melden(0.45 * (nr + 1))
     per = {n: rek(P, E, w, arm, botten, hoogte, hs) for n, w in W.items()}
     r["rek_per_houding"] = {n: [round(x, 4) for x in v] for n, v in per.items()}
     r["rek"] = {n: round(max(v, default=0.0), 4) for n, v in per.items()}
-    # an arm without weight does not move, so it does not stretch either: that is not a good way
-    kol = [[botten.index(n) for n in s] for _h, _e, moet in hs for s in moet if s]
-    draagt = {n: np.array([w[:, k].sum() for k in kol]) for n, w in W.items()}
-    meest = np.max(list(draagt.values()), axis=0) if kol else 0
-    goed = [n for n in W if hs and (not kol or (draagt[n] >= MIN_DEEL * meest).all())
-            and (n != EIGEN or (eigen.sum(axis=1) <= 1e-6).mean() <= LEEG)]
+    # skin that stays behind does not stretch: a way must really bend every joint
+    gewrichten = gewrichtspunten(P, arm, botten, hoogte)
+    r["stijf"], deel = buigt_niet(W, gewrichten)
+    r["gewrichten"] = {n: {g[0]: round(x, 3) for g, x in zip(gewrichten, d)} for n, d in deel.items()}
+    goed = [n for n in W if hs and not r["stijf"][n] and (n != EIGEN or (eigen.sum(axis=1) <= 1e-6).mean() <= LEEG)]
     for n in W:
         if n not in goed and n != EIGEN:
-            r["afgevallen"][n] = "a limb without weight"
+            r["afgevallen"][n] = ("does not bend: " + ", ".join(r["stijf"][n]))[:200]
     if goed:
         r["gekozen"] = min(goed, key=lambda n: max(per[n]))  # equal: the own way comes first
     r["goed"] = goed
@@ -290,14 +380,17 @@ def beste(klaar, arm, botten, hoogte, handen=(), alles=False):
 
 
 def regel(r):
-    """One line for the panel: which way won, in plain words. Empty if there was nothing to choose from."""
-    goed, g = r.get("goed") or [], r.get("gekozen")
+    """One line for the panel: which way was used, in plain words."""
+    g, goed = r.get("gekozen"), r.get("goed") or []
     if g is None:
         return ""
-    if len(goed) < 2 and g == EIGEN:
-        return f"Kept {NAAM[EIGEN]}"
-    t = f"{r['rek'][g] * 100:.0f}% of the height"
-    if g != EIGEN and EIGEN in goed:
-        t += f", {NAAM[EIGEN]} {r['rek'][EIGEN] * 100:.0f}%"
-    n = len(r["rek"])
-    return f"Tried {n} ways and kept {NAAM[g]}: it stretched least in the test poses ({t})"
+    if r.get("alleen_eigen"):
+        return f"{r['alleen_eigen']}: only Click Bind's own way was used"
+    if not r.get("rek"):
+        return "Only Click Bind's own way was used" + (": no arms or legs found to test the other two" if "fout" not in r else "")
+    if goed in ([], [EIGEN]):
+        return f"{ZIN[EIGEN]}. The other two ways did not work on this model"
+    pct = lambda n: f"{r['rek'][n] * 100:.0f}%"  # noqa: E731
+    eigen = "" if g == EIGEN else f", Click Bind's own way {pct(EIGEN)}" if EIGEN in goed else ". Click Bind's own way " + ("did not bend every joint" if r["stijf"].get(EIGEN) else "left vertices without weight")
+    waarom = "least stretch of the ways that bend every joint" if len(goed) > 1 else "the only way that worked"
+    return f"Tried 3 ways. {ZIN[g]}: {waarom} ({pct(g)} of the height" + (f"{eigen})" if not eigen.startswith(".") else f"){eigen}")

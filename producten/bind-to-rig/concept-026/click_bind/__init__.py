@@ -1,5 +1,7 @@
 """Click Bind: bind a character to its rig, also where Automatic Weights fails
 ("Bone Heat Weighting: failed to find solution for one or more bones")."""
+import textwrap
+
 import bpy
 
 from . import controle, drie, hulp, kern
@@ -87,13 +89,14 @@ def melding(r, n_meshes, fijn_aan=True):
 
 
 DELEN_UITLEG = "A separate part (arm, helmet, tunic) only gets weight from the bones inside it, plus a narrow blend at its joints"
-DELEN_KEUZES = [("AUTO", "Auto", "On when the arms are separate parts from the body (modular and low-poly characters)"),
+DELEN_KEUZES = [("AUTO", "Auto", "On when the arms are separate parts from the body (modular and low-poly characters). Only for Click Bind's own way"),
                 ("ON", "On", "Always keep separate parts on their own bones"),
                 ("OFF", "Off", "Weights straight from the shared skin, as in version 0.1")]
 
 
 WEG_UITLEG = "How Click Bind gets the weights"
-WEGEN = [("BEST", "Best of three", "Work out the weights in three ways on temporary copies and keep the one that stretches least in two test poses. Takes longer"),
+WEGEN = [("THREE", "Try three ways", "Work out the weights in three ways on temporary copies. Of the ways that bend every joint, use the one that stretches least in two test poses. "
+          "Takes longer, also when you change a setting afterwards. Smooth and Separate parts only change Click Bind's own way, so with those changed only that way is used"),
          ("OWN", "Click Bind only", "Only Click Bind's own way, the same weights as in version 0.2.5")]
 
 
@@ -103,10 +106,10 @@ class CLICKBIND_OT_bind(bpy.types.Operator):
     bl_label = "Click Bind: bind to rig"
     bl_options = {"REGISTER", "UNDO"}
 
-    smooth: bpy.props.IntProperty(name="Smooth", description="Smoothing passes on the weights", default=3, min=0, max=20)
+    smooth: bpy.props.IntProperty(name="Smooth", description="Smoothing passes on the weights of Click Bind's own way. Changed from 3: only that way is used", default=3, min=0, max=20)
     fine_hands: bpy.props.BoolProperty(name="Fine hands", description="Separate finer skin around each hand, so fingers bend on their own", default=True)
     keep_apart: bpy.props.BoolProperty(name="Keep left and right apart", description="Vertices clearly left of the middle get no weight from right-side bones, and the other way round (stops one leg pulling the other)", default=True)
-    way: bpy.props.EnumProperty(name="Way", description=WEG_UITLEG, items=WEGEN, default="BEST")
+    way: bpy.props.EnumProperty(name="Way", description=WEG_UITLEG, items=WEGEN, default="THREE")
     protect_parts: bpy.props.EnumProperty(name="Separate parts", description=DELEN_UITLEG, items=DELEN_KEUZES, default="AUTO")
 
     @classmethod
@@ -127,12 +130,22 @@ class CLICKBIND_OT_bind(bpy.types.Operator):
         if p:
             self.report({"ERROR"}, "Click Bind: nothing changed. " + "; ".join(p))
             return {"CANCELLED"}
+        actief, gekozen, wm = context.active_object, list(context.selected_objects), context.window_manager
+        klok = None if bpy.app.background else lambda deel: wm.progress_update(int(100 * deel))
+        if klok:  # the number next to the mouse: Blender does not respond while it calculates
+            wm.progress_begin(0, 100)
         try:
             r = kern.bind(meshes, arm, glad_keer=self.smooth, handen_fijn=self.fine_hands, los_houden=self.keep_apart,
-                          delen=self.protect_parts, manier=self.way)
+                          delen=self.protect_parts, manier=self.way, melden=klok)
         except Exception as e:  # noqa: BLE001  show the user what went wrong
+            kern._alleen(actief or arm, *gekozen)  # same selection as before
+            if actief is not None and actief not in gekozen:
+                actief.select_set(False)
             self.report({"ERROR"}, f"Click Bind failed: {e}")
             return {"CANCELLED"}
+        finally:
+            if klok:
+                wm.progress_end()
         regels, waarschuwing = melding(r, len(meshes), self.fine_hands)
         self.report({"WARNING"} if waarschuwing else {"INFO"}, ". ".join(regels))
         context.window_manager["click_bind_last"] = "|".join(regels)
@@ -186,6 +199,10 @@ class CLICKBIND_PT_panel(bpy.types.Panel):
             for deel in uitleg.split(". "):
                 col.label(text=deel)
         col.label(text=f"Meshes: {len(meshes)} selected", icon="MESH_DATA")
+        punten = sum(len(o.data.vertices) for o in meshes)
+        if punten >= drie.GROOT:
+            col.label(text=f"Large mesh ({punten:,} vertices)", icon="TIME")
+            col.label(text="Blender will not respond for a while")
         rij = col.row(align=True)
         rij.label(text="Way")
         rij.prop(context.window_manager, "click_bind_way", text="")
@@ -216,8 +233,10 @@ class CLICKBIND_PT_panel(bpy.types.Panel):
         laatste = context.window_manager.get("click_bind_last")
         if laatste:
             box = col.box()
+            breed = max(24, int(context.region.width / (7 * context.preferences.system.ui_scale)))
             for deel in laatste.split("|"):
-                box.label(text=deel)
+                for r in textwrap.wrap(deel, breed):
+                    box.label(text=r)
 
 
 def _menu(self, context):
@@ -235,7 +254,7 @@ def register():
         name="Show helper bones", description="Show or hide the list of helper bones", default=True)
     bpy.types.WindowManager.click_bind_parts = bpy.props.EnumProperty(
         name="Separate parts", description=DELEN_UITLEG, items=DELEN_KEUZES, default="AUTO")
-    bpy.types.WindowManager.click_bind_way = bpy.props.EnumProperty(name="Way", description=WEG_UITLEG, items=WEGEN, default="BEST")
+    bpy.types.WindowManager.click_bind_way = bpy.props.EnumProperty(name="Way", description=WEG_UITLEG, items=WEGEN, default="THREE")
     bpy.types.VIEW3D_MT_object_parent.append(_menu)
 
 

@@ -1,4 +1,4 @@
-"""E47: Click Bind 0.2.6 "Best of three" testen en meten. Gewone Python; start Blender zelf, een tegelijk op de HP.
+"""E47: Click Bind 0.2.6 "Try three ways" testen en meten. Gewone Python; start Blender zelf, een tegelijk op de HP.
 
   python -B -X utf8 draai_026.py --wacht               HP: rooktest in 5.3 en 4.2, dan de 20 figuren van M27, dan de noodrem
   python -B -X utf8 draai_026.py --rook                alleen de rooktest (--versie 5.3 voor een versie, --snel zonder de drie echte figuren)
@@ -6,7 +6,7 @@
                                                        cloudproject: de 98, met de gewichten van elke manier en elke gratis weg, dan de grens
   python3 -B draai_026.py --nieuw <figuren.json> --bron <map surface-heat-2312> --blender ... --modellen ... --shd ... --tegelijk 3
                                                        de 40 nieuwe figuren, dan de tweede helft van de grens
-Verder: --oordeel (alleen tellen wat er ligt), --alleen <id>, --uit <map>. Opnieuw starten gaat verder waar hij was.
+Verder: --oordeel (alleen tellen wat er ligt), --streng (wat na een herhaling nog niet meetelt, telt als mislukt), --alleen <id>, --uit <map>. Opnieuw starten gaat verder waar hij was.
 De grens staat in GRENS.md en stond vast voor de eerste meting. Verandert geen bronbestand, downloadt niets."""
 import argparse
 import concurrent.futures as cf
@@ -51,12 +51,12 @@ def lees(pad):
 
 
 def code_hash():
-    """Vingerafdruk van de add-on: elke uitslag moet van deze code zijn (BEVROREN in GRENS.md)."""
-    h, m = hashlib.sha256(), os.path.join(HIER, "click_bind")
-    for n in sorted(os.listdir(m)):
-        if n.endswith((".py", ".toml")):
-            with open(os.path.join(m, n), "rb") as f:
-                h.update(n.encode() + f.read().replace(b"\r\n", b"\n"))
+    """Vingerafdruk van de add-on, de grenswaarden (dit bestand) en het meetscript. Elke uitslag moet hiervan zijn (GRENS.md)."""
+    h = hashlib.sha256()
+    for p in sorted(os.listdir(os.path.join(HIER, "click_bind"))) + ["../draai_026.py", "../meet_026.py", "../scheiding.py"]:
+        if p.endswith((".py", ".toml")):
+            with open(os.path.join(HIER, "click_bind", p), "rb") as f:
+                h.update(p.encode() + f.read().replace(b"\r\n", b"\n"))
     return h.hexdigest()
 
 
@@ -124,6 +124,7 @@ def rook(a):
                 f.extractall(os.path.join(mappen[v], "click_bind"))
         nieuw = mappen["nieuw"]
         os.makedirs(os.path.join(nieuw, "proef"))
+        shutil.copy(os.path.join(BTR, "bind_to_rig.py"), nieuw)  # proef.py zoekt dat naast zijn map (F1)
         for n in ("fouten.py", "proef.py"):
             shutil.copy(os.path.join(BTR, "proef", n), os.path.join(nieuw, "proef", n))
         for V in [v for v in BLENDERS if a.versie in (None, v)]:
@@ -131,7 +132,7 @@ def rook(a):
             zeg(f"{V} Blender keurt de zip goed", rc == 0, "" if rc == 0 else t[-200:])
             proeven = [(n, os.path.join(E34, n + ".py"), ()) for n in ("p1_oude_gewichten", "p2_tweede_rig", "p3_gelinkt", "p4_verkeerde_rig")]
             proeven += [(n, os.path.join(HIER, "proef", "f_proeven.py"), (n,)) for n in "f1 f2 f3 f4 f5 f6 f7 f8 g1 g2".split()]
-            proeven += [(n, os.path.join(HIER, "proef", "h_proeven.py"), (n,)) for n in "h1 h2 h3 h4 h5 h6 h7 h8".split()]
+            proeven += [(n, os.path.join(HIER, "proef", "h_proeven.py"), (n,)) for n in "h1 h2 h3 h4 h5 h6 h7 h8 h9".split()]
             for naam, script, extra in proeven:
                 rc, t = blender(V, naam, script, "--", nieuw, *extra)
                 m = regel(t, "E34 ")
@@ -240,6 +241,13 @@ def oordeel(lijst, a):
     import maat
     B, V = maat.bruikbaar, maat.vergelijk
     rijen, mist = laad(lijst, a)
+    if a.streng:  # GRENS.md: wat na een herhaling nog niet meetelt, telt als niet bruikbaar en niet dichterbij
+        gehad = {f["id"] for f, _ in rijen}
+        for f in lijst:
+            if f["id"] not in gehad:
+                oud = (lees(f["oud"]) or {"routes": {}})["routes"] if f.get("oud") else {}
+                rijen.append((f, {**{k: oud.get(k, {"geweigerd": "geen"}) for k in GRATIS}, "eigen": oud.get("click_bind_024") or oud.get("click_bind") or {"geweigerd": "geen"},
+                                  "click_bind": {"geweigerd": "telt niet mee, onopgelost"}}))
     print("\nPunten zonder gewicht / foute punten % / extra rek % in de meethouding / rek % in de keuzehoudingen / tijd")
     for f, r in rijen:
         print(f"| {f['id']} | " + " | ".join(f"{k} {cel(r.get(k, {}))}" for k in ("eigen", "copy", "parts")) + f" | koos {r['click_bind'].get('gekozen')} |")
@@ -254,7 +262,7 @@ def oordeel(lijst, a):
     dicht, _g, ver = tel("click_bind", "eigen")
     print(f"\n{n} figuren. Gekozen:", {m: sum(r["click_bind"].get("gekozen") == m for _, r in rijen) for m in MANIEREN}, "\nBruikbaar:", br)
     for k in ("eigen", *vrij_):
-        print(f"  best of three tegen {k:13} dichterbij / gelijk / verder {tel('click_bind', k)}" + ("" if k == "eigen" else f"   (0.2.5 alleen: {tel('eigen', k)})"))
+        print(f"  drie manieren tegen {k:13} dichterbij / gelijk / verder {tel('click_bind', k)}" + ("" if k == "eigen" else f"   (0.2.5 alleen: {tel('eigen', k)})"))
     # hoe goed voorspelt de keuzehouding de meethouding? alleen melden
     g = f_ = 0
     for _, r in rijen:
@@ -264,8 +272,15 @@ def oordeel(lijst, a):
                     goed = (r[x]["keuze_rek_pct"] < r[y]["keuze_rek_pct"]) == (V(r[x], r[y]) > 0)
                     g, f_ = g + goed, f_ + (not goed)
     print(f"  kleinste rek in de keuzehoudingen wijst de betere aan: {g} van {g + f_} paren (keuze en meting in andere houdingen)")
-    extra = sorted(r["click_bind"].get("tijd_s", TIJD) - (r["eigen"].get("tijd_s") or 0) for _, r in rijen if "keuze_rek_pct" in r["eigen"])
+    extra = sorted(max(r["click_bind"].get("tijd_s", TIJD) - (r["eigen"].get("tijd_s") or 0), 0) for _, r in rijen if "stijf" in r["eigen"])
     p50, p90 = (statistics.median(extra), extra[min(len(extra) - 1, int(0.9 * len(extra)))]) if extra else (TIJD, TIJD)
+    for k, naam in (("eigen", "0.2.5"), ("click_bind", "de keuze")):  # los van de grens: M27 buigt geen elleboog
+        el = [r[k]["elleboog_fout_pct"] for _, r in rijen if "elleboog_fout_pct" in r[k]]
+        if el:
+            print(f"  ELLEBOOGPROEF (telt niet mee), {naam}: midden {statistics.median(el):.1f}% foute punten, boven 25% bij {sum(x > 25 for x in el)} van {len(el)}")
+    ms = [f["id"] for f, r in rijen if r["click_bind"].get("maker_stijf")]
+    print(f"  gewichtscontrole: gewichten van de maker zelf zouden afvallen bij {len(ms)} van {n}: {ms}")
+    print(f"  afgevallen op een gewricht: copy {sum(bool(r.get('copy', {}).get('stijf')) for _, r in rijen)}, parts {sum(bool(r.get('parts', {}).get('stijf')) for _, r in rijen)}, eigen {sum(bool(r['eigen'].get('stijf')) for _, r in rijen)}; te groot voor drie manieren {sum(bool(r['click_bind'].get('alleen_eigen')) for _, r in rijen)}")
     print(f"  extra tijd: midden {p50:.1f} s, 1 op 10 meer dan {p90:.1f} s")
     if a.hp:
         eisen = [(f"niet minder bruikbaar dan 0.2.5: {br['click_bind']} tegen {br['eigen']}", br["click_bind"] >= br["eigen"]),
@@ -300,7 +315,7 @@ def main():
     p = argparse.ArgumentParser()
     for x in ("--wolk", "--nieuw", "--bron", "--modellen", "--shd", "--alleen", "--uit"):
         p.add_argument(x)
-    for x in ("--rook", "--snel", "--oordeel", "--wacht"):
+    for x in ("--rook", "--snel", "--oordeel", "--wacht", "--streng"):
         p.add_argument(x, action="store_true")
     p.add_argument("--versie", choices=sorted(BLENDERS))
     p.add_argument("--tegelijk", type=int, default=1)

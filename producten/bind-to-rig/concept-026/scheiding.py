@@ -27,7 +27,7 @@ def graden(arm, botten, hoogte, fig, drie):
     staart = {b.name: np.array((mw @ b.tail_local)[:]) for b in alle}
     M = _maat().houding(kop, staart, {b.name: b.parent.name if b.parent else None for b in alle}, fig)
     meet, uit = [fig[k] for k in ("bovenarm", "dij", "knie")], {}
-    for naam, eigen, _moet in drie.houdingen(arm, botten, hoogte):
+    for naam, eigen in drie.houdingen(arm, botten, hoogte):
         for bot, K in zip(meet, posecontrole._bot_matrices(arm, meet, eigen)):
             c = (np.trace(M[bot][:3, :3].T @ K[:3, :3]) - 1) / 2
             uit[f"{naam} / {bot}"] = round(math.degrees(math.acos(max(-1.0, min(1.0, c)))), 1)
