@@ -1,0 +1,1088 @@
+{
+ "01": {
+  "titel": "Click Joints Pro · Gumroad",
+  "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro",
+  "velden": [
+   {
+    "nr": "1.1",
+    "wanneer": "nu1",
+    "oud": [
+     "Pro reads the rig and places the joints in one click. On one VRoid sample avatar (30 cm, Blender 5.3) it placed 9 of 9 joints and made ten p"
+    ],
+    "nieuw": "Picture your own character on your desk, one knee up, an elbow bent. Click once, and Pro reads the rig and cuts your character into parts with up to nine joints: neck, shoulders, elbows, hips and knees.\n\nMade it in VRoid? Check the outfit first. A short skirt or a dress above the knee, with a clear gap between the legs, works best. A long coat, or trousers whose legs touch, turns both legs into one piece, and then Pro usually skips the knees and hips.\n\nOur tests at 30 cm in Blender 5.3: a VRoid sample avatar in a skirt got all 9 joints. Two other VRoid characters, in a dress and a short skirt, got 8 and 6, with both knees and both hips. Four in trousers or a long coat got 3, 3, 2 and 0. The neck and shoulders were often skipped too. With an earlier Pro version, our own test figure with a Mixamo rig got 7, without the hips. Other Mixamo models can get far fewer.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "1.2",
+    "wanneer": "nu2",
+    "oud": [
+     "Pro is made for characters with two arms, two legs and a rig, about 25 cm or taller. On the VRoid avatar in the gallery it placed 8 joints. The neck has no joint, so the head stays fixed."
+    ],
+    "nieuw": "For one click, Pro needs two arms, two legs and a rig with bone names it knows, such as VRoid, Mixamo, Rigify or Daz. It works best from about 25 cm tall. On the VRoid avatar in the gallery it placed 8 joints. The neck has no joint, so the head stays fixed.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "1.3",
+    "wanneer": "nu2",
+    "oud": [
+     "No. VRoid models are open meshes, so Click Joints rebuilds them in steps of about 0.5 mm. Faces, eyes and hair tips come out coarser, and small details can disappear."
+    ],
+    "nieuw": "No. VRoid models are open meshes, so Click Joints rebuilds them in steps of about 0.5 mm. Faces lose detail. On VRoid models the eyes are part of the color picture, so they come out blank, and hair can get gaps and ragged edges. Plan to paint the eyes after printing.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "1.4",
+    "wanneer": "nu2",
+    "oud": [
+     "A long skirt or coat over the hips can leave no room for hip joints."
+    ],
+    "nieuw": "A long skirt or coat over the hips can leave no room for hip joints. Where a hip joint does cut through a skirt, the hem can tear.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "1.5",
+    "wanneer": "nu2",
+    "oud": [
+     "Yes: two arms, two legs and a rig. VRoid, Mixamo, Rigify, Daz and more. About 25 cm or taller."
+    ],
+    "nieuw": "Yes: two arms, two legs and a rig with bone names Pro knows: VRoid, Mixamo, Rigify, Daz and more. About 25 cm or taller.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "1.6",
+    "wanneer": "nu2",
+    "oud": [],
+    "nieuw": "No rig, like a sculpt or a plain STL? Then it is not one click: you place each joint by hand. Point at it with the 3D cursor and click a button, such as Knee or Elbow. Expect trial and error. On six test characters without their rig, knees usually worked, elbows and necks about half the time. Hips mostly failed: we never got both on one figure. Look at every cut, even when the add-on shows green.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "1.7",
+    "wanneer": "nu2",
+    "oud": [],
+    "nieuw": "Already use the free version? There you place one joint at a time. Pro reads a supported rig and places the joints in one click. It adds hinges with end stops for elbows and knees, and small fit tests for your printer. Results vary by model.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "1.8",
+    "wanneer": "nu2",
+    "oud": [
+     "Prices exclude tax. Sales tax or VAT is added at checkout where it applies."
+    ],
+    "nieuw": "Prices exclude tax. VAT or sales tax is added at checkout where it applies, for example 21% in the Netherlands.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "1.9",
+    "wanneer": "nu2",
+    "oud": [],
+    "nieuw": "What to expect from the figure",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "1.10",
+    "wanneer": "nu2",
+    "oud": [],
+    "nieuw": "Want to print something first? Our free sample figure (not the one in the gallery) is ready to slice, no Blender needed: 30 cm tall, 10 parts, 9 joints.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "1.11",
+    "wanneer": "nu2",
+    "oud": [
+     "Want to see a result first?\nPrint our free print kit of another VRoid sample figure, not the one in the gallery (CC0, 10 parts, 9 joints)."
+    ],
+    "nieuw": null,
+    "niet_openbaar": false
+   },
+   {
+    "nr": "1.12",
+    "wanneer": "nu2",
+    "oud": [
+     "Every 1.x update is included: 18 since November 19."
+    ],
+    "nieuw": "All 1.x updates are included.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "1.13",
+    "wanneer": "27",
+    "oud": [
+     "30% off Personal and Studio through December 26. Already applied at checkout."
+    ],
+    "nieuw": null,
+    "niet_openbaar": false
+   },
+   {
+    "nr": "1.14",
+    "wanneer": "B",
+    "oud": [
+     "Want to check yours first? Email your rigged model to thijs@dortus.com and get pictures of the joints Pro places, free."
+    ],
+    "nieuw": "Want to try first? The free version puts joints in your own character one at a time.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "1.15",
+    "wanneer": "B",
+    "oud": [
+     "Not sure it works on your character? Email us your model first and see it with joints, free. And you have 14 days to get your money back."
+    ],
+    "nieuw": "Not sure it works on your character? Try the free version on it first. And you have 14 days to get your money back.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "1.16",
+    "wanneer": "B",
+    "oud": [
+     "See your own character first.\nEmail your rigged model (FBX, GLB, .blend or VRM) to thijs@dortus.com, subject \"Pro demo\". You get pictures with the joints Pro placed, and an honest note on what it skipped. Free, and your model stays yours."
+    ],
+    "nieuw": "Try your own character first.\nGet the free version, scale your character to about 30 cm, click Make watertight and place one joint. You see the cut and how far it bends before you pay. It can't tell you how many joints Pro will place, but you have 14 days to get your money back.",
+    "niet_openbaar": false
+   }
+  ]
+ },
+ "02": {
+  "titel": "Click Bind · Gumroad",
+  "url": "https://duinhouwer8.gumroad.com/l/clickbind",
+  "velden": [
+   {
+    "nr": "2.1",
+    "wanneer": "nu1",
+    "oud": [
+     "You raise the arm bone. The arm finally follows.",
+     "Yes: anime-style characters",
+     "Other low-poly kits are not tested yet"
+    ],
+    "nieuw": "Bone Heat Weighting failed? One click can get your character moving.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "2.2",
+    "wanneer": "nu1",
+    "oud": [
+     "Raise an arm, bend the fingers and pose your character on the rig you already have. A Blender add-on for when Automatic Weights fail with \"Bone Heat Weighting: failed to find solution\". Tested on VRoid avatars. Results vary by model. Not usable on your character? Full refund within 30 days."
+    ],
+    "nieuw": "Blender says \"Bone Heat Weighting: failed to find solution\" and your character stays put? Click Bind tries another way to bind it to the rig you already have, in one click, and reports what still needs work. Results vary by model. Not usable on your character? Full refund within 30 days.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "2.3",
+    "wanneer": "nu2",
+    "oud": [],
+    "nieuw": "blender, blender addon, blender 3d, rigging, skinning, weight painting, weight paint, auto weights, armature, vroid",
+    "niet_openbaar": true
+   }
+  ]
+ },
+ "03": {
+  "titel": "Pose & Print Bundle · Gumroad",
+  "url": "https://duinhouwer8.gumroad.com/l/pose-and-print-bundle",
+  "velden": [
+   {
+    "nr": "3.1",
+    "wanneer": "nu1",
+    "oud": [
+     "on one VRoid sample avatar (30 cm, Blender 5.3) it placed 9 of 9 joints, on another 8: it skipped the neck. On one"
+    ],
+    "nieuw": "your character in parts you can pose, with up to nine joints from one click. A short skirt or a dress above the knee works best. With a long coat, or trousers whose legs touch, Pro usually skips the knees and hips. One VRoid sample avatar got all 9. Six other VRoid characters got 8, 6, 3, 3, 2 and 0.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "3.2",
+    "wanneer": "nu1",
+    "oud": [
+     "on three VRoid sample avatars where Blender's Automatic Weights failed, every vertex got a weight."
+    ],
+    "nieuw": "in our test on 98 characters, 45 came out as a usable start, against 40 with a free voxel copy, 30 with the free add-on Surface Heat Diffuse Skinning and 8 with Automatic Weights. On five characters, 90% or more of the vertices stayed without a weight. We used eight of these characters while building Click Bind. On the other 90, it was 37 with Click Bind, 35 with the voxel copy, 26 with Surface Heat and 5 with Automatic Weights.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "3.3",
+    "wanneer": "nu1",
+    "oud": [
+     "The other three had small parts that still need a touch-up."
+    ],
+    "nieuw": "The other three had small parts that still need a touch-up. On another Tripo character, no vertex got a weight.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "3.4",
+    "wanneer": "nu1",
+    "oud": [
+     "That is what Click Bind is made for. It always shows a report, and you may still need to paint some weights by hand."
+    ],
+    "nieuw": "Click Bind tries another way to bind it, in one click. It always shows a report, and you may still need to paint some weights by hand. Results vary by model, so try the free fixes first.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "3.5",
+    "wanneer": "nu1",
+    "oud": [
+     "Bind. Save a copy of your file. Select your meshes and the armature, and press Bind to rig."
+    ],
+    "nieuw": "Bind. Save a copy of your file first: Click Bind removes the bone weights your meshes already have and doesn't keep a backup. Then select your meshes in Object Mode, Shift-click the armature last, and press Bind to rig.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "3.6",
+    "wanneer": "nu1",
+    "oud": [
+     "It replaces the weights your character has now."
+    ],
+    "nieuw": "It replaces the weights your character has now and doesn't keep a backup.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "3.7",
+    "wanneer": "nu2",
+    "oud": [],
+    "nieuw": "blender, blender addon, 3d printing, action figure, articulated figure, figurine, ball joint, rigging, weight painting, vroid",
+    "niet_openbaar": true
+   }
+  ]
+ },
+ "04": {
+  "titel": "Gratis Click Joints · Gumroad",
+  "url": "https://duinhouwer8.gumroad.com/l/click-joints-free",
+  "velden": [
+   {
+    "nr": "4.1",
+    "wanneer": "nu1",
+    "oud": [
+     "On one VRoid sample avatar (30 cm, Blender 5.3) Pro placed 9 of 9 joints, on another 8: it skipped the neck. On one"
+    ],
+    "nieuw": "With Pro, one click gives your character up to nine joints: neck, shoulders, elbows, hips and knees. A short skirt or a dress above the knee works best. With a long coat, or trousers whose legs touch, Pro usually skips the knees and hips. One VRoid sample avatar got all 9. Six other VRoid characters got 8, 6, 3, 3, 2 and 0.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "4.2",
+    "wanneer": "nu2",
+    "oud": [],
+    "nieuw": "blender, blender addon, free addon, 3d printing, 3d print, action figure, articulated figure, poseable figure, figurine, ball joint",
+    "niet_openbaar": true
+   },
+   {
+    "nr": "4.3",
+    "wanneer": "27",
+    "oud": [
+     "Pro is 30% off through December 26. Already applied at checkout."
+    ],
+    "nieuw": null,
+    "niet_openbaar": false
+   },
+   {
+    "nr": "4.4",
+    "wanneer": "29",
+    "oud": [
+     "Turn off Exploded view, click the part you want to cut, and pick the next spot."
+    ],
+    "nieuw": "Click the part you want to cut, set the 3D cursor on the next spot and click Place joint again.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "4.5",
+    "wanneer": "29",
+    "oud": [],
+    "nieuw": "Click Joints 0.1.15 is out. Was your second joint refused, even on a good spot? That often happened while the parts were shown apart (Exploded view) or bent. It is fixed: set the 3D cursor where you see the joint, and the cut goes there.\nNew here? Open \"First steps: two knees\" at the top of the panel: nine steps from a new Blender file to three STL files, with the sample character.\nTried them? Leave an honest review on Blender Extensions, good or bad. You need a free Blender ID.\nSomething stopped you? Tell us in one click.\nAlready have Click Joints Pro? Skip this zip: it can replace Pro.",
+    "niet_openbaar": true
+   },
+   {
+    "nr": "4.6",
+    "wanneer": "B",
+    "oud": [
+     "See Pro on your own character first.\nEmail your rigged model (FBX, GLB, .blend or VRM) to thijs@dortus.com, subject \"Pro demo\". You get pictures with the joints Pro placed, and an honest note on what it skipped. Free, and your model stays yours."
+    ],
+    "nieuw": null,
+    "niet_openbaar": false
+   }
+  ]
+ },
+ "05": {
+  "titel": "Click Cuts · Gumroad",
+  "url": "https://duinhouwer8.gumroad.com/l/click-cuts",
+  "velden": [
+   {
+    "nr": "5.1",
+    "wanneer": "nu1",
+    "oud": [
+     "Blender: 4.2 or newer. Tested in 4.2 and 5.3 on every change."
+    ],
+    "nieuw": "Blender: 4.5 or newer. Do not use it in Blender 4.2 to 4.4: there it can lose pieces of a model that is made of overlapping parts, and the panel can still say \"all fit the bed\". The models that lost pieces there came out complete in 4.5 and 5.3. A newer Blender is free and installs next to your old one. Still look at every part before you print. In any version, open surfaces without thickness, such as a cape or a helmet shell, can disappear. On Linux, get Blender from blender.org. The version from Ubuntu's own packages does not cut properly.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "5.2",
+    "wanneer": "nu1",
+    "oud": [
+     "Blender 4.2以降。変更のたびに Blender 4.2 と 5.3 でテストしています。"
+    ],
+    "nieuw": "Blender 4.5以降で使ってください。Blender 4.2～4.4 にもインストールできますが、使わないでください。パーツどうしが重なり合ったモデルでは一部が失われることがあり、それでもパネルに「すべてベッドに収まります」と表示される場合があります。そこで一部が失われたモデルも、Blender 4.5 と 5.3 ではすべて残りました。新しい Blender は無料で、古いバージョンと並べてインストールできます。ただし、どのバージョンでも、マントやヘルメットのような厚みのない開いた面は消えることがあります。プリントの前に、各パーツを確認してください。Linux では blender.org の Blender を使ってください。Ubuntu のパッケージ版では正しく切断できません。",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "5.3",
+    "wanneer": "nu1",
+    "oud": [
+     "Check first: where a cut has no room for a pin, magnet or rod, Click Cuts tells you to glue that joint."
+    ],
+    "nieuw": "Check first: where a cut has no room for a pin, magnet or rod, Click Cuts tells you to glue that joint. Check every part: on 15 of our 23 test models at least one part came out as two or more loose bits. They stay in one STL, and Click Cuts does not warn about this.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "5.4",
+    "wanneer": "nu2",
+    "oud": [
+     "so the outside stays clean. We tested walls of 2 and 3 mm."
+    ],
+    "nieuw": "so the outside stays clean. On our 330 mm test helmet, 10 of 12 joints got pins with a 3 mm wall, and 6 of 12 with a 2 mm wall. Magnets and rods did not fit in the 3 mm wall.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "5.5",
+    "wanneer": "nu2",
+    "oud": [
+     "This Blender add-on plans all the cuts, adds pins, pin holes and part numbers, and checks every part."
+    ],
+    "nieuw": "This Blender add-on plans all the cuts, adds pins, pin holes and part numbers where they fit, and checks every part.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "5.6",
+    "wanneer": "nu2",
+    "oud": [
+     "that splits a big 3D model into parts that fit your printer bed, with pins, pin holes and part numbers."
+    ],
+    "nieuw": "that splits a big 3D model into parts that fit your printer bed, with pins, pin holes and part numbers where they fit.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "5.7",
+    "wanneer": "nu2",
+    "oud": [
+     "Click Cuts plans the cuts and adds pins, pin holes and part numbers."
+    ],
+    "nieuw": "Click Cuts plans the cuts and adds pins, pin holes and part numbers where they fit.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "5.8",
+    "wanneer": "nu2",
+    "oud": [
+     "切断面にピン、ピン穴、刻印されたパーツ番号が付きます"
+    ],
+    "nieuw": "切断面には、入る所にピン、ピン穴、刻印されたパーツ番号が付きます",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "5.9",
+    "wanneer": "nu2",
+    "oud": [
+     "tested on two Meshy models and one Tripo model, in Blender 4.2 and 5.3."
+    ],
+    "nieuw": "tested on two Meshy models and one Tripo model, in Blender 5.3.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "5.10",
+    "wanneer": "nu2",
+    "oud": [
+     "A scan with 1 million faces took about 40 seconds in Blender 5.3, and about 3 minutes in Blender 4.2 to 4.4. With 3 million faces it needs about 5 GB of memory in Blender 5.3, and about 9 GB in 4.2 to 4.4."
+    ],
+    "nieuw": "A scan with 1 million faces took about 40 seconds in Blender 5.3. With 3 million faces it needs about 5 GB of memory there.",
+    "niet_openbaar": false
+   }
+  ]
+ },
+ "06": {
+  "titel": "Click Joints Pro · Superhive",
+  "url": "https://superhivemarket.com/products/click-joints-pro",
+  "velden": [
+   {
+    "nr": "6.1",
+    "wanneer": "nu1",
+    "oud": [
+     "Pro reads the rig and places the joints in one click. On one VRoid sample avatar (30 cm, Blender 5.3) it placed 9 of 9 joints and made ten parts. On"
+    ],
+    "nieuw": "Picture your own character on your desk, one knee up, an elbow bent. Click once, and Pro reads the rig and cuts your character into parts with up to nine joints: neck, shoulders, elbows, hips and knees.\n\nMade it in VRoid? Check the outfit first. A short skirt or a dress above the knee, with a clear gap between the legs, works best. A long coat, or trousers whose legs touch, turns both legs into one piece, and then Pro usually skips the knees and hips.\n\nOur tests at 30 cm in Blender 5.3: a VRoid sample avatar in a skirt got all 9 joints. Two other VRoid characters, in a dress and a short skirt, got 8 and 6, with both knees and both hips. Four in trousers or a long coat got 3, 3, 2 and 0. The neck and shoulders were often skipped too. With an earlier Pro version, our own test figure with a Mixamo rig got 7, without the hips. Other Mixamo models can get far fewer.\n\nIf Pro doesn't work for you, message us within 14 days of buying and you get your money back.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "6.2",
+    "wanneer": "nu1",
+    "oud": [
+     "Results differ per model: on the VRoid sample avatar Pro placed 9 of 9 joints in Blender 5.3, on our test figure with a Mixamo rig 7, and on one"
+    ],
+    "nieuw": "It depends most on the legs. With a clear gap between them, as with a short skirt or a dress above the knee, Pro can place the knees and hips. With a long coat, or trousers whose legs touch, it usually skips them. Pro tries nine joints. In our tests a VRoid sample avatar in a skirt got all 9. Two other VRoid characters, in a dress and a short skirt, got 8 and 6. Four in trousers or a long coat got 3, 3, 2 and 0. The neck and shoulders were often skipped too. With an earlier Pro version, our own test figure with a Mixamo rig got 7, without the hips. Other Mixamo models can get far fewer.",
+    "niet_openbaar": true
+   },
+   {
+    "nr": "6.3",
+    "wanneer": "nu2",
+    "oud": [
+     "No. VRoid models are open meshes, so Click Joints rebuilds them in steps of about 0.5 mm. Faces, eyes and hair tips come out coarser, and small details can disappear."
+    ],
+    "nieuw": "No. VRoid models are open meshes, so Click Joints rebuilds them in steps of about 0.5 mm. Faces lose detail. On VRoid models the eyes are part of the color picture, so they come out blank, and hair can get gaps and ragged edges. Plan to paint the eyes after printing.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "6.4",
+    "wanneer": "nu2",
+    "oud": [
+     "Yes: two arms, two legs and a rig. VRoid, Mixamo, Rigify, Daz and more. About 25 cm or taller."
+    ],
+    "nieuw": "Yes: two arms, two legs and a rig with bone names Pro knows: VRoid, Mixamo, Rigify, Daz and more. About 25 cm or taller.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "6.5",
+    "wanneer": "nu2",
+    "oud": [
+     "Test one joint on your printer."
+    ],
+    "nieuw": "Test one joint on your printer. Where a hip joint cuts through a skirt, the hem can tear.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "6.6",
+    "wanneer": "nu2",
+    "oud": [
+     "Place joints yourself with the body-part buttons."
+    ],
+    "nieuw": "Place each joint by hand with the body-part buttons. Expect trial and error: on six test characters without their rig, knees usually worked, elbows and necks about half the time. Hips mostly failed: we never got both on one figure. Look at every cut, even when the add-on shows green.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "6.7",
+    "wanneer": "nu2",
+    "oud": [
+     "No rig? Use the six body-part buttons with the 3D cursor."
+    ],
+    "nieuw": "No rig? Then it is not one click: you place each joint by hand with the six body-part buttons and the 3D cursor. In our tests, hips mostly failed that way.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "6.8",
+    "wanneer": "27",
+    "oud": [
+     "30% off Personal and Studio through December 26."
+    ],
+    "nieuw": null,
+    "niet_openbaar": false
+   },
+   {
+    "nr": "6.9",
+    "wanneer": "B",
+    "oud": [
+     "See your own character first.\nEmail your rigged model (FBX, GLB, .blend or VRM) to thijs@dortus.com, subject \"Pro demo\". You get pictures with the joints Pro placed, and an honest note on what it skipped. Free, and your model stays yours."
+    ],
+    "nieuw": "Try your own character first.\nGet the free version, scale your character to about 30 cm, click Make watertight and place one joint. You see the cut and how far it bends before you pay. It can't tell you how many joints Pro will place, but you have 14 days to get your money back.",
+    "niet_openbaar": false
+   }
+  ]
+ },
+ "07": {
+  "titel": "Click Cuts · Superhive",
+  "url": "https://superhivemarket.com/products/click-cuts",
+  "velden": [
+   {
+    "nr": "7.1",
+    "wanneer": "nu1",
+    "oud": [
+     "Blender 4.2 and newer. Tested in Blender 4.2 and 5.3 on every change."
+    ],
+    "nieuw": "Blender 4.5 and newer. Do not use it in Blender 4.2 to 4.4: there it can lose pieces of a model that is made of overlapping parts, and the panel can still say \"all fit the bed\". The models that lost pieces there came out complete in 4.5 and 5.3. A newer Blender is free and installs next to your old one. Still look at every part before you print. In any version, open surfaces without thickness, such as a cape or a helmet shell, can disappear. On Linux, get Blender from blender.org. The version from Ubuntu's own packages does not cut properly.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "7.2",
+    "wanneer": "nu1",
+    "oud": [
+     "4.2 and newer, as an extension. Tested in Blender 4.2 and 5.3 on every change."
+    ],
+    "nieuw": "4.5 and newer, as an extension. Do not use it in Blender 4.2 to 4.4: there it can lose pieces of a model that is made of overlapping parts, and the panel can still say \"all fit the bed\". The models that lost pieces there came out complete in 4.5 and 5.3. A newer Blender is free and installs next to your old one. Still look at every part before you print. In any version, open surfaces without thickness, such as a cape or a helmet shell, can disappear. On Linux, get Blender from blender.org. The version from Ubuntu's own packages does not cut properly. Did you split a model in an older Blender? Split it again in 4.5 or newer before you print.",
+    "niet_openbaar": true
+   },
+   {
+    "nr": "7.3",
+    "wanneer": "nu1",
+    "oud": [
+     "Check: every part is green (fits, watertight, enough wall around the holes), orange or red, with the reason."
+    ],
+    "nieuw": "Check: every part is green (fits, watertight, enough wall around the holes), orange or red, with the reason. Look at each part yourself, too: on 15 of our 23 test models at least one part came out as two or more loose bits, and Click Cuts does not warn about this.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "7.4",
+    "wanneer": "nu2",
+    "oud": [
+     "with pins, pin holes and an engraved part number on the cut faces."
+    ],
+    "nieuw": "with pins, pin holes and an engraved part number on the cut faces where they fit.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "7.5",
+    "wanneer": "nu2",
+    "oud": [
+     "one button cuts the selected model into parts that fit your printer bed, with pins, pin holes and part numbers."
+    ],
+    "nieuw": "one button cuts the selected model into parts that fit your printer bed, with pins, pin holes and part numbers where they fit.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "7.6",
+    "wanneer": "nu2",
+    "oud": [
+     "Export all parts and pins as STL or 3MF in millimeters."
+    ],
+    "nieuw": "Export all parts and pins as STL in millimeters.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "7.7",
+    "wanneer": "nu2",
+    "oud": [
+     "Click Cuts needs Blender 4.2 or newer and does not install in older versions."
+    ],
+    "nieuw": "Use Blender 4.5 or newer. In versions before 4.2, Click Cuts does not install at all.",
+    "niet_openbaar": true
+   },
+   {
+    "nr": "7.8",
+    "wanneer": "nu2",
+    "oud": [
+     "In Blender 4.2 to 4.4 the same scan takes about 3 minutes. Big models show"
+    ],
+    "nieuw": "Big models show",
+    "niet_openbaar": true
+   },
+   {
+    "nr": "7.9",
+    "wanneer": "nu2",
+    "oud": [
+     "need a lot of memory in Blender 4.2 to 4.4: about 9 GB. Blender 5.3 needs about 5 GB. With 8 GB of memory, use Blender 5.3 for models that big."
+    ],
+    "nieuw": "need a lot of memory: about 5 GB in Blender 5.3.",
+    "niet_openbaar": true
+   },
+   {
+    "nr": "7.10",
+    "wanneer": "nu2",
+    "oud": [
+     "open Blender 4.2 or newer."
+    ],
+    "nieuw": "open Blender 4.5 or newer.",
+    "niet_openbaar": true
+   },
+   {
+    "nr": "7.11",
+    "wanneer": "nu2",
+    "oud": [
+     "In Blender 4.2 to 4.4 the same scan takes about 3 minutes and needs about twice the memory, so for very big scans use a newer Blender."
+    ],
+    "nieuw": null,
+    "niet_openbaar": true
+   }
+  ]
+ },
+ "09": {
+  "titel": "Click Joints Pro · itch.io",
+  "url": "https://thijs-dortus.itch.io/click-joints-pro",
+  "velden": [
+   {
+    "nr": "9.1",
+    "wanneer": "nu1",
+    "oud": [
+     "Pro reads the rig and places the joints in one click. On one VRoid sample avatar (30 cm, Blender 5.3) it placed 9 of 9 joints and made ten p"
+    ],
+    "nieuw": "Picture your own character on your desk, one knee up, an elbow bent. Click once, and Pro reads the rig and cuts your character into parts with up to nine joints: neck, shoulders, elbows, hips and knees.\n\nMade it in VRoid? Check the outfit first. A short skirt or a dress above the knee, with a clear gap between the legs, works best. A long coat, or trousers whose legs touch, turns both legs into one piece, and then Pro usually skips the knees and hips.\n\nOur tests at 30 cm in Blender 5.3: a VRoid sample avatar in a skirt got all 9 joints. Two other VRoid characters, in a dress and a short skirt, got 8 and 6, with both knees and both hips. Four in trousers or a long coat got 3, 3, 2 and 0. The neck and shoulders were often skipped too. With an earlier Pro version, our own test figure with a Mixamo rig got 7, without the hips. Other Mixamo models can get far fewer.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "9.2",
+    "wanneer": "nu2",
+    "oud": [
+     "No. VRoid models are open meshes, so Click Joints rebuilds them in steps of about 0.5 mm. Faces, eyes and hair tips come out coarser, and small details can disappear."
+    ],
+    "nieuw": "No. VRoid models are open meshes, so Click Joints rebuilds them in steps of about 0.5 mm. Faces lose detail. On VRoid models the eyes are part of the color picture, so they come out blank, and hair can get gaps and ragged edges. Plan to paint the eyes after printing.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "9.3",
+    "wanneer": "nu2",
+    "oud": [
+     "Yes: two arms, two legs and a rig. VRoid, Mixamo, Rigify, Daz and more. About 25 cm or taller."
+    ],
+    "nieuw": "Yes: two arms, two legs and a rig with bone names Pro knows: VRoid, Mixamo, Rigify, Daz and more. About 25 cm or taller.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "9.4",
+    "wanneer": "nu2",
+    "oud": [
+     "A long skirt or coat over the hips can leave no room for hip joints."
+    ],
+    "nieuw": "A long skirt or coat over the hips can leave no room for hip joints. Where a hip joint does cut through a skirt, the hem can tear.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "9.5",
+    "wanneer": "nu2",
+    "oud": [
+     "Place joints yourself with the body-part buttons."
+    ],
+    "nieuw": "Place each joint by hand with the body-part buttons. Expect trial and error: on six test characters without their rig, knees usually worked, elbows and necks about half the time. Hips mostly failed: we never got both on one figure. Look at every cut, even when the add-on shows green.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "9.6",
+    "wanneer": "B",
+    "oud": [
+     "Not sure it works on your character? Email us your model first and see it with joints, free. And you have 14 days to get your money back."
+    ],
+    "nieuw": "Not sure it works on your character? Try the free version on it first. And you have 14 days to get your money back.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "9.7",
+    "wanneer": "B",
+    "oud": [
+     "See your own character first.\nEmail your rigged model (FBX, GLB, .blend or VRM) to thijs@dortus.com, subject \"Pro demo\". You get pictures with the joints Pro placed, and an honest note on what it skipped. Free, and your model stays yours."
+    ],
+    "nieuw": "Try your own character first.\nGet the free version, scale your character to about 30 cm, click Make watertight and place one joint. You see the cut and how far it bends before you pay. It can't tell you how many joints Pro will place, but you have 14 days to get your money back.",
+    "niet_openbaar": false
+   }
+  ]
+ },
+ "10": {
+  "titel": "Gratis Click Joints · itch.io",
+  "url": "https://thijs-dortus.itch.io/click-joints",
+  "velden": [
+   {
+    "nr": "10.1",
+    "wanneer": "nu1",
+    "oud": [
+     "On the VRoid sample avatar it placed 9 of 9 joints in Blender 5.3; results differ per model."
+    ],
+    "nieuw": "Your character gets up to nine joints, from the neck to the knees. A short skirt or a dress above the knee works best. With a long coat, or trousers whose legs touch, Pro usually skips the knees and hips. One VRoid sample avatar got all 9, six others got 8, 6, 3, 3, 2 and 0.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "10.2",
+    "wanneer": "nu3",
+    "oud": [],
+    "nieuw": "Click Joints 0.1.9 is out.",
+    "niet_openbaar": true
+   },
+   {
+    "nr": "10.3",
+    "wanneer": "29",
+    "oud": [],
+    "nieuw": "Click Joints 0.1.15 is out. Was your second joint refused, even on a good spot? That often happened while the parts were shown apart (Exploded view) or bent. It is fixed: set the 3D cursor where you see the joint, and the cut goes there.\nNew here? Open \"First steps: two knees\" at the top of the panel: nine steps from a new Blender file to three STL files, with the sample character.\nTried them? Leave an honest review on Blender Extensions, good or bad. You need a free Blender ID.\nSomething stopped you? Tell us in one click.\nAlready have Click Joints Pro? Skip this zip: it can replace Pro.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "10.4",
+    "wanneer": "B",
+    "oud": [
+     "Not sure Pro works on your character? Email your rigged model to thijs@dortus.com with the subject \"Pro demo\" and we'll send you pictures of Pro on your own figure, free."
+    ],
+    "nieuw": null,
+    "niet_openbaar": false
+   }
+  ]
+ },
+ "11": {
+  "titel": "Click Cuts · itch.io",
+  "url": "https://thijs-dortus.itch.io/click-cuts",
+  "velden": [
+   {
+    "nr": "11.1",
+    "wanneer": "nu1",
+    "oud": [
+     "Blender 4.2 and newer. Tested in Blender 4.2 and 5.3 on every change."
+    ],
+    "nieuw": "Blender 4.5 and newer. Do not use it in Blender 4.2 to 4.4: there it can lose pieces of a model that is made of overlapping parts, and the panel can still say \"all fit the bed\". The models that lost pieces there came out complete in 4.5 and 5.3. A newer Blender is free and installs next to your old one. Still look at every part before you print. In any version, open surfaces without thickness, such as a cape or a helmet shell, can disappear. On Linux, get Blender from blender.org. The version from Ubuntu's own packages does not cut properly.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "11.2",
+    "wanneer": "nu1",
+    "oud": [
+     "Blender 4.2以降。変更のたびに Blender 4.2 と 5.3 でテストしています。"
+    ],
+    "nieuw": "Blender 4.5以降で使ってください。Blender 4.2～4.4 にもインストールできますが、使わないでください。パーツどうしが重なり合ったモデルでは一部が失われることがあり、それでもパネルに「すべてベッドに収まります」と表示される場合があります。そこで一部が失われたモデルも、Blender 4.5 と 5.3 ではすべて残りました。新しい Blender は無料で、古いバージョンと並べてインストールできます。ただし、どのバージョンでも、マントやヘルメットのような厚みのない開いた面は消えることがあります。プリントの前に、各パーツを確認してください。Linux では blender.org の Blender を使ってください。Ubuntu のパッケージ版では正しく切断できません。",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "11.3",
+    "wanneer": "nu1",
+    "oud": [
+     "Check: every part is green (fits, watertight, enough wall around the holes), orange or red, with the reason."
+    ],
+    "nieuw": "Check: every part is green (fits, watertight, enough wall around the holes), orange or red, with the reason. Look at each part yourself, too: on 15 of our 23 test models at least one part came out as two or more loose bits, and Click Cuts does not warn about this.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "11.4",
+    "wanneer": "nu2",
+    "oud": [
+     "with pins, pin holes and an engraved part number on the cut faces."
+    ],
+    "nieuw": "with pins, pin holes and an engraved part number on the cut faces where they fit.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "11.5",
+    "wanneer": "nu2",
+    "oud": [
+     "one button cuts the selected model into parts that fit your printer bed, with pins, pin holes and part numbers."
+    ],
+    "nieuw": "one button cuts the selected model into parts that fit your printer bed, with pins, pin holes and part numbers where they fit.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "11.6",
+    "wanneer": "nu2",
+    "oud": [
+     "Export all parts and pins as STL or 3MF in millimeters."
+    ],
+    "nieuw": "Export all parts and pins as STL in millimeters.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "11.7",
+    "wanneer": "nu2",
+    "oud": [
+     "New in 1.1.21, for helmets, masks and armor: thin walls get pins too."
+    ],
+    "nieuw": "For helmets, masks and armor: thin walls get pins too, where there is room.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "11.8",
+    "wanneer": "nu2",
+    "oud": [
+     "切断面にピン、ピン穴、刻印されたパーツ番号が付きます"
+    ],
+    "nieuw": "切断面には、入る所にピン、ピン穴、刻印されたパーツ番号が付きます",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "11.9",
+    "wanneer": "nu2",
+    "oud": [
+     "In Blender 4.2 to 4.4 the same scan takes about 3 minutes. Big models show"
+    ],
+    "nieuw": "Big models show",
+    "niet_openbaar": false
+   }
+  ]
+ },
+ "12": {
+  "titel": "Click Joints Pro · BOOTH",
+  "url": "https://dortus.booth.pm/items/9296907",
+  "velden": [
+   {
+    "nr": "12.1",
+    "wanneer": "nu1",
+    "oud": [
+     "・結果はキャラクターごとに違います。VRoidのサンプルアバターでは9か所すべて、"
+    ],
+    "nieuw": "・結果はキャラクターごとに違います。VRoidのサンプルアバター1体では9か所すべて、別のVRoidキャラクター6体では8、6、3、3、2、0か所でした。Mixamo形式のリグを入れた自作のテスト用3Dモデルでは、以前のバージョンのProで7か所でした（股関節は入りませんでした）。",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "12.2",
+    "wanneer": "29",
+    "oud": [
+     "VRoid・VRMアバターをフィギュア化｜3Dプリントで作る可動フィギュア"
+    ],
+    "nieuw": "VRoid・VRMアバターを可動フィギュアに｜うちの子を3Dプリントでフィギュア化【Blenderアドオン】Click Joints Pro",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "12.3",
+    "wanneer": "29",
+    "oud": [
+     "自分のVRoidキャラを、ポーズを変えられるフィギュアに。"
+    ],
+    "nieuw": "（Mogura VR）で紹介されました（2026年12月14日）：https://www.moguravr.com/click-joints-pro-vroid-3dprint/\n　（記事の内容は掲載時点のものです）\n\n■ うちの子でも使える？ 服装で結果が大きく変わります\n○ 関節が入りやすい：ひざ上丈のスカートやワンピースで、左右の脚のあいだにすき間があるモデル\n△ 関節が入りにくい：ロングコートのモデルや、左右の脚がくっついているズボンのモデル。両脚がひとかたまりになり、ひざと股関節はほとんどの場合スキップされます。\n\nテスト結果（高さ30 cm、Blender 5.3、「Figure from rig」を1回）\n・スカートのVRoidサンプルアバター1体：9か所すべて\n・ワンピースのVRoidキャラクター：8か所\n・短いスカートのVRoidキャラクター：6か所\n・ズボンまたはロングコートのVRoidキャラクター4体：3、3、2、0か所\n首と肩もスキップされることがよくあります。\n\n",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "できること",
+    "wanneer": "29",
+    "oud": [],
+    "nieuw": "・Figure from rig：リグを読み取って、ボタンひとつで最大9か所に関節を配置します。入る数は、モデルの服装や大きさで大きく変わります（上のテスト結果をご覧ください）。\n・肩と首：ボールジョイント（球体関節）。\n・ひじとひざ：90°・115°・135°で止まるヒンジ。逆方向にもストッパーがあるので、ひざが逆に曲がりません。\n・股関節：入る場合はボールジョイント、VRoidでは脚を前に振るヒンジになります（立つ・歩くポーズ向け。横や後ろには動きません）。\n・一部の関節がスキップされることがあるので、警告が出ていなくても、プリントする前にすべての関節を確認してください。\n・スカートなどの薄い服には少し厚みを付けて、パーツに残します。股関節の切れ目がスカートを通るところでは、すそが破れることがあります。\n・クリアランスはmm単位（初期値0.20 mm）。Fit test strip（0.10〜0.30 mmの小さな関節5つ）をプリントして、お使いのプリンターに合わせられます。\n・STL / 3MF（mm単位）でパーツごとに書き出し。Bambu Studio、PrusaSlicer、Cura で開けます。",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "使い方",
+    "wanneer": "29",
+    "oud": [],
+    "nieuw": "はじめに：Blenderで 編集 > プリファレンス > エクステンションを入手（Edit > Preferences > Get Extensions）を開き、右上の矢印 > ディスクからインストール（Install from Disk）でzipを選びます（zipは解凍しないでください）。\n\n1. 読み込む：ファイル名の .vrm を .glb に変えて、ファイル > インポート（File > Import）> glTF 2.0 で開きます（Bone Dir は「Temperance」、日本語表示では「テンペランス（平均的）」）。FBXは、ファイル > インポート（File > Import）> FBX で開きます。\n2. 大きさを決める：アーマチュアを選んで S キーで縮小し、高さを約30 cmにします。メッシュを選んで N キーを押すと、「アイテム」（Item）タブの「寸法」（Dimensions）の Z で確認できます。\n3. 下準備：N キー > Click Joints タブを開き、キャラクターの体を選んで「Check mesh」。not watertight と出たら「Make watertight」を押します。\n4. 関節を入れる：ファイルのコピーを保存してから、「Figure from rig」をクリック。全身で数分、細かいモデルでは10分以上かかります。計算中はBlenderが止まったように見えます。\n5. 確認して書き出す：関節ごとの曲がる角度を確認し、.blend を保存してから「Export STL」（日本語表示では「STLをエクスポート」）を押します。パーツごとにSTLができます。\n\n全身をプリントする前に、まず関節を1か所だけプリントして、きつすぎないか、ゆるすぎないかを確かめてください。警告が出ていなくても、すべての関節を確認してください。\n（VRM 1.0 で書き出したファイルは、まだ個別に確認していません。）\n日本語ガイド：https://dortus.com/ja/click-joints/vroid/?utm_source=booth-ja-pro",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "正直に",
+    "wanneer": "29",
+    "oud": [],
+    "nieuw": "・大きさ：高さ約25 cm以上がおすすめです。スカートのVRoidサンプルアバターでは、25 cmと30 cmでは9か所すべてに、17 cmでは4か所だけに関節が入りました。\n・顔の仕上がり：VRoidのモデルはすき間のある（閉じていない）形なので、「Make watertight」で約0.5 mmの細かいブロック（ボクセル）から形を作り直します（高さ30 cmの場合）。そのため、顔の細かい部分は失われます。VRoidのモデルでは、目はテクスチャ（画像）に描かれているため、何もない状態になります。髪にはすき間やギザギザが出ることがあります。目は印刷後に塗ってください。\n・色：STLに色は付きません。画像の色や目は、レンダーで元のモデルの色を重ねたものです。\n・結果はキャラクターごとに違います。VRoidの結果は、ページ上部の「テスト結果」をご覧ください。Mixamo形式のリグを入れた自作のテスト用3Dモデルでは、以前のバージョンのProで7か所でした（股関節は入りませんでした）。ほかのMixamoモデルでは、これより大幅に少なくなることがあります。\n・BOOTHで購入したアバターでは、まだテストしていません。\n・アドオンの画面表示は主に英語です。",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "無料版・Pro",
+    "wanneer": "29",
+    "oud": [],
+    "nieuw": "・無料版（¥0）：関節を1か所ずつクリックで置けます（ボールジョイント・ピンジョイント）。曲がる角度の表示、フィット判定の色、Make watertight、Load sample character、STL・3MF書き出し。全身なら約50回のクリックです。\n　https://dortus.booth.pm/items/9296940?utm_source=booth-ja-pro\n・Pro（¥3,000・個人利用・このページ）：無料版のすべてに加えて、Figure from rig、止まる角度付きのヒンジ、リグがなくても使える部位別ボタン6つ（足首を含む）、Fit test strip、Make figurine、薄い服をパーツに残す機能。\n・Studio（商用利用）：作ったSTL・プリント・フィギュアの販売には、商用ライセンス（Studio）が必要です。Pro には含まれません。",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "Q&A",
+    "wanneer": "29",
+    "oud": [],
+    "nieuw": "、返金できますか？\nA. はい。購入から14日以内なら、ご希望に応じて全額返金します。thijs@dortus.com（英語）にご連絡ください。\n\nQ. サブスクリプションですか？\nA. いいえ、買い切りです。Pro 1.x のアップデートはすべて含まれます。\n\nQ. VRoid以外のキャラクターでも使えますか？\nA. リグ（アーマチュア）があれば使えます。Mixamo、Rigify、Auto-Rig Pro、Unreal、Character Creator、Biped、Daz と、VRChat の CATS・Unity Humanoid のボーン名を読み取ります。Meshyで作ったモデル（Mixamo形式のボーン名のリグ）では、股関節とひざでテストしました。Tripoのモデルはまだテストしていません。リグがないときは、部位別ボタンで1か所ずつ置けます。\n\nQ. 無料版から Pro にすると、何か失いますか？\nA. いいえ。Pro には無料版の機能がすべて入っています。Pro を有効にすると無料版は自動でオフになり、関節と設定は .blend ファイルに残ります。\n\nQ. 作ったフィギュアを販売できますか？\nA. Pro は個人利用向けです。作ったフィギュアを販売する場合は、商用ライセンス（Studio）が必要です。",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "動作環境",
+    "wanneer": "29",
+    "oud": [],
+    "nieuw": "・Blender 4.5以降をおすすめします。4.2でも動きますが、多くの関節がスキップされることがあります。Windows・Linux。\n・アカウントやライセンスキーは不要です。\n・ロングコートや、左右の脚がくっついているズボンでは、ひざと股関節がスキップされることがほとんどです。",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "利用規約",
+    "wanneer": "29",
+    "oud": [],
+    "nieuw": "コードは GPL-3.0-or-later です。GPL の権利は、このページの内容で制限されません。\n・Pro（個人利用）：作ったSTL・プリント・フィギュアは販売しないでください。\n・Studio（商用利用）：作ったフィギュア・プリント・可動STLを販売できます。Pro には含まれません。\n・アバターを3Dプリントしてよいか、プリントを販売してよいかは、そのアバターの利用規約で決まります。3Dプリントする前に確認してください。VN3ライセンスの場合は「Q. 有体物（グッズ）への利用」をご確認ください。\n・たとえば「桔梗」「しなの」（ぽんでろさん）と「ミルティナ」（ドロスさん）は、Qが「許可します」になっています（2026年12月16日に確認）。\n・Studio の商用ライセンスは、このアドオンについてのものです。アバターの権利は含まれません。\n・「Click Joints」と「Dortus」の名前は当社のものです。当社の名前でアドオンのコピーを販売しないでください。",
+    "niet_openbaar": false
+   }
+  ]
+ },
+ "13": {
+  "titel": "Click Bind · BOOTH",
+  "url": "https://dortus.booth.pm/items/9410457",
+  "velden": [
+   {
+    "nr": "13.1",
+    "wanneer": "nu1",
+    "oud": [
+     "1. 念のため、ファイルのコピーを保存してください（変形ボーンの既存ウェイトは上書きされます）"
+    ],
+    "nieuw": "1. 最初に、ファイルのコピーを保存してください。Click Bind は、メッシュに今入っているウェイトを消して付け直します。元のウェイトのバックアップは残りません。Ctrl+Z で戻せるのは、ファイルを閉じるまでです",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "13.2",
+    "wanneer": "nu1",
+    "oud": [
+     "Click Bind binds a character to the rig it already has when Blender's Automatic Weights fail with \"Bone Heat Weighting: failed to find solution\". On a VRoid avatar where Automatic Weights left most of the vertices without weights, Click Bind left none. You need a rig that fits the character; you may still need to paint some weights by hand. Blender 4.2 and newer. The add-on UI is in English."
+    ],
+    "nieuw": "Click Bind tries another way to bind a character to its rig when Blender's Automatic Weights fail with \"Bone Heat Weighting: failed to find solution\". On 98 test characters, Automatic Weights left more than 1% of the vertices without a weight on 82, Click Bind on 8. Click Bind gave a usable start on 45, a voxel copy on 40 and the free add-on Surface Heat Diffuse Skinning on 30. We used eight of these characters while building Click Bind. On the other 90, it was 37 with Click Bind, 35 with the voxel copy, 26 with Surface Heat and 5 with Automatic Weights. Try the free options first. Save a copy of your file first: Click Bind removes the bone weights your meshes already have and doesn't keep a backup. You need a rig that fits the character, and you may still need to paint some weights by hand. Blender 4.2 and newer. The add-on UI is in English.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "13.3",
+    "wanneer": "nu1",
+    "oud": [
+     "・VRoidのサンプルアバター3体では、「自動のウェイトで」が失敗して数千の頂点にウェイトが入りませんでしたが、Click Bind ではすべての頂点にウェイトが入り、上げた腕と曲げたひざがリグについて動きました。スカート、靴、肩は確認して、必要ならウェイトを手で直してください"
+    ],
+    "nieuw": "・VRoidのキャラは結果に差があります。サンプルアバター3体ではすべての頂点にウェイトが入り、上げた腕がリグについて動きましたが、ひざを約80度曲げると、ひざのすぐ上がつぶれ、靴も伸びて形が崩れました。別の7体のうち2体では、9割以上の頂点が空のままでした",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "13.4",
+    "wanneer": "nu1",
+    "oud": [
+     "・VRoidなどのアニメ調キャラで、服が重なっている・穴が開いているモデルを動かしたい"
+    ],
+    "nieuw": "・無料の方法（ページ下の「注意」を参照）を試しても、うまくいかなかった",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "13.5",
+    "wanneer": "nu1",
+    "oud": [
+     "腕のボーンを上げても、腕が動かない。\nモデルもリグもできているのに、キャラが動かない。Click Bind は、そのあいだをつなぐBlenderアドオンです。メッシュとアーマチュアを選んで「Bind to rig」を押せば、キャラにポーズをつけられます。"
+    ],
+    "nieuw": "腕のボーンを上げても、腕が動かない。\nClick Bind は、そんなときに別の方法でバインドを試すBlenderアドオンです。メッシュとアーマチュアを選んで「Bind to rig」を押すと、ウェイトを計算して割り当て、直しが必要なところをレポートで表示します。結果はモデルによって変わります。",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "13.6",
+    "wanneer": "nu1",
+    "oud": [],
+    "nieuw": "■ 98体でのテスト\nリグ付きのキャラ98体から元のウェイトを消し、Blender 5.3で付け直して（読み込み時の「ボーンの方向」は Temperance）、ひとつのポーズで元のウェイトと比べました。\n・1%を超える頂点にウェイトが入らなかったキャラ：「自動のウェイトで」82体、Click Bind 8体\n・そのまま直し始められる結果になったキャラ：「自動のウェイトで」8体、Click Bind 45体\n・無料のボクセルコピー（手作業）では40体でした。98体のうち8体は開発中に使ったキャラです。残り90体では、Click Bind 37体、ボクセルコピー35体、Surface Heat 26体、「自動のウェイトで」5体でした\n・Click Bind でも、5体（うちVRoid 2体）では9割以上の頂点が空のままでした。空の頂点があるときは、レポートで警告します\n・体がひと続きのメッシュのキャラでは13体中9体、ロボットや硬いパーツに分かれたキャラでは46体中22体、重ね着のキャラでは17体中6体、VRoidなどのアニメ調キャラでは13体中4体が、直し始められる結果でした\n※「直し始められる結果」とは、ウェイトのない頂点が1%以下、位置がずれた頂点の数が本来動く頂点数の4分の1以下、辺の余分な伸びが身長の10%以下のものです。",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "13.7",
+    "wanneer": "nu1",
+    "oud": [
+     "ただし、ひざを深く曲げると靴が裂けました。すべての頂点にウェイトが入っても、きれいなポーズになるとは限りません。"
+    ],
+    "nieuw": "ただし、ひざを深く曲げると、ひざのすぐ上がつぶれ、靴も伸びて形が崩れました。これはうまくいった例です。すべてのキャラがこうなるわけではありません。",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "13.8",
+    "wanneer": "nu1",
+    "oud": [
+     "・すでに「自動のウェイトで」がきれいに入るモデルなら、そのままお使いください。私たちのテストでは、きれいなモデルでは Click Bind のほうが良くなることはありませんでした"
+    ],
+    "nieuw": "・すでに「自動のウェイトで」がきれいに入るモデルなら、そのままお使いください。「自動のウェイトで」でほぼすべての頂点にウェイトが入った16体では、Click Bind のほうが悪い結果が8体、良い結果が6体でした",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "13.9",
+    "wanneer": "nu1",
+    "oud": [
+     "・バージョン0.2から、パーツが分かれたKayKitのキャラにも使えるようになりました。KayKitのキャラ9体で試しました。0.1では頭の近くの手が伸びたり、服やベルトがひざといっしょに曲がったりしましたが、0.2では各パーツが自分のボーンだけに追従し、上げた腕と曲げたひざがリグについて動きました\n・ほかのローポリキットはまだテストしていません"
+    ],
+    "nieuw": "・KayKitのキャラ9体では、上げた腕と曲げたひざがリグについて動きました。ただし、KayKitは開発中に使ったキャラです。ほかの作者の、硬いパーツに分かれたキャラ21体では、直し始められる結果になったのは8体でした\n・そでや腕がついてこないときは、「Separate parts」を Off にして、もう一度バインドしてください",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "13.10",
+    "wanneer": "nu1",
+    "oud": [
+     "・Mixamoの骨格を持つキャラ5体（Meshyで作ったもの1体、Tripoで作ったもの1体を含む）でも試しました。2体では、上げた腕と曲げたひざがリグについて動きました。別の2体では、ベルトの小物やとがった耳など一部に手直しが必要でした。手を腰に当てた1体では、0.2.1 では腕を上げると腰が引っぱられました。0.2.3 からは腰は動かず、わきの下のジャケットの布が少し伸びるだけです"
+    ],
+    "nieuw": "・Meshyで作ったキャラ1体とTripoで作ったキャラ2体でも試しました。2体はリグについて動きましたが、一部に手直しが必要でした。Tripoのもう1体では、どの頂点にもウェイトが入りませんでした",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "13.11",
+    "wanneer": "nu1",
+    "oud": [],
+    "nieuw": "・まずは無料の方法をお試しください。Blenderだけでできる手順：https://dortus.com/ja/click-bind/gids/bone-heat-weighting-failed/?utm_source=booth-bind-gratis&utm_medium=winkel&utm_campaign=bind 。無料アドオンの Surface Heat Diffuse Skinning もあります。同じ98体のテストでは、元のウェイトに近かったのは Surface Heat が49体、Click Bind が44体、ほぼ同じが5体で、処理は Surface Heat のほうが速く終わりました。直し始められる結果は Surface Heat 30体、Click Bind 45体でした",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "13.12",
+    "wanneer": "nu1",
+    "oud": [],
+    "nieuw": "・処理時間：テストに使ったクラウドPCでは98体中91体で10秒未満、最長54秒でした。ノートPCではもっとかかり、以前の20体のテストでは約17秒が目安でした",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "13.13",
+    "wanneer": "nu2",
+    "oud": [
+     "【Blenderアドオン】自動ウェイトで失敗するキャラも、リグにバインド｜Click Bind"
+    ],
+    "nieuw": "【Blenderアドオン】自動ウェイトが失敗したときの、もうひとつの方法｜Click Bind",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "13.14",
+    "wanneer": "nu2",
+    "oud": [],
+    "nieuw": null,
+    "niet_openbaar": true
+   }
+  ]
+ },
+ "14": {
+  "titel": "Click Cuts · BOOTH",
+  "url": "https://dortus.booth.pm/items/9304014",
+  "velden": [
+   {
+    "nr": "14.1",
+    "wanneer": "nu1",
+    "oud": [
+     "・Blender 4.2以降。変更のたびに Blender 4.2 と 5.3 でテストしています。"
+    ],
+    "nieuw": "・Blender 4.5以降で使ってください。Blender 4.2～4.4 にもインストールできますが、使わないでください。パーツどうしが重なり合ったモデルでは一部が失われることがあり、それでもパネルに「すべてベッドに収まります」と表示される場合があります。そこで一部が失われたモデルも、Blender 4.5 と 5.3 ではすべて残りました。新しい Blender は無料で、古いバージョンと並べてインストールできます。ただし、どのバージョンでも、マントやヘルメットのような厚みのない開いた面は消えることがあります。プリントの前に、各パーツを確認してください。Linux では blender.org の Blender を使ってください。Ubuntu のパッケージ版では正しく切断できません。",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "14.2",
+    "wanneer": "nu1",
+    "oud": [
+     "A. 4.2以降です。"
+    ],
+    "nieuw": "A. 4.5以降で使ってください。古い Blender で分割したモデルは、プリントする前に 4.5以降でもう一度分割してください。",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "14.3",
+    "wanneer": "nu1",
+    "oud": [
+     "・Check（チェック）：すべてのパーツが緑（収まる、ウォータータイト、穴のまわりの壁が十分）、オレンジ、赤のどれかで表示され、理由もわかります。"
+    ],
+    "nieuw": "・Check（チェック）：すべてのパーツが緑（収まる、ウォータータイト、穴のまわりの壁が十分）、オレンジ、赤のどれかで表示され、理由もわかります。プリントの前に、各パーツを確認してください。テストした23モデルのうち15モデルで、少なくとも1つのパーツが2つ以上のばらばらのかたまりになりました。Click Cuts はこれを警告しません。",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "14.4",
+    "wanneer": "nu2",
+    "oud": [
+     "切断面にはピン、ピン穴、刻印されたパーツ番号が付きます"
+    ],
+    "nieuw": "切断面には、入る所にピン、ピン穴、刻印されたパーツ番号が付きます",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "14.5",
+    "wanneer": "nu2",
+    "oud": [
+     "すべてのパーツとピンのプレートをプリンターのベッドに並べた3MFファイルを1つ書き出します。1枚に収まらないときは、ベッドを横に並べます。スライサーにはファイルを1つドラッグするだけです。パーツごとにSTLまたは3MFを1つずつ書き出すこともできます。"
+    ],
+    "nieuw": "パーツごとに1つのSTLファイルを書き出します。",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "14.6",
+    "wanneer": "nu2",
+    "oud": [
+     "・Split to fit（ベッドに合わせて分割）：ボタンひとつで、選択したモデルをプリンターのベッドに収まるパーツに分割します。ピン、ピン穴、パーツ番号付きです。"
+    ],
+    "nieuw": "・Split to fit（ベッドに合わせて分割）：ボタンひとつで、選択したモデルをプリンターのベッドに収まるパーツに分割します。入る所にピン、ピン穴、パーツ番号が付きます。",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "14.7",
+    "wanneer": "nu2",
+    "oud": [
+     "Blender 4.2〜4.4 では同じデータで約3分かかります。"
+    ],
+    "nieuw": null,
+    "niet_openbaar": false
+   },
+   {
+    "nr": "14.8",
+    "wanneer": "nu2",
+    "oud": [
+     "とても大きいモデル（300万面）では、Blender 4.2〜4.4 で約9 GB 必要です。Blender 5.3 では約5 GB です。メモリが8 GBなら、そのくらい大きいモデルには Blender 5.3 を使ってください。"
+    ],
+    "nieuw": "とても大きいモデル（300万面）では、Blender 5.3 で約5 GB 必要です。",
+    "niet_openbaar": false
+   }
+  ]
+ },
+ "15": {
+  "titel": "Gratis Click Joints · BOOTH",
+  "url": "https://dortus.booth.pm/items/9296940",
+  "velden": [
+   {
+    "nr": "15.1",
+    "wanneer": "29",
+    "oud": [
+     "海外カード・ドル払いの方：Gumroad（$19）"
+    ],
+    "nieuw": "Pro で入る関節の数は、モデルの服装や大きさで大きく変わります。テスト結果は、上のPro版のページをご覧ください。",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "15.2",
+    "wanneer": "29",
+    "oud": [],
+    "nieuw": "Version 0.1.15",
+    "niet_openbaar": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D102-20261224T073717",
+   "namespace": "dortus",
+   "value": "Plakpakket: leg elke oude zin automatisch naast de live pagina en doe de controle na het plakken ook alvast na; de Summary van Gumroad stond in geen enkele lijst",
+   "tags": [
+    "D102"
+   ],
+   "createdAt": 1798097837770,
+   "updatedAt": 1798097837770
+  }
+ ]
+}

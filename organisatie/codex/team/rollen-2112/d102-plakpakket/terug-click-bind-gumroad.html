@@ -1,0 +1,34 @@
+<meta charset="utf-8">
+<h2>You raise the arm bone. The arm finally follows.</h2><p>Bend the fingers, too, and see your character strike its first pose. Click Bind is a Blender add-on for when Automatic Weights fail. Select the body, clothes and hair along with the rig you already have, then click Bind to rig. It works offline.</p><figure><img src="https://public-files.gumroad.com/3ikc1i7pd516x6iyjequnyw6pld9" alt="3D render: the same VRoid sample avatar twice, on the same rig. With Automatic Weights the arm stays put, with Click Bind it follows the arm bone. Text: The arm finally follows."><p class="figcaption"></p></figure><p><em>Blender renders. A VRoid sample avatar with the same rig both times: Blender's Automatic Weights, then Click Bind.</em></p><h3>Stuck in a T-pose. Then the arm goes up.</h3><p>With Automatic Weights, Blender said "Bone Heat Weighting: failed to find solution for one or more bones" and the arm stayed put. We bound the same character to the same rig with Click Bind. The arms followed the rig and the fingers followed their own bones. In a deep knee bend, the thigh flattened just above the knee and the shoe stretched out of shape.</p><p>The test: a VRoid sample avatar, its weights removed, in Blender 5.3. Automatic Weights left most of the vertices without weights. Click Bind gave all 25,152 a weight.</p><figure><img src="https://public-files.gumroad.com/tfa6ou5ibf02plb3rwl5xzmhxr31" alt="3D render with the test result. Vertices without weight: Automatic Weights most of them, Click Bind none. Text: The arm follows the bone."><p class="figcaption"></p></figure><h3>$14.99 once. Not usable on your character? Full refund within 30 days.</h3><p>Reply to your Gumroad receipt within 30 days and we refund you in full. No subscription. Prices exclude tax. Sales tax or VAT is added at checkout where it applies.</p><h3>Three steps to a character that moves.</h3><ol>
+<li>
+<strong>Select</strong> your meshes and the armature, in Object Mode. Save a copy of your file first.</li>
+<li>
+<strong>Click</strong> Bind to rig.</li>
+<li>
+<strong>Pose.</strong> Read the report, then try the pose that gave you trouble.</li>
+</ol><p><strong>First time in Blender?</strong> Install: Edit &gt; Preferences &gt; Get Extensions &gt; Install from Disk, and pick the zip (keep it zipped). Press N for the Click Bind tab.</p><h3>How it works.</h3><ul>
+<li>
+<strong>A helper surface.</strong> Click Bind builds a temporary closed surface around your character, lets Blender weight that, and moves the weights back to your own meshes.</li>
+<li>
+<strong>Separate pieces stay whole.</strong> Arms, tunic or helmet as loose parts? Each piece keeps to its own bones.</li>
+<li>
+<strong>A report every time.</strong> It shows how many vertices have no weight and which bones got nothing. It also checks a raised arm and a bent knee, and tells you where a part stretches far. It does not catch every pinch, so try a knee bend yourself.</li>
+</ul><h3>Is it right for your character?</h3><ul>
+<li>
+<strong>Yes:</strong> anime-style characters like VRoid avatars, with layered clothing, overlapping surfaces or open edges. You need a skeleton that already lines up: Click Bind does not build the rig for you.</li>
+<li>
+<strong>Do Automatic Weights already work?</strong> Keep using them. On our clean test models Click Bind did no better.</li>
+<li>
+<strong>Not a fit:</strong> scanned statues.</li>
+<li>
+<strong>Check first:</strong> shoulders, fingers, knees, skirts and shoes. You may still need to paint some weights by hand: an arm can pull the torso along, and clothing can follow the wrong bone.</li>
+<li>
+<strong>Blender:</strong> 4.2 or newer. We tested it on 4.2 LTS, 4.3 and 5.3.</li>
+</ul><h3>What we tested</h3><ul>
+<li>
+<strong>Three VRoid sample avatars</strong> where Automatic Weights failed: every vertex got a weight and the raised arm followed the rig. With the knee bent about 80 degrees, the leg pinched just above the knee and the shoe stretched out of shape, so expect some weight painting there.</li>
+<li>
+<strong>Nine KayKit characters</strong> made of separate rigid pieces: the raised arm and bent knee followed the rig. Other low-poly kits are not tested yet.</li>
+<li>
+<strong>Five characters with a Mixamo skeleton,</strong> including one made in Meshy and one made in Tripo. On two, the raised arm and bent knee followed the rig. Two needed a touch-up on small parts, like belt pouches or a pointed ear. On one, a jacket flap under the arm still stretches a little.</li>
+</ul><h3>Before you buy</h3><p><strong>Can I fix the error for free?</strong><br>Try that first: <a href="https://dortus.com/click-bind/gids/bone-heat-weighting-failed/?utm_source=gumroad-bind-gratis&amp;utm_medium=winkel&amp;utm_campaign=bind" target="_blank" rel="noopener noreferrer nofollow">our free guide</a> uses only Blender.</p><p><strong>What happens to the weights I have now?</strong><br>Click Bind replaces them for deform bones, so save a copy. Ctrl+Z puts your old weights back.</p><p><strong>When does it refuse?</strong><br>If a mesh shares its data with another object, has a Mirror modifier or has a locked vertex group for a deform bone. Then it changes nothing and tells you why.</p><p><strong>Can I 3D print my character afterwards?</strong><br>That is what Click Joints Pro is for: it gives a rigged character joints that move. The <a href="https://duinhouwer8.gumroad.com/l/pose-and-print-bundle?utm_source=gumroad-bind&amp;utm_medium=winkel&amp;utm_campaign=bind-naar-bundel" target="_blank" rel="noopener noreferrer nofollow">Pose &amp; Print Bundle</a> has both.</p><p><strong>What if it doesn't work for me?</strong><br>Not usable for your character? Reply to your Gumroad receipt within 30 days and we refund you in full.</p><p>Version 0.2.4 · GPL-3.0 · The panel is in English · <a href="https://dortus.com/click-bind/?utm_source=gumroad-bind-gids&amp;utm_medium=winkel&amp;utm_campaign=bind" target="_blank" rel="noopener noreferrer nofollow">More about Click Bind</a> · <a href="mailto:thijs@dortus.com" target="_blank" rel="noopener noreferrer nofollow">thijs@dortus.com</a></p><p><strong>Image credits:</strong> AvatarSample_D by VRoid Project, a sample avatar from an early VRoid Studio alpha, listed as CC0 on <a href="https://opengameart.org/content/vroid-studio-cc0-models" target="_blank" rel="noopener noreferrer nofollow">OpenGameArt</a>.</p>
