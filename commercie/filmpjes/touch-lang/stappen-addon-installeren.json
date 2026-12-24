@@ -1,0 +1,116 @@
+{
+ "instel": {},
+ "stappen": [
+  {
+   "doe": "opname",
+   "aan": false
+  },
+  {
+   "doe": "python",
+   "code": "\nG=belicht.__globals__; D=G['X_']\nprefs=bpy.context.preferences\nprefs.extensions.use_online_access_handled=True   # zelfde als de knop Continue Offline\nprefs.extensions.repos['extensions.blender.org'].enabled=False   # geen melding dat internet uit staat\nprefs.use_preferences_save=True                   # geen knop Save Preferences met sterretje\ndef _dicht():\n    for w in bpy.context.window_manager.windows:\n        for a in w.screen.areas:\n            if a.type=='FILE_BROWSER' and a.spaces.active.show_region_toolbar: a.spaces.active.show_region_toolbar=False\n    # zonder vensterbeheer valt het losse venster half buiten beeld: naar het midden, zoals een vensterbeheerder doet\n    for c in D.screen().root.query_tree().children:\n        g=c.get_geometry()\n        if 300<g.width<1900 and c.get_attributes().map_state==2 and (g.x,g.y,g.width,g.height)!=(300,170,1320,740):\n            print('VENSTER',g.x,g.y,g.width,g.height,flush=True); c.configure(x=300,y=170,width=1320,height=740); D.sync()\n    return 0.0\nbpy.app.timers.register(_dicht)\n"
+  },
+  {
+   "doe": "opname",
+   "aan": true
+  },
+  {
+   "doe": "merk",
+   "naam": "installeren"
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.1
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "Edit",
+    "vak": "boven"
+   },
+   "duur": 0.4,
+   "rust": 0.1,
+   "na": 0.1
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "Preferences",
+    "vak": "nieuw"
+   },
+   "duur": 0.35,
+   "rust": 0.1,
+   "na": 0.2
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.1
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "Get Extensions"
+   },
+   "duur": 0.45,
+   "rust": 0.1,
+   "na": 0.2
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.1
+  },
+  {
+   "doe": "klik",
+   "op": [
+    1585,
+    197
+   ],
+   "duur": 0.5,
+   "rust": 0.1,
+   "na": 0.15
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.15
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "Install from Disk"
+   },
+   "duur": 0.5,
+   "rust": 0.1,
+   "na": 0.2
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "click_together-0.1.4.zip"
+   },
+   "duur": 0.4,
+   "rust": 0.1,
+   "na": 0.1
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "Install from Disk",
+    "welke": -1
+   },
+   "duur": 0.35,
+   "rust": 0.1,
+   "na": 0.2
+  },
+  {
+   "doe": "muis",
+   "naar": [
+    760,
+    392
+   ],
+   "duur": 0.5
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.7
+  }
+ ]
+}

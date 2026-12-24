@@ -1,0 +1,753 @@
+{
+ "beeldmap": "/tmp/film/beelden",
+ "overgang": 0.35,
+ "zwart": false,
+ "stem": {
+  "naam": "am_michael",
+  "snelheid": 0.96,
+  "zinspauze": 0.45,
+  "uitspraak": {
+   "VRoid": "V-Roid",
+   "IK": "I K",
+   "VRM": "V R M",
+   "GLB": "G L B",
+   "glTF": "G L T F"
+  }
+ },
+ "muziek": {
+  "aan": true,
+  "zaad": 7,
+  "onder_stem": -32,
+  "zonder_stem": -24
+ },
+ "scenes": [
+  {
+   "id": "voor",
+   "hoofdstuk": "Before and after",
+   "tekst": "Two characters, holding hands. It sounds easy. But in Blender, the hands float, or the fingers go through each other.",
+   "shots": [
+    {
+     "bron": "render/zweven.jpg",
+     "van": [
+      0,
+      0,
+      1700
+     ],
+     "naar": [
+      260,
+      120,
+      1400
+     ]
+    },
+    {
+     "bron": "render/erdoor.jpg",
+     "van": [
+      180,
+      60,
+      1500
+     ],
+     "naar": [
+      330,
+      170,
+      1200
+     ],
+     "start": "or the fingers-0.1"
+    }
+   ],
+   "bordje": [
+    {
+     "kop": "Before",
+     "regel": "The hands float",
+     "eind": "or the fingers-0.2"
+    },
+    {
+     "kop": "Before",
+     "regel": "The fingers go through",
+     "start": "or the fingers"
+    }
+   ]
+  },
+  {
+   "id": "na",
+   "tekst": "Here is the same pair, with hands that touch. Let me show you how to get there. First by hand, then with a free add-on.",
+   "shots": [
+    {
+     "bron": "render/goed",
+     "snelheid": "passend",
+     "van": [
+      170,
+      60,
+      1500
+     ],
+     "naar": [
+      300,
+      130,
+      1300
+     ]
+    },
+    {
+     "bron": "render/ruim.jpg",
+     "van": [
+      0,
+      0,
+      1920
+     ],
+     "naar": [
+      70,
+      40,
+      1780
+     ],
+     "start": "Let me show"
+    }
+   ],
+   "bordje": {
+    "kop": "After",
+    "regel": "The hands touch",
+    "eind": "Let me show-0.2"
+   }
+  },
+  {
+   "id": "moeilijk",
+   "hoofdstuk": "Why the hands never meet",
+   "tekst": "Select both characters, and go into Pose Mode. Their arms are already down. Now you can pose them together. Rotate the first arm. Then bring the second arm to meet it.",
+   "shots": [
+    {
+     "bron": "ui/moeilijk",
+     "snelheid": "passend"
+    }
+   ],
+   "bordje": {
+    "nr": "01",
+    "kop": "The usual way",
+    "regel": "Rotate both arms until they meet"
+   }
+  },
+  {
+   "id": "zijkant",
+   "tekst": "From the front, it looks fine. Now orbit the view. There is a gap. And if you move the hand closer, the fingers go through.",
+   "shots": [
+    {
+     "bron": "ui/voorkant",
+     "snelheid": "passend"
+    },
+    {
+     "bron": "ui/gat",
+     "start": "orbit the view",
+     "snelheid": "passend"
+    },
+    {
+     "bron": "ui/dichterbij",
+     "start": "And if you move",
+     "snelheid": "passend"
+    }
+   ],
+   "bordje": {
+    "nr": "01",
+    "kop": "The usual way",
+    "regel": "Always check from another side"
+   }
+  },
+  {
+   "id": "ik",
+   "hoofdstuk": "Fix it by hand with IK",
+   "tekst": "There is a way to do this by hand. Add an empty for each wrist. Give each forearm bone an IK constraint. Set the chain length to two, and use the empty as the target. With VRoid files, set Bone Dir to Temperance when you import, or this will not line up.",
+   "shots": [
+    {
+     "bron": "ui/ik-empties",
+     "snelheid": "passend"
+    },
+    {
+     "bron": "ui/ik-constraint",
+     "start": "Give each",
+     "snelheid": 1,
+     "kaders": [
+      [
+       "Give each",
+       0,
+       0,
+       1920
+      ],
+      [
+       "Set the chain-1.2",
+       0,
+       0,
+       1920
+      ],
+      [
+       "Set the chain",
+       760,
+       20,
+       1100
+      ],
+      [
+       "With VRoid",
+       760,
+       20,
+       1100
+      ]
+     ]
+    },
+    {
+     "bron": "ui/bonedir",
+     "start": "With VRoid",
+     "snelheid": "passend",
+     "van": [
+      700,
+      200,
+      1220
+     ],
+     "naar": [
+      1000,
+      380,
+      920
+     ],
+     "beweging": [
+      "With VRoid",
+      "Temperance"
+     ]
+    }
+   ],
+   "bordje": [
+    {
+     "nr": "02",
+     "kop": "By hand, with IK",
+     "regel": "One empty per wrist",
+     "eind": "Give each-0.2"
+    },
+    {
+     "nr": "02",
+     "kop": "By hand, with IK",
+     "regel": "Forearm bone: Inverse Kinematics, chain length 2",
+     "start": "Give each",
+     "eind": "With VRoid-0.2"
+    },
+    {
+     "nr": "02",
+     "kop": "VRoid tip",
+     "regel": "In the import settings: Bone Dir, Temperance",
+     "start": "With VRoid"
+    }
+   ]
+  },
+  {
+   "id": "ik2",
+   "tekst": "Then move the empties together, and parent one to the other. Now both hands move together, as long as the arms can reach. After that, turn the forearms and palms, and curl the fingers, one by one. It works. It just takes a while, for every new pose.",
+   "shots": [
+    {
+     "bron": "ui/ik-samen",
+     "snelheid": "passend"
+    },
+    {
+     "bron": "ui/ik-vingers",
+     "start": "After that",
+     "snelheid": "passend",
+     "tot": 6.4
+    }
+   ],
+   "label": {
+    "tekst": "Animated example",
+    "start": "After that",
+    "plek": [
+     820,
+     64
+    ]
+   },
+   "bordje": [
+    {
+     "nr": "02",
+     "kop": "By hand, with IK",
+     "regel": "Move one empty, both hands follow",
+     "eind": "After that-0.2"
+    },
+    {
+     "nr": "02",
+     "kop": "By hand, with IK",
+     "regel": "Palms first, then the fingers",
+     "start": "After that"
+    }
+   ]
+  },
+  {
+   "id": "installeren",
+   "hoofdstuk": "Install Click Together",
+   "tekst": "The free add-on does that search for you. It is called Click Together. Get the zip from the link below. In Preferences, open Get Extensions. Click the small arrow at the top right, and choose Install from Disk. Then pick the zip.",
+   "shots": [
+    {
+     "bron": "render/highfive-draai",
+     "snelheid": "passend"
+    },
+    {
+     "bron": "ui/installeren",
+     "start": "In Preferences-0.3",
+     "snelheid": "passend",
+     "kaders": [
+      [
+       "In Preferences",
+       0,
+       0,
+       1920
+      ],
+      [
+       "Click the small-0.6",
+       0,
+       0,
+       1920
+      ],
+      [
+       "Click the small+0.3",
+       560,
+       20,
+       1300
+      ],
+      [
+       "Install from Disk",
+       560,
+       20,
+       1300
+      ],
+      [
+       "Install from Disk+0.7",
+       0,
+       0,
+       1920
+      ]
+     ]
+    }
+   ],
+   "bordje": [
+    {
+     "nr": "03",
+     "kop": "Click Together",
+     "regel": "Free test version, link below",
+     "eind": "In Preferences-0.4"
+    },
+    {
+     "nr": "03",
+     "kop": "Install",
+     "regel": "Small arrow, top right, Install from Disk",
+     "start": "In Preferences-0.1"
+    }
+   ]
+  },
+  {
+   "id": "figuren",
+   "hoofdstuk": "Import two VRoid characters",
+   "tekst": "Now bring in two characters. Start with a fresh import, because it does not work while IK is still on the arms. VRoid files end in VRM. Blender can't open those by itself. So make a copy, change VRM to GLB, and import it as glTF. The normal import settings are fine here. They land on the same spot, so move one aside.",
+   "shots": [
+    {
+     "bron": "render/rust.jpg",
+     "van": [
+      0,
+      0,
+      1920
+     ],
+     "naar": [
+      70,
+      40,
+      1780
+     ]
+    },
+    {
+     "bron": "ui/import",
+     "start": "So make a copy",
+     "snelheid": "passend"
+    }
+   ],
+   "bordje": [
+    {
+     "nr": "04",
+     "kop": "Two fresh characters",
+     "regel": "No IK on the arms",
+     "start": "Start with",
+     "eind": "VRoid files-0.2"
+    },
+    {
+     "nr": "04",
+     "kop": "Two characters",
+     "regel": "Copy the file, rename .vrm to .glb",
+     "start": "Blender can't",
+     "eind": "They land-0.2"
+    },
+    {
+     "nr": "04",
+     "kop": "Move one aside",
+     "regel": "Press G, then X, and move the mouse",
+     "start": "They land"
+    }
+   ]
+  },
+  {
+   "id": "knop",
+   "hoofdstuk": "Make them hold hands",
+   "tekst": "Select both characters. Press N, and open the Click Together tab. Click Use Selected. Choose the pose, Holding Hands. And click Make Them Touch.",
+   "shots": [
+    {
+     "bron": "ui/knop",
+     "snelheid": "passend",
+     "kaders": [
+      [
+       0,
+       0,
+       0,
+       1920
+      ],
+      [
+       "open the",
+       0,
+       0,
+       1920
+      ],
+      [
+       "Click Use-0.2",
+       380,
+       20,
+       1260
+      ]
+     ]
+    }
+   ],
+   "bordje": [
+    {
+     "nr": "05",
+     "kop": "Select both",
+     "regel": "Shift + click the second one",
+     "eind": "Press N-0.2"
+    },
+    {
+     "nr": "05",
+     "kop": "Pick a pose",
+     "regel": "Holding Hands, then Make Them Touch",
+     "start": "Press N"
+    }
+   ]
+  },
+  {
+   "id": "zoeken",
+   "tekst": "It tries a lot of positions, and keeps the one with the best contact and the least overlap. This one took twelve seconds here. It replaces the pose you had. So save your file first, or undo with Control Z.",
+   "shots": [
+    {
+     "bron": "ui/zoeken",
+     "snelheid": "passend",
+     "kaders": [
+      [
+       0,
+       380,
+       20,
+       1260
+      ],
+      [
+       "It replaces-0.3",
+       380,
+       20,
+       1260
+      ],
+      [
+       "It replaces+1",
+       0,
+       0,
+       1920
+      ]
+     ]
+    }
+   ],
+   "label": {
+    "tekst": "Waiting time cut",
+    "start": 0.4,
+    "eind": "It replaces-0.3",
+    "plek": [
+     820,
+     64
+    ]
+   },
+   "bordje": {
+    "kop": "Save first",
+    "regel": "It replaces the current pose",
+    "start": "It replaces"
+   }
+  },
+  {
+   "id": "controleren",
+   "hoofdstuk": "Check it from every side",
+   "tekst": "Now check it, just like before. Orbit the view. The hands touch, and the fingers hook together.",
+   "na": 0.8,
+   "shots": [
+    {
+     "bron": "ui/controleren",
+     "snelheid": "passend"
+    }
+   ],
+   "bordje": {
+    "nr": "06",
+    "kop": "Check it",
+    "regel": "Orbit around the hands"
+   }
+  },
+  {
+   "id": "variatie",
+   "label": {
+    "tekst": "Waiting time cut",
+    "start": "and click again",
+    "plek": [
+     820,
+     64
+    ]
+   },
+   "tekst": "The panel tells you if it worked. This other pair says: not quite. Then change the variation, and click again. Now they touch.",
+   "shots": [
+    {
+     "bron": "ui/variatie",
+     "snelheid": "passend",
+     "van": [
+      200,
+      0,
+      1720
+     ],
+     "naar": [
+      480,
+      20,
+      1240
+     ],
+     "beweging": [
+      0.3,
+      1.8
+     ]
+    }
+   ],
+   "bordje": {
+    "nr": "06",
+    "kop": "Not quite?",
+    "regel": "Try another variation"
+   }
+  },
+  {
+   "id": "aanpassen",
+   "hoofdstuk": "Change the pose, or try another",
+   "tekst": "The result is a normal pose, on the normal bones. So you can turn a head, or move a leg. But if you move a body or an arm, check the hands again.",
+   "shots": [
+    {
+     "bron": "ui/aanpassen",
+     "snelheid": "passend"
+    }
+   ],
+   "bordje": {
+    "nr": "07",
+    "kop": "Change what you like",
+    "regel": "Heads and legs are safe to move"
+   }
+  },
+  {
+   "id": "meer",
+   "tekst": "The same two characters can do more. A handshake. A high five. And a punch, caught in the hand.",
+   "na": 1.2,
+   "shots": [
+    {
+     "bron": "render/handshake.jpg",
+     "van": [
+      0,
+      0,
+      1920
+     ],
+     "naar": [
+      240,
+      150,
+      1500
+     ]
+    },
+    {
+     "bron": "render/highfive.jpg",
+     "van": [
+      0,
+      0,
+      1920
+     ],
+     "naar": [
+      70,
+      40,
+      1780
+     ],
+     "start": "A high five-0.1"
+    },
+    {
+     "bron": "render/punch.jpg",
+     "van": [
+      0,
+      0,
+      1920
+     ],
+     "naar": [
+      200,
+      100,
+      1600
+     ],
+     "start": "And a punch-0.1"
+    }
+   ],
+   "bordje": [
+    {
+     "kop": "Handshake",
+     "start": "A handshake-0.2",
+     "eind": "A high five-0.2"
+    },
+    {
+     "kop": "High five",
+     "start": "A high five",
+     "eind": "And a punch-0.2"
+    },
+    {
+     "kop": "Caught punch",
+     "start": "And a punch"
+    }
+   ]
+  },
+  {
+   "id": "eerlijk",
+   "hoofdstuk": "What still goes wrong",
+   "tekst": "Now, what still goes wrong. In our last test, hugs worked for two out of four pairs. And an arm around the shoulder failed on both VRoid pairs. The arm cuts through the body, like this.",
+   "na": 1.0,
+   "shots": [
+    {
+     "bron": "render/hug.jpg",
+     "van": [
+      0,
+      0,
+      1920
+     ],
+     "naar": [
+      70,
+      40,
+      1780
+     ]
+    },
+    {
+     "bron": "render/haar.jpg",
+     "van": [
+      0,
+      0,
+      1920
+     ],
+     "naar": [
+      70,
+      40,
+      1780
+     ],
+     "start": "And an arm"
+    },
+    {
+     "bron": "render/fout-c.jpg",
+     "van": [
+      0,
+      0,
+      1920
+     ],
+     "naar": [
+      330,
+      120,
+      1300
+     ],
+     "start": "The arm cuts-0.1"
+    }
+   ],
+   "bordje": [
+    {
+     "kop": "Hug",
+     "regel": "Worked for 2 of 4 pairs",
+     "start": "hugs worked",
+     "eind": "And an arm-0.2"
+    },
+    {
+     "kop": "Arm around the shoulder",
+     "regel": "Still goes wrong on VRoid characters",
+     "start": "And an arm"
+    }
+   ]
+  },
+  {
+   "id": "grenzen",
+   "tekst": "Very big heads, long loose hair, and wide clothes are hard too. Control rigs, like Rigify, don't work yet. And you get one still pose, not an animation.",
+   "shots": [
+    {
+     "bron": "render/fout-b.jpg",
+     "van": [
+      0,
+      0,
+      1920
+     ],
+     "naar": [
+      0,
+      0,
+      1700
+     ]
+    },
+    {
+     "bron": "render/ruim.jpg",
+     "van": [
+      0,
+      0,
+      1920
+     ],
+     "naar": [
+      70,
+      40,
+      1780
+     ],
+     "start": "And you get"
+    }
+   ],
+   "bordje": [
+    {
+     "kop": "Hard for now",
+     "regel": "Big heads, long hair, wide clothes",
+     "eind": "Control rigs-0.2"
+    },
+    {
+     "kop": "Not yet",
+     "regel": "Rigify and other control rigs",
+     "start": "Control rigs",
+     "eind": "And you get-0.2"
+    },
+    {
+     "kop": "Still pose",
+     "regel": "Not an animation",
+     "start": "And you get"
+    }
+   ]
+  },
+  {
+   "id": "eind",
+   "hoofdstuk": "Try it yourself",
+   "na": 4.5,
+   "tekst": "This is a free test version. Try it on your own characters, and tell us which pose breaks. The link is below.",
+   "shots": [
+    {
+     "bron": "render/slot.jpg",
+     "van": [
+      0,
+      0,
+      1920
+     ],
+     "naar": [
+      70,
+      40,
+      1780
+     ]
+    },
+    {
+     "bron": {
+      "kaart": "Click Together",
+      "regels": [
+       "Free test version for Blender 4.2 and newer",
+       "dortus.com/touch"
+      ]
+     },
+     "start": "@stem+0.5",
+     "overgang": 0.6
+    }
+   ],
+   "bordje": {
+    "kop": "Free test version",
+    "regel": "Tell us which pose breaks",
+    "eind": "@stem+0.3"
+   }
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+  "titel": "YouTube-miniatuur lange uitlegvideo Click Together: twee figuren hand in hand, tussen 3 Blender-uitlegvideo's over VRoid en handen",
+  "rol": "You use Blender as a hobby and make scenes with anime style characters, often from VRoid. You search YouTube for how to pose your characters. You see these four video thumbnails. Pick the one you would click and watch first.",
+  "ons": [
+    {
+      "naam": "Twee figuren hand in hand, twee cirkels met de handen, FLOATING en TOUCHING",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/commercie/filmpjes/touch-lang/miniatuur.jpg"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "Freedom Arts 3D Workflow: VRoid Studio to Blender Tutorial",
+      "url": "https://i.ytimg.com/vi/wUNW0jFj0z4/hqdefault.jpg"
+    },
+    {
+      "naam": "Just Trying Stuff: The VRoid T-Pose Problem",
+      "url": "https://i.ytimg.com/vi/uDXAl-3fk00/hqdefault.jpg"
+    },
+    {
+      "naam": "CGMary3D: Make Your 3D Hands Look Real In Blender",
+      "url": "https://i.ytimg.com/vi/kn4-MnTUAuQ/hqdefault.jpg"
+    }
+  ]
+}

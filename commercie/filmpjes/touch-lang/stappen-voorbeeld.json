@@ -1,0 +1,241 @@
+{
+ "stappen": [
+  {
+   "doe": "merk",
+   "naam": "import"
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "File",
+    "vak": "boven"
+   }
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "Import",
+    "vak": "nieuw"
+   }
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "glTF 2.0"
+   },
+   "label": "glTF"
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.4
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "CharacterA.glb"
+   }
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "Bone Dir",
+    "dx": 170
+   }
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "Temperance",
+    "vak": "nieuw"
+   }
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "Import glTF 2.0",
+    "welke": -1
+   },
+   "label": "Import"
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.5
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "File",
+    "vak": "boven"
+   }
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "Import",
+    "vak": "nieuw"
+   }
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "glTF 2.0"
+   },
+   "label": "glTF"
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.4
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "CharacterB.glb"
+   }
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "Import glTF 2.0",
+    "welke": -1
+   },
+   "label": "Import"
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.5
+  },
+  {
+   "doe": "opname",
+   "aan": false
+  },
+  {
+   "doe": "python",
+   "code": "\nrigs=[o for o in bpy.data.objects if o.type=='ARMATURE']\nrigs.sort(key=lambda o:o.name)\nfor o,n in zip(rigs,('CharacterA','CharacterB')): o.name=n\nstokjes(); belicht()\nfrom mathutils import Matrix\nA,B=rigs\ndef zet(ob,b,g):\n    pb=ob.pose.bones[b]; pb.rotation_mode='QUATERNION'\n    r=(ob.matrix_world.to_3x3()@pb.matrix.to_3x3()).to_quaternion()\n    pb.rotation_quaternion=pb.rotation_quaternion@(r.inverted()@Quaternion((0,1,0),math.radians(g))@r)\n    bpy.context.view_layer.update()\nfrom mathutils import Quaternion\nfor o in rigs: o.rotation_mode='XYZ'; o.rotation_euler=(0,0,math.pi)\nbpy.context.view_layer.update()\nRUST,MEET=74,48\nfor o in rigs: zet(o,'J_Bip_L_UpperArm',RUST); zet(o,'J_Bip_R_UpperArm',-RUST)\ndef doel(ob,s,op):\n    h=ob.matrix_world@ob.pose.bones[f'J_Bip_{s}_UpperArm'].head; t=ob.matrix_world@ob.pose.bones[f'J_Bip_{s}_Middle1'].head\n    return h+Matrix.Rotation(math.radians(-op if s=='L' else op),3,'Y')@(t-h)\ngA=RUST-MEET; pA=doel(A,'L',gA)\ngB=min((g/4 for g in range(0,240)),key=lambda g:abs(doel(B,'R',g).z-pA.z)); pB=doel(B,'R',gB)\nd=pA.x-pB.x; A.location.x-=d/2; B.location.x+=d/2; B.location.y+=0.11+pA.y-pB.y\nfor o in bpy.context.selected_objects: o.select_set(False)\nbpy.context.view_layer.objects.active=None\nprint('PLAATS',d,gA,gB,[ (x.name,x.type) for x in bpy.data.objects])\n"
+  },
+  {
+   "doe": "beeld",
+   "kijk": "voor",
+   "ortho": true,
+   "midden": [
+    0,
+    0,
+    0.88
+   ],
+   "afstand": 2.35,
+   "duur": 0.1
+  },
+  {
+   "doe": "opname",
+   "aan": true
+  },
+  {
+   "doe": "merk",
+   "naam": "usual way"
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.4
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "bot": "CharacterA/J_Bip_C_Chest"
+   }
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "bot": "CharacterB/J_Bip_C_Chest"
+   },
+   "met": "shift"
+  },
+  {
+   "doe": "toets",
+   "toets": "ctrl+Tab",
+   "label": "Pose Mode"
+  },
+  {
+   "doe": "bot_echt",
+   "bot": "CharacterA/J_Bip_L_UpperArm",
+   "graden": "gA",
+   "label": "eerste arm"
+  },
+  {
+   "doe": "bot_echt",
+   "bot": "CharacterB/J_Bip_R_UpperArm",
+   "graden": "-gB",
+   "label": "tweede arm"
+  },
+  {
+   "doe": "merk",
+   "naam": "van voren goed"
+  },
+  {
+   "doe": "beeld",
+   "midden": [
+    {
+     "bot": "CharacterA/J_Bip_L_Middle1"
+    },
+    {
+     "bot": "CharacterB/J_Bip_R_Middle1"
+    }
+   ],
+   "zoom": 2.6,
+   "duur": 1.2
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.6
+  },
+  {
+   "doe": "merk",
+   "naam": "gat"
+  },
+  {
+   "doe": "beeld",
+   "ortho": false,
+   "draai": [
+    50,
+    22
+   ],
+   "duur": 2
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.6
+  },
+  {
+   "doe": "merk",
+   "naam": "erdoorheen"
+  },
+  {
+   "doe": "beeld",
+   "midden": [
+    {
+     "bot": "CharacterA/J_Bip_L_Middle1"
+    },
+    {
+     "bot": "CharacterB/J_Bip_R_Middle1"
+    }
+   ],
+   "zoom": 1.8,
+   "duur": 1
+  },
+  {
+   "doe": "richt",
+   "bot": "CharacterB/J_Bip_R_UpperArm",
+   "punt": {
+    "bot": "CharacterB/J_Bip_R_Middle1"
+   },
+   "doel": {
+    "bot": "CharacterA/J_Bip_L_Middle1"
+   },
+   "duur": 1.4,
+   "label": "dichterbij"
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.6
+  }
+ ]
+}
