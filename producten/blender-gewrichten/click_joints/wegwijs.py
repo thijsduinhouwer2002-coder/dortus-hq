@@ -94,7 +94,8 @@ def volgende(context, ob):
 
 
 def losse_stukken(me):
-    """Aantal losse stukken (punten die via randen aan elkaar zitten), losse punten zonder rand niet meegeteld."""
+    """Aantal losse stukken (punten die via randen aan elkaar zitten), losse punten zonder rand niet meegeteld.
+    De binnenwand van een hol model is geen los stuk, zie _holtes."""
     if not me.edges:
         return 0
     r = np.empty(len(me.edges) * 2, dtype=np.int64)
@@ -114,7 +115,35 @@ def losse_stukken(me):
         if np.array_equal(nieuw, groep):
             break
         groep = nieuw
-    return len(np.unique(groep[a]))
+    stukken, nummer = np.unique(groep, return_inverse=True)
+    met_rand = np.zeros(len(stukken), dtype=bool)
+    met_rand[nummer[a]] = True
+    return int(np.count_nonzero(met_rand & ~_holtes(me, nummer, len(stukken))))
+
+
+def _holtes(me, nummer, n):
+    """Per stuk: is het de binnenwand van een holte? Die staat binnenstebuiten ten opzichte van het grootste stuk (inhoud
+    met het andere teken) en ligt binnen de doos van een stuk dat wel goed staat. Een los onderdeel met omgekeerde vlakken
+    dat ergens anders ligt, blijft dus gewoon een stuk. Join into one zou een holte dichtgieten (keuring 24 dec)."""
+    me.calc_loop_triangles()
+    if n < 2 or not me.loop_triangles:
+        return np.zeros(n, dtype=bool)
+    v = np.empty(len(me.vertices) * 3)
+    me.vertices.foreach_get("co", v)
+    v = v.reshape(-1, 3)
+    v -= v.mean(axis=0)
+    t = np.empty(len(me.loop_triangles) * 3, dtype=np.int64)
+    me.loop_triangles.foreach_get("vertices", t)
+    t = t.reshape(-1, 3)
+    inhoud = np.bincount(nummer[t[:, 0]], np.einsum("ij,ij->i", v[t[:, 0]], np.cross(v[t[:, 1]], v[t[:, 2]])), n)
+    om = inhoud * inhoud[np.argmax(np.abs(inhoud))] < 0
+    laag, hoog = np.full((n, 3), np.inf), np.full((n, 3), -np.inf)
+    np.minimum.at(laag, nummer, v)
+    np.maximum.at(hoog, nummer, v)
+    goed = np.flatnonzero(~om)
+    for i in np.flatnonzero(om):
+        om[i] = np.any(np.all((laag[goed] < laag[i]) & (hoog[goed] > hoog[i]), axis=1))
+    return om
 
 
 def stukken_regels(ob):

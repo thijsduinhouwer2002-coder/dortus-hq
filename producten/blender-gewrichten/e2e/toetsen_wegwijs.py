@@ -1,6 +1,8 @@
 """Toetsen voor click_joints/wegwijs.py: de aanwijzingen voor een eigen model (skelet of startkubus gekozen, te klein,
 losse stukken, volgende gewricht, geweigerde snede, na de export). Leest de regels en de velden, geen scherm nodig."""
+import bmesh
 import bpy
+from mathutils import Matrix
 
 import figuren
 from hulp import addon, delen, plaats, stap, weg
@@ -13,6 +15,21 @@ def actief(ob):
     for o in bpy.context.view_layer.objects:
         o.select_set(o is ob)
     bpy.context.view_layer.objects.active = ob
+
+
+def dozen_model(dozen):
+    """Eén object uit kubussen: (plek op de x-as, zijde, vlakken omgekeerd)."""
+    bm = bmesh.new()
+    for x, zijde, om in dozen:
+        deel = bmesh.ops.create_cube(bm, size=zijde, matrix=Matrix.Translation((x, 0, 0)))["verts"]
+        if om:
+            bmesh.ops.reverse_faces(bm, faces=list({f for v in deel for f in v.link_faces}))
+    me = bpy.data.meshes.new("wegwijs_dozen")
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new("wegwijs_dozen", me)
+    bpy.context.scene.collection.objects.link(ob)
+    return ob
 
 
 def alles():
@@ -106,6 +123,22 @@ def inhoud(w):
     zie("samengevoegd maar los van elkaar", w.stukken_regels(kopie), "2 pieces do not touch")
     bpy.data.objects.remove(kopie)
     bpy.data.objects.remove(dubbel)
+
+    # Een holte is geen los stuk (keuring 24 dec), een los onderdeel met omgekeerde vlakken wel.
+    for naam, dozen, moet in (
+            ("holle kubus", ((0, 20, False), (0, 16, True)), 1),
+            ("holle kubus met een los blok ernaast", ((0, 20, False), (0, 16, True), (40, 10, False)), 2),
+            ("blok met een omgekeerd blok ernaast", ((0, 20, False), (40, 10, True)), 2),
+            ("blok met een gewoon blok erin", ((0, 20, False), (0, 10, False)), 2)):
+        ob = dozen_model(dozen)
+        actief(ob)
+        bpy.ops.click_joints.controleer()
+        stap(f"wegwijs: {naam} telt {moet} ({ob.get('cj_stukken')})", ob.get("cj_stukken") == moet)
+        stap(f"wegwijs: {naam}, advies klopt", bool(w.stukken_regels(ob)) == (moet > 1) == bool(w.na_weigering(ob)))
+        bpy.data.objects.remove(ob)
+    ob = dozen_model(((0, 20, True), (0, 16, False)))  # Check mesh keurt dit af, dus hier alleen de telling zelf
+    stap("wegwijs: holle kubus helemaal binnenstebuiten telt 1", w.losse_stukken(ob.data) == 1)
+    bpy.data.objects.remove(ob)
 
     # Maat: een figuur aan een rig onder 25 cm krijgt advies, en de genoemde Unit Scale klopt.
     actief(arm)

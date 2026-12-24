@@ -132,6 +132,7 @@ for n in namen:
 # gesloten.py telt losse stukken bij Check mesh en noemt de kopie "_watertight", gewricht.py onthoudt alleen of er gesneden is.
 # Keuring in de pull request van 23 dec (gratis-naar-pro-2312). Nergens de betaalde versie.
 # 24 dec: gewricht.py en wegwijs.py: na een geweigerde snede telt Place joint de losse stukken, zodat Join into one verschijnt (apart gekeurd).
+# 24 dec, na de keuring van PR 1269: wegwijs.py telt de binnenwand van een hol model niet meer als los stuk.
 GEKEURD = {
     "__init__.py": "2948cf491efbd565f52a490a56de2a270e3fc01497c62c695885cc3e6151d699",
     "cursor_lid.py": "9c5586fab2b0a0753eaec33d5b9903904ad6c584ae1f2794b6df756dcf0f25cd",
@@ -154,7 +155,7 @@ GEKEURD = {
     "voorbeeld.py": "556d56a5b799312d727b53a416968e7a13126592b694e8b0dff2e2e5af88d12e",
     "vormen.py": "03575cd00fad6b14044a87d132fca53e4c34b045afc9cc77ba993030bb1b8af6",
     "waaier.py": "a08c0456fdfe5077f866a3652fb4d0608f6db9c3565963d41c10917d9a380c77",
-    "wegwijs.py": "0623fb18ba4a19b482a37418fc82413f59f30ab2d759d6ccf2205f0c09aa6a07",
+    "wegwijs.py": "19da96acba37ab9fc7b52e7806e0bcbe395fc92e6092cf4280c64acf561f8ccf",
 }
 anders = sorted(set(namen) ^ set(GEKEURD))
 anders += [n for n in namen if n in GEKEURD and hashlib.sha256(zg.read(n)).hexdigest() != GEKEURD[n]]
