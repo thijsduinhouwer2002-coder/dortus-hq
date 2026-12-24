@@ -40,4 +40,24 @@
   el.style.setProperty('--hart', `url(${h(1)})`); el.style.setProperty('--leeg', `url(${h(0)})`);
   // tekst met pixelhartjes in plaats van letters
   D.tekst = (e, t) => { if (e._t === t) return; e._t = t; e.textContent = ''; for (const q of t.split(/([♥♡])/)) { if (q === '♥' || q === '♡') { const i = document.createElement('i'); i.className = 'hart' + (q === '♡' ? ' leeg' : ''); e.append(i); } else if (q) e.append(q); } };
+
+  // Maten van de vensters. Alles telt in hele schermpixels, anders worden letters en randen wazig.
+  const maat = () => { const d = devicePixelRatio || 1, rond = n => Math.round(n * d) / d, w = rond(el.offsetWidth), h = rond(el.offsetHeight), s = w / D.W * d, u = Math.max(s < 1.5 ? 1 : 2, Math.round(s * .7)), klein = s >= 1.5 && s < 2.4, z = (k, n) => el.style.setProperty(k, n / d + 'px');
+    Object.assign(el.style, { width: w + 'px', height: h + 'px', left: 0, top: 0 }); const r = el.getBoundingClientRect(); el.style.left = rond(r.left) - r.left + 'px'; el.style.top = rond(r.top) - r.top + 'px';
+    z('--u', u); z('--v', klein ? u * .75 : u); z('--k', s >= 1 && s % 1 < .3 ? Math.floor(s) : s); el.classList.toggle('klein', klein); };
+  // Zet hint, melding en ballonnen op hun plek: binnen beeld, en nooit over elkaar of over een ander venster.
+  const $ = id => document.getElementById(id), kader = e => { const x = e.offsetLeft, y = e.offsetTop; return [x, y, x + e.offsetWidth, y + e.offsetHeight]; }, raakt = (a, b, m) => a[0] < b[2] + m && a[2] > b[0] - m && a[1] < b[3] + m && a[3] > b[1] - m;
+  const schik = () => {
+    const B = el.clientWidth, H2 = el.clientHeight, u = parseFloat(el.style.getPropertyValue('--u')), m = 2 * u, film = D.S.fase === 'film', p = parseFloat(el.style.getPropertyValue('--k'));
+    for (const id of ['tip', 'meld']) { const e = $(id); if (!e.hidden) e.style.left = Math.round((B - e.offsetWidth) / 2) + 'px'; }
+    const lijst = [...document.querySelectorAll('.ballon')].filter(e => !e.hidden); if (!lijst.length) return;
+    const vast = ['doel', 'klok', 'onder', 'knoppen', 'tip', 'meld', 'praat'].map($).filter(e => e.offsetWidth).map(kader); if (film && !$('briefje').hidden) { const f = $('briefje'), x = B / 2, y = H2 * .44; vast.push([x - f.offsetWidth / 2, y - f.offsetHeight / 2, x + f.offsetWidth / 2, y + f.offsetHeight / 2]); }
+    const boven = film ? 30 * p + m : 4 * u, onder = H2 - (film ? 44 * p + m : 4 * u);
+    // de nieuwste ballon staat het dichtst bij wie hem zegt
+    for (const e of lijst.reverse()) { const ax = parseFloat(e.style.left) / 100 * B, ay = parseFloat(e.style.top) / 100 * H2, b = e.offsetWidth, h = e.offsetHeight, schaal = B / D.W; e.style.visibility = ''; if (ax < 0 || ax > B || ay < -40 * schaal || ay > H2) { e.style.visibility = 'hidden'; continue; }
+      const kx = x => Math.round(Math.max(4 * u, Math.min(B - 4 * u - b, x))), ky = y => Math.round(Math.max(boven, Math.min(onder - h, y))), wx = kx(ax - b / 2), wy = ky(ay - h); let best = null, prijs = 1e9;
+      for (const x of [wx, ...vast.flatMap(v => [kx(v[0] - m - b), kx(v[2] + m)])]) for (const y of [wy, ...vast.flatMap(v => [ky(v[1] - m - h), ky(v[3] + m)])]) { const q = Math.abs(x - wx) + Math.abs(y - wy) * (y > wy ? 1.5 : 1); if (q < prijs && !vast.some(v => raakt([x, y, x + b, y + h], v, m - 1))) { best = [x, y]; prijs = q; } }
+      if (!best) { e.style.visibility = 'hidden'; continue; } e.style.left = best[0] + 'px'; e.style.top = best[1] + 'px'; vast.push([best[0], best[1], best[0] + b, best[1] + h]); } };
+  // pas als het spel er staat: na elk getekend beeld alles schikken
+  document.addEventListener('DOMContentLoaded', () => { const t = D.teken; D.teken = () => { t(); schik(); }; addEventListener('resize', maat); maat(); });
 })();
