@@ -9,6 +9,28 @@ Voor de HP-chat. **Dit is de enige lijst.** Hij vervangt de plakteksten in `2026
 1. **Kijk welke zip van Click Cuts op Superhive staat.** De FAQ en de handleiding daar noemen nog `click_cuts-1.0.0.zip`, de andere winkels hebben 1.1.21. Is het echt 1.0.0: zet eerst 1.1.21 erin, dan pas deel 11.
 2. **Zet op zo 27 dec om 07:00 ook de gratis Gumroad-pagina in je rondje** (`/l/click-joints-free`). Daar staat `Pro is 30% off through December 26. Already applied at checkout.` Die plek ontbreekt in M61. Zie deel 17.
 
+## Voor Thijs: de uitslag van een klant staat nog openbaar
+We noemen op zeven winkelpagina's hoe Pro het deed op het model van een klant, zonder naam. In ons logboek staat alleen dat de klant het model liet gebruiken **om te testen** (`commercie/geplaatst.md`, 8 dec 20:09). Een ja om de uitslag te tonen heb ik niet gevonden. **Weet jij van een ja?**
+
+| Waar | Zin | Verdwijnt met |
+|---|---|---|
+| Gumroad, Click Joints Pro | `On one buyer's Mixamo model it placed only the two elbows.` | 1.1 |
+| Gumroad, gratis Click Joints | dezelfde zin | 5.1 |
+| Gumroad, bundel | dezelfde zin | 9.1 |
+| Superhive, Click Joints Pro | dezelfde zin | 2.1 |
+| Superhive, tab FAQ | `on one buyer's own Mixamo model only the two elbows` | 2.2 |
+| itch.io, Click Joints Pro | dezelfde zin als op Gumroad | 3.1 |
+| BOOTH, Click Joints Pro | `ある購入者の方の Mixamo モデルでは両ひじの2か所でした` | 4.2 |
+
+**Advies: haal hem overal weg, ook als er een ja is.** De zin klopt niet meer: met een latere versie waren het er vier. Bij ja op keuze 1 gaat dat vanzelf.
+
+Kleiner, en nog niet in deze lijst:
+- Superhive, tab Versions: twee regels over een koper, een 2 mm kogel in een nek van 20 mm en de aantallen op een MakeHuman-figuur.
+- extensions.blender.org, tab Versions: één zin over de eerste print van een klant, waarbij de kogel niet in de kom ging.
+- Deze openbare repo: onderzoek naar het model in `organisatie/voorraad/bevindingen-mixamo-2026-12-10.md`, en de zin in oude werkbestanden.
+
+Nagekeken op 24 dec rond 04:30 NL. Schoon: dortus.com, Click Cuts en Click Bind op Gumroad en BOOTH, Click Cuts op Superhive en itch.io, en de teksten van alle ingeplande posts. Niet gezien: Click Bind op Superhive (geweigerd), Jinxxy (Pro en Click Cuts geven daar 404) en de teksten van posts die al geplaatst zijn. Niets verwijderd.
+
 ## Eerst een ja van Thijs
 | Nr | Vraag | Advies | Bij nee |
 |---|---|---|---|
