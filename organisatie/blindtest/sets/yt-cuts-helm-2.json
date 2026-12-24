@@ -1,0 +1,24 @@
+{
+  "titel": "YouTube-uitlegvideo Click Cuts met de helm (24 dec): miniatuur 'TOO BIG? 12 PARTS' tussen 3 YouTube-video's over een helm knippen of printen",
+  "rol": "You want to 3D print a helmet for a costume, but it is too big for your printer. You search YouTube for how to split a helmet for 3D printing. You see these four video thumbnails. Pick the one you would click and watch first.",
+  "ons": [
+    {
+      "naam": "Bronzen helm links, pijl, dezelfde helm in 12 gekleurde delen rechts, tekst hoger zodat de tijdsduur er niet overheen valt",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/commercie/filmpjes/cuts-helm/miniatuur-2.jpg"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "Can You 3D Print a HELMET on a SMALL 3D Printer? (316.600 weergaven, GEZIEN 24 dec)",
+      "url": "https://i.ytimg.com/vi/ecOJYHquOIE/hqdefault.jpg"
+    },
+    {
+      "naam": "Stop Printing Helmets That Don't Fit! (322.666 weergaven, GEZIEN 24 dec)",
+      "url": "https://i.ytimg.com/vi/5mIme_3Woso/hqdefault.jpg"
+    },
+    {
+      "naam": "SPLIT IT for Blender (2.574 weergaven, GEZIEN 24 dec)",
+      "url": "https://i.ytimg.com/vi/a1WtvpGydw0/hqdefault.jpg"
+    }
+  ]
+}
