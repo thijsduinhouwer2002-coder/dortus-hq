@@ -114,7 +114,7 @@
   const slok = d => { if (!ruimte(d.id)) { klank.fout(); meld(D.MELD.vol); return; } S.los = S.los.filter(q => q !== d); S.fx.push({ slok: d.id, x: d.x, y: d.y, t: 0 }); klank.slok(); S.sinds = 0; erin(d.id); d.soort = null; if (d.id === 'kip') { klank.tok(); } if (d.id === 'eend') { klank.kwak(); } };
   // het slijm smaakt nergens naar en mengt nergens mee. Niemand zegt daar iets over.
   const likplas = p => { if (!ruimte('jam')) { klank.fout(); return meld(D.MELD.vol); } p.weg = true; S.slijm++; S.sinds = 0; S.fx.push({ slok: 'jam', x: p.x, y: p.y, t: 0 }); klank.slok(); erin('jam'); if (S.slijm >= 5) { S.schoon = true; naar('rust2'); } };
-  const spreek = m => { const st = S.stap, l = D.PRAAT[m.id]; kijk(m, ik.x - m.x, ik.y - m.y); kijk(ik, m.x - ik.x, m.y - ik.y); m.route = null;
+  const spreek = m => { const st = S.stap, l = m.hart >= 2 && D.PRAATWARM?.[m.id] ? [...D.PRAATWARM[m.id], ...D.PRAAT[m.id]] : D.PRAAT[m.id]; kijk(m, ik.x - m.x, ik.y - m.y); kijk(ik, m.x - ik.x, m.y - ik.y); m.route = null;
     if (S.kamer === 'herberg') { if (m.id === 'bol' && st === 'nBol') return praat([...(S.poging > 1 ? [G.bolWeer] : []), ...G.bolNacht], () => praat(S.argwaan ? G.raarKort : G.raar, () => { S.oog = S.argwaan; noteer('avond'); naar('nTerug'); S.argwaan = 0; })); const h = D.HERBERG[m.id]; klank.praat(m.id); return roep(m, h[m.beurt++ % h.length], 4); }
     if (m.id === 'truus' && st === 'rust1' && !S.recht) { S.recht = 1; return praat(eerst(m, G.lantaarns), () => hartje(m)); }
     if (m.id === 'kaat' && st === 'kaat') return praat(eerst(m, G.kaat), () => naar('kippen'));

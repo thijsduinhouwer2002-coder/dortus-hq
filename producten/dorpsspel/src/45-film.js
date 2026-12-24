@@ -1,6 +1,6 @@
 // De intro van 32 seconden. Gloop hoort bij het dorp, gaat na een briefje alleen naar de grot, valt in slaap, en komt terug in een kapot dorp.
 // Wat er die nacht gebeurde, laten we nergens zien: de speler mag denken dat Gloop het zelf was.
-D.INTRO = { thuis: 'Acht jaar woont hij hier nu.', leuk: 'Ze zijn aan hem gewend geraakt.', taart: 'Die avond kreeg hij het eerste stuk taart.', brief: 'Later lag er een briefje bij zijn glas.', briefje: 'Kom naar de grot. Alleen.', weg: 'Hij ging.', wacht: 'Hij wachtte.', later: 'De volgende ochtend.', zes: 'Zes getuigen.', een: 'Zes getuigen. Eén verdachte.' };
+D.INTRO = { thuis: 'Acht jaar woont hij hier nu.', leuk: 'Ze zijn aan hem gewend geraakt.', taart: 'Die avond kreeg hij het eerste stuk taart.', brief: 'Later lag er een briefje bij zijn glas.', briefje: 'Kom naar de grot. Alleen.', weg: 'Hij ging.', wacht: 'Hij wachtte.', later: 'De volgende ochtend.', zes: 'Iedereen had hem gezien.', een: 'Iedereen had hem gezien. Alleen hij wist van niets.' };
 (() => {
   const S = D.S, w = D.wereld, { ik, hond, wie, kijk } = D.spel, $ = id => document.getElementById(id), W = D.W, H = D.H, K = D.kleur;
   let t = 0, na = null, stappen = [], donker = 1, doof = 0, zoom = 1, cam = null, feest = false, rondje = 0, slok = null, grot = null, lopers = [], stapT = 0, nachtT = null, snip = [], blad = 0, veeg = 0;
