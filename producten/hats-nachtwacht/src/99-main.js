@@ -24,9 +24,11 @@
     if (S) {
       if (H.trapart) guard('traps', () => { for (const tr of S.traps) if (tr) H.trapart.draw(sc, em, tr) })
       if (H.gloopart) guard('gloop', () => H.gloopart.draw(sc, em, S.gloop))
+      if (H.hatart && S.drops) guard('drops', () => { for (const d of S.drops) { const bob = d.y >= d.fy ? Math.sin(H.t * 4 + d.x) * 1.5 - 2 : 0; H.hatart.draw(sc, d.id, Math.round(d.x), Math.round(d.y + bob), { emi: em, rot: d.y < d.fy ? d.t * 6 : 0 }); em.globalAlpha = .35 + .25 * Math.sin(H.t * 6); em.fillStyle = d.lost ? '#ff8f7a' : '#ffe277'; em.fillRect(Math.round(d.x) - 8, d.fy + 1, 16, 1); em.globalAlpha = 1 } })
       if (H.heroart) guard('heroes', () => { for (const h of S.heroes) H.heroart.draw(sc, em, h) })
       if (H.trapart?.drawFront) guard('trapsF', () => { for (const tr of S.traps) if (tr) H.trapart.drawFront(sc, em, tr) })
     }
+    if (S && S.phase === 'night') guard('wind', () => { for (const h of S.heroes) if (h.wind > 0) { const k = 1 - h.wind / h.windMax, x = Math.round(h.x), y = Math.round(h.y) - (h.boss ? 52 : 36); em.fillStyle = '#5a0d1c'; em.fillRect(x - 9, y, 18, 4); em.fillStyle = k > .7 ? '#ffffff' : '#ff4a3c'; em.fillRect(x - 8, y + 1, Math.round(16 * k), 2); em.fillStyle = '#ff4a3c'; em.globalAlpha = .25 + .5 * k; em.fillRect(h.face > 0 ? x + 6 : x - 42, Math.round(h.y) - 1, 36, 2); em.globalAlpha = 1 } })
     if (H.dungeon?.drawFront) guard('dungeonF', () => H.dungeon.drawFront(sc, em))
     if (H.fx) guard('fx', () => H.fx.draw(sc, em))
     if (H.ui?.drawWorld) guard('uiW', () => H.ui.drawWorld(sc, em)) // vakken, selectie, route

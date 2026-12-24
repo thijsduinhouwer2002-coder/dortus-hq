@@ -275,6 +275,11 @@
     })
     E('hatGet', ({ id, x, y, fresh }) => hat(id, x ?? 300, y ?? 228, fresh))
     E('relicPick', () => { glints(320, 170, 30, 90, 50); confetti(320, 200, 16, 170, -Math.PI / 2) })
+    E('ooze', ({ x, y, d }) => { drops(x, y - 6, 14, 'slime', 90, 4); ring(x, y - 2, 26, 'slime', .3, .4) })
+    E('oozed', ({ x, y }) => { drops(x, y - 8, 12, 'slime', 100, 4); dust(x, y, 4, 40, 5) })
+    E('hatGrab', ({ x, y }) => { sparks(x, y - 10, 10, 'gold', 90); ring(x, y - 8, 22, 'gold', .3, .4) })
+    E('heroWind', ({ h }) => text(h.x, h.y - 34, '!', 'red', true))
+    E('gloopHit', ({ x, y, n }) => { impact(x, y - 14, 3, 'hit'); H.shake(5); slow(.4); drops(x, y - 12, 18, 'slime', 130, 4); flash(.12, LC.gold); text(x, y - 44, H.T('AU', 'OUCH'), 'red', true) })
     E('unlock', () => glints(320, 170, 24, 90, 50, 'portal'))
     E('route', ({ lane }) => { const y = H.LANES[lane]; if (y) { dust(72, y, 4, 34, 5); glints(84, y - 16, 8, 14, 12) } })
     E('combo', ({ n, x, y, name }) => {

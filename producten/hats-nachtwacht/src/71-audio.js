@@ -275,7 +275,7 @@
       S('bite', ({ hit }) => { if (!hit) return sfx('miss', { x: 540 }); sfx('bite', { x: 540 }); if (H.t - lastBite > 5 || Math.random() < .3) { lastBite = H.t; setTimeout(() => sfx('burp', { x: 560 }), 620) } })
       S('spit', d => { sfx('spit', { x: 540 }); setTimeout(() => sfx('splat', { x: d.x }), 200) }); S('slam', () => sfx('slam'))
       S('nightStart', () => sfx('night')); S('nightEnd', ({ win, stars }) => { sfx(win ? 'win' : 'lose'); if (win) for (let i = 1; i <= Math.min(3, stars || 0); i++) setTimeout(() => sfx('star' + i), 700 + i * 380) })
-      S('bossSpawn', () => sfx('boss')); S('bossDeath', () => sfx('bossdeath')); S('hatGet', ({ x }) => sfx('hat', { x })); S('relicPick', () => sfx('relic')); S('unlock', () => sfx('unlock')); S('route', () => sfx('route'))
+      S('bossSpawn', () => sfx('boss')); S('bossDeath', () => sfx('bossdeath')); S('ooze', ({ x }) => sfx('splat', { x })); S('hatGrab', ({ x }) => sfx('coin', { x })); S('hatBack', ({ x }) => sfx('hat', { x })); S('gloopHit', ({ x }) => sfx('splat', { x })); S('hatGet', ({ x }) => sfx('hat', { x })); S('relicPick', () => sfx('relic')); S('unlock', () => sfx('unlock')); S('route', () => sfx('route'))
       S('combo', ({ n, x }) => sfx('combo', { x, pitch: PENTA[Math.min(6, Math.max(0, (n || 2) - 2))] })); S('hazard', ({ kind, warn }) => sfx(warn > 0 ? 'warn' : /spor/.test(kind) ? 'spore' : /lava/.test(kind) ? 'lava' : /ic|ijs|frost/.test(kind) ? 'ice' : 'moon'))
       S('quest', () => sfx('quest')); S('skill', () => sfx('skill')); S('ui', ({ name }) => sfx(FX[name] || ALIAS[name] ? name : 'ui')); S('win', () => sfx('win')); S('over', () => sfx('lose'))
     },

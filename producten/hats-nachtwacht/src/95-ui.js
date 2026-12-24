@@ -274,9 +274,12 @@
     if (phase() === 'night') {
       const hz = s.hazard, g = s.gloop
       if (hz && hazardClick(hz)) return { t: T('Klik op de paddenstoel!', 'Click the mushroom!'), at: 'hazard' }
+      const near = s.heroes.some(h => !/dying|eaten/.test(h.state) && Math.abs(h.x - g.x) < 58 && Math.abs(h.y - g.y) < 20)
       let hall = 0, lane = 0; for (const h of s.heroes) { if (/hall|steal|ladder/.test(h.state) || h.state === 'flee' && h.x > H.HALL_X) hall++; else if (h.state === 'lane') lane++ }
-      if (hall > 2 && !(g.slamCd > 0)) return { t: T('Dreun ze plat!', 'Slam them!'), at: 'slam' }
-      if (hall && !(g.biteCd > 0)) return { t: T('Hap!', 'Bite!'), at: 'bite' }
+      if (g.stun > 0) return null
+      if (s.night < 4 && !g.home && hall && s.heroes.some(h => /hall|steal/.test(h.state))) return { t: T('Er staat er een bij je goud!', 'Someone is at your gold!') }
+      if (hall > 2 && g.home && !(g.slamCd > 0)) return { t: T('Dreun ze plat!', 'Slam them!'), at: 'slam' }
+      if (near && !(g.biteCd > 0) && s.night < 4) return { t: T('Hap!', 'Bite!'), at: 'bite' }
       if (lane && !(g.spitCd > 0) && s.night <= 3) return { t: T('Klik op een held: spuug!', 'Click a hero: spit!'), at: 'spit' }
     }
     return null }
@@ -362,7 +365,7 @@
     if (at === 'lever') { const l = (S().route + 1) % S().lanesOpen; return { x: 70, y: H.LANES[l] - 36, w: 34, h: 40 } }
     if (at === 'hazard') { const z = S().hazard; if (z?.slot != null) { const p = H.slotPos(z.slot); return { x: p.x - 28, y: p.y - 46, w: 56, h: 54 } } if (z?.x != null) return { x: z.x - 20, y: z.y - 40, w: 40, h: 44 }; return null }
     if (at === 'hero') { let b; for (const h of S().heroes) if (h.state === 'lane' && (!b || h.x > b.x)) b = h; return b ? { x: b.x - 20, y: b.y - 40, w: 40, h: 46 } : null }
-    if (at === 'who') return toScene(E.who.firstElementChild); if (at === 'gloop') return { x: 536, y: 250, w: 60, h: 50 }
+    if (at === 'who') return toScene(E.who.firstElementChild); if (at === 'gloop' || at === 'walk') { const g = S().gloop; return { x: g.x - 30, y: g.y - 48, w: 60, h: 52 } }
     return toScene(root.querySelector(at.length < 9 ? `[data-a="${at}"],[data-a^="${at}:"]` : at)) }
 
   // ---------- opbouw en verversing ----------
@@ -461,10 +464,11 @@
   const track = e => { const sc = !stack.length && !news.length && (onScene(e) || drag?.on), s = S(); hoverSign = sc && s && playing() ? signAt(mouse.x, mouse.y) : -1; hover = sc && s && playing() && hoverSign < 0 ? slotAt(mouse.x, mouse.y) : -1; hoverHero = sc && s && phase() === 'night' && !mouse.touch ? heroAt(mouse.x, mouse.y) : null
     const hz = s?.hazard, cur = hover >= 0 && (sel || s.traps[hover]) || hoverSign >= 0 || hoverHero || hz && hazardHit(hz) ? 'pointer' : ''; if (stage._c !== cur) stage.style.cursor = stage._c = cur }
   const hazardHit = hz => { const r = hazardClick(hz) && target('hazard'); return r && mouse.x > r.x && mouse.x < r.x + r.w && mouse.y > r.y && mouse.y < r.y + r.h }
+  const walkTo = (x, y) => { const l = H.LANES.findIndex(q => y > q - 50 && y < q + 12); if (x > H.HALL_X && y > 180) sim().goTo(x, 2); else if (l >= 0 && l < S().lanesOpen && x > 68 && x < 490) sim().goTo(x, l) }
   const sceneClick = () => { const s = S(); if (!s || stack.length || news.length) return; idle = 0
     if (hoverSign >= 0) return route(hoverSign)
     if (phase() === 'prep' || phase() === 'night' && sel && !H.paused) { if (hover >= 0) actSlot(hover); else { sel = null; ring = -1 } }
-    else if (phase() === 'night' && !H.paused) { if (s.hazard && hazardHit(s.hazard)) return sim().useHazard(); const h = heroAt(mouse.x, mouse.y); if (h) { if (s.gloop.spitCd > 0) { const b = E.pow.spit; b.classList.remove('zap'); void b.offsetWidth; b.classList.add('zap'); sfx('error') } else sim().spit(h.x, h.y - 10) } else if (hover >= 0 && s.traps[hover]) actSlot(hover); else ring = -1 }
+    else if (phase() === 'night' && !H.paused) { if (s.hazard && hazardHit(s.hazard)) return sim().useHazard(); const h = heroAt(mouse.x, mouse.y); if (h) { if (s.gloop.spitCd > 0) { const b = E.pow.spit; b.classList.remove('zap'); void b.offsetWidth; b.classList.add('zap'); sfx('error') } else sim().spit(h.x, h.y - 10) } else if (hover >= 0 && s.traps[hover]) actSlot(hover); else { ring = -1; walkTo(mouse.x, mouse.y) } }
   }
   const wire = () => {
     stage.addEventListener('pointerdown', e => { if (e.button) return; keyUsed = false; idle = 0; locate(e); track(e); noClick = false; const tb = e.target.closest?.('[data-trap]'), s = S(); drag = null; if (!playing() || stack.length || news.length || !s) return
@@ -477,11 +481,17 @@
     addEventListener('pointercancel', () => { if (drag?.on) sel = null; drag = null })
     stage.addEventListener('click', e => { if (noClick) { noClick = false; e.preventDefault(); return } const b = e.target.closest?.('[data-a]'); if (b) { if (b.disabled) return; if (e.detail) b.blur(); doA(b.dataset.a, b); refresh(); return } if (e.target.classList?.contains('modal') && stack.length && stack.at(-1).id !== 'ask') return close(); if (onScene(e)) { locate(e); track(e); sceneClick(); tick = 0; if (S()) refresh() } })
     stage.addEventListener('contextmenu', e => { e.preventDefault(); if (playing() && hover >= 0 && !sel && S().traps[hover]) ring = hover; else sel = null, ring = -1; tick = 0 })
-    addEventListener('keydown', key)
+    addEventListener('keydown', key); addEventListener('keyup', keyUp); addEventListener('blur', () => { held.clear(); sim().steer(0) })
     document.addEventListener('visibilitychange', () => { if (document.hidden && phase() === 'night' && !stack.length) open('pause') })
   }
+  // lopen: ingedrukt houden met A en D of de pijlen
+  const held = new Set(), LEFT = /^(a|arrowleft)$/, RIGHT = /^(d|arrowright)$/
+  const steer = () => { let l = 0, r = 0; for (const k of held) { if (LEFT.test(k)) l = 1; if (RIGHT.test(k)) r = 1 } sim().steer(phase() === 'night' && !H.paused ? r - l : 0) }
+  const keyUp = e => { if (held.delete(e.key.toLowerCase())) steer() }
+  const walkKey = (k, e) => { if (phase() !== 'night' || stack.length) return false; if (LEFT.test(k) || RIGHT.test(k)) { held.add(k); steer() } else if (/^(w|arrowup)$/.test(k)) { if (!e.repeat) sim().ooze(-1) } else if (/^(s|arrowdown)$/.test(k)) { if (!e.repeat) sim().ooze(1) } else return false; e.preventDefault(); return true }
   const key = e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(), ph = phase(), on = document.activeElement?.closest?.('button'), s = S(); keyUsed = true; idle = 0; tick = 0
     if (k === 'tab') return
+    if (walkKey(k, e)) return
     if (k === 'escape') { if (news.length && !stack.length) A.news(); else if (stack.length) close(); else if (sel || ring >= 0) { sel = null; ring = -1 } else if (ph === 'night') open('pause'); else open('settings'); return e.preventDefault() }
     if ((k === ' ' || k === 'enter') && on) return // de knop doet het zelf
     if (stack.length) { if (stack.at(-1).id === 'book' && (k === 'arrowleft' || k === 'arrowright')) { const l = ['hats', 'skills', 'quests', 'cups', 'heroes']; A.tab(l[(l.indexOf(bookTab) + (k === 'arrowright' ? 1 : 4)) % 5]) } return }

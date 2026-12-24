@@ -103,7 +103,8 @@
   const fresh = () => ({
     phase: 'title', night: 1, t: 0, gold: 45, hearts: 3, maxHearts: 3, lanesOpen: 1, route: 0, trapLimit: 2,
     traps: Array(15).fill(null), heroes: [],
-    gloop: { x: H.GLOOP.x, y: H.GLOOP.y, level: 1, mood: 'idle', moodT: 0, biteCd: 0, spitCd: 0, slamCd: 0, biteMax: 9, spitMax: 12, slamMax: 28, hats: [], shot: null },
+    drops: [],
+    gloop: { x: H.GLOOP.x, y: H.GLOOP.y, lane: 2, dir: -1, vx: 0, mx: 0, walk: 0, ooze: null, stun: 0, inv: 0, boost: -1, home: true, to: null, worn: 0, level: 1, mood: 'idle', moodT: 0, biteCd: 0, spitCd: 0, slamCd: 0, biteMax: 2.6, spitMax: 10, slamMax: 18, hats: [], shot: null },
     preview: [], queueLeft: 0, waveTotal: 0, combo: { n: 0, t: 0 }, hazard: null, relics: [], owned: {}, unlocked: ['spikes'], nemeses: [],
     stats: { kills: 0, bites: 0, eaten: 0, escapes: 0, dodges: 0, fails: 0, bossKills: 0, goldTotal: 0, nemesisKills: 0, best: 1, combos: {}, byTrap: {}, byHero: {}, playT: 0 },
     stars: Array(30).fill(0), tut: null, tutDone: {}, offer: null, endless: false, hazCtl: null, startPaid: 0, hatN: 0, boost: {}, run: freshRun(), goal: null, info: null, tries: 0, seed: 1 + Math.floor(Math.random() * 1e9), nemSeq: 1, result: null
@@ -170,7 +171,7 @@
     S.goal = { ...S.info.goal, have: 0, done: false }
     S.endless = S.night > 30; S.stats.best = Math.max(S.stats.best, S.night)
     for (const tr of S.traps) if (tr) { tr.cd = 0; tr.fresh = false }
-    Object.assign(S.gloop, { biteCd: 0, spitCd: 0, slamCd: 0, shot: null }); shot = null; mood('idle')
+    Object.assign(S.gloop, { biteCd: 0, spitCd: 0, slamCd: 0, shot: null }); shot = null; goHome(); S.drops.length = 0; mood('idle')
     if (first) for (const u of d.un || []) if (!S.unlocked.includes(u)) { S.unlocked.push(u); H.emit('unlock', { type: u }) }
     buildWave(); setHazard(); tut(); save()
   }
@@ -179,10 +180,11 @@
   const TT = {
     place: ['Zet prikkers op het gemarkeerde vak.', 'Put spikes on the marked tile.'], start: ['Klaar? Start de nacht.', 'Ready? Start the night.'],
     bite: ['Dieven springen over prikkers. Laat Gloop happen!', 'Thieves jump over spikes. Make Gloop bite!'], place2: ['Zet ook een val in de tweede gang.', 'Put a trap in the second tunnel too.'],
-    lever: ['De bovenste val herlaadt nog. Zet de hendel om.', 'That trap is still reloading. Flip the lever.'], move: ['Neef Pim kent deze val. Sleep hem naar een ander vak.', 'Cousin Pim knows this trap. Drag it to another tile.']
+    lever: ['De bovenste val herlaadt nog. Zet de hendel om.', 'That trap is still reloading. Flip the lever.'], walk: ['Loop met A en D. Ga door plafond en vloer met W en S.', 'Walk with A and D. Slip through ceiling and floor with W and S.'], move: ['Neef Pim kent deze val. Sleep hem naar een ander vak.', 'Cousin Pim knows this trap. Drag it to another tile.']
   }
-  const setTut = (id, slot = -1, freeze = false) => { if (!id) { S.tut = null; return } if (S.tut?.id === id && S.tut.slot === slot) return; S.tut = { id, slot, freeze, must: id !== 'start', text: T(...TT[id]) } }
+  const setTut = (id, slot = -1, freeze = false) => { if (!id) { S.tut = null; return } if (S.tut?.id === id && S.tut.slot === slot) return; S.tut = { id, slot, freeze, must: id !== 'start' && id !== 'walk', text: T(...TT[id]) } }
   function tut() {
+    if (S.phase === 'night' && !S.tutDone.walk && !S.tutDone.skip) return setTut('walk')
     if (S.night > 3 || S.tutDone.skip) { S.tut = null; return }
     const D = S.tutDone
     if (S.phase === 'prep') {
@@ -193,7 +195,7 @@
       return setTut('start')
     }
     if (S.phase === 'night') {
-      if (S.night === 1 && !D.bite && S.gloop.biteCd <= 0) { for (const h of S.heroes) if (h.type === 'thief' && (h.state === 'hall' && h.x > 515)) return setTut('bite', -1, true) }
+      if (S.night === 1 && !D.bite && S.gloop.biteCd <= 0) { for (const h of S.heroes) if (h.type === 'thief' && target(h, 52)) return setTut('bite', -1, true) }
       if (S.night === 2 && !D.lever) {
         const other = 1 - S.route, ok = S.traps.some((t, i) => t && Math.floor(i / 5) === other)
         if (ok && S.waveTotal - queue.length >= 2) for (const h of S.heroes) if (h.state === 'enter' && h.x > 24) return setTut('lever', -1, true)
@@ -277,6 +279,20 @@
   const goldMul = () => mod('goldMul') / (1 + .045 * Math.max(0, S.night - 8)) * (S.info?.twist?.id === 'rust' ? 1.5 : 1)
   const comboPow = id => mod('comboMul') * (1 + mod('combo_' + id, 0))
 
+  // een hoed valt eerst op de grond; Gloop kan hem pakken, anders komt hij na een tijdje vanzelf
+  function dropHat(id, x, y, lane) {
+    if (S.phase !== 'night') return getHat(id, x, y)
+    S.drops.push({ id, x: C(x, 74, 628), y, fy: lane === undefined ? H.GROUND : H.LANES[lane], lane: lane ?? -1, vy: -90, t: 0, lost: false })
+  }
+  function dropsStep(dt) {
+    const g = S.gloop
+    for (const d of S.drops) {
+      d.t += dt; if (d.y < d.fy || d.vy < 0) { d.vy += 420 * dt; d.y += d.vy * dt; if (d.y >= d.fy) { d.y = d.fy; d.vy = d.vy > 60 ? d.vy * -.35 : 0 } }
+      const near = !g.ooze && g.lane === d.lane && Math.abs(g.x - d.x) < 20 && d.t > .25
+      if (near || d.t > 9) { d.gone = true; if (d.lost) { S.gloop.hats.push(d.id); if (S.gloop.hats.length > 14) S.gloop.hats.shift(); H.emit('hatBack', { id: d.id, x: d.x, y: d.y - 8 }) } else getHat(d.id, d.x, d.y - 8); if (near) { g.biteCd = Math.min(g.biteCd, .15); if (!d.lost) gold(d.x, d.y - 14, 2 + S.night * .15); H.emit('hatGrab', { id: d.id, x: d.x, y: d.y }) } }
+    }
+    if (S.drops.some(d => d.gone)) S.drops = S.drops.filter(d => !d.gone)
+  }
   function getHat(id, x, y) {
     const isNew = !S.owned[id]; if (!H.meta) S.owned[id] = (S.owned[id] || 0) + 1 // met H.meta telt die zelf
     const a = S.gloop.hats; a.push(id); if (a.length > 14) a.shift()
@@ -303,7 +319,7 @@
     let hat = h.hat; if (hat && h.visits && !h.boss && !hat.endsWith('2') && R() < .14 * (1 + mod('luckHat', 0))) hat = 'h_' + h.type + '2'
     H.emit('heroDeath', { h, by, gold: g })
     if (h.boss) { st.bossKills++; H.emit('bossDeath', { h }) }
-    if (h.wears && !(h.summoned && R() < .5)) { const id = h.boss ? 'h_' + h.type : hat; getHat(id, h.x, h.y - 22); if (!h.boss && R() < mod('luckHat', 0)) getHat(id, h.x, h.y - 30) }
+    if (h.wears && !(h.summoned && R() < .5)) { const id = h.boss ? 'h_' + h.type : hat; const fl = h.seg === 'lane' ? h.lane : h.seg === 'ladder' || h.seg === 'hall' ? 2 : undefined; dropHat(id, h.x, h.y - 22, fl); if (!h.boss && R() < mod('luckHat', 0)) dropHat(id, h.x + 12, h.y - 30, fl) }
     killT[0] = killT[1]; killT[1] = killT[2]; killT[2] = S.t
     if (killT[2] - killT[0] <= 4) { killT[0] = killT[1] = killT[2] = -99; combo('hattrick', h) }
     if (S.gloop.mood === 'idle' && h.boss) mood('happy')
@@ -405,7 +421,7 @@
     if (type === 'magnet') {
       st.slow = Math.max(st.slow, 2.5); if (flag('magnetgold')) gold(h.x, h.y - 10, 3)
       if (h.armor) { h.armor = false; h.trick = 0; H.emit('armorOff', { h }) }
-      if (!h.boss && h.wears) { const id = h.hat; h.bare = true; h.wears = null; h.hat = null; h.stolenHat = id; getHat(id, h.x, h.y - 22) } else if (h.type === 'hatmaker' && h.wears !== 'h_hatmaker') { h.phase = false; h.trick = 0; h.wears = h.hat = 'h_hatmaker'; H.emit('bossTrick', { h, kind: 'hatoff' }) }
+      if (!h.boss && h.wears) { const id = h.hat; h.bare = true; h.wears = null; h.hat = null; h.stolenHat = id; dropHat(id, h.x, h.y - 22, h.lane) } else if (h.type === 'hatmaker' && h.wears !== 'h_hatmaker') { h.phase = false; h.trick = 0; h.wears = h.hat = 'h_hatmaker'; H.emit('bossTrick', { h, kind: 'hatoff' }) }
       hurt(h, dmg, type, crit); return
     }
     hurt(h, dmg, type, crit)
@@ -438,7 +454,7 @@
   function trapsStep(dt) {
     for (const tr of S.traps) {
       if (!tr) continue
-      if (tr.cd > 0) tr.cd = Math.max(0, tr.cd - dt)
+      if (tr.cd > 0) tr.cd = Math.max(0, tr.cd - dt * (S.gloop.boost === tr.slot ? 2.5 : 1))
       tr.spin += dt
       const lane = Math.floor(tr.slot / 5), x0 = H.COLS[tr.slot % 5], list = S.heroes
       for (let i = 0; i < list.length; i++) {
@@ -462,7 +478,7 @@
   function walkTo(h, x, d) { const s = Math.sign(x - h.x); h.dir = s || h.dir; if (Math.abs(x - h.x) <= d) { h.x = x; return true } h.x += s * d; return false }
   function speedOf(h) {
     const d = HE[h.type], st = h.st
-    if (st.freeze > 0 || st.stun > 0 || st.glue > 0 || h.wait > 0) return 0
+    if (st.freeze > 0 || st.stun > 0 || st.glue > 0 || h.wait > 0 || h.wind > 0) return 0
     let v = d.sp * heroMul * (h.loot ? 1.55 : 1)
     if (st.slow > 0) v *= .55
     if (h.type === 'barbarian') v *= 1 + .8 * (1 - h.hp / h.maxHp)
@@ -512,7 +528,7 @@
   }
   function steal(h) {
     h.loot = true; h.state = 'flee'; h.dir = -1; S.run.steals++; H.emit('heroSteal', { h }); if (flag('alarm')) for (const t of S.traps) if (t) t.cd = 0
-    if (autoCd <= 0) { autoCd = 9; mood('bite'); H.emit('bite', { hit: true, auto: true }); hurt(h, biteDmg() * .4, 'bite') } else if (S.gloop.mood === 'idle') mood('shock')
+    if (autoCd <= 0 && S.gloop.home) { autoCd = 9; mood('bite'); H.emit('bite', { hit: true, auto: true }); hurt(h, biteDmg() * .4, 'bite') } else if (S.gloop.mood === 'idle') mood('shock')
   }
   function escape(h) {
     let c = h.boss || h.type === 'pirate' ? 2 : 1; h.gone = true; if (!S.run.saved && flag('secondheart')) { S.run.saved = 1; c-- }
@@ -550,44 +566,87 @@
       if (h.shield <= 0 && (h.tm2 -= dt) <= 0) { h.shield = 3; H.emit('bossTrick', { h, kind: 'shield' }) }
       if ((h.tm -= dt) <= 0 && onFloor(h) && S.lanesOpen > 1) { h.tm = 8; h.lane = (h.lane + 1 + Math.floor(R() * (S.lanesOpen - 1))) % S.lanesOpen; h.y = H.LANES[h.lane]; h.skip = h.last = -1; clear(h); H.emit('bossTrick', { h, kind: 'blink' }); H.emit('heroBlink', { h }) }
     }
-    moveHero(h, dt)
+    fight(h, dt); moveHero(h, dt)
   }
 
   // ---------- Gloop ----------
-  const biteDmg = () => (20 + 6 * (S.gloop.level - 1)) * Math.pow(Math.max(1, hpScale(S.night)), .35) * mod('biteDmg')
+  const biteDmg = () => (5 + 1.4 * (S.gloop.level - 1)) * (1 + .03 * Math.min(10, S.gloop.hats.length)) * Math.pow(Math.max(1, hpScale(S.night)), .35) * mod('biteDmg')
+  // ---------- Gloop loopt ----------
+  const PACIFIST = /^(thief|ghost|bard|priest|tourist)$/, SPEED = 132, OOZE = .34
+  const floors = () => { const a = []; for (let l = 0; l < Math.min(2, S.lanesOpen); l++) a.push(l); a.push(2); return a }
+  const minX = l => l === 2 && S.lanesOpen < 3 ? 502 : 76
+  const goHome = () => { const g = S.gloop; Object.assign(g, { x: H.GLOOP.x, y: H.GLOOP.y, lane: 2, dir: -1, vx: 0, mx: 0, ooze: null, stun: 0, inv: 0, boost: -1, home: true, to: null }) }
+  const free = () => S.phase === 'night' && !S.gloop.ooze && S.gloop.stun <= 0
+  function steer(mx) { const g = S.gloop; g.mx = mx; if (mx) g.to = null }
+  function ooze(d) { // door de vloer of het plafond druipen
+    const g = S.gloop, f = floors(), i = f.indexOf(g.lane), l = f[i + d]; if (!free() || l === undefined) return false
+    const x = l === 2 ? Math.max(g.x, minX(2)) : Math.min(g.x, 478); g.ooze = { t: 0, x0: g.x, x1: x, y0: g.y, y1: H.LANES[l], lane: l }; S.tutDone.ooze = true; H.emit('ooze', { x: g.x, y: g.y, d }); return true
+  }
+  function goTo(x, lane) { if (S.phase !== 'night') return false; const f = floors(); if (!f.includes(lane)) lane = 2; S.gloop.to = { x: C(x, minX(lane), lane === 2 ? 628 : 478), lane }; return true }
+  function gloopStep(dt) {
+    const g = S.gloop; g.inv = Math.max(0, g.inv - dt)
+    if (g.stun > 0) { g.stun = Math.max(0, g.stun - dt); g.x = C(g.x + g.vx * dt, minX(g.lane), g.lane === 2 ? 628 : 480); g.vx *= Math.pow(.02, dt); return }
+    if (g.ooze) { const o = g.ooze; o.t += dt; if (o.t >= OOZE / 2) { g.x = o.x1; g.y = o.y1; g.lane = o.lane } if (o.t >= OOZE) { g.ooze = null; H.emit('oozed', { x: g.x, y: g.y }) } }
+    else {
+      let m = g.mx; const to = g.to
+      if (!m && to) { if (to.lane !== g.lane) { if (!ooze(floors().indexOf(to.lane) > floors().indexOf(g.lane) ? 1 : -1)) g.to = null } else if (Math.abs(to.x - g.x) < 5) g.to = null; else m = Math.sign(to.x - g.x) }
+      g.vx += (m * SPEED * mod('gloopSpeed') - g.vx) * Math.min(1, dt * 14); if (m) g.dir = m
+      const x = g.x + g.vx * dt; g.x = C(x, minX(g.lane), g.lane === 2 ? 628 : 486); g.walk += Math.abs(g.vx) * dt; if (g.walk > 60) S.tutDone.walk = true
+      if (g.lane < 2 && g.x >= 485 && !g.ooze) { g.ooze = { t: 0, x0: g.x, x1: 506, y0: g.y, y1: 296, lane: 2 }; H.emit('ooze', { x: g.x, y: g.y, d: 1 }) } // over de rand: naar de schatzaal
+    }
+    g.home = g.lane === 2 && g.x > 496; g.boost = -1
+    if (!g.ooze && g.x < 486) { const c = Math.round((g.x - H.COLS[0]) / SLOT_W), k = g.lane * 5 + c; if (c >= 0 && c < 5 && Math.abs(g.x - H.COLS[c]) < 32 && S.traps[k]) g.boost = k }
+  }
+  // helden met een wapen halen uit naar Gloop: eerst een waarschuwing, dan de klap
+  const inReach = (h, d) => { const g = S.gloop; return !g.ooze && g.y === (h.seg === 'lane' ? H.LANES[h.lane] : 296) && Math.abs(h.y - g.y) < 6 && Math.abs(g.x - h.x) < d }
+  function fight(h, dt) {
+    const g = S.gloop; h.sword = Math.max(0, (h.sword || 0) - dt)
+    if (h.st.stun > 0 || h.st.freeze > 0 || h.st.fly > 0) { h.wind = 0; return }
+    if (h.wind > 0) { h.wind -= dt; if (h.wind <= 0) { h.wind = 0; h.sword = h.boss ? 2.6 : 3.4; h.swing = H.t; const hit = g.inv <= 0 && inReach(h, h.boss ? 58 : 42) && (g.x - h.x) * h.face > -10; H.emit('heroSwing', { h, hit }); if (hit) smack(h) } return }
+    if (h.loot || h.sword > 0 || PACIFIST.test(h.type) || g.inv > 0 || g.stun > 0 || !(h.seg === 'lane' || h.seg === 'hall') || h.state === 'steal') return
+    if (inReach(h, h.boss ? 46 : 30)) { h.face = Math.sign(g.x - h.x) || h.dir; h.wind = h.windMax = h.boss ? .8 : S.night < 4 ? .85 : .65; H.emit('heroWind', { h }) }
+  }
+  function smack(h) {
+    const g = S.gloop, n = Math.min(h.boss ? 3 : 2, g.hats.length); g.stun = h.boss ? 1.1 : .8; g.inv = 2.4; g.vx = h.face * 170; g.to = null; mood('shock'); S.run.smacks = (S.run.smacks || 0) + 1
+    for (let i = 0; i < n; i++) S.drops.push({ id: g.hats.pop(), x: C(g.x + h.face * (10 + i * 22), 76, 628), y: g.y - 30, fy: g.y, lane: g.lane, vy: -120 - i * 30, t: 0, lost: true })
+    H.emit('gloopHit', { h, n, x: g.x, y: g.y })
+  }
+
+  const target = (h, r) => { const g = S.gloop, fy = h.seg === 'lane' ? H.LANES[h.lane] : h.y; return alive(h) && h.seg !== 'ground' && h.seg !== 'shaft' && Math.abs(fy - g.y) < 22 && Math.abs(h.x - g.x) <= r }
   function bite() {
-    const g = S.gloop; if (S.phase !== 'night' || g.biteCd > 0) return false
-    let n = 0; calls++; const d = biteDmg(), len = S.heroes.length
-    const maxN = g.level >= 4 ? 3 : 2 // twee happen tegelijk past net, wie buit draagt eerst, dan wie het dichtst bij is
-    for (; n < maxN;) {
-      let h = null, bs = 1e9; for (let i = 0; i < len; i++) { const o = S.heroes[i]; if (!alive(o) || !inHall(o) || o.bitten === calls) continue; const s = Math.abs(o.x - g.x) + Math.abs(o.y - g.y) - (o.loot ? 200 : 0); if (s < bs) { bs = s; h = o } }
+    const g = S.gloop; if (!free() || g.biteCd > 0) return false
+    const reach = 60, len = S.heroes.length, maxN = g.level >= 4 ? 3 : 2, ahead = (h, d) => (h.x - g.x) * d > -12
+    if (!S.heroes.some(h => target(h, reach) && ahead(h, g.dir)) && S.heroes.some(h => target(h, reach) && ahead(h, -g.dir))) g.dir = -g.dir
+    let n = 0; calls++; const d = biteDmg()
+    for (; n < maxN;) { // wie buit draagt eerst, dan wie het dichtst bij is
+      let h = null, bs = 1e9; for (let i = 0; i < len; i++) { const o = S.heroes[i]; if (o.bitten === calls || !target(o, reach) || !ahead(o, g.dir)) continue; const q = Math.abs(o.x - g.x) - (o.loot ? 200 : 0); if (q < bs) { bs = q; h = o } }
       if (!h) break
-      h.bitten = calls; n++; let p = d; if (h.st.stun > 0 || h.st.freeze > 0) { combo('stuck', h); p *= 1 + .4 * comboPow('stuck') } hurt(h, p, 'bite', p > d) }
-    g.biteMax = 9 * mod('biteCd'); g.biteCd = n ? g.biteMax : Math.min(2, g.biteMax); if (!n) g.biteMax = g.biteCd
+      h.bitten = calls; n++; let p = d; if (h.st.stun > 0 || h.st.freeze > 0 || h.st.glue > 0) { combo('stuck', h); p *= 1 + .6 * comboPow('stuck') } hurt(h, p, 'bite', p > d); h.wind = 0 }
+    g.biteMax = 2.6 * mod('biteCd'); g.biteCd = n ? g.biteMax : Math.min(.7, g.biteMax); if (!n) g.biteMax = g.biteCd
     mood('bite'); S.stats.bites++; S.run.bites++; H.emit('bite', { hit: n > 0 }); if (n) { S.tutDone.bite = true; if (++S.run.biteHits % 3 === 0 && flag('freebite')) g.biteCd = 0 }
-    if (n) { if (++buffet >= 3) { buffet = 0; combo('buffet', null, g.x, g.y - 40); g.biteCd = Math.min(g.biteCd, 1.5) } } else buffet = 0
+    if (n) { if (++buffet >= 5) { buffet = 0; combo('buffet', null, g.x, g.y - 40); g.biteCd = Math.min(g.biteCd, .5) } } else buffet = 0
     tut(); return n > 0
   }
   function spit(x, y) {
-    const g = S.gloop; if (S.phase !== 'night' || g.spitCd > 0 || !Number.isFinite(x + y)) return false
-    g.spitMax = g.spitCd = 12 * mod('spitCd'); 
-    shot = g.shot = { x0: g.x - 14, y0: g.y - 20, x, y, t: 0, dur: .22 }
+    const g = S.gloop; if (!free() || g.spitCd > 0 || !Number.isFinite(x + y)) return false
+    g.spitMax = g.spitCd = 10 * mod('spitCd'); 
+    g.dir = x < g.x ? -1 : 1; shot = g.shot = { x0: g.x + 14 * g.dir, y0: g.y - 20, x, y, t: 0, dur: .22 }
     mood('spit'); H.emit('spit', { x, y }); return true
   }
   function spitLand() {
     const { x, y } = shot; shot = S.gloop.shot = null; let n = 0; const len = S.heroes.length
-    for (let i = 0; i < len; i++) { const h = S.heroes[i]; if (!alive(h) || Math.abs(h.x - x) > 34 || Math.abs(h.y - 10 - y) > 30) continue; n++; let d = biteDmg() * .2; if (!h.boss && flag('spitsticky')) h.st.glue = Math.max(h.st.glue, 1.5); if (h.st.burn > 0) { combo('flambe', h); d += 14 * hpScale(S.night) * comboPow('flambe') } h.st.stun = Math.max(h.st.stun, h.boss ? .9 : 1.9); h.st.sticky = Math.max(h.st.sticky, 3); hurt(h, d, 'spit') }
+    for (let i = 0; i < len; i++) { const h = S.heroes[i]; if (!alive(h) || Math.abs(h.x - x) > 34 || Math.abs(h.y - 10 - y) > 30) continue; n++; let d = biteDmg() * .45; if (!h.boss && flag('spitsticky')) h.st.glue = Math.max(h.st.glue, 1.5); if (h.st.burn > 0) { combo('flambe', h); d += 14 * hpScale(S.night) * comboPow('flambe') } h.st.stun = Math.max(h.st.stun, h.boss ? .9 : 1.9); h.st.sticky = Math.max(h.st.sticky, 3); hurt(h, d, 'spit') }
     H.emit('spitHit', { x, y, n })
   }
-  function slam() {
-    const g = S.gloop; if (S.phase !== 'night' || g.slamCd > 0) return false
-    g.slamMax = g.slamCd = 28 * mod('slamCd'); mood('slam'); H.emit('slam', {}); H.shake(6); let n = 0; const len = S.heroes.length
+  function slam() { // dreun: iedereen op deze vloer dichtbij vliegt van Gloop weg, en loopt daarna weer door je vallen
+    const g = S.gloop; if (!free() || g.slamCd > 0) return false
+    g.slamMax = g.slamCd = 18 * mod('slamCd'); mood('slam'); H.emit('slam', {}); H.shake(6); let n = 0; const len = S.heroes.length
     for (let i = 0; i < len; i++) {
-      const h = S.heroes[i]; if (!alive(h) || !(inHall(h) || h.seg === 'lane' && h.x > 390)) continue; n++
-      hurt(h, biteDmg() * .55, 'slam'); if (!alive(h)) continue
-      h.st.stun = Math.max(h.st.stun, h.boss ? .5 : 1); if (h.seg === 'lane' && h.dir > 0 && !h.boss) { h.x = Math.max(76, h.x - 44); h.last = h.skip = -1 }
+      const h = S.heroes[i]; if (!target(h, 105)) continue; n++; h.wind = 0
+      hurt(h, biteDmg() * .8, 'slam'); if (!alive(h)) continue
+      h.st.stun = Math.max(h.st.stun, h.boss ? .5 : 1.1); if (h.seg === 'lane' && !h.boss) { const d = Math.sign(h.x - g.x) || -1; h.x = C(h.x + d * 62, 76, 480); h.last = h.skip = -1 }
     }
-    if (flag('slamreload')) for (const t of S.traps) if (t && Math.floor(t.slot / 5) === S.route) t.cd = 0
+    if (flag('slamreload')) for (const t of S.traps) if (t && t.slot / 5 >= 0 && Math.floor(t.slot / 5) === g.lane) t.cd = 0
     if (n >= 3) combo('grandslam', null, g.x, g.y - 50); return true
   }
 
@@ -648,7 +707,7 @@
   function goalStep() { const g = S.goal; g.have = goalHave(); g.done = g.id === 'time' ? S.phase !== 'night' && S.t <= g.n : g.id === 'nosteal' ? !S.run.steals && S.phase !== 'night' : g.have >= g.n; g.failed = g.id === 'time' ? S.t > g.n : g.id === 'nosteal' ? S.run.steals > 0 : false }
   function finish(win) {
     if (S.phase !== 'night') return
-    S.hazard = S.hazCtl = null; shot = S.gloop.shot = null; S.tut = null
+    S.hazard = S.hazCtl = null; shot = S.gloop.shot = null; S.tut = null; for (const d of S.drops.splice(0)) if (d.lost) { S.gloop.hats.push(d.id); if (S.gloop.hats.length > 14) S.gloop.hats.shift() } else getHat(d.id, d.x, d.y - 8); goHome()
     if (!win) {
       S.phase = 'over'; S.tries++; S.stats.fails++; goalStep(); const comfort = Math.round((18 + 4 * S.night) * Math.min(1.8, 1 + .2 * S.tries)); S.gold += comfort
       S.result = { win: false, stars: 0, comfort, kills: S.run.kills, gold: S.run.gold, t: S.t }; mood('sad'); save(); H.emit('nightEnd', { win: false, stars: 0 }); H.emit('over', {}); return
@@ -693,13 +752,13 @@
       if (groupGap <= 0 && n < MAX_ALIVE) { spawn(queue.shift()); S.queueLeft = queue.length; groupGap = queue.length ? queue[0].gap : 0 }
     }
     if (shot && (shot.t += dt) >= shot.dur) spitLand()
-    hazardStep(dt)
+    hazardStep(dt); gloopStep(dt); dropsStep(dt)
     for (let i = 0; i < list.length && S.phase === 'night'; i++) heroStep(list[i], dt)
     if (S.phase !== 'night') return
     trapsStep(dt)
     let j = 0; for (let i = 0; i < list.length; i++) if (!list[i].gone) list[j++] = list[i]; list.length = j
     goalStep()
-    if (!queue.length && !j && !shot) finish(true); else if (S.night < 3) tut()
+    if (!queue.length && !j && !shot) finish(true); else if (S.night < 3 || S.tut) tut()
   }
   function update(dt) {
     const g = S.gloop; g.moodT += dt; if (S.phase === 'prep') limits()
@@ -767,6 +826,6 @@
     restoreMeta(read()) // hoeden en vaardigheden zijn er ook als je een nieuw spel begint
     for (const e of ['skill', 'quest', 'achieve']) H.on(e, () => { if (S.phase !== 'night') save() })
   }
-  H.sim = { init, update, hasSave, newGame, load, save, startNight, retry, nextNight, place, upgrade, sell, move, cost, upCost, sellValue, canPlace, setRoute, bite, spit, slam, pickRelic, info, nightInfo, useHazard, skipTut, shop, buy, comboList: () => Object.keys(CO), get biteDmg() { return biteDmg() },
+  H.sim = { init, update, hasSave, newGame, load, save, startNight, steer, ooze, goTo, retry, nextNight, place, upgrade, sell, move, cost, upCost, sellValue, canPlace, setRoute, bite, spit, slam, pickRelic, info, nightInfo, useHazard, skipTut, shop, buy, comboList: () => Object.keys(CO), get biteDmg() { return biteDmg() },
     _test: { spawn: (type, o = {}) => { const e = Object.assign(entry(type, () => .5), o); if (e.memory.length && !o.memT) for (const s of e.memory) e.memT[s] = S.traps[s]?.type; return spawn(e, o.x, o.lane === undefined ? undefined : 'lane', o.lane) }, clearQueue: () => { queue.length = 0; S.queueLeft = 0 }, setNight: n => { S.night = n; setNight(true) }, finish, queue: () => queue } }
 })()

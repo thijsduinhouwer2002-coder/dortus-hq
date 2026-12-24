@@ -124,8 +124,8 @@ T('vlaggen van relikwieën doen iets', () => {
 // ---------- robots ----------
 const POWER = { spikes: 10, spring: 9, glue: 7, fire: 12, frost: 9, axe: 13, mimic: 11, tesla: 14, portal: 8, magnet: 8 }
 const BOTS = {
-  niets: { react: 9, idle: true }, prikkers: { react: .9, only: ['spikes'], bite: .35 },
-  redelijk: { react: .9, bite: .55, smart: .6, lever: .5, move: .8, haz: .4, miss: .25 }, goed: { react: .3, bite: 1, smart: 1, lever: 1, move: 1, haz: .9, miss: .05, orders: true }
+  niets: { react: 9, idle: true }, prikkers: { react: .9, only: ['spikes'], bite: .35, stay: true }, thuis: { react: .3, bite: 1, smart: 1, lever: 1, move: 1, haz: .9, miss: .05, orders: true, stay: true }, zonderval: { react: .2, bite: 1, smart: 1, lever: 1, move: 1, haz: .9, miss: .05, dodge: .7, only: ['spikes'], notrap: true },
+  redelijk: { react: .9, bite: .55, smart: .6, lever: .5, move: .8, haz: .4, miss: .25, dodge: .25, reach: 300 }, goed: { dodge: .7, react: .2, bite: 1, smart: 1, lever: 1, move: 1, haz: .9, miss: .05, orders: true }
 }
 for (const t of Object.keys(POWER)) BOTS['alleen_' + t] = { ...BOTS.redelijk, only: [t] }
 function prep(H, b, rnd) {
@@ -134,6 +134,7 @@ function prep(H, b, rnd) {
   if (b.smart) for (const id of ['heart', 'whet', 'whet', 'whet']) { const it = m.shop().find(x => x.id === id); if (it.ok && S.gold > it.cost * (b.orders ? 2 : 3)) m.buy(id) }
   const info = Object.fromEntries(H.HEROES.concat(H.BOSSES).map(k => [k, m.info(k)]))
   const val = t => { let v = 0; for (const p of S.preview) { const i = info[p.type], w = (p.boss ? 5 : 1); v += w * (p.type === 'ghost' && !['fire', 'frost', 'tesla'].includes(t) ? 0 : i.strong.includes(t) ? .3 : i.weak.includes(t) ? 1.6 : 1) } const have = S.traps.filter(x => x && x.type === t).length; return POWER[t] * (b.smart * v / S.preview.length + (1 - b.smart)) * Math.pow(.62, have) * (.85 + rnd() * .3) }
+  if (b.notrap) { if (!S.traps.some(Boolean)) m.place(0, 'spikes'); return }
   const types = () => S.unlocked.filter(t => !b.only || b.only.includes(t)), ln = S.lanesOpen
   const free = () => { const n = [0, 0, 0]; S.traps.forEach((t, i) => { if (t) n[Math.floor(i / 5)]++ }); const a = []; for (let i = 0; i < ln * 5; i++) if (!S.traps[i]) a.push(i); return a.sort((x, y) => { const p = l => ln === 1 ? 0 : l === 0 && n[0] < 5 ? n[0] - 3 : l === 1 && n[1] < 5 ? n[1] - 2 : n[l]; return p(Math.floor(x / 5)) - p(Math.floor(y / 5)) || rnd() - .5 }) }
   if (rnd() < b.move) for (const p of S.preview) if (p.visits) for (const s of p.memory) { const t = S.traps[s]; if (t) { const f = free()[0]; if (f !== undefined) m.move(s, f); else { const o = (s + 7) % (ln * 5); if (S.traps[o]?.type !== t.type) m.move(s, o) } } }
@@ -151,11 +152,20 @@ function act(H, b, rnd) {
   const S = H.S, m = H.sim, g = S.gloop
   if (S.tut?.id === 'bite') m.bite(); if (S.tut?.id === 'lever') m.setRoute(1 - S.route)
   if (rnd() < (b.miss || 0)) return
-  const hall = S.heroes.filter(h => h.hp > 0 && (h.seg === 'hall' || h.seg === 'ladder'))
-  if (g.biteCd <= 0 && hall.length && rnd() < b.bite && hall.some(h => h.loot || h.x > 520)) m.bite()
+  const live = S.heroes.filter(h => h.hp > 0 && h.state !== 'dying' && h.state !== 'eaten'), hall = live.filter(h => h.seg === 'hall' || h.seg === 'ladder'), same = h => Math.abs((h.seg === 'lane' ? H.LANES[h.lane] : h.y) - g.y) < 20
+  // lopen: ga naar wie het verst is, blijf op armlengte, ontwijk de klap
+  if (!b.stay && !g.ooze && g.stun <= 0) {
+    const danger = live.find(h => h.wind > 0 && h.wind < .5 && same(h) && Math.abs(h.x - g.x) < 46)
+    if (danger && rnd() < b.dodge) { const s = Math.sign(g.x - danger.x) || 1, x = g.x + s * 60; if (x > 80 && x < (g.lane === 2 ? 625 : 478)) m.goTo(x, g.lane); else m.ooze(g.lane ? -1 : 1) }
+    else if (!danger) {
+      const pr = h => (h.loot ? 2000 : 0) + (h.seg === 'hall' ? 1000 : h.seg === 'ladder' ? 900 : h.seg === 'lane' ? h.x : -1e4), t = live.filter(h => pr(h) > (b.reach || 200)).sort((x, y) => pr(y) - pr(x))[0]
+      if (t) { const l = t.seg === 'lane' ? t.lane : 2, side = t.x > 560 ? -1 : 1, x = t.x + side * 48; if (g.lane !== l || Math.abs(t.x - g.x) > 56 || Math.abs(t.x - g.x) < 34) m.goTo(x, l) } else m.goTo(S.lanesOpen > 1 ? 440 : 470, S.route)
+    }
+  }
+  if (g.biteCd <= 0 && live.some(h => same(h) && h.seg !== 'ground' && h.seg !== 'shaft' && Math.abs(h.x - g.x) < 60) && rnd() < b.bite) m.bite()
   if (b.only && !b.smart) return
-  if (g.slamCd <= 0 && (hall.length >= 2 || hall.some(h => h.loot)) && rnd() < b.bite) m.slam()
-  if (g.spitCd <= 0) { const t = S.heroes.find(h => h.hp > 0 && h.loot && h.seg !== 'ground') || (rnd() < .3 && hall[0]); if (t && rnd() < b.bite) m.spit(t.x, t.y - 10) }
+  if (g.slamCd <= 0 && live.filter(h => same(h) && h.seg !== 'shaft' && Math.abs(h.x - g.x) < 100).length >= 2 && rnd() < b.bite) m.slam()
+  if (g.spitCd <= 0) { const t = live.find(h => h.loot && h.seg !== 'ground') || (rnd() < .3 && live.find(h => h.seg === 'lane' && h.x > 250)); if (t && rnd() < b.bite) m.spit(t.x, t.y - 10) }
   if (S.hazCtl?.ready && rnd() < b.haz) { if (S.hazCtl.kind === 'lava') { const n = [0, 0, 0]; for (const h of S.heroes) if (h.seg === 'lane') n[h.lane]++; const k = n.indexOf(Math.max(...n)); if (n[k] >= 2) m.useHazard(k) } else if (S.heroes.some(h => h.seg === 'lane' && h.lane === S.hazard.lane && Math.abs(h.x - H.slotPos(S.hazard.slot).x) < 60)) m.useHazard() }
   if (S.lanesOpen > 1 && rnd() < b.lever && S.heroes.some(h => h.seg === 'ground' && !h.loot || h.seg === 'shaft' && !h.loot && h.y < 150)) {
     const h = S.heroes.filter(h => !h.loot && (h.seg === 'ground' || h.seg === 'shaft')).pop(), i = m.info(h.type); let best = S.route, bv = -1
@@ -183,11 +193,11 @@ function table(name, seeds, o) {
   const all = []; for (let s = 1; s <= seeds; s++) all.push(play(name, s, o))
   const avg = (n, k) => { const a = all.map(r => r[n]).filter(Boolean); return a.reduce((s, r) => s + (+r[k] || 0), 0) / a.length }
   const N = Math.max(...all.map(r => r.length)), out = []
-  for (let n = 0; n < N; n++) { const a = all.filter(r => r[n]); out.push([n + 1, a.length, Math.round(100 * avg(n, 'first')), avg(n, 'tries').toFixed(1), avg(n, 'lost').toFixed(1), avg(n, 'stars').toFixed(1), Math.round(avg(n, 'g0')), Math.round(avg(n, 'gold')), Math.round(avg(n, 't')), Math.max(...a.map(r => r[n].peak)), avg(n, 'combos').toFixed(1), avg(n, 'n').toFixed(0)]) }
+  for (let n = 0; n < N; n++) { const a = all.filter(r => r[n]); out.push([n + 1, a.length, Math.round(100 * avg(n, 'first')), avg(n, 'tries').toFixed(1), avg(n, 'lost').toFixed(1), avg(n, 'stars').toFixed(1), Math.round(avg(n, 'g0')), Math.round(avg(n, 'gold')), Math.round(avg(n, 't')), Math.max(...a.map(r => r[n].peak)), avg(n, 'combos').toFixed(1), avg(n, 'n').toFixed(0), Math.round(avg(n, 'bitep'))]) }
   const stuck = all.map(r => r.at(-1).stuck ? r.length : r.length + '+'); return { out, stuck }
 }
 function robots(seeds, names, o) {
-  for (const n of names) { const t0 = Date.now(), { out, stuck } = table(n, seeds, o); console.log('\n== ' + n + (o.meta ? '' : ' (zonder meta)') + ' == eindstand per zaad (+ = niet vast): ' + stuck.join(' ') + '  [' + ((Date.now() - t0) / 1000).toFixed(1) + ' s]'); console.log('nacht spelers eerste% pogingen harten- sterren over  goudna duur  piek combo helden'); for (const r of out) console.log(r.map(x => String(x).padStart(7)).join('')) }
+  for (const n of names) { const t0 = Date.now(), { out, stuck } = table(n, seeds, o); console.log('\n== ' + n + (o.meta ? '' : ' (zonder meta)') + ' == eindstand per zaad (+ = niet vast): ' + stuck.join(' ') + '  [' + ((Date.now() - t0) / 1000).toFixed(1) + ' s]'); console.log('nacht spelers eerste% pogingen harten- sterren over  goudna duur  piek combo helden gloop%'); for (const r of out) console.log(r.map(x => String(x).padStart(7)).join('')) }
 }
 const [, , what = 'alles', seeds = '10', bots = 'niets,prikkers,redelijk,goed', nm] = process.argv
 if (what !== 'robots') { let bad = 0; for (const [n, f] of Object.entries(tests)) try { f() } catch (e) { bad++; console.log('FOUT ' + n + ': ' + (e.stack || e).split('\n').slice(0, 5).join('\n   ')) } console.log((Object.keys(tests).length - bad) + ' van ' + Object.keys(tests).length + ' regeltests goed'); if (bad) process.exitCode = 1 }

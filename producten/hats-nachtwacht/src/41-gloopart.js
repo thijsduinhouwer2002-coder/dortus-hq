@@ -65,18 +65,20 @@
       const b = T * 7.2; p.hop = abs(sin(b)) * 7; st.sy.t = 1 + (abs(sin(b)) - .5) * .28; st.lean.t = sin(b) * 6; p.dx = sin(b) * 3; p.arm = .75 + sin(b * 2) * .25; p.mouth = 'joy'; p.open = .8; p.lid = -1
     } else if (m === 'sad') { st.sy.t = .84 + sin(T * 1.6) * .015; p.mouth = 'sad'; p.lid = .24; p.brow = -.8; p.tear = 1; p.look = [-.25, .8] } else if (m === 'sleep') { st.sy.t = .74 + sin(T * 1.7) * .055; p.mouth = 'sleep'; p.lid = 1 } else if (m === 'shock') { st.sy.t = 1.26 - ramp(t, .25, .8) * .2 + sin(T * 45) * .02; p.arm = .9; p.mouth = 'o'; p.open = .75; p.lid = 0; p.eye = 1.22; p.hop = t < .3 ? sin(PI * t / .3) * 11 : 0; p.dx = round(sin(T * 50)) * .6 }
   }
-  const dims = gl => { const w = st.size, s = clamp(st.sy.x, .36, 1.5); return { w: w / Math.pow(s, .62) * (1 + pose.puff * .1), h: w * .86 * s } }
+  const dims = gl => { const o = gl && gl.ooze, q = o ? sin(clamp(o.t / .34, 0, 1) * PI) : 0, w = st.size * (1 + q * .5), s = clamp(st.sy.x, .36, 1.5) * (1 - q * .86) ; return { w: w / Math.pow(s, .62) * (1 + pose.puff * .1), h: w * .86 * s } }
 
+  // onderweg draagt hij de bovenste drie hoeden, de rest van de toren wacht op de troon
+  const isAway = gl => !!gl && H.S.phase === 'night' && gl.home === false, wornOf = gl => isAway(gl) ? (gl.hats || []).slice(-3) : gl.hats || []
   const update = dt => {
     const gl = H.S && H.S.gloop; if (!gl) return
-    dt = min(dt, .1); const goal = 30 + (clamp(gl.level || 1, 1, 10) - 1) * 22 / 9
-    if (!st.size) st.size = goal; if (goal > st.size + .4 && goal - st.size < 4 && st.size === st.goal) { st.sy.v += 5; st.wob.v += 60 } st.goal = goal; st.size += clamp(goal - st.size, -dt * 14, dt * 14); if (abs(goal - st.size) < .01) st.size = goal
+    dt = min(dt, .1); const away = isAway(gl), goal = away ? 25 + clamp(gl.level || 1, 1, 5) * .6 : 30 + (clamp(gl.level || 1, 1, 10) - 1) * 22 / 9
+    if (!st.size) st.size = goal; if (goal > st.size + .4 && goal - st.size < 4 && st.size === st.goal) { st.sy.v += 5; st.wob.v += 60 } st.goal = goal; st.size += clamp(goal - st.size, -dt * 40, dt * 40); if (abs(goal - st.size) < .01) st.size = goal
     const m = gl.mood || 'idle', mt = gl.moodT || 0
     if (m !== st.mood || mt < st.mt - .05) { st.mood = m; st.fired = 0; if (m === 'spit') st.wob.v += 40; if (m === 'shock') for (const h of st.hats) h.vy = -70 - Math.random() * 90 }
-    st.mt = mt; setPose(gl)
+    st.mt = mt; setPose(gl); if (abs(gl.vx || 0) > 12 && !gl.ooze && !(gl.stun > 0)) { const s = sin((gl.walk || 0) * .13); pose.hop = max(pose.hop, abs(s) * 5); st.sy.t *= 1 + (abs(s) - .5) * .3; st.lean.t = gl.vx * .06 * (st.flip ? -1 : 1) } const aw = isAway(gl); if (st.aw !== aw) { st.aw = aw; st.hot = 0; st.n = -1; st.extra = 0 } if ((gl.dir || -1) > 0 !== !!st.flip) { st.flip = gl.dir > 0; st.lean.x *= -1 }
     const x = gl.x || H.GLOOP.x, y = gl.y || H.GLOOP.y
     if (m === 'slam' && mt >= .12 && !st.fired) { st.fired = 1; st.sy.x = min(st.sy.x, .5); st.sy.v = -1; st.wob.v += 130; splash(x, y, 14, 120) }
-    if (m === 'bite' && mt >= .17 && !st.fired) { st.fired = 1; st.wob.v += 90; for (let i = 0; i < 5; i++) drop(x - 80, y - 16, -60 + Math.random() * 100, -60 - Math.random() * 60, i === 0) }
+    if (m === 'bite' && mt >= .17 && !st.fired) { st.fired = 1; st.wob.v += 90; for (let i = 0; i < 5; i++) drop(x + 60 * (gl.dir || -1), y - 16, -60 + Math.random() * 100, -60 - Math.random() * 60, i === 0) }
     if (m === 'spit' && mt >= .14 && !st.fired) { st.fired = 1; st.lean.v += 60; for (let i = 0; i < 6; i++) drop(x - st.size * .55, y - st.size * .35, -90 - Math.random() * 110, -60 + Math.random() * 60, i < 2) }
     const n = dt > .02 ? Math.ceil(dt / .017) : 1, d = dt / n
     // kijken naar de dichtstbijzijnde held
@@ -94,7 +96,7 @@
   // hoedentoren: elke hoed volgt de vorige met vertraging en kan loskomen
   const top = (gl, x, y) => { const d = dims(gl); return { x: x + pose.dx + st.lean.x * .9 - d.w * pose.reach * .2, y: y - pose.hop - d.h + 3 + max(0, pose.reach) * 5 } }
   const hats = (gl, x, y, dt) => {
-    const ids = gl.hats || [], a = st.hats
+    const ids = wornOf(gl), a = st.hats
     if (st.n < 0 || abs(ids.length - st.n) > 3) { a.length = 0; st.n = 0 }
     if (st.extra) { if (ids.length === st.n) st.n -= min(st.extra, 11); st.extra = 0 }
     while (st.n > ids.length) { st.n--; if (a.length > st.n || a.length === 12) a.pop() }
@@ -206,6 +208,7 @@
   const draw = (ctx, emi, gl) => {
     if (!gl) return
     if (!st.size) { st.size = 30 + (clamp(gl.level || 1, 1, 10) - 1) * 22 / 9; setPose(gl) }
+    if (isAway(gl) && H.hatart) { const l = gl.hats.slice(0, -3).slice(-12); let y = 281; for (let i = 0; i < l.length; i++) { H.hatart.draw(ctx, l[i], 566 + round((H.hash(i + 3) - .5) * 4 + sin(H.t * 1.3 + i * .5) * i * .16), y, { emi }); y -= H.hatart.size(l[i]).sit } }
     const X = round(gl.x || H.GLOOP.x), Y = round(gl.y || H.GLOOP.y), d = dims(gl), T = H.t, p = pose, s = st.size
     if (!shade) { const c = H.mk(100, 12); for (let i = 0; i < 12; i++) { const w = sqrt(1 - ((i - 5.5) / 6) ** 2) * 50; c.fillStyle = i > 2 && i < 9 ? 'rgba(8,20,40,.55)' : 'rgba(8,20,40,.3)'; c.fillRect(round(50 - w), i, round(w * 2), 1) } shade = c.canvas }
     const shw = d.w * (1.3 - p.hop * .009); ctx.drawImage(shade, round(X + p.dx - shw / 2), Y - 3, round(shw), 7)
@@ -225,7 +228,7 @@
     // glans linksboven
     { const gx = x0 - d.w * .27 + lean * .6, gy = fy - d.h * .8; ell(gx, gy, max(2, d.w * .085), max(1.4, d.h * .06), (x, y) => { if (inb(x, y)) P[y * W + x] = COL[9] }); const a = round(gx - d.w * .09), b = round(gy + d.h * .13); if (inb(a, b)) { set(a, b, COL[9]); set(a, b + 1, COL[8]) } }
     // gezicht
-    const lk = st.lx.x, lv = st.ly.x, cx = (head ? head.x : x0 + lean * .3) + lk * s * .045 - (p.mouth === 'maw' && head ? 1 : 0), ey = (head ? head.y - head.r * (.2 + p.open * .42) : fy - d.h * (.5 + .02 * (1 - lv))) + (p.flat ? 1 : 0)
+    const lk = st.lx.x * (st.flip ? -1 : 1), lv = st.ly.x, cx = (head ? head.x : x0 + lean * .3) + lk * s * .045 - (p.mouth === 'maw' && head ? 1 : 0), ey = (head ? head.y - head.r * (.2 + p.open * .42) : fy - d.h * (.5 + .02 * (1 - lv))) + (p.flat ? 1 : 0)
     const big = s < 36 ? 1.1 : 1, er = s * .112 * p.eye * big, eh = min(s * .142 * p.eye * big, d.h * .24), gap = s * (head ? .17 : .195)
     let lid = p.lid; if (lid >= 0 && lid < .9) { const b = st.blink; if (b < .13) lid = b < .03 || b > .1 ? .6 : 1 }
     const my = ey + eh + s * (.065 + (p.mouth === 'maw' ? .2 * p.open : p.mouth === 'yawn' ? .12 * p.open : p.mouth === 'o' ? .08 : 0)), ch = round(ey + eh + s * .03)
@@ -235,13 +238,15 @@
     eye(cx - gap, ey, er, eh, lk, lv, lid, p.brow, 1); eye(cx + gap, ey, er, eh, lk, lv, lid, p.brow, -1)
     if (p.tear) for (const k of [-1, 1]) { const q = (T * .7 + (k > 0 ? .5 : 0)) % 1, x = round(cx + k * (gap + er * .5)), y = round(ey + eh + q * s * .26); set(x, y, TEAR); set(x, y + 1, TEAR); set(x + 1, y + 1, TEAR); set(x, y - 1, WHITE); lit(x, y, rgb('8fdcff', 160)) }
     g.putImageData(im, 0, 0); ge.putImageData(ie, 0, 0)
-    ctx.drawImage(g.canvas, X - OX, Y - OY); emi.globalCompositeOperation = 'destination-out'; emi.drawImage(g.canvas, X - OX, Y - OY); emi.globalCompositeOperation = 'source-over'; emi.drawImage(ge.canvas, X - OX, Y - OY)
+    const put = (c, k) => { if (st.flip) { c.save(); c.translate(2 * X + 1, 0); c.scale(-1, 1); c.drawImage(k, X - OX, Y - OY); c.restore() } else c.drawImage(k, X - OX, Y - OY) }
+    if (gl.inv > 0 && !(gl.stun > 0) && floor(T * 14) % 2) ctx.globalAlpha = .45
+    put(ctx, g.canvas); ctx.globalAlpha = 1; emi.globalCompositeOperation = 'destination-out'; put(emi, g.canvas); emi.globalCompositeOperation = 'source-over'; put(emi, ge.canvas)
     if (p.mouth === 'sleep') { // zzz en snotbel
       const b = (sin(T * 1.7) + 1) * .5, r = round(1 + b * 3), nx = round(X - OX + cx + 3), ny = round(Y - OY + my - 3); ctx.fillStyle = '#bff3ff'; ctx.fillRect(nx, ny - r, r * 2, 1); ctx.fillRect(nx, ny + r, r * 2, 1); ctx.fillRect(nx - 1, ny - r + 1, 1, r * 2 - 1); ctx.fillRect(nx + r * 2, ny - r + 1, 1, r * 2 - 1); ctx.fillRect(nx + 1, ny - r + 2, 1, 1)
       for (let i = 0; i < 3; i++) { const k = (T * .4 + i / 3) % 1, zx = round(X + s * .5 + k * 14 + sin(k * 7) * 3), zy = round(Y - d.h - k * 26), n = 3 + floor(k * 3); for (const c of [ctx, emi]) { c.globalAlpha = (1 - k) * (c === emi ? .5 : 1); c.fillStyle = '#c9ffe4'; c.fillRect(zx, zy, n, 1); c.fillRect(zx, zy + n - 1, n, 1); for (let j = 1; j < n - 1; j++) c.fillRect(zx + n - 1 - j, zy + j, 1, 1); c.globalAlpha = 1 } }
     }
     // hoeden
-    const ids = gl.hats || [], a = st.hats, base = ids.length - a.length
+    const ids = wornOf(gl), a = st.hats, base = ids.length - a.length
     if (H.hatart) for (let i = 0; i < a.length; i++) if (ids[base + i] && a[i].wait <= 0) { const h = a[i]; H.hatart.draw(ctx, ids[base + i], h.x, h.y + 1, { rot: h.r, emi }) }
     // druppels
     for (const q of drops) if (q.l > 0) { const x = round(q.x), y = round(q.y); if (q.w) { ctx.fillStyle = RCSS[4]; ctx.fillRect(x - 1, y - 1, q.b ? 5 : 3, 1) } else { const n = q.b ? 3 : 2; ctx.fillStyle = RCSS[3]; ctx.fillRect(x, y - n, n, n); ctx.fillStyle = RCSS[7]; ctx.fillRect(x, y - n, n - 1, n - 1); } }
