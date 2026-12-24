@@ -10,8 +10,8 @@ import bmesh
 import numpy as np
 
 ZIP, MAP, SOORT = sys.argv[sys.argv.index("--") + 1:][:3]
-MAP = os.path.abspath(MAP)
-uit = {"soort": SOORT, "systeem": platform.system(), "blender": bpy.app.version_string, "numpy": np.__version__, "modellen": {}}
+MAP, ZIP = os.path.abspath(MAP), os.path.abspath(ZIP)
+uit = {"soort": SOORT, "zip": os.path.basename(ZIP), "systeem": platform.system(), "blender": bpy.app.version_string, "numpy": np.__version__, "modellen": {}}
 fout = []
 
 

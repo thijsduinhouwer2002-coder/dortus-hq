@@ -63,8 +63,8 @@ jobs:
           PY=$(command -v python3 || command -v python)
           "$PY" -c "import shutil; shutil.make_archive('rits', 'zip', 'rits/producten/zipper-anything/zipper_anything')"
           mkdir -p "uit/rits é" "uit/bek é"
-          "$EXE" -b --factory-startup -P producten/bind-to-rig/tijdelijk-winmac/proef2.py -- rits.zip "uit/rits é" rits > rits.log 2>&1 || echo "code $?"
-          "$EXE" -b --factory-startup -P producten/bind-to-rig/tijdelijk-winmac/proef2.py -- bek/producten/mimic-maker/dist/props_that_bite-1.1.2.zip "uit/bek é" bek > bek.log 2>&1 || echo "code $?"
+          "$EXE" -b --factory-startup -P producten/bind-to-rig/tijdelijk-winmac/proef2.py -- "$PWD/rits.zip" "uit/rits é" rits > rits.log 2>&1 || echo "code $?"
+          "$EXE" -b --factory-startup -P producten/bind-to-rig/tijdelijk-winmac/proef2.py -- "$(ls "$PWD"/bek/producten/mimic-maker/dist/*.zip | tail -1)" "uit/bek é" bek > bek.log 2>&1 || echo "code $?"
           grep -ah "^UITSLAG" rits.log bek.log | tr -d '\r' | sed 's/^UITSLAG /::notice::/'
           for f in rits bek; do echo "::notice::LOG $f $(grep -aiE -B3 'error|exception' $f.log | grep -av UITSLAG | head -25 | tr -d '\r' | tr '\n' '|' | cut -c1-1800)"; done
           test "$(cat rits.log bek.log | grep -ac '^UITSLAG')" = 2
