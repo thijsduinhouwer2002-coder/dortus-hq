@@ -1,8 +1,10 @@
 import { modelToStl } from "../export/stl";
 import type { Model, Setting, Values } from "../model";
 import type { GiftText } from "../shape";
+import { CONTENTS, whatFits } from "../shape/contents";
 import { fileName } from "./file-name";
 import { Maker, type Info } from "./maker";
+import { readSeed } from "./seed";
 import { Viewer, type View } from "./viewer";
 
 /** Kleuren van het voorbeeld: het deksel en het doosje, met een achtergrond die erbij past. */
@@ -15,6 +17,7 @@ const WRAPS = [
 ];
 
 const LEVELS = ["Easy", "Medium", "Hard"];
+const NUMBER_HINT = "Write this number down. With the same level, size and gap it brings this maze back, and the preview shows the way out.";
 
 function element<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -70,13 +73,17 @@ export async function startApp(host: HTMLElement): Promise<void> {
     message.textContent = "This page could not start. Reload it or try another browser.";
     return;
   }
-  const values: Values = Object.fromEntries(info.settings.map((s) => [s.key, s.default]));
+  const values: Values = { ...Object.fromEntries(info.settings.map((s) => [s.key, s.default])), ...CONTENTS[0]!.values };
+  const sliders = new Map<string, () => void>();
+  const fits = element("p", { className: "fits" });
+  const contents = contentsPicker();
 
   message.before(
     textField("Name on the box", "name", "Emma"),
     textField("Message on top (optional)", "message", "Happy birthday"),
   );
-  message.after(levelPicker(), wrapPicker(), sizeSettings(), howTo());
+  message.after(contents, levelPicker(), wrapPicker(), sizeSettings(), howTo());
+  showSize();
 
   const viewer = createViewer(stage);
   const openButton = element("button", { type: "button", className: "open" }, "Open the box");
@@ -157,19 +164,75 @@ export async function startApp(host: HTMLElement): Promise<void> {
     return element("label", { className: "field" }, element("span", { className: "label" }, label), input);
   }
 
+  /** Kies wat erin gaat, dan staan de maten meteen goed. Zelf aan een maat draaien kan daarna nog. */
+  function contentsPicker(): HTMLElement {
+    return choices("What goes inside", "contents", [...CONTENTS.map((c) => c.label), "Other"], 0, (index) => {
+      const chosen = CONTENTS[index];
+      if (!chosen) {
+        details().open = true;
+        return;
+      }
+      Object.assign(values, chosen.values);
+      showSize();
+      schedule();
+    });
+  }
+
+  function details(): HTMLDetailsElement {
+    return form.querySelector("details")!;
+  }
+
+  /** Zet de schuiven, de gekozen knop en de zin eronder gelijk met de maten. */
+  function showSize(): void {
+    for (const show of sliders.values()) show();
+    const names = whatFits(values).map((c) => c.label.toLowerCase());
+    fits.textContent = names.length > 0
+      ? `Room for: ${names.join(", ")}.`
+      : "Too small for rolled cash or a gift card.";
+    const exact = CONTENTS.findIndex((c) => c.values.size === values.size && c.values.height === values.height);
+    const inputs = contents.querySelectorAll("input");
+    inputs[exact < 0 ? CONTENTS.length : exact]!.checked = true;
+  }
+
   function levelPicker(): HTMLElement {
     const field = choices("Maze", "level", LEVELS, values.difficulty! - 1, (index) => {
       values.difficulty = index + 1;
       schedule();
     });
     const seed = info.settings.find((s) => s.key === "seed")!;
+    const number = element("input", { type: "text", inputMode: "numeric", autocomplete: "off", value: String(values.seed) });
+    const hint = element("p", { className: "hint" }, NUMBER_HINT);
+    number.addEventListener("input", () => {
+      const typed = readSeed(number.value, seed);
+      hint.textContent = typed === undefined ? `Type a whole number from ${seed.min} to ${seed.max}.` : NUMBER_HINT;
+      if (typed === undefined) {
+        // Zonder geldig nummer hoort er geen bestand bij wat er staat.
+        current = false;
+        clearTimeout(timer);
+        downloadButton.disabled = true;
+        return;
+      }
+      values.seed = typed;
+      schedule(250);
+    });
+    number.addEventListener("change", () => {
+      if (readSeed(number.value, seed) !== undefined) return;
+      number.value = String(values.seed);
+      hint.textContent = NUMBER_HINT;
+      schedule();
+    });
     const button = element("button", { type: "button", className: "quiet" }, "New maze");
     button.addEventListener("click", () => {
       const old = values.seed;
       while (values.seed === old) values.seed = seed.min + Math.floor(Math.random() * (seed.max - seed.min + 1));
+      number.value = String(values.seed);
+      hint.textContent = NUMBER_HINT;
       schedule();
     });
-    field.querySelector(".choices")!.after(button);
+    field.querySelector(".choices")!.after(
+      element("div", { className: "number" }, element("label", {}, "Maze number ", number), button),
+      hint,
+    );
     return field;
   }
 
@@ -187,7 +250,7 @@ export async function startApp(host: HTMLElement): Promise<void> {
 
   function sizeSettings(): HTMLElement {
     const shown = info.settings.filter((s) => s.key !== "seed" && s.key !== "difficulty");
-    return element("details", {}, element("summary", {}, "Size and fit"), ...shown.map(slider));
+    return element("details", {}, element("summary", {}, "Size and fit"), ...shown.map(slider), fits);
   }
 
   function slider(setting: Setting): HTMLElement {
@@ -199,8 +262,12 @@ export async function startApp(host: HTMLElement): Promise<void> {
     });
     input.addEventListener("input", () => {
       values[setting.key] = input.valueAsNumber;
-      output.textContent = label(input.valueAsNumber);
+      showSize();
       schedule(60);
+    });
+    sliders.set(setting.key, () => {
+      input.value = String(values[setting.key]);
+      output.textContent = label(values[setting.key]!);
     });
     return element("label", { className: "slider" }, element("span", {}, setting.label), output, input);
   }

@@ -1,4 +1,5 @@
 import * as shape from "../shape";
+import { inspect } from "../shape/inspect";
 import { measure } from "../shape/size";
 import type { Built, Info, Reply, Request } from "./maker";
 
@@ -17,6 +18,11 @@ scope.onmessage = ({ data: { text, values } }) => {
       assembly: shape.assembly(text, values),
       size: measure(values),
     };
+    const fault = inspect(built.model, built.assembly, values);
+    if (fault) {
+      scope.postMessage({ error: fault });
+      return;
+    }
     scope.postMessage(
       { built },
       built.model.parts.flatMap((part) => [part.positions.buffer, part.indices.buffer] as Transferable[]),

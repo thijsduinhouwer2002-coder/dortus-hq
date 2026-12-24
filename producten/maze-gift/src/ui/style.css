@@ -237,6 +237,30 @@ input[type="range"] {
   grid-column: 1 / -1;
 }
 
+.number {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.number input[type="text"] {
+  width: 84px;
+  height: 44px;
+  margin-left: 6px;
+  font-size: 17px;
+}
+
+.number .quiet {
+  margin-top: 0;
+}
+
+.fits,
+.hint {
+  margin: 8px 0 0;
+  color: var(--soft);
+}
+
 .message {
   margin: 0;
   color: #a3271b;
