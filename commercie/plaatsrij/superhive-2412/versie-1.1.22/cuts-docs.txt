@@ -1,0 +1,91 @@
+Getting started
+
+Install: open Blender 4.5 or newer. On Linux, get Blender from blender.org. Drag click_cuts-1.1.22.zip into the Blender window and confirm. Do not unzip it. Or go to Edit > Preferences > Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Got a folder instead of a zip? See the FAQ. Updating later? Install the new zip the same way.
+
+Open the panel: in the 3D viewport press N and open the Click Cuts tab. Or click your model, then right-click it and choose Split to fit (Click Cuts): it splits and opens the tab for you.
+
+Your first split:
+1. Under Your printer, pick your printer. Not in the list? Pick Custom size and type your bed size in mm (X, Y, Z).
+2. Click your model in the viewport. The panel shows its name and face count, for example "Statue: 500 faces". Want another size? Type it under Print size (mm): that is the longest side of your model, and the model scales evenly to it. Changed it after a split? Click Split to fit again.
+3. Click Split to fit. Click Cuts plans the cuts, cuts the model into parts that fit your bed, adds pins and pin holes, and engraves a part number on the cut faces where they fit. The result box says, for example, "8 parts, all fit the bed" and "12 pins, 0.20 mm clearance".
+4. Save your .blend (Ctrl+S), then click Export parts (STL). Every part and the pins are written in millimeters, one file per part: piece_01.stl, piece_02.stl and so on, plus the pins (for example pins_5mm_x12.stl, or dpins_5mm_x2.stl for pins with a flat side) and a README.txt that lists the parts.
+
+Where the files go: into a click_cuts folder next to your .blend file. Not saved yet? Then they go to a temporary folder, and the panel says so under Export parts. To pick your own folder, open More settings, step 4, Folder.
+
+Your original model is kept: it is hidden, not changed. The parts are in a new collection called Click Cuts pieces. Click Split to fit again and the old parts are replaced. Cuts you made with Draw cut are then gone. Ctrl+Z undoes a split.
+
+Open model? If the model has holes, Split to fit first makes a watertight copy (the panel then shows the name with "(closed)"). It joins loose seams and fills the holes. If that is not enough, it makes a voxel copy, which can lose small details and takes longer. The original stays hidden and unchanged.
+
+Wrong unit? If your model is 1000 times too big or too small (a model made in mm, in a scene in meters), Split to fit stops and tells you. Open More settings, step 2, and click Convert to mm. The model itself does not change.
+
+Too big for your bed? If a model needs more than 200 parts, Split to fit stops and the panel says how big it is, for example "Too big: 2,000 x 2,000 x 2,000 mm". Scale it down (S) or pick a bigger printer. Trying it on the default cube? It is 2 m: press S, type 0.2 and press Enter first.
+
+Print the fit test first
+
+Every printer prints holes a little differently. The fit test tells you which clearance fits yours, so pins are not loose or stuck.
+
+1. Open More settings, step 3. In the box Fit test: print this first, pick your Material.
+2. Click Make fit test. You get a small block with four holes for your own pin, each with its clearance engraved in front of it, plus four pins. Until you save a fit test, the clearance starts at a value for your material (PLA 0.20 mm: holes at 0.15, 0.20, 0.25 and 0.30 mm; Resin 0.10 mm: holes at 0.05, 0.10, 0.15 and 0.20 mm; PETG and ABS / ASA 0.25 mm; TPU 0.30 mm).
+3. Click Export fit test (STL) and print the block and the pins.
+4. Push a pin into every hole. Under "Printed? Click the one that fits:", click the clearance where the pin goes in by hand and does not wobble.
+
+Click Cuts remembers that clearance for this printer and material. Next time you pick the same printer and material, it is used again ("Saved for this printer: 0.20 mm").
+
+All four too loose or too tight? Set Clearance (mm) a step lower or higher and make a new fit test: the four holes move with it.
+
+Magnets instead of pins
+
+Open More settings, step 3, and switch Joint to Magnets. Pick your magnet size under Magnet (mm): 5x2, 6x2, 6x3, 8x3 or 10x3 mm (diameter x thickness, for disc magnets). Then click Split to fit. Magnets are not included.
+
+Each cut face gets a hole for a magnet on both sides, where it fits. The hole is as deep as the magnet plus 0.3 mm for glue, and has at least 1.2 mm of wall around it. Where a magnet does not fit, there is no hole and the notes tell you to glue that joint or pick a smaller magnet. The result box and step 4 count the magnets you need, for example "16 magnet holes of 6x2 mm (magnets not included)".
+
+Clearance with magnets: the fit test uses a pin. With Magnets, your clearance goes on the diameter of the hole, half on each side: a 6 mm magnet with 0.20 mm clearance gets a hole of 6.2 mm across.
+
+Gluing the magnets: glue the magnets with matching poles. Glue the first magnet in one part. Then stick the next magnet onto the one already glued, and press it into the other part while they hold together. Now the poles always match.
+
+Rods instead of pins
+
+Open More settings, step 3, and switch Joint to Rods. Set Rod diameter (mm) (default 6) and Rod length (mm) (default 40) to the rod you have: a metal rod, a wooden dowel or a carbon tube. Then click Split to fit. Rods are not included.
+
+Each cut face gets a hole for the rod on both sides, where it fits. Each hole is half the rod plus 0.3 mm deep for glue, with at least 1.2 mm of wall around it, and your clearance goes on the diameter, like with magnets: a 6 mm rod with 0.20 mm clearance gets a hole of 6.2 mm across. Where a rod does not fit, there is no hole and the notes tell you to glue that joint or pick a thinner or shorter rod. Step 4 counts the rods you need, for example "2 rods of 6x40 mm (rods not included)". In version 1.1.22 the README.txt describes the clearance for rods wrong: it says "on every side of each pin". For rods it is on the diameter, half on each side.
+
+Thin walls, like a helmet or a mask
+
+Where the wall is too thin for a pin hole, Click Cuts adds a small round boss on the inside of the wall at the cut, half on each part, with the pin hole in the middle. The outside of your model stays as it was. This works for pins only: with magnets or rods, or where there is no room for a boss, Click Cuts tells you which joints to glue. Don't want them? Switch off Thin walls: add inner bosses in step 3 under More settings.
+
+Helmet or armor without a wall (one layer of faces)? Give it a wall first with a Solidify modifier, and apply it. Otherwise Click Cuts may close the openings, and the helmet comes out solid instead of hollow.
+
+Choose where it cuts: Draw cut
+
+Split to fit cuts along the X, Y and Z axes. Want a cut somewhere else, for example an arm at the shoulder, or a cut that stays out of a face?
+
+1. After a split, click the part you want to cut.
+2. Under the result, click Draw cut. Drag a line across the part where you want it cut. The cut goes along your line, straight away from you, and only as wide as the line.
+3. The part that comes off lights up white, with an arrow that says "comes off". Wrong part? Click Flip side.
+4. Click Cut piece. The part is cut in two, with pins (or magnet or rod holes) and numbers where they fit. Thin-walled part? Read Thin walls above first.
+
+Want to set the angle exactly? Move (G), turn (R) and scale (S) the cut plane before you click Cut piece. It only cuts what lies inside its rectangle. Add free cut (More settings, step 4) gives the same cut plane without drawing.
+
+Lay parts flat
+
+On by default (More settings, step 4). On export, every part is turned so a cut face lies on the bed, if it still fits your printer. A part with no cut face that fits keeps its own way up. Your parts in the scene do not move; only the files are turned. Pins are already flat.
+
+The panel, step by step
+
+Split to fit does everything below in one click. Open More settings to change it.
+
+1 Printer: Margin (mm), the room kept free on every side of the bed (default 2 mm). The panel shows the usable size.
+
+2 Cuts: Make watertight (a closed copy, with Voxel (mm) for the detail). Plan cuts places the cut planes so every part fits with as few parts as possible. Each cut has its own row, for example Cut X (mm): drag or type to move it, or remove it with the X. Add cut: X, Y or Z adds one. Moved a cut? Click Split to fit again: your moved cuts are kept.
+
+3 Joints and numbers: Joint (Pins, Magnets or Rods). For rods: Rod diameter (mm) (default 6) and Rod length (mm) (default 40; each hole is half this deep plus 0.3 mm). For pins: Pin diameter (mm) (default 5), Smaller pins on small faces (down to 3 mm, on by default) and Pin length (mm) (default 12; each hole is half this deep plus 0.3 mm). Clearance (mm) (default 0.20, on every side of a pin, on the diameter for magnets and rods) and the fit test. Min. wall (mm), the least material around every hole (default 1.2). Engrave numbers: the cut faces get their part number and its neighbor, for example 3-5 on part 3 where it meets part 5, with Number depth (mm) (default 0.6). Split cuts again with these settings.
+
+4 Check and export: every part with its size and a color. Green: it fits the bed, is watertight and has enough wall around its holes. Orange: the wall around a hole is thinner than Min. wall. Red: too big for the bed, not watertight, or less than 0.8 mm of wall; the row says which. Colors: Per piece (default: every part its own color, pins in gold) or Check (the parts themselves turn green, orange or red). Exploded view shows the parts a little apart, only in the viewport. Free cut. Notes from the last split (for example a joint to glue). Glue the parts in number order: each next part fits onto one you already have. Lay parts flat, Folder, and Export. Keep the format on STL (the default). There is a 3MF choice too, but its files can contain triangles with no area, so use STL for now. Write README.txt (on by default). Look at each part yourself, too: one part can come out as two or more loose bits, for example both legs on one side of a cut. Click Cuts does not warn about this, and a small bit may have no pin or number. "All fit the bed" also does not mean that every joint has a pin, so read the notes.
+
+Big models
+
+Models with a million faces or more show a time estimate under Split to fit, and a memory line when they need 8 GB or more. Tested on a 1 million face scan in Blender 5.3: about 40 seconds (2-core test machine).
+
+Support
+
+Questions or bugs: send a message through the store or mail thijs@dortus.com. Please mention your Blender version and, if you can, send the model or a screenshot of the panel.
