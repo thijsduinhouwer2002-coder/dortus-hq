@@ -201,7 +201,7 @@ Version 1.1.21. Made by Dortus.
 ## Overige plekken, kort
 | Plek | Oordeel | Reden |
 |---|---|---|
-| Click Bind, overal | niet nieuw indienen | de meting van vannacht: op 22 nieuwe figuren tegen het gratis Surface Heat 6 gewonnen, 3 gelijk, 13 verloren. Eerst de teksten aanpassen |
+| Click Bind | BlendKit, na Click Cuts | tekst eerst eerlijk gemaakt met de meting op 98 figuren (24 dec): 45 bruikbaar, tegen 30 voor het gratis Surface Heat en 8 voor Automatic Weights. Eerst de gids op dortus.com bijwerken |
 | Fab (Epic) | nee | wel 62 Blender-add-ons, 1 daarvan met een beoordeling (GEZIEN); contract, controle en belasting nodig; een maker kreeg er in 2025 straf voor |
 | Jinxxy | wacht | Joints Pro is er verwijderd. Melding over AI moet er in de tekst én in het vak (regel 6.7.2, GEZIEN). Eerst het ticket van 7 dec lezen. Click Cuts staat er waarschijnlijk ook niet meer (LOGBOEK 8 en 10 dec) |
 | Cults3D, betaald | niet nagekeken | printpubliek en we hebben een account, maar het scherm zegt "No AI-generated text" (LOGBOEK 22 dec) |
