@@ -9,6 +9,7 @@ import os
 import random
 import sys
 import tempfile
+import traceback
 from importlib import import_module
 
 import bpy  # eerst: als python-module maakt bpy bmesh en mathutils pas vindbaar
@@ -73,6 +74,12 @@ def stl_randen(pad):
 
 def alles():
     sc = C.scene
+    for x in list(bpy.data.objects):  # ook na andere toetsen (test_achtergrond.py) met een lege scene en de standaard beginnen
+        bpy.data.objects.remove(x)
+    for naam in sc.click_joints.bl_rna.properties.keys():
+        if naam not in ("rna_type", "name"):
+            sc.click_joints.property_unset(naam)
+    sc.cursor.matrix = Matrix()
     sc.unit_settings.scale_length = 0.001
 
     def glb(bm):  # bol met gaatjes, alle punten gesplitst
@@ -159,6 +166,68 @@ def alles():
     a, b = ob("deel_a", met(((10, 10, 28), -16))), ob("deel_b", met(((10, 10, 28), 16), ((2.4, 2.4, 2.4), 40)))
     stap("kruimel in het model verdwenen: los brok van 14 mm3 toch gezien", los.ruim(werk, a, b, 1.0)[1] == [13.8])
 
+    # los_stuk.kwijt: een dunne laag ver van de snede telt als kwijt, een snipper op de rand van de snede niet.
+    hulp = bpy.data.collections.new("toets_hulp")
+    sc.collection.children.link(hulp)
+    for naam, b in (("cj_naad_a", ((80, 80, 60.1), 29.95)), ("cj_snij_b", ((80, 80, 60.1), -29.95))):
+        hulp.objects.link(ob(naam, blok(*b)))
+    werk, a = ob("werk2", blok((10, 10, 60), 0)), ob("deel_a2", blok((10, 10, 29.9), -15.05))
+
+    def weg(onder, boven):
+        return los.kwijt(hulp, werk, a, ob("deel_b2", blok((10, 10, boven - onder), (boven + onder) / 2)), 1.0)
+    stap("kwijt: gewone snede, niets weg", weg(0.1, 30) == 0)
+    laag = weg(0.1, 29.7)
+    stap(f"kwijt: laag van 0,3 mm ver van de snede telt mee ({laag:.0f} van 100 mm2)", 80 < laag < 130)
+    stap("kwijt: snipper van 0,45 mm op de rand van de snede telt niet mee", weg(0.55, 30) == 0)
+    stap("kwijt: halve deel B weg telt mee", weg(0.1, 15) > 500)
+
+    # Keuring 24 dec: het paneel vraagt de maat bij elke tekening; bij een groot figuur niet telkens alle punten nalopen.
+    schaal = import_module(g.__package__ + ".schaal")
+    reus = ob("reus", staaf(300, 3000))
+    echt_grootste, keren = schaal.grootste, []
+    schaal.grootste = lambda o: keren.append(1) or echt_grootste(o)
+    try:
+        maten = [schaal.maat_mm(reus, sc) for _ in range(5)]
+        reus.scale = (2, 2, 2)
+        C.view_layer.update()
+        maten.append(schaal.maat_mm(reus, sc))
+    finally:
+        schaal.grootste = echt_grootste
+    stap(f"maat in het paneel: vijf keer tekenen rekent een keer, na schalen opnieuw ({len(keren)}, {maten[0]:.0f}, {maten[-1]:.0f})",
+         len(keren) == 2 and abs(maten[-1] - 2 * maten[0]) < 1)
+    bpy.data.objects.remove(reus)
+
+    # Keuring 24 dec: een pen naast een ander been. Het gat moet vrij zijn, anders zegt pen_in_b nee.
+    pen_blok = ob("pen_blok", blok((40, 40, 40), 20))
+    bvh = BVHTree.FromPolygons([v.co for v in pen_blok.data.vertices], [p.vertices for p in pen_blok.data.polygons])
+    stap("pen: zonder gat zit hij vast", los.pen_in_b(bvh, Matrix(), {"r": 4.0, "top_z": 12.0}, 0.0, 1.0))
+    boor = ob("pen_boor", staaf(5.5, 40, Matrix.Translation((0, 0, 0))))
+    m = pen_blok.modifiers.new("gat", "BOOLEAN")
+    m.operation, m.object, m.solver = "DIFFERENCE", boor, "EXACT"
+    kies(pen_blok)
+    bpy.ops.object.modifier_apply(modifier="gat")
+    bvh = BVHTree.FromPolygons([v.co for v in pen_blok.data.vertices], [p.vertices for p in pen_blok.data.polygons])
+    stap("pen: met gat is hij vrij", not los.pen_in_b(bvh, Matrix(), {"r": 4.0, "top_z": 12.0}, 0.0, 1.0))
+
+    # Keuring 24 dec: 220 losse knoopjes van 1 mm op het figuur mogen niet stil verdwijnen.
+    inst = sc.click_joints
+    inst.soort, inst.as_bron, inst.kogel_auto = "KOGEL", "CURSOR", True
+    sc.cursor.matrix = Matrix.Translation((0, 0, -10))
+    # Los ernaast, en half in het lijf. Dat laatste kan Exact in 4.2 niet: dan is niets snijden ook goed.
+    for hoe, y, mag in (("los op het figuur", 16.0, (222,)), ("half in het figuur", 14.8, (222, 0))):
+        def knopen(bm):
+            bmesh.ops.create_cube(bm, size=1.0, matrix=Matrix.Diagonal((30, 30, 100, 1)))
+            for i in range(220):
+                bmesh.ops.create_cube(bm, size=1.0, matrix=Matrix.Translation((-14 + 2 * (i % 15), y, 12 + 2.2 * (i // 15))))
+        o = ob("knopen", knopen)
+        r = bpy.ops.click_joints.plaats()
+        heel = 0
+        for x in [x for x in bpy.data.objects if x.get("cj_deel") and x.name.startswith("knopen")]:
+            heel += len(los._stukken(x.data)[0])
+            bpy.data.objects.remove(x)
+        bpy.data.objects.remove(o)
+        stap(f"220 knoopjes {hoe}: geen een verdwijnt ({r}, {heel} stukken)", heel in mag)
+
     # Kleinste geval van een kogel die vastzat met Good fit: twee gladde benen onder een blok, weinig hoekpunten.
     for x in list(bpy.data.objects):
         bpy.data.objects.remove(x)
@@ -184,7 +253,7 @@ def alles():
         stap("twee gladde benen: de kogel is vrij in deel B",
              not los.kogel_in_b(boom, Vector(d["A"]["cj_centrum"]), d["A"]["cj_kogel_r"], (0, 0, 1), 1.0))
 
-        # Modifiers in de stand voor renderen, zoals de STL-export van Blender 5.3 (die van 4.2 nam de stand van het scherm).
+        # Zelfde stand als de STL-export van deze Blender: vanaf 5.2 voor renderen, daarvoor die van het scherm.
         m = d["A"].modifiers.new("Subdivision", "SUBSURF")
         m.levels, m.render_levels = 0, 1
         sc.click_joints.formaat, sc.click_joints.exportmap = "STL", tempfile.mkdtemp()
@@ -193,9 +262,29 @@ def alles():
         stap("STL met Subdivision: de modifier staat weer zoals hij stond", m.levels == 0)
         kies(d["A"])
         zelf = os.path.join(sc.click_joints.exportmap, "blender.stl")
-        m.levels = 1
         bpy.ops.wm.stl_export(filepath=zelf, export_selected_objects=True, apply_modifiers=True)
-        stap("STL met Subdivision: driehoeken in de stand voor renderen", ons == os.path.getsize(zelf))
+        stap("STL met Subdivision: evenveel driehoeken als de export van Blender zelf", ons == os.path.getsize(zelf))
+
+    for x in [x for x in bpy.data.objects if x.get("cj_deel")]:
+        bpy.data.objects.remove(x)
+    o.hide_set(False)
+    kies(o)
+    sc.click_joints.soort = "PEN"
+    r = bpy.ops.click_joints.plaats()
+    d = {x["cj_deel"]: x for x in bpy.data.objects if x.get("cj_deel")}
+    vrij = False
+    if len(d) == 2:
+        # onafhankelijk nagerekend: delen A en B mogen geen gedeelde inhoud hebben
+        m = d["A"].modifiers.new("samen", "BOOLEAN")
+        m.operation, m.object, m.solver = "INTERSECT", d["B"], "EXACT"
+        ev = d["A"].evaluated_get(C.evaluated_depsgraph_get())
+        bm = bmesh.new()
+        bm.from_mesh(ev.to_mesh())
+        vrij = abs(bm.calc_volume()) < 1.0
+        bm.free()
+        d["A"].modifiers.remove(m)
+    stap(f"pen naast een ander been: past los in het gat, of niets gesneden ({r}, {len(d)} delen)", vrij or not d)
+    sc.click_joints.soort = "KOGEL"
 
     # Blender 4.2 en 4.4 lieten met Exact soms een stuk van het figuur weg; de delen waren wel dicht ("Good fit").
     def hoogte():
@@ -237,6 +326,10 @@ if __name__ == "__main__":
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.extensions.package_install_files(filepath=os.path.abspath(sys.argv[-1]), repo="user_default", enable_on_install=True)
     import_module(next(a.module for a in C.preferences.addons if a.module.endswith("click_joints")))
-    alles()
+    try:
+        alles()
+    except Exception:  # een vastloper is ook een fout
+        traceback.print_exc()
+        fouten.append("uitzondering")
     print(f"KLAAR {len(fouten)} FOUT", flush=True)
     os._exit(1 if fouten else 0)

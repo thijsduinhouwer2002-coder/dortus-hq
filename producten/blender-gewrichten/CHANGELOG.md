@@ -5,6 +5,15 @@ This file feeds the GitHub release and the release notes on extensions.blender.o
 (`click-joints-uitgave.yml` takes the section of the version it ships, max 1024 characters).
 Write each line from the user's side, at most 5 lines per version.
 
+## 0.1.16 (not released yet)
+
+### Fixed
+- Place joint no longer says "Good fit" when a piece broke loose, the ball or pin is stuck, or part of the model went missing. It now cuts cleaner, or tells you why it did not cut.
+- Make watertight keeps more of figures built from separate or flipped pieces.
+- Export: parts with the same name no longer overwrite each other (STL and 3MF).
+- Convert to mm is no longer thrown off by a single stray point.
+- Works in the Blender 5.0 package from Ubuntu, where joints were not cut before.
+
 ## 0.1.14 (15 Dec 2026)
 
 ### New

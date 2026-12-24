@@ -11,14 +11,14 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-LATER = [False]    # Pro-knop per lichaamsdeel: die kijkt zelf na, en noemt eerst een te kleine kogel
+LATER = [False]    # een knop die zelf nakijkt zet dit aan, en noemt eerst een te kleine kogel
 KRUIMEL_MM3 = 2.0  # kleiner dan ongeveer 1,3 x 1,3 x 1,3 mm: niet te printen, niet te missen
-DUN_MM = 0.15      # volume / oppervlak: een plaatje dunner dan ongeveer 0,3 mm (zelfde grens als Pro)
+DUN_MM = 0.15      # volume / oppervlak: een plaatje dunner dan ongeveer 0,3 mm 
 MELD_LOS = ("The cut would leave a loose piece here, so nothing was cut. Try a spot a little further along the limb, "
             "or a smaller ball.")
 MELD_PEN = ("The hole for the pin could not be cut free here, so nothing was cut. Try a spot a little further along the "
             "limb, or a smaller pin.")
-MELD_VAST = ("The ball would end up inside the other part here, so nothing was cut. Try a spot a little further along "
+MELD_VAST = ("The ball would be stuck in the other part here, so nothing was cut. Try a spot a little further along "
              "the limb, or a smaller ball.")
 
 
@@ -59,7 +59,18 @@ def _stukken(me):
     kruis = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0])
     vol = np.abs(np.bincount(plek, weights=np.einsum("ij,ij->i", q[:, 0], kruis) / 6))
     opp = np.bincount(plek, weights=np.linalg.norm(kruis, axis=1) / 2)
-    kader = [(p[lab == w].min(0), p[lab == w].max(0)) for w in wie] if len(wie) < 200 else [(m, m) for m in nul]
+    # Het kader van elk stuk in een keer. 24 dec (keuring): vanaf 200 stukken stond hier het middelpunt; dat schoof bij
+    # een ander aantal en dan werd geen stuk herkend: 220 losse knoopjes van 1 mm verdwenen zonder melding.
+    volg = np.argsort(lab, kind="stable")
+    begin = np.searchsorted(lab[volg], wie)
+    if len(wie):
+        eind = np.searchsorted(lab[volg], wie, side="right")
+        paar = np.stack([begin, eind], 1).ravel()
+        grens = np.vstack([p[volg], p[volg][-1:]])  # reduceat wil een index na het laatste punt
+        laag, hoog = np.minimum.reduceat(grens, paar)[::2], np.maximum.reduceat(grens, paar)[::2]
+        kader = list(zip(laag, hoog))
+    else:
+        kader = []
     return [(int(w), float(v), float(o), k) for w, v, o, k in zip(wie, vol, opp, kader)], lab
 
 
@@ -133,9 +144,9 @@ def kogel_in_b(bvh_b, centrum, r, as_, u):
 
 
 MELD_KWIJT = ("Part of the model would disappear with a cut here, so nothing was cut. Try a spot a little further along "
-              "the limb, or click Make watertight first.")
+              "the limb.")
 KWIJT_MM2 = 15.0  # zoveel oppervlak mag er ongemerkt weg
-SNIPPER_MM = (0.5, 2.0)  # Pro haalt dunne snippers op de rand van de snede weg: tot 0,5 mm diep, binnen 2 mm van de snede
+SNIPPER_MM = (0.5, 2.0)  # een snipper op de rand van de snede is geen verlies: tot 0,5 mm diep, binnen 2 mm van een snijvorm
 
 
 def _in_vorm(bvh, p, marge):
@@ -156,7 +167,7 @@ def kwijt(hulp, werk, deel_a, deel_b, u, n=4000):
     """Oppervlak van het figuur (mm2) dat in geen van beide delen zit en ook niet door de snijvormen hoort te gaan.
 
     24 dec: Exact zonder Self Intersection liet in Blender 4.2 en 4.4 soms het grootste deel van een figuur weg, met
-    "Good fit" (vis: 81 procent). De delen waren gesloten, dus daar viel het niet op."""
+    "Good fit" (vis: 81 procent, GEZIEN 24 dec). De delen waren gesloten, dus daar viel het niet op."""
     me = werk.data
     me.calc_loop_triangles()
     p = np.empty(len(me.vertices) * 3)
@@ -185,7 +196,7 @@ def kwijt(hulp, werk, deel_a, deel_b, u, n=4000):
         if any(_in_vorm(b, co, 0.1 * u) for b in van_a) and any(_in_vorm(b, co, 0.1 * u) for b in van_b):
             continue  # de spleet en de kom horen weg
         if (any(_in_vorm(b, co, SNIPPER_MM[0] * u) for b in delen)
-                and any(b.find_nearest(co)[3] <= SNIPPER_MM[1] * u for b in van_a + van_b)):
+                and any((b.find_nearest(co, SNIPPER_MM[1] * u) or (None,))[0] is not None for b in van_a + van_b)):
             continue
         weg += 1
     return weg / n * totaal / u ** 2 if weg >= 3 else 0.0

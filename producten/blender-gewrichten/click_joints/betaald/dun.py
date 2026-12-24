@@ -56,9 +56,7 @@ def dik_maken(bm, vlakken, t):
             e = lp.edge
             if sum(1 for g in e.link_faces if g in vlak_set) == 1:
                 randen.append((lp.vert, lp.link_loop_next.vert))
-    # Geen set: de volgorde daarvan hangt aan het geheugenadres, dus dezelfde knop op hetzelfde model gaf elke keer een
-    # iets andere mesh en soms een ander gewricht (23 dec, goblin 150 mm).
-    punten = list(dict.fromkeys(v for f in vlakken for v in f.verts))
+    punten = {v for f in vlakken for v in f.verts}
     nieuw = {}
     for v in punten:
         n = v.normal.copy()

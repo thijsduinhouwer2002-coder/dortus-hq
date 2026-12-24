@@ -82,8 +82,8 @@ class CLICK_JOINTS_OT_exporteer(bpy.types.Operator):
                 o.select_set(o in gekozen)
         context.view_layer.objects.active = actief
         if mis:
-            self.report({"ERROR"}, f"Export stopped: {mis}. Check that you can write in {map_} and that the files are not "
-                                   "open in another program.")
+            self.report({"ERROR"}, f"Export stopped: {mis}. Some files may be missing. Close them in other programs, or "
+                                   "pick another Folder, then export again.")
             return {"CANCELLED"}
         context.scene["cj_laatste_export"] = geschreven
         waar = "" if bpy.data.filepath or context.scene.click_joints.exportmap else \

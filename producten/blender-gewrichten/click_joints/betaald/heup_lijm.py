@@ -56,7 +56,7 @@ def beide_dijen(context, arm, delen):
     for d in delen:
         if d is None or d.type != "MESH" or not d.data.polygons:
             continue
-        bvh = bvh_van(d, dg, echt=True)  # 23 dec: met Exploded view stond deel B verschoven en telde de dij niet
+        bvh = bvh_van(d, dg)
         if all(_binnen(bvh, q) for q in p.values()):
             return d
     return None

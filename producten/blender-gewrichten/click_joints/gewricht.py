@@ -10,7 +10,7 @@ import time
 
 import bmesh
 import bpy
-from bpy.props import FloatVectorProperty
+from bpy.props import BoolProperty, FloatVectorProperty
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
@@ -26,10 +26,25 @@ from .maat import KRAAG_WAND_MM, STEEL_KEGEL, TE_DUN, beste_maat, kies_auto, kra
 EXACT_ZELF = False
 # Alleen voor de test: een vaste solver ("EXACT" of "MANIFOLD") in plaats van de keuze per versie.
 FORCEER_SOLVER = None
+# Alleen tijdens Place joint via de knop: van beeld naar echte plek (Exploded view en Bend verschuiven deel B in beeld).
+NAAR_ECHT = [None]
 
 
-NIET_GESNEDEN = ("Nothing was cut: the Boolean solver of this Blender did nothing. Your model is unchanged. On Linux, "
-                 "use Blender from blender.org instead of the version from your distribution.")
+def naar_echt(context, ob):
+    """Matrix van waar deel B in beeld staat naar waar het echt staat, of None als er niets verschoven is."""
+    if ob.get("cj_deel") != "B":
+        return None
+    context.view_layer.update()
+    return uit_elkaar.echte_matrix(ob) @ ob.matrix_world.inverted_safe()
+
+
+def recht(richting):
+    """Richting uit het beeld, meegedraaid naar de echte stand."""
+    return richting if NAAR_ECHT[0] is None else (NAAR_ECHT[0].to_3x3() @ richting).normalized()
+
+
+NIET_GESNEDEN = ("Nothing was cut: this Blender could not make the cut. Your model is unchanged. Try the newest Blender "
+                 "from blender.org, not the version from your Linux distribution.")
 
 
 def solver_naam():
@@ -88,21 +103,22 @@ def kijkrichting(context, kijk=None):
     """Kijkrichting in wereldcoördinaten, of None zonder 3D-weergave. Een meegegeven kijk (eigenschap kijk_richting
     van de operator, lengte groter dan 0) gaat voor, zodat de toets in Blender zonder venster een kijker heeft."""
     if kijk is not None and Vector(kijk).length > 1e-9:
-        return Vector(kijk).normalized()
+        return recht(Vector(kijk).normalized())
     rv3d = kijk_regio(context)
     if rv3d is None:
         return None
-    return (rv3d.view_rotation @ Vector((0, 0, -1))).normalized()
+    return recht((rv3d.view_rotation @ Vector((0, 0, -1))).normalized())
 
 
 def as_en_punt(context, inst, kijk=None):
     """(punt, as, bron van de as). Bron is "KIJK" of "CURSOR"; zonder 3D-weergave valt KIJK terug op CURSOR."""
     cursor = context.scene.cursor
+    punt = cursor.location.copy() if NAAR_ECHT[0] is None else NAAR_ECHT[0] @ cursor.location
     if inst.as_bron == "KIJK":
         richting = kijkrichting(context, kijk)
         if richting is not None:
-            return cursor.location.copy(), richting, "KIJK"
-    return cursor.location.copy(), cursor.matrix.col[2].xyz.normalized(), "CURSOR"
+            return punt, richting, "KIJK"
+    return punt, recht(cursor.matrix.col[2].xyz.normalized()), "CURSOR"
 
 
 def cursor_naar_lid(context, bvh, punt, richting, u, kijk=None):
@@ -269,7 +285,7 @@ def snij_kogel(hulp, werk, frame, maat, solver, groot):
 
 def snij_heel(hulp, werk, frame, maat, soort, solver, u):
     """Snijdt en kijkt of er niets van het figuur verdwenen is. Zo ja: opnieuw met Exact, en als dat ook misgaat met
-    Self Intersection aan (8 tot 16 keer trager, daarom niet altijd). Geeft (deel A, deel B, solver, mm2 kwijt)."""
+    Self Intersection aan (veel trager, daarom niet altijd: vis in 4.2.0 van 1 tot 4 s naar 12 tot 20 s, GEZIEN). Geeft (deel A, deel B, solver, mm2 kwijt)."""
     global EXACT_ZELF
     pogingen = [(solver, EXACT_ZELF)]
     if solver != "EXACT":
@@ -338,6 +354,12 @@ def meld(op, soort, tekst):
     op.report(soort, tekst)
 
 
+def weiger(op, bron, tekst):
+    """WARNING, en de reden op het object: de figuurknoppen (STIL) lezen hem daar en proberen de volgende plek."""
+    bron["cj_weigering"] = tekst
+    meld(op, {"WARNING"}, tekst)
+
+
 @contextlib.contextmanager
 def voortgang(wm, stappen):
     """Voortgang als getal op de muiswijzer (Blender progress_begin) tijdens een lange berekening. Geeft stap(i).
@@ -363,12 +385,25 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
 
     # Alleen voor de toets zonder venster: een kijkrichting in plaats van de 3D-weergave (0, 0, 0 = de weergave).
     kijk_richting: FloatVectorProperty(size=3, default=(0.0, 0.0, 0.0), options={"HIDDEN", "SKIP_SAVE"})
+    # Aan via de knop (invoke): de gebruiker zette de cursor op het deel zoals het in beeld staat. Scripts geven de echte plek.
+    in_beeld: BoolProperty(default=False, options={"HIDDEN", "SKIP_SAVE"})
 
     @classmethod
     def poll(cls, context):
         return context.active_object is not None and context.active_object.type == "MESH"
 
+    def invoke(self, context, event):
+        self.in_beeld = True
+        return self.execute(context)
+
     def execute(self, context):
+        NAAR_ECHT[0] = naar_echt(context, context.active_object) if self.in_beeld else None
+        try:
+            return self._met_voortgang(context)
+        finally:
+            NAAR_ECHT[0] = None
+
+    def _met_voortgang(self, context):
         # Mixamo-proef 10 dec (punt 5): op 234.000 vlakken duurt Place joint minuten. Blender toont de voortgang als
         # getal op de muiswijzer (progress_begin); de stappen: model ingelezen, maat gekozen, gesneden, gemeten.
         with voortgang(context.window_manager, 4) as stap:
@@ -377,12 +412,15 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
     def _plaats(self, context, stap):
         t0 = time.perf_counter()
         bron = context.active_object
+        bron.pop("cj_weigering", None)
         inst = context.scene.click_joints
         dg = context.evaluated_depsgraph_get()
         ok, fout = is_gesloten(bron, dg)  # geëvalueerd: niet toegepaste modifiers tellen mee
         if not ok:
+            bron["cj_gesloten"] = False  # dan staat de knop Make watertight ook echt in het paneel
             meld(self, {"ERROR"}, f"The mesh {bron.name} is not watertight ({open_tekst(bron.data, fout)}). "
-                                   "Click Make watertight first.")
+                                   "Click Make watertight first." if bron.data.polygons else
+                 f"The mesh {bron.name} has no faces. Select your figure.")
             return {"CANCELLED"}
         u = eenheid_per_mm(context.scene)
         punt, richting, as_bron = as_en_punt(context, inst, self.kijk_richting)
@@ -493,7 +531,7 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
         try:
             ok_lid, melding = een_lid.bereid(werk, frame, vlak_z, diepte, maat["s"], solver, hulp)
         finally:
-            een_lid.KOM[0] = een_lid.KRAAG[0] = None  # het scharnier (Pro) roept bereid ook aan, zonder kom of kraag
+            een_lid.KOM[0] = een_lid.KRAAG[0] = None  # een ander soort gewricht roept bereid ook aan, zonder kom of kraag
         heel_vlak = False
         if not ok_lid and melding == een_lid.MELD_VAST and een_lid.HEEL_VLAK[0]:
             # 11 dec (R2): met HEEL_VLAK door het hele vlak, ook door het haar dat tegen de rug hangt (zie een_lid).
@@ -529,13 +567,13 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             return {"CANCELLED"}
         if weg > los_stuk.KWIJT_MM2:
             ruim_op(hulp)
-            meld(self, {"WARNING"}, los_stuk.MELD_KWIJT)
+            weiger(self, bron, los_stuk.MELD_KWIJT)
             return {"CANCELLED"}
         # 23 dec: gesloten is niet genoeg. Geen brokken los van het figuur en geen kogel die in deel B vastzit.
         _, los = los_stuk.ruim(werk, deel_a, deel_b, u)
         if los and not los_stuk.LATER[0]:
             ruim_op(hulp)
-            meld(self, {"WARNING"}, los_stuk.MELD_LOS)
+            weiger(self, bron, los_stuk.MELD_LOS)
             return {"CANCELLED"}
         for deel, letter in ((deel_a, "A"), (deel_b, "B")):
             verhuis(deel, f"{bron.name}_{letter}", bron)
@@ -551,7 +589,7 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             for d in (deel_a, deel_b):
                 hulp.objects.link(d)
             ruim_op(hulp)
-            meld(self, {"WARNING"}, los_stuk.MELD_VAST if inst.soort == "KOGEL" else los_stuk.MELD_PEN)
+            weiger(self, bron, los_stuk.MELD_VAST if inst.soort == "KOGEL" else los_stuk.MELD_PEN)
             return {"CANCELLED"}
         if inst.soort == "KOGEL":
             afst = passing.meet_speling(deel_a, bvh_b, centrum, maat["r"], richting, 1e-3 * maat["r"])

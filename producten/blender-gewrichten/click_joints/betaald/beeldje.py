@@ -86,24 +86,18 @@ def schil_erbij(context, bm, me, dikte):
 def dichte_beeld_kopie(context, delen, voxel, naam, schil):
     """Zoals gesloten.dichte_kopie (die blijft zoals gekeurd, hij zit ook in de gratis versie), maar voor een beeldje:
     elk deel met schil (schil_erbij), fijner raster (tot BEELD_MAX_VOXELS) en geen vlakkengrens (er wordt niet
-    gesneden). (object, fout) zoals dichte_kopie.
-
-    24 dec: alles in wereldmaten (naar = Identity). In de eigen maat van het object waren voxel en schil bij een
-    niet vastgezette schaal net zoveel keer te groot of te klein: bij schaal 0,002
-    raakte de voet het figuur niet en ruimde opruimen hem zonder melding op (e2e/toetsen_beeldje_schaal.py)."""
+    gesneden). (object, fout) zoals dichte_kopie."""
     from ..uit_elkaar import echte_matrix
     bron = delen[0]
-    naar = Matrix.Identity(4)
+    naar = echte_matrix(bron)
     basis = gesloten.samen_mesh(context, delen, naar)  # zoals je ze ziet, gaten gedicht
     bm = bmesh.new()
     bm.from_mesh(basis)
     dg = context.evaluated_depsgraph_get()
+    terug = naar.inverted()
     for o in delen:
         me = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
-        me.transform(echte_matrix(o))
-        if echte_matrix(o).determinant() < 0:  # gespiegeld deel: anders gaat de schil naar buiten
-            me.flip_normals()
-        gesloten.zet_naar_buiten(me)
+        me.transform(terug @ echte_matrix(o))
         schil_erbij(context, bm, me, schil)
         bpy.data.meshes.remove(me)
     bm.to_mesh(basis)
@@ -261,7 +255,9 @@ def maak(context, bron, voet_mm=5.0, magneet_mm=6.0, magneet_diep_mm=3.0, spelin
     kopie, fout = dichte_beeld_kopie(context, mee, voxel, bron.name + "_figurine", SCHIL_MM * u)
     if kopie is None:
         return None, "Make figurine failed: " + gesloten.fout_tekst(fout), mee, buiten
-    me = kopie.data  # staat al in wereldcoördinaten, dus de voet ligt echt onderaan
+    me = kopie.data
+    me.transform(kopie.matrix_world)  # alles in wereldcoördinaten, de voet ligt dan echt onderaan
+    kopie.matrix_world = Matrix.Identity(4)
     glad(me, GLAD_KEER)
     minder(kopie, context, MINDER)
     me = kopie.data
@@ -299,10 +295,6 @@ def maak(context, bron, voet_mm=5.0, magneet_mm=6.0, magneet_diep_mm=3.0, spelin
         bpy.data.objects.remove(o)
         bpy.data.meshes.remove(m)
     opruimen(nieuw, u)
-    if abs(float(_punten(nieuw)[:, 2].min()) - onder) > 0.1 * u:  # opruimen gooide de voet weg als los stuk
-        bpy.data.objects.remove(kopie)
-        return None, ("Make figurine failed: the base did not touch the figure. Your model was not changed. "
-                      "Try a larger voxel size."), mee, buiten
     ok, slecht = gesloten.is_gesloten(nieuw)
     genus = None
     if ok:

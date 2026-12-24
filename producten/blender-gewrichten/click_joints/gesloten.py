@@ -469,7 +469,7 @@ def open_tekst(me, fout):
         return "it has no faces"
     if fout == 0:
         return "its faces point inward"
-    return f"{fout} edges without exactly 2 faces"
+    return f"{fout} open or broken edges"
 
 
 def gespiegeld(ob):

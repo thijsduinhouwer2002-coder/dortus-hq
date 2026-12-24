@@ -41,12 +41,23 @@ def buiten(maat):
     return maat > 0 and (maat < MIN_MM or maat > MAX_MM)
 
 
+_LAATST = {}  # sleutel van het laatste figuur met een vreemde maat: grootste(ob)
+
+
 def maat_mm(ob, scene):
     """Grootste afmeting van het object in millimeter (volgens de eenheidschaal van de scene)."""
     u = eenheid_per_mm(scene)
     maat = max(ob.dimensions) / u
-    # Het paneel vraagt dit bij elke tekening: alleen bij een vreemde maat de punten zelf nalopen.
-    return grootste(ob) / u if buiten(maat) and ob.type == "MESH" else maat
+    if not buiten(maat) or ob.type != "MESH":
+        return maat
+    # Het paneel vraagt dit bij elke tekening. De punten nalopen duurt op een groot figuur merkbaar lang, dus alleen
+    # opnieuw als het figuur veranderd is.
+    me = ob.data
+    sleutel = (ob.name, me.name, len(me.vertices), len(me.edges), len(me.polygons), tuple(ob.dimensions))
+    if sleutel not in _LAATST:
+        _LAATST.clear()
+        _LAATST[sleutel] = grootste(ob)
+    return _LAATST[sleutel] / u
 
 
 def buiten_bereik(ob, scene):

@@ -84,10 +84,11 @@ def _opdeling(polys, co, randen):
 
 @contextmanager
 def _renderstand(ob):
-    """Modifiers even in de stand voor renderen, net als de STL-export van Blender 5.3 (24 dec): met Subdivision op scherm 1
-    en render 2 kwam het bestand er anders vier keer zo grof uit, zonder melding."""
+    """Modifiers even in de stand voor renderen, net als de STL-export van Blender vanaf 5.2 (24 dec): met Subdivision op
+    scherm 1 en render 2 kwam het bestand er anders vier keer zo grof uit. Ouder: wat je op het scherm ziet, ook net als
+    Blender zelf."""
     oud = []
-    for m in ob.modifiers:
+    for m in ob.modifiers if bpy.app.version >= (5, 2, 0) else ():
         for eigen, bron in (("show_viewport", "show_render"), ("levels", "render_levels")):
             if hasattr(m, eigen) and hasattr(m, bron) and getattr(m, eigen) != getattr(m, bron):
                 oud.append((m, eigen, getattr(m, eigen)))
