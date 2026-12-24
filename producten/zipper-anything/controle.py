@@ -409,6 +409,36 @@ def t_losse_vlakjes():
         goed("losse vlakjes: " + naam, n is not None)
 
 
+def t_plat():
+    """Een vlak van vier punten, een doos zonder deksel, en een fles uit losse delen."""
+    import bmesh
+    leeg()
+    bpy.ops.mesh.primitive_plane_add(size=2)
+    n, w = rits()
+    goed("plat vlak", n is not None, w)
+    leeg()
+    bpy.ops.mesh.primitive_cube_add(size=2)
+    bm = bmesh.new()
+    bm.from_mesh(bpy.context.object.data)
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.normal.z > .9], context="FACES_ONLY")
+    bm.to_mesh(bpy.context.object.data)
+    bm.free()
+    n, w = rits()
+    goed("open doos", n is not None, w)
+    leeg()
+    bpy.ops.mesh.primitive_cylinder_add(radius=.6, depth=1.6)
+    bpy.ops.mesh.primitive_cone_add(radius1=.6, radius2=.2, depth=.7, location=(0, 0, 1.1))
+    bpy.ops.mesh.primitive_cylinder_add(radius=.2, depth=.8, location=(0, 0, 1.7))
+    for ob in bpy.data.objects:
+        ob.select_set(ob.type == "MESH")
+    bpy.ops.object.join()
+    voor = len(bpy.data.meshes)
+    n, w = rits()
+    delen = make.rt.islands(n.children[0].data) if n and n.children else []
+    goed("fles uit losse delen heeft een vulling uit een stuk", len(set(delen)) == 1, len(set(delen)))
+    goed("geen rommel achtergelaten", not [m for m in bpy.data.meshes if "Temp" in m.name], len(bpy.data.meshes) - voor)
+
+
 def t_dubbele_wand():
     """Een wand met dikte: de binnenwand mag niet voor de opening hangen, de buitenwand blijft heel."""
     leeg()
@@ -446,7 +476,7 @@ def t_dicht():
     goed("dichte rits heeft geen gaten", door <= 3, door)
 
 
-for toets in (t_dicht, t_losse_vlakjes, t_dubbele_wand, t_beweging, t_ballen, t_meteen, t_binnenstebuiten, t_basis, t_bewaren, t_schaal, t_soorten, t_lijnen, t_binnen, t_kapot):
+for toets in (t_plat, t_dicht, t_losse_vlakjes, t_dubbele_wand, t_beweging, t_ballen, t_meteen, t_binnenstebuiten, t_basis, t_bewaren, t_schaal, t_soorten, t_lijnen, t_binnen, t_kapot):
     if len(sys.argv) > 1 and toets.__name__ not in sys.argv[1:] and "--" not in sys.argv and "-P" not in sys.argv:
         continue
     try:

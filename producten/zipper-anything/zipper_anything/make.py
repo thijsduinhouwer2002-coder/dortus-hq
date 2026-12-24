@@ -258,6 +258,7 @@ def zip_up(context, obj, look=None, line=None):
     look = {**DEFAULTS, **(look or {})}
     mesh, place, line = straight_mesh(context, obj, line)
     look["follow"] = bool(bends(obj))
+    whole = None
     try:
         clean_attributes(mesh)
         part = rt.islands(mesh)
@@ -293,6 +294,8 @@ def zip_up(context, obj, look=None, line=None):
         under = [part[bvh.find_nearest(Vector(x))[2]] for x in route.p[::6]]
         here = max(set(under), key=under.count)
         bowl = open_top(mesh, part, here, lo, hi)
+        if look["inside"] in {"COPY", "BALLS"} and not bowl and not look["follow"]:
+            whole = fused(mesh, bvh, route, look["width"], med)
         if look["inside"] in {"COPY", "BALLS"} and not bowl and clear_out(mesh, bvh, route, look["width"], part != here):
             bvh, _lo, _hi = tree_of(mesh)
         if look["inside"] == "COPY" and (bowl or hollow(bvh, route, med)):
@@ -310,13 +313,14 @@ def zip_up(context, obj, look=None, line=None):
         new.matrix_parent_inverse = obj.matrix_world.inverted_safe()
         bend_along(obj, new)
         inner = None
+        core, core_bvh = (mesh, bvh) if whole is None else (whole, tree_of(whole)[0])
         if look["inside"] == "COPY":
-            inner = shrunk_copy(mesh, bvh, route, look, med, obj.name + " Inside")
+            inner = shrunk_copy(core, core_bvh, route, look, med, obj.name + " Inside")
             if inner is not None:
                 inner.location = place
                 bend_along(obj, inner)
         elif look["inside"] == "BALLS":
-            inner = balls(mesh, bvh, route, look, med, obj.name + " Inside")
+            inner = balls(core, core_bvh, route, look, med, obj.name + " Inside")
             if inner is None:
                 look["told"].append("There is no room for balls in this model")
             else:
@@ -333,8 +337,9 @@ def zip_up(context, obj, look=None, line=None):
         new["uz_told"] = look["told"]
         return new
     finally:
-        if mesh.users == 0:
-            bpy.data.meshes.remove(mesh)
+        for temp in (mesh, whole):
+            if temp is not None and temp.users == 0:
+                bpy.data.meshes.remove(temp)
 
 
 def bend_along(obj, new):
@@ -497,23 +502,74 @@ def assemble(context, obj, mesh, route, look, med, place):
     return new
 
 
+def crossed(mesh, bvh, route, width):
+    """Only the parts you cut through: a wheel or a button next to the opening stays on the outside.
+
+    Gives the part number per face, and the numbers of those parts.
+    """
+    part = rt.islands(mesh)
+    votes = {}
+    for i in range(0, len(route.p), 6):
+        for side in (-0.3, 0.0, 0.3):
+            wide = float(route.half[i]) * width
+            hit = bvh.ray_cast(Vector(route.p[i] + route.b[i] * side * wide + route.n[i] * wide),
+                               Vector(-route.n[i]), wide * 2.5)
+            if hit[0] is not None:
+                votes[part[hit[2]]] = votes.get(part[hit[2]], 0) + (1 if side else 3)
+    seen = {k for k, v in votes.items() if v > 0.05 * sum(votes.values())}
+    return part, seen
+
+
+def fused(mesh, bvh, route, width, med):
+    """Closed parts that stick into each other, such as a bottle with a separate neck, as one skin.
+
+    None when there is one part, or when a part is open: then there is no inside to work with.
+    """
+    part, seen = crossed(mesh, bvh, route, width)
+    if len(seen) < 2:
+        return None
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bm.faces.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[bm.faces[i] for i in np.nonzero(~np.isin(part, list(seen)))[0]], context="FACES")
+    size = max((max(v.co[k] for v in bm.verts) - min(v.co[k] for v in bm.verts) for k in range(3)), default=0)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=size * 1e-5)
+    closed = len(bm.faces) and all(len(e.link_faces) == 2 for e in bm.edges)
+    before = bm.calc_volume() if closed else 0
+    raw = bpy.data.meshes.new("Zipper Temp")
+    bm.to_mesh(raw)
+    bm.free()
+    if not closed:
+        bpy.data.meshes.remove(raw)
+        return None
+    ob = bpy.data.objects.new("Zipper Temp", raw)
+    bpy.context.scene.collection.objects.link(ob)
+    try:
+        mod = ob.modifiers.new("Fuse", "REMESH")
+        mod.mode, mod.voxel_size, mod.use_smooth_shade = "VOXEL", max(med * 0.12, size / 220), True
+        graph = bpy.context.evaluated_depsgraph_get()
+        graph.update()
+        new = bpy.data.meshes.new_from_object(ob.evaluated_get(graph))
+    finally:
+        bpy.data.objects.remove(ob)
+        bpy.data.meshes.remove(raw)
+    bm = bmesh.new()
+    bm.from_mesh(new)
+    after = bm.calc_volume() if len(bm.faces) else 0
+    bm.free()
+    if after < 0.3 * before:
+        bpy.data.meshes.remove(new)
+        return None
+    return new
+
+
 def shrunk_copy(mesh, bvh, route, look, med, name):
     """The same model a little smaller, in one clear colour. Only the part you can see through the opening."""
     f = rt.field(route, coords_of(mesh))
     half = f["half"] * look["width"]
     near = (np.abs(f["d"]) < half * 1.8) & (shell.deep_enough(f) > 0)
     reach = f["dist"] < half * 2.5
-    # only the parts you cut through: a wheel or a button next to the opening stays on the outside
-    part = rt.islands(mesh)
-    votes = {}
-    for i in range(0, len(route.p), 6):
-        for side in (-0.3, 0.0, 0.3):
-            wide = float(route.half[i]) * look["width"]
-            hit = bvh.ray_cast(Vector(route.p[i] + route.b[i] * side * wide + route.n[i] * wide),
-                               Vector(-route.n[i]), wide * 2.5)
-            if hit[0] is not None:
-                votes[part[hit[2]]] = votes.get(part[hit[2]], 0) + (1 if side else 3)
-    seen = {k for k, v in votes.items() if v > 0.05 * sum(votes.values())}
+    part, seen = crossed(mesh, bvh, route, look["width"])
     other = np.nonzero(~np.isin(part, list(seen)))[0] if seen else []
     bm = bmesh.new()
     try:
