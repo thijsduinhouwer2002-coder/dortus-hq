@@ -1,0 +1,74 @@
+"""F1: een figuur zonder oude gewichten binden met de knop en alles vastleggen, of vergelijken met een eerdere versie.
+  <blender> -b --factory-startup --python-exit-code 1 -P gelijk.py -- <map met click_bind> <figuur.glb> <uit.npz> [vergelijk]
+Zonder "vergelijk" schrijft hij uit.npz. Met "vergelijk" moet alles precies gelijk zijn aan wat erin staat: elk gewicht van elk
+punt, groepen en hun volgorde, modifiers, ouder, plaats, aantal meshes en de melding (zonder de tijd). Laatste regel: F1 GELIJK ... OK of FOUT."""
+import json
+import os
+import re
+import sys
+
+import bpy
+import numpy as np
+
+sys.dont_write_bytecode = True
+CB, GLB, UIT, *REST = sys.argv[sys.argv.index("--") + 1:]
+sys.path.insert(0, os.path.abspath(CB))
+import click_bind  # noqa: E402
+
+click_bind.register()
+for o in list(bpy.data.objects):
+    bpy.data.objects.remove(o)
+bpy.ops.import_scene.gltf(filepath=GLB, bone_heuristic="TEMPERANCE")
+arm = max((o for o in bpy.context.scene.objects if o.type == "ARMATURE"), key=lambda a: len(a.data.bones))
+objs = sorted((o for o in bpy.context.scene.objects if o.type == "MESH" and any(m.type == "ARMATURE" for m in o.modifiers)), key=lambda o: o.name)
+for o in objs:  # geen oude gewichten, wel de gewone modifier van de import
+    o.vertex_groups.clear()
+bpy.context.view_layer.update()
+bpy.ops.object.select_all(action="DESELECT")
+for o in (arm, *objs):
+    o.select_set(True)
+bpy.context.view_layer.objects.active = arm
+meshes = len(bpy.data.meshes)
+
+
+def foto():
+    W, staat = [], []
+    for o in objs:
+        w = np.zeros((len(o.data.vertices), len(o.vertex_groups)), dtype=np.float32)
+        for v in o.data.vertices:
+            for g in v.groups:
+                w[v.index, g.group] = g.weight
+        W.append(w)
+        staat.append([o.name, [g.name for g in o.vertex_groups], [[m.type, m.object.name if m.type == "ARMATURE" and m.object else ""] for m in o.modifiers],
+                      o.parent.name, o.parent_type, [round(x, 6) for r in o.matrix_world for x in r]])
+    tekst = re.sub(r" in [\d.]+ s", "", bpy.context.window_manager.get("click_bind_last", ""))
+    return W, [staat, len(bpy.data.meshes) - meshes, tekst]
+
+
+r = bpy.ops.object.click_bind()
+W, staat = foto()
+punten, kop = sum(len(w) for w in W), f"F1 GELIJK {bpy.app.version_string} {os.path.basename(GLB)}"
+if r != {"FINISHED"} or not punten or not all(w.any() for w in W):
+    print(kop, "FOUT: niet gebonden", r, flush=True)
+    raise SystemExit(1)
+if not REST:
+    np.savez(UIT, staat=json.dumps(staat), **{f"w{i}": w for i, w in enumerate(W)})
+    print(kop, "vastgelegd,", punten, "punten", staat[2][:200], flush=True)
+    raise SystemExit(0)
+fout = []
+with np.load(UIT) as oud:
+    if json.loads(str(oud["staat"])) != staat:
+        fout.append(f"groepen, modifiers, ouder, meshes of melding anders: {str(oud['staat'])[-300:]} en {json.dumps(staat)[-300:]}")
+    O = [oud[f"w{i}"] for i in range(len(W))]
+if [w.shape for w in O] != [w.shape for w in W]:
+    fout.append("andere aantallen punten of groepen")
+else:
+    anders = sum(int((a != b).any(axis=1).sum()) for a, b in zip(O, W))
+    if anders:
+        fout.append(f"{anders} punten anders, grootste verschil {max(float(np.abs(a - b).max()) for a, b in zip(O, W)):.2g}")
+bpy.ops.object.click_bind()  # nog een keer: zelfde uitkomst, geen kopie van ons eigen werk
+W2, staat2 = foto()
+if staat2[1] or any(not np.array_equal(a, b) for a, b in zip(W, W2)):
+    fout.append(f"tweede keer binden: {staat2[1]} meshes erbij of andere gewichten")
+print(kop, "FOUT: " + "; ".join(fout) if fout else f"OK: {punten} punten precies gelijk, {sum(w.shape[1] for w in W)} groepen, {len(W)} meshes", flush=True)
+sys.exit(bool(fout))

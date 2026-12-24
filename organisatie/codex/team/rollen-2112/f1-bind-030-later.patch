@@ -1,0 +1,356 @@
+diff --git a/producten/bind-to-rig/concept-030/click_bind/__init__.py b/producten/bind-to-rig/concept-030/click_bind/__init__.py
+index 7bf4989..db1cdd0 100644
+--- a/producten/bind-to-rig/concept-030/click_bind/__init__.py
++++ b/producten/bind-to-rig/concept-030/click_bind/__init__.py
+@@ -10,12 +10,23 @@ def _meshes(context):
+     return [o for o in context.selected_objects if o.type == "MESH"]
+ 
+ 
+-def _armature(context):
++def _rig(context):
++    """(armature, "") or (None, what to do). Only a selected rig counts: Blender keeps the last clicked object active
++    after you deselect it, and that can be the rig of another character."""
++    arms = [o for o in context.selected_objects if o.type == "ARMATURE"]
+     a = context.active_object
+     if a is not None and a.type == "ARMATURE":
+-        return a
+-    arms = [o for o in context.selected_objects if o.type == "ARMATURE"]
+-    return arms[0] if len(arms) == 1 else None
++        if a in arms:
++            return a, ""
++        if not arms:
++            return None, f"Rig '{a.name}' is active but not selected. Shift+click the rig you want"
++    if len(arms) > 1:
++        return None, "More than one rig selected (" + ", ".join(f"'{o.name}'" for o in arms[:3]) + "). Shift+click the one you want"
++    return (arms[0], "") if arms else (None, "Select your character and its rig")
++
++
++def _armature(context):
++    return _rig(context)[0]
+ 
+ 
+ def melding(r, n_meshes, fijn_aan=True):
+@@ -26,6 +37,15 @@ def melding(r, n_meshes, fijn_aan=True):
+               f"{r['lege_punten']} of {r['punten']} vertices without weight",
+               f"{r['botten_met_gewicht'] - eind_met} of {r['botten_vervormend'] - r['botten_eind']} bones used"
+               + (f" (+{r['botten_eind']} tip bones)" if r["botten_eind"] else "")]
++    if r.get("kopieen"):
++        k = r["kopieen"]
++        regels.append("Old weights saved as mesh: " + ", ".join(f"'{n}'" for n in k[:2]) + (f" and {len(k) - 2} more" if len(k) > 2 else ""))
++        regels.append("To go back, pick that mesh in the Data tab")
++    if r.get("op_socket"):
++        regels.append("Props left on their socket: " + ", ".join(r["op_socket"][:4]))
++    if r.get("hulp_gewist"):
++        h = r["hulp_gewist"]
++        regels.append("Old weights taken off helper bones: " + ", ".join(h[:4]) + (" ..." if len(h) > 4 else ""))
+     if zonder:
+         regels.append("No weight: " + ", ".join(zonder[:4]) + (" ..." if len(zonder) > 4 else ""))
+     waarschuwing = bool(r["lege_punten"])
+@@ -69,7 +89,7 @@ METHODE_KEUZES = [("FAST", "Fast", "Weights from the distance between skin and b
+ 
+ 
+ class CLICKBIND_OT_bind(bpy.types.Operator):
+-    """Bind all selected meshes to the rig. Works where Automatic Weights (Ctrl+P) fails"""
++    """Bind all selected meshes to the rig. Works where Automatic Weights (Ctrl+P) fails. Old weights are saved in a copy of the mesh first"""
+     bl_idname = "object.click_bind"
+     bl_label = "Click Bind: bind to rig"
+     bl_options = {"REGISTER", "UNDO"}
+@@ -82,7 +102,14 @@ class CLICKBIND_OT_bind(bpy.types.Operator):
+ 
+     @classmethod
+     def poll(cls, context):
+-        return context.mode == "OBJECT" and _armature(context) is not None and bool(_meshes(context))
++        if context.mode != "OBJECT":
++            cls.poll_message_set("Switch to Object Mode first")
++            return False
++        arm, uitleg = _rig(context)
++        if arm is None or not _meshes(context):
++            cls.poll_message_set(uitleg or "Select your character too")
++            return False
++        return True
+ 
+     def execute(self, context):
+         arm = _armature(context)
+@@ -108,7 +135,7 @@ LIJST_OPEN = 5  # the list starts open up to this many helper bones
+ 
+ 
+ class CLICKBIND_PG_hulp(bpy.types.PropertyGroup):
+-    skip: bpy.props.BoolProperty(name="Skip", description="Leave this bone out when binding (its old weights are removed)", default=True)
++    skip: bpy.props.BoolProperty(name="Skip", description="Leave this bone out when binding (its old weights are taken off the skin, a prop on a socket stays)", default=True)
+     reden: bpy.props.StringProperty()
+ 
+ 
+@@ -144,8 +171,11 @@ class CLICKBIND_PT_panel(bpy.types.Panel):
+ 
+     def draw(self, context):
+         col = self.layout.column()
+-        arm, meshes = _armature(context), _meshes(context)
++        (arm, uitleg), meshes = _rig(context), _meshes(context)
+         col.label(text=f"Rig: {arm.name}" if arm else "Rig: select one armature", icon="ARMATURE_DATA")
++        if arm is None and "'" in uitleg:  # doubt about the rig: say which one
++            for deel in uitleg.split(". "):
++                col.label(text=deel)
+         col.label(text=f"Meshes: {len(meshes)} selected", icon="MESH_DATA")
+         rij = col.row(align=True)
+         rij.label(text="Method")
+diff --git a/producten/bind-to-rig/concept-030/click_bind/bewaren.py b/producten/bind-to-rig/concept-030/click_bind/bewaren.py
+new file mode 100644
+index 0000000..617f0be
+--- /dev/null
++++ b/producten/bind-to-rig/concept-030/click_bind/bewaren.py
+@@ -0,0 +1,103 @@
++"""Click Bind: keep the work that is already on a mesh. Old weights go into a copy of the mesh before anything is
++written. The same weights are saved once: binding again without painting in between makes no new copy."""
++import hashlib
++import re
++
++import bpy
++import numpy as np
++
++KOPIE = "click_bind_copy"       # on a saved copy: fingerprint of its weights and shape
++EIGEN = "click_bind_weights"    # on a bound mesh: fingerprint of the weights Click Bind wrote
++ACHTER = " before Click Bind"
++VAST = 0.99                     # a vertex with at least this share on a socket bone is part of a prop, not skin
++
++
++def lees(obj, namen):
++    """{group name: (vertex numbers, weights)} for the groups in namen that hold any weight."""
++    nr = {g.index: g.name for g in obj.vertex_groups if g.name in namen}
++    uit = {}
++    if nr:
++        for i, vtx in enumerate(obj.data.vertices):
++            for g in vtx.groups:
++                if g.weight > 0 and g.group in nr:
++                    p, w = uit.setdefault(nr[g.group], ([], []))
++                    p.append(i)
++                    w.append(g.weight)
++    return {n: (np.array(p, dtype=np.int32), np.array(w, dtype=np.float32)) for n, (p, w) in uit.items()}
++
++
++def afdruk(oud, me=None):
++    """Fingerprint of the weights, and of the shape if a mesh is given."""
++    h = hashlib.sha1()
++    for n in sorted(oud):
++        h.update(n.encode(errors="surrogateescape") + b"\0" + oud[n][0].tobytes() + oud[n][1].tobytes())
++    if me is not None:
++        co = np.zeros(len(me.vertices) * 3, dtype=np.float32)
++        me.vertices.foreach_get("co", co)
++        h.update(co.tobytes())
++    return h.hexdigest()
++
++
++def _zelfde(me, namen, merk):
++    """Is this saved copy still what it was? A mesh only shows its group names through an object."""
++    tijdelijk = bpy.data.objects.new("cb_read", me)
++    try:
++        return afdruk(lees(tijdelijk, namen), me) == merk
++    finally:
++        bpy.data.objects.remove(tijdelijk)
++
++
++def bewaar(obj, oud, namen):
++    """Save the old weights in a copy of the mesh. Returns the name of that copy, or None if there is nothing to save."""
++    me = obj.data
++    if not oud or me.get(EIGEN) == afdruk(oud):
++        return None
++    merk = afdruk(oud, me)
++    for m in bpy.data.meshes:
++        if m != me and m.library is None and m.get(KOPIE) == merk and _zelfde(m, namen, merk):
++            m.use_fake_user = True
++            return m.name
++    naam = re.sub(re.escape(ACHTER) + r"(\.\d+)?$", "", obj.name)
++    if me.get(KOPIE):  # the user went back to a saved copy: this mesh gets its normal name, the new copy the other one
++        del me[KOPIE]
++        me.use_fake_user = False
++        me.name = naam
++    kopie = me.copy()
++    kopie.name = naam.encode(errors="ignore")[:40].decode(errors="ignore") + ACHTER  # Blender 4.2 cuts names at 63 bytes
++    kopie.use_fake_user = True  # stays in the file although no object uses it
++    kopie[KOPIE] = merk
++    if EIGEN in kopie:
++        del kopie[EIGEN]
++    return kopie.name
++
++
++def vast_op(oud, sockets, n):
++    """{socket bone: vertices} that hang fully on that socket, such as a sword. They stay where they are."""
++    tot = np.zeros(n, dtype=np.float32)
++    for p, w in oud.values():
++        tot[p] += w
++    uit = {s: oud[s][0][oud[s][1] >= VAST * tot[oud[s][0]]] for s in sockets if s in oud}
++    return {s: p for s, p in uit.items() if len(p)}
++
++
++def ruim(obj, oud, skip, vast):
++    """Take old weights off the skipped bones, otherwise they still pull on the skin. The groups themselves stay.
++    Returns the names of the bones that lost weights."""
++    uit = set()
++    for n in skip:
++        if n not in oud:
++            continue
++        weg = np.setdiff1d(oud[n][0], vast.get(n, []))
++        if len(weg):
++            obj.vertex_groups[n].remove(weg.tolist())
++            uit.add(n)
++    return uit
++
++
++def modifier(obj, arm):
++    """The Armature modifier for this rig: its own one, else an empty one, else a new one. Never one of another rig."""
++    mods = [m for m in obj.modifiers if m.type == "ARMATURE"]
++    mod = next((m for m in mods if m.object == arm), None) or next((m for m in mods if m.object is None), None) \
++        or obj.modifiers.new("Armature", "ARMATURE")
++    mod.object = arm
++    return mod
+diff --git a/producten/bind-to-rig/concept-030/click_bind/controle.py b/producten/bind-to-rig/concept-030/click_bind/controle.py
+index 3115b5a..9b68aa2 100644
+--- a/producten/bind-to-rig/concept-030/click_bind/controle.py
++++ b/producten/bind-to-rig/concept-030/click_bind/controle.py
+@@ -1,4 +1,20 @@
+ """Click Bind: checks before binding. Anything unsafe is reported before the scene changes."""
++from . import hulp
++
++
++def _gelinkt(o):
++    """Blender does not save changes to linked data, so new weights would be gone after reopening the file."""
++    return o.library is not None or o.data.library is not None or o.data.override_library is not None
++
++
++def _andere_rig(o, arm, namen):
++    """(rig, bone names) of another rig that moves this mesh through the same vertex groups, or None."""
++    for m in o.modifiers:
++        if m.type == "ARMATURE" and m.object is not None and m.object != arm and m.use_vertex_groups:
++            zelfde = [b.name for b in m.object.data.bones if b.use_deform and b.name in namen]
++            if zelfde:
++                return m.object, zelfde
++    return None
+ 
+ 
+ def problemen(objs, arm):
+@@ -11,8 +27,13 @@ def problemen(objs, arm):
+         uit.append("no bone has Deform turned on (Bone Properties > Deform)")
+     if not objs or not any(len(o.data.vertices) for o in objs):
+         uit.append("select at least one mesh with vertices")
++    eigen = vervormend - hulp.overslaan(arm)
+     for o in objs:
+         me = o.data
++        if _gelinkt(o):
++            uit.append(f"'{o.name}' is linked from another file, so Blender would not save its new weights. Use Object > "
++                       "Relations > Make Local > Selected Objects and Data, or bind it in the original file")
++            continue
+         gebruikers = me.users - (1 if me.use_fake_user else 0)
+         if gebruikers > 1:
+             uit.append(f"'{o.name}' shares its mesh data with {gebruikers - 1} other object(s): "
+@@ -24,4 +45,8 @@ def problemen(objs, arm):
+         if spiegel:
+             uit.append(f"'{o.name}' has a Mirror modifier ({spiegel[0]}): Click Bind uses the mesh without "
+                        "modifiers, apply or remove the Mirror first")
++        ander = _andere_rig(o, arm, eigen)
++        if ander:
++            uit.append(f"'{o.name}' already follows another rig, '{ander[0].name}', with the same bone names "
++                       f"({', '.join(ander[1][:3])}). Remove that Armature modifier first, or bind to '{ander[0].name}'")
+     return uit
+diff --git a/producten/bind-to-rig/concept-030/click_bind/hulp.py b/producten/bind-to-rig/concept-030/click_bind/hulp.py
+index f48b9cc..6e46cea 100644
+--- a/producten/bind-to-rig/concept-030/click_bind/hulp.py
++++ b/producten/bind-to-rig/concept-030/click_bind/hulp.py
+@@ -52,3 +52,8 @@ def overslaan(arm):
+     if lijst is not None and len(lijst):
+         return {i.name for i in lijst if i.skip and i.name in arm.data.bones and arm.data.bones[i.name].use_deform}
+     return set(standaard(arm))
++
++
++def houders(arm, namen):
++    """The socket bones among namen: a prop may hang on them."""
++    return {n for n in namen if HOUDER.search(n) and not STUUR.search(n) and not arm.data.bones[n].children}
+diff --git a/producten/bind-to-rig/concept-030/click_bind/kern.py b/producten/bind-to-rig/concept-030/click_bind/kern.py
+index 63ef073..1ecfde9 100644
+--- a/producten/bind-to-rig/concept-030/click_bind/kern.py
++++ b/producten/bind-to-rig/concept-030/click_bind/kern.py
+@@ -22,6 +22,7 @@ from mathutils import Vector
+ from mathutils.bvhtree import BVHTree
+ from mathutils.interpolate import poly_3d_calc
+ 
++from . import bewaren as _bewaren
+ from . import controle
+ from .huid import _huid, _randen, _wereld_bmesh, stukken, voxelmaat  # noqa: F401
+ from . import delen as _delen
+@@ -204,7 +205,7 @@ def _snelle_gewichten(objs, arm, botten, glad_keer, delen):
+ # ---------------------------------------------------------------- main function
+ def bind(objs, arm, **opties):
+     """Bind the meshes objs to arm and return a report (dict). Checks first (controle.py). If something fails later,
+-    only the objects and meshes made by this call are removed."""
++    only the objects and meshes made by this call are removed (not the saved copy of old weights)."""
+     if not isinstance(objs, (list, tuple)):
+         objs = [objs]
+     p = controle.problemen(objs, arm)
+@@ -221,22 +222,16 @@ def bind(objs, arm, **opties):
+         # turn Deform off on helper bones while weighting, so heat weighting skips them; it is restored below
+         for n in skip:
+             arm.data.bones[n].use_deform = False
+-        r = _bind(objs, arm, **opties)
++        r = _bind(objs, arm, skip=skip, **opties)
+     except Exception:
+         for o in [o for o in bpy.data.objects if o.as_pointer() not in voor_o]:
+             bpy.data.objects.remove(o)
+-        for m in [m for m in bpy.data.meshes if m.as_pointer() not in voor_m]:
++        for m in [m for m in bpy.data.meshes if m.as_pointer() not in voor_m and not m.get(_bewaren.KOPIE)]:
+             bpy.data.meshes.remove(m)
+         raise
+     finally:
+         for n in skip:
+             arm.data.bones[n].use_deform = True
+-    # remove old weights of skipped bones, otherwise they still pull on the mesh
+-    for o in objs:
+-        for n in skip:
+-            g = o.vertex_groups.get(n)
+-            if g is not None:
+-                o.vertex_groups.remove(g)
+     r["hulpbotten"] = sorted(skip)
+     return r
+ 
+@@ -245,7 +240,7 @@ MIN_DELEN = 3          # Auto protects separate parts if the arms are separate a
+ 
+ 
+ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=True, strikt=False, delen="AUTO",
+-          langs=True, methode="FAST"):
++          langs=True, methode="FAST", skip=()):
+     objs = [o for o in objs if len(o.data.vertices)]
+     t0 = time.perf_counter()
+     if bpy.context.mode != "OBJECT":
+@@ -276,20 +271,30 @@ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=T
+         r["pose_waarschuwingen"], r["pose_rek"] = [], None
+         r["pose_fout"] = str(e)
+     gebruikt = np.zeros(len(botten), dtype=bool)
+-    for _o, Wo in klaar:
++    # old weights: save them first for every mesh, then write
++    alle, sockets = {*botten, *skip}, _hulp.houders(arm, skip)
++    oud = [_bewaren.lees(o, alle) for o, _ in klaar]
++    r["kopieen"] = [k for k in [_bewaren.bewaar(o, w, alle) for (o, _), w in zip(klaar, oud)] if k]
++    op_socket, gewist = set(), set()
++    for (obj, Wo), w in zip(klaar, oud):
++        vast = _bewaren.vast_op(w, sockets, len(Wo))
++        for p in vast.values():
++            Wo[p] = 0
+         gebruikt |= Wo.max(axis=0) > 1e-4
+-    for obj, Wo in klaar:
+         _schrijf(obj, botten, Wo)
++        op_socket |= set(vast)
++        gewist |= _bewaren.ruim(obj, w, skip, vast)
++        obj.data[_bewaren.EIGEN] = _bewaren.afdruk(_bewaren.lees(obj, alle))
+         mwc = obj.matrix_world.copy()
+         obj.parent = arm
+         obj.parent_type, obj.parent_bone = "OBJECT", ""  # a mesh parented to a bone would move twice
+         obj.matrix_parent_inverse = arm.matrix_world.inverted()
+         obj.matrix_world = mwc
+-        mod = next((m for m in obj.modifiers if m.type == "ARMATURE"), None) or obj.modifiers.new("Armature", "ARMATURE")
+-        mod.object = arm
++        _bewaren.modifier(obj, arm)
+ 
++    r["op_socket"], r["hulp_gewist"] = sorted(op_socket), sorted(gewist)
+     r["onzeker_ingevuld"] = tot_onzeker
+-    r["lege_punten"] = sum(lege_punten(o, botten) for o in objs)
++    r["lege_punten"] = sum(lege_punten(o, [*botten, *r["op_socket"]]) for o in objs)
+     r["punten"] = sum(len(o.data.vertices) for o in objs)
+     r["botten_met_gewicht"] = int(gebruikt.sum())
+     r["botten_zonder_gewicht"] = [botten[j] for j in np.flatnonzero(~gebruikt)]

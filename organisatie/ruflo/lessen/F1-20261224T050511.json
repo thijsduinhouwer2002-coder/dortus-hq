@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-F1-20261224T050511",
+   "namespace": "dortus",
+   "value": "Click Bind: oude gewichten eerst als kopie van de mesh bewaren met vingerafdruk, dan stapelt het niet; modifier alleen van de eigen rig pakken",
+   "tags": [
+    "F1"
+   ],
+   "createdAt": 1798088711851,
+   "updatedAt": 1798088711851
+  }
+ ]
+}

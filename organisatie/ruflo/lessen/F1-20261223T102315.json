@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-F1-20261223T102315",
+   "namespace": "dortus",
+   "value": "Uitschuifmodel: reken alles als evenwijdige krimp van een rij lijnen en laat lijntjes pas vallen op de hoogte waar ze nul zijn; keur alleen het STL-bestand; 0,1 mm speling is 30 mm lengte per schaal",
+   "tags": [
+    "F1"
+   ],
+   "createdAt": 1798021395540,
+   "updatedAt": 1798021395540
+  }
+ ]
+}
