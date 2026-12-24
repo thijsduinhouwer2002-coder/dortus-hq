@@ -1,5 +1,7 @@
 # Weekplan Hats of the Fallen, do 24 t/m do 31 dec 2026
 
+**Gepauzeerd op 24 dec:** Thijs laat eerst onderzoeken welk spel de Steam-plek verdient. Hats blijft kandidaat. Tot de keuze herstellen we alleen fouten. De Steam-regels hieronder gelden voor elk spel.
+
 Vaste regel: er gaat niets naar Steam of naar buiten zonder ja van Thijs.
 
 | Stap | Wanneer | Wat | Klaar als | Wie |
