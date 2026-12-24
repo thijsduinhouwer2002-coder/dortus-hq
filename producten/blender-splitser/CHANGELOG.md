@@ -1,5 +1,8 @@
 # Click Cuts changelog
 
+## 1.1.22 (not released yet)
+- Fixed: Draw cut and Add free cut on a thin wall, like a helmet or a mask. Click Cuts said the pins sit in inner bosses, but the bosses were never added: the pin holes ended up beside the wall and both parts turned red. Now the bosses are there, half on each part, and they stay clear of holes the part already has. The result line counts them. Where a boss does not fit, you get the note to glue the joint, as before.
+
 ## 1.1.21
 - New: thin walls get pins too. A helmet, mask or armor shell with a thin wall (we tested 2 and 3 mm) used to get no pins at all: the cut through the wall is too narrow for a hole. Now Click Cuts adds a small round boss on the inside of the wall at each such cut, half on each part, with the pin hole in the middle. Two per cut where they fit, so the parts line up and cannot turn. The outside of your model stays exactly as it was. The result line says it, like "8 pins (8 in inner bosses)". Thick parts get their pins as before. Bosses are for pins only: with magnets or rods a thin wall still gets the note to glue it. Don't want them? Switch off Thin walls: add inner bosses in step 3 under More settings.
 
