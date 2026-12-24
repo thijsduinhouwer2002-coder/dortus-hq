@@ -1,0 +1,411 @@
+# gemaakt: 2026-12-24T07:12:56Z
+# workflow: Blender gewrichten e2e (Click Joints, echte Blender) (.github/workflows/blender-gewrichten-e2e.yml)
+# run: 51524950151 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51524950151
+# commit: b077e472 tak main gestart door push
+# mislukte stappen: e2e (5.3.0): Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur); e2e (5.2.3): Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (5.3.0) / Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur) (laatste 200 van 811 regels) =====
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-vroid-heup] reken: reik 33.23 volle 40.07 A 33.23 B 40.07
+[cj-vroid-heup] OK   reken: de lange kant (B) houdt de volle snede_reik
+[cj-vroid-heup] OK   reken: de korte kant (A) krijgt alleen zijn eigen stopvlak
+[cj-vroid-heup] OK   reken: zonder meting per kant de volle snede_reik
+[cj-vroid-heup] OK   reken: nooit minder dan reik(m)
+06:39:02 | INFO: Data are loaded, start creating Blender stuff
+06:39:02 | INFO: Blender create Mesh node Face.baked
+06:39:02 | INFO: Blender create Mesh node Body.baked
+06:39:02 | INFO: Blender create Mesh node Hair001.baked
+06:39:02 | INFO: glTF import finished in 0.22s
+Info: Watertight copy Body_gesloten made (344586 faces)
+[cj-vroid-heup] avatar Body_gesloten: hoogte 300.0 mm
+[cj-vroid-heup] OK   tegenproef: de hele avatar bevat beide dijen (de toets ziet samengegroeide benen)
+cj-maat Neck: kogel 9.00 mm, breedte 19.02 mm, verhouding 0.47, auto goed, passing groen, wand 1.56 mm, stand 20, nek 5.41 mm, pogingen 30/0.98:r-1.00/n5.95 30/0.85:r-1.00/n3.93 25/0.98:r-1.00/n6.56 25/0.85:o0.91/n4.68 20/0.98:r0.71/n7.12 20/0.85:g1.56/n5.41 20/0.94:o1.03/n6.54 20/0.90:o1.33/n6.01, geplaatst
+cj-maat Left shoulder: kogel 10.50 mm, breedte 20.28 mm, verhouding 0.52, auto goed, passing groen, wand 1.76 mm, stand 20, nek 8.38 mm, pogingen 30/0.98:g1.76/n7.04 k25/0.98:g1.76/n7.74 k20/0.98:g1.76/n8.38, geplaatst
+cj-maat Right shoulder: kogel 11.00 mm, breedte 21.15 mm, verhouding 0.52, auto goed, passing groen, wand 1.77 mm, stand 20, nek 8.80 mm, pogingen 30/0.98:g1.77/n7.41 k25/0.98:g1.77/n8.13 k20/0.98:g1.77/n8.80, geplaatst
+[cj-spleet] z=103.9 mm x=-11.0: dij y -3.5 tot 8.4 mm
+[cj-spleet] z=103.9 mm x=11.0: dij y -3.5 tot 8.4 mm
+[cj-spleet] z=113.3 mm x=-11.6: dij y -7.4 tot 10.0 mm
+[cj-spleet] z=113.3 mm x=11.6: dij y -7.4 tot 10.0 mm
+[cj-spleet] z=122.7 mm x=-12.1: dij y -11.3 tot 11.6 mm
+[cj-spleet] z=122.7 mm x=12.1: dij y -11.3 tot 11.6 mm
+[cj-spleet] z=132.1 mm x=-12.6: dij y -12.5 tot 13.2 mm
+[cj-spleet] z=132.1 mm x=12.6: dij y -12.5 tot 13.2 mm
+[cj-spleet] z=141.6 mm x=-13.2: dij y -13.3 tot 14.2 mm
+[cj-spleet] z=141.6 mm x=13.2: dij y -13.3 tot 14.1 mm
+[cj-spleet] z=151.0 mm x=-13.7: dij y -13.1 tot 14.3 mm
+[cj-spleet] z=151.0 mm x=13.7: dij y -13.2 tot 14.3 mm
+[cj-spleet] spleet y -14.8 tot 15.8 mm (12 van 12 maten)
+Info: 9 joints. 5 loose bits thinner than the voxel left out (thin hair strands; to keep them, use a smaller Voxel when you click Make watertight). Thin clothing kept: 48 thin pieces (skirt, cape or frill) got 0.75 mm thickness and stay in the figure.
+[cj-vroid-heup] figuur: {'FINISHED'}, 9 gewrichten, 10 delen, overgeslagen None
+[cj-vroid-heup] OK   geen deel met beide dijen (goed)
+[cj-vroid-heup]   Left elbow · Hinge · 0–135° · preset
+[cj-vroid-heup]   Right elbow · Hinge · 0–135° · preset
+[cj-vroid-heup]   Left knee · Hinge · 0–135° · preset
+[cj-vroid-heup]   Right knee · Hinge · 0–135° · preset
+[cj-vroid-heup]   Neck · Ball · ±20° · preset
+[cj-vroid-heup]   Left shoulder · Ball · ±20° · preset
+[cj-vroid-heup]   Right shoulder · Ball · ±20° · preset
+[cj-vroid-heup]   Left hip · Hinge · 0–60° · preset
+[cj-vroid-heup]   Right hip · Hinge · 0–60° · preset
+[cj-vroid-heup] OK   Left hip als scharnier met gemeten bereik (Left hip · Hinge · 0–60° · preset)
+[cj-vroid-heup] OK   Left hip buigt minstens 50 graden (Left hip · Hinge · 0–60° · preset)
+[cj-vroid-heup] OK   Right hip als scharnier met gemeten bereik (Right hip · Hinge · 0–60° · preset)
+[cj-vroid-heup] OK   Right hip buigt minstens 50 graden (Right hip · Hinge · 0–60° · preset)
+[cj-vroid-heup] OK   Left elbow blijft
+[cj-vroid-heup] OK   Right elbow blijft
+[cj-vroid-heup] OK   Left knee blijft
+[cj-vroid-heup] OK   Right knee blijft
+[cj-vroid-heup] OK   Neck blijft
+[cj-vroid-heup] OK   Left shoulder blijft
+[cj-vroid-heup] OK   Right shoulder blijft
+[cj-vroid-heup] OK   niets overgeslagen (None)
+[cj-vroid-heup] OK   10 delen, open []
+[cj-vroid-heup] KLAAR 0 FOUT
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
+STATUS Reinstalled "click_joints"
+06:43:18 | INFO: Data are loaded, start creating Blender stuff
+06:43:18 | INFO: Blender create Mesh node Face.baked
+06:43:18 | INFO: Blender create Mesh node Body.baked
+06:43:18 | INFO: Blender create Mesh node Hair001.baked
+06:43:18 | INFO: glTF import finished in 0.22s
+[cj-reis] == maat Body 300 mm: Body 300.0 mm, eenheid 1.0
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+Warning: Body is not watertight: 3593 edges without exactly 2 faces. Use Make watertight.
+Info: Watertight copy Body_gesloten made (380548 faces) from Body + 2 parts. Voxel raised to 0.51 mm so this large model fits in memory
+[cj-reis] RIG BEGIN
+cj-maat Neck: kogel 4.50 mm, breedte 19.52 mm, verhouding 0.23, auto goed, passing groen, wand 1.64 mm, stand 25, nek 3.06 mm, pogingen 30/0.98:o1.49/n2.72 30/0.85:g1.73/n1.80 25/0.98:g1.64/n3.06, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Left shoulder: kogel 11.00 mm, breedte 21.24 mm, verhouding 0.52, auto goed, passing groen, wand 1.78 mm, stand 20, nek 8.80 mm, pogingen 30/0.98:g1.78/n7.41 k25/0.98:g1.78/n8.13 k20/0.98:g1.78/n8.80, geplaatst
+cj-maat Right shoulder: kogel 11.00 mm, breedte 21.25 mm, verhouding 0.52, auto goed, passing groen, wand 1.80 mm, stand 20, nek 8.80 mm, pogingen 30/0.98:g1.80/n7.41 k25/0.98:g1.80/n8.13 k20/0.98:g1.80/n8.80, geplaatst
+[cj-spleet] z=103.9 mm x=-11.0: dij y -3.5 tot 8.4 mm
+[cj-spleet] z=103.9 mm x=11.0: dij y -3.5 tot 8.4 mm
+[cj-spleet] z=113.3 mm x=-11.6: dij y -7.4 tot 10.0 mm
+[cj-spleet] z=113.3 mm x=11.6: dij y -7.4 tot 10.0 mm
+[cj-spleet] z=122.7 mm x=-12.1: dij y -11.3 tot 11.6 mm
+[cj-spleet] z=122.7 mm x=12.1: dij y -11.3 tot 11.7 mm
+[cj-spleet] z=132.1 mm x=-12.6: dij y -12.5 tot 13.2 mm
+[cj-spleet] z=132.1 mm x=12.6: dij y -12.5 tot 13.2 mm
+[cj-spleet] z=141.6 mm x=-13.2: dij y -13.3 tot 14.2 mm
+[cj-spleet] z=141.6 mm x=13.2: dij y -13.3 tot 14.1 mm
+[cj-spleet] z=151.0 mm x=-13.7: dij y -13.1 tot 14.3 mm
+[cj-spleet] z=151.0 mm x=13.7: dij y -13.2 tot 14.3 mm
+[cj-spleet] spleet y -14.8 tot 15.8 mm (12 van 12 maten)
+Warning: 8 joints. 15 loose bits thinner than the voxel left out (thin hair strands; to keep them, use a smaller Voxel when you click Make watertight). Thin clothing kept: 48 thin pieces (skirt, cape or frill) got 0.76 mm thickness and stay in the figure. If a hip or shoulder was skipped, the thickened clothing may cover it: set Thin clothing to Leave it out and try again. Skipped: Neck (only a tiny ball fits here (the bone sits near the skin), place it by hand)
+[cj-reis] RIG EIND
+[cj-reis] Figure from rig (Body 300 mm): {'FINISHED'}, 8 gewrichten, 9 delen, overgeslagen Neck (only a tiny ball fits here (the bone sits near the skin), place it by hand), 280 s
+[cj-reis]   Left elbow · Hinge · 0–135° · preset
+[cj-reis]   Right elbow · Hinge · 0–135° · preset
+[cj-reis]   Left knee · Hinge · 0–135° · preset
+[cj-reis]   Right knee · Hinge · 0–135° · preset
+[cj-reis]   Left shoulder · Ball · ±20° · preset
+[cj-reis]   Right shoulder · Ball · ±20° · preset
+[cj-reis]   Left hip · Hinge · 0–60° · preset
+[cj-reis]   Right hip · Hinge · 0–60° · preset
+[cj-reis] OK   (a) Body 300 mm: Figure from rig is klaar
+[cj-reis] FOUT (a) Body 300 mm: de nek is geplaatst en niets is overgeslagen
+[cj-reis] FOUT (a) Body 300 mm: minstens 9 gewrichten (8)
+06:48:02 | INFO: Data are loaded, start creating Blender stuff
+06:48:02 | INFO: Blender create Mesh node Face.baked
+06:48:02 | INFO: Blender create Mesh node Body.baked
+06:48:02 | INFO: Blender create Mesh node Hair001.baked
+06:48:02 | INFO: glTF import finished in 0.25s
+[cj-reis] == maat hele figuur 300 mm: Body 296.6 mm, eenheid 1.0
+Warning: Body is not watertight: 3593 edges without exactly 2 faces. Use Make watertight.
+Info: Watertight copy Body_gesloten made (381332 faces) from Body + 2 parts
+[cj-reis] RIG BEGIN
+cj-maat Neck: kogel 3.00 mm, breedte 20.05 mm, verhouding 0.15, auto goed, passing groen, wand 1.56 mm, stand 20, nek 2.16 mm, pogingen 30/0.98:g1.56/n1.67 30/0.85:g1.52/n1.09 25/0.98:g1.56/n1.92 25/0.85:g1.52/n1.38 20/0.98:g1.56/n2.16 20/0.85:g1.52/n1.65 k25/0.98:g1.56/n1.92 k20/0.98:g1.56/n2.16 nek-eerst:30/0.98:g1.56/n1.67 nek-eerst:30/0.94:g1.54/n1.48 nek-eerst:30/0.90:g1.53/n1.30 nek-eerst:30/0.85:g1.52/n1.09 nek-eerst:25/0.98:g1.56/n1.92 nek-eerst:25/0.94:g1.54/n1.74 nek-eerst:25/0.90:g1.53/n1.57 nek-eerst:25/0.85:g1.52/n1.38 nek-eerst:20/0.98:g1.56/n2.16 nek-eerst:20/0.94:g1.54/n1.99 nek-eerst:20/0.90:g1.53/n1.84 nek-eerst:20/0.85:g1.52/n1.65, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Neck: kogel 3.00 mm, breedte 19.75 mm, verhouding 0.15, auto goed, passing groen, wand 1.73 mm, stand 20, nek 2.16 mm, pogingen 30/0.98:g1.73/n1.67 30/0.85:g1.70/n1.09 25/0.98:g1.73/n1.92 25/0.85:g1.70/n1.38 20/0.98:g1.73/n2.16 20/0.85:g1.70/n1.65 k25/0.98:g1.73/n1.92 k20/0.98:g1.73/n2.16 nek-eerst:30/0.98:g1.73/n1.67 nek-eerst:30/0.94:g1.72/n1.48 nek-eerst:30/0.90:g1.71/n1.30 nek-eerst:30/0.85:g1.70/n1.09 nek-eerst:25/0.98:g1.73/n1.92 nek-eerst:25/0.94:g1.72/n1.74 nek-eerst:25/0.90:g1.71/n1.57 nek-eerst:25/0.85:g1.70/n1.38 nek-eerst:20/0.98:g1.73/n2.16 nek-eerst:20/0.94:g1.72/n1.99 nek-eerst:20/0.90:g1.71/n1.84 nek-eerst:20/0.85:g1.70/n1.65, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Left shoulder: kogel 11.00 mm, breedte 20.97 mm, verhouding 0.52, auto goed, passing groen, wand 1.68 mm, stand 20, nek 8.80 mm, pogingen 30/0.98:g1.68/n7.41 k25/0.98:g1.68/n8.13 k20/0.98:g1.68/n8.80, geplaatst
+cj-maat Right shoulder: kogel 11.00 mm, breedte 20.94 mm, verhouding 0.53, auto goed, passing groen, wand 1.69 mm, stand 20, nek 8.80 mm, pogingen 30/0.98:g1.69/n7.41 k25/0.98:g1.69/n8.13 k20/0.98:g1.69/n8.80, geplaatst
+Warning: 8 joints. 18 loose bits thinner than the voxel left out (thin hair strands; to keep them, use a smaller Voxel when you click Make watertight). Thin clothing kept: 48 thin pieces (skirt, cape or frill) got 0.75 mm thickness and stay in the figure. If a hip or shoulder was skipped, the thickened clothing may cover it: set Thin clothing to Leave it out and try again. Skipped: Neck (only a tiny ball fits here (the bone sits near the skin), place it by hand)
+[cj-reis] RIG EIND
+[cj-reis] Figure from rig (hele figuur 300 mm): {'FINISHED'}, 8 gewrichten, 9 delen, overgeslagen Neck (only a tiny ball fits here (the bone sits near the skin), place it by hand), 272 s
+[cj-reis]   Left elbow · Hinge · 0–135° · preset
+[cj-reis]   Right elbow · Hinge · 0–135° · preset
+[cj-reis]   Left knee · Hinge · 0–135° · preset
+[cj-reis]   Right knee · Hinge · 0–135° · preset
+[cj-reis]   Left shoulder · Ball · ±20° · preset
+[cj-reis]   Right shoulder · Ball · ±20° · preset
+[cj-reis]   Left hip · Hinge · 0–60° · preset
+[cj-reis]   Right hip · Hinge · 0–60° · preset
+[cj-reis] OK   (a) hele figuur 300 mm: Figure from rig is klaar
+[cj-reis] FOUT (a) hele figuur 300 mm: de nek is geplaatst en niets is overgeslagen
+[cj-reis] FOUT (a) hele figuur 300 mm: minstens 9 gewrichten (8)
+06:52:38 | INFO: Data are loaded, start creating Blender stuff
+06:52:38 | INFO: Blender create Mesh node Face.baked
+06:52:38 | INFO: Blender create Mesh node Body.baked
+06:52:38 | INFO: Blender create Mesh node Hair001.baked
+06:52:38 | INFO: glTF import finished in 0.23s
+[cj-reis] == maat Body 280 mm: Body 280.0 mm, eenheid 1.0
+Warning: Body is not watertight: 3593 edges without exactly 2 faces. Use Make watertight.
+Info: Watertight copy Body_gesloten made (337366 faces) from Body + 2 parts
+[cj-reis] RIG BEGIN
+cj-maat Neck: kogel 2.50 mm, breedte 18.93 mm, verhouding 0.13, auto goed, passing groen, wand 1.62 mm, stand 20, nek 1.75 mm, pogingen 30/0.98:g1.62/n1.32 30/0.85:g1.58/n0.86 25/0.98:g1.62/n1.54 25/0.85:g1.58/n1.10 20/0.98:g1.62/n1.75 20/0.85:g1.58/n1.34 k25/0.98:g1.62/n1.54 k20/0.98:g1.62/n1.75 nek-eerst:30/0.98:g1.62/n1.32 nek-eerst:30/0.94:g1.61/n1.17 nek-eerst:30/0.90:g1.60/n1.03 nek-eerst:30/0.85:g1.58/n0.86 nek-eerst:25/0.98:g1.62/n1.54 nek-eerst:25/0.94:g1.61/n1.40 nek-eerst:25/0.90:g1.60/n1.27 nek-eerst:25/0.85:g1.58/n1.10 nek-eerst:20/0.98:g1.62/n1.75 nek-eerst:20/0.94:g1.61/n1.62 nek-eerst:20/0.90:g1.60/n1.49 nek-eerst:20/0.85:g1.58/n1.34, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Neck: kogel 3.00 mm, breedte 18.67 mm, verhouding 0.16, auto goed, passing groen, wand 1.52 mm, stand 20, nek 2.16 mm, pogingen 30/0.98:g1.52/n1.67 30/0.85:g1.51/n1.09 25/0.98:g1.52/n1.92 25/0.85:g1.51/n1.38 20/0.98:g1.52/n2.16 20/0.85:g1.51/n1.65 k25/0.98:g1.52/n1.92 k20/0.98:g1.52/n2.16 nek-eerst:30/0.98:g1.52/n1.67 nek-eerst:30/0.94:g1.52/n1.48 nek-eerst:30/0.90:g1.52/n1.30 nek-eerst:30/0.85:g1.51/n1.09 nek-eerst:25/0.98:g1.52/n1.92 nek-eerst:25/0.94:g1.52/n1.74 nek-eerst:25/0.90:g1.52/n1.57 nek-eerst:25/0.85:g1.51/n1.38 nek-eerst:20/0.98:g1.52/n2.16 nek-eerst:20/0.94:g1.52/n1.99 nek-eerst:20/0.90:g1.52/n1.84 nek-eerst:20/0.85:g1.51/n1.65, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Left shoulder: kogel 10.00 mm, breedte 19.41 mm, verhouding 0.52, auto goed, passing groen, wand 1.76 mm, stand 20, nek 7.96 mm, pogingen 30/0.98:g1.76/n6.68 k25/0.98:g1.76/n7.35 k20/0.98:g1.76/n7.96, geplaatst
+cj-maat Right shoulder: kogel 10.00 mm, breedte 19.40 mm, verhouding 0.52, auto goed, passing groen, wand 1.76 mm, stand 20, nek 7.96 mm, pogingen 30/0.98:g1.76/n6.68 k25/0.98:g1.76/n7.35 k20/0.98:g1.76/n7.96, geplaatst
+Warning: 8 joints. 15 loose bits thinner than the voxel left out (thin hair strands; to keep them, use a smaller Voxel when you click Make watertight). Thin clothing kept: 48 thin pieces (skirt, cape or frill) got 0.75 mm thickness and stay in the figure. If a hip or shoulder was skipped, the thickened clothing may cover it: set Thin clothing to Leave it out and try again. Skipped: Neck (only a tiny ball fits here (the bone sits near the skin), place it by hand)
+[cj-reis] RIG EIND
+[cj-reis] Figure from rig (Body 280 mm): {'FINISHED'}, 8 gewrichten, 9 delen, overgeslagen Neck (only a tiny ball fits here (the bone sits near the skin), place it by hand), 255 s
+[cj-reis]   Left elbow · Hinge · 0–135° · preset
+[cj-reis]   Right elbow · Hinge · 0–135° · preset
+[cj-reis]   Left knee · Hinge · 0–135° · preset
+[cj-reis]   Right knee · Hinge · 0–135° · preset
+[cj-reis]   Left shoulder · Ball · ±20° · preset
+[cj-reis]   Right shoulder · Ball · ±20° · preset
+[cj-reis]   Left hip · Hinge · 0–60° · preset
+[cj-reis]   Right hip · Hinge · 0–60° · preset
+[cj-reis] OK   (a) Body 280 mm: Figure from rig is klaar
+[cj-reis] FOUT (a) Body 280 mm: de nek is geplaatst en niets is overgeslagen
+[cj-reis] FOUT (a) Body 280 mm: minstens 9 gewrichten (8)
+[cj-reis] KLAAR 6 FOUT
+
+Blender quit
+FOUT: kopersreis VRoid (nek)
+[geheugen] 06:32:00 vrij 14519 MB, grootste blender (KB): 468036 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_mpfb.py -- /tmp/click_joints_betaald.zip
+[geheugen] 06:33:01 vrij 14078 MB, grootste blender (KB): 843328 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 150
+[geheugen] 06:34:00 vrij 13493 MB, grootste blender (KB): 1299656 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 06:35:01 vrij 12765 MB, grootste blender (KB): 2428816 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 06:36:00 vrij 13518 MB, grootste blender (KB): 1548304 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 06:37:01 vrij 14330 MB, grootste blender (KB): 764636 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_armen.py -- /tmp/click_joints_betaald.zip
+[geheugen] 06:39:00 vrij 14982 MB, grootste blender (KB): 
+[geheugen] 06:40:01 vrij 13599 MB, grootste blender (KB): 1323204 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:41:00 vrij 13256 MB, grootste blender (KB): 1844832 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:42:01 vrij 12889 MB, grootste blender (KB): 2045596 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:43:00 vrij 12390 MB, grootste blender (KB): 2699620 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:44:01 vrij 13280 MB, grootste blender (KB): 1745160 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:45:00 vrij 12962 MB, grootste blender (KB): 2222556 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:46:01 vrij 13188 MB, grootste blender (KB): 1794304 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:47:00 vrij 12520 MB, grootste blender (KB): 2525700 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:48:00 vrij 12823 MB, grootste blender (KB): 2207196 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:49:01 vrij 13448 MB, grootste blender (KB): 1688620 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:50:00 vrij 12766 MB, grootste blender (KB): 2263396 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:51:01 vrij 13027 MB, grootste blender (KB): 1871296 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:52:00 vrij 12983 MB, grootste blender (KB): 2143316 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:53:01 vrij 13016 MB, grootste blender (KB): 1783152 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:54:00 vrij 13194 MB, grootste blender (KB): 1738656 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:55:01 vrij 12930 MB, grootste blender (KB): 2157304 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:56:00 vrij 12827 MB, grootste blender (KB): 2256628 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+##[warning]cj-maat Left shoulder: kogel 11.00 mm, breedte 21.24 mm, verhouding 0.52, auto goed, passing groen, wand 1.78 mm, stand 20, nek 8.80 mm, pogingen 30/0.98:g1.78/n7.41 k25/0.98:g1.78/n8.13 k20/0.98:g1.78/n8.80, geplaatst
+##[warning]cj-maat Right shoulder: kogel 11.00 mm, breedte 21.25 mm, verhouding 0.52, auto goed, passing groen, wand 1.80 mm, stand 20, nek 8.80 mm, pogingen 30/0.98:g1.80/n7.41 k25/0.98:g1.80/n8.13 k20/0.98:g1.80/n8.80, geplaatst
+##[warning]cj-maat Left shoulder: kogel 11.00 mm, breedte 20.97 mm, verhouding 0.52, auto goed, passing groen, wand 1.68 mm, stand 20, nek 8.80 mm, pogingen 30/0.98:g1.68/n7.41 k25/0.98:g1.68/n8.13 k20/0.98:g1.68/n8.80, geplaatst
+##[warning]cj-maat Right shoulder: kogel 11.00 mm, breedte 20.94 mm, verhouding 0.53, auto goed, passing groen, wand 1.69 mm, stand 20, nek 8.80 mm, pogingen 30/0.98:g1.69/n7.41 k25/0.98:g1.69/n8.13 k20/0.98:g1.69/n8.80, geplaatst
+##[warning]cj-maat Left shoulder: kogel 10.00 mm, breedte 19.41 mm, verhouding 0.52, auto goed, passing groen, wand 1.76 mm, stand 20, nek 7.96 mm, pogingen 30/0.98:g1.76/n6.68 k25/0.98:g1.76/n7.35 k20/0.98:g1.76/n7.96, geplaatst
+##[warning]cj-maat Right shoulder: kogel 10.00 mm, breedte 19.40 mm, verhouding 0.52, auto goed, passing groen, wand 1.76 mm, stand 20, nek 7.96 mm, pogingen 30/0.98:g1.76/n6.68 k25/0.98:g1.76/n7.35 k20/0.98:g1.76/n7.96, geplaatst
+##[error]cj-maat Neck: kogel 3.00 mm, breedte 19.75 mm, verhouding 0.15, auto goed, passing groen, wand 1.73 mm, stand 20, nek 2.16 mm, pogingen 30/0.98:g1.73/n1.67 30/0.85:g1.70/n1.09 25/0.98:g1.73/n1.92 25/0.85:g1.70/n1.38 20/0.98:g1.73/n2.16 20/0.85:g1.70/n1.65 k25/0.98:g1.73/n1.92 k20/0.98:g1.73/n2.16 nek-eerst:30/0.98:g1.73/n1.67 nek-eerst:30/0.94:g1.72/n1.48 nek-eerst:30/0.90:g1.71/n1.30 nek-eerst:30/0.85:g1.70/n1.09 nek-eerst:25/0.98:g1.73/n1.92 nek-eerst:25/0.94:g1.72/n1.74 nek-eerst:25/0.90:g1.71/n1.57 nek-eerst:25/0.85:g1.70/n1.38 nek-eerst:20/0.98:g1.73/n2.16 nek-eerst:20/0.94:g1.72/n1.99 nek-eerst:20/0.90:g1.71/n1.84 nek-eerst:20/0.85:g1.70/n1.65, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+##[error][cj-reis] FOUT (a) hele figuur 300 mm: de nek is geplaatst en niets is overgeslagen
+##[error][cj-reis] FOUT (a) hele figuur 300 mm: minstens 9 gewrichten (8)
+##[error]cj-maat Neck: kogel 2.50 mm, breedte 18.93 mm, verhouding 0.13, auto goed, passing groen, wand 1.62 mm, stand 20, nek 1.75 mm, pogingen 30/0.98:g1.62/n1.32 30/0.85:g1.58/n0.86 25/0.98:g1.62/n1.54 25/0.85:g1.58/n1.10 20/0.98:g1.62/n1.75 20/0.85:g1.58/n1.34 k25/0.98:g1.62/n1.54 k20/0.98:g1.62/n1.75 nek-eerst:30/0.98:g1.62/n1.32 nek-eerst:30/0.94:g1.61/n1.17 nek-eerst:30/0.90:g1.60/n1.03 nek-eerst:30/0.85:g1.58/n0.86 nek-eerst:25/0.98:g1.62/n1.54 nek-eerst:25/0.94:g1.61/n1.40 nek-eerst:25/0.90:g1.60/n1.27 nek-eerst:25/0.85:g1.58/n1.10 nek-eerst:20/0.98:g1.62/n1.75 nek-eerst:20/0.94:g1.61/n1.62 nek-eerst:20/0.90:g1.60/n1.49 nek-eerst:20/0.85:g1.58/n1.34, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+##[error]cj-maat Neck: kogel 3.00 mm, breedte 18.67 mm, verhouding 0.16, auto goed, passing groen, wand 1.52 mm, stand 20, nek 2.16 mm, pogingen 30/0.98:g1.52/n1.67 30/0.85:g1.51/n1.09 25/0.98:g1.52/n1.92 25/0.85:g1.51/n1.38 20/0.98:g1.52/n2.16 20/0.85:g1.51/n1.65 k25/0.98:g1.52/n1.92 k20/0.98:g1.52/n2.16 nek-eerst:30/0.98:g1.52/n1.67 nek-eerst:30/0.94:g1.52/n1.48 nek-eerst:30/0.90:g1.52/n1.30 nek-eerst:30/0.85:g1.51/n1.09 nek-eerst:25/0.98:g1.52/n1.92 nek-eerst:25/0.94:g1.52/n1.74 nek-eerst:25/0.90:g1.52/n1.57 nek-eerst:25/0.85:g1.51/n1.38 nek-eerst:20/0.98:g1.52/n2.16 nek-eerst:20/0.94:g1.52/n1.99 nek-eerst:20/0.90:g1.52/n1.84 nek-eerst:20/0.85:g1.51/n1.65, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+##[error][cj-reis] FOUT (a) Body 280 mm: de nek is geplaatst en niets is overgeslagen
+##[error][cj-reis] FOUT (a) Body 280 mm: minstens 9 gewrichten (8)
+##[error][cj-reis] KLAAR 6 FOUT
+##[error]FOUT: kopersreis VRoid (nek)
+##[error]Process completed with exit code 1.
+
+===== e2e (5.2.3) / Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur) (laatste 200 van 806 regels) =====
+[cj-omhoog] OK   nek-figuur: avatar right forearm bevat zijn bot (avatar right forearm)
+[cj-omhoog] OK   nek-figuur: romp heet 'avatar body' (avatar body)
+[cj-omhoog] OK   nek-figuur: 3 kogels bij nek en schouders geplaatst
+[cj-omhoog] KLAAR 0 FOUT
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-vroid-heup] reken: reik 33.23 volle 40.07 A 33.23 B 40.07
+[cj-vroid-heup] OK   reken: de lange kant (B) houdt de volle snede_reik
+[cj-vroid-heup] OK   reken: de korte kant (A) krijgt alleen zijn eigen stopvlak
+[cj-vroid-heup] OK   reken: zonder meting per kant de volle snede_reik
+[cj-vroid-heup] OK   reken: nooit minder dan reik(m)
+06:34:52 | INFO: Data are loaded, start creating Blender stuff
+06:34:52 | INFO: Blender create Mesh node Face.baked
+06:34:52 | INFO: Blender create Mesh node Body.baked
+06:34:52 | INFO: Blender create Mesh node Hair001.baked
+06:34:52 | INFO: glTF import finished in 0.16s
+Info: Watertight copy Body_gesloten made (344584 faces)
+[cj-vroid-heup] avatar Body_gesloten: hoogte 300.0 mm
+[cj-vroid-heup] OK   tegenproef: de hele avatar bevat beide dijen (de toets ziet samengegroeide benen)
+cj-maat Neck: kogel 9.00 mm, breedte 19.02 mm, verhouding 0.47, auto goed, passing groen, wand 1.56 mm, stand 20, nek 5.41 mm, pogingen 30/0.98:r-1.00/n5.95 30/0.85:r-1.00/n3.93 25/0.98:r-1.00/n6.56 25/0.85:o0.91/n4.68 20/0.98:r0.71/n7.12 20/0.85:g1.56/n5.41 20/0.94:o1.03/n6.54 20/0.90:o1.33/n6.01, geplaatst
+cj-maat Left shoulder: kogel 10.50 mm, breedte 20.28 mm, verhouding 0.52, auto goed, passing groen, wand 1.76 mm, stand 20, nek 8.38 mm, pogingen 30/0.98:g1.76/n7.04 k25/0.98:g1.76/n7.74 k20/0.98:g1.76/n8.38, geplaatst
+cj-maat Right shoulder: kogel 11.00 mm, breedte 21.15 mm, verhouding 0.52, auto goed, passing groen, wand 1.77 mm, stand 20, nek 8.80 mm, pogingen 30/0.98:g1.77/n7.41 k25/0.98:g1.77/n8.13 k20/0.98:g1.77/n8.80, geplaatst
+[cj-spleet] z=103.9 mm x=-11.0: dij y -3.5 tot 8.4 mm
+[cj-spleet] z=103.9 mm x=11.0: dij y -3.5 tot 8.4 mm
+[cj-spleet] z=113.3 mm x=-11.6: dij y -7.4 tot 10.0 mm
+[cj-spleet] z=113.3 mm x=11.6: dij y -7.4 tot 10.0 mm
+[cj-spleet] z=122.7 mm x=-12.1: dij y -11.3 tot 11.6 mm
+[cj-spleet] z=122.7 mm x=12.1: dij y -11.3 tot 11.6 mm
+[cj-spleet] z=132.1 mm x=-12.6: dij y -12.5 tot 13.2 mm
+[cj-spleet] z=132.1 mm x=12.6: dij y -12.5 tot 13.2 mm
+[cj-spleet] z=141.6 mm x=-13.2: dij y -13.3 tot 14.2 mm
+[cj-spleet] z=141.6 mm x=13.2: dij y -13.3 tot 14.1 mm
+[cj-spleet] z=151.0 mm x=-13.7: dij y -13.1 tot 14.3 mm
+[cj-spleet] z=151.0 mm x=13.7: dij y -13.2 tot 14.3 mm
+[cj-spleet] spleet y -14.8 tot 15.8 mm (12 van 12 maten)
+Info: 9 joints. 5 loose bits thinner than the voxel left out (thin hair strands; to keep them, use a smaller Voxel when you click Make watertight). Thin clothing kept: 48 thin pieces (skirt, cape or frill) got 0.75 mm thickness and stay in the figure.
+[cj-vroid-heup] figuur: {'FINISHED'}, 9 gewrichten, 10 delen, overgeslagen None
+[cj-vroid-heup] OK   geen deel met beide dijen (goed)
+[cj-vroid-heup]   Left elbow · Hinge · 0–135° · preset
+[cj-vroid-heup]   Right elbow · Hinge · 0–135° · preset
+[cj-vroid-heup]   Left knee · Hinge · 0–135° · preset
+[cj-vroid-heup]   Right knee · Hinge · 0–135° · preset
+[cj-vroid-heup]   Neck · Ball · ±20° · preset
+[cj-vroid-heup]   Left shoulder · Ball · ±20° · preset
+[cj-vroid-heup]   Right shoulder · Ball · ±20° · preset
+[cj-vroid-heup]   Left hip · Hinge · 0–60° · preset
+[cj-vroid-heup]   Right hip · Hinge · 0–60° · preset
+[cj-vroid-heup] OK   Left hip als scharnier met gemeten bereik (Left hip · Hinge · 0–60° · preset) (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Left hip buigt minstens 50 graden (Left hip · Hinge · 0–60° · preset) (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Right hip als scharnier met gemeten bereik (Right hip · Hinge · 0–60° · preset) (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Right hip buigt minstens 50 graden (Right hip · Hinge · 0–60° · preset) (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Left elbow blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Right elbow blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Left knee blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Right knee blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Neck blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Left shoulder blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Right shoulder blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   niets overgeslagen (None) (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   10 delen, open [] (alleen log, Blender < 5.3)
+[cj-vroid-heup] KLAAR 0 FOUT
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+
+Blender quit
+STATUS Reinstalled "click_joints"
+06:38:23 | INFO: Data are loaded, start creating Blender stuff
+06:38:23 | INFO: Blender create Mesh node Face.baked
+06:38:23 | INFO: Blender create Mesh node Body.baked
+06:38:23 | INFO: Blender create Mesh node Hair001.baked
+06:38:23 | INFO: glTF import finished in 0.17s
+[cj-reis] == maat Body 300 mm: Body 300.0 mm, eenheid 1.0
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+Warning: Body is not watertight: 3593 edges without exactly 2 faces. Use Make watertight.
+Info: Watertight copy Body_gesloten made (380550 faces) from Body + 2 parts. Voxel raised to 0.51 mm so this large model fits in memory
+[cj-reis] RIG BEGIN
+cj-maat Neck: kogel 4.50 mm, breedte 19.52 mm, verhouding 0.23, auto goed, passing groen, wand 1.64 mm, stand 25, nek 3.06 mm, pogingen 30/0.98:o1.49/n2.72 30/0.85:g1.73/n1.80 25/0.98:g1.64/n3.06, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Left shoulder: kogel 11.00 mm, breedte 21.24 mm, verhouding 0.52, auto goed, passing groen, wand 1.78 mm, stand 20, nek 8.80 mm, pogingen 30/0.98:g1.78/n7.41 k25/0.98:g1.78/n8.13 k20/0.98:g1.78/n8.80, geplaatst
+cj-maat Right shoulder: kogel 11.00 mm, breedte 21.25 mm, verhouding 0.52, auto goed, passing groen, wand 1.80 mm, stand 20, nek 8.80 mm, pogingen 30/0.98:g1.80/n7.41 k25/0.98:g1.80/n8.13 k20/0.98:g1.80/n8.80, geplaatst
+[cj-spleet] z=103.9 mm x=-11.0: dij y -3.5 tot 8.4 mm
+[cj-spleet] z=103.9 mm x=11.0: dij y -3.5 tot 8.4 mm
+[cj-spleet] z=113.3 mm x=-11.6: dij y -7.4 tot 10.0 mm
+[cj-spleet] z=113.3 mm x=11.6: dij y -7.4 tot 10.0 mm
+[cj-spleet] z=122.7 mm x=-12.1: dij y -11.3 tot 11.6 mm
+[cj-spleet] z=122.7 mm x=12.1: dij y -11.3 tot 11.7 mm
+[cj-spleet] z=132.1 mm x=-12.6: dij y -12.5 tot 13.2 mm
+[cj-spleet] z=132.1 mm x=12.6: dij y -12.5 tot 13.2 mm
+[cj-spleet] z=141.6 mm x=-13.2: dij y -13.3 tot 14.2 mm
+[cj-spleet] z=141.6 mm x=13.2: dij y -13.3 tot 14.1 mm
+[cj-spleet] z=151.0 mm x=-13.7: dij y -13.1 tot 14.3 mm
+[cj-spleet] z=151.0 mm x=13.7: dij y -13.2 tot 14.3 mm
+[cj-spleet] spleet y -14.8 tot 15.8 mm (12 van 12 maten)
+Warning: 8 joints. 15 loose bits thinner than the voxel left out (thin hair strands; to keep them, use a smaller Voxel when you click Make watertight). Thin clothing kept: 48 thin pieces (skirt, cape or frill) got 0.76 mm thickness and stay in the figure. If a hip or shoulder was skipped, the thickened clothing may cover it: set Thin clothing to Leave it out and try again. Skipped: Neck (only a tiny ball fits here (the bone sits near the skin), place it by hand)
+[cj-reis] RIG EIND
+[cj-reis] Figure from rig (Body 300 mm): {'FINISHED'}, 8 gewrichten, 9 delen, overgeslagen Neck (only a tiny ball fits here (the bone sits near the skin), place it by hand), 237 s
+[cj-reis]   Left elbow · Hinge · 0–135° · preset
+[cj-reis]   Right elbow · Hinge · 0–135° · preset
+[cj-reis]   Left knee · Hinge · 0–135° · preset
+[cj-reis]   Right knee · Hinge · 0–135° · preset
+[cj-reis]   Left shoulder · Ball · ±20° · preset
+[cj-reis]   Right shoulder · Ball · ±20° · preset
+[cj-reis]   Left hip · Hinge · 0–60° · preset
+[cj-reis]   Right hip · Hinge · 0–60° · preset
+[cj-reis] OK   (a) Body 300 mm: Figure from rig is klaar
+[cj-reis] FOUT (a) Body 300 mm: de nek is geplaatst en niets is overgeslagen
+[cj-reis] FOUT (a) Body 300 mm: minstens 9 gewrichten (8)
+06:42:24 | INFO: Data are loaded, start creating Blender stuff
+06:42:24 | INFO: Blender create Mesh node Face.baked
+06:42:24 | INFO: Blender create Mesh node Body.baked
+06:42:24 | INFO: Blender create Mesh node Hair001.baked
+06:42:24 | INFO: glTF import finished in 0.18s
+[cj-reis] == maat hele figuur 300 mm: Body 296.6 mm, eenheid 1.0
+Warning: Body is not watertight: 3593 edges without exactly 2 faces. Use Make watertight.
+Info: Watertight copy Body_gesloten made (381332 faces) from Body + 2 parts
+[cj-reis] RIG BEGIN
+cj-maat Neck: kogel 3.00 mm, breedte 20.05 mm, verhouding 0.15, auto goed, passing groen, wand 1.56 mm, stand 20, nek 2.16 mm, pogingen 30/0.98:g1.56/n1.67 30/0.85:g1.52/n1.09 25/0.98:g1.56/n1.92 25/0.85:g1.52/n1.38 20/0.98:g1.56/n2.16 20/0.85:g1.52/n1.65 k25/0.98:g1.56/n1.92 k20/0.98:g1.56/n2.16 nek-eerst:30/0.98:g1.56/n1.67 nek-eerst:30/0.94:g1.54/n1.48 nek-eerst:30/0.90:g1.53/n1.30 nek-eerst:30/0.85:g1.52/n1.09 nek-eerst:25/0.98:g1.56/n1.92 nek-eerst:25/0.94:g1.54/n1.74 nek-eerst:25/0.90:g1.53/n1.57 nek-eerst:25/0.85:g1.52/n1.38 nek-eerst:20/0.98:g1.56/n2.16 nek-eerst:20/0.94:g1.54/n1.99 nek-eerst:20/0.90:g1.53/n1.84 nek-eerst:20/0.85:g1.52/n1.65, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Neck: kogel 3.00 mm, breedte 19.75 mm, verhouding 0.15, auto goed, passing groen, wand 1.73 mm, stand 20, nek 2.16 mm, pogingen 30/0.98:g1.73/n1.67 30/0.85:g1.70/n1.09 25/0.98:g1.73/n1.92 25/0.85:g1.70/n1.38 20/0.98:g1.73/n2.16 20/0.85:g1.70/n1.65 k25/0.98:g1.73/n1.92 k20/0.98:g1.73/n2.16 nek-eerst:30/0.98:g1.73/n1.67 nek-eerst:30/0.94:g1.72/n1.48 nek-eerst:30/0.90:g1.71/n1.30 nek-eerst:30/0.85:g1.70/n1.09 nek-eerst:25/0.98:g1.73/n1.92 nek-eerst:25/0.94:g1.72/n1.74 nek-eerst:25/0.90:g1.71/n1.57 nek-eerst:25/0.85:g1.70/n1.38 nek-eerst:20/0.98:g1.73/n2.16 nek-eerst:20/0.94:g1.72/n1.99 nek-eerst:20/0.90:g1.71/n1.84 nek-eerst:20/0.85:g1.70/n1.65, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Left shoulder: kogel 11.00 mm, breedte 20.97 mm, verhouding 0.52, auto goed, passing groen, wand 1.68 mm, stand 20, nek 8.80 mm, pogingen 30/0.98:g1.68/n7.41 k25/0.98:g1.68/n8.13 k20/0.98:g1.68/n8.80, geplaatst
+cj-maat Right shoulder: kogel 11.00 mm, breedte 20.94 mm, verhouding 0.53, auto goed, passing groen, wand 1.69 mm, stand 20, nek 8.80 mm, pogingen 30/0.98:g1.69/n7.41 k25/0.98:g1.69/n8.13 k20/0.98:g1.69/n8.80, geplaatst
+Warning: 8 joints. 18 loose bits thinner than the voxel left out (thin hair strands; to keep them, use a smaller Voxel when you click Make watertight). Thin clothing kept: 48 thin pieces (skirt, cape or frill) got 0.75 mm thickness and stay in the figure. If a hip or shoulder was skipped, the thickened clothing may cover it: set Thin clothing to Leave it out and try again. Skipped: Neck (only a tiny ball fits here (the bone sits near the skin), place it by hand)
+[cj-reis] RIG EIND
+[cj-reis] Figure from rig (hele figuur 300 mm): {'FINISHED'}, 8 gewrichten, 9 delen, overgeslagen Neck (only a tiny ball fits here (the bone sits near the skin), place it by hand), 230 s
+[cj-reis]   Left elbow · Hinge · 0–135° · preset
+[cj-reis]   Right elbow · Hinge · 0–135° · preset
+[cj-reis]   Left knee · Hinge · 0–135° · preset
+[cj-reis]   Right knee · Hinge · 0–135° · preset
+[cj-reis]   Left shoulder · Ball · ±20° · preset
+[cj-reis]   Right shoulder · Ball · ±20° · preset
+[cj-reis]   Left hip · Hinge · 0–60° · preset
+[cj-reis]   Right hip · Hinge · 0–60° · preset
+[cj-reis] OK   (a) hele figuur 300 mm: Figure from rig is klaar
+[cj-reis] FOUT (a) hele figuur 300 mm: de nek is geplaatst en niets is overgeslagen
+[cj-reis] FOUT (a) hele figuur 300 mm: minstens 9 gewrichten (8)
+06:46:18 | INFO: Data are loaded, start creating Blender stuff
+06:46:18 | INFO: Blender create Mesh node Face.baked
+06:46:18 | INFO: Blender create Mesh node Body.baked
+06:46:18 | INFO: Blender create Mesh node Hair001.baked
+06:46:18 | INFO: glTF import finished in 0.19s
+[cj-reis] == maat Body 280 mm: Body 280.0 mm, eenheid 1.0
+Warning: Body is not watertight: 3593 edges without exactly 2 faces. Use Make watertight.
+Info: Watertight copy Body_gesloten made (337366 faces) from Body + 2 parts
+[cj-reis] RIG BEGIN
+cj-maat Neck: kogel 2.50 mm, breedte 18.93 mm, verhouding 0.13, auto goed, passing groen, wand 1.62 mm, stand 20, nek 1.75 mm, pogingen 30/0.98:g1.62/n1.32 30/0.85:g1.58/n0.86 25/0.98:g1.62/n1.54 25/0.85:g1.58/n1.10 20/0.98:g1.62/n1.75 20/0.85:g1.58/n1.34 k25/0.98:g1.62/n1.54 k20/0.98:g1.62/n1.75 nek-eerst:30/0.98:g1.62/n1.32 nek-eerst:30/0.94:g1.61/n1.17 nek-eerst:30/0.90:g1.60/n1.03 nek-eerst:30/0.85:g1.58/n0.86 nek-eerst:25/0.98:g1.62/n1.54 nek-eerst:25/0.94:g1.61/n1.40 nek-eerst:25/0.90:g1.60/n1.27 nek-eerst:25/0.85:g1.58/n1.10 nek-eerst:20/0.98:g1.62/n1.75 nek-eerst:20/0.94:g1.61/n1.62 nek-eerst:20/0.90:g1.60/n1.49 nek-eerst:20/0.85:g1.58/n1.34, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Neck: kogel 3.00 mm, breedte 18.67 mm, verhouding 0.16, auto goed, passing groen, wand 1.52 mm, stand 20, nek 2.16 mm, pogingen 30/0.98:g1.52/n1.67 30/0.85:g1.51/n1.09 25/0.98:g1.52/n1.92 25/0.85:g1.51/n1.38 20/0.98:g1.52/n2.16 20/0.85:g1.51/n1.65 k25/0.98:g1.52/n1.92 k20/0.98:g1.52/n2.16 nek-eerst:30/0.98:g1.52/n1.67 nek-eerst:30/0.94:g1.52/n1.48 nek-eerst:30/0.90:g1.52/n1.30 nek-eerst:30/0.85:g1.51/n1.09 nek-eerst:25/0.98:g1.52/n1.92 nek-eerst:25/0.94:g1.52/n1.74 nek-eerst:25/0.90:g1.52/n1.57 nek-eerst:25/0.85:g1.51/n1.38 nek-eerst:20/0.98:g1.52/n2.16 nek-eerst:20/0.94:g1.52/n1.99 nek-eerst:20/0.90:g1.52/n1.84 nek-eerst:20/0.85:g1.51/n1.65, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Left shoulder: kogel 10.00 mm, breedte 19.41 mm, verhouding 0.52, auto goed, passing groen, wand 1.76 mm, stand 20, nek 7.96 mm, pogingen 30/0.98:g1.76/n6.68 k25/0.98:g1.76/n7.35 k20/0.98:g1.76/n7.96, geplaatst
+cj-maat Right shoulder: kogel 10.00 mm, breedte 19.40 mm, verhouding 0.52, auto goed, passing groen, wand 1.76 mm, stand 20, nek 7.96 mm, pogingen 30/0.98:g1.76/n6.68 k25/0.98:g1.76/n7.35 k20/0.98:g1.76/n7.96, geplaatst
+Warning: 8 joints. 15 loose bits thinner than the voxel left out (thin hair strands; to keep them, use a smaller Voxel when you click Make watertight). Thin clothing kept: 48 thin pieces (skirt, cape or frill) got 0.75 mm thickness and stay in the figure. If a hip or shoulder was skipped, the thickened clothing may cover it: set Thin clothing to Leave it out and try again. Skipped: Neck (only a tiny ball fits here (the bone sits near the skin), place it by hand)
+[cj-reis] RIG EIND
+[cj-reis] Figure from rig (Body 280 mm): {'FINISHED'}, 8 gewrichten, 9 delen, overgeslagen Neck (only a tiny ball fits here (the bone sits near the skin), place it by hand), 209 s
+[cj-reis]   Left elbow · Hinge · 0–135° · preset
+[cj-reis]   Right elbow · Hinge · 0–135° · preset
+[cj-reis]   Left knee · Hinge · 0–135° · preset
+[cj-reis]   Right knee · Hinge · 0–135° · preset
+[cj-reis]   Left shoulder · Ball · ±20° · preset
+[cj-reis]   Right shoulder · Ball · ±20° · preset
+[cj-reis]   Left hip · Hinge · 0–60° · preset
+[cj-reis]   Right hip · Hinge · 0–60° · preset
+[cj-reis] OK   (a) Body 280 mm: Figure from rig is klaar
+[cj-reis] FOUT (a) Body 280 mm: de nek is geplaatst en niets is overgeslagen
+[cj-reis] FOUT (a) Body 280 mm: minstens 9 gewrichten (8)
+[cj-reis] KLAAR 6 FOUT
+
+Blender quit
+FOUT: kopersreis VRoid (nek)
+[geheugen] 06:29:00 vrij 14303 MB, grootste blender (KB): 650880 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig.py -- /tmp/click_joints_betaald.zip
+[geheugen] 06:30:01 vrij 14132 MB, grootste blender (KB): 858640 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 150
+[geheugen] 06:31:00 vrij 13086 MB, grootste blender (KB): 1772844 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 06:32:01 vrij 13437 MB, grootste blender (KB): 1701132 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 06:33:00 vrij 14058 MB, grootste blender (KB): 933448 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_armen.py -- /tmp/click_joints_betaald.zip
+[geheugen] 06:34:01 vrij 14261 MB, grootste blender (KB): 837348 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_omhoog.py -- /tmp/click_joints_betaald.zip
+[geheugen] 06:36:00 vrij 13139 MB, grootste blender (KB): 1383008 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:38:00 vrij 12997 MB, grootste blender (KB): 2173772 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:39:01 vrij 13253 MB, grootste blender (KB): 1643716 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:40:00 vrij 13297 MB, grootste blender (KB): 1735768 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:41:01 vrij 13290 MB, grootste blender (KB): 1857304 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:42:00 vrij 12899 MB, grootste blender (KB): 2182192 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:43:01 vrij 12785 MB, grootste blender (KB): 2122108 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:44:00 vrij 13002 MB, grootste blender (KB): 1866328 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:45:01 vrij 12590 MB, grootste blender (KB): 2149284 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:46:01 vrij 12561 MB, grootste blender (KB): 2668956 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:47:00 vrij 13580 MB, grootste blender (KB): 1529432 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:48:01 vrij 13040 MB, grootste blender (KB): 2113940 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 06:49:00 vrij 12952 MB, grootste blender (KB): 2174384 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+##[warning]cj-maat Left shoulder: kogel 11.00 mm, breedte 21.24 mm, verhouding 0.52, auto goed, passing groen, wand 1.78 mm, stand 20, nek 8.80 mm, pogingen 30/0.98:g1.78/n7.41 k25/0.98:g1.78/n8.13 k20/0.98:g1.78/n8.80, geplaatst
+##[warning]cj-maat Right shoulder: kogel 11.00 mm, breedte 21.25 mm, verhouding 0.52, auto goed, passing groen, wand 1.80 mm, stand 20, nek 8.80 mm, pogingen 30/0.98:g1.80/n7.41 k25/0.98:g1.80/n8.13 k20/0.98:g1.80/n8.80, geplaatst
+##[warning]cj-maat Left shoulder: kogel 11.00 mm, breedte 20.97 mm, verhouding 0.52, auto goed, passing groen, wand 1.68 mm, stand 20, nek 8.80 mm, pogingen 30/0.98:g1.68/n7.41 k25/0.98:g1.68/n8.13 k20/0.98:g1.68/n8.80, geplaatst
+##[warning]cj-maat Right shoulder: kogel 11.00 mm, breedte 20.94 mm, verhouding 0.53, auto goed, passing groen, wand 1.69 mm, stand 20, nek 8.80 mm, pogingen 30/0.98:g1.69/n7.41 k25/0.98:g1.69/n8.13 k20/0.98:g1.69/n8.80, geplaatst
+##[warning]cj-maat Left shoulder: kogel 10.00 mm, breedte 19.41 mm, verhouding 0.52, auto goed, passing groen, wand 1.76 mm, stand 20, nek 7.96 mm, pogingen 30/0.98:g1.76/n6.68 k25/0.98:g1.76/n7.35 k20/0.98:g1.76/n7.96, geplaatst
+##[warning]cj-maat Right shoulder: kogel 10.00 mm, breedte 19.40 mm, verhouding 0.52, auto goed, passing groen, wand 1.76 mm, stand 20, nek 7.96 mm, pogingen 30/0.98:g1.76/n6.68 k25/0.98:g1.76/n7.35 k20/0.98:g1.76/n7.96, geplaatst
+##[error]cj-maat Neck: kogel 3.00 mm, breedte 19.75 mm, verhouding 0.15, auto goed, passing groen, wand 1.73 mm, stand 20, nek 2.16 mm, pogingen 30/0.98:g1.73/n1.67 30/0.85:g1.70/n1.09 25/0.98:g1.73/n1.92 25/0.85:g1.70/n1.38 20/0.98:g1.73/n2.16 20/0.85:g1.70/n1.65 k25/0.98:g1.73/n1.92 k20/0.98:g1.73/n2.16 nek-eerst:30/0.98:g1.73/n1.67 nek-eerst:30/0.94:g1.72/n1.48 nek-eerst:30/0.90:g1.71/n1.30 nek-eerst:30/0.85:g1.70/n1.09 nek-eerst:25/0.98:g1.73/n1.92 nek-eerst:25/0.94:g1.72/n1.74 nek-eerst:25/0.90:g1.71/n1.57 nek-eerst:25/0.85:g1.70/n1.38 nek-eerst:20/0.98:g1.73/n2.16 nek-eerst:20/0.94:g1.72/n1.99 nek-eerst:20/0.90:g1.71/n1.84 nek-eerst:20/0.85:g1.70/n1.65, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+##[error][cj-reis] FOUT (a) hele figuur 300 mm: de nek is geplaatst en niets is overgeslagen
+##[error][cj-reis] FOUT (a) hele figuur 300 mm: minstens 9 gewrichten (8)
+##[error]cj-maat Neck: kogel 2.50 mm, breedte 18.93 mm, verhouding 0.13, auto goed, passing groen, wand 1.62 mm, stand 20, nek 1.75 mm, pogingen 30/0.98:g1.62/n1.32 30/0.85:g1.58/n0.86 25/0.98:g1.62/n1.54 25/0.85:g1.58/n1.10 20/0.98:g1.62/n1.75 20/0.85:g1.58/n1.34 k25/0.98:g1.62/n1.54 k20/0.98:g1.62/n1.75 nek-eerst:30/0.98:g1.62/n1.32 nek-eerst:30/0.94:g1.61/n1.17 nek-eerst:30/0.90:g1.60/n1.03 nek-eerst:30/0.85:g1.58/n0.86 nek-eerst:25/0.98:g1.62/n1.54 nek-eerst:25/0.94:g1.61/n1.40 nek-eerst:25/0.90:g1.60/n1.27 nek-eerst:25/0.85:g1.58/n1.10 nek-eerst:20/0.98:g1.62/n1.75 nek-eerst:20/0.94:g1.61/n1.62 nek-eerst:20/0.90:g1.60/n1.49 nek-eerst:20/0.85:g1.58/n1.34, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+##[error]cj-maat Neck: kogel 3.00 mm, breedte 18.67 mm, verhouding 0.16, auto goed, passing groen, wand 1.52 mm, stand 20, nek 2.16 mm, pogingen 30/0.98:g1.52/n1.67 30/0.85:g1.51/n1.09 25/0.98:g1.52/n1.92 25/0.85:g1.51/n1.38 20/0.98:g1.52/n2.16 20/0.85:g1.51/n1.65 k25/0.98:g1.52/n1.92 k20/0.98:g1.52/n2.16 nek-eerst:30/0.98:g1.52/n1.67 nek-eerst:30/0.94:g1.52/n1.48 nek-eerst:30/0.90:g1.52/n1.30 nek-eerst:30/0.85:g1.51/n1.09 nek-eerst:25/0.98:g1.52/n1.92 nek-eerst:25/0.94:g1.52/n1.74 nek-eerst:25/0.90:g1.52/n1.57 nek-eerst:25/0.85:g1.51/n1.38 nek-eerst:20/0.98:g1.52/n2.16 nek-eerst:20/0.94:g1.52/n1.99 nek-eerst:20/0.90:g1.52/n1.84 nek-eerst:20/0.85:g1.51/n1.65, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+##[error][cj-reis] FOUT (a) Body 280 mm: de nek is geplaatst en niets is overgeslagen
+##[error][cj-reis] FOUT (a) Body 280 mm: minstens 9 gewrichten (8)
+##[error][cj-reis] KLAAR 6 FOUT
+##[error]FOUT: kopersreis VRoid (nek)
+##[error]Process completed with exit code 1.
