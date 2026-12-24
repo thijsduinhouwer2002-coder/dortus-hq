@@ -1,7 +1,7 @@
 # Gloop en de gestolen hoeden (werktitel), proefje
 Gekozen door Thijs op 24 dec 2026: monster met gestolen hoeden, schuin van boven.
 
-**Stand 24 dec:** het bouwen ligt stil, Thijs wil eerst samen een script en plan. De code hier is een halve tweede versie: nieuwe stijl (`32-lijst.js`, `lettertype/`), klussen, nachten, brug, bos en kaart. Die is nog niet getest en `test/spel.js` hoort nog bij versie 1. De tabel hieronder beschrijft ook versie 1.
+**Stand 24 dec:** het bouwen ligt stil, eerst het script en plan (`plan.md`). De code hier is een halve tweede versie: nieuwe stijl (`32-lijst.js`, `lettertype/`), klussen, nachten, brug, bos en kaart. Die is nog niet getest en `test/spel.js` hoort nog bij versie 1. De tabel hieronder beschrijft ook versie 1.
 
 **Kern:** het dorp kijkt alleen naar hoeden. Draag je de muts van de bakker, dan ben je de bakker. Zonder hoed ben je het monster en rent bijna iedereen weg.
 **Vraag van het proefje:** wil je na drie dagen nog een keer, maar dan anders? Zo niet, dan stoppen we of verandert de kern.
