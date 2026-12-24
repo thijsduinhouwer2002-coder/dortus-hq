@@ -71,7 +71,7 @@ D.T.huis = o => {
   return { c: p.klaar(), ox: x0 + (w >> 1), oy: yM + muur, w, lichten: lichten.map(l => [l[0] - (w >> 1), l[1]]), rook: o.schoorsteen ? [o.schoorsteen + 5 - (w >> 1), -(muur + dak + 12)] : null, deur: dx - (w >> 1) };
 };
 
-const doe = (w, h, f, r = true) => { const p = new D.Doek(w, h); f(p); if (r) p.rand(); return p.klaar(); };
+var doe = (w, h, f, r = true) => { const p = new D.Doek(w, h); f(p); if (r) p.rand(); return p.klaar(); };
 D.T.ton = () => doe(16, 20, p => { for (let y = 2; y < 18; y++) { const b = 5 + (y > 4 && y < 15 ? 1 : 0); for (let x = -b; x <= b; x++) p.set(8 + x, y, (y === 6 || y === 13) ? (x < 0 ? '#9a9db0' : '#5d6480') : x < -3 ? '#c98f5a' : x > 3 ? '#6b4038' : x % 3 === 0 ? '#855340' : '#a86f4a'); } for (let x = -4; x <= 4; x++) for (let y = -1; y <= 1; y++) p.set(8 + x, 3 + y, y < 0 ? '#e2b27a' : '#c08a58'); });
 D.T.krat = v => doe(18, 18, p => { p.rect(2, 2, 14, 6, '#5a3640').rect(2, 8, 14, 8, '#a86f4a'); for (let x = 2; x < 16; x++) { p.set(x, 8, '#dba66c'); p.set(x, 12, '#6b4038'); p.set(x, 15, '#7d4c40'); } p.rect(2, 8, 2, 8, '#c98f5a').rect(14, 8, 2, 8, '#7d4c40'); const c = v === 0 ? ['#e2553f', '#ff8a5c'] : v === 1 ? ['#6fb653', '#b4e070'] : ['#f0a93c', '#ffd878']; for (let i = 0; i < 9; i++) { const x = 3 + (i % 5) * 2.6 + (i > 4 ? 1 : 0) | 0, y = 3 + (i > 4 ? 3 : 0); p.rect(x, y, 3, 3, c[0]); p.set(x, y, c[1]); } });
 D.T.lantaarn = () => doe(16, 42, p => { p.rect(7, 14, 2, 25, '#4b4560').rect(7, 14, 1, 25, '#7f7b98').rect(5, 37, 6, 3, '#5d5875').rect(5, 37, 6, 1, '#9a97ae').rect(4, 4, 8, 10, '#3d3752').rect(5, 6, 6, 7, '#ffd772').rect(6, 7, 3, 4, '#fff6cf').rect(5, 2, 6, 2, '#5d5875').rect(7, 1, 2, 1, '#9a97ae'); });
