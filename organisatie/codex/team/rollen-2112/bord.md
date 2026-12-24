@@ -561,3 +561,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 24 dec 14:13 NL V25 klaar: 24 van 30 mails goed (17 op ma 28 dec, 7 in januari), prive klaar-om-te-sturen-3.md. V24 klaar: 11 mails Click Bind, nog keuren, gratis Click Bind vraagt ja Thijs. Gestart: V26 (keuring Click Bind-mails), V27 (Japan ronde 2), V28 (landen waar kerst geen vrije dag is).
 - 24 dec 14:34 NL V26 klaar: 9 mails Click Bind goed voor 29 en 30 dec, versie A (gratis exemplaar, wacht op ja Thijs) of B; per persoon maar een versie. V27 en V28 lopen.
 - 24 dec 14:43 NL V29 gestart: bedrijven met een groot publiek van 3D-makers (uiterlijk 19:00). V27 en V28 lopen.
+- 24 dec 14:59 NL V29 klaar: BlendKit beste kans (4 jan), Superhive-bundel (5 jan), JLC3DP-voorbeeldverhaal (wacht op Thijs: iemand moet de print ontvangen en fotograferen). Teksten prive, nog keuren. V30 gestart: Click Bind op BlendKit en Pro-pagina daar bijwerken (uiterlijk 17:30). V27 en V28 lopen.
