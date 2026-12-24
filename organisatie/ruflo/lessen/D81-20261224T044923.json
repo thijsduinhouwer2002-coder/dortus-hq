@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D81-20261224T044923",
+   "namespace": "dortus",
+   "value": "Een mislukte git merge zet niet-vastgelegd werk terug, maar maakt eerst een momentopname (WIP on main); terughalen met git show NUMMER:PAD. Nooit git fsck draaien in deze repo: kost 3 tot 4,6 GB.",
+   "tags": [
+    "D81"
+   ],
+   "createdAt": 1798087764283,
+   "updatedAt": 1798087764283
+  }
+ ]
+}

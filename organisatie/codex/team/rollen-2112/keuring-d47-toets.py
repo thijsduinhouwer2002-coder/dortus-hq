@@ -18,8 +18,8 @@ CONCEPT = os.path.join(HQ, "producten/blender-gewrichten/concept-0115-c")
 ZIPS = {
     "gratis14": (f"{UIT}/click-joints-0.1.14/click_joints-0.1.14.zip", "00280f6862d0847597abbfc20efaa12147f676ff31bea774411d66e1716f6f6c"),
     "direct14": (f"{UIT}/click-joints-0.1.14/click_joints_direct-0.1.14.zip", "a40d40675d08ecd3f259fd70c7efdb326e0aa49b4555e7ab19edcd6a94c70091"),
-    "gratis15": (f"{UIT}/click-joints-0.1.15/click_joints-0.1.15.zip", "aeaaf85628083ffe87a96e7c68377168ba322f912c498ed879020aac2d1e219d"),
-    "direct15": (f"{UIT}/click-joints-0.1.15/click_joints_direct-0.1.15.zip", "2aa4a5feef68338c5252fd01132db646f80e822252005f25471e62452d732e7e"),
+    "gratis15": (f"{UIT}/click-joints-0.1.15/click_joints-0.1.15.zip", "daca3e723f8ff5503b5ea000db3484d0cd48efd5a2dfbd0fe10a13b658600dbf"),
+    "direct15": (f"{UIT}/click-joints-0.1.15/click_joints_direct-0.1.15.zip", "c68fc691aa6e0a3d1fd1edd7f154bd41aa39eed35d3b9b1a6e6ea74ee59997b1"),
     "pro": (f"{UIT}/click-joints-pro-1.2.30/click_joints_pro-1.2.30.zip", None)}
 PROEVEN = ("gratis", "direct", "pro-ernaast", "over-pro")
 fout = 0

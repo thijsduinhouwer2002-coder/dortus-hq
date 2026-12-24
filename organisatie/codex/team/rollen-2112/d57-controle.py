@@ -1,6 +1,6 @@
 """Hulp voor d57-plaats.sh. Leest de kopie van de site en de basiscommit; schrijft alleen sitemap.xml.
   python d57-controle.py sitemap MAP BASIS DAG [PATCH...]   nieuwe adressen uit de patches erbij, lastmod op DAG
-  python d57-controle.py links MAP BASIS                    links, ankers, dubbele id's, JSON-LD en sitemap
+  python d57-controle.py links MAP BASIS                    links, ankers, dubbele id's, JSON-LD, sitemap en testcijfers
 Fouten die ook al op de live site staan worden genoemd, maar houden niets tegen."""
 import json
 import posixpath
@@ -118,8 +118,14 @@ def keur(namen, tekst):
 
 
 if wat == "links":
-    oud = keur(*lees(BASIS))[0]
-    nu, paginas, links, locs = keur(*lees(""))
+    live, straks = lees(BASIS), lees("")
+    oud = keur(*live)[0]
+    nu, paginas, links, locs = keur(*straks)
+    # de eerlijke testcijfers van de live site mogen door geen enkele patch verdwijnen
+    for naam, r in (("Pro 8, 6, 3, 3, 2 en 0 van 9", r"8[,、]\s?6[,、]\s?3[,、]\s?3[,、]\s?2"), ("Click Bind op 98 figuren", r"(?<!\d)98(?!\d)")):
+        for n, t in live[1].items():
+            if len(re.findall(r, straks[1].get(n, ""))) < len(re.findall(r, t)):
+                nu.add((n, f"testcijfer verdwenen: {naam}"))
     print(f"   {paginas} pagina's, {links} interne links, {locs} adressen in de sitemap")
     for n, w in sorted(nu & oud):
         print(f"   stond er al: {n}: {w}")

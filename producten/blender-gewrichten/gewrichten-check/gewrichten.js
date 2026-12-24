@@ -56,13 +56,42 @@
   const kruis = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 
   /* ---------- blokjes: 1 is massief ---------- */
-  const FIJN = 400; // blokjes over de hoogte; Pro neemt er op 30 cm 600
+  const FIJN = 300; // blokjes over de hoogte; Pro neemt er op 30 cm 600. Bij 250 gaan er benen ten onrechte af (keuring D76)
+  const RUIMTE = 4e7; // hooguit zoveel blokjes in het raster, dus hooguit 40 MB
+  const fout = (tekst) => Object.assign(new Error(tekst), { netjes: true }); // tekst voor de bezoeker
+
+  /* Voor het zware werk: is het een figuur, staat het rechtop, en ligt er niets ver weg? Anders stoppen met uitleg. */
+  function vooraf(stukken, H) {
+    // twee figuren: hoofd en minstens twee van vier ledematen komen dubbel voor (zelfde botnaam, of een andere plek)
+    const maat = H.HEAD && H["L KNEE"] ? len(min(H.HEAD.a, H["L KNEE"].a)) : 1 / 0;
+    for (const s of stukken) {
+      const zien = {};
+      for (const b of s.botten || []) {
+        const naam = b.naam.replace(/[._ ]\d{1,3}$/, ""), [k, n] = kantKern(naam), soort = ["HEAD", "ELBOW", "KNEE"].find((q) => KERNEN[q].includes(n));
+        if (soort) { const q = soort === "HEAD" ? soort : k + " " + soort; (zien[q] = zien[q] || []).push({ naam: naam.toLowerCase(), a: b.a }); }
+      }
+      const dubbel = (q) => (zien[q] || []).some((x, i, l) => l.slice(0, i).some((y) => x.naam === y.naam || len(min(x.a, y.a)) > maat / 4));
+      if (dubbel("HEAD") && ["L KNEE", "R KNEE", "L ELBOW", "R ELBOW"].filter(dubbel).length > 1) throw fout("There is more than one character in this file, and this page checks one at a time. Export them one by one and drop the first one here.");
+    }
+    const been = ["L ANKLE", "R ANKLE", "L KNEE", "R KNEE", "L HIP", "R HIP"].map((q) => H[q]).filter(Boolean), kop = H.HEAD || H.NECK;
+    if (!kop || !been.length) return;
+    const op = min(kop.a, been[0].a), lang = len(op);
+    if (!(lang > 0)) return;
+    if (op[1] < 0.7 * lang) throw fout("This character is lying down, tilted or upside down. This page needs it standing up, the way VRoid Studio exports it. Stand it up, export it again and drop the new file here.");
+    // verder dan een lichaamslengte buiten het skelet hoort niet bij het figuur
+    const B = Object.values(H).map((b) => b.a), lo = [0, 1, 2].map((c) => Math.min(...B.map((a) => a[c])) - lang), hi = [0, 1, 2].map((c) => Math.max(...B.map((a) => a[c])) + lang);
+    for (const s of stukken) for (let i = 0; i < s.punten.length; i++) if (s.punten[i] < lo[i % 3] || s.punten[i] > hi[i % 3]) {
+      throw fout(`Something in this file lies far away from the character${s.naam ? ` (the part is called "${s.naam.slice(0, 40)}")` : ""}, so the check would go wrong. Remove it, export again and drop the new file here.`);
+    }
+  }
   function blokjes(stukken, fijn) {
     const lo = [1 / 0, 1 / 0, 1 / 0], hi = [-1 / 0, -1 / 0, -1 / 0];
     for (const s of stukken) for (let i = 0; i < s.punten.length; i++) { const c = i % 3, v = s.punten[i]; if (v < lo[c]) lo[c] = v; if (v > hi[c]) hi[c] = v; }
-    let f = fijn / (hi[1] - lo[1]);
-    f = Math.min(f, Math.cbrt(9e7 / ((hi[0] - lo[0]) * (hi[1] - lo[1]) * (hi[2] - lo[2]) || 1e-9))); // geheugen hooguit rond 90 MB
-    const N = [0, 1, 2].map((c) => Math.ceil((hi[c] - lo[c]) * f) + 5), X = N[0], Y = N[1], sy = X, sz = X * Y, L = sz * N[2], V = new Uint8Array(L);
+    const f = fijn / (hi[1] - lo[1]);
+    if (!isFinite(f)) throw fout("This model is completely flat, so there is nothing to check.");
+    const N = [0, 1, 2].map((c) => Math.ceil((hi[c] - lo[c]) * f) + 5);
+    if (N[0] * N[1] * N[2] > RUIMTE) throw fout("This model is very wide or deep for its height, too big for this page. It works with one standing character, without a scene, a big weapon or large wings around it.");
+    const X = N[0], Y = N[1], sy = X, sz = X * Y, L = sz * N[2], V = new Uint8Array(L);
     const naar = (p) => [0, 1, 2].map((c) => (p[c] - lo[c]) * f + 2.5);
     for (const s of stukken) {
       const P = s.punten, D = s.driehoeken;
@@ -93,6 +122,7 @@
   const vast = (G, x, y, z) => { const i = nr(G, x, y, z); return i >= 0 && G.V[i] === 1; };
 
   /* Doorsnede dwars op het lid: het stuk dat aan het bot vastzit. metMouw: ook een mouw, broekspijp of rok die er los omheen ligt. */
+  const STAP = 0.25, COS = Array.from({ length: 16 }, (_, a) => Math.cos((a * Math.PI) / 8)); // dikte in kwart blokjes, anders springt hij bij 300 met 1 mm tegelijk
   function snede(G, p, n, metMouw) {
     const u = een(kruis(n, Math.abs(n[1]) > 0.8 ? [1, 0, 0] : [0, 1, 0])), v = kruis(n, u), R = Math.max(G.N[0], G.N[2], 200) | 0, W = 2 * R + 1;
     const op = (i, j) => vast(G, p[0] + u[0] * i + v[0] * j, p[1] + u[1] * i + v[1] * j, p[2] + u[2] * i + v[2] * j);
@@ -110,8 +140,8 @@
     groei(b[0], b[1]);
     let kaal = 0; for (const [i, j] of cel) kaal = Math.max(kaal, Math.hypot(i, j));
     // halve dikte: de grootste cirkel die in de doorsnede van het lid past
-    const eigen = cel.slice(), past = (i, j, d) => { for (let a = 0; a < 16; a++) { const x = Math.round(i + d * Math.cos((a * Math.PI) / 8)), y = Math.round(j + d * Math.sin((a * Math.PI) / 8)); if (x < -R || y < -R || x > R || y > R || !gez[(x + R) * W + y + R]) return false; } return true; };
-    let dik = 0; for (const [i, j] of eigen) if (!((i + j) & 1)) while (past(i, j, dik + 1)) dik++;
+    const eigen = cel.slice(), past = (i, j, d) => { for (let a = 0; a < 16; a++) { const x = Math.round(i + d * COS[a]), y = Math.round(j + d * COS[(a + 12) & 15]); if (x < -R || y < -R || x > R || y > R || !gez[(x + R) * W + y + R]) return false; } return true; };
+    let dik = 0; for (const [i, j] of eigen) if (!((i + j) & 1)) while (past(i, j, dik + STAP)) dik += STAP;
     for (let ronde = 0; metMouw && ronde < 5; ronde++) {
       const lucht = new Uint8Array(W * W), ring = [];
       for (const [ci, cj] of cel.slice()) for (let k = 0; k < 8; k += 2) {
@@ -127,7 +157,7 @@
       if (!ring.length) break;
       for (const [i, j] of ring) if (!gez[(i + R) * W + j + R]) groei(i, j);
     }
-    return { cel, u, v, p, n, kaal, dik: dik + 0.5 };
+    return { cel, u, v, p, n, kaal, dik: dik + STAP / 2 };
   }
 
   /* Haal de doorsnede weg. Welke doelen hangen dan nog vast aan het stuk voorbij de snede? */
@@ -151,6 +181,8 @@
   const anders = (s) => (s[0] === "L" ? "R" : "L") + s.slice(1);
   function meet(stukken, opties) {
     const lijsten = stukken.map((s) => s.botten).filter(Boolean).map(herken).sort((a, b) => Object.keys(b).length - Object.keys(a).length), H = lijsten[0] || {};
+    if (!LIJST.some(([naam]) => H[naam])) return { gewrichten: [], vroid: false, herkend: 0 };
+    vooraf(stukken, H);
     const G = blokjes(stukken, (opties && opties.fijn) || FIJN), g = (s) => (H[s] ? G.naar(H[s].a) : null), M = [];
     const hl = g("L HIP"), hr = g("R HIP"), bekken = hl && hr ? hl.map((x, i) => (x + hr[i]) / 2) : null;
     for (const [naam, eind, plekken] of LIJST) {

@@ -1086,3 +1086,4 @@ Ronde 18 mail 6 (Joey Carlino, affiliate) VERSTUURD do 17 dec 17:00 NL (Gmail Ve
 - 24 dec 04:16 NL dortus.com: uitslag van een koper (4 van 9) overal weg, geen toestemming gevonden; vervangen door eigen testfiguren. TikTok-post 24 dec 18:00: zin over 30% korting weg (Metricool).
 - 24 dec 04:46 NL dortus.com live: Bone Heat-check met eerlijke kop (geen 'looks fine' meer), knop met voorbeeldridder (CC0) en nieuw deelbeeld. Zelf bekeken op computer en telefoon.
 - 24 dec 04:56 NL dortus.com live: /tools/maze-puzzle-box/ (gratis doolhofdoosje met naam, STL in de browser), met link op /tools/. Gekeurd door D66, vier punten hersteld door E16, rooktest zonder fouten, zelf bekeken op computer en telefoonbreedte.
+- 24 dec 05:51 NL dortus.com live: /click-joints/try/ (onze robot in de browser: gewrichten zetten en buigen), met link op /click-joints/. Gekeurd door D69 en D85, teksten overgenomen, zelf bekeken op computer, telefoon en liggend.

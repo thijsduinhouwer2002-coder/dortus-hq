@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E22b-20261224T045037",
+   "namespace": "dortus",
+   "value": "Bij grover rekenen ook andere hoogtes toetsen: 300 blokjes was gelijk op 30 cm maar fout op 25 cm; meet dikte fijner dan het raster",
+   "tags": [
+    "E22b"
+   ],
+   "createdAt": 1798087838002,
+   "updatedAt": 1798087838002
+  }
+ ]
+}

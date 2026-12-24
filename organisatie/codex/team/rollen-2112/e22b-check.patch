@@ -1,0 +1,463 @@
+diff --git a/producten/blender-gewrichten/gewrichten-check/LEESMIJ.md b/producten/blender-gewrichten/gewrichten-check/LEESMIJ.md
+index 7921f610ad..c1fbf90576 100644
+--- a/producten/blender-gewrichten/gewrichten-check/LEESMIJ.md
++++ b/producten/blender-gewrichten/gewrichten-check/LEESMIJ.md
+@@ -1,14 +1,14 @@
+-# Gewrichten-check (E22, 24 dec 2026). Concept, niet live, nog niet gekeurd
++# Gewrichten-check (E22, 24 dec 2026). Concept, niet live. Gekeurd door D76 (7, akkoord na zes punten); E22b heeft die verwerkt. Nog niet in een browser gezien
+ Gratis pagina: sleep een .vrm of .glb erin en zie welke van de negen gewrichten Pro waarschijnlijk plaatst. Alles draait in de browser.
+ Beoogd adres: `/click-joints/joint-check/`.
+ 
+ - `gewrichten.js`: rekendeel, los te gebruiken (geen DOM). `meet(stukken)` een keer per figuur, `oordeel(meting, mm)` meteen (schuif). Past zo ook in de probeerpagina.
+ - `lezer.js`: kopie van `../../bind-to-rig/bone-heat-check/kern.js`, alleen `lees` wordt gebruikt.
+ - `werker.js`, `pagina.js`, `pagina.css`, `index.html`: de pagina. `/styles.css`, `/site.js` en `/utm-door.js` komen van de site.
+-- `node test.js`: voorspeld naast echt. Modellen: `dortus-uitgaven/gewrichten-check-modellen` (niet in de repo).
++- `node --expose-gc test.js`: voorspeld naast echt, en de weglaatproef. `node test-kunst.js`: kapotte en vreemde bestanden met zelfgemaakte figuren (`schrijf MAP` zet proefbestanden klaar). `node test-pagina.js`: tweede bestand, teller en meldingen. De drie testbestanden en dit bestand horen niet op de site. Modellen: `dortus-uitgaven/gewrichten-check-modellen` (niet in de repo).
+ 
+ ## Hoe hij kiest
+-Figuur in blokjes (400 over de hoogte), dan per gewricht op de eerste drie plekken langs het bot de doorsnede weghalen en kijken of het lid los is van romp en andere been. Een losse mouw of rok om het lid telt mee. Daarna dikte en lengte. De maten voor elleboog en knie volgen uit `scharnier_vorm.maten`; NEK, DIJ en SCHOUDER zijn geijkt op de tien figuren hieronder.
++Eerst: een figuur, rechtop, niets ver weg, raster hooguit 40 miljoen blokjes; anders stoppen met uitleg. Dan het figuur in blokjes (300 over de hoogte, dikte in kwart blokjes), dan per gewricht op de eerste drie plekken langs het bot de doorsnede weghalen en kijken of het lid los is van romp en andere been. Een losse mouw of rok om het lid telt mee. Daarna dikte en lengte. De maten voor elleboog en knie volgen uit `scharnier_vorm.maten`; NEK, DIJ en SCHOUDER zijn geijkt op de tien figuren hieronder.
+ 
+ ## Voorspeld en echt, 30 cm
+ | Figuur | Voorspeld | Echt | Mis |
+@@ -24,10 +24,10 @@ Figuur in blokjes (400 over de hoogte), dan per gewricht op de eerste drie plekk
+ | AvatarSample_A | 2 | 2 | |
+ | AvatarSample_B | 2 | 0 | twee ellebogen |
+ 
+-83 van 90 goed. De beste vaste gok per soort gewricht haalt 60 van 90, altijd "ja" 56. Gemiddeld 0,7 gewricht ernaast, tegen 3,4 bij altijd negen.
++**Noem 79 van 90, niet 83.** 83 is met grenzen die op deze tien zijn ingesteld. Telkens een figuur weglaten en de grenzen op de andere negen instellen: 79 (knie en heup 40 van 40, elleboog 18 van 20, nek 8 van 10, schouder 13 van 20). Daarbij blijft de maat voor elleboog en knie staan, want die volgt uit Pro; stel je ook die telkens opnieuw in, dan 77. De beste vaste gok per soort gewricht haalt 60 van 90, altijd "ja" 56. Gemiddeld 0,7 gewricht ernaast, tegen 3,4 bij altijd negen.
+ 
+ ## Wat je moet weten
+ - De laatste zes uitslagen komen van het cloudproject (DERDEN). Welke figuur bij welk cijfer hoort is door E19 uit de kleding afgeleid; alleen B staat bij naam op de site.
+ - Dezelfde figuren zijn gebruikt om af te stellen. Er is geen onafhankelijke toets. G en Victoria hebben bijna hetzelfde lijf.
+ - Buiten VRoid: een figuur vergeleken (KayKit Skeleton Warrior, 24 cm), voorspeld 4, echt 2. Daarom de waarschuwing op de pagina.
+-- 17 en 25 cm rusten op een figuur (D). Op 25 cm ligt de elleboog op de grens.
++- 17 en 25 cm rusten op een figuur (D). Op 25 cm ligt de elleboog op de grens: met hele blokjes bij 300 ging hij daar fout, daarom de dikte in kwart blokjes.
+diff --git a/producten/blender-gewrichten/gewrichten-check/gewrichten.js b/producten/blender-gewrichten/gewrichten-check/gewrichten.js
+index 1eb9b0a920..9c4aaba496 100644
+--- a/producten/blender-gewrichten/gewrichten-check/gewrichten.js
++++ b/producten/blender-gewrichten/gewrichten-check/gewrichten.js
+@@ -56,13 +56,42 @@
+   const kruis = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+ 
+   /* ---------- blokjes: 1 is massief ---------- */
+-  const FIJN = 400; // blokjes over de hoogte; Pro neemt er op 30 cm 600
++  const FIJN = 300; // blokjes over de hoogte; Pro neemt er op 30 cm 600. Bij 250 gaan er benen ten onrechte af (keuring D76)
++  const RUIMTE = 4e7; // hooguit zoveel blokjes in het raster, dus hooguit 40 MB
++  const fout = (tekst) => Object.assign(new Error(tekst), { netjes: true }); // tekst voor de bezoeker
++
++  /* Voor het zware werk: is het een figuur, staat het rechtop, en ligt er niets ver weg? Anders stoppen met uitleg. */
++  function vooraf(stukken, H) {
++    // twee figuren: hoofd en minstens twee van vier ledematen komen dubbel voor (zelfde botnaam, of een andere plek)
++    const maat = H.HEAD && H["L KNEE"] ? len(min(H.HEAD.a, H["L KNEE"].a)) : 1 / 0;
++    for (const s of stukken) {
++      const zien = {};
++      for (const b of s.botten || []) {
++        const naam = b.naam.replace(/[._ ]\d{1,3}$/, ""), [k, n] = kantKern(naam), soort = ["HEAD", "ELBOW", "KNEE"].find((q) => KERNEN[q].includes(n));
++        if (soort) { const q = soort === "HEAD" ? soort : k + " " + soort; (zien[q] = zien[q] || []).push({ naam: naam.toLowerCase(), a: b.a }); }
++      }
++      const dubbel = (q) => (zien[q] || []).some((x, i, l) => l.slice(0, i).some((y) => x.naam === y.naam || len(min(x.a, y.a)) > maat / 4));
++      if (dubbel("HEAD") && ["L KNEE", "R KNEE", "L ELBOW", "R ELBOW"].filter(dubbel).length > 1) throw fout("There is more than one character in this file, and this page checks one at a time. Export them one by one and drop the first one here.");
++    }
++    const been = ["L ANKLE", "R ANKLE", "L KNEE", "R KNEE", "L HIP", "R HIP"].map((q) => H[q]).filter(Boolean), kop = H.HEAD || H.NECK;
++    if (!kop || !been.length) return;
++    const op = min(kop.a, been[0].a), lang = len(op);
++    if (!(lang > 0)) return;
++    if (op[1] < 0.7 * lang) throw fout("This character is lying down, tilted or upside down. This page needs it standing up, the way VRoid Studio exports it. Stand it up, export it again and drop the new file here.");
++    // verder dan een lichaamslengte buiten het skelet hoort niet bij het figuur
++    const B = Object.values(H).map((b) => b.a), lo = [0, 1, 2].map((c) => Math.min(...B.map((a) => a[c])) - lang), hi = [0, 1, 2].map((c) => Math.max(...B.map((a) => a[c])) + lang);
++    for (const s of stukken) for (let i = 0; i < s.punten.length; i++) if (s.punten[i] < lo[i % 3] || s.punten[i] > hi[i % 3]) {
++      throw fout(`Something in this file lies far away from the character${s.naam ? ` (the part is called "${s.naam.slice(0, 40)}")` : ""}, so the check would go wrong. Remove it, export again and drop the new file here.`);
++    }
++  }
+   function blokjes(stukken, fijn) {
+     const lo = [1 / 0, 1 / 0, 1 / 0], hi = [-1 / 0, -1 / 0, -1 / 0];
+     for (const s of stukken) for (let i = 0; i < s.punten.length; i++) { const c = i % 3, v = s.punten[i]; if (v < lo[c]) lo[c] = v; if (v > hi[c]) hi[c] = v; }
+-    let f = fijn / (hi[1] - lo[1]);
+-    f = Math.min(f, Math.cbrt(9e7 / ((hi[0] - lo[0]) * (hi[1] - lo[1]) * (hi[2] - lo[2]) || 1e-9))); // geheugen hooguit rond 90 MB
+-    const N = [0, 1, 2].map((c) => Math.ceil((hi[c] - lo[c]) * f) + 5), X = N[0], Y = N[1], sy = X, sz = X * Y, L = sz * N[2], V = new Uint8Array(L);
++    const f = fijn / (hi[1] - lo[1]);
++    if (!isFinite(f)) throw fout("This model is completely flat, so there is nothing to check.");
++    const N = [0, 1, 2].map((c) => Math.ceil((hi[c] - lo[c]) * f) + 5);
++    if (N[0] * N[1] * N[2] > RUIMTE) throw fout("This model is very wide or deep for its height, too big for this page. It works with one standing character, without a scene, a big weapon or large wings around it.");
++    const X = N[0], Y = N[1], sy = X, sz = X * Y, L = sz * N[2], V = new Uint8Array(L);
+     const naar = (p) => [0, 1, 2].map((c) => (p[c] - lo[c]) * f + 2.5);
+     for (const s of stukken) {
+       const P = s.punten, D = s.driehoeken;
+@@ -93,6 +122,7 @@
+   const vast = (G, x, y, z) => { const i = nr(G, x, y, z); return i >= 0 && G.V[i] === 1; };
+ 
+   /* Doorsnede dwars op het lid: het stuk dat aan het bot vastzit. metMouw: ook een mouw, broekspijp of rok die er los omheen ligt. */
++  const STAP = 0.25, COS = Array.from({ length: 16 }, (_, a) => Math.cos((a * Math.PI) / 8)); // dikte in kwart blokjes, anders springt hij bij 300 met 1 mm tegelijk
+   function snede(G, p, n, metMouw) {
+     const u = een(kruis(n, Math.abs(n[1]) > 0.8 ? [1, 0, 0] : [0, 1, 0])), v = kruis(n, u), R = Math.max(G.N[0], G.N[2], 200) | 0, W = 2 * R + 1;
+     const op = (i, j) => vast(G, p[0] + u[0] * i + v[0] * j, p[1] + u[1] * i + v[1] * j, p[2] + u[2] * i + v[2] * j);
+@@ -110,8 +140,8 @@
+     groei(b[0], b[1]);
+     let kaal = 0; for (const [i, j] of cel) kaal = Math.max(kaal, Math.hypot(i, j));
+     // halve dikte: de grootste cirkel die in de doorsnede van het lid past
+-    const eigen = cel.slice(), past = (i, j, d) => { for (let a = 0; a < 16; a++) { const x = Math.round(i + d * Math.cos((a * Math.PI) / 8)), y = Math.round(j + d * Math.sin((a * Math.PI) / 8)); if (x < -R || y < -R || x > R || y > R || !gez[(x + R) * W + y + R]) return false; } return true; };
+-    let dik = 0; for (const [i, j] of eigen) if (!((i + j) & 1)) while (past(i, j, dik + 1)) dik++;
++    const eigen = cel.slice(), past = (i, j, d) => { for (let a = 0; a < 16; a++) { const x = Math.round(i + d * COS[a]), y = Math.round(j + d * COS[(a + 12) & 15]); if (x < -R || y < -R || x > R || y > R || !gez[(x + R) * W + y + R]) return false; } return true; };
++    let dik = 0; for (const [i, j] of eigen) if (!((i + j) & 1)) while (past(i, j, dik + STAP)) dik += STAP;
+     for (let ronde = 0; metMouw && ronde < 5; ronde++) {
+       const lucht = new Uint8Array(W * W), ring = [];
+       for (const [ci, cj] of cel.slice()) for (let k = 0; k < 8; k += 2) {
+@@ -127,7 +157,7 @@
+       if (!ring.length) break;
+       for (const [i, j] of ring) if (!gez[(i + R) * W + j + R]) groei(i, j);
+     }
+-    return { cel, u, v, p, n, kaal, dik: dik + 0.5 };
++    return { cel, u, v, p, n, kaal, dik: dik + STAP / 2 };
+   }
+ 
+   /* Haal de doorsnede weg. Welke doelen hangen dan nog vast aan het stuk voorbij de snede? */
+@@ -151,6 +181,8 @@
+   const anders = (s) => (s[0] === "L" ? "R" : "L") + s.slice(1);
+   function meet(stukken, opties) {
+     const lijsten = stukken.map((s) => s.botten).filter(Boolean).map(herken).sort((a, b) => Object.keys(b).length - Object.keys(a).length), H = lijsten[0] || {};
++    if (!LIJST.some(([naam]) => H[naam])) return { gewrichten: [], vroid: false, herkend: 0 };
++    vooraf(stukken, H);
+     const G = blokjes(stukken, (opties && opties.fijn) || FIJN), g = (s) => (H[s] ? G.naar(H[s].a) : null), M = [];
+     const hl = g("L HIP"), hr = g("R HIP"), bekken = hl && hr ? hl.map((x, i) => (x + hr[i]) / 2) : null;
+     for (const [naam, eind, plekken] of LIJST) {
+diff --git a/producten/blender-gewrichten/gewrichten-check/index.html b/producten/blender-gewrichten/gewrichten-check/index.html
+index b6f6448ed4..212e66ca63 100644
+--- a/producten/blender-gewrichten/gewrichten-check/index.html
++++ b/producten/blender-gewrichten/gewrichten-check/index.html
+@@ -33,7 +33,7 @@
+       <nav class="nav" aria-label="Primary">
+         <a href="/click-joints/docs/">Docs</a>
+         <a class="nav-hide-sm" href="#sure">How sure is this</a>
+-        <a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="joint-check" data-umami-event-plek="nav">Click Joints</a>
++        <a href="/click-joints/?utm_source=joint-check&amp;utm_medium=free-check&amp;utm_campaign=nav" data-umami-event="naar-click-joints" data-umami-event-pagina="joint-check" data-umami-event-plek="nav">Click Joints</a>
+       </nav>
+     </div>
+   </header>
+@@ -61,34 +61,38 @@
+           </label>
+           <p>From VRoid Studio: export your character as VRM, in the T-pose, wearing the clothes you want to print.</p>
+           <p id="stand" role="status" aria-live="polite"></p>
++          <p id="wacht" aria-hidden="true" hidden></p>
+ 
+           <div id="uit" hidden>
+             <h2 id="kop" tabindex="-1"></h2>
+-            <p>An estimate, not a promise. When it was wrong in our comparison, it was too hopeful.</p>
++            <p>An estimate, not a promise. Pro may place fewer: in our comparison, most misses were joints that looked likely here.</p>
+             <p id="anderrig"><strong>This does not look like a VRoid skeleton.</strong> We only compared this check with VRoid characters, so take this result as a rough guess.</p>
+             <div class="twee">
+               <figure>
+-                <canvas id="beeld" width="760" height="860" role="img" aria-label="Your character from the front with nine joint spots. The list next to it says which ones are likely."></canvas>
+-                <figcaption>Green: likely. White with a cross: probably skipped.</figcaption>
++                <canvas id="beeld" width="760" height="860" role="img" aria-label="Outline of your character with nine joint spots. The list next to it says which ones are likely."></canvas>
++                <figcaption>Green: likely. White with a cross: probably skipped. Left and right are your character&rsquo;s own.</figcaption>
+               </figure>
+               <div>
+                 <label class="schuif" for="hoogte">Height of the figure: <span id="cm">30 cm</span>
+-                  <input id="hoogte" type="range" min="17" max="40" step="1" value="30" />
++                  <input id="hoogte" type="range" min="17" max="40" step="1" value="30" aria-describedby="maat" />
+                 </label>
++                <p id="maat" class="klein">Set this to the height you want to print. Small figures lose joints first. Above 30 cm nothing changed on our ten characters.</p>
+                 <ul id="lijst"></ul>
+               </div>
+             </div>
+-            <p id="tip"><strong>Want the knees and hips?</strong> Pick clothes that show a gap between the legs in VRoid Studio, export again and drop the new file here.</p>
++            <p id="tip"><strong>Want the knees and hips?</strong> A short skirt or a dress above the knee, with a clear gap between the legs, works best. Long coats, and trousers whose legs touch, join both legs into one piece. Change the outfit in VRoid Studio, export again and drop the new file here.</p>
++            <p id="verder"><strong>What next?</strong> <a href="/click-joints/free/?utm_source=joint-check&amp;utm_medium=free-check&amp;utm_campaign=result" data-umami-event="naar-gratis" data-umami-event-pagina="joint-check" data-umami-event-plek="uitslag">Try the free version</a> and place a joint yourself<span id="metpro">, or let <a href="/click-joints/?utm_source=joint-check&amp;utm_medium=free-check&amp;utm_campaign=result" data-umami-event="naar-click-joints" data-umami-event-pagina="joint-check" data-umami-event-plek="uitslag">Click Joints Pro</a> ($19) do the whole figure in one click</span>.</p>
+           </div>
+ 
+           <h2 id="sure">How sure is this?</h2>
+-          <p>Likely, not certain. We compared the check with what Pro really did on ten VRoid characters at 30 cm (nine with version 1.2.30, one with an older version), and set some of its limits on those same ten. It was right for 83 of 90 joints. All seven misses were joints it called likely that Pro then skipped: four shoulders, two elbows and one neck. Knees and hips were right on all ten. Other heights are less sure: we only had one of these characters at 17 and 25 cm.</p>
++          <p>Likely, not certain. We compared the check with what Pro did on ten VRoid characters at 30 cm, one of them with an older version of Pro. Ten times we set the limits of the check on nine characters and let it predict the one we left out. It was right for 79 of 90 joints.</p>
++          <p>Trust the knees and hips most: right on all ten. Trust the shoulders least: right for 13 of 20. Eight of the eleven misses looked likely here, and Pro skipped them. Other heights are less sure, most of all below 25 cm. So take the result as a prediction, not a promise.</p>
+           <p>The check does not make the cut itself. It looks whether an arm, a leg or the head would come free at the spots where Pro tries, and whether it is thick enough there. Check every joint in Blender before you print.</p>
+-          <p>Pro can skip a joint. On our VRoid sample, with clothes, it placed 9 of 9. On six other dressed VRoid avatars it placed 8, 6, 3, 3, 2 and 0. The most common reason: legs or trousers that touch each other.</p>
++          <p>Clothes matter most. One VRoid sample avatar in a skirt got all 9 joints. Two other VRoid characters, in a dress and a short skirt, got 8 and 6, with both knees and both hips. Four in trousers or a long coat got 3, 3, 2 and 0. The neck and shoulders were often skipped too.</p>
+ 
+           <h2>Free or Pro?</h2>
+           <p>Free adds ball joints and pins, one at a time, where you put them. Pro reads your character&rsquo;s rig (the bones inside it), adds hinges too, and does the whole figure in one click. Both run in Blender, a free 3D program for your computer.</p>
+-          <p><a href="/click-joints/free/" data-umami-event="naar-gratis" data-umami-event-pagina="joint-check">Try it free</a> &middot; <a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="joint-check" data-umami-event-plek="onder">Click Joints Pro, $19</a></p>
++          <p><a href="/click-joints/free/?utm_source=joint-check&amp;utm_medium=free-check&amp;utm_campaign=bottom" data-umami-event="naar-gratis" data-umami-event-pagina="joint-check" data-umami-event-plek="onder">Try it free</a> &middot; <a href="/click-joints/?utm_source=joint-check&amp;utm_medium=free-check&amp;utm_campaign=bottom" data-umami-event="naar-click-joints" data-umami-event-pagina="joint-check" data-umami-event-plek="onder">Click Joints Pro, $19</a></p>
+ 
+         </div>
+       </div>
+diff --git a/producten/blender-gewrichten/gewrichten-check/pagina.css b/producten/blender-gewrichten/gewrichten-check/pagina.css
+index 21b94c90dd..f7372bb647 100644
+--- a/producten/blender-gewrichten/gewrichten-check/pagina.css
++++ b/producten/blender-gewrichten/gewrichten-check/pagina.css
+@@ -6,6 +6,8 @@
+ .gwc .vak.over, .gwc .vak:hover, .gwc .vak:focus-within { border-color: var(--ink); }
+ .gwc .vak:focus-within { outline: 3px solid var(--brand); outline-offset: 3px; }
+ .gwc #stand:empty { margin: 0; }
++.gwc #wacht { font-variant-numeric: tabular-nums; }
++.gwc .klein { margin: 0 0 1.2rem; font-size: 0.9rem; color: var(--ink-3); }
+ .gwc #stand.mis { color: #a61b1b; font-weight: 600; }
+ .gwc #kop { margin-top: 1.4rem; padding-top: 0; border-top: 0; scroll-margin-top: 5.5rem; }
+ .gwc .twee { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.6rem; align-items: start; margin: 1.4rem 0; }
+@@ -16,7 +18,7 @@
+ .gwc .schuif input { display: block; width: 100%; min-height: 44px; accent-color: #1f8a4c; }
+ .gwc #lijst { list-style: none; margin: 0; padding: 0; }
+ .gwc #lijst li { margin: 0 0 0.8rem; padding-left: 1.7rem; position: relative; }
+-.gwc #lijst li::before { content: "\2715"; position: absolute; left: 0; color: #6b7484; font-weight: 700; }
++.gwc #lijst li::before { content: "\2715"; position: absolute; left: 0; top: 0; width: auto; height: auto; background: none; border-radius: 0; color: #6b7484; font-weight: 700; }
+ .gwc #lijst li.ja::before { content: "\2713"; color: #1f8a4c; }
+ .gwc #lijst strong { color: var(--ink); }
+ .gwc #lijst span { display: block; }
+diff --git a/producten/blender-gewrichten/gewrichten-check/pagina.js b/producten/blender-gewrichten/gewrichten-check/pagina.js
+index 7818baab5b..4f775fdc5f 100644
+--- a/producten/blender-gewrichten/gewrichten-check/pagina.js
++++ b/producten/blender-gewrichten/gewrichten-check/pagina.js
+@@ -1,9 +1,29 @@
+ "use strict";
+ (function () {
+   const $ = (id) => document.getElementById(id), MB = 1024 * 1024, VAN = 170, TOT = 400;
+-  let meting = null, beurt = 0;
++  const GEDULD = 180; // seconden; daarna stoppen we met uitleg
++  let meting = null, beurt = 0, werker = null, klok = 0;
+   const maak = (tag, tekst) => { const e = document.createElement(tag); if (tekst) e.textContent = tekst; return e; };
+   const zeg = (tekst, mis) => { $("stand").textContent = tekst; $("stand").className = mis ? "mis" : ""; };
++  function stop() { // de vorige berekening en de teller
++    if (werker) werker.terminate();
++    werker = null;
++    clearInterval(klok);
++    $("wacht").hidden = true;
++  }
++  const WACHT = "Usually under half a minute, longer on a busy computer.";
++  function begin(teLang) { // de teller loopt zichtbaar mee; een schermlezer hoort de zin een keer
++    const t0 = Date.now(), tik = () => {
++      const s = Math.round((Date.now() - t0) / 1000);
++      $("wacht").textContent = `Checking your character ... ${s} s. ${WACHT}`;
++      if (s >= GEDULD && werker) teLang();
++    };
++    zeg("Checking your character. " + WACHT);
++    $("stand").className = "visually-hidden";
++    $("wacht").hidden = false;
++    tik();
++    klok = setInterval(tik, 1000);
++  }
+   const KAPOT = "This file could not be read. Try exporting it again as .vrm or .glb.";
+   const NAAM = { SHOULDER: "shoulder", ELBOW: "elbow", HIP: "hip", KNEE: "knee", NECK: "neck" };
+   const REDEN = {
+@@ -15,30 +35,37 @@
+     romp: "The upper arm only comes free of the body, hair or a wide sleeve too far down, so there is no clean spot for a ball.",
+   };
+ 
+-  function reken(naam, buf, klaar) {
++  function reken(naam, buf, geldig, klaar) {
+     let w, gestart = false; // op de achtergrond, zodat de pagina blijft werken
+     const hier = () => setTimeout(() => {
++      if (!geldig()) return;
+       let a;
+       try { a = { uit: GewrichtenCheck.meet(BoneHeat.lees(naam, buf).stukken) }; } catch (f) { a = { fout: f.netjes ? f.message : "" }; }
+       klaar(a);
+     }, 30);
+     try { w = new Worker("werker.js"); } catch (e) { return hier(); }
++    werker = w;
+     w.onmessage = (e) => { if (e.data.start) { gestart = true; return; } w.terminate(); klaar(e.data); };
+-    w.onerror = (e) => { e.preventDefault(); w.terminate(); gestart ? klaar({ fout: "The check stopped halfway, probably because the model is too heavy for this browser." }) : hier(); };
++    w.onerror = (e) => { e.preventDefault(); w.terminate(); if (werker === w) werker = null; gestart ? klaar({ fout: "The check stopped halfway, probably because the model is too heavy for this browser." }) : hier(); };
+     w.postMessage({ naam, buf });
+   }
+   async function pak(f) {
+     if (!f) return;
+     const nr = ++beurt;
++    stop(); // een nieuw bestand stopt het vorige
+     $("uit").hidden = true;
+     if (!/\.(vrm|glb)$/i.test(f.name)) return zeg("Please use a .vrm or .glb file with the bones inside.", true);
+     if (f.size > 150 * MB) return zeg("This file is over 150 MB. Export it again with smaller textures.", true);
+-    zeg("Checking " + f.name + " ... This can take up to a minute.");
++    begin(() => { beurt++; stop(); zeg("This takes too long on this device, so we stopped. Try it on a faster computer, or export the character with fewer polygons.", true); });
+     let buf;
+-    try { buf = await f.arrayBuffer(); } catch (e) { return zeg("Your browser could not open this file.", true); }
++    try { buf = await f.arrayBuffer(); } catch (e) { if (nr !== beurt) return; stop(); return zeg("Your browser could not open this file.", true); }
+     if (nr !== beurt) return;
+-    reken(f.name, buf, (a) => {
+-      if (nr !== beurt) return;
++    const geldig = () => nr === beurt;
++    reken(f.name, buf, geldig, (a) => {
++      if (!geldig()) return;
++      stop();
++      // lezer.js is een kopie van de Bone Heat-check en geeft daar advies dat hier niet klopt
++      if (/triangles, too many/.test(a.fout)) return zeg("This character has more than 500,000 triangles, too many for this page. Export it again with fewer polygons.", true);
+       if (!a.uit) return zeg(a.fout || KAPOT, true);
+       if (!a.uit.herkend) return zeg("We found no shoulders, elbows, hips, knees or neck in the bone names of this file, so Pro would not place any joints either. Does the file have a skeleton?", true);
+       meting = a.uit;
+@@ -77,11 +104,12 @@
+       li.append(maak("strong", r.titel + (r.ja ? ": likely" : ": probably skipped")));
+       if (!r.ja) {
+         const h = r.reden === "dun" || r.reden === "kort" ? vanaf(r.naam, mm) : 0;
+-        li.append(maak("span", REDEN[r.reden] || (r.reden === "kort" ? "The thigh is too short at this height." : "Too thin for a joint at this height.") + (h ? ` From about ${h / 10} cm it likely fits.` : "")));
++        li.append(maak("span", REDEN[r.reden] || (r.reden === "kort" ? "The thigh is too short at this height." : "Too thin for a joint at this height.") + (h ? ` From about ${h / 10} cm it may fit.` : "")));
+       }
+       ul.append(li);
+     }
+     $("tip").hidden = !uit.some((g) => g.reden === "benen");
++    $("metpro").hidden = !n; // geen gewrichten verwacht, dan ook Pro niet aanraden
+     teken(uit);
+     return n;
+   }
+diff --git a/producten/blender-gewrichten/gewrichten-check/test-kunst.js b/producten/blender-gewrichten/gewrichten-check/test-kunst.js
+new file mode 100644
+index 0000000000..868750920d
+--- /dev/null
++++ b/producten/blender-gewrichten/gewrichten-check/test-kunst.js
+@@ -0,0 +1,72 @@
++/* node test-kunst.js                kapotte en vreemde bestanden: komt er steeds een nette uitslag of melding?
++ * node test-kunst.js schrijf MAP    zet proefbestanden klaar om in de pagina te slepen
++ * Alle figuren worden hier uit bollen en buizen gemaakt. Zelf gemaakt, dus zonder rechten van anderen. */
++const fs = require("fs"), path = require("path"), BH = require("./lezer.js"), GC = require("./gewrichten.js");
++// omwentelingsvorm langs een lijn a naar b; ringen = [plaats 0..1, straal], z = platter of dikker van voor naar achter
++function buis(a, b, ringen, plat = 1, n = 16) {
++  const P = [], T = [], d = [0, 1, 2].map((c) => b[c] - a[c]), l = Math.hypot(...d), w = d.map((x) => x / l), u = Math.abs(w[1]) > 0.8 ? [1, 0, 0] : [0, 1, 0], v = [0, 0, 1];
++  for (const [t, r] of ringen) for (let i = 0; i < n; i++) { const h = (2 * Math.PI * i) / n; P.push([0, 1, 2].map((c) => a[c] + d[c] * t + r * (Math.cos(h) * u[c] + plat * Math.sin(h) * v[c]))); }
++  for (let k = 0; k + 1 < ringen.length; k++) for (let i = 0; i < n; i++) { const p = k * n + i, q = k * n + ((i + 1) % n); T.push([p, q, p + n], [q, q + n, p + n]); }
++  const z = (ringen.length - 1) * n; for (let i = 1; i + 1 < n; i++) T.push([0, i, i + 1], [z, z + i, z + i + 1]);
++  return { P, T };
++}
++const bol = (m, r, plat = 1) => buis([m[0], m[1] - r, m[2]], [m[0], m[1] + r, m[2]], [0, 0.07, 0.2, 0.35, 0.5, 0.65, 0.8, 0.93, 1].map((t) => [t, Math.max(0.002, r * Math.sqrt(1 - (2 * t - 1) ** 2))]), plat);
++const lid = (a, b, r0, r1) => buis(a, b, [[-0.04, r0 * 0.6], [0, r0], [0.5, (r0 + r1) / 2], [1, r1], [1.04, r1 * 0.6]]);
++const HOOFD = [["C_Hips", 0, 0.98], ["C_Neck", 0, 1.42], ["C_Head", 0, 1.5]], ZIJ = [["UpperArm", 0.17, 1.36], ["LowerArm", 0.43, 1.36], ["Hand", 0.67, 1.36], ["UpperLeg", 0.1, 0.92], ["LowerLeg", 0.11, 0.5], ["Foot", 0.11, 0.08]];
++const BOT = HOOFD.concat(...[["L", 1], ["R", -1]].map(([k, s]) => ZIJ.map(([n, x, y]) => [k + "_" + n, s * x, y])));
++function lijf(jas) {
++  const D = [bol([0, 1.64, 0], 0.13), buis([0, 1.38, 0], [0, 1.56, 0], [[0, 0.045], [1, 0.045]]), buis([0, 0.86, 0], [0, 1.42, 0], [[0, 0.13], [0.15, 0.165], [0.5, 0.12], [0.85, 0.16], [1, 0.07]], 0.65)];
++  for (const s of [1, -1]) D.push(lid([s * 0.12, 1.36, 0], [s * 0.43, 1.36, 0], 0.05, 0.042), lid([s * 0.43, 1.36, 0], [s * 0.67, 1.36, 0], 0.042, 0.032), bol([s * 0.72, 1.36, 0], 0.05),
++    lid([s * 0.1, 0.92, 0], [s * 0.11, 0.5, 0], 0.08, 0.055), lid([s * 0.11, 0.5, 0], [s * 0.11, 0.08, 0], 0.055, 0.04), buis([s * 0.11, 0.045, -0.05], [s * 0.11, 0.045, 0.15], [[0, 0.03], [0.1, 0.044], [0.9, 0.044], [1, 0.03]]));
++  if (jas) D.push(buis([0, 0.3, 0], [0, 1.1, 0], [[0, 0.24], [0.8, 0.17], [1, 0.13]], 0.8)); // lange jas: maakt de benen een stuk
++  return D;
++}
++function figuur(o = {}) {
++  const pos = [], ix = [];
++  for (const d of o.lijf || lijf(o.jas)) { const b = pos.length / 3; d.P.forEach((p) => pos.push(...p)); d.T.forEach((t) => ix.push(...t.map((i) => i + b))); }
++  const nodes = [], skins = [], roots = [], im = [], wortel = o.los || [0, 0, 0];
++  for (const [, x, y] of BOT) im.push(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -x, -y, 0, 1);
++  for (let k = 0; k < (o.aantal || 1); k++) {
++    const j0 = nodes.length; BOT.forEach(([n, x, y]) => nodes.push({ name: o.naam ? o.naam(n, k) : "J_Bip_" + n, translation: [x, y, 0] }));
++    nodes.push({ name: "Body", mesh: 0, ...(o.zonderSkelet ? {} : { skin: k }) });
++    if (!o.zonderSkelet) skins.push({ joints: BOT.map((_, i) => j0 + i), inverseBindMatrices: 2 });
++    nodes.push({ children: Array.from({ length: BOT.length + 1 }, (_, i) => j0 + i), translation: [k * (o.afstand || 2), 0, 0], ...(o.schaal ? { scale: o.schaal } : {}), ...(o.draai ? { rotation: o.draai } : {}) });
++    roots.push(nodes.length - 1);
++  }
++  if (o.ding) { nodes.push({ name: "Cube", mesh: 0, translation: o.ding }); roots.push(nodes.length - 1); }
++  const stuk = [Buffer.from(new Float32Array(pos).buffer), Buffer.from(new Uint32Array(ix).buffer), Buffer.from(new Float32Array(im).buffer)], bin = Buffer.concat(stuk);
++  let van = 0; const bufferViews = stuk.map((s) => { const v = { buffer: 0, byteOffset: van, byteLength: s.length }; van += s.length; return v; });
++  const lo = [0, 1, 2].map((c) => Math.fround(Math.min(...pos.filter((_, i) => i % 3 === c)))), hi = [0, 1, 2].map((c) => Math.fround(Math.max(...pos.filter((_, i) => i % 3 === c))));
++  const j = { asset: { version: "2.0", generator: "Dortus test-kunst.js" }, scene: 0, scenes: [{ nodes: roots }], nodes, meshes: [{ primitives: [{ attributes: { POSITION: 0 }, indices: 1 }] }], ...(skins.length ? { skins } : {}),
++    accessors: [{ bufferView: 0, componentType: 5126, count: pos.length / 3, type: "VEC3", min: lo, max: hi }, { bufferView: 1, componentType: 5125, count: ix.length, type: "SCALAR" }, { bufferView: 2, componentType: 5126, count: BOT.length, type: "MAT4" }], bufferViews, buffers: [{ byteLength: bin.length }] };
++  if (o.pas) o.pas(j);
++  let s = Buffer.from(JSON.stringify(j)); s = Buffer.concat([s, Buffer.alloc((4 - (s.length % 4)) % 4, 32)]);
++  const h = Buffer.alloc(20), b = Buffer.alloc(8);
++  [0x46546c67, 2, 28 + s.length + bin.length, s.length, 0x4e4f534a].forEach((x, i) => h.writeUInt32LE(x, i * 4)); b.writeUInt32LE(bin.length, 0); b.writeUInt32LE(0x004e4942, 4);
++  const u = Buffer.concat([h, s, b, bin]); return u.buffer.slice(u.byteOffset, u.byteOffset + u.length);
++}
++const EEN = /There is more than one character/, VER = /lies far away from the character \(the part is called "Cube"\)/, LIG = /lying down, tilted or upside down/, q = Math.SQRT1_2;
++// [naam, bestand, wat er hoort te komen: een patroon in de melding, of het aantal gewrichten bij 30 cm]
++const PROEF = [
++  ["figuur", () => figuur(), 9], ["figuur-lange-jas", () => figuur({ jas: 1 }), 5], ["schaal 100", () => figuur({ schaal: [100, 100, 100] }), 9], ["schaal 0,001", () => figuur({ schaal: [0.001, 0.001, 0.001] }), 9], ["gespiegeld", () => figuur({ schaal: [-1, 1, 1] }), 9],
++  ["twee-figuren", () => figuur({ aantal: 2 }), EEN], ["twee op 30 m", () => figuur({ aantal: 2, afstand: 30 }), EEN], ["twee, namen met .001", () => figuur({ aantal: 2, naam: (n, k) => "J_Bip_" + n + (k ? ".001" : "") }), EEN], ["twee door elkaar", () => figuur({ aantal: 2, afstand: 0.3 }), EEN],
++  ["voorwerp-ver-weg", () => figuur({ ding: [0, 60, 0] }), VER], ["voorwerp opzij, 5 m", () => figuur({ ding: [5, 0, 0] }), VER], ["liggend", () => figuur({ draai: [q, 0, 0, q] }), LIG], ["op zijn kop", () => figuur({ draai: [1, 0, 0, 0] }), LIG],
++  ["heel breed, geen hoofd of benen", () => figuur({ lijf: [bol([0, 1.4, 0], 0.1), bol([90, 1.4, 90], 0.1)], naam: (n) => (/Arm|Hand/.test(n) ? "J_Bip_" + n : "x") }), /too big for this page/], ["plat vlak", () => figuur({ lijf: lijf().map((d) => ({ P: d.P.map((p) => [p[0], 1.3, p[2]]), T: d.T })) }), /completely flat/], ["zonder skelet", () => figuur({ zonderSkelet: 1 }), "geen botten"], ["vreemde botnamen", () => figuur({ naam: (n, k) => "bone_" + n.length }), "geen botten"],
++  ["te veel driehoeken", () => figuur({ pas: (j) => { j.accessors[1].count = 1600000; } }), /triangles, too many/], ["leeg", () => new ArrayBuffer(0), /not a binary/], ["tekst", () => new TextEncoder().encode("dit is gewoon een tekstbestand, geen model").buffer, /not a binary/], ["half bestand", () => figuur().slice(0, 9000), /cut off/],
++];
++module.exports = { figuur, PROEF };
++if (require.main === module) {
++  if (process.argv[2] === "schrijf") {
++    const map = process.argv[3]; fs.mkdirSync(map, { recursive: true });
++    for (const [n, maak] of PROEF) if (/^(figuur|twee-figuren|voorwerp-ver-weg|liggend|figuur-lange-jas)$/.test(n)) { const b = Buffer.from(maak()); fs.writeFileSync(path.join(map, n + ".vrm"), b); console.log(n + ".vrm", Math.round(b.length / 1024), "kB"); }
++  } else {
++    let mis = 0;
++    for (const [n, maak, hoort] of PROEF) {
++      const t = performance.now(); let uit;
++      try { const m = GC.meet(BH.lees("x.vrm", maak()).stukken); uit = m.herkend ? GC.oordeel(m, 300).filter((g) => g.ja).length : "geen botten"; } catch (e) { uit = e.netjes ? e.message : "KALE FOUT: " + e.message; }
++      const ok = hoort instanceof RegExp ? hoort.test(uit) : hoort === uit; if (!ok) mis++;
++      console.log(ok ? "goed" : "MIS ", n.padEnd(32), ((performance.now() - t) / 1000).toFixed(1) + " s", uit);
++    }
++    console.log(`${PROEF.length - mis} van ${PROEF.length} goed, geheugen hooguit ${Math.round(process.resourceUsage().maxRSS / 1024)} MB`); process.exit(mis ? 1 : 0);
++  }
++}
+diff --git a/producten/blender-gewrichten/gewrichten-check/test-pagina.js b/producten/blender-gewrichten/gewrichten-check/test-pagina.js
+new file mode 100644
+index 0000000000..f99d1dc3de
+--- /dev/null
++++ b/producten/blender-gewrichten/gewrichten-check/test-pagina.js
+@@ -0,0 +1,27 @@
++/* node test-pagina.js: draait pagina.js met een namaakpagina en namaakwerkers. Geen browser, dus geen toets van het uiterlijk. */
++const fs = require("fs"), path = require("path"), assert = require("assert"), { figuur } = require("./test-kunst.js"), GC = require("./gewrichten.js"), BH = require("./lezer.js");
++const els = {}, werkers = [], geteld = [], echt = { setInterval, clearInterval, now: Date.now }; let nu = 0, tikken = new Map(), id = 0;
++const el = () => ({ hidden: false, textContent: "", className: "", value: "30", width: 760, height: 860, kind: [], classList: { toggle() {} }, addEventListener(t, f) { this["on" + t] = f; }, setAttribute() {}, focus() {}, scrollIntoView() {}, append(...k) { this.kind.push(...k); }, getContext: () => new Proxy({}, { get: () => () => {}, set: () => true }) });
++Object.assign(globalThis, { GewrichtenCheck: GC, BoneHeat: BH, document: { getElementById: (i) => els[i] || (els[i] = el()), createElement: el }, window: { addEventListener() {}, umami: { track: (n, d) => geteld.push([n, d]) } },
++  Worker: class { constructor() { this.leeft = true; werkers.push(this); } postMessage(m) { this.m = m; } terminate() { this.leeft = false; } } });
++globalThis.setInterval = (f) => { tikken.set(++id, f); return id; }; globalThis.clearInterval = (i) => tikken.delete(i); Date.now = () => nu;
++(0, eval)(fs.readFileSync(path.join(__dirname, "pagina.js"), "utf8"));
++const even = () => new Promise((r) => setTimeout(r, 5)), bezig = () => werkers.filter((w) => w.leeft).length, na = (s) => { nu += s * 1000; [...tikken.values()].forEach((f) => f()); };
++const kies = async (name, buf = new ArrayBuffer(9)) => { els.kies.onchange({ target: { files: [{ name, size: buf.byteLength, arrayBuffer: async () => buf }] } }); await even(); };
++const goed = (n) => console.log("goed", n);
++(async () => {
++  await kies("a.vrm"); assert.equal(bezig(), 1); na(12);
++  assert.equal(els.wacht.textContent, "Checking your character ... 12 s. Usually under half a minute, longer on a busy computer."); assert.equal(els.wacht.hidden, false); goed("de wachttekst telt mee: " + els.wacht.textContent);
++  const oud = werkers[0]; await kies("b.vrm"); assert.equal(oud.leeft, false); assert.equal(bezig(), 1); assert.equal(tikken.size, 1); assert.match(els.wacht.textContent, / 0 s\./); goed("een tweede bestand stopt het eerste, en de teller begint opnieuw");
++  oud.onmessage({ data: { fout: "oud" } }); assert.notEqual(els.stand.textContent, "oud"); goed("een laat antwoord van het eerste bestand telt niet meer");
++  werkers[1].onmessage({ data: { fout: "This model has more than 500,000 triangles, too many for this page. Export only the mesh that fails." } });
++  assert.equal(els.stand.textContent, "This character has more than 500,000 triangles, too many for this page. Export it again with fewer polygons."); assert.equal(bezig() + tikken.size, 0); assert.equal(els.wacht.hidden, true); goed("eigen melding bij te veel driehoeken, teller weg");
++  await kies("c.vrm"); await kies("foto.png"); assert.equal(bezig(), 0); assert.match(els.stand.textContent, /\.vrm or \.glb/); goed("een fout bestand stopt het vorige ook");
++  await kies("d.vrm"); na(181); assert.equal(bezig() + tikken.size, 0); assert.match(els.stand.textContent, /takes too long/); goed("na 3 minuten stoppen met uitleg");
++  for (const [naam, o, n, tip] of [["figuur", {}, 9, true], ["figuur met lange jas", { jas: 1 }, 5, false]]) {
++    await kies("e.vrm"); werkers.at(-1).onmessage({ data: { uit: GC.meet(BH.lees("e.vrm", figuur(o)).stukken) } });
++    assert.equal(els.kop.textContent, `Pro will likely place ${n} of 9 joints`); assert.equal(els.uit.hidden, false); assert.equal(els.tip.hidden, tip); assert.equal(els.metpro.hidden, false); goed(`uitslag ${naam}: ${els.kop.textContent}`);
++  }
++  assert.deepEqual(geteld.at(-1), ["gewrichten-check-klaar", { aantal: 5, vroid: "ja" }]); goed("de meter krijgt alleen aantal en soort");
++  console.log("alles goed"); process.exit(0);
++})().catch((e) => { console.error("MIS", e.message); process.exit(1); });
+diff --git a/producten/blender-gewrichten/gewrichten-check/test.js b/producten/blender-gewrichten/gewrichten-check/test.js
+index 06639ab542..4c9fd89b72 100644
+--- a/producten/blender-gewrichten/gewrichten-check/test.js
++++ b/producten/blender-gewrichten/gewrichten-check/test.js
+@@ -4,13 +4,46 @@ const fs = require("fs"), path = require("path"), BH = require("./lezer.js"), GC
+ const map = process.argv[2] || "C:/Users/thijs/Projects/dortus-uitgaven/gewrichten-check-modellen";
+ const ECHT = [["D.glb", 300, "111111111"], ["E.glb", 300, "111111111"], ["F.glb", 300, "011111111"], ["avatar_g.glb", 300, "011111111"], ["Victoria_Rubin.vrm", 300, "011111111"], ["Sendagaya_Shino.vrm", 300, "000111111"],
+   ["Sakurada_Fumiriya.vrm", 300, "100110000"], ["AvatarSample_C.vrm", 300, "0??110000"], ["AvatarSample_A.vrm", 300, "000110000"], ["AvatarSample_B.vrm", 300, "000000000"], ["D.glb", 250, "111111111"], ["D.glb", 170, "011000011"]];
+-let goed = 0, n = 0, mis = 0;
++let goed = 0, n = 0, mis = 0; const alle = [];
+ for (const [f, mm, echt] of ECHT) {
+   const p = path.join(map, f); if (!fs.existsSync(p)) { console.log("overgeslagen, niet gevonden:", f); continue; }
++  if (global.gc) global.gc(); // node --expose-gc houdt het geheugen laag
+   const b = fs.readFileSync(p), m = GC.meet(BH.lees(f, b.buffer.slice(b.byteOffset, b.byteOffset + b.length)).stukken), uit = GC.oordeel(m, mm), v = uit.map((g) => +g.ja);
+   let g = v.filter((x, i) => echt[i] === String(x)).length; if (echt.includes("?")) g += v[1] + v[2] === 1 ? 2 : 1; // een van de twee klopt dan altijd
+-  if (mm === 300) { goed += g; n += 9; }
++  if (mm === 300) { goed += g; n += 9; alle.push({ m, echt }); }
+   if (/^(D|E|avatar_g)/.test(f) && g !== 9) mis++; // deze horen altijd te kloppen
+   console.log(f.padEnd(24), mm, "voorspeld", v.join(""), "echt", echt, g + "/9", uit.filter((x) => x.reden).map((x) => x.naam + "=" + x.reden).join(" "));
+ }
+-console.log(`30 cm: ${goed} van ${n} goed`); process.exit(mis || (n === 90 && goed < 83) ? 1 : 0);
++console.log(`30 cm: ${goed} van ${n} goed`);
++
++/* Weglaatproef: grens instellen op negen figuren, het tiende voorspellen (het midden van de beste grenzen).
++ * Alleen NEK, SCHOUDER en DIJ zijn op de figuren ingesteld. ELLEBOOG en BEEN volgen uit Pro en blijven staan; "streng" stelt ook die opnieuw in. */
++if (alle.length === 10) {
++  const SOORT = ["NECK", "SHOULDER", "SHOULDER", "ELBOW", "ELBOW", "HIP", "HIP", "KNEE", "KNEE"], STAP = { NECK: 0.1, SHOULDER: 0.01, ELBOW: 0.1, HIP: 0.6, KNEE: 0.1 }, VAST = { ELBOW: 4.0, KNEE: 1.8 };
++  const zeg = (g, s, x) => { // zelfde regels als oordeel() in gewrichten.js
++    const los = g.plekken.filter((p) => !p.leeg && !p.romp && !p.ander); if (!g.bot || !los.length) return false;
++    if (s === "HIP") return g.lang * 300 >= x;
++    if (s === "SHOULDER") return los.some((p) => p.straal <= x * g.lang);
++    return los.some((p) => (s !== "NECK" || p.t > 0) && p.dik * 300 >= x);
++  };
++  const tel = (f, s, x) => { // [goed, te hoopvol, te somber]
++    const ix = [0, 1, 2, 3, 4, 5, 6, 7, 8].filter((i) => SOORT[i] === s), v = ix.map((i) => zeg(f.m.gewrichten[i], s, x)), ja = v.filter(Boolean).length;
++    if (f.echt[ix[0]] === "?") return ja === 1 ? [2, 0, 0] : ja ? [1, 1, 0] : [1, 0, 1];
++    const r = [0, 0, 0]; ix.forEach((i, k) => r[v[k] === (f.echt[i] === "1") ? 0 : v[k] ? 1 : 2]++); return r;
++  };
++  for (const streng of [false, true]) {
++    const som = [0, 0, 0], per = [];
++    for (const s of Object.keys(STAP)) {
++      let g = 0;
++      alle.forEach((f, i) => {
++        let x = VAST[s];
++        if (streng || x === undefined) { const maten = Array.from({ length: 201 }, (_, k) => k * STAP[s]), sc = maten.map((q) => alle.reduce((t, o, j) => t + (j === i ? 0 : tel(o, s, q)[0]), 0)), top = Math.max(...sc), best = maten.filter((_, k) => sc[k] === top); x = best[best.length >> 1]; }
++        const r = tel(f, s, x); g += r[0]; r.forEach((q, k) => { som[k] += q; });
++      });
++      per.push(`${s} ${g}`);
++    }
++    console.log(`weglaten${streng ? ", streng" : ""}: ${som[0]} van 90 goed, ${som[1]} te hoopvol, ${som[2]} te somber (${per.join(", ")})`);
++  }
++}
++console.log(`geheugen hooguit ${Math.round(process.resourceUsage().maxRSS / 1024)} MB`);
++process.exit(mis || (n === 90 && goed < 83) ? 1 : 0);

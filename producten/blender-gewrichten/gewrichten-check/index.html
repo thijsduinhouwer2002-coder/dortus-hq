@@ -33,7 +33,7 @@
       <nav class="nav" aria-label="Primary">
         <a href="/click-joints/docs/">Docs</a>
         <a class="nav-hide-sm" href="#sure">How sure is this</a>
-        <a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="joint-check" data-umami-event-plek="nav">Click Joints</a>
+        <a href="/click-joints/?utm_source=joint-check&amp;utm_medium=free-check&amp;utm_campaign=nav" data-umami-event="naar-click-joints" data-umami-event-pagina="joint-check" data-umami-event-plek="nav">Click Joints</a>
       </nav>
     </div>
   </header>
@@ -61,34 +61,38 @@
           </label>
           <p>From VRoid Studio: export your character as VRM, in the T-pose, wearing the clothes you want to print.</p>
           <p id="stand" role="status" aria-live="polite"></p>
+          <p id="wacht" aria-hidden="true" hidden></p>
 
           <div id="uit" hidden>
             <h2 id="kop" tabindex="-1"></h2>
-            <p>An estimate, not a promise. When it was wrong in our comparison, it was too hopeful.</p>
+            <p>An estimate, not a promise. Pro may place fewer: in our comparison, most misses were joints that looked likely here.</p>
             <p id="anderrig"><strong>This does not look like a VRoid skeleton.</strong> We only compared this check with VRoid characters, so take this result as a rough guess.</p>
             <div class="twee">
               <figure>
-                <canvas id="beeld" width="760" height="860" role="img" aria-label="Your character from the front with nine joint spots. The list next to it says which ones are likely."></canvas>
-                <figcaption>Green: likely. White with a cross: probably skipped.</figcaption>
+                <canvas id="beeld" width="760" height="860" role="img" aria-label="Outline of your character with nine joint spots. The list next to it says which ones are likely."></canvas>
+                <figcaption>Green: likely. White with a cross: probably skipped. Left and right are your character&rsquo;s own.</figcaption>
               </figure>
               <div>
                 <label class="schuif" for="hoogte">Height of the figure: <span id="cm">30 cm</span>
-                  <input id="hoogte" type="range" min="17" max="40" step="1" value="30" />
+                  <input id="hoogte" type="range" min="17" max="40" step="1" value="30" aria-describedby="maat" />
                 </label>
+                <p id="maat" class="klein">Set this to the height you want to print. Small figures lose joints first. Above 30 cm nothing changed on our ten characters.</p>
                 <ul id="lijst"></ul>
               </div>
             </div>
-            <p id="tip"><strong>Want the knees and hips?</strong> Pick clothes that show a gap between the legs in VRoid Studio, export again and drop the new file here.</p>
+            <p id="tip"><strong>Want the knees and hips?</strong> A short skirt or a dress above the knee, with a clear gap between the legs, works best. Long coats, and trousers whose legs touch, join both legs into one piece. Change the outfit in VRoid Studio, export again and drop the new file here.</p>
+            <p id="verder"><strong>What next?</strong> <a href="/click-joints/free/?utm_source=joint-check&amp;utm_medium=free-check&amp;utm_campaign=result" data-umami-event="naar-gratis" data-umami-event-pagina="joint-check" data-umami-event-plek="uitslag">Try the free version</a> and place a joint yourself<span id="metpro">, or let <a href="/click-joints/?utm_source=joint-check&amp;utm_medium=free-check&amp;utm_campaign=result" data-umami-event="naar-click-joints" data-umami-event-pagina="joint-check" data-umami-event-plek="uitslag">Click Joints Pro</a> ($19) do the whole figure in one click</span>.</p>
           </div>
 
           <h2 id="sure">How sure is this?</h2>
-          <p>Likely, not certain. We compared the check with what Pro really did on ten VRoid characters at 30 cm (nine with version 1.2.30, one with an older version), and set some of its limits on those same ten. It was right for 83 of 90 joints. All seven misses were joints it called likely that Pro then skipped: four shoulders, two elbows and one neck. Knees and hips were right on all ten. Other heights are less sure: we only had one of these characters at 17 and 25 cm.</p>
+          <p>Likely, not certain. We compared the check with what Pro did on ten VRoid characters at 30 cm, one of them with an older version of Pro. Ten times we set the limits of the check on nine characters and let it predict the one we left out. It was right for 79 of 90 joints.</p>
+          <p>Trust the knees and hips most: right on all ten. Trust the shoulders least: right for 13 of 20. Eight of the eleven misses looked likely here, and Pro skipped them. Other heights are less sure, most of all below 25 cm. So take the result as a prediction, not a promise.</p>
           <p>The check does not make the cut itself. It looks whether an arm, a leg or the head would come free at the spots where Pro tries, and whether it is thick enough there. Check every joint in Blender before you print.</p>
-          <p>Pro can skip a joint. On our VRoid sample, with clothes, it placed 9 of 9. On six other dressed VRoid avatars it placed 8, 6, 3, 3, 2 and 0. The most common reason: legs or trousers that touch each other.</p>
+          <p>Clothes matter most. One VRoid sample avatar in a skirt got all 9 joints. Two other VRoid characters, in a dress and a short skirt, got 8 and 6, with both knees and both hips. Four in trousers or a long coat got 3, 3, 2 and 0. The neck and shoulders were often skipped too.</p>
 
           <h2>Free or Pro?</h2>
           <p>Free adds ball joints and pins, one at a time, where you put them. Pro reads your character&rsquo;s rig (the bones inside it), adds hinges too, and does the whole figure in one click. Both run in Blender, a free 3D program for your computer.</p>
-          <p><a href="/click-joints/free/" data-umami-event="naar-gratis" data-umami-event-pagina="joint-check">Try it free</a> &middot; <a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="joint-check" data-umami-event-plek="onder">Click Joints Pro, $19</a></p>
+          <p><a href="/click-joints/free/?utm_source=joint-check&amp;utm_medium=free-check&amp;utm_campaign=bottom" data-umami-event="naar-gratis" data-umami-event-pagina="joint-check" data-umami-event-plek="onder">Try it free</a> &middot; <a href="/click-joints/?utm_source=joint-check&amp;utm_medium=free-check&amp;utm_campaign=bottom" data-umami-event="naar-click-joints" data-umami-event-pagina="joint-check" data-umami-event-plek="onder">Click Joints Pro, $19</a></p>
 
         </div>
       </div>
