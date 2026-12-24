@@ -1,0 +1,13 @@
+schema_version = "1.0.0"
+id = "props_that_bite"
+version = "1.1.4"
+name = "Props That Bite"
+tagline = "Turn your props into biting monsters, rigged and animated"
+maintainer = "Dortus <thijs@dortus.com>"
+type = "add-on"
+tags = ["Animation", "Rigging", "Game Engine"]
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+files = "Export your mimics as GLB or FBX"
