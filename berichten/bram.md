@@ -213,3 +213,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 24 dec 2026 08:12 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 1 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 24 dec 2026 ±08:15 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 239680d..30d909e: `platformen/blender/keuring/2026-12-24-auto-blender-gewrichten-30d909e.md`. Moet en kan: **Moet:** geen. **Kan:** - Voer de proef echt uit in 5.3 en 4.2 en bewaar `uitslag.json`. Daarmee zijn deel A punt 3, 4 en 5 bevestigd of weerlegd. - Zet GEZIEN bij de schermmaten in `droog()`, met de run waar ze vandaan komen. - Geef een mislukte droge proef een andere afsluitcode dan een mislukte beeldproef. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
