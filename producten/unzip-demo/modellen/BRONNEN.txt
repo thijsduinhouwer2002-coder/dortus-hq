@@ -1,0 +1,5 @@
+Example models in this page
+
+Spot the cow: Keenan Crane, https://www.cs.cmu.edu/~kmcrane/Projects/ModelRepository/ (public domain, CC0 1.0). Colours by Dortus.
+Avocado: Microsoft, glTF Sample Assets by the Khronos Group (CC0 1.0). Texture reduced.
+Pumpkin: made by Dortus in code.
