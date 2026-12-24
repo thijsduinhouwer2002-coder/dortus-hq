@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D57-20261224T023225",
+   "namespace": "dortus",
+   "value": "Site-patches verouderen binnen een uur door het cloudproject: eerst git ls-remote, patch maken op de nieuwste origin/main, en sitemap.xml buiten patches houden en per script zetten. Git Bash sed haalt CR weg uit patches met CRLF-bestanden; gebruik python in bytes.",
+   "tags": [
+    "D57"
+   ],
+   "createdAt": 1798079547351,
+   "updatedAt": 1798079547351
+  }
+ ]
+}

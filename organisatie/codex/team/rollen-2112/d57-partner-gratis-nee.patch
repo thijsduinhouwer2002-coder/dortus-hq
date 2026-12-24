@@ -1,8 +1,8 @@
 diff --git a/avatar/index.html b/avatar/index.html
-index c7f72b40834a827587709c442a4472d166e40d3a..520084320ab9da6b56bae2b0f524e84eb0aed831 100644
+index b71086185a1806ed4adf4ab73f052f3ef6949b70..f3eef959fa5d978fc93c0fb4880bdde7824a59a3 100644
 --- a/avatar/index.html
 +++ b/avatar/index.html
-@@ -205,6 +205,7 @@
+@@ -206,6 +206,7 @@
        <p class="footer-legal">
          Click Joints is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender Foundation. VRoid and VRChat are trademarks of their owners. Dortus is not affiliated with the Blender Foundation, pixiv (VRoid) or VRChat.
        </p>
@@ -11,10 +11,10 @@ index c7f72b40834a827587709c442a4472d166e40d3a..520084320ab9da6b56bae2b0f524e84e
    </footer>
  
 diff --git a/click-bind/index.html b/click-bind/index.html
-index 8b12232a8080526c9cbf3b8e94136b1f7da6b6bd..de27835141b208a2a638b3916d8d8cba687f03fd 100644
+index 6f9f0661d0ac7a60b3ee8ef56a99ffbc37286a1b..50f4de8456c445e1509d63718e08ffd287bda2e7 100644
 --- a/click-bind/index.html
 +++ b/click-bind/index.html
-@@ -223,7 +223,7 @@
+@@ -238,7 +238,7 @@
    <footer>
      <div class="wrap">
        <div>&copy; 2026 Dortus</div>
@@ -24,7 +24,7 @@ index 8b12232a8080526c9cbf3b8e94136b1f7da6b6bd..de27835141b208a2a638b3916d8d8cba
      </div>
    </footer>
 diff --git a/click-joints/creators/index.html b/click-joints/creators/index.html
-index 5bbf5481694e2760d722b7430ec969177a7a669b..38531899f61971bf2f17913d5feac7274657c16a 100644
+index 43885b94b7e6f00e12fb9f1ca3e58d9e95d190f4..a93cfceabcda02e33231beb11799d3ba429d615d 100644
 --- a/click-joints/creators/index.html
 +++ b/click-joints/creators/index.html
 @@ -61,7 +61,7 @@
@@ -49,7 +49,7 @@ index 5bbf5481694e2760d722b7430ec969177a7a669b..38531899f61971bf2f17913d5feac727
        </div>
      </section>
 diff --git a/click-joints/index.html b/click-joints/index.html
-index 902366754c90528b384f715b8d037ecd08a34f8c..c1131fef788a42a73734538c2d06a51b4d96a8d6 100644
+index b3ab9d10f3e9ae46a3207228b3caf865c6fd583c..f9085a57d2de60c5f41c75bbf2c31f3764bf6d6a 100644
 --- a/click-joints/index.html
 +++ b/click-joints/index.html
 @@ -377,9 +377,10 @@
@@ -74,7 +74,7 @@ index 902366754c90528b384f715b8d037ecd08a34f8c..c1131fef788a42a73734538c2d06a51b
        <p class="tm">Blender is a trademark of the Blender Foundation. Dortus is not affiliated with the Blender Foundation.</p>
      </div>
 diff --git a/click-joints/press/index.html b/click-joints/press/index.html
-index c2533ba70751e8536a4d39a5ff0f235e3c3ce637..44ff5f7b846225f2994daae973672f001fa4032a 100644
+index def56eedee58c922c1645a21dc3e859aace3aab1..9946f8dbe168af9ab89c4e9c87798fce68ae2fb1 100644
 --- a/click-joints/press/index.html
 +++ b/click-joints/press/index.html
 @@ -84,8 +84,8 @@
@@ -88,7 +88,7 @@ index c2533ba70751e8536a4d39a5ff0f235e3c3ce637..44ff5f7b846225f2994daae973672f00
            </p>
            <p style="margin-top: 1.2rem"><strong>Came here from an article?</strong> Click Joints Pro is a one-time purchase. The Gumroad price excludes tax.</p>
            <div class="btns" style="margin-top: 0.8rem">
-@@ -267,6 +267,7 @@
+@@ -268,6 +268,7 @@
        <div class="wrap">
          <h2 id="contact-title">Contact and coverage</h2>
          <p>Questions, a quote or another image: Thijs at Dortus, <a href="mailto:thijs@dortus.com?subject=Press%20kit">thijs@dortus.com</a>. Want to show Pro on your own character? Email your rigged model and you get pictures of the joints Pro placed and what it skipped.</p>
@@ -97,7 +97,7 @@ index c2533ba70751e8536a4d39a5ff0f235e3c3ce637..44ff5f7b846225f2994daae973672f00
            <li><a href="https://digitalproduction.com/2026/12/10/click-joints-blender-3d-printed-figures/">&ldquo;Click Joints gives my 3D-printed action figure a fighting chance of waving&rdquo;</a>, Bela Beier, Digital Production, 10 December 2026.</li>
            <li><a href="https://www.moguravr.com/click-joints-pro-vroid-3dprint/" hreflang="ja"><span lang="ja">VRMアバターを可動フィギュアとして3DプリントできるBlenderアドオン「Click Joints Pro」公開</span></a>, MoguLive, 14 December 2026 (Japanese).</li>
 diff --git a/index.html b/index.html
-index 19d760d0a0b6044b77b8bd252ae3ab010096d10b..33e9bc2aa35eb09a23c89c898001786e6ed765ac 100644
+index a71dee412aac67639e13f2c9720d60b9b5a1f785..8db2582a1ddd5e4730456c24f9dc7966a32fa633 100644
 --- a/index.html
 +++ b/index.html
 @@ -248,7 +248,7 @@
@@ -107,7 +107,7 @@ index 19d760d0a0b6044b77b8bd252ae3ab010096d10b..33e9bc2aa35eb09a23c89c898001786e
 -      <p class="other">For creators: <a href="/click-joints/#creators" data-umami-event="naar-affiliate" data-umami-event-pagina="home" data-umami-event-plek="footer">earn 40% of every Click Joints Pro sale you bring in</a>.</p>
 +      <p class="other">For creators: <a href="/partners/" data-umami-event="naar-affiliate" data-umami-event-pagina="home" data-umami-event-plek="footer">earn 40% of every Click Joints Pro sale you bring in</a>.</p>
        <p class="other"><a href="/click-joints/gids/">Guides</a>: <a href="/avatar/gids/vroid-vrm-to-3d-print/">VRoid to 3D print</a> &middot; <a href="/avatar/gids/vrchat-avatar-3d-print/">VRChat avatar to 3D print</a> &middot; <a href="/click-joints/gids/mixamo-character-3d-print/">Mixamo character to 3D print</a> &middot; <a href="/click-joints/gids/make-model-poseable-3d-print/">Make a model poseable</a> &middot; <a href="/click-joints/gids/ball-joint-3d-print-blender/">Ball joints in Blender</a> &middot; <a href="/click-joints/gids/print-in-place-joints/">Print-in-place joints</a> &middot; <a href="/click-joints/vroid/">No 3D model yet? Start in VRoid Studio</a> &middot; <a href="/click-joints/free/">First steps with the free version</a></p>
-       <p class="other">Other tools: <a href="/click-cuts/">Click Cuts</a> &middot; <a href="/tools/" data-umami-event="naar-tools" data-umami-event-pagina="home" data-umami-event-plek="footer">free 3D printing tools</a></p>
+       <p class="other">More from Dortus: <a href="/click-bind/" data-umami-event="naar-click-bind" data-umami-event-pagina="home" data-umami-event-plek="footer">Click Bind</a>, when Automatic Weights fail &middot; <a href="/click-cuts/" data-umami-event="naar-click-cuts" data-umami-event-pagina="home" data-umami-event-plek="footer">Click Cuts</a>, split big models to fit your printer &middot; <a href="/tools/" data-umami-event="naar-tools" data-umami-event-pagina="home" data-umami-event-plek="footer">free 3D printing tools</a></p>
        <p class="tm">Blender is a trademark of the Blender Foundation. VRoid is a trademark of its owner. Meshy and Tripo are named only as examples of tools; Dortus is not affiliated with the Blender Foundation, pixiv (VRoid), Meshy or Tripo.</p>
 diff --git a/partners.html b/partners.html
 index dfe66d75a0c752e9a381802d5a3bd75aa5441b5d..d8c7c134eae76293a107131d5540954e4a7f651c 100644

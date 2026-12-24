@@ -4,8 +4,9 @@
 #   bash d57-plaats.sh nu-ja            partner (gratis Pro: ja), Japans, Japanse gidsen
 #   bash d57-plaats.sh nu-nee           hetzelfde, gratis Pro overal weg
 #   bash d57-plaats.sh 29dec            uitgave 0.1.15 en hulppagina (na de groene upload, zie d47)
-#   bash d57-plaats.sh japans gidsen    losse onderdelen: partner-ja partner-nee cijfers japans gidsen uitgave hulp
-# cijfers = eerlijke testcijfers op de partnerpagina, zoals sinds 24 dec op de rest van de site (nog kort te keuren).
+#   bash d57-plaats.sh japans gidsen    losse onderdelen: partner-ja partner-nee japans gidsen bind uitgave hulp
+# bind = Click Bind-teksten van D56, pas na een ja van keurder D64: bash d57-plaats.sh nu-ja bind
+# Bouwt altijd op de nieuwste live site (fetch). Past een patch daar niet op, dan stopt het; het voegt niets zelf samen.
 # Alleen voor een oefening: PROEF=2026-12-29 (doet alsof het die dag is), SITE=<andere kloon>, KOPIE=<map>
 set -uo pipefail
 export PYTHONUTF8=1
@@ -14,7 +15,7 @@ SITE=${SITE:-C:/Users/thijs/Projects/dortus-site}
 DAG=${PROEF:-$(date +%F)}
 KOPIE=${KOPIE:-$(cygpath -m "${TEMP:-/tmp}")/d57-site-$(date +%d%H%M%S)}
 LOG=$KOPIE.log
-STAP="0 voorbereiding"; GEMAAKT=; MAAKBASIS=98271e2627dd0ce58786764dc86feb9318079893   # live site waarop de d57-patches zijn gemaakt
+STAP="0 voorbereiding"; GEMAAKT=
 stop() {
   echo; echo "GESTOPT bij stap $STAP"; echo "REDEN: $*"; echo "Er is niets gepusht en geen commit gemaakt."
   [ -n "$GEMAAKT" ] && echo "Kopie opruimen: git -C $SITE worktree remove --force $KOPIE"
@@ -25,10 +26,10 @@ g() { git -C "$KOPIE" -c core.autocrlf=false "$@"; }
 
 # 0. wat is gekozen, los van de volgorde waarin het is getypt
 KEUS=" "
-[ $# -gt 0 ] || { sed -n 2,10p "$0"; exit 2; }
+[ $# -gt 0 ] || { sed -n 2,12p "$0"; exit 2; }
 for a in "$@"; do case $a in
   nu-ja) KEUS+="partner-ja japans gidsen ";; nu-nee) KEUS+="partner-nee japans gidsen ";; 29dec) KEUS+="uitgave hulp ";;
-  partner-ja|partner-nee|cijfers|japans|gidsen|uitgave|hulp) KEUS+="$a ";;
+  partner-ja|partner-nee|japans|gidsen|bind|uitgave|hulp) KEUS+="$a ";;
   *) stop "onbekend onderdeel: $a";;
 esac; done
 heeft() { [[ $KEUS == *" $1 "* ]]; }
@@ -41,13 +42,13 @@ heeft uitgave && [[ $DAG < 2026-12-29 ]] && stop "de uitgave 0.1.15 is pas op 29
 ZIP=$R/../../../../../dortus-uitgaven/click-joints-0.1.15/click_joints_direct-0.1.15.zip
 heeft uitgave && [ ! -f "$ZIP" ] && stop "de winkelzip bestaat nog niet. Eerst: python $R/d47-bouw-direct.py (en toetsen, d47 stap 0b)"
 declare -A BESTAND=([partner-ja]=d57-partner-gratis-ja.patch [partner-nee]=d57-partner-gratis-nee.patch
-  [cijfers]=d57-partner-cijfers.patch [japans]=d57-japans.patch [gidsen]=d57-gidsen.patch [hulp]=d45-hulppagina-2312.patch)
+  [bind]=d56-clickbind-2412.patch [japans]=d57-japans.patch [gidsen]=d57-gidsen.patch [hulp]=d45-hulppagina-2312.patch)
 # waaraan je ziet dat een onderdeel al live staat: bestand|tekst
 declare -A KENMERK=([partner-ja]='partners/index.html|<html' [partner-nee]='partners/index.html|<html'
-  [cijfers]='partners/index.html|it placed 8, 6, 3, 3, 2 and 0' [japans]='ja/click-joints/free/index.html|<html'
+  [bind]='click-bind/index.html|40 with a <a href="/click-bind/gids/bone-heat-weighting-failed/#voxel">voxel copy' [japans]='ja/click-joints/free/index.html|<html'
   [gidsen]='ja/click-joints/vroid/index.html|テンペランス（平均的）' [uitgave]='click-joints/index.html|zip, 0.1.15'
   [hulp]='click-joints/free/index.html|id="show-us"')
-for f in d57-controle.py m61-kerst-weg-2312.py d47-wissel.py "${BESTAND[@]}"; do [ -s "$R/$f" ] || stop "bestand ontbreekt: $R/$f"; done
+for f in d57-controle.py m61-kerst-weg-2312.py d47-wissel.py d47-zips.json "${BESTAND[@]}"; do [ -s "$R/$f" ] || stop "bestand ontbreekt: $R/$f"; done
 
 stap "1 schone kopie van de live site"
 [ -e "$KOPIE" ] && stop "de map bestaat al: $KOPIE"
@@ -62,12 +63,8 @@ if [ -n "$NA_KERST" ]; then
     || stop "de kerstkorting is voorbij maar staat nog op de live site. Eerst m61-kerst-weg-2312.md deel A. Plekken: $LOG"
 fi
 
-# de uitgangstekst van d57-gidsen.patch klaarleggen, zodat samenvoegen kan als de live site daarna is veranderd
-if heeft gidsen; then
-  (export GIT_INDEX_FILE=$KOPIE.idx; g read-tree $MAAKBASIS && g apply --cached "$R/d57-japans.patch") > /dev/null 2>&1; rm -f "$KOPIE.idx"
-fi
 SITEMAP=()
-for p in partner-ja partner-nee cijfers japans gidsen uitgave hulp; do
+for p in partner-ja partner-nee japans gidsen bind uitgave hulp; do
   heeft $p || continue
   stap "2 $p erop zetten"
   grep -qsF -- "${KENMERK[$p]#*|}" "$KOPIE/${KENMERK[$p]%%|*}" && stop "$p staat al op de live site; laat dit onderdeel weg"
@@ -79,12 +76,8 @@ for p in partner-ja partner-nee cijfers japans gidsen uitgave hulp; do
   F=$R/${BESTAND[$p]}
   if [ $p = hulp ]; then grep -q "zip, 0\.1\.15" "$KOPIE/click-joints/index.html" || stop "de hulppagina hoort bij 0.1.15, en die staat nog niet op de site. Kies: uitgave hulp"; fi
   if ! g apply --index --exclude=sitemap.xml "$F" 2> "$LOG"; then
-    FOUTREGEL=$(grep -m1 error "$LOG")
-    [ $p = cijfers ] && [ ! -f "$KOPIE/partners/index.html" ] && stop "cijfers past alleen op de partnerpagina. Kies: partner-ja cijfers (of partner-nee cijfers)"
     [ $p = gidsen ] && [ ! -f "$KOPIE/ja/click-joints/free/index.html" ] && stop "gidsen past alleen na japans. Kies: japans gidsen"
-    # de live site is intussen veranderd: samenvoegen zoals git dat bij een merge doet, en stoppen zodra twee mensen dezelfde regel wijzigden
-    g apply --3way --exclude=sitemap.xml "$F" > "$LOG" 2>&1 || stop "de patch past niet meer op de live site: $FOUTREGEL. Botst: $(g diff --name-only --diff-filter=U | tr '\n' ' ')"
-    echo "   LET OP: de live site was hier veranderd, samengevoegd zonder botsing. Lees na: ${FOUTREGEL#error: patch failed: }"
+    stop "$p past niet meer op de live site (${BASIS:0:7}): $(grep error: "$LOG" | grep -o "[^ ]*html:[0-9][0-9]*" | tr '\n' ' ')is daar veranderd. Laat de patch opnieuw maken"
   fi
   SITEMAP+=("$F")
 done
@@ -103,7 +96,7 @@ stap "4 sitemap: nieuwe pagina's erbij, datums op $DAG"
 python "$R/d57-controle.py" sitemap "$KOPIE" "$BASIS" "$DAG" ${SITEMAP[@]+"${SITEMAP[@]}"} || stop "sitemap klopt niet, zie de regel hierboven"
 g add sitemap.xml || stop "git add"
 
-stap "5 links, ankers, dubbele id's en sitemap"
+stap "5 links, ankers, dubbele id's, sitemap en eerlijke testcijfers"
 python "$R/d57-controle.py" links "$KOPIE" "$BASIS" || stop "er zijn nieuwe fouten in links of pagina's, zie hierboven"
 [ -z "$(g diff --name-only)$(g ls-files --others --exclude-standard)" ] || stop "er staan bestanden buiten de commit: $(g status --short | head -3)"
 
@@ -121,7 +114,8 @@ TREE=$(g write-tree) && PROEFCOMMIT=$(g commit-tree "$TREE" -p "$BASIS" -m proef
 echo "   goed"
 
 stap "8 commit klaarzetten"
-g commit -q -m "Site:${KEUS% }" || stop "git commit"
+TITEL="Site:${KEUS% }"; heeft uitgave && TITEL="Gratis Click Joints 0.1.15"   # d47 zoekt deze titel op bij terugdraaien
+g commit -q -m "$TITEL" || stop "git commit"
 STAP="8 (de commit bestaat al, wel nakijken)"
 [ "$(g rev-parse HEAD^)" = "$BASIS" ] && [ "$(g rev-parse 'HEAD^{tree}')" = "$TREE" ] && [ -z "$(g status --porcelain)" ] || { echo "FOUT: commit is niet wat er gekeurd is; niet pushen"; exit 1; }
 g --no-pager show --stat --format='   %h %s' HEAD
