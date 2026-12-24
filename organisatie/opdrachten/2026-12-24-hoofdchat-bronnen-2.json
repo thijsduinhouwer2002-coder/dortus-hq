@@ -1,1 +1,11 @@
-{"workflow": "bronnen.yml", "invoer": {}, "van": "hoofdchat", "waarom": "Meter met de nieuwe gratis pagina en alle dagen op sessie"}
+{
+  "workflow": "bronnen.yml",
+  "invoer": {},
+  "van": "hoofdchat",
+  "waarom": "Meter met de nieuwe gratis pagina en alle dagen op sessie",
+  "uitslag": {
+    "run_id": 51519979807,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51519979807",
+    "gestart": "2026-12-24T05:42:20Z"
+  }
+}
