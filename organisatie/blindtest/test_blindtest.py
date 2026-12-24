@@ -12,6 +12,9 @@ class Test(unittest.TestCase):
         with self.assertRaises(ValueError):
             b.lees_antwoord('{"ranking":["A","A","B","C"]}')
 
+    def test_zonder_streepje(self):
+        self.assertEqual(b.zonder_streepje("a problem\u2014making it\nx \u2014 y"), "a problem, making it\nx, y")
+
     def test_plek(self):
         self.assertEqual(b.plek_van(["C", "A", "D", "B"], "A"), 2)
 

@@ -1,0 +1,54 @@
+[
+ [
+  "haak",
+  "This helmet is thirty-six centimeters tall. Too big for a small printer in one piece. So let's split it into parts that fit, with pins, in Blender."
+ ],
+ [
+  "bed",
+  "This box is the print space of a Bambu Lab A1 mini. Eighteen centimeters on every side. The helmet is twice as tall."
+ ],
+ [
+  "tab",
+  "We're using Click Cuts, our add-on for Blender. Press N, and open its tab."
+ ],
+ [
+  "printer",
+  "Pick your printer. Not in the list? Then type in the size of your bed."
+ ],
+ [
+  "klik",
+  "Click the helmet, and then click Split to fit."
+ ],
+ [
+  "klaar",
+  "That's it. Twelve parts, and every one fits the bed. You didn't have to place a single cut."
+ ],
+ [
+  "blokje",
+  "Now look inside. The wall of this helmet is only four millimeters thick. That's too thin for a pin. So Click Cuts adds small round blocks on the inside, with the pin holes in there. The pins line the parts up while you glue. And from the outside, you only see the seam."
+ ],
+ [
+  "lijm",
+  "Two small joints have no room for a pin at all. The panel tells you which ones, so you know where to use only glue."
+ ],
+ [
+  "groter",
+  "Got a bigger printer? Pick it, and click Split to fit again."
+ ],
+ [
+  "vier",
+  "On a Bambu Lab A1, the same helmet is only four parts."
+ ],
+ [
+  "proef",
+  "Every printer is a little different. So print the small fit test first. It shows you how tight your pins should be."
+ ],
+ [
+  "export",
+  "Then click Export parts. You get one STL file for every part, plus the pins."
+ ],
+ [
+  "eind",
+  "So, pick your printer, click once, and print it in parts. Click Cuts works in Blender four point five and newer. The link is below."
+ ]
+]
