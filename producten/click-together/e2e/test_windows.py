@@ -87,7 +87,7 @@ sc.collection.objects.link(licht)
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam'))
 sc.collection.objects.link(cam)
 sc.camera = cam
-for pose in ('handshake', 'highfive', 'handhold', 'punch', 'hug'):
+for pose in [i.identifier for i in s.bl_rna.properties['pose'].enum_items if i.identifier != 'shoulder']:
     s.pose = pose
     n = (len(bpy.data.objects), len(bpy.data.meshes))
     t = time.time()

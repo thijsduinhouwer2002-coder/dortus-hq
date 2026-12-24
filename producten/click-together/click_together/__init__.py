@@ -13,11 +13,16 @@ POSE_ITEMS = [
     ('highfive', 'High Five', 'Both right hands up, palms together'),
     ('handhold', 'Holding Hands', 'Side by side, hand in hand'),
     ('punch', 'Caught Punch', 'The first character punches, the second catches the fist'),
+    # direct-only >
     ('hug', 'Hug (test)', 'Arms around each other. Goes wrong about half of the time'),
     ('shoulder', 'Arm on Shoulder (test)', 'Side by side. Goes wrong about half of the time'),
+    # < direct-only
 ]
 STATUS = {'progress': -1}     # percent while working, -1 when idle. Not saved in the file
+HELP = 'https://dortus.com/touch/help/?utm_source=addon-extensions&utm_medium=panel'
+# direct-only >
 FEEDBACK = 'https://dortus.com/touch/?utm_source=addon&utm_medium=panel'
+# < direct-only
 
 
 def is_armature(self, obj):
@@ -307,8 +312,11 @@ class CLICKTOGETHER_PT_panel(bpy.types.Panel):
             for k, line in enumerate(textwrap.wrap(s.result, width)):
                 box.label(text=line, icon=('CHECKMARK' if s.good else 'ERROR') if k == 0 else 'BLANK1')
         col.separator()
+        # direct-only >
         col.label(text='Free early version')
         col.operator('wm.url_open', text='Tell Us What You Miss', icon='URL').url = FEEDBACK
+        # < direct-only
+        col.operator('wm.url_open', text='Help and Problems (opens browser)', icon='URL').url = HELP
 
 
 CLASSES = (Settings, CLICKTOGETHER_OT_use_selected, CLICKTOGETHER_OT_swap, CLICKTOGETHER_OT_touch,

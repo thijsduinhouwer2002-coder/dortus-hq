@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 env:
-  BRON: producten/click-together/click_together          # map met blender_manifest.toml
+  MAAK: producten/click-together/maak_zips.py            # maakt de zip voor extensions.blender.org
   TEST: producten/click-together/e2e/test_windows.py     # krijgt na -- : <zip> <uitvoermap>; print "KLAAR 0 FOUT"
   ADDON: click_together
   TEST_SECONDEN: "900"
@@ -61,7 +61,8 @@ jobs:
         timeout-minutes: 5
         run: |
           "$BL" --version | head -1
-          "$BL" --command extension build --source-dir "$BRON" --output-filepath "$ZIP" 2>&1 | tee "$UIT/bouwen.log"
+          python "$MAAK" "$BL" "$UIT/zips" 2>&1 | tee "$UIT/bouwen.log"
+          cp "$UIT"/zips/extensions/$ADDON-*.zip "$ZIP"
           "$BL" --command extension validate "$ZIP" 2>&1 | tee -a "$UIT/bouwen.log"
           "$BL" --command extension install-file -r user_default -e "$ZIP" 2>&1 | tee "$UIT/installeren.log"
           # install-file eindigt ook bij een fout met 0, dus de uitvoer lezen. De regel "STATUS Installed" komt in 4.2 op

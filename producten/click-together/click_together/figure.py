@@ -205,6 +205,10 @@ def curves_of(obj):
             if bag.slot == ad.action_slot for c in bag.fcurves]
 
 
+def bone_path(name):
+    return 'pose.bones["%s"]' % bpy.utils.escape_identifier(name)
+
+
 def check_controls(arm, wanted):
     """Rigs that are steered by constraints or drivers would undo our pose."""
     chain = set()
@@ -219,7 +223,7 @@ def check_controls(arm, wanted):
     ad = arm.animation_data
     for d in (ad.drivers if ad else ()):
         for n in chain:
-            if d.data_path.startswith('pose.bones["%s"]' % n) and 'constraints' not in d.data_path:
+            if d.data_path.startswith(bone_path(n)) and 'constraints' not in d.data_path:
                 return n
     return None
 
@@ -725,8 +729,9 @@ class Figure:
             for path in ('location', turned.get(pb.rotation_mode, 'rotation_euler'), 'scale'):
                 pb.keyframe_insert(path, frame=frame, group=n)
         if still:
+            ours = tuple(bone_path(n) for n in names)
             for c in curves_of(s.arm):
-                if c.data_path.startswith('pose.bones["') and c.data_path.split('"')[1] in names:
+                if c.data_path.startswith(ours):
                     v = c.evaluate(frame)
                     for k in c.keyframe_points:
                         k.co[1] = k.handle_left[1] = k.handle_right[1] = v
