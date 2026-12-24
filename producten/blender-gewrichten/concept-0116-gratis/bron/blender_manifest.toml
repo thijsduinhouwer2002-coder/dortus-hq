@@ -1,0 +1,14 @@
+schema_version = "1.0.0"
+id = "click_joints"
+version = "0.1.16"
+name = "Click Joints"
+tagline = "Articulated, poseable 3D print figures: ball joints, bend range"
+maintainer = "Dortus <thijs@dortus.com>"
+type = "add-on"
+website = "https://dortus.com/click-joints/free/"
+tags = ["Mesh", "Modeling", "Sculpt"]
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+files = "Export the joint parts as STL or 3MF files"
