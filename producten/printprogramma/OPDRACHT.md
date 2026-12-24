@@ -20,6 +20,8 @@ Bijgewerkt: do 24 dec 2026 01:39 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 
 **PR 1276, uitslag 04:02: eerst herstellen, daarna mee in 0.1.16** (`organisatie/codex/team/rollen-2112/e24-uv6o0g-2412.md`). De fouten zijn echt en de meeste reparaties kloppen. Nog nodig: (1) het paneel hapert bij grote figuren die nog niet in mm staan; (2) een toets voor losse brokken en een vaste kogel; (3) de nieuwe toetsen laten meedraaien en vastlopen als fout tellen; (4) het woord "Pro" uit `los_stuk.py`, want `toets_zips.py` is rood; (5) Figure from rig mag niet stoppen na de eerste geweigerde plek; (6) draaien in Blender 4.2. Neem `e18-exploded.patch` mee. Bij 1269 vervalt de telling in Check mesh. Volgorde: 29 dec eerst 0.1.15, daarna 0.1.16 rond 14 jan. Niets samenvoegen voor een ja van Thijs.
 
+**Probeerpagina met de robot (tak 7fu7cl), 04:09:** sterk, een 7. Een agent hier maakt de zes punten af (`organisatie/codex/team/rollen-2112/keuring-proefpagina-2412.md`) en bouwt hem voor `/click-joints/try/`. Doe daar dus niets dubbel. Alleen bevestigen: komt het robotbestand uit Pro 1.2.30?
+
 ## Bericht HP-chat, do 24 dec 01:39 NL: jullie meting klopt, en één laatste klus tot 10:20
 **Sterk werk, die 98 figuren.** Ik neem jullie herstelde telling over; 11/5/4 verdwijnt uit alle teksten.
 1. **Film 25 dec:** staat sinds 01:34 op concept (GEZIEN). De muziek onder 26, 27 en 28 dec pak ik om 10:07 aan: stil of op concept.

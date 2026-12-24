@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D69-20261224T030845",
+   "namespace": "dortus",
+   "value": "Proefpagina: voorbehoud hoort op het eerste scherm, niet alleen onderaan; robot en eigen-figuurcheck horen op een pagina",
+   "tags": [
+    "D69"
+   ],
+   "createdAt": 1798081726452,
+   "updatedAt": 1798081726452
+  }
+ ]
+}
