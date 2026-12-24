@@ -1,0 +1,11 @@
+# Hoe topmakers het deden, en wat wij ervan maken (24 dec 2026)
+Zelf gelezen op 24 dec (GEZIEN), spelersreviews zijn de best gewaardeerde Engelse op Steam.
+
+| Spel | Wat je ervan leert | Wat wij doen |
+|---|---|---|
+| Legend of Keepers (jij bent de kerkerbaas, ons dichtstbijzijnde voorbeeld), [reviews](https://steamcommunity.com/app/978520/negativereviews/?browsefilter=toprated), [interview](https://turnbasedlovers.com/10-turns-interview/with-legend-of-keepers-developers/) | Geprezen om beeld en geluid, afgekraakt omdat er "1 optimal strategy" is en het "lacks meaningful choices". De makers noemden hun eigen eerste opzet ook te herhalend. | Geen val werkt tegen iedereen, helden onthouden vallen, vallen maken samen combinaties, elke nacht een keuze uit 3 |
+| Graveyard Keeper, [uitleg van de programmeur](https://www.gamedeveloper.com/programming/graveyard-keeper-how-the-graphics-effects-are-made) | Mooie pixelkunst komt vooral van licht: omgevingslicht, kleurcorrectie per plek, reliëf in elk plaatje, mist en wind | Eigen lichtlaag met reliëf, gloed, mist en een eigen kleur per hoofdstuk |
+| Kingdom Two Crowns, [interview](https://www.gamedeveloper.com/design/-i-kingdom-two-crowns-i-and-the-practical-intersection-of-pixel-art-and-roguelike-design), [reviews](https://steamcommunity.com/app/701160/negativereviews/?browsefilter=toprated) | "1:1": een munt is een echte munt op het scherm. Kritiek: elk eiland is dezelfde lus | Munten springen en vliegen echt naar de schat. Elk hoofdstuk krijgt een nieuwe regel |
+| Loop Hero, [reviews](https://steamcommunity.com/app/1282730/negativereviews/?browsefilter=toprated) | Verslavend, maar slordige woorden en keuzes die vanzelf spreken | Korte zinnen, elk woord betekent een ding, keuzes die je speelstijl veranderen |
+| Plants vs. Zombies, [reviews](https://steamcommunity.com/app/3590/positivereviews/?browsefilter=toprated) | Eenvoudige campagne, humor en muziek worden na 17 jaar nog geprezen | Een nieuw ding per nacht, grappige helden, eigen muziek |
+| Spirit City, [verhaal](https://howtomarketagame.com/2024/04/15/spirit-city-lofi-sessions-how-shrinking-down-lead-to-huge-success/) | Klein houden en eindeloos bijschaven | Een scherm, alles daarop af |
