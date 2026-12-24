@@ -26,7 +26,7 @@ void main(){vec2 d=A.xy-pos;float r=dot(d,d)/(A.z*A.z);if(r>1.)discard;float f=(
 float out1=max(band.x-pos.y,pos.y-band.y);f*=mix(1.,.16,smoothstep(0.,16.,out1));
 if(relief>0.){vec2 n=texture(nrm,pos/vec2(640.,360.)).xy*2.-1.;float k=dot(n,normalize(d+vec2(.01)))*smoothstep(0.,.02,r);f*=clamp(1.+relief*k*1.5,.3,2.4);}
 o=vec4(B.rgb*A.w*f*K,1.);}`
-  const COMP = `in vec2 uv;out vec4 o;uniform sampler2D scene,emi,light;uniform vec3 amb,sky,fogc;uniform float t,K,hi,water,dust;
+  const COMP = `in vec2 uv;out vec4 o;uniform sampler2D scene,emi,light;uniform vec3 amb,sky,fogc;uniform float t,K,hi,water,dust;uniform vec3 pud[6];
 const vec2 S=vec2(640.,360.);
 float bayer(ivec2 p){int x=p.x&3,y=p.y&3;int v=((x^y)&1)*8+(y&1)*4+(((x^y)>>1)&1)*2+((y>>1)&1);return (float(v)+.5)/16.;}
 float hash(vec2 p){p=fract(p*vec2(.1031,.1130));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
@@ -41,7 +41,11 @@ void main(){vec2 p=floor(gl_FragCoord.xy);vec2 off=vec2(0.);
 if(hi>0.&&p.y>92.){vec3 a=texture(emi,(p+vec2(.5,8.5))/S).rgb+texture(emi,(p+vec2(.5,17.5))/S).rgb*.7;float w=clamp(a.r-a.b*1.4-.45,0.,1.);
 off.x=floor(sin(p.y*.55-t*9.+p.x*.08)*w*1.6+.5);}
 vec3 c=lit(p,off);vec4 e=texelFetch(emi,ivec2(p),0);
-if(hi>0.&&p.y>306.){float d=p.y-306.,rip=sin(p.y*1.1+t*1.7)*.8+sin(p.y*.45-t*2.3+p.x*.02)*1.2;
+// voorgrond staat als bijna zwart in emi: die spiegelt niet
+bool fg=e.a>.99&&max(e.r,max(e.g,e.b))<.045;
+if(hi>0.&&p.x<486.&&p.y>=159.&&p.y<302.){for(int i=0;i<6;i++){vec3 q=pud[i];float d=p.y-q.y;if(d<0.||d>4.||q.z<=0.)continue;float w=abs(p.x-q.x)/(q.z-abs(d-2.)*2.5);if(w<1.){
+vec2 r=vec2(p.x+floor(sin(d*2.+t*2.+p.x*.3)*.8+.5),q.y-2.-d*4.);vec3 m=lit(r,vec2(0.))+texelFetch(emi,ivec2(r),0).rgb*.9;c=mix(c*.55,m*vec3(.85,.95,1.1)+fogc*.06,.72)+(d<1.?.10:0.)*(fogc+.3);}}}
+if(hi>0.&&p.y>306.&&!fg){float d=p.y-306.,rip=sin(p.y*1.1+t*1.7)*.8+sin(p.y*.45-t*2.3+p.x*.02)*1.2;
 vec2 r=vec2(p.x+floor(rip*(.6+d*.07)+.5),306.-d*1.5);vec3 m=lit(r,vec2(0.))+texelFetch(emi,ivec2(clamp(r,vec2(0.),S-1.)),0).rgb*.9;
 float g=smoothstep(.93,1.,sin(p.x*.11+sin(p.y*.8+t*.9)*2.5+t*.4)*sin(p.y*1.7-t*.8))*(1.-d/60.);
 c=mix(c,m*mix(vec3(.75,.85,1.),fogc+.45,.35),water*(1.-d*.009))+(amb+m*.6)*g*.35*water;}
@@ -71,12 +75,12 @@ float air=1.-smoothstep(84.,98.,p.y);
 float sh=smoothstep(34.,42.,p.x-(p.y-92.)*.05)*(1.-smoothstep(58.,70.,p.x-(p.y-92.)*.05))*smoothstep(86.,96.,p.y)*(1.-smoothstep(110.,270.,p.y))*(.5+m*.6);
 col+=(sky*.6+vec3(.12,.16,.26))*(r*air*.22+sh*.2)*rays;}
 o=vec4(col*K,al);}`
-  const FINAL = `in vec2 uv;out vec4 o;uniform sampler2D comp,bloomT,mist;uniform vec2 res,shake;uniform vec3 grade,flashC,fogc,wave;uniform float K,bloom,hi,sat,con,vig,flash,t;
+  const FINAL = `in vec2 uv;out vec4 o;uniform sampler2D comp,bloomT,mist;uniform vec2 res,shake;uniform vec3 grade,flashC,fogc,wave;uniform float K,bloom,hi,sat,con,vig,flash,t;uniform vec3 cam;
 const vec2 S=vec2(640.,360.);
-void main(){vec2 u=vec2(uv.x,1.-uv.y);vec2 c0=u-.5;vec2 p=u*S+shake;
+void main(){vec2 u=vec2(uv.x,1.-uv.y);vec2 c0=u-.5;vec2 p=cam.yz+(u*S-cam.yz)/cam.x+shake;
 if(wave.z>=0.){vec2 d=p-wave.xy;float l=length(d),r=wave.z*300.,w=1.-smoothstep(0.,26.,abs(l-r));p-=d/max(l,1.)*w*9.*(1.-wave.z)*(1.-wave.z);}
 // scherpe pixels met een randje van precies een schermpixel
-vec2 s=max(res/S,vec2(1.)),i=floor(p-.5),f=clamp((p-.5-i-.5)*s+.5,0.,1.),k=(i+f+.5)/S;
+vec2 s=max(res/S*cam.x,vec2(1.)),i=floor(p-.5),f=clamp((p-.5-i-.5)*s+.5,0.,1.),k=(i+f+.5)/S;
 vec4 a=texture(comp,k);vec3 c=a.rgb/K;vec2 pu=p/S;
 if(hi>0.){vec4 m=texture(mist,pu);float q=1.-.65*a.a;c=c*(1.-m.a*q)+m.rgb/K*q;}
 c+=texture(bloomT,pu).rgb/K*bloom;
@@ -148,7 +152,7 @@ float n=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
   const run = (pr, to, tex, uni, blend, n) => {
     gl.useProgram(pr.p); gl.bindFramebuffer(gl.FRAMEBUFFER, to ? to.f : null); gl.viewport(0, 0, to ? to.w : canvas.width, to ? to.h : canvas.height)
     for (const k in tex) if (k in pr.samplers) { gl.activeTexture(gl.TEXTURE0 + pr.samplers[k]); gl.bindTexture(gl.TEXTURE_2D, tex[k]) }
-    for (const k in uni) { const l = pr.u[k], v = uni[k]; if (l) { if (typeof v === 'number') gl.uniform1f(l, v); else if (v.length === 2) gl.uniform2f(l, v[0], v[1]); else gl.uniform3f(l, v[0], v[1], v[2]) } }
+    for (const k in uni) { const l = pr.u[k], v = uni[k]; if (l) { if (typeof v === 'number') gl.uniform1f(l, v); else if (v.length === 2) gl.uniform2f(l, v[0], v[1]); else if (v.length > 3) gl.uniform3fv(l, v); else gl.uniform3f(l, v[0], v[1], v[2]) } }
     if (blend) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE) } else gl.disable(gl.BLEND)
     if (n === undefined) gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); else { gl.clear(gl.COLOR_BUFFER_BIT); if (n) gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n) }
   }
@@ -157,15 +161,31 @@ float n=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
   const MOON = { crypt: [446, 31], fungal: [236, 22], frost: [566, 20], forge: [440, 30], moon: [404, 50] } // waar 20-sky.js de maan tekent
   const grey = (c, k, m) => { const l = c[0] * .3 + c[1] * .55 + c[2] * .15; return c.map(v => H.lerp(v, l, k) * m) }
   let env = null, envT = 0
+  // sfeer per moment: voorbereiden warm en rustig, nacht koeler en donkerder, baasnacht een eigen kleur, twist 'dark' echt donker
+  const BOSS = { crypt: [1.08, .97, .90], fungal: [1.05, .91, 1.12], frost: [.90, 1.01, 1.12], forge: [1.13, .93, .86], moon: [1.10, .91, 1.08] }, mood = { night: 0, dark: 0, boss: 0 }, puds = new Float32Array(18)
+  const tint = src => {
+    const S = H.S, ph = S?.phase, live = ph === 'night', b = H.biome(), warm = ph === 'prep' ? 1 : 0, boss = S && (live || ph === 'prep') && (S.info?.boss || (S.heroes || []).some(h => h.boss)) ? (live ? 1 : .35) : 0
+    const k = manual ? 1 : .035; mood.night += ((live ? 1 : 0) - mood.night) * k; mood.dark += ((live && S.info?.twist?.id === 'dark' ? 1 : 0) - mood.dark) * k; mood.boss += (boss - mood.boss) * k
+    if (H.wereld) Object.assign(H.wereld.mood, mood)
+    if (ph !== 'prep' && ph !== 'night') return
+    const n = mood.night, g = BOSS[b], a = src.ambient, q = [1.10 - n * .24, 1.0 - n * .15, .90 + n * .04]
+    for (let i = 0; i < 3; i++) { a[i] = a[i] * q[i] * (1 - mood.dark * .80); src.sky[i] = src.sky[i] * (1.03 - n * .13 + (i === 2 ? n * .05 : 0)) * (1 - mood.dark * .35); src.grade = src.grade.slice(); src.grade[i] *= H.lerp(warm ? [1.03, 1, .95][i] : [.985, .995, 1.02][i], g[i], mood.boss) }
+    src.floor = (src.floor - .035 * n) * (1 - mood.dark * .82); src.vignette += .10 * n + .10 * mood.boss + mood.dark * .1; src.rays *= 1 + .4 * mood.boss
+  }
   const readEnv = () => {
     const e = H.env, k = !env || manual ? 1 : 1 - Math.exp(-Math.min(.2, Math.max(0, H.t - envT)) * 2.5); envT = H.t
-    const src = { ambient: grey(e.ambient || [.3, .27, .42], .4, .88), sky: e.sky || [1, 1, 1], fog: grey(e.fog || [.3, .2, .5], .25, .9), grade: e.grade || [1, 1, 1], moon: e.moon ? [e.moon.x, e.moon.y] : MOON[H.biome()] || [500, 30], fogAmt: e.fogAmt ?? .15 }
+    const src = { ambient: grey(e.ambient || [.3, .27, .42], .4, .88), sky: (e.sky || [1, 1, 1]).slice(), fog: grey(e.fog || [.3, .2, .5], .25, .9), grade: e.grade || [1, 1, 1], moon: e.moon ? [e.moon.x, e.moon.y] : MOON[H.biome()] || [500, 30], fogAmt: e.fogAmt ?? .15 }
     for (const n in DEF) src[n] = e[n] ?? DEF[n]
+    tint(src)
     // ondergrens: het mag donker zijn, maar je ziet altijd wie er loopt
     const lum = src.ambient[0] * .3 + src.ambient[1] * .55 + src.ambient[2] * .15, up = Math.max(1, src.floor / Math.max(.02, lum)); src.ambient = src.ambient.map(v => v * up)
     if (!env) { env = src; return }
     for (const n in src) { const v = src[n]; if (typeof v === 'number') env[n] = H.lerp(env[n], v, k); else for (let i = 0; i < v.length; i++) env[n][i] = H.lerp(env[n][i], v[i], k) }
   }
+  // camera: H.gl.punch(x, y, zoom, duur) zoomt heel even in rond een punt. Wie H.camera.zoom zelf zet krijgt hetzelfde: hij zakt vanzelf terug naar 1
+  const eye = { z: 1, x: 320, y: 180, t: 0, d: 1, k: 1, last: 0 }
+  const punch = (x, y, k = 1.05, d = .5) => { if (!H.opts.shake || H.S?.phase === 'prep') return; if (eye.t < eye.d && eye.k > k + .01) return; Object.assign(eye, { t: 0, d, k: Math.min(1.08, k) }); H.camera.px = H.clamp(x, 60, 580) - 320; H.camera.py = H.clamp(y, 50, 310) - 180 }
+  const look = () => { const c = H.camera, dt = H.clamp(H.t - eye.last, 0, .1); eye.last = H.t; if (eye.t < eye.d) { eye.t += dt; const u = Math.min(1, eye.t / eye.d); c.zoom = 1 + (eye.k - 1) * (u < .18 ? H.ease(u / .18) : 1 - H.ease((u - .18) / .82)) } else if (c.zoom > 1.0005) c.zoom = 1 + (c.zoom - 1) * Math.exp(-dt * 5); else c.zoom = 1; return H.clamp(c.zoom || 1, 1, 1.12) }
   const lights = []
   let own = 0 // vullichtjes tellen niet mee in de mist
   const gather = () => { // eigen lichten plus een zacht vullichtje op elke held en op Gloop
@@ -176,8 +196,9 @@ float n=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
       let have = 0; for (let i = 0; i < n; i++) { const l = lights[i], q = ((l.x - x) ** 2 + (l.y - y) ** 2) / (l.r * l.r); if (q < 1) have += l.power * (1 - q) ** 2 / (1 + 2.2 * q) * Math.max(l.col[0], l.col[1], l.col[2]) }
       p *= 1 - H.clamp(have * 1.1, 0, .75); if (lights.length < MAX) lights.push({ x, y, r, col: [1, .9, .76], power: p })
     }
-    if (S.gloop && S.phase !== 'title') fill(S.gloop.x, S.gloop.y - 18, 60, .5)
-    for (const h of S.heroes || []) if (h.state !== 'eaten' && h.y > 96) fill(h.x, h.y - 13, h.boss ? 54 : 36, .9)
+    const dk = mood.dark
+    if (S.gloop && S.phase !== 'title') { fill(S.gloop.x, S.gloop.y - 18, 60, .5); if (S.phase === 'prep' || S.phase === 'night') lights.push({ x: S.gloop.x, y: S.gloop.y - 16, r: (S.gloop.home ? 58 : 74) + dk * 34, col: [.42, 1, .62], power: (S.gloop.home ? .16 : .30) + dk * .62 + Math.sin(H.t * 2.2) * .04 }) }
+    for (const h of S.heroes || []) if (h.state !== 'eaten' && h.y > 96) fill(h.x, h.y - 13, (h.boss ? 54 : 36) * (1 - dk * .35), h.boss ? 1 : 1 - dk * .62)
     return lights
   }
 
@@ -212,20 +233,21 @@ float n=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
     const n = Math.min(MAX, ls.length)
     for (let i = 0; i < n; i++) { const l = ls[i]; buf.set([l.x, l.y, l.r, l.power, l.col[0], l.col[1], l.col[2], 0], i * 8) }
     gl.bindBuffer(gl.ARRAY_BUFFER, inst); if (n) gl.bufferSubData(gl.ARRAY_BUFFER, 0, buf, 0, n * 8)
+    puds.fill(0); if (hi && H.env.puddles && H.S && H.S.phase !== 'intro') { const n = (H.S.lanesOpen || 1) * 2; for (let i = 0; i < n; i++) puds.set(H.env.puddles[i], i * 3) }
     if (hi) run(P.relief, F.nrm, { scene: T.scene }, {})
     run(P.light, F.light, { nrm: F.nrm.t }, { relief: hi * env.relief, K, grow: 1 }, true, n)
     if (hi) run(P.light, F.glow, { nrm: F.nrm.t }, { relief: 0, K, grow: 1.15 }, true, Math.min(n, own))
-    run(P.comp, F.comp, { scene: T.scene, emi: T.emi, light: F.light.t }, { amb: env.ambient, sky: env.sky, fogc: env.fog, t, K, hi, water: env.water, dust: hi * env.dust })
+    run(P.comp, F.comp, { scene: T.scene, emi: T.emi, light: F.light.t }, { amb: env.ambient, sky: env.sky, fogc: env.fog, t, K, hi, 'pud[0]': puds, water: env.water, dust: hi * env.dust })
     // gloed: verkleinen en weer opstapelen
     const b = F.b, m = low ? 3 : 4
     run(P.bright, b[0], { comp: F.comp.t, emi: T.emi }, { K })
     for (let i = 1; i < m; i++) run(P.down, b[i], { src: b[i - 1].t }, { px: [1 / b[i - 1].w, 1 / b[i - 1].h] })
     for (let i = m - 1; i > 0; i--) run(P.up, b[i - 1], { src: b[i].t }, { px: [1 / b[i].w, 1 / b[i].h], k: .85 }, true)
     if (hi) run(P.mist, F.mist, { noise: noiseTex, glow: F.glow.t }, { amb: env.ambient, sky: env.sky, fogc: env.fog, moon: env.moon, t, K, amt: env.fogAmt, rays: env.rays })
-    const s = H.opts.shake ? cam.shake : 0, w = cam.wave
+    const s = H.opts.shake ? cam.shake : 0, w = cam.wave, zm = look()
     run(P.final, null, { comp: F.comp.t, bloomT: b[0].t, mist: F.mist.t }, {
       res: [canvas.width, canvas.height], shake: [Math.sin(H.t * 71) * s * .8, Math.cos(H.t * 57) * s * .7], grade: env.grade, flashC: cam.flashCol || [1, 1, 1], fogc: env.fog,
-      wave: w ? [w.x, w.y, Math.min(1, w.t || 0)] : [0, 0, -1], K, bloom: env.bloom * .48, hi, sat: env.sat, con: env.contrast, vig: env.vignette, flash: Math.min(1, cam.flash || 0), t
+      wave: w ? [w.x, w.y, Math.min(1, w.t || 0)] : [0, 0, -1], K, bloom: env.bloom * .48, hi, cam: [zm, 320 + (cam.px || 0), 180 + (cam.py || 0)], sat: env.sat, con: env.contrast, vig: env.vignette, flash: Math.min(1, cam.flash || 0), t
     })
   }
 
@@ -262,8 +284,11 @@ float n=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
 
   const watchSize = () => { needSize = true; if (window.ResizeObserver) { ro = new ResizeObserver(() => { needSize = true }); ro.observe(canvas) } }
   H.gl = {
-    info,
+    info, punch,
     init(c) {
+      Object.assign(H.camera, { zoom: 1, px: 0, py: 0 })
+      H.on('bossSpawn', d => punch(d.h?.x ?? 60, (d.h?.y ?? 92) - 24, 1.08, 1.5)); H.on('bossDeath', d => punch(d.h?.x ?? 320, (d.h?.y ?? 200) - 24, 1.08, 1.1))
+      H.on('gloopHit', d => punch(d.x ?? H.S?.gloop?.x ?? 320, (d.y ?? 200) - 14, 1.045, .35)); H.on('slam', () => { const g = H.S?.gloop; if (g) punch(g.x, g.y - 14, 1.045, .4) }); H.on('combo', d => { if (d.n >= 5) punch(d.x ?? 320, d.y ?? 180, 1.04, .4) })
       canvas = c; addEventListener('resize', () => { needSize = true })
       if (!force2d) try { gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance', preserveDrawingBuffer: manual }) } catch (e) { gl = null }
       if (!gl) return start2d()

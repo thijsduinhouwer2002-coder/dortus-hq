@@ -1,4 +1,5 @@
 'use strict'
+/*WERKER*/
 // De tien vallen in pixelkunst. Alles wordt bij het laden een keer getekend (beelden per val, niveau en stand), daarna alleen gekopieerd.
 ;(() => {
   const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, min = Math.min, max = Math.max, floor = Math.floor, hyp = Math.hypot, cl = H.clamp, lerp = H.lerp
@@ -73,7 +74,9 @@
     shade (cx, cy, rx, ry, a) { const { w, h, ox, oy, d } = this; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4 + 3; if (!d[i] && ((x - ox + .5 - cx) / rx) ** 2 + ((y - oy + .5 - cy) / ry) ** 2 < 1) { d[i - 3] = 8; d[i - 2] = 5; d[i - 1] = 20; d[i] = 255 * a } } return this }
     bake (e = .15) { if (e) this.glow(e); const o = { c: null, e: null, ox: this.ox, oy: this.oy }, m = d => { const g = H.mk(this.w, this.h); g.putImageData(new ImageData(d, this.w, this.h), 0, 0); return g.canvas }; o.c = m(this.d); if (this.has) o.e = m(this.e); return o }
   }
-  const put = (g, em, f, x, y, a = 1) => { if (!f) return; x -= f.ox; y -= f.oy; if (a < 1) { g.globalAlpha = a; em.globalAlpha = a } g.drawImage(f.c, x, y); if (f.e) em.drawImage(f.e, x, y); if (a < 1) { g.globalAlpha = 1; em.globalAlpha = 1 } }
+  let DIMP = 0 // 1: de val herlaadt, dus dof en zonder eigen licht
+  const dimOf = f => { const g = H.mk(f.c.width, f.c.height); g.drawImage(f.c, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(30,22,60,.56)'; g.fillRect(0, 0, f.c.width, f.c.height); return g.canvas }
+  const put = (g, em, f, x, y, a = 1) => { if (!f) return; x -= f.ox; y -= f.oy; if (DIMP) { if (a < 1) g.globalAlpha = a; g.drawImage(f.dim ||= dimOf(f), x, y); g.globalAlpha = 1; return } if (a < 1) { g.globalAlpha = a; em.globalAlpha = a } g.drawImage(f.c, x, y); if (f.e) em.drawImage(f.e, x, y); if (a < 1) { g.globalAlpha = 1; em.globalAlpha = 1 } }
 
   // runen: 3 breed, 4 hoog
   const RUN = ['101111010010', '111100110001', '010101111010', '110011010111', '101010101111', '011110010110']
@@ -361,6 +364,8 @@
   const SP = {}, ART = {}, IC = {}
   const shared = () => {
     SP.bar = [1, 2, 3].map(l => many(7, (p, i) => { p.box(-6, 0, 12, 3, 'dark', 1); for (let k = 0; k < 5; k++) p.dot(-5 + k * 2, 1, i > k ? LV[l].g : 'dark', i > 5 ? 4 : 3, i > k ? .45 : 0, k < 4 ? 1 : 2, 1) }))
+    { const p = new G(); for (const [x, len, w, a] of [[-20, 24, 6, -.12], [20, 26, 6, .1], [-9, 38, 8, -.04], [9, 34, 8, .06], [0, 28, 9, 0]]) cryst(p, x, 1, len, w, a, .12); SP.ijs = p.bake(.1) }
+    { const p = new G(); p.poly([0, -9, 10, 8, -10, 8], 'red', (x, y) => y > 5 ? 2 : 3.6, 1, .8); p.poly([0, -4, 6, 6, -6, 6], 'gold', 4, 0, .9); p.dot(-1, -2, 'dark', 0, 0, 2, 4); p.dot(-1, 3, 'dark', 0, 0, 2, 2); SP.stuk = p.bake(.3) }
     SP.gl = many(5, (p, i) => { const s = [1, 2, 4, 2, 1][i]; for (let k = -s; k <= s; k++) { p.dot(k, 0, 'ice', 5 - abs(k) * .4, 1); p.dot(0, k, 'ice', 5 - abs(k) * .4, 1) } if (i === 2) for (const [a, b] of [[-1, -1], [1, 1], [-1, 1], [1, -1]]) p.dot(a, b, 'ice', 4, 1) })
   }
   const BAR = { spikes: [0, 0], spring: [4, 0], glue: null, fire: [-7, -1], frost: [0, 0], axe: [0, -50], mimic: [0, 0], tesla: [0, 0], portal: [0, 1], magnet: [0, -50] }
@@ -369,8 +374,24 @@
   // stand van een val: f = sec sinds afgaan, k = hoe ver herladen
   const st = tr => { const f = H.t - (tr.fired ?? -9), cd = tr.cd || 0, p = H.slotPos(tr.slot); return { f: f < 0 ? 99 : f, cd, rdy: cd <= 0, k: cd > 0 ? cl(1 - cd / (tr.cdMax || cd), 0, 1) : 1, x: p.x, y: p.y, t: H.t + tr.slot * .73, l: cl(tr.lvl || 1, 1, 3) } }
   const loop = (a, t, fps) => a[floor(t * fps) % a.length]
+  // meter op de vloerrand, voor elke val op dezelfde plek: donker en oranje = laden, vol en helder = klaar
+  const was = Array(15).fill(true), since = Array(15).fill(-9), RC = ['#38c8f0', '#d8fbff']
+  const bad = tr => (tr.cd || 0) <= 0 ? '' : tr.frozen > (tr.fired ?? -9) && tr.frozen >= (tr.broken || 0) ? 'ijs' : tr.broken > (tr.fired ?? -9) ? 'stuk' : ''
+  const meter = (g, em, tr, s) => {
+    const i = tr.slot, x = s.x - 23, y = s.y + (i > 9 ? -4 : 4), S = H.S, help = S?.gloop?.boost === i && !s.rdy && S.phase === 'night', b = bad(tr), T = H.t
+    if (s.rdy !== was[i]) { was[i] = s.rdy; since[i] = s.rdy ? T : -9 }
+    g.fillStyle = '#0d0920'; g.fillRect(x - 1, y - 1, 48, 6); em.globalCompositeOperation = 'destination-out'; em.fillStyle = '#000'; em.fillRect(x - 1, y - 1, 48, 6); em.globalCompositeOperation = 'source-over'
+    if (s.rdy) { const c = RC, p = cl(1 - (T - since[i]) / .45, 0, 1); em.fillStyle = c[0]; em.globalAlpha = .8 + .2 * sin(T * 3 + i); em.fillRect(x, y + 1, 46, 2); em.fillStyle = c[1]; em.fillRect(x, y, 3, 4); em.fillRect(x + 43, y, 3, 4); em.fillRect(x + 3, y + 1, 40, 1); em.globalAlpha = 1
+      if (p > 0) { em.fillStyle = '#ffffff'; em.globalAlpha = p; em.fillRect(x - 1, y - 1, 48, 6); const w = Math.round((1 - p) * 12); for (const k of [-1, 1]) for (let j = 0; j < 4; j++) em.fillRect(s.x + k * (24 + w) - 1, s.y - 4 - j * 9 - w, 2, 3); em.globalAlpha = 1; light(s, 0, -16, 60, GC[s.l], p) } return }
+    const w = Math.round(46 * s.k), c = b === 'ijs' ? ['#3f7ed8', '#c8f0ff'] : b === 'stuk' ? ['#c23030', '#ff9a78'] : help ? ['#3fd25a', '#e6ffb0'] : ['#a8501c', '#ff9a3a']
+    g.fillStyle = '#2c2148'; g.fillRect(x, y, 46, 4); em.fillStyle = c[0]; em.fillRect(x, y, w, 4); em.fillStyle = c[1]; em.fillRect(x, y, w, 1); em.fillRect(x + max(0, w - 2), y, 2, 4)
+    g.fillStyle = '#0d0920'; for (let k = 11; k < 46; k += 12) g.fillRect(x + k, y, 1, 4)
+    if (help) { const o = floor(T * 40) % 8; em.fillStyle = '#e6ffb0'; for (let k = o; k < w - 3; k += 8) { em.fillRect(x + k, y + 1, 2, 2) } // Gloop helpt: slijm stroomt naar de val
+      const G = S.gloop; for (let k = 0; k < 7; k++) { const u = (T * 1.7 + k / 7) % 1, X = lerp(G.x, s.x, u), Y = lerp(G.y - 12, s.y - 16, u) - sin(u * PI) * 13; em.fillStyle = k & 1 ? '#7dff6a' : '#e6ffb0'; em.fillRect(floor(X), floor(Y), 2, 2) } light(s, 0, -14, 46, [.45, 1, .4], .55 + .2 * sin(T * 12)) }
+    if (b === 'ijs') { put(g, em, SP.ijs, s.x, s.y, .82); light(s, 0, -16, 40, [.45, .8, 1], .4) }
+    if (b === 'stuk') { put(g, em, SP.stuk, s.x, s.y - 46 + Math.round(sin(T * 5) * 1.5)); const q = floor(T * 12); if (H.hash(q + i) > .45) { em.fillStyle = '#ffe28a'; for (let k = 0; k < 4; k++) em.fillRect(floor(s.x + (H.hash(q + k * 7) - .5) * 34), floor(s.y - 6 - H.hash(q * 3 + k) * 22), 1, 2) } }
+  }
   const extras = (g, em, tr, s) => {
-    const b = BAR[tr.type]; if (b) put(g, em, SP.bar[s.l - 1][s.rdy ? 6 : floor(s.k * 5.99)], s.x + b[0], s.y + b[1])
     if (s.rdy && s.f > .8) { const c = s.t % 2.6; if (c < .4) { const q = GL[tr.type]; put(g, em, SP.gl[floor(c / .08)], s.x + q[0] + (tr.type === 'spikes' ? floor(s.t / 2.6) % 3 * 9 : 0), s.y + q[1]) } }
   }
   const light = (s, dx, dy, r, c, p) => H.light(s.x + dx, s.y + dy, r, c, p)
@@ -446,14 +467,16 @@
     return p.bake(0).c
   }
 
-  const get = (type, l) => A[type] && (ART[type + l] ||= A[type](l))
+  const get = (type, l) => A[type] && (ART[type + l] ||= H.bakker ? H.bakker.get('trap', type + l) : A[type](l))
   H.trapart = {
-    init () { // in stukjes maken terwijl het titelscherm loopt; wat eerder nodig is wordt meteen gemaakt
-      shared(); const todo = []; for (let l = 1; l < 4; l++) for (const t of H.TRAPS) todo.push([t, l])
-      const next = () => { const q = todo.shift(); if (!q) return; get(...q); setTimeout(next, 30) }; setTimeout(next, 50)
+    init () { // 32-bakker.js maakt alles op een eigen draad; wat na 5 s nog mist (geen draad) komt hier in stukjes
+      shared(); if (H.q.has('manual')) return
+      const todo = []; for (let l = 1; l < 4; l++) for (const t of H.TRAPS) todo.push([t, l])
+      const next = () => { let q; do q = todo.shift(); while (q && (ART[q[0] + q[1]] || H.bakker?.has('trap', q[0] + q[1]))); if (!q) return; get(...q); setTimeout(next, 60) }; const wait = () => H.bakker?.info.bezig ? setTimeout(wait, 1000) : next(); setTimeout(wait, H.bakker ? 5000 : 50)
     },
-    draw (g, em, tr) { if (!SP.bar) shared(); const s = st(tr), q = get(tr.type, s.l); if (!q) return; DR[tr.type](g, em, s, q); if (tr.type !== 'axe' && !(s.f < .8 && tr.type === 'mimic')) extras(g, em, tr, s) },
-    drawFront (g, em, tr) { const s = st(tr), q = get(tr.type, s.l); if (!q) return; FR[tr.type]?.(g, em, s, q); if (tr.type === 'axe') extras(g, em, tr, s) },
+    bake (k) { return A[k.slice(0, -1)](+k.slice(-1)) },
+    draw (g, em, tr) { if (!SP.bar) shared(); const s = st(tr), q = get(tr.type, s.l); if (!q) return; DIMP = !s.rdy && s.f > .8 ? 1 : 0; try { DR[tr.type](g, em, s, q); if (tr.type !== 'axe' && !(s.f < .8 && tr.type === 'mimic')) extras(g, em, tr, s) } finally { DIMP = 0 } },
+    drawFront (g, em, tr) { const s = st(tr), q = get(tr.type, s.l); if (!q) return; DIMP = !s.rdy && s.f > .8 ? 1 : 0; try { FR[tr.type]?.(g, em, s, q); if (tr.type === 'axe') extras(g, em, tr, s) } finally { DIMP = 0 } meter(g, em, tr, s) },
     icon (type, lvl = 1) { const l = cl(lvl | 0, 1, 3); return IC[type + l] ||= icon(type, l) }
   }
 })()

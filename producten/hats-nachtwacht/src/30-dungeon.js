@@ -1,4 +1,5 @@
 'use strict'
+/*WERKER*/
 // Kerker: alles onder de grond. Stilstaand werk wordt per hoofdstuk een keer gebakken, bewegend werk is klein.
 ;(() => {
   const W = 640, Y0 = 92, HH = 268, L = H.LANES
@@ -61,13 +62,26 @@
   }
   const mapOf = r => { const m = {}; r.forEach((c, i) => { m[i] = c }); return m }
   // ---------- plattegrond ----------
-  const PIL = [94, 166, 238, 310, 382, 454], TORCH = [166, 310, 454], CX = 566
+  const CX = 566
+  // elke wereld heeft eigen bogen: [eerste vak, laatste vak], en een lijst vakken waar de achterwand open ligt (31-wereld.js tekent wat erachter zit)
+  const one = [[0, 0], [1, 1], [2, 2], [3, 3], [4, 4]]
+  const SPANS = {
+    crypt: [[[0, 0], [1, 1], [2, 3], [4, 4]], [[0, 0], [1, 1], [2, 3], [4, 4]], [[0, 0], [1, 1], [2, 3], [4, 4]]],
+    fungal: [[[0, 0], [1, 2], [3, 3], [4, 4]], [[0, 0], [1, 2], [3, 4]], [[0, 0], [1, 2], [3, 3], [4, 4]]],
+    frost: [[[0, 0], [1, 1], [2, 4]], [[0, 0], [1, 1], [2, 4]], [[0, 1], [2, 2], [3, 3], [4, 4]]],
+    forge: [[[0, 0], [1, 2], [3, 3], [4, 4]], [[0, 0], [1, 2], [3, 3], [4, 4]], [[0, 0], [1, 1], [2, 2], [3, 4]]],
+    moon: [[[0, 0], [1, 3], [4, 4]], [[0, 0], [1, 3], [4, 4]], [[0, 1], [2, 2], [3, 3], [4, 4]]]
+  }
+  const OPEN = { crypt: [[2, 3], [2, 3], [1, 2, 3]], fungal: [[1, 2], [1, 2, 3, 4], [1, 2]], frost: [[2, 3, 4], [2, 3, 4], [2, 3]], forge: [[1, 2, 4], [0, 1, 2, 3], [3, 4]], moon: [[1, 2, 3], [1, 2, 3], [0, 1, 4]] }
+  let SP = SPANS.crypt
+  const pilOf = l => [94, ...SP[l].map(q => 166 + 72 * q[1])]
+  const spanAt = (x, l) => SP[l].find(q => x >= 94 + 72 * q[0] && x < 166 + 72 * q[1]) || SP[l][SP[l].length - 1]
   const laneCeil = (x, l) => { // hoogste open y in gang l
     const y = L[l]
     if (x < 68 || x >= 488) return 999
     if (x < 74 || x >= 476) return y - 39
     if (x < 91 || x >= 457) return y - 41
-    const m = 130 + 72 * Math.floor((x - 94) / 72), t = Math.abs(x + .5 - m) / 33
+    const q = spanAt(x, l), m = 130 + 36 * (q[0] + q[1]), t = Math.abs(x + .5 - m) / (36 * (q[1] - q[0] + 1) - 3)
     if (t >= 1) return y - 32
     return Math.round(y - 32 - 15 * Math.pow(1 - Math.pow(t, 2.1), .55))
   }
@@ -91,7 +105,7 @@
       return d }
     return { m, out: dist(k => k && k < 4), inn: dist(k => !k) }
   }
-  let PLAN = null
+  const PLAN = {}
   // ---------- bakken ----------
   const SKULL = ['.23332.', '2344433', '3444443', '3004003', '3004003', '2340432', '.23232.', '.20202.']
   const FACE = { 0: BONE[0], 2: BONE[2], 3: BONE[3], 4: BONE[4] }
@@ -101,7 +115,7 @@
   const CHEST = ['.0000000000.', '012333333210', '023434444320', '012333333210', '055555555550', '011226622110', '022346643220', '022334433220', '011222222110', '000000000000']
   const CHESTO = ['.0000000000.', '011111111110', '01........10', '0..........0', '055555555550', '0..........0', '011111111110', '011222222110', '011111111110', '000000000000']
   function bake (name) {
-    const p = P[name], st = p.style, pl = PLAN ||= plan(), rnd = H.rng(77 + H.BIOMES.indexOf(name) * 131), seed = H.BIOMES.indexOf(name) * 211
+    const p = P[name], st = p.style, pl = (SP = SPANS[name], PLAN[name] ||= plan()), rnd = H.rng(77 + H.BIOMES.indexOf(name) * 131), seed = H.BIOMES.indexOf(name) * 211
     const b = new Buf(0, Y0, W, HH), e = new Buf(0, Y0, W, HH), A = { torches: [], drips: [], shrooms: [], glints: [], falls: [], moss: [] }
     const at = (x, y) => x < 0 || x >= W || y < Y0 || y >= 360 ? 0 : pl.m[(y - Y0) * W + x]
     // achterwand: rustig in het midden van elk vak, meer tekening bij pilaren en randen
@@ -131,13 +145,13 @@
     for (let y = Y0; y < 360; y++) for (let x = 0; x < W; x++) {
       const i = (y - Y0) * W + x, k = pl.m[i], o = pl.out[i], n = pl.inn[i]
       if (k === 1 || k === 3) {
-        const lane = k === 1, l = y < 162 ? 0 : y < 230 ? 1 : 2
-        const near = lane ? Math.min(...PIL.map(q => Math.abs(q - x))) : Math.min(Math.abs(x - 506), Math.abs(x - 632), 40)
+        const lane = k === 1, l = y < 162 ? 0 : y < 230 ? 1 : 2, hf = (lane ? L[l] : 296) - y
+        const near = lane ? Math.min(...pilOf(l).map(q => Math.abs(q - x))) : Math.min(Math.abs(x - 506), Math.abs(x - 632), 40)
         let det = H.clamp(1 - (near - 6) / 20, 0, 1) * .85 + H.clamp((vn(x / 21 + seed, y / 13) - .52) * 2.2, 0, .5); det = Math.max(det, H.clamp(1 - n / 9, 0, 1) * .8, .10)
         let v = wall(x, y, Math.min(1, det))
         const fl = lane ? L[l] : 296, h = fl - y; if (h < 9) v -= .015 * (9 - h) // rustig donker bij de voeten
         if (n < 3) v -= .30; else if (n < 5) v += .12; else if (n < 6) v -= .22; else if (n < 12) v -= (12 - n) * .022 // binnenboog en schaduw eronder
-        b.set(x, y, pick(p.wall, v, x, y, .35))
+        b.set(x, y, pick(p.wall, v, x, y, .35)); if (lane && hf < 36 && n > 5) b.mul(x, y, .84 + .16 * Math.max(0, hf - 24) / 12) // rustiger achter wie er loopt
         if (n >= 3 && n < 5 && ((x + y * 2) % 11 === 0)) b.mul(x, y, .8)
       } else if (k === 2) {
         let v = wall(x, y, .8) - .10; if (n < 2) v -= .4; else if (n < 5) v -= .16; b.set(x, y, pick(p.wall, v, x, y, .3))
@@ -149,8 +163,8 @@
         v = v * (.42 + .58 * near) + .02
         const wx = y > 105 && ((x > 88 && x < 460) || x > 490)
         if (wx && o <= 5.3 && y < 304) { // gemetselde rand langs bogen
-          let q; if (x > 490) q = Math.floor(Math.atan2(y - 176, x - CX) * 12.2); else { const bx = x < 94 ? 84 : x > 454 ? 465 : 130 + 72 * Math.floor((x - 94) / 72); q = Math.floor((x - bx) / 7 + 50) + (y > 160 ? 60 : 0) }
-          const qn = x > 490 ? Math.floor(Math.atan2(y - 176, x - 1 - CX) * 12.2) : Math.floor(((x - 1) - (x < 94 ? 84 : x > 454 ? 465 : 130 + 72 * Math.floor((x - 94) / 72))) / 7 + 50) + (y > 160 ? 60 : 0)
+          let q; if (x > 490) q = Math.floor(Math.atan2(y - 176, x - CX) * 12.2); else { const bx = x < 94 ? 84 : x > 454 ? 465 : 94; q = Math.floor((x - bx) / 7 + 50) + (y > 160 ? 60 : 0) }
+          const qn = x > 490 ? Math.floor(Math.atan2(y - 176, x - 1 - CX) * 12.2) : Math.floor(((x - 1) - (x < 94 ? 84 : x > 454 ? 465 : 94)) / 7 + 50) + (y > 160 ? 60 : 0)
           v = o < 1.5 ? .34 : o < 2.5 ? .60 : o < 4 ? .52 : .44; v += (h2(q, 3 + seed) - .5) * .18; if (q !== qn) v -= .3; if (o > 4.6) v = .04
           if (st === 'cobble') { const z = Math.sin(x * .32 + o * 1.4 + (y > 160 ? 2 : 0)); b.set(x, y, pick(p.trim, o > 4.6 ? 0 : o < 1.5 ? .15 : .36 + z * .22, x, y, .3)) } else if (st === 'marble' && o >= 2.5 && o < 4) b.set(x, y, GOLD[q !== qn ? 1 : 3]); else if (st === 'ice' && o >= 2.5 && o < 4.6) b.set(x, y, pick(p.trim, v + .28, x, y, .3)); else b.set(x, y, pick(p.trim, v, x, y, .3)); continue
         }
@@ -211,10 +225,12 @@
     // gangen
     for (let l = 0; l < 3; l++) {
       const f = L[l]
+      const PIL = pilOf(l), TORCH = PIL.filter((x, i) => i && (454 - x) / 72 % 2 === 0 || (x === 238 && !PIL.includes(166)) )
       for (const x of PIL) pillar(x - 4, f - 32, x === 94 ? f - 34 : f, 9)
       // vakken: om en om een rustig stuk en iets om naar te kijken, ingetogen van kleur
       const order = [[0, 1, 2, 3, 4], [2, 3, 1, 0, 4], [1, 4, 0, 2, 3]][l]
-      for (let c = 0; c < 5; c++) { const x = H.COLS[c], w = order[c]
+      for (let c = 0; c < 5; c++) { const x = H.COLS[c], w = OPEN[name][l].includes(c) ? -1 : order[c]
+        if (w < 0) continue
         if (w === 0) windowBar(x, f - 15)
         else if (w === 1) niche(x, f - 15, 8, 20, (X, F) => { if (st === 'brick') { b.spr(X - 7, F - 8, SKULL, FACE, .75); b.spr(X + 1, F - 8, SKULL, FACE, .75) } else if (st === 'cobble') { shroom(X - 3, F - 1, 4, l, 6); shroom(X + 4, F - 1, 3, l, 3) } else if (st === 'ice') { b.spr(X - 4, F - 9, URN, mapOf(p.trim), .8); b.spr(X - 4, F - 14, HAT, { 1: p.cloth[1], 2: p.cloth[2], 3: p.cloth[3] }, .9) } else if (st === 'plate') { for (let j = 0; j < 9; j++) for (let i = -7; i < 8; i++) if (h2(i + 9, j) > j * .11 - .1) { const q = p.water[j < 3 ? 3 : j < 6 ? 2 : 1]; b.set(X + i, F - 1 - (8 - j) + 0, q, .8); e.set(X + i, F - 1 - (8 - j), q, .35) } for (let i = -6; i < 8; i += 4) b.rect(X + i, F - 19, 1, 19, p.rock[0]) } else { for (let t = 0; t < 6.3; t += .1) { b.set(X + Math.cos(t) * 6, F - 9 + Math.sin(t) * 6, GOLD[3]); b.set(X + Math.cos(t) * 6 * .4, F - 9 + Math.sin(t) * 6, GOLD[2]) } b.set(X, F - 9, p.flame[3]); e.rect(X - 1, F - 10, 3, 3, p.flame[2], .7); b.rect(X - 3, F - 2, 7, 2, GOLD[1]) } })
         else if (w === 2) { banner(b, x, f - 38, 14, 22); if (l) web(x - 27, f - 38, 1, 9) }
@@ -245,8 +261,8 @@
       }
       // gruis en kleine spullen langs de vloer, alleen bij de pilaren
       for (const px of PIL) for (let q = 0; q < 7; q++) { const s = rnd(), x = px + Math.round((rnd() - .5) * 28), z = 1 + Math.round(rnd() * 2); if (Math.abs(x - px) < 6) continue; b.rect(x, f - z, z + 1, z, p.trim[s > .5 ? 2 : 1]); b.rect(x, f - z, z, 1, p.trim[3]) }
-      for (const [px, d] of [[238, 1], [382, -1]]) { if (st === 'brick') { b.spr(px + d * 11 - 3, f - 8, SKULL, FACE); b.spr(px - d * 13 - 3, f - 3, BONEROW, FACE) } else if (st === 'cobble') { shroom(px + d * 10, f - 1, 5, l); shroom(px + d * 16, f - 1, 3, l) ; shroom(px - d * 11, f - 1, 4, l) } else if (st === 'ice') crystal(px + d * 11, f - 1, 7, 1, .7); else if (st === 'plate') { b.spr(px + d * 13 - 6, f - 7, ['4444444444..', '.22222222333', '...1221.....', '...1221.....', '..122221....', '.12222221...', '000000000...'], mapOf(IRON)) } else crystal(px + d * 11, f - 1, 5, 1, .8) }
-      web(75, f - 38, 1, 8); if (st === 'brick') { web(475, f - 38, -1, 8); web(233, f - 38, -1, 10) }
+      for (const [px, d] of PIL.filter(x => x > 94 && x < 454).filter((x, i) => i % 2 === 0).map((x, i) => [x, i ? -1 : 1])) { if (st === 'brick') { b.spr(px + d * 11 - 3, f - 8, SKULL, FACE); b.spr(px - d * 13 - 3, f - 3, BONEROW, FACE) } else if (st === 'cobble') { shroom(px + d * 10, f - 1, 5, l); shroom(px + d * 16, f - 1, 3, l) ; shroom(px - d * 11, f - 1, 4, l) } else if (st === 'ice') crystal(px + d * 11, f - 1, 7, 1, .7); else if (st === 'plate') { b.spr(px + d * 13 - 6, f - 7, ['4444444444..', '.22222222333', '...1221.....', '...1221.....', '..122221....', '.12222221...', '000000000...'], mapOf(IRON)) } else crystal(px + d * 11, f - 1, 5, 1, .8) }
+      web(75, f - 38, 1, 8); if (st === 'brick') { web(475, f - 38, -1, 8); web(161, f - 38, -1, 10) }
       if (st === 'ice') for (let x = 98; x < 474; x++) { const c = laneCeil(x, l), n = Math.pow(vn(x / 2.6, l * 5), 3) * 10 | 0; for (let j = 0; j < n; j++) b.set(x, c + j, p.trim[j < n - 1 ? 4 : 5]) }
       if (st === 'cobble') for (let x = 98; x < 474; x++) { const c = laneCeil(x, l), n = vn(x / 5, l * 9) > .62 ? h2(x, l) * 12 | 0 : 0; if (x % 2) for (let j = 0; j < n; j++) b.set(x, c + j, p.floor[(j + x) % 3 ? 1 : 2]) }
       if (st === 'plate') A.falls.push({ x: 382 - l * 72 + 24, y: f - 40, h: 41, lane: l })
@@ -288,22 +304,29 @@
     A.drips.push({ x: 43, y: 100, b: 296, ph: 2, lane: -1 }, { x: 300, y: 322, b: WATER, ph: 1, lane: -1 })
     // wapperende vaandels in de zaal
     const flags = [0, 1, 2, 3].map(k => { const f = new Buf(-12, -3, 24, 46); banner(f, 0, 0, 16, 40, j => Math.round(Math.sin(k * Math.PI / 2 + j * .13) * j * .035)); return f.canvas() })
-    // dichte gangen
+    // de achterwand is op plekken ingestort: daar kijk je de diepte in
+    for (let l = 0; l < 3; l++) { const f = L[l], PX = pilOf(l), op = OPEN[name][l]; for (let y = f - 46; y < f; y++) for (let x = 74; x < 476; x++) { if (at(x, y) !== 1) continue
+      const c = Math.floor((x - 94) / 72); if (!op.includes(c)) continue
+      const L1 = op.includes(c - 1) && !PX.includes(94 + 72 * c) ? 99 : x - 94 - 72 * c, R1 = op.includes(c + 1) && !PX.includes(166 + 72 * c) ? 99 : 166 + 72 * c - x
+      const jag = Math.floor(vn(x / 4 + 9, y / 3 + l * 9) * 2.99) * 1.5, side = Math.min(L1, R1) - 9 - jag - vn(y / 8, x < 300 ? 5 : 7) * 3, top = pl.inn[(y - Y0) * W + x] - 4.5 - vn(x / 7, l + 30) * 3, sill = f - y - 7 - Math.round(vn(x / 6, l * 4 + 60 + seed) * 5) - (Math.min(L1, R1) < 22 ? (22 - Math.min(L1, R1)) * .35 : 0), d = Math.min(side, top, sill); if (d < -3.2) continue
+      const o = b.i(x, y); if (d > 0) { b.d[o + 3] = 0; e.d[e.i(x, y) + 3] = 0 } else if (d > -1.3) b.set(x, y, pick(p.wall, sill === d ? 1 : R1 < L1 ? .9 : .5, x, y, .2)); else b.mul(x, y, sill === d ? .8 : .55) } }
+    // dichte gangen: ingestort, dichtgespijkerd, met een hangslot
     const open = b.canvas(), glow = e.canvas(), closed = [0, 1, 2].map(l => { const f = L[l], c = new Buf(68, f - 48, 420, 49)
-      for (let y = f - 48; y < f; y++) for (let x = 68; x < 488; x++) { if (at(x, y) === 0 || (at(x, y) === 3 && x > 486)) continue; const s = b.i(x, y), ct = laneCeil(x, l)
-        c.set(x, y, [b.d[s] * .30, b.d[s + 1] * .30, b.d[s + 2] * .38])
-        const up = 7 + vn(x / 26, l * 3 + seed) * 44 + vn(x / 5, l) * 4, dn = 1 + vn(x / 31, l * 7 + 50) * 14 + vn(x / 4, 3) * 3
-        const seal = x < 77 || x >= 475
-        if (seal) { const r = (y - f + 60) / 6 | 0, q = (x + (r & 1) * 5) % 10; c.set(x, y, pick(p.trim, (y - f + 60) % 6 === 0 || q === 0 ? .06 : (y - f + 60) % 6 === 1 ? .62 : .36 + (h2((x + (r & 1) * 5) / 10, r) - .5) * .2, x, y, .3)) } else if (f - y < up || y - ct < dn) { const g = cell(x + seed, y + l * 31, 10, 8), edge = Math.min(Math.abs(f - y - up), 99) < 1.5 && f - y < up; c.set(x, y, pick(p.rock, (g.e < .15 ? .04 : .30 + (g.id - .5) * .26 - (g.dx + g.dy) * .30) + (edge ? .14 : 0), x, y, .4)) } }
-      const B2 = (x0, y0, x1, y1) => { for (let k = -2; k < 3; k++) c.line(x0, y0 + k, x1, y1 + k, WOOD[[4, 3, 2, 2, 0][k + 2]]) }
-      for (const x of [172, 330]) { B2(x, f - 6, x + 54, f - 27); B2(x, f - 27, x + 54, f - 6); for (const [i, j] of [[3, -7], [50, -26], [3, -26], [50, -7], [27, -17]]) c.set(x + i, f + j, IRON[4]) }
+      for (let y = f - 48; y < f; y++) for (let x = 68; x < 488; x++) { if (at(x, y) === 0 || (at(x, y) === 3 && x > 486)) continue; const s = b.i(x, y), ct = laneCeil(x, l), hole = !b.d[s + 3]
+        c.set(x, y, hole ? p.rock[0].map(v => v * .5) : [b.d[s] * .36, b.d[s + 1] * .36, b.d[s + 2] * .44])
+        const up = 9 + Math.pow(vn(x / 34, l * 3 + seed), 1.5) * 58 + vn(x / 6, l) * 5, dn = 1 + vn(x / 31, l * 7 + 50) * 12 + vn(x / 4, 3) * 3
+        const seal = x < 77 || x >= 475, h = f - y
+        if (seal) { const r = (y - f + 60) / 6 | 0, q = (x + (r & 1) * 5) % 10; c.set(x, y, pick(p.trim, (y - f + 60) % 6 === 0 || q === 0 ? .06 : (y - f + 60) % 6 === 1 ? .62 : .36 + (h2((x + (r & 1) * 5) / 10, r) - .5) * .2, x, y, .3)) } else if (h < up || y - ct < dn) { const g = cell(x + seed, y + l * 31, 15, 11), edge = h < up && up - h < 2 + g.id * 2; c.set(x, y, pick(p.rock, (g.e < .13 ? .02 : .40 + (g.id - .5) * .34 - (g.dx + g.dy * 1.2) * .42) * (h < up ? .62 + .38 * Math.min(1, h / up + .2) : .8) + (edge && g.e > .13 ? .20 : 0), x, y, .4)) } }
+      const B2 = (x0, y0, x1, y1) => { const n = Math.abs(x1 - x0); for (let i = 0; i <= n; i++) { const X = Math.round(x0 + (x1 - x0) * i / n), Y = y0 + (y1 - y0) * i / n; for (let k = -4; k < 5; k++) { const v = k === -4 ? .9 : k === 4 ? .04 : k === 3 ? .2 : .52 - k * .04 + (vn(i / 9, k * 2.1 + x0) - .5) * .4; if ((i < 2 || i > n - 2) && Math.abs(k) > 2) continue; c.set(X, Y + k, pick(WOOD, v, X, 0, .1)) } for (let k = 5; k < 8; k++) c.mul(X, Y + k, .55) } for (const i of [4, n - 5]) { const X = x0 + Math.sign(x1 - x0) * i, Y = Math.round(y0 + (y1 - y0) * i / n); c.rect(X, Y - 1, 2, 2, IRON[4]); c.set(X + 1, Y, IRON[1]) } }
+      for (const [q, x] of [[0, l === 1 ? 84 : 138], [1, l === 1 ? 304 : 364]]) { B2(x, f - 9 - q * 2, x + 92, f - 31); B2(x + 4, f - 34 + q * 3, x + 96, f - 12) }
+      for (let q = 0; q < 24; q++) { const x = (l === 1 ? 180 : 246) + q * 5, y = f - 26 + Math.round(Math.sin(q / 23 * Math.PI) * 5); if (q & 1) c.rect(x, y, 5, 1, IRON[3]); else { c.rect(x, y - 1, 5, 3, IRON[3]); c.rect(x, y - 1, 5, 1, IRON[4]); c.rect(x + 1, y, 3, 1, IRON[0]) } } // ketting met slot
+      const X = l === 1 ? 242 : 308, Y = f - 22; for (let i = -6; i <= 6; i++) for (let j = -9; j < 0; j++) { const d = Math.hypot(i, j * .8); if (d < 6.4 && d > 3.6) c.set(X + i, Y + j, IRON[i < 0 ? 4 : 2]) } for (let j = 0; j < 14; j++) for (let i = -9; i <= 9; i++) if (!((j === 0 || j === 13) && Math.abs(i) === 9)) c.set(X + i, Y + j, GOLD[Math.abs(i) === 9 || j === 13 ? 0 : j === 0 ? 5 : i < -4 ? 4 : i < 5 ? 3 : 2]); c.rect(X - 1, Y + 4, 3, 3, GOLD[0]); c.rect(X, Y + 6, 1, 4, GOLD[0])
       return c.canvas() })
-    // voorgrond: donkere vormen, alleen waar nooit een vak of held is
     const fr = new Buf(0, Y0, W, HH), D = [p.rock[0].map(v => v * .8), p.rock[0], p.rock[2]]
-    for (let y = Y0; y < 360; y++) for (let x = 0; x < 34; x++) { const w = 2 + vn(y / 17, 3) * 7 + Math.max(0, (y - 270) * .22) + (y < 112 ? (112 - y) * .5 : 0); if (x < w) fr.set(x, y, D[x > w - 1.6 ? 2 : x > w - 4 ? 1 : 0]) }
-    for (const [x, y, n] of [[26, 92, 40], [166, 162, 0], [610, 92, 42]]) for (let j = 0; j < n; j++) { const X = x + Math.round(Math.sin(j / 9 + x) * 2), w = 3 - (j / n * 3 | 0); fr.rect(X, y + j, w, 1, D[0]); fr.set(X, y + j, D[2]) }
-    for (let x = 0; x < W; x++) { const h = 7 + vn(x / 19, 12) * 13 + vn(x / 5, 2) * 3; for (let y = 360 - h | 0; y < 360; y++) fr.set(x, y, D[y - (360 - h | 0) < 1 ? 2 : 0]) }
+    for (const [x, y, n] of [[26, 92, 40], [610, 92, 42]]) for (let j = 0; j < n; j++) { const X = x + Math.round(Math.sin(j / 9 + x) * 2), w = 3 - (j / n * 3 | 0); fr.rect(X, y + j, w, 1, D[0]); fr.set(X, y + j, D[2]) }
     for (let y = Y0; y < 108; y++) for (let x = 486; x < W; x++) { const h = (3 + vn(x / 11, 31) * 8) * H.clamp((x - 490) / 30, 0, 1); if (y - Y0 < h) fr.set(x, y, D[y - Y0 > h - 1.5 ? 2 : 0]) }
+    // plassen op de vloer: het beeld spiegelt hierin (10-gl.js), hier alleen de glans
+    A.pud = []; for (let l = 0; l < 3; l++) for (const x of [[202, 418], [130, 346], [214, 440]][l]) A.pud.push([x + (seed % 5) * 4 - 8, L[l], 15 + (x + seed) % 7])
     return { p, A, open, glow, closed, front: fr.canvas(), flags }
   }
   // ---------- losse beelden ----------
@@ -345,13 +368,14 @@
     shared.stop = mk(['11.....11', '.11...11.', '..11.11..', '...111...', '..11.11..', '.11...11.', '11.....11'], { 1: rgb('8a4356') })
   }
   // ---------- toestand ----------
-  let cur = null, name = '', comp = null, compE = null, compN = -1, gate = [1, 1, 1], lever = [0, 0, 0], lastT = 0
+  let cur = null, name = '', comp = null, compE = null, compN = -1, gate = [1, 1, 1], lever = [0, 0, 0], lastT = 0, frontDt = 0
   const compose = n => {
     compN = n; comp ||= H.mk(W, HH); compE ||= H.mk(W, HH)
     comp.clearRect(0, 0, W, HH); comp.drawImage(cur.open, 0, 0); compE.clearRect(0, 0, W, HH); compE.drawImage(cur.glow, 0, 0)
     for (let l = n; l < 3; l++) { comp.drawImage(cur.closed[l], 68, L[l] - 48 - Y0); compE.clearRect(68, L[l] - 48 - Y0, 418, 57) }
   }
-  const setBiome = b => { if (!P[b]) b = 'crypt'; name = b; if (!shared) makeShared(); cur = bake(b); compN = -1; const p = P[b]; H.env = { ambient: p.ambient, sky: p.sky, fog: p.fog, fogAmt: p.fogAmt, grade: p.grade } }
+  const world = b => { const c = bake(b); c.view = H.wereld?.bake(b); return c }
+  const setBiome = b => { if (!P[b]) b = 'crypt'; name = b; if (!shared) makeShared(); cur = H.bakker ? H.bakker.get('dungeon', b) : world(b); cur.p = P[b]; H.wereld?.setup(b); compN = -1; const p = P[b]; H.env = { ambient: p.ambient, sky: p.sky, fog: p.fog, fogAmt: p.fogAmt, grade: p.grade, puddles: cur.A.pud } }
   const R = Math.round
   // gevaar per hoofdstuk
   const hazard = (ctx, emi, S, T) => {
@@ -386,9 +410,11 @@
   }
   function drawBack (ctx, emi) {
     if (!cur) setBiome(H.biome())
-    const S = H.S || {}, T = H.t, n = H.clamp(S.lanesOpen || 1, 1, 3), p = cur.p, A = cur.A, dt = H.clamp(T - lastT, 0, .1); lastT = T
+    const S = H.S || {}, T = H.t, n = H.clamp(S.lanesOpen || 1, 1, 3), p = cur.p, A = cur.A, dt = H.clamp(T - lastT, 0, .1); lastT = T; frontDt = dt
     if (compN !== n) compose(n)
+    if (cur.view) { H.wereld.behind(ctx, emi, cur.view, name, T, dt, S); emi.globalCompositeOperation = 'destination-out'; emi.drawImage(comp.canvas, 40, 0, 460, 212, 40, 92, 460, 212); emi.globalCompositeOperation = 'source-over' }
     ctx.drawImage(comp.canvas, 0, Y0); emi.drawImage(compE.canvas, 0, Y0)
+    for (let l = n; l < 3; l++) for (let i = 0; i < 3; i++) { const u = (T * .11 + H.hash(l * 9 + i)) % 1; if (u > .55 || u % .19 < .012) continue; const x = [150, 300, 440][i] - l * 12 + R(Math.sin(T * .3 + i) * 3), y = L[l] - 30 + i * 3; emi.fillStyle = i === 1 ? '#ff8a6a' : '#ffd070'; emi.fillRect(x, y, 2, 2); emi.fillRect(x + 5, y, 2, 2) } // ogen achter de planken
     const fr = Math.floor(T * 10), ok = l => l < n
     // water of lava onderin
     emi.fillStyle = css(p.water[3], name === 'forge' ? .8 : .35)
@@ -408,8 +434,14 @@
     for (const [x, y, q] of [[63, 97, 1], [548, 116, 2]]) { const d = 14 + Math.sin(T * .5 * q) * 7 | 0; ctx.fillStyle = css(p.trim[3], .5); ctx.fillRect(x, y, 1, d); ctx.fillStyle = css(p.rock[0]); ctx.fillRect(x - 1, y + d, 3, 3); const g = Math.floor(T * 4) & 1; ctx.fillRect(x - 3, y + d + g, 7, 1); ctx.fillRect(x - 2, y + d + 2 - g, 5, 1); emi.fillStyle = '#ff9a8a'; emi.fillRect(x, y + d + 1, 1, 1) }
     const lav = hazard(ctx, emi, S, T)
     // lampen
-    A.torches.forEach((o, i) => { if (!(o.lane < 0 || ok(o.lane))) return; emi.drawImage(shared.flames[o.lane >= 0 && i % 3 === 1 ? name + 2 : name][fr + i * 3 & 7], o.x - 6, o.y - 13); const s = name === 'moon' || name === 'fungal' ? 1 + Math.sin(T * 1.6 + i) * .06 : .94 + Math.sin(T * 9 + i * 2.1) * .05 + Math.sin(T * 23 + i) * .03; if (o.x !== 602 && (lav !== o.lane || i % 3 === 1)) H.light(o.x, o.y - 4, o.lane < 0 ? 62 : 84, i % 3 === 1 ? p.glow2 : p.glow, s * p.pw)
-      if (i % 4 === 0) { const a = T * 2.3 + i; emi.fillStyle = css(p.flame[2], .6); emi.fillRect(R(o.x + Math.sin(a) * 9 + Math.sin(a * 2.7) * 4), R(o.y - 9 + Math.cos(a * 1.7) * 6), Math.floor(T * 14) & 1 ? 2 : 1, 1) } })
+    const G = S.gloop, blow = H.wereld?.speed || 0, dk = 1 - (H.wereld?.mood.dark || 0) * .93, out = H.wereld?.mood.boss || 0
+    A.torches.forEach((o, i) => { if (!(o.lane < 0 || ok(o.lane))) return
+      const orb = name === 'moon' || name === 'fungal', near = G && !G.home && G.lane === o.lane ? Math.max(0, 1 - Math.abs(G.x - o.x) / 46) : 0, gust = near * Math.min(1, Math.abs(blow) / 70), im = shared.flames[o.lane >= 0 && i % 3 === 1 ? name + 2 : name][fr + i * 3 + (gust > .3 ? Math.floor(T * 22) : 0) & 7]
+      emi.globalAlpha = .3 + .7 * dk
+      if (gust > .15 && !orb) { const ln = Math.sign(blow) * gust * 6; for (let j = 0; j < 17; j += 2) emi.drawImage(im, 0, j, 13, 2, R(o.x - 6 + ln * Math.pow(1 - j / 17, 1.5)), o.y - 13 + j, 13, 2) } else emi.drawImage(im, o.x - 6, o.y - 13 - (gust > .15 ? 1 : 0)); emi.globalAlpha = 1
+      const s = (orb ? 1 + Math.sin(T * 1.6 + i) * .06 : .94 + Math.sin(T * 9 + i * 2.1) * .05 + Math.sin(T * 23 + i) * .03) * (1 + gust * (orb ? .35 : .3 * Math.sin(T * 31))) * dk
+      if (o.x !== 602 && s > .1 && (lav !== o.lane || i % 3 === 1)) H.light(o.x, o.y - 4, o.lane < 0 ? 62 : 88, i % 3 === 1 ? p.glow2 : p.glow, s * p.pw * (1 - out * .12))
+      if (i % 4 === 0 || gust > .4) { const a = T * 2.3 + i; emi.fillStyle = css(p.flame[2], .6); emi.fillRect(R(o.x + Math.sin(a) * 9 + Math.sin(a * 2.7) * 4), R(o.y - 9 + Math.cos(a * 1.7) * 6), Math.floor(T * 14) & 1 ? 2 : 1, 1) } })
     ctx.fillStyle = css(IRON[0]); ctx.fillRect(60, 104, 5, 8); ctx.fillStyle = css(IRON[3]); ctx.fillRect(62, 100, 1, 4); emi.drawImage(shared.flames[name][fr + 5 & 7], 3, 6, 7, 8, 59, 104, 7, 8); H.light(61, 108, 64, p.glow, .7)
     H.light(CX, 172, 88, p.beam.map(v => v / 255), .9 * p.pw)
     // kaarsen, ijsglinster, maanstof
@@ -421,6 +453,10 @@
     ctx.drawImage(hd.c, 570, 240)
     for (const [x, y, ph] of hd.pts) { const u = (T * .9 + ph) % 3; if (u < .45) { const s = u < .15 || u > .3 ? 0 : 1; emi.fillStyle = '#fff6c4'; emi.fillRect(x - s, y, 1 + s * 2, 1); emi.fillRect(x, y - s, 1, 1 + s * 2) } }
     H.light(608, 258, 66 + st * 4, [1, .78, .34], .6 + st * .07)
+    if (S.hoard2) { // tweede goudhoop: S.hoard2 = {lane, x}
+      const q = S.hoard2, X = R(q.x ?? 418), Y = L[q.lane ?? 0], leeg = q.left !== undefined && q.left <= 0, h2_ = shared.hoards[leeg ? 0 : H.clamp((q.left ?? 3) - 1, 0, 3)]; ctx.drawImage(h2_.c, X - 42, Y - 56); if (!leeg) for (const [x, y, ph] of h2_.pts) { const u = (T * .9 + ph) % 3; if (u < .45) { emi.fillStyle = '#fff6c4'; const s = u < .15 || u > .3 ? 0 : 1; emi.fillRect(X + x - 612 - s, Y + y - 296, 1 + s * 2, 1); emi.fillRect(X + x - 612, Y + y - 296 - s, 1, 1 + s * 2) } }
+      if (!leeg) { emi.fillStyle = '#ffd24a'; emi.globalAlpha = .35 + .25 * Math.sin(T * 3); emi.fillRect(X - 26, Y + 1, 52, 2); emi.globalAlpha = 1; const by = Y - 40 + R(Math.sin(T * 3) * 2); for (let j = 0; j < 5; j++) emi.fillRect(X - 4 + j, by + j, 9 - j * 2, 1); H.light(X, Y - 14, 58, [1, .78, .34], .8) } }
+    H.wereld?.back(ctx, emi, cur.view, p, name, T, dt, S, n)
     // eigen licht van de achtergrond mag niet door figuren heen schijnen
     const cut = () => { emi.globalCompositeOperation = 'destination-out'; for (const h of S.heroes || []) if (h.state !== 'eaten') { const big = h.boss ? 1.6 : 1, w = R(20 * big), q = R(36 * big); emi.drawImage(shared.hole, 0, 0, 20, 36, R(h.x - w / 2), R(h.y - q), w, q) } if (S.gloop) emi.drawImage(shared.hole, 0, 0, 20, 36, R(S.gloop.x - 22), R(S.gloop.y - 40), 44, 42); emi.globalCompositeOperation = 'source-over' }
     // wissel: poortje, hendel en bord per gang
@@ -434,12 +470,13 @@
       const kx = R(85 + Math.sin(a) * 13), ky = R(y - 5 - Math.cos(a) * 13), q = on ? emi : ctx; q.fillStyle = on ? (p.sign ? '#ffc23c' : '#6cf08a') : '#a03c50'; q.fillRect(kx, ky, 4, 4); q.fillStyle = on ? '#e8ffd0' : '#d07078'; q.fillRect(kx, ky, 2, 1) }
     cut()
   }
-  function drawFront (ctx) {
+  function drawFront (ctx, emi) {
     if (!cur) return
     const T = H.t, p = cur.p, dk = css(p.rock[0].map(v => v * .7)), lt = css(p.rock[2])
-    ctx.drawImage(cur.front, 0, Y0)
+    ctx.drawImage(cur.front, 0, Y0); if (cur.view && emi) H.wereld.front(ctx, emi, cur.view, p, T, frontDt, H.S || {})
     // slingerende kettingen hoog in de zaal
     for (const [x, len, q] of [[524, 9, 0], [612, 11, 2]]) for (let j = 0; j < len; j++) { const X = R(x + Math.sin(T * .7 + q) * j * j * .035), y = 98 + j * 4; ctx.fillStyle = dk; if (j & 1) ctx.fillRect(X, y, 1, 4); else { ctx.fillRect(X - 1, y, 3, 4); ctx.fillStyle = lt; ctx.fillRect(X, y + 1, 1, 2) } }
   }
-  H.dungeon = { init () { makeShared() }, setBiome, drawBack, drawFront }
+  const ceilOf = (n, x, l) => { const o = SP; SP = SPANS[n]; const y = laneCeil(R(x), l); SP = o; return y }
+  H.dungeon = { init () { makeShared() }, setBiome, drawBack, drawFront, bake: world, kit: { Buf, P, pick, vn, h2, bay, ramp, css, cell, SPANS, OPEN, L, GOLD, WOOD, IRON, SKULL, HAT, ceilOf, crit: n => shared.crit[n] } }
 })()

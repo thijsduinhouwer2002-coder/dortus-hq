@@ -1,4 +1,5 @@
 'use strict'
+/*WERKER*/
 // De bovenwereld (y 0..~100). Alles wordt bij setBiome een keer gebakken; per beeld alleen kopieren en kleine bewegende dingen.
 // H.sky.drawFront(ctx) tekent de rafelrand van gras/sneeuw/as opnieuw over de aarde heen (aanroepen na dungeon.drawBack).
 ;(() => {
@@ -200,6 +201,14 @@
       let c = 1.6 + (id - .5) * 1.5 - dk; if (vy === 0) c -= 1; if (vy === 5 || ux === 8) c = 3.9; else if (ux === 0) c -= .5; if (hs(x, y) > .93) c += .8
       px(x, y, s[max(0, min(4, round(c)))])
     }
+    // de poort zit in een rotsige heuvel: dit is het hol van Gloop, zelfde plek als in het dorpsverhaal
+    obj(() => {
+      const top = x => 27 + ((x - 50) / 47) ** 2 * 34 + (n1(x * .13, 41) - .5) * 9 + (n1(x * .5, 6) - .5) * 3 + (x > 96 ? (x - 96) * 1.2 : 0), g = b.grass, L = moon.x > 50 ? 1 : -1
+      for (let x = 0; x < 122; x++) { const t = top(x); for (let y = max(0, floor(t)); y < 93; y++) { const d = y - t, cx = x + n1(y * .2, 3) * 6, cy = y + n1(x * .15, 8) * 5, X = floor(cx / 13 + (floor(cy / 9) & 1) * .5), Y = floor(cy / 9), fx = cx / 13 + (Y & 1) * .5 - X, fy = cy / 9 - Y, id = hs(X, Y)
+        if (d < 3 + n1(x * .6, 2) * 3) { px(x, y, pick(g, 3.4 - d * .7 + (hs(x, y) - .5), x, y, .5)); continue }
+        let v = 2.7 + (id - .5) * 1.1 - (fx - .5) * L * -1.1 * -1 + (fy - .5) * 1.1 + (d < 8 ? .8 : 0); if (fx < .1 || fy < .13) v = 4; px(x, y, s[max(1, min(4, round(v)))]) } if (hs(x, 77) > .62) { const h = 2 + hs(x, 5) * 4; for (let j = 0; j < h; j++) px(x + (hs(x, 9) - .5) * j * .6, t - j, g[min(g.length - 1, 1 + (j > h * .6 ? 2 : 1))]) } }
+      for (const [x, y, q] of [[8, 80, 8], [98, 84, 7], [109, 88, 5], [17, 87, 6]]) for (let j = -q; j <= q; j++) for (let i = -q * 1.3; i <= q * 1.3; i++) if ((i / 1.3) ** 2 + j * j < q * q && y + j < 93) px(x + i, y + j, pick(s, 2 + j / q * 1.6 - i / q * L * .7, x + i, y + j, .5))
+    }, b.rim, 0, .5)
     obj(() => {
       // binnenkant: trap het donker in, met gloed van onder
       for (let y = 40; y < 94; y++) for (let x = 35; x < 70; x++) { const dy = 58 - y, dx = x + .5 - 52.5; if (dy > 0 && dx * dx + dy * dy > 18 * 18) continue; const q = hypot(dx, (y - 96) * .8); px(x, y, pick(b.inner, 4 - q / 11 + (abs(dx) > 11 ? -.6 : 0), x, y, .5)) }
@@ -508,6 +517,11 @@
     D.smoke = smokeSprites(name === 'forge' ? R('220c18 38121e 5c1e22 9a3c26') : name === 'frost' ? R('5c86ac 7ea6c4 a4c8d8 c8e4e8') : name === 'moon' ? R('4a409a 6256b0 8070c4 a494dc') : name === 'fungal' ? R('2c7c74 3c9484 5cb498 88d0ac') : R('5c3a80 744a90 9860a0 bc78a4'))
     const r = H.rng(99); D.tw = Array.from({ length: name === 'moon' ? 46 : 30 }, () => ({ x: r() * W | 0, y: r() ** 1.4 * 50 | 0, s: .8 + r() * 2.4, p: r() * TAU, big: r() < .3 })).filter(s => hypot(s.x - moon.x, s.y - moon.y) > moon.r + 5)
     const np = { crypt: 16, fungal: 44, frost: 110, forge: 80, moon: 34 }[name]; D.p = Array.from({ length: np }, () => ({ x: r() * W, y: r(), s: r(), p: r() * TAU, z: r() }))
+    if (name === 'crypt') D.trail = sprite(180, 40, () => { // nacht 1: het vluchtspoor uit het dorp, met de kleur van Gloop
+      const c = R('c8ffc0 6cf0a8 2cc088 14806a'); for (let x = 0; x < 172; x++) { const w = 2.4 + n1(x * .17, 3) * 2.8 + (x < 40 ? 1.2 : 0); if (n1(x * .11, 9) < .26) continue; for (let j = 0; j < w; j++) (j < 1 ? glow : px)(x, 10 + j, c[j < 1 ? (hs(x, 1) > .8 ? 0 : 1) : j > w - 1.2 ? 3 : 2], .5) }
+      for (const [x, y, q] of [[34, 9, 4], [69, 9, 5], [104, 9, 4], [138, 9, 4], [166, 9, 3]]) for (let j = -q; j <= 1; j++) for (let i = -q * 1.6; i <= q * 1.6; i++) if ((i / 1.6) ** 2 + j * j <= q * q) px(x + i, y + j + 1, c[j < -q * .5 ? 0 : i < 0 ? 1 : 2])
+      for (const [x, l] of [[1, 24], [5, 15], [11, 8], [15, 19], [21, 10]]) { for (let j = 0; j < l; j++) px(x, 12 + j, c[j < 3 ? 1 : 2]); rect(x - 1, 12 + l, 3, 2, c[1]); px(x - 1, 12 + l, c[0]) }
+    })
     D.straal = name === 'forge' ? { x: 440, y: 30 } : { x: b.moon.x, y: b.moon.y }; ready = name; P = E = null; DIM = 1
   }
   const TC = { fungal: [.45, 1, .7], frost: [.45, .8, 1], moon: [.75, .6, 1] }
@@ -531,7 +545,8 @@
   const puff = (c, x, y, t, o) => { for (let i = 0; i < o.n; i++) { const k = mod(t * o.sp + i / o.n, 1), s = D.smoke[min(4, floor(o.s0 + k * o.s1))]; c.globalAlpha = k > .8 ? .3 : k > .6 ? .6 : o.a; c.drawImage(s, x + k * o.dx + sin(k * 7 + i * 2) * o.w * k - s.width / 2 | 0, y - k * o.dy - s.height / 2 | 0) } c.globalAlpha = 1 }
   H.sky = {
     init() { },
-    setBiome(b) { bake(BI[b] ? b : 'crypt') },
+    setBiome(b) { if (!BI[b]) b = 'crypt'; if (!H.bakker) return bake(b); D = H.bakker.get('sky', b); D.b = BI[b]; ready = b },
+    bake(b) { const o = D, r = ready; bake(b); const n = D; D = o; ready = r; return n },
     draw(c, e) {
       if (!ready) bake('crypt'); const t = H.t, d = D, n = d.name; c.globalAlpha = 1
       if (!H.dungeon) { c.fillStyle = d.b.earth; c.fillRect(0, HH, W, H.H - HH) }
@@ -557,6 +572,7 @@
       c.drawImage(d.sign.c, 82 + round(sin(t * 1.4) * .7), 52)
       for (const [i, x] of [29, 75].entries()) { const F = d.flame[floor(t * 11 + i * 3) & 7]; c.drawImage(F.c, x - 4, 41); e.drawImage(F.e, x - 4, 41) }
       const g = d.grass[floor(mod(t * 7, 12))]; c.drawImage(g.c, 0, 70); if (d.b.flowerGlow) e.drawImage(g.e, 0, 70)
+      const S = H.S; if (d.trail && S?.night === 1 && (S.phase === 'prep' || S.phase === 'night')) { c.drawImage(d.trail.c, 66, 80); e.drawImage(d.trail.e, 66, 80); if (H.hatart) for (const [id, x, y, q] of [['h_pirate', 118, 92, -.15], ['h_bard', 151, 92, .3], ['h_peasant', 186, 92, 0], ['h_tourist', 221, 91, .25]]) H.hatart.draw(c, id, x, y, { rot: q }) }
       particles(c, e, t)
       const fl = .9 + .1 * sin(t * 13) * sin(t * 7.3), tc = TC[n] || [1, .62, .28]
       H.env.moon = d.straal; H.light(30, 52, 60, tc, fl * .42); H.light(76, 52, 60, tc, fl * .42)
