@@ -1,0 +1,19 @@
+# D95: meters vragen geen geweigerde sites meer op, do 24 dec 2026
+**Uitslag:** klaar in de werkmap, niets gecommit. Zelfde als patch: `d95-meters.patch` (6 bestanden in `meters/`). Tot de push draait de workflow Meters nog de oude code.
+
+1. **Eruit:** alle verzoeken aan extensions.blender.org in `meet.py` en `zoekplek.py`. Naam is nu overal `dortus-meter/1.0`, ook in `bronnen.py`.
+2. **robots.txt, GEZIEN met curl 24 dec.** Mag niet, dus er ook uit: Bing (`/search` verboden) en Cults3D (403, ook op robots.txt). itch.io `/search` was er al uit; Thingiverse (403) vroegen we al niet op. Mag wel: Gumroad (3 adressen), eigen itch.io-pagina's, Superhive, BOOTH, DuckDuckGo html, dortus.com. Printables: www mag; api.printables.com heeft geen robots.txt (404), blijft staan.
+3. **Meevaller:** DuckDuckGo gaf met de browsernaam van 9 tot 23 dec alleen "onbekend". Met de eerlijke naam kwamen 10 van 10 termen terug: "blender ball joint addon" plek 1, "vroid to 3d print" plek 6, de vijf woorden voor Split Pro niet in de top 10.
+4. **Blender-downloads met de hand:** regel `datum,getal` onderaan `meters/blender-downloads.csv`, bijvoorbeeld `2026-12-25,1350`. Nu nog leeg. Proefrun toont "1317 (stand van 2026-12-23), +55 sinds 2026-12-21". Foute regels tellen niet mee en worden in `stand.md` gemeld. `geschiedenis.csv` is niet aangeraakt. `stand.md` zelf verandert bij de volgende run.
+5. **Weg uit de stand:** plek en beoordelingen op Blender Extensions (laatste: 0 beoordelingen) en Click Cuts Lite (gaf 404). De reden staat in `stand.md`.
+6. **Toets:** `meters/netjes_test.py`. Zes keer iets fouts teruggezet (browsernaam, Blender-verzoek, verzoek zonder naam): zes keer FAILED. Hij draait nog niet vanzelf; zet `python3 meters/netjes_test.py` in `meters.yml` voor het meten.
+
+## Toetsen, letterlijk
+`echt_test.py` "Ran 25 tests" "OK"; `netjes_test.py` "Ran 13 tests" "OK"; `nieuwe_paginas_test.py` "Ran 10 tests" "OK"; `proef_hulppagina_test.py` "Ran 8 tests" "OK". Proefrun `meet.py --droog` op de echte sites: geen fouten; alleen itch-verkoop, Steam en Gumroad-downloads (geen sleutel hier) onbekend.
+
+## Buiten meters, niet gerepareerd (gezocht in .py, .sh, .js, .yml, .ps1, .html)
+- **Draait elke dag:** `organisatie/controle/scorebord.py` (regel 109 en 118) vraagt de Blender-API en onze pagina op. Naam begint met `Mozilla/5.0 (Dortus ...)` in `scorebord.py`, `scorebord_amami.py` en `scorebord_bronnen.py`; die laatste stuurt TikTok een volledige Chrome-naam (regel 386).
+- **Andere workflows:** `blender-gewrichten-e2e.yml:247` downloadt MPFB van extensions.blender.org. `click-joints-uitgave.yml` uploadt daar met een token: andere zaak, niet beoordeeld. `buitenblik.py` (maandag) en `blindtest.py`: naam met `Mozilla/5.0`.
+- **Opnames:** `commercie/filmpjes/regisseur-40` tot en met `-55` laten Blender zelf de lijst van die site ophalen, zoals een gewone gebruiker.
+- **Met de hand, Blender-site:** `platformen/blender/meet_downloads.sh`, `platformen/blender/sale-controle.sh`, `platformen/blender-2/data/extensions-print-script.py`, `organisatie/lat/vindbaar/meet.py`, `producten/blender-gewrichten/winkel/controle-gratis-0.1.3.sh` en `-0.1.4.sh` en `controle-beschrijving-584.sh`, `organisatie/codex/samenwerking/groei/toets_sleeplink.py`, `ontwerp/merk/bron/mock5.js` en `mock5v2.js`, `organisatie/codex/utm-herstel-2026-12-17/meet-basis.py` en `meet-kandidaat.py`.
+- **Met de hand, alleen browsernaam:** `commercie/pro-demo/maak.py`, `ontwerp/winkelset/blind.py`, `rollen-2112/winkelset-controle-winkels.py`, `producten/blender-gewrichten/vindbaar/` (3), `.../winkel/` (3), `producten/blender-splitser/winkel/controle-laatste-meter.sh`, `platformen/blender-2/data/` (4), `platformen/ideeen/grotere-markt-2026-12/route-c-data/` (4), `platformen/steam/` (14), `kopersreis-2dec/reis.js`, archief (1).

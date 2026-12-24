@@ -24,7 +24,8 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HIER)
 GESCHIEDENIS = os.path.join(HIER, "geschiedenis.csv")
 STAND = os.path.join(HIER, "stand.md")
-UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+BLENDER_HAND = os.path.join(HIER, "blender-downloads.csv")  # met de hand door de hoofdchat: datum,getal
+UA = "dortus-meter/1.0"  # eerlijke naam, nooit een browsernaam; weigert een site die, dan meten we daar niet
 
 # ------------------------------------------------------------------ wat we meten (hier toevoegen)
 
@@ -52,18 +53,25 @@ BOOTH = {  # naam: item-nummer op dortus.booth.pm
     "Click Joints (gratis)": 9296940,
     "VRoid-voorbeeldfiguur (gratis)": 9318023,
 }
-BLENDER = {"Click Joints (gratis)": "click-joints", "Click Cuts Lite (gratis)": "click-cuts-lite"}
+# extensions.blender.org weert automaten in robots.txt: dit adres is alleen voor de hoofdchat in Chrome, nooit opvragen
+BLENDER_PAGINA = "https://extensions.blender.org/add-ons/click-joints/"
+BLENDER_SLEUTEL = "downloads|Blender|Click Joints (gratis)"
 PRINTABLES_GEBRUIKER = "5743372"  # Thijs (Dortus), openbaar profielnummer
 
 # Zoekwoorden: uit organisatie/lat/vindbaar/meet.py en commercie/vindbaar/2026-12-08-*.md
 ZOEK_PRINTABLES = ["dummy 13", "dummy 13 grip", "articulated figure", "split model", "ball joint tolerance",
                    "joint tolerance", "clearance test", "vroid"]
 ZOEK_GUMROAD = ["ball joint blender", "articulated figure", "stl splitter", "split stl", "vroid figure"]
-ZOEK_BLENDER = ["ball joint", "3d print", "joints", "split"]
 
 # Wat we bewust niet meer meten: staat als zin onder de groep in stand.md
 NIET_MEER = {"zoek": "itch.io, plek op zoekwoorden: wordt sinds 24 dec 2026 niet meer gemeten. itch.io verbiedt automaten "
-                     "op /search in robots.txt. De oude cijfers staan nog in `meters/geschiedenis.csv`."}
+                     "op /search in robots.txt. De oude cijfers staan nog in `meters/geschiedenis.csv`.\n\n"
+                     "Blender Extensions, plek op zoekwoorden: wordt sinds 24 dec 2026 niet meer gemeten. "
+                     "extensions.blender.org weert automaten in robots.txt. Oude cijfers: `meters/geschiedenis.csv`.",
+             "reviews": "Blender Extensions, beoordelingen: worden sinds 24 dec 2026 niet meer gemeten en tellen niet mee in "
+                        "de som (robots.txt). De laatste stand was 0 op 23 dec.",
+             "downloads": "Blender Extensions vragen we niet meer zelf op (robots.txt). De hoofdchat kijkt in Chrome en zet "
+                          "een regel `datum,getal` in `meters/blender-downloads.csv`, bijvoorbeeld `2026-12-25,1350`."}
 
 # Bovenaan in de verschiltabel (sleutels uit geschiedenis.csv)
 KOP = [
@@ -71,12 +79,11 @@ KOP = [
     ("Omzet bruto USD, alle winkels", "verkoop|totaal|omzet"),
     ("Omzet BOOTH in yen (niet in de dollars hierboven)", "verkoop|totaal|yen"),
     ("Betaalde producten gratis weggegeven (codes, Gumroad)", "verkoop|Gumroad|gratis"),
-    ("Blender gratis downloads", "downloads|Blender|Click Joints (gratis)"),
+    ("Blender gratis downloads", BLENDER_SLEUTEL),
     ("Printables downloads, alle modellen", "downloads|Printables|totaal"),
     ("Beoordelingen, alle winkels", "reviews|totaal|aantal"),
     ("BOOTH verlanglijst (hartjes), alle items", "reviews|BOOTH|totaal"),
     ("Printables 'dummy 13', plek", "zoek|Printables|dummy 13"),
-    ("Blender Extensions 'ball joint', plek", "zoek|Blender|ball joint"),
 ]
 
 # ------------------------------------------------------------------ hulp
@@ -105,9 +112,9 @@ def tijd():
     return nl(dt.datetime.now(dt.timezone.utc)).strftime("%H:%M")
 
 
-def meet(groep, sleutel, onderwerp, waarde, label, bron, toel=""):
+def meet(groep, sleutel, onderwerp, waarde, label, bron, toel="", **extra):
     METINGEN.append(dict(groep=groep, sleutel=sleutel, onderwerp=onderwerp, waarde=waarde,
-                         label=label, bron=bron, toel=toel, wanneer=tijd()))
+                         label=label, bron=bron, toel=toel, wanneer=tijd()) | extra)
 
 
 def curl(url, koppen=(), data=None, pogingen=3):
@@ -294,24 +301,9 @@ def plek_gumroad(term):
     return 0, len(lijst), url, ""
 
 
-def plek_blender(term):
-    url = "https://extensions.blender.org/search/?q=" + urllib.parse.quote_plus(term)
-    h, code = curl(url)
-    if not h:
-        return None, None, url, f"pagina niet leesbaar ({code})"
-    lijst = []
-    for m in re.findall(r'href="/add-ons/([^/"]+)/"', h):
-        if m not in lijst:
-            lijst.append(m)
-    for i, m in enumerate(lijst, 1):
-        if m in BLENDER.values():
-            return i, len(lijst), url, m
-    return 0, len(lijst), url, ""
-
-
 def zoekplek():
     for winkel, termen, f in (("Printables", ZOEK_PRINTABLES, plek_printables),
-                              ("Gumroad Discover", ZOEK_GUMROAD, plek_gumroad), ("Blender", ZOEK_BLENDER, plek_blender)):
+                              ("Gumroad Discover", ZOEK_GUMROAD, plek_gumroad)):
         for t in termen:
             plek, n, url, toel = f(t)
             sleutel = f"zoek|{winkel.split()[0]}|{t}"
@@ -324,6 +316,45 @@ def zoekplek():
 
 
 # ------------------------------------------------------------------ 3 en 4. reviews en gratis downloads
+
+def blender_met_de_hand():
+    """Laatste getal van de Blender-downloads met zijn eigen datum. Vraagt niets op.
+
+    Bron: blender-downloads.csv (met de hand) en de oude metingen in geschiedenis.csv; bij dezelfde dag wint de hand.
+    Het getal gaat niet opnieuw naar geschiedenis.csv: een oud getal onder de datum van vandaag zou niet kloppen."""
+    standen = {r["datum"]: (r["waarde"], "curl, uit geschiedenis.csv") for r in lees_geschiedenis()
+               if r["sleutel"] == BLENDER_SLEUTEL and r["waarde"].isdigit()}
+    fout = []
+    if os.path.exists(BLENDER_HAND):
+        with open(BLENDER_HAND, encoding="utf-8-sig", newline="") as f:
+            for nr, rij in enumerate(csv.reader(f), 1):
+                rij = [v.strip() for v in rij]
+                if nr == 1 or not any(rij):
+                    continue
+                try:  # streng: "1,350" of "1.350" mag nooit als 1 geteld worden
+                    datum, getal_ = rij
+                    ok = re.fullmatch(r"[0-9]+", getal_) and re.fullmatch(r"\d{4}-\d\d-\d\d", datum) \
+                        and dt.date.fromisoformat(datum) <= nl(NU).date()
+                except ValueError:
+                    ok = False
+                if ok:
+                    standen[datum] = (getal_, "met de hand gezien in Chrome")
+                else:
+                    fout.append(nr)
+    let_op = f"LET OP: regel {', '.join(map(str, fout))} in blender-downloads.csv overgeslagen, schrijf datum,getal zoals " \
+             "2026-12-25,1350" if fout else ""
+    naam = "Click Joints (gratis), Blender Extensions"
+    if not standen:
+        onbekend("downloads", BLENDER_SLEUTEL, naam, "nog geen getal ingevuld. " + let_op, BLENDER_PAGINA)
+        METINGEN[-1]["bewaar"] = False
+        return
+    dagen = sorted(standen)
+    waarde, hoe = standen[dagen[-1]]
+    sinds = f"{verschil(int(waarde), standen[dagen[-2]][0])} sinds {dagen[-2]}" if len(dagen) > 1 else "-"
+    meet("downloads", BLENDER_SLEUTEL, naam, int(waarde), "GEZIEN", BLENDER_PAGINA, "; ".join(x for x in (hoe, let_op) if x),
+         stand_van=dagen[-1], sinds=sinds, bewaar=False)
+    METINGEN[-1]["wanneer"] = dagen[-1]
+
 
 def reviews_en_downloads():
     tot = 0
@@ -370,23 +401,7 @@ def reviews_en_downloads():
         else:
             onbekend("reviews", f"reviews|BOOTH|{naam}", f"{naam}, BOOTH hartjes", f"item-json niet leesbaar ({code})", url)
     meet("reviews", "reviews|BOOTH|totaal", "BOOTH hartjes, alle items", booth_tot, "GEZIEN", "som hierboven")
-    for naam, slug in BLENDER.items():
-        url = f"https://extensions.blender.org/add-ons/{slug}/"
-        h, code = curl(url)
-        if not h:
-            onbekend("downloads", f"downloads|Blender|{naam}", f"{naam}, Blender Extensions",
-                     f"pagina niet leesbaar ({code}); nog niet goedgekeurd?", url)
-            continue
-        t = re.sub(r"\s+", " ", h)
-        m = re.search(r"<dt>\s*Downloads\s*</dt>\s*<dd>\s*([\d,.]+)\s*</dd>", t)
-        meet("downloads", f"downloads|Blender|{naam}", f"{naam}, Blender Extensions",
-             int(re.sub(r"\D", "", m.group(1))) if m else None, "GEZIEN" if m else "onbekend", url,
-             "" if m else "teller niet gevonden in de pagina")
-        blok = re.search(r"<dt>\s*Rating\s*</dt>(.{0,1500}?)</dd>", t)
-        r = re.search(r"\(\s*([\d,]+)\s*\)", blok.group(1)) if blok else None
-        n = int(r.group(1).replace(",", "")) if r else 0
-        tot += n
-        meet("reviews", f"reviews|Blender|{naam}", f"{naam}, Blender Extensions", n, "GEZIEN", url + "reviews/")
+    blender_met_de_hand()
     q = {"query": "query($u:ID!){ userModels(userId:$u, limit:100, ordering:\"-first_publish\"){ items{ id name downloadCount ratingCount } } }",
          "variables": {"u": PRINTABLES_GEBRUIKER}}
     d, code = curl_json("https://api.printables.com/graphql/", data=json.dumps(q))
@@ -404,7 +419,7 @@ def reviews_en_downloads():
              sum(i["downloadCount"] for i in items), "GEZIEN", profiel)
         meet("reviews", "reviews|Printables|totaal", "Printables, beoordelingen alle modellen",
              sum(int(i.get("ratingCount") or 0) for i in items), "GEZIEN", profiel)
-    meet("reviews", "reviews|totaal|aantal", "Beoordelingen samen (Gumroad, itch.io, Superhive, Blender, Printables)",
+    meet("reviews", "reviews|totaal|aantal", "Beoordelingen samen (Gumroad, itch.io, Superhive, Printables)",
          tot, "GEZIEN", "som van de regels hierboven")
     sleutel = os.environ.get("GUMROAD_ACCESS_TOKEN", "").strip()
     for naam in ("Click Joints (gratis)", "VRoid-printkit (gratis)"):
@@ -474,13 +489,18 @@ def toon(w):
 
 def schrijf(droog):
     vandaag = nl(NU).date().isoformat()
-    oud = [r for r in lees_geschiedenis() if r["datum"] != vandaag]
+    alles = lees_geschiedenis()
+    oud = [r for r in alles if r["datum"] != vandaag]
+    blijft = [r for r in alles if r["datum"] == vandaag and r["sleutel"] == BLENDER_SLEUTEL]  # meten we niet opnieuw
     vorige_dag = max((r["datum"] for r in oud), default=None)
     vorige = {r["sleutel"]: r["waarde"] for r in oud if r["datum"] == vorige_dag}
-    nieuw = [{"datum": vandaag, "sleutel": m["sleutel"], "waarde": toon(m["waarde"])} for m in METINGEN]
+    nieuw = [{"datum": vandaag, "sleutel": m["sleutel"], "waarde": toon(m["waarde"])} for m in METINGEN
+             if m.get("bewaar", True)]
     nu = {m["sleutel"]: m for m in METINGEN}
 
     def vs(m):
+        if "sinds" in m:
+            return m["sinds"]
         o = vorige.get(m["sleutel"])
         if o is None or o == "onbekend" or m["waarde"] is None:
             return "nieuw" if o is None and vorige_dag else ""
@@ -493,7 +513,8 @@ def schrijf(droog):
     for titel, s in KOP:
         m = nu.get(s)
         if m:
-            r.append(f"| {titel} | {toon(m['waarde']) if m['waarde'] is not None else 'onbekend'} | {vs(m) or '-'} |")
+            van = f" (stand van {m['stand_van']})" if "stand_van" in m else ""
+            r.append(f"| {titel} | {toon(m['waarde'])}{van} | {vs(m) or '-'} |")
     namen = {"verkoop": "1. Verkoop per product per winkel", "zoek": "2. Plek in de winkels op zoekwoorden",
              "reviews": "3. Beoordelingen en hartjes per productpagina", "downloads": "4. Gratis downloads",
              "steam": "5. Steam"}
@@ -508,7 +529,8 @@ def schrijf(droog):
             r.append(f"| {m['onderwerp']} | {w} | {vs(m) or '-'} | {m['wanneer']} | {m['label']} | {m['bron']} | {toel} |")
         if g in NIET_MEER:
             r += ["", NIET_MEER[g]]
-    r += ["", "Plek: 1 is bovenaan; lager is beter. GEZIEN = op het meetmoment zelf met curl gezien op de bron. "
+    r += ["", "Plek: 1 is bovenaan; lager is beter. GEZIEN = op het meetmoment zelf met curl gezien op de bron, of "
+          "met de hand als dat erbij staat. "
           "onbekend = kon niet zonder sleutel of de pagina weigerde; de reden staat erbij.", ""]
     tekst = "\n".join(r).replace("—", ",")
     if droog:
@@ -519,7 +541,7 @@ def schrijf(droog):
     with open(GESCHIEDENIS, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["datum", "sleutel", "waarde"], lineterminator="\n")
         w.writeheader()
-        w.writerows(sorted(oud, key=lambda x: x["datum"]) + nieuw)
+        w.writerows(sorted(oud, key=lambda x: x["datum"]) + blijft + nieuw)
     print(f"stand.md geschreven, {len(METINGEN)} metingen, verschil tegen {vorige_dag}")
 
 

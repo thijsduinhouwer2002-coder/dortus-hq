@@ -14,7 +14,6 @@ tegelijk en PAUZE seconden tussen verzoeken. Kan een winkel niet zonder inloggen
 dan staat er "onbekend" met de reden, en de rest gaat door.
 Termen komen uit commercie/vindbaar/2026-12-08-*.md (onderzoek 8 dec). Hier aanpassen: TERMEN.
 """
-import base64
 import csv
 import datetime as dt
 import html
@@ -29,7 +28,7 @@ import urllib.parse
 HIER = os.path.dirname(os.path.abspath(__file__))
 MD = os.path.join(HIER, "zoekplek.md")
 CSV = os.path.join(HIER, "zoekplek.csv")
-UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+UA = "dortus-meter/1.0"  # eerlijke naam, nooit een browsernaam; weigert een site die, dan meten we daar niet
 PAUZE = 3
 
 # ------------------------------------------------------------------ onze pagina's (hoe herkennen we onszelf)
@@ -205,12 +204,8 @@ def zoek_superhive(term):
 
 
 def zoek_blender(term):
-    url = "https://extensions.blender.org/search/?q=" + urllib.parse.quote_plus(term)
-    h, code = curl(url)
-    if not h:
-        raise Onbekend(f"pagina niet leesbaar ({code})")
-    lijst = [("https://extensions.blender.org/add-ons/" + s + "/", s) for s in re.findall(r'href="/add-ons/([^/"]+)/"', h)]
-    return url, uniek(lijst)
+    """Vraagt niets op: extensions.blender.org weert automaten in robots.txt (GEZIEN 23 dec 2026)."""
+    raise Onbekend("wordt sinds 24 dec niet meer gemeten: robots.txt van extensions.blender.org weert automaten")
 
 
 def zoek_booth(term):
@@ -252,12 +247,8 @@ def zoek_thingiverse(term):
 
 
 def zoek_cults(term):
-    url = "https://cults3d.com/en/search?q=" + urllib.parse.quote_plus(term)
-    h, code = curl(url)
-    if not h:
-        raise Onbekend(f"Cloudflare laat curl niet toe ({code})")
-    lijst = [("https://cults3d.com" + u, u) for u in re.findall(r'href="(/en/3d-model/[^"]+)"', h)]
-    return url, uniek(lijst)
+    """Vraagt niets op: cults3d.com weigert curl, zelfs voor robots.txt (GEZIEN 24 dec 2026)."""
+    raise Onbekend("wordt sinds 24 dec niet meer gevraagd: cults3d.com weigert curl, ook voor robots.txt")
 
 
 def zoek_ddg(term):
@@ -275,29 +266,9 @@ def zoek_ddg(term):
 
 
 def zoek_bing(term):
-    url = "https://www.bing.com/search?q=" + urllib.parse.quote_plus(term) + "&setlang=en&cc=US&count=30"
-    h, code = curl(url)
-    if not h:
-        raise Onbekend(f"Bing niet leesbaar ({code})")
-    lijst = []
-    for href, t in re.findall(r'<h2[^>]*><a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', h):
-        href = html.unescape(href)
-        m = re.search(r"[?&]u=a1([^&]+)", href)
-        if m:
-            b = m.group(1)
-            try:
-                href = base64.urlsafe_b64decode(b + "=" * (-len(b) % 4)).decode("utf-8", "replace")
-            except Exception:  # noqa: BLE001
-                pass
-        lijst.append((href, re.sub("<[^>]+>", "", html.unescape(t))))
-    lijst = uniek(lijst)
-    woorden = [w for w in term.lower().split() if len(w) > 2]
-    nodig = min(2, len(woorden))
-    passend = sum(1 for u, t in lijst[:5] if sum(w in (t + u).lower() for w in woorden) >= nodig)
-    if lijst and passend < 3:  # minder dan 3 van de bovenste 5 bevatten de term: uitslag is niet echt
-        raise Onbekend("Bing geeft curl uitslagen die niets met de term te maken hebben (bots krijgen andere uitslagen); "
-                       "bron voor Bing is Bing Webmaster Tools (Thijs)")
-    return url, lijst
+    """Vraagt niets op: www.bing.com verbiedt automaten op /search in robots.txt (GEZIEN 24 dec 2026)."""
+    raise Onbekend("wordt sinds 24 dec niet meer gemeten: robots.txt van Bing verbiedt /search; "
+                   "bron voor Bing is Bing Webmaster Tools (Thijs)")
 
 
 ZOEKERS = {"itch.io": zoek_itch, "Gumroad Discover": zoek_gumroad, "Superhive": zoek_superhive,
@@ -359,7 +330,7 @@ def schrijf(rijen, droog):
          "Gemaakt door `meters/zoekplek.py` (elke ochtend in de workflow Meters). Plek 1 is bovenaan; lager is beter. "
          "Alles GEZIEN: met curl op de openbare zoekpagina of zoek-API van de winkel, zonder inloggen, op het meetmoment. "
          "'niet in top N' = wij staan niet in de N uitslagen die de winkel zonder inloggen toont. "
-         "'onbekend' = kan niet zonder sleutel of de site weigert curl; de reden staat erbij. Historie: `meters/zoekplek.csv`.",
+         "'onbekend' = kan niet zonder sleutel, de site weigert curl of robots.txt verbiedt het; de reden staat erbij. Historie: `meters/zoekplek.csv`.",
          "", "| Winkel | Term | Product | Plek | Wij (welke pagina, plek) | Nr 1 tot 3 | Gemeten | Bron |",
          "|---|---|---|---|---|---|---|---|"]
     for x in rijen:
@@ -400,8 +371,6 @@ PAGINAS = {
     "booth-click-joints-pro": "https://booth.pm/ja/items/9296907",
     "booth-click-joints": "https://booth.pm/ja/items/9296940",
     "booth-click-cuts": "https://booth.pm/ja/items/9304014",
-    "blender-click-joints": "https://extensions.blender.org/add-ons/click-joints/",
-    "blender-click-cuts-lite": "https://extensions.blender.org/add-ons/click-cuts-lite/",
     "dortus-split": "https://dortus.com/tools/split/",
 }
 # Waar de tekst van de verkoper ophoudt en reacties of reviews van mensen beginnen: daar knippen we af,
@@ -514,7 +483,7 @@ def paginas():
 def net_dicht():
     """Geeft de winkels die geen enkele verbinding geven (curl 000, bijv. een proxy die de host weigert), of []."""
     proef = {"itch.io": "https://itch.io/", "Superhive": "https://superhivemarket.com/", "BOOTH": "https://booth.pm/",
-             "Printables": "https://www.printables.com/", "Blender Extensions": "https://extensions.blender.org/"}
+             "Printables": "https://www.printables.com/", "Gumroad": "https://gumroad.com/"}
     dicht = []
     for naam, url in proef.items():
         r = subprocess.run(["curl", "-s", "-o", "/dev/null", "--max-time", "20", "-A", UA, "-w", "%{http_code}", url],

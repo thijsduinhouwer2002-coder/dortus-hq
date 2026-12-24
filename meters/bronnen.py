@@ -200,7 +200,7 @@ CSV = os.path.join(HIER, "bronnen.csv")
 MD = os.path.join(HIER, "bronnen.md")
 VERKOPEN = os.path.join(REPO, "organisatie", "meten", "verkopen.csv")
 SUPERHIVE = os.path.join(REPO, "organisatie", "meten", "verkopen-superhive.csv")
-UA = "Mozilla/5.0 (Dortus meters; 2 keer per dag)"
+UA = "dortus-meter/1.0"
 
 
 def soort(b):

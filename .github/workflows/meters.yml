@@ -35,6 +35,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898233+github-actions[bot]@users.noreply.github.com"
+          python3 meters/netjes_test.py   # geen sites die ons weren, geen nagemaakte browsernaam
           for poging in 1 2 3 4; do
             git fetch -q origin main
             git reset -q --hard origin/main

@@ -383,7 +383,7 @@ def gumroad_verkopen(noten, max_paginas=30):
 # De profielpagina laadt filmpjes pas met JavaScript; de videopagina zelf bevat "playCount" (GEZIEN 23 nov
 # met curl). De lijst filmpjes komt uit de plaatslogboeken: elk tiktok.com/@.../video/<id> adres daarin.
 
-TIKTOK_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+TIKTOK_UA = UA  # eerlijke naam, geen nagemaakte browser
 
 
 def tiktok_adressen(teksten):

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D95-20261224T060352",
+   "namespace": "dortus",
+   "value": "DuckDuckGo weigerde curl met een nagemaakte browsernaam (3 weken onbekend) maar antwoordt wel op een eerlijke naam; robots.txt eerst lezen: Bing /search en extensions.blender.org mogen niet",
+   "tags": [
+    "D95"
+   ],
+   "createdAt": 1798092233210,
+   "updatedAt": 1798092233210
+  }
+ ]
+}

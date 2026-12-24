@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E50-20261224T060600",
+   "namespace": "dortus",
+   "value": "Click Bind en Rigify: gemaakte Rigify-skeletten knippen arm en been in tweeen, houdingscontrole neemt het knippunt als elleboog; Ctrl+P-lijst is niet uit te breiden, Object > Parent wel",
+   "tags": [
+    "E50"
+   ],
+   "createdAt": 1798092361044,
+   "updatedAt": 1798092361044
+  }
+ ]
+}

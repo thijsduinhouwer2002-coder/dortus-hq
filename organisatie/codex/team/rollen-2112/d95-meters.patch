@@ -1,0 +1,584 @@
+diff --git a/meters/LEESMIJ.md b/meters/LEESMIJ.md
+index 32e8eb6a0b..dda4ccd9dc 100644
+--- a/meters/LEESMIJ.md
++++ b/meters/LEESMIJ.md
+@@ -9,10 +9,10 @@ Bovenaan een korte tabel met de 10 belangrijkste meters en het verschil met de v
+ | Groep | Wat | Bron |
+ |---|---|---|
+ | 1. Verkoop | Betaalde verkopen en bruto omzet per product (Click Joints Pro, Click Cuts, Split Pro) per winkel, en per `utm_source`. Ook hoeveel betaalde producten met een code gratis weggingen. | Gumroad: API `/v2/sales` met secret `GUMROAD_ACCESS_TOKEN` (alleen lezen; zonder sleutel, lokaal, uit `organisatie/meten/verkopen.csv` van het scorebord). Superhive: `organisatie/meten/verkopen-superhive.csv` (verkoopmeldingen, met de hand). BOOTH: `organisatie/meten/verkopen-booth.csv` (met de hand uit de verkoopmail in thijs@dortus.com; yen als kaal getal, dus `3000`, wordt niet omgerekend naar dollars). itch.io: onbekend, geen verkoop-API zonder sleutel. |
+-| 2. Zoekplek | Plek van ons eerste product bij een zoekterm. 1 is bovenaan, lager is beter. "niet in top N" = niet gevonden in de N uitslagen die de site in één keer geeft. | Printables openbare GraphQL `searchPrints2` (100), Gumroad Discover JSON (tot 90), Blender Extensions zoekpagina. itch.io sinds 24 dec niet meer: robots.txt verbiedt `/search`. |
+-| 2b. Zoekplek per winkel (breed) | `meters/zoekplek.py` meet elke ochtend in dezelfde workflow ±10 termen per winkel (itch.io, Gumroad, Superhive, Blender Extensions, BOOTH, Printables, Thingiverse, Cults3D, DuckDuckGo en Bing voor dortus.com) en schrijft `meters/zoekplek.md` (met nr 1 tot 3 per term) en historie in `meters/zoekplek.csv`. Termen: `TERMEN` bovenaan het script. Thingiverse, Cults3D, Bing en itch.io staan op onbekend met de reden (sleutel, Cloudflare, bot-uitslagen, robots.txt). | zelfde bronnen plus Superhive-zoekpagina (48), BOOTH-zoekpagina, DuckDuckGo html. |
+-| 3. Beoordelingen | Aantal beoordelingen per productpagina; BOOTH heeft geen beoordelingen, daar tellen we de hartjes (verlanglijst). | Gumroad `<product>.json` (`ratings.count`), itch.io `ratingCount` in de pagina (ontbreekt = 0), Superhive `reviewCount`, BOOTH `booth.pm/ja/items/<nr>.json` (`wish_lists_count`), Blender Extensions, Printables. |
+-| 4. Gratis downloads | Downloads van de gratis Click Joints op Blender Extensions, van elk Printables-model en van de gratis Gumroad-producten (alleen met sleutel). | Productpagina's, Printables `userModels`. |
++| 2. Zoekplek | Plek van ons eerste product bij een zoekterm. 1 is bovenaan, lager is beter. "niet in top N" = niet gevonden in de N uitslagen die de site in één keer geeft. | Printables openbare GraphQL `searchPrints2` (100), Gumroad Discover JSON (tot 90). itch.io en Blender Extensions sinds 24 dec niet meer: robots.txt verbiedt het. |
++| 2b. Zoekplek per winkel (breed) | `meters/zoekplek.py` meet elke ochtend in dezelfde workflow ±10 termen per winkel (itch.io, Gumroad, Superhive, Blender Extensions, BOOTH, Printables, Thingiverse, Cults3D, DuckDuckGo en Bing voor dortus.com) en schrijft `meters/zoekplek.md` (met nr 1 tot 3 per term) en historie in `meters/zoekplek.csv`. Termen: `TERMEN` bovenaan het script. Thingiverse, Cults3D, Bing, itch.io en Blender Extensions worden niet opgevraagd en staan op onbekend met de reden (sleutel, weigert curl, robots.txt). | zelfde bronnen plus Superhive-zoekpagina (48), BOOTH-zoekpagina, DuckDuckGo html. |
++| 3. Beoordelingen | Aantal beoordelingen per productpagina; BOOTH heeft geen beoordelingen, daar tellen we de hartjes (verlanglijst). | Gumroad `<product>.json` (`ratings.count`), itch.io `ratingCount` in de pagina (ontbreekt = 0), Superhive `reviewCount`, BOOTH `booth.pm/ja/items/<nr>.json` (`wish_lists_count`), Printables. Blender Extensions sinds 24 dec niet meer. |
++| 4. Gratis downloads | Downloads van de gratis Click Joints op Blender Extensions, van elk Printables-model en van de gratis Gumroad-producten (alleen met sleutel). | Blender: met de hand, zie hieronder. Printables `userModels`, Gumroad-API. |
+ | 5. Steam | Verlanglijsten Hats of the Fallen: handmatig. Kan alleen met een Financial API-sleutel (`STEAM_FINANCIAL_API_KEY`, ontbreekt) en er is nog geen openbare Steam-pagina. | |
+ 
+ **Labels:** GEZIEN = op het meetmoment met curl op de bron gezien. onbekend = kon niet (geen sleutel, pagina weigert, nog niet live); de reden staat erbij en de rest van de meting gaat door. GOK komt hier niet voor: de meter schat niets.
+@@ -21,10 +21,15 @@ Bovenaan een korte tabel met de 10 belangrijkste meters en het verschil met de v
+ 
+ ## Een meter toevoegen
+ 
+-1. Nieuw product of nieuwe pagina: zet hem in de lijst bovenaan `meet.py` (`GUMROAD`, `ITCH`, `SUPERHIVE`, `BOOTH`, `BLENDER`). Een nieuwe zoekterm: in `ZOEK_ITCH`, `ZOEK_PRINTABLES`, `ZOEK_GUMROAD` of `ZOEK_BLENDER`. Printables-modellen komen vanzelf mee.
++1. Nieuw product of nieuwe pagina: zet hem in de lijst bovenaan `meet.py` (`GUMROAD`, `ITCH`, `SUPERHIVE`, `BOOTH`). Een nieuwe zoekterm: in `ZOEK_PRINTABLES` of `ZOEK_GUMROAD`. Printables-modellen komen vanzelf mee.
+ 2. Een nieuwe bron: schrijf een functie die per meter `meet(groep, sleutel, onderwerp, waarde, label, bron, toelichting)` aanroept, of `onbekend(...)` met de reden. Roep hem aan in `main()`. Lees pagina's alleen met `curl()`.
+ 3. Moet hij in de tabel bovenaan: zet zijn sleutel in `KOP`.
+-4. Test: `python3 meters/meet.py --droog`.
++4. Nieuwe site: lees eerst robots.txt met curl. Verboden of geweigerd is niet meten; zet hem dan in `GEWEIGERD` in `meters/netjes_test.py`.
++5. Test: `python3 meters/netjes_test.py` en `python3 meters/meet.py --droog`.
++
++**Blender-downloads met de hand (sinds 24 dec).** extensions.blender.org weert automaten, dus geen script vraagt die site op. Kijkt de hoofdchat in Chrome op https://extensions.blender.org/add-ons/click-joints/, dan zet hij onderaan `meters/blender-downloads.csv` een regel `datum,getal`, zonder punt of komma in het getal: `2026-12-25,1350`. `stand.md` toont het laatste getal met zijn datum. Een foute regel telt niet mee en wordt in `stand.md` gemeld. Cijfers tot en met de laatste meting met curl staan in `geschiedenis.csv`; nieuwe staan alleen in het handbestand.
++
++**Naam.** Alle scripts in `meters/` noemen zich `dortus-meter/1.0`, nooit een browser.
+ 
+ Regels: nooit gegevens van kopers (alleen product, bedrag, `utm_source`, terugbetaald). Sleutels alleen als GitHub-secret in de workflow, nooit in een bestand of in de uitvoer.
+ 
+diff --git a/meters/bronnen.py b/meters/bronnen.py
+index 82682fd793..b10f83ea1e 100644
+--- a/meters/bronnen.py
++++ b/meters/bronnen.py
+@@ -200,7 +200,7 @@ CSV = os.path.join(HIER, "bronnen.csv")
+ MD = os.path.join(HIER, "bronnen.md")
+ VERKOPEN = os.path.join(REPO, "organisatie", "meten", "verkopen.csv")
+ SUPERHIVE = os.path.join(REPO, "organisatie", "meten", "verkopen-superhive.csv")
+-UA = "Mozilla/5.0 (Dortus meters; 2 keer per dag)"
++UA = "dortus-meter/1.0"
+ 
+ 
+ def soort(b):
+diff --git a/meters/meet.py b/meters/meet.py
+index aab9697ab3..57da6b2ea4 100644
+--- a/meters/meet.py
++++ b/meters/meet.py
+@@ -24,7 +24,8 @@ HIER = os.path.dirname(os.path.abspath(__file__))
+ REPO = os.path.dirname(HIER)
+ GESCHIEDENIS = os.path.join(HIER, "geschiedenis.csv")
+ STAND = os.path.join(HIER, "stand.md")
+-UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
++BLENDER_HAND = os.path.join(HIER, "blender-downloads.csv")  # met de hand door de hoofdchat: datum,getal
++UA = "dortus-meter/1.0"  # eerlijke naam, nooit een browsernaam; weigert een site die, dan meten we daar niet
+ 
+ # ------------------------------------------------------------------ wat we meten (hier toevoegen)
+ 
+@@ -52,18 +53,25 @@ BOOTH = {  # naam: item-nummer op dortus.booth.pm
+     "Click Joints (gratis)": 9296940,
+     "VRoid-voorbeeldfiguur (gratis)": 9318023,
+ }
+-BLENDER = {"Click Joints (gratis)": "click-joints", "Click Cuts Lite (gratis)": "click-cuts-lite"}
++# extensions.blender.org weert automaten in robots.txt: dit adres is alleen voor de hoofdchat in Chrome, nooit opvragen
++BLENDER_PAGINA = "https://extensions.blender.org/add-ons/click-joints/"
++BLENDER_SLEUTEL = "downloads|Blender|Click Joints (gratis)"
+ PRINTABLES_GEBRUIKER = "5743372"  # Thijs (Dortus), openbaar profielnummer
+ 
+ # Zoekwoorden: uit organisatie/lat/vindbaar/meet.py en commercie/vindbaar/2026-12-08-*.md
+ ZOEK_PRINTABLES = ["dummy 13", "dummy 13 grip", "articulated figure", "split model", "ball joint tolerance",
+                    "joint tolerance", "clearance test", "vroid"]
+ ZOEK_GUMROAD = ["ball joint blender", "articulated figure", "stl splitter", "split stl", "vroid figure"]
+-ZOEK_BLENDER = ["ball joint", "3d print", "joints", "split"]
+ 
+ # Wat we bewust niet meer meten: staat als zin onder de groep in stand.md
+ NIET_MEER = {"zoek": "itch.io, plek op zoekwoorden: wordt sinds 24 dec 2026 niet meer gemeten. itch.io verbiedt automaten "
+-                     "op /search in robots.txt. De oude cijfers staan nog in `meters/geschiedenis.csv`."}
++                     "op /search in robots.txt. De oude cijfers staan nog in `meters/geschiedenis.csv`.\n\n"
++                     "Blender Extensions, plek op zoekwoorden: wordt sinds 24 dec 2026 niet meer gemeten. "
++                     "extensions.blender.org weert automaten in robots.txt. Oude cijfers: `meters/geschiedenis.csv`.",
++             "reviews": "Blender Extensions, beoordelingen: worden sinds 24 dec 2026 niet meer gemeten en tellen niet mee in "
++                        "de som (robots.txt). De laatste stand was 0 op 23 dec.",
++             "downloads": "Blender Extensions vragen we niet meer zelf op (robots.txt). De hoofdchat kijkt in Chrome en zet "
++                          "een regel `datum,getal` in `meters/blender-downloads.csv`, bijvoorbeeld `2026-12-25,1350`."}
+ 
+ # Bovenaan in de verschiltabel (sleutels uit geschiedenis.csv)
+ KOP = [
+@@ -71,12 +79,11 @@ KOP = [
+     ("Omzet bruto USD, alle winkels", "verkoop|totaal|omzet"),
+     ("Omzet BOOTH in yen (niet in de dollars hierboven)", "verkoop|totaal|yen"),
+     ("Betaalde producten gratis weggegeven (codes, Gumroad)", "verkoop|Gumroad|gratis"),
+-    ("Blender gratis downloads", "downloads|Blender|Click Joints (gratis)"),
++    ("Blender gratis downloads", BLENDER_SLEUTEL),
+     ("Printables downloads, alle modellen", "downloads|Printables|totaal"),
+     ("Beoordelingen, alle winkels", "reviews|totaal|aantal"),
+     ("BOOTH verlanglijst (hartjes), alle items", "reviews|BOOTH|totaal"),
+     ("Printables 'dummy 13', plek", "zoek|Printables|dummy 13"),
+-    ("Blender Extensions 'ball joint', plek", "zoek|Blender|ball joint"),
+ ]
+ 
+ # ------------------------------------------------------------------ hulp
+@@ -105,9 +112,9 @@ def tijd():
+     return nl(dt.datetime.now(dt.timezone.utc)).strftime("%H:%M")
+ 
+ 
+-def meet(groep, sleutel, onderwerp, waarde, label, bron, toel=""):
++def meet(groep, sleutel, onderwerp, waarde, label, bron, toel="", **extra):
+     METINGEN.append(dict(groep=groep, sleutel=sleutel, onderwerp=onderwerp, waarde=waarde,
+-                         label=label, bron=bron, toel=toel, wanneer=tijd()))
++                         label=label, bron=bron, toel=toel, wanneer=tijd()) | extra)
+ 
+ 
+ def curl(url, koppen=(), data=None, pogingen=3):
+@@ -294,24 +301,9 @@ def plek_gumroad(term):
+     return 0, len(lijst), url, ""
+ 
+ 
+-def plek_blender(term):
+-    url = "https://extensions.blender.org/search/?q=" + urllib.parse.quote_plus(term)
+-    h, code = curl(url)
+-    if not h:
+-        return None, None, url, f"pagina niet leesbaar ({code})"
+-    lijst = []
+-    for m in re.findall(r'href="/add-ons/([^/"]+)/"', h):
+-        if m not in lijst:
+-            lijst.append(m)
+-    for i, m in enumerate(lijst, 1):
+-        if m in BLENDER.values():
+-            return i, len(lijst), url, m
+-    return 0, len(lijst), url, ""
+-
+-
+ def zoekplek():
+     for winkel, termen, f in (("Printables", ZOEK_PRINTABLES, plek_printables),
+-                              ("Gumroad Discover", ZOEK_GUMROAD, plek_gumroad), ("Blender", ZOEK_BLENDER, plek_blender)):
++                              ("Gumroad Discover", ZOEK_GUMROAD, plek_gumroad)):
+         for t in termen:
+             plek, n, url, toel = f(t)
+             sleutel = f"zoek|{winkel.split()[0]}|{t}"
+@@ -325,6 +317,45 @@ def zoekplek():
+ 
+ # ------------------------------------------------------------------ 3 en 4. reviews en gratis downloads
+ 
++def blender_met_de_hand():
++    """Laatste getal van de Blender-downloads met zijn eigen datum. Vraagt niets op.
++
++    Bron: blender-downloads.csv (met de hand) en de oude metingen in geschiedenis.csv; bij dezelfde dag wint de hand.
++    Het getal gaat niet opnieuw naar geschiedenis.csv: een oud getal onder de datum van vandaag zou niet kloppen."""
++    standen = {r["datum"]: (r["waarde"], "curl, uit geschiedenis.csv") for r in lees_geschiedenis()
++               if r["sleutel"] == BLENDER_SLEUTEL and r["waarde"].isdigit()}
++    fout = []
++    if os.path.exists(BLENDER_HAND):
++        with open(BLENDER_HAND, encoding="utf-8-sig", newline="") as f:
++            for nr, rij in enumerate(csv.reader(f), 1):
++                rij = [v.strip() for v in rij]
++                if nr == 1 or not any(rij):
++                    continue
++                try:  # streng: "1,350" of "1.350" mag nooit als 1 geteld worden
++                    datum, getal_ = rij
++                    ok = re.fullmatch(r"[0-9]+", getal_) and re.fullmatch(r"\d{4}-\d\d-\d\d", datum) \
++                        and dt.date.fromisoformat(datum) <= nl(NU).date()
++                except ValueError:
++                    ok = False
++                if ok:
++                    standen[datum] = (getal_, "met de hand gezien in Chrome")
++                else:
++                    fout.append(nr)
++    let_op = f"LET OP: regel {', '.join(map(str, fout))} in blender-downloads.csv overgeslagen, schrijf datum,getal zoals " \
++             "2026-12-25,1350" if fout else ""
++    naam = "Click Joints (gratis), Blender Extensions"
++    if not standen:
++        onbekend("downloads", BLENDER_SLEUTEL, naam, "nog geen getal ingevuld. " + let_op, BLENDER_PAGINA)
++        METINGEN[-1]["bewaar"] = False
++        return
++    dagen = sorted(standen)
++    waarde, hoe = standen[dagen[-1]]
++    sinds = f"{verschil(int(waarde), standen[dagen[-2]][0])} sinds {dagen[-2]}" if len(dagen) > 1 else "-"
++    meet("downloads", BLENDER_SLEUTEL, naam, int(waarde), "GEZIEN", BLENDER_PAGINA, "; ".join(x for x in (hoe, let_op) if x),
++         stand_van=dagen[-1], sinds=sinds, bewaar=False)
++    METINGEN[-1]["wanneer"] = dagen[-1]
++
++
+ def reviews_en_downloads():
+     tot = 0
+     for naam, perma in GUMROAD.items():
+@@ -370,23 +401,7 @@ def reviews_en_downloads():
+         else:
+             onbekend("reviews", f"reviews|BOOTH|{naam}", f"{naam}, BOOTH hartjes", f"item-json niet leesbaar ({code})", url)
+     meet("reviews", "reviews|BOOTH|totaal", "BOOTH hartjes, alle items", booth_tot, "GEZIEN", "som hierboven")
+-    for naam, slug in BLENDER.items():
+-        url = f"https://extensions.blender.org/add-ons/{slug}/"
+-        h, code = curl(url)
+-        if not h:
+-            onbekend("downloads", f"downloads|Blender|{naam}", f"{naam}, Blender Extensions",
+-                     f"pagina niet leesbaar ({code}); nog niet goedgekeurd?", url)
+-            continue
+-        t = re.sub(r"\s+", " ", h)
+-        m = re.search(r"<dt>\s*Downloads\s*</dt>\s*<dd>\s*([\d,.]+)\s*</dd>", t)
+-        meet("downloads", f"downloads|Blender|{naam}", f"{naam}, Blender Extensions",
+-             int(re.sub(r"\D", "", m.group(1))) if m else None, "GEZIEN" if m else "onbekend", url,
+-             "" if m else "teller niet gevonden in de pagina")
+-        blok = re.search(r"<dt>\s*Rating\s*</dt>(.{0,1500}?)</dd>", t)
+-        r = re.search(r"\(\s*([\d,]+)\s*\)", blok.group(1)) if blok else None
+-        n = int(r.group(1).replace(",", "")) if r else 0
+-        tot += n
+-        meet("reviews", f"reviews|Blender|{naam}", f"{naam}, Blender Extensions", n, "GEZIEN", url + "reviews/")
++    blender_met_de_hand()
+     q = {"query": "query($u:ID!){ userModels(userId:$u, limit:100, ordering:\"-first_publish\"){ items{ id name downloadCount ratingCount } } }",
+          "variables": {"u": PRINTABLES_GEBRUIKER}}
+     d, code = curl_json("https://api.printables.com/graphql/", data=json.dumps(q))
+@@ -404,7 +419,7 @@ def reviews_en_downloads():
+              sum(i["downloadCount"] for i in items), "GEZIEN", profiel)
+         meet("reviews", "reviews|Printables|totaal", "Printables, beoordelingen alle modellen",
+              sum(int(i.get("ratingCount") or 0) for i in items), "GEZIEN", profiel)
+-    meet("reviews", "reviews|totaal|aantal", "Beoordelingen samen (Gumroad, itch.io, Superhive, Blender, Printables)",
++    meet("reviews", "reviews|totaal|aantal", "Beoordelingen samen (Gumroad, itch.io, Superhive, Printables)",
+          tot, "GEZIEN", "som van de regels hierboven")
+     sleutel = os.environ.get("GUMROAD_ACCESS_TOKEN", "").strip()
+     for naam in ("Click Joints (gratis)", "VRoid-printkit (gratis)"):
+@@ -474,13 +489,18 @@ def toon(w):
+ 
+ def schrijf(droog):
+     vandaag = nl(NU).date().isoformat()
+-    oud = [r for r in lees_geschiedenis() if r["datum"] != vandaag]
++    alles = lees_geschiedenis()
++    oud = [r for r in alles if r["datum"] != vandaag]
++    blijft = [r for r in alles if r["datum"] == vandaag and r["sleutel"] == BLENDER_SLEUTEL]  # meten we niet opnieuw
+     vorige_dag = max((r["datum"] for r in oud), default=None)
+     vorige = {r["sleutel"]: r["waarde"] for r in oud if r["datum"] == vorige_dag}
+-    nieuw = [{"datum": vandaag, "sleutel": m["sleutel"], "waarde": toon(m["waarde"])} for m in METINGEN]
++    nieuw = [{"datum": vandaag, "sleutel": m["sleutel"], "waarde": toon(m["waarde"])} for m in METINGEN
++             if m.get("bewaar", True)]
+     nu = {m["sleutel"]: m for m in METINGEN}
+ 
+     def vs(m):
++        if "sinds" in m:
++            return m["sinds"]
+         o = vorige.get(m["sleutel"])
+         if o is None or o == "onbekend" or m["waarde"] is None:
+             return "nieuw" if o is None and vorige_dag else ""
+@@ -493,7 +513,8 @@ def schrijf(droog):
+     for titel, s in KOP:
+         m = nu.get(s)
+         if m:
+-            r.append(f"| {titel} | {toon(m['waarde']) if m['waarde'] is not None else 'onbekend'} | {vs(m) or '-'} |")
++            van = f" (stand van {m['stand_van']})" if "stand_van" in m else ""
++            r.append(f"| {titel} | {toon(m['waarde'])}{van} | {vs(m) or '-'} |")
+     namen = {"verkoop": "1. Verkoop per product per winkel", "zoek": "2. Plek in de winkels op zoekwoorden",
+              "reviews": "3. Beoordelingen en hartjes per productpagina", "downloads": "4. Gratis downloads",
+              "steam": "5. Steam"}
+@@ -508,7 +529,8 @@ def schrijf(droog):
+             r.append(f"| {m['onderwerp']} | {w} | {vs(m) or '-'} | {m['wanneer']} | {m['label']} | {m['bron']} | {toel} |")
+         if g in NIET_MEER:
+             r += ["", NIET_MEER[g]]
+-    r += ["", "Plek: 1 is bovenaan; lager is beter. GEZIEN = op het meetmoment zelf met curl gezien op de bron. "
++    r += ["", "Plek: 1 is bovenaan; lager is beter. GEZIEN = op het meetmoment zelf met curl gezien op de bron, of "
++          "met de hand als dat erbij staat. "
+           "onbekend = kon niet zonder sleutel of de pagina weigerde; de reden staat erbij.", ""]
+     tekst = "\n".join(r).replace("—", ",")
+     if droog:
+@@ -519,7 +541,7 @@ def schrijf(droog):
+     with open(GESCHIEDENIS, "w", encoding="utf-8", newline="") as f:
+         w = csv.DictWriter(f, fieldnames=["datum", "sleutel", "waarde"], lineterminator="\n")
+         w.writeheader()
+-        w.writerows(sorted(oud, key=lambda x: x["datum"]) + nieuw)
++        w.writerows(sorted(oud, key=lambda x: x["datum"]) + blijft + nieuw)
+     print(f"stand.md geschreven, {len(METINGEN)} metingen, verschil tegen {vorige_dag}")
+ 
+ 
+diff --git a/meters/zoekplek.py b/meters/zoekplek.py
+index e3a0864cbc..8c8380e621 100644
+--- a/meters/zoekplek.py
++++ b/meters/zoekplek.py
+@@ -14,7 +14,6 @@ tegelijk en PAUZE seconden tussen verzoeken. Kan een winkel niet zonder inloggen
+ dan staat er "onbekend" met de reden, en de rest gaat door.
+ Termen komen uit commercie/vindbaar/2026-12-08-*.md (onderzoek 8 dec). Hier aanpassen: TERMEN.
+ """
+-import base64
+ import csv
+ import datetime as dt
+ import html
+@@ -29,7 +28,7 @@ import urllib.parse
+ HIER = os.path.dirname(os.path.abspath(__file__))
+ MD = os.path.join(HIER, "zoekplek.md")
+ CSV = os.path.join(HIER, "zoekplek.csv")
+-UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
++UA = "dortus-meter/1.0"  # eerlijke naam, nooit een browsernaam; weigert een site die, dan meten we daar niet
+ PAUZE = 3
+ 
+ # ------------------------------------------------------------------ onze pagina's (hoe herkennen we onszelf)
+@@ -205,12 +204,8 @@ def zoek_superhive(term):
+ 
+ 
+ def zoek_blender(term):
+-    url = "https://extensions.blender.org/search/?q=" + urllib.parse.quote_plus(term)
+-    h, code = curl(url)
+-    if not h:
+-        raise Onbekend(f"pagina niet leesbaar ({code})")
+-    lijst = [("https://extensions.blender.org/add-ons/" + s + "/", s) for s in re.findall(r'href="/add-ons/([^/"]+)/"', h)]
+-    return url, uniek(lijst)
++    """Vraagt niets op: extensions.blender.org weert automaten in robots.txt (GEZIEN 23 dec 2026)."""
++    raise Onbekend("wordt sinds 24 dec niet meer gemeten: robots.txt van extensions.blender.org weert automaten")
+ 
+ 
+ def zoek_booth(term):
+@@ -252,12 +247,8 @@ def zoek_thingiverse(term):
+ 
+ 
+ def zoek_cults(term):
+-    url = "https://cults3d.com/en/search?q=" + urllib.parse.quote_plus(term)
+-    h, code = curl(url)
+-    if not h:
+-        raise Onbekend(f"Cloudflare laat curl niet toe ({code})")
+-    lijst = [("https://cults3d.com" + u, u) for u in re.findall(r'href="(/en/3d-model/[^"]+)"', h)]
+-    return url, uniek(lijst)
++    """Vraagt niets op: cults3d.com weigert curl, zelfs voor robots.txt (GEZIEN 24 dec 2026)."""
++    raise Onbekend("wordt sinds 24 dec niet meer gevraagd: cults3d.com weigert curl, ook voor robots.txt")
+ 
+ 
+ def zoek_ddg(term):
+@@ -275,29 +266,9 @@ def zoek_ddg(term):
+ 
+ 
+ def zoek_bing(term):
+-    url = "https://www.bing.com/search?q=" + urllib.parse.quote_plus(term) + "&setlang=en&cc=US&count=30"
+-    h, code = curl(url)
+-    if not h:
+-        raise Onbekend(f"Bing niet leesbaar ({code})")
+-    lijst = []
+-    for href, t in re.findall(r'<h2[^>]*><a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', h):
+-        href = html.unescape(href)
+-        m = re.search(r"[?&]u=a1([^&]+)", href)
+-        if m:
+-            b = m.group(1)
+-            try:
+-                href = base64.urlsafe_b64decode(b + "=" * (-len(b) % 4)).decode("utf-8", "replace")
+-            except Exception:  # noqa: BLE001
+-                pass
+-        lijst.append((href, re.sub("<[^>]+>", "", html.unescape(t))))
+-    lijst = uniek(lijst)
+-    woorden = [w for w in term.lower().split() if len(w) > 2]
+-    nodig = min(2, len(woorden))
+-    passend = sum(1 for u, t in lijst[:5] if sum(w in (t + u).lower() for w in woorden) >= nodig)
+-    if lijst and passend < 3:  # minder dan 3 van de bovenste 5 bevatten de term: uitslag is niet echt
+-        raise Onbekend("Bing geeft curl uitslagen die niets met de term te maken hebben (bots krijgen andere uitslagen); "
+-                       "bron voor Bing is Bing Webmaster Tools (Thijs)")
+-    return url, lijst
++    """Vraagt niets op: www.bing.com verbiedt automaten op /search in robots.txt (GEZIEN 24 dec 2026)."""
++    raise Onbekend("wordt sinds 24 dec niet meer gemeten: robots.txt van Bing verbiedt /search; "
++                   "bron voor Bing is Bing Webmaster Tools (Thijs)")
+ 
+ 
+ ZOEKERS = {"itch.io": zoek_itch, "Gumroad Discover": zoek_gumroad, "Superhive": zoek_superhive,
+@@ -359,7 +330,7 @@ def schrijf(rijen, droog):
+          "Gemaakt door `meters/zoekplek.py` (elke ochtend in de workflow Meters). Plek 1 is bovenaan; lager is beter. "
+          "Alles GEZIEN: met curl op de openbare zoekpagina of zoek-API van de winkel, zonder inloggen, op het meetmoment. "
+          "'niet in top N' = wij staan niet in de N uitslagen die de winkel zonder inloggen toont. "
+-         "'onbekend' = kan niet zonder sleutel of de site weigert curl; de reden staat erbij. Historie: `meters/zoekplek.csv`.",
++         "'onbekend' = kan niet zonder sleutel, de site weigert curl of robots.txt verbiedt het; de reden staat erbij. Historie: `meters/zoekplek.csv`.",
+          "", "| Winkel | Term | Product | Plek | Wij (welke pagina, plek) | Nr 1 tot 3 | Gemeten | Bron |",
+          "|---|---|---|---|---|---|---|---|"]
+     for x in rijen:
+@@ -400,8 +371,6 @@ PAGINAS = {
+     "booth-click-joints-pro": "https://booth.pm/ja/items/9296907",
+     "booth-click-joints": "https://booth.pm/ja/items/9296940",
+     "booth-click-cuts": "https://booth.pm/ja/items/9304014",
+-    "blender-click-joints": "https://extensions.blender.org/add-ons/click-joints/",
+-    "blender-click-cuts-lite": "https://extensions.blender.org/add-ons/click-cuts-lite/",
+     "dortus-split": "https://dortus.com/tools/split/",
+ }
+ # Waar de tekst van de verkoper ophoudt en reacties of reviews van mensen beginnen: daar knippen we af,
+@@ -514,7 +483,7 @@ def paginas():
+ def net_dicht():
+     """Geeft de winkels die geen enkele verbinding geven (curl 000, bijv. een proxy die de host weigert), of []."""
+     proef = {"itch.io": "https://itch.io/", "Superhive": "https://superhivemarket.com/", "BOOTH": "https://booth.pm/",
+-             "Printables": "https://www.printables.com/", "Blender Extensions": "https://extensions.blender.org/"}
++             "Printables": "https://www.printables.com/", "Gumroad": "https://gumroad.com/"}
+     dicht = []
+     for naam, url in proef.items():
+         r = subprocess.run(["curl", "-s", "-o", "/dev/null", "--max-time", "20", "-A", UA, "-w", "%{http_code}", url],
+diff --git a/meters/blender-downloads.csv b/meters/blender-downloads.csv
+new file mode 100644
+index 0000000000..5a1d74157b
+--- /dev/null
++++ b/meters/blender-downloads.csv
+@@ -0,0 +1 @@
++datum,getal
+diff --git a/meters/netjes_test.py b/meters/netjes_test.py
+new file mode 100644
+index 0000000000..339687f1d3
+--- /dev/null
++++ b/meters/netjes_test.py
+@@ -0,0 +1,185 @@
++"""python3 meters/netjes_test.py      Geen netwerk: curl en urlopen zijn nagemaakt.
++
++Bewaakt twee regels: nooit een site opvragen die automaten weert, en nooit een browsernaam meesturen.
++Faalt deze toets, haal dan het verzoek weg. Haal nooit een site uit GEWEIGERD zonder robots.txt opnieuw te lezen."""
++import contextlib
++import csv
++import glob
++import io
++import os
++import re
++import subprocess
++import sys
++import tempfile
++import unittest
++import urllib.parse
++import urllib.request
++from unittest.mock import patch
++
++HIER = os.path.dirname(os.path.abspath(__file__))
++sys.path.insert(0, HIER)
++import bronnen  # noqa: E402
++import meet  # noqa: E402
++import zoekplek  # noqa: E402
++
++NAAM = "dortus-meter/1.0"
++# (site met alles eronder, begin van het pad); robots.txt gelezen op 23 en 24 dec 2026
++GEWEIGERD = [("extensions.blender.org", "/"), ("docs.blender.org", "/"), ("projects.blender.org", "/"),
++             ("itch.io", "/search"), ("bing.com", "/search"),
++             ("cults3d.com", "/"), ("thingiverse.com", "/")]  # deze twee geven curl 403, ook op robots.txt
++BROWSER = re.compile(r"mozilla|applewebkit|gecko|chrome/|safari/|firefox/|edg/|opera", re.I)
++
++
++def geweigerd(url):
++    u = urllib.parse.urlsplit(url)
++    host = (u.hostname or "").lower()
++    return any((host == h or host.endswith("." + h)) and (u.path or "/").lower().startswith(p) for h, p in GEWEIGERD)
++
++
++class Net:
++    """Vangt elk verzoek op: (adres, meegestuurde naam)."""
++    def __init__(self, antwoord="", code="404"):
++        self.verzoeken, self.antwoord, self.code = [], antwoord, code
++
++    def run(self, cmd, **_):
++        naam = [cmd[i + 1] for i, c in enumerate(cmd) if c in ("-A", "--user-agent")]
++        naam += [c.split(":", 1)[1].strip() for c in cmd if c.lower().startswith("user-agent:")]
++        for c in cmd:
++            if c.startswith(("http://", "https://")):
++                self.verzoeken.append((c, naam))
++        return subprocess.CompletedProcess(cmd, 0, stdout=f"{self.antwoord}\n{self.code}", stderr="")
++
++    def urlopen(self, req, *_, **__):
++        if isinstance(req, str):
++            req = urllib.request.Request(req)
++        self.verzoeken.append((req.full_url, [req.get_header("User-agent")]))
++        raise OSError("nagemaakt: geen netwerk")
++
++    @contextlib.contextmanager
++    def aan(self):
++        with patch("subprocess.run", self.run), patch("urllib.request.urlopen", self.urlopen), patch("time.sleep"), \
++                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
++            yield self
++
++
++class Verzoeken(unittest.TestCase):
++    def keur(self, net, minstens):
++        self.assertGreaterEqual(len(net.verzoeken), minstens)
++        for url, naam in net.verzoeken:
++            self.assertFalse(geweigerd(url), f"deze site weert automaten: {url}")
++            self.assertEqual(naam, [NAAM], f"verkeerde of geen naam bij {url}")
++
++    def test_meet(self):
++        for code in ("404", "200"):
++            with self.subTest(code=code), Net("{}", code).aan() as net, patch.object(meet, "METINGEN", []), \
++                    patch.object(sys, "argv", ["meet.py", "--droog"]), patch.dict(os.environ, GUMROAD_ACCESS_TOKEN="nep"):
++                meet.main()
++                self.assertFalse([m["sleutel"] for m in meet.METINGEN if m["sleutel"].startswith("fout|")])
++                self.keur(net, 20)
++
++    def test_zoekplek(self):
++        for code in ("404", "200"):
++            with self.subTest(code=code), Net("<html></html>", code).aan() as net:
++                rijen = zoekplek.meten()
++                self.keur(net, 40)
++                self.assertFalse([r for r in rijen if "fout in script" in r["ons"]])
++
++    def test_net_dicht_en_paginas(self):
++        with tempfile.TemporaryDirectory() as m, Net().aan() as net, patch.object(zoekplek, "HIER", m):
++            zoekplek.net_dicht()
++            zoekplek.paginas()
++        self.keur(net, 5 + len(zoekplek.PAGINAS))
++
++    def test_bronnen_naam(self):
++        self.assertEqual(bronnen.UA, NAAM)
++
++    def test_de_keuring_zelf(self):
++        for u in ("https://extensions.blender.org/api/v1/extensions/", "https://itch.io/search?q=x", "https://www.bing.com/search?q=x",
++                  "https://cults3d.com/en/search?q=x"):
++            self.assertTrue(geweigerd(u), u)
++        for u in ("https://thijs-dortus.itch.io/click-joints", "https://itch.io/", "https://booth.pm/ja/items?q=x"):
++            self.assertFalse(geweigerd(u), u)
++
++
++class Broncode(unittest.TestCase):
++    """Ook voor scripts die hierboven niet draaien en voor nieuwe scripts in meters/."""
++    def regels(self):
++        for pad in sorted(glob.glob(os.path.join(HIER, "*.py"))):
++            if os.path.basename(pad) != os.path.basename(__file__):
++                with open(pad, encoding="utf-8") as f:
++                    for nr, regel in enumerate(f, 1):
++                        yield f"{os.path.basename(pad)}:{nr}", regel
++
++    def test_geen_browsernaam(self):
++        self.assertEqual([p for p, r in self.regels() if BROWSER.search(r)], [])
++
++    def test_geen_adres_van_geweigerde_site(self):
++        # alleen als tekst voor een mens: de link naast het handgetal en de bron naast "onbekend"
++        mag = ("BLENDER_PAGINA = ", '"Thingiverse": "https://www.thingiverse.com/search?q="',
++               '"Cults3D": "https://cults3d.com/en/search?q="', 'url = "https://www.thingiverse.com/search?q="')
++        fout = [p for p, r in self.regels() if not any(m in r for m in mag)
++                and any(geweigerd(u) for u in re.findall(r"https?://[^\s\"'`)]+", r))]
++        self.assertEqual(fout, [])
++
++
++class BlenderMetDeHand(unittest.TestCase):
++    OUD = "2026-12-21,downloads|Blender|Click Joints (gratis),1262\n2026-12-23,downloads|Blender|Click Joints (gratis),1317\n"
++
++    def stand(self, hand, oud=OUD, keer=1):
++        """Schrijft echt een stand.md en geschiedenis.csv in een kladmap; NU is 26 dec 2026."""
++        with tempfile.TemporaryDirectory() as m:
++            pad = {n: os.path.join(m, f) for n, f in (("GESCHIEDENIS", "g.csv"), ("STAND", "s.md"), ("BLENDER_HAND", "h.csv"))}
++            with open(pad["GESCHIEDENIS"], "w", encoding="utf-8") as f:
++                f.write("datum,sleutel,waarde\n" + oud)
++            if hand is not None:
++                with open(pad["BLENDER_HAND"], "w", encoding="utf-8") as f:
++                    f.write("datum,getal\n" + hand)
++            with patch.multiple(meet, NU=meet.dt.datetime(2026, 12, 26, 9, tzinfo=meet.dt.timezone.utc), **pad), \
++                    contextlib.redirect_stdout(io.StringIO()):
++                for _ in range(keer):
++                    with patch.object(meet, "METINGEN", []):
++                        meet.blender_met_de_hand()
++                        meet.meet("downloads", "downloads|Printables|totaal", "Printables", 45, "GEZIEN", "-")
++                        meet.schrijf(False)
++            with open(pad["STAND"], encoding="utf-8") as f:
++                tekst = f.read()
++            with open(pad["GESCHIEDENIS"], encoding="utf-8") as f:
++                rijen = [tuple(r.values()) for r in csv.DictReader(f)]
++        kop = next(r for r in tekst.splitlines() if r.startswith("| Blender gratis downloads"))
++        return kop, tekst, [(d, w) for d, s, w in rijen if s == meet.BLENDER_SLEUTEL]
++
++    def test_leeg_bestand_toont_laatste_oude_getal_met_datum(self):
++        for hand in ("", None):
++            kop, _, _ = self.stand(hand)
++            self.assertEqual(kop, "| Blender gratis downloads | 1317 (stand van 2026-12-23) | +55 sinds 2026-12-21 |")
++
++    def test_handgetal_wint_en_oude_cijfers_blijven(self):
++        kop, tekst, rijen = self.stand("2026-12-25,1350\n", keer=2)
++        self.assertEqual(kop, "| Blender gratis downloads | 1350 (stand van 2026-12-25) | +33 sinds 2026-12-23 |")
++        self.assertIn("met de hand gezien in Chrome", tekst)
++        self.assertEqual(rijen, [("2026-12-21", "1262"), ("2026-12-23", "1317")])  # niets weg, niets onder een verkeerde datum
++
++    def test_meting_van_vandaag_blijft_staan(self):
++        _, _, rijen = self.stand("", self.OUD + "2026-12-26,downloads|Blender|Click Joints (gratis),1360\n", keer=2)
++        self.assertEqual(rijen[-1], ("2026-12-26", "1360"))
++
++    def test_foute_regel_telt_niet_en_wordt_gemeld(self):
++        for fout in ("2026-12-25,1,350", "2026-12-25,1.350", "25-12-2026,1350", "2026-12-25", "2027-12-25,1350", "2026-13-01,5"):
++            with self.subTest(fout):
++                kop, tekst, _ = self.stand(fout + "\n")
++                self.assertIn("1317 (stand van 2026-12-23)", kop)
++                self.assertIn("LET OP: regel 2 in blender-downloads.csv", tekst)
++
++    def test_zonder_enig_getal_onbekend(self):
++        kop, _, rijen = self.stand("", "")
++        self.assertIn("onbekend", kop)
++        self.assertEqual(rijen, [])
++
++    def test_het_echte_handbestand_is_leesbaar(self):
++        with patch.object(meet, "METINGEN", []):
++            meet.blender_met_de_hand()
++            self.assertNotIn("LET OP", meet.METINGEN[0]["toel"])
++
++
++if __name__ == "__main__":
++    unittest.main()

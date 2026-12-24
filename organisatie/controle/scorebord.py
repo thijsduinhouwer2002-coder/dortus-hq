@@ -8,8 +8,7 @@ Gebruik:
   python3 organisatie/controle/scorebord.py --droog    # meet en laat zien, schrijft niets
 
 Wat het meet (alles openbaar, niet inloggen):
-- Blender: alle extensies van maker Thijs-Dortus op extensions.blender.org (API voor de lijst,
-  de openbare productpagina voor Downloads en het aantal beoordelingen).
+- Blender: vraagt niets op, die site weert automaten. Downloads staan met de hand in meters/blender-downloads.csv.
 - Superhive: de verkoopklasse ("Sales 10+" enzovoort) en beoordelingen van Click Joints Pro.
   Superhive weigert soms verkeer van buiten GitHub; dan staat er "niet leesbaar".
 - Garmin: alle openbare apps van maker Dortus in de winkel-API (downloads, beoordelingen, prijs).
@@ -52,7 +51,6 @@ UIT = os.path.join(ORG, "scorebord.md")
 UA = "Mozilla/5.0 (Dortus scorebord; openbare cijfers, 1 keer per dag)"
 
 EBB_WINKEL_ID = "5280653d-1681-452d-8c03-7cbdc7284641"
-BLENDER_MAKER = "Thijs-Dortus"
 SUPERHIVE = {"Click Joints Pro": "https://superhivemarket.com/products/click-joints-pro"}
 OBSIDIAN = {"Rollwright": "rollwright"}
 JETBRAINS = {"Bison & Flex": 35901}
@@ -106,27 +104,17 @@ def meet(product, platform, maat, waarde, toel=""):
 
 
 def blender():
-    lijst = haal("https://extensions.blender.org/api/v1/extensions/")
-    if not isinstance(lijst, dict):
-        NOTEN.append("Blender: lijst van extensions.blender.org niet leesbaar.")
+    """Vraagt niets op: extensions.blender.org weert automaten. Het getal komt met de hand uit meters/blender-downloads.csv."""
+    pad = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "meters", "blender-downloads.csv")
+    rijen = []
+    if os.path.exists(pad):
+        with open(pad, encoding="utf-8") as f:
+            rijen = [r.strip().split(",") for r in f if re.match(r"\d{4}-\d\d-\d\d,\d+\s*$", r)]
+    if not rijen:
+        NOTEN.append("Blender: downloads worden sinds 24 dec 2026 met de hand geteld, nog geen getal ingevuld.")
         return
-    eigen = [x for x in lijst.get("data", []) if x.get("maintainer") == BLENDER_MAKER]
-    if not eigen:
-        NOTEN.append("Blender: geen extensie van Thijs-Dortus in de openbare lijst.")
-    for x in eigen:
-        naam, site = x.get("name", x.get("id")), x.get("website", "")
-        pagina = haal(site, json_=False) if site.startswith("https://extensions.blender.org/") else None
-        toel = f"versie {x.get('version')}"
-        if not pagina:
-            meet(naam, "Blender", "downloads", None, toel + ", pagina niet leesbaar")
-            continue
-        tekst = re.sub(r"\s+", " ", pagina)
-        m = re.search(r"<dt>\s*Downloads\s*</dt>\s*<dd>\s*([\d,.]+)\s*</dd>", tekst)
-        meet(naam, "Blender", "downloads", getal(m.group(1)) if m else None, toel)
-        # het getal tussen haakjes na <dt>Rating</dt>, bijv. "(65)"; zonder review staat er "Leave a review"
-        blok = re.search(r"<dt>\s*Rating\s*</dt>(.{0,1500}?)</dd>", tekst)
-        m = re.search(r"\(\s*([\d,]+)\s*\)", blok.group(1)) if blok else None
-        meet(naam, "Blender", "beoordelingen", getal(m.group(1)) if m else (0 if blok else None), "")
+    datum, aantal = max(rijen)
+    meet("Click Joints", "Blender", "downloads", int(aantal), f"met de hand gekeken op {datum}")
 
 
 def superhive():
@@ -318,7 +306,7 @@ def schrijf_dag(nieuw):
 
 # Waar elk cijfer vandaan komt (alles GEZIEN: het script leest het zelf, elke run)
 BRON = {
-    "Blender": "GEZIEN, extensions.blender.org (API en productpagina)",
+    "Blender": "GEZIEN, met de hand geteld (meters/blender-downloads.csv)",
     "Superhive": "GEZIEN, superhivemarket.com productpagina",
     "Garmin": "GEZIEN, apps.garmin.com winkel-API",
     "Obsidian": "GEZIEN, obsidian-releases community-plugin-stats.json",
