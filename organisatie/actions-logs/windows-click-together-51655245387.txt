@@ -1,0 +1,90 @@
+# gemaakt: 2026-12-24T19:45:11Z
+# workflow: Click Together op Windows (echte Blender 4.2 en 5.3) (.github/workflows/windows-click-together.yml)
+# run: 51655245387 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51655245387
+# commit: 4a809f51 tak claude/project-thread-oo8zqi gestart door push
+# mislukte stappen: windows (5.3.1, 7545c1e6e505297e8ba63d2cd6939daeba6c90c91946a8f6b7ef741e334b8005): Zip bouwen, keuren en installeren in een leeg profiel; windows (4.2.23, 82e791475779a7342424a480bdde9a20b43710da9264c60346125aa16cd910cb): Zip bouwen, keuren en installeren in een leeg profiel
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== windows (5.3.1, 7545c1e6e505297e8ba63d2cd6939daeba6c90c91946a8f6b7ef741e334b8005) / Zip bouwen, keuren en installeren in een leeg profiel (laatste 39 van 39 regels) =====
+##[group]Run "$BL" --version | head -1
+"$BL" --version | head -1
+python "$MAAK" "$BL" "$UIT/zips" 2>&1 | tee "$UIT/bouwen.log"
+cp "$UIT"/zips/extensions/$ADDON-*.zip "$ZIP"
+"$BL" --command extension validate "$ZIP" 2>&1 | tee -a "$UIT/bouwen.log"
+"$BL" --command extension install-file -r user_default -e "$ZIP" 2>&1 | tee "$UIT/installeren.log"
+# install-file eindigt ook bij een fout met 0, dus de uitvoer lezen. De regel "STATUS Installed" komt in 4.2 op
+# Windows niet altijd in de uitvoer; of de add-on er echt is en aan staat, bewijst de nieuwe start hieronder.
+if grep -qE "^ERROR|^Error|Traceback" "$UIT/installeren.log"; then
+  echo "::error::installeren mislukt, zie installeren.log"; exit 1; fi
+# Nieuwe start: staat de add-on echt aan?
+"$BL" -b --python-exit-code 1 --python-expr "import bpy; k='bl_ext.user_default.$ADDON'; assert k in bpy.context.preferences.addons, 'staat niet aan'; print('ADDON AAN', k)" 2>&1 | tee "$UIT/aan.log"
+grep -q "^ADDON AAN" "$UIT/aan.log"
+shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+env:
+  MAAK: producten/click-together/maak_zips.py
+  TEST: producten/click-together/e2e/test_windows.py
+  ADDON: click_together
+  TEST_SECONDEN: 900
+  BL: D:/a/_temp/blender/blender-5.3.1-windows-x64/blender.exe
+  UIT: D:/a/_temp/uit
+  ZIP: D:/a/_temp/click_together.zip
+  BLENDER_USER_RESOURCES: D:/a/_temp/profiel
+##[endgroup]
+Blender 5.3.1
+Traceback (most recent call last):
+  File "D:\a\dortus-hq\dortus-hq\producten\click-together\maak_zips.py", line 52, in <module>
+    build(sys.argv[1], sys.argv[2], name)
+  File "D:\a\dortus-hq\dortus-hq\producten\click-together\maak_zips.py", line 41, in build
+    hit = FORBIDDEN.search(f.read_text())
+                           ^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\pathlib.py", line 1028, in read_text
+    return f.read()
+           ^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\encodings\cp1252.py", line 23, in decode
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x8d in position 3464: character maps to <undefined>
+##[error]Process completed with exit code 1.
+
+===== windows (4.2.23, 82e791475779a7342424a480bdde9a20b43710da9264c60346125aa16cd910cb) / Zip bouwen, keuren en installeren in een leeg profiel (laatste 40 van 40 regels) =====
+##[group]Run "$BL" --version | head -1
+"$BL" --version | head -1
+python "$MAAK" "$BL" "$UIT/zips" 2>&1 | tee "$UIT/bouwen.log"
+cp "$UIT"/zips/extensions/$ADDON-*.zip "$ZIP"
+"$BL" --command extension validate "$ZIP" 2>&1 | tee -a "$UIT/bouwen.log"
+"$BL" --command extension install-file -r user_default -e "$ZIP" 2>&1 | tee "$UIT/installeren.log"
+# install-file eindigt ook bij een fout met 0, dus de uitvoer lezen. De regel "STATUS Installed" komt in 4.2 op
+# Windows niet altijd in de uitvoer; of de add-on er echt is en aan staat, bewijst de nieuwe start hieronder.
+if grep -qE "^ERROR|^Error|Traceback" "$UIT/installeren.log"; then
+  echo "::error::installeren mislukt, zie installeren.log"; exit 1; fi
+# Nieuwe start: staat de add-on echt aan?
+"$BL" -b --python-exit-code 1 --python-expr "import bpy; k='bl_ext.user_default.$ADDON'; assert k in bpy.context.preferences.addons, 'staat niet aan'; print('ADDON AAN', k)" 2>&1 | tee "$UIT/aan.log"
+grep -q "^ADDON AAN" "$UIT/aan.log"
+shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+env:
+  MAAK: producten/click-together/maak_zips.py
+  TEST: producten/click-together/e2e/test_windows.py
+  ADDON: click_together
+  TEST_SECONDEN: 900
+  BL: D:/a/_temp/blender/blender-4.2.23-windows-x64/blender.exe
+  UIT: D:/a/_temp/uit
+  ZIP: D:/a/_temp/click_together.zip
+  BLENDER_USER_RESOURCES: D:/a/_temp/profiel
+##[endgroup]
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _msize
+Blender 4.2.23 LTS
+Traceback (most recent call last):
+  File "D:\a\dortus-hq\dortus-hq\producten\click-together\maak_zips.py", line 52, in <module>
+    build(sys.argv[1], sys.argv[2], name)
+  File "D:\a\dortus-hq\dortus-hq\producten\click-together\maak_zips.py", line 41, in build
+    hit = FORBIDDEN.search(f.read_text())
+                           ^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\pathlib.py", line 1028, in read_text
+    return f.read()
+           ^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\encodings\cp1252.py", line 23, in decode
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x8d in position 3464: character maps to <undefined>
+##[error]Process completed with exit code 1.
