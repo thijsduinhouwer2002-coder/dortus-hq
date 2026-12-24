@@ -1,7 +1,8 @@
 # Click Bind 0.2.6 "Try three ways": de grens, vastgelegd voor de meting
 De grenswaarden zijn opgeschreven door E47 op do 24 dec 2026 om 07:16 (NL) en sindsdien niet veranderd. **Na de eerste meting niets meer veranderen.**
-**Bevroren om 08:13:43 (NL).** Vingerafdruk van `click_bind/`, `draai_026.py` (daar staan de grenswaarden in), `meet_026.py` en `scheiding.py` samen: 391341ad849b0235a76316da87e609cd9280e9a702b26190e32707d58be21f3f. Het meetprogramma weigert andere code.
-Vervangt de vingerafdruk van 07:16 (begon met 6acc3194, alleen `click_bind/`). Reden: keuring E56 (keuze te misleiden, instellingen die stil niets deden, tijd) en twee herstellingen uit 0.2.5. Op dat moment was **geen enkel figuur gemeten**; wel had de rooktest 17 proeven gedraaid in Blender 5.3, zonder meting tegen een maker.
+**Bevroren om 08:58:11 (NL).** Vingerafdruk van `click_bind/`, `draai_026.py` (daar staan de grenswaarden in), `meet_026.py` en `scheiding.py` samen: 6fa7ac6838d42857c31ebcc95d771cc307984fe030b2285056ca4e8f87cab4b3. Het meetprogramma weigert andere code.
+Vervangt de vingerafdruk van 08:13:43 (begon met 391341ad). Reden: aanroep van een oude proef hersteld; add-on, meting en grenswaarden ongewijzigd; nog geen figuur gemeten.
+Die van 08:13:43 verving de vingerafdruk van 07:16 (begon met 6acc3194, alleen `click_bind/`). Reden: keuring E56 (keuze te misleiden, instellingen die stil niets deden, tijd) en twee herstellingen uit 0.2.5. Op dat moment was **geen enkel figuur gemeten**; wel had de rooktest 17 proeven gedraaid in Blender 5.3, zonder meting tegen een maker.
 Maat: `maat.py` van M27, niet veranderd. Vergeleken wordt met **0.2.5**, dus met de eigen manier uit dezelfde rekenbeurt (rekent hetzelfde als 0.2.4).
 
 ## Wat ik al wist toen ik dit opschreef

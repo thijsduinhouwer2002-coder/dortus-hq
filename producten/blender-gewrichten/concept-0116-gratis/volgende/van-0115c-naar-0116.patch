@@ -1,0 +1,1690 @@
+--- a/producten/blender-gewrichten/click_joints/__init__.py
++++ b/producten/blender-gewrichten/click_joints/__init__.py
+@@ -7,6 +7,9 @@
+ 
+ 
+ def register():
++    naam, versie = meld.manifest()
++    # Een build met een andere naam houdt het oude gedrag. Is het manifest niet te lezen ("unknown"), dan ook.
++    gewricht.EERSTE_HULP[0] = naam == "Click Joints" and versie != "unknown"
+     for m in MODULES:
+         for k in m.KLASSEN:
+             bpy.utils.register_class(k)
+--- a/producten/blender-gewrichten/click_joints/beweeg.py
++++ b/producten/blender-gewrichten/click_joints/beweeg.py
+@@ -1,18 +1,18 @@
+-"""Beweegproef (ontwerp v0.2, ronde k): hoe ver buigt het kogelgewricht, gemeten in de echte vorm.
++"""Beweegproef: hoe ver buigt het kogelgewricht, gemeten in de echte vorm.
+ 
+ Na een geslaagde kogelplaatsing draait deel B om het kogelmidden in 8 richtingen loodrecht op de as, tot het
+-eerste raakpunt met deel A. Aanpak uit de bouwproef (`proef/proef_beweeg.py`): een kleine uitsnede (alleen de
++eerste raakpunt met deel A. Aanpak: een kleine uitsnede (alleen de
+ vlakken rond nek en klikrand, kogel en kom tellen niet), BVH-overlap, en het kleinste deel draaien.
+ Grof in stappen van 2,5 graden, dan bisectie tot 0,1 graad. Eerlijk: een raakmoment dat korter is dan één grove
+ stap (botsen en weer los tussen twee stappen) kan gemist worden.
+ Naast overlap een binnen-of-buiten-toets: zakt een punt van de klikrand helemaal in deel A, dan telt dat ook.
+-De kleine uitsnede ziet alleen nek en klikrand, niet de rest van het figuur (controleur ronde k). Daarom per
++De kleine uitsnede ziet alleen nek en klikrand, niet de rest van het figuur. Daarom per
+ richting op de gevonden grens één controle met een grote uitsnede (BEREIK_GROOT keer de kogelstraal, zonder
+ kogel en kom); botst het daar, dan opnieuw zoeken met de grote uitsnede.
+ 
+ Ook hier: de pose (deel B alleen in de weergave gedraaid, zie `uit_elkaar.zet`) en de botsende vlakken van
+-deel A in het rode passingmateriaal, gezocht in de grote uitsnede (ronde l).
+-Ronde n (sneller, zelfde uitkomst): de grote uitsnede laat vlakken weg die bij de geteste hoek bewijsbaar nooit
++deel A in het rode passingmateriaal, gezocht in de grote uitsnede.
++Om sneller te zijn, met dezelfde uitkomst: de grote uitsnede laat vlakken weg die bij de geteste hoek bewijsbaar nooit
+ kunnen botsen (`snoei_maskers`, met bewijs), en `cj_buig_tijden` toont waar de tijd zit."""
+ import math
+ import time
+@@ -30,7 +30,7 @@
+ BEREIK = 1.6       # keer (kogelstraal + speling): uitsnede rond nek en klikrand
+ BEREIK_GROOT = 6.0  # keer de kogelstraal (3 kogeldiameters): controle op de grens met de rest van het figuur
+ MARGE_IN = 0.05    # keer de kogelstraal boven r + s: wat daarbinnen ligt is kogel of kom
+-SNOEI = True       # ronde n: grote uitsnede snoeien op de geteste hoek (de toets zet hem uit om te vergelijken)
++SNOEI = True       # grote uitsnede snoeien op de geteste hoek (de toets zet hem uit om te vergelijken)
+ 
+ 
+ def mesh_np(ob):
+@@ -65,7 +65,7 @@
+     gekozen = np.nonzero(houd)[0]
+     if not len(gekozen):
+         return np.zeros((0, 3)), [], gekozen
+-    # Snel (ronde n): de hoekpunten van de gekozen vlakken in één keer, zonder lus per vlak.
++    # Snel: de hoekpunten van de gekozen vlakken in één keer, zonder lus per vlak.
+     aantal = lt[gekozen]
+     voor = np.concatenate(([0], np.cumsum(aantal)[:-1]))
+     lussen = np.repeat(ls[gekozen] - voor, aantal) + np.arange(int(aantal.sum()))
+@@ -201,7 +201,7 @@
+         vraag paren dus alleen op tot de snoeihoek (zoals kleur_botsing doet)."""
+         self.toetsen += 1
+         if self.gesnoeid and hoek > self.hoek + 1e-9:
+-            # Verder dan de snoeihoek (controleur ronde n): dan geldt het snoeien niet, dus de volle uitsnede.
++            # Verder dan de snoeihoek: dan geldt het snoeien niet, dus de volle uitsnede.
+             if self._vol is None:
+                 self._vol = self._maak_vol()
+             return self._vol.raakt(k, hoek, paren)
+@@ -252,7 +252,7 @@
+ def meet(a, b, u):
+     """Meet het bereik in 8 richtingen en zet cj_buig_graden en cj_buig_duur_s op beide delen.
+ 
+-    Ronde n (sneller, zelfde meting): eerst alle grenzen met de kleine uitsnede; de grote uitsnede snoeit daarna
++    Eerst alle grenzen met de kleine uitsnede; de grote uitsnede snoeit daarna
+     wat tot de grootste daarvan plus één grove stap nooit kan botsen (`snoei_maskers`), met de volle uitsnede als
+     terugval voorbij die hoek. Zelfde zoektocht als zonder snoei, dus dezelfde grenzen."""
+     t0 = time.perf_counter()
+@@ -305,7 +305,7 @@
+     if g <= 0.0 or k >= len(grenzen) or g <= grenzen[k]:
+         me.update()
+         return 0
+-    # Grote uitsnede (controleur ronde k): ook een botsing met de rest van het figuur (schouder, kraag) wordt rood,
++    # Grote uitsnede: ook een botsing met de rest van het figuur (schouder, kraag) wordt rood,
+     # niet alleen nek en klikrand. De grote uitsnede bevat de kleine (6r > 1,6 (r + s)).
+     meter = Meter(a, b, groot=True, hoek=g)
+     paren = meter.raakt(k, g, paren=True)
+--- a/producten/blender-gewrichten/click_joints/blender_manifest.toml
++++ b/producten/blender-gewrichten/click_joints/blender_manifest.toml
+@@ -1,6 +1,6 @@
+ schema_version = "1.0.0"
+ id = "click_joints"
+-version = "0.1.15"
++version = "0.1.16"
+ name = "Click Joints"
+ tagline = "Articulated, poseable 3D print figures: ball joints, bend range"
+ maintainer = "Dortus <thijs@dortus.com>"
+--- a/producten/blender-gewrichten/click_joints/cursor_lid.py
++++ b/producten/blender-gewrichten/click_joints/cursor_lid.py
+@@ -11,11 +11,11 @@
+    Daarna kantel: de echte lidas ligt in het vlak van die schermas en de kijkrichting (dwars op de smalste), maar
+    kijk je schuin, dan steekt hij uit het schermvlak. We kantelen de as naar de kijkrichting (-85 tot +90 graden,
+    per 5 en dan per 1) en kiezen de stand met de kleinste gemiddelde breedte in het snijvlak: loodrecht op een lid
+-   is de doorsnede het kleinst (keuring Daan #614, moet 1).
++   is de doorsnede het kleinst.
+ 2. naar_midden: ligt het punt op de huid (binnen RAND_MM), dan schuift het naar het midden van de doorsnede
+    loodrecht op het lid: eerst langs de kijkrichting (voorkant en achterkant), dan dwars daarop.
+ Alleen als het punt op de huid ligt (het kenmerk van Shift + rechtsklik). Een cursor binnen het figuur blijft zoals
+-hij was: scripts en de e2e zetten de cursor zelf binnen het lid. Zonder kijkrichting verandert er niets.
++hij was: scripts zetten de cursor zelf binnen het lid. Zonder kijkrichting verandert er niets.
+ Gebruikt door gewricht.py (Place joint, sinds 0.1.4)."""
+ import math
+ 
+@@ -92,9 +92,8 @@
+ def _gemiddelde_breedte(bvh, punt, as_):
+     """Gemiddelde breedte in het vlak loodrecht op as_ door punt (STAPPEN richtingen), of None als te veel stralen
+     missen. Gemiddelde en niet de grootste: bij een knie is de grootste breedte over 35 graden kanteling bijna gelijk
+-    (knieschijf, dij erboven), zodat een toevallig minimum de as 31 graden scheef zette (robot schuin van boven,
+-    e2e 46372464832). Het gemiddelde daalt wel netjes naar loodrecht op het lid (lokaal 5.3.0: 8 kijkrichtingen
+-    binnen 5 graden, GEZIEN)."""
++    (knieschijf, dij erboven), zodat een toevallig minimum de as 31 graden scheef zette (robot schuin van boven).
++    Het gemiddelde daalt wel netjes naar loodrecht op het lid (8 kijkrichtingen, binnen 5 graden)."""
+     e1, e2 = _basis(as_)
+     som, geldig = 0.0, 0
+     for i in range(STAPPEN):
+--- a/producten/blender-gewrichten/click_joints/drie_mf.py
++++ b/producten/blender-gewrichten/click_joints/drie_mf.py
+@@ -50,7 +50,7 @@
+ 
+ def _opdeling(polys, co, randen):
+     """Driehoeken per vlak. Eerst de gewone opdeling; valt een nieuwe diagonaal samen met een rand of met een
+-    diagonaal van een ander vlak (ronde j, meterscene: een vijfhoek en een 23-hoek met dezelfde diagonaal, vier
++    diagonaal van een ander vlak (bij een scene in meters: een vijfhoek en een 23-hoek met dezelfde diagonaal, vier
+     vlakken op een rand), dan krijgt het kleinste van die vlakken een waaier vanuit een ander punt."""
+     stellen = [_eerste(vs, co) for vs in polys]
+     diags = [_diagonalen(vs, st) for vs, st in zip(polys, stellen)]
+@@ -83,7 +83,7 @@
+ def driehoeken(ob, schaal):
+     """(hoekpunten in mm, driehoeken als drietallen indexen) van de geëvalueerde mesh in wereldcoördinaten.
+     Eigen opdeling per vlak (`_opdeling`): de loop_triangles van Blender en bmesh.ops.triangulate (BEAUTY en
+-    EAR_CLIP) gaven bij de holle n-hoeken uit de Boolean randen die dubbel liepen (ronde h en j).
++    EAR_CLIP) gaven bij de holle n-hoeken uit de Boolean randen die dubbel liepen.
+     Bij een gespiegeld object (negatieve schaal) draait de volgorde om, zodat de normalen naar buiten wijzen."""
+     graaf = bpy.context.evaluated_depsgraph_get()
+     ev = ob.evaluated_get(graaf)
+--- a/producten/blender-gewrichten/click_joints/een_lid.py
++++ b/producten/blender-gewrichten/click_joints/een_lid.py
+@@ -1,4 +1,4 @@
+-"""Eén lid snijden, niet het hele figuur (0.1.1, proef met Meshy-figuren 15 nov).
++"""Eén lid snijden, niet het hele figuur.
+ 
+ Probleem: de snijvormen (dozen, wig, naadcilinders) lopen over het hele object. Een gewricht in één knie van
+ een figuur uit één stuk sneed zo ook het andere been door.
+@@ -10,7 +10,7 @@
+    lus vast (twee voeten op één voetstuk), dan niet snijden: melding VAST.
+ 3. H = convex omhulsel van het stuk rond het vlak (tot `diepte` aan beide kanten, aan de andere kant langs het
+    oppervlak gemeten; daar zitten kom, naad en wig) samen met het lid zelf (dichtgemaakt), een fractie groter.
+-   Niet het omhulsel van het hele lid: een schuin onderbeen met voet raakte dan het andere been (ronde 2).
++   Niet het omhulsel van het hele lid: een schuin onderbeen met voet raakte dan het andere been.
+    Raakt H een ander deel van het figuur: melding DICHT.
+ 4. Tijdens de snede (gewricht.bak en gewricht.boolean vragen STAND): de kopie van het figuur aan de kant van
+    het lid krijgt eerst INTERSECT H; elk gereedschap dat van de andere kant iets afhaalt krijgt INTERSECT H.
+@@ -28,14 +28,14 @@
+ MELD_DICHT = ("Another part of the mesh is too close to this limb (for example the other leg), so the joint would "
+               "cut it too. Pick another spot, or move the parts a little apart first.")
+ 
+-# 11 dec (kopersreis, R2): een vlag voor de nek, standaard uit. Op de VRoid-voorbeeldavatar hangt na Make watertight
++# Een vlag voor de nek, standaard uit. Op de VRoid-voorbeeldavatar hangt na Make watertight
+ # het haar tegen de rug; de snede door de nek raakt ook het haar en dan zijn hoofd en romp aan beide kanten verbonden
+ # (MELD_VAST), dus de nek lukte nooit. Staat de vlag aan, dan mag de snede voor de nek door het hele vlak, ook door dat
+ # haar: het bovenste haar gaat met het hoofd mee, de rest blijft aan de rug. Hier staat hij nooit aan.
+ HEEL_VLAK = [False]
+ STAND = {"h": None, "kant": None, "solver": None, "bronnen": {}}
+ LAATSTE = {}  # voor de toetsen: wat bereid de laatste keer besloot
+-PROEF = []  # 0.1.3 (#306): punten van het lid zelf (zonder marge), in het frame; _samen kijkt of H ze bevat
++PROEF = []  # punten van het lid zelf (zonder marge), in het frame; _samen kijkt of H ze bevat
+ 
+ 
+ def reset():
+@@ -169,7 +169,7 @@
+                 if nd <= 2.5 * diepte and nd < afstand.get(g.index, 1e30):
+                     afstand[g.index] = nd
+                     heapq.heappush(rij2, (nd, g.index))
+-    # Ronde 2: ook binnen een bol met straal `diepte` rond het midden van het gewricht (verder reikt geen vorm).
++    # Ook binnen een bol met straal `diepte` rond het midden van het gewricht (verder reikt geen vorm).
+     # Zonder bol pakte het omhulsel bij een kort dik been (Meshy man_backpack, diepte 25 mm) het kruis tot ver
+     # opzij, en daarmee het andere been.
+     # En alleen wat in het vlak dichter bij deze lus ligt dan bij een andere lus (het andere been): anders liep het
+@@ -194,7 +194,7 @@
+         if afstand[i] <= 1.2 * diepte and max(abs(v.co.z - vlak_z) for v in f.verts) <= diepte:
+             punten.update(v.index for v in f.verts if bij(v))
+     bm.verts.ensure_lookup_table()
+-    # 0.1.1 ronde 2 (Meshy man_backpack): niet het omhulsel van het hele lid, want een schuin onderbeen met voet
++    # Niet het omhulsel van het hele lid, want een schuin onderbeen met voet
+     # gaf een omhulsel dat het andere been raakte. H = (omhulsel van alleen het stuk rond het vlak, tot `diepte`
+     # aan beide kanten) samen met (het lid zelf, dichtgemaakt). Beide een fractie groter.
+     for i in stukken[lid]:
+@@ -273,7 +273,7 @@
+         lb.to_mesh(me_l)
+         lo = bpy.data.objects.new("cj_een_lid_l", me_l)
+         hulp.objects.link(lo)
+-        # 0.1.2 (Chris, army_man 16 nov): Exact UNION gaf soms alleen het omhulsel terug en liet het lid weg (gesloten,
++        # Exact UNION gaf soms alleen het omhulsel terug en liet het lid weg (gesloten,
+         # dus "goed"). Dan bleef alles van het lid buiten het omhulsel (de zool van de schoen) in deel B liggen. Nu
+         # telt de uitkomst alleen als hij het lid echt bevat: volume en kader minstens die van omhulsel en lid. Anders
+         # nog eens met Self Intersection, en lukt ook dat niet, de terugval "los".
+@@ -296,7 +296,7 @@
+             tol = 0.02 * max(b - a for a, b in zip(*doel_kader))
+             bevat = goed and vol >= 0.98 * doel_vol and all(
+                 kader[0][i] <= doel_kader[0][i] + tol and kader[1][i] >= doel_kader[1][i] - tol for i in range(3))
+-            # 0.1.3 (#306): volume en kader zien niet dat kleine stukken van het lid ontbreken. Op Human Base Meshes
++            # Volume en kader zien niet dat kleine stukken van het lid ontbreken. Op Human Base Meshes
+             # (tenen dicht op elkaar: de verschoven huid snijdt zichzelf tussen de tenen) liet de vereniging delen
+             # van de tenen weg; die stukjes bleven dan in deel A. Nu moet elk punt van het lid zelf in H liggen.
+             buiten = _lid_buiten(nm, frame) if goed else -1
+@@ -311,7 +311,7 @@
+             bpy.data.meshes.remove(nm)
+         bpy.data.objects.remove(lo)
+     if lid_dicht and not str(LAATSTE.get("h_soort", "")).startswith("samen"):
+-        # 0.1.3 (#306): lukt de vereniging niet (of mist ze een stuk van het lid), dan beide vormen door een
++        # Lukt de vereniging niet (of mist ze een stuk van het lid), dan beide vormen door een
+         # voxel-remesh: dat maakt van overlappende of zichzelf snijdende schillen één gesloten huid. Alleen als die
+         # het hele lid bevat; anders de oude terugval hieronder.
+         nieuw = _voxel(hb, lb, hulp, frame)
+@@ -378,7 +378,7 @@
+     if m <= 0:
+         return None
+     opp = sum(f.calc_area() for f in hb.faces) + sum(f.calc_area() for f in lb.faces)
+-    # Exact rekent met exacte getallen: daar een grovere vorm, anders loopt het geheugen op (issue 14: bij 214.150 vlakken meer dan 15 GB).
++    # Exact rekent met exacte getallen: daar een grovere vorm, anders loopt het geheugen op (bij 214.150 vlakken meer dan 15 GB).
+     v = math.sqrt(opp / (30000 if solver_naam() == "EXACT" else 250000))
+     v = max(v, 0.5 * m) if solver_naam() != "EXACT" else v
+     alle = hb.copy()
+--- a/producten/blender-gewrichten/click_joints/eigenschappen.py
++++ b/producten/blender-gewrichten/click_joints/eigenschappen.py
+@@ -65,7 +65,7 @@
+         name="Exploded view", description="Show part B a little apart along the joint axis, so you see the "
+         "ball. Only in the viewport: the export uses the real position",
+         default=True, update=_uit.bij_wissel)
+-    # Beweegproef (ronde k): waaier met het gemeten bereik en een pose die deel B alleen in beeld draait.
++    # Beweegproef: waaier met het gemeten bereik en een pose die deel B alleen in beeld draait.
+     toon_bereik: BoolProperty(
+         name="Show bend range", description="Show how far the joint bends, as a protractor in the chosen direction in the viewport",
+         default=True)
+--- a/producten/blender-gewrichten/click_joints/exporteer.py
++++ b/producten/blender-gewrichten/click_joints/exporteer.py
+@@ -64,7 +64,7 @@
+         context.scene["cj_laatste_export"] = geschreven
+         waar = "" if bpy.data.filepath or context.scene.click_joints.exportmap else \
+             " (temporary folder: save your .blend and export again to get them next to it)"
+-        self.report({"INFO"}, f"{len(geschreven)} {formaat} files in {map_}{waar}")  # reis nieuwe koper 11 dec
++        self.report({"INFO"}, f"{len(geschreven)} {formaat} files in {map_}{waar}")  # zeg ook dat het een tijdelijke map is
+         return {"FINISHED"}
+ 
+     @staticmethod
+--- a/producten/blender-gewrichten/click_joints/gesloten.py
++++ b/producten/blender-gewrichten/click_joints/gesloten.py
+@@ -35,7 +35,7 @@
+ 
+ 
+ def waarom_niet(ob):
+-    """Reden waarom een mesh niet mee kan in het figuur, of None als hij mee kan (zoals Sculpt Join, issue 675)."""
++    """Reden waarom een mesh niet mee kan in het figuur, of None als hij mee kan."""
+     if ob.data is None or len(ob.data.polygons) == 0:
+         return "no faces"
+     if ob.library is not None or ob.data.library is not None:
+@@ -44,12 +44,13 @@
+ 
+ 
+ def figuur_delen(context, bron):
+-    """(mee, buiten) voor Make watertight en een figuur uit een rig (issue 675).
++    """(mee, buiten) voor Make watertight en een figuur uit een rig.
+ 
+     Een personage is zelden één mesh: MPFB zet haar, ogen en elk kledingstuk als eigen mesh op de rig. Mee gaan de
+     zichtbare meshes op dezelfde rig als de bron; zonder rig de geselecteerde meshes. De bron staat altijd eerst.
+     buiten: [(naam, reden)] voor meshes die erbij horen maar niet mee kunnen. Delen die al gesneden zijn (cj_deel)
+     of al een gesloten kopie zijn, tellen niet mee."""
++    from . import gewricht  # hier, want gewricht importeert gesloten
+     rig = rig_van(bron)
+     mee, buiten = [bron], []
+     laag = getattr(context, "view_layer", None) or bpy.context.view_layer  # paneeltoets geeft een nep-context
+@@ -63,10 +64,16 @@
+         if not hoort:
+             continue
+         reden = waarom_niet(o)
++        if gewricht.EERSTE_HULP[0] and gewricht.startkubus(context, o):
++            reden = "start cube"
+         if reden:
+             buiten.append((o.name, reden))
+         else:
+             mee.append(o)
++    if gewricht.EERSTE_HULP[0] and len(mee) > 1 and gewricht.startkubus(context, bron):
++        mee, buiten = mee[1:], buiten + [(bron.name, "start cube")]
++    if gewricht.EERSTE_HULP[0]:
++        buiten.sort(key=lambda b: b[1] != "start cube")  # het paneel toont er drie; deze hoort er altijd bij
+     return mee, buiten
+ 
+ 
+@@ -80,7 +87,7 @@
+         me.transform(terug @ echte_matrix(o))
+         bm.from_mesh(me)  # voegt toe aan wat er al in bm staat
+         bpy.data.meshes.remove(me)
+-    # Daan #745 moet 1 (echte MPFB-mens met pak, 1 dec): lichaam (mond, ogen) en kleren (hals, polsen, enkels) zijn
++    # Bij een MPFB-mens met pak zijn lichaam (mond, ogen) en kleren (hals, polsen, enkels)
+     # open. De voxel remesh maakte daar losse flarden van zonder knie erin (alle 9 gewrichten "joint outside the
+     # mesh"). Eerst elk gat dichten: een pijp wordt een dichte buis om het been, de mond een vlak. Daarna één stuk.
+     dicht_gaten(bm)
+@@ -110,7 +117,7 @@
+ 
+ def maten(me):
+     """Breedte, diepte en hoogte van de mesh in eigen coördinaten (numpy), of None zonder vlakken.
+-    Alleen punten van een vlak tellen (Daan #786 kan 2): een losse punt ver van het figuur valt bij de remesh weg
++    Alleen punten van een vlak tellen: een losse punt ver van het figuur valt bij de remesh weg
+     en gaf anders een valse "much smaller"."""
+     if not me.vertices or not me.loops:
+         return None
+@@ -122,7 +129,7 @@
+     return co.max(axis=0) - co.min(axis=0)
+ 
+ 
+-# Regisseur 2 dec (0.1.4, GEZIEN ook op main 3 dec): een tekenpop van 220 mm met een gat van ±3 mm in de dij werd
++# Zonder gaten te dichten: een tekenpop van 220 mm met een gat van ±3 mm in de dij werd
+ # een klont van 1.208 vlakken, 108 x 27,5 x 215,5 mm (was 125,5 x 34,6 x 220), en toch "Watertight copy made".
+ # Een voxel remesh van een open mesh weet niet wat binnen is. Nu dichten we eerst de gaten; blijft de kopie toch
+ # zoveel kleiner dan het origineel, dan is er iets misgegaan en zeggen we dat, in plaats van stil een kapot figuur.
+@@ -130,9 +137,8 @@
+ MIN_MAAT = 0.92
+ 
+ 
+-# Daan #745 moet 1, proef 1 dec (GEZIEN, 5.3.0): een MPFB-mens op ware grootte (1,7 m) met pak kreeg voxels van
+-# 0,5 mm, 3400 op de lengte; Blender liep vol (meer dan 4,5 GB) en werd na 22 s gedood, werk van de koper weg. Een
+-# figuur van 150 mm heeft er 300. Langste zijde hooguit zoveel voxels; anders wordt de voxel groter (en dat meldt de knop).
++# Een MPFB-mens op ware grootte (1,7 m) met pak kreeg voxels van 0,5 mm, 3400 op de lengte, en dan loopt het geheugen
++# vol (meer dan 4,5 GB). Een figuur van 150 mm heeft er 300. Langste zijde hooguit zoveel voxels; anders wordt de voxel groter (en dat meldt de knop).
+ MAX_VOXELS = 600
+ 
+ 
+@@ -147,16 +153,15 @@
+     return max(voxel, lang / MAX_VOXELS)
+ 
+ 
+-# Daan #755 moet 1 (1 dec): ook met hooguit 600 voxels op de lengte liep een MPFB-mens van 1,7 m met pak in Blender
+-# 4.2 LTS vol (CI 14,5 GB; lokaal GEZIEN: remesh 337.684 vlakken, daarna de eerste snede tot het geheugen op was).
++# Ook met hooguit 600 voxels op de lengte liep een MPFB-mens van 1,7 m met pak in Blender
++# 4.2 LTS vol (14,5 GB: remesh 337.684 vlakken, daarna de eerste snede tot het geheugen op was).
+ # Niet de remesh is te groot, maar wat erna komt: 4.2 heeft alleen de Exact-solver, en die booleans eten geheugen
+ # naar het aantal vlakken. Figuur van 150 mm: 80.186 vlakken, onder 1 GB. In 4.5+ (Manifold) liep 337.684 goed.
+ # Dus met de Exact-solver hooguit zoveel vlakken na de remesh; anders nog eens met een grotere voxel. Een brede pose
+ # of dik figuur heeft meer oppervlak en dus meer vlakken: die tellen zo vanzelf mee. Op elke machine hetzelfde.
+-# Alleen bij meer delen samen (kleren, haar): één mesh blijft precies zoals voor 675. Proef 1 dec (GEZIEN, 4.2.23):
+-# de studio-robot (één mesh, 220 mm) sneed in 4.2 wel goed, maar met de grens (107.964 vlakken, voxel 0,79 mm)
+-# gaf geen enkele snede meer gesloten delen. GOK waarom kleren zwaarder zijn: op ware grootte ligt het pak verder van
+-# het lichaam dan één voxel, dus blijven lichaam en pak als schillen in elkaar zitten.
++# Alleen bij meer delen samen (kleren, haar), niet bij één mesh: een robot uit één mesh van 220 mm sneed in 4.2 goed, maar
++# met de grens (107.964 vlakken, voxel 0,79 mm) gaf geen enkele snede meer gesloten delen. Kleren zijn waarschijnlijk
++# zwaarder omdat het pak op ware grootte verder van het lichaam ligt dan één voxel. Dan blijven lichaam en pak als schillen in elkaar zitten.
+ MAX_VLAKKEN_EXACT = 120_000
+ 
+ 
+@@ -185,13 +190,13 @@
+         dicht_mesh(basis)  # een STL van een modelsite heeft vaak een gaatje (zie MIN_MAAT)
+     else:
+         basis = samen_mesh(context, delen, naar)
+-    # #1182: de remesh rekent in de eigen eenheden van het object. Een Mixamo-FBX staat onder een rig met schaal 0,01,
++    # De remesh rekent in de eigen eenheden van het object. Een Mixamo-FBX staat onder een rig met schaal 0,01,
+     # dus zonder deze deling werd de voxel 100 keer te fijn (en de melding "Voxel raised to" 100 keer te groot).
+     schaal_obj = max(abs(x) for x in naar.to_scale()) or 1.0
+     voxel = veilige_voxel(basis, voxel / schaal_obj)
+     me = _remesh(context, basis, naar, bron.name, voxel)
+     from .gewricht import solver_naam  # hier, want gewricht importeert gesloten
+-    # Daan #758 kan 1: hooguit 3 keer, want één grotere voxel komt niet altijd onder de grens.
++    # Hooguit 3 keer, want één grotere voxel komt niet altijd onder de grens.
+     for _ in range(3):
+         if not (len(delen) > 1 and solver_naam() == "EXACT" and len(me.polygons) > MAX_VLAKKEN_EXACT):
+             break
+@@ -205,7 +210,7 @@
+     ok, fout = is_gesloten(me)
+     if not ok:
+         bpy.data.meshes.remove(me)
+-        # 0 foute randen en toch niet gesloten: leeg of binnenstebuiten, dus ook een deel kwijt (proef 3 dec,
++        # 0 foute randen en toch niet gesloten: leeg of binnenstebuiten, dus ook een deel kwijt (een
+         # arm met gat zonder dichten: eerst "0 bad edges. Try a larger voxel size", wat niet helpt).
+         return None, (fout if fout else "kleiner")
+     if voor is not None and (na is None or np.any(na < voor * MIN_MAAT - 2 * voxel)):
+@@ -223,7 +228,7 @@
+ def fout_tekst(fout):
+     """Uitleg bij een mislukte dichte_kopie: fout is een aantal foute randen of "kleiner"."""
+     if fout == "kleiner":
+-        # Daan #786 moet 1: Fill Holes staat standaard op Sides 4, en dunne delen vallen weg onder de voxel.
++        # Fill Holes staat standaard op Sides 4, en dunne delen vallen weg onder de voxel.
+         return ("the copy came out much smaller than your model, so part of it was lost. Your model was not "
+                 "changed. Parts thinner than the voxel size get lost: try a smaller voxel size. For large holes: "
+                 "Edit Mode, select all, Mesh > Clean Up > Fill Holes, set Sides to 0, then try again.")
+@@ -274,9 +279,14 @@
+         return context.active_object is not None and context.active_object.type == "MESH"
+ 
+     def execute(self, context):
++        from . import gewricht
+         ob = context.active_object
+         ok, fout = is_gesloten(ob)
+         ob["cj_gesloten"] = ok
++        if gewricht.EERSTE_HULP[0]:
++            ob["cj_net"] = gewricht.net(ob)
++            if ok:
++                context.scene.pop("cj_melding", None)
+         if ok:
+             self.report({"INFO"}, f"{ob.name} is watertight")
+         else:
+@@ -295,12 +305,28 @@
+     def poll(cls, context):
+         return context.active_object is not None and context.active_object.type == "MESH"
+ 
++    def invoke(self, context, event):  # alleen via de knop
++        from . import gewricht
++        if gewricht.EERSTE_HULP[0]:
++            from . import schaal
++            model = figuur_delen(context, context.active_object)[0][0]
++            if schaal.buiten_bereik(model, context.scene):  # op ware grootte werd het net drie keer zo zwaar
++                context.view_layer.objects.active = model
++                gewricht.meld(self, {"WARNING"}, schaal.VRAAG.format(schaal.maat_mm(model, context.scene)))
++                return {"CANCELLED"}
++            with gewricht.bezig(context, "maak_gesloten"):
++                return self.execute(context)
++        return self.execute(context)
++
+     def execute(self, context):
++        from . import gewricht
+         bron = context.active_object
+         inst = context.scene.click_joints
+-        # Issue 675: haar, kleren en ogen op dezelfde rig (of de andere geselecteerde meshes) gaan mee in één dichte
+-        # mesh. Eén mesh: precies zoals voor 675.
++        # Haar, kleren en ogen op dezelfde rig (of de andere geselecteerde meshes) gaan mee in één dichte
++        # mesh.
+         mee, buiten = figuur_delen(context, bron)
++        if gewricht.EERSTE_HULP[0]:
++            bron = mee[0]  # niet de startkubus, als die gekozen was
+         kopie, fout = dichte_kopie(context, mee, inst.voxel_mm * eenheid_per_mm(context.scene), bron.name + "_gesloten")
+         if kopie is None:
+             self.report({"ERROR"}, "Make watertight failed: " + fout_tekst(fout))
+--- a/producten/blender-gewrichten/click_joints/gewricht.py
++++ b/producten/blender-gewrichten/click_joints/gewricht.py
+@@ -20,9 +20,8 @@
+ 
+ from .maat import STEEL_KEGEL, TE_DUN, beste_maat, kies_auto, kraag_profielen, kraag_reik, steel, te_dicht  # maten: maat.py
+ 
+-# Exact-solver: Self Intersection uit. Afwijking van het ontwerp, gemeten 8 nov in 4.2.23 en 5.2.3:
+-# met use_self aan gaf dezelfde snede op de arm van 261K driehoeken open delen (zie ontwerp.md).
+-# De test meet beide standen elke run opnieuw (regel EXACT_ZELF in het log).
++# Exact-solver: Self Intersection uit. Met use_self aan gaf dezelfde snede op een arm van 261K driehoeken open delen
++# (4.2.23 en 5.2.3).
+ EXACT_ZELF = False
+ # Alleen voor de test: een vaste solver ("EXACT" of "MANIFOLD") in plaats van de keuze per versie.
+ FORCEER_SOLVER = None
+@@ -89,7 +88,7 @@
+ 
+ 
+ def cursor_naar_lid(context, bvh, punt, richting, u, kijk=None):
+-    """0.1.4 (#593): Shift + rechtsklik zet de cursor op de huid; daar is elk lid "Too thin here". Ligt het punt op de
++    """Shift + rechtsklik zet de cursor op de huid; daar is elk lid "Too thin here". Ligt het punt op de
+     huid, dan schuift het naar het midden van het lid, en wijst de as langs de kijkrichting, dan komt de lidas uit het
+     figuur (cursor_lid.py). Een geschatte lidas wijst omhoog (wereld-Z), of langs +X als hij plat ligt, zodat
+     dezelfde klik altijd hetzelfde deel A geeft. Geeft (punt, as, uitleg); uitleg leeg als er niets veranderde."""
+@@ -105,7 +104,7 @@
+ 
+ 
+ def boolean(doel, gereedschap, actie, solver):
+-    een_lid.voor_boolean(doel, gereedschap, actie)  # 0.1.1: wat de andere kant afhaalt alleen binnen het lid
++    een_lid.voor_boolean(doel, gereedschap, actie)  # wat de andere kant afhaalt alleen binnen het lid
+     m = doel.modifiers.new(f"{actie}_{gereedschap.name}", "BOOLEAN")
+     m.operation = actie
+     m.object = gereedschap
+@@ -122,7 +121,7 @@
+     me.name = naam
+     uit = bpy.data.objects.new(naam, me)
+     collectie.objects.link(uit)
+-    een_lid.na_bak(naam, uit)  # 0.1.1: de kopie aan de kant van het lid eerst binnen het lid
++    een_lid.na_bak(naam, uit)  # de kopie aan de kant van het lid eerst binnen het lid
+     return uit
+ 
+ 
+@@ -160,7 +159,7 @@
+         boolean(a, vorm, "UNION", solver)
+     deel_a = bak(a, "cj_deel_a", hulp)
+     if gat is not None:
+-        # Kom en nekgat eerst samen tot één gesloten snijvorm (les uit de bouwproef op 4.2).
++        # Kom en nekgat eerst samen tot één gesloten snijvorm (nodig in 4.2).
+         boolean(kom, gat, "UNION", solver)
+         kom = bak(kom, "cj_snijvorm", hulp)
+         kom.hide_set(True)
+@@ -172,7 +171,7 @@
+ 
+ 
+ def klik_trechter(maat, tan, z_lip, z_top, z_bodem, frame, hulp):
+-    """Vorm smal (maat.KLIK): trechter van voor 14 dec, maar boven de plek waar hij KLIK * r breed is recht omhoog
++    """Vorm smal (maat.KLIK): trechter zoals bij een open rand van 0,85, maar boven de plek waar hij KLIK * r breed is recht omhoog
+     (cilinder met de straal van de klikrand) tot net in de kom. Zo is de nauwste plek op weg naar binnen de klikrand
+     en niet de trechterrand van 0,85. Eén draaivorm: kegel plus losse cilinder gaf in 4.2.23 open randen.
+     Vorm dik (klikrand = begin van de trechter): None, dan de gewone kegel."""
+@@ -187,7 +186,7 @@
+ 
+ 
+ def steel_vorm(maat, frame, hulp):
+-    """Steel van de kogel (14 dec, eerste klantprint: de nek brak): recht met nek_r tot h0 onder het kogelmidden, dan
++    """Steel van de kogel: recht met nek_r tot h0 onder het kogelmidden, dan
+     een kegel van maat.STEEL_KEGEL graden tot onder_z (maat.steel). Eén draaivorm, zoals de trechter."""
+     n, mz, onder = maat["nek_r"], maat["midden_z"], maat["onder_z"]
+     h0, _, _ = steel(maat)
+@@ -199,7 +198,7 @@
+ 
+ 
+ def snij_kogel(hulp, werk, frame, maat, solver, groot):
+-    """Vorm v0.3: bolnaad om het kogelmidden, nek 0,40r, trechter onder de klikrand.
++    """Bolnaad om het kogelmidden, nek 0,40r, trechter onder de klikrand.
+ 
+     Deel A = figuur zonder (alles boven het kogelmidden en de bol naad_r + s/2), plus kogel en nek.
+     Deel B = figuur binnen (alles boven het kogelmidden of de bol naad_r - s/2), zonder kom en trechter.
+@@ -233,7 +232,7 @@
+     boolean(a, kogel, "UNION", solver)
+     boolean(a, nek, "UNION", solver)
+     deel_a = bak(a, "cj_deel_a", hulp)
+-    # Snijvormen eerst los tot één gesloten vorm (les uit de bouwproef op 4.2).
++    # Snijvormen eerst los tot één gesloten vorm (nodig in 4.2).
+     if kraag is None:
+         boolean(onder, bol_b, "DIFFERENCE", solver)
+         snij_b = bak(onder, "cj_snij_b", hulp)
+@@ -273,17 +272,117 @@
+ _voortgang_diepte = [0]
+ 
+ 
+-STIL = [False]  # 11 dec (kopersreis, R1): aan tijdens een knop die veel plekken na elkaar probeert
++# 0.1.16: hulp voor wie voor het eerst op de knoppen klikt. Aan in __init__.py. Uit = precies het gedrag van 0.1.15.
++EERSTE_HULP = [False]
++DUN = ("Nothing was cut: too thin here for a ball joint. Shift + right-click a thicker spot, then click Place joint. "
++       "The red wire ball only marks this spot.")
++
++
++STIL = [False]  # aan tijdens een knop die veel plekken na elkaar probeert
+ 
+ 
+ def meld(op, soort, tekst):
+     """self.report, behalve als STIL aan staat: dan geen WARNING of INFO van elke tussenpoging in de statusbalk. Op de
+-    VRoid-voorbeeldavatar waren dat negen keer "Too close to another joint" en twee keer "This limb is joined ..."
+-    (GEZIEN 11 dec), die een beginner als fouten leest; de knop die STIL aanzet geeft zelf één eindbericht. ERROR
++    VRoid-voorbeeldavatar waren dat negen keer "Too close to another joint" en twee keer "This limb is joined ...",
++    die een beginner als fouten leest; de knop die STIL aanzet geeft zelf één eindbericht. ERROR
+     blijft: die wordt in bpy.ops een fout die de aanroeper leest. Hier staat STIL nooit aan."""
+     if STIL[0] and "ERROR" not in soort:
+         return
++    if EERSTE_HULP[0] and "INFO" not in soort:
++        # De statusbalk wist een reden na 5 seconden; het paneel laat hem staan zolang hij nog klopt (melding_bij).
++        bpy.context.scene["cj_melding"] = [tekst, melding_bij(bpy.context)]
+     op.report(soort, tekst)
++
++
++BEZIG = [""]  # welke knop nu rekent; het paneel zegt dat onder die knop
++
++
++@contextlib.contextmanager
++def bezig(context, knop):
++    """Tekent eerst in het paneel en de statusbalk dat er gerekend wordt. Tijdens het rekenen tekent Blender niets meer."""
++    BEZIG[0] = knop
++    werkblad = context.workspace
++    try:
++        if werkblad is not None:
++            werkblad.status_text_set("Click Joints is working. Blender does not respond until it is done.")
++            try:
++                bpy.ops.wm.redraw_timer(type="DRAW_WIN_SWAP", iterations=1)
++            except (AttributeError, RuntimeError, TypeError):
++                pass  # dan alleen zonder deze melding
++        yield
++    finally:
++        BEZIG[0] = ""
++        if werkblad is not None:
++            werkblad.status_text_set(None)
++
++
++def net(ob):
++    """Aantal punten, randen en vlakken. Verandert dat, dan is het net bewerkt en telt een oud oordeel niet meer."""
++    return f"{len(ob.data.vertices)}/{len(ob.data.edges)}/{len(ob.data.polygons)}" if ob.type == "MESH" else ""
++
++
++def melding_bij(context):
++    """Waar een bewaarde reden bij hoort: het gekozen object, zijn net en de eenheid van de scene."""
++    ob = context.active_object
++    return "" if ob is None else f"{ob.name} {net(ob)} {context.scene.unit_settings.scale_length:g}"
++
++
++def is_model(ob):
++    """Een zichtbare mesh die je kunt snijden, dus niet het rode draadbolletje van een geweigerde plek."""
++    return (ob is not None and ob.type == "MESH" and ob.visible_get()
++            and not (ob.get("cj_passing") == "rood" and not ob.get("cj_deel")))
++
++
++KUBUS = {(x, y, z) for x in (-1.0, 1.0) for y in (-1.0, 1.0) for z in (-1.0, 1.0)}
++# Standaardnamen uit het menu Add > Mesh: wie zulke vormen erbij zet, bouwt zelf en dan kan de kubus bij het model horen.
++BOUWVORMEN = ("Cube", "Sphere", "Icosphere", "Cylinder", "Cone", "Torus", "Plane", "Circle", "Grid", "Suzanne")
++
++
++def startkubus(context, ob):
++    """De onveranderde kubus van een nieuw bestand (2 x 2 x 2, op de oorsprong), met een ander model erin of erdoorheen.
++    Bij twijfel False, dus gewoon een model: iemands eigen romp kan ook nog "Cube" heten."""
++    if (ob is None or ob.name != "Cube" or ob.type != "MESH" or len(ob.data.vertices) != 8
++            or len(ob.modifiers) or len(ob.constraints) or ob.parent is not None or len(ob.children)
++            or {tuple(round(c, 4) for c in ob.matrix_world @ v.co) for v in ob.data.vertices} != KUBUS):
++        return False
++    verf = [s.material for s in ob.material_slots if s.material is not None]
++    if any(not m.name.startswith("Material") for m in verf):
++        return False
++    erdoor = False
++    for o in context.view_layer.objects:
++        if o is None or o is ob or o.type != "MESH":
++            continue
++        if any(getattr(m, "object", None) is ob for m in o.modifiers) or any(s.material in verf for s in o.material_slots):
++            return False
++        if is_model(o) and o.name.split(".")[0] not in BOUWVORMEN:
++            hoeken = [o.matrix_world @ Vector(h) for h in o.bound_box]
++            if all(min(h[i] for h in hoeken) < 1 and max(h[i] for h in hoeken) > -1 for i in range(3)):
++                erdoor = True
++    return erdoor
++
++
++def onder_cursor(context):
++    """De zichtbare mesh waar de 3D-cursor in beeld op ligt, of None. Het gekozen object gaat voor als het ook raakt."""
++    dg, punt = context.evaluated_depsgraph_get(), context.scene.cursor.location
++    marge = cursor_lid.RAND_MM * eenheid_per_mm(context.scene)
++    beste = None
++    for ob in context.view_layer.objects:
++        if not is_model(ob) or not len(ob.data.polygons):
++            continue
++        m = ob.matrix_world
++        try:
++            raak, p, _, _ = ob.closest_point_on_mesh(m.inverted_safe() @ punt, depsgraph=dg)
++        except RuntimeError:  # geen net om op te meten
++            continue
++        if not raak:
++            continue
++        d = (m @ p - punt).length
++        if d <= max(marge, 1e-3 * max(ob.dimensions)):
++            if ob is context.active_object:
++                return ob
++            if beste is None or d < beste[0]:
++                beste = (d, ob)
++    return beste[1] if beste else None
+ 
+ 
+ @contextlib.contextmanager
+@@ -316,13 +415,48 @@
+ 
+     @classmethod
+     def poll(cls, context):
+-        return context.active_object is not None and context.active_object.type == "MESH"
++        return (context.active_object is not None and context.active_object.type == "MESH"
++                or EERSTE_HULP[0] and context.mode == "OBJECT" and any(is_model(o) for o in context.view_layer.objects))
+ 
+     def invoke(self, context, event):
+         self.in_beeld = True
++        if EERSTE_HULP[0]:
++            with bezig(context, "plaats"):
++                return self.execute(context)
+         return self.execute(context)
+ 
++    def _wijs_aan(self, context):
++        """Kiest het deel waar de cursor op ligt, ook als het skelet, het gezicht of een ander deel gekozen is.
++        False als er niets te snijden is; de reden is dan gemeld."""
++        if context.mode != "OBJECT":
++            return True
++        raak = onder_cursor(context)
++        doel = raak if raak is not None else context.active_object
++        if not is_model(doel):
++            meld(self, {"WARNING"}, "Shift + right-click the spot on your model first, then click Place joint.")
++            return False
++        if startkubus(context, doel):
++            meld(self, {"WARNING"}, "The start cube is in the way. Click the cube and press H to hide it. Then Shift + "
++                                     "right-click the spot on your model and click Place joint.")
++            return False
++        if doel is not context.active_object:
++            if not doel.select_get():  # samen gekozen delen blijven samen gekozen, voor Make watertight
++                for o in context.view_layer.objects:
++                    if o is not None:
++                        o.select_set(o is doel)
++            context.view_layer.objects.active = doel
++        if schaal.buiten_bereik(doel, context.scene):
++            meld(self, {"WARNING"}, schaal.VRAAG.format(schaal.maat_mm(doel, context.scene)))
++            return False
++        return True
++
+     def execute(self, context):
++        if EERSTE_HULP[0]:
++            context.scene.pop("cj_melding", None)
++            if context.area is not None:
++                context.area.tag_redraw()
++            if self.in_beeld and not self._wijs_aan(context):
++                return {"CANCELLED"}
+         NAAR_ECHT[0] = naar_echt(context, context.active_object) if self.in_beeld else None
+         try:
+             return self._met_voortgang(context)
+@@ -330,7 +464,7 @@
+             NAAR_ECHT[0] = None
+ 
+     def _met_voortgang(self, context):
+-        # Mixamo-proef 10 dec (punt 5): op 234.000 vlakken duurt Place joint minuten. Blender toont de voortgang als
++        # Op 234.000 vlakken duurt Place joint minuten. Blender toont de voortgang als
+         # getal op de muiswijzer (progress_begin); de stappen: model ingelezen, maat gekozen, gesneden, gemeten.
+         with voortgang(context.window_manager, 4) as stap:
+             return self._plaats(context, stap)
+@@ -341,8 +475,13 @@
+         inst = context.scene.click_joints
+         dg = context.evaluated_depsgraph_get()
+         ok, fout = is_gesloten(bron, dg)  # geëvalueerd: niet toegepaste modifiers tellen mee
++        if EERSTE_HULP[0] and (not ok or "cj_gesloten" in bron):
++            # Open: dan staat de knop uit de melding hieronder ook in het paneel. Inmiddels dicht: dan verdwijnt hij weer.
++            bron["cj_gesloten"], bron["cj_net"] = ok, net(bron)
+         if not ok:
+-            meld(self, {"ERROR"}, f"The mesh {bron.name} is not watertight ({fout} edges without exactly "
++            meld(self, {"ERROR"}, f"{bron.name} has open or bad edges ({fout}), so it cannot be cut yet. Click Make "
++                                   "watertight under 1 Place. Then Shift + right-click the spot again and click Place joint."
++                                   if EERSTE_HULP[0] else f"The mesh {bron.name} is not watertight ({fout} edges without exactly "
+                                    "2 faces). Click Make watertight first.")
+             return {"CANCELLED"}
+         u = eenheid_per_mm(context.scene)
+@@ -370,6 +509,12 @@
+         bm.free()
+         stap(1)
+         cursor_punt = punt.copy()
++        if EERSTE_HULP[0] and self.in_beeld and as_bron == "KIJK" and not (
++                cursor_lid.op_huid(bvh, punt, u) or passing.binnen(bvh, punt)):
++            ruim_op(hulp)
++            meld(self, {"WARNING"}, "Nothing was cut: the 3D cursor is not on your model. Shift + right-click the spot "
++                                     "where you want the joint, then click Place joint.")
++            return {"CANCELLED"}
+         punt, richting, bijgesteld = cursor_naar_lid(context, bvh, punt, richting, u, self.kijk_richting)
+         op_huid = f" Cursor was on the surface: {bijgesteld}." if bijgesteld else ""
+         frame = vormen.frame_voor(punt, richting)
+@@ -385,12 +530,12 @@
+             auto_noot = f" Auto found no width at the cut, kept {inst.kogel_mm:.1f} mm."
+         maat, kleur, wand, uitleg = beste_maat(inst, u, bvh, frame)
+         if keuze == "goed" and kleur == "oranje":
+-            # Nakeuring 4 (M2): Auto koos de kogel met de vorm van voor 14 dec; met de klikrand kan de wand krap
++            # Auto koos de kogel met de smalle vorm (dik="oud" in maat.py); met de klikrand kan de wand krap
+             # worden. Dan geen Good fit beloven.
+             auto_noot = " Auto kept the ball size; the wall is tight here."
+         stap(2)
+         centrum = frame @ Vector((0, 0, maat["midden_z"]))
+-        # Mixamo-proef 10 dec (punt 2): zeg waar de kogel ligt, de koper verwachtte hem op de cursor. Schoof de cursor
++        # Zeg waar de kogel ligt, want je verwacht hem op de cursor. Schoof de cursor
+         # van de huid naar het midden van het lid, dan de rechte afstand (niet langs de as), anders het paneelgetal.
+         if inst.soort != "KOGEL":
+             plek = ""
+@@ -417,10 +562,12 @@
+ 
+         nodig = te_dicht(bron, centrum, richting, maat, u)  # ook bij rood: te dicht is dan de echte reden
+         if nodig is not None:
+-            # Regel Daan (ronde j): de bolnaad mag niet in kom of trechter van een ander gewricht komen.
++            # De bolnaad mag niet in kom of trechter van een ander gewricht komen.
+             ruim_op(hulp)
+             bron["cj_te_dicht_mm"] = nodig
+-            meld(self, {"WARNING"}, f"Too close to another joint (keep {nodig} mm apart).")
++            meld(self, {"WARNING"}, f"Too close to another joint. Shift + right-click a spot farther away (keep {nodig} mm "
++                                     "between joints), then click Place joint."
++                                     if EERSTE_HULP[0] else f"Too close to another joint (keep {nodig} mm apart).")
+             return {"CANCELLED"}
+         if kleur == "rood":
+             ruim_op(hulp)
+@@ -429,15 +576,15 @@
+             markeer(teken, kleur, gegevens)
+             teken.display_type = "WIRE"
+             if inst.soort == "KOGEL":
+-                # Regel Daan (ronde j): haalt zelfs de stand 20 graden geen Good fit en is hij rood (Too thin),
++                # Haalt zelfs de stand 20 graden geen Good fit en is hij rood (Too thin),
+                 # dan niet snijden; Tight blijft Tight. Het rode draadteken blijft als plek-aanwijzing.
+-                meld(self, {"WARNING"}, TE_DUN + op_huid + plek + schaal.klein_noot(bron, context.scene))
++                meld(self, {"WARNING"}, (DUN if EERSTE_HULP[0] else TE_DUN + op_huid + plek) + schaal.klein_noot(bron, context.scene))
+             else:
+                 meld(self, {"WARNING"}, f"{passing.fit_tekst(kleur, wand)}. Nothing was cut; pick a thicker spot "
+                                          "or a smaller diameter." + auto_noot + schaal.klein_noot(bron, context.scene))
+             return {"FINISHED"}
+ 
+-        # 0.1.1: alleen het lid onder de cursor snijden, niet ook het andere been (proef Meshy-figuren 15 nov).
++        # Alleen het lid onder de cursor snijden, niet ook het andere been.
+         vlak_z = maat["schuif"] + (maat["midden_z"] if inst.soort == "KOGEL" and "naad_r" in maat else 0.0)
+         # Hoe ver kom, bolnaad en trechter van het snijvlak reiken (naar beide kanten), plus wat speling.
+         if inst.soort == "KOGEL" and "naad_r" in maat:  # vlak door het kogelmidden; trechter reikt het verst
+@@ -449,7 +596,7 @@
+         ok_lid, melding = een_lid.bereid(werk, frame, vlak_z, diepte, maat["s"], solver, hulp)
+         heel_vlak = False
+         if not ok_lid and melding == een_lid.MELD_VAST and een_lid.HEEL_VLAK[0]:
+-            # 11 dec (R2): met HEEL_VLAK door het hele vlak, ook door het haar dat tegen de rug hangt (zie een_lid).
++            # Met HEEL_VLAK door het hele vlak, ook door het haar dat tegen de rug hangt (zie een_lid).
+             een_lid.reset()
+             ok_lid, melding, heel_vlak = True, None, True
+         if not ok_lid:
+@@ -464,7 +611,9 @@
+         uitslag = [is_gesloten(d.data) for d in (deel_a, deel_b)]
+         if not all(ok for ok, _ in uitslag):
+             ruim_op(hulp)
+-            meld(self, {"ERROR"}, "The cut gave no watertight parts (bad edges: part A "
++            meld(self, {"ERROR"}, "The cut did not work here. Your model is unchanged. Set the 3D cursor a little farther "
++                                   "along the limb and click Place joint again."
++                                   if EERSTE_HULP[0] else "The cut gave no watertight parts (bad edges: part A "
+                                    f"{uitslag[0][1]}, part B {uitslag[1][1]}); the mesh is unchanged.")
+             return {"CANCELLED"}
+         for deel, letter in ((deel_a, "A"), (deel_b, "B")):
+@@ -488,11 +637,11 @@
+         bron.hide_set(True)
+         context.view_layer.update()
+         if inst.soort == "KOGEL":
+-            # Beweegproef (ronde k): meet het bereik in 8 richtingen meteen na het plaatsen.
++            # Beweegproef: meet het bereik in 8 richtingen meteen na het plaatsen.
+             beweeg.meet(deel_a, deel_b, u)
+             if inst.pose_graden > 0:
+                 beweeg.zet_pose(context.scene)
+-        # Niets geselecteerd (punt 2 van Daan): zo staat de passingkleur nooit naast de oranje selectierand.
++        # Niets geselecteerd: zo staat de passingkleur nooit naast de oranje selectierand.
+         # Deel A blijft actief (zonder selectie geen rand), zodat het paneel de passing blijft tonen.
+         # Export en Exploded view zoeken de delen op cj_deel, niet op selectie.
+         for o in context.view_layer.objects:
+--- a/producten/blender-gewrichten/click_joints/gradenboog.py
++++ b/producten/blender-gewrichten/click_joints/gradenboog.py
+@@ -1,15 +1,15 @@
+-"""Gradenboog van de beweegproef (Daan, beoordeling 3, moet 1): de vorm in 3D, los van het tekenen.
++"""Gradenboog van de beweegproef: de vorm in 3D, los van het tekenen.
+ 
+ Eén boog in de gekozen richting, van de as tot de gemeten grens, met streepjes elke 5 graden en het getal
+ aan het eind. Dat getal is altijd hetzelfde als in het paneel: `paneel.richting_graden` (gemeten grens in
+ de gekozen richting, nooit meer dan stand en rekensom, naar beneden afgerond). De andere zeven richtingen
+ worden één dunne gesloten lijn door de grenspunten. Alles in wereldcoördinaten; waaier.py projecteert
+-het naar pixels. Zonder scherm te toetsen (e2e/toetsen_boog.py)."""
++het naar pixels."""
+ import math
+ 
+ from . import paneel, uit_elkaar
+ 
+-STRAAL = 4.0       # keer de kogelstraal (2 keer de diameter, mag blijven van Daan)
++STRAAL = 4.0       # keer de kogelstraal (2 keer de diameter)
+ STREEP = 5         # graden tussen twee streepjes
+ OMTREK_PUNTEN = 48  # punten van de gesloten lijn door de grenzen
+ POSE_LANG = 1.15   # pose-lijn iets langer dan de boog
+--- a/producten/blender-gewrichten/click_joints/kleur.py
++++ b/producten/blender-gewrichten/click_joints/kleur.py
+@@ -46,7 +46,7 @@
+ def in_ring(centra, snijpunt, as_, r, s, u, top=0.0):
+     """Bool per vlakcentrum (n x 3, wereld = mesh, want de delen staan in wereldcoördinaten):
+     binnen RING_MM van het snijvlak, of bij kogel, pen, nek of kom (dicht bij de as, tot boven de kom).
+-    top: hoogte van de bovenkant van de kom boven het snijvlak; bij kleine kogels ligt het midden hoger (ronde g)."""
++    top: hoogte van de bovenkant van de kom boven het snijvlak; bij kleine kogels ligt het midden hoger."""
+     rel = centra - np.asarray(snijpunt, dtype=np.float64)
+     as_ = np.asarray(as_, dtype=np.float64)
+     as_ = as_ / np.linalg.norm(as_)
+--- a/producten/blender-gewrichten/click_joints/maat.py
++++ b/producten/blender-gewrichten/click_joints/maat.py
+@@ -1,5 +1,5 @@
+ """Maten van het gewricht: kogel, nek per hoekstand, klikopening, bolnaad, Auto-diameter en afstand tot een
+-ander gewricht. Afgesplitst uit gewricht.py (bestand bleef zo onder ±400 regels)."""
++ander gewricht. Gebruikt door gewricht.py."""
+ import math
+ 
+ from mathutils import Vector
+@@ -8,53 +8,43 @@
+ 
+ SCHUIF_MM = 0.0137
+ BODEM_MM = 1.55  # minimale bodem van deel B naast de klikopening: net boven de grens van Good fit (1,5 mm)
+-# Klikopening van de kom (14 dec, eerste echte klantprint in PLA, gratis D-kit 30 cm): kogels van schouders en hoofd
+-# gingen er niet in en de nek brak. Bij een opening van 0,85 keer de kogel moet de rand 17,6% oprekken (12 mm kogel
+-# door 10,2 mm); dat kan PLA niet. Afgekeken: PLA-proef met een kogel van 20 mm (tara-bich, "3D Printing Ball Joints",
+-# steemit 2017): drie proeven met een opening van 0,980 keer de kogel gingen erin, 0,967 en lager niet; de proef
+-# zelf koos 0,985. Nu: KLIK = 0,98 (2% oprekken). Geen sleuven: de kom zit in het lijf, zonder vrije ruimte erachter
++# Klikopening van de kom. Bij een opening van 0,85 keer de kogel moet de rand 17,6% oprekken (12 mm kogel door 10,2 mm);
++# dat kan PLA niet. Bron: PLA-proef met een kogel van 20 mm (tara-bich, "3D Printing Ball Joints", steemit 2017): drie
++# proeven met een opening van 0,980 keer de kogel gingen erin, 0,967 en lager niet; de proef zelf koos 0,985. Daarom
++# KLIK = 0,98 (2% oprekken). Geen sleuven: de kom zit in het lijf, zonder vrije ruimte erachter
+ # kunnen vingers niet veren. Zonder extra speling, zodat de opening altijd kleiner is dan de kogel.
+-# Twee vormen per hoekstand (keuring 14 dec, besluit hoofdchat: Auto mag geen kleinere kogel kiezen, de nek mag niet
+-# dunner):
++# Twee vormen per hoekstand:
+ # - dik: trechter begint op de klikrand (KLIK); de nek wordt bij dezelfde stand veel dikker (30 graden: 0,68 in
+ #   plaats van 0,43 keer de kogel bij 12 mm), maar de trechter is wijder, dus de wand van deel B dunner;
+-# - smal: nek en trechter als voor 14 dec (trechter begint op OPENING_SMAL), alleen de klikrand is een korte cilinder
+-#   met straal KLIK * r tot waar de trechter zelf zo wijd is. Zelfde wand en dus zelfde Auto als voor 14 dec.
+-# beste_maat neemt per stand eerst dik, dan smal: de nek wordt nooit dunner dan voor 14 dec.
+-# Meetrun 14 dec (run 49354715779): dik werd op D en G nergens gekozen, de nek die brak bleef 4,95 mm. Daarom (VORMEN)
+-# ook twee tussenvormen (trechter begint op 0,94 en 0,90 keer de kogel): de dikste nek die nog Good fit geeft. Auto
+-# kiest de kogel met de vorm van voor 14 dec (dik="oud"), dus dezelfde kogel als voor 14 dec; de echte vorm kan dan
+-# Tight geven (Place joint meldt dat).
++# - smal: een dunnere nek (trechter begint op OPENING_SMAL), alleen de klikrand is een korte cilinder
++#   met straal KLIK * r tot waar de trechter zelf zo wijd is. Zo wordt de wand van deel B niet dunner.
++# beste_maat neemt per stand eerst dik, dan smal, en probeert dan ook twee tussenvormen (VORMEN: trechter begint op 0,94 en
++# 0,90 keer de kogel): de dikste nek die nog Good fit geeft. Auto kiest de kogel met de smalle vorm zonder klikrand
++# (dik="oud"); de echte vorm kan dan Tight geven (Place joint meldt dat).
+ KLIK = 0.98
+ OPENING_SMAL = 0.85
+ VORMEN = (True, 0.94, 0.90, False)
+-# Steel als kegel (14 dec): onder de plek waar de nek bij de grootste buiging de rand raakt, wijkt de trechterwand nog
++# Steel als kegel: onder de plek waar de nek bij de grootste buiging de rand raakt, wijkt de trechterwand nog
+ # MARGE_HOEK graden van de nek af. Daar mag de steel dus met STEEL_KEGEL graden (1 graad marge) dikker worden naar het
+ # lijf toe, waar een steel breekt (grootste hefboom). Recht tot minstens STEEL_RECHT keer de kogelstraal onder het
+ # kogelmidden (daar is de steel gelijk aan nek_r), dan de kegel tot in deel A (gewricht.steel_vorm).
+ STEEL_KEGEL = 2.0
+ STEEL_RECHT = 1.1
+-OPENING = KLIK  # vorm dik (standaard); zelfde getal als kern/kogel.py en de scad
+-# Harde ondergrens van de steel (nek van de kogel) in mm. De nek die bij de eerste klantprint brak was volgens de
+-# rekensom ±4,95 mm (kogel 8,5 mm, stand 20), en brak bij het indrukken door een te nauwe rand. 3 mm is een GOK (geen
+-# bron voor PLA gevonden; ontwerpgidsen noemen 0,8 mm als printgrens, niet als sterkte). Vorm smal met een dunnere
++OPENING = KLIK  # vorm dik (standaard); de standaardopening
++# Ondergrens van de steel (nek van de kogel) in mm: een veilige keuze, geen gemeten sterkte. Vorm smal met een dunnere
+ # steel kiest beste_maat alleen als geen stand een Good fit met een dikkere steel geeft (dan eerst een kleinere
+-# hoekstand, met dezelfde kogel). Figure from rig slaat pas een kogel over onder NEK_ONDER_MM.
++# hoekstand, met dezelfde kogel).
+ NEK_MIN_MM = 3.0
+-# Ondergrens voor Figure from rig (hoofdchat 15 dec, GOK): pas onder 2,5 mm wordt een kogel overgeslagen. Daarboven
+-# gaat een wand van minstens 1,5 mm (Good fit, vaste regel; de klikrand rekt op bij het inklikken) voor een steel van
+-# 3 mm.
++# Voor een aanroeper die zelf plekken kiest: onder deze steel in mm liever geen kogel.
+ NEK_ONDER_MM = 2.5
+-# Figure from rig zet dit aan: geeft de gekozen Good fit een steel onder NEK_MIN_MM, dan zoekt beste_maat over alle
++# Een aanroeper mag dit aanzetten: geeft de gekozen Good fit een steel onder NEK_MIN_MM, dan zoekt beste_maat over alle
+ # standen en vormen de Good fit met een steel van minstens NEK_MIN_MM (grootste stand eerst), en anders de Good fit met
+-# de dikste steel; nooit Tight. Gezien in meetrun 49466828159 (MakeHuman in T-pose, bpy 5.3.0): schouderkogel 5 mm,
+-# Good fit alleen met een steel van 2,90 mm (als voor 14 dec), overgeslagen door de oude grens van 3 mm. Place joint
+-# zelf houdt de stand van voor 14 dec (e2e toetsen_teksten).
++# de dikste steel; nooit Tight. Place joint laat het uit.
+ NEK_EERST = [False]
+-# Vorm v0.3 (8 nov, Bram): onder de klikrand een trechter (halve tophoek = grens + MARGE_HOEK), zodat de nek
++# Onder de klikrand een trechter (halve tophoek = grens + MARGE_HOEK), zodat de nek
+ # over het hele bereik vrij blijft. De naad tussen deel A en B is een bol om het kogelmidden (straal: grootste
+ # straal van het figuur rond de as plus NAAD_MARGE_MM).
+-# Regel Daan (8 nov, ronde j): drie vaste hoekstanden per gewricht, 30, 25 of 20 graden. Per stand rekenen we
++# Drie vaste hoekstanden per gewricht, 30, 25 of 20 graden. Per stand rekenen we
+ # de nek uit zodat de grens (nek tegen klikrand) precies die hoek is: t = acos(n/(r+s)) - atan2(d, a), dus
+ # n = (r+s) * cos(t + atan2(d, a)). Bij r 2,5 en s 0,2 is dat zonder marge 0,40r (30), 0,49r (25) en 0,57r (20);
+ # met de marge van 0,5 graad (zie onder) 0,39r, 0,48r en 0,56r.
+@@ -64,16 +54,15 @@
+ MARGE_HOEK = 3.0
+ MARGE_STAND = 0.5  # graden: berekende grens = stand + 0,5
+ NAAD_MARGE_MM = 0.5
+-# Kraag-naad (14 dec, na de eerste klantprint: de nek van D brak; meetrun: nek 5,66 mm bij de kogel, vrije steel ±14 mm,
+-# want de bolnaad van 17,6 mm straal omvatte de hele doorsnede rond de as). Afgekeken bij Dummy 13 (soozafone) en
+-# BJD-poppen: korte steel, de kogel diep in het deel met de kom, en tussen de delen een zichtbare spleet.
+-# Nu (instelling `kraag`, standaard aan): een kleine bol om de kom (deel B tot r + s + KRAAG_WAND_MM, de wand van de
++# Kraag-naad, afgekeken bij Dummy 13 (soozafone) en BJD-poppen: korte steel, de kogel diep in het deel met de kom, en
++# tussen de delen een zichtbare spleet. Zonder kraag wordt de steel lang, want de bolnaad omvat de hele doorsnede.
++# Instelling `kraag`, standaard aan: een kleine bol om de kom (deel B tot r + s + KRAAG_WAND_MM, de wand van de
+ # kom), en daarbuiten tot de oude bolnaad een kegelvormige spleet met de top in het kogelmidden: deel A zakt
+ # half de kraaghoek onder het vlak door het kogelmidden, deel B gaat half de kraaghoek erboven. Kraaghoek = grens
+ # (nek tegen klikrand) + MARGE_HOEK: draait B over de grens, dan draaien de kegels van B nog MARGE_HOEK graden vrij
+ # langs die van A (top in het draaipunt, dus exact). Alleen als de bol daardoor minstens KRAAG_WINST_MM kleiner wordt;
+-# in een dun lid (staaf van 10 mm) blijft alles zoals voor 14 dec.
+-KRAAG_WAND_MM = 2.0   # wand van deel B rond de kom: Good fit (1,5) plus 0,5 mm (GOK, geen bron voor PLA)
++# in een dun lid (staaf van 10 mm) blijft de bolnaad.
++KRAAG_WAND_MM = 2.0   # wand van deel B rond de kom: Good fit (1,5) plus 0,5 mm marge
+ KRAAG_WINST_MM = 2.0  # mm: alleen waar het echt scheelt (staaf of arm van 10 mm met kogel 5: 0,9 tot 1,1 mm)
+ TE_DUN = "Too thin here for a ball joint. Try a thicker spot."
+ 
+@@ -83,8 +72,7 @@
+     kogelmidden. Vorm dik: de klikrand zelf (open_r, lip_d). Andere vormen (gewricht.klik_trechter): boven de plek
+     waar de trechter KLIK * r breed is staat een cilinder met de straal van de klikrand, dus de oude rand
+     (open_r, lip_d) bestaat niet meer; de nek raakt de onderkant van die cilinder (klik_r, lip_d + (klik_r - open_r) /
+-    tan(trechterhoek)). E2e 14 dec (toetsen_beweeg, run op 2c4a2f22): de rekensom volgde nog de oude rand en de echte
+-    vorm boog 0,5 graad verder (26,0 tegen 25,5)."""
++    tan(trechterhoek))."""
+     klik_r, open_r = maat.get("klik_r", 0.0), maat["open_r"]
+     if klik_r <= open_r + 1e-9 * maat["r"]:
+         return open_r, maat["lip_d"]
+@@ -98,8 +86,7 @@
+     s = inst.speling_mm * u
+     klik = getattr(inst, "opening", KLIK)  # instelling Opening (standaard KLIK); dik: trechter begint daar
+     if dik == "oud":
+-        # Vorm van voor 14 dec (rand en trechter op OPENING_SMAL, geen klikcilinder): alleen om de kogelmaat te kiezen
+-        # (kies_auto), zodat Auto dezelfde kogel kiest als voor 14 dec (besluit hoofdchat 14 dec).
++        # Rand en trechter op OPENING_SMAL, zonder klikcilinder: alleen om de kogelmaat te kiezen (kies_auto).
+         begin = klik = min(OPENING_SMAL, klik)
+     elif dik is True:
+         begin = klik
+@@ -113,12 +100,12 @@
+     if inst.soort == "PEN":
+         maat["midden_z"] = maat["top_z"] / 2
+         return maat
+-    # Ronde g: bij kleine kogels zet het kogelmidden zo hoog dat de bodem van deel B BODEM_MM is.
++    # Bij kleine kogels zet het kogelmidden zo hoog dat de bodem van deel B BODEM_MM is.
+     rk, open_r = r + s, maat["open_r"]
+     d_lip = math.sqrt(max(rk * rk - open_r * open_r, 0.0))
+     maat["midden_z"] = max(maat["midden_z"], d_lip + maat["schuif"] + BODEM_MM * u)
+     # Nek per hoekstand, gerekend voor de stand plus MARGE_STAND: precies op de stand raakt de nek de klikrand al
+-    # (beweegproef run 42475385547: stap 30 botste, gemeten 27,5). Zo is de stand zelf echt vrij.
++    # (bij stand 30 botste hij in de beweegproef op 27,5). Zo is de stand zelf echt vrij.
+     maat["nek_r"] = rk * math.cos(math.radians(hoek + MARGE_STAND) + math.atan2(d_lip, open_r))
+     grens = math.degrees(math.acos(min(maat["nek_r"] / rk, 1.0)) - math.atan2(d_lip, open_r))
+     maat["lip_d"] = d_lip            # begin van de trechter: zo ver onder het kogelmidden (dik: de klikrand zelf)
+@@ -190,12 +177,11 @@
+     """Kraag-naad (zie KRAAG_WAND_MM): naad_r wordt de kleine bol om de kom, kraag_r de oude bolnaad (tot daar loopt
+     de kegelvormige spleet), kraag_graden de hele openingshoek van de spleet. Alleen bij een kogel met hoekstand, met
+     de instelling aan, en als de bol minstens KRAAG_WINST_MM kleiner wordt.
+-    Rand van deel A (opdracht hoofdchat 14 dec: bij een platte nek werd die 0,5 tot 0,9 mm): A krijgt eerst de helft
++    Rand van deel A (bij een platte nek werd die anders 0,5 tot 0,9 mm): A krijgt eerst de helft
+     van de kraaghoek; is de rand van A (kleine bol tot de huid, langs de kegel van A) daar dunner dan Good fit
+     (passing.GRENS_ORANJE_MM), dan zakt de kegel van A per graad verder, hooguit tot de hele kraaghoek, en krijgt B de
+-    rest (kraag_b_graden = kraag - kraag_a, nooit onder 0). Haalt de rand het niet, dan geen kraag (de bolnaad van voor
+-    14 dec). Meetrun 49392412913 (A tot 45 graden, B mocht onder het vlak): bij de nek van D zakte A naar 35,75 en B
+-    naar -12,25 graden; de kegel sneed de borst weg en de rechterschouder viel weg ("joint outside the mesh"). Zonder bvh (alleen rekenen): de helft."""
++    rest (kraag_b_graden = kraag - kraag_a, nooit onder 0). Haalt de rand het niet, dan geen kraag maar de
++    bolnaad. Verder zakken mag niet: dan snijdt de kegel in de borst en kan een schouder wegvallen. Zonder bvh (alleen rekenen): de helft."""
+     if not maat.get("kraag_aan") or "grens_graden" not in maat:
+         return maat
+     s = maat["s"]
+@@ -252,14 +238,14 @@
+ def beste_maat(inst, u, bvh, frame, kogel_mm=None, vormen=None):
+     """(maat, kleur, wand, uitleg). Kogel: de grootste hoekstand (30, 25, 20) met Good fit; geen Good fit,
+     dan de grootste met Tight; ook geen Tight, dan de stand 20 (rood: niet snijden, melding TE_DUN).
+-    Stand en vorm zoals voor 14 dec (dik, dan smal), daarna bij die stand de dikste tussenvorm uit VORMEN met Good
+-    fit. vormen: alleen deze vormen per stand (kies_auto: "oud", de vorm van voor 14 dec).
++    Eerst stand en vorm (dik, dan smal), daarna bij die stand de dikste tussenvorm uit VORMEN met Good
++    fit. vormen: alleen deze vormen per stand (kies_auto: "oud").
+     Op de maat staat "pogingen": per geprobeerde stand en vorm de kleur, wand en nek (voor cj_pogingen)."""
+     if inst.soort != "KOGEL":
+         m = maten(inst, u, kogel_mm)
+         return (m,) + tuple(passing.beoordeel(bvh, frame, m, inst.soort, u))
+     if vormen is None:
+-        # Eerst de stand zoals voor 14 dec (dik, dan smal; e2e toetsen_teksten: staaf 10 mm, kogel 5 blijft stand 25),
++        # Eerst de stand (dik, dan smal),
+         # dan bij die stand de dikste tussenvorm die ook Good fit geeft (zie VORMEN).
+         m, kleur, wand, uitleg = beste_maat(inst, u, bvh, frame, kogel_mm, vormen=(True, False))
+         pogingen = [m["pogingen"]]
+@@ -272,8 +258,7 @@
+                     m, kleur, wand, uitleg = t, tk, tw, tu
+                     break
+         if "kraag_r" in m:
+-            # Kraag-naad (meetrun 14 dec, run 49385273920): met de kraag haalde de nek van D stand 30 met tussenvorm
+-            # 0,90 en werd de steel dunner (4,35 mm, was 5,66). Met de kraag daarom de dikste steel die Good fit geeft,
++            # Met de kraag de dikste steel die Good fit geeft,
+             # over alle standen en vormen (bij gelijke steel de grootste stand): de korte steel moet ook dik zijn.
+             beste = (m, kleur, wand, uitleg) if kleur == "groen" else None
+             for hoek in HOEKEN:
+@@ -309,7 +294,7 @@
+         m["pogingen"] = " ".join(pogingen)
+         return m, kleur, wand, uitleg
+     krap = laatste = dun = None
+-    pogingen = []  # meetrun 14 dec: welke vorm faalde waarop (cj_pogingen op deel A)
++    pogingen = []  # welke vorm faalde waarop (cj_pogingen op deel A)
+ 
+     def klaar(uit):
+         uit[0]["pogingen"] = " ".join(pogingen)
+@@ -329,13 +314,13 @@
+                 laatste = (m, kleur, wand, uitleg)
+             if kleur == "oranje" and krap is None:
+                 krap = (m, kleur, wand, uitleg)
+-    # Geen Good fit met een steel van NEK_MIN_MM of meer: zoals voor 14 dec (Figure from rig slaat hem dan over).
++    # Geen Good fit met een steel van NEK_MIN_MM of meer: dan de dunne, de krappe of de laatste.
+     return klaar(dun or krap or laatste)
+ 
+ 
+ def kies_auto(inst, u, bvh, frame, breedte_mm):
+-    """Automatische diameter (Daan, tussenreactie 2): de grootste kogel met Good fit (bij welke hoekstand ook),
+-    gerekend met de vorm van voor 14 dec (dik="oud"). De echte vorm (klikrand KLIK) kan daarna Tight geven; keuze
++    """Automatische diameter: de grootste kogel met Good fit (bij welke hoekstand ook),
++    gerekend met de smalle vorm (dik="oud"). De echte vorm (klikrand KLIK) kan daarna Tight geven; keuze
+     "goed" belooft dus geen Good fit van het geplaatste gewricht (gewricht.py meldt het dan).
+ 
+     Begint bij 0,6 keer de smalste breedte (afgerond op 0,5 mm, de bovengrens) en zakt in stappen van
+@@ -350,7 +335,7 @@
+         d -= passing.AUTO_STAP_MM
+     eerste_krap = None
+     for d in kandidaten:
+-        _, kleur, _, _ = beste_maat(inst, u, bvh, frame, d, vormen=("oud",))  # vorm van voor 14 dec: zelfde kogel
++        _, kleur, _, _ = beste_maat(inst, u, bvh, frame, d, vormen=("oud",))  # de smalle vorm
+         if kleur == "groen":
+             return d, "goed"
+         if kleur == "oranje" and eerste_krap is None:
+@@ -396,8 +381,7 @@
+ 
+ 
+ def grote_naad(naad_r, ob_of_maat):
+-    """Hoe ver de snede zijwaarts reikt: kraag_r bij een kraag-naad (de spleet loopt tot daar, zoals de bolnaad van
+-    voor 14 dec), anders naad_r."""
++    """Hoe ver de snede zijwaarts reikt: kraag_r bij een kraag-naad (de spleet loopt tot daar), anders naad_r."""
+     spleet = spleet_van(ob_of_maat)
+     return max(naad_r, spleet[0]) if spleet else naad_r
+ 
+@@ -408,10 +392,9 @@
+     - nieuw: de bolnaad (naad_r) en de nek eronder (tot naad_r + 0,4r onder het kogelmidden);
+     - oud, aan de kant van de kom (boven het oude kogelmidden langs de oude as): kom r + s;
+     - oud, aan de kant van het snijvlak: trechter en nek tot de oude bolnaad, naad_r + 0,4r.
+-    Komt de bolnaad van het nieuwe gewricht in kom of trechter van het oude, dan gaan de delen stuk
+-    (run 42471820202: tweede gewricht 8 mm verder gaf 0 delen).
+-    Kraag-naad (keuring 14 dec, moet 4): de spleet loopt zijwaarts tot kraag_r. Voor de reik telt dan kraag_r in plaats
+-    van naad_r, zoals voor 14 dec (nieuw: kraag_r + 0,4r; oud aan de snijvlakkant: kraag_r + 0,4r). Aan de komkant
++    Komt de bolnaad van het nieuwe gewricht in kom of trechter van het oude, dan gaan de delen stuk.
++    Kraag-naad: de spleet loopt zijwaarts tot kraag_r. Voor de reik telt dan kraag_r in plaats
++    van naad_r (nieuw: kraag_r + 0,4r; oud aan de snijvlakkant: kraag_r + 0,4r). Aan de komkant
+     van een oud gewricht met kraag ligt ook de kegel van B boven het vlak: het nieuwe gewricht moet met zijn reik ook
+     buiten die spleet blijven (spleet_afstand), niet alleen buiten de kom."""
+     if "cj_centrum" not in bron or bron.get("cj_soort", "KOGEL") != "KOGEL" or "naad_r" not in maat:
+--- a/producten/blender-gewrichten/click_joints/meld.py
++++ b/producten/blender-gewrichten/click_joints/meld.py
+@@ -1,10 +1,10 @@
+-"""Knop "Report a problem" onder het paneel (roestronde R5): opent een nieuwe melding op GitHub met de naam en versie
++"""Knop "Report a problem" onder het paneel: opent een nieuwe melding op GitHub met de naam en versie
+ van de add-on, de Blender-versie en het systeem al ingevuld.
+ 
+ Alleen een link die de gebruiker zelf opent (wm.url_open), niets gaat vanzelf het netwerk op. Naam en versie komen uit
+ blender_manifest.toml naast dit bestand, zodat elke build zijn eigen naam en versie meestuurt zonder dat de code ze
+-noemt. Bewust geen template= in de URL: zolang het meldformulier nog niet in de loketrepo staat, werkt de link dan ook
+-(gewone melding met de body ingevuld). De velden version, blender en os hebben dezelfde id als in het formulier."""
++noemt. Bewust geen template= in de URL: zo werkt de link altijd, als gewone melding met de body
++ingevuld. De velden version, blender en os hebben dezelfde id als in het formulier."""
+ import os
+ import platform
+ import tomllib
+@@ -51,26 +51,16 @@
+     return url(naam, versie, bpy.app.version_string, systeem())
+ 
+ 
+-# Beoordelen (issue 70, gat 3 in de lat: Cleave, Split 3D Print en JointLab hebben er elk 3, wij 0). Eén rustige regel
+-# onder het paneel, geen popup, niets in ruil. Issue 100: pas na een Good fit én een export (eerder heeft de gebruiker
+-# nog niets om te printen), en weg na een klik op een winkel, ook in een ander bestand. Link nagekeken met curl op
+-# 25 nov (200). Een andere build zet hier zijn eigen winkels in (en zet bij uitzetten deze terug).
+-# Issue 981 (6 dec) haalde de vraag weg na de afwijzing van Click Cuts Lite ("intrusive pop-up asking for rating"). Die
+-# Lite opende een echt venster (invoke_popup); deze regel is geen venster en stond zo in 0.1.4, die op versions/ als
+-# Approved staat (GEZIEN 8 dec; GOK: nieuwe versies gaan mogelijk zonder handmatige keuring online). Regels 6.1 en 6.3 van de voorwaarden gaan over kopen en reclame,
+-# niet over beoordelen. Daarom terug in 0.1.6 (conversie, 8 dec): één knop "Rate Click Joints" (knoptekst_beoordeel),
+-# geen venster, weg na een klik of het kruisje. Leeg = geen regel.
+-# 0.1.9 (besluit hoofdchat 10 dec) had hier alleen een tekstregel na de eerste export. 0.1.11 (hoofdchat 13 dec,
+-# masterplan stap 2: 967 downloads en 0 reviews, GEZIEN op extensions.blender.org) zet de knop van 0.1.6 terug: na het
+-# eerste gewricht met Good fit, geen venster, weg na een klik of het kruisje. Link nagekeken met curl op 13 dec (200).
++# Beoordelen: een knop onder het paneel ("Rate Click Joints", zie knoptekst_beoordeel), pas na een gewricht met Good fit.
++# Geen venster, en weg na een klik of het kruisje, ook in een ander bestand (zie onthoud). Een andere build zet hier zijn
++# eigen links in en zet bij uitzetten deze terug. Leeg = geen knop.
+ BEOORDEEL_GRATIS = (("Blender Extensions", "https://extensions.blender.org/add-ons/click-joints/reviews/"),)
+-# Tekstregel van 0.1.9, alleen nog voor een build zonder winkels (BEOORDEEL leeg). Leeg = geen regel.
++# Tekstregel voor een build zonder links (BEOORDEEL leeg). Leeg = geen regel.
+ TEKST_GRATIS = ()
+ BEOORDEEL = list(BEOORDEEL_GRATIS)
+ MERK = "rating_asked"
+-# Issue 660: in de gratis versie is het eerste gewricht met Good fit al het eerste succes. Wie vastloopt vóór een
+-# export zag de vraag nooit (0 reviews op 496 downloads, en zonder review onderaan elke tag op Extensions). Een andere
+-# build mag dit op True zetten (dan geldt issue 100: vraag pas na een export) en zet het bij uitzetten terug.
++# False: de knop komt na het eerste gewricht met Good fit. Een andere build mag dit op True zetten (dan pas na een export)
++# en zet het bij uitzetten terug.
+ EXPORT_NODIG = [False]
+ 
+ 
+@@ -113,13 +103,13 @@
+ 
+ 
+ def knoptekst_beoordeel(winkel):
+-    """Eén winkel: "Rate <naam uit het manifest>" (gratis: "Rate Click Joints"). Meer winkels: de naam van de winkel."""
++    """Eén winkel: "Rate <naam uit het manifest>". Meer winkels: de naam van de winkel."""
+     return f"Rate {manifest()[0]}" if len(BEOORDEEL) == 1 else winkel
+ 
+ 
+ def vraag_beoordeling(scene):
+     """Regel tonen: Good fit en nog niet geklikt. Met EXPORT_NODIG ook pas na een export (exporteer.py zet
+-    cj_laatste_export). Zonder winkels (gratis build, issue 981) nooit."""
++    cj_laatste_export). Zonder links nooit."""
+     if not BEOORDEEL:
+         return False
+     if EXPORT_NODIG[0] and "cj_laatste_export" not in scene:
+@@ -128,7 +118,7 @@
+ 
+ 
+ def vraag_tekst(scene):
+-    """De rustige regel van de extensions-build: geen winkelknoppen, en de gebruiker heeft al eens geëxporteerd."""
++    """De tekstregel van een build zonder links: geen knoppen, en de gebruiker heeft al eens geëxporteerd."""
+     return not BEOORDEEL and bool(TEKST_GRATIS) and "cj_laatste_export" in scene
+ 
+ 
+@@ -168,7 +158,7 @@
+ class CLICK_JOINTS_PT_meld(bpy.types.Panel):
+     """Subpaneel zonder kop onderaan het hoofdpaneel, zodat paneel.py gelijk blijft en de knop altijd als laatste
+     staat, ook onder knoppen die andere code aan het hoofdpaneel hangt (een los paneel zonder kop zet Blender
+-    juist bovenaan, GEZIEN in Blender 4.2)."""
++    juist bovenaan)."""
+     bl_label = "Report a problem"
+     bl_idname = "CLICK_JOINTS_PT_meld"
+     bl_space_type = "VIEW_3D"
+--- a/producten/blender-gewrichten/click_joints/paneel.py
++++ b/producten/blender-gewrichten/click_joints/paneel.py
+@@ -1,14 +1,15 @@
+ """Zijbalk (N), tabblad Click Joints: drie genummerde stappen met elk één grote knop."""
+ import math
++import os
+ import textwrap
+ 
+ import bpy
+ 
+-from . import exporteer, gesloten, passing, schaal
+-
+-
+-# Plekken voor uitbreidingen (issue 70): elke functie krijgt (layout, context) en tekent op die plek in het paneel.
+-# Bij Cleave en Split 3D Print hoort elke knop bij zijn stap (lat kop Paneel). In deze versie blijven ze leeg.
++from . import exporteer, gesloten, gewricht, passing, schaal
++
++
++# Plekken voor uitbreidingen: elke functie krijgt (layout, context) en tekent op die plek in het paneel.
++# Elke knop hoort bij zijn stap. In deze versie blijven ze leeg.
+ BOVEN = []  # boven stap 1
+ STAP2 = []  # in stap 2 onder Clearance
+ STAP2_KEUS = []  # in stap 2 onder Place joint
+@@ -36,14 +37,14 @@
+     stand, grens = ob.get("cj_hoek", -1), ob.get("cj_grens_graden", -1.0)
+     if stand is None or stand <= 0 or grens is None or grens <= 0:
+         return None
+-    gemeten = ob.get("cj_buig_graden")  # beweegproef (ronde k): nooit meer dan de kleinste gemeten richting
++    gemeten = ob.get("cj_buig_graden")  # beweegproef: nooit meer dan de kleinste gemeten richting
+     if gemeten:
+         grens = min(grens, min(gemeten))
+     return int(math.floor(min(stand, grens) + 1e-6))
+ 
+ 
+ def richting_graden(ob, k):
+-    """Getal op de gradenboog (Daan, beoordeling 3): de gemeten grens in richting k, op dezelfde manier als
++    """Getal op de gradenboog: de gemeten grens in richting k, op dezelfde manier als
+     buig_graden (nooit meer dan stand en rekensom, naar beneden afgerond). None bij rood of zonder stand."""
+     if buig_graden(ob) is None or ob.get("cj_passing") == "rood":
+         return None
+@@ -55,8 +56,8 @@
+ 
+ 
+ def buig_tekst(ob):
+-    """Regel "Bends ±N°" in stap 3, of None: niet bij rood en niet zonder stand (regel Daan: nooit meer graden
+-    dan berekend). Los van draw, zodat de achtergrondtest de tekst kan toetsen."""
++    """Regel "Bends ±N°" in stap 3, of None: niet bij rood en niet zonder stand (nooit meer graden
++    dan berekend)."""
+     hoek = buig_graden(ob)
+     if hoek is None or ob.get("cj_passing") == "rood":
+         return None
+@@ -69,7 +70,7 @@
+ def kogel_plek_tekst(inst, scene):
+     """Waar het kogelmidden landt: zoveel mm voorbij de cursor langs de as (maat.maten, zonder het model te meten).
+     Met Auto kiest Click Joints de maat pas bij Place joint; dan de verhouding (1,4 keer de straal = 0,7 keer de
+-    diameter, voor kleine kogels iets meer). Kort: de zijbalk is standaard zo'n 35 tekens breed (lokaal schermbeeld)."""
++    diameter, voor kleine kogels iets meer). Kort: de zijbalk is standaard zo'n 35 tekens breed."""
+     from .eigenschappen import eenheid_per_mm
+     from .maat import maten
+     if inst.kogel_auto:
+@@ -130,12 +131,38 @@
+     return False
+ 
+ 
++def tekens(context):
++    """Hoeveel tekens er op een regel van de zijbalk passen."""
++    return max(15, min(55, int(context.region.width / context.preferences.system.ui_scale / 7) - 6))
++
++
++def waarom(layout, context):
++    """De reden van de laatste weigering, zolang het object waar hij over ging nog gekozen en niet veranderd is."""
++    tekst, bij = context.scene.get("cj_melding") or ("", "")
++    if tekst and bij == gewricht.melding_bij(context):
++        regels(layout.box(), context, tekst, "ERROR")
++
++
++def toon_bezig(layout, context, knop):
++    """Onder de knop die nu rekent: Blender staat dan stil, en zonder uitleg lijkt dat een vastloper."""
++    if gewricht.BEZIG[0] == knop:
++        regels(layout, context, "Working. This can take minutes. Blender does not respond until it is done.", "TIME")
++
++
++def regels(layout, context, tekst, icoon):
++    """Lange tekst op regels die in de zijbalk passen."""
++    kolom = layout.column(align=True)
++    breedte = tekens(context) if context.region is not None else 34  # zonder venster is er geen zijbalk
++    for i, regel in enumerate(textwrap.wrap(tekst, width=breedte, break_on_hyphens=False)):
++        kolom.label(text=regel, icon=icoon if i == 0 else "BLANK1", translate=False)
++
++
+ def oefenhulp(layout, context):
+     kop, inhoud = layout.panel("click_joints_sample_help", default_closed=True)
+     kop.label(text="First steps: two knees")
+     if inhoud is None:
+         return
+-    breedte = max(15, min(55, int(context.region.width / context.preferences.system.ui_scale / 7) - 6))
++    breedte = tekens(context)
+     for stap in _HULP.splitlines():
+         kolom = inhoud.column(align=True)
+         for regel in textwrap.wrap(stap, width=breedte, break_on_hyphens=False):
+@@ -154,7 +181,7 @@
+         ob = context.active_object
+         layout = self.layout
+         teken(BOVEN, layout, context)
+-        # 0.1.9 (stap 2 masterplan): bovenaan, zodat een nieuwe gebruiker zonder eigen model meteen iets ziet werken.
++        # Bovenaan, zodat een nieuwe gebruiker zonder eigen model meteen iets ziet werken.
+         layout.operator("click_joints.voorbeeld", icon="USER")
+         oefenhulp(layout, context)
+         # Na H geeft Blender geen active_object meer, maar de kubus is in de laag nog wel het actieve object.
+@@ -189,29 +216,47 @@
+         stap = layout.box()
+         stap.label(text="1  Place", icon="PIVOT_CURSOR")
+         stap.label(text=f"Mesh: {ob.name if ob else 'select a mesh'}")
++        mee = []
+         if ob is not None and ob.type == "MESH" and not ob.get("cj_deel"):
+-            # Issue 675: zie je vóór de knop dat haar en kleren mee gaan (of waarom een deel buiten blijft).
++            # Zo zie je vóór de knop dat haar en kleren mee gaan (of waarom een deel buiten blijft).
+             mee, buiten = gesloten.figuur_delen(context, ob)
+             if len(mee) > 1:
+                 waar = "on this rig" if gesloten.rig_van(ob) is not None else "selected"
+-                stap.label(text=f"+ {len(mee) - 1} part{'s' if len(mee) > 2 else ''} {waar}, joined into one",
++                klaar = "" if gewricht.EERSTE_HULP[0] else ", joined into one"
++                stap.label(text=f"+ {len(mee) - 1} part{'s' if len(mee) > 2 else ''} {waar}{klaar}",
+                            icon="LINKED")
+             for naam, reden in buiten[:3]:
+                 stap.label(text=f"Left out: {naam} ({reden})", icon="BLANK1")
++                if reden == "start cube":
++                    stap.label(text="Part of your model? Rename it.", icon="BLANK1")
+         if schaal.buiten_bereik(ob, context.scene):
+             let = stap.box()
+             let.alert = True
+-            let.label(text=f"Mesh is {schaal.maat_mm(ob, context.scene):.4g} mm in size", icon="ERROR")
++            let.label(text=f"{'Model' if gewricht.EERSTE_HULP[0] else 'Mesh'} is {schaal.maat_mm(ob, context.scene):.4g} mm in size", icon="ERROR")
+             let.label(text="Expected 5 to 500 mm: is the unit right?")
+             grote_knop(let, "click_joints.zet_om_mm", "Convert to mm", "DRIVER_DISTANCE")
++            if gewricht.EERSTE_HULP[0]:
++                let.operator("click_joints.zet_om_mm", text=f"Keep {schaal.maat_mm(ob, context.scene):.4g} mm").houd = True
+         stap.label(text="Shift + right click sets the 3D cursor")
+         stap.row(align=True).prop(inst, "as_bron", expand=True)
+-        if ob is not None and "cj_gesloten" in ob and not ob["cj_gesloten"]:
++        is_open = ob is not None and "cj_gesloten" in ob and not ob["cj_gesloten"]
++        if gewricht.EERSTE_HULP[0] and is_open and ob.get("cj_net") != gewricht.net(ob):
++            is_open = False  # het net is daarna bewerkt: niets meer beweren, Check mesh kijkt opnieuw
++        if is_open:
+             stap.label(text="Mesh is not watertight", icon="ERROR")
+             stap.prop(inst, "voxel_mm")
+             grote_knop(stap, "click_joints.maak_gesloten", "Make watertight", "MOD_REMESH")
++        elif gewricht.EERSTE_HULP[0] and len(mee) > 1:  # Check mesh kijkt maar naar een deel, en dan kwam deze knop nooit
++            stap.prop(inst, "voxel_mm")
++            grote_knop(stap, "click_joints.maak_gesloten", f"Join {len(mee)} parts into one", "MOD_REMESH")
+         else:
+             grote_knop(stap, "click_joints.controleer", "Check mesh", "VIEWZOOM")
++        if gewricht.EERSTE_HULP[0]:
++            toon_bezig(stap, context, "maak_gesloten")
++        if gewricht.EERSTE_HULP[0] and (is_open or len(mee) > 1):
++            if len(mee) > 1:
++                regels(stap, context, "Makes one copy, can take minutes. Save first. Your parts stay, hidden.", "INFO")
++            stap.operator("click_joints.controleer", text="Check mesh", icon="VIEWZOOM")
+ 
+         stap = layout.box()
+         stap.label(text="2  Joint", icon="MESH_UVSPHERE")
+@@ -221,16 +266,19 @@
+         rij.prop(inst, "kogel_auto", toggle=True)
+         stap.prop(inst, "speling_mm", slider=True)
+         if inst.soort == "KOGEL":
+-            stap.prop(inst, "opening", slider=True)  # 14 dec: klikrand, te vinden met de Fit test: opening
+-            stap.prop(inst, "kraag")  # 14 dec: kraag-naad, korte steel (maat.KRAAG_WAND_MM)
+-            # Mixamo-proef 10 dec (punt 2): de koper verwachtte de kogel op de cursor; hij ligt een stuk verder langs de as.
++            stap.prop(inst, "opening", slider=True)  # klikrand
++            stap.prop(inst, "kraag")  # kraag-naad, korte steel (maat.KRAAG_WAND_MM)
++            # Je verwacht de kogel op de cursor; hij ligt een stuk verder langs de as.
+             stap.label(text=kogel_plek_tekst(inst, context.scene), icon="INFO")
+         if ob is not None and ob.type == "MESH" and len(ob.data.polygons) > GROOT_VLAKKEN:
+-            # Mixamo-proef 10 dec (punt 5): 234.000 vlakken gaf 60 tot 260 s per gewricht zonder dat je iets zag.
++            # 234.000 vlakken kost 60 tot 260 s per gewricht zonder dat je iets zag.
+             stap.label(text=f"Large model: {len(ob.data.polygons):,} faces", icon="TIME")
+             stap.label(text="Each joint can take minutes", icon="BLANK1")
+         teken(STAP2, stap, context)
+         grote_knop(stap, "click_joints.plaats", "Place joint", "MOD_BOOLEAN")
++        if gewricht.EERSTE_HULP[0]:
++            toon_bezig(stap, context, "plaats")
++            waarom(stap, context)
+         teken(STAP2_KEUS, stap, context)
+         stap.prop(inst, "uit_elkaar", icon="MOD_EXPLODE")
+ 
+@@ -253,7 +301,7 @@
+                 blok = stap.column(align=True)
+                 blok.prop(inst, "toon_bereik", icon="LIGHT_SPOT")
+                 blok.prop(inst, "pose_graden", slider=True)
+-                blok.label(text="Direction")  # Daan, beoordeling 3 kan-punt 3: niet twee rijen graden zonder kop
++                blok.label(text="Direction")  # niet twee rijen graden zonder kop
+                 rij = blok.grid_flow(row_major=True, columns=4, even_columns=True, align=True)
+                 rij.prop(inst, "pose_richting", expand=True)
+                 blok.operator("click_joints.reset_pose", icon="LOOP_BACK")
+@@ -263,10 +311,15 @@
+         stap.prop(inst, "exportmap")
+         tip = exporteer.hint(context.scene)
+         if tip:
+-            stap.label(text=tip, icon="INFO")  # één korte regel (Daan, tussenreactie 2)
++            stap.label(text=tip, icon="INFO")  # één korte regel
+         rij = stap.row(align=True)
+-        rij.prop(inst, "formaat", expand=True)  # keuze STL of 3MF als twee knoppen (Daan, beoordeling 2)
++        rij.prop(inst, "formaat", expand=True)  # keuze STL of 3MF als twee knoppen
+         grote_knop(stap, "click_joints.exporteer", f"Export {inst.formaat}", "FILE_3D")
++        laatste = context.scene.get("cj_laatste_export")
++        if gewricht.EERSTE_HULP[0] and laatste:
++            stap.operator("wm.path_open", text="Open export folder", icon="FILE_FOLDER").filepath = os.path.dirname(laatste[0])
++            stap.label(text="Print at 100%. Scaling", icon="INFO")
++            stap.label(text="changes the gap in the joint.", icon="BLANK1")
+ 
+ 
+ KLASSEN = (CLICK_JOINTS_PT_paneel,)
+--- a/producten/blender-gewrichten/click_joints/passing.py
++++ b/producten/blender-gewrichten/click_joints/passing.py
+@@ -5,9 +5,9 @@
+ 
+ GRENS_ROOD_MM = 0.8    # dunner dan dit: te dun om te printen
+ GRENS_ORANJE_MM = 1.5  # dunner dan dit: krap
+-# Kleuren van Daan (lineair, zoals Blender ze opslaat). Beoordeling 2 (8 nov 07:35): Tight is verzadigd
++# Kleuren (lineair, zoals Blender ze opslaat): Tight is verzadigd
+ # citroengeel #FFEA00, want in Solid komt geen kleur boven ±#AE en alleen een geel zonder wit blijft geel
+-# (#FFD23F werd mosterd). Groen is iets blauwer, #00D696: dezelfde tint als #00C389 (advies controleur, voor wie
++# (#FFD23F werd mosterd). Groen is iets blauwer, #00D696: dezelfde tint als #00C389 (voor wie
+ # geen groen ziet), maar even helder als het oude groen #3DDC84, omdat Solid alles al donkerder maakt.
+ # Rood #FF4D4D. Naast de kleur staat in het paneel altijd een icoon (kleurenblind).
+ KLEUREN = {"groen": (0.0, 0.672, 0.305, 1.0), "oranje": (1.0, 0.823, 0.0, 1.0),
+@@ -15,14 +15,13 @@
+ ICONEN = {"groen": "CHECKMARK", "oranje": "ERROR", "rood": "CANCEL"}
+ 
+ 
+-AUTO_FACTOR = 0.6     # standaard kogelmaat: 60% van de smalste breedte op de snede (punt 9 van Daan)
++AUTO_FACTOR = 0.6     # standaard kogelmaat: 60% van de smalste breedte op de snede
+ AUTO_STAP_MM = 0.5
+ AUTO_MIN_MM = 2.0
+ AUTO_MAX_MM = 50.0    # gelijk aan het maximum van de instelling Diameter
+-# 0.1.12: BVHTree.ray_cast mist soms een straal die precies over een rand van de mesh loopt (twee driehoeken, geen
++# BVHTree.ray_cast mist soms een straal die precies over een rand van de mesh loopt (twee driehoeken, geen
+ # van beide telt de treffer). Op de wereldoorsprong rekent Blender daar exact (coördinaten 0); een staaf 30 mm opzij
+-# gaf door afronding een gemiste straal en dan rood "sticks out" (GEZIEN 14 dec, 4.2.23 en 5.3.0, e2e
+-# toetsen_verschoven.py). Mist een straal, dan nog eens met de richting een fractie gedraaid (KANTEL_RAD, 0,1 en
++# gaf door afronding een gemiste straal en dan rood "sticks out". Mist een straal, dan nog eens met de richting een fractie gedraaid (KANTEL_RAD, 0,1 en
+ # 1 mrad: op 50 mm 0,005 en 0,05 mm verschil). Mist hij dan nog steeds, dan is er echt niets.
+ KANTEL_RAD = (1e-4, 1e-3)
+ 
+@@ -126,7 +125,7 @@
+ 
+ def bodem(maat):
+     """Dikte van de rand van deel B tussen snijvlak en kom, net naast de klikopening.
+-    Vorm v0.3 (met bolnaad): de schil van deel B tussen kom en bolnaad."""
++    Vorm met bolnaad: de schil van deel B tussen kom en bolnaad."""
+     rk = maat["r"] + maat["s"]
+     if "naad_r" in maat:
+         return maat["naad_r"] - maat["s"] / 2 - rk
+@@ -177,9 +176,9 @@
+ 
+ 
+ def trechter_wand(bvh, frame, maat, n=48):
+-    """Vorm v0.3: wand van deel B tussen de trechter (onder de klikrand) en de huid, loodrecht op de
++    """Wand van deel B tussen de trechter (onder de klikrand) en de huid, loodrecht op de
+     trechterwand gemeten, van de klikrand tot en met het punt waar de trechter de bolnaad raakt.
+-    Daar is de wand vaak het dunst, dus dat eindpunt wordt altijd gemeten (controleur ronde j)."""
++    Daar is de wand vaak het dunst, dus dat eindpunt wordt altijd gemeten."""
+     rot = frame.to_3x3()
+     a = math.radians(maat["trechter_graden"])
+     mz, open_r, lip = maat["midden_z"], maat["open_r"], maat["lip_d"]
+--- a/producten/blender-gewrichten/click_joints/schaal.py
++++ b/producten/blender-gewrichten/click_joints/schaal.py
+@@ -6,29 +6,74 @@
+ verandert (mm, cm of m). De export in mm volgt daarna vanzelf via eenheid_per_mm. Het figuur
+ schalen zou ook de cursor, modifiers en andere objecten uit verhouding brengen.
+ 
+-#1182 (8 dec, Mixamo-koper): een Mixamo-FBX staat in Blender op ware grootte, 1,65 m. De oude volgorde (mm, m, cm)
+-koos cm: 16,5 mm, en dan gaf elk gewricht, ook de nek, "Too thin here". Nu ook 0,1 (1 eenheid = 10 cm). Valt mm binnen 5 tot 500 mm,
+-dan blijft het mm (keuring 9 dec: anders werd een STL van 32 mm 320 mm); anders wint de grootste maat binnen 5 tot 500 mm: een mens van 1,65 m wordt 165 mm, waar nek, knie en elleboog Good fit geven
+-(GEZIEN 5.3.0, e2e/toetsen_schaal.py). De keuzes liggen een factor 10 uit elkaar, dus de grootste is minstens 50 mm."""
++Een Mixamo-FBX staat in Blender op ware grootte, 1,65 m. In cm wordt dat 16,5 mm en dan is elk gewricht "Too thin here".
++Daarom ook 0,1 (1 eenheid = 10 cm). Valt mm binnen 5 tot 500 mm, dan blijft het mm (een STL van 32 mm is 32 mm); anders
++wint de grootste maat binnen 5 tot 500 mm: een mens van 1,65 m wordt 165 mm. De keuzes liggen een factor 10 uit elkaar, dus de grootste is minstens 50 mm."""
+ import bpy
++from bpy.props import BoolProperty
++from mathutils import Vector
+ 
+ from .eigenschappen import eenheid_per_mm
+ 
+ MIN_MM = 5.0
+ MAX_MM = 500.0
+-KLEIN_MM = 50.0  # kleiner: bij "Too thin" ook de maat noemen, want dan is meestal de eenheid de oorzaak (#1182)
++KLEIN_MM = 50.0  # kleiner: bij "Too thin" ook de maat noemen, want dan is meestal de eenheid de oorzaak
+ # (eenheidschaal, lengte-eenheid): 1 eenheid = 1 mm, 1 cm, 10 cm of 1 m. Bij 0,1 tonen we mm.
+ KEUZES = ((0.001, "MILLIMETERS"), (0.01, "CENTIMETERS"), (0.1, "MILLIMETERS"), (1.0, "METERS"))
+ 
+ 
++# Met de hulp aan gaat de vraag over het hele figuur: een los been van 32 cm lijkt goed, maar hoort bij een figuur van 1,7 m.
++VRAAG = ("Nothing was changed: your model is {0:.4g} mm in size. Click Convert to mm under 1 Place first. "
++         "If {0:.4g} mm is right, click Keep {0:.4g} mm there.")
++RAAKT = 0.05      # zo ver (deel van de langste zijde) mogen losse delen van een figuur uit elkaar staan
++MAX_DELEN = 300   # meer meshes in beeld: dat is geen figuur maar een scene, dan telt alleen het gekozen object
++
++
++def figuur_maat(context, ob):
++    """Langste zijde, in Blender-eenheden, van ob met alle zichtbare delen die eraan vastzitten of op dezelfde rig zitten.
++    Al gesneden delen en losse bouwvormen (een vloer, de startkubus) tellen niet mee."""
++    from . import gewricht
++    from .gesloten import rig_van
++
++    def kader(o):
++        hoeken = [o.matrix_world @ Vector(h) for h in o.bound_box]
++        return [min(h[i] for h in hoeken) for i in range(3)], [max(h[i] for h in hoeken) for i in range(3)]
++
++    alleen, rig = max(ob.dimensions), rig_van(ob)
++    if ob.get("cj_deel"):
++        return alleen
++    rest = [o for o in context.view_layer.objects if o is not ob and gewricht.is_model(o) and not o.get("cj_deel")
++            and o.name.split(".")[0] not in gewricht.BOUWVORMEN]
++    if not rest or len(rest) > MAX_DELEN:
++        return alleen
++    rest = [(o, *kader(o)) for o in rest]
++    laag, hoog = kader(ob)
++    erbij, groei = False, True
++    while groei:
++        groei, over, marge = False, [], RAAKT * max(h - l for l, h in zip(laag, hoog))
++        for o, a, b in rest:
++            if (rig is not None and rig_van(o) is rig
++                    or all(a[i] - marge <= hoog[i] and b[i] + marge >= laag[i] for i in range(3))):
++                laag, hoog = [min(x) for x in zip(laag, a)], [max(x) for x in zip(hoog, b)]
++                erbij = groei = True
++            else:
++                over.append((o, a, b))
++        rest = over
++    return max(alleen, *(h - l for l, h in zip(laag, hoog))) if erbij else alleen
++
++
+ def maat_mm(ob, scene):
+     """Grootste afmeting van het object in millimeter (volgens de eenheidschaal van de scene)."""
+-    return max(ob.dimensions) / eenheid_per_mm(scene)
++    from . import gewricht
++    return (figuur_maat(bpy.context, ob) if gewricht.EERSTE_HULP[0] else max(ob.dimensions)) / eenheid_per_mm(scene)
+ 
+ 
+ def buiten_bereik(ob, scene):
+     if ob is None or ob.type != "MESH":
+         return False
++    from . import gewricht
++    if gewricht.EERSTE_HULP[0] and (ob.get("cj_deel") or scene.get("cj_maat_goed") == f"{scene.unit_settings.scale_length:g}"):
++        return False  # na een snede zou omzetten ook de speling veranderen; of de gebruiker koos zelf voor deze maat
+     maat = maat_mm(ob, scene)
+     return maat > 0 and (maat < MIN_MM or maat > MAX_MM)
+ 
+@@ -48,11 +93,12 @@
+ 
+ def beste_keuze(ob):
+     """De eenheidschaal voor Convert to mm, of None. Valt 1 eenheid = 1 mm binnen 5 tot 500 mm, dan mm (een STL in mm
+-    in een scene in meters, ook van 5 tot 50 mm); anders de grootste maat binnen 5 tot 500 mm (#1182, Mixamo 1,65 m
+-    wordt 165 mm). Keuring 9 dec, moet 1: zonder die voorrang werd een STL van 32 mm cm, dus 320 mm.
+-    0.1.10 (R12, MakeHuman-FBX van een koper, 12 dec): die staat in Blender 17,48 m hoog (rig schaal 0,1); mm maakte er
++    in een scene in meters, ook van 5 tot 50 mm); anders de grootste maat binnen 5 tot 500 mm (Mixamo 1,65 m
++    wordt 165 mm). Zonder die voorrang werd een STL van 32 mm cm, dus 320 mm.
++    Een MakeHuman-FBX staat in Blender 17,48 m hoog (rig schaal 0,1); mm maakte er
+     17,5 mm van en elk gewricht werd "Too thin". Een mesh aan een rig is een figuur: dan wint de grootste maat (174,8 mm)."""
+-    eenheden = max(ob.dimensions)
++    from . import gewricht
++    eenheden = figuur_maat(bpy.context, ob) if gewricht.EERSTE_HULP[0] else max(ob.dimensions)
+     goed = [(eenheden * schaal * 1000.0, schaal, eenheid) for schaal, eenheid in KEUZES
+             if MIN_MM <= eenheden * schaal * 1000.0 <= MAX_MM]
+     if not goed:
+@@ -65,7 +111,7 @@
+ 
+ 
+ def klein_noot(ob, scene):
+-    """Extra zin bij "Too thin" als het hele figuur kleiner is dan KLEIN_MM, anders leeg (#1182)."""
++    """Extra zin bij "Too thin" als het hele figuur kleiner is dan KLEIN_MM, anders leeg."""
+     if ob is None:
+         return ""
+     maat = maat_mm(ob, scene)
+@@ -82,12 +128,23 @@
+                       "The mesh itself does not change")
+     bl_options = {"REGISTER", "UNDO"}
+ 
++    houd: BoolProperty(default=False, options={"HIDDEN", "SKIP_SAVE"})  # de knop Keep: niets omzetten, niet meer vragen
++
++    @classmethod
++    def description(cls, context, properties):
++        return "Do not convert: joints are made at this size" if properties.houd else cls.bl_description
++
+     @classmethod
+     def poll(cls, context):
+         return buiten_bereik(context.active_object, context.scene)
+ 
+     def execute(self, context):
++        from . import gewricht
+         ob = context.active_object
++        if gewricht.EERSTE_HULP[0] and self.houd:
++            context.scene["cj_maat_goed"] = f"{context.scene.unit_settings.scale_length:g}"
++            context.scene.pop("cj_melding", None)
++            return {"FINISHED"}
+         oud = maat_mm(ob, context.scene)
+         keuze = beste_keuze(ob)
+         if keuze is None:
+--- a/producten/blender-gewrichten/click_joints/uit_elkaar.py
++++ b/producten/blender-gewrichten/click_joints/uit_elkaar.py
+@@ -1,7 +1,7 @@
+ """Opengewerkt beeld en pose: deel B staat een stukje langs de as van deel A af en kan om het kogelmidden
+ gedraaid staan, alleen in de weergave.
+ 
+-De verschuiving zit in delta_location, de draaiing (pose, ronde k) in delta_rotation van deel B (location en
++De verschuiving zit in delta_location, de draaiing (pose) in delta_rotation van deel B (location en
+ rotation blijven van de gebruiker). De mesh zelf verandert niet. De export zet beide even op nul (echte_plek),
+ zodat de STL de echte plek heeft."""
+ import math
+@@ -19,7 +19,7 @@
+ 
+ 
+ def richtingen(as_):
+-    """De 8 richtingen loodrecht op de as (dezelfde als in de bouwproef proef_beweeg.py)."""
++    """De 8 richtingen loodrecht op de as."""
+     u = as_.orthogonal().normalized()
+     w = as_.cross(u).normalized()
+     return [u * math.cos(2 * math.pi * k / RICHTINGEN) + w * math.sin(2 * math.pi * k / RICHTINGEN)
+@@ -75,7 +75,7 @@
+     rotation en scale zelf. Gebruik dit overal waar een deel naar wereldcoördinaten wordt omgerekend."""
+     if ob.parent is not None:
+         return ob.matrix_world.copy()
+-    if ob.get("cj_deel") != "B":  # alleen deel B krijgt delta's van de add-on; de rest zoals voor ronde k
++    if ob.get("cj_deel") != "B":  # alleen deel B krijgt delta's van de add-on; de rest alleen de verschuiving eraf
+         m = ob.matrix_world.copy()
+         m.translation -= ob.delta_location
+         return m
+--- a/producten/blender-gewrichten/click_joints/voorbeeld.py
++++ b/producten/blender-gewrichten/click_joints/voorbeeld.py
+@@ -1,4 +1,4 @@
+-"""Load sample character (0.1.8): zet een klein, gesloten voorbeeldfiguur in de scene, zodat iemand zonder eigen
++"""Load sample character: zet een klein, gesloten voorbeeldfiguur in de scene, zodat iemand zonder eigen
+ model meteen Place joint kan proberen.
+ 
+ Het figuur wordt hier in code gebouwd (bollen, ellipsoïden en cilinders, samen door een voxel-remesh tot één gesloten
+@@ -10,6 +10,7 @@
+ import bpy
+ from mathutils import Matrix, Vector
+ 
++from . import gewricht
+ from .eigenschappen import eenheid_per_mm
+ 
+ NAAM = "Sample character"
+@@ -89,6 +90,18 @@
+     return ob
+ 
+ 
++def breng_in_beeld(context):
++    """View > Frame Selected in het 3D-beeld van de knop. Het figuur is 12 cm en staat anders als een stipje in de startkubus."""
++    gebied = context.area
++    if gebied is None or gebied.type != "VIEW_3D":
++        return
++    regio = next((r for r in gebied.regions if r.type == "WINDOW"), None)
++    if regio is not None:
++        with context.temp_override(area=gebied, region=regio):
++            if bpy.ops.view3d.view_selected.poll():
++                bpy.ops.view3d.view_selected()
++
++
+ class CLICK_JOINTS_OT_voorbeeld(bpy.types.Operator):
+     bl_idname = "click_joints.voorbeeld"
+     bl_label = "Load sample character"
+@@ -100,6 +113,12 @@
+     def poll(cls, context):
+         return context.mode == "OBJECT"
+ 
++    def invoke(self, context, event):  # alleen via de knop, niet vanuit een script
++        uit = self.execute(context)
++        if gewricht.EERSTE_HULP[0]:
++            breng_in_beeld(context)
++        return uit
++
+     def execute(self, context):
+         ob = maak_figuur(context)
+         self.report({"INFO"}, f"{ob.name} added: Shift + right click on an arm or leg, then click Place joint")
+--- a/producten/blender-gewrichten/click_joints/vormen.py
++++ b/producten/blender-gewrichten/click_joints/vormen.py
+@@ -60,7 +60,7 @@
+     return _object(naam, bm, collectie)
+ 
+ 
+-# Kraag-naad (14 dec): de kegels van de spleet liepen met _HALF precies langs de staanderranden van een staaf met 128
++# Kraag-naad: de kegels van de spleet liepen met _HALF precies langs de staanderranden van een staaf met 128
+ # zijden (halve stap van 64 = hele stap van 128); Exact in 4.2.23 gaf dan 9 open randen in deel A waar kegel en huid
+ # elkaar raken. Een draaiing die bij geen 2^n-indeling past (0,382 stap) voorkomt dat.
+ SCHEEF = Matrix.Rotation(0.381966 * 2 * math.pi / SEGMENTEN, 4, "Z")
+@@ -68,7 +68,7 @@
+ 
+ def draai(naam, profiel, frame, collectie, fase=None):
+     """Gesloten draaivorm om Z uit een profiel [(straal, z), ...] dat op de as begint en eindigt (straal 0).
+-    Eén vorm in plaats van een union van kegel en cilinder: die union gaf in 4.2.23 open randen (14 dec).
++    Eén vorm in plaats van een union van kegel en cilinder: die union gaf in 4.2.23 open randen.
+     fase: draaiing om Z vóór het frame (standaard _HALF, de kraag gebruikt SCHEEF)."""
+     bm = bmesh.new()
+     punten = [bm.verts.new((r, 0.0, z)) for r, z in profiel]
+--- a/producten/blender-gewrichten/click_joints/waaier.py
++++ b/producten/blender-gewrichten/click_joints/waaier.py
+@@ -1,4 +1,4 @@
+-"""Gradenboog in de viewport (Daan, beoordeling 3, moet 1; was de waaier van ronde k).
++"""Gradenboog in de viewport.
+ 
+ De vorm staat in gradenboog.py (3D). Hier: één POST_PIXEL-handler die de punten met
+ `location_3d_to_region_2d` naar pixels brengt en alles tekent: wit vlak (15%), booglijn, aslijn en
+@@ -17,7 +17,7 @@
+ ROOD = (1.0, 0x4D / 255.0, 0x4D / 255.0)  # #FF4D4D
+ SCHUIN_MIN = 15.0  # graden tussen kijkrichting en vlak van de boog, daaronder geen streepjes en getal
+ _handler = [None]
+-laatst = {}  # wat de laatste tekenbeurt tekende, voor het bewijs in de schermtest
++laatst = {}  # wat de laatste tekenbeurt tekende, om na te kijken
+ 
+ 
+ def kijkhoek(rv3d, v):
+@@ -90,7 +90,7 @@
+         return False
+     blf.size(font, px)
+     blf.enable(font, blf.SHADOW)
+-    blf.shadow(font, 6, 0.0, 0.0, 0.0, 0.9)  # 6 = donkere rand (outline), sinds 4.2; 5 was een vage waas (Daan)
++    blf.shadow(font, 6, 0.0, 0.0, 0.0, 0.9)  # 6 = donkere rand (outline), sinds 4.2; 5 is een vage waas
+     blf.shadow_offset(font, 0, 0)
+     blf.color(font, kleur[0], kleur[1], kleur[2], 1.0)
+     breed, hoog = blf.dimensions(font, tekst)

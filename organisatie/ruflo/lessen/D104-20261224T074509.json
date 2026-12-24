@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D104-20261224T074509",
+   "namespace": "dortus",
+   "value": "Bij plakteksten: na een vervanging ook de zin ervoor en erna lezen (It zonder onderwerp), en een controlescript testen met half geplakte tekst",
+   "tags": [
+    "D104"
+   ],
+   "createdAt": 1798098309488,
+   "updatedAt": 1798098309488
+  }
+ ]
+}

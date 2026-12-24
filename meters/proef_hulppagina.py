@@ -64,7 +64,10 @@ def regels(alles, bestand=PAGINAS):
                                if dag else f"Eerste hele dag is {START}."), "",
          "Grens, vooraf vastgelegd: oordeel bij 60 bezoeken of op 20 januari. 4 of meer kliks is doorgaan, 0 of 1 is stoppen, "
          "2 of 3 is doormeten tot 120 bezoeken. Minder dan 30 bezoeken op 20 januari is geen uitslag. "
-         "Eigen bezoek en automaten zitten in deze telling."]
+         "Eigen bezoek en automaten zitten in deze telling.", "",
+         "Hoort bij de uitslag: op 24 dec kreeg de pagina bovenaan drie knoppen, zes nieuwe antwoorden en een zin over "
+         "negen rondes. Start, grens en Pro-knop bleven gelijk. De uitslag gaat dus over de vernieuwde pagina, niet over het "
+         "verschil met daarvoor. Tijd en stand op dat moment: commercie/geplaatst.md."]
     zonder = [d for d in bezoek if d not in kliks]
     if zonder:
         r += ["", f"Let op: van {len(zonder)} dagen zijn de kliks niet gemeten, dus het aantal kliks kan te laag zijn."]

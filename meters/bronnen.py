@@ -153,6 +153,9 @@ KNOPPEN = {
     "naar-resultaten": ("Click Joints-pagina: See the parts Pro made (23 dec)", False),
     "hulp-pro-rig": ("Hulppagina gratis: See what Pro does with a rig (23 dec)", False),
     "hulp-naar-pro": ("Hulppagina gratis: See what Pro does differently (23 dec)", False),
+    "hulp-begin": ("Hulppagina gratis: I just installed it (24 dec)", False),
+    "hulp-vast": ("Hulppagina gratis: I'm stuck (24 dec)", False),
+    "hulp-verder": ("Hulppagina gratis: My first joint worked (24 dec)", False),
     "docs-naar-gids": ("Docs: eerste scherm naar de 4 stappen (11 dec)", False),
     # proefpagina dortus.com/click-joints/try/ (24 dec); stopgrens in rollen-2112/keuring-proefpagina-2412.md, deel 4
     "naar-proef": ("Click Joints-pagina: Try it here, onder de film (24 dec)", False),

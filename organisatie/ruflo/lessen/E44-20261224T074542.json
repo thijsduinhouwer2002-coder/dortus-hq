@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E44-20261224T074542",
+   "namespace": "dortus",
+   "value": "Controleer maat over het hele figuur, niet over het gekozen deel: een los been van 32 cm hoort bij een figuur van 1,7 m; en deel tijden door het aantal vlakken voor je code traag noemt",
+   "tags": [
+    "E44"
+   ],
+   "createdAt": 1798098342942,
+   "updatedAt": 1798098342942
+  }
+ ]
+}

@@ -119,7 +119,7 @@ def versie_draaien(p, oud, nieuw, werk):
     # de oude proeven, ongewijzigd, op de zip van 0.2.5
     for naam, script, args, eind in (
             ("codex", os.path.join(BTR, "proef", "codex.py"), (nieuw,), "CB_CODEX 13 van 13"),
-            ("fouten", os.path.join(nieuw, "proef", "fouten.py"), (), "CB_FOUTEN_OK"),
+            ("fouten", os.path.join(nieuw, "proef", "fouten.py"), (werk,), "CB_FOUTEN_OK"),
             ("paneel", os.path.join(BTR, "proef", "paneel.py"), (NIEUW,), "CB_PANEEL_OK"),
             ("hulplijst", os.path.join(BTR, "proef", "hulplijst.py"), (NIEUW, os.path.join(MODELLEN, "Knight.glb")), "CB_HULP_OK")):
         if not doe(naam):
