@@ -19,7 +19,7 @@ D.LUIK = {
     mina: [['Op rekening?', ''], ['Eerst betalen.', 'Oma betaalt altijd.', 1]],
     prul: [['Alles.', 'Dan kom ik het morgen inzien. Voor het archief.', 0, 'alles'], ['Brood.', 'Juist. Zo hoort het in de notulen.', 0, 'brood']] },
   wakker: 'Ik was wakker.', kaars: 'Dat stond niet in de afspraak. Dank je.', opnieuw: 'Half vier.',
-  boek: ['Elke dinsdag. Handschoenen, mottenballen. Oud brood. Telt altijd twee keer.', 'Avond voor het feest. Handschoenen, mottenballen. Veertig potten. Vier keer gelopen. Telde niets na.'],
+  boek: ['Elke dinsdag. Handschoenen, mottenballen. Oud brood. Telt altijd twee keer.', 'Avond voor het feest. Handschoenen, rook. Veertig potten. Vier keer gelopen. Telde niets na.'],
   knop: { e: 'Ruiken', q: 'Wachten', b: 'Boek' }, hulp: ['Klik: lezen', 'Sleep: geven'], hulptoets: ['1 tot 6: lezen', 'Pijltjes: lamp', 'Enter: pakken'], dicht: 'E: dicht'
 };
 (() => {

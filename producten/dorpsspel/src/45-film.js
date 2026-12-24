@@ -1,6 +1,6 @@
-// De intro van 32 seconden. Gloop hoort bij het dorp, gaat na een briefje alleen naar de grot, valt in slaap, en komt terug in een kapot dorp.
+// De intro van 32 seconden. Gloop hoort bij het dorp, drinkt drie glazen cider, loopt alleen naar de grot, valt in slaap, en komt terug in een kapot dorp.
 // Wat er die nacht gebeurde, laten we nergens zien: de speler mag denken dat Gloop het zelf was.
-D.INTRO = { thuis: 'Acht jaar woont hij hier nu.', leuk: 'Ze zijn aan hem gewend geraakt.', taart: 'Die avond kreeg hij het eerste stuk taart.', brief: 'Later lag er een briefje bij zijn glas.', briefje: 'Kom naar de grot. Alleen.', weg: 'Hij ging.', wacht: 'Hij wachtte.', later: 'De volgende ochtend.', zes: 'Iedereen had hem gezien.', een: 'Iedereen had hem gezien. Alleen hij wist van niets.' };
+D.INTRO = { thuis: 'Acht jaar woont hij hier nu.', leuk: 'Ze zijn aan hem gewend geraakt.', taart: 'Die avond kreeg hij het eerste stuk taart.', cider: 'Later dronk hij mee. Drie glazen cider.', weg: 'Toen liep hij naar de grot.', wacht: 'Heel even maar.', later: 'De volgende ochtend.', zes: 'Iedereen had hem gezien.', een: 'Iedereen had hem gezien. Alleen hij wist van niets.' };
 (() => {
   const S = D.S, w = D.wereld, { ik, hond, wie, kijk } = D.spel, $ = id => document.getElementById(id), W = D.W, H = D.H, K = D.kleur;
   let t = 0, na = null, stappen = [], donker = 1, doof = 0, zoom = 1, cam = null, feest = false, rondje = 0, slok = null, grot = null, lopers = [], stapT = 0, nachtT = null, snip = [], blad = 0, veeg = 0;
@@ -19,17 +19,18 @@ D.INTRO = { thuis: 'Acht jaar woont hij hier nu.', leuk: 'Ze zijn aan hem gewend
   lijn([505, 318], [616, 318], 14, 16); lijn([505, 318], [418, 314], 11, 12); lijn([616, 318], [703, 316], 11, 12);
   const WARM = [255, 205, 130], feestlicht = [[530, 350], [590, 350], [508, 400], [614, 400], [560, 446]].map(([x, y]) => ({ x, y, r: 74, koel: WARM }));
 
-  // de feesttafel: taart in het midden, een glas aan zijn kant. weg: hoeveel punten eruit zijn, bord: een punt klaar op een bord, brief: het briefje
+  // de feesttafel: taart in het midden, een glas aan zijn kant. weg: hoeveel punten eruit zijn, bord: een punt klaar op een bord, glazen: hoeveel volle er nog voor hem staan
   const punt = (p, x, y) => { for (let j = 0; j < 5; j++) p.rect(x + j, y + j, 9 - j * 2, 1, j ? '#eebc58' : '#f0bd6a'); p.rect(x + 1, y + 1, 7, 1, '#ffe9a8').rect(x + 4, y + 2, 1, 1, '#fff6d8').rect(x + 3, y + 5, 3, 1, '#c07a3a'); };
-  const tafel = (weg, bord, brief) => { const p = new D.Doek(76, 29);
+  const tafel = (weg, bord, glazen = 0) => { const p = new D.Doek(76, 29);
     p.rect(6, 20, 4, 8, '#7d4c40').rect(66, 20, 4, 8, '#5a3640').rect(2, 7, 72, 11, '#f7ecd4').rect(2, 7, 72, 1, '#fffaf0').rect(2, 18, 72, 6, '#d8c4b8'); for (let x = 2; x < 74; x += 6) p.rect(x, 18, 1, 6, '#b9a2a4').rect(x + 2, 24, 3, 1, '#d8c4b8');
     // taart: korst, vulling, stukjes appel, en een hap uit de rechterkant
     for (let y = -6; y <= 8; y++) for (let x = -15; x <= 15; x++) { const top = Math.hypot(x / 15, y / 6), wand = y > 0 && Math.abs(x) <= 15 && y - 3 <= Math.sqrt(Math.max(0, 1 - (x / 15) ** 2)) * 6, hoek = Math.atan2(y / 6, x / 15), uit = hoek > -.35 && hoek < -.35 + weg * .75; if (uit && (top <= 1 || wand && x > 4)) { if (top <= 1) p.set(33 + x, 8 + y, top > .9 ? '#a89a9c' : '#e4dcd8'); continue; } if (top <= 1) p.set(33 + x, 8 + y, top > .84 ? (y < 0 ? '#e0a050' : '#f0bd6a') : D.hash(x >> 1, y >> 1, 7) > .6 ? '#ffe9a8' : D.hash(x, y, 8) > .75 ? '#c8842c' : '#eebc58'); else if (wand) p.set(33 + x, 8 + y, x < -8 ? '#dca050' : x > 7 ? '#8f5a34' : '#c07a3a'); }
     const glas = (x, y) => p.rect(x, y, 5, 6, '#c8ecec').rect(x, y + 2, 5, 4, '#e2a23c').rect(x, y + 2, 1, 4, '#ffe08a').rect(x + 4, y, 1, 6, '#8fb4b8'); glas(65, 6); glas(5, 9); glas(11, 5);
     if (bord) { p.rect(50, 11, 13, 4, '#cfc4c4').rect(51, 10, 11, 4, '#fffaf0'); punt(p, 52, 7); }
-    if (brief) p.rect(51, 8, 12, 9, '#a8707c').rect(52, 8, 10, 8, '#fffdf2').rect(52, 8, 10, 1, '#ffffff').rect(57, 9, 1, 7, '#d8c4b8').rect(54, 11, 7, 1, '#6a4a5a').rect(54, 13, 4, 1, '#6a4a5a');
+    // drie glazen op een rij voor zijn neus. Bij het derde ligt een klein wit propje, en dat gaat mee naar binnen
+    if (glazen) for (let i = 0; i < 3; i++) { const x = 47 + i * 6, y = 11; p.rect(x, y, 4, 5, '#c8ecec').rect(x + 3, y, 1, 5, '#8fb4b8'); if (i >= 3 - glazen) p.rect(x, y + 1, 4, 4, '#e2a23c').rect(x, y + 1, 1, 4, '#ffe08a'); } if (glazen) p.rect(65, 13, 3, 2, '#fffdf2').rect(66, 12, 1, 1, '#ffffff').rect(67, 14, 1, 1, '#d8c4b8');
     return p.rand(.3).klaar(); };
-  const TAFELS = [tafel(0), tafel(1), tafel(2, 1), tafel(3, 0, 1)], LOSPUNT = (() => { const p = new D.Doek(12, 8); punt(p, 1, 1); return p.rand(.3).klaar(); })();
+  const TAFELS = [tafel(0), tafel(1), tafel(2, 1), tafel(3, 0, 3), tafel(3, 0, 2), tafel(3, 0, 1), tafel(3)], LOSPUNT = (() => { const p = new D.Doek(12, 8); punt(p, 1, 1); return p.rand(.3).klaar(); })();
   const T = { x: 510, y: 417, voet: 444, film: 1 }, kaal = () => { for (let i = w.dingen.length; i--;) if (w.dingen[i].film) w.dingen.splice(i, 1); };
   const zetTafel = i => { T.c = TAFELS[i]; if (!w.dingen.includes(T)) { const k = w.dingen.findIndex(d => d.voet > T.voet); w.dingen.splice(k < 0 ? w.dingen.length : k, 0, T); } };
 
@@ -59,10 +60,10 @@ D.INTRO = { thuis: 'Acht jaar woont hij hier nu.', leuk: 'Ze zijn aan hem gewend
     [6.5, () => { zetTafel(1); slok = { t: 0 }; }],
     [7.5, () => { ik.oog = null; kijk(wie.bol, 1, 0); }],
     [7.9, () => { zetTafel(2); fx('glas', .5, -.1); }],
-    // later op de avond: iedereen staat ergens anders, en bij zijn glas ligt iets
-    [9, () => { tekst(D.INTRO.brief); zetTafel(3); S.tijd = 1330; ik.r = 'rechts'; ik.links = true; beeld(3, 590, 436, 576, 430, 2.6); zet('bol', 500, 420, 'rechts', 1); zet('sjaan', 482, 428, 'rechts'); zet('kaat', 520, 474, 'rechts'); zet('mina', 538, 478, 'rechts', 1); zet('prul', 606, 400, 'boven'); zet('truus', 656, 450, 'rechts'); Object.assign(hond, { x: 634, y: 464, links: true }); }],
-    [10, () => { fx('blader', .8); $('briefje').textContent = D.INTRO.briefje; $('briefje').hidden = false; }],
-    [11.4, () => { $('briefje').hidden = true; tekst(D.INTRO.weg); blad = 1; beeld(2, 612, 436, 700, 450, 2); loop(ik, 604, 480, 110, () => loop(ik, 900, 480, 140)); }],
+    // later op de avond: iedereen staat ergens anders, en voor hem staan drie glazen
+    [9, () => { tekst(D.INTRO.cider); zetTafel(3); S.tijd = 1330; ik.r = 'rechts'; ik.links = true; beeld(3, 590, 436, 576, 430, 2.6); zet('bol', 500, 420, 'rechts', 1); zet('sjaan', 482, 428, 'rechts'); zet('kaat', 520, 474, 'rechts'); zet('mina', 538, 478, 'rechts', 1); zet('prul', 606, 400, 'boven'); zet('truus', 656, 450, 'rechts'); Object.assign(hond, { x: 634, y: 464, links: true }); }],
+    ...[9.8, 10.4, 11].map((z, i) => [z, () => { zetTafel(4 + i); fx('slok', .8, .08 * i); ik.bol = 1; ik.oog = i === 2 ? 1 : null; }]),
+    [11.4, () => { ik.oog = null; tekst(D.INTRO.weg); blad = 1; beeld(2, 612, 436, 700, 450, 2); loop(ik, 604, 480, 110, () => loop(ik, 900, 480, 140)); }],
     // de hond kijkt hem na, maar gaat niet mee
     [11.9, () => { hond.links = false; loop(hond, 664, 472, 90, () => { hond.r = 'rechts'; hond.links = false; }); }],
     [12.65, () => { doof = 1; }],
