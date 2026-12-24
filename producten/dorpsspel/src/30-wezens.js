@@ -6,18 +6,18 @@ D.keus = (o, r, f) => Object.defineProperty(o, r, { get: f, enumerable: true, co
 D.gloop = (() => {
   const K = D.kleur, t = ['#7a1f6e', '#ad2f86', '#e0509c', '#ff80b4', '#ffbcd0'].map(K), C = {}, ZES = [0, 1, 2, 3, 4, 5];
   // f is de golf door zijn lijf, loop: hij schuift, oog: 0 gewoon, 1 dicht, 2 naar links, 3 naar rechts, 4 half dicht
-  const maak = (r, f, loop, oog) => { const p = new D.Doek(38, 34), s = Math.sin(f / 6 * Math.PI * 2), c = Math.cos(f / 6 * Math.PI * 2), hh = 22 - s * 2.4, bw = 12.5 + s * 1.3, cx = 18, bot = 31, zij = r === 'rechts';
-    const scheef = y => { const u = y / hh; return zij ? loop ? (1 - u) * (3 + c * 1.6) - (u > .75 ? 1 : 0) : (1 - u) * 1.2 : loop ? Math.sin(f / 6 * Math.PI * 2 + 1) * (1 - u) * 1.4 : 0; };
-    for (let y = 0; y <= hh; y++) { const u = y / hh, b = u < .55 ? Math.sqrt(1 - (1 - u / .55) ** 2) * bw * .88 : bw * (.88 + (u - .55) * .3), o = scheef(y), L = Math.round(b) + (zij && loop && u > .8 ? Math.round((u - .8) * 9) : 0), RR = Math.round(b);
+  const maak = (r, f, loop, oog) => { const p = new D.Doek(38, 34), s = Math.sin(f / 6 * Math.PI * 2), c = Math.cos(f / 6 * Math.PI * 2), hh = 16 - s * 1.8, bw = 9 + s, cx = 18, bot = 31, zij = r === 'rechts';
+    const scheef = y => { const u = y / hh; return zij ? loop ? (1 - u) * (2.2 + c * 1.2) - (u > .75 ? 1 : 0) : (1 - u) * 1.2 : loop ? Math.sin(f / 6 * Math.PI * 2 + 1) * (1 - u) * 1.4 : 0; };
+    for (let y = 0; y <= hh; y++) { const u = y / hh, b = u < .55 ? Math.sqrt(1 - (1 - u / .55) ** 2) * bw * .88 : bw * (.88 + (u - .55) * .3), o = scheef(y), L = Math.round(b) + (zij && loop && u > .8 ? Math.round((u - .8) * 7) : 0), RR = Math.round(b);
       for (let x = -L; x <= RR; x++) { const a = x / bw, li = .82 - u * .55 - a * .38 + (r === 'boven' ? -.04 : 0); let k = li > .92 ? 4 : li > .66 ? 3 : li > .38 ? 2 : li > .14 ? 1 : 0; if (u > .93) k = Math.max(0, k - 1); p.set(cx + Math.round(x + o), bot - hh + y, t[k]); } }
     // de rand onderaan druipt en trekt mee
-    [-11, -5, 2, 8].forEach((x, i) => p.rect(cx + x - (zij && loop ? 1 : 0), bot, 3 + (i & 1), 1 + ((f + i * 2) % 6 < 2 ? 1 : 0), t[1]));
-    const top = Math.round(bot - hh), ox = Math.round(scheef(6)); p.rect(cx - 7 + ox, top + 4, 4, 2, '#fff0f4').rect(cx - 8 + ox, top + 6, 2, 2, '#fff0f4');
+    [-8, -4, 1, 5].forEach((x, i) => p.rect(cx + x - (zij && loop ? 1 : 0), bot, 2 + (i & 1), 1 + ((f + i * 2) % 6 < 2 ? 1 : 0), t[1]));
+    const top = Math.round(bot - hh), ox = Math.round(scheef(4)); p.rect(cx - 5 + ox, top + 2, 3, 1, '#fff0f4').rect(cx - 6 + ox, top + 3, 1, 2, '#fff0f4');
     // belletjes die langzaam opstijgen
-    const bel = (x, i) => { const y = bot - 5 - (f + i * 3) % 6 * 1.6 | 0; p.rect(cx + x, y, 2, 2, t[3]); p.set(cx + x, y, t[4]); }; if (r !== 'rechts') bel(8, 0); bel(-9, 1); if (r === 'boven') { bel(-2, 2); bel(4, 1); }
-    const dx = oog === 2 ? -1 : oog === 3 ? 1 : 0, kijker = (x, d) => { if (oog === 1) { p.rect(x, top + 8, 7, 5, t[2]).rect(x, top + 12, 7, 1, t[0]).rect(x + 1, top + 13, 5, 1, t[0]); return; } p.rect(x, top + 8, 7, 7, '#fffdf0').rect(x + 1, top + 7, 5, 9, '#fffdf0').rect(x + 1 + d + dx, top + 10, 4, 4, '#1c2440').rect(x + 1 + d + dx, top + 10, 2, 1, '#ffffff'); if (oog === 4) p.rect(x + 1, top + 7, 5, 1, t[2]).rect(x, top + 8, 7, 3, t[2]).rect(x, top + 11, 7, 1, t[1]); };
-    if (r === 'onder') { kijker(cx - 9 + ox, 1); kijker(cx + 2 + ox, 0); p.rect(cx - 3 + ox, top + 17, 6, 1, '#5a1454').rect(cx - 2 + ox, top + 18, 4, 1, '#5a1454'); p.set(cx - 2 + ox, top + 18, '#ffffff'); p.set(cx + 1 + ox, top + 18, '#ffffff'); }
-    if (zij) { const q = Math.round(scheef(11)); kijker(cx - 3 + q, 2); kijker(cx + 4 + q, 1); p.rect(cx + 3 + q, top + 17, 5, 1, '#5a1454').set(cx + 5 + q, top + 18, '#ffffff'); }
+    const bel = (x, i) => { const y = bot - 3 - (f + i * 3) % 6 * 1.2 | 0; p.set(cx + x, y, t[4]); p.set(cx + x, y + 1, t[3]); }; if (r !== 'rechts') bel(6, 0); bel(-6, 1); if (r === 'boven') { bel(-2, 2); bel(3, 1); }
+    const dx = oog === 2 ? -1 : oog === 3 ? 1 : 0, kijker = (x, d) => { if (oog === 1) { p.rect(x, top + 5, 5, 4, t[2]).rect(x, top + 8, 5, 1, t[0]); return; } p.rect(x, top + 5, 5, 5, '#fffdf0').rect(x + 1, top + 4, 3, 7, '#fffdf0').rect(x + 1 + d + dx, top + 6, 3, 3, '#1c2440').set(x + 1 + d + dx, top + 6, '#ffffff'); if (oog === 4) p.rect(x, top + 4, 5, 3, t[2]).rect(x, top + 7, 5, 1, t[1]); };
+    if (r === 'onder') { kijker(cx - 6 + ox, 1); kijker(cx + 1 + ox, 0); p.rect(cx - 2 + ox, top + 12, 4, 1, '#5a1454').set(cx - 1 + ox, top + 13, '#ffffff'); }
+    if (zij) { const q = Math.round(scheef(8)); kijker(cx - 3 + q, 1); kijker(cx + 3 + q, 1); p.rect(cx + 2 + q, top + 12, 3, 1, '#5a1454'); }
     return p.rand(.3).klaar(); };
   for (const r of ['onder', 'boven', 'rechts']) { const loop = ZES.map(f => maak(r, f, 1, 0)), stil = [0, 1, 2, 3, 4].map(o => ZES.map(f => maak(r, f, 0, o)));
     D.keus(C, r, () => { const S = D.S; if (!D.tekent || !S) return stil[0]; if (S.ik.oog != null) return stil[S.ik.oog]; if (S.ik.loopt) return loop; const q = S.t % 7.3; return q < .14 || (q > 3.9 && q < 4.04) || (q > 4.2 && q < 4.34) ? stil[1] : S.fase !== 'film' && !D.praatNu?.() && q > 5 && q < 6.6 ? stil[q < 5.8 ? 2 : 3] : stil[0]; }); }
