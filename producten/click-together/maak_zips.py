@@ -19,18 +19,19 @@ ONLY = re.compile(r'^[ \t]*# direct-only >\n(.*?)^[ \t]*# < direct-only\n', re.S
 WEBSITE = 'website = "https://dortus.com/touch/"\n'
 SUPPORT = ('website = "https://dortus.com/touch/help/"\n'
            'support = "https://github.com/thijsduinhouwer2002-coder/dortus/issues"\n')
-FORBIDDEN = re.compile(r'paid|full version|upgrade|(?<!rig )\bpro\b|dortus\.com/touch/\?|\(test\)|direct-only', re.I)
+FORBIDDEN = re.compile(r'paid|full version|upgrade|(?<!rig )\bpro\b|dortus\.com/touch/\?|\(test\)|direct-only|hug\b|vrm_addon', re.I)
 
 
 def build(blender, out, kind):
     with tempfile.TemporaryDirectory() as tmp:
         src = pathlib.Path(tmp) / 'click_together'
         shutil.copytree(HERE / 'click_together', src, ignore=shutil.ignore_patterns('__pycache__'))
-        init = src / '__init__.py'
-        text = init.read_text(encoding='utf-8')
-        if len(ONLY.findall(text)) != 3:
-            sys.exit('Expected three direct-only parts')
-        init.write_text(ONLY.sub('' if kind == 'extensions' else r'\1', text), encoding='utf-8')
+        for f in sorted(src.glob('*.py')):
+            text = f.read_text(encoding='utf-8')
+            text = ONLY.sub('' if kind == 'extensions' else r'\1', text)
+            if 'direct-only' in text:
+                sys.exit('Unmatched direct-only line in ' + f.name)
+            f.write_text(text, encoding='utf-8')
         if kind == 'extensions':
             manifest = src / 'blender_manifest.toml'
             text = manifest.read_text(encoding='utf-8')

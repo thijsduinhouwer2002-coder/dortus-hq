@@ -26,7 +26,10 @@ class Pair:
         k = SIZE / min(a.H, b.H)
         a.normalise(k)
         b.normalise(k)
-        s.variant, s.hp, s.fist, s.flat = 0, 0., False, False
+        s.hp, s.fist, s.flat = 0., False, False
+        # direct-only >
+        s.variant = 0
+        # < direct-only
         s.short = min(f.arml / f.H for f in (a, b)) < .226     # short arms and a big head
         s.h = min(a.H, b.H)
 
@@ -55,11 +58,13 @@ class Pair:
         f.pos[2] -= min(f.P[f.i(sd + 'fo')][2] - f.H0[f.i(sd + 'fo')][2] for sd in 'LR')
         f.fk()
 
+    # direct-only >
     def hair(s, f):
         """How far the hair hangs below the shoulders."""
         m = np.isin(f.top, f.kids(f.i('head')))
         return max(0, (f.shz - np.percentile(f.V[m][:, 2], 2)) / f.H) if m.any() else 0
 
+    # < direct-only
     def face_off(s, dist, lat, yaw, other=1):
         """Opposite each other, each with the busy arm turned forward, so big heads stay apart."""
         A, B = s.A, s.B
@@ -177,6 +182,7 @@ def handhold(D, x):
     return [('AL', 'BRh'), ('BR', 'ALh')]
 
 
+# direct-only >
 def hug(D, x):
     A, B = D.A, D.B
     d, lat, la, lb, sla, slb = x[:6]
@@ -229,6 +235,7 @@ def shoulder(D, x):
     return [('AL', 'B'), ('BR', 'At')]
 
 
+# < direct-only
 def punch(D, x):
     A, B = D.A, D.B
     d, lat, la, ta, lb, tb, f1, z, y, sw, sw2, roll, pu, yo = x
@@ -264,10 +271,12 @@ POSES = dict(
                          (-.03, .03), (-.1, .35), (0, .15)]),
     handhold=(handhold, [(.3, .8), (-.05, .05), (-.05, .1), (-.6, .6), (-.6, .6), (-.08, .08), (-.08, .08),
                          (-.025, .025)]),
+    # direct-only >
     hug=(hug, [(.12, .45), (-.01, .11), (-.02, .25), (-.02, .25), (-.12, .12), (-.12, .12)]
          + [(.0, 1.0), (-.12, .12), (-.9, .9), (-.35, .35)] * 4 + [(0, .5), (0, .5), (-.5, .5), (-.5, .5)]),
     shoulder=(shoulder, [(-.1, .9), (-.08, .08), (-.12, .12), (-.12, .12), (-.6, 1.2), (-.08, .05), (-.9, .9),
                          (-.5, .5), (-.3, 1.3), (-.1, .1), (-.9, .9), (-.5, .5)]),
+    # < direct-only
     punch=(punch, [(.5, .95), (-.12, .12), (-.02, .3), (-.1, .7), (-.1, .2), (-.4, .4), (.4, .85), (-.08, .12),
                    (-.3, .3), (-.6, .6), (-.7, .7), (-.5, .5), (-.03, .03), (0, .1)]))
 
@@ -371,10 +380,12 @@ def fit_fingers(D, fn, x, kind):
         if D.fist and f is D.A:
             continue
         for d in f.want:
+            part = 'L' if kind == 'handhold' and f is D.B else 'R'
+            # direct-only >
             if kind in ('hug', 'shoulder'):
-                T = Dist(g, 'full')
-            else:
-                T = Dist(g, 'L' if kind == 'handhold' and f is D.B else 'R')
+                part = 'full'
+            # < direct-only
+            T = Dist(g, part)
             h, H = f.i(d + 'ha'), f.hand[d]
             roots = [j for j in H['fingers'] if f.par[j] == h]
             if len(roots) < 2:
@@ -452,16 +463,18 @@ def cma(F, m, sg, n, ev, rng):
 def _bounds(D, kind):
     bd = list(POSES[kind][1])
     if D.short:
+        # direct-only >
         if kind == 'hug':
             for k in (6, 10, 14, 18):
                 bd[k] = (.2, 2.8)
             bd[0], bd[2], bd[3] = (.2, .85), (-.4, .15), (-.4, .15)
+        if kind == 'shoulder':
+            bd[0], bd[2], bd[3], bd[4], bd[8] = (.1, 2.6), (-.35, .35), (-.35, .35), (-.6, 2.6), (-.3, 2.6)
+        # < direct-only
         if kind in ('handshake', 'highfive', 'punch'):
             bd[-1], bd[0] = (.3, 1.45), (bd[0][0], 1.0)
         if kind == 'handhold':
             bd[0], bd[6], bd[7] = (.3, 1.9), (-.25, .25), (-.25, .25)
-        if kind == 'shoulder':
-            bd[0], bd[2], bd[3], bd[4], bd[8] = (.1, 2.6), (-.35, .35), (-.35, .35), (-.6, 2.6), (-.3, 2.6)
     return np.array([b[0] for b in bd]), np.array([b[1] for b in bd])
 
 
@@ -469,9 +482,11 @@ def solve(D, kind, seed=0):
     """Generator: yields progress from 0 to 1, returns a dict with the outcome."""
     fn = POSES[kind][0]
     D.fist, D.flat = kind == 'punch', kind == 'highfive'
+    # direct-only >
     ds = (D.B.shz - D.A.shz) / D.h
     if kind == 'shoulder' and (ds > .09 or (ds > -.09 and D.hair(D.B) > D.hair(D.A) + .04)):
         D.A, D.B = D.B, D.A     # the arm goes over the shoulder of the one without long hair
+    # < direct-only
     lo, hi = _bounds(D, kind)
     n, rng = len(lo), np.random.default_rng(seed)
     X = lambda u: lo + (hi - lo) * np.clip(u, 0, 1)
@@ -502,26 +517,32 @@ def solve(D, kind, seed=0):
     first = yield from tick(starts(8 * n - 1), 0, .1, .8 * n)
     lam = 6 + int(3 * math.log(n))
     found = []
-    if kind == 'hug':   # one hugs high and one low, or each has one arm high and one low
-        D.variant = 1
-        other = yield from tick(starts(4 * n), .1, .15, .4 * n)
-        for v, s in ((0, first[0]), (1, other[0])):
-            D.variant = v
-            b, _ = yield from tick(cma(F, s[2].copy(), .16, n, 12 * n, rng), .15 + .15 * v, .3 + .15 * v, 12 * n / lam)
-            found.append((b[0], b[1], v))
-        found.sort(key=lambda t: t[0])
-        u, D.variant = found[0][1], found[0][2]
-        b, _ = yield from tick(cma(F, u.copy(), .1, n, 24 * n, rng), .45, .6, 24 * n / lam)
-        u = b[1]
-    else:
+
+    def search():
         for q in range(2):
             if q and found[0][0] < .06:
                 break
             b, _ = yield from tick(cma(F, first[q][2].copy(), .16, n, 34 * n, rng), .1 + .25 * q, .35 + .25 * q,
                                    34 * n / lam)
             found.append(b)
-        found.sort(key=lambda t: t[0])
-        u = found[0][1]
+        return min(found, key=lambda t: t[0])[1]
+
+    # direct-only >
+    def search_hug():   # one hugs high and one low, or each has one arm high and one low
+        D.variant = 1
+        other = yield from tick(starts(4 * n), .1, .15, .4 * n)
+        for v, s in ((0, first[0]), (1, other[0])):
+            D.variant = v
+            b, _ = yield from tick(cma(F, s[2].copy(), .16, n, 12 * n, rng), .15 + .15 * v, .3 + .15 * v, 12 * n / lam)
+            found.append((b[0], b[1], v))
+        u, D.variant = min(found, key=lambda t: t[0])[1:]
+        b, _ = yield from tick(cma(F, u.copy(), .1, n, 24 * n, rng), .45, .6, 24 * n / lam)
+        return b[1]
+
+    if kind == 'hug':
+        search = search_hug
+    # < direct-only
+    u = yield from search()
     top = None
     for r in range(3):
         p0 = .6 + .13 * r
@@ -559,7 +580,10 @@ def solve(D, kind, seed=0):
     return info
 
 
-FACING = ('handshake', 'highfive', 'punch', 'hug')
+FACING = ['handshake', 'highfive', 'punch']
+# direct-only >
+FACING.append('hug')
+# < direct-only
 
 
 def to_scene(D, kind):

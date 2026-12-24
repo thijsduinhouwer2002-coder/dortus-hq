@@ -619,6 +619,7 @@ def _verify(r, M, problems):
 
 
 # -------------------------------------------------------------------- Blender
+# direct-only >
 def _vrm_names(data):
     """The bone mapping of the VRM add-on for Blender (VRM 0 and VRM 1) as {'leftUpperArm': bone name}."""
     ext = getattr(data, 'vrm_addon_extension', None)
@@ -657,12 +658,16 @@ def _vrm_names(data):
     return {}
 
 
+# < direct-only
 def from_armature(obj):
     """find() for a Blender armature object, in the world space of its rest pose."""
     bones = sorted(obj.data.bones, key=lambda b: len(b.parent_recursive))  # parents first, order kept
     ix = {b.name: i for i, b in enumerate(bones)}
     m = obj.matrix_world
-    return find([b.name for b in bones], [ix[b.parent.name] if b.parent else -1 for b in bones],
-                np.array([m @ b.head_local for b in bones]).reshape(-1, 3),
-                np.array([m @ b.tail_local for b in bones]).reshape(-1, 3),
-                _vrm_names(obj.data))
+    args = [[b.name for b in bones], [ix[b.parent.name] if b.parent else -1 for b in bones],
+            np.array([m @ b.head_local for b in bones]).reshape(-1, 3),
+            np.array([m @ b.tail_local for b in bones]).reshape(-1, 3)]
+    # direct-only >
+    args.append(_vrm_names(obj.data))
+    # < direct-only
+    return find(*args)
