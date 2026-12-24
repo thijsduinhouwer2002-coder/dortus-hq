@@ -1,0 +1,46 @@
+# Haalt beelden van eerdere runs op en zet ze op deze tak: filmbeelden als stukjes film, vensterfoto's als jpg.
+# Welke runs: producten/zipper-anything/voorbeeld/haal.json, bijvoorbeeld {"film": 123, "venster": 456}.
+name: Zipper Anything ophalen
+on:
+  push:
+    branches: ["claude/project-thread-7v7n6k"]
+    paths: ["producten/zipper-anything/voorbeeld/haal.json"]
+permissions:
+  contents: write
+  actions: read
+concurrency: zipper-ophalen
+jobs:
+  ophalen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - id: welke
+        run: |
+          J=producten/zipper-anything/voorbeeld/haal.json
+          for k in film venster; do echo "$k=$(jq -r ".$k // empty" $J | tr -cd 0-9)" >> "$GITHUB_OUTPUT"; done
+      - if: steps.welke.outputs.film != ''
+        uses: actions/download-artifact@v4
+        with: {run-id: "${{ steps.welke.outputs.film }}", github-token: "${{ github.token }}", pattern: "film-*", path: /tmp/film, merge-multiple: true}
+      - if: steps.welke.outputs.venster != ''
+        uses: actions/download-artifact@v4
+        with: {run-id: "${{ steps.welke.outputs.venster }}", github-token: "${{ github.token }}", pattern: "venster-*", path: /tmp/venster}
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg imagemagick >/dev/null
+          W=producten/zipper-anything/winkel; mkdir -p $W/film $W/venster
+          if [ -d /tmp/film ]; then
+            for s in $(ls /tmp/film | sed 's/_[0-9]*\.jpg//' | sort -u); do
+              ffmpeg -loglevel error -y -framerate 24 -i "/tmp/film/${s}_%04d.jpg" -c:v libx264 -crf 15 -preset slow -pix_fmt yuv420p -movflags +faststart "$W/film/$s.mp4"
+              echo "$s $(ls /tmp/film/${s}_*.jpg | wc -l)"
+            done
+          fi
+          if [ -d /tmp/venster ]; then
+            for d in /tmp/venster/venster-*; do
+              v="${d##*venster-}"; mkdir -p "$W/venster/$v"; cp "$d/uitslag.txt" "$W/venster/$v/"
+              grep "FOUT" "$d/controle.txt" > "$W/venster/$v/controle.txt" || true
+            done
+            rm -f $W/venster/*.jpg; for f in /tmp/venster/venster-5.3.0/*.png; do convert "$f" -quality 92 "$W/venster/$(basename "${f%.png}").jpg"; done
+          fi
+          git config user.name "github-actions[bot]"; git config user.email "41898233+github-actions[bot]@users.noreply.github.com"
+          git add -A $W; git commit -q -m "Zipper Anything: beelden opgehaald" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done

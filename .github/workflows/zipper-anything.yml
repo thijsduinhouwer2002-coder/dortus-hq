@@ -1,0 +1,63 @@
+# Zipper Anything in een echt Blender-venster: installeren, knoppen, tekenen, ongedaan maken, en alle toetsen.
+# De uitslag en de schermfoto's zitten als artefact bij de run.
+name: Zipper Anything in Blender
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/project-thread-7v7n6k"]
+    paths: ["producten/zipper-anything/**", ".github/workflows/zipper-anything.yml"]
+permissions:
+  contents: read
+jobs:
+  venster:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        blender: ["4.2.23", "4.5.0", "5.0.0", "5.3.0"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Blender ${{ matrix.blender }} ophalen
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libgl1 libegl1 libgl1-mesa-dri xvfb zip imagemagick openbox >/dev/null
+          V="${{ matrix.blender }}"; KORT="${V%.*}"
+          B="release/Blender${KORT}/blender-${V}-linux-x64.tar.xz"
+          for u in "https://download.blender.org/$B" "https://ftp.nluug.nl/pub/graphics/blender/$B" "https://mirrors.ocf.berkeley.edu/blender/$B"; do
+            curl -fsSL --retry 3 --retry-delay 10 -o /tmp/blender.tar.xz "$u" && break
+            echo "niet gelukt: $u"; rm -f /tmp/blender.tar.xz
+          done
+          [ -s /tmp/blender.tar.xz ] || { echo "FOUT: Blender $V niet te downloaden"; exit 1; }
+          mkdir -p /tmp/blender /tmp/uit && tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1 && rm /tmp/blender.tar.xz
+      - name: Venster
+        working-directory: producten/zipper-anything
+        run: |
+          bash maak_zip.sh
+          Z="$(ls "$PWD"/dist/*.zip | head -1)"
+          /tmp/blender/blender --command extension validate "$Z" > /tmp/uit/keur-zip.txt 2>&1 || echo "FOUT validate" >> /tmp/uit/keur-zip.txt
+          export LIBGL_ALWAYS_SOFTWARE=1 DISPLAY=:7
+          Xvfb :7 -screen 0 1600x1000x24 +extension GLX & sleep 2; openbox & sleep 1
+          timeout 600 /tmp/blender/blender --factory-startup \
+            --gpu-backend opengl --enable-event-simulate --window-geometry 0 0 1600 1000 -P venster.py -- "$Z" /tmp/uit > /tmp/uit/blender.txt 2>&1 || true
+          cat /tmp/uit/uitslag.txt; tail -30 /tmp/uit/blender.txt
+      - name: Toetsen
+        if: always()
+        working-directory: producten/zipper-anything
+        run: |
+          timeout 900 /tmp/blender/blender -b --factory-startup -P controle.py > /tmp/uit/controle.txt 2>&1 || true
+          tail -60 /tmp/uit/controle.txt
+      - name: Schermfoto's voor de winkel
+        if: matrix.blender == '5.3.0'
+        working-directory: producten/zipper-anything
+        run: |
+          export LIBGL_ALWAYS_SOFTWARE=1 DISPLAY=:8
+          Xvfb :8 -screen 0 1920x1080x24 +extension GLX & sleep 2; openbox & sleep 1
+          timeout 500 /tmp/blender/blender --factory-startup --gpu-backend opengl --enable-event-simulate \
+            --window-geometry 0 0 1920 1080 -P winkelfoto.py -- "$(ls "$PWD"/dist/*.zip | head -1)" /tmp/uit > /tmp/uit/winkelfoto.txt 2>&1 || true
+          tail -20 /tmp/uit/winkelfoto.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: venster-${{ matrix.blender }}
+          path: /tmp/uit/*
+          retention-days: 14
