@@ -1,0 +1,12 @@
+schema_version = "1.0.0"
+id = "click_together"
+version = "0.1.1"
+name = "Click Together"
+tagline = "Pose two characters so that they really touch"
+maintainer = "Dortus <support@dortus.com>"
+type = "add-on"
+website = "https://dortus.com/touch/"
+tags = ["Animation", "Rigging"]
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 Dortus"]
