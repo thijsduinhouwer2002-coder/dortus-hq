@@ -455,7 +455,10 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             een_lid.KOM[0] = (maat["midden_z"], min(maat.get("naad_r", math.inf), maat["r"] + maat["s"] + KRAAG_WAND_MM * u) + maat["s"])
         else:
             een_lid.KOM[0] = (vlak_z + 0.05 * maat["r"], maat["r"] + 2 * maat["s"], maat["top_z"] + 2 * maat["s"])
-        ok_lid, melding = een_lid.bereid(werk, frame, vlak_z, diepte, maat["s"], solver, hulp)
+        try:
+            ok_lid, melding = een_lid.bereid(werk, frame, vlak_z, diepte, maat["s"], solver, hulp)
+        finally:
+            een_lid.KOM[0] = een_lid.KRAAG[0] = None  # het scharnier (Pro) roept bereid ook aan, zonder kom of kraag
         heel_vlak = False
         if not ok_lid and melding == een_lid.MELD_VAST and een_lid.HEEL_VLAK[0]:
             # 11 dec (R2): met HEEL_VLAK door het hele vlak, ook door het haar dat tegen de rug hangt (zie een_lid).

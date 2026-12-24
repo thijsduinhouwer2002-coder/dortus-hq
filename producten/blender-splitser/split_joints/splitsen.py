@@ -24,38 +24,9 @@ BUITEN_MM = 10.0  # outer boxes reach this far past the model
 SCHUIF_MM = 0.0137
 
 
-_manifold_ok = [None]  # result of the trial cut, once per session
-
-
-def manifold_werkt():
-    """One trial cut: a cube minus a cube must give 14 points. Blender 5.0.1 from Ubuntu's own packages lists the
-    Manifold solver but was built without it: the modifier does nothing, every piece stays the whole model."""
-    if _manifold_ok[0] is not None:
-        return _manifold_ok[0]
-    try:
-        obs = [bpy.data.objects.new(n, bpy.data.meshes.new(n)) for n in ("sj_trial_a", "sj_trial_b")]
-    except (AttributeError, RuntimeError):
-        return True  # drawing the panel may not add data; the first real cut runs the trial
-    for ob, plek in zip(obs, (0.0, 0.5)):
-        bm = bmesh.new()
-        bmesh.ops.create_cube(bm, size=1.0)
-        bmesh.ops.translate(bm, verts=bm.verts, vec=(plek, plek, plek))
-        bm.to_mesh(ob.data)
-        bm.free()
-        bpy.context.scene.collection.objects.link(ob)
-    m = obs[0].modifiers.new("sj_trial", "BOOLEAN")
-    m.operation, m.object, m.solver = "DIFFERENCE", obs[1], "MANIFOLD"
-    _manifold_ok[0] = len(obs[0].evaluated_get(bpy.context.evaluated_depsgraph_get()).data.vertices) == 14
-    for ob in obs:
-        me = ob.data
-        bpy.data.objects.remove(ob)
-        bpy.data.meshes.remove(me)
-    return _manifold_ok[0]
-
-
 def solver_naam():
     solvers = {s.identifier for s in bpy.types.BooleanModifier.bl_rna.properties["solver"].enum_items}
-    if bpy.app.version >= (4, 5, 0) and "MANIFOLD" in solvers and manifold_werkt():
+    if bpy.app.version >= (4, 5, 0) and "MANIFOLD" in solvers:
         return "MANIFOLD"
     return "EXACT"
 
