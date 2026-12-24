@@ -546,3 +546,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 24 dec 08:14 NL AGENTRONDE: koers tot 31 maart: geen nieuwe productideeen, kracht op Pro en Click Bind (melding aan Thijs). E47 (0.2.6) loopt; nieuw E59 (gratis downloads naar Pro), E60 (prijs Pro), D102 (plakpakket alle winkels).
 - 24 dec 08:16 NL E47: 0.2.6 'Try three ways' na keuring E56 hersteld en bevroren om 08:13:43 (vingerafdruk 391341ad, zip a91c1afa), grenswaarden gelijk. Start na 0.2.5, alleen bij ALLES GOED.
 - 24 dec 08:27 NL E59: 205 downloads van de gratis versie in een week tegen 25 bezoekers op /click-joints/; veld Website op Blender Extensions naar /click-joints/free/ zetten (Chrome, bij 0.1.15); landingspatch bij D103.
+- 24 dec 08:35 NL E60: advies prijs: Pro nu 19, naar 29 niet voor 21 jan en alleen als 5 van 7 VRoid-figuren knieen en heupen krijgen of 10 kopers hooguit 1 keer geld terugvragen. Besluit Thijs, rond 21 jan voorleggen.

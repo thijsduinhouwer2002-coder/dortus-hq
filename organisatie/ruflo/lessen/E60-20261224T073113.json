@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E60-20261224T073113",
+   "namespace": "dortus",
+   "value": "Prijs: bij onze aantallen bewijst een prijsproef niets (ongeveer 2 jaar bezoek nodig); koppel verhoging naar 29 dollar aan een productfeit (5 van 7 figuren met knieen en heupen)",
+   "tags": [
+    "E60"
+   ],
+   "createdAt": 1798097473997,
+   "updatedAt": 1798097473997
+  }
+ ]
+}
