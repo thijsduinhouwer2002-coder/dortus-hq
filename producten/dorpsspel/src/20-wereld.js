@@ -7,11 +7,15 @@ D.wereld = (() => {
     [[560, 554], [494, 557], [458, 587], [300, 575], [205, 452]], [[570, 520], [650, 505], [700, 512]], [[930, 430], [1010, 470], [1112, 472]], [[1010, 470], [1034, 380], [1040, 292]], [[1216, 472], [1320, 455], [1420, 400], [1500, 330], [1640, 290], [1745, 210]], [[1400, 415], [1470, 520], [1600, 600]], [[1470, 520], [1350, 620]], [[466, 584], [472, 650], [480, 698], [548, 744]], [[560, 660], [555, 688], [528, 703], [482, 700]],
     [[278, 384], [283, 412]], [[850, 326], [847, 366], [836, 400]], [[374, 582], [374, 550]]];
   const segd = (px, py, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / (dx * dx + dy * dy))); return Math.hypot(px - a[0] - t * dx, py - a[1] - t * dy); };
-  const padAf = (x, y) => { let m = 1e9; for (const p of paden) for (let i = 1; i < p.length; i++) { const d = segd(x, y, p[i - 1], p[i]); if (d < m) m = d; } return m; };
+  // Per tegel van 32 alleen de stukken pad die dichterbij dan 60 kunnen zijn. Verder weg telt overal als ver, dus dan is 1e9 goed.
+  const stukken = paden.flatMap(p => p.slice(1).map((q, i) => [p[i], q])), tegels = new Map(), tegel = (i, j) => { const k = i * 4096 + j; let l = tegels.get(k); if (!l) tegels.set(k, l = stukken.filter(([a, b]) => segd(i * 32 + 16, j * 32 + 16, a, b) < 84)); return l; };
+  const padAf = (x, y) => { let m = 1e9; const l = tegel(Math.floor(x / 32), Math.floor(y / 32)); for (let i = 0; i < l.length; i++) { const d = segd(x, y, l[i][0], l[i][1]); if (d < m) m = d; } return m; };
   const plein = (x, y) => Math.hypot((x - 560) / 96, (y - 402) / 56);
-  const rivier = (x, y) => Math.abs(x - 1164 - Math.sin(y / 85) * 16) / 36 + (n(x / 30, y / 30, 33) - .5) * .3;
-  const vijver = (x, y) => Math.min(x > 1060 ? rivier(x, y) : 9, x > 1300 ? Math.hypot((x - 1330) / 62, (y - 660) / 34) + (n(x / 30, y / 30, 34) - .5) * .3 : 9, x < 1000 ? plas(x, y) : 9);
-  const plas = (x, y) => Math.hypot((x - 790) / 92, (y - 535) / 50) + (n(x / 40, y / 40, 31) - .5) * .34;
+  // ver van de oever (meer dan 2, alle grenzen liggen onder 1,4) hoeft de ruis er niet bij
+  const oever = (d, x, y, k, z, sterk) => d > 2 ? d : d + (n(x / k, y / k, z) - .5) * sterk;
+  const rivier = (x, y) => oever(Math.abs(x - 1164 - Math.sin(y / 85) * 16) / 36, x, y, 30, 33, .3);
+  const vijver = (x, y) => Math.min(x > 1060 ? rivier(x, y) : 9, x > 1300 ? oever(Math.hypot((x - 1330) / 62, (y - 660) / 34), x, y, 30, 34, .3) : 9, x < 1000 ? plas(x, y) : 9);
+  const plas = (x, y) => oever(Math.hypot((x - 790) / 92, (y - 535) / 50), x, y, 40, 31, .34);
   const velden = [[318, 456, 128, 84], [850, 610, 112, 68]];
   const inVeld = (x, y) => velden.some(v => x >= v[0] && x < v[0] + v[2] && y >= v[1] && y < v[1] + v[3]);
   const dingen = [], bots = [], lampen = [], schaduw = D.mk(W, H), sg = schaduw.getContext('2d');
@@ -111,7 +115,7 @@ D.wereld = (() => {
   const brug = zet(T.brug(false), 1164, 494, { schaduw: false, voet: 1 }); brug.heel = T.brug(true);
   // grond
   const p = new D.Doek(W, H), gr = ['#4b9552', '#58a453', '#68b256', '#7dc05c'].map(K), zd = ['#b98a5c', '#cfa06a', '#dfb67c', '#eecb94'].map(K), aa = ['#59364a', '#6f4450', '#87555a'].map(K);
-  const isWater = new Uint8Array(W * H);
+  const isWater = new Uint8Array(W * H), bijVeld = (x, y) => velden.some(v => x > v[0] - 9 && x < v[0] + v[2] + 9 && y > v[1] - 9 && y < v[1] + v[3] + 9);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const v = n(x / 46, y / 46, 1) + (R(x >> 1, y, 2) - .5) * .07; let c = gr[v > .62 ? 3 : v > .5 ? 2 : v > .36 ? 1 : 0];
     if (x > 1200) c = D.mix(c, [44, 108, 112], Math.min(.42, (x - 1200) / 260));
@@ -119,7 +123,7 @@ D.wereld = (() => {
     const ruis = (n(x / 9, y / 9, 11) - .5) * 9, pd = padAf(x, y) + ruis - 11, pl = (plein(x, y) - 1) * 60 + ruis * .5, w = vijver(x, y);
     if (pd < 0) { const z = n(x / 14, y / 14, 12); c = zd[z > .58 ? 3 : z > .38 ? 2 : 1]; if (pd > -2.2) c = zd[0]; if (R(x >> 1, y >> 1, 13) > .985) c = K('#a9785a'); } else if (pd < 1.4) c = gr[0];
     if (pl < 0) { const rij = Math.floor(y / 7), xx = x + (rij & 1) * 5 + Math.floor(R(0, rij, 15) * 4), col = Math.floor(xx / 11), u = xx - col * 11, t = y - rij * 7, q = R(col, rij, 16); const voeg = u === 0 || t === 6 || ((u === 1 || u === 10) && (t === 0 || t === 5)); c = voeg ? K('#8a7480') : K(t === 0 || u === 1 ? (q > .5 ? '#ddd3c6' : '#d2c4b8') : q > .75 ? '#c8bab2' : q > .3 ? '#b9aba9' : '#aa9ca2'); if (voeg && q > .82) c = gr[1]; if (pl > -3) c = K('#9c8790'); } else if (pl < 1.5) c = gr[0];
-    if (inVeld(x + (n(x / 5, y / 5, 35) - .5) * 7, y + (n(x / 5, y / 5, 36) - .5) * 7)) { const r = (y < 560 ? y - 459 + 2000 : y - 613 + 2000) % 20; c = aa[r < 3 ? 0 : r < 5 ? 2 : R(x >> 1, y, 17) > .8 ? 2 : 1]; }
+    if (bijVeld(x, y) && inVeld(x + (n(x / 5, y / 5, 35) - .5) * 7, y + (n(x / 5, y / 5, 36) - .5) * 7)) { const r = (y < 560 ? y - 459 + 2000 : y - 613 + 2000) % 20; c = aa[r < 3 ? 0 : r < 5 ? 2 : R(x >> 1, y, 17) > .8 ? 2 : 1]; }
     if (w < 1.12 && w >= 1) c = K(w < 1.03 ? '#8a6a5a' : R(x >> 1, y >> 1, 18) > .8 ? '#e4c892' : '#d4b27c');
     if (w < 1) { isWater[y * W + x] = 1; const boven = vijver(x, y - 7) > 1; c = boven ? (vijver(x, y - 2) > 1 ? K('#6a4d54') : R(x >> 2, y >> 1, 19) > .5 ? K('#7e5e5c') : K('#8f6e64')) : K(w < .55 ? '#3b7fa8' : w < .8 ? '#4893b4' : '#5fb0c2'); if (boven) isWater[y * W + x] = 2; }
     p.set(x, y, c);
@@ -138,12 +142,15 @@ D.wereld = (() => {
   const riet = doe(20, 28, q => { [3, 6, 9, 13, 16].forEach((x, i) => { const t = 4 + (i * 7) % 9; q.rect(x, t, 1, 26 - t, i & 1 ? '#3a7f50' : '#7dbb52'); if (i % 2 === 0) q.rect(x - 1, t - 2, 2, 5, '#845440'); }); });
   [[722, 575], [738, 582], [862, 560], [848, 572], [828, 496]].forEach(([x, y]) => zet(riet, x, y, { schaduw: false, wieg: 1 }));
   let brugHeel = false; const opBrug = (x, y) => x > 1100 && x < 1228 && y > 452 && y < 486;
-  const los0 = (x, y) => x < 14 || y < 40 || x > W - 14 || y > H - 8 || x > 1112 || (vijver(x, y) < 1.04 && !(brugHeel && opBrug(x, y)) && !(x > 718 && x < 752 && y < 540)) || bots.some(b => x > b[0] && x < b[0] + b[2] && y > b[1] && y < b[1] + b[3]);
+  const inBots = (x, y) => { for (let i = 0; i < bots.length; i++) { const b = bots[i]; if (x > b[0] && x < b[0] + b[2] && y > b[1] && y < b[1] + b[3]) return true; } return false; };
+  const los1 = (x, y) => x < 14 || y < 40 || x > W - 14 || y > H - 8 || x > 1112 || (vijver(x, y) < 1.04 && !(brugHeel && opBrug(x, y)) && !(x > 718 && x < 752 && y < 540)), los0 = (x, y) => los1(x, y) || inBots(x, y);
   // Een gat waar Gloop net niet of net wel in past, is een val. Alles waar geen vak van 17 bij 10 in kan is dicht,
   // en ook wat je vanaf het plein niet kunt bereiken. Het kippenhok telt niet mee: daar lopen alleen de kippen.
   const BW = 17, BH = 10; let dicht = null;
-  const vast = (x, y) => los0(x, y) || (dicht !== null && x > 0 && y > 0 && x < W && y < H && dicht[(y | 0) * W + (x | 0)] === 1);
-  const maakDicht = () => { dicht = null; const som = new Int32Array((W + 1) * (H + 1)); for (let y = 0; y < H; y++) { let q = 0; for (let x = 0; x < W; x++) { q += los0(x + .5, y + .5) ? 1 : 0; som[(y + 1) * (W + 1) + x + 1] = som[y * (W + 1) + x + 1] + q; } }
+  const vast = (x, y) => (dicht !== null && x > 0 && y > 0 && x < W && y < H && dicht[(y | 0) * W + (x | 0)] === 1) || los0(x, y);
+  // alle botsvlakken op een kaart, gemeten op (x + m, y + m): veel sneller dan ze per punt een voor een langsgaan
+  const botkaart = m => { const u = new Uint8Array(W * H); for (const [bx, by, bb, bh] of bots) for (let y = Math.max(0, Math.floor(by - m)); y < H && y + m < by + bh; y++) if (y + m > by) for (let x = Math.max(0, Math.floor(bx - m)); x < W && x + m < bx + bb; x++) if (x + m > bx) u[y * W + x] = 1; return u; };
+  const maakDicht = () => { dicht = null; const som = new Int32Array((W + 1) * (H + 1)), bot = botkaart(.5); for (let y = 0; y < H; y++) { let q = 0; for (let x = 0; x < W; x++) { q += bot[y * W + x] || los1(x + .5, y + .5) ? 1 : 0; som[(y + 1) * (W + 1) + x + 1] = som[y * (W + 1) + x + 1] + q; } }
     const past = new Uint8Array(W * H), S = (x, y) => som[y * (W + 1) + x]; for (let y = 0; y <= H - BH; y++) for (let x = 0; x <= W - BW; x++) if (S(x + BW, y + BH) - S(x, y + BH) - S(x + BW, y) + S(x, y) === 0) past[y * W + x] = 1;
     const rij = new Int32Array(W * H), b = 480 * W + 552; let n2 = 1; rij[0] = b; past[b] = 2; for (let k = 0; k < n2; k++) for (const d of [1, -1, W, -W]) { const q = rij[k] + d; if (past[q] === 1) { past[q] = 2; rij[n2++] = q; } }
     const uit = new Uint8Array(W * H).fill(1); for (let k = 0; k < n2; k++) for (let j = 0; j < BH; j++) { const o = rij[k] + j * W; if (j && j < BH - 1) { uit[o] = 0; uit[o + BW - 1] = 0; if (past[rij[k] - 1] !== 2) uit.fill(0, o, o + BW); } else uit.fill(0, o, o + BW); }
@@ -153,7 +160,7 @@ D.wereld = (() => {
   const schoon = D.mk(W, H); schoon.getContext('2d').drawImage(grond, 0, 0);
   g.globalAlpha = .55; for (let i = 0; i < 34; i++) { const x = 500 + R(i, 1, 95) * 200 | 0, y = 350 + R(i, 2, 95) * 130 | 0; g.fillStyle = i % 3 ? '#e0509c' : '#ffbcd0'; const l = 3 + R(i, 3, 95) * 9 | 0; g.fillRect(x, y, l, 2); g.fillRect(x + 1, y + 2, l - 2, 1); g.fillRect(x + l / 2 | 0, y - 1, 2, 1); } for (const q of paden) for (let i = 1; i < q.length; i++) { const [a, b] = [q[i - 1], q[i]], n2 = Math.hypot(b[0] - a[0], b[1] - a[1]) / 13 | 0; for (let k = 0; k < n2; k++) { if (R(k, i, a[0]) > .5) continue; const x = a[0] + (b[0] - a[0]) * k / n2 + Math.sin(k * .9) * 4 | 0, y = a[1] + (b[1] - a[1]) * k / n2 | 0, l = 5 + R(k, i, 9) * 8 | 0; g.fillStyle = '#e0509c'; g.fillRect(x - (l >> 1), y, l, 3); g.fillRect(x - (l >> 1) + 1, y - 1, l - 2, 5); g.fillStyle = '#ffbcd0'; g.fillRect(x - (l >> 1) + 2, y, 2, 1); } } g.globalAlpha = 1;
   // looprooster van 8 bij 8, voor de bewoners. Elke 3 pixels een proefpunt, anders gaat een route dwars door een lantaarnpaal
-  const RB = W >> 3, RH = H >> 3, rooster = new Uint8Array(RB * RH), maakRooster = () => { for (let j = 0; j < RH; j++) for (let i = 0; i < RB; i++) { const x = i * 8 + 4, y = j * 8 + 4; let q = 0; for (let a = -9; a <= 9 && !q; a += 3) for (const b of [1, 3, 6]) if (vast(x + a, y - b)) { q = 1; break; } rooster[j * RB + i] = q; } const b = 60 * RB + 69, rij = [b], af = new Uint8Array(RB * RH).fill(1); af[b] = 0; for (let k = 0; k < rij.length; k++) for (const d of [1, -1, RB, -RB]) { const c = rij[k] + d; if (c < 0 || c >= af.length || !af[c] || rooster[c]) continue; af[c] = 0; rij.push(c); } rooster.set(af); }; maakRooster(); const maakBrug = () => { brugHeel = true; Object.assign(brug, { c: brug.heel }); maakDicht(); maakRooster(); };
+  const RB = W >> 3, RH = H >> 3, rooster = new Uint8Array(RB * RH), maakRooster = () => { const bot = botkaart(0), vol = (x, y) => los1(x, y) || dicht[y * W + x] === 1 || bot[y * W + x] === 1; for (let j = 0; j < RH; j++) for (let i = 0; i < RB; i++) { const x = i * 8 + 4, y = j * 8 + 4; let q = 0; for (let a = -9; a <= 9 && !q; a += 3) for (const b of [1, 3, 6]) if (vol(x + a, y - b)) { q = 1; break; } rooster[j * RB + i] = q; } const b = 60 * RB + 69, rij = [b], af = new Uint8Array(RB * RH).fill(1); af[b] = 0; for (let k = 0; k < rij.length; k++) for (const d of [1, -1, RB, -RB]) { const c = rij[k] + d; if (c < 0 || c >= af.length || !af[c] || rooster[c]) continue; af[c] = 0; rij.push(c); } rooster.set(af); }; maakRooster(); const maakBrug = () => { brugHeel = true; Object.assign(brug, { c: brug.heel }); maakDicht(); maakRooster(); };
   const pad = (x0, y0, x1, y1) => { const cel = (x, y) => { let b = -1, m = 1e9; const I = x >> 3, J = y >> 3; for (let j = J - 4; j <= J + 4; j++) for (let i = I - 4; i <= I + 4; i++) { if (i < 0 || j < 0 || i >= RB || j >= RH || rooster[j * RB + i]) continue; const d = (i * 8 + 4 - x) ** 2 + (j * 8 + 4 - y) ** 2; if (d < m) { m = d; b = j * RB + i; } } return b; }; const a = cel(x0, y0), z = cel(x1, y1); if (a < 0 || z < 0) return null; const van = new Int32Array(RB * RH).fill(-1), rij = [z]; van[z] = z; for (let k = 0; k < rij.length && van[a] < 0; k++) { const c = rij[k], i = c % RB; for (const d of [1, -1, RB, -RB]) { const q = c + d; if (q < 0 || q >= van.length || van[q] >= 0 || rooster[q] || (d === 1 && i === RB - 1) || (d === -1 && i === 0)) continue; van[q] = c; rij.push(q); } } if (van[a] < 0) return null; const punt = c => [c % RB * 8 + 4, (c / RB | 0) * 8 + 4], uit = [punt(a)]; let c = a, n2 = 0; while (c !== z && n2++ < 2000) { c = van[c]; uit.push(punt(c)); } return uit; };
   // plekken voor het verhaal: steeds waar je staat, behalve bakdak (de nok) en kool (tussen de kolen)
   const plekken = { dicht: [{ x: 930, y: 424, id: 'altijd' }, { x: 278, y: 386, id: 'omstandig' }, { x: 850, y: 330, id: 'maandag' }], vellen, lei: { x: 761, y: 352 }, bakdak: { x: 408, y: 251 }, bakdakvoet: { x: 408, y: 362 }, kool: { x: 391, y: 508 }, bank: { x: 520, y: 367 }, put: { x: 560, y: 420 }, prikbord: { x: 520, y: 328 }, brood: { x: 392, y: 345 } };

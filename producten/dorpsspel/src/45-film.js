@@ -1,6 +1,6 @@
 // De intro van 32 seconden. Gloop hoort bij het dorp, gaat na een briefje alleen naar de grot, valt in slaap, en komt terug in een kapot dorp.
 // Wat er die nacht gebeurde, laten we nergens zien: de speler mag denken dat Gloop het zelf was.
-D.INTRO = { thuis: 'Acht jaar woont hij hier nu.', leuk: 'Ze zijn aan hem gewend geraakt.', taart: 'Die avond was er frambozentaart.', brief: 'Later lag er een briefje bij zijn glas.', briefje: 'Kom naar de grot. Alleen.', weg: 'Hij ging.', wacht: 'Hij wachtte.', later: 'De volgende ochtend.', zes: 'Zes getuigen.', een: 'Zes getuigen. Eén verdachte.' };
+D.INTRO = { thuis: 'Acht jaar woont hij hier nu.', leuk: 'Ze zijn aan hem gewend geraakt.', taart: 'Die avond kreeg hij het eerste stuk taart.', brief: 'Later lag er een briefje bij zijn glas.', briefje: 'Kom naar de grot. Alleen.', weg: 'Hij ging.', wacht: 'Hij wachtte.', later: 'De volgende ochtend.', zes: 'Zes getuigen.', een: 'Zes getuigen. Eén verdachte.' };
 (() => {
   const S = D.S, w = D.wereld, { ik, hond, wie, kijk } = D.spel, $ = id => document.getElementById(id), W = D.W, H = D.H, K = D.kleur;
   let t = 0, na = null, stappen = [], donker = 1, doof = 0, zoom = 1, cam = null, feest = false, rondje = 0, slok = null, grot = null, lopers = [], stapT = 0;
@@ -20,11 +20,11 @@ D.INTRO = { thuis: 'Acht jaar woont hij hier nu.', leuk: 'Ze zijn aan hem gewend
   const WARM = [255, 205, 130], feestlicht = [[530, 350], [590, 350], [508, 400], [614, 400], [560, 446]].map(([x, y]) => ({ x, y, r: 74, koel: WARM }));
 
   // de feesttafel: taart in het midden, een glas aan zijn kant. weg: hoeveel punten eruit zijn, bord: een punt klaar op een bord, brief: het briefje
-  const punt = (p, x, y) => { for (let j = 0; j < 5; j++) p.rect(x + j, y + j, 9 - j * 2, 1, j ? '#e8486c' : '#f0bd6a'); p.rect(x + 1, y + 1, 7, 1, '#ff8a9c').rect(x + 4, y + 2, 1, 1, '#ffd0dc').rect(x + 3, y + 5, 3, 1, '#c07a3a'); };
+  const punt = (p, x, y) => { for (let j = 0; j < 5; j++) p.rect(x + j, y + j, 9 - j * 2, 1, j ? '#eebc58' : '#f0bd6a'); p.rect(x + 1, y + 1, 7, 1, '#ffe9a8').rect(x + 4, y + 2, 1, 1, '#fff6d8').rect(x + 3, y + 5, 3, 1, '#c07a3a'); };
   const tafel = (weg, bord, brief) => { const p = new D.Doek(76, 29);
     p.rect(6, 20, 4, 8, '#7d4c40').rect(66, 20, 4, 8, '#5a3640').rect(2, 7, 72, 11, '#f7ecd4').rect(2, 7, 72, 1, '#fffaf0').rect(2, 18, 72, 6, '#d8c4b8'); for (let x = 2; x < 74; x += 6) p.rect(x, 18, 1, 6, '#b9a2a4').rect(x + 2, 24, 3, 1, '#d8c4b8');
-    // taart: korst, vulling, frambozen, en een hap uit de rechterkant
-    for (let y = -6; y <= 8; y++) for (let x = -15; x <= 15; x++) { const top = Math.hypot(x / 15, y / 6), wand = y > 0 && Math.abs(x) <= 15 && y - 3 <= Math.sqrt(Math.max(0, 1 - (x / 15) ** 2)) * 6, hoek = Math.atan2(y / 6, x / 15), uit = hoek > -.35 && hoek < -.35 + weg * .75; if (uit && (top <= 1 || wand && x > 4)) { if (top <= 1) p.set(33 + x, 8 + y, top > .9 ? '#a89a9c' : '#e4dcd8'); continue; } if (top <= 1) p.set(33 + x, 8 + y, top > .84 ? (y < 0 ? '#e0a050' : '#f0bd6a') : D.hash(x >> 1, y >> 1, 7) > .6 ? '#ff8a9c' : D.hash(x, y, 8) > .75 ? '#a82850' : '#d8405c'); else if (wand) p.set(33 + x, 8 + y, x < -8 ? '#dca050' : x > 7 ? '#8f5a34' : '#c07a3a'); }
+    // taart: korst, vulling, stukjes appel, en een hap uit de rechterkant
+    for (let y = -6; y <= 8; y++) for (let x = -15; x <= 15; x++) { const top = Math.hypot(x / 15, y / 6), wand = y > 0 && Math.abs(x) <= 15 && y - 3 <= Math.sqrt(Math.max(0, 1 - (x / 15) ** 2)) * 6, hoek = Math.atan2(y / 6, x / 15), uit = hoek > -.35 && hoek < -.35 + weg * .75; if (uit && (top <= 1 || wand && x > 4)) { if (top <= 1) p.set(33 + x, 8 + y, top > .9 ? '#a89a9c' : '#e4dcd8'); continue; } if (top <= 1) p.set(33 + x, 8 + y, top > .84 ? (y < 0 ? '#e0a050' : '#f0bd6a') : D.hash(x >> 1, y >> 1, 7) > .6 ? '#ffe9a8' : D.hash(x, y, 8) > .75 ? '#c8842c' : '#eebc58'); else if (wand) p.set(33 + x, 8 + y, x < -8 ? '#dca050' : x > 7 ? '#8f5a34' : '#c07a3a'); }
     const glas = (x, y) => p.rect(x, y, 5, 6, '#c8ecec').rect(x, y + 2, 5, 4, '#e2a23c').rect(x, y + 2, 1, 4, '#ffe08a').rect(x + 4, y, 1, 6, '#8fb4b8'); glas(65, 6); glas(5, 9); glas(11, 5);
     if (bord) { p.rect(50, 11, 13, 4, '#cfc4c4').rect(51, 10, 11, 4, '#fffaf0'); punt(p, 52, 7); }
     if (brief) p.rect(51, 8, 12, 9, '#a8707c').rect(52, 8, 10, 8, '#fffdf2').rect(52, 8, 10, 1, '#ffffff').rect(57, 9, 1, 7, '#d8c4b8').rect(54, 11, 7, 1, '#6a4a5a').rect(54, 13, 4, 1, '#6a4a5a');
