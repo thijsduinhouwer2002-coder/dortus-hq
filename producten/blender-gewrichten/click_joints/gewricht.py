@@ -14,11 +14,11 @@ from bpy.props import FloatVectorProperty
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-from . import beweeg, cursor_lid, een_lid, kleur as kleuren, passing, schaal, uit_elkaar, vormen
+from . import beweeg, cursor_lid, een_lid, kleur as kleuren, los_stuk, passing, schaal, uit_elkaar, vormen
 from .eigenschappen import eenheid_per_mm, zet_auto_diameter
-from .gesloten import gespiegeld, is_gesloten
+from .gesloten import gespiegeld, is_gesloten, noot_in_elkaar, open_tekst
 
-from .maat import STEEL_KEGEL, TE_DUN, beste_maat, kies_auto, kraag_profielen, kraag_reik, steel, te_dicht  # maten: maat.py
+from .maat import KRAAG_WAND_MM, STEEL_KEGEL, TE_DUN, beste_maat, kies_auto, kraag_profielen, kraag_reik, steel, te_dicht  # maten: maat.py
 
 # Exact-solver: Self Intersection uit. Afwijking van het ontwerp, gemeten 8 nov in 4.2.23 en 5.2.3:
 # met use_self aan gaf dezelfde snede op de arm van 261K driehoeken open delen (zie ontwerp.md).
@@ -32,9 +32,35 @@ def solver_naam():
     if FORCEER_SOLVER:
         return FORCEER_SOLVER
     solvers = {s.identifier for s in bpy.types.BooleanModifier.bl_rna.properties["solver"].enum_items}
-    if bpy.app.version >= (4, 5, 0) and "MANIFOLD" in solvers:
+    if bpy.app.version >= (4, 5, 0) and "MANIFOLD" in solvers and manifold_werkt():
         return "MANIFOLD"
     return "EXACT"
+
+
+_manifold_goed = [None]  # uitslag van de proefsnede, één keer per sessie
+
+
+def manifold_werkt():
+    """Eén proefsnede: blok min blok hoort 14 punten te geven. Blender 5.0.1 uit de pakketbron van Ubuntu heeft
+    Manifold wel in het menu, maar gebouwd zonder die bibliotheek: de modifier doet dan niets (8 punten) en Figure from
+    rig eindigde na een kwartier zonder gewrichten (23 dec). Dan liever Exact."""
+    if _manifold_goed[0] is None:
+        a, b = (bpy.data.objects.new(n, bpy.data.meshes.new(n)) for n in ("cj_proef_a", "cj_proef_b"))
+        for ob, plek in ((a, 0.0), (b, 0.5)):
+            bm = bmesh.new()
+            bmesh.ops.create_cube(bm, size=1.0)
+            bmesh.ops.translate(bm, verts=bm.verts, vec=(plek, plek, plek))
+            bm.to_mesh(ob.data)
+            bm.free()
+            bpy.context.scene.collection.objects.link(ob)
+        m = a.modifiers.new("cj_proef", "BOOLEAN")
+        m.operation, m.object, m.solver = "DIFFERENCE", b, "MANIFOLD"
+        _manifold_goed[0] = len(a.evaluated_get(bpy.context.evaluated_depsgraph_get()).data.vertices) == 14
+        for ob in (a, b):
+            me = ob.data
+            bpy.data.objects.remove(ob)
+            bpy.data.meshes.remove(me)
+    return _manifold_goed[0]
 
 
 def kijk_regio(context):
@@ -313,8 +339,8 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
         dg = context.evaluated_depsgraph_get()
         ok, fout = is_gesloten(bron, dg)  # geëvalueerd: niet toegepaste modifiers tellen mee
         if not ok:
-            meld(self, {"ERROR"}, f"The mesh {bron.name} is not watertight ({fout} edges without exactly "
-                                   "2 faces). Click Make watertight first.")
+            meld(self, {"ERROR"}, f"The mesh {bron.name} is not watertight ({open_tekst(bron.data, fout)}). "
+                                   "Click Make watertight first.")
             return {"CANCELLED"}
         u = eenheid_per_mm(context.scene)
         punt, richting, as_bron = as_en_punt(context, inst, self.kijk_richting)
@@ -402,10 +428,10 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             if inst.soort == "KOGEL":
                 # Regel Daan (ronde j): haalt zelfs de stand 20 graden geen Good fit en is hij rood (Too thin),
                 # dan niet snijden; Tight blijft Tight. Het rode draadteken blijft als plek-aanwijzing.
-                meld(self, {"WARNING"}, TE_DUN + op_huid + plek + schaal.klein_noot(bron, context.scene))
+                meld(self, {"WARNING"}, TE_DUN + op_huid + plek + schaal.klein_noot(bron, context.scene) + noot_in_elkaar(bron))
             else:
                 meld(self, {"WARNING"}, f"{passing.fit_tekst(kleur, wand)}. Nothing was cut; pick a thicker spot "
-                                         "or a smaller diameter." + auto_noot + schaal.klein_noot(bron, context.scene))
+                                         "or a smaller diameter." + auto_noot + schaal.klein_noot(bron, context.scene) + noot_in_elkaar(bron))
             return {"FINISHED"}
 
         # 0.1.1: alleen het lid onder de cursor snijden, niet ook het andere been (proef Meshy-figuren 15 nov).
@@ -417,6 +443,11 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
                 diepte = max(diepte, kraag_reik(maat) + 2 * maat["s"])
         else:  # vlak bij de cursor; kogel of pen steekt tot midden_z + r of top_z uit
             diepte = max(abs(maat["midden_z"]) + maat["r"], abs(maat.get("top_z", 0.0))) + 2 * maat["s"]
+        een_lid.KRAAG[0] = maat
+        if inst.soort == "KOGEL":
+            een_lid.KOM[0] = (maat["midden_z"], min(maat.get("naad_r", math.inf), maat["r"] + maat["s"] + KRAAG_WAND_MM * u) + maat["s"])
+        else:
+            een_lid.KOM[0] = None
         ok_lid, melding = een_lid.bereid(werk, frame, vlak_z, diepte, maat["s"], solver, hulp)
         heel_vlak = False
         if not ok_lid and melding == een_lid.MELD_VAST and een_lid.HEEL_VLAK[0]:
@@ -425,8 +456,16 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             ok_lid, melding, heel_vlak = True, None, True
         if not ok_lid:
             ruim_op(hulp)
-            meld(self, {"WARNING"}, melding)
+            meld(self, {"WARNING"}, melding + noot_in_elkaar(bron))
             return {"CANCELLED"}
+        if "kraag_r" in maat and maat["kraag_r"] > gegevens["cj_kraag_r"]:
+            gegevens["cj_kraag_r"] = maat["kraag_r"]  # bereid maakte de spleet ruimer: nog eens langs te_dicht
+            nodig = te_dicht(bron, centrum, richting, maat, u)
+            if nodig is not None:
+                een_lid.reset()
+                ruim_op(hulp)
+                meld(self, {"WARNING"}, f"Too close to another joint (keep {nodig} mm apart).")
+                return {"CANCELLED"}
         try:
             deel_a, deel_b = snij(hulp, werk, frame, maat, inst.soort, solver)
         finally:
@@ -438,6 +477,12 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             meld(self, {"ERROR"}, "The cut gave no watertight parts (bad edges: part A "
                                    f"{uitslag[0][1]}, part B {uitslag[1][1]}); the mesh is unchanged.")
             return {"CANCELLED"}
+        # 23 dec: gesloten is niet genoeg. Geen brokken los van het figuur en geen kogel die in deel B vastzit.
+        _, los = los_stuk.ruim(werk, deel_a, deel_b, u)
+        if los and not los_stuk.LATER[0]:
+            ruim_op(hulp)
+            meld(self, {"WARNING"}, los_stuk.MELD_LOS)
+            return {"CANCELLED"}
         for deel, letter in ((deel_a, "A"), (deel_b, "B")):
             verhuis(deel, f"{bron.name}_{letter}", bron)
             deel["cj_deel"] = letter
@@ -448,6 +493,12 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             bm.from_mesh(deel_b.data)
             bvh_b = BVHTree.FromBMesh(bm)
             bm.free()
+            if los_stuk.kogel_in_b(bvh_b, centrum, maat["r"], richting, u):
+                for d in (deel_a, deel_b):
+                    hulp.objects.link(d)
+                ruim_op(hulp)
+                meld(self, {"WARNING"}, los_stuk.MELD_VAST)
+                return {"CANCELLED"}
             afst = passing.meet_speling(deel_a, bvh_b, centrum, maat["r"], richting, 1e-3 * maat["r"])
             if afst:
                 gegevens["cj_speling_gemeten_mm"] = round(sum(afst) / len(afst) / u, 4)

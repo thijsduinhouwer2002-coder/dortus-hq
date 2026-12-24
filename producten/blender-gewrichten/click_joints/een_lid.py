@@ -23,6 +23,9 @@ import bpy
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
+from . import passing
+from .maat import kraag_reik
+
 MELD_VAST = ("This limb is joined to another part of the mesh on both sides of the cut (for example both feet on "
              "one base), so one joint would cut both. Pick a spot where the limb is free, or split the model first.")
 MELD_DICHT = ("Another part of the mesh is too close to this limb (for example the other leg), so the joint would "
@@ -35,6 +38,14 @@ MELD_DICHT = ("Another part of the mesh is too close to this limb (for example t
 HEEL_VLAK = [False]
 STAND = {"h": None, "kant": None, "solver": None, "bronnen": {}}
 LAATSTE = {}  # voor de toetsen: wat bereid de laatste keer besloot
+# 23 dec: (midden z, straal) van de kom met de bolnaad in het frame, gezet door gewricht.py vlak voor bereid. H moet die
+# helemaal bevatten. Op een dik lijf (kop, romp) ligt de huid verder weg dan `diepte`; het omhulsel van alleen
+# huidpunten reikte dan niet tot de kogel, en de kom werd daar niet uit het lijf gesneden (kikker 505 mm3 in elkaar).
+KOM = [None]
+# 23 dec: de maat van een gewricht met kraag-naad (maat.zet_kraag), gezet door gewricht.py. `kraag_r` komt uit de eerste
+# treffer van 36 stralen; ligt de doorsnede in een plooi (oor, kin tegen de borst), dan loopt de huid daarachter verder.
+# De kegelspleet hield daar op en sneed de rest los (vos 19 mm3, mops 5233 mm3). bereid maakt kraag_r zo groot als de lus.
+KRAAG = [None]
 PROEF = []  # 0.1.3 (#306): punten van het lid zelf (zonder marge), in het frame; _samen kijkt of H ze bevat
 
 
@@ -82,6 +93,18 @@ def _maat(lus):
     return (max(xs) - min(xs)) * (max(ys) - min(ys))
 
 
+def _kraag_om_lus(lus, diepte, marge):
+    """Kraagspleet tot voorbij het verste punt van de lus rond de cursor. Geeft de (nieuwe) diepte."""
+    maat = KRAAG[0]
+    if maat is None or "kraag_r" not in maat:
+        return diepte
+    verst = max(v.co.xy.length for e in lus for v in e.verts) + 2 * marge
+    if verst > maat["kraag_r"]:
+        maat["kraag_r"] = verst
+        diepte = max(diepte, kraag_reik(maat) + 2 * marge)
+    return diepte
+
+
 def bereid(werk, frame, vlak_z, diepte, marge, solver, hulp):
     """Zet STAND voor de volgende snede. (True, None): snijden mag (met of zonder H). (False, melding): niet."""
     reset()
@@ -99,6 +122,8 @@ def bereid(werk, frame, vlak_z, diepte, marge, solver, hulp):
     lussen = _groepen(vlak)
     LAATSTE["lussen"] = len(lussen)
     if len(lussen) <= 1:
+        if lussen:
+            _kraag_om_lus(lussen[0], diepte, marge)
         bm.free()
         return True, None
     rond = [l for l in lussen if _binnen(l)]
@@ -106,6 +131,7 @@ def bereid(werk, frame, vlak_z, diepte, marge, solver, hulp):
         bm.free()
         return True, None
     lus0 = min(rond, key=_maat)
+    diepte = _kraag_om_lus(lus0, diepte, marge)
     eigen = set(lus0)
     ander = set(vlak) - eigen
     # Aan beide kanten tegelijk zoeken vanaf de lus; de kant die het eerst klaar is, is de kleinste.
@@ -207,6 +233,7 @@ def bereid(werk, frame, vlak_z, diepte, marge, solver, hulp):
     m = max(marge, 0.04 * rl)
     hb = bmesh.new()
     nieuw = [hb.verts.new(bm.verts[i].co) for i in punten]
+    nieuw += [hb.verts.new(p) for p in _kom_punten(bm)]
     h_uit = bmesh.ops.convex_hull(hb, input=nieuw)
     weg = [v for v in h_uit["geom_interior"] + h_uit["geom_unused"] if isinstance(v, bmesh.types.BMVert)]
     bmesh.ops.delete(hb, geom=list(set(weg)), context="VERTS")
@@ -256,6 +283,20 @@ def bereid(werk, frame, vlak_z, diepte, marge, solver, hulp):
     lb.free()
     STAND.update(h=h, kant=lid, solver=solver, bronnen={})
     return True, None
+
+
+def _kom_punten(bm, n=200):
+    """Punten rond de kom (KOM) voor het omhulsel: per richting tot de straal, of tot de huid als die dichterbij is.
+    Zo groeit H alleen door het lijf heen en niet door de lucht naar een ander deel."""
+    if KOM[0] is None:
+        return []
+    z, straal = KOM[0]
+    c, bvh, uit = Vector((0.0, 0.0, z)), BVHTree.FromBMesh(bm), []
+    straal *= 1.03  # het omhulsel van losse punten ligt net binnen de bol
+    for d in passing.richtingen(n):
+        hit = passing.straal(bvh, c, d)
+        uit.append(c + d * (straal if hit[0] is None else min(hit[3], straal)))
+    return uit
 
 
 def _samen(hb, lb, frame, hulp, lid_dicht):

@@ -2,6 +2,8 @@
 import bmesh
 import bpy
 import numpy as np
+from mathutils import Matrix
+from mathutils.bvhtree import BVHTree
 
 from .eigenschappen import eenheid_per_mm
 from .uit_elkaar import echte_matrix
@@ -91,7 +93,13 @@ def samen_mesh(context, delen, naar):
 
 
 def dicht_gaten(bm):
-    """Elk gat (rand met maar één vlak) dichten met nieuwe driehoeken. Aantal gedichte randen."""
+    """Elk gat (rand met maar één vlak) dichten met nieuwe driehoeken. Aantal gedichte randen.
+
+    Eerst punten op dezelfde plek samen: een GLB splitst zijn punten op elke harde rand, kleurgrens en UV-naad. Zo'n
+    naad is geen gat, maar kreeg wel een deksel: de open mond van een ork (kleurgrens langs de lip) werd dichtgeplakt."""
+    if any(e.is_boundary for e in bm.edges):
+        co = np.array([v.co for v in bm.verts])
+        bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-6 * float((co.max(axis=0) - co.min(axis=0)).max()))
     gaten = [e for e in bm.edges if e.is_boundary]
     if gaten:
         vlakken = bmesh.ops.holes_fill(bm, edges=gaten, sides=0)["faces"]
@@ -103,7 +111,8 @@ def dicht_mesh(me):
     """dicht_gaten op een losse mesh, ter plekke. Een mesh zonder gaten blijft precies zoals hij was."""
     bm = bmesh.new()
     bm.from_mesh(me)
-    if dicht_gaten(bm):
+    punten = len(bm.verts)
+    if dicht_gaten(bm) or len(bm.verts) != punten:
         bm.to_mesh(me)
     bm.free()
 
@@ -138,13 +147,8 @@ MAX_VOXELS = 600
 
 def veilige_voxel(me, voxel):
     """De voxelmaat, zo nodig groter zodat de langste zijde van me niet meer dan MAX_VOXELS voxels krijgt."""
-    if not me.vertices:
-        return voxel
-    co = np.empty(len(me.vertices) * 3, dtype=np.float64)
-    me.vertices.foreach_get("co", co)
-    co = co.reshape(-1, 3)
-    lang = float((co.max(axis=0) - co.min(axis=0)).max())
-    return max(voxel, lang / MAX_VOXELS)
+    maat = maten(me)  # zonder losse punten: die komen niet in de remesh
+    return voxel if maat is None else max(voxel, float(maat.max()) / MAX_VOXELS)
 
 
 # Daan #755 moet 1 (1 dec): ook met hooguit 600 voxels op de lengte liep een MPFB-mens van 1,7 m met pak in Blender
@@ -194,6 +198,125 @@ def schil_erbij(context, basis, meshes, dikte):
     bm.free()
 
 
+# Een gat van hooguit deze maat (som van omtrek in het kwadraat, gedeeld door het oppervlak) maakt een lichaam niet
+# open: een bol met gaatjes zit ver onder 0,1, een rok of mouw (open aan twee kanten) boven 5.
+BIJNA_DICHT = 1.0
+
+
+def _labels(n, a, b):
+    """Label per knoop 0..n-1 (het kleinste nummer van zijn groep), met verbindingen a[i] - b[i]. Alleen numpy."""
+    lab = np.arange(n)
+    while len(a):
+        la, lb = lab[a], lab[b]
+        ander = la != lb
+        if not ander.any():
+            break
+        np.minimum.at(lab, np.maximum(la, lb)[ander], np.minimum(la, lb)[ander])
+        while True:
+            verder = lab[lab]
+            if np.array_equal(verder, lab):
+                break
+            lab = verder
+    return lab
+
+
+def binnenstebuiten(me):
+    """Masker over de vlakken van me: True waar het vlak naar binnen wijst in een bijna dicht lichaam.
+
+    De schil (schil_erbij) gaat tegen de normaal in. Wijst die naar binnen (gespiegeld onderdeel, omgekeerde mesh uit
+    een ander programma), dan lag de schil om de figuur heen en werd alles 2 voxels dikker. Punten op dezelfde plek
+    tellen als één punt: een GLB splitst zijn punten op elke harde rand. Losse vellen (haar, rok) blijven zoals ze zijn."""
+    n = len(me.polygons)
+    uit = np.zeros(n, dtype=bool)
+    if n == 0:
+        return uit
+    co = np.empty(len(me.vertices) * 3)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    grootte = float((co.max(axis=0) - co.min(axis=0)).max()) or 1.0
+    _, punt = np.unique(np.round(co / (grootte * 1e-6)).astype(np.int64), axis=0, return_inverse=True)
+    punt = punt.reshape(-1)
+    lv = np.empty(len(me.loops), dtype=np.int64)
+    me.loops.foreach_get("vertex_index", lv)
+    start, aantal = np.empty(n, dtype=np.int64), np.empty(n, dtype=np.int64)
+    me.polygons.foreach_get("loop_start", start)
+    me.polygons.foreach_get("loop_total", aantal)
+    vlak = np.repeat(np.arange(n), aantal)
+    begin = np.repeat(start, aantal)
+    plek = np.arange(len(vlak)) - np.repeat(np.cumsum(aantal) - aantal, aantal)
+    hier = begin + plek
+    daar = begin + (plek + 1) % np.repeat(aantal, aantal)
+    a, b = punt[lv[hier]], punt[lv[daar]]
+    echt = a != b
+    vlak_r, a, b, va = vlak[echt], a[echt], b[echt], lv[hier][echt]
+    vb = lv[daar][echt]
+    vooruit = a < b
+    _, rand, telling = np.unique(np.minimum(a, b) * (punt.max() + 1) + np.maximum(a, b), return_inverse=True,
+                                 return_counts=True)
+    rand = rand.reshape(-1)
+    volg = np.argsort(rand, kind="stable")
+    eerste = np.cumsum(telling) - telling
+    twee = eerste[telling == 2]
+    i, j = volg[twee], volg[twee + 1]
+    zelfde = vooruit[i] == vooruit[j]  # beide vlakken lopen de rand dezelfde kant op: ze wijzen verschillend
+    # Dubbele dekking: knoop f = vlak zoals het is, knoop f + n = het vlak omgedraaid.
+    fi, fj = vlak_r[i], vlak_r[j]
+    dek = _labels(2 * n, np.concatenate([fi, fi + n]),
+                  np.concatenate([np.where(zelfde, fj + n, fj), np.where(zelfde, fj, fj + n)]))
+    deel = np.minimum(dek[:n], dek[n:])
+    knoop = dek[:n] == dek[n:]  # geen kloppende richting mogelijk (Möbius): laten staan
+    draai = dek[:n] > dek[n:]
+    # Volume per lichaam om zijn eigen midden, zodat een gaatje ver van de oorsprong niet meetelt.
+    midden = (co.max(axis=0) + co.min(axis=0)) / 2
+    kr = np.cross(co[va] - midden, co[vb] - midden)
+    som = np.stack([np.bincount(vlak_r, weights=kr[:, k], minlength=n) for k in range(3)], axis=1)
+    opp = np.linalg.norm(som, axis=1) / 2
+    hoek = co[lv[start]] - midden
+    opp_deel = np.bincount(deel, weights=opp, minlength=n)
+    hart = np.stack([np.bincount(deel, weights=opp * hoek[:, k], minlength=n) for k in range(3)], axis=1)
+    hart /= np.maximum(opp_deel, 1e-300)[:, None]
+    vol = np.einsum("ij,ij->i", hoek - hart[deel], som) / 6
+    vol_deel = np.bincount(deel, weights=np.where(draai, -vol, vol), minlength=n)
+    # Gaten: randen die niet precies twee vlakken hebben, per lus de omtrek in het kwadraat.
+    los = np.nonzero(telling[rand] != 2)[0]
+    gat_deel = np.zeros(n)
+    if len(los):
+        # Een knoop per punt en lichaam: gaten van twee lichamen die elkaar raken blijven apart.
+        _, knopen = np.unique(np.concatenate([deel[vlak_r[los]] * (punt.max() + 1) + x[los] for x in (a, b)]),
+                              return_inverse=True)
+        ka, kb = np.split(knopen.reshape(-1), 2)
+        lus = _labels(len(knopen), ka, kb)[ka]
+        lang = np.linalg.norm(co[va[los]] - co[vb[los]], axis=1)
+        omtrek = np.bincount(lus, weights=lang)
+        van = np.zeros(len(omtrek), dtype=np.int64)
+        van[lus] = deel[vlak_r[los]]
+        np.add.at(gat_deel, van, omtrek ** 2)
+    dicht = (opp_deel > 0) & (gat_deel < BIJNA_DICHT * opp_deel)
+    # Volume moet echt iets voorstellen: een bol heeft 0,094 keer oppervlak^1,5, een dubbel plaatje bijna 0.
+    dicht &= np.abs(vol_deel) > 1e-3 * opp_deel ** 1.5
+    uit = np.where(vol_deel[deel] < 0, ~draai, draai) & dicht[deel] & ~knoop
+    return uit
+
+
+def zet_naar_buiten(me):
+    """Draait de vlakken van binnenstebuiten(me) om, ter plekke. Aantal omgedraaide vlakken."""
+    fout = binnenstebuiten(me)
+    if fout.any():
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        bm.faces.ensure_lookup_table()
+        bmesh.ops.reverse_faces(bm, faces=[bm.faces[int(i)] for i in np.nonzero(fout)[0]])
+        bm.to_mesh(me)
+        bm.free()
+    return int(fout.sum())
+
+
+def zonder_scheef(m):
+    """m als plek, draaiing en schaal. Een gedraaid deel onder een ouder met ongelijke schaal staat scheef, en dat
+    past niet in een los object: Blender laat de scheefheid dan stil weg en de kopie kreeg een andere vorm."""
+    return Matrix.LocRotScale(*m.decompose())
+
+
 def _remesh(context, basis, naar, naam, voxel):
     """Nieuwe mesh: basis met een voxel remesh van deze maat, op de plek naar."""
     tijdelijk = bpy.data.objects.new(naam + "_cj_tmp", basis)
@@ -212,10 +335,17 @@ def dichte_kopie(context, delen, voxel, naam):
     """Gesloten kopie van alle delen samen: één voxel remesh, op de plek van het eerste deel. (object, foute randen);
     object is None als het niet gesloten werd. De kopie staat in de collecties van het eerste deel."""
     bron = delen[0]
-    naar = echte_matrix(bron)
+    echt = echte_matrix(bron)
+    naar = zonder_scheef(echt)
+    verschil = max(abs(echt[i][j] - naar[i][j]) for i in range(3) for j in range(3))
+    recht = verschil <= 1e-5 * max(abs(x) for x in echt.to_scale())
+    if recht:
+        naar = echt
     if len(delen) == 1:
         dg = context.evaluated_depsgraph_get()
         basis = bpy.data.meshes.new_from_object(bron.evaluated_get(dg))  # met de modifiers van het figuur
+        if not recht:
+            basis.transform(naar.inverted() @ echt)
         open_delen = [basis.copy()] if not is_gesloten(basis)[0] else []  # vóór het dichten, voor de schil
         dicht_mesh(basis)  # een STL van een modelsite heeft vaak een gaatje (zie MIN_MAAT)
     else:
@@ -228,8 +358,13 @@ def dichte_kopie(context, delen, voxel, naam):
             if is_gesloten(m)[0]:
                 bpy.data.meshes.remove(m)
                 continue
-            m.transform(terug @ echte_matrix(o))
+            om = terug @ echte_matrix(o)
+            m.transform(om)
+            if om.determinant() < 0:  # gespiegeld deel: anders gaat de schil naar buiten
+                m.flip_normals()
             open_delen.append(m)
+    for m in open_delen:
+        zet_naar_buiten(m)
     # #1182: de remesh rekent in de eigen eenheden van het object. Een Mixamo-FBX staat onder een rig met schaal 0,01,
     # dus zonder deze deling werd de voxel 100 keer te fijn (en de melding "Voxel raised to" 100 keer te groot).
     schaal_obj = max(abs(x) for x in naar.to_scale()) or 1.0
@@ -287,6 +422,56 @@ def delen_tekst(mee, buiten):
     return t
 
 
+def in_elkaar(ob):
+    """Aantal dichte lichamen in de mesh dat door een ander lichaam heen steekt (0: geen).
+
+    Een figuur uit losse dichte onderdelen (arm in de romp gestoken) heeft geen foute randen, dus Check mesh zei
+    "watertight". Maar binnenin lopen de wanden door, en dan gaf Place joint op dikke plekken "Too thin". Make
+    watertight maakt er een lichaam van; daarom wijst Check mesh daar dan naar. Gaat over de geëvalueerde mesh."""
+    ob_e = ob.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    me = ob_e.to_mesh()
+    try:
+        if not me.polygons:
+            return 0
+        rand = np.empty(len(me.edges) * 2, dtype=np.int32)
+        me.edges.foreach_get("vertices", rand)
+        lab = _labels(len(me.vertices), rand[0::2], rand[1::2])
+        eerste = np.empty(len(me.loops), dtype=np.int32)
+        me.loops.foreach_get("vertex_index", eerste)
+        start = np.empty(len(me.polygons), dtype=np.int32)
+        me.polygons.foreach_get("loop_start", start)
+        van = lab[eerste[start]]  # lichaam per vlak
+        if (van == van[0]).all():
+            return 0
+        boom = BVHTree.FromPolygons([v.co for v in me.vertices], [p.vertices[:] for p in me.polygons])
+        paren = np.array(boom.overlap(boom), dtype=np.int64).reshape(-1, 2)
+        a, b = van[paren[:, 0]], van[paren[:, 1]]
+        return len(np.unique(a[a != b]))
+    finally:
+        ob_e.to_mesh_clear()
+
+
+IN_ELKAAR = " This mesh is {n} solid parts that run through each other: click Make watertight to join them, then try again."
+
+
+def noot_in_elkaar(ob):
+    """Extra zin bij "Too thin" als dat de oorzaak kan zijn, anders leeg. Zet dan ook de knop Make watertight klaar."""
+    n = in_elkaar(ob)
+    if not n:
+        return ""
+    ob["cj_gesloten"], ob["cj_in_elkaar"] = False, n
+    return IN_ELKAAR.format(n=n)
+
+
+def open_tekst(me, fout):
+    """Waarom een mesh niet dicht is, voor Check mesh en Place joint."""
+    if len(me.polygons) == 0:
+        return "it has no faces"
+    if fout == 0:
+        return "its faces point inward"
+    return f"{fout} edges without exactly 2 faces"
+
+
 def gespiegeld(ob):
     """True als het object een negatieve schaal heeft (een oneven aantal assen gespiegeld)."""
     return ob.matrix_world.to_3x3().determinant() < 0
@@ -323,12 +508,17 @@ class CLICK_JOINTS_OT_controleer(bpy.types.Operator):
     def execute(self, context):
         ob = context.active_object
         ok, fout = is_gesloten(ob)
-        ob["cj_gesloten"] = ok
-        if ok:
+        n = in_elkaar(ob) if ok else 0
+        ob["cj_gesloten"] = ok and not n
+        ob["cj_in_elkaar"] = n
+        if n:
+            self.report({"WARNING"}, f"{ob.name} has no holes, but it is {n} solid parts that run through each other. "
+                                     "Use Make watertight to join them into one, or many spots come out Too thin.")
+        elif ok:
             self.report({"INFO"}, f"{ob.name} is watertight")
         else:
-            self.report({"WARNING"}, f"{ob.name} is not watertight: {fout} edges without exactly 2 faces. "
-                                     "Use Make watertight.")
+            self.report({"WARNING"}, f"{ob.name} is not watertight: {open_tekst(ob.data, fout)}. "
+                                     + ("Pick a mesh with faces." if not ob.data.polygons else "Use Make watertight."))
         return {"FINISHED"}
 
 
@@ -345,6 +535,9 @@ class CLICK_JOINTS_OT_maak_gesloten(bpy.types.Operator):
     def execute(self, context):
         bron = context.active_object
         inst = context.scene.click_joints
+        if not bron.evaluated_get(context.evaluated_depsgraph_get()).data.polygons:
+            self.report({"ERROR"}, f"{bron.name} has no faces, so there is nothing to make watertight. Select your figure.")
+            return {"CANCELLED"}
         # Issue 675: haar, kleren en ogen op dezelfde rig (of de andere geselecteerde meshes) gaan mee in één dichte
         # mesh. Eén mesh: precies zoals voor 675.
         mee, buiten = figuur_delen(context, bron)

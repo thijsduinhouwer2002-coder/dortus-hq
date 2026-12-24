@@ -8,6 +8,7 @@ import zipfile
 from xml.sax.saxutils import escape
 
 import bpy
+import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.geometry import tessellate_polygon
 
@@ -126,3 +127,22 @@ def schrijf(ob, pad, schaal):
         z.writestr("_rels/.rels", RELS)
         z.writestr("3D/3dmodel.model", model_xml(ob.name, punten, lijst))
     return len(lijst)
+
+
+def schrijf_stl(ob, pad, schaal):
+    """Schrijft één deel als binaire STL naar `pad`, met dezelfde driehoeken als de 3MF. Geeft het aantal terug.
+
+    De STL-export van Blender verdeelt elk vlak los van zijn buren: bij de n-hoeken uit de Boolean kregen twee vlakken
+    soms dezelfde diagonaal, en dan lopen er vier driehoeken op één rand ("non-manifold edges" in een slicer)."""
+    punten, lijst = driehoeken(ob, schaal)
+    t = np.array(lijst, dtype=np.int64).reshape(-1, 3)
+    hoek = np.array(punten, dtype=np.float32).reshape(-1, 3)[t]
+    n = np.cross((hoek[:, 1] - hoek[:, 0]).astype(np.float64), (hoek[:, 2] - hoek[:, 0]).astype(np.float64))
+    lang = np.linalg.norm(n, axis=1, keepdims=True)
+    uit = np.zeros(len(t), dtype=[("n", "<f4", 3), ("hoek", "<f4", (3, 3)), ("attr", "<u2")])
+    uit["n"] = np.divide(n, lang, out=np.zeros_like(n), where=lang > 0)
+    uit["hoek"] = hoek
+    with open(pad, "wb") as f:
+        f.write(b"Click Joints, millimeters".ljust(80, b" ") + len(t).to_bytes(4, "little"))
+        f.write(uit.tobytes())
+    return len(t)
