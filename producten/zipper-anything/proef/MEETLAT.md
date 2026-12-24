@@ -23,3 +23,4 @@ Ook nee, zonder keurder: geen rits, een vastloper, het origineel veranderd, of l
 Uit Objaverse (modellen van anderen, met naam per soort), getrokken door `kies.py` met een vast lotnummer. Per tien: 5 figuren, 3 dieren, 2 dingen, zoals de vorige tien.
 Vooraf eruit, op een plaatje van het origineel, met de reden erbij en voordat er een rits op zit: een hele scene of meer losse voorwerpen, een model dat zonder rits al kapot is, of iets dat niet is wat de naam zegt. Verder niets. Moeilijk is geen reden.
 Oefenmodellen (om op te bouwen) komen nooit in een toets.
+Ook eruit, door het script zelf en nog voor iemand kijkt: minder dan 500 of meer dan 400.000 vlakken, of meer dan 60 losse delen. Zware modellen krijgen een eigen proef op tijd.

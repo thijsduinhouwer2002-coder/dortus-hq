@@ -434,19 +434,25 @@ def nearest(route, co, chunk=20000):
     ab2 = np.maximum((ab * ab).sum(1), 1e-30)
     place = np.empty(len(co))
     dist = np.empty(len(co))
+    far2 = np.inf if route.half is None else (6 * float(np.max(route.half))) ** 2
     for k in range(0, len(co), chunk):
         c = co[k:k + chunk]
         d2 = ((c[:, None, :] - p[None, ::4, :]) ** 2).sum(2)         # rough
         j = d2.argmin(1) * 4
         best = np.full(len(c), np.inf)
         where = np.zeros(len(c))
+        rough = d2[np.arange(len(c)), j // 4]
+        best[:], where[:] = rough, np.minimum(j, len(p) - 1)
+        close = np.nonzero(rough < far2)[0]                           # the rest of the model does not move
+        c, j, top, spot = c[close], j[close], np.full(len(close), np.inf), np.zeros(len(close))
         for off in range(-5, 5):                                      # exact, nearby
             i = np.clip(j + off, 0, len(a) - 1)
             f = np.clip(((c - a[i]) * ab[i]).sum(1) / ab2[i], 0, 1)
             q = a[i] + ab[i] * f[:, None]
             d = ((c - q) ** 2).sum(1)
-            hit = d < best
-            best[hit], where[hit] = d[hit], (i + f)[hit]
+            hit = d < top
+            top[hit], spot[hit] = d[hit], (i + f)[hit]
+        best[close], where[close] = top, spot
         place[k:k + chunk], dist[k:k + chunk] = where, np.sqrt(best)
     return place, dist
 

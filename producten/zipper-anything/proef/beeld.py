@@ -44,10 +44,12 @@ def toneel(lo, hi):
     s = bpy.context.scene
     diag, mid = float(np.linalg.norm(hi - lo)), Vector((lo + hi) / 2)
     r = s.render
-    r.engine, s.cycles.samples, s.cycles.device, s.cycles.use_denoising = "CYCLES", 20, "CPU", True
+    r.engine, s.cycles.samples, s.cycles.device, s.cycles.use_denoising = "CYCLES", int(os.environ.get("SAMPLES", "20")), "CPU", True
     s.cycles.max_bounces = 4
     r.threads_mode, r.threads = "FIXED", int(os.environ.get("DRADEN", "1"))
-    r.resolution_x = r.resolution_y = 640
+    if alleen_origineel:
+        s.cycles.samples = 8
+    r.resolution_x = r.resolution_y = 320 if alleen_origineel else int(os.environ.get("MAAT", "640"))
     r.resolution_percentage = 100
     r.image_settings.file_format, r.image_settings.quality = "JPEG", 90
     s.view_settings.view_transform = "AgX"

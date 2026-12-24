@@ -167,7 +167,16 @@ def build(source, route, look, name, bvh):
     try:
         if source is not None:
             mats = max(1, len(source.materials))
-            uvs = fabric(bm, source, route, look, bvh, parts, mats)
+            near, rest = set_aside(source, route, look["width"])
+            try:
+                uvs = fabric(bm, near, route, look, bvh, parts, mats)
+                if rest is not None:
+                    put_back(bm, rest, route, parts)
+            finally:
+                for temp in (near, rest):
+                    if temp is not None and temp != source:
+                        bpy.data.meshes.remove(temp)
+            uvs = bm.loops.layers.uv.active or uvs
         else:
             uvs = bm.loops.layers.uv.new("UVMap")
         add = point_maker(bm, route, look["follow"])
@@ -186,6 +195,61 @@ def build(source, route, look, name, bvh):
     write(mesh, parts, look["follow"])
     old_shading(mesh)
     return mesh
+
+
+BIG = 30000          # from this many faces on, the part that never moves is left alone
+
+
+def set_aside(source, route, width):
+    """(piece around the zipper, the rest or None). A scan has most of its faces far away from the zipper."""
+    if len(source.polygons) < BIG:
+        return source, None
+    co = np.empty(len(source.vertices) * 3)
+    source.vertices.foreach_get("co", co)
+    _place, dist = rt.nearest(route, co.reshape(-1, 3))
+    first, corner = np.empty(len(source.polygons), np.int32), np.empty(len(source.loops), np.int32)
+    source.polygons.foreach_get("loop_start", first)
+    source.loops.foreach_get("vertex_index", corner)
+    # everything the fabric reaches along a round model, and a good margin
+    near = np.minimum.reduceat(dist[corner], first) < (REACH + 0.6) * max(width, 1.0) * float(route.half.max())
+    if near.sum() > 0.75 * len(near) or not near.any():
+        return source, None
+    had = NORMALS in source.attributes
+    if not had:
+        value = np.empty(len(source.loops) * 3, np.float32)
+        source.corner_normals.foreach_get("vector", value)
+        source.attributes.new(NORMALS, "FLOAT_VECTOR", "CORNER").data.foreach_set("vector", value)
+    out = []
+    for drop in (~near, near):
+        bm = bmesh.new()
+        try:
+            bm.from_mesh(source)
+            bm.faces.ensure_lookup_table()
+            bmesh.ops.delete(bm, geom=[bm.faces[i] for i in np.nonzero(drop)[0]], context="FACES")
+            me = source.copy()
+            bm.to_mesh(me)
+        finally:
+            bm.free()
+        out.append(me)
+    if not had:
+        source.attributes.remove(source.attributes[NORMALS])
+    return out
+
+
+def put_back(bm, rest, route, parts):
+    """The faces that were set aside, with points that never move."""
+    bm.from_mesh(rest)
+    n = len(rest.vertices)
+    co = np.empty(n * 3)
+    rest.vertices.foreach_get("co", co)
+    still = {k: np.zeros((n,) + v.shape[1:], v.dtype) for k, v in parts[0].items()}
+    still["co"] = co.reshape(-1, 3)
+    still["kind"][:] = FABRIC
+    still["side"][:] = 1.0
+    still["s"][:] = route.length
+    for key, value in (("nrm", route.n), ("tan", route.t), ("fwd", route.fwd), ("cen", route.p)):
+        still[key][:] = value[-1]
+    parts.append(still)
 
 
 def point_maker(bm, route, follow):
@@ -514,9 +578,13 @@ def unfold(bm, pairs, spot, data, free, reach):
                 np.minimum.at(part, a, low)
                 np.minimum.at(part, b, low)
                 part = part[part]
-            tree = KDTree(n)
-            for i, x in enumerate(co[first]):
-                tree.insert(x, i)
+            # only what lies near the moving skin, a scan has far more points than that
+            spots, mine = co[first], np.unique(tri)
+            low, high = co[mine].min(0) - reach, co[mine].max(0) + reach
+            close = np.nonzero(((spots > low) & (spots < high)).all(1))[0]
+            tree = KDTree(len(close))
+            for i in close:
+                tree.insert(spots[i], int(i))
             tree.balance()
         for i in np.nonzero(near > 0.02)[0]:
             if part[i] not in apart and any(part[k] != part[i] for _x, k, _d in tree.find_range(co[first[i]], reach)):

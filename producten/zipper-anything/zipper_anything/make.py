@@ -9,7 +9,7 @@ from mathutils.bvhtree import BVHTree
 from mathutils.kdtree import KDTree
 from mathutils.interpolate import poly_3d_calc
 
-from . import hardware, nodes, route as rt, shell
+from . import filling, hardware, nodes, place as spot_finder, route as rt, shell
 
 TAG = "uz_result"         # on a result: name of the original
 INSIDE = "uz_inside"
@@ -320,6 +320,22 @@ def hollow(bvh, route, med):
     return count > 0 and thin > 0.5 * count
 
 
+def closed_in(bvh, route, med):
+    """True for a barrel or a hollow egg: a thin wall, but nobody can look in, so a body inside is fine."""
+    way = 1 - 2 * (np.arange(26) + 0.5) / 26
+    turn = (np.arange(26) + 0.5) * np.pi * (1 + 5 ** 0.5)
+    ways = [Vector((np.cos(a) * np.sqrt(1 - z * z), np.sin(a) * np.sqrt(1 - z * z), z)) for a, z in zip(turn, way)]
+    good = count = 0
+    for i in range(20, len(route.p) - 19, 40):
+        hit = bvh.ray_cast(Vector(route.p[i] + route.n[i] * med * 0.3), Vector(-route.n[i]), med)
+        if hit[0] is None:
+            continue
+        count += 1
+        middle = hit[0] - Vector(route.n[i]) * med * 0.7
+        good += sum(bvh.ray_cast(middle, w)[0] is not None for w in ways) >= 25
+    return count > 0 and good >= 0.75 * count
+
+
 def clear_out(mesh, bvh, route, width, other):
     """Take away what sits hidden right behind the opening, such as a second wall or the back of an eye.
 
@@ -447,9 +463,33 @@ def clean_attributes(mesh):
             mesh.attributes.remove(a)
 
 
+def seen_line(context, obj, look):
+    """The automatic line, found on the model as it stands now, for a model that is bent by bones."""
+    mesh, place = plain_mesh(obj, context.evaluated_depsgraph_get())
+    try:
+        part = rt.islands(mesh)
+        bvh, lo, hi = tree_of(mesh)
+        found = spot_finder.best(bvh, lo, hi, look["where"], front_of(mesh, lo, hi, look), look["width"], part)
+    finally:
+        bpy.data.meshes.remove(mesh)
+    return None if found is None else (found[0] + np.array(place), found[1])
+
+
+def front_of(mesh, lo, hi, look):
+    """The side to look at first."""
+    eye = look.get("eye")
+    if eye is None or rt.has_front(coords_of(mesh), lo, hi):
+        return "FRONT"
+    # no real front: take the side that the user is looking at
+    sides = {"FRONT": -eye[1], "BACK": eye[1], "RIGHT": eye[0], "LEFT": -eye[0]}
+    return max(sides, key=sides.get)
+
+
 def zip_up(context, obj, look=None, line=None):
     """Put a zipper on obj. line: optional (points, normals) in world space."""
     look = {**DEFAULTS, **(look or {})}
+    if line is None and bends(obj) and look["ends"] != "OPEN":
+        line = seen_line(context, obj, look)
     mesh, place, line = straight_mesh(context, obj, line)
     look["follow"] = bool(bends(obj))
     whole = None
@@ -469,13 +509,14 @@ def zip_up(context, obj, look=None, line=None):
             p, n = np.asarray(line[0], float) - np.array(place), np.asarray(line[1], float)
             route = rt.finish(bvh, p, n, lo, hi, 0.0, look["width"], top)
         else:
-            first, eye = "FRONT", look.get("eye")
-            if eye is not None and not rt.has_front(coords_of(mesh), lo, hi):
-                # no real front: take the side that the user is looking at
-                sides = {"FRONT": -eye[1], "BACK": eye[1], "RIGHT": eye[0], "LEFT": -eye[0]}
-                first = max(sides, key=sides.get)
-            p, n = rt.from_view(bvh, part, lo, hi, look["where"], first, rt.bulk(mesh), look.get("least", 1.0))
-            route = rt.finish(bvh, p, n, lo, hi, look["trim"], look["width"], top)
+            first = front_of(mesh, lo, hi, look)
+            found = None if top else spot_finder.best(bvh, lo, hi, look["where"], first, look["width"], part)
+            if found is not None:
+                p, n = found
+                route = rt.finish(bvh, p, n, lo, hi, 0.0, look["width"], top)
+            else:
+                p, n = rt.from_view(bvh, part, lo, hi, look["where"], first, rt.bulk(mesh), look.get("least", 1.0))
+                route = rt.finish(bvh, p, n, lo, hi, look["trim"], look["width"], top)
         if outward(mesh, bvh, (route.p, route.n)):
             mesh.flip_normals()
             shell.turn_shading(mesh)
@@ -493,11 +534,11 @@ def zip_up(context, obj, look=None, line=None):
         under = [part[bvh.find_nearest(Vector(x))[2]] for x in route.p[::6]]
         here = max(set(under), key=under.count)
         bowl = open_top(mesh, part, here, lo, hi)
-        if look["inside"] in {"COPY", "BALLS"} and not bowl and not look["follow"]:
+        if look["inside"] == "BALLS" and not bowl and not look["follow"]:
             whole = fused(mesh, bvh, route, look["width"], med)
         if look["inside"] in {"COPY", "BALLS"} and not bowl and clear_out(mesh, bvh, route, look["width"], part != here):
             bvh, _lo, _hi = tree_of(mesh)
-        if look["inside"] == "COPY" and (bowl or hollow(bvh, route, med)):
+        if look["inside"] == "COPY" and (bowl or hollow(bvh, route, med) and not closed_in(bvh, route, med)):
             look["inside"] = "THIN"
             look["told"].append("This model is hollow or has thin walls, so there is one plain layer behind the zipper. "
                                 "Set Inside to Empty if you don't want it")
@@ -516,7 +557,7 @@ def zip_up(context, obj, look=None, line=None):
         inner = None
         core, core_bvh = (mesh, bvh) if whole is None else (whole, tree_of(whole)[0])
         if look["inside"] in {"COPY", "THIN"}:
-            inner = shrunk_copy(core, core_bvh, route, look, med, obj.name + " Inside", look["inside"] == "THIN")
+            inner = filling.make(core, core_bvh, route, look, med, obj.name + " Inside", look["inside"] == "THIN")
             if inner is not None:
                 inner.location = place
                 bend_along(obj, inner)
