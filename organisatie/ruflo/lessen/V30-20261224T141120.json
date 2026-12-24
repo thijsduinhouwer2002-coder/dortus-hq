@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V30-20261224T141120",
+   "namespace": "dortus",
+   "value": "BlendKit: koppen met ## vallen weg in tekstblokken, gebruik bloksoort heading of vet; alleen het hoofdbeeld wordt vierkant gesneden, blokbeelden staan heel; SkinReady Lite is daar de gratis buur van Click Bind",
+   "tags": [
+    "V30"
+   ],
+   "createdAt": 1798121480837,
+   "updatedAt": 1798121480837
+  }
+ ]
+}
