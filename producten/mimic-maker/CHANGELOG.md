@@ -1,5 +1,6 @@
 # 1.1.2 (niet uitgebracht)
 - Werknaam: Props That Bite. De naam staat op één plek (`mimic_maker/naam.py`), omzetten gaat met `hernoem.py`.
+- Deze versie heeft ook de lift uit de laatste 1.1.1: een monster dat voorover leunt zakt niet meer door de vloer.
 - De volledige licentietekst (GPL 3.0) zit nu in de zip. Verder is de code gelijk aan 1.1.1.
 
 # 1.1.1 (niet uitgebracht)

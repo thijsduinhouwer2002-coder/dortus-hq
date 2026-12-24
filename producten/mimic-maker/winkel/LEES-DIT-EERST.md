@@ -58,7 +58,7 @@ Ik heb deze producten niet gekocht of geprobeerd. Het verschil komt van hun eige
 "Props That Bite" is een werknaam. Eerst heette het Mimic Maker, maar DAZ verkocht al 3D-animatiesoftware die Mimic heet. Het gewone woord "mimic" voor een kistmonster staat nog wel in de knoppen en de tekst. Of dat mag en of de nieuwe naam vrij is, heb ik niet door een jurist laten nakijken. Andere naam? Geef hem door, omzetten is één opdracht plus een nieuw eindbeeld voor de film.
 
 ## Wat is getest
-- **39 vaste modellen:** 32 goed, 7 matig, 0 fout. Gedaan door een aparte tester.
+- **39 vaste modellen:** 32 goed, 7 matig, 0 fout. Gedaan door een aparte tester. Versie 1.1.2 is daarna op 57 modellen nagelopen: niets gecrasht, alle bekken gelijk.
 - **12 nieuwe modellen van de jury:** 11 goed, de fiets mislukte met een melding.
 - **Godot 4.5:** openen, maat, kleuren, botten en alle acht bewegingen kloppen. De bek beweegt, zie `godot-bewijs.mp4`.
 - **Niet getest:** Unity, Unreal, en Blender op een echte Windows-pc of Mac.
