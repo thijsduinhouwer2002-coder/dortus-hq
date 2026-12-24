@@ -22,7 +22,7 @@ Referentie: referentie uit run 49653299805, commit b3e3ddd3d9c5538e4e6fe126d275c
 | 19-mens-paneel.png | gelijk | |
 | 19-mens-x.png | gelijk | |
 | 2-gewricht-x.png | gelijk | |
-| 20-testkaart.png | gelijk | |
+| 20-testkaart.png | 1 px (0.000%), ruis | |
 | 20d-testkaart-getal.png | 1 px (0.000%), ruis | |
 | 20h-testkaart-scharnier.png | gelijk | |
 | 3-kijkrichting-x.png | gelijk | |
@@ -31,7 +31,7 @@ Referentie: referentie uit run 49653299805, commit b3e3ddd3d9c5538e4e6fe126d275c
 | 30a-delen-voor-paneel.png | gelijk | |
 | 30a-delen-voor-x.png | gelijk | |
 | 4-material-preview-x.png | gelijk | |
-| 5-waaier-x.png | 28 px (0.001%), ruis | |
+| 5-waaier-x.png | gelijk | |
 | 6-rood-x.png | gelijk | |
 | 7-plat-x.png | gelijk | |
 | 8-winkel-x.png | gelijk | |
