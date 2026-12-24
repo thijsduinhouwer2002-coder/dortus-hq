@@ -75,7 +75,7 @@ Ochtendstand en eerste weekanalyse (run 46375592723): week 1 verkoop ($7,22, Sup
 Avondstand (run 46486822415): 0 verkopen, CYBER25 0, codes 0 van 30; gratis downloads +37 (499) na 0.1.3; eerste klik menu-pro 1 (GEZIEN). Issue #627 dicht: downloads gaan samen met YouTube (0,92), niet met mails.
 
 ## 2 dec 2026 08:50 NL, logboek van de Meter
-Ochtendstand (scorebord 06:37 UTC): 0 betaalde verkopen, 2e makerscopie (CJPDIGIPROD, 1 dec), dinsdag 11 kliks op koop-gumroad-pro en 0 verkopen, YouTube +1.315 (GEZIEN). #737 meet do 3 dec 09:00.
+Ochtendstand (scorebord 06:37 UTC): 0 betaalde verkopen, 2e makerscopie (CJP[code staat bij Thijs], 1 dec), dinsdag 11 kliks op koop-gumroad-pro en 0 verkopen, YouTube +1.315 (GEZIEN). #737 meet do 3 dec 09:00.
 
 ## 3 dec 2026 08:55 NL, logboek van de Meter
 Ochtendstand (scorebord 06:35 UTC): 0 betaalde verkopen sinds 26 nov; wo 23 bezoeken, 0 op /yt, 0 kliks; Shorts van wo 221 en 88 tegen 1.265 op di (GEZIEN). #737 klaar, voorstel als issue bij Bram.

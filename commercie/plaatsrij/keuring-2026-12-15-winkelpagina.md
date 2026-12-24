@@ -18,7 +18,7 @@ Akkoord: ja (na nakeuring, zie onderaan; eerste keuring was nee)
 ## Deel B: houdt het zich aan onze regels?
 | # | Bevinding | Feit of vermoeden | Zekerheid | Regel |
 |---|---|---|---|---|
-| B1 | Geen persoonsgegevens in de kaart: "Adressen staan bij Thijs". Klantnamen zijn openbare makersnamen (VTuber, kanaal). De codenamen CJEGOMIXER en CJBIGGIE staan in de openbare repo; dat zijn 100%-codes. Weet de hoofdchat of ze eenmalig zijn? Anders kan iemand ze gebruiken. | feit (codes staan erin), vermoeden (misbruik) | midden | regel 2 |
+| B1 | Geen persoonsgegevens in de kaart: "Adressen staan bij Thijs". Klantnamen zijn openbare makersnamen (VTuber, kanaal). De codenamen CJE[code staat bij Thijs] en CJB[code staat bij Thijs] staan in de openbare repo; dat zijn 100%-codes. Weet de hoofdchat of ze eenmalig zijn? Anders kan iemand ze gebruiken. | feit (codes staan erin), vermoeden (misbruik) | midden | regel 2 |
 | B2 | Elk cijfer heeft een bron (GEZIEN, DERDEN met link in het onderzoek). | feit | hoog | regel 5 |
 | B3 | Label "Rendered in Blender" blijft op beide r7-beelden. Geen AI-beeld. Geen bewering dat wij printten of dat het klikt. | feit | hoog | regel 5 |
 | B4 | Geen namen van concurrenten in de tekst. "Split add-ons ... nothing moves" is een algemene uitspraak; CatPin en Cleave schrijven het zelf, maar niet elke split-tool is bekend. | vermoeden | laag | regel 5 |
@@ -53,7 +53,7 @@ C (r7, beide maten) en B (volgorde Gumroad) hebben geen moet-punten: die mag de 
 - A6: op Gumroad en Superhive "(or at 90, 115 or 135 degrees)" in "What you get" gelijk trekken met de nieuwe zin, bijv. "(135 when the rig sets no limit; 90, 115 or 135 when you place a hinge by hand)".
 - B4: "Most split add-ons" in plaats van "Split add-ons".
 - C3 en C4: de foto-zin met "もし" en zonder tweede "嬉しい"; opening mail 2 "Click Joints Pro".
-- B1: nagaan of CJEGOMIXER en CJBIGGIE eenmalig zijn; zo niet, uit de openbare kaart halen.
+- B1: nagaan of CJE[code staat bij Thijs] en CJB[code staat bij Thijs] eenmalig zijn; zo niet, uit de openbare kaart halen.
 
 ## Nakeuring (alleen de moet-punten), di 15 dec 2026, Daan
 | Moet | Opgelost? | Wat ik zag |
@@ -62,7 +62,7 @@ C (r7, beide maten) en B (volgorde Gumroad) hebben geen moet-punten: die mag de 
 | 2 VRChat (A5) | ja | "A good fit": "VRChat too (tested on our own figure, not yet on a BOOTH avatar)", gelijk aan de Gumroad-FAQ. |
 | 3 gratis code (A9) | ja | mail 1 en 2: "無料コードでお受け取りいただいたことも、レビューに一言添えていただけると助かります。" Mail 3: "It helps if you mention you got it with a free code." Beleefd, geen druk, geen beloning. |
 
-Ook gezien (kan-punten): pil 2 is nu "No limit in your rig? 0° to 135°" op beide r7-beelden. Het verschil met r6 zit weer alleen in het vak met de pillen (Pillow, beide maten). Leesbaar op 670 breed. "Most split add-ons" staat erin. De fotozin heeft nu "もし印刷されていたら" en 嬉しい staat er niet meer dubbel in. Mail 2 opent met "Click Joints Pro". A6 staat in blok E. CJBIGGIE staat niet meer in de kaart.
+Ook gezien (kan-punten): pil 2 is nu "No limit in your rig? 0° to 135°" op beide r7-beelden. Het verschil met r6 zit weer alleen in het vak met de pillen (Pillow, beide maten). Leesbaar op 670 breed. "Most split add-ons" staat erin. De fotozin heeft nu "もし印刷されていたら" en 嬉しい staat er niet meer dubbel in. Mail 2 opent met "Click Joints Pro". A6 staat in blok E. CJB[code staat bij Thijs] staat niet meer in de kaart.
 
 Cijfers na nakeuring: beeld C 8, volgorde B 8, tekst A 8, mails D 8. Geen moet-punten meer open.
 **Akkoord: ja.** De hoofdchat mag C, B en A plaatsen en de mails volgens de timing in blok D versturen.

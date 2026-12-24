@@ -43,7 +43,7 @@ Voor: di 1 dec, hele dag (laatste saledag). Na: wo 2 dec hele dag plus do 3 dec 
 | Printables en Thingiverse | 0 met verwijzer | 0 | onbekend | onbekend | | | 0 | 0 |
 | Zoekmachine | 3 (bing) | 1 (duckduckgo) + 0 | onbekend | onbekend | | | 0 | 0 |
 | Direct of zonder verwijzer (ook YouTube-app en Extensions) | 32 | 22 + 2 | menu-pro en naar-pro 0 | 0 | | | 0 | 0 |
-| **Hele site** | **36** | **23 + 2** | **0** | **0** | **11** | **0** | **0 betaald** (1 gratis makerscopie, CJPDIGIPROD) | **0** (Gumroad en Superhive) |
+| **Hele site** | **36** | **23 + 2** | **0** | **0** | **11** | **0** | **0 betaald** (1 gratis makerscopie, CJP[code staat bij Thijs]) | **0** (Gumroad en Superhive) |
 
 Kliks op gratis: di 3 (gratis-extensions), wo 0, do 0 (GEZIEN). Op /click-joints: di 10, wo 8, do 1 (GEZIEN). YouTube erbij in een dag: di op wo +1.315, wo op do +424 (GEZIEN, uitgerekend uit de RSS-tellers per video). De Short van di 1 dec 12:00 (wnbd8g0cFg8) staat op 1.265; de twee van wo 2 dec op 221 (kZ2sTZCJ4fk) en 88 (EXUnYa1Bvvk); alle drie linken naar dortus.com/yt (GEZIEN, RSS-beschrijving). De Gumroad-kassa achter de knop werkt: optie Personal bestaat, $19 (GEZIEN, curl 08:50).
 

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D100-20261224T070059",
+   "namespace": "dortus",
+   "value": "Een vraag om een proefprint hoort meteen gewicht, tijd en wat de tester terugkrijgt te noemen; meet dat per los deel uit de STL (passtuk 0.4: 11 g, 27 tot 51 min GOK) en haal klingen uit gratis-zwaard/stl, niet uit testpakket/stl.",
+   "tags": [
+    "D100"
+   ],
+   "createdAt": 1798095661001,
+   "updatedAt": 1798095661001
+  }
+ ]
+}

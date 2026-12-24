@@ -4,7 +4,7 @@ STATUS: CONCEPT, GEKEURD 18 dec (aparte keurder: nee met 4 moet, verwerkt; nakeu
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch.
 
 - Draad: `自キャラのフィギュアについて` (Japans), vanaf thijs@dortus.com. Adres staat bij Thijs.
-- Wat we weten: gamemaker, print al figuren van eigen personages (eigen video, GEZIEN, `commercie/plaatsrij/2026-12-13-outreach-ronde14-17.md` mail 10); zijn personage is al per gewricht gesplitst; gaf eerder zelf gemaakte gewrichten op (zijn mail 15 dec, `commercie/antwoorden/2026-12-15-egomixer-ja.md`). Studio via CJEGOMIXER, verzilverd 15 dec 09:16 NL. Of het een VRoid- of VRM-model is: onbekend, daarom staat dat als voorwaarde in de vraag. Laatste contact: 15 dec 10:09 updatemail van ons; testersmail C6 gepland 18 dec 00:20 NL.
+- Wat we weten: gamemaker, print al figuren van eigen personages (eigen video, GEZIEN, `commercie/plaatsrij/2026-12-13-outreach-ronde14-17.md` mail 10); zijn personage is al per gewricht gesplitst; gaf eerder zelf gemaakte gewrichten op (zijn mail 15 dec, `commercie/antwoorden/2026-12-15-egomixer-ja.md`). Studio via CJE[code staat bij Thijs], verzilverd 15 dec 09:16 NL. Of het een VRoid- of VRM-model is: onbekend, daarom staat dat als voorwaarde in de vraag. Laatste contact: 15 dec 10:09 updatemail van ons; testersmail C6 gepland 18 dec 00:20 NL.
 - Taal: de opdracht zegt Engels; deze draad is Japans. Daarom Engels als bron en hieronder een Japanse versie met Nederlandse terugvertaling. Verstuur de Japanse.
 - Invullen bij versturen: `[VERSIE]`.
 - Niet noemen: dat het klikt of past, dat wij printten, v1.3, geld, affiliate, de video (die staat vrij, zonder voorwaarden).

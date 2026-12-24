@@ -4,7 +4,7 @@ Aanleiding: in commercie/antwoorden/2026-12-15-egomixer-ja.md (verstuurd 15 dec 
 Feiten met bron:
 - Opening kom 0,98 van de kogel in plaats van 0,85, na de eerste klantprint waarbij de kogels er niet in gingen; nek dikker bij dezelfde kogelmaat waar de wand het toelaat (producten/blender-gewrichten/CHANGELOG.md kop 0.1.13; winkel/plak-1.2.28.md).
 - Knop "Fit test: ball opening": drie proefgewrichten op 96, 98 en 100 procent (betaald/testkaart.py, OPENINGEN). De operator heet "Fit test strip".
-- Code CJEGOMIXER: 100%, alleen optie "Studio (commercial licence, up to 5 people)". curl 15 dec 07:42 UTC: nog valid true voor die optie (GEZIEN), dus waarschijnlijk nog niet opgehaald; de mail dekt beide gevallen.
+- Code CJE[code staat bij Thijs]: 100%, alleen optie "Studio (commercial licence, up to 5 people)". curl 15 dec 07:42 UTC: nog valid true voor die optie (GEZIEN), dus waarschijnlijk nog niet opgehaald; de mail dekt beide gevallen.
 - Alleen in Blender getest, niet geprint (plak-1.2.28.md).
 Niet noemen: dat het klikt, dat wij printten, v1.3, geld, affiliate, voorwaarden aan de video.
 
@@ -20,7 +20,7 @@ Niet noemen: dat het klikt, dat wij printten, v1.3, geld, affiliate, voorwaarden
 入手方法は次のとおりです。
 ・すでにダウンロード済みの場合：Gumroad のライブラリ（購入時のメールにあるリンク）に新しいバージョンが入っています。
 ・まだの場合：前回のリンクを開き、「Studio (commercial licence, up to 5 people)」を選んで手続きしていただくと、最新版が届きます。
-https://duinhouwer8.gumroad.com/l/click-joints-pro/CJEGOMIXER
+https://duinhouwer8.gumroad.com/l/click-joints-pro/CJE[code staat bij Thijs]
 
 本番のパーツをプリントする前に、まず Pro の Fit test をおすすめします。関節の種類を Ball にすると、Clearance の下に新しい「Fit test: ball opening」ボタンが表示され、入口 96%、98%、100% の小さなテスト用関節を作れます。プリントして、手で押し込めてしっかり止まるものの数値を「Opening」に設定してください。
 
@@ -47,4 +47,4 @@ Met vriendelijke groet,
 Thijs (Dortus)
 
 ## Keuring 15 dec (aparte keurder, één keuring voor hakua, egomixer en jim)
-Akkoord: nee, met M1 (首 wordt 球を支える軸（ネック）). Verwerkt letterlijk. Kan K1 (echte knopnaam, Ball, Clearance, Opening instellen) en K2 (購入時のメールにあるリンク) verwerkt. Gecontroleerd: curl 15 dec CJEGOMIXER valid alleen voor Studio; Pro-pagina toont nog 1.2.27, dus niet versturen voor 1.2.28 live staat.
+Akkoord: nee, met M1 (首 wordt 球を支える軸（ネック）). Verwerkt letterlijk. Kan K1 (echte knopnaam, Ball, Clearance, Opening instellen) en K2 (購入時のメールにあるリンク) verwerkt. Gecontroleerd: curl 15 dec CJE[code staat bij Thijs] valid alleen voor Studio; Pro-pagina toont nog 1.2.27, dus niet versturen voor 1.2.28 live staat.

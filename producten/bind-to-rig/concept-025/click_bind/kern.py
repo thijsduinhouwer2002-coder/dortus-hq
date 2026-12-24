@@ -354,7 +354,7 @@ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=T
     r["ouders"] = [p for p in [_bewaren.oude_ouder(o, arm, x, objs) for (o, _), x in zip(klaar, weg)] if p]
     op_socket, gewist = set(), set()
     for (obj, Wo), w, x in zip(klaar, oud, weg):
-        vast = _bewaren.vast_op(obj, w, sockets, hoogte)
+        vast = _bewaren.vast_op(obj, w, sockets)
         for p in vast.values():
             Wo[p] = 0
         gebruikt |= Wo.max(axis=0) > 1e-4
@@ -362,11 +362,14 @@ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=T
         op_socket |= set(vast)
         gewist |= _bewaren.ruim(obj, w, skip, vast)
         obj.data[_bewaren.EIGEN] = _bewaren.afdruk(_bewaren.lees(obj, alle))
-        mwc = obj.matrix_world.copy()
-        obj.parent = arm
-        obj.parent_type, obj.parent_bone = "OBJECT", ""  # a mesh parented to a bone would move twice
-        obj.matrix_parent_inverse = arm.matrix_world.inverted()
-        obj.matrix_world = mwc
+        if obj.parent != arm or obj.parent_type != "OBJECT":
+            # only if needed: on a rotated rig this moves the mesh by a rounding error, and then binding again gives
+            # slightly different weights
+            mwc = obj.matrix_world.copy()
+            obj.parent = arm
+            obj.parent_type, obj.parent_bone = "OBJECT", ""  # a mesh parented to a bone would move twice
+            obj.matrix_parent_inverse = arm.matrix_world.inverted()
+            obj.matrix_world = mwc
         _bewaren.modifier(obj, arm, x)
 
     r["op_socket"], r["hulp_gewist"] = sorted(op_socket), sorted(gewist)

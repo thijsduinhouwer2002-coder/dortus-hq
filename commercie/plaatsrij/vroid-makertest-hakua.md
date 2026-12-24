@@ -4,7 +4,7 @@ STATUS: CONCEPT, GEKEURD 18 dec (aparte keurder: nee met 4 moet, verwerkt; nakeu
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch.
 
 - Draad: `A2Lでハクアさんのフィギュアを` (Japans), vanaf thijs@dortus.com. Adres staat bij Thijs.
-- Wat we weten: nieuwe VTuber, heeft een Bambu A2L (eigen video, GEZIEN, `commercie/plaatsrij/2026-12-13-outreach-ronde14-17.md` mail 8). Pro Personal via CJHAKUA, verzilverd 15 dec 16:20 NL. Wil alles zelf doen: model, print, in elkaar zetten (`commercie/antwoorden/2026-12-14-hakua-zelf.md`). Welk programma ze voor het model gebruikt: onbekend (wij wezen op VRoid Studio). Laatste contact: haar mail 15 dec 16:42 NL; testersmail C7 gepland 18 dec 04:40 NL.
+- Wat we weten: nieuwe VTuber, heeft een Bambu A2L (eigen video, GEZIEN, `commercie/plaatsrij/2026-12-13-outreach-ronde14-17.md` mail 8). Pro Personal via CJH[code staat bij Thijs], verzilverd 15 dec 16:20 NL. Wil alles zelf doen: model, print, in elkaar zetten (`commercie/antwoorden/2026-12-14-hakua-zelf.md`). Welk programma ze voor het model gebruikt: onbekend (wij wezen op VRoid Studio). Laatste contact: haar mail 15 dec 16:42 NL; testersmail C7 gepland 18 dec 04:40 NL.
 - Omdat zij toch print: de print blijft haar eigen keuze; de test vraagt alleen de slicer.
 - Taal: Engels als bron, Japanse versie versturen, Nederlandse terugvertaling voor de keurder.
 - Invullen bij versturen: `[VERSIE]`.

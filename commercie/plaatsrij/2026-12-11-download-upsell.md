@@ -15,7 +15,7 @@ STATUS: GEKEURD; GEPLAATST 11 dec 09:01 op Gumroad click-joints-free (beide "Cha
 Picture your whole character as a figure you can pose: Click Joints Pro reads your rig and places the joints and hinges for you. Get Pro ($19 once): {LINK}
 Not sure it works on your character? Email your rigged model to thijs@dortus.com with the subject "Pro demo" and we'll send you pictures of Pro on your own figure, free.
 ```
-Geen kortingscode: CJTHANKS25 is één keer bruikbaar en is het bedankje voor één koper (`geplaatst.md` 10 dec 18:50), dus niet voor iedereen.
+Geen kortingscode: CJT[code staat bij Thijs] is één keer bruikbaar en is het bedankje voor één koper (`geplaatst.md` 10 dec 18:50), dus niet voor iedereen.
 
 ## Waar (hoofdchat plaatst)
 1. **Gumroad, `click-joints-free`, Receipt, Custom message:** vervang de oude Pro-zin van 27 nov door de twee regels hierboven, met `{LINK}` = `https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=gumroad-download&utm_medium=receipt`. De vraag om feedback en de review op Blender Extensions laten staan. Staat er nog een verlopen CYBER25- of saleregel in de bon: die weg.

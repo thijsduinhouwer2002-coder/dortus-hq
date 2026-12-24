@@ -2,7 +2,7 @@
 
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch.
 
-Context: Jim kreeg 12 dec 06:42 code CJTOYBOXJIM (gratis Pro) en zei dat hij foto's en feedback wil delen. Thijs 12 dec: "vraag jim maar om een print". Antwoord in de bestaande draad "Your character IP as a poseable figure?", vanaf thijs@dortus.com.
+Context: Jim kreeg 12 dec 06:42 code CJT[code staat bij Thijs] (gratis Pro) en zei dat hij foto's en feedback wil delen. Thijs 12 dec: "vraag jim maar om een print". Antwoord in de bestaande draad "Your character IP as a poseable figure?", vanaf thijs@dortus.com.
 
 STATUS: GEKEURD (aparte keurder 12 dec, akkoord, kan-punt 1 verwerkt)
 

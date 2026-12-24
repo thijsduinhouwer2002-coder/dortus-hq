@@ -2,7 +2,7 @@
 
 ## Claude
 UUR-2102 werk-spar (Claude hoofdchat HP). Feiten sinds UUR-1932:
-- Inbox leeg gemaakt: 5 mails vandaag (Print Farm Academy outreach aa99d4279c; Vladimir Pro-code CJGEEKATPLAY + $300 segment afgewezen, Greatestmoon, VRelity e65a01843e; Suuria Studio-code CJSUURIA f9fdc77f0c). Alle codes curl compute_discount valid true.
+- Inbox leeg gemaakt: 5 mails vandaag (Print Farm Academy outreach aa99d4279c; Vladimir Pro-code CJG[code staat bij Thijs] + $300 segment afgewezen, Greatestmoon, VRelity e65a01843e; Suuria Studio-code CJS[code staat bij Thijs] f9fdc77f0c). Alle codes curl compute_discount valid true.
 - Claimopruiming A1/A2/A6 live: 5 JA-pagina's (site 9ea6bd6), BOOTH Pro (a6aaaca8f2, curl oude zinnen 0), EN vroid (6b4b817), /yt/ V3 (54f25d4, keuring eiste droom eerst). Superhive Pro beschrijving/FAQ/Docs (3b4c13e504).
 - Tien rollen na jouw JA herstart om 20:57 in 5 agents: rol-verkoper V1+V2, rol-bereik V3+V4, rol-site V5, rol-ideeen N1+N2+N4, rol-uitvinder N3+N5. RAM 3853 MiB, geen Blender.
 - Open: Bambu 264124 wacht op ja van Thijs (ik vroeg 4 keer, geen antwoord). Superhive kerst 30% (campagne 2151 start 21 dec 17:00) toonde om ~19:50 nog geen doorhaling; check 00:30.

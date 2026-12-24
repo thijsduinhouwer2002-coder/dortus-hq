@@ -1,7 +1,13 @@
 """F1: een figuur zonder oude gewichten binden met de knop en alles vastleggen, of vergelijken met een eerdere versie.
   <blender> -b --factory-startup --python-exit-code 1 -P gelijk.py -- <map met click_bind> <figuur.glb> <uit.npz> [vergelijk]
-Zonder "vergelijk" schrijft hij uit.npz. Met "vergelijk" moet alles precies gelijk zijn aan wat erin staat: elk gewicht van elk
-punt, groepen en hun volgorde, modifiers, ouder, plaats, aantal meshes en de melding (zonder de tijd). Laatste regel: F1 GELIJK ... OK of FOUT."""
+Zonder "vergelijk" bindt hij een keer en schrijft uit.npz. Met "vergelijk", alles bit voor bit:
+1. binden geeft hetzelfde als wat erin staat: elk gewicht van elk punt, groepen en hun volgorde, modifiers, ouder, plaats, aantal
+   meshes en de melding (zonder de tijd);
+2. nog een keer binden geeft hetzelfde als 1, zonder kopie;
+3. zoals een koper: eerst Ctrl+P, dan binden geeft hetzelfde als op dezelfde plek binden zonder oude gewichten, op hele losse stukken aan
+   een socket na, en het oude werk is bewaard. Ctrl+P schuift een gedraaid figuur zelf een afrondfout op; hoeveel dat tegenover 1
+   scheelt, staat erachter.
+Laatste regel: F1 GELIJK ... OK of FOUT."""
 import json
 import os
 import re
@@ -45,50 +51,63 @@ def foto():
     return W, [staat, len(bpy.data.meshes) - meshes, tekst]
 
 
+def verschil(oud, nieuw):
+    """(punten anders, grootste verschil, punten aan een socket), op groepsnaam."""
+    anders, meest, socket = 0, 0.0, 0
+    for a, b, so, sn in zip(oud[0], nieuw[0], oud[1][0], nieuw[1][0]):
+        no, nn = ({n: i for i, n in enumerate(s[1])} for s in (so, sn))
+        extra = [nn[n] for n in nn if n in OVER]  # groepen van overgeslagen botten: alleen hele losse stukken aan een socket
+        vast = (b[:, extra] > 0).any(axis=1) if extra else np.zeros(len(b), dtype=bool)
+        nul = np.zeros(len(b), dtype=np.float32)
+        d = np.max([np.abs((a[:, no[n]] if n in no else nul) - (b[:, nn[n]] if n in nn else nul)) for n in {*no, *nn} - OVER], axis=0)[~vast]
+        anders, socket = anders + int((d > 0).sum()), socket + int(vast.sum())
+        meest = max(meest, float(d.max(initial=0)))
+    return anders, meest, socket
+
+
+hulp = sys.modules["click_bind.hulp"]
+OVER = set(hulp.overslaan(arm))
 r = bpy.ops.object.click_bind()
-W, staat = foto()
-punten, kop = sum(len(w) for w in W), f"F1 GELIJK {bpy.app.version_string} {os.path.basename(GLB)}"
-if r != {"FINISHED"} or not punten or not all(w.any() for w in W):
+een = foto()
+punten, kop = sum(len(w) for w in een[0]), f"F1 GELIJK {bpy.app.version_string} {os.path.basename(GLB)}"
+if r != {"FINISHED"} or not punten or not all(w.any() for w in een[0]):
     print(kop, "FOUT: niet gebonden", r, flush=True)
     raise SystemExit(1)
 if not REST:
-    np.savez(UIT, staat=json.dumps(staat), **{f"w{i}": w for i, w in enumerate(W)})
-    print(kop, "vastgelegd,", punten, "punten", staat[2][:200], flush=True)
+    np.savez(UIT, staat=json.dumps(een[1]), **{f"w{i}": w for i, w in enumerate(een[0])})
+    print(kop, "vastgelegd,", punten, "punten", een[1][2][:200], flush=True)
     raise SystemExit(0)
 fout = []
-with np.load(UIT) as oud:
-    if json.loads(str(oud["staat"])) != staat:
-        fout.append(f"groepen, modifiers, ouder, meshes of melding anders: {str(oud['staat'])[-300:]} en {json.dumps(staat)[-300:]}")
-    O = [oud[f"w{i}"] for i in range(len(W))]
-if [w.shape for w in O] != [w.shape for w in W]:
-    fout.append("andere aantallen punten of groepen")
-else:
-    anders = sum(int((a != b).any(axis=1).sum()) for a, b in zip(O, W))
-    if anders:
-        fout.append(f"{anders} punten anders, grootste verschil {max(float(np.abs(a - b).max()) for a, b in zip(O, W)):.2g}")
-bpy.ops.object.click_bind()  # nog een keer: zelfde uitkomst, geen kopie van ons eigen werk
-W2, staat2 = foto()
-if staat2[1] or any(not np.array_equal(a, b) for a, b in zip(W, W2)):
-    fout.append(f"tweede keer binden: {staat2[1]} meshes erbij of andere gewichten")
-# zoals een koper die het eerst met Ctrl+P probeerde: de oude gewichten mogen de uitkomst niet veranderen, en ze zijn bewaard
+
+
+def stap(naam, oud, nieuw, kopieen, socket_mag=False):
+    a, m, s = verschil(oud, nieuw)
+    if a or (s and not socket_mag):
+        fout.append(f"{naam}: {a} punten anders, grootste verschil {m:.2g}, {s} punten aan een socket")
+    if nieuw[1][1] != kopieen:
+        fout.append(f"{naam}: {nieuw[1][1]} kopieen, {kopieen} verwacht")
+    return s
+
+
+with np.load(UIT) as f:
+    vroeger = [f[f"w{i}"] for i in range(len(objs))], json.loads(str(f["staat"]))
+if vroeger[1] != een[1]:
+    fout.append(f"groepen, modifiers, ouder, meshes of melding anders: {json.dumps(vroeger[1])[-300:]} en {json.dumps(een[1])[-300:]}")
+stap("binden tegenover 0.2.4", vroeger, een, 0)
+bpy.ops.object.click_bind()
+stap("nog een keer binden", een, foto(), 0)
 for o in objs:
     o.vertex_groups.clear()
-bpy.ops.object.parent_set(type="ARMATURE_AUTO")
-had = [any(g.weight > 0 for v in o.data.vertices for g in v.groups) for o in objs]
+bpy.ops.object.parent_set(type="ARMATURE_AUTO", keep_transform=True)
+had = sum(any(g.weight > 0 for v in o.data.vertices for g in v.groups) for o in objs)
 bpy.ops.object.click_bind()
-W3, staat3 = foto()
-anders = socket = 0
-for a, b, s1, s3 in zip(W, W3, staat[0], staat3[0]):
-    n1, n3 = {n: i for i, n in enumerate(s1[1])}, {n: i for i, n in enumerate(s3[1])}
-    over = [i for n, i in n3.items() if n not in n1]  # groepen van overgeslagen botten: alleen hele losse stukken aan een socket
-    vast = (b[:, over] > 0).any(axis=1) if over else np.zeros(len(b), dtype=bool)
-    d = np.max([np.abs(a[:, i] - (b[:, n3[n]] if n in n3 else 0)) for n, i in n1.items()], axis=0)
-    anders += int((d[~vast] > 1e-6).sum())
-    socket += int(vast.sum())
-if anders:
-    fout.append(f"na Ctrl+P {anders} punten anders dan zonder")
-if staat3[1] != sum(had):
-    fout.append(f"na Ctrl+P {staat3[1]} kopieen, {sum(had)} verwacht")
-ctrl_p = f"; eerst Ctrl+P: zelfde uitkomst, {staat3[1]} kopieen, {socket} punten aan een socket gelaten"
-print(kop, "FOUT: " + "; ".join(fout) if fout else f"OK: {punten} punten precies gelijk, {sum(w.shape[1] for w in W)} groepen, {len(W)} meshes" + ctrl_p, flush=True)
+drie = foto()
+for o in objs:
+    o.vertex_groups.clear()
+bpy.ops.object.click_bind()
+socket = stap("na Ctrl+P tegenover zonder oude gewichten", foto(), drie, had, True)
+a, m, _s = verschil(een, drie)
+eigen = f"; Ctrl+P van Blender zelf scheelt {a} punten, hooguit {m:.2g}"
+print(kop, "FOUT: " + "; ".join(fout) + eigen if fout else
+      f"OK: {punten} punten gelijk aan 0.2.4, bij nog een keer en na Ctrl+P, {len(objs)} meshes, {had} kopieen, {socket} punten aan een socket gelaten" + eigen, flush=True)
 sys.exit(bool(fout))

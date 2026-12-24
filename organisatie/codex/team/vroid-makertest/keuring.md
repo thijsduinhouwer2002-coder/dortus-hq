@@ -10,8 +10,8 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch.
 - curl: https://dortus.com/click-joints/vroid/ met `utm_source=makertest-c3`, `-c6`, `-c7` alle drie 200; anker `id="blender"` bestaat. De sectie zegt: hernoemen naar .glb, Bone Dir Temperance, VRM-add-on "Not tested with Click Joints yet", daarna **schalen naar ongeveer 30 cm** ("much smaller, and the elbows are skipped"), **Check mesh en Make watertight**, dan Figure from rig, dan Export in stap 3.
 - Gumroad Pro: "latest 1.2.30, 15 Dec" (curl 18 dec).
 - C3: B1 in `bundel-avatar-2026-12-04.md` (ELEXY6, full-scratch, VRM inbegrepen, gemaakt in Blender); `geplaatst.md` regel 289 (verstuurd 5 dec 08:35) en **regel 295: togari "belooft geen feedback"; wij stuurden toen installatie, VRM-import en het advies haar en gitaar eerst weg**; regel 368 fotovraag 7 dec; `verkopen.csv` regel 6 (5 dec, elexy6, $0). Reviews-en-testers regel 51 en 89 (testersmail vr 18 dec 01:40).
-- C6: `2026-12-15-egomixer-ja.md` en `-update-egomixer.md`, `geplaatst.md` regels 759, 767, 769 (CJEGOMIXER 15 dec 09:16 NL). Klopt.
-- C7: `2026-12-14-hakua-zelf.md`, `2026-12-15-update-hakua.md`, `geplaatst.md` regel 805 (CJHAKUA 15 dec 16:20 NL, "modelleert eerst, dat duurt even"). Klopt.
+- C6: `2026-12-15-egomixer-ja.md` en `-update-egomixer.md`, `geplaatst.md` regels 759, 767, 769 (CJE[code staat bij Thijs] 15 dec 09:16 NL). Klopt.
+- C7: `2026-12-14-hakua-zelf.md`, `2026-12-15-update-hakua.md`, `geplaatst.md` regel 805 (CJH[code staat bij Thijs] 15 dec 16:20 NL, "modelleert eerst, dat duurt even"). Klopt.
 - H1: `2026-12-17-gin-hamill-ja.md`, `geplaatst.md` regels 903 en 904. Klopt.
 - `python3 organisatie/controle/check.py` op de vier bestanden: OK. Geen mailadres behalve thijs@dortus.com, geen gedachtestreepjes.
 

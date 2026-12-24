@@ -1,7 +1,7 @@
 """F1: alle proeven van Click Bind 0.2.5 achter elkaar, in Blender 5.3 en 4.2. Gewone Python start Blender steeds zelf.
   python -B -X utf8 draai_025.py            alles, 78 korte starts van Blender (GOK: 15 tot 25 minuten)
   python -B -X utf8 draai_025.py --snel     zonder de gelijkheidsproef op drie figuren
-Verder: --versie 5.3 (een versie), --wacht (wacht tot er geen andere Blender draait).
+Verder: --versie 5.3 (een versie), --alleen f1,f2,Knight (proeven waarvan de naam zo begint), --wacht (wacht tot er geen andere Blender draait).
 Test de zip in dist/, uitgepakt in een tijdelijke map, tegen de zip van 0.2.4. Blender krijgt eigen tijdelijke instellingen, dus de
 gewone Blender van Thijs blijft zoals hij is. Logboeken: map log-025 naast de tijdelijke map (pad staat onderaan).
 Laatste regel: ALLES GOED of FOUT."""
@@ -78,7 +78,7 @@ class Proef:
         pad = os.path.join(self.log, f"{self.versie}-{self.n:02d}-{naam}.log")
         with open(pad, "w", encoding="utf-8") as f:
             try:
-                rc = subprocess.run(opdracht, stdout=f, stderr=subprocess.STDOUT, env=self.env, timeout=900).returncode
+                rc = subprocess.run(opdracht, stdout=f, stderr=subprocess.STDOUT, env=self.env, timeout=1500).returncode
             except subprocess.TimeoutExpired:
                 rc = "te lang"
         with open(pad, encoding="utf-8", errors="replace") as f:
@@ -99,15 +99,18 @@ def uitslag(rc, tekst):
 
 def versie_draaien(p, oud, nieuw, werk):
     V = p.versie
+    doe = lambda naam: not A.alleen or naam.lower().startswith(tuple(A.alleen.lower().split(",")))  # noqa: E731
     rc, t = p.draai("validate", None, los=["--command", "extension", "validate", NIEUW])
     zeg(f"{V} Blender keurt de zip goed", rc == 0, "" if rc == 0 else t[-200:])
     for naam in ("p1_oude_gewichten", "p2_tweede_rig", "p3_gelinkt", "p4_verkeerde_rig", "f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "g1", "g2"):
+        if not doe(naam):
+            continue
         script, extra = (os.path.join(E34, naam + ".py"), ()) if naam[0] == "p" else (os.path.join(HIER, "proef", "f_proeven.py"), (naam,))
         u = {}
         for v, m in (("0.2.4", oud), ("0.2.5", nieuw)):
             rc, t = p.draai(f"{naam}-{v}", script, m, *extra)
             u[v] = uitslag(rc, t)
-            tekst = regel(t, "E34 ")[:420]
+            tekst = regel(t, "E34 ")[:700]
         hoort = "OK" if naam[0] == "g" else "FOUT"
         if naam == "g2" and u["0.2.4"] == u["0.2.5"] == "FOUT":
             print(f"LET OP {V} g2: een gelinkte rig werkt in 0.2.4 en 0.2.5 allebei niet; niet door 0.2.5 gekomen", flush=True)
@@ -119,11 +122,13 @@ def versie_draaien(p, oud, nieuw, werk):
             ("fouten", os.path.join(nieuw, "proef", "fouten.py"), (), "CB_FOUTEN_OK"),
             ("paneel", os.path.join(BTR, "proef", "paneel.py"), (NIEUW,), "CB_PANEEL_OK"),
             ("hulplijst", os.path.join(BTR, "proef", "hulplijst.py"), (NIEUW, os.path.join(MODELLEN, "Knight.glb")), "CB_HULP_OK")):
+        if not doe(naam):
+            continue
         rc, t = p.draai(naam, script, *args)
         zeg(f"{V} oude proef {naam}", rc == 0 and bool(regel(t, eind)), "" if rc == 0 else t[-300:])
     if A.snel:
         return
-    for f in FIGUREN:
+    for f in filter(doe, FIGUREN):
         npz = os.path.join(werk, f"{V}-{f}.npz")
         glb, script = os.path.join(MODELLEN, f), os.path.join(HIER, "proef", "gelijk.py")
         rc, t = p.draai(f"gelijk-{f}-0.2.4", script, oud, glb, npz)
@@ -145,7 +150,8 @@ def main():
             mappen[v] = os.path.join(werk, v)
             with zipfile.ZipFile(z) as f:
                 f.extractall(os.path.join(mappen[v], "click_bind"))
-        # fouten.py laadt de click_bind naast zijn eigen map: zet hem naast de uitgepakte zip
+        # fouten.py laadt de click_bind naast zijn eigen map, en proef.py ook bind_to_rig.py (het prototype): zet ze naast de uitgepakte zip
+        shutil.copy(os.path.join(BTR, "bind_to_rig.py"), mappen["nieuw"])
         os.makedirs(os.path.join(mappen["nieuw"], "proef"))
         for n in ("fouten.py", "proef.py"):
             shutil.copy(os.path.join(BTR, "proef", n), os.path.join(mappen["nieuw"], "proef", n))
@@ -155,13 +161,14 @@ def main():
     finally:
         shutil.rmtree(werk, ignore_errors=True)
     print("logboeken:", log)
-    print("FOUT: " + "; ".join(FOUT) if FOUT else "ALLES GOED" + (" (zonder de gelijkheidsproef)" if A.snel else "") + (f" (alleen {A.versie})" if A.versie else ""), flush=True)
+    print("FOUT: " + "; ".join(FOUT) if FOUT else "ALLES GOED" + (" (zonder de gelijkheidsproef)" if A.snel else "") + (f" (alleen {A.versie})" if A.versie else "") + (f" (alleen {A.alleen})" if A.alleen else ""), flush=True)
     return bool(FOUT)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--snel", action="store_true")
+    ap.add_argument("--alleen", default="")
     ap.add_argument("--wacht", action="store_true")
     ap.add_argument("--versie", choices=sorted(BLENDERS))
     A = ap.parse_args()

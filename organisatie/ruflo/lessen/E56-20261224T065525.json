@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E56-20261224T065525",
+   "namespace": "dortus",
+   "value": "Kleinste rek als keuze beloont gewichten die niet meebewegen: controleer per gewricht of de punten bij de botten daar ook gewicht hebben",
+   "tags": [
+    "E56"
+   ],
+   "createdAt": 1798095326399,
+   "updatedAt": 1798095326399
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Vervolg aan 霧狼ハクア (@kirigamihakua): wij maken haar model printklaar, draad "A2Lでハクアさんのフィギュアを", thijs@dortus.com
 STATUS: VERSTUURD 14 dec 10:16, GEKEURD 14 dec (aparte keurder: nee met 2 moet, beide letterlijk verwerkt; kan 1 tot 4 verwerkt, kan 1 met behoud van de zin dat de VRM Add-on niet getest is; geen nakeuring nodig volgens keurder). Hoofdchat verstuurt als antwoord in de bestaande draad.
-Aanleiding: Thijs zei 14 dec ja op dit aanbod: wij maken haar VRoid-model gratis printklaar (Click Joints Pro, gewrichten erin, STL-delen), zij print zelf, foto achteraf alleen als zij wil. Vorige berichten: commercie/plaatsrij/2026-12-13-outreach-ronde14-17.md mail 8 en commercie/antwoorden/2026-12-14-hakua-ja.md (verstuurd 14 dec 04:56, code CJHAKUA).
+Aanleiding: Thijs zei 14 dec ja op dit aanbod: wij maken haar VRoid-model gratis printklaar (Click Joints Pro, gewrichten erin, STL-delen), zij print zelf, foto achteraf alleen als zij wil. Vorige berichten: commercie/plaatsrij/2026-12-13-outreach-ronde14-17.md mail 8 en commercie/antwoorden/2026-12-14-hakua-ja.md (verstuurd 14 dec 04:56, code CJH[code staat bij Thijs]).
 Versturen: als antwoord in de bestaande draad, door de hoofdchat. Niet door de maker.
 Feiten: VRoid AvatarSample_D 9 van 9 gewrichten op 250 en 300 mm, 5 van 9 op 150 en 200 mm (GEZIEN 12 dec, Pro 1.2.25, producten/blender-gewrichten/taken.md R9b). Vroid-gids: glTF-route (.vrm hernoemen naar .glb, Bone Dir Temperance) getest met Click Joints; VRM Add-on "Not tested with Click Joints yet" (GEZIEN, curl 14 dec). Lange rok of jas over de heupen laat geen ruimte voor een heupgewricht (GEZIEN, zelfde pagina). Pro toont welk gewricht is overgeslagen en waarom (GEZIEN, zelfde pagina). /ja/avatar/ curl 200 (14 dec). VRoid Studio gratis (DERDEN, https://vroid.com/en/studio).
 Niet noemen: dat het klikt, dat wij printten, v1.3, kleding of rok-functie (R9), geld of affiliate.
@@ -31,7 +31,7 @@ https://dortus.com/click-joints/vroid/?utm_source=outreach-mail&utm_content=kiri
 日本語のご案内：
 https://dortus.com/ja/avatar/?utm_source=outreach-mail&utm_content=kirigamihakua
 
-ご自身で作業してみたい場合は、お送りしたコード CJHAKUA もそのままお使いいただけます。
+ご自身で作業してみたい場合は、お送りしたコード CJH[code staat bij Thijs] もそのままお使いいただけます。
 急ぎませんので、モデルができたときにお気軽にご連絡ください。
 
 （英語でのやり取りでも大丈夫です。）
@@ -64,7 +64,7 @@ Het kost niets. We zouden het leuk vinden als je een foto laat zien als het gepr
 Stappen vanaf VRoid Studio (Engels): [link vroid-gids]
 Japanse uitleg: [link /ja/avatar/]
 
-Wil je het liever zelf doen, dan kun je de code CJHAKUA die we stuurden gewoon gebruiken.
+Wil je het liever zelf doen, dan kun je de code CJH[code staat bij Thijs] die we stuurden gewoon gebruiken.
 Geen haast; laat het gerust weten als je model klaar is.
 (Mailen in het Engels is ook prima.)
 

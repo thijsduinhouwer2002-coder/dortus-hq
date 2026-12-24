@@ -68,9 +68,9 @@ Thanks,
 Thijs
 ```
 
-### 3. Jim (AMP Multi Media / Jim's Toy Box, gratis Studio-code CJTOYBOXJIM)
+### 3. Jim (AMP Multi Media / Jim's Toy Box, gratis Studio-code CJT[code staat bij Thijs])
 - **Wie:** maakt eigen print-in-place figuren (3,75 en 7 inch, Bambu X1C). Zei 12 dec 06:25 ja; zei 12 dec 15:34 dat hij een figuur gaat printen in PLA en misschien TPU, en foto's stuurt zodra het klaar is (`commercie/geplaatst.md` 12 dec 06:42 en 15:46).
-- **Waarom nu:** de foto is al toegezegd; wat nog mist is de toestemming en de naam erbij. Dus geen fotovraag opnieuw, alleen die ene vraag. Geen beoordelingsvraag: hij heeft Pro nog niet echt gebruikt (code CJTOYBOXJIM: hoofdchat kijkt in Gumroad of hij 1/1 staat).
+- **Waarom nu:** de foto is al toegezegd; wat nog mist is de toestemming en de naam erbij. Dus geen fotovraag opnieuw, alleen die ene vraag. Geen beoordelingsvraag: hij heeft Pro nog niet echt gebruikt (code CJT[code staat bij Thijs]: hoofdchat kijkt in Gumroad of hij 1/1 staat).
 - **Laatste bericht in de draad:** van hem, za 12 dec 15:34 NL.
 - **Verzendtijd:** do 17 dec (5 dagen na zijn bericht), 09:00 Utah (MST) = do 17 dec 17:00 NL (Utah volgens `commercie/geplaatst.md` 11 dec 15:38). **Alleen als er dan nog geen foto en geen nieuw bericht van hem is.** Komt de foto eerder: de vraag uit deze mail in het bedankje zetten.
 - **Onderwerp:** antwoord in bestaande draad (`Re: Your character IP as a poseable figure?`).
@@ -99,7 +99,7 @@ Thijs
 And if you print it one day, I'd still love a photo. With your OK it would go on https://dortus.com/click-joints/prints/?utm_source=bewijs-everret.
 ```
 
-### Dex (beeldhouwer, samen met Nir Levie, gratis Studio-code CJAGEOFCANAAN)
+### Dex (beeldhouwer, samen met Nir Levie, gratis Studio-code CJA[code staat bij Thijs])
 - **Waarom geen losse mail:** schreef 13 dec 02:01 dat hij pas over een paar dagen installeert; wij antwoordden 13 dec 03:35 dat de code geen einddatum heeft (`commercie/antwoorden/2026-12-13-dex-code.md`). Nog niets geprobeerd, dus nog niets te vragen.
 - **Laatste bericht in de draad:** van ons, zo 13 dec 03:35 NL. Draad "Gino, but poseable?", staat bij Thijs, draad in Gmail thijs@dortus.com.
 - **Wanneer:** als laatste zin van ons antwoord op zijn eerste verslag na het installeren, alleen als het hem iets opleverde. Een beoordeling pas later en dan met "please mention you got it free".

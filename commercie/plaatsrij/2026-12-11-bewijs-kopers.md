@@ -19,7 +19,7 @@ STATUS: GEKEURD (keuring-2026-12-11-bewijs-kopers.md, nakeuring akkoord). dortus
 ## 1. Mail aan de nieuwe betalende kopers
 Wie: G3 (Gumroad, 10 dec) via thijs@dortus.com; S2 (Superhive, 10 dec) en S1 (als hij A2 niet kreeg) via Superhive "Email Customers" of berichten. Kan dat in Superhive niet per koper: overslaan en noteren. De lijst met aanhef staat bij Thijs, in `dortus-uitgaven/klanten/kopers/2026-12-11-reviewvraag.md`. Eén bericht per koper, geen herinnering. G3 telt mee in de 20 per dag.
 
-**Everret** krijgt geen aparte mail; hij kocht Pro niet (gratis versie via itch, kreeg 10 dec de Pro-link met CJTHANKS25) en kan dus geen beoordeling geven. Antwoordt hij op de demomail, dan in de draad alleen deze zin:
+**Everret** krijgt geen aparte mail; hij kocht Pro niet (gratis versie via itch, kreeg 10 dec de Pro-link met CJT[code staat bij Thijs]) en kan dus geen beoordeling geven. Antwoordt hij op de demomail, dan in de draad alleen deze zin:
 > If you get to print it, I'd love to see a photo.
 
 Koopt hij later Pro, dan pas een reviewvraag, in een nieuw bericht los van de kortingscode.

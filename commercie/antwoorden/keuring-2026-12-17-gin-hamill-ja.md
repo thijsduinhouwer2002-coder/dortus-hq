@@ -10,7 +10,7 @@ Akkoord: ja, mits moet 1 (code eerst aanmaken en met curl controleren)
 | 2 | Omschrijving op de pagina: "Commercial licence: sell the figures, prints and articulated STLs you make, also on commission. Up to 5 people. Same download as Personal." De mail volgt dit trouw | feit (curl 17 dec) | hoog | |
 | 3 | "latest 1.2.30, 15 Dec" staat op de pagina; "The newest version is 1.2.30" klopt | feit (curl 17 dec) | hoog | |
 | 4 | custom_button_text_option null, dus de knop heet "I want this!" | feit | hoog | |
-| 5 | CJHAMILL bestaat nog niet: /l/click-joints-pro/CJHAMILL geeft discount_code {"valid":false,"error_code":"invalid_offer"}. Verstuurd zonder code ziet Gin geen $0 maar de volle Studio-prijs | feit (curl 17 dec) | hoog | curl na aanmaken: valid true, 100 procent, alleen Studio |
+| 5 | CJH[code staat bij Thijs] bestaat nog niet: /l/click-joints-pro/CJH[code staat bij Thijs] geeft discount_code {"valid":false,"error_code":"invalid_offer"}. Verstuurd zonder code ziet Gin geen $0 maar de volle Studio-prijs | feit (curl 17 dec) | hoog | curl na aanmaken: valid true, 100 procent, alleen Studio |
 | 6 | Docs https://dortus.com/click-joints/docs/ geeft 200; id="first-figure" bestaat | feit (curl 17 dec) | hoog | |
 | 7 | Docs: "No rig? Put the 3D cursor on a joint and click Shoulder, Elbow, Hip, Knee, Ankle or Neck." De mail zegt hetzelfde | feit (curl 17 dec) | hoog | |
 | 8 | "places the ball joints and hinges" klopt met de docs (ballen bij schouders, nek, heupen; scharnieren bij ellebogen en knieën) | feit | hoog | |
@@ -42,7 +42,7 @@ Akkoord: ja, mits moet 1 (code eerst aanmaken en met curl controleren)
 | Zou Thijs er trots op zijn? | 8 | Warm, eerlijk, geen druk |
 
 ## Moet
-1. CJHAMILL aanmaken vóór verzenden (100 procent, alleen variant Studio, 1 gebruik, geen einddatum), daarna `curl -s https://duinhouwer8.gumroad.com/l/click-joints-pro/CJHAMILL` en zien dat discount_code valid true geeft. Nu: invalid_offer.
+1. CJH[code staat bij Thijs] aanmaken vóór verzenden (100 procent, alleen variant Studio, 1 gebruik, geen einddatum), daarna `curl -s https://duinhouwer8.gumroad.com/l/click-joints-pro/CJH[code staat bij Thijs]` en zien dat discount_code valid true geeft. Nu: invalid_offer.
 
 ## Kan
 1. Haar wens erkennen (deel C 1). Na "That's great to hear, thank you!" toevoegen:

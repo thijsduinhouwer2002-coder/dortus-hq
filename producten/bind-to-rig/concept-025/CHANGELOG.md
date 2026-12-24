@@ -10,6 +10,7 @@ Click Bind for Blender. The newest version is on top.
 - A mesh that also follows another rig, such as a face rig, keeps following it, and Click Bind tells you. If the two rigs share only some bone names, it stops and explains how to keep both.
 - A mesh linked from another file is refused, with the steps to fix it. Before, its new weights were gone after reopening the file.
 - Only a selected rig is used. Before, a rig you clicked earlier could be used by mistake.
+- A character that is already on its rig stays exactly where it is, so binding twice gives exactly the same weights, also on a rotated rig.
 - Characters without old weights get the same weights as in 0.2.4.
 
 ## 0.2.4 (23 Dec 2026)

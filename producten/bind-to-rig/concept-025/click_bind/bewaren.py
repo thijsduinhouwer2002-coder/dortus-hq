@@ -7,7 +7,7 @@ import re
 import bpy
 import numpy as np
 
-from .delen import _delen
+from .huid import _randen, stukken
 
 KOPIE = "click_bind_copy"       # on a saved copy: fingerprint of its weights and shape
 EIGEN = "click_bind_weights"    # on a bound mesh: fingerprint of the weights Click Bind wrote
@@ -77,7 +77,26 @@ def bewaar(obj, oud, namen, altijd=False):
     return kopie.name
 
 
-def vast_op(obj, oud, sockets, hoogte):
+def _losse_stukken(obj):
+    """Label per vertex: which loose piece it is in. Faces that only came apart at a hard edge or UV seam share a whole
+    edge, so they count as one piece. A sword that touches the hand in a single point does not."""
+    me = obj.data
+    n = len(me.vertices)
+    co = np.zeros(n * 3, dtype=np.float32)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    plek = np.unique(np.round(co / max(float(np.ptp(co, axis=0).max()) * 1e-5, 1e-12)).astype(np.int64), axis=0,
+                     return_inverse=True)[1].reshape(-1)
+    e = _randen(me)
+    if not len(e):
+        return np.arange(n)
+    e = np.take_along_axis(e, np.argsort(plek[e], axis=1, kind="stable"), axis=1)  # same direction for the same two places
+    _, eerste, nr = np.unique(plek[e], axis=0, return_index=True, return_inverse=True)
+    zelfde = np.stack([e[:, 0], e[eerste[nr.reshape(-1)], 0]], axis=1)
+    return np.unique(stukken(n, np.concatenate([e, zelfde])), return_inverse=True)[1].reshape(-1)
+
+
+def vast_op(obj, oud, sockets):
     """{socket bone: vertices} of whole loose pieces that hang fully on that socket, such as a sword. They stay where
     they are. Skin that got weight from a socket is not a loose piece, so it is bound like the rest."""
     sockets = [s for s in sockets if s in oud]
@@ -87,7 +106,7 @@ def vast_op(obj, oud, sockets, hoogte):
     tot = np.zeros(n, dtype=np.float32)
     for p, w in oud.values():
         tot[p] += w
-    stuk = np.unique(_delen(obj, hoogte)[0], return_inverse=True)[1].reshape(-1)
+    stuk = _losse_stukken(obj)
     grootte, uit = np.bincount(stuk), {}
     for s in sockets:
         p, w = oud[s]

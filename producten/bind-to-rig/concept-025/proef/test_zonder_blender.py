@@ -5,6 +5,7 @@ Laatste regel: ZONDER BLENDER GOED of FOUT."""
 import atexit
 import glob
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -108,8 +109,32 @@ class Ding(N):
     __eq__, __hash__ = object.__eq__, object.__hash__
 
 
+def _quat_matrix(R):
+    """Draaiing naar quaternion en terug in 32-bits, zoals Blender doet als je matrix_world zet."""
+    f = np.float32
+    w_ = f(np.sqrt(max(f(1) + R[0, 0] + R[1, 1] + R[2, 2], f(0))) / f(2))
+    q = np.array([w_, (R[2, 1] - R[1, 2]) / (4 * w_), (R[0, 2] - R[2, 0]) / (4 * w_), (R[1, 0] - R[0, 1]) / (4 * w_)], dtype=f)
+    a, b, c, d = q / f(np.linalg.norm(q))
+    return np.array([[1 - 2 * (c * c + d * d), 2 * (b * c - a * d), 2 * (b * d + a * c)], [2 * (b * c + a * d), 1 - 2 * (b * b + d * d), 2 * (c * d - a * b)],
+                     [2 * (b * d - a * c), 2 * (c * d + a * b), 1 - 2 * (b * b + c * c)]], dtype=f)
+
+
 class Obj(Ding):
+    """matrix_world zetten gaat via plaats, draaiing en schaal ten opzichte van de ouder, in 32-bits: het figuur schuift een afrondfout op."""
     vertex_groups = property(lambda s: s.data.groepen)
+
+    @property
+    def matrix_world(self):
+        return vars(self)["matrix_world"]
+
+    @matrix_world.setter
+    def matrix_world(self, m):
+        f = np.float32
+        ouder = (np.array(self.parent.matrix_world.m, dtype=f) @ np.array(self.matrix_parent_inverse.m, dtype=f)) if self.parent else np.eye(4, dtype=f)
+        eigen = np.linalg.inv(ouder) @ np.array(m.m, dtype=f)
+        schaal = np.linalg.norm(eigen[:3, :3], axis=0)
+        eigen[:3, :3] = _quat_matrix(eigen[:3, :3] / schaal) * schaal
+        vars(self)["matrix_world"] = type(m)(ouder @ eigen)
 
 
 class Mods(Lijst):
@@ -132,17 +157,23 @@ def koker(a, b, r=.05, m=12):
     return P, np.array([[k * 8 + i, k * 8 + (i + 1) % 8, k * 8 + 8 + i] for k in range(m) for i in range(8)])
 
 
-def figuur(naam="Lijf"):
-    P, T = koker((0, 0, 0), (0, 0, 2))
-    Q, U = koker((1, 0, 1), (1.5, 0, 1), .02)  # het zwaard, een los stuk
-    R, V = koker((1, 0, .8), (1.5, 0, .8), .02)  # een tweede los stuk
-    o = nb.mesh(naam, np.concatenate([P, Q, R]), np.concatenate([T, U + len(P), V + len(P) + len(Q)]))
+def object_(naam, P, T):
+    """Object met een mesh erin; de punten zijn 32-bits, zoals in Blender."""
+    o = nb.mesh(naam, P, T)
     m = Mesh(**vars(o.data), groepen=nb.Groepen(), library=None, override_library=None, name=naam + "Mesh")
-    m.vertices = Punten(range(len(m.vertices)), **m.vertices.velden)
+    m.vertices = Punten(range(len(m.vertices)), co=np.asarray(P, dtype=np.float32))
     m.vertices.obj = N(vertex_groups=m.groepen)
     k = {x: v for x, v in vars(o).items() if x not in ("data", "vertex_groups", "modifiers")}
     o = Obj(**k, data=m, library=None, parent_type="OBJECT", parent_bone="", matrix_parent_inverse=None, modifiers=Mods())
     DATA.meshes.append(m)
+    return o
+
+
+def figuur(naam="Lijf"):
+    P, T = koker((0, 0, 0), (0, 0, 2))
+    Q, U = koker((1, 0, 1), (1.5, 0, 1), .02)  # het zwaard, een los stuk
+    R, V = koker((1, 0, .8), (1.5, 0, .8), .02)  # een tweede los stuk
+    o = object_(naam, np.concatenate([P, Q, R]), np.concatenate([T, U + len(P), V + len(P) + len(Q)]))
     return o, np.arange(len(P)), np.arange(len(P), len(P) + len(Q))  # het tweede stuk: zwaard + len(Q)
 
 
@@ -235,6 +266,52 @@ over = [m for m in DATA.meshes if m.get("click_bind_copy") and m is not eerste a
 proef("terug naar de kopie en opnieuw binden: het oude werk is er nog, onder dezelfde naam", len(over) == 1 and over[0].name == "Lijf before Click Bind" and eerste.name == "Lijf" and eerste.get("click_bind_copy") is None and over[0].use_fake_user)
 proef("niets tijdelijks achtergelaten", not DATA.objects)
 
+# Precies het figuur van proef f2, met de vormen uit de Blender-proeven zelf: het zwaard raakt de hand in een punt (gezien 24 dec: in
+# Blender ging het daardoor van de socket af, hier zaten eerst geen punten op dezelfde plek)
+with open(os.path.join(HIER, *[".."] * 4, "organisatie", "codex", "team", "rollen-2112", "e34-proeven", "basis.py"), encoding="utf-8") as f:
+    bron = f.read()
+with open(os.path.join(HIER, "f_proeven.py"), encoding="utf-8") as f:
+    bron2 = f.read()
+F2 = {"np": np}
+exec(bron[bron.index("def koker"):bron.index("def mesh")] + re.search(r"^LIJF = .*$", bron, re.M)[0], F2)
+exec("\n".join(re.findall(r"^(?:ZWAARD|RIEM|BUIS) = .*$", bron2, re.M)) + "\n" + bron2[bron2.index("def socketgewicht"):bron2.index("def figuur")], F2)
+
+
+def f2figuur(gewicht=None):
+    P, T, n = [], [], 0
+    for d in [*F2["LIJF"], F2["ZWAARD"], F2["RIEM"]]:
+        p, t = F2["koker"](*d)
+        P.append(p), T.append(t + n)
+        n += len(p)
+    o = object_("F2", np.concatenate(P), np.concatenate(T))
+    for naam, d in zip(("weapon_socket", "Borst"), F2["socketgewicht"]()):
+        g = o.vertex_groups.new(naam)
+        for i, x in {**d, **((gewicht or {}).get(naam, {}))}.items():
+            g.add([i], x, "REPLACE")
+    return o
+
+
+BUIS = F2["BUIS"]
+o = f2figuur()
+_, zp = np.unique(o.data.vertices.velden["co"], axis=0, return_inverse=True)
+raak = set(zp.reshape(-1)[5 * BUIS:6 * BUIS]) & set(zp.reshape(-1)[:5 * BUIS])
+_, tekst = bind(o, arm)
+proef("figuur van f2: het zwaard raakt de hand in een punt en blijft toch helemaal aan de socket, en alleen het zwaard",
+      len(raak) == 1 and {i: round(w, 3) for i, w in groep(o.vertex_groups, "weapon_socket").items()} == dict.fromkeys(range(5 * BUIS, 6 * BUIS), .995), f"{len(raak)} gedeelde plek; {len(groep(o.vertex_groups, 'weapon_socket'))} punten aan de socket")
+o = f2figuur({"weapon_socket": {5 * BUIS + 7: .9}, "Borst": {5 * BUIS + 7: .1}})
+bind(o, arm)
+proef("een punt van het zwaard onder de grens: het hele zwaard gaat mee met de huid", groep(o.vertex_groups, "weapon_socket") == {})
+
+
+# hard model: elk vierkant vlak heeft eigen punten, zoals glTF harde randen opslaat
+P, T = koker((0, 0, 0), (0, 0, 2))
+vier = np.stack([T[:, 0], T[:, 1], T[:, 1] + 8, T[:, 0] + 8], 1)
+nr = np.arange(vier.size).reshape(-1, 4)
+o = object_("Hard", P[vier].reshape(-1, 3), np.concatenate([nr[:, [0, 1, 2]], nr[:, [0, 2, 3]]]))
+o.vertex_groups.new("weapon_socket").add(list(range(40)), 1., "REPLACE")  # tien vlakken huid
+bind(o, arm)
+proef("hard model met losse vlakken: huidvlakken blijven niet aan de socket", groep(o.vertex_groups, "weapon_socket") == {})
+
 # een kopie die daarna veranderd is telt niet als bewaard; en bij een fout tijdens het schrijven blijft de kopie
 o, lijf, zwaard = figuur("Stuk")
 o.vertex_groups.new("Borst").add([1, 2, 3], .5, "REPLACE")
@@ -298,6 +375,34 @@ o, _, _ = met()
 n = len(DATA.meshes)
 r, tekst = bind(o, botrij(VLOER + B15, "Nieuwer"))
 proef("naar een andere rig na Click Bind: ook ons eigen resultaat eerst bewaard", len(DATA.meshes) == n + 1 and "Old weights saved" in tekst and "Moved to rig 'Nieuwer' from 'Nieuw'" in tekst)
+
+# RiggedFigure (gezien 24 dec): rig een kwartslag gedraaid, het figuur hangt er al aan. Nog een keer binden, en eerst Ctrl+P, moeten
+# precies hetzelfde geven als zonder oude gewichten
+B16 = VLOER + B15  # een liggende rig heeft geen wortel op de vloer, dus alle zestien doen mee
+
+
+def gedraaid():
+    kwart = _quat_matrix(np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], dtype=np.float32))
+    M = np.eye(4, dtype=np.float32)
+    M[:3, :3] = kwart
+    rig_ = Ding(**{**vars(botrij(B16 + ["IK_hand"], "Gedraaid")), "matrix_world": type(arm15.matrix_world)(M)})
+    x = figuur()[0]
+    vars(x).update(matrix_world=type(arm15.matrix_world)(M), parent=rig_, matrix_parent_inverse=type(arm15.matrix_world)(np.eye(4)))
+    return x, rig_
+
+
+o, rig_ = gedraaid()
+plek = np.array(o.matrix_world)
+bind(o, rig_)
+W1 = matrix(o, B16)
+n = len(DATA.meshes)
+bind(o, rig_)
+proef("gedraaide rig: binden verschuift het figuur niet, nog een keer binden is bit voor bit gelijk", np.array_equal(plek, np.array(o.matrix_world)) and np.array_equal(matrix(o, B16), W1) and len(DATA.meshes) == n)
+o, rig_ = gedraaid()
+o.vertex_groups.new("IK_hand").add(list(range(60)), .4, "REPLACE")  # zoals Ctrl+P: overal gewicht, ook op een stuurbot
+o.vertex_groups.new("Bot07").add(list(range(200)), .6, "REPLACE")
+r, tekst = bind(o, rig_)
+proef("gedraaide rig, eerst Ctrl+P: bit voor bit gelijk aan zonder oude gewichten, oud werk bewaard", np.array_equal(matrix(o, B16), W1) and groep(o.vertex_groups, "IK_hand") == {} and len(r["kopieen"]) == 1)
 
 # ouders
 _, r, tekst = met(parent=arm15, parent_type="BONE", parent_bone="Bot03")

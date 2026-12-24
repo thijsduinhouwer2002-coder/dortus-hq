@@ -1,11 +1,11 @@
 # Antwoord aan 霧狼ハクア: de update van Click Joints is er (draad "A2Lでハクアさんのフィギュアを", thijs@dortus.com)
 STATUS: VERSTUURD 15 dec 10:09 (hoofdchat, in de bestaande draad, 'Bericht gestuurd'); GEKEURD 15 dec (aparte keurder, één keuring voor de drie update-mails: akkoord nee met moet-punten, die zijn letterlijk verwerkt zoals voorgesteld; kan-punten ook verwerkt). Pas versturen nadat gratis 0.1.13 en Pro 1.2.28 echt live staan (Gumroad Pro-zip vervangen); de hoofdchat brengt ze 15 dec uit en verstuurt daarna in de bestaande draad.
-Aanleiding: na de eerste klantprint (Jim, 14 dec: kogels gingen er niet in, nek brak) is het kogelgewricht aangepast. Hakua heeft Pro Personal via code CJHAKUA (commercie/antwoorden/2026-12-15-hakua-code.md, verstuurd 15 dec 01:13) en wil met Pro een figuur voor haar A2L maken.
+Aanleiding: na de eerste klantprint (Jim, 14 dec: kogels gingen er niet in, nek brak) is het kogelgewricht aangepast. Hakua heeft Pro Personal via code CJH[code staat bij Thijs] (commercie/antwoorden/2026-12-15-hakua-code.md, verstuurd 15 dec 01:13) en wil met Pro een figuur voor haar A2L maken.
 Feiten met bron:
 - Opening kom 0,98 van de kogel in plaats van 0,85; nek dikker bij dezelfde kogelmaat waar de wand het toelaat (producten/blender-gewrichten/CHANGELOG.md kop 0.1.13; winkel/plak-1.2.28.md).
 - Knop "Fit test: ball opening" maakt drie proefgewrichten op 96, 98 en 100 procent (betaald/testkaart.py, OPENINGEN; knop onder Clearance als het soort Ball is). De operator heet "Fit test strip".
 - Alleen in Blender getest, niet geprint (plak-1.2.28.md, "Wij printen niet").
-- Of ze de code al gebruikte: onbekend. curl 15 dec 07:42 UTC op /l/click-joints-pro/CJHAKUA gaf nog valid true voor Personal (GEZIEN); dat wijst op nog niet opgehaald, maar zeker is het niet. De mail dekt daarom beide gevallen.
+- Of ze de code al gebruikte: onbekend. curl 15 dec 07:42 UTC op /l/click-joints-pro/CJH[code staat bij Thijs] gaf nog valid true voor Personal (GEZIEN); dat wijst op nog niet opgehaald, maar zeker is het niet. De mail dekt daarom beide gevallen.
 Niet noemen: dat het klikt, dat wij printten, v1.3, geld, affiliate, Studio, de kits.
 
 ---
@@ -41,4 +41,4 @@ Met vriendelijke groet,
 Thijs (Dortus)
 
 ## Keuring 15 dec (aparte keurder, één keuring voor hakua, egomixer en jim)
-Akkoord: nee, met M1 (首 las als nek van de figuur; nu 球を支える軸（ネック）). Verwerkt letterlijk. Kan K1 (Fit test met Ball, Clearance, Opening instellen) en K2 (Personal kiezen) verwerkt. Gecontroleerd: CHANGELOG 0.1.13, plak-1.2.28.md, testkaart.py (OPENINGEN 0.96/0.98/1.00, UITLEG_OPENING "set it as Opening"); curl 15 dec: CJHAKUA nog valid voor Personal; Pro-pagina toont nog 1.2.27, dus niet versturen voor 1.2.28 live staat.
+Akkoord: nee, met M1 (首 las als nek van de figuur; nu 球を支える軸（ネック）). Verwerkt letterlijk. Kan K1 (Fit test met Ball, Clearance, Opening instellen) en K2 (Personal kiezen) verwerkt. Gecontroleerd: CHANGELOG 0.1.13, plak-1.2.28.md, testkaart.py (OPENINGEN 0.96/0.98/1.00, UITLEG_OPENING "set it as Opening"); curl 15 dec: CJH[code staat bij Thijs] nog valid voor Personal; Pro-pagina toont nog 1.2.27, dus niet versturen voor 1.2.28 live staat.

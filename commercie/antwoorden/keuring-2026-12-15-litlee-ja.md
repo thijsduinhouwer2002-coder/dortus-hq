@@ -1,6 +1,6 @@
 # Keuring antwoord lit_lee (Studio gratis), 15 dec 2026, aparte keurder
 Wat ik keurde: commercie/antwoorden/2026-12-15-litlee-ja.md (tekst onder "---"), ongecommit
-Akkoord: ja (mits de hoofdchat CJBIGGIE eerst aanmaakt zoals bij CJEGOMIXER en de link na aanmaken met curl controleert)
+Akkoord: ja (mits de hoofdchat CJB[code staat bij Thijs] eerst aanmaakt zoals bij CJE[code staat bij Thijs] en de link na aanmaken met curl controleert)
 
 ## Deel A: doet het wat beloofd is?
 | # | Bevinding | Feit of vermoeden | Zekerheid | Wat het zou bevestigen of weerleggen |
@@ -8,7 +8,7 @@ Akkoord: ja (mits de hoofdchat CJBIGGIE eerst aanmaakt zoals bij CJEGOMIXER en d
 | 1 | Variant "Studio (commercial licence, up to 5 people)" staat letterlijk op https://duinhouwer8.gumroad.com/l/click-joints-pro (price_difference_cents 3000) | feit (curl 15 dec) | hoog | |
 | 2 | "1.2.29, 15 Dec" staat op de pagina; "came out today" klopt op 15 dec. Gaat de mail pas 16 dec of later weg, dan klopt "today" niet meer | feit | hoog | verzenddatum |
 | 3 | custom_button_text_option null, dus de knop is "I want this!" | feit | hoog | |
-| 4 | discount_code op de pagina null: CJBIGGIE bestaat nog niet. Linkvorm /l/click-joints-pro/CJBIGGIE?utm_source=... is gelijk aan CJEGOMIXER; die gaf bij de vorige keuring valid true, alleen Studio, en bij Personal option_not_eligible. Dus "pick Studio" eerst is terecht | feit | hoog | curl op de link na aanmaken: discount_code valid true, percent 100 |
+| 4 | discount_code op de pagina null: CJB[code staat bij Thijs] bestaat nog niet. Linkvorm /l/click-joints-pro/CJB[code staat bij Thijs]?utm_source=... is gelijk aan CJE[code staat bij Thijs]; die gaf bij de vorige keuring valid true, alleen Studio, en bij Personal option_not_eligible. Dus "pick Studio" eerst is terecht | feit | hoog | curl op de link na aanmaken: discount_code valid true, percent 100 |
 | 5 | Docs: anker #first-figure bestaat (id="first-figure"). "Install from Disk and pick the zip you got from Gumroad" en "Pro: click Figure from rig" staan erin; "No rig? Put the 3D cursor on a joint and click Shoulder, Elbow, Hip, Knee, Ankle or Neck" staat er letterlijk | feit (curl 15 dec) | hoog | |
 | 6 | "select Biggie and click Figure from rig" slaat twee stappen uit de docs over: schalen tot ongeveer 0,3 m en Check mesh / Make watertight. De gids dekt ze, maar "To start" leest als de hele route | feit | hoog | zie kan 1 |
 | 7 | De knop Figure from rig verschijnt alleen als de mesh een rig heeft ("only when the selected mesh has a rig"). "If it doesn't recognise Biggie's bones" dekt geen rig helemaal niet; de handroute dekt het wel | feit | midden | zie kan 2 |
