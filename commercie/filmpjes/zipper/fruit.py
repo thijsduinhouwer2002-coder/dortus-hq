@@ -17,8 +17,9 @@ def _kleurhuid(ob, name, kleur_van, rough):
     """Kleur per punt, zodat de kleur bij het model hoort en in elk venster hetzelfde is."""
     me = ob.data
     at = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
-    for i, v in enumerate(me.vertices):
-        at.data[i].color = (*kleur_van[i], 1)
+    kl = np.ones((len(me.vertices), 4), np.float32)
+    kl[:, :3] = kleur_van
+    at.data.foreach_set("color", kl.ravel())
     m = M.stof(name, (1, 1, 1), rough, 0, sheen=0)
     nt = m.node_tree
     b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
@@ -90,12 +91,28 @@ def banaan():
     return _kleurhuid(ob, "Peel", kl, .42)
 
 
-def meloen():
+def bol(name, u, v):
+    """Bol van u bij v vlakken  (snel, ook als hij fijn is)."""
+    a, b = np.meshgrid(np.arange(u) * 2 * np.pi / u, np.arange(1, v) * np.pi / v)
+    co = np.stack([np.sin(b) * np.cos(a), np.sin(b) * np.sin(a), np.cos(b)], -1).reshape(-1, 3)
+    co = np.vstack([co, [(0, 0, 1), (0, 0, -1)]])
+    co = co[:, [2, 0, 1]]                                             # polen links en rechts, niet onder de rits
+    n = u * (v - 1)
+    vl = [(i * u + j, (i + 1) * u + j, (i + 1) * u + (j + 1) % u, i * u + (j + 1) % u) for i in range(v - 2) for j in range(u)]
+    vl += [(n, j, (j + 1) % u) for j in range(u)] + [(n + 1, n - u + (j + 1) % u, n - u + j) for j in range(u)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(co.tolist(), [], vl)
+    me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(ob)
+    return ob
+
+
+def meloen(fijn=1):
     """Watermeloen, iets langwerpig, liggend."""
-    bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=256, v_segments=160, radius=1)
+    ob = bol("Watermelon", 256 * fijn, 160 * fijn)
     kl = []
-    for v in bm.verts:
+    for v in ob.data.vertices:
         x, y, z = v.co
         a = math.atan2(y, z)
         q = a * 11 / 2
@@ -104,14 +121,13 @@ def meloen():
         t = stap(s, -.15, .35)
         kl.append(meng((.30, .50, .13), (.018, .09, .025), t))
         v.co = Vector((x * 1.42, y, z)) * (1 + .006 * s)
-    ob = M.zet("Watermelon", bm, None)
+    ob.data.update()
     return _kleurhuid(ob, "Rind", kl, .30)
 
 
 def vruchtvlees():
     """Rood vruchtvlees met pitten, gaat als eigen object in de meloen."""
-    bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=300, v_segments=200, radius=1)
+    ob = bol("Flesh", 720, 460)
     pitten = []
     for k in range(150):                                             # pitten gelijk verdeeld over de bol
         z = 1 - 2 * (k + .5) / 150
@@ -119,18 +135,21 @@ def vruchtvlees():
         q = math.sqrt(1 - z * z)
         pitten.append((q * math.cos(a), q * math.sin(a), z))
     pitten = np.array(pitten)
-    kl = []
-    for v in bm.verts:
-        p = np.array(v.co)
-        d = pitten - p
-        i = int((d ** 2).sum(1).argmin())
-        d = d[i]
-        lang = abs(d[2] * .85 + d[0] * .5)
-        kort = math.sqrt(max(0, float((d ** 2).sum()) - lang ** 2))
-        e = math.hypot(lang / .047, kort / .024)
-        ruis = .5 + .5 * math.sin(p[0] * 23 + 3 * math.sin(p[2] * 17)) * math.sin(p[1] * 19 + p[2] * 11)
-        c = meng((.78, .035, .035), (.88, .085, .065), ruis)
-        kl.append(meng((.02, .008, .006), c, stap(e, .85, 1.1)))
-        v.co = Vector((v.co.x * 1.42, v.co.y, v.co.z)) * (1 + .010 * max(0, 1 - e) - .008 * max(0, 1 - abs(e - 1.4) * 2))
-    ob = M.zet("Flesh", bm, None)
+    co = np.empty(len(ob.data.vertices) * 3, np.float32)
+    ob.data.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    wie = np.concatenate([((c[:, None] - pitten) ** 2).sum(2).argmin(1) for c in np.array_split(co, 60)])
+    d = pitten[wie] - co
+    lang = np.abs(d[:, 2] * .85 + d[:, 0] * .5)
+    kort = np.sqrt(np.maximum(0, (d ** 2).sum(1) - lang ** 2))
+    e = np.hypot(lang / .047, kort / .024)
+    ruis = .5 + .5 * np.sin(co[:, 0] * 23 + 3 * np.sin(co[:, 2] * 17)) * np.sin(co[:, 1] * 19 + co[:, 2] * 11)
+    kl = np.array((.78, .035, .035)) + np.outer(ruis, np.array((.10, .05, .03)))
+    t = np.clip((e - .85) / .25, 0, 1)
+    t = (t * t * (3 - 2 * t))[:, None]
+    kl = np.array((.02, .008, .006)) * (1 - t) + kl * t
+    hoog = 1 + .010 * np.maximum(0, 1 - e) - .008 * np.maximum(0, 1 - np.abs(e - 1.4) * 2)
+    co = co * (1.42, 1, 1) * hoog[:, None]
+    ob.data.vertices.foreach_set("co", co.astype(np.float32).ravel())
+    ob.data.update()
     return _kleurhuid(ob, "Flesh", kl, .35)

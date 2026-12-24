@@ -1,3 +1,11 @@
-ronde 3: opnames dichterbij, schuif eerst dicht dan open
+ronde 4: na keuring
 {"soort":"scherm","naam":"banaan","stand":"MATERIAL"}
 {"soort":"scherm","naam":"meloen","stand":"MATERIAL"}
+{"soort":"render","naam":"meloen","deel":"0/8"}
+{"soort":"render","naam":"meloen","deel":"1/8"}
+{"soort":"render","naam":"meloen","deel":"2/8"}
+{"soort":"render","naam":"meloen","deel":"3/8"}
+{"soort":"render","naam":"meloen","deel":"4/8"}
+{"soort":"render","naam":"meloen","deel":"5/8"}
+{"soort":"render","naam":"meloen","deel":"6/8"}
+{"soort":"render","naam":"meloen","deel":"7/8"}

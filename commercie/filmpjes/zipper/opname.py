@@ -102,9 +102,9 @@ def verloop():
     s.render.fps = 30
     s.frame_end = 120
     st = s.zipper_anything
-    st.zipper_size = .9
     st.inside_color = (.93, .70, .33, 1) if WAT == "banaan" else (.80, .05, .04, 1)
-    st.lining_color = (.90, .70, .30, 1) if WAT == "banaan" else (.80, .88, .62, 1)
+    # voering in de kleur van de schil: diep binnenin houdt de voering op en zie je de schil zelf
+    st.lining_color = (.93, .55, .05, 1) if WAT == "banaan" else (.24, .42, .11, 1)
     if WAT == "banaan":
         zet_weergave(Quaternion((0, 0, 1), .34) @ Quaternion((1, 0, 0), math.radians(84)), Vector((0, .3, 1.6)), 4.5)
     else:
@@ -197,10 +197,10 @@ def verloop():
         yield 2.4
         xknop(1, False)
         deel("lijn eind")
-        yield .6
+        yield .4
         if rits() is None:
             film["vangnet"].append("Draw Zipper")
-        yield .6
+        yield .1
         yield from schuif_open(2.0)
         yield 1.4
     deel("eind")

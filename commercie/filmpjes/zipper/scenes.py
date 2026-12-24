@@ -26,7 +26,7 @@ def banaan():
     return stap, 150
 
 def meloen():
-    ob, vlees = FR.meloen(), FR.vruchtvlees()
+    ob, vlees = FR.meloen(2), FR.vruchtvlees()
     n, mod = Z.rits(ob, dict(inside="OBJECT", inside_object=vlees, teeth="METAL", metal="GOLD", slider="TAB",
                             tape_color=(.02, .02, .025, 1), lining_color=(.80, .88, .62, 1), width=1.2, scale=.85))
     print("LOS", [o.name for o in bpy.data.objects], flush=True); vlees.hide_render = True
