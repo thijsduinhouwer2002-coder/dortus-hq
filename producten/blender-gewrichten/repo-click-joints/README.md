@@ -1,6 +1,6 @@
 # Click Joints
 
-![Render: the free VRoid sample avatar (CC0) as a poseable figure, made with Click Joints Pro. Free: place each joint yourself. Pro: the whole figure in one click.](media/droom.jpg)
+![Render: the free VRoid sample avatar (CC0) as a poseable figure, made with Click Joints Pro. Free: place each joint yourself. Pro: joints from your rig in one click; results vary by model.](media/droom.jpg)
 
 **Your character, as a poseable figure on your desk.** Click where it should bend, and Click Joints cuts a printable ball joint that fits, and shows how far it bends before you print.
 
@@ -10,7 +10,9 @@ Free on the [Blender Extensions platform](https://extensions.blender.org/add-ons
 
 Or drag [this link](https://extensions.blender.org/download/sha256:00280f6862d0847597abbfc20efaa12147f676ff31bea774411d66e1716f6f6c/add-on-click-joints-v0.1.14.zip?repository=%2Fapi%2Fv1%2Fextensions%2F&blender_version_min=4.2.0) into Blender 4.2 or newer: it installs Click Joints in one step, and Blender tells you when there is an update.
 
-Want a whole figure that moves? **[Click Joints Pro](https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=web-github-readme)** reads your rig and puts a hinge with an end stop at every elbow and knee, a ball joint at shoulders and neck, and at each hip a ball joint or, where none fits, a hinge that swings forward. $19 once, [details below](#pro-in-addition-to-everything-above).
+Using the free version? [Make two moving knees on the sample character](https://dortus.com/click-joints/free/?utm_source=web-github-readme-free&utm_medium=readme), in 9 steps.
+
+Does your character already have a rig? **Click Joints Pro** ($19 once) reads it and adds the joints in one click. In our tests in Blender it placed 9 of 9 joints on one VRoid sample avatar, 8 on another, and 7 of 9 on a test figure with a Mixamo rig. Yours may get fewer, so check every joint before you print. [See what to expect for VRoid, Mixamo and VRChat](https://dortus.com/click-joints/?utm_source=web-github-readme-yours&utm_medium=readme#yours), or read the [details below](#pro-in-addition-to-everything-above).
 
 ## Free
 
@@ -31,7 +33,7 @@ Want a whole figure that moves? **[Click Joints Pro](https://duinhouwer8.gumroad
 - No rig? Six body-part presets: place the 3D cursor and click Shoulder, Hip, Neck, Elbow, Knee or Ankle.
 - Hinge with end stop and pose slider, red where parts hit past the stop, and spacing checks between joints.
 
-Measured in Blender. Print the [Fit test strip](https://dortus.com/click-joints/?utm_source=web-github-readme#fit-test) first: every printer is different. Works best on figures with separate arms and legs. Slim anime figures work best at about 250 mm (10 in) tall or more. For Pro we recommend Blender 4.5 or newer. It also runs in 4.2, but there it can skip many joints. A newer Blender is free and installs next to your old one. Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning. The free Click Joints and Pro can not be enabled at the same time: enabling Pro turns the free one off for you.
+Measured in Blender. Every printer is different: print one joint from your own model before the whole figure. Works best on figures with separate arms and legs. Slim anime figures work best at about 250 mm (10 in) tall or more. For Pro we recommend Blender 4.5 or newer. It also runs in 4.2, but there it can skip many joints. A newer Blender is free and installs next to your old one. Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning. The free Click Joints and Pro can not be enabled at the same time: enabling Pro turns the free one off for you.
 
 New to Blender? [Beginner guide and every setting](https://dortus.com/click-joints/docs/?utm_source=github-readme&utm_medium=docs#first-figure)
 

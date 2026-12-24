@@ -325,6 +325,8 @@ class CLICK_JOINTS_OT_controleer(bpy.types.Operator):
         ok, fout = is_gesloten(ob)
         ob["cj_gesloten"] = ok
         if ok:
+            from .wegwijs import losse_stukken  # hier, want wegwijs importeert gesloten
+            ob["cj_stukken"] = losse_stukken(ob.data)
             self.report({"INFO"}, f"{ob.name} is watertight")
         else:
             self.report({"WARNING"}, f"{ob.name} is not watertight: {fout} edges without exactly 2 faces. "
@@ -348,7 +350,7 @@ class CLICK_JOINTS_OT_maak_gesloten(bpy.types.Operator):
         # Issue 675: haar, kleren en ogen op dezelfde rig (of de andere geselecteerde meshes) gaan mee in één dichte
         # mesh. Eén mesh: precies zoals voor 675.
         mee, buiten = figuur_delen(context, bron)
-        kopie, fout = dichte_kopie(context, mee, inst.voxel_mm * eenheid_per_mm(context.scene), bron.name + "_gesloten")
+        kopie, fout = dichte_kopie(context, mee, inst.voxel_mm * eenheid_per_mm(context.scene), bron.name + "_watertight")
         if kopie is None:
             self.report({"ERROR"}, "Make watertight failed: " + fout_tekst(fout))
             return {"CANCELLED"}

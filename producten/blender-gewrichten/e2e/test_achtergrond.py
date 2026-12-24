@@ -28,6 +28,7 @@ import toetsen_teksten  # noqa: E402
 import toetsen_uit_elkaar  # noqa: E402
 import toetsen_verschoven  # noqa: E402
 import toetsen_voorbeeld  # noqa: E402
+import toetsen_wegwijs  # noqa: E402
 
 
 def main():
@@ -41,6 +42,7 @@ def main():
     toetsen_melden.alles(zip_pad)  # roestronde R5: knop Report a problem
     toetsen_schaal.alles()  # schaalwaarschuwing en lege exportmap, eindigt in de mm-scene
     figuren.mm_scene()
+    toetsen_wegwijs.alles()  # aanwijzingen voor een eigen model (23 dec)
 
     # 1. Groot figuur: speling 0,1 / 0,2 / 0,3 mm, elk precies twee gesloten delen.
     arm = figuren.arm()

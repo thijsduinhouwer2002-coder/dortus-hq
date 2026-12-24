@@ -3,7 +3,7 @@ import math
 
 import bpy
 
-from . import exporteer, gesloten, passing, schaal
+from . import exporteer, gesloten, passing, schaal, wegwijs
 
 
 # Plekken voor uitbreidingen (issue 70): elke functie krijgt (layout, context) en tekent op die plek in het paneel.
@@ -99,6 +99,7 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
         stap = layout.box()
         stap.label(text="1  Place", icon="PIVOT_CURSOR")
         stap.label(text=f"Mesh: {ob.name if ob else 'select a mesh'}")
+        wegwijs.teken(stap, wegwijs.bij_stap1(context, ob))
         if ob is not None and ob.type == "MESH" and not ob.get("cj_deel"):
             # Issue 675: zie je vóór de knop dat haar en kleren mee gaan (of waarom een deel buiten blijft).
             mee, buiten = gesloten.figuur_delen(context, ob)
@@ -122,6 +123,12 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
             grote_knop(stap, "click_joints.maak_gesloten", "Make watertight", "MOD_REMESH")
         else:
             grote_knop(stap, "click_joints.controleer", "Check mesh", "VIEWZOOM")
+            los = wegwijs.stukken_regels(ob)
+            if los:
+                wegwijs.teken(stap, los)
+                if "cj_voxel" not in ob:
+                    stap.prop(inst, "voxel_mm")
+                    grote_knop(stap, "click_joints.maak_gesloten", "Join into one", "MOD_REMESH")
 
         stap = layout.box()
         stap.label(text="2  Joint", icon="MESH_UVSPHERE")
@@ -148,6 +155,7 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
         stap.label(text="3  Fit and export", icon="EXPORT")
         kleur = ob.get("cj_passing") if ob else None
         if kleur:
+            wegwijs.teken(stap, wegwijs.niet_gesneden(context, ob))
             hoofd, _, reden = passing.fit_tekst(kleur, ob.get("cj_wand_mm", -1.0)).partition(" (")
             stap.label(text=hoofd, icon=passing.ICONEN[kleur])
             buig = buig_tekst(ob)
@@ -177,6 +185,7 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
         rij = stap.row(align=True)
         rij.prop(inst, "formaat", expand=True)  # keuze STL of 3MF als twee knoppen (Daan, beoordeling 2)
         grote_knop(stap, "click_joints.exporteer", f"Export {inst.formaat}", "FILE_3D")
+        wegwijs.teken(stap, wegwijs.na_export(context))
 
 
 KLASSEN = (CLICK_JOINTS_PT_paneel,)
