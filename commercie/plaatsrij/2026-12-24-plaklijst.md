@@ -1,9 +1,9 @@
 # Plaklijst winkels: één tekst per veld · do 24 dec 2026 · niets geplaatst
 Voor de HP-chat. **Dit is de enige lijst.** Hij vervangt de plakteksten in `2026-12-23-gumroad-stilte.md`, `2026-12-24-gumroad-discover.md`, `2026-12-24-gumroad-pro-testkopers.md` en `2026-12-24-winkels-eerlijk.md`. Alleen deel D daarvan (Click Bind op Superhive) blijft nog gelden, zie onderaan.
 
-82 tekstvelden op 13 pagina's, in volgorde van belang. Elke oude tekst is op 24 dec rond 02:10 NL letterlijk teruggevonden op de echte pagina. Vind je hem niet meer, dan heeft iemand de pagina gewijzigd: stop en meld het.
+87 tekstvelden op 13 pagina's, in volgorde van belang. Elke oude tekst is op 24 dec rond 02:10 NL letterlijk teruggevonden op de echte pagina. Vind je hem niet meer, dan heeft iemand de pagina gewijzigd: stop en meld het.
 
-**Keuring:** GOED. Twee aparte keurders, 24 dec, laatste rond 02:20 NL. De eerste vond acht punten, die zijn verwerkt. De tweede las de hele lijst opnieuw en vond niets dat nog moet.
+**Keuring:** GOED. Twee aparte keurders, 24 dec, laatste rond 02:20 NL. De eerste vond acht punten, die zijn verwerkt. De tweede las de hele lijst opnieuw en vond niets dat nog moet. De vijf nieuwe velden over modellen zonder skelet (1.14, 2.6, 2.7, 3.5, 4.6) en 1.6 zijn daarna apart gekeurd: GOED, na één ronde verbeteren.
 
 ## Voor de HP-chat, eerst dit
 1. **Kijk welke zip van Click Cuts op Superhive staat.** De FAQ en de handleiding daar noemen nog `click_cuts-1.0.0.zip`, de andere winkels hebben 1.1.21. Is het echt 1.0.0: zet eerst 1.1.21 erin, dan pas deel 11.
@@ -108,7 +108,7 @@ Pro is made for characters with two arms, two legs and a rig, about 25 cm or tal
 
 **Nieuw:**
 ```
-Pro needs two arms, two legs and a rig with bone names it knows, such as VRoid, Mixamo, Rigify or Daz. It works best from about 25 cm tall. On the VRoid avatar in the gallery it placed 8 joints. The neck has no joint, so the head stays fixed.
+For one click, Pro needs two arms, two legs and a rig with bone names it knows, such as VRoid, Mixamo, Rigify or Daz. It works best from about 25 cm tall. On the VRoid avatar in the gallery it placed 8 joints. The neck has no joint, so the head stays fixed.
 ```
 
 **Waarom:** Een testfiguur met onbekende botnamen kreeg 0 gewrichten.
@@ -199,6 +199,15 @@ All 1.x updates are included.
 
 **Waarom:** Het getal veroudert steeds.
 
+### 1.14 Nieuwe alinea, direct onder de zin van 1.6 (vet: "No rig, like a sculpt or a plain STL?")
+
+**Nieuw:**
+```
+No rig, like a sculpt or a plain STL? Then it is not one click: you place each joint by hand. Point at it with the 3D cursor and click a button, such as Knee or Elbow. Expect trial and error. On six test characters without their rig, knees usually worked, elbows and necks about half the time. Hips mostly failed: we never got both on one figure. Look at every cut, even when the add-on shows green.
+```
+
+**Waarom:** De pagina zegt niets over een model zonder skelet. Het kan wel, maar met de hand. Getest op 24 dec met Pro 1.2.30, zie onderaan.
+
 ## 2. Click Joints Pro · Superhive
 https://superhivemarket.com/products/click-joints-pro
 
@@ -272,6 +281,34 @@ Test one joint on your printer. Where a hip joint cuts through a skirt, the hem 
 
 **Waarom:** Staat ook op dortus.com.
 
+### 2.6 Antwoord naast "No rig?"
+
+**Oud:**
+```
+Place joints yourself with the body-part buttons.
+```
+
+**Nieuw:**
+```
+Place each joint by hand with the body-part buttons. Expect trial and error: on six test characters without their rig, knees usually worked, elbows and necks about half the time. Hips mostly failed: we never got both on one figure. Look at every cut, even when the add-on shows green.
+```
+
+**Waarom:** Bovenaan staat dat een skelet nodig is, hier dat het zonder kan. Nu staat erbij wat het verschil is.
+
+### 2.7 FAQ "Does it work with my character?", de zin over "No rig?"
+
+**Oud:**
+```
+No rig? Use the six body-part buttons with the 3D cursor.
+```
+
+**Nieuw:**
+```
+No rig? Then it is not one click: you place each joint by hand with the six body-part buttons and the 3D cursor. In our tests, hips mostly failed that way.
+```
+
+**Waarom:** Zelfde reden.
+
 ## 3. Click Joints Pro · itch.io
 https://thijs-dortus.itch.io/click-joints-pro
 
@@ -327,6 +364,20 @@ A long skirt or coat over the hips can leave no room for hip joints.
 **Nieuw:**
 ```
 A long skirt or coat over the hips can leave no room for hip joints. Where a hip joint does cut through a skirt, the hem can tear.
+```
+
+**Waarom:** Zelfde reden.
+
+### 3.5 Antwoord naast "No rig?"
+
+**Oud:**
+```
+Place joints yourself with the body-part buttons.
+```
+
+**Nieuw:**
+```
+Place each joint by hand with the body-part buttons. Expect trial and error: on six test characters without their rig, knees usually worked, elbows and necks about half the time. Hips mostly failed: we never got both on one figure. Look at every cut, even when the add-on shows green.
 ```
 
 **Waarom:** Zelfde reden.
@@ -401,6 +452,20 @@ Pro は最大9か所に関節を入れます。入る数はモデルによって
 ```
 
 **Waarom:** NL: de zoom kan scheuren waar het heupgewricht door de rok gaat.
+
+### 4.6 Alinea over modellen zonder skelet, eerste zin
+
+**Oud:**
+```
+自作ドールの3Dデータなど、リグのないモデルにも、関節を1か所ずつ入れられます。
+```
+
+**Nieuw:**
+```
+自作ドールの3Dデータなど、リグのないモデルにも、関節を1か所ずつ入れられます。ただしワンクリックではなく手作業で、やり直しが必要なこともあります。リグを外した6体のテストでは、ひざはおおむねうまくいきましたが、ひじと首は半分ほどでした。股関節はほとんど失敗し、左右両方に入れられたモデルは1つもありませんでした。表示が緑でも、切断位置を1か所ずつ確認してください。
+```
+
+**Waarom:** NL: niet met één klik maar met de hand, soms opnieuw proberen; bij zes figuren zonder skelet lukte de knie meestal, elleboog en nek ongeveer de helft, heupen bijna nooit en nooit allebei; kijk elke snede na, ook als het groen is.
 
 ## 5. Gratis Click Joints · Gumroad
 https://duinhouwer8.gumroad.com/l/click-joints-free
@@ -1222,11 +1287,13 @@ Eén A4 per product, naast de zip. `nachtwerk/` is de map `/mnt/project-files/na
 
 | Volgorde | Winkel en product | Bestanden |
 |---|---|---|
-| 1 | Gumroad, Pro (tab Content) | `START-HERE-click-joints-pro.pdf`, `practice-robot.blend`, `practice-robot-print.stl` uit `nachtwerk/startkaart-pro/voor-de-koper/` |
-| 2 | BOOTH, Pro | dezelfde drie, plus `START-HERE-click-joints-pro-ja.pdf` |
-| 3 | Superhive en itch.io, Pro | als bij Gumroad |
+| 1 | Gumroad, Pro (tab Content) | `START-HERE-click-joints-pro.pdf`, `joints-missing-vroid.pdf`, `practice-robot.blend`, `practice-robot-print.stl` uit `nachtwerk/startkaart-pro/voor-de-koper/` (vier bestanden) |
+| 2 | BOOTH, Pro | dezelfde vier, plus `START-HERE-click-joints-pro-ja.pdf` (vijf bestanden) |
+| 3 | Superhive en itch.io, Pro | dezelfde vier als bij Gumroad |
 | 4 | Gumroad, Click Cuts | `nachtwerk/startkaart-pro/click-cuts/START-HERE-click-cuts.pdf` |
 | 5 | Gumroad, Click Bind | `nachtwerk/startkaart-pro/click-bind/START-HERE-click-bind.pdf` |
+
+**`joints-missing-vroid.pdf` moet overal mee:** de Engelse en de Japanse Pro-kaart verwijzen ernaar. Neem het bestand pas op het moment van uploaden uit de map, want het kan nog veranderen.
 
 **Click Bind:** de kaart in `startkaart-pro/click-bind/` is op 24 dec vernieuwd en is de enige die telt. Hij noemt 98 figuren, waarvan 45 bruikbaar, net als de teksten hierboven en de site.
 
@@ -1261,6 +1328,9 @@ De pagina is nog niet openbaar (24 dec: geen toegang). Komt hij door de keuring,
 
 ## Klopt dit met dortus.com?
 Ja. Eén zin op `/click-bind/` was fout: er waren twee Tripo-figuren getest, niet één, en bij de tweede kreeg geen enkel punt gewicht. Dat is op 24 dec verbeterd en staat live.
+
+## Click Joints Pro zonder skelet, de proef van 24 dec
+Pro 1.2.30, Blender 5.3, zes figuren van 30 cm waarvan het skelet was weggehaald, negen plekken per figuur, tot zes pogingen per plek. Een script zette de cursor, geen mens. Een keurder herhaalde het met een ander script. Beeld en ruwe uitslag: `nachtwerk/zonder-skelet/`. Hoort bij 1.14, 2.6, 2.7, 3.5 en 4.6.
 
 ## Niet gezien
 De kassa's, het Superhive-dashboard en de zip die daar te downloaden is, de Jinxxy-pagina's, en de beelden in de winkels.
