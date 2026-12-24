@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-23 13:46 NL, https://booth.pm/ja/items/9296940
+# GEZIEN met curl 2026-12-24 14:11 NL, https://booth.pm/ja/items/9296940
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: 【無料】Click Joints｜可動フィギュアの3Dプリント用ボールジョイント【Blenderアドオン】 - Dortus - BOOTH
@@ -49,7 +49,7 @@ FANBOX開設中
 【Blenderアドオン】自動ウェイトで失敗するキャラも、リグにバインド｜Click Bind
 Dortus
 ¥ 1,500
-3Dモデル（その他）
+可動フィギュア・パーツ
 【無料・CC0】VRoidサンプルアバター 可動フィギュア STL（10パーツ・9関節・30cm）
 Dortus
 ¥ 0
