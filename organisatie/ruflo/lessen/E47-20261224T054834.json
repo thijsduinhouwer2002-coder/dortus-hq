@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E47-20261224T054834",
+   "namespace": "dortus",
+   "value": "Click Bind beste-van: kleinste rek kiezen wint van geleerde regels, 57 van 98 bruikbaar tegen 45; met een betere kern blijft weinig over; bewaar gewichten bij elke meting",
+   "tags": [
+    "E47"
+   ],
+   "createdAt": 1798091315179,
+   "updatedAt": 1798091315179
+  }
+ ]
+}
