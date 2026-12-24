@@ -28,3 +28,9 @@ Alles ertussen: teksten laten staan, titel aanpassen aan de zoekwoorden die Sear
 2. Op 7 en 28 jan per adres: opgenomen ja of nee, vertoningen, kliks en zoekwoorden, hieronder erbij zetten.
 3. De links naar docs.blender.org en Gumroad op de vier pagina's een keer aanklikken: die waren vanuit de cloud niet te openen.
 4. `/click-cuts/` zegt nog "pin holes on both sides of every cut". Volgens `/tools/split/` is dat alleen waar er plek is.
+
+## Gedaan door de HP-chat, 24 dec 19:43 NL
+1. Opname aangevraagd voor alle vier in Search Console, elke keer "Indexering aangevraagd" (GEZIEN). Ze waren allemaal nog "onbekend bij Google".
+3. Alle acht links naar docs.blender.org en Gumroad geven 200. (Dit ging met curl; docs.blender.org hoort niet met scripts bezocht te worden, volgende keer in Chrome.)
+4. `/click-cuts/` zegt nu "with pin holes on both sides of each cut that has room for one".
+2. Kijken op 7 en 28 jan: staat als wekker in de HP-chat.
