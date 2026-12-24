@@ -1,6 +1,7 @@
 # 03 · Pose & Print Bundle · Gumroad
 **Pagina:** https://duinhouwer8.gumroad.com/l/pose-and-print-bundle
 **Bewerken:** via https://gumroad.com/products (directe bewerklink staat niet in onze documenten)
+**3.5 en 3.6 zijn voor 0.2.5: pas plakken als de bundel die zip geeft.** Zelfde wissels in `../v5-bind-025/bundel.txt`. 3.1 tot 3.4 staan sinds 24 dec 08:51 live. Blad voor 0.2.4: `03-gumroad-bundel-024.md`. Terug: `../v5-bind-025/terug-bundel.html`, samen met de oude zip.
 **Niet doen** uit de plaklijst: 9.2 (d56 is nieuwer), 9.4 en 9.5 (de droomkop blijft, d65).
 **Controle na opslaan** (vanuit deze map): `python -X utf8 controle.py 03`
 **Terugdraaien:** zet per veld de tekst onder "Zoek" terug en sla op. Een zin over een koper komt nooit terug.
@@ -53,28 +54,28 @@ That is what Click Bind is made for. It always shows a report, and you may still
 Click Bind tries another way to bind it, in one click. It always shows a report, and you may still need to paint some weights by hand. Results vary by model, so try the free fixes first.
 ```
 
-### 3.5 · Stap 1, "Bind."
-**Bron:** zin uit d99-gumroad.html, stap 1 · **Ja van Thijs:** vraag 1; op deze plek nieuw, eerst nalezen
-**Let op:** "Bind." blijft vet. De bundel was de enige Engelse pagina zonder deze waarschuwing.
+### 3.5 · From a stuck rig to a figure in parts., stap 1
+**Bron:** V7, keuring-d107
+**Let op:** "Bind." blijft vet.
 **Zoek:**
-```
-Bind. Save a copy of your file. Select your meshes and the armature, and press Bind to rig.
-```
-**Wordt:**
 ```
 Bind. Save a copy of your file first: Click Bind removes the bone weights your meshes already have and doesn't keep a backup. Then select your meshes in Object Mode, Shift-click the armature last, and press Bind to rig.
 ```
+**Wordt:**
+```
+Bind. Save your file. If your meshes already have bone weights, Click Bind first saves them in a copy of the mesh, in the same file, and then replaces them. Then select your meshes in Object Mode, Shift-click the armature last, and press Bind to rig.
+```
 
-### 3.6 · Vlak na 3.4
-**Bron:** d99 en keuring-d86 · **Ja van Thijs:** vraag 1; op deze plek nieuw, eerst nalezen
-**Let op:** "($14.99 on its own.)" blijft.
+### 3.6 · Alinea onder "Click Bind: when the arm stays put.", vlak voor "($14.99 on its own.)"
+**Bron:** V7, keuring-d107
+**Let op:** "($14.99 on its own.)" blijft staan.
 **Zoek:**
 ```
-It replaces the weights your character has now.
+Click Bind replaces the weights your character has now and doesn't keep a backup, so save a copy first.
 ```
 **Wordt:**
 ```
-It replaces the weights your character has now and doesn't keep a backup.
+Click Bind replaces the weights your character has now and keeps the old ones in a copy of the mesh.
 ```
 
 ## 2. Nu, daarna

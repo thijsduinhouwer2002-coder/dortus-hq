@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V5-20261224T085817",
+   "namespace": "dortus",
+   "value": "Winkelwissels: OUD-zin tegen de live pagina tellen (tags en spaties weg) en controle.py op een nagemaakte pagina na plaatsing draaien; eerdere keurpunten kunnen nog in het blad ontbreken",
+   "tags": [
+    "V5"
+   ],
+   "createdAt": 1798102698359,
+   "updatedAt": 1798102698359
+  }
+ ]
+}

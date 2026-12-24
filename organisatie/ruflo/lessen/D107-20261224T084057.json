@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D107-20261224T084057",
+   "namespace": "dortus",
+   "value": "Bij een nieuwe versie van een add-on: hulppagina, bundel en BOOTH apart nalopen op nieuwe meldingen en de zin 'tested in 4.3'; de winkelwissels van Click Bind misten die drie. Superhive heeft Click Bind 0.1.0 in review, niet 0.2.4.",
+   "tags": [
+    "D107"
+   ],
+   "createdAt": 1798101658093,
+   "updatedAt": 1798101658093
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V2-20261224T085001",
+   "namespace": "dortus",
+   "value": "Partnermail: makers zeggen ja op een vraag over hun eigen figuur plus gratis proberen zonder verplichting; of het percentage helpt is niet aangetoond (geen partneraanmelding gevonden); koude mail wacht op postadres",
+   "tags": [
+    "V2"
+   ],
+   "createdAt": 1798102202552,
+   "updatedAt": 1798102202552
+  }
+ ]
+}

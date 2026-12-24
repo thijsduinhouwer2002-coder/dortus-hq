@@ -1,0 +1,81 @@
+CLICK BIND 0.2.5 · GUMROAD · https://duinhouwer8.gumroad.com/l/clickbind
+TERUG: tekst in v5-bind-025/terug-gumroad.html (live opgehaald 24 dec 09:47) en zip producten/bind-to-rig/dist/click_bind-0.2.4.zip (sha256 916269c2...). ALTIJD zip en tekst samen terug: nooit de oude zip onder de tekst over een kopie.
+Niet gebruiken: d102-plakpakket/terug-click-bind-gumroad.html, dat is de tekst van voor 08:47 met VRoid als aanrader.
+Elke OUD-zin stond om 09:47 precies een keer live, elke NIEUW-zin nul keer (curl).
+
+A. ZIP EERST: producten/bind-to-rig/concept-025/dist/click_bind-0.2.5.zip
+     sha256 571f574c948ef49023ec81b295a8a127f93ad64e4ec87be2e4cf81ceb14db94b
+   0.2.5 erop, 0.2.4 eraf, klanten niet mailen. Zelf downloaden en de sha vergelijken. Pas daarna de tekst.
+B. TEKST, twee wegen, zelfde uitkomst:
+   Snel: d102-plakpakket/02-gumroad-click-bind-beschrijving.html openen in Chrome, alles kopieren, hele Description vervangen (zoals 08:47).
+   Of los: de 6 wissels hieronder, van boven naar beneden.
+C. CONTROLE vanuit d102-plakpakket: python -X utf8 controle.py 02   (2.4 tot 2.9 moeten GOED zeggen)
+   Curl: "Version 0.2.5" wel, "keep a backup" en "Version 0.2.4 ·" nul keer. "version 0.2.4" blijft een keer staan bij de test op 98, dat hoort.
+Titel, samenvatting, prijs, beelden en labels niet aanraken.
+
+======================================================================
+1. Three steps to your first pose, stap 1
+LET OP: "Save your file." blijft vet, net als "Save a copy" nu.
+
+OUD:
+Save a copy of your file first: Click Bind removes the bone weights your meshes already have and doesn't keep a backup. Then select
+
+NIEUW:
+Save your file. If your meshes already have bone weights, Click Bind first saves them in a copy of the mesh, in the same file, and then replaces them. Then select
+
+======================================================================
+2. Will it work on your character?, regel "Blender:"
+LET OP: "4.2 or newer." ervoor blijft staan.
+
+OUD:
+We tested it on 4.2 LTS, 4.3 and 5.3.
+
+NIEUW:
+We tested version 0.2.5 on 4.2 LTS and 5.3.
+
+======================================================================
+3. The full test on 98 characters, eerste alinea
+
+OUD:
+compared one pose with the original weights.
+
+NIEUW:
+compared one pose with the original weights. We ran this test with version 0.2.4; for characters without old weights, 0.2.5 calculates the same weights.
+
+======================================================================
+4. Before you buy: What happens to the weights I have now?
+LET OP: De hele alinea onder de vette vraag.
+
+OUD:
+Click Bind replaces them and doesn't keep a backup, so save a copy of your file first. Helper bones it leaves out lose their weights too. Ctrl+Z puts your old weights back until you close the file.
+
+NIEUW:
+Click Bind first saves them in a copy of the mesh, in the same file, and then replaces them. Helper bones it leaves out lose their weights too; a loose prop weighted fully to a socket bone, such as a sword, stays there. Ctrl+Z puts them back until you close the file. After that, pick the mesh with "before Click Bind" in its name in the Data tab. You get the whole mesh as it was before the bind, so other changes you made to it since then go back too.
+
+======================================================================
+5. Before you buy: When does it refuse?
+LET OP: Alleen het begin van de zin; "has a Mirror modifier ..." erna blijft.
+
+OUD:
+If a mesh shares its data with another object,
+
+NIEUW:
+If a mesh is linked from another file, shares its data with another object, also follows a second rig that has only some of the same bone names,
+
+======================================================================
+6. Laatste regel
+
+OUD:
+Version 0.2.4
+
+NIEUW:
+Version 0.2.5
+
+======================================================================
+WAT IS NIEUW, alleen als Gumroad er zelf om vraagt. Niet in de beschrijving zetten en klanten niet mailen.
+
+- Your old weights are saved first, in a copy of the mesh. To go back later, pick that mesh in the Data tab.
+- A loose prop weighted fully to a socket bone, such as a sword, stays on that bone.
+- Moving a character to a new rig with mostly the same bone names replaces the old rig, and the message names it.
+- A mesh that also follows another rig, such as a face rig, keeps following it, and Click Bind tells you. If the two rigs share only some bone names, it stops and explains what to do.
+- A mesh linked from another file is refused, with the steps to fix it.

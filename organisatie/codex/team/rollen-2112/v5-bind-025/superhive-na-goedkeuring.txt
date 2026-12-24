@@ -1,0 +1,92 @@
+CLICK BIND 0.2.5 · SUPERHIVE · PAS NA GOEDKEURING. Nu laten liggen, niet intrekken.
+Volgens geplaatst.md ligt daar 0.1.0 (16 dec) en is bewerken dicht. De levende tekst is NIET gelezen: Superhive weigert curl.
+TERUG: kopieer voor je begint de huidige beschrijving en FAQ uit het bewerkscherm naar dortus-uitgaven. Die kopie is de weg terug.
+   Tekst voor 0.2.4: d102-plakpakket/08-superhive-click-bind-beschrijving-024.html en -faq-024.txt, met zip producten/bind-to-rig/dist/click_bind-0.2.4.zip (sha256 916269c2...). ALTIJD zip en tekst samen terug: nooit de oude zip onder de tekst over een kopie.
+
+A. ZIP EERST: producten/bind-to-rig/concept-025/dist/click_bind-0.2.5.zip
+     sha256 571f574c948ef49023ec81b295a8a127f93ad64e4ec87be2e4cf81ceb14db94b
+   Versie 0.2.5, 0.2.4 overslaan. Versienotitie:
+
+- Your old weights are saved first, in a copy of the mesh. To go back later, pick that mesh in the Data tab.
+- A loose prop weighted fully to a socket bone, such as a sword, stays on that bone.
+- Moving a character to a new rig with mostly the same bone names replaces the old rig, and the message names it.
+- A mesh that also follows another rig, such as a face rig, keeps following it, and Click Bind tells you. If the two rigs share only some bone names, it stops and explains what to do.
+- A mesh linked from another file is refused, with the steps to fix it.
+
+B. BESCHRIJVING: hele tekst vervangen met d102-plakpakket/08-superhive-click-bind-beschrijving.html (alles van 0.2.5 staat erin).
+   De regel "Main image: ..." alleen als hoofd-1-losse-delen.jpg er echt staat.
+C. FAQ: vraag voor vraag uit d102-plakpakket/08-superhive-click-bind-faq.txt, oude vragen weg.
+D. CONTROLE in Chrome, uitgelogd: "Click Bind 0.2.5" wel, "keep a backup" en "4.3" nul keer.
+Naam, tags en prijs niet aanraken.
+
+De wissels hieronder zijn alleen nodig als de 0.2.4-tekst er toch al staat. Getoetst op de bestanden -024 (elke OUD-zin precies een keer), niet op de levende pagina.
+
+======================================================================
+1. Beschrijving, Three steps to your first pose, stap 1
+
+OUD:
+Save a copy of your file first: Click Bind removes the bone weights your meshes already have and doesn't keep a backup. Then select
+
+NIEUW:
+Save your file. If your meshes already have bone weights, Click Bind first saves them in a copy of the mesh, in the same file, and then replaces them. Then select
+
+======================================================================
+2. Beschrijving, Will it work on your character?, regel "Blender:"
+
+OUD:
+We tested it on 4.2 LTS, 4.3 and 5.3.
+
+NIEUW:
+We tested version 0.2.5 on 4.2 LTS and 5.3.
+
+======================================================================
+3. Beschrijving, The full test on 98 characters
+
+OUD:
+compared one pose with the original weights.
+
+NIEUW:
+compared one pose with the original weights. We ran this test with version 0.2.4; for characters without old weights, 0.2.5 calculates the same weights.
+
+======================================================================
+4. Beschrijving, What you get
+
+OUD:
+Click Bind 0.2.4 as a Blender extension ZIP
+
+NIEUW:
+Click Bind 0.2.5 as a Blender extension ZIP
+
+======================================================================
+5. FAQ, Which Blender versions?
+
+OUD:
+We tested it on 4.2 LTS, 4.3 and 5.3.
+
+NIEUW:
+We tested version 0.2.5 on 4.2 LTS and 5.3.
+
+======================================================================
+6. FAQ, What happens to the weights I have now?
+LET OP: Hele antwoord.
+
+OUD:
+Click Bind replaces them and doesn't keep a backup, so save a copy of your file first. Helper bones it leaves out lose their weights too. Ctrl+Z puts your old weights back until you close the file.
+
+NIEUW:
+Click Bind first saves them in a copy of the mesh, in the same file, and then replaces them. Helper bones it leaves out lose their weights too; a loose prop weighted fully to a socket bone, such as a sword, stays there. Ctrl+Z puts them back until you close the file. After that, pick the mesh with "before Click Bind" in its name in the Data tab. You get the whole mesh as it was before the bind, so other changes you made to it since then go back too.
+
+======================================================================
+7. FAQ, When does it refuse?
+LET OP: Alleen het begin van de zin.
+
+OUD:
+If a mesh shares its data with another object,
+
+NIEUW:
+If a mesh is linked from another file, shares its data with another object, also follows a second rig that has only some of the same bone names,
+
+======================================================================
+NOG PENDING OP WO 30 DEC: herinnering uit d31, met 0.2.5 (de tekst van d31 moest nog gekeurd worden)
+
+Hi, a short follow-up on my message of December 23. Click Bind (click-bind) has been pending since December 16. Is there anything I should change before you can review it? Version 0.2.5 is ready to upload as soon as I can edit the page. Thanks, Thijs, Dortus

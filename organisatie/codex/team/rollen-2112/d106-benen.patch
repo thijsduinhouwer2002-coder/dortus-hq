@@ -1,0 +1,128 @@
+diff --git a/avatar/index.html b/avatar/index.html
+index b508064..a948ff7 100644
+--- a/avatar/index.html
++++ b/avatar/index.html
+@@ -115,7 +115,7 @@
+           <a class="btn trial" href="/avatar/free-kit/" data-umami-event="gratis-kit-link" data-umami-event-pagina="avatar">Free kit (the one in school uniform)</a></div>
+           <p class="sale-xmas"><a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-avatar&amp;utm_medium=avatar&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="avatar" data-umami-event-plek="xmas-30"><strong>Pro Personal and Studio · 30% off on Gumroad · <span style="white-space:nowrap">Dec 22–26</span></strong></a></p>
+           <p>Personal · One payment · 14 days to get your money back on Gumroad · Pro 1.x updates included. Prices exclude tax. Sales tax or VAT is added at checkout where it applies. <a href="/click-joints/#compare">Compare licences</a></p>
+-          <p><strong>Will it work on yours? Check the outfit first.</strong> A short skirt or a dress above the knee works best. With a long coat, or trousers whose legs touch, Pro usually skips the knees and hips. <a href="/click-joints/joint-check/" data-umami-event="naar-gewrichtencheck" data-umami-event-pagina="avatar">Check your .vrm in the browser</a>, free. Results vary, so check every joint before printing.</p>
++          <p><strong>Will it work on yours? Check the outfit first.</strong> A short skirt or a dress above the knee works best. With a long coat, or trousers whose legs touch, Pro usually skips the knees and hips. Trousers? <a href="/click-joints/vroid/#legs" data-umami-event="naar-benen-uitleg" data-umami-event-pagina="avatar">Open the legs a little in Blender first</a>: one VRoid character in trousers went from 3 to 7 of 9 joints. <a href="/click-joints/joint-check/" data-umami-event="naar-gewrichtencheck" data-umami-event-pagina="avatar">Check your .vrm in the browser</a>, free. Results vary, so check every joint before printing.</p>
+           <div class="more-links"><a class="btn btn-line" href="#how">How it works</a> <a href="/click-joints/#install" data-umami-event="naar-gratis" data-umami-event-pagina="avatar" data-umami-event-plek="hero">Try one joint with the free version</a> <a href="/click-joints/docs/#first-figure" data-umami-event="beginnersgids" data-umami-event-pagina="avatar" data-umami-event-plek="hero">Beginner guide</a> <a class="mail-link" data-umami-event="mail-link" data-umami-event-plek="avatar-hero" href="mailto:?subject=Click%20Joints%20Pro%20for%20my%20avatar&amp;body=https%3A%2F%2Fdortus.com%2Favatar%2F">Email yourself this page</a></div>
+         </div>
+       </div>
+diff --git a/click-joints/docs/index.html b/click-joints/docs/index.html
+index 915826d..09772d2 100644
+--- a/click-joints/docs/index.html
++++ b/click-joints/docs/index.html
+@@ -595,7 +595,7 @@
+           <ul>
+             <li><strong>Wide dress:</strong> 8 of 9: all but the neck.</li>
+             <li><strong>Long hair, short skirt:</strong> 6 of 9: elbows, knees and hips.</li>
+-            <li><strong>Trousers and a waistcoat:</strong> 3 of 9: both elbows and the neck.</li>
++            <li><strong>Trousers and a waistcoat:</strong> 3 of 9: both elbows and the neck. With the <a href="/click-joints/vroid/#legs" data-umami-event="naar-benen-uitleg" data-umami-event-pagina="click-joints-docs" data-umami-event-plek="results">legs opened 10&deg; first</a>: 7 of 9, now with both knees and both hips.</li>
+             <li><strong>Long coat:</strong> 3 of 9: both elbows and one shoulder.</li>
+             <li><strong>Sweater and wide trousers:</strong> 2 of 9: both elbows.</li>
+             <li><strong>AvatarSample_B:</strong> 0 of 9.</li>
+@@ -627,6 +627,7 @@
+           <h2 id="before-you-buy" style="margin-top: 2.5rem">Before you buy</h2>
+           <dl class="opt" style="display: block">
+             <dt>Which characters work?</dt><dd>Two arms, two legs and a rig with bone names Pro knows, about 25 cm or taller; about 30 cm is a good start. Pro adds no joints to fingers, tails or wings. VRChat: tested on our own figure, not yet on an avatar bought on BOOTH. Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning.</dd>
++            <dt id="outfit">Does the outfit matter?</dt><dd>Yes. A short skirt or a dress above the knee works best. With a long coat, or trousers whose legs touch, Pro usually skips the knees and hips. For trousers there is something you can try in Blender: <a href="/click-joints/vroid/#legs" data-umami-event="naar-benen-uitleg" data-umami-event-pagina="click-joints-docs">open the legs a little before Make watertight</a>. One VRoid character in trousers went from 3 to 7 of 9 joints; results vary by model. Don't expect much from it with a long coat.</dd>
+             <dt>Can it take any pose?</dt><dd>No. Our VRoid sample starts with its arms out to the side, and the shoulders tilt about 20°, so its arms don't hang straight down. Each leg swings forward, not back or sideways. The angles we measured are in <a href="#results">Test results</a>.</dd>
+             <dt>Will the face look as sharp as on screen?</dt><dd>No. VRoid models are open meshes, so Click Joints rebuilds them in steps of about 0.5 mm. Faces lose detail, the eyes come out blank, and hair can get gaps and ragged edges. Plan to paint the eyes after printing.</dd>
+             <dt>Can a joint break?</dt><dd>Yes, if it's small or the fit is too tight. Make your figure about 30 cm tall and print one joint from your own model first. If the ball doesn't go in, change Opening or Clearance and print that joint again. How well it fits depends on your printer and material.</dd>
+diff --git a/click-joints/free/index.html b/click-joints/free/index.html
+index cc08096..46e81eb 100644
+--- a/click-joints/free/index.html
++++ b/click-joints/free/index.html
+@@ -89,7 +89,7 @@
+             <li><strong>&ldquo;Too thin here for a ball joint&rdquo;, wherever you try?</strong> The joint goes where the 3D cursor is, and a normal click does not move it. Click the part you want to cut, hold <strong>Shift</strong> and right click on the spot, then click <em>Place joint</em>. Still too thin on your own model? Then it is usually too small: <a href="/click-joints/docs/#first-figure" data-umami-event="naar-docs" data-umami-event-pagina="gratis-hulp" data-umami-event-plek="te-dun">make it about 30 cm tall</a> and try a thick spot first, like a shoulder. The red wire ball only marks the spot, so don't click it.</li>
+             <li><strong>Too close or too thin at the second knee?</strong> Nothing was cut. In version 0.1.14 or older, turn off <em>Exploded view</em> and set <em>Bend</em> to 0. In every version: click the chest (2), set the 3D cursor on the other knee (3) where you see it now, and click <em>Place joint</em>.</li>
+             <li><strong>&ldquo;Not watertight&rdquo;, but no <em>Make watertight</em> button?</strong> Click <em>Check mesh</em> in the <em>Click Joints</em> tab, under <em>1 Place</em>. Then the button appears. It makes a watertight copy and hides your original. On a detailed model Blender can look frozen for minutes, so let it run.</li>
+-            <li><strong>&ldquo;This limb is joined to another part&rdquo; or &ldquo;too close to this limb&rdquo;?</strong> Something touches the limb there: the other leg, a coat or long hair. Pick a spot where the limb is free all around. Pro does not solve this: with a long coat, or trousers whose legs touch, it usually skips the knees and hips.</li>
++            <li><strong>&ldquo;This limb is joined to another part&rdquo; or &ldquo;too close to this limb&rdquo;?</strong> Something touches the limb there: the other leg, a coat or long hair. Pick a spot where the limb is free all around. Pro does not solve this by itself: with a long coat, or trousers whose legs touch, it usually skips the knees and hips. Using Pro on a character in trousers? <a href="/click-joints/vroid/#legs" data-umami-event="naar-benen-uitleg" data-umami-event-pagina="gratis-hulp">Open the legs a little first</a>.</li>
+             <li><strong>Can't see the sample character?</strong> It is 12 cm tall and probably stands inside the grey start cube. Click the cube and press <strong>H</strong>. Then click <em>Sample character</em> in the list at the top right and choose <em>View &gt; Frame Selected</em> above the 3D view.</li>
+             <li><strong><em>Place joint</em> is grey?</strong> Click the character itself, not its skeleton (the armature).</li>
+             <li><strong>Can't find your STL files?</strong> If you never saved your Blender file, they went to a temporary folder. Save the file and click <em>Export STL</em> again. Now look for the folder <code>click_joints</code> next to it.</li>
+diff --git a/click-joints/joint-check/index.html b/click-joints/joint-check/index.html
+index 4cf7e27..f9821bd 100644
+--- a/click-joints/joint-check/index.html
++++ b/click-joints/joint-check/index.html
+@@ -79,7 +79,7 @@
+                 <ul id="lijst"></ul>
+               </div>
+             </div>
+-            <p id="tip"><strong>Want the knees and hips?</strong> A short skirt or a dress above the knee, with a clear gap between the legs, works best. Long coats, and trousers whose legs touch, join both legs into one piece. Change the outfit in VRoid Studio, export again and drop the new file here.</p>
++            <p id="tip"><strong>Want the knees and hips?</strong> A short skirt or a dress above the knee, with a clear gap between the legs, works best. Long coats, and trousers whose legs touch, join both legs into one piece. Change the outfit in VRoid Studio, export again and drop the new file here. Rather keep the trousers? <a href="/click-joints/vroid/#legs" data-umami-event="naar-benen-uitleg" data-umami-event-pagina="joint-check">Open the legs a little in Blender</a> before you use Pro.</p>
+             <p id="verder"><strong>What next?</strong> <a href="/click-joints/free/?utm_source=joint-check&amp;utm_medium=free-check&amp;utm_campaign=result" data-umami-event="naar-gratis" data-umami-event-pagina="joint-check" data-umami-event-plek="uitslag">Try the free version</a> and place a joint yourself<span id="metpro">, or let <a href="/click-joints/?utm_source=joint-check&amp;utm_medium=free-check&amp;utm_campaign=result" data-umami-event="naar-click-joints" data-umami-event-pagina="joint-check" data-umami-event-plek="uitslag">Click Joints Pro</a> ($19) do the whole figure in one click</span>.</p>
+           </div>
+ 
+diff --git a/click-joints/vroid/index.html b/click-joints/vroid/index.html
+index b48b1f6..f5cba24 100644
+--- a/click-joints/vroid/index.html
++++ b/click-joints/vroid/index.html
+@@ -151,7 +151,7 @@
+             <li id="make">
+               <h3>Make your character in VRoid Studio</h3>
+               <p>VRoid Studio by pixiv is free, for Windows and Mac. You pick preset hairstyles, outfits and make-up and move sliders for the face and body, and you can draw your own hair bundles with the pen tool. Your own drawings can go on the clothes as textures.</p>
+-              <p><strong>Tip for a figure:</strong> a long skirt or coat over the hips leaves no room for a hip joint, and very thin arms leave little room for an elbow. Shorter clothes and slightly fuller limbs can give Click Joints more room. Already have a .vrm? <a href="/click-joints/joint-check/" data-umami-event="naar-gewrichtencheck" data-umami-event-pagina="vroid-gids">Check which joints your character will likely get</a>. It is free and your file is not uploaded.</p>
++              <p><strong>Tip for a figure:</strong> a long skirt or coat over the hips leaves no room for a hip joint, and very thin arms leave little room for an elbow. Shorter clothes and slightly fuller limbs can give Click Joints more room. Trousers? <a href="#legs">Open the legs a little in Blender</a> before you place the joints. Already have a .vrm? <a href="/click-joints/joint-check/" data-umami-event="naar-gewrichtencheck" data-umami-event-pagina="vroid-gids">Check which joints your character will likely get</a>. It is free and your file is not uploaded.</p>
+             </li>
+             <li id="export-vrm">
+               <h3>Export it as VRM</h3>
+@@ -169,7 +169,22 @@
+             </li>
+             <li id="joints">
+               <h3>Place the joints with Click Joints</h3>
+-              <p>Install Click Joints: in Blender, open <em>Edit &gt; Preferences &gt; Get Extensions</em>, search for <strong>joints</strong> and press <em>Install</em>. Press <strong>N</strong> and open the tab <strong>Click Joints</strong>. Click the body (a VRoid character has a body, a face and hair) and click <a href="/click-joints/docs/#check">Check mesh</a>; if it says the mesh is not watertight, click <em>Make watertight</em>, which joins the rest to it.</p>
++              <p>Install Click Joints: in Blender, open <em>Edit &gt; Preferences &gt; Get Extensions</em>, search for <strong>joints</strong> and press <em>Install</em>. Press <strong>N</strong> and open the tab <strong>Click Joints</strong>.</p>
++              <div id="legs" style="border: 1px solid var(--line, #d5dbe6); border-radius: 10px; padding: 0.9rem 1.1rem; margin: 0.4rem 0 1rem">
++                <p><strong>Trousers? Open the legs a little first (Pro).</strong> When the trouser legs touch, or almost touch, Pro usually skips the knees and hips. Do this before <em>Make watertight</em>; after that, the body no longer moves with its skeleton. Did Pro already say &ldquo;the cut would take both legs (they touch here)&rdquo;? Import your character again and start here.</p>
++                <ol>
++                  <li><strong>Show the bones.</strong> In the list at the top right, click <em>Armature</em>. In the panel below it, open the green tab with the small figure (<em>Data</em>), open <em>Viewport Display</em> and tick <em>In Front</em>. Now you see the bones through the body.</li>
++                  <li><strong>Turn to the front.</strong> At the top left of the 3D view, change <em>Object Mode</em> to <em>Pose Mode</em>. Then choose <em>View &gt; Viewpoint &gt; Front</em>. You may see your character's back; that is fine.</li>
++                  <li><strong>The leg on the left of your screen:</strong> click the thigh bone, press <strong>R</strong>, type <strong>10</strong> and press <strong>Enter</strong>. The leg swings out. Now click the small bone at the ankle, press <strong>R</strong>, type <strong>-10</strong> and press <strong>Enter</strong>. The sole is flat again.</li>
++                  <li><strong>The leg on the right:</strong> the same, but <strong>-10</strong> for the thigh and <strong>10</strong> for the ankle.</li>
++                  <li><strong>Go back.</strong> Change <em>Pose Mode</em> to <em>Object Mode</em>, untick <em>In Front</em> and leave the legs like this. Pro uses the pose you see.</li>
++                </ol>
++                <p><strong>Right bone?</strong> Its name is at the top left of the 3D view. It ends in <em>UpperLeg</em> for the thigh and <em>Foot</em> for the ankle. If it says <em>LowerLeg</em> at the ankle, click the same spot again. <strong>Did a leg swing in, or a foot tilt more?</strong> Press <strong>Ctrl + Z</strong> and type the number with the other sign.</p>
++                <p><strong>It worked if</strong> you see a clear gap between the legs and both soles are flat. After <em>Figure from rig</em>, look for Left knee, Right knee, Left hip and Right hip in the joint list.</p>
++                <p>One VRoid character in trousers went from 3 to 7 of 9 joints this way: both knees and both hips were added, the shoulders were still skipped (Pro 1.2.30, Blender 5.3, 30 cm). Results vary by model. Don't expect much from this with a long coat: the cloth can still join the legs.</p>
++                <p style="margin-bottom: 0"><strong>Will it stand?</strong> That depends on your model, your printer and how tight the joints are. On that figure, in Blender, the soles were flat and the feet ended up about 5 cm further apart. For flat soles, keep the legs at that angle: <em>Figure from rig</em> adds no ankle joints, so closing the legs tilts the soles.</p>
++              </div>
++              <p>Click the body (a VRoid character has a body, a face and hair) and click <a href="/click-joints/docs/#check">Check mesh</a>; if it says the mesh is not watertight, click <em>Make watertight</em>, which joins the rest to it.</p>
+               <p><strong>Free:</strong> one joint per click. <strong>Shift + right click</strong> on a joint to put the 3D cursor there, then click <a href="/click-joints/docs/#place">Place joint</a>. Do this for each joint. Before each new joint, click the part you want to cut, then set the 3D cursor on the joint where you see it now. In version 0.1.14 or older, first turn off <em>Exploded view</em> and set <em>Bend</em> to 0.<br />
+               <strong>Pro:</strong> your VRoid character already has a skeleton. Pro reads it: click <a href="/click-joints/docs/#from-rig">Figure from rig</a> and it places ball joints at the shoulders and neck, at the hips a ball joint or a hinge that swings the leg forward, and hinges with an end stop at the elbows and knees. The list shows how far each joint bends, in degrees. Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning. If a joint is skipped, you can try it by hand, at a spot you pick.</p>
+               <figure class="frame" style="max-width: 600px; margin: 0.6rem 0 0.8rem"><span class="frame-media"><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="Blender screenshot: the VRoid sample character on the left, the Click Joints panel on the right with Rig found: Armature, Figure from rig, Make figurine and Load sample character." width="600" height="402" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption class="small" style="margin-top: 0.3rem">A real screenshot in Blender (Pro): when a skeleton is found, the panel says Rig found, with Figure from rig right under it.</figcaption></figure>
+diff --git a/sitemap.xml b/sitemap.xml
+index d473d97..d1ea7f6 100644
+--- a/sitemap.xml
++++ b/sitemap.xml
+@@ -10,7 +10,7 @@
+   <url><loc>https://dortus.com/click-joints/free/</loc><lastmod>2026-12-24</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/try/</loc><lastmod>2026-12-24</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/joint-check/</loc><lastmod>2026-12-24</lastmod></url>
+-  <url><loc>https://dortus.com/click-joints/docs/</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://dortus.com/click-joints/docs/</loc><lastmod>2026-12-24</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/press/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/gids/ball-joint-3d-print-blender/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/gids/hinge-joint-3d-print-blender/</loc><lastmod>2026-12-08</lastmod></url>
+@@ -18,7 +18,7 @@
+   <url><loc>https://dortus.com/click-cuts/gids/split-model-3d-print-blender/</loc><lastmod>2026-12-24</lastmod></url>
+   <url><loc>https://dortus.com/click-cuts/gids/model-too-big-for-3d-printer/</loc><lastmod>2026-12-24</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/gids/make-model-poseable-3d-print/</loc><lastmod>2026-12-23</lastmod></url>
+-  <url><loc>https://dortus.com/click-joints/vroid/</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://dortus.com/click-joints/vroid/</loc><lastmod>2026-12-24</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/merch/</loc><lastmod>2026-12-15</lastmod></url>
+   <url><loc>https://dortus.com/ja/click-joints/merch/</loc><lastmod>2026-12-15</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/gids/</loc><lastmod>2026-12-23</lastmod></url>
+@@ -27,7 +27,7 @@
+   <url><loc>https://dortus.com/click-joints/gids/print-in-place-joints/</loc><lastmod>2026-12-08</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/gids/mixamo-character-3d-print/</loc><lastmod>2026-12-14</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/gids/ai-3d-model-poseable/</loc><lastmod>2026-12-23</lastmod></url>
+-  <url><loc>https://dortus.com/avatar/</loc><lastmod>2026-12-11</lastmod></url>
++  <url><loc>https://dortus.com/avatar/</loc><lastmod>2026-12-24</lastmod></url>
+   <url><loc>https://dortus.com/ja/avatar/</loc><lastmod>2026-12-08</lastmod></url>
+   <url><loc>https://dortus.com/avatar/free-kit/</loc><lastmod>2026-12-08</lastmod></url>
+   <url><loc>https://dortus.com/ja/avatar/free-kit/</loc><lastmod>2026-12-08</lastmod></url>

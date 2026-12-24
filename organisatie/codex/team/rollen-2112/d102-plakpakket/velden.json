@@ -166,6 +166,60 @@
     "niet_openbaar": false
    },
    {
+    "nr": "2.4",
+    "wanneer": "nu1",
+    "oud": [
+     "Save a copy of your file first: Click Bind removes the bone weights your meshes already have and doesn't keep a backup. Then select"
+    ],
+    "nieuw": "Save your file. If your meshes already have bone weights, Click Bind first saves them in a copy of the mesh, in the same file, and then replaces them. Then select",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "2.5",
+    "wanneer": "nu1",
+    "oud": [
+     "We tested it on 4.2 LTS, 4.3 and 5.3."
+    ],
+    "nieuw": "We tested version 0.2.5 on 4.2 LTS and 5.3.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "2.6",
+    "wanneer": "nu1",
+    "oud": [
+     "compared one pose with the original weights."
+    ],
+    "nieuw": "compared one pose with the original weights. We ran this test with version 0.2.4; for characters without old weights, 0.2.5 calculates the same weights.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "2.7",
+    "wanneer": "nu1",
+    "oud": [
+     "Click Bind replaces them and doesn't keep a backup, so save a copy of your file first. Helper bones it leaves out lose their weights too. Ctrl+Z puts your old weights back until you close the file."
+    ],
+    "nieuw": "Click Bind first saves them in a copy of the mesh, in the same file, and then replaces them. Helper bones it leaves out lose their weights too; a loose prop weighted fully to a socket bone, such as a sword, stays there. Ctrl+Z puts them back until you close the file. After that, pick the mesh with \"before Click Bind\" in its name in the Data tab. You get the whole mesh as it was before the bind, so other changes you made to it since then go back too.",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "2.8",
+    "wanneer": "nu1",
+    "oud": [
+     "If a mesh shares its data with another object,"
+    ],
+    "nieuw": "If a mesh is linked from another file, shares its data with another object, also follows a second rig that has only some of the same bone names,",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "2.9",
+    "wanneer": "nu1",
+    "oud": [
+     "Version 0.2.4"
+    ],
+    "nieuw": "Version 0.2.5",
+    "niet_openbaar": false
+   },
+   {
     "nr": "2.3",
     "wanneer": "nu2",
     "oud": [],
@@ -218,18 +272,18 @@
     "nr": "3.5",
     "wanneer": "nu1",
     "oud": [
-     "Bind. Save a copy of your file. Select your meshes and the armature, and press Bind to rig."
+     "Bind. Save a copy of your file first: Click Bind removes the bone weights your meshes already have and doesn't keep a backup. Then select your meshes in Object Mode, Shift-click the armature last, and press Bind to rig."
     ],
-    "nieuw": "Bind. Save a copy of your file first: Click Bind removes the bone weights your meshes already have and doesn't keep a backup. Then select your meshes in Object Mode, Shift-click the armature last, and press Bind to rig.",
+    "nieuw": "Bind. Save your file. If your meshes already have bone weights, Click Bind first saves them in a copy of the mesh, in the same file, and then replaces them. Then select your meshes in Object Mode, Shift-click the armature last, and press Bind to rig.",
     "niet_openbaar": false
    },
    {
     "nr": "3.6",
     "wanneer": "nu1",
     "oud": [
-     "It replaces the weights your character has now."
+     "Click Bind replaces the weights your character has now and doesn't keep a backup, so save a copy first."
     ],
-    "nieuw": "It replaces the weights your character has now and doesn't keep a backup.",
+    "nieuw": "Click Bind replaces the weights your character has now and keeps the old ones in a copy of the mesh.",
     "niet_openbaar": false
    },
    {
@@ -871,7 +925,7 @@
     "oud": [
      "1. 念のため、ファイルのコピーを保存してください（変形ボーンの既存ウェイトは上書きされます）"
     ],
-    "nieuw": "1. 最初に、ファイルのコピーを保存してください。Click Bind は、メッシュに今入っているウェイトを消して付け直します。元のウェイトのバックアップは残りません。Ctrl+Z で戻せるのは、ファイルを閉じるまでです",
+    "nieuw": "1. ファイルを保存してください。メッシュにすでにウェイトがある場合、Click Bind は元のウェイトを同じファイル内のメッシュのコピー（名前に「before Click Bind」が付きます）に保存してから、新しいウェイトに置き換えます",
     "niet_openbaar": false
    },
    {
@@ -880,7 +934,7 @@
     "oud": [
      "Click Bind binds a character to the rig it already has when Blender's Automatic Weights fail with \"Bone Heat Weighting: failed to find solution\". On a VRoid avatar where Automatic Weights left most of the vertices without weights, Click Bind left none. You need a rig that fits the character; you may still need to paint some weights by hand. Blender 4.2 and newer. The add-on UI is in English."
     ],
-    "nieuw": "Click Bind tries another way to bind a character to its rig when Blender's Automatic Weights fail with \"Bone Heat Weighting: failed to find solution\". On 98 test characters, Automatic Weights left more than 1% of the vertices without a weight on 82, Click Bind on 8. Click Bind gave a usable start on 45, a voxel copy on 40 and the free add-on Surface Heat Diffuse Skinning on 30. We used eight of these characters while building Click Bind. On the other 90, it was 37 with Click Bind, 35 with the voxel copy, 26 with Surface Heat and 5 with Automatic Weights. Try the free options first. Save a copy of your file first: Click Bind removes the bone weights your meshes already have and doesn't keep a backup. You need a rig that fits the character, and you may still need to paint some weights by hand. Blender 4.2 and newer. The add-on UI is in English.",
+    "nieuw": "Click Bind tries another way to bind a character to its rig when Blender's Automatic Weights fail with \"Bone Heat Weighting: failed to find solution\". Save your file first. Click Bind saves the weights your meshes already have in a copy of the mesh, then replaces them. Try the free options before you buy. On 98 test characters, Click Bind gave a usable start (a bind you can pose and touch up, not a finished job) on 45, a voxel copy on 40, the free add-on Surface Heat Diffuse Skinning on 30 and Automatic Weights on 8. We used eight of these characters while building Click Bind. On the other 90, it was 37 with Click Bind, 35 with the voxel copy, 26 with Surface Heat and 5 with Automatic Weights. VRoid and anime avatars did worse: 4 of 13 with Click Bind. You need a rig that fits the character, and you may still need to paint some weights by hand. Blender 4.2 and newer. The add-on UI is in English.",
     "niet_openbaar": false
    },
    {
@@ -914,7 +968,7 @@
     "nr": "13.6",
     "wanneer": "nu1",
     "oud": [],
-    "nieuw": "■ 98体でのテスト\nリグ付きのキャラ98体から元のウェイトを消し、Blender 5.3で付け直して（読み込み時の「ボーンの方向」は Temperance）、ひとつのポーズで元のウェイトと比べました。\n・1%を超える頂点にウェイトが入らなかったキャラ：「自動のウェイトで」82体、Click Bind 8体\n・そのまま直し始められる結果になったキャラ：「自動のウェイトで」8体、Click Bind 45体\n・無料のボクセルコピー（手作業）では40体でした。98体のうち8体は開発中に使ったキャラです。残り90体では、Click Bind 37体、ボクセルコピー35体、Surface Heat 26体、「自動のウェイトで」5体でした\n・Click Bind でも、5体（うちVRoid 2体）では9割以上の頂点が空のままでした。空の頂点があるときは、レポートで警告します\n・体がひと続きのメッシュのキャラでは13体中9体、ロボットや硬いパーツに分かれたキャラでは46体中22体、重ね着のキャラでは17体中6体、VRoidなどのアニメ調キャラでは13体中4体が、直し始められる結果でした\n※「直し始められる結果」とは、ウェイトのない頂点が1%以下、位置がずれた頂点の数が本来動く頂点数の4分の1以下、辺の余分な伸びが身長の10%以下のものです。",
+    "nieuw": "■ 98体でのテスト\nリグ付きのキャラ98体から元のウェイトを消し、Blender 5.3で付け直して（読み込み時の「ボーンの方向」は Temperance）、ひとつのポーズで元のウェイトと比べました。\n・1%を超える頂点にウェイトが入らなかったキャラ：「自動のウェイトで」82体、Click Bind 8体\n・そのまま直し始められる結果になったキャラ：「自動のウェイトで」8体、Click Bind 45体\n・無料の方法では、ボクセルコピー（ボクセル化したコピーからウェイトを転送）が40体、無料アドオンの Surface Heat Diffuse Skinning が30体でした\n・98体のうち8体は、Click Bind の開発中に使ったキャラです。残り90体では、Click Bind 37体、ボクセルコピー35体、Surface Heat 26体、「自動のウェイトで」5体でした\n・Click Bind でも、5体（うちVRoid 2体）では9割以上の頂点が空のままでした。空の頂点があるときは、レポートで警告します\n・体がひと続きのメッシュのキャラでは13体中9体、ロボットや硬いパーツに分かれたキャラでは46体中22体、重ね着のキャラでは17体中6体、VRoidなどのアニメ調キャラでは13体中4体が、直し始められる結果でした\n※「直し始められる結果」とは、ウェイトのない頂点が1%以下、位置がずれた頂点の数が本来動く頂点数の4分の1以下、辺の余分な伸びが身長の10%以下のものです。",
     "niet_openbaar": false
    },
    {
@@ -964,7 +1018,25 @@
     "nr": "13.12",
     "wanneer": "nu1",
     "oud": [],
-    "nieuw": "・処理時間：テストに使ったクラウドPCでは98体中91体で10秒未満、最長54秒でした。ノートPCではもっとかかり、以前の20体のテストでは約17秒が目安でした",
+    "nieuw": "・処理時間：テストに使ったクラウドPCでは98体中91体で10秒未満、最長54秒でした。ノートPCではもっとかかり、以前の20体のテストでは約17秒が目安でした。約3万9千頂点のゲーム用の兵士1体は、15分でテストを打ち切った時点で、まだ終わっていませんでした",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "13.15",
+    "wanneer": "nu1",
+    "oud": [
+     "・Blender 4.2 以降（4.2 LTS / 4.3 / 5.3 で動作確認）"
+    ],
+    "nieuw": "・Blender 4.2 以降（4.2 LTS / 5.3 で動作確認）",
+    "niet_openbaar": false
+   },
+   {
+    "nr": "13.16",
+    "wanneer": "nu1",
+    "oud": [
+     "click_bind-0.2.3.zip"
+    ],
+    "nieuw": "click_bind-0.2.5.zip",
     "niet_openbaar": false
    },
    {

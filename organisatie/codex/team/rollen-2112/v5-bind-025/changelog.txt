@@ -1,0 +1,11 @@
+CLICK BIND 0.2.5 · V1 VOOR DE CHANGELOG · de hoofdchat past hem toe. Zit niet in de zip, dus de sha verandert niet.
+TERUG: git checkout van het bestand.
+Bestand: producten/bind-to-rig/concept-025/CHANGELOG.md, kop 0.2.5, vierde punt, laatste zin.
+Zelfde zin staat ook in producten/bind-to-rig/concept-026/CHANGELOG.md. Daar niets doen zonder de maker van 0.2.6: die is bevroren.
+producten/bind-to-rig/CHANGELOG.md heeft nog geen kop 0.2.5. Neem die kop na uitgave over, met deze zin erin.
+
+OUD:
+If the two rigs share only some bone names, it stops and explains how to keep both.
+
+NIEUW:
+If the two rigs share only some bone names, it stops and explains what to do. This also happens when your new rig has many extra bones, such as fingers.

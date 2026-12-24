@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D106-20261224T085050",
+   "namespace": "dortus",
+   "value": "glTF-import met Bone Dir Temperance zet In Front niet aan: uitleg met botten aanklikken moet eerst In Front noemen",
+   "tags": [
+    "D106"
+   ],
+   "createdAt": 1798102251450,
+   "updatedAt": 1798102251450
+  }
+ ]
+}

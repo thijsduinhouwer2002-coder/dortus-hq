@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V7-20261224T085436",
+   "namespace": "dortus",
+   "value": "Gratis Click Joints op Gumroad heeft 0 afnemers, dus geen maillijst; de enige drukke plek zonder nieuwe versie is de beschrijving op Extensions, met link naar de hulppagina",
+   "tags": [
+    "V7"
+   ],
+   "createdAt": 1798102477223,
+   "updatedAt": 1798102477223
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+CLICK BIND 0.2.5 · BOOTH · https://dortus.booth.pm/items/9410457 (bewerken: https://manage.booth.pm/items/9410457/edit)
+TERUG: tekst in v5-bind-025/terug-booth.txt (live opgehaald 24 dec 09:47) en daar 0.2.3 weer aanzetten. ALTIJD zip en tekst samen terug: nooit de oude zip onder de tekst over een kopie.
+Elke OUD-zin stond om 09:47 precies een keer live, elke NIEUW-zin nul keer (curl). Live staat nog de tekst van 22 dec 18:14; geen veld van blad 13 is geplaatst.
+Geen moedertaalspreker heeft het Japans gelezen.
+
+A. ZIP EERST: producten/bind-to-rig/concept-025/dist/click_bind-0.2.5.zip
+     sha256 571f574c948ef49023ec81b295a8a127f93ad64e4ec87be2e4cf81ceb14db94b
+   0.2.5 erbij en aan, 0.2.3 uit maar NIET wissen.
+B. De 4 wissels hieronder. Rest van blad 13 in dezelfde beurt plakken kan: d102-plakpakket/13-booth-click-bind.md (13.1, 13.2, 13.15 en 13.16 zijn dezelfde als hier).
+C. CONTROLE vanuit d102-plakpakket: python -X utf8 controle.py 13   (13.1, 13.2, 13.15 en 13.16 GOED)
+   Curl: "click_bind-0.2.5.zip" wel, "0.2.3.zip" nul keer. Daarna mag de site-patch met BOOTH.
+
+======================================================================
+1. ■ 使い方, stap 1
+
+OUD:
+1. 念のため、ファイルのコピーを保存してください（変形ボーンの既存ウェイトは上書きされます）
+
+NIEUW:
+1. ファイルを保存してください。メッシュにすでにウェイトがある場合、Click Bind は元のウェイトを同じファイル内のメッシュのコピー（名前に「before Click Bind」が付きます）に保存してから、新しいウェイトに置き換えます
+
+======================================================================
+2. ■ 対応環境, eerste regel (4.3 weg, want 0.2.5 draaide daar niet)
+LET OP: Volgt uit V3, dat BOOTH niet noemt. Er gaat alleen iets weg.
+
+OUD:
+・Blender 4.2 以降（4.2 LTS / 4.3 / 5.3 で動作確認）
+
+NIEUW:
+・Blender 4.2 以降（4.2 LTS / 5.3 で動作確認）
+
+======================================================================
+3. ■ 内容物
+
+OUD:
+click_bind-0.2.3.zip
+
+NIEUW:
+click_bind-0.2.5.zip
+
+======================================================================
+4. 【English】, hele alinea
+LET OP: M6 uit keuring D104 met de zin van V8 erin. Dit is ook veld 13.2 van het plakpakket.
+
+OUD:
+Click Bind binds a character to the rig it already has when Blender's Automatic Weights fail with "Bone Heat Weighting: failed to find solution". On a VRoid avatar where Automatic Weights left most of the vertices without weights, Click Bind left none. You need a rig that fits the character; you may still need to paint some weights by hand. Blender 4.2 and newer. The add-on UI is in English.
+
+NIEUW:
+Click Bind tries another way to bind a character to its rig when Blender's Automatic Weights fail with "Bone Heat Weighting: failed to find solution". Save your file first. Click Bind saves the weights your meshes already have in a copy of the mesh, then replaces them. Try the free options before you buy. On 98 test characters, Click Bind gave a usable start (a bind you can pose and touch up, not a finished job) on 45, a voxel copy on 40, the free add-on Surface Heat Diffuse Skinning on 30 and Automatic Weights on 8. We used eight of these characters while building Click Bind. On the other 90, it was 37 with Click Bind, 35 with the voxel copy, 26 with Surface Heat and 5 with Automatic Weights. VRoid and anime avatars did worse: 4 of 13 with Click Bind. You need a rig that fits the character, and you may still need to paint some weights by hand. Blender 4.2 and newer. The add-on UI is in English.
+
+======================================================================
+更新履歴 (versielijst), ONTBRAK in d98 en V8. NIET GEKEURD, eerst laten nalezen. Daar staat nu "最新：Version 0.2.3".
+NL: Click Bind bewaart je oude gewichten nu eerst in een kopie van de mesh en zet dan pas de nieuwe erop.
+Vraagt BOOTH niets bij de nieuwe zip, dan overslaan tot de tekst is nagelezen.
+
+バインドの前に、メッシュにすでにあるウェイトを、同じファイル内のメッシュのコピー（名前に「before Click Bind」が付きます）に保存してから、新しいウェイトに置き換えるようになりました

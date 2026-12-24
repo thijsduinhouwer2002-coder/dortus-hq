@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V8-20261224T091709",
+   "namespace": "dortus",
+   "value": "Partnermails keuren: twee varianten per soort, zet de meldplicht in het antwoord na een ja, noem bij verkopers dat verkoop Studio vraagt en vraag of het figuur een rig heeft",
+   "tags": [
+    "V8"
+   ],
+   "createdAt": 1798103830347,
+   "updatedAt": 1798103830347
+  }
+ ]
+}

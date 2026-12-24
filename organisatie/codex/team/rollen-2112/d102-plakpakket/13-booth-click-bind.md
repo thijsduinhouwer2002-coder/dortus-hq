@@ -1,34 +1,32 @@
 # 13 · Click Bind · BOOTH
 **Pagina:** https://dortus.booth.pm/items/9410457
 **Bewerken:** https://manage.booth.pm/items/9410457/edit (staat in onze documenten)
-De zip blijft 0.2.3. Die bindt gelijk aan 0.2.4 en wist ook de oude gewichten (code vergeleken: alleen toelichting verschilt). Geen moedertaalspreker heeft het Japans gelezen.
+**13.1, 13.2, 13.15 en 13.16 zijn voor 0.2.5: pas plakken als die zip aan staat en 0.2.3 uit (niet wissen).** Zelfde wissels in `../v5-bind-025/booth.txt`. Blijft 0.2.3 staan: `13-booth-click-bind-024.md`, met M6 tot M8 uit keuring-d104. Terug: `../v5-bind-025/terug-booth.txt`, samen met de oude zip. Geen moedertaalspreker heeft het Japans gelezen.
 **Controle na opslaan** (vanuit deze map): `python -X utf8 controle.py 13`
 **Terugdraaien:** zet per veld de tekst onder "Zoek" terug en sla op. Een zin over een koper komt nooit terug.
 
 ## 1. Nu, eerst
 
 ### 13.1 · ■ 使い方, stap 1
-**Bron:** nieuw; inhoud uit keuring-d86 · **Ja van Thijs:** vraag 1; NIET gekeurd, eerst nalezen
-**Let op:** NL: maak eerst een kopie. Click Bind wist de gewichten die er nu in zitten en zet nieuwe. Er blijft geen reservekopie. Ctrl+Z werkt tot je het bestand sluit. (Nu staat er "voor de zekerheid"; dat is te zwak.)
+**Bron:** V8, keuring-d107
 **Zoek:**
 ```
 1. 念のため、ファイルのコピーを保存してください（変形ボーンの既存ウェイトは上書きされます）
 ```
 **Wordt:**
 ```
-1. 最初に、ファイルのコピーを保存してください。Click Bind は、メッシュに今入っているウェイトを消して付け直します。元のウェイトのバックアップは残りません。Ctrl+Z で戻せるのは、ファイルを閉じるまでです
+1. ファイルを保存してください。メッシュにすでにウェイトがある場合、Click Bind は元のウェイトを同じファイル内のメッシュのコピー（名前に「before Click Bind」が付きます）に保存してから、新しいウェイトに置き換えます
 ```
 
-### 13.2 · 【English】, eerste alinea
-**Bron:** plaklijst 8.12 (gekeurd: GOED) · **Ja van Thijs:** vraag 1; aanvulling eerst nalezen
-**Let op:** Plaklijst, aangevuld met zinnen uit d56 en d99 (gratis voxelkopie, acht eigen figuren, kopie maken).
+### 13.2 · 【English】, hele alinea
+**Bron:** M6 uit keuring-d104 met V8 uit keuring-d107
 **Zoek:**
 ```
 Click Bind binds a character to the rig it already has when Blender's Automatic Weights fail with "Bone Heat Weighting: failed to find solution". On a VRoid avatar where Automatic Weights left most of the vertices without weights, Click Bind left none. You need a rig that fits the character; you may still need to paint some weights by hand. Blender 4.2 and newer. The add-on UI is in English.
 ```
 **Wordt:**
 ```
-Click Bind tries another way to bind a character to its rig when Blender's Automatic Weights fail with "Bone Heat Weighting: failed to find solution". On 98 test characters, Automatic Weights left more than 1% of the vertices without a weight on 82, Click Bind on 8. Click Bind gave a usable start on 45, a voxel copy on 40 and the free add-on Surface Heat Diffuse Skinning on 30. We used eight of these characters while building Click Bind. On the other 90, it was 37 with Click Bind, 35 with the voxel copy, 26 with Surface Heat and 5 with Automatic Weights. Try the free options first. Save a copy of your file first: Click Bind removes the bone weights your meshes already have and doesn't keep a backup. You need a rig that fits the character, and you may still need to paint some weights by hand. Blender 4.2 and newer. The add-on UI is in English.
+Click Bind tries another way to bind a character to its rig when Blender's Automatic Weights fail with "Bone Heat Weighting: failed to find solution". Save your file first. Click Bind saves the weights your meshes already have in a copy of the mesh, then replaces them. Try the free options before you buy. On 98 test characters, Click Bind gave a usable start (a bind you can pose and touch up, not a finished job) on 45, a voxel copy on 40, the free add-on Surface Heat Diffuse Skinning on 30 and Automatic Weights on 8. We used eight of these characters while building Click Bind. On the other 90, it was 37 with Click Bind, 35 with the voxel copy, 26 with Surface Heat and 5 with Automatic Weights. VRoid and anime avatars did worse: 4 of 13 with Click Bind. You need a rig that fits the character, and you may still need to paint some weights by hand. Blender 4.2 and newer. The add-on UI is in English.
 ```
 
 ### 13.3 · 注意 (let op), punt over VRoid
@@ -67,7 +65,7 @@ Click Bind は、そんなときに別の方法でバインドを試すBlender�
 ```
 
 ### 13.6 · Nieuw blok, direct na 比較 (vergelijking)
-**Bron:** plaklijst 8.4 (gekeurd: GOED) · **Ja van Thijs:** vraag 1; derde punt NIET gekeurd, eerst nalezen
+**Bron:** plaklijst 8.4 met M7 uit keuring-d104 (gekeurd) · **Ja van Thijs:** vraag 1
 **Let op:** Derde punt erbij uit d65: gratis voxelkopie 40, acht eigen figuren, en 37, 35, 26, 5 op de andere 90. Anders botst BOOTH met Gumroad.
 **Zoek:** niets, dit veld komt erbij of wordt helemaal overschreven.
 **Wordt:**
@@ -76,7 +74,8 @@ Click Bind は、そんなときに別の方法でバインドを試すBlender�
 リグ付きのキャラ98体から元のウェイトを消し、Blender 5.3で付け直して（読み込み時の「ボーンの方向」は Temperance）、ひとつのポーズで元のウェイトと比べました。
 ・1%を超える頂点にウェイトが入らなかったキャラ：「自動のウェイトで」82体、Click Bind 8体
 ・そのまま直し始められる結果になったキャラ：「自動のウェイトで」8体、Click Bind 45体
-・無料のボクセルコピー（手作業）では40体でした。98体のうち8体は開発中に使ったキャラです。残り90体では、Click Bind 37体、ボクセルコピー35体、Surface Heat 26体、「自動のウェイトで」5体でした
+・無料の方法では、ボクセルコピー（ボクセル化したコピーからウェイトを転送）が40体、無料アドオンの Surface Heat Diffuse Skinning が30体でした
+・98体のうち8体は、Click Bind の開発中に使ったキャラです。残り90体では、Click Bind 37体、ボクセルコピー35体、Surface Heat 26体、「自動のウェイトで」5体でした
 ・Click Bind でも、5体（うちVRoid 2体）では9割以上の頂点が空のままでした。空の頂点があるときは、レポートで警告します
 ・体がひと続きのメッシュのキャラでは13体中9体、ロボットや硬いパーツに分かれたキャラでは46体中22体、重ね着のキャラでは17体中6体、VRoidなどのアニメ調キャラでは13体中4体が、直し始められる結果でした
 ※「直し始められる結果」とは、ウェイトのない頂点が1%以下、位置がずれた頂点の数が本来動く頂点数の4分の1以下、辺の余分な伸びが身長の10%以下のものです。
@@ -137,11 +136,34 @@ Click Bind は、そんなときに別の方法でバインドを試すBlender�
 ```
 
 ### 13.12 · 注意 (let op), nieuw punt over snelheid, onder 13.11
-**Bron:** plaklijst 8.10 (gekeurd: GOED) · **Ja van Thijs:** vraag 1
+**Bron:** plaklijst 8.10 met M8 uit keuring-d104 (gekeurd) · **Ja van Thijs:** vraag 1
 **Zoek:** niets, dit veld komt erbij of wordt helemaal overschreven.
 **Wordt:**
 ```
-・処理時間：テストに使ったクラウドPCでは98体中91体で10秒未満、最長54秒でした。ノートPCではもっとかかり、以前の20体のテストでは約17秒が目安でした
+・処理時間：テストに使ったクラウドPCでは98体中91体で10秒未満、最長54秒でした。ノートPCではもっとかかり、以前の20体のテストでは約17秒が目安でした。約3万9千頂点のゲーム用の兵士1体は、15分でテストを打ち切った時点で、まだ終わっていませんでした
+```
+
+### 13.15 · ■ 対応環境, eerste regel (4.3 weg, want 0.2.5 draaide daar niet)
+**Bron:** volgt uit V3, keuring-d107
+**Let op:** Volgt uit V3, dat BOOTH niet noemt. Er gaat alleen iets weg.
+**Zoek:**
+```
+・Blender 4.2 以降（4.2 LTS / 4.3 / 5.3 で動作確認）
+```
+**Wordt:**
+```
+・Blender 4.2 以降（4.2 LTS / 5.3 で動作確認）
+```
+
+### 13.16 · ■ 内容物
+**Bron:** V8, keuring-d107
+**Zoek:**
+```
+click_bind-0.2.3.zip
+```
+**Wordt:**
+```
+click_bind-0.2.5.zip
 ```
 
 ## 2. Nu, daarna
