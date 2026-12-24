@@ -1960,3 +1960,89 @@ datum,winkel,term,product,plek,bekeken,wij
 2026-12-24 14:11,dortus.com (Bing),blender ball joint addon,Click Joints (Pro),onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van Bing verbiedt /search; bron voor Bing is Bing Webmaster Tools (Thijs)
 2026-12-24 14:11,dortus.com (Bing),vroid to 3d print,Click Joints (Pro),onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van Bing verbiedt /search; bron voor Bing is Bing Webmaster Tools (Thijs)
 2026-12-24 14:11,dortus.com (Bing),model too big for 3d printer,Split Pro,onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van Bing verbiedt /search; bron voor Bing is Bing Webmaster Tools (Thijs)
+2026-12-24 15:58,itch.io,blender joints,Click Joints (Pro),onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van itch.io verbiedt /search
+2026-12-24 15:58,itch.io,ball joint blender,Click Joints (Pro),onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van itch.io verbiedt /search
+2026-12-24 15:58,itch.io,articulated figure,Click Joints (Pro),onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van itch.io verbiedt /search
+2026-12-24 15:58,itch.io,action figure joints,Click Joints (Pro),onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van itch.io verbiedt /search
+2026-12-24 15:58,itch.io,blender addon 3d print,Click Joints (Pro),onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van itch.io verbiedt /search
+2026-12-24 15:58,itch.io,split model 3d print,Click Cuts,onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van itch.io verbiedt /search
+2026-12-24 15:58,itch.io,split stl,Click Cuts,onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van itch.io verbiedt /search
+2026-12-24 15:58,itch.io,stl splitter,Split Pro,onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van itch.io verbiedt /search
+2026-12-24 15:58,itch.io,blender split mesh,Click Cuts,onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van itch.io verbiedt /search
+2026-12-24 15:58,itch.io,3d print too big,Split Pro,onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van itch.io verbiedt /search
+2026-12-24 15:58,Gumroad Discover,ball joint blender,Click Joints (Pro),niet in top 15,15,
+2026-12-24 15:58,Gumroad Discover,articulated figure,Click Joints (Pro),niet in top 87,87,
+2026-12-24 15:58,Gumroad Discover,action figure joints,Click Joints (Pro),niet in top 73,73,
+2026-12-24 15:59,Gumroad Discover,vroid figure,Click Joints (Pro),niet in top 90,90,
+2026-12-24 15:59,Gumroad Discover,blender joints,Click Joints (Pro),niet in top 90,90,
+2026-12-24 16:00,Gumroad Discover,split stl,Click Cuts,niet in top 90,90,
+2026-12-24 16:01,Gumroad Discover,stl splitter,Split Pro,niet in top 2,2,
+2026-12-24 16:01,Gumroad Discover,split model 3d print,Click Cuts,niet in top 90,90,
+2026-12-24 16:01,Gumroad Discover,blender split,Click Cuts,niet in top 90,90,
+2026-12-24 16:02,Gumroad Discover,3d print splitter,Split Pro,niet in top 2,2,
+2026-12-24 16:02,Superhive,ball joint,Click Joints (Pro),2,47,"Click Joints Pro op 2, Click Cuts op 29"
+2026-12-24 16:02,Superhive,joints,Click Joints (Pro),11,48,Click Joints Pro op 11
+2026-12-24 16:02,Superhive,action figure,Click Joints (Pro),1,48,Click Joints Pro op 1
+2026-12-24 16:02,Superhive,articulated,Click Joints (Pro),9,46,Click Joints Pro op 9
+2026-12-24 16:02,Superhive,3d print,Click Joints (Pro),niet in top 47,47,
+2026-12-24 16:03,Superhive,split,Click Cuts,37,48,Click Cuts op 37
+2026-12-24 16:03,Superhive,split mesh,Click Cuts,niet in top 44,44,
+2026-12-24 16:03,Superhive,3d printing,Click Cuts,39,48,Click Cuts op 39
+2026-12-24 16:03,Superhive,cut,Click Cuts,niet in top 48,48,
+2026-12-24 16:03,Superhive,stl,Click Cuts,niet in top 48,48,
+2026-12-24 16:03,Blender Extensions,ball joint,Click Joints (Pro),onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van extensions.blender.org weert automaten
+2026-12-24 16:03,Blender Extensions,joints,Click Joints (Pro),onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van extensions.blender.org weert automaten
+2026-12-24 16:03,Blender Extensions,3d print,Click Joints (Pro),onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van extensions.blender.org weert automaten
+2026-12-24 16:03,Blender Extensions,figure,Click Joints (Pro),onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van extensions.blender.org weert automaten
+2026-12-24 16:03,Blender Extensions,rig,Click Joints (Pro),onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van extensions.blender.org weert automaten
+2026-12-24 16:03,Blender Extensions,split,Click Cuts,onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van extensions.blender.org weert automaten
+2026-12-24 16:03,Blender Extensions,cut,Click Cuts,onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van extensions.blender.org weert automaten
+2026-12-24 16:03,Blender Extensions,3d printing,Click Cuts,onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van extensions.blender.org weert automaten
+2026-12-24 16:03,Blender Extensions,connector,Click Cuts,onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van extensions.blender.org weert automaten
+2026-12-24 16:03,Blender Extensions,dowel,Click Cuts,onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van extensions.blender.org weert automaten
+2026-12-24 16:03,BOOTH,関節 blender,Click Joints (Pro),8,60,"Click Joints Pro op 8, Click Joints (gratis) op 12"
+2026-12-24 16:03,BOOTH,可動フィギュア,Click Joints (Pro),niet in top 60,60,
+2026-12-24 16:03,BOOTH,VRoid フィギュア,Click Joints (Pro),2,60,"Click Joints Pro op 2, VRoid-voorbeeldfiguur (gratis) op 26, Click Joints (gratis) op 30"
+2026-12-24 16:03,BOOTH,blender アドオン 3Dプリント,Click Joints (Pro),2,60,"Click Joints Pro op 2, Click Cuts op 4, Click Joints (gratis) op 6"
+2026-12-24 16:03,BOOTH,ボールジョイント,Click Joints (Pro),13,60,"Click Joints Pro op 13, Click Joints (gratis) op 44"
+2026-12-24 16:04,BOOTH,分割 3Dプリント,Click Cuts,31,60,Click Cuts op 31
+2026-12-24 16:04,BOOTH,blender 分割,Click Cuts,12,60,Click Cuts op 12
+2026-12-24 16:04,BOOTH,Blender addon,Click Joints (Pro),niet in top 60,60,
+2026-12-24 16:04,BOOTH,3Dプリント,Click Cuts,niet in top 60,60,
+2026-12-24 16:04,BOOTH,VRoid 3Dプリント,Click Joints (Pro),1,60,"Click Joints Pro op 1, VRoid-voorbeeldfiguur (gratis) op 3, Click Joints (gratis) op 7"
+2026-12-24 16:04,BOOTH,自動ウェイト,Click Bind,21,60,Click Bind op 21
+2026-12-24 16:04,Printables,dummy 13 grip,Click Joints (Pro),4,7,Printables-model 1939601 op 4
+2026-12-24 16:04,Printables,dummy 13 joints,Click Joints (Pro),10,22,Printables-model 1939601 op 10
+2026-12-24 16:04,Printables,ball joint tolerance,Click Joints (Pro),2,2,Printables-model 1929497 op 2
+2026-12-24 16:04,Printables,poseable figure,Click Joints (Pro),8,56,"Printables-model 1944474 op 8, Printables-model 1957720 op 30, Printables-model 1929497 op 50"
+2026-12-24 16:04,Printables,vroid,Click Joints (Pro),1,100,"Printables-model 1944474 op 1, Printables-model 1957720 op 2"
+2026-12-24 16:04,Printables,blender addon,Click Joints (Pro),niet in top 1,1,
+2026-12-24 16:04,Printables,split model,Click Cuts,29,59,"Printables-model 1945573 op 29, Printables-model 1934261 op 54"
+2026-12-24 16:04,Printables,clearance test,Click Cuts,65,82,"Printables-model 1929497 op 65, Printables-model 1934261 op 67"
+2026-12-24 16:04,Printables,magnet tolerance,Click Cuts,niet in top 16,16,
+2026-12-24 16:05,Printables,split sword,Click Cuts,8,8,Printables-model 1945573 op 8
+2026-12-24 16:05,Thingiverse,ball joint,Click Joints (Pro),onbekend,,zoeken gaat alleen via api.thingiverse.com en die eist een sleutel (401 NO_TOKEN_PROVIDED); de zoekpagina is javascript
+2026-12-24 16:05,Thingiverse,dummy 13,Click Joints (Pro),onbekend,,niet gevraagd: Thingiverse weigerde al bij de eerste term (zie die regel)
+2026-12-24 16:05,Thingiverse,split model,Click Cuts,onbekend,,niet gevraagd: Thingiverse weigerde al bij de eerste term (zie die regel)
+2026-12-24 16:05,Thingiverse,articulated figure,Click Joints (Pro),onbekend,,niet gevraagd: Thingiverse weigerde al bij de eerste term (zie die regel)
+2026-12-24 16:05,Thingiverse,clearance test,Click Cuts,onbekend,,niet gevraagd: Thingiverse weigerde al bij de eerste term (zie die regel)
+2026-12-24 16:05,Cults3D,ball joint,Click Joints (Pro),onbekend,,"wordt sinds 24 dec niet meer gevraagd: cults3d.com weigert curl, ook voor robots.txt"
+2026-12-24 16:05,Cults3D,dummy 13 joints,Click Joints (Pro),onbekend,,"wordt sinds 24 dec niet meer gevraagd: cults3d.com weigert curl, ook voor robots.txt"
+2026-12-24 16:05,Cults3D,split model,Click Cuts,onbekend,,"wordt sinds 24 dec niet meer gevraagd: cults3d.com weigert curl, ook voor robots.txt"
+2026-12-24 16:05,Cults3D,articulated figure,Click Joints (Pro),onbekend,,"wordt sinds 24 dec niet meer gevraagd: cults3d.com weigert curl, ook voor robots.txt"
+2026-12-24 16:05,Cults3D,blender addon,Click Joints (Pro),onbekend,,"wordt sinds 24 dec niet meer gevraagd: cults3d.com weigert curl, ook voor robots.txt"
+2026-12-24 16:05,dortus.com (DuckDuckGo),split stl online,Split Pro,niet in top 10,10,
+2026-12-24 16:05,dortus.com (DuckDuckGo),stl splitter,Split Pro,niet in top 10,10,
+2026-12-24 16:05,dortus.com (DuckDuckGo),split stl for 3d printing,Split Pro,niet in top 10,10,
+2026-12-24 16:05,dortus.com (DuckDuckGo),cut stl into parts free,Split Pro,niet in top 10,10,
+2026-12-24 16:05,dortus.com (DuckDuckGo),model too big for 3d printer,Split Pro,niet in top 10,10,
+2026-12-24 16:05,dortus.com (DuckDuckGo),blender ball joint addon,Click Joints (Pro),1,10,"Click Joints (gratis) op 1, Click Joints (gratis) op 2, dortus.com /click-joints/ op 7"
+2026-12-24 16:05,dortus.com (DuckDuckGo),3d print ball joint generator,Click Joints (Pro),niet in top 10,10,
+2026-12-24 16:05,dortus.com (DuckDuckGo),vroid to 3d print,Click Joints (Pro),3,10,dortus.com /avatar/gids/vroid-vrm-to-3d-print/ op 3
+2026-12-24 16:05,dortus.com (DuckDuckGo),blender split model for 3d printing,Click Cuts,niet in top 10,10,
+2026-12-24 16:05,dortus.com (DuckDuckGo),stl bed fit check,Split Pro,niet in top 10,10,
+2026-12-24 16:05,dortus.com (Bing),split stl online,Split Pro,onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van Bing verbiedt /search; bron voor Bing is Bing Webmaster Tools (Thijs)
+2026-12-24 16:05,dortus.com (Bing),stl splitter,Split Pro,onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van Bing verbiedt /search; bron voor Bing is Bing Webmaster Tools (Thijs)
+2026-12-24 16:05,dortus.com (Bing),blender ball joint addon,Click Joints (Pro),onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van Bing verbiedt /search; bron voor Bing is Bing Webmaster Tools (Thijs)
+2026-12-24 16:05,dortus.com (Bing),vroid to 3d print,Click Joints (Pro),onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van Bing verbiedt /search; bron voor Bing is Bing Webmaster Tools (Thijs)
+2026-12-24 16:05,dortus.com (Bing),model too big for 3d printer,Split Pro,onbekend,,wordt sinds 24 dec niet meer gemeten: robots.txt van Bing verbiedt /search; bron voor Bing is Bing Webmaster Tools (Thijs)
