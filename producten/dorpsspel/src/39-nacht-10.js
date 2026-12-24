@@ -44,7 +44,7 @@ D.GESPREK.n10 = {
   // Terug aan tafel. V wijst iemand aan, E legt het briefje neer.
   wie: [['kaat', 'En? Wie krijgt de ham?']],
   // Je wees iemand aan. Die legt zijn blad naast het briefje, iedereen ziet dat het niet klopt. Kost een oogje. Bol kijkt tussen zijn twee zinnen.
-  aangewezen: { prul: [['prul', 'Dat is de mijne niet. Ik maak hem mooier.']], bol: [['bol', 'Heb ik het gedaan?'], ['bol', 'O. Nee. Kijk maar, die van mij is veel dikker.']], wim: [['wim', 'Dat briefje kan ik lezen. Dus nee.']], fenna: [['fenna', 'Ik schrijf geen briefjes. Als ik iets wil, kom ik het zeggen.']], sjaan: [['sjaan', 'Ziet u ergens een bedrag staan?']], kaat: [['kaat', 'Ik maak er een hokje van. Leg er maar naast.']], mina: [['mina', 'En waar is mijn gezichtje dan?']], truus: [['truus', 'Nee.']], joop: [['joop', 'Te lang, voor mij.']], teun: [['teun', 'Nee. Zo\'n heel briefje, dat krijg ik nooit...']] },
+  aangewezen: { prul: [['prul', 'Dat is de onze niet. Wij maken hem mooier.']], bol: [['bol', 'Heb ik het gedaan?'], ['bol', 'O. Nee. Kijk maar, die van mij is veel dikker.']], wim: [['wim', 'Dat briefje kan ik lezen. Dus nee.']], fenna: [['fenna', 'Ik schrijf geen briefjes. Als ik iets wil, kom ik het zeggen.']], sjaan: [['sjaan', 'Ziet u ergens een bedrag staan?']], kaat: [['kaat', 'Ik maak er een hokje van. Leg er maar naast.']], mina: [['mina', 'En waar is mijn gezichtje dan?']], truus: [['truus', 'Nee.']], joop: [['joop', 'Te lang, voor mij.']], teun: [['teun', 'Nee. Zo\'n heel briefje, dat krijg ik nooit...']] },
   // Na twee keer mis.
   geefhier: [['kaat', 'Geef dat briefje eens hier, juf.']],
 
@@ -101,7 +101,7 @@ D.DOEL.n10 = {
 D.BOEK.n10 = { propje: '"Kom naar de grot. Alleen."  Uit mijn buik', zeker: '"Ik weet het niet zeker."  Ada', niemand: '"Dus het was niemand van ons."  Teun' };
 D.LOS.n10 = {
   // op de omloop, dag 19. De speler ziet het briefje hier voor het eerst
-  propje: 'Kom naar de grot. Alleen.', daarom: 'Daarom ging ik.',
+  propje: 'Kom naar de grot. Alleen.', daarom: 'Dus ik ging niet zomaar even liggen.',
   // de affiche, drie regels onder elkaar, in een net, rond handschrift. strook: wat Ada eroverheen wil
   affiche1: 'Het dorpsdictee.', affiche2: 'Vanavond, negen uur, in de herberg.', affiche3: 'Hoofdprijs: een ham.', strook: 'gaat niet door. Ada',
   // te weinig slagen, van onder de toren

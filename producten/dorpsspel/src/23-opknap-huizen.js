@@ -95,8 +95,8 @@
     kaat: { plek: 'kaat', x: 200, y: 430, w: 82, dak: 44, muur: 34, ramen: [8, 60], deur: 41, pijp: 58, seed: 11, kap: ['#2c5a55', '#3d7a68', '#5a9b7c', '#8cc096'], gevel: ['#cdb08c', '#ead2a6', '#f8e7c0'] },
     herberg: { plek: 'herberg', x: 560, y: 652, w: 128, dak: 50, muur: 38, ramen: [10, 34, 80, 104], deur: 64, pijp: 16, seed: 17, bord: 1, kap: ['#6d3563', '#96477a', '#bd648f', '#e08fa8'], gevel: ['#cdb08c', '#ead2a6', '#f8e7c0'] },
     altijd: { plek: 'altijd', x: 930, y: 412, w: 92, dak: 46, muur: 36, top: 46, ramen: [6, 72], deur: 46, seed: 14, kap: ['#8a4a2c', '#b86a34', '#dc9244', '#f4bd68'], gevel: ['#cdb08c', '#ead2a6', '#f8e7c0'], verf: '#4c6f9a' },
-    omstandig: { plek: 'omstandig', x: 278, y: 374, w: 78, dak: 42, muur: 35, ramen: [8, 56], deur: 39, pijp: 56, seed: 23, kap: ['#4a4860', '#66657e', '#83829a', '#a5a4b6'], gevel: ['#a89f98', '#c6bcae', '#ddd4c2'], verf: '#5d6a62' },
-    maandag: { plek: 'maandag', x: 850, y: 318, w: 76, dak: 40, muur: 35, ramen: [7, 55], deur: 38, seed: 26, kap: ['#4d3338', '#6d4c48', '#8c685a', '#ab8872'], gevel: ['#b3a083', '#cdbb98', '#e2d3b0'], verf: '#6a5570' },
+    omstandig: { plek: 'omstandig', x: 262, y: 276, w: 78, dak: 42, muur: 35, ramen: [8, 56], deur: 39, pijp: 56, seed: 23, kap: ['#4a4860', '#66657e', '#83829a', '#a5a4b6'], gevel: ['#a89f98', '#c6bcae', '#ddd4c2'], verf: '#5d6a62' },
+    maandag: { plek: 'maandag', x: 896, y: 258, w: 76, dak: 40, muur: 35, ramen: [7, 55], deur: 38, seed: 26, kap: ['#4d3338', '#6d4c48', '#8c685a', '#ab8872'], gevel: ['#b3a083', '#cdbb98', '#e2d3b0'], verf: '#6a5570' },
     hol: { plek: 'hol', x: 560, y: 752, w: 56, dak: 0, muur: 42, seed: 31, kap: ['#454a68', '#5d6480', '#7e869b', '#a3abb5'] } };
   const plat = { plat: 1, kaal: 1 };
 

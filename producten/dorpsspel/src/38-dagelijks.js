@@ -65,11 +65,10 @@ D.HERSTELD = {
 // E. Een mengsel dat niets wordt. Om de beurt.
 D.MENGFOUT = ['Dat wordt niets.', 'Het ligt nu alleen naast elkaar.', 'Dat borrelt. Laat ik het maar weer uit elkaar halen.', 'Die twee willen niet.', 'Nee. Daar krijg ik het alleen warm van.'];
 
-// F. Was ik het zelf? Gloop weet het niet, en dat mag je vaker merken. Hij trekt nooit een conclusie. Erbij plakken in D.DENK.
-D.DENK.hol.push('Ik sliep. Dat denk ik tenminste. Hoe weet je dat van jezelf?');
-D.DENK.holLaat.push('Straks slaap ik, en dan weet ik niet wat ik doe.', 'Ik blijf nog even op. Dan weet ik zeker waar ik ben.');
-D.DENK.grot.push('Ik weet nog dat ik ging zitten. En dan is het ochtend. Daartussen zit niets.');
-
+// F. Gloop weet dat hij sliep. Hij wil weten wat de anderen dan gezien hebben. Eén keer twijfelt hij, bij de deken op dag 2 (D.DENK.deken in 35). Erbij plakken in D.DENK.
+D.DENK.hol.push('Zes mensen zeggen dat ze mij zagen. Wat hebben ze dan gezien?');
+D.DENK.holLaat.push('Er stond iemand op het plein, en ze noemden hem Gloop.', 'Morgen vraag ik het gewoon nog een keer. Netjes.');
+D.DENK.grot.push('Ik ging even liggen. Dat werd wat langer.');
 // Wat iemand op een gewone dag zegt: eerst twee zinnen over gisteren (elk één keer), daarna de vaste lijst met wat er later bij kwam.
 D.gisteren = (m, dag) => { const l = D.PRAATNA[m.id]?.[{ 6: 'n3', 10: 'n5', 14: 'n7' }[dag]] || D.GISTEREN[dag]?.[m.id]; if (!l) return null; if (m.gdag !== dag) { m.gdag = dag; m.gn = 0; } return l[m.gn++] || null; };
 D.gewoon = m => { const id = m.id, warm = m.hart >= 2, l = [...(warm && D.PRAATWARM[id] || []), ...(warm && D.PRAATERBIJWARM[id] || []), ...(D.PRAAT[id] || []), ...(D.PRAATERBIJ[id] || [])]; return l.length ? l : ['...']; };

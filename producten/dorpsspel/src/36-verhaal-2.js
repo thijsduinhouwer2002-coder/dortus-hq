@@ -1,6 +1,6 @@
 // Tekst van dag 3 tot en met nacht 2, in de stijl van gesprekken/stijl.md. Elke dag heeft een mens als rode draad: Bol, die niet slaapt en dat niet zegt.
 Object.assign(D.GESPREK, {
-  bol3: [['bol', 'Ik loop achter. Ik heb weer de halve nacht liggen draaien.'], ['bol', 'Er moet nog beslag komen. Ei en honing, meer is het niet.'], ['gloop', 'Zal ik het halen?'], ['bol', 'Ik vraag het niet aan jou, hoor. Ik zeg het alleen hardop.'], ['gloop', 'Dan heb ik het alleen toevallig gehoord.']],
+  bol3: [['bol', 'Ik loop achter. Ik heb weer de halve nacht liggen draaien.'], ['bol', 'Ik moet nog beslag maken. Meel heb ik. Alleen ei en honing nog niet.'], ['bol', 'Zou jij dat willen halen? Je hoeft niet, hoor. Ik vraag het maar.'], ['gloop', 'Graag.'], ['bol', 'O. Zomaar ja? Ik had al drie dingen bedacht voor als je nee zei.']],
   beslag: [['bol', 'O. Dat ziet er goed uit. Waar heb je dat gemengd?', [['Wil je dat weten?', 1, 'Eigenlijk niet.'], ['In mijn buik.', 1, 'O. Ik hoopte dat je iets anders ging zeggen.'], ['Dat is geheim.', 1, 'Laten we dat zo houden.']]], ['bol', 'Het is beter dan dat van mij. Daar lig ik vannacht dus ook weer wakker van.'], ['bol', 'Er ligt daar een kapot broodje. Dat is zomaar kapotgegaan. Ik kan er ook niks aan doen.']],
   goot: [['truus', 'Dat tikt al drie dagen.'], ['gloop', 'Zal ik er even naar kijken?'], ['truus', 'Je hebt geen handen.'], ['gloop', 'Nee. Maar ik plak wel.'], ['truus', 'Dat is waar.'], ['truus', 'Links zit hij nog vast. Rechts niet. Ik had het zelf allang moeten doen.']],
   gootklaar: [['truus', 'Hij zit recht.'], ['gloop', 'En hij is stil.'], ['truus', 'Ja. Het is wel erg stil nu.']],
@@ -18,7 +18,7 @@ Object.assign(D.GESPREK, {
   dag5: [['bol', 'Ik heb geslapen. De hele nacht. Dat is me in twintig jaar niet gebeurd.'], ['bol', 'En het geld ligt er gewoon. Ik was er helemaal niet bij.'], ['truus', 'Dan was het goed geregeld.'], ['bol', 'Ja, maar door wie?'], ['sjaan', 'Geen namen, was het toch?']],
   fout: { truus: 'Volgend jaar graag de goede.', prul: 'Wij kregen iets anders dan anders. Wij klagen niet. Wij onderzoeken het.', kaat: 'Nieuw recept. Eigen oven. En nu geen vragen meer.', sjaan: 'Heb jij dit weleens in soep gedaan? Zal ik het je afraden?', teun: 'Hier bleef ik niet wakker van. Ik was wel wakker, hoor. Bijna...', mina: 'Dit had ik niet besteld. Het is wel op.' },
   kaars: [['truus', 'Iemand was attent, vannacht. Dat is niks voor Bol.'], ['bol', 'Nee. Dat klopt wel.'], ['truus', 'Zeg die iemand maar dank je.']],
-  kringen: [['gloop', 'Er staan kringen op je plank.'], ['bol', 'Potten.'], ['gloop', 'Waarmee?'], ['bol', 'Dicht. Nou ja. Met een deksel.'], ['gloop', 'Vind je het vervelend dat ik het vraag?'], ['bol', 'Nee. Ik vind het vervelend dat ik geen antwoord geef.']]
+  kringen: [['gloop', 'Er staan kringen op je plank.'], ['bol', 'Potten.'], ['gloop', 'Waarmee?'], ['bol', 'Dicht. Nou ja. Met een deksel.'], ['gloop', 'Vind je het vervelend dat ik het vraag?'], ['bol', 'Nee hoor. Ik zeg het alleen liever niet.']]
 });
 Object.assign(D.DOEL, {
   rustlaat: ['Even niets', 'Het wordt laat. In je hol onder de herberg gaat de tijd sneller.'],

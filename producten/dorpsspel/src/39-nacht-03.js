@@ -14,7 +14,7 @@ D.GESPREK.n3 = {
   // VERPLICHT. Kaat loopt zelf naar je toe als de kar beneden is, bij het hek. Na haar laatste zin een stilte, dan pas verder.
   kaathek: [['kaat', 'Dank je wel. Nu hoef ik niet meer om te lopen als Mina bij mijn moeder slaapt.'], ['gloop', 'Slaapt ze daar goed?'], ['kaat', 'Sinds die nacht slaapt ze nergens goed. En dat is ook mijn schuld.'], ['kaat', 'Ze had allang in bed moeten liggen. Ik stond maar te kletsen.'], ['kaat', 'Kwart over elf. Ik keek nog op mijn horloge, want ik wilde naar huis.'], ['kaat', 'En toen ging het licht uit.'], ['gloop', 'En toen stond ik daar.'], ['kaat', 'Ja. Toen stond jij daar.']],
   // VERPLICHT. Avond, start bij het aankloppen. Bord soep op de drempel, nieuwe lange kaars voor het raam. Na 'Drie glazen cider' draait ze de kaars vast: onderaan zit een blauwe streep. Alleen laten zien.
-  drempel: [['sjaan', 'Tot de drempel, goed? Pas op, hij is heet.'], ['gloop', 'Steek je elke avond een nieuwe kaars aan?'], ['sjaan', 'Om negen uur aan, om één uur op. Hoe krijg ik ze anders naar huis?'], ['gloop', 'Op het feest ook?'], ['sjaan', 'Toen ook. Jij liep al weg toen ik hem aanstak. Moet hij nou al naar bed, dacht ik nog.'], ['gloop', 'Ik weet niet meer waarom ik ging. Wel dat er in de grot een kaars stond. Die was nog lang.'], ['sjaan', 'Drie glazen cider. Wat had je dan gedacht?'], ['gloop', 'Waarom zit er een streep op?'], ['sjaan', 'Dan weet ik dat het de mijne is. Ik verkoop ze niet. Weet je wat was kost?']],
+  drempel: [['sjaan', 'Tot de drempel, goed? Pas op, hij is heet.'], ['gloop', 'Steek je elke avond een nieuwe kaars aan?'], ['sjaan', 'Om negen uur aan, om één uur op. Hoe krijg ik ze anders naar huis?'], ['gloop', 'Op het feest ook?'], ['sjaan', 'Toen ook. Jij liep al weg toen ik hem aanstak. Moet hij nou al naar bed, dacht ik nog.'], ['gloop', 'Het was druk. Ik ging even liggen. Er stond een kaars, en die was nog lang.'], ['sjaan', 'Drie glazen cider, en dan in een grot gaan liggen. Wie doet dat nou?'], ['gloop', 'Waarom zit er een streep op?'], ['sjaan', 'Dan weet ik dat het de mijne is. Ik verkoop ze niet. Weet je wat was kost?']],
   // Ze kijkt over je heen, er komen mensen aan.
   wegwezen: [['sjaan', 'Eet je bord leeg, en dan gauw weg. Er is hier vanavond niets.'], ['gloop', 'Wat is er dan niet?'], ['sjaan', 'Een vergadering. Snap je?']],
 
@@ -63,7 +63,7 @@ D.GESPREK.n3 = {
   // Avond, weer de drempel. De soep staat er al voor je klopt, de deur blijft op een kier. Het raam komt pas op dag 8.
   kier: [['sjaan', 'Zit je zo goed, half buiten? Tocht het niet?'], ['gloop', 'Ik kan jullie horen.'], ['bol', 'Dag, Gloop. Fijn dat je... Nou ja. Dag.']],
   // Direct erna, als je het vet aan iemand liet zien, of als je Sjaan nog eens aanspreekt. Na zijn eerste zin houdt ze op met vegen. Dat doet ze nooit. Haar laatste zin is geen vraag, en dat hoor je.
-  sjaankaars: [['gloop', 'Er stond een kaars van jou in de grot. Met een streep.'], ['sjaan', 'Van mij? Weet je dat zeker?'], ['gloop', 'Hij was blauw.'], ['sjaan', 'Eet je soep, Gloop.']]
+  sjaankaars: [['gloop', 'Er stond een kaars van jou in de grot. Met een streep.'], ['sjaan', 'Van mij? Weet je dat zeker?'], ['gloop', 'De streep was blauw. Wie heeft hem daar neergezet?'], ['sjaan', 'Eet je soep, Gloop.']]
 };
 D.DOEL.n3 = {
   stammen: ['Maak het karrenpad vrij', 'Duw de stammen in de berm. Op de helling rollen ze door, tenzij er iets onder ligt.'],
@@ -76,6 +76,7 @@ D.DOEL.n3 = {
   n3Bonen: ['Vertel Mina wat je zag', 'Bij elke schoen een boon.'],
   verstop: ['Verstop je voor Mina', 'Roze valt op. Een nat spoor ook.'],
   zoekmina: ['Zoek Mina', 'Ze is niet op de akkers. Er staan streepjes krijt.'],
+  grotzoek: ['Zoek in de grot', 'Zoek iets waaruit blijkt dat je hier lag.'],
   vet: ['Laat het iemand zien', 'Of niet. Het blijft waar het is.']
 };
 D.BOEK.n3 = { kwart: '"Kwart over elf. En toen ging het licht uit."  Kaat', kaars: '"Om negen uur aan, om één uur op."  Sjaan, over haar kaarsen', weg: '"Jij liep al weg toen ik hem aanstak."  Sjaan', bonen: '"Vijf wit. Eén zwart."  Prul', stoel: '"Haar stoel was leeg. En haar glas was nog vol."  Mina, over Truus', vet: 'Er lag geen kaarsvet waar ik lag.' };

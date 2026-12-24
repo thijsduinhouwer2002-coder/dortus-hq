@@ -7,6 +7,7 @@ D.T.slagboom = open => doe(92, open ? 86 : 44, p => { const v = open ? 42 : 0, p
   paal(8, 28); paal(77, 24); if (open) { for (let y = 4; y < 70; y++) p.rect(16, y, 5, 1, ((y - 4) / 11 | 0) & 1 ? '#f3e6d4' : '#c8505c').rect(20, y, 1, 1, ((y - 4) / 11 | 0) & 1 ? '#cdb9a8' : '#96384e'); p.rect(14, 60, 9, 12, '#7e869b').rect(14, 60, 9, 2, '#b4bcc6').rect(20, 62, 3, 10, '#5d6480'); for (let i = 0; i < 9; i++) p.rect(76 + (i & 1), v + 24 + i, 2, 1, '#f3e6c8'); return; }
   for (let x = 4; x < 88; x++) p.rect(x, 18, 1, 5, ((x - 4) / 11 | 0) & 1 ? '#f3e6d4' : '#c8505c').rect(x, 18, 1, 1, ((x - 4) / 11 | 0) & 1 ? '#fffaf0' : '#e88088').rect(x, 22, 1, 1, ((x - 4) / 11 | 0) & 1 ? '#cdb9a8' : '#96384e');
   p.rect(2, 16, 8, 10, '#7e869b').rect(2, 16, 8, 2, '#b4bcc6'); [0, 3, 6].forEach(i => p.rect(75, 17 + i, 11, 2, '#f3e6c8').rect(75, 18 + i, 11, 1, '#c8b088')); p.rect(80, 25, 2, 9, '#f3e6c8').rect(83, 25, 2, 6, '#dcc9a0'); });
+// RUIMER: gemaakt met ruimer.py
 // Het dorp: grond, water, huizen en spullen op hun plek. Eén keer getekend, daarna alleen gekopieerd.
 D.wereld = (() => {
   const W = D.WW, V = D.DORP, H = D.WH, T = D.T, n = D.fbm, R = D.hash, K = D.kleur;
@@ -14,7 +15,7 @@ D.wereld = (() => {
     [[560, 400], [560, 304]], [[560, 400], [470, 372], [378, 340]], [[560, 400], [655, 378], [740, 344]],
     [[385, 356], [300, 402], [205, 446]], [[745, 356], [840, 402], [930, 428]], [[560, 420], [572, 500], [545, 570], [560, 668]],
     [[560, 554], [494, 557], [458, 587], [300, 575], [205, 452]], [[570, 520], [650, 505], [700, 512]], [[930, 430], [1010, 470], [1112, 472]], [[1010, 470], [1034, 380], [1040, 292]], [[1216, 472], [1320, 455], [1420, 400], [1500, 330], [1640, 290], [1745, 210]], [[1400, 415], [1470, 520], [1600, 600]], [[1470, 520], [1350, 620]], [[466, 584], [472, 650], [480, 698], [548, 744]], [[560, 660], [555, 688], [528, 703], [482, 700]],
-    [[278, 384], [283, 412]], [[850, 326], [847, 366], [836, 400]], [[374, 582], [374, 550]]];
+    [[262, 286], [270, 340], [289, 406]], [[896, 268], [868, 306], [856, 350], [850, 404]], [[374, 582], [374, 550]]];
   const segd = (px, py, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / (dx * dx + dy * dy))); return Math.hypot(px - a[0] - t * dx, py - a[1] - t * dy); };
   // Per tegel van 32 alleen de stukken pad die dichterbij dan 60 kunnen zijn. Verder weg telt overal als ver, dus dan is 1e9 goed.
   const stukken = paden.flatMap(p => p.slice(1).map((q, i) => [p[i], q])), tegels = new Map(), tegel = (i, j) => { const k = i * 4096 + j; let l = tegels.get(k); if (!l) tegels.set(k, l = stukken.filter(([a, b]) => segd(i * 32 + 16, j * 32 + 16, a, b) < 84)); return l; };
@@ -23,13 +24,13 @@ D.wereld = (() => {
   const UIT = [[[300, 577], [232, 580], [168, 577], [124, 589], [98, 609], [54, 620], [-20, 622]], [[1010, 468], [1032, 520], [1038, 590], [1026, 670], [1036, 740], [1040, 820]], [[556, 692], [596, 717], [640, 720], [662, 740], [664, 772], [664, 820]]];
   const uitAf = (x, y) => { const l = x < 330 && y > 540 && y < 660 ? UIT[0] : x > 960 && x < 1090 && y > 440 ? UIT[1] : x > 520 && x < 720 && y > 660 ? UIT[2] : null; let m = 1e9; if (l) for (let i = 1; i < l.length; i++) m = Math.min(m, segd(x, y, l[i - 1], l[i])); return m; };
   const opUit = (x, y) => { if (x > 962 && x < 1110 && y > 688 && y < 812) return true; for (let a = -22; a <= 22; a += 11) for (let b = 0; b <= 66; b += 11) if (uitAf(x + a, y - b) < 15) return true; return false; };
-  const plein = (x, y) => Math.hypot((x - 560) / 96, (y - 402) / 56);
+  const plein = (x, y) => Math.hypot((x - 560) / 114, (y - 402) / 62);
   // ver van de oever (meer dan 2, alle grenzen liggen onder 1,4) hoeft de ruis er niet bij
   const oever = (d, x, y, k, z, sterk) => d > 2 ? d : d + (n(x / k, y / k, z) - .5) * sterk;
   const rivier = (x, y) => oever(Math.abs(x - 1164 - Math.sin(y / 85) * 16) / 36, x, y, 30, 33, .3);
   const vijver = (x, y) => Math.min(x > 1060 ? rivier(x, y) : 9, x > 1300 ? oever(Math.hypot((x - 1330) / 62, (y - 660) / 34), x, y, 30, 34, .3) : 9, x < 1000 ? plas(x, y) : 9);
   const plas = (x, y) => oever(Math.hypot((x - 790) / 92, (y - 535) / 50), x, y, 40, 31, .34);
-  const velden = [[318, 456, 128, 84], [850, 610, 112, 68]];
+  const velden = [[318, 456, 112, 84], [850, 610, 112, 68]];
   const inVeld = (x, y) => velden.some(v => x >= v[0] && x < v[0] + v[2] && y >= v[1] && y < v[1] + v[3]);
   const dingen = [], bots = [], lampen = [], schaduw = D.mk(W, H), sg = schaduw.getContext('2d');
   const muurtje = (x, y, w, h) => bots.push([x, y, w, h]);
@@ -59,9 +60,9 @@ D.wereld = (() => {
   huis(560, 652, { w: 128, dak: 50, muur: 38, ramen: [10, 34, 80, 104], deurX: 64, schoorsteen: 16, seed: 17, bord: kroes, kap: ['#6d3563', '#96477a', '#bd648f', '#e08fa8'], deur: '#3f7d6a' });
 
   // nog twee lege panden aan het pad, met hun eigen bordje. Aan geen van de drie zie je wat er zat
-  huis(278, 374, { w: 78, dak: 42, muur: 35, ramen: [8, 56], deurX: 39, schoorsteen: 56, seed: 23, klimop: 1, leeg: 1, kap: ['#4a4860', '#66657e', '#83829a', '#a5a4b6'], gevel: ['#a89f98', '#c6bcae', '#ddd4c2'], deur: '#5d6a62' });
-  huis(850, 318, { w: 76, dak: 40, muur: 35, ramen: [7, 55], deurX: 38, seed: 26, leeg: 1, kap: ['#4d3338', '#6d4c48', '#8c685a', '#ab8872'], gevel: ['#b3a083', '#cdbb98', '#e2d3b0'], deur: '#6a5570' });
-  dingen.push({ c: T.bordomstandig(), x: 268, y: 353, voet: 375 }, { c: T.bordmaandag(), x: 841, y: 295, voet: 319 }); zet(T.bordaltijd(), 971, 426, { b: [38, 5] });
+  huis(262, 276, { w: 78, dak: 42, muur: 35, ramen: [8, 56], deurX: 39, schoorsteen: 56, seed: 23, klimop: 1, leeg: 1, kap: ['#4a4860', '#66657e', '#83829a', '#a5a4b6'], gevel: ['#a89f98', '#c6bcae', '#ddd4c2'], deur: '#5d6a62' });
+  huis(896, 258, { w: 76, dak: 40, muur: 35, ramen: [7, 55], deurX: 38, seed: 26, leeg: 1, kap: ['#4d3338', '#6d4c48', '#8c685a', '#ab8872'], gevel: ['#b3a083', '#cdbb98', '#e2d3b0'], deur: '#6a5570' });
+  dingen.push({ c: T.bordomstandig(), x: 252, y: 255, voet: 277 }, { c: T.bordmaandag(), x: 887, y: 235, voet: 259 }); zet(T.bordaltijd(), 971, 426, { b: [38, 5] });
   zet(T.put(), 560, 412, { oy: 50, b: [40, 20] });
   zet(T.kraam('#e2553f'), 462, 428, { b: [56, 16] }); sloop(zet(T.kraam('#4c8fb0'), 652, 432, { b: [56, 16] }), 'de kraam', 652, 432);
   [[505, 350], [616, 350], [502, 468], [606, 470], [300, 420], [838, 418], [500, 541], [452, 682]].forEach(([x, y], i) => { const d = zet(T.lantaarn(), x, y, { b: [6, 5] }), l = { x, y: y - 32, r: 62 }; lampen.push(l); if (i === 1 || i === 2) { l.uit = true; sloop(d, 'de lantaarn', x, y, l); } });
@@ -69,7 +70,7 @@ D.wereld = (() => {
   los(() => T.ton(), [[328, 342], [343, 348], [330, 330], [1006, 420]], [12, 7]);
   // de regenton van Truus kan weg, dus zijn schaduw zit niet in de grond
   const ton = zet(T.ton(), 800, 344, { b: [12, 7], schaduw: false }), tonvak = bots[bots.length - 1];
-  los(i => T.krat(i % 3), [[338, 366], [420, 430], [696, 434], [284, 458]], [14, 8]);
+  los(i => T.krat(i % 3), [[338, 357], [420, 430]], [14, 8]);
   { const d = zet(T.bank(), 520, 366); muurtje(505, 358, 30, 3); void d; } sloop(zet(T.bank(), 600, 366, { b: [30, 8] }), 'het bankje', 600, 366);
   // hek rondom, met een poortje onderaan. x, y, w, h is de binnenkant
   const RENHEK = { voor: T.ren, zij: T.renzij, paal: T.renpaal, tussen: T.renpaal, poort: T.renpoort }, AKKERHEK = { voor: T.hek, zij: T.hekzij2, paal: T.hekpaal, tussen: T.hekpaal, poort: T.poort };
@@ -94,7 +95,7 @@ D.wereld = (() => {
     [T.bijenkorf(), 122, 410, [16, 6]], [T.bijenkorf(), 144, 414, [16, 6]], [T.melkbus(), 174, 442, [20, 6]], [T.kruiwagen(), 282, 522, [24, 6]], [T.hooivork(), 108, 594, [6, 5]],
     [T.buxus(), 538, 319, [10, 6]], [T.buxus(), 582, 319, [10, 6]], [T.stembus(), 608, 312, [18, 6]],
     [T.flessen(), 526, 664, [16, 6]], [T.krijtbord(), 542, 670, [12, 5]], [T.terras(), 612, 706, [48, 9]],
-    [T.dorpot(), 897, 421, [10, 5]], [T.dorpot(), 910, 423, [10, 5]], [T.dorpot(), 872, 325, [10, 5]],
+    [T.dorpot(), 897, 421, [10, 5]], [T.dorpot(), 910, 423, [10, 5]], [T.dorpot(), 918, 265, [10, 5]],
     [T.bloempot(), 526, 756, [10, 5]], [T.emmer(), 706, 490, [12, 5]],
     [T.stammen(), 836, 152, [44, 14]], [T.hakblok(), 880, 146, [16, 7]], [T.brandhout(), 846, 178, [30, 8]],
     [T.graf(0), 540, 150, [12, 5]], [T.graf(1), 566, 152, [12, 5]], [T.graf(2), 592, 150, [12, 5]], [T.graf(1), 554, 178, [12, 5]], [T.bloempot(), 580, 178, [10, 5]],
@@ -194,6 +195,6 @@ D.wereld = (() => {
   const pad = (x0, y0, x1, y1) => { const cel = (x, y) => { let b = -1, m = 1e9; const I = x >> 3, J = y >> 3; for (let j = J - 4; j <= J + 4; j++) for (let i = I - 4; i <= I + 4; i++) { if (i < 0 || j < 0 || i >= RB || j >= RH || rooster[j * RB + i]) continue; const d = (i * 8 + 4 - x) ** 2 + (j * 8 + 4 - y) ** 2; if (d < m) { m = d; b = j * RB + i; } } return b; }; const a = cel(x0, y0), z = cel(x1, y1); if (a < 0 || z < 0) return null; const van = new Int32Array(RB * RH).fill(-1), rij = [z]; van[z] = z; for (let k = 0; k < rij.length && van[a] < 0; k++) { const c = rij[k], i = c % RB; for (const d of [1, -1, RB, -RB]) { const q = c + d; if (q < 0 || q >= van.length || van[q] >= 0 || rooster[q] || (d === 1 && i === RB - 1) || (d === -1 && i === 0)) continue; van[q] = c; rij.push(q); } } if (van[a] < 0) return null; const punt = c => [c % RB * 8 + 4, (c / RB | 0) * 8 + 4], uit = [punt(a)]; let c = a, n2 = 0; while (c !== z && n2++ < 2000) { c = van[c]; uit.push(punt(c)); } return uit; };
   // plekken voor het verhaal: steeds waar je staat, behalve bakdak (de nok) en kool (tussen de kolen)
   const zetKar = waar => { const i = bots.indexOf(karvak); kar.weg = !waar; if (waar === i >= 0) return; if (waar) bots.push(karvak); else bots.splice(i, 1); maakDicht(); maakRooster(); };
-  const plekken = { dicht: [{ x: 930, y: 424, id: 'altijd' }, { x: 278, y: 386, id: 'omstandig' }, { x: 850, y: 330, id: 'maandag' }], vellen, lei: { x: 761, y: 352 }, bakdak: { x: 408, y: 251 }, bakdakvoet: { x: 408, y: 362 }, kool: { x: 391, y: 508 }, bank: { x: 520, y: 367 }, put: { x: 560, y: 420 }, prikbord: { x: 520, y: 328 }, brood: { x: 392, y: 345 }, vis: { x: 735, y: 533 }, goot, zetGoot, ton, zetTon, hoepel, zak, broodje, hoepelmuur, kar, zetKar };
+  const plekken = { dicht: [{ x: 930, y: 424, id: 'altijd' }, { x: 262, y: 288, id: 'omstandig' }, { x: 896, y: 270, id: 'maandag' }], vellen, lei: { x: 761, y: 352 }, bakdak: { x: 408, y: 251 }, bakdakvoet: { x: 408, y: 362 }, kool: { x: 391, y: 508 }, bank: { x: 520, y: 367 }, put: { x: 560, y: 420 }, prikbord: { x: 520, y: 328 }, brood: { x: 392, y: 345 }, vis: { x: 735, y: 533 }, goot, zetGoot, ton, zetTon, hoepel, zak, broodje, hoepelmuur, kar, zetKar };
   return { W, H, ...plekken, uitgang, zetUit, pad, schoon, posters, kapot, daken, brug, maakBrug, hok, hokpoort, grond, dingen, lampen, bots, isWater, vast, vijver };
 })();
