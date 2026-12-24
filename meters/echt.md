@@ -7,8 +7,8 @@ Gemaakt door `meters/echt.py`. De aantallen komen van Amami (GEZIEN); de verdeli
 | 2026-12-22 | 61 | 5 tot 24 | 3 | 34 | 19 | land |
 | 2026-12-21 | 44 | 3 tot 5 | 1 | 38 | 2 | land |
 | 2026-12-20 | 21 | 3 tot 6 | 0 | 15 | 3 | land |
-| 2026-12-19 | 34 | 6 tot 9 | 2 | 23 | 5 | land |
-| 2026-12-18 | 21 | 4 tot 12 | 1 | 8 | 9 | land |
+| 2026-12-19 | 34 | 7 tot 18 | 2 | 14 | 11 | sessie |
+| 2026-12-18 | 21 | 5 tot 14 | 1 | 6 | 9 | sessie |
 | 2026-12-17 | 24 | 5 tot 14 | 2 | 8 | 9 | land |
 | 2026-12-16 | 24 | 6 tot 17 | 0 | 7 | 11 | land |
 | 2026-12-15 | 40 | 10 tot 40 | 0 | 0 | 40 | geen land |
@@ -51,8 +51,48 @@ Bezoek met een verwijzer tilt de onderkant op, behalve van: bing.com, gumroad.co
 
 ## Land per bron en per pagina, alle gemeten dagen samen
 
-Per bron en per pagina is er nog geen land. Dat begint bij de eerste run met de sleutel.
-
-## Noten
-
-- Geen AMAMI_API_KEY: alleen de dagen die al in land.csv staan.
+| Soort | Naam | Bezoekers | Uit gewone landen | VS | Nederland | China, Hongkong, Singapore |
+|---|---|---|---|---|---|---|
+| bron | blender | 1 | 1 | 0 | 0 | 0 |
+| bron | digitalproduction.com | 1 | 1 | 0 | 0 | 0 |
+| bron | itch-split-top | 1 | 0 | 1 | 0 | 0 |
+| bron | thangs | 1 | 0 | 0 | 0 | 1 |
+| bron | youtube-cuts-lang | 1 | 1 | 0 | 0 | 0 |
+| bron | youtube-cuts-lang-comment | 1 | 1 | 0 | 0 | 0 |
+| pagina | / | 9 | 1 | 2 | 3 | 3 |
+| pagina | /click-joints | 8 | 5 | 1 | 0 | 2 |
+| pagina | /mailview-confluence.html | 6 | 0 | 0 | 0 | 6 |
+| pagina | /click-joints/docs | 4 | 0 | 0 | 0 | 4 |
+| pagina | /avatar | 3 | 0 | 2 | 0 | 1 |
+| pagina | /archive/sitemap_index.xml | 2 | 0 | 1 | 0 | 1 |
+| pagina | /avatar/gids/vroid-vrm-to-3d-print | 2 | 0 | 1 | 0 | 1 |
+| pagina | /click-cuts | 2 | 2 | 0 | 0 | 0 |
+| pagina | /yt | 2 | 2 | 0 | 0 | 0 |
+| pagina | /atlassian.html | 1 | 1 | 0 | 0 | 0 |
+| pagina | /avatar/free-kit | 1 | 0 | 0 | 0 | 1 |
+| pagina | /avatar/gids/vrchat-avatar-3d-print | 1 | 0 | 0 | 0 | 1 |
+| pagina | /avatar/gids/vrm-to-stl | 1 | 0 | 0 | 0 | 1 |
+| pagina | /avatar/vroid-figure | 1 | 0 | 0 | 0 | 1 |
+| pagina | /click-joints/merch | 1 | 0 | 0 | 0 | 1 |
+| pagina | /click-joints/prints | 1 | 0 | 0 | 0 | 1 |
+| pagina | /ebb/privacy.html | 1 | 0 | 1 | 0 | 0 |
+| pagina | /fr/sitemap.xml | 1 | 0 | 1 | 0 | 0 |
+| pagina | /hc/sitemap.xml | 1 | 0 | 1 | 0 | 0 |
+| pagina | /ja/avatar | 1 | 0 | 0 | 0 | 1 |
+| pagina | /ja/click-joints/vroid | 1 | 0 | 0 | 0 | 1 |
+| pagina | /ko/avatar | 1 | 0 | 0 | 0 | 1 |
+| pagina | /math.html | 1 | 0 | 0 | 0 | 1 |
+| pagina | /mermaid.html | 1 | 0 | 0 | 0 | 1 |
+| pagina | /migrate-questions-for-confluence-to-cloud.html | 1 | 1 | 0 | 0 | 0 |
+| pagina | /partners.html | 1 | 0 | 0 | 0 | 1 |
+| pagina | /sitemap/sitemap.xml | 1 | 0 | 0 | 0 | 1 |
+| pagina | /support.html | 1 | 1 | 0 | 0 | 0 |
+| pagina | /support/sitemap.xml | 1 | 0 | 0 | 0 | 1 |
+| pagina | /tools/split | 1 | 0 | 1 | 0 | 0 |
+| verwijzer | youtube.com | 4 | 4 | 0 | 0 | 0 |
+| verwijzer | blendernation.com | 1 | 1 | 0 | 0 | 0 |
+| verwijzer | com.google.android.googlequicksearchbox | 1 | 1 | 0 | 0 | 0 |
+| verwijzer | digitalproduction.com | 1 | 1 | 0 | 0 | 0 |
+| verwijzer | duckduckgo.com | 1 | 0 | 1 | 0 | 0 |
+| verwijzer | qpqint.atlassian.net | 1 | 1 | 0 | 0 | 0 |
+| verwijzer | thijs-dortus.itch.io | 1 | 0 | 1 | 0 | 0 |

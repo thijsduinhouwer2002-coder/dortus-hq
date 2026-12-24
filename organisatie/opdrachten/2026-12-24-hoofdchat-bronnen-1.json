@@ -1,1 +1,11 @@
-{"workflow": "bronnen.yml", "invoer": {}, "van": "hoofdchat", "waarom": "Echt bezoek per land ophalen voordat 18 dec wegvalt"}
+{
+  "workflow": "bronnen.yml",
+  "invoer": {},
+  "van": "hoofdchat",
+  "waarom": "Echt bezoek per land ophalen voordat 18 dec wegvalt",
+  "uitslag": {
+    "run_id": 51497854710,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51497854710",
+    "gestart": "2026-12-24T03:09:42Z"
+  }
+}
