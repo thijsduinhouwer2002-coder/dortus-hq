@@ -45,5 +45,6 @@ D.hoeden = (() => {
   H.doek = doe(p => { p.rect(cx - 6, y + 2, 12, 4, '#cb5f4f').rect(cx - 5, y + 1, 10, 1, '#e58a5e').rect(cx + 6, y + 4, 2, 4, '#a8434a').rect(cx + 3, y + 2, 3, 4, '#a8434a'); [[-4, 3], [-1, 4], [2, 3]].forEach(([a, b]) => p.set(cx + a, y + b, '#fff4d8')); });
   H.strik = doe(p => { p.tekst(cx - 8, y - 2, ['.ll..........dd.', 'lrrr........rrdd', 'lrrrrr.ww.rrrrdd', 'lrrrrrddddrrrrdd', 'lrrrrrddddrrrrd.', 'lrrr..dddd..rrd.', '.rr...r..d...dd.', '.....rr..dd.....'], { l: '#ffb8b4', r: '#f27a86', d: '#c4638f', w: '#ffb8b4' }); });
   H.eigen = doe(p => { p.schaduwbol(cx - .5, y + 3, 6, 4.5, ['#a8434a', '#e2553f', '#f4c752', '#ffe58a'].map(K), 1, 0); p.rect(cx - 6, y + 5, 11, 1, '#a8434a').rect(cx - 1, y - 4, 1, 3, '#6b4038').rect(cx - 6, y - 5, 5, 1, '#5f8fb8').rect(cx, y - 5, 5, 1, '#9cc8dc'); });
+  H.pad = doe(p => { p.schaduwbol(cx - .5, y + 1, 9, 5.5, ['#26406e', '#3a66a0', '#58a0d0', '#8ee0ec', '#d6fff6'].map(K), 1, 0); p.rect(cx - 9, y + 5, 18, 1, '#cdb8c8'); [[-5, -1], [1, -3], [4, 1]].forEach(([a, b]) => p.rect(cx + a, y + b, 2, 2, '#d6fff6')); });
   return H;
 })();

@@ -1,7 +1,7 @@
 // Basis: toeval met vaste uitkomst, pixeldoek, kleuren.
 const D = window.D = {};
 D.W = 640; D.H = 360;          // tekenvlak in spelpixels
-D.WW = 1120; D.WH = 800;       // wereld in spelpixels
+D.WW = 1880; D.DORP = 1120; D.WH = 800;       // wereld in spelpixels
 D.mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 D.hash = (x, y, s = 0) => {
   let n = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(s | 0, 1274126177);
