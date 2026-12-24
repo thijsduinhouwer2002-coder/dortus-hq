@@ -1138,3 +1138,4 @@ Ronde 18 mail 6 (Joey Carlino, affiliate) VERSTUURD do 17 dec 17:00 NL (Gmail Ve
 - 24 dec 19:26 NL dortus.com live: vier zoekgidsen (dortus PR 155, twee keurders, alle stappen nagespeeld in Blender 5.3.1). Bewijs, metingen en grenzen: commercie/vindbaar/2026-12-24-zoekgidsen.md
 - 24 dec 19:43 NL · Search Console: opname aangevraagd voor vier nieuwe zoekgidsen van het project (posed-stl, make-manifold, cut-in-half, missing-parts), alle vier 'Indexering aangevraagd' GEZIEN. /click-cuts/: belofte over pengaten verzacht.
 - 24 dec 22:07 NL · GitHub click-joints: README linkt nu naar vier gratis gidsen (PR 1, gekeurd), utm github-readme / guides.
+- 24 dec 22:38 NL · Superhive Click Cuts nagekeken door HP-chat (GEZIEN in Chrome): versie 1.1.22 staat er sinds 24 dec, nieuwe titel live, $19 en $29 gelijk gebleven. De regels van 14:50 en 18:39 over 1.0.0 op Superhive gelden niet meer; Thijs hoeft geen zip meer te slepen.
