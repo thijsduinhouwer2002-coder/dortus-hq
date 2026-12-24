@@ -39,18 +39,19 @@ D.GESPREK.n10 = {
   // Kaat haalt op en legt vier bladen open op tafel. Prul zit met zijn arm om zijn blad.
   ophalen: [['kaat', 'Truus en Joop drukken, Mina tekent er gezichtjes in en bij Teun zakt alles weg.'], ['kaat', 'Die vier zie ik zo wel. Deze vijf zijn voor u, juf. Die van Wim ligt onderop. Sterkte.'], ['mina', 'Dat zijn er negen, mama.'], ['prul', 'Wij zijn nog bezig. Wij zijn bij de punt.'], ['mina', 'Welke?'], ['prul', 'De eerste.']],
   // In de keuken, na vijf bladen. Prul in de deur, zijn blad achter zijn rug. Daarna nakijken zonder tekst, bij de krullen ook zonder geluid.
+  // In beeld: naast zijn blad ligt het vel van de zoekploeg uit nacht 8, met dezelfde krul. Zo zie je dat hij zijn hand niet verdraait. Geen tekst erbij.
   prulblad: [['prul', 'Wij hebben het mooi gemaakt. Let u daar vooral op.'], ['prul', 'En dat vlekje is soep. Dat hoort er niet bij.']],
   // Terug aan tafel. V wijst iemand aan, E legt het briefje neer.
   wie: [['kaat', 'En? Wie krijgt de ham?']],
   // Je wees iemand aan. Die legt zijn blad naast het briefje, iedereen ziet dat het niet klopt. Kost een oogje. Bol kijkt tussen zijn twee zinnen.
-  aangewezen: { prul: [['prul', 'Dat is de mijne niet. Ik maak hem mooier.']], bol: [['bol', 'Heb ik het gedaan?'], ['bol', 'O. Nee. Kijk maar, die van mij is veel dikker.']], wim: [['wim', 'Dat briefje kan ik lezen. Dus nee.']], fenna: [['fenna', 'Ik schrijf geen briefjes. Als ik iets wil, kom ik het zeggen.']], sjaan: [['sjaan', 'Ziet u ergens een bedrag staan?']], kaat: [['kaat', 'Ik maak er een hokje van. Leg er maar naast.']], mina: [['mina', 'En waar is mijn gezichtje dan?']], truus: [['truus', 'Nee.']], joop: [['joop', 'Nee.']], teun: [['teun', 'Nee. Zo\'n heel briefje, dat krijg ik nooit...']] },
+  aangewezen: { prul: [['prul', 'Dat is de mijne niet. Ik maak hem mooier.']], bol: [['bol', 'Heb ik het gedaan?'], ['bol', 'O. Nee. Kijk maar, die van mij is veel dikker.']], wim: [['wim', 'Dat briefje kan ik lezen. Dus nee.']], fenna: [['fenna', 'Ik schrijf geen briefjes. Als ik iets wil, kom ik het zeggen.']], sjaan: [['sjaan', 'Ziet u ergens een bedrag staan?']], kaat: [['kaat', 'Ik maak er een hokje van. Leg er maar naast.']], mina: [['mina', 'En waar is mijn gezichtje dan?']], truus: [['truus', 'Nee.']], joop: [['joop', 'Te lang, voor mij.']], teun: [['teun', 'Nee. Zo\'n heel briefje, dat krijg ik nooit...']] },
   // Na twee keer mis.
   geefhier: [['kaat', 'Geef dat briefje eens hier, juf.']],
 
   // NA DE TWAALF TELLEN STILTE. Het briefje ligt in het midden, tien bladen eromheen. Na de zin van Bol vier tellen niets, dan pas Mina. Na "Waarmee?" lacht niemand en gaat Prul zitten.
   niemand: [['kaat', 'Het is nat. Dan is het van Gloop.'], ['bol', 'Dus er was een briefje.'], ['mina', 'Daarom was hij in de grot.'], ['prul', 'Dan heeft hij het zelf geschreven.'], ['truus', 'Waarmee?'], ['teun', 'Dus het was niemand van ons.'], ['bol', 'Dat is eigenlijk goed nieuws.']],
   // Stoelen schuiven, iemand schenkt in. Sjaan droogt bij het raam een pan af die al droog is.
-  hamvraag: [['joop', 'En de ham?', [['Voor Joop. Geen enkele fout.', 1, 'Niet verder vertellen.', 'joop'], ['Voor Mina.', 1, 'Goed. Die groeit nog.', 'mina'], ['Men deelt.', 1, 'Ik haal een mes.', 'gedeeld']]]],
+  hamvraag: [['joop', 'En de ham?', [['Voor Joop. Geen enkele fout.', 1, 'Ham. Eindelijk geen vis.', 'joop'], ['Voor Mina.', 1, 'Goed. Die groeit nog.', 'mina'], ['Men deelt.', 1, 'Ik haal een mes.', 'gedeeld']]]],
   // HET LICHT: geen tekst. Bij de trap D.LOS.n10.overkant, bij het dichte pand D.LOS.n10.plek.
 
   // DAG 20, ochtend, voor de school. Bol komt langs met zijn mand en loopt na zijn laatste zin door.
@@ -63,17 +64,19 @@ D.GESPREK.n10 = {
   // Het hart van deze dag. Vóór haar eerste zin een stilte. Bij "U kent die g" kijkt ze niet op.
   hoop: [['ada', 'Ik had gehoopt dat het een van hen was.', [['Waarom?', 1, 'Dan had ik hem na laten blijven. En dan was het klaar.'], ['U kent die g.', 1, 'Ik ken er zo veel. Dat is mijn vak.'], ['(Naast haar gaan zitten.)', 1, 'Je zit op mijn jas. Laat maar. Blijf maar zitten.']]]],
   // Op het plein. Kaat rekent op haar vingers. Joop en Prul staan met hun rug naar de rivier.
-  nul: [['kaat', 'Tien man, en nul. Dat komt bij mij nooit uit.'], ['gloop', 'Heb je Riek ook geteld?'], ['kaat', 'Dan zijn het er elf. En nog steeds nul.']],
-  geenlicht: [['prul', 'Aan de overkant is geen licht. Voor wie dat denkt.'], ['gloop', 'Ik had nog niets gezegd.'], ['prul', 'Dan zijn wij het eens.']],
+  nul: [['kaat', 'Tien man, en nul. Dat komt bij mij nooit uit.'], ['gloop', 'Heb je Riek ook geteld?'], ['kaat', 'Elf dan. Elf keer niemand. Zoveel niemand had ik nog nooit bij elkaar.']],
+  // Kaat, als je haar daarna nog eens aanspreekt. Voor haar laatste zin zet ze de emmer neer.
+  zienstaan: [['gloop', 'Geloof je me nu?'], ['kaat', 'Ik heb je zien staan. Dat zeg ik nog steeds.'], ['kaat', 'Ik zeg het alleen niet meer zo hard.']],
+  geenlicht: [['prul', 'Aan de overkant is geen licht. Voor wie dat denkt.'], ['gloop', 'Ik keek naar de eend.'], ['prul', 'Dan zijn wij het eens.']],
   // Alleen als Bol in nacht 8 de schuld kreeg en het luik op dag 18 nog dicht was.
   luik: [['bol', 'Het luik is weer open. Vannacht stonden er meteen vier.'], ['gloop', 'Waren ze kwaad?'], ['bol', 'Nee. Er lag een munt te veel.']],
 
   // AVOND. Je krat bij het raam is weg. Naast de deur staat een stoel. Na het laatste antwoord ga je zitten. De deur blijft open, je hoort alles.
-  stoel: [['gloop', 'Mijn krat is weg.'], ['sjaan', 'Had je daar nog plannen mee?'], ['gloop', 'Nee. Van wie is die stoel?'], ['sjaan', 'Zie je iemand anders?', [['Alleen de eend.', 1, 'Heeft die ooit om een stoel gevraagd?'], ['Mag ik erop druppen?', 1, 'Waarom denk je dat hij buiten staat?'], ['(Gaan zitten.)', 1, 'Zit je goed? Dan laat ik de deur open.']]]],
+  stoel: [['gloop', 'Mijn krat is weg.'], ['sjaan', 'Had je daar nog plannen mee?'], ['gloop', 'Nee. Van wie is die stoel?'], ['sjaan', 'Zie je iemand anders?', [['Alleen de eend.', 1, 'Heeft die ooit om een stoel gevraagd?'], ['Mag ik erop druppen?', 1, 'Waarom denk je dat hij buiten staat?'], ['(Gaan zitten.)', 1, 'Zit je goed? Dan laat ik de deur open.']]], ['gloop', 'Ik ben vergeten te vragen of ik naar binnen mag.']],
   // Truus gaat op de drempel zitten en zegt een hele tijd niets.
-  stoep: [['truus', 'Hij staat krom.'], ['gloop', 'De stoel?'], ['truus', 'De stoep.']],
+  stoep: [['truus', 'Hij staat krom.'], ['gloop', 'De stoel?'], ['truus', 'Ja. Blijf zitten. Dan valt het niet op.']],
   // Wie blijft zitten. Ze komen een voor een, met veel tijd ertussen: Bol, Kaat, Mina, Ada. Aan de rivierkant laat Sjaan het gordijn dicht, geen tekst.
-  erbij: { bol: [['bol', 'Ik blijf maar heel even, hoor.'], ['gloop', 'Je hebt een kussen bij je.'], ['bol', 'Ja. Voor heel even.']], kaat: [['kaat', 'Vijf minuten. Dan moet ik naar de kippen.']], mina: [['mina', 'Dat zei ze net ook al. Niks zeggen, dan mag ik opblijven.']],
+  erbij: { bol: [['bol', 'Ik blijf maar heel even, hoor.'], ['gloop', 'Je hebt een kussen bij je.'], ['bol', 'Ja. Voor heel even.']], kaat: [['kaat', 'Ik blijf staan, hoor. Ik wacht alleen tot Mina moe is.']], mina: [['mina', 'Dat zei ze net ook al. Niks zeggen, dan mag ik opblijven.']],
     // Ada staat op het pad en gaat dan op de grond zitten, precies op de rand.
     ada: [['gloop', 'Zal ik een stoel voor u...'], ['ada', '...halen? Nee. Dank je. Ik zit.'], ['gloop', 'Half in het gras.'], ['ada', 'Ja. Niet kijken.']] }
 };
@@ -112,10 +115,10 @@ D.LOS.n10 = {
   // Gloop. overkant: bij de trap, na het licht. plek: bij het dichte pand, na twee tellen kijken. Verder niets zeggen
   overkant: 'Daar woont niemand.', plek: 'Daar maakte iemand hoeden.',
   // dag 20, wie je aanwees groet kort. Alleen die persoon, een keer. Ging in nacht 9 de kast open, dan zegt Wim niets. water: Joop, als hij in nacht 8 de schuld had is de ketting eraf
-  groet: { prul: 'Goedemorgen. Wij hebben haast.', bol: 'Dag. Ik... dag.', wim: 'Dag. Volgende.', fenna: 'Dag. Ik moet terug.', sjaan: 'Morgen. Moest jij niet ergens heen?', kaat: 'Dag. Ik ben aan het tellen.', mina: 'Dag. Ik praat nu even niet.', truus: 'Dag.', joop: 'Dag.', teun: 'Dag. Ik was net...' },
+  groet: { prul: 'Goedemorgen. Wij hebben haast.', bol: 'Dag. Ik... dag.', wim: 'Dag. Volgende.', fenna: 'Dag. Ik moet terug.', sjaan: 'Morgen. Moest jij niet ergens heen?', kaat: 'Dag. Ik ben aan het tellen.', mina: 'Dag. Ik praat nu even niet.', truus: 'Dag.', joop: 'Wind draait.', teun: 'Dag. Ik was net...' },
   water: 'Rustig water.',
   // Kaat, alleen als het op dag 19 brand was. brand2: na twee keer
   brand1: 'Vier slagen. En nu heb ik nog drie emmers.', brand2: 'Twee keer brand. De tweede keer heb ik mijn koffie opgedronken.',
-  // avond, Kaat, als de vijf minuten om zijn. Ze blijft zitten
-  nogvijf: 'Nog vijf.'
+  // avond, Kaat, na een hele tijd staan. Ze gaat zitten en blijft
+  nogvijf: 'Nou. Even zitten dan.'
 };

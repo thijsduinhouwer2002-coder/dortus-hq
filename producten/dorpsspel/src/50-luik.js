@@ -3,14 +3,15 @@
 // oogje(n): zoveel oogjes staan er nu open (0 tot 3, na een nieuwe poging weer 0).
 // onthoud mag een functie zijn (naam, waarde) of een voorwerp waar we in schrijven: goed, gezien, prul_boek, boekGelezen, kaarsje.
 D.LUIK = {
-  volgorde: ['sjaan', 'kaat', 'mina', 'teun', 'prul', 'truus'],
+  volgorde: ['sjaan', 'kaat', 'mina', 'truus', 'teun', 'prul'],
   zakken: { // wie hem hoort te krijgen, en wat Bol erop kalkte
     mokka: ['teun', 'Tegen het indutten.', 'Mokka. Teun. Niet zeggen.'],
     oud: ['prul', 'Halve prijs. Niet laten merken.', 'Oud brood. Prul. Halve prijs.'],
     krent: ['mina', 'Op rekening van een ander.', 'Krenten. Mina. Oma betaalt.'],
     taart: ['truus', 'Eens per jaar. Niets zeggen.', 'Taartje. Truus. Eens per jaar.'],
     groot: ['sjaan', 'Voor bij de soep. Zegt men.', 'Groot wit. Sjaan. Zegt men.'],
-    kaal: ['kaat', 'Mag niet naar bakker smaken.', 'Vier broden. Kaat. Geen stempel.'] },
+    kaal: ['kaat', 'Mag niet naar bakker smaken.', 'Vier broden. Kaat. Geen stempel.'],
+    korst: [null, 'Van gisteren. Voor de eend.', ''] }, // van niemand: zo is de laatste klant nooit gratis
   ruik: { sjaan: 'Zeep.', kaat: 'Meel. Aarde.', mina: 'Krenten.', teun: 'Zeep.', prul: 'Mottenballen.', truus: 'Rook.' },
   zegt: { sjaan: 'Voor bij de soep.', kaat: 'Vier. Tel maar na.', mina: '', teun: 'Ik slaap niet.', prul: 'Dat boek van u. Staat daar veel in?', truus: '' },
   // zin, antwoord, oogje, wat we onthouden
@@ -18,14 +19,15 @@ D.LUIK = {
     sjaan: [['Dat is veel soep.', 'Is dat een vraag?'], ['(niets zeggen)', 'Zie je? Zo kan het ook.']],
     mina: [['Op rekening?', ''], ['Eerst betalen.', 'Oma betaalt altijd.', 1]],
     prul: [['Alles.', 'Dan kom ik het morgen inzien. Voor het archief.', 0, 'alles'], ['Brood.', 'Juist. Zo hoort het in de notulen.', 0, 'brood']] },
+  mompel: ['Mmm. Is het al... nee.', 'Hm? Wie rommelt daar...', 'Wat is dat?'],
   wakker: 'Ik was wakker.', kaars: 'Dat stond niet in de afspraak. Dank je.', opnieuw: 'Half vier.',
   boek: ['Elke dinsdag. Handschoenen, mottenballen. Oud brood. Telt altijd twee keer.', 'Avond voor het feest. Handschoenen, rook. Veertig potten. Vier keer gelopen. Telde niets na.'],
-  knop: { e: 'Ruiken', q: 'Wachten', b: 'Boek' }, hulp: ['Klik: lezen', 'Sleep: geven'], hulptoets: ['1 tot 6: lezen', 'Pijltjes: lamp', 'Enter: pakken'], dicht: 'E: dicht'
+  knop: { e: 'Ruiken', q: 'Wachten', b: 'Boek' }, hulp: ['Klik: lezen', 'Sleep: geven'], hulptoets: ['1 tot 7: lezen', 'Pijltjes: lamp', 'Enter: pakken'], dicht: 'E: dicht'
 };
 (() => {
   const L = D.LUIK, W = 640, H = 360, R = D.hash, N = D.noise, hex = D.kleur, mix = D.mix, klem = (v, a, b) => Math.max(a, Math.min(b, v)), glad = t => t * t * (3 - 2 * t);
   const OP = { x: 132, y: 44, w: 376, h: 142 }, HAND = { x: 210, y: 58 }, OVEN = { x: 566, y: 262 }, BOEK = { x: 66, y: 218 }, HP = { x: 320, y: 196 };
-  const ZAKKEN = Object.keys(L.zakken), zakplek = i => ({ x: 163 + i * 63, y: 303 }), INKT = '#1c0d22';
+  const ZAKKEN = Object.keys(L.zakken), zakplek = i => ({ x: 160 + i * 53, y: 303 }), INKT = '#1c0d22';
   const klank = (n, ...a) => { try { D.klank && D.klank[n] && D.klank[n](...a); } catch (e) { /* geluid mag ontbreken */ } }, fx = (n, volume = 1, o = {}) => { try { window.Geluid && Geluid.speel && Geluid.speel(n, { volume, ruimte: 'kamer', ...o }); } catch (e) { /* idem */ } };
 
   // ---- letters: zelf hard gemaakt, dus nooit wazig
@@ -125,6 +127,7 @@ D.LUIK = {
     p = begin(); for (let y = 0; y < 17; y++) for (let x = -22; x <= 22; x++) { const b = 22 * Math.sqrt(1 - (y > 12 ? ((y - 12) / 9) ** 2 : 0)); if (Math.abs(x) <= b) p.set(52 + x, 25 + y, y > 6 && y < 9 ? '#d85a74' : x > 10 ? '#d09a62' : x < -14 ? '#ffe0a4' : '#f0be80'); } for (let y = -7; y <= 7; y++) for (let x = -23; x <= 23; x++) if ((x / 23) ** 2 + (y / 7) ** 2 <= 1) p.set(52 + x, 25 + y, y > 4 || x > 17 ? '#e8b8b8' : x < 0 && y < 1 ? '#fffaf0' : '#fbe4dc'); for (let i = 0; i < 8; i++) { const a = i / 8 * 6.28; p.rect(51 + Math.cos(a) * 18, 24 + Math.sin(a) * 4.6, 3, 3, '#c83a58').set(51 + Math.cos(a) * 18, 24 + Math.sin(a) * 4.6, '#ff9ab0'); } p.rect(50, 8, 5, 17, '#fff4e0').rect(53, 8, 2, 17, '#d8b8b0'); for (let y = 0; y < 17; y += 5) p.rect(50, 9 + y, 5, 2, '#5a9ac0'); p.rect(52, 5, 1, 3, '#3a2028'); uit.taart = p;
     p = begin(); brood(p, 51, 25, 38, 16, '#e8c08a', 1); for (let i = 0; i < 30; i++) over(p, 22 + R(i, 1, 7) * 56, 13 + R(i, 2, 7) * 12, '#fffaf0'); uit.groot = p;
     p = begin(); [[34, 18], [68, 18], [35, 33], [70, 32]].forEach(([x, y]) => brood(p, x, y, 16, 8.6, '#c88a50', 0)); uit.kaal = p;
+    p = begin(); [[26, 22, 9], [44, 17, 8], [62, 21, 10], [80, 25, 8], [36, 34, 9], [56, 35, 8], [71, 35, 7]].forEach(([x, y, w], i) => { brood(p, x, y, w, 5, i % 2 ? '#b07c48' : '#8f6038', 0); p.rect(x - w + 3, y + 1, w, 2, '#f0d8a4'); }); for (let i = 0; i < 26; i++) p.set(18 + R(i, 1, 13) * 66, 14 + R(i, 2, 13) * 26, '#d8b47c'); uit.korst = p;
     for (const k in uit) uit[k] = uit[k].klaar(); return uit; };
 
   // ---- het decor
@@ -175,7 +178,7 @@ D.LUIK = {
   // ---- alles wat maar een keer gemaakt wordt
   let A = null; const maak = () => { if (A) return A; const q = maakDecor(); A = { ...q, luikje: maakLuikje(), hand: maakHanden(), inhoud: maakInhoud(), bol: maakBol(), boekje: maakBoekje(), vlek: maakVlek(), warm: gloed('255,186,104'), koel: gloed('120,150,230'), rood: gloed('255,120,56'),
     want: (() => { const p = new D.Doek(34, 32); WANT.forEach((r, y) => [...r].forEach((c, x) => { const k = { o: '#4a1430', r: '#b83c54', R: '#e0607a', w: '#f0dcc0', W: '#fffaf0' }[c]; if (k) p.rect(x * 2, y * 2, 2, 2, k); })); return p.klaar(); })(),
-    zak: Object.fromEntries(ZAKKEN.map((k, i) => [k, maakZak(i + 3, { groot: 27, krent: 18, taart: 22, kaal: 26, mokka: 23, oud: 24 }[k], { groot: 56, krent: 40, taart: 46, kaal: 52, mokka: 46, oud: 48 }[k])])), licht: D.mk(W / 2, H / 2), laag: D.mk(hw, hh), kaal: D.mk(hw, hh) }; return A; };
+    zak: Object.fromEntries(ZAKKEN.map((k, i) => [k, maakZak(i + 3, { groot: 25, krent: 18, taart: 21, kaal: 24, mokka: 22, oud: 23, korst: 19 }[k], { groot: 56, krent: 40, taart: 46, kaal: 52, mokka: 46, oud: 48, korst: 42 }[k])])), licht: D.mk(W / 2, H / 2), laag: D.mk(hw, hh), kaal: D.mk(hw, hh) }; return A; };
 
   // ---- het spel
   let s = null, opt = {}; const eigen = { goed: {}, gezien: {} };
@@ -186,19 +189,20 @@ D.LUIK = {
   const open = (o = {}) => { opt = o; const oud = o.onthoud && typeof o.onthoud === 'object' ? o.onthoud : {}; Object.assign(eigen, { goed: { ...(oud.goed || {}) }, gezien: { ...(oud.gezien || {}) }, prul_boek: oud.prul_boek || null, boekGelezen: !!oud.boekGelezen, kaarsje: !!oud.kaarsje });
     maak(); if (document.fonts) [FONT].forEach(f => document.fonts.load(f).then(() => letters.clear()).catch(() => {}));
     s = { t: 0, film: [], luik: 1, lx: 320, ly: 218, dx: 320, dy: 218, ogen: 0, poging: 1, toetsen: false, gekozen: {}, coins: 0, stip: [], zwart: 1, bolzin: null, kaars: false, warm: 0 }; ronde(true); D.luik.aan = true; };
-  const ronde = eerste => { const over = L.volgorde.filter(w => !eigen.goed[w]); Object.assign(s, { fase: 'open', rij: over, wie: null, gewacht: {}, fout: {}, gaf: {}, weg: {}, sleep: null, lees: null, zin: null, ruikt: null, kaars: false, ogen: 0, hy: -1, zakhand: null, boek: null, keus: null, munten: 0 }); for (const z of ZAKKEN) if (eigen.goed[L.zakken[z][0]]) s.weg[z] = 1;
+  const ronde = eerste => { const blijft = L.volgorde.filter(w => !eigen.goed[w]), schuif = blijft.length ? (s.poging - 1) % blijft.length || (s.poging > 1 ? 1 : 0) : 0, over = [...blijft.slice(schuif), ...blijft.slice(0, schuif)]; Object.assign(s, { fase: 'open', rij: over, wie: null, gewacht: {}, fout: {}, gaf: {}, weg: {}, sleep: null, lees: null, zin: null, ruikt: null, terug: 0, tik: 0, kaars: false, ogen: 0, hy: -1, zakhand: null, boek: null, keus: null, munten: 0 }); for (const z of ZAKKEN) if (L.zakken[z][0] && eigen.goed[L.zakken[z][0]]) s.weg[z] = 1;
     if (!eerste) opt.oogje?.(0); doe([.7, u => { s.zwart = 1 - u; }], [.9, u => { s.luik = 1 - glad(u); }, () => { fx('plankleg', .6); volgende(); }]); fx('luik', .9); };
   const volgende = () => { s.wie = s.rij.shift(); if (!s.wie) return slot(); const w = s.wie, eerder = eigen.gezien[w] || 0; bewaar('gezien', { ...eigen.gezien, [w]: eerder + 1 }); Object.assign(s, { fase: 'komt', zin: null, ruikt: null, zakhand: null, slaapt: false, munten: 0, schrijf: 0, hy: 0 });
     doe([.9, u => { s.hy = glad(u); }, () => { klank('stap', 'staphout'); }], [.3, null, () => begroet(w)]); };
   const begroet = w => { s.fase = 'vrij'; const terug = s.gewacht[w], z = L.zegt[w]; if (w === 'mina') s.schrijf = 2.2; if (w === 'kaat') { for (let i = 0; i < 4; i++) doe([.22, null, () => { s.munten = i + 1; klank('kies'); }]); doe([.1, null, () => zeg(z)]); return; } if (w === 'teun') { zeg(z); doe([1.1, u => { s.zak = glad(u); }, () => { s.slaapt = true; }]); return; } s.zak = 0;
     if (z && !(w === 'prul' && terug)) zeg(z); if (L.keus[w] && !terug && !s.gekozen[w]) doe([w === 'mina' ? 1.8 : .7, null, () => { s.keus = L.keus[w]; s.keust = .6; s.keusi = 0; s.sleep = null; }]); };
   const kies = i => { const k = s.keus && s.keus[i]; if (!k) return; const [, ant, oog, wat] = k; s.keus = null; s.gekozen[s.wie] = 1; if (wat) bewaar('prul_boek', wat); klank('kies'); if (ant) zeg(ant); else { s.zin = null; s.knik = .8; } if (oog) oogje(); };
-  const oogje = () => { s.ogen++; s.oogt = .8; klank('fout'); opt.oogje?.(s.ogen); if (s.ogen >= 3 && s.fase === 'vrij') { s.fase = 'neemt'; s.keus = null; doe([1.3, null, () => gepakt()]); } };
+  const oog = () => { s.ogen++; s.oogt = .8; s.woelt = 2.8; opt.oogje?.(s.ogen); klank('fout'); klank('praat', 'bol'); fx('plankleg', .9); };
+  const oogje = () => { oog(); if (s.ogen >= 3 && s.fase === 'vrij') { s.fase = 'neemt'; s.keus = null; doe([1.3, null, () => gepakt()]); } };
   const geef = z => { const w = s.wie, goed = L.zakken[z][0] === w, eigenweg = s.weg[ZAKKEN.find(q => L.zakken[q][0] === w)]; s.sleep = null; s.lees = null; s.zin = null; s.fase = 'neemt'; s.ruikt = null; s.zakhand = z; s.weg[z] = 1; const kaars = z === 'taart' && s.kaars;
     if (s.slaapt) { s.slaapt = false; klank('klop'); doe([.18, u => { s.schud = 3; s.zak = 1 - u; }], [.7, null, () => { s.schud = 0; zeg(L.wakker); }], [.9]); } s.zak = 0; klank('pak');
-    if (goed) { doe([.35, u => { s.knijp = u; }], [.05, null, () => { s.knik = .8; s.klopt = 1.5; }], [.8, null, () => { s.munt = 0; klank('kies'); }], [.45, u => { s.munt = u; }, () => { s.munt = null; s.coins++; klank('kies'); }], ...(kaars && w === 'truus' ? [[.9, null, () => zeg(L.kaars)], [2.6]] : [[.3]]), [0, null, () => { s.gaf[w] = z; s.bolzin = null; bewaar('goed', { ...eigen.goed, [w]: 1 }); if (w === 'truus') bewaar('kaarsje', kaars); }]); weg(); }
+    if (goed) { doe([.35, u => { s.knijp = u; }], [.05, null, () => { s.klopt = 1.9; }], ...[0, 1].map(() => [.2, u => { s.tik = Math.sin(u * 3.14); }, () => { s.tik = 0; s.schok = .06; klank('klop'); }]), [.05, null, () => { s.knik = .8; }], [.8, null, () => { s.munt = 0; klank('kies'); }], [.45, u => { s.munt = u; }, () => { s.munt = null; s.coins++; klank('kies'); }], ...(kaars && w === 'truus' ? [[.9, null, () => zeg(L.kaars)], [2.6]] : [[.3]]), [0, null, () => { s.gaf[w] = z; s.bolzin = null; bewaar('goed', { ...eigen.goed, [w]: 1 }); if (w === 'truus') bewaar('kaarsje', kaars); }]); weg(); }
     else { // voelen, aarzelen, toch meenemen
-      doe([.9, u => { s.knijp = Math.abs(Math.sin(u * 9.4)); s.schud = 1; }], [.9, () => { s.knijp = 0; s.schud = 0; }], [.5, u => { s.knijp = Math.sin(u * 3.14); }, () => { s.fout[w] = z; s.gaf[w] = z; s.film = []; if (!eigenweg) { s.ogen++; s.oogt = .8; opt.oogje?.(s.ogen); } klank('fout'); droom(); // was zijn eigen zak al weg, dan telt het niet nog een keer
+      doe([.9, u => { s.knijp = Math.abs(Math.sin(u * 9.4)); s.schud = 1; }], [.35, u => { s.knijp = 0; s.schud = 0; s.terug = glad(u); }, () => { klank('klop'); fx('plankleg', .7); }], [.75], [.45, u => { s.terug = 1 - glad(u); s.knijp = Math.sin(u * 3.14); }, () => { s.terug = 0; s.fout[w] = z; s.gaf[w] = z; s.film = []; s.mist = 1.7; if (!eigenweg) oog(); else klank('fout'); droom(); // was zijn eigen zak al weg, dan telt het niet nog een keer
         if (s.ogen >= 3) gepakt(); else { doe([.7]); weg(); } }]); } };
   const weg = () => doe([.2, null, () => { s.fase = 'weg'; s.munten = 0; }], [.8, u => { s.hy = 1 - glad(u); }, () => { s.zakhand = null; s.knijp = 0; s.zin = null; volgende(); }]);
   const wacht = () => { if (!vrij() || s.film.length || s.sleep) return; if (s.gewacht[s.wie] || !s.rij.length) { s.nee = .4; return klank('fout'); } s.gewacht[s.wie] = 1; s.rij.push(s.wie); s.slaapt = false; s.zak = 0; klank('kies'); s.fase = 'weg'; s.zin = null; s.ruikt = null; doe([.7, u => { s.hy = 1 - glad(u); }, volgende]); };
@@ -213,7 +217,7 @@ D.LUIK = {
   const dicht = () => { D.luik.aan = false; s = null; };
   const ruik = () => { if (!s.wie || s.fase !== 'vrij' || s.hy < .9) return; s.ruikt = { t: 0, tekst: L.ruik[s.wie] }; fx('blub', .5); };
 
-  const opzak = (x, y) => ZAKKEN.findIndex((z, i) => { const p = zakplek(i); return !s.weg[z] && Math.abs(x - p.x) < 29 && y > 262 && y < 342; });
+  const opzak = (x, y) => ZAKKEN.findIndex((z, i) => { const p = zakplek(i); return !s.weg[z] && Math.abs(x - p.x) < 26 && y > 262 && y < 342; });
   const ophand = (x, y) => x > 190 && x < 450 && y > 78 && y < 256, opoven = (x, y) => x > 518 && y > 200 && y < 330, opboek = (x, y) => x > 14 && x < 118 && y > 196 && y < 240;
   const KNOPPEN = Object.entries(L.knop).map(([k, t], i) => ({ k, t, x: 10, y: 98 + i * 23, w: 98, h: 19 })), opknop = (x, y) => KNOPPEN.find(k => x >= k.x && x < k.x + k.w && y >= k.y && y < k.y + k.h), keusvak = i => ({ x: 146, y: 272 + i * 31, w: 348, h: 26 });
   const lees = z => { s.lees = z; klank('schrijf'); }, leggen = (x, y) => { const z = s.sleep.z; if (vrij() && !s.film.length && ophand(x, y)) return geef(z); s.sleep = null; klank('kies'); };
@@ -227,11 +231,11 @@ D.LUIK = {
   const spring = (a, b) => { if (s.sleep && b < 0) { s.dx = HP.x; s.dy = HP.y; return; } let best = null, m = 1e9; for (const p of plekken()) { const x = p.x - s.dx, y = p.y - s.dy, l = x * a + y * b, d = Math.abs(x * b) + Math.abs(y * a); if (l < 6 || d > l * 2.6) continue; const q = l + d * 1.7; if (q < m) { m = q; best = p; } } if (best) { s.dx = best.x; s.dy = best.y; } };
   const toets = k0 => { if (!s) return; const k = String(k0).toLowerCase(), ok = k === 'enter' || k === ' '; const pijl = { arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0], arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1] }[k];
     if (s.boek) { if (ok || k === 'e' || k === 'b' || k === 'escape') boekdicht(); return; } if (s.keus) { if (k === '1' || k === '2') return kies(+k - 1); if (pijl) { s.keusi = 1 - s.keusi; return; } if (ok) kies(s.keusi); return; } // E is ruiken, die kiest nooit een antwoord
-    if (pijl || ok || /^[1-6]$/.test(k)) s.toetsen = true; if (pijl) return spring(...pijl); if (/^[1-6]$/.test(k)) { const i = +k - 1, z = ZAKKEN[i]; if (s.weg[z] || s.sleep) return; const p = zakplek(i); s.dx = p.x; s.dy = p.y; return lees(z); }
+    if (pijl || ok || /^[1-7]$/.test(k)) s.toetsen = true; if (pijl) return spring(...pijl); if (/^[1-7]$/.test(k)) { const i = +k - 1, z = ZAKKEN[i]; if (s.weg[z] || s.sleep) return; const p = zakplek(i); s.dx = p.x; s.dy = p.y; return lees(z); }
     if (k === 'escape') { if (s.sleep) s.sleep = null; s.lees = null; return; } if (ok) { if (s.sleep) return leggen(s.dx, s.dy); const b = opboek(s.dx, s.dy), i = opzak(s.dx, s.dy); if (b) return actie('b'); if (i >= 0 && !['gepakt', 'dicht', 'klaar'].includes(s.fase)) { lees(ZAKKEN[i]); s.sleep = { z: ZAKKEN[i], toets: 1, ver: 1 }; klank('pak'); } else if (s.slaapt && ophand(s.dx, s.dy)) { s.schokje = .4; klank('klop'); } return; } actie(k); };
 
   const stap = dt => { if (!s) return; dt = Math.min(dt, .1); s.t += dt; const v = 1 - Math.exp(-dt * (s.toetsen ? 13 : 30)); s.lx += (s.dx - s.lx) * v; s.ly += (s.dy - s.ly) * v;
-    for (const k of ['keust', 'klopt', 'oogt', 'nee', 'schrijf', 'knik', 'schok', 'schokje']) if (s[k] > 0) s[k] = Math.max(0, s[k] - dt); if (s.zin) s.zin.n += dt * 38; if (s.ruikt && (s.ruikt.t += dt) > 5) s.ruikt = null; if (s.boek) { s.boek.t = (s.boek.t || 0) + dt; return; }
+    for (const k of ['keust', 'klopt', 'oogt', 'nee', 'schrijf', 'knik', 'schok', 'schokje', 'mist', 'woelt']) if (s[k] > 0) s[k] = Math.max(0, s[k] - dt); if (s.zin) s.zin.n += dt * 38; if (s.ruikt && (s.ruikt.t += dt) > 5) s.ruikt = null; if (s.boek) { s.boek.t = (s.boek.t || 0) + dt; return; }
     // bij de oven wordt een zak warm. Meer zegt niemand erover.
     if (s.sleep && s.sleep.ver && s.sleep.z === 'taart' && !s.kaars && opoven(s.lx, s.ly)) { if ((s.warm += dt) > .7) { s.kaars = true; fx('lantaarn', .7); } } else s.warm = 0;
     const f = s.film[0]; if (f) { f.t += dt; const u = f.d ? Math.min(1, f.t / f.d) : 1; f.u?.(u); if (u >= 1) { if (s.film[0] === f) s.film.shift(); f.e?.(); } } };
@@ -240,11 +244,11 @@ D.LUIK = {
   const OOG = ['..kkkkkkkk..', '.kwwwbbwwwk.', 'kwwwbbbbwwwk', 'kwwbbkkbbwwk', 'kwwwbbbbwwwk', '.kwwwbbwwwk.', '..kkkkkkkk..'], TOE = ['............', '............', 'k..........k', '.kk......kk.', '..kkkkkkkk..', '..k..kk..k..', '............'];
   const vlam = (g, x, y, h) => { const t = s.t * 9; g.fillStyle = '#e8642c'; for (let i = 0; i < h; i++) { const b = Math.max(1, Math.round(Math.sin((i + 1) / (h + 1) * 3.14) * h * .32 + (i > h * .6 ? 1 : 0))), w = Math.round(Math.sin(t + i * .7) * (1 - i / h) * 1.4); g.fillStyle = i < h * .3 ? '#f08a34' : i < h * .62 ? '#ffc048' : '#fff0b0'; g.fillRect(Math.round(x) - b + w, Math.round(y) - h + i, b * 2, 1); } };
   const handtekenen = g => { const w = s.wie; if (!w || s.hy <= 0) return; const h = A.hand[w], onder = w === 'mina', rx = (s.schud ? Math.round(Math.sin(s.t * 55) * s.schud) : 0) + (s.schrijf > 0 ? Math.round(Math.sin(s.t * 13) * 7 * Math.min(1, s.schrijf * 2)) : 0), adem = Math.sin(s.t * 1.7) * 1.2;
-    let y = onder ? 42 + (1 - s.hy) * 150 : HAND.y - (1 - s.hy) * 210 + (s.zak || 0) * 15 - (s.knijp || 0) * 3; y += adem * (s.slaapt ? 2 : 1) + (s.schrijf > 0 ? Math.cos(s.t * 17) * 3 : 0) + (s.knik > 0 ? Math.abs(Math.sin(s.knik * 8)) * 9 : 0) - (s.schokje > 0 ? Math.sin(s.schokje * 7.8) * 9 : 0); const x = HAND.x + rx; y = Math.round(y);
+    let y = onder ? 42 + (1 - s.hy) * 150 : HAND.y - (1 - s.hy) * 210 + (s.zak || 0) * 15 - (s.knijp || 0) * 3 + (s.terug || 0) * 7 - (s.tik || 0) * 13; y += adem * (s.slaapt ? 2 : 1) + (s.schrijf > 0 ? Math.cos(s.t * 17) * 3 : 0) + (s.knik > 0 ? Math.abs(Math.sin(s.knik * 8)) * 9 : 0) - (s.schokje > 0 ? Math.sin(s.schokje * 7.8) * 9 : 0); const x = HAND.x + rx; y = Math.round(y);
     g.save(); g.beginPath(); if (onder) g.rect(OP.x, OP.y, OP.w, OP.h); else g.rect(OP.x, OP.y, OP.w, 240); g.clip();
     // schaduw op het blad
     if (!onder) { g.fillStyle = 'rgba(40,16,36,.42)'; const q = s.hy; for (let i = 0; i < 52; i++) { const b = 62 * Math.sqrt(Math.max(0, 1 - ((i - 26) / 26) ** 2)) * q; g.fillRect(Math.round(x + 114 - b), 194 + i, Math.round(b * 2), 1); } }
-    const zk = s.zakhand; if (zk) zaktekenen(g, zk, x + 110, onder ? y + 92 : y + 182, zk === 'taart' && s.kaars);
+    const zk = s.zakhand; if (zk) zaktekenen(g, zk, x + 110, (onder ? y + 92 : y + 182) + (s.terug || 0) * 26, zk === 'taart' && s.kaars);
     // onder de lamp verschijnt de andere tekening, met de echte vingers
     const l = A.laag.getContext('2d'); const kaal = A.kaal.getContext('2d'); kaal.globalCompositeOperation = 'source-over'; kaal.clearRect(0, 0, hw, hh); kaal.drawImage(h.c, 0, 0); kaal.globalCompositeOperation = 'destination-out'; kaal.drawImage(A.vlek, Math.round(s.lx - x - LR), Math.round(s.ly - y - LR)); g.drawImage(A.kaal, x, y);
     l.globalCompositeOperation = 'source-over'; l.clearRect(0, 0, hw, hh); l.drawImage(A.vlek, Math.round(s.lx - x - LR), Math.round(s.ly - y - LR)); l.globalCompositeOperation = 'source-in'; l.drawImage(h.lamp, 0, 0); g.drawImage(A.laag, x, y);
@@ -262,7 +266,7 @@ D.LUIK = {
     if (s.val == null && !(s.boek && s.boek.val)) g.drawImage(A.boekje, 16, 197); else if (s.val != null) g.drawImage(A.boekje, 16, Math.round(197 + s.val * s.val * 170));
     // oven
     { const X = OVEN.x + 8; for (let i = 0; i < 26; i++) { g.fillStyle = i % 3 ? '#7a2418' : '#e86428'; const a = X - 34 + i * 2.7; g.fillRect(a | 0, OVEN.y + 43 + (R(i, 1, 3) * 4 | 0), 4, 6); } for (let i = 0; i < 7; i++) vlam(g, X - 25 + i * 8.4, OVEN.y + 46, 18 + Math.sin(s.t * 5 + i * 2.1) * 5 + (i % 2) * 9 | 0); }
-    g.drawImage(A.bol, -8, 260 + (Math.sin(s.t * 1.3) > .2 ? 1 : 0));
+    { const v = s.woelt > 1.9 ? Math.round(Math.sin(s.t * 26) * 4 * (s.woelt - 1.9) / .9) : 0; g.drawImage(A.bol, -8 + v + (s.woelt > 0 ? 3 : 0), 260 + (s.woelt > 1.9 ? -3 : Math.sin(s.t * 1.3) > .2 ? 1 : 0)); }
     ZAKKEN.forEach((z, i) => { const p = zakplek(i); if (s.weg[z] || s.sleep && s.sleep.z === z && s.sleep.ver) return; g.fillStyle = 'rgba(24,8,28,.5)'; g.fillRect(p.x - 25, 336, 52, 4); zaktekenen(g, z, p.x, p.y + 4 - (s.lees === z ? 3 : 0), z === 'taart' && s.kaars); });
     for (let i = 0; i < Math.min(8, s.coins * 3); i++) { g.fillStyle = '#ffd860'; g.fillRect(80 + i * 3 % 22, 199 + i % 3 * 2, 5, 2); }
     handtekenen(g);
@@ -286,10 +290,12 @@ D.LUIK = {
     if (s.sleep && s.sleep.ver) { zaktekenen(g, s.sleep.z, s.lx, s.ly + 6, s.sleep.z === 'taart' && s.kaars); g.drawImage(A.want, Math.round(s.lx) - 1, Math.round(s.ly) - 12); } else { const x0 = Math.round(s.lx), y0 = Math.round(s.ly), X = x0 + 30, Y = y0 + 20; for (const [k, o] of [[INKT, 1], ['#ffe9b0', 0]]) { g.fillStyle = k; for (const [a, b] of [[-4, 0], [3, 0], [0, -4], [0, 3]]) g.fillRect(x0 + a - o, y0 + b - o, 2 + o * 2, 2 + o * 2); } g.fillStyle = INKT; g.fillRect(X, Y, 11, 14); g.fillRect(X + 2, Y - 4, 7, 4); g.fillStyle = '#8a90a6'; g.fillRect(X + 3, Y - 3, 5, 1); g.fillRect(X + 1, Y + 1, 9, 2); g.fillRect(X + 1, Y + 11, 9, 2); g.fillStyle = '#ffc04c'; g.fillRect(X + 2, Y + 3, 7, 8); g.fillStyle = '#fff6c8'; g.fillRect(X + 4, Y + 5 + (Math.sin(s.t * 11) > 0 ? 1 : 0), 3, 5); }
     // wat er gezegd wordt
     const zin = (t, n, x, y, mw) => { const r = regels(t, mw), b = Math.max(...r.map(q => breed(q))) + 16, ho = r.length * 16 + 7, X = Math.round(klem(x - b / 2, 6, W - b - 6)); perk(g, X, y, b, ho); let i = 0; r.forEach((q, j) => { schrijf(g, q.slice(0, Math.max(0, Math.floor(n - i))), X + 8, y + 4 + j * 16, '#4a2412'); i += q.length + 1; }); };
-    if (s.zin) zin(s.zin.t, s.zin.n, 320, 28, 330); if (s.bolzin) zin(s.bolzin, 999, 76, 243 - regels(s.bolzin, 130).length * 16, 130);
+    if (s.zin) zin(s.zin.t, s.zin.n, 320, 28, 330); if (s.woelt > 0 && !s.bolzin) { const t = L.mompel[Math.max(0, Math.min(2, s.ogen - 1))]; zin(t, 999, 76, 243 - regels(t, 130).length * 16, 130); } if (s.bolzin) zin(s.bolzin, 999, 76, 243 - regels(s.bolzin, 130).length * 16, 130);
     if (s.keus) { g.fillStyle = 'rgba(28,13,34,.8)'; g.fillRect(132, 262, 374, 76); s.keus.forEach(([t], i) => { const k = keusvak(i); hout(g, k.x, k.y, k.w, k.h, s.keusi === i); schrijf(g, `${i + 1}. ${t}`, k.x + 10, k.y + 6, '#5a2c20'); schrijf(g, `${i + 1}. ${t}`, k.x + 10, k.y + 5, '#fff6e0'); }); }
     // goed gegeven: een vinkje naast de hand, elke keer hetzelfde
     if (s.klopt > 0) { const y = 78 - Math.round(glad(Math.min(1, (1.5 - s.klopt) * 4)) * 10); ['.......kk', '......kgk', 'kk...kgk.', 'kgk.kgk..', '.kgkgk...', '..kgk....', '...k.....'].forEach((r, b) => [...r].forEach((c, a) => { if (c === '.') return; g.fillStyle = c === 'k' ? INKT : '#8ee06a'; g.fillRect(418 + a * 4, y + b * 4, 4, 4); })); }
+    // fout: een kruis op dezelfde plek
+    if (s.mist > 0) { const y = 78 - Math.round(glad(Math.min(1, (1.7 - s.mist) * 4)) * 10); ['kk...kk', 'krk.krk', '.krkrk.', '..krk..', '.krkrk.', 'krk.krk', 'kk...kk'].forEach((r, b) => [...r].forEach((c, a) => { if (c === '.') return; g.fillStyle = c === 'k' ? INKT : '#f0645a'; g.fillRect(420 + a * 4, y + b * 4, 4, 4); })); }
     for (let i = 0; i < 3; i++) { const o = i < s.ogen, x = 14 + i * 32, y = 12 - (o && i === s.ogen - 1 && s.oogt > 0 ? Math.round(Math.sin(s.oogt * 12) * 3) : 0); if (!i) { g.fillStyle = 'rgba(28,13,34,.8)'; g.fillRect(8, 8, 100, 23); } const kl = o ? { k: '#fff0d0', w: '#fffaf0', b: '#c0402c' } : { k: '#8a7a92' }; (o ? OOG : TOE).forEach((r, b) => [...r].forEach((c, a) => { if (c === '.') return; g.fillStyle = o && c === 'k' && b === 3 && a > 3 && a < 8 ? INKT : kl[c]; g.fillRect(x + a * 2, y + b * 2, 2, 2); })); }
     if (s.boek) { g.fillStyle = 'rgba(16,8,24,.72)'; g.fillRect(0, 0, W, H); const in_ = Math.min(1, (s.boek.t || 0) * 5), Y = Math.round(44 + (1 - glad(in_)) * 30), X = 74, B = 492, ho = 262, r = (a, b, c, d, e) => { g.fillStyle = e; g.fillRect(X + a, Y + b, c, d); }; r(-6, -4, B + 12, ho + 10, '#2a1018'); r(-4, -2, B + 8, ho + 6, '#7c3440'); r(-4, -2, B + 8, 1, '#c0646a'); r(0, 0, B, ho, '#b89468'); r(2, 0, B - 4, ho - 3, '#f4e4c0'); for (let i = 0; i < 34; i++) r(B / 2 - 17 + i, 0, 1, ho - 3, i === 16 || i === 17 ? '#a07a58' : Math.abs(i - 17) < 5 ? '#d0b48a' : Math.abs(i - 17) < 11 ? '#e4cea4' : '#ecdab2'); for (let y = 38; y < ho - 14; y += 20) { r(16, y, B / 2 - 42, 1, '#d8c49c'); r(B / 2 + 26, y, B / 2 - 42, 1, '#d8c49c'); }
       L.boek.forEach((t, k) => regels(t, B / 2 - 46).forEach((q, i) => schrijf(g, q, X + 18 + k * (B / 2 + 10), Y + 22 + i * 20, k ? '#3a2458' : '#5a4468'))); const t = L.dicht, b = breed(t); schrijf(g, t, X + B - b - 14, Y + ho - 18, '#8a5a48'); }

@@ -28,7 +28,7 @@ D.GESPREK.n3 = {
   // Bij het kattenluik pakt een hand de handschoen.
   hand: [['kaat', 'Kom maar. Ik had je allang gevoeld.']],
   // Lopen naar oma, zonder lantaarn. Ze kijkt recht vooruit. Ruim tijd tussen de zinnen. Wie dag 5 en de hoed nog weet, snapt de laatste zin. Niets uitleggen.
-  wandeling: [['kaat', 'Wat heb je koude handen.'], ['kaat', 'Het zijn honderdtwaalf stappen naar oma. Die tel ik als ik nergens aan wil denken.'], ['kaat', 'Ben je boos op me?', [['(Knijpen.)', 1, 'Ik ook. Maar niet op jou.'], ['(Niets doen.)', 1, 'Dat mag, hoor.']]], ['kaat', 'Soms weet je iets, en dan zeg je het verkeerde.'], ['kaat', 'Dat is geen liegen. Het scheelt alleen niet veel.']],
+  wandeling: [['kaat', 'Wat heb je koude handen.'], ['kaat', 'Het zijn honderdtwaalf stappen naar oma. Die tel ik als ik nergens aan wil denken.'], ['kaat', 'Ben je boos op me?', [['(Knijpen.)', 1, 'Ik ook. Maar niet op jou.'], ['(Niets doen.)', 1, 'Dat mag, hoor.']]], ['kaat', 'Soms weet je iets, en dan zeg je het verkeerde.'], ['kaat', 'Liegen is het niet. Maar netjes ook niet.']],
   // Kus op de strik. Ze blijft staan, haar hand is nat, ze veegt hem af aan haar jas en zegt daar niets over.
   deur: [['kaat', 'Honderdtwaalf. Slaap lekker, Mina.']],
   // Vensterbank met zes getekende schoenen. Daarna legt de speler de bonen.
@@ -57,9 +57,9 @@ D.GESPREK.n3 = {
   // In de grot, Mina op een steen, ver van de plek af. Daarna gaat ze naar buiten.
   grot: [['mina', 'Ik wilde weten of ik het hier eng vond.'], ['gloop', 'En?'], ['mina', 'Het is gewoon een grot. Jij lag daar. Je kunt het nog zien.'], ['mina', 'Ik ga vast. Dan heb ik gewonnen.']],
   // Kaarsvet laten zien aan Kaat. Bij "Sta eens stil" houdt ze het tegen zijn zij. Het past, en ze zegt dat niet.
-  kaatvet: [['kaat', 'Wat heb je daar?'], ['gloop', 'Kaarsvet, uit de grot. Het is hard geworden tegen mij aan.'], ['kaat', 'En wat bewijst dat dan?', [['Negen uur aan, één uur op.', 1, 'Zo lang brandt die van Sjaan. Hoe kom jij aan een kaars van Sjaan?', 'eenuur'], ['Kwart over elf ging het licht uit.', 1, 'Dat heb ik gezegd, ja. Ik keek op mijn horloge.', 'kwart'], ['Weet ik niet. Ik wilde het je laten zien.', 1, 'Dan zijn we met zijn tweeën.', 'weetniet']]], ['kaat', 'Sta eens stil.'], ['kaat', 'Een kaars kan niet getuigen, Gloop. En ik heb je zien staan.']],
+  kaatvet: [['kaat', 'Wat heb je daar?'], ['gloop', 'Kaarsvet, uit de grot. Het is hard geworden tegen mij aan.'], ['kaat', 'En wat bewijst dat dan?', [['Negen uur aan, één uur op.', 1, 'Zo lang brandt die van Sjaan. Hoe kom jij aan een kaars van Sjaan?', 'eenuur'], ['Kwart over elf ging het licht uit.', 1, 'Dat heb ik gezegd, ja. Ik keek op mijn horloge.', 'kwart'], ['Weet ik niet. Ik wilde het je laten zien.', 1, 'Dan zijn we met zijn tweeën.', 'weetniet']]], ['kaat', 'Sta eens stil.'], ['kaat', 'Aan een kaars heb ik niks, Gloop. En ik heb je zien staan.']],
   // Daarna nog eens tegen Kaat praten. Ze telt tot honderd en slaat niets over. Mina valt in slaap in haar verstopplek, Kaat draagt haar naar huis. Daar geen tekst bij.
-  kaatspeelt: [['gloop', 'Mina zoekt nog iemand om mee te spelen.'], ['kaat', 'Ik moet de emmers nog.'], ['kaat', 'Hoe ver moet ik tellen?'], ['gloop', 'Mina doet twintig. Ongeveer.'], ['kaat', 'Ik doe honderd. En niet ongeveer.']],
+  kaatspeelt: [['gloop', 'Mina zoekt nog iemand om mee te spelen.'], ['kaat', 'Ik dacht dat jullie niet praatten.'], ['gloop', 'Zij praat. Ik verstop me.'], ['kaat', 'Ik moet de emmers nog.'], ['kaat', 'Hoe ver moet ik tellen?'], ['gloop', 'Mina doet twintig. Ongeveer.'], ['kaat', 'Ik doe honderd. En niet ongeveer.']],
   // Avond, weer de drempel. De soep staat er al voor je klopt, de deur blijft op een kier. Het raam komt pas op dag 8.
   kier: [['sjaan', 'Zit je zo goed, half buiten? Tocht het niet?'], ['gloop', 'Ik kan jullie horen.'], ['bol', 'Dag, Gloop. Fijn dat je... Nou ja. Dag.']],
   // Direct erna, als je het vet aan iemand liet zien, of als je Sjaan nog eens aanspreekt. Na zijn eerste zin houdt ze op met vegen. Dat doet ze nooit. Haar laatste zin is geen vraag, en dat hoor je.

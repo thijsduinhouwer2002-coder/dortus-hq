@@ -51,7 +51,7 @@
   Object.assign(B.luik, { plek: LUIK }); B.muts.c = D.hoeden.bakker;
   const inkamer = f => k => { if (S.kamer !== 'bakkerij') return; f(k); if (S.stap !== 'n2Luik') k(LUIK, 24, 'lezen', () => denk(D.DENK.luik), -8); };
   // de wekker spuug je niet zomaar uit: dan wordt Bol wakker, en zonder wekker kan de nacht niet af
-  const houvast = (b, x) => x === 'wekker' && { id: 'wekker', t: 'uitspugen', f: () => { klank.fout(); denk(D.DENK.wekker); } };
+  const houvast = (b, x) => x === 'wekker' && { id: 'wekker', t: 'uitspugen', f: () => { klank.fout(); denk(S.kamer ? D.DENK.wekker : D.DENK.wekkerbuiten); } };
   T.n2In = { doel: d => d('n2In', [384, 322]), binnen: id => { if (id !== 'bakkerij') return; S.wek = 24; naar('n2Wekker'); } };
   T.n2Wekker = { doel: d => thuisdoel(d, 'n2Wekker', [KLOK.x, KLOK.y - 40]),
     tik: dt => { if (S.kamer !== 'bakkerij') return naar('n2In'); const was = S.wek; S.wek -= dt; if (Math.ceil(was) !== Math.ceil(S.wek) && (S.wek < 6 || Math.ceil(S.wek) % 2)) { klank.praat(); roep({ x: KLOK.x, y: KLOK.y - 12 }, L.tik, .4); } if (S.wek <= 0) { klank.bel(); praat(G.wekker, () => M.overgang(() => { M.naarBuiten(384, 364); naar('n2In'); meld(D.MELD.halfvier, 4); })); } },

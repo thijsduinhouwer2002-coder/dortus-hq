@@ -1,0 +1,2 @@
+// Dag 6: de rand kaarsvet uit de grot. Staat hier omdat 40-spel van elk spul bij het laden een kleintje voor in de buik maakt.
+if (!D.SPUL.kaarsvet) D.SPUL.kaarsvet = { naam: 'Kaarsvet', een: 'een rand kaarsvet', bewijs: 1, c: doe(18, 16, p => { for (let y = 0; y < 14; y++) for (let x = 0; x < 15; x++) { const a = Math.hypot(x - 7.5, y - 7), b = Math.hypot(x - 11.5, y - 5.2); if (a > 7.2 || b < 6.4) continue; p.set(x + 1, y + 1, b < 7.4 ? '#fff8e4' : x + y < 9 ? '#f8e9c8' : a > 6 ? '#b48c78' : '#ecd5ac'); } }) };

@@ -5,9 +5,9 @@
 //   D.grondsoort(x, y, plek)          'gras', 'zand', 'steen', 'hout', 'tegel' of 'nat', ook voor de gebieden en alle kamers
 // Alles wordt in een aparte draad uitgerekend zodra Gloop een gebied in loopt, en bewaard op halve maat (22050 per tel).
 (() => {
-  const A = window.Geluid, K = D.klank, gk = D.gebiedklank = { los: {}, plek: S => S.plek || null, stand: { klaar: 0, draad: false, omgeving: null, zelf: 0, langst: 0 } };
+  const A = window.Geluid, K = D.klank, gk = D.gebiedklank = { los: {}, plek: S => S.plek || S.oord || null, stand: { klaar: 0, draad: false, omgeving: null, zelf: 0, langst: 0 } };
   const klem = (x, a, b) => Math.min(b, Math.max(a, x)), S = () => D.S || {};
-  const GEBIED = ['haven', 'akkers', 'bos'], hier = () => { const s = S(); return !s.kamer && GEBIED.includes(gk.plek(s)) ? gk.plek(s) : null; };
+  const GEBIED = ['haven', 'akkers', 'bos', 'heuvel', 'jaagpad'], hier = () => { const s = S(); const p = gk.plek(s); return (!s.kamer || s.kamer === p) && GEBIED.includes(p) ? p : null; };   // bij de bouwer is S.kamer buiten het dorp de naam van het gebied
 
   // ---- waar loop je op ----------------------------------------------------------------------
   // Een rooster van 8 bij 8, een keer uit de grondtekening gehaald als het gebied af is. Een klein kopietje, dan blijft de tekening zelf snel.
@@ -22,7 +22,7 @@
         cel[y * w + x] = o.isWater[Math.min(o.H - 1, y * C + 4) * o.W + Math.min(o.W - 1, x * C + 4)] ? 4 : tel.indexOf(Math.max(tel[0], tel[1], tel[2])); } }
     if (q.y < h) return undefined;
     // steiger, brug en pont liggen los over het water: wie daar loopt, loopt op planken
-    for (const d of o.dingen) if (['steiger', 'brug', 'pont'].includes(d.naam)) { const b = d.stuk || d.c; if (b) for (let y = Math.max(0, d.y / C | 0); y < h && y * C < d.y + b.height; y++) for (let x = Math.max(0, d.x / C | 0); x < w && x * C < d.x + b.width; x++) if (cel[y * w + x] === 4) cel[y * w + x] = 3; }
+    for (const d of o.dingen) if (['steiger', 'brug', 'pont', 'planken'].includes(d.naam)) { const b = d.stuk || d.c; if (b) for (let y = Math.max(0, d.y / C | 0); y < h && y * C < d.y + b.height; y++) for (let x = Math.max(0, d.x / C | 0); x < w && x * C < d.x + b.width; x++) if (cel[y * w + x] === 4 || d.naam === 'planken') cel[y * w + x] = 3; }
     c.width = 0; delete half[id]; return roosters[id] = { w, h, cel }; };
   // o.W is ook bij een vergeten gebied bekend, het rooster blijft dus gewoon geldig
   const dorp = D.grondsoort, grond = D.grondsoort = (x, y, plek) => { const s = S(), k = plek === undefined ? s.kamer : D.kamers && D.kamers[plek] ? plek : null, g = plek === undefined ? hier() : GEBIED.includes(plek) ? plek : null;
@@ -44,6 +44,9 @@
       // drie bedden van tien, elf tellen die rond lopen
       bed_haven: r => stereo(10, r, (b, q) => { const g = golf(10, q, .3, 1, 6), h = golf(10, q, .5, 1, 9); laag(b, 'bp', t => 300 + 130 * g(t), .6, t => .6 * g(t), q); laag(b, 'bp', 1150, .6, t => .13 * g(t) ** 2 * h(t), q); laag(b, 'lp', 150, .7, .4, q); bellen(b, q, 420, 280, 1100, .3); }),
       bed_akkers: r => { const g = golf(11, r, .55, 1); return stereo(11, r, (b, q) => { const e = golf(11, q, .6, 1), h = golf(11, q, .15, 1, 8); laag(b, 'bp', t => 380 + 300 * g(t), .6, t => g(t) * e(t), q); laag(b, 'bp', t => 1700 + 500 * g(t), .7, t => .3 * g(t) * h(t), q); laag(b, 'lp', 160, .7, t => .4 * e(t), q); }); },
+      // de heuvel: meer wind, hoger en in vlagen. Het jaagpad: rustig stromend water, zonder de bellen van de haven
+      bed_heuvel: r => { const g = golf(11, r, .35, 1, 7); return stereo(11, r, (b, q) => { const h = golf(11, q, .2, 1, 9); laag(b, 'bp', t => 460 + 520 * g(t), .8, t => g(t), q); laag(b, 'bp', t => 1900 + 700 * g(t), .9, t => .22 * g(t) * h(t), q); laag(b, 'lp', 140, .7, .3, q); }); },
+      bed_jaagpad: r => stereo(10, r, (b, q) => { const g = golf(10, q, .6, 1, 5); laag(b, 'bp', t => 420 + 90 * g(t), .7, t => .5 * g(t), q); laag(b, 'bp', 1500, .7, t => .1 * g(t), q); laag(b, 'lp', 170, .7, .3, q); bellen(b, q, 160, 320, 900, .22); }),
       bed_bos: r => G.omgeving.bos.bed(r),
 
       meeuw: (r, k) => { const n = [1, 3, 4][k], b = leeg(.25 + n * .42); let t = .01; for (let i = 0; i < n; i++) { const d = n === 1 ? .5 : .4 - i * .03, h = [860, 920, 830][k] * (1 - i * .035); stem(b, t, d, { f: lijn([[0, h * .72], [.16, h * 1.16], [.4, h * 1.05], [1, h * .66]]), v: u => bult(u, .2) ** .8 * (1 - i * .16), scherp: 3.2, tril: .02, schor: .18, ruis: .12, vorm: [[u => 1150 + 500 * bult(u, .3), 2.4, 1], [2700, 4, .28]] }, r); t += d + .035 + r() * .03; } return af(b, 0, .06); },
@@ -104,6 +107,10 @@
     haven_avond: [.15, [{ fx: 'plonsklein', elke: [9, 30], v: .4, breed: .9, toon: .2 }, { fx: 'krekel', elke: [5, 15], v: .35, breed: .95 }, { fx: 'kikker', elke: [30, 90], v: .3, breed: .9 }]],
     akkers: [.16, [{ fx: 'vogel', elke: [5, 16], v: .4, breed: 1, toon: .14 }, { fx: 'kip', elke: [25, 70], v: .2, breed: .8 }]],
     akkers_avond: [.13, [{ fx: 'krekel', elke: [1.4, 5], v: .8, breed: .95 }, { fx: 'krekel', elke: [2, 8], v: .5, breed: .95, toon: .14 }, { fx: 'uil', elke: [50, 140], v: .18, breed: .9 }]],
+    heuvel: [.17, [{ fx: 'vogel', elke: [9, 28], v: .3, breed: 1, toon: .18 }]],
+    heuvel_avond: [.15, [{ fx: 'krekel', elke: [3, 10], v: .5, breed: .95 }, { fx: 'uil', elke: [35, 100], v: .24, breed: .9 }]],
+    jaagpad: [.14, [{ fx: 'vogel', elke: [8, 26], v: .3, breed: 1, toon: .18 }, { fx: 'eend', elke: [25, 80], v: .22, breed: .9 }, { fx: 'plonsklein', elke: [14, 40], v: .35, breed: .9, toon: .2 }]],
+    jaagpad_avond: [.13, [{ fx: 'kikker', elke: [7, 24], v: .35, breed: .9 }, { fx: 'krekel', elke: [3, 10], v: .4, breed: .95 }]],
     bos: [.12, [{ fx: 'tak', elke: [10, 32], v: .5, breed: .95, toon: .2 }, { fx: 'vogel', elke: [15, 45], v: .28, breed: 1, toon: .24 }]],
     bos_avond: [.11, [{ fx: 'uil', elke: [16, 46], v: .32, breed: .9 }, { fx: 'tak', elke: [14, 40], v: .5, breed: .95, toon: .2 }, { fx: 'krekel', elke: [6, 18], v: .35, breed: .95 }]]
   };
@@ -113,16 +120,18 @@
   const LOS = {
     haven: [{ n: 'kabbel', elke: [2.5, 8], v: .5 }, { n: 'touw', elke: [9, 26], v: .5, bij: [652, 432] }, { n: 'meeuw', elke: [14, 42], v: .4, als: DAG }, { n: 'boei', elke: [11, 30], v: .55, bij: [846, 330] }],
     akkers: [{ n: 'geruis', elke: [7, 20], v: .5 }, { n: 'koe', elke: [28, 80], v: .4, als: DAG, bij: [616, 190] }, { n: 'schaap', elke: [35, 95], v: .35, als: DAG, bij: [590, 200] }, { n: 'kraai', elke: [30, 85], v: .25, als: DAG }, { n: 'koe', elke: [80, 200], v: .2, als: AVOND, bij: [616, 190] }],
+    heuvel: [{ n: 'geruis', elke: [6, 18], v: .5, toon: 1.15 }],
+    jaagpad: [{ n: 'kabbel', elke: [4, 13], v: .4 }, { n: 'geruis', elke: [12, 36], v: .35 }],
     bos: [{ n: 'geruis', elke: [16, 48], v: .4, toon: .8 }]
   };
-  const NODIG = { haven: ['bed_haven', 'stapgras', 'kabbel', 'meeuw', 'touw', 'boei', 'krab', 'bonk'], akkers: ['bed_akkers', 'stapgras', 'geruis', 'koe', 'schaap', 'kraai', 'appel', 'bonk', 'boom', 'bijen', 'varken', 'geit'], bos: ['bed_bos', 'stapgras', 'geruis'] };
-  const uur = () => ((S().tijd / 60) % 24 + 24) % 24, OUD = { haven: 'rivier', akkers: 'dag', bos: 'bos' };
+  const NODIG = { haven: ['bed_haven', 'stapgras', 'kabbel', 'meeuw', 'touw', 'boei', 'krab', 'bonk'], akkers: ['bed_akkers', 'stapgras', 'geruis', 'koe', 'schaap', 'kraai', 'appel', 'bonk', 'boom', 'bijen', 'varken', 'geit'], bos: ['bed_bos', 'stapgras', 'geruis'], heuvel: ['bed_heuvel', 'stapgras', 'geruis'], jaagpad: ['bed_jaagpad', 'stapgras', 'kabbel', 'geruis'] };
+  const uur = () => ((S().tijd / 60) % 24 + 24) % 24, OUD = { haven: 'rivier', akkers: 'dag', bos: 'bos', heuvel: 'dag', jaagpad: 'rivier' };
   let laatst = null; const onder = A.omgeving, vertaal = n => { const g = hier(); if (!g || !['dag', 'nacht', 'rivier'].includes(n)) return n; const a = AVOND(uur()); if (bed['bed_' + g]) return naamFx(g + (a ? '_avond' : '')); vraag(...NODIG[g]); return draden ? laatst || n : a ? 'nacht' : OUD[g]; };
   A.omgeving = n => onder(gk.stand.omgeving = laatst = vertaal(n || null));
 
   // ---- los spelen
   const waar = o => { const ik = S().ik || {}; if (!o || !Number.isFinite(o.x) || !Number.isFinite(ik.x)) return [1, 0]; const a = Math.hypot(o.x - ik.x, (o.y ?? ik.y) - ik.y); return [klem(1.1 - a / 620, .2, 1), klem((o.x - ik.x) / 360, -.7, .7)]; };
-  const net = {}, ruimte = () => { const s = S(); return s.kamer ? s.kamer === 'grot' ? 'nacht' : 'kamer' : AVOND(uur()) || hier() === 'bos' ? 'nacht' : 'dorp'; };
+  const net = {}, ruimte = () => { const s = S(); return s.kamer && !hier() ? s.kamer === 'grot' ? 'nacht' : 'kamer' : AVOND(uur()) || hier() === 'bos' ? 'nacht' : 'dorp'; };
   const speel = (n, o = {}, meer = {}, ms = 90) => { const t = performance.now(); if (t - (net[n] ?? -1e9) < ms) return false; net[n] = t; const [v, pan] = waar(o), doe = () => A.speel(naamFx(n), { ruimte: ruimte(), pan, toon: o.toon || 1, ...meer, volume: v * (o.volume ?? 1) * (meer.volume ?? 1) });
     if (heeft(n)) return doe(); vraag(n); if (wacht.length < 6) wacht.push([n, doe, t + 700]); return true; };
   for (const n in FX) if (!n.startsWith('stap')) gk.los[n] = (o, meer) => speel(n, o || {}, meer);

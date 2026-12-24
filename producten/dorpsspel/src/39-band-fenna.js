@@ -13,7 +13,7 @@ D.WAT.fenna = 'Moet dat mee naar de overkant? O. Het is voor mij.';
 D.BAND.fenna = {
   // op de varende pont: roer en een paal aan de overkant
   2: { vanaf: 14, waar: 'op de pont, halverwege', g: [
-    ['fenna', 'Hou jij het roer even? Het is hier toch kalm.'], ['gloop', 'Ik heb nog nooit gestuurd.'], ['fenna', 'Geeft niet. Als het misgaat, merk je het vanzelf.'], ['gloop', 'Waar moet ik naar kijken?'],
+    ['fenna', 'Hou jij het roer even? Het is hier toch kalm.'], ['gloop', 'Ik heb nog nooit gestuurd.'], ['fenna', 'Mooi, dan doe je ook nog niks verkeerd. Dat komt pas over een minuutje.'], ['gloop', 'Waar moet ik naar kijken?'],
     ['fenna', 'Naar die paal aan de overkant. Niet naar het water, anders ga je daarheen.', [['Er zit een vogel op die paal.', 1, 'Dan hoop ik dat hij blijft zitten. Anders varen we achter hem aan.'], ['Ik kijk. Ik kijk heel hard.', 1, 'Je knijpt ook heel hard. Laat maar iets losser, hij loopt niet weg.'], ['En als ik moet niezen?', 1, 'Dan komen we ergens anders uit. Daar wonen vast ook mensen.']]],
     ['fenna', 'Kijk, dat gaat recht. Prul mocht ook een keer. We hebben een uur in het riet gelegen.'], ['gloop', 'Wat zei hij toen?'], ['fenna', 'Dat wij daar al langer eens wilden kijken.']] },
   // nieuw te tekenen: oude meerpaal met twee rijen krasjes. Die paal overleefde de storm. Haar vader stond er en zij kwam niet: voor wie nacht 7 kent, klinkt dat dubbel. Niemand zegt het.

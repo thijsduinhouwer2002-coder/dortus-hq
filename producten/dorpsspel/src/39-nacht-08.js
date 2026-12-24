@@ -20,7 +20,7 @@ D.GESPREK.n8 = {
   // In het kippenhok, zodra het licht aangaat. Twee plakplekken glimmen op het plafond. Kaat wijst met een lege eierschaal.
   haakhok: [['kaat', 'Twee plekken. Daar kom ik zelf alleen met de ladder bij.'], ['gloop', 'Staat die altijd buiten?'], ['kaat', 'Ja. Vorig jaar stond Bol erop, midden in de nacht. Op tree elf, en maar snurken.'], ['gloop', 'Slaapwandelt Bol?'], ['kaat', 'Als hij slaapt. Dat is niet zo vaak.'], ['kaat', 'En weer een leeg ei, met een gaatje. Dat doet een otter, zegt Joop.'], ['gloop', 'Geloof je dat?'], ['kaat', 'Ik mis er acht deze maand. Van mij mag het een otter zijn.']],
   // Op de steiger, zodra het licht aangaat. Een natte sleep loopt het water in. Joop kijkt ernaar met zijn pijp in zijn mond.
-  haaksteiger: [['joop', 'Nat spoor. Zo het water in.'], ['gloop', 'Weet jij wat dat is?'], ['joop', 'Otter. Elk jaar.'], ['gloop', 'Heeft iemand anders hem ook gezien?'], ['joop', 'Nee.', [['Lachen ze je uit?', 1, 'Beetje. Zachte wind, vandaag.'], ['Hoe ziet hij eruit?', 1, 'Plat. Riet op zijn kop.'], ['Ik wil hem ook graag zien.', 1, 'Dan zijn we samen.']]]],
+  haaksteiger: [['joop', 'Nat spoor. Zo het water in.'], ['gloop', 'Weet jij wat dat is?'], ['joop', 'Otter. Elk jaar.'], ['gloop', 'Heeft iemand anders hem ook gezien?'], ['joop', 'Nee.', [['Lachen ze je uit?', 1, 'Beetje. Zachte wind, vandaag.'], ['Hoe ziet hij eruit?', 1, 'Plat. Riet op zijn kop.'], ['Ik wil hem ook graag zien.', 1, 'Vroeg opstaan. Mond dicht.']]]],
 
   // NACHT 8. Voor het raadhuis. Je hebt de doek op. Speelt alleen als je niets in je buik hebt, vóór 'ploeg'.
   melden: [['prul', 'Je hebt niets bij je, Truus. Zeker weten?', [['Zeker.', 1, 'Goed. Dan ook geen klachten onderweg.', 'ga'], ['Nog even.', 1, 'Wij wachten. Teun zit toch al.', 'wacht']]]],
@@ -32,9 +32,9 @@ D.GESPREK.n8 = {
   vraag: [['kaat', 'Wie, Truus?', [['Bol.', 1, '', 'bol'], ['Joop.', 1, '', 'joop'], ['De otter.', 1, '', 'otter'], ['Gloop.', 1, '', 'gloop']]]],
   weer: [['kaat', 'Kijk nog eens goed. Wie?', [['Bol.', 1, '', 'bol'], ['Joop.', 1, '', 'joop'], ['De otter.', 1, '', 'otter'], ['Gloop.', 1, '', 'gloop']]]],
   // Twee keer mis. Prul schrijft.
-  onduidelijk: { bakkerij: [['prul', 'Dan schrijven wij: onduidelijk.']], hok: [['prul', 'Onduidelijk. Met een d, denk ik.'], ['kaat', 'Met twee.']], steiger: [['prul', 'Onduidelijk.'], ['joop', 'Klopt wel.']] },
+  onduidelijk: { bakkerij: [['prul', 'Dan schrijven wij: onduidelijk.']], hok: [['prul', 'Onduidelijk. Met een d, denk ik.'], ['kaat', 'Met twee.']], steiger: [['prul', 'Onduidelijk.'], ['joop', 'Dat ben ik vaker.']] },
   // Heb je overdag misgeschoten: Kaat licht de afdrukken op de muur bij. Eén keer, op de eerste plek waar er een zit.
-  afdruk: { een: [['kaat', 'En hier is hij tegen de muur gevlogen.'], ['teun', 'Dat heb ik ook weleens...']], twee: [['kaat', 'En hier is hij tegen de muur gevlogen. Twee keer.'], ['teun', 'Dan wilde hij wel graag...']], drie: [['kaat', 'En hier is hij tegen de muur gevlogen. Drie keer.'], ['teun', 'Dan wilde hij wel heel graag...']], meer: [['kaat', 'En hier is hij tegen de muur gevlogen. Vaak. Ik tel het morgen na, bij daglicht.'], ['prul', 'Moet dat?']] },
+  afdruk: { een: [['kaat', 'En hier is hij tegen de muur gevlogen.'], ['teun', 'Dat heb ik ook weleens...']], twee: [['kaat', 'En hier is hij tegen de muur gevlogen. Twee keer.'], ['teun', 'Dan wilde hij wel graag...']], drie: [['kaat', 'En hier is hij tegen de muur gevlogen. Drie keer.'], ['teun', 'Drie keer. Zo vaak sta ik niet eens op...']], meer: [['kaat', 'En hier is hij tegen de muur gevlogen. Vaak. Ik tel het morgen na, bij daglicht.'], ['prul', 'Moet dat?']] },
 
   bakkerij: {
     // Prul stapt in het spoor. Zijn schoen blijft staan, hij niet. Hij grijpt jouw arm.
@@ -46,7 +46,7 @@ D.GESPREK.n8 = {
       otter: [['kaat', 'Hij heeft zijn eten laten liggen. Dan is hij ergens van geschrokken.'], ['teun', 'Van de prijs...']],
       gloop: [['kaat', 'Nat, en het plakt. Ja. Ik dacht het ook, maar ik wilde het niet als eerste zeggen.'], ['prul', 'Daar gaan wij straks langs.']] },
     // Kaat keurt af. naam_wat er schuurt.
-    maar: { bol_vis: [['kaat', 'Maar dan ligt daar nog een vis. Zit die in het brood?']], bol_touw: [['kaat', 'Maar dat touw dan? Bol krijgt zijn eigen schort niet eens vast.']], joop_niets: [['kaat', 'Maar wat moet Joop hier? Ik zie niets van hem liggen.']], otter_niets: [['kaat', 'Maar wat moet een otter met brood?']], otter_touw: [['kaat', 'Maar dat touw dan? Ik ken geen otter die knopen legt.']], gloop_vis: [['kaat', 'Maar Gloop laat geen eten liggen.']], gloop_touw: [['kaat', 'Maar wat moet Gloop met touw? Die plakt.']] } },
+    maar: { bol_vis: [['kaat', 'Maar dan ligt daar nog een vis. Zit die in het brood?']], bol_touw: [['kaat', 'Maar dat touw dan? Bol krijgt zijn eigen schort niet eens vast.']], joop_niets: [['kaat', 'Maar wat moet Joop hier? Ik zie niets van hem liggen.']], otter_niets: [['kaat', 'Maar wat moet een otter met brood?']], otter_touw: [['kaat', 'Maar dat touw dan? Ik ken geen otter die knopen legt.']], gloop_vis: [['kaat', 'Maar Gloop laat geen eten liggen.']], gloop_touw: [['kaat', 'Maar dat touw dan? Gloop heeft niet eens een veter.']] } },
 
   hok: {
     // Binnen bij de kippen, iedereen gebukt. Ze slapen.
@@ -60,7 +60,7 @@ D.GESPREK.n8 = {
     maar: { bol_niets: [['kaat', 'Maar hij kan niet vliegen, Truus. Hoe kwam hij daar?']], bol_leeg: [['kaat', 'Maar dan had het hier wit gezien. Die man stuift als hij niest.']], bol_touw: [['kaat', 'Maar Bol klimt niet in een touw. Hij hijgt al van mijn stoep.']], bol_schaal: [['kaat', 'Maar Bol slaat een ei stuk op de rand. Die prikt geen gaatje.']],
       joop_niets: [['kaat', 'Maar hoe kwam Joop zo hoog? Hij had niets om aan te hangen.']], joop_leeg: [['kaat', 'Maar wat is er hier dan van Joop? Ik zie alleen kip.']], joop_meel: [['kaat', 'Maar van Joop krijg je schubben op je ladder. Geen meel.']], joop_schaal: [['kaat', 'Maar Joop betaalt zijn eieren. In vis, maar hij betaalt.']],
       otter_plekken: [['kaat', 'Een otter. Op het plafond.'], ['teun', 'Het zou kunnen. Als hij erg schrok...']], otter_leeg: [['kaat', 'Maar wat heeft hij dan gegeten? Ik zie nergens iets liggen.']], otter_meel: [['kaat', 'Maar wie heeft er dan met meel gemorst? De otter?']], otter_touw: [['kaat', 'Maar wie heeft dat touw dan opgehangen? Zijn vrouw?']],
-      gloop_schoon: [['kaat', 'Maar Gloop laat altijd iets achter. Hier is het schoon.']], gloop_meel: [['kaat', 'Maar dat meel dan? Gloop is roze.']], gloop_touw: [['kaat', 'Maar Gloop heeft geen touw nodig. Die blijft vanzelf hangen.']], gloop_schaal: [['kaat', 'Maar Gloop eet een ei met schaal en al.']] },
+      gloop_schoon: [['kaat', 'Maar het is hier schoon. Na Gloop plakt zelfs de haan.']], gloop_meel: [['kaat', 'Maar dat meel dan? Gloop is roze.']], gloop_touw: [['kaat', 'Maar Gloop heeft geen touw nodig. Die blijft vanzelf hangen.']], gloop_schaal: [['kaat', 'Maar Gloop eet een ei met schaal en al.']] },
     // Altijd, bij het weggaan. Haar lamp blijft hangen op de spijker waar haar hoed hoort. Wie nacht 5 kent, weet waar ze bang voor was. Niets uitleggen.
     spijker: [['kaat', 'Dus ik was het niet.'], ['prul', 'Wat niet?'], ['kaat', 'Niets. Loop eens door.']] },
 
@@ -87,12 +87,12 @@ D.GESPREK.n8 = {
   // Alleen na "Ja". Eerst drie tellen niets.
   slaapja: [['kaat', 'Prul.'], ['prul', 'Wat?'], ['kaat', 'Laat maar.']],
   // Prul staat buiten zijn schoen te schrapen. Kaat doet de kist open: een mandje en een briefje. Ze pakt het briefje pas na haar tweede zin.
-  kist: [['kaat', 'Hij heeft bijna niets. Wist jij dat, Truus?', [['Nee.', 1, 'Ik ook niet.'], ['Hij vroeg nooit iets.', 1, 'Nee. Dat vond ik altijd wel makkelijk.']]], ['kaat', 'Acht jaar, en dit is het.']],
+  kist: [['kaat', 'Hij heeft bijna niets. Wist jij dat, Truus?', [['Nee.', 1, 'Ik ook niet.'], ['Hij vroeg nooit iets.', 1, 'Nee. Dat vond ik altijd wel makkelijk.']]], ['kaat', 'Acht jaar. En er is hier niet eens een haakje.']],
   // DE ENIGE AANWIJZING. Eerste zin leest ze op. Dan vouwt ze het briefje dicht, langzaam, over de oude vouwen. De tweede zin zegt ze met het briefje dicht. Daarna legt ze het terug. Nergens op wijzen.
   briefje: [['kaat', '"Zes hoepels van ijzer, aan elkaar. Licht, maar sterk. Leg het onder de brug."'], ['kaat', '"Praat er niet over."', [['Gevonden.', 1, 'Slaap maar door. Dat hoef ik niet te weten.', 'gloop'], ['Dat is van mij.', 1, 'Dat hoef ik niet te weten.', 'truus'], ['(Niemand zegt iets.)', 1, 'Nou. Dat hoef ik niet te weten.', 'niemand']]], ['prul', 'Ligt er iets in?'], ['kaat', 'Een mandje. Verder niets.']],
   // Buiten, Prul met zijn lijst. zaak: drie gelijk. half: twee gelijk. Alles anders: bel.
   zaak: { bol: [['prul', 'Zaak gesloten. Het was Bol.'], ['kaat', 'Ik zeg het hem zelf wel. Als hij gegeten heeft.']], joop: [['prul', 'Zaak gesloten. Het was Joop.'], ['kaat', 'Hij zei er niets op.'], ['prul', 'Nee. Dan hoeft er ook niets bij.']], otter: [['prul', 'Zaak gesloten. Het was de otter.'], ['teun', 'En wie gaat het hem zeggen...']] },
-  half: { bol: [['prul', 'Zaak gesloten. Het was Bol. Waarschijnlijk.'], ['kaat', 'Schrijf dat er dan bij.'], ['prul', 'Dat past niet meer op de regel.'], ['kaat', 'Dan schrijf je kleiner.']], joop: [['prul', 'Zaak gesloten. Het was Joop. Waarschijnlijk.'], ['kaat', 'Schrijf dat er dan bij.'], ['prul', 'Dat past niet meer op de regel.'], ['kaat', 'Dan schrijf je kleiner.']], otter: [['prul', 'Zaak gesloten. Het was de otter. Waarschijnlijk.'], ['kaat', 'Schrijf dat er dan bij.'], ['prul', 'Dat past niet meer op de regel.'], ['kaat', 'Dan schrijf je kleiner.']] },
+  half: { bol: [['prul', 'Zaak gesloten. Het was Bol. Waarschijnlijk.'], ['kaat', 'Schrijf dat er dan bij.'], ['prul', 'Dat past niet meer op de regel.'], ['kaat', 'Dan schrijf je kleiner.']], joop: [['prul', 'Zaak gesloten. Het was Joop. Waarschijnlijk.'], ['kaat', 'Waarschijnlijk?'], ['prul', 'Hij zei er zelf niets op. Dat telt half.']], otter: [['prul', 'Zaak gesloten. Het was de otter. Waarschijnlijk.'], ['teun', 'Ik heb hem half gezien. Met één oog, geloof ik...']] },
   bel: [['prul', 'Dan hangen wij een bel aan zijn deur. Voor zijn eigen rust.'], ['kaat', 'Slaapt hij daar beter van?'], ['prul', 'Wij wel.']],
 
   // TWEE GLAZEN MELK. De waslijn is weg, binnen brandt een kaars. Truus zit aan tafel. Alles mag hier langzaam.
@@ -127,6 +127,8 @@ D.GESPREK.n8 = {
 
   // DE TRAP. Onderaan de heuvel, half het dorp loopt langs. Truus komt gewoon naast je staan.
   trap: [['truus', 'Zes treden. Acht stenen. Kom.'], ['gloop', 'Iedereen kijkt naar ons.'], ['truus', 'Dan zien ze ook dat er nog stenen liggen.']],
+  // Dag 16, als de trap ligt. Kaat komt langs met een emmer en loopt daarna door. Ze zegt niet dat ze vannacht in zijn kist keek. Vanaf morgen hangt er een haakje in zijn hol, met zijn deken eraan.
+  haakje: [['kaat', 'Hier. Een haakje. Ik had er nog een over.'], ['gloop', 'Ik heb niets om op te hangen.'], ['kaat', 'Nee. Begin maar met een haakje.']],
   // Bij de eerste kromme tree.
   kromtree: [['truus', 'Die is krom.'], ['gloop', 'De steen of de tree?'], ['truus', 'De heuvel.']],
   // Halverwege, alleen na 'gezegd'. Kaat geeft stenen aan. Na de eerste zin wordt het even stil om hen heen. Bij 'gezwegen' geen tekst: Kaat pakt haar de zwaarste steen uit handen.

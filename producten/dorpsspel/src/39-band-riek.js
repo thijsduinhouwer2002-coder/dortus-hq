@@ -16,7 +16,7 @@ D.PRAATWARM.riek = [
 D.PRAATNA.riek = {
   // ze was er zelf niet bij, ze zat thuis te naaien
   n3: ['Eén zwarte boon, zegt Prul. Hij zegt het wel erg vaak, hoor ik.', 'Zelfs Bol houdt zijn mond over die bonen. Is hij ziek?'],
-  n5: ['Kaat heeft gekaart, zeggen ze. Zij zegt van niet. Koud, hè?', 'De haan begon om vier uur al. Geeft niet. Ik lag toch wakker.'],
+  n5: ['Kaat heeft gekaart, zeggen ze. Zij zegt van niet. Koud, hè?', 'De haan begon om vier uur al. Ik dacht even dat het Bol was.'],
   // voor wie de winter kent: een bel op het water hoorde ze dus wel
   n7: ['Dat belletje op het water, de hele nacht. Heb jij wel geslapen?', 'Floot Fenna daarnet, of was dat de ketel? Wil je thee?'],
   // de dokter was Gloop met een hoed
@@ -56,7 +56,7 @@ D.BAND.riek = {
   4: { vanaf: 9, waar: 'voor het huis van Kaat', g: [
     ['riek', 'Gloop, heb jij goede ogen?'],
     ['gloop', 'Ze doen het allebei.'],
-    ['riek', 'Er moet een draad door deze naald. Ik ben al bezig sinds de koffie. Zeg dat maar niet binnen.'],
+    ['riek', 'Er moet een draad door deze naald. Ik ben al bezig sinds de koffie.'],
     ['riek', 'Mina kan het ook, maar die vraagt een knikker. En Kaat gaat er zo bij zuchten.', [
       ['Ik heb geen handen.', 1, 'En ik zie de naald niet eens. Kom op, we proberen het gewoon.'],
       ['Hou jij hem stil?', 1, 'Ik hou hem al een uur stil, jongen. Die draad, die wil niet.'],

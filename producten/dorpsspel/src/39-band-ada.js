@@ -17,7 +17,7 @@ D.BAND.ada = {
     ['gloop', 'Ze zijn heel klein. Daar pas...'],
     ['ada', '...jij niet op. Nee. Prul ook niet, maar die wilde het eerst proberen.'],
     ['gloop', 'Hoe weet u steeds wat ik ga zeggen?'],
-    ['ada', 'Ik hoor de hele dag halve zinnen. Op een gegeven moment weet je waar ze heen gaan.', [['Is dat niet saai?', 1, 'Soms zegt er een iets heel anders dan ik dacht. Dan onthoud ik het de hele week.'], ['Mag ik er zelf een afmaken?', 1, 'Natuurlijk. Ga je gang. Ik zeg niets. Ik zeg echt niets.']]],
+    ['ada', 'Ik hoor de hele dag halve zinnen. Dan weet je het op den duur wel.', [['Is dat niet saai?', 1, 'Soms zegt er een iets heel anders dan ik dacht. Dan onthoud ik het de hele week.'], ['Mag ik er zelf een afmaken?', 1, 'Natuurlijk. Ga je gang. Ik zeg niets. Ik zeg echt niets.']]],
     ['gloop', 'Waar moeten hun staan?'],
     ['ada', 'Zij. Ach, laat ook maar. Bij het raam. Ik verstond je prima.']] },
   3: { vanaf: 18, waar: 'op het trapje van de school, tussen de middag, met een boterham op schoot', g: [

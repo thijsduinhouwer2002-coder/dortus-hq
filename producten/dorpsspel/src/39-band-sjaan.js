@@ -67,7 +67,7 @@ D.BAND.sjaan = {
     ['gloop', 'En de anderen?'],
     ['sjaan', 'Die zeggen niets. De kom is leeg, en dan mag ik raden of het lekker was.'],
     ['gloop', 'Ik kan morgen weer proeven.'],
-    ['sjaan', 'Graag.']] },
+    ['sjaan', 'Neem je dan een eigen lepel mee?']] },
   // DE KRUK, BINNEN. Pas na het oogstfeest. De dag is een gok: koppel dit aan het feest, niet aan het getal. Werkt bij beide eindes, noemt geen naam.
   // TEKENEN: Sjaan die zit. Voor het eerst in het hele spel, zonder doek. Niet op het lege krukje van de hoedenmaker, dat staat op een andere plek.
   5: { vanaf: 28, na: 'feest', waar: 'op je kruk, binnen in de herberg', g: [

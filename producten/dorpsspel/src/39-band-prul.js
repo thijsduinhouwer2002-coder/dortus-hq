@@ -71,10 +71,10 @@ D.BAND.prul = {
   5: { vanaf: 20, waar: 'op de stoep van het raadhuis, als het plein leeg is', g: [
     ['prul', 'Is er nog iemand op het plein?'],
     ['gloop', 'Alleen de eend.'],
-    ['prul', 'Dan doe ik hem even af. Hij is zo warm. Hou jij hem vast? Niet inslikken.'],
+    ['prul', 'Dan doe ik hem even af. Hij is zo warm. Hou jij hem vast? Met beide handen. Bij wijze van spreken.'],
     ['gloop', 'Je hebt een streep op je voorhoofd.'],
     ['prul', 'Die gaat er niet meer uit. Zeven jaar geleden gaf ik me op als penningmeester, wist je dat?', [
-      ['Wat ging er mis?', 1, 'Verder gaf niemand zich op, nergens voor. Toen begonnen ze te klappen.'],
+      ['Wat ging er mis?', 1, 'Verder gaf niemand zich op, nergens voor. Toen was ik ineens de enige op het papier.'],
       ['Kun je goed rekenen?', 1, 'Heel goed. Maar dat vraagt nooit iemand aan een burgemeester.'],
       ['Je bent best een burgemeester.', 1, '"Best een burgemeester." Mag ik dat aan mijn moeder schrijven?']]],
     ['gloop', 'Stem jij ook, op het feest?'],

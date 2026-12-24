@@ -16,7 +16,7 @@ D.BAND.bol = {
     ['bol', 'Welke? Geef eens. Zo. Nu niet meer.', [['Dank je wel, Bol.', 1, 'Waarvoor? Ik ruim alleen op. Eet nou maar, ze zijn nog lauw.'], ['Wil jij er ook een?', 1, 'Ik? Nee, die zijn voor... goed, die linker dan. Schuif eens op.'], ['Zal ik er een voor Teun bewaren?', 1, 'Voor Teun? Wat aardig. Wacht, dan maak ik er nog een kapot.']]],
     ['bol', 'Morgen is het vast weer raak. Dat komt door die oven.'],
     ['gloop', 'De ovendeur is van Truus.'],
-    ['bol', 'O. Nee, dan ligt het aan mij. Niet doorvertellen, hoor, van die oven.']] },
+    ['bol', 'O. Nee, dan ligt het aan mij. Prachtige deur, hoor. Is ze in de buurt?']] },
   // Hij zwijgt over iets waar Prul hem om vroeg. Hij zegt alleen dat hij zweeg, niet waarover.
   3: { vanaf: 6, waar: 'voor de bakkerij, een stapel glimmende bakblikken naast hem', g: [
     ['gloop', 'Wat glimmen je bakblikken.'],

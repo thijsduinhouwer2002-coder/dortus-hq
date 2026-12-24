@@ -23,7 +23,7 @@ D.BAND.wim = {
     ['wim', 'Ga zitten. Nee, niet als patiënt. Er is toevallig een stoel vrij.'],
     ['gloop', 'Je veters glimmen.'],
     ['wim', 'Die poets ik als ik niet kan slapen. Ze zijn nog nooit zo mooi geweest.'],
-    ['wim', 'En jij? Hoe slaap jij?', [['Ik word steeds wakker.', 1, 'Sinds wanneer? Neem de tijd. Ik schrijf niks op.'], ['Goed. Bobbel ligt op me.', 1, 'Hoe zwaar is die hond? Laat maar. Als het werkt, blijf ik eraf.']]],
+    ['wim', 'En jij? Hoe slaap jij?', [['Ik word steeds wakker.', 1, 'Sinds wanneer? Neem de tijd. Ik schrijf niks op.'], ['Goed. Bobbel ligt op me.', 1, 'Hoe zwaar is die hond? Nee, zeg het niet. Als het werkt, blijf ik eraf.']]],
     ['gloop', 'Soms kijk ik \'s nachts even of ik nog in mijn hol lig.'],
     ['wim', 'En? Lig je er dan nog?'],
     // hij leent 's nachts hoeden, dus dit is gewoon waar

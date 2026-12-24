@@ -1,0 +1,3 @@
+// De hamer van Truus en de beugel voor de molen. Moet voor 40-spel.js staan: dat maakt daar de kleine plaatjes voor in de buik.
+D.SPUL.beugel = D.SPUL.beugel || { naam: 'Beugel', een: 'een beugel', c: doe(18, 12, p => { p.rect(2, 2, 14, 3, '#7e869b').rect(2, 2, 14, 1, '#dfe6ea').rect(2, 4, 3, 7, '#7e869b').rect(2, 4, 1, 7, '#c9d0cc').rect(13, 4, 3, 7, '#5d6480').rect(3, 9, 1, 1, '#2a2038').rect(14, 9, 1, 1, '#2a2038'); }) };
+D.SPUL.hamer = D.SPUL.hamer || { naam: 'Hamer', een: 'een hamer', c: doe(18, 14, p => { for (let i = 0; i < 11; i++) p.rect(2 + i, 11 - (i * .6 | 0), 2, 2, i % 4 ? '#c08a58' : '#e0ac74'); p.rect(10, 1, 7, 8, '#5d6480').rect(10, 1, 7, 2, '#c9d0cc').rect(10, 1, 2, 8, '#8e96a8').rect(15, 3, 2, 6, '#3d3752'); }) };

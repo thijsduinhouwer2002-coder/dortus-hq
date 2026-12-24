@@ -1,0 +1,9 @@
+// Gereedschap in de pagina: lopen, drukken en praten met echte toetsen. Gebruikt door dag6.js.
+(() => { const S = D.S, ik = S.ik, M = D.motor; S.pauze = true; document.getElementById('begin').hidden = true;
+  window.st = (n = 1) => { for (let i = 0; i < n; i++) D.stap(1 / 60); }; window.druk = (k, aan) => dispatchEvent(new KeyboardEvent(aan ? 'keydown' : 'keyup', { key: k })); window.tik = k => { druk(k, 1); druk(k, 0); };
+  window.los = () => ['w', 'a', 's', 'd'].forEach(k => druk(k, 0)); window.praatuit = (kies = 0) => { let n = 0; for (; n < 90 && D.praatNu(); n++) { D.praatNu().n = 999; if (D.praatNu().keus) tik(String(Math.min(kies, D.praatNu().keus.length - 1) + 1)); else tik('e'); st(); } return n; };
+  window.licht = () => { let n = 0; while (S.zwart && n++ < 3000) st(); st(2); return n; };
+  window.stuur = (X, Y) => { los(); if (X - ik.x > 1.2) druk('d', 1); if (ik.x - X > 1.2) druk('a', 1); if (Y - ik.y > 1.2) druk('s', 1); if (ik.y - Y > 1.2) druk('w', 1); };
+  window.loop = (x, y, r = 6, max = 4000, stop) => { const h = M.kiesHier(); let route = h.pad ? h.pad(ik.x, ik.y, x, y) : null; route = [...(route || []), [x, y]]; let stil = 0; for (let n = 0; n < max; n++) { if (S.zwart) { los(); return 'zwart'; } if (stop?.()) { los(); return 'stop'; } if (D.praatNu()) { los(); return 'praat'; } if (Math.hypot(x - ik.x, y - ik.y) < r) { los(); st(); return true; } while (route.length > 1 && Math.hypot(route[0][0] - ik.x, route[0][1] - ik.y) < 5) route.shift(); const [X, Y] = route[0], ox = ik.x, oy = ik.y; stuur(X, Y); st(); stil = Math.hypot(ik.x - ox, ik.y - oy) < .1 ? stil + 1 : 0; if (stil > 60) { los(); return `vast op ${ik.x | 0},${ik.y | 0}`; } } los(); return `te lang, ${ik.x | 0},${ik.y | 0}`; };
+  window.tip = () => { D.teken(); const t = document.getElementById('tip'); return t.hidden ? '' : t.textContent; }; window.doeltekst = () => document.getElementById('doeltekst').textContent;
+})();

@@ -17,7 +17,7 @@ D.GESPREK.n9 = {
   // Op het dak. Truus tilt met links de geknikte kap eraf. Bij de laatste keuze doe je je mond open.
   kap: [['truus', 'Kap is krom. Die sla ik beneden recht.'], ['gloop', 'En de rook dan?'], ['truus', 'Die gaat zolang door jou.'], ['gloop', 'Door mij heen?', [['Hoe lang duurt dat?', 1, 'Tot hij recht is.'], ['Hoe smaakt dat?', 1, 'Vertel jij het me straks maar.'], ['(Mond opendoen.)', 1, 'Wijder.']]], ['truus', 'Met de wind mee blazen. De juf zit daar.']],
   // De kap zit er weer op. Truus klimt naar beneden, haar laatste zin zegt ze al vanaf de ladder.
-  kaprecht: [['truus', 'Zo. Recht.'], ['gloop', 'Ik zit nog vol rook.'], ['truus', 'Blijf dan nog even. Het staat je wel.']],
+  kaprecht: [['truus', 'Zo.'], ['gloop', 'Ik zit nog vol rook.'], ['truus', 'Blijf dan nog even. Het staat je wel.']],
   // Na de sommen. Je stuurt een kring naar het huis van Wim. Hij drijft langs het raam, er gebeurt niets. Ada staat op het pad en kijkt ook.
   zwaai: [['ada', 'Normaal zwaait hij. Met zijn kopje. Nu al drie dagen niet.'], ['gloop', 'Misschien heeft hij het druk.'], ['ada', 'Hij heeft het altijd druk. Hij morste er gewoon bij.'], ['gloop', 'Zal ik even...'], ['ada', '...langsgaan? Ja. Zeg maar dat het over krijt gaat. Nee, zeg maar niks. Kijk gewoon even.']],
 
@@ -42,7 +42,7 @@ D.GESPREK.n9 = {
     // Spande je een echt touw. In plaats van 'lijn'.
     touw: [['riek', 'O. Er hangt weer wat.'], ['riek', 'Blijft u even staan? Ik ben zo terug. Vroeger was ik er vlugger.']],
     // Terug binnen. Ze drinkt de kan leeg, helemaal. Dan pas praat ze.
-    terug: [['riek', 'Hè, lekker. Die stond er al sinds maandag.'], ['riek', 'Gerrit liep \'s nachts altijd mee, met de lamp. Alsof ik daar iets aan had.'], ['riek', 'Kaat heeft al zo veel op haar lijstje. Dus ik zei maar niks.', [['Zeggen. Morgen.', 1, 'Ja, dokter. Ik kijk wel hoe ze binnenkomt.'], ['(Nog een glas inschenken.)', 1, 'Nog een? Dan lopen we straks nog een keer, hoor.']]]],
+    terug: [['riek', 'Hè, lekker. Die stond er al sinds vrijdag.'], ['riek', 'Gerrit liep \'s nachts altijd mee, met de lamp. Alsof ik daar iets aan had.'], ['riek', 'Kaat heeft al zo veel op haar lijstje. Dus ik zei maar niks.', [['Zeggen. Morgen.', 1, 'Ja, dokter. Ik kijk wel hoe ze binnenkomt.'], ['(Nog een glas inschenken.)', 1, 'Nog een? Dan lopen we straks nog een keer, hoor.']]]],
     // Bij de deur, als je weggaat.
     deur: [['riek', 'En u? Hebt u zelf geslapen?', [['Straks.', 1, 'Dat zei u in het voorjaar ook.'], ['Nee.', 0, 'Dat zegt u anders nooit. Hebt u wel warme voeten?', 'nee']]]],
     // Mina fluistert, vanonder haar deken.
@@ -60,8 +60,8 @@ D.GESPREK.n9 = {
 
   fenna: {
     // Fenna ligt plat op haar rug, handen om de rand van het bed. Bij haar komt de slaapvraag bij binnenkomst, want bij de deur komt de enkel.
-    begin: [['fenna', 'Kom verder, dokter. Ik blijf liggen, anders val ik eruit. Hebt u zelf geslapen?', [['Straks.', 1, 'Dat zeggen ze op de pont ook altijd, als ik om geld vraag.'], ['Nee.', 0, 'Dat zegt u anders nooit. Hoe drinkt u uw koffie?', 'nee']]], ['fenna', 'Op de pont heb ik nergens last van. Maar leg me in een bed, en ik ga overboord.', [['Sinds wanneer?', 1, 'Maandag. Ik heb de poten van het bed al vastgezet.'], ['Komt goed.', 0, 'Komt goed? Moet ik iemand de sleutel van de pont geven?'], ['Kijk naar de kaars.', 1, 'Welke? O, het is er maar een. Dat valt mee.']]]],
-    vraag: [['fenna', 'Zeg het maar. Wat heb ik, dokter?', [['Slapen.', 1, 'Dan slaap ik op de pont. Daar ligt mijn bed tenminste stil.', 'slapen'], ['Drinken.', 1, 'Water? Ik vaar er al de hele dag op. Goed, vooruit.', 'drinken'], ['Dat weet ik nog niet.', 1, 'Dan zijn we met zijn tweeën. Ga door.', 'nietweten']]]],
+    begin: [['fenna', 'Kom verder, dokter. Ik blijf liggen, anders val ik eruit. Hebt u zelf geslapen?', [['Straks.', 1, 'Dat zeggen ze op de pont ook altijd, als ik om geld vraag.'], ['Nee.', 0, 'Dat zegt u anders nooit. Hoe drinkt u uw koffie?', 'nee']]], ['fenna', 'Op de pont heb ik nergens last van. Maar leg me in een bed, en ik ga overboord.', [['Sinds wanneer?', 1, 'Een week. Ik heb de poten van het bed al vastgezet.'], ['Komt goed.', 0, 'Komt goed? Moet ik iemand de sleutel van de pont geven?'], ['Kijk naar de kaars.', 1, 'Welke? O, het is er maar een. Dat valt mee.']]]],
+    vraag: [['fenna', 'Zeg het maar. Wat heb ik, dokter?', [['Slapen.', 1, 'Dan slaap ik op de pont. Daar ligt mijn bed tenminste stil.', 'slapen'], ['Drinken.', 1, 'Water? Ik vaar er al de hele dag op. Goed, vooruit.', 'drinken'], ['Dat weet ik nog niet.', 1, 'Dat hoor ik liever dan "komt goed". Kijk maar verder.', 'nietweten']]]],
     // Haar hoofd in je handen, twee keer gekanteld, twee keer gewacht. Voor de eerste zin een lange stilte. Ze laat de rand van het bed los.
     stil: [['fenna', 'Wacht. Nog niet loslaten.'], ['fenna', 'Het staat stil.'], ['fenna', 'U nam de tijd. Vorige keer hield u uw jas aan.']],
     // DE ENIGE AANWIJZING. Komt altijd, goed of fout, als je bij de deur staat. De eerste helft van de derde zin staat in het boekje. Gloop doet niets met zijn naalden.

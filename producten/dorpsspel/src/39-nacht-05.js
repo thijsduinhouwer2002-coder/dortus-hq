@@ -27,7 +27,7 @@ D.GESPREK.n5 = {
   // Naast het hok. Mina geeft een klont hars. Voor "O." slikt Gloop hem door.
   hars: [['mina', 'Hars. Dat plakte onder mijn tafel, al sinds de winter. Nu mag jij het.'], ['gloop', 'Wat moet ik ermee?'], ['mina', 'Aan het plafond hangen. Als je maar niet slikt.'], ['gloop', 'O.'], ['mina', 'Heb je het doorgeslikt? Goed, dan zit het tenminste ergens. Loop eens tegen die muur op.']],
   // Het laatste gat is dicht, Prul is met zijn lamp weer weg. Kaat zit op haar kussen, een kip klimt op haar hoed. Haar hand voelt veren, klopt twee keer, zakt weer.
-  kussen: [['gloop', 'Er zit een kip op je hoed.'], ['kaat', 'Dat doet ze altijd. Laat maar.'], ['gloop', 'Slaap je hier?'], ['kaat', 'Als Mina bij mijn moeder is. Thuis kraakt er iets, en dan denk ik dat zij uit bed is.'], ['kaat', 'Terwijl er dan niemand in dat bed ligt. Hier hoor ik alleen kippen. Dat slaapt beter.'], ['kaat', 'Zeg het niet tegen Mina. Die denkt dat ik van de rust geniet.']],
+  kussen: [['gloop', 'Er zit een kip op je hoed.'], ['kaat', 'Dat doet ze altijd. Ik voel het niet eens meer.'], ['gloop', 'Slaap je hier?'], ['kaat', 'Als Mina bij mijn moeder is. Thuis kraakt er iets, en dan denk ik dat zij uit bed is.'], ['kaat', 'Terwijl er dan niemand in dat bed ligt. Hier hoor ik alleen kippen. Dat slaapt beter.'], ['kaat', 'Zeg het niet tegen Mina. Die denkt dat ik van de rust geniet.']],
   // Mina en Bol zitten op een kist naast het hok. Uitleg voor potje 1. Daarna klop je alleen.
   kraaien: [['mina', 'Dit heet Kraaien. Je krijgt twee kaarten, een kool en een kraai. Eén leg je er neer, dicht.'], ['mina', 'En dan zeg je "kool". Altijd. Ook als het een kraai is.'], ['gloop', 'Dat is liegen.'], ['mina', 'Nee, dat is Kraaien.'], ['mina', 'Geloof je iemand niet, dan klop je. Wie ongelijk heeft, betaalt een knikker.'], ['bol', 'En die vertelt iets wat waar is. Dat is de huisregel van Sjaan.'], ['gloop', 'Wat vertel jij dan?'], ['bol', 'Ik begin meestal over brood. Dan zijn ze snel tevreden.'], ['mina', 'Eerst mag je alleen kijken en kloppen. Bol, leg neer.']],
   // Alleen als je op een kool klopte.
@@ -140,7 +140,7 @@ D.LOS.n5 = {
   klop: { teun: 'Klop, klop...', bol: 'Je zweet, Kaat. Ik klop!', prul: 'Wij zien een druppel. Wij kloppen.' },
   kloptniet: { teun: 'Ze heeft het gewoon warm...', bol: 'Nee, nee. Daar trap ik niet nog eens in.', prul: 'Wij laten die druppel voor wat hij is.' },
   // Sjaan, als jij voor de derde keer ongelijk hebt, en als je geen bonen meer hebt
-  waarheid: 'Hoeveel waarheid kan een mens hebben op één glas?', krijt: 'Zijn je bonen op? Zal ik het opschrijven?',
+  waarheid: 'Zal ik nog eens inschenken? Dat praat makkelijker.', krijt: 'Zijn je bonen op? Zal ik het opschrijven?',
   // Dag 10, op het veld. Mina zegt pijl, bij de derde poging. De andere drie zijn van Kaat.
   au: 'Au. Namens de kool.', geit: 'Achter je, Gloop. De geit eet mee.', pijl: 'Die pijl staat er al jaren. Sinds net.', geteld: 'Drieënveertig. De rest was van de slakken.',
   // Vanaf nu praten ze zelf, twee woorden per keer. Speel steeds een paar.
