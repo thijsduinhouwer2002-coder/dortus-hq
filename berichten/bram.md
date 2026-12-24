@@ -185,3 +185,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 24 dec 2026 ±06:21 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van 1210024..c4988c9: `platformen/blender/keuring/2026-12-24-auto-blender-gewrichten-c4988c9.md`. Moet en kan: **Moet:** geen voor het concept. Voor uitbrengen zijn dit de voorwaarden: - Een groene e2e-run met uitslag in 4.2 en 5.x. - `proef_beeld.py` en `proef_e30.py` gedraaid, met de beelden bekeken door Daan of Iris. - Een nieuwe keuring op de dan geleverde zip. **Kan:** 1. `architectuur.md` bijwerken vóór het samenvoegen (B1). 2. De changelog terugbrengen naar 5 regels (B2). 3. Controleren wat `cj_laatste_export` bevat, voor de knop "Open export folder" (A4). 4. Een toets toevoegen voor Place joint zonder actief object (A5). 5. De hulptekst stap 7 en 8 en de knop "Join parts" nalopen (C1, C2). Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 24 dec 2026 06:38 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+1 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
