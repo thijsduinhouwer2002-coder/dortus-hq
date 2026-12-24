@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E53-20261224T064401",
+   "namespace": "dortus",
+   "value": "Stof tussen de benen herken je door het figuur 15 graden te spreiden en te tellen welke driehoeken onder de knie nog over het midden lopen: broek 0, lange jas 29+",
+   "tags": [
+    "E53"
+   ],
+   "createdAt": 1798094642312,
+   "updatedAt": 1798094642312
+  }
+ ]
+}

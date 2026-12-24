@@ -2,9 +2,13 @@
 (function () {
   const $ = (id) => document.getElementById(id), MB = 1024 * 1024, VAN = 170, TOT = 400;
   const GEDULD = 180; // seconden; daarna stoppen we met uitleg
+  /* SCHAKELAAR van de tweede uitslag, met de benen uit elkaar: zie LEESMIJ.md. Bij false wordt er niets extra geladen of gerekend. */
+  const BENEN_LOS = false;
   let meting = null, beurt = 0, werker = null, klok = 0;
   const maak = (tag, tekst) => { const e = document.createElement(tag); if (tekst) e.textContent = tekst; return e; };
   const zeg = (tekst, mis) => { $("stand").textContent = tekst; $("stand").className = mis ? "mis" : ""; };
+  if (BENEN_LOS) for (const f of ["spreid.js", "spreid-pagina.js"]) { const s = maak("script"); s.src = f; s.async = false; document.head.append(s); }
+  const benen = (wat, ...a) => { if (BENEN_LOS && window.SpreidPagina) window.SpreidPagina[wat](...a); };
   function stop() { // de vorige berekening en de teller
     if (werker) werker.terminate();
     werker = null;
@@ -53,6 +57,7 @@
     if (!f) return;
     const nr = ++beurt;
     stop(); // een nieuw bestand stopt het vorige
+    benen("stop");
     $("uit").hidden = true;
     if (!/\.(vrm|glb)$/i.test(f.name)) return zeg("Please use a .vrm or .glb file with the bones inside.", true);
     if (f.size > 150 * MB) return zeg("This file is over 150 MB. Export it again with smaller textures.", true);
@@ -75,6 +80,7 @@
       zeg("");
       $("kop").focus({ preventScroll: true });
       $("kop").scrollIntoView({ block: "start" });
+      benen("start", f.name, buf, meting, +$("hoogte").value * 10, teken); // na de eerste uitslag, in een eigen werker
       // alleen aantal en soort, nooit de naam of iets uit het model
       if (window.umami) window.umami.track("gewrichten-check-klaar", { aantal: n, vroid: meting.vroid ? "ja" : "nee" });
     });
@@ -110,11 +116,12 @@
     }
     $("tip").hidden = !uit.some((g) => g.reden === "benen");
     $("metpro").hidden = !n; // geen gewrichten verwacht, dan ook Pro niet aanraden
-    teken(uit);
+    teken($("beeld"), meting, uit);
+    benen("toon", mm);
     return n;
   }
-  function teken(uit) {
-    const c = $("beeld"), x = c.getContext("2d"), m = meting, f = Math.min((c.width - 40) / m.breed, (c.height - 40) / m.hoog), x0 = (c.width - m.breed * f) / 2, y0 = (c.height + m.hoog * f) / 2;
+  function teken(c, m, uit) {
+    const x = c.getContext("2d"), f = Math.min((c.width - 40) / m.breed, (c.height - 40) / m.hoog), x0 = (c.width - m.breed * f) / 2, y0 = (c.height + m.hoog * f) / 2;
     x.clearRect(0, 0, c.width, c.height);
     x.fillStyle = "#b9c0cc";
     for (let j = 0; j < m.hoog; j++) for (let i = 0; i < m.breed; i++) if (m.beeld[j * m.breed + i]) { // stroken, scheelt tekenwerk

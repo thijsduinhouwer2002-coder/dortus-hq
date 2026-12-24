@@ -31,3 +31,20 @@ Eerst: een figuur, rechtop, niets ver weg, raster hooguit 40 miljoen blokjes; an
 - Dezelfde figuren zijn gebruikt om af te stellen. Er is geen onafhankelijke toets. G en Victoria hebben bijna hetzelfde lijf.
 - Buiten VRoid: een figuur vergeleken (KayKit Skeleton Warrior, 24 cm), voorspeld 4, echt 2. Daarom de waarschuwing op de pagina.
 - 17 en 25 cm rusten op een figuur (D). Op 25 cm ligt de elleboog op de grens: met hele blokjes bij 300 ging hij daar fout, daarom de dikte in kwart blokjes.
+
+## Tweede uitslag: benen uit elkaar (E53, 24 dec). Staat UIT
+Zitten knieen of heupen vast door de benen, dan rekent een eigen werker na de eerste uitslag ook 5, 10 en 15 graden en toont "With the legs 10 degrees apart: likely 7 of 9", met plaatje en stappen in Blender.
+
+**Aanzetten (hoofdchat, pas na een goede Blender-uitslag van E51):**
+1. `pagina.js`: `const BENEN_LOS = false;` wordt `true`. Staat hij op false, dan wordt er niets extra geladen of gerekend.
+2. Naar de site: `pagina.js`, `pagina.css`, `spreid.js`, `spreid-pagina.js`, `werker-spreid.js`. `index.html` hoeft niet, `test-spreid.js` niet meesturen.
+3. Pas in `spreid-pagina.js` de laatste zin aan ("This second result is less sure ...") als Pro nu wel met gespreide figuren is vergeleken. Laat de tekst keuren en kijk er een keer naar in een browser: dat is nog niet gebeurd.
+4. Lukt in Blender alleen Fumiriya (10 graden) en niet AvatarSample_A (15): zet `HOEKEN` in `spreid.js` op `[5, 10]`. `test-spreid.js` verwacht nu 5, 10 en 15: pas daar het aantal stappen, de hoeken in de teksten en de regel van A mee aan.
+
+**Wanneer wel en niet** (`spreid.js`):
+- Alleen bij het skelet van VRoid Studio (`J_Bip_`), en alleen als een knie of heup afvalt met reden "benen".
+- Stof tussen de benen: niets beloven, wel zeggen waarom. Gemeten bij 15 graden: een driehoek die helemaal onder de knie zit en over het midden loopt (broeken 0, lange jassen 29 en 30), of stof onder de halve dij die uitrekt tot meer dan 4% van de hoogte, 12 mm op 30 cm (broeken 0 en 7 mm, jassen 24 en 26). Grens getrokken op dezelfde vier figuren, dus niet onafhankelijk getoetst.
+- Een knie of heup telt alleen als hij bij twee blokjesmaten (300 en 270) loskomt. Nek, schouders en ellebogen houden de eerste uitslag.
+- Minder dan twee erbij heet "no real difference". Het advies is de kleinste hoek met de meeste knieen en heupen, maar minstens 10 (`LAAGST`): 5 is niet in Blender geprobeerd.
+- Voorspeld op 30 cm: Fumiriya 5 wordt 9 (10 graden), A 2 wordt 5 (15 graden), B en C geen belofte, de andere zes hebben het niet nodig. Fumiriya kreeg echt 3, geen 5; reken daar dus op 7.
+- `node --expose-gc test-spreid.js`: zelfgemaakte figuren (broek, jas, rok), de pagina met de schakelaar aan en uit, en de tien echte figuren.

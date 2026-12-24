@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D99-20261224T064706",
+   "namespace": "dortus",
+   "value": "Click Bind keuren: check of het figuur op het hoofdbeeld echt in de genoemde test zit; AvatarSample_D zit niet in de 98",
+   "tags": [
+    "D99"
+   ],
+   "createdAt": 1798094828037,
+   "updatedAt": 1798094828037
+  }
+ ]
+}

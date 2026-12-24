@@ -21,6 +21,31 @@ function lijf(jas) {
   if (jas) D.push(buis([0, 0.3, 0], [0, 1.1, 0], [[0, 0.24], [0.8, 0.17], [1, 0.13]], 0.8)); // lange jas: maakt de benen een stuk
   return D;
 }
+/* Voor de tweede uitslag (test-spreid.js): dezelfde figuur met een broek, en met botten in een keten en gewichten, zoals VRoid Studio ze maakt. */
+function broek(wijd = 0.115) { // twee pijpen die elkaar van kruis tot enkel raken
+  return lijf().concat([1, -1].map((s) => buis([s * 0.1, 0.12, 0], [s * 0.1, 0.9, 0], [[0, wijd], [0.95, wijd], [1, wijd * 0.9]], 0.9)));
+}
+function aankleden(o = {}) { // o.lijf: de delen; o.stof: nummer van het deel dat om beide benen hangt (jas of rok uit een stuk)
+  const delen = o.lijf || lijf(), buf = figuur({ ...o, lijf: delen }), deel = delen.flatMap((d, i) => d.P.map(() => i)), midden = delen.map((d) => d.P.reduce((t, p) => t + p[0], 0) / d.P.length);
+  const b = Buffer.from(buf), nj = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + nj).toString()), bin = b.subarray(28 + nj), P = new Float32Array(new Uint8Array(bin.subarray(0, j.accessors[0].count * 12)).buffer), n = P.length / 3;
+  const nr = (naam) => BOT.findIndex(([q]) => q === naam), J = new Uint16Array(n * 4), G = new Float32Array(n * 4);
+  for (let i = 0; i < n; i++) {
+    const [x, y] = [P[i * 3], P[i * 3 + 1]], m = midden[deel[i]], k = (Math.abs(m) > 0.05 ? m : x) > 0 ? "L_" : "R_", been = y > 0.5 ? "UpperLeg" : y > 0.1 ? "LowerLeg" : "Foot", zet = (c, naam, w) => { J[i * 4 + c] = nr(naam); G[i * 4 + c] = w; };
+    if (deel[i] === o.stof) { const w = Math.min(1, Math.max(0, 0.5 + x / 0.3)); zet(0, "L_UpperLeg", w); zet(1, "R_UpperLeg", 1 - w); }
+    else if (y < 0.9) zet(0, k + been, 1); else zet(0, Math.abs(x) > 0.67 ? k + "Hand" : Math.abs(x) > 0.43 ? k + "LowerArm" : Math.abs(x) > 0.17 ? k + "UpperArm" : y > 1.5 ? "C_Head" : "C_Hips", 1);
+  }
+  const keten = { LowerArm: "UpperArm", Hand: "LowerArm", LowerLeg: "UpperLeg", Foot: "LowerLeg" }, wortel = j.nodes[j.scenes[0].nodes[0]];
+  for (const k of ["L_", "R_"]) for (const [kind, ouder] of Object.entries(keten)) {
+    const a = nr(k + kind), q = nr(k + ouder); wortel.children = wortel.children.filter((c) => c !== a); (j.nodes[q].children = j.nodes[q].children || []).push(a);
+    j.nodes[a].translation = BOT[a].slice(1).map((x, c) => x - BOT[q][c + 1]).concat(0);
+  }
+  const extra = [Buffer.from(J.buffer), Buffer.from(G.buffer)], A = j.meshes[0].primitives[0].attributes; let van = bin.length;
+  extra.forEach((e, i) => { j.bufferViews.push({ buffer: 0, byteOffset: van, byteLength: e.length }); van += e.length; j.accessors.push({ bufferView: j.bufferViews.length - 1, componentType: i ? 5126 : 5123, count: n, type: "VEC4" }); A[i ? "WEIGHTS_0" : "JOINTS_0"] = j.accessors.length - 1; });
+  j.buffers[0].byteLength = van;
+  let kop = Buffer.from(JSON.stringify(j)); kop = Buffer.concat([kop, Buffer.alloc((4 - (kop.length % 4)) % 4, 32)]);
+  const h = Buffer.alloc(20), c = Buffer.alloc(8); [0x46546c67, 2, 28 + kop.length + van, kop.length, 0x4e4f534a].forEach((x, i) => h.writeUInt32LE(x, i * 4)); c.writeUInt32LE(van, 0); c.writeUInt32LE(0x004e4942, 4);
+  const u = Buffer.concat([h, kop, c, bin, ...extra]); return u.buffer.slice(u.byteOffset, u.byteOffset + u.length);
+}
 function figuur(o = {}) {
   const pos = [], ix = [];
   for (const d of o.lijf || lijf(o.jas)) { const b = pos.length / 3; d.P.forEach((p) => pos.push(...p)); d.T.forEach((t) => ix.push(...t.map((i) => i + b))); }
@@ -54,7 +79,7 @@ const PROEF = [
   ["heel breed, geen hoofd of benen", () => figuur({ lijf: [bol([0, 1.4, 0], 0.1), bol([90, 1.4, 90], 0.1)], naam: (n) => (/Arm|Hand/.test(n) ? "J_Bip_" + n : "x") }), /too big for this page/], ["plat vlak", () => figuur({ lijf: lijf().map((d) => ({ P: d.P.map((p) => [p[0], 1.3, p[2]]), T: d.T })) }), /completely flat/], ["zonder skelet", () => figuur({ zonderSkelet: 1 }), "geen botten"], ["vreemde botnamen", () => figuur({ naam: (n, k) => "bone_" + n.length }), "geen botten"],
   ["te veel driehoeken", () => figuur({ pas: (j) => { j.accessors[1].count = 1600000; } }), /triangles, too many/], ["leeg", () => new ArrayBuffer(0), /not a binary/], ["tekst", () => new TextEncoder().encode("dit is gewoon een tekstbestand, geen model").buffer, /not a binary/], ["half bestand", () => figuur().slice(0, 9000), /cut off/],
 ];
-module.exports = { figuur, PROEF };
+module.exports = { figuur, lijf, broek, aankleden, PROEF };
 if (require.main === module) {
   if (process.argv[2] === "schrijf") {
     const map = process.argv[3]; fs.mkdirSync(map, { recursive: true });
