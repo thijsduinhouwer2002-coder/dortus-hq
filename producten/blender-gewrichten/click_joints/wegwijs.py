@@ -120,10 +120,26 @@ def losse_stukken(me):
 def stukken_regels(ob):
     if not AAN[0] or ob is None or not ob.get("cj_gesloten") or ob.get("cj_stukken", 1) < 2:
         return []
+    if ob.get("cj_deel"):  # al gesneden: opnieuw samenvoegen zou de speling van dat gewricht afronden
+        return []
     if "cj_voxel" in ob:  # al samengevoegd: wat nu nog los is, raakt elkaar niet, dus nog eens helpt niet
         return [f"{ob['cj_stukken']} pieces do not touch.", "Show the original with Alt + H,",
                 "move them together, then join it."]
     return [f"Made of {ob['cj_stukken']} separate pieces.", "Joints may fail until you join."]
+
+
+def na_weigering(ob):
+    """Na een geweigerde snede: tel de stukken alsnog, want veel mensen klikken Check mesh nooit aan. Bestaat een dicht
+    model uit losse stukken, dan meet Place joint er maar één en is het overal "Too thin" (robot van 100 stukken, 24 dec).
+    Geeft de melding, of "" als dit niet de reden kan zijn. Het paneel toont daarna vanzelf de knop Join into one."""
+    if not AAN[0] or ob is None or ob.type != "MESH" or ob.get("cj_deel") or "cj_voxel" in ob:
+        return ""
+    if not gesloten.is_gesloten(ob)[0]:
+        return ""
+    ob["cj_gesloten"], ob["cj_stukken"] = True, losse_stukken(ob.data)
+    if ob["cj_stukken"] < 2:
+        return ""
+    return f"Nothing was cut. This may be why: the model is made of {ob['cj_stukken']} separate pieces. Try Join into one."
 
 
 def niet_gesneden(context, ob):

@@ -131,6 +131,7 @@ for n in namen:
 # Opnieuw 23 dec (gratis 0.1.16, nog niet uitgebracht): wegwijs.py erbij (korte tips voor een eigen model), paneel.py toont ze,
 # gesloten.py telt losse stukken bij Check mesh en noemt de kopie "_watertight", gewricht.py onthoudt alleen of er gesneden is.
 # Keuring in de pull request van 23 dec (gratis-naar-pro-2312). Nergens de betaalde versie.
+# 24 dec: gewricht.py en wegwijs.py: na een geweigerde snede telt Place joint de losse stukken, zodat Join into one verschijnt (apart gekeurd).
 GEKEURD = {
     "__init__.py": "2948cf491efbd565f52a490a56de2a270e3fc01497c62c695885cc3e6151d699",
     "cursor_lid.py": "9c5586fab2b0a0753eaec33d5b9903904ad6c584ae1f2794b6df756dcf0f25cd",
@@ -141,7 +142,7 @@ GEKEURD = {
     "exporteer.py": "54784f75634f87f3ccada9dfda4dcbd3aecc20ea7b3517dc748c0672479b0433",
     "gesloten.py": "948045eb1cb9dc47d3a40043611378c603f8eb5ee4e8add3359fcd52dd8c9bb3",
     "een_lid.py": "c22cd99e23a8e1de933132bbb5c965ec579cb131684573740f4c56c877f9c91c",
-    "gewricht.py": "d31a5c6d63a33e14ef19daaffa1c1378506e76ef1bc4a02416b71e22f3b71e3d",
+    "gewricht.py": "cd2e4ece8a2e95f0bc50c89cacc3e47af6f3b580f79102b6c8193887f8ed353e",
     "gradenboog.py": "159a503b3621da1073c8c29ee026454c9146a9b46a90d0028fec97096612e251",
     "kleur.py": "9f98ca165bfbe06d5c5737185bd4eee973accb8818563dbec0c794c2e5c9e1c4",
     "maat.py": "4193f0e1149b8bc25d0d7322fa9b93aab90535bf2a603e4784126e3b2b1f0806",
@@ -153,7 +154,7 @@ GEKEURD = {
     "voorbeeld.py": "556d56a5b799312d727b53a416968e7a13126592b694e8b0dff2e2e5af88d12e",
     "vormen.py": "03575cd00fad6b14044a87d132fca53e4c34b045afc9cc77ba993030bb1b8af6",
     "waaier.py": "a08c0456fdfe5077f866a3652fb4d0608f6db9c3565963d41c10917d9a380c77",
-    "wegwijs.py": "3773fd8936327f57d4022daa0204fd30557fcbff7df19627f2a4cbd8b9450fa3",
+    "wegwijs.py": "0623fb18ba4a19b482a37418fc82413f59f30ab2d759d6ccf2205f0c09aa6a07",
 }
 anders = sorted(set(namen) ^ set(GEKEURD))
 anders += [n for n in namen if n in GEKEURD and hashlib.sha256(zg.read(n)).hexdigest() != GEKEURD[n]]

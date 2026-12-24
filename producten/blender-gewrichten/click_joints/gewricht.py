@@ -305,7 +305,14 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
         # getal op de muiswijzer (progress_begin); de stappen: model ingelezen, maat gekozen, gesneden, gemeten.
         with voortgang(context.window_manager, 4) as stap:
             context.scene["cj_niet_gesneden"] = context.active_object.name  # voor het paneel; pas weg als er echt gesneden is
-            return self._plaats(context, stap)
+            bron = context.active_object
+            uit = self._plaats(context, stap)
+            if context.scene["cj_niet_gesneden"]:
+                from .wegwijs import na_weigering  # hier, want wegwijs importeert gesloten
+                tekst = na_weigering(bron)
+                if tekst:
+                    meld(self, {"WARNING"}, tekst)
+            return uit
 
     def _plaats(self, context, stap):
         t0 = time.perf_counter()

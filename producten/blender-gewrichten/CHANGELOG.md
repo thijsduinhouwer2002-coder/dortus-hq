@@ -9,7 +9,7 @@ Write each line from the user's side, at most 5 lines per version.
 
 ### New
 - Working on your own character? The panel now says so when the skeleton or the start cube is selected instead of the body, and when the whole figure is too big or too small for good joints, with the Unit Scale that makes it 28 cm.
-- Check mesh counts separate pieces. If your model is made of loose parts, a "Join into one" button appears.
+- Check mesh counts separate pieces. If your model is made of loose parts, a "Join into one" button appears. It also appears when Place joint refuses a spot on such a model.
 - If a cut is refused, the panel says that nothing was cut, instead of only showing the earlier joint.
 - After the second joint, a short tip tells you which part to click next.
 

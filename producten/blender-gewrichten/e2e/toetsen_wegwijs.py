@@ -25,6 +25,7 @@ def alles():
         ob["cj_gesloten"], ob["cj_stukken"] = True, 3
         w.teken(None, ["mag niet verschijnen"])  # zou zonder layout een fout geven
         stap("wegwijs: in Pro staan de aanwijzingen uit", w.stukken_regels(ob) == [])
+        stap("wegwijs: in Pro ook geen melding na een weigering", w.na_weigering(ob) == "")
         bpy.data.objects.remove(ob)
         w.AAN[0] = True
     try:
@@ -66,6 +67,7 @@ def inhoud(w):
     bpy.ops.click_joints.controleer()
     stap(f"wegwijs: arm is één stuk ({arm.get('cj_stukken')})", arm.get("cj_stukken") == 1)
     zie("één stuk: niets", w.stukken_regels(arm), "")
+    stap("wegwijs: bij één stuk geen melding na een weigering", w.na_weigering(arm) == "")
     dubbel = bpy.data.objects.new("wegwijs_dubbel", arm.data.copy())
     ander = bpy.data.objects.new("wegwijs_ander", arm.data.copy())
     ander.location.y = 100
@@ -76,6 +78,28 @@ def inhoud(w):
     bpy.ops.object.join()
     bpy.ops.click_joints.controleer()
     zie("twee stukken", w.stukken_regels(dubbel), "Made of 2 separate pieces")
+    del dubbel["cj_stukken"], dubbel["cj_gesloten"]
+    zie("nog niet geteld: niets", w.stukken_regels(dubbel), "")
+    scene.cursor.location = (0, 500, 0)  # naast het model: Place joint weigert, zonder dat Check mesh is aangeklikt
+    gewricht, gemeld = addon("gewricht"), []
+    echt = gewricht.meld
+    gewricht.meld = lambda op, soort, tekst: (gemeld.append(tekst), echt(op, soort, tekst))[1]
+    try:
+        bpy.ops.click_joints.plaats()
+    except RuntimeError:
+        pass
+    finally:
+        gewricht.meld = echt
+    stap("wegwijs: Place joint meldt het zelf bij de weigering", "Join into one" in gemeld[-1])
+    zie("twee stukken na een weigering", w.stukken_regels(dubbel), "Made of 2 separate pieces")
+    stap("wegwijs: de melding noemt de knop", "Join into one" in w.na_weigering(dubbel))
+    dubbel["cj_deel"] = "A"
+    zie("op een gesneden deel geen Join into one", w.stukken_regels(dubbel), "")
+    stap("wegwijs: ook geen melding bij een gesneden deel", w.na_weigering(dubbel) == "")
+    del dubbel["cj_deel"]
+    dubbel["cj_voxel"] = 0.5
+    stap("wegwijs: geen melding als er al is samengevoegd", w.na_weigering(dubbel) == "")
+    del dubbel["cj_voxel"]
     bpy.ops.click_joints.maak_gesloten()
     kopie = ctx.view_layer.objects.active
     bpy.ops.click_joints.controleer()
@@ -120,7 +144,9 @@ def inhoud(w):
     bpy.data.objects.remove(pop)
 
     # Gewricht, daarna een weigering naast het model: stap 3 zegt dat er niets is gesneden.
+    del arm["cj_stukken"]
     lijst = plaats("wegwijs arm", arm, (0, 0, 0), (1, 0, 0))
+    stap("wegwijs: na een gelukte snede wordt er niet geteld", "cj_stukken" not in arm)
     stap("wegwijs: snede gelukt, geen melding", len(lijst) == 2 and not w.niet_gesneden(ctx, lijst[0]))
     zie("eerste paar: niets extra", w.volgende(ctx, lijst[0]), "")
     zie("na de eerste snede geen maatadvies", w.maat_regels(ctx, arm), "")
