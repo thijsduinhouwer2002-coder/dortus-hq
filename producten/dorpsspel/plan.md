@@ -1,6 +1,6 @@
 # Gloop en de gestolen hoeden: script en plan
 
-Tweede opzet, 24 december 2026. Verwerkt: het gekozen einde, 40 uur speeltijd en het [onderzoek naar zes spellen](onderzoek-spellen.md). Alles mag nog anders. De nieuwe regel voor hoeden is een **voorstel**, Thijs moet daar nog op reageren.
+Tweede opzet, 24 december 2026. Verwerkt: het gekozen einde, 40 uur speeltijd en het [onderzoek naar zes spellen](onderzoek-spellen.md). Alles mag nog anders.
 
 **In één zin:** jij bent Gloop, het monster dat het dorp sloopte. Je repareert alles, maakt vrienden en spaart hoeden. Zet je er een op, dan denkt iedereen dat jij die persoon bent.
 
@@ -35,19 +35,18 @@ Tweede opzet, 24 december 2026. Verwerkt: het gekozen einde, 40 uur speeltijd en
 
 **Daarna vrij doorspelen, ongeveer 25 uur.** Het dorp reageert op jouw einde. Ben je weggejaagd, dan kun je langzaam terugkomen. Er komt elke 2 uur iets nieuws: hoeden, bewoners met een eigen kort verhaal, feesten die onthouden wat je deed, en streken, zoals Bol de hoed van Kaat geven zodat hij gaat ploegen.
 
-## De eerste 10 minuten
+## Het eerste uur
 
-| Minuut | Wat je doet | Wat je leert |
-|---|---|---|
-| 0 tot 1 | Wakker worden, naar buiten. Mensen gillen en rennen weg. | Lopen. Jij bent hier het monster. |
-| 1 tot 2 | Prul roept vanachter een ton: "Opruimen, of wegwezen!" | Je grote doel. |
-| 2 tot 4 | Truus: "Zet mijn twee lantaarns recht." Ze gaan aan, met een deuntje. | Klussen. Het dorp wordt mooier. |
-| 4 tot 5 | Truus geeft je een hartje en spijkers. | Helpen maakt vrienden. |
-| 5 tot 6 | Je wilt brood bij Bol. Deur dicht: "Niet voor monsters!" | Als Gloop kom je niet overal. |
-| 6 tot 8 | Nacht. Truus slaapt, haar oude hoed hangt in de smederij. Dit is een makkelijke eerste keer. | Sluipen, en je eerste hoed. |
-| 8 tot 10 | Met die hoed op doet Bol open: "Truus! Kom binnen!" Hij vertelt iets wat Gloop nooit had mogen horen. | De grap van het spel. |
+Helemaal uitgeschreven in [het script van het eerste uur](script-eerste-uur.md). In het kort:
 
-Die laatste stap moet een glimlach geven. Lukt dat niet, dan klopt het spel niet.
+| Minuut | Wat er gebeurt |
+|---|---|
+| 0 tot 6 | Wakker worden. Prul: "Opruimen, of wegwezen!" |
+| 6 tot 18 | Klussen voor Truus en Kaat, als jezelf: lantaarns en kippen. |
+| 18 tot 21 | Bol laat je niet binnen. Truus wel. Je snapt zelf dat je een hoed nodig hebt. |
+| 21 tot 32 | De eerste hoed: verdienen of stelen. |
+| 32 tot 42 | Als Truus bij Bol. Dan komt de echte Truus binnen. |
+| 42 tot 60 | Verstoppertje met Mina, het eerste feestje, en een vraag die je naar hoofdstuk 2 trekt. |
 
 ## Zo weet je altijd wat je moet doen
 
@@ -62,7 +61,7 @@ Die laatste stap moet een glimlach geven. Lukt dat niet, dan klopt het spel niet
 
 **In het boekje staat de rest:** wie, waar, waarom, en wat diegene precies zei. Hooguit drie klussen tegelijk, en altijd één die nu kan. Kan iets nog niet, dan staat het apart: "Later: eerst de brug."
 
-## De hoeden (voorstel)
+## De hoeden
 
 **Een hoed is zeldzaam en blijft voorgoed van jou.** Je krijgt er één per hoofdstuk, dus ongeveer elke 2 uur een. Niemand pakt hem nog af.
 
@@ -81,7 +80,7 @@ Die keuzes bepalen samen het einde. Zo is stelen nooit gratis.
 
 **Waarom dit beter is.** Nieuwe dingen spreiden houdt mensen vast. Zelfs in een negatieve Stardew-recensie na 55 uur staat dat het spel "continually opens up in a lot of unexpected ways" ([reviews](https://steamcommunity.com/app/413150/negativereviews/?browsefilter=toprated)). Eén hoed per 2 uur is mijn gok, dat getal komt niet uit het onderzoek.
 
-**Het zwakke punt.** Je hebt lang maar één of twee hoeden, terwijl de hoeden de grap van het spel zijn. Daarom komt de eerste al binnen 10 minuten, en moet elke hoed op zichzelf leuk zijn.
+**Het zwakke punt.** Je hebt lang maar één of twee hoeden, terwijl de hoeden de grap van het spel zijn. Daarom moet Gloop zelf ook leuk zijn om te besturen. In het script staat daarvoor een nieuw idee: slokken.
 
 ## Elke dag en nacht
 
@@ -116,11 +115,15 @@ Dit is een **gok met een rekenregel**, geen meting: een uur met alleen nieuwe di
 
 ## Wat we eerst bouwen
 
-1. **De eerste 10 minuten**, met Truus en Bol, maar dan echt goed. Proef: iemand die het spel niet kent speelt zonder uitleg. Weet die steeds wat er moet, en wil die door?
-2. **Eén heel hoofdstuk van 2 uur, met de hoed van Bol.** Verdienen én stelen. Voelt de hoed als een echte beloning? En is het als Bol anders leuk dan als Truus? Zo niet, dan passen we het idee aan voordat we 40 uur bouwen.
-3. Pas daarna deel 1 helemaal, en dan deel voor deel.
+1. **Het eerste uur**, met één hoed. Proef: iemand die het spel niet kent speelt zonder uitleg en wil daarna door.
+2. **Hoofdstuk 2, met de hoed van Bol.** Is het als Bol anders leuk dan als Truus? Zo niet, dan passen we het idee aan voordat we 40 uur bouwen.
+3. Daarna hoofdstuk voor hoofdstuk.
 
-## Wat Thijs nog moet kiezen
+## Wat er al vaststaat, en wat nog open is
 
-1. **De nieuwe hoedenregel.** Eén hoed per hoofdstuk, verdiend of gestolen, en dan voorgoed van jou. Advies: ja.
-2. **Waar mag je wisselen?** Alleen thuis bij de kapstok, of overal. Advies: alleen thuis, anders komt het gewissel terug.
+**Gekozen door Thijs:** Gloop was de burgemeester, het einde met de hoge hoed, ongeveer 40 uur, en één blijvende hoed per hoofdstuk.
+
+**Nog open:**
+
+1. **Kan Gloop dingen opslokken en uitspugen?** Advies: ja. Dit maakt het eerste uur leuk zonder hoeden.
+2. **Waar mag je van hoed wisselen?** Advies: alleen thuis bij de kapstok, anders komt het gewissel terug.
