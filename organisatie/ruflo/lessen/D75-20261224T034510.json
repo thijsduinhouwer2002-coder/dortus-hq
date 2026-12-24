@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D75-20261224T034510",
+   "namespace": "dortus",
+   "value": "Perstips: zet de nieuwe versie met datum vooraan en controleer die datum in de CHANGELOG; voeg altijd een beeld- of filmlink toe",
+   "tags": [
+    "D75"
+   ],
+   "createdAt": 1798083910743,
+   "updatedAt": 1798083910743
+  }
+ ]
+}

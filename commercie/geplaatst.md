@@ -1084,3 +1084,4 @@ Ronde 18 mail 6 (Joey Carlino, affiliate) VERSTUURD do 17 dec 17:00 NL (Gmail Ve
 - 24 dec 02:54 NL dortus.com live: /click-bind/bone-heat-check/, gratis controle in de browser waarom Bone Heat Weighting faalt (.glb, .obj, .stl, niets geupload), link vanuit de gids, sitemap 76. Zelf bekeken op computer en telefoon.
 - 24 dec 03:37 NL dortus.com live: Click Bind-pagina's met eerlijke telling op 98 figuren (D56, gekeurd D64: 8).
 - 24 dec 04:16 NL dortus.com: uitslag van een koper (4 van 9) overal weg, geen toestemming gevonden; vervangen door eigen testfiguren. TikTok-post 24 dec 18:00: zin over 30% korting weg (Metricool).
+- 24 dec 04:46 NL dortus.com live: Bone Heat-check met eerlijke kop (geen 'looks fine' meer), knop met voorbeeldridder (CC0) en nieuw deelbeeld. Zelf bekeken op computer en telefoon.
