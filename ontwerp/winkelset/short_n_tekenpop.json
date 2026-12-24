@@ -1,5 +1,5 @@
 {
- "uitleg": "Tekenpop: rustig, zeven lange stukken, geen render. Begint bij het lege hoofd en eindigt op het losse hoofd. Velden: zie short_n_sjabloon.json.",
+ "uitleg": "Tekenpop: rustig, zeven lange stukken, geen render. Begint bij het lege hoofd en eindigt op het losse hoofd. Tekst uit keuring-d40-2412.md. Velden: zie short_n_sjabloon.json.",
  "figuur": "tekenpop",
  "fps": 30,
  "overgeslagen": [],
@@ -20,15 +20,18 @@
   {"zin": "@slot", "van": 12.2, "tot": 14.6, "x": 64, "y": 200}
  ],
  "varianten": {
-  "gezicht": {"open": "no face. draw one\nor leave him blank?", "slot": "so, face\nor no face?"}
+  "gezicht": {"open": "187,558 faces\nand no face", "slot": "ten parts now.\nstill no face"}
  },
+ "feiten": [
+  {"zin": "187,558 faces", "bestand": "meta.json", "zoek": "\"vlakken\": 187558"}
+ ],
  "plaats": {
-  "titel": "Would you draw a face on him?",
+  "titel": "187,558 faces and still no face",
   "beschrijving": [
-   "We make this add-on, Click Joints Pro for Blender. It cut our wooden mannequin into {delen} parts with joints in between. A script moves the mouse, the camera and the figure; the cuts come from the add-on. We put the wood color back on the cut faces and left out {wacht} of waiting.{render} Green shows where the joints are. Results vary by model.",
+   "We make this add-on, Click Joints Pro for Blender. It cut our own mannequin model into {delen} parts with joints in between. A script moves the mouse, the camera and the figure; the cuts come from the add-on. We put the wood color back on the cut faces and left out {wacht} of waiting.{render} Green is the add-on's fit color; it doesn't show on every joint here. Results vary by model.",
    "",
    "The add-on: first link on our channel page, or https://dortus.com/yt/?utm_source=yt-face-tekenpop&utm_medium=short&utm_campaign=figuren"
   ],
-  "reactie": "Face or no face? And if you'd draw one: happy, grumpy or just two dots?"
+  "reactie": "Blender counts 187,558 faces on him. None of them can smile."
  }
 }

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D59-20261224T000947",
+   "namespace": "dortus",
+   "value": "Short keuren: leg de tekst naast het beeld op dat moment; een ware zin over heupen werkt niet als de heupen onder een jas zitten",
+   "tags": [
+    "D59"
+   ],
+   "createdAt": 1798070988964,
+   "updatedAt": 1798070988964
+  }
+ ]
+}

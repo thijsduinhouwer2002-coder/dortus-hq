@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D58-20261224T001617",
+   "namespace": "dortus",
+   "value": "Menu- en veldnamen in vertaalde gidsen altijd met context uit het taalbestand halen: Thickness heet in Japans Blender 幅",
+   "tags": [
+    "D58"
+   ],
+   "createdAt": 1798071380314,
+   "updatedAt": 1798071380314
+  }
+ ]
+}

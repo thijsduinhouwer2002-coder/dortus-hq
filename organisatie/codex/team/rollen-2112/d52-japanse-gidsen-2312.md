@@ -30,3 +30,7 @@ Eerste stap naar gratis staat nu bovenaan alle drie. B legde alleen Pro uit, nu 
 Op verse kopie: patches passen, html sluit, geen dubbele id's, interne links en ankers goed (lokaal 200), BOOTH 200, vragen gelijk aan de JSON, sitemap geldig (77 adressen). Menunamen uit de taalbestanden van 4.2.23 en 5.3.0.
 NIET: stappen in Blender nagedaan, pagina in een browser bekeken, Japanner laten lezen. blender.org/download gaf curl 403 (oude link). Extensions en Gumroad niet opgevraagd (oude links).
 Twijfel: 「控えを残す」 (kopie bewaren) en 「穴をふさぐ」 (gaten dichten) als kopjes; en met de hand modifiers toepassen kan bij het gezicht weigeren door shape keys (GOK).
+
+## Na de keuring (24 dec): moet 1 tot 7 en de vier woorden verwerkt
+Ook overgenomen: paneelplek in B, pin bij gratis in C, en twee eerlijke zinnen die sinds 98271e2 live staan (ogen en haar; zoom die scheurt). Zelf toegevoegd, in de geest van moet 2: ook bij latere stappen kies je lichaam, haar of deel in de lijst rechtsboven als het skelet wordt gepakt.
+Live is nu 98271e2: gebruik daar `d57-japans.patch` en dan `d57-gidsen.patch` (versie 01:44), waarin alles hierboven al zit. Deze D52-patch hoort bij de oude basis 39bd2ea. Beide getest op een kopie; m61 schoon op deze drie pagina's.

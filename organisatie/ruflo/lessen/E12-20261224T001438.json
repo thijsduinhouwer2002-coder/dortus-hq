@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E12-20261224T001438",
+   "namespace": "dortus",
+   "value": "Eerlijke gratis route hergebruikt M27 met hash-controle; stuurbotten (stap 4 gids) apart meten want KayKit heeft er 21",
+   "tags": [
+    "E12"
+   ],
+   "createdAt": 1798071281989,
+   "updatedAt": 1798071281989
+  }
+ ]
+}

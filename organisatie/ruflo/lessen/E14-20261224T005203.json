@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E14-20261224T005203",
+   "namespace": "dortus",
+   "value": "Kijk bij een bijdrage aan een open project naar het laatste aangenomen pull request: vorm, melding en toon staan daar letterlijk in",
+   "tags": [
+    "E14"
+   ],
+   "createdAt": 1798073525975,
+   "updatedAt": 1798073525975
+  }
+ ]
+}

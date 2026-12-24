@@ -1,5 +1,5 @@
 {
- "uitleg": "Kat-piloot: begint bij wat misging (beide heupen overgeslagen), korte stukken, eindigt op het hoofd dat kantelt alsof hij het vraagt. Render staat uit: de kap en de jas krijgen daar witte vlakken. Toch erbij: RENDER=2.4. Velden: zie short_n_sjabloon.json.",
+ "uitleg": "Kat-piloot, volgorde en tekst uit keuring-d40-2412.md: begint op het hoofd dat kantelt, dan de benen zonder heupen, eindigt op het losse hoofd. Render staat uit: de kap en de jas krijgen daar witte vlakken. Toch erbij: RENDER=2.4. Velden: zie short_n_sjabloon.json.",
  "figuur": "kat-piloot",
  "fps": 30,
  "overgeslagen": ["Left hip", "Right hip"],
@@ -8,33 +8,33 @@
  "label": {"x": 64, "y": 175},
  "maat": 54,
  "knippen": [
+  {"bron": "buigen", "deel": "nek", "van": 0.0, "duur": 2.5},
   {"bron": "knop", "deel": "dichtbij", "van": 0.0, "duur": 1.8},
-  {"bron": "buigen", "deel": "losse_kop", "van": 0.0, "duur": 2.4, "houd": 0.8},
   {"bron": "begin", "deel": "start", "van": 0.3, "duur": 1.0},
   {"bron": "knop", "deel": "voor_klik", "van": 1.1, "duur": 0.9, "vak": [330, 0, 720], "klik": "klik_rig"},
-  {"bron": "knop", "deel": "resultaat", "van": 0.0, "duur": 1.4},
+  {"bron": "knop", "deel": "resultaat", "van": 0.0, "duur": 1.8},
   {"bron": "buigen", "deel": "knie_buigt", "van": 0.1, "duur": 2.0, "vak": [0, 380, 540]},
   {"bron": "buigen", "deel": "los_draai", "van": 0.2, "duur": 1.6},
-  {"bron": "buigen", "deel": "nek", "van": 0.0, "duur": 2.5}
+  {"bron": "buigen", "deel": "losse_kop", "van": 0.0, "duur": 2.4, "houd": 0.8}
  ],
  "teksten": [
-  {"zin": "it skipped\nboth hips", "van": 0.0, "tot": 1.8, "x": 64, "y": 1370},
-  {"zin": "legs too short\nfor a ball joint there", "van": 1.8, "tot": 4.2, "x": 64, "y": 190},
-  {"zin": "{wacht} later", "van": 6.1, "tot": 7.5, "x": 64, "y": 170},
-  {"zin": "@slot", "van": 11.1, "tot": 13.6, "x": 64, "y": 200}
+  {"zin": "his head moves.\nhis hips don't", "van": 0.0, "tot": 2.5, "x": 64, "y": 200},
+  {"zin": "no room left\nabove the knees", "van": 2.5, "tot": 4.3, "x": 64, "y": 1370},
+  {"zin": "{wacht} later", "van": 6.2, "tot": 8.0, "x": 64, "y": 170},
+  {"zin": "@slot", "van": 11.6, "tot": 14.0, "x": 64, "y": 190}
  ],
  "varianten": {
   "heup": {"slot": "add them by hand\nor leave him?"}
  },
  "plaats": {
-  "titel": "It skipped his hips. Add them or leave him?",
+  "titel": "This cat's legs are too short for hip joints",
   "beschrijving": [
-   "We make this add-on, Click Joints Pro for Blender. On this cat it made the neck, elbows and knees, and skipped both hips because the legs are so short. A script moves the mouse, the camera and the cat; the cuts come from the add-on. We put the colors back on the cut faces and left out {wacht} of waiting.{render} Results vary by model.",
+   "We make this add-on, Click Joints Pro for Blender. On this cat it made five joints: neck, elbows and knees. It skipped both hips because there was no room above the knees, and it made no shoulder joints either. A script moves the mouse, the camera and the cat; the cuts come from the add-on. We put the colors back on the cut faces and left out {wacht} of waiting.{render} Results vary by model.",
    "",
    "Model: Cat Pilot from OpenGameArt (CC0). We modified it: mesh closed, colors changed, cut into parts.",
    "",
    "The add-on: first link on our channel page, or https://dortus.com/yt/?utm_source=yt-hips-kat-piloot&utm_medium=short&utm_campaign=figuren"
   ],
-  "reactie": "Would you add the hips by hand, or is he fine with stiff ones?"
+  "reactie": "The add-on's own note on the hips: \"no room on this 20 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range\". We haven't tried either on him yet."
  }
 }

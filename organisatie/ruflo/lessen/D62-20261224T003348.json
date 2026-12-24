@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D62-20261224T003348",
+   "namespace": "dortus",
+   "value": "Keuring BOOTH: lees ook de BOOTH-regels op policies.pixiv.net (artikel 7, geen handel buiten BOOTH om) en zoek eerst eerdere blinde tests met booth in de naam voor je een hoofdbeeld kiest",
+   "tags": [
+    "D62"
+   ],
+   "createdAt": 1798072430205,
+   "updatedAt": 1798072430205
+  }
+ ]
+}

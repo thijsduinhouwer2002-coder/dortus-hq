@@ -11,10 +11,10 @@
 ## De films (allemaal zonder podium)
 | Lijst | Duur | Opbouw | Zin en vraag | Stand |
 |---|---|---|---|---|
-| tekenpop | 14,6 s | 7 stukken, rustig; leeg hoofd aan begin en eind | no face. draw one or leave him blank? | proef goed |
-| kat-piloot | 13,6 s | 8 stukken; begint bij wat misging, eindigt op het hoofd dat kantelt | it skipped both hips. add them by hand or leave him? | proef goed |
+| tekenpop | 14,6 s | 7 stukken, rustig; leeg hoofd aan begin en eind | 187,558 faces and no face. ten parts now, still no face | proef 2 goed (24 dec) |
+| kat-piloot | 14,0 s | 8 stukken; opent op het kantelende hoofd, eindigt op het losse hoofd | his head moves, his hips don't. add them by hand or leave him? | proef 2 goed (24 dec) |
 | vroid-g-gezicht | 15,1 s | eerste keus van D42; voor en na Make watertight | she had normal eyes before this step | proef goed |
-| vroid-e | 13,5 s | 7 stukken; heup snijdt door de rok | it cut through her skirt. cut skirt or stiff legs? | WACHT op de opname buigen |
+| vroid-e | 11,2 s | 6 stukken; groene lijn, dan Exploded view | looks like it cut her dress. it didn't, still one piece | proef goed (24 dec), tekst niet gekeurd |
 
 ## Wat het script extra weigert (naast alles van short_m)
 Tekst over figuur of paneel (elke 0,4 s gemeten) · overgeslagen gewricht dat de lijst niet noemt · wachttijd die niet in beeld staat of niet klopt (`{wacht}` vult hem uit de opname) · getal in beeld zonder regel in een logboek (`feiten`) · makersnaam die ontbreekt in de beschrijving · opbouw die meer dan 70% op een andere lijst lijkt · figuur dat in de fabriek afviel.
@@ -28,7 +28,7 @@ Tekst over figuur of paneel (elke 0,4 s gemeten) · overgeslagen gewricht dat de
 
 ## Voor de hoofdchat
 - De kat heeft in het podiumbeeld witte vlakken op kap en jas; daarom staat het uit.
-- vroid-e: gezicht heeft witte spikkels in de pony, elleboog een blauw vlak, rekentijd 24 min 45 (gemeten terwijl er meer draaide). Kijk eerst in `los_draai` of de rok echt in delen ligt; zo niet, dan vervalt de zin. Tekstplek is nog een schatting; het script stopt als hij iets bedekt.
+- vroid-e: "it cut through her skirt" is vervallen: in `los_draai` blijft de jurk een stuk met de romp (GEZIEN). Nog zichtbaar: witte spikkels in de pony en blauwe vlakken op de mouw. Rekentijd 24 min 45, gemeten terwijl er meer draaide.
 - vroid-g: het grijs zet ons script, dat staat in de beschrijving. Het gezicht is echt lelijk (zie twijfel van D42).
 - Alle Engelse tekst moet nog apart gekeurd worden. Dat dit meer kijkers geeft, is GOK.
-- D42 heeft voor kat en tekenpop een andere tekst (uitleg in plaats van vraag). Kies per figuur een van de twee, niet allebei plaatsen.
+- Kat en tekenpop hebben sinds 24 dec 01:35 de tekst en volgorde uit `keuring-d40-2412.md`. Bladen: `*-v2-*.jpg`. De versies van D42 niet ook plaatsen.

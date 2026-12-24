@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D52-20261224T005215",
+   "namespace": "dortus",
+   "value": "Bundelt een ander je patch, vergelijk dan eerst met zijn nieuwste bestand; hij kan je wijziging al hebben overgenomen.",
+   "tags": [
+    "D52"
+   ],
+   "createdAt": 1798073537723,
+   "updatedAt": 1798073537723
+  }
+ ]
+}

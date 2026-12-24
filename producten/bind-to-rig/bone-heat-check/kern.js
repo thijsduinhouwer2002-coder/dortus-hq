@@ -8,6 +8,7 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
   const FLT_EPS = 1.1920929e-7;
+  const GRENS = 500000; // driehoeken; daarboven duurt het te lang voor een webpagina
   const LAS = 1e-4; // Merge by Distance, standaardmaat in Blender (meter)
 
   /* ---------- matrices (kolommen, zoals glTF) ---------- */
@@ -46,8 +47,9 @@
 
   /* ---------- lezers: geven {soort, stukken:[{naam, punten, driehoeken, botten}]} ---------- */
   function fout(tekst) { const e = new Error(tekst); e.netjes = true; return e; }
+  function tel(n, max) { if (n > max) throw fout(`This model has more than ${max.toLocaleString("en-US")} triangles, too many for this page. Export only the mesh that fails.`); }
 
-  function leesGLB(buf) {
+  function leesGLB(buf, max) {
     const dv = new DataView(buf);
     if (buf.byteLength < 20 || dv.getUint32(0, true) !== 0x46546c67) throw fout("This is not a binary .glb file.");
     let p = 12, js = null, bin = null;
@@ -61,6 +63,14 @@
     if (!js) throw fout("No model found in this .glb file.");
     const eis = js.extensionsRequired || [];
     if (eis.some((e) => /draco|meshopt/i.test(e))) throw fout("This .glb is compressed. Open it in Blender and export it again with compression off.");
+
+    // tellen voor het rekenen, uit de koptekst van het bestand
+    let som = 0;
+    for (const n of js.nodes || []) if (n.mesh !== undefined) for (const pr of js.meshes[n.mesh].primitives) {
+      const a = js.accessors[pr.indices !== undefined ? pr.indices : pr.attributes.POSITION], modus = pr.mode === undefined ? 4 : pr.mode;
+      if (a && modus > 3) som += modus === 4 ? a.count / 3 : a.count - 2;
+    }
+    tel(som, max);
 
     const MAAT = { 5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4 }, NC = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 };
     const DEEL = { 5120: 127, 5121: 255, 5122: 32767, 5123: 65535 };
@@ -111,8 +121,8 @@
         if (q >= 0) info.get(q).k.push(j); else wortels.push(j);
       });
       // Schaal van bindruimte naar meters in de scene
-      let s = 1;
-      for (const [j, ib] of skinIbm[si]) { const d = Math.cbrt(Math.abs(det3(maal(wm(j), ib)))); if (d > 1e-9 && isFinite(d)) { s = d; break; } }
+      let s = 1, spiegel = false;
+      for (const [j, ib] of skinIbm[si]) { const d = Math.cbrt(det3(maal(wm(j), ib))); if (Math.abs(d) > 1e-9 && isFinite(d)) { s = Math.abs(d); spiegel = d < 0; break; } }
       const uit = [];
       const kol = (m, c) => { const l = Math.hypot(m[c * 4], m[c * 4 + 1], m[c * 4 + 2]) || 1; return [m[c * 4] / l, m[c * 4 + 1] / l, m[c * 4 + 2] / l]; };
       // Eindpunt van een bot: zoals Blenders import "Temperance" (glTF bewaart alleen het begin)
@@ -132,7 +142,8 @@
         o.k.forEach((c) => loop(c, a, L));
       };
       wortels.forEach((j) => loop(j, null, null));
-      return { botten: uit, schaal: s };
+      if (spiegel) for (const b of uit) { b.a[0] *= -1; b.b[0] *= -1; }
+      return { botten: uit, schaal: s, spiegel };
     }
 
     const stukken = [];
@@ -156,81 +167,113 @@
         else for (let k = 1; k + 1 < nIx; k++) tri(pk(0), pk(k), pk(k + 1));
       }
       if (!T.length) return;
-      let bt = null;
+      let bt = null, spiegel = false;
       if (n.skin !== undefined) {
         const b = botten(n.skin);
-        for (let k = 0; k < P.length; k++) P[k] *= b.schaal;
+        spiegel = b.spiegel;
+        for (let k = 0; k < P.length; k++) P[k] *= spiegel && k % 3 === 0 ? -b.schaal : b.schaal;
         bt = b.botten.length ? b.botten : null;
       } else {
         const m = wm(ni);
+        spiegel = det3(m) < 0;
         for (let k = 0; k < P.length; k += 3) {
           const x = P[k], y = P[k + 1], z = P[k + 2];
           for (let c = 0; c < 3; c++) P[k + c] = m[c] * x + m[4 + c] * y + m[8 + c] * z + m[12 + c];
         }
       }
-      stukken.push({ naam: n.name || mesh.name || "mesh " + (stukken.length + 1), punten: Float64Array.from(P), driehoeken: Int32Array.from(T), botten: bt });
+      stukken.push({ naam: n.name || mesh.name || "mesh " + (stukken.length + 1), punten: Float64Array.from(P), driehoeken: Int32Array.from(T), botten: bt, spiegel });
     });
     return { soort: "glb", stukken };
   }
 
-  function leesOBJ(tekst) {
+  function* regels(tekst) { // regel voor regel, zodat een groot bestand niet twee keer in het geheugen staat
+    let rest = "";
+    for (let a = 0; a < tekst.length;) {
+      let b = tekst.indexOf("\n", a); if (b < 0) b = tekst.length;
+      const rij = rest + tekst.slice(a, b).trimEnd();
+      a = b + 1;
+      if (rij.endsWith("\\")) { rest = rij.slice(0, -1) + " "; continue; }
+      rest = ""; yield rij;
+    }
+    if (rest) yield rest;
+  }
+  function leesOBJ(tekst, max) {
     const v = [], stukken = [];
-    let nu = null;
+    let nu = null, som = 0;
     const nieuw = (naam) => { nu = { naam, P: [], T: [], nr: new Map() }; stukken.push(nu); };
-    for (const rij of tekst.replace(/\\\r?\n/g, " ").split(/\r?\n/)) {
+    for (const rij of regels(tekst)) {
       const d = rij.trim().split(/\s+/);
       if (d[0] === "v") v.push(+d[1], +d[2], +d[3]);
       else if (d[0] === "o") nieuw(d.slice(1).join(" ") || "object");
       else if (d[0] === "f") {
         if (!nu) nieuw("object");
         const h = d.slice(1).map((s) => { let i = parseInt(s, 10); i = i < 0 ? v.length / 3 + i : i - 1; let q = nu.nr.get(i); if (q === undefined) { q = nu.P.length / 3; nu.nr.set(i, q); nu.P.push(v[i * 3], v[i * 3 + 1], v[i * 3 + 2]); } return q; });
+        tel((som += Math.max(0, h.length - 2)), max);
         for (let k = 1; k + 1 < h.length; k++) if (h[0] !== h[k] && h[k] !== h[k + 1] && h[0] !== h[k + 1]) nu.T.push(h[0], h[k], h[k + 1]);
       }
     }
     return { soort: "obj", stukken: stukken.filter((s) => s.T.length).map((s) => ({ naam: s.naam, punten: Float64Array.from(s.P), driehoeken: Int32Array.from(s.T), botten: null })) };
   }
 
-  function leesSTL(buf) {
-    const dv = new DataView(buf), n = buf.byteLength >= 84 ? dv.getUint32(80, true) : -1, P = [], T = [], nr = new Map();
-    const punt = (x, y, z) => { const s = x + "," + y + "," + z; let q = nr.get(s); if (q === undefined) { q = P.length / 3; nr.set(s, q); P.push(x, y, z); } return q; };
+  function leesSTL(buf, max) {
+    const KAPOT = "This .stl file is damaged or cut off. Try exporting it again.";
+    const dv = new DataView(buf), n = buf.byteLength >= 84 ? dv.getUint32(80, true) : -1, P = [], T = [], samen = tabel(buf.byteLength / 100);
+    const punt = (x, y, z) => { let q = samen.zoek(x, y, z, (k) => P[k * 3] === x && P[k * 3 + 1] === y && P[k * 3 + 2] === z); if (q < 0) { q = P.length / 3; samen.zet(x, y, z, q); P.push(x, y, z); } return q; };
     const tri = (a, b, c) => { if (a !== b && b !== c && a !== c) T.push(a, b, c); };
     if (n >= 0 && 84 + n * 50 === buf.byteLength) {
+      tel(n, max);
       for (let i = 0, p = 96; i < n; i++, p += 50) {
         const g = [];
         for (let k = 0; k < 3; k++) g.push(punt(dv.getFloat32(p + k * 12, true), dv.getFloat32(p + k * 12 + 4, true), dv.getFloat32(p + k * 12 + 8, true)));
         tri(...g);
       }
     } else {
-      let g = [];
-      for (const m of new TextDecoder().decode(buf).matchAll(/vertex\s+(\S+)\s+(\S+)\s+(\S+)/g)) { g.push(punt(+m[1], +m[2], +m[3])); if (g.length === 3) { tri(...g); g = []; } }
+      if (!/^\s*solid/i.test(new TextDecoder().decode(new Uint8Array(buf, 0, Math.min(buf.byteLength, 200))))) throw fout(KAPOT);
+      let g = [], som = 0, einde = false;
+      for (const rij of regels(new TextDecoder().decode(buf))) {
+        const d = rij.trim().split(/\s+/), w = d[0].toLowerCase();
+        if (w === "vertex") { if (d.length < 4 || g.length === 3) throw fout(KAPOT); g.push(punt(+d[1], +d[2], +d[3])); }
+        else if (w === "endfacet") { if (g.length !== 3) throw fout(KAPOT); tel(++som, max); tri(...g); g = []; }
+        else if (w === "endsolid") einde = true;
+        else if (w === "facet" && g.length) throw fout(KAPOT);
+      }
+      if (g.length || !einde) throw fout(KAPOT);
     }
     return { soort: "stl", stukken: T.length ? [{ naam: "STL", punten: Float64Array.from(P), driehoeken: Int32Array.from(T), botten: null }] : [] };
   }
 
-  function lees(naam, buf) {
-    const e = naam.toLowerCase().split(".").pop();
-    const m = e === "glb" || e === "vrm" ? leesGLB(buf) : e === "obj" ? leesOBJ(new TextDecoder().decode(buf)) : e === "stl" ? leesSTL(buf) : null;
-    if (!m) throw fout("Please use a .glb, .obj or .stl file.");
+  function lees(naam, buf, max) {
+    const e = naam.toLowerCase().split(".").pop(), g = max || GRENS;
+    const m = e === "glb" || e === "vrm" ? leesGLB(buf, g) : e === "obj" ? leesOBJ(new TextDecoder().decode(buf), g) : e === "stl" ? leesSTL(buf, g) : null;
+    if (!m) throw fout("Please use a .glb, .obj or .stl file." + (e === "fbx" || e === "blend" ? " Open it in Blender and choose File > Export > glTF 2.0." : ""));
     if (!m.stukken.length) throw fout("No faces found in this file.");
     for (const s of m.stukken) for (const x of s.punten) if (!isFinite(x)) throw fout("The file contains broken coordinates. Try exporting it again.");
     return m;
   }
 
   /* ---------- gereedschap voor meshes ---------- */
+  function tabel(verwacht) { // vakkentabel op drie getallen, zonder tekstsleutels (scheelt veel geheugen)
+    let m = 1024; while (m < verwacht) m *= 2;
+    const kop = new Int32Array(m).fill(-1), volg = [], f = new Float64Array(1), u = new Uint32Array(f.buffer);
+    const vak = (x, y, z) => { let h = 17; for (const v of [x, y, z]) { f[0] = v + 0; h = Math.imul(h ^ u[0], 0x9e3779b1); h = Math.imul(h ^ (h >>> 15) ^ u[1], 0x85ebca6b); h ^= h >>> 13; } return (h >>> 0) & (m - 1); };
+    return {
+      zoek(x, y, z, past) { for (let k = kop[vak(x, y, z)]; k >= 0; k = volg[k]) if (past(k)) return k; return -1; },
+      zet(x, y, z, k) { const v = vak(x, y, z); volg[k] = kop[v]; kop[v] = k; },
+    };
+  }
   function las(s, maat) { // Merge by Distance, via een raster met buurvakjes
-    const P = s.punten, n = P.length / 3, vak = new Map(), naar = new Int32Array(n), Q = [];
+    const P = s.punten, n = P.length / 3, raster = tabel(n), naar = new Int32Array(n), Q = [];
     for (let i = 0; i < n; i++) {
-      const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2], g = [x, y, z].map((c) => Math.floor(c / maat));
+      const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2], gx = Math.floor(x / maat), gy = Math.floor(y / maat), gz = Math.floor(z / maat);
+      const past = (k) => Math.hypot(Q[k * 3] - x, Q[k * 3 + 1] - y, Q[k * 3 + 2] - z) <= maat;
       let q = -1;
-      for (let a = -1; a < 2 && q < 0; a++) for (let b = -1; b < 2 && q < 0; b++) for (let c = -1; c < 2 && q < 0; c++)
-        for (const k of vak.get((g[0] + a) + "," + (g[1] + b) + "," + (g[2] + c)) || [])
-          if (Math.hypot(Q[k * 3] - x, Q[k * 3 + 1] - y, Q[k * 3 + 2] - z) <= maat) { q = k; break; }
-      if (q < 0) { q = Q.length / 3; Q.push(x, y, z); const s2 = g.join(","); vak.has(s2) ? vak.get(s2).push(q) : vak.set(s2, [q]); }
+      for (let a = -1; a < 2 && q < 0; a++) for (let b = -1; b < 2 && q < 0; b++) for (let c = -1; c < 2 && q < 0; c++) q = raster.zoek(gx + a, gy + b, gz + c, past);
+      if (q < 0) { q = Q.length / 3; Q.push(x, y, z); raster.zet(gx, gy, gz, q); }
       naar[i] = q;
     }
     const T = [], D = s.driehoeken;
     for (let t = 0; t < D.length; t += 3) { const a = naar[D[t]], b = naar[D[t + 1]], c = naar[D[t + 2]]; if (a !== b && b !== c && a !== c) T.push(a, b, c); }
-    return { naam: s.naam, punten: Float64Array.from(Q), driehoeken: Int32Array.from(T), botten: s.botten, gelast: n - Q.length / 3 };
+    return { naam: s.naam, punten: Float64Array.from(Q), driehoeken: Int32Array.from(T), botten: s.botten, spiegel: s.spiegel, gelast: n - Q.length / 3 };
   }
   function unie(n) {
     const o = new Int32Array(n).map((_, i) => i);
@@ -261,19 +304,23 @@
     return { F, A, V };
   }
   function boom(s) { // BVH over de driehoeken
-    const P = s.punten, D = s.driehoeken, m = D.length / 3, ix = new Int32Array(m).map((_, i) => i), M = new Float64Array(m * 3), K = [];
+    const P = s.punten, D = s.driehoeken, m = D.length / 3, ix = new Int32Array(m).map((_, i) => i), M = new Float64Array(m * 3);
+    const KB = new Float64Array(Math.max(1, m) * 6), KI = new Int32Array(Math.max(1, m) * 4); // per knoop: doos (lo, hi) en links, rechts, van, tot
+    let nK = 0;
     for (let t = 0; t < m; t++) for (let k = 0; k < 3; k++) M[t * 3 + k] = P[D[t * 3] * 3 + k] + P[D[t * 3 + 1] * 3 + k] + P[D[t * 3 + 2] * 3 + k];
     const bouw = (a, b) => {
-      const kn = { lo: [1 / 0, 1 / 0, 1 / 0], hi: [-1 / 0, -1 / 0, -1 / 0], l: -1, r: -1, a, b }, id = K.push(kn) - 1, ml = [1 / 0, 1 / 0, 1 / 0], mh = [-1 / 0, -1 / 0, -1 / 0];
+      const id = nK++, o = id * 6, ml = [1 / 0, 1 / 0, 1 / 0], mh = [-1 / 0, -1 / 0, -1 / 0];
+      for (let k = 0; k < 3; k++) { KB[o + k] = 1 / 0; KB[o + 3 + k] = -1 / 0; }
+      KI[id * 4] = KI[id * 4 + 1] = -1; KI[id * 4 + 2] = a; KI[id * 4 + 3] = b;
       for (let i = a; i < b; i++) for (let k = 0; k < 3; k++) {
         const c = M[ix[i] * 3 + k]; if (c < ml[k]) ml[k] = c; if (c > mh[k]) mh[k] = c;
-        for (let h = 0; h < 3; h++) { const x = P[D[ix[i] * 3 + h] * 3 + k]; if (x < kn.lo[k]) kn.lo[k] = x; if (x > kn.hi[k]) kn.hi[k] = x; }
+        for (let h = 0; h < 3; h++) { const x = P[D[ix[i] * 3 + h] * 3 + k]; if (x < KB[o + k]) KB[o + k] = x; if (x > KB[o + 3 + k]) KB[o + 3 + k] = x; }
       }
       if (b - a > 4) {
         const g = [0, 1, 2].map((k) => mh[k] - ml[k]), as = g.indexOf(Math.max(...g));
         ix.subarray(a, b).sort((p, q) => M[p * 3 + as] - M[q * 3 + as]);
         const h = (a + b) >> 1;
-        kn.l = bouw(a, h); kn.r = bouw(h, b);
+        KI[id * 4] = bouw(a, h); KI[id * 4 + 1] = bouw(h, b);
       }
       return id;
     };
@@ -283,17 +330,17 @@
       if (!m) return false;
       const st = [0];
       while (st.length) {
-        const kn = K[st.pop()];
+        const id = st.pop(), kb = id * 6;
         let t0 = 0, t1 = max;
         for (let k = 0; k < 3 && t0 <= t1; k++) {
-          if (Math.abs(d[k]) < 1e-15) { if (o[k] < kn.lo[k] || o[k] > kn.hi[k]) t0 = 1 / 0; continue; }
-          let x = (kn.lo[k] - o[k]) / d[k], y = (kn.hi[k] - o[k]) / d[k];
+          if (Math.abs(d[k]) < 1e-15) { if (o[k] < KB[kb + k] || o[k] > KB[kb + 3 + k]) t0 = 1 / 0; continue; }
+          let x = (KB[kb + k] - o[k]) / d[k], y = (KB[kb + 3 + k] - o[k]) / d[k];
           if (x > y) { const w = x; x = y; y = w; }
           if (x > t0) t0 = x; if (y < t1) t1 = y;
         }
         if (t0 > t1 + 1e-12) continue;
-        if (kn.l >= 0) { st.push(kn.l, kn.r); continue; }
-        for (let i = kn.a; i < kn.b; i++) {
+        if (KI[id * 4] >= 0) { st.push(KI[id * 4], KI[id * 4 + 1]); continue; }
+        for (let i = KI[id * 4 + 2]; i < KI[id * 4 + 3]; i++) {
           const t = ix[i], a = D[t * 3] * 3, b = D[t * 3 + 1] * 3, c = D[t * 3 + 2] * 3;
           const e1x = P[b] - P[a], e1y = P[b + 1] - P[a + 1], e1z = P[b + 2] - P[a + 2], e2x = P[c] - P[a], e2y = P[c + 1] - P[a + 1], e2z = P[c + 2] - P[a + 2];
           const px = d[1] * e2z - d[2] * e2y, py = d[2] * e2x - d[0] * e2z, pz = d[0] * e2y - d[1] * e2x, det = e1x * px + e1y * py + e1z * pz;
@@ -380,24 +427,29 @@
     return uit.filter((x) => x.T.length).map((x) => ({ naam: s.naam, punten: Float64Array.from(x.P), driehoeken: Int32Array.from(x.T), botten: s.botten }));
   }
   function randen(s) { // op de gelaste mesh
-    const D = s.driehoeken, n = s.punten.length / 3, R = new Map(), L = delen(s), N = normalen(s), vol = new Float64Array(L.aantal), open = new Int32Array(L.aantal), alle = new Int32Array(L.aantal), P = s.punten;
-    let nul = 0, dubbel = 0;
-    const vlak = new Set();
+    const D = s.driehoeken, m = D.length / 3, n = s.punten.length / 3, L = delen(s), N = normalen(s), vol = new Float64Array(L.aantal), open = new Int32Array(L.aantal), alle = new Int32Array(L.aantal), P = s.punten;
+    // vlakken en randen in lijstjes per laagste punt
+    const vk = new Int32Array(n).fill(-1), vv = new Int32Array(m), rk = new Int32Array(n).fill(-1), rv = new Int32Array(m * 3), rb = new Int32Array(m * 3), rn = new Int32Array(m * 3), rr = new Int32Array(m * 3);
+    let nul = 0, dubbel = 0, nR = 0;
+    const zelfde = (t, u) => { for (let i = 0; i < 3; i++) { const p = D[u + i]; if (D[t] !== p && D[t + 1] !== p && D[t + 2] !== p) return false; } return true; };
     for (let t = 0; t < D.length; t += 3) {
-      const h = [D[t], D[t + 1], D[t + 2]];
       if (N.A[t / 3] <= FLT_EPS * 1e-3) nul++;
-      const sl = h.slice().sort((a, b) => a - b).join(",");
-      vlak.has(sl) ? dubbel++ : vlak.add(sl);
+      const laag = Math.min(D[t], D[t + 1], D[t + 2]);
+      let q = vk[laag];
+      while (q >= 0 && !zelfde(t, q * 3)) q = vv[q];
+      if (q >= 0) dubbel++; else { vv[t / 3] = vk[laag]; vk[laag] = t / 3; }
       for (let k = 0; k < 3; k++) {
-        const a = h[k], b = h[(k + 1) % 3], key = Math.min(a, b) * n + Math.max(a, b);
-        let r = R.get(key); if (!r) R.set(key, (r = [0, 0, a]));
-        r[0]++; r[1] += a < b ? 1 : -1;
+        const a = D[t + k], b = D[t + (k + 1) % 3], lo = Math.min(a, b), hi = Math.max(a, b);
+        let e = rk[lo];
+        while (e >= 0 && rb[e] !== hi) e = rv[e];
+        if (e < 0) { e = nR++; rb[e] = hi; rv[e] = rk[lo]; rk[lo] = e; }
+        rn[e]++; rr[e] += a < b ? 1 : -1;
       }
-      const [a, b, c] = h.map((i) => i * 3);
-      vol[L.van[h[0]]] += (P[a] * (P[b + 1] * P[c + 2] - P[b + 2] * P[c + 1]) - P[a + 1] * (P[b] * P[c + 2] - P[b + 2] * P[c]) + P[a + 2] * (P[b] * P[c + 1] - P[b + 1] * P[c])) / 6;
+      const a = D[t] * 3, b = D[t + 1] * 3, c = D[t + 2] * 3;
+      vol[L.van[D[t]]] += (P[a] * (P[b + 1] * P[c + 2] - P[b + 2] * P[c + 1]) - P[a + 1] * (P[b] * P[c + 2] - P[b + 2] * P[c]) + P[a + 2] * (P[b] * P[c + 1] - P[b + 1] * P[c])) / 6;
     }
     let nOpen = 0, veel = 0, tegen = 0;
-    R.forEach((r) => { const l = L.van[r[2]]; alle[l]++; if (r[0] === 1) { nOpen++; open[l]++; } else if (r[0] > 2) veel++; else if (r[1] !== 0) tegen++; });
+    for (let e = 0; e < nR; e++) { const l = L.van[rb[e]]; alle[l]++; if (rn[e] === 1) { nOpen++; open[l]++; } else if (rn[e] > 2) veel++; else if (rr[e] !== 0) tegen++; }
     let binnen = 0, dicht = 0; // binnenstebuiten is alleen te zeggen bij een dicht deel
     vol.forEach((v, l) => { if (alle[l] && !open[l]) { dicht++; if (v < 0) binnen++; } });
     return { open: nOpen, veel, tegen, nul, dubbel, binnen, delen: L.aantal, dicht };
@@ -409,21 +461,25 @@
     for (const s of model.stukken) for (let i = 0; i < s.punten.length; i++) { const k = i % 3; if (s.punten[i] < lo[k]) lo[k] = s.punten[i]; if (s.punten[i] > hi[k]) hi[k] = s.punten[i]; }
     const maat = Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]);
     const rig = !zonder && model.stukken.some((s) => s.botten);
-    const uit = { soort: model.soort, maat, rig, punten: 0, driehoeken: 0, stukken: [] };
+    const uit = { soort: model.soort, maat, rig, over: [], punten: 0, driehoeken: 0, stukken: [] };
     const lasmaat = Math.min(LAS, maat * 1e-3) || LAS; // bij een piepklein model niet het hele model samenvoegen
     for (const bron of model.stukken) {
-      if (model.stukken.some((s) => s.botten) && !bron.botten) continue; // hangt niet aan het skelet
+      if (model.stukken.some((s) => s.botten) && !bron.botten) { uit.over.push(bron.naam); continue; } // hangt niet aan het skelet: melden, niet stil overslaan
       const s = zonder ? Object.assign({}, bron, { botten: null }) : bron, g = las(s, lasmaat), losse = splits(s);
-      const r = { naam: s.naam, punten: s.punten.length / 3, driehoeken: s.driehoeken.length / 3, botten: s.botten ? s.botten.length : 0, delen: losse.length, dubbel: g.gelast, randen: randen(g) };
+      const r = { naam: s.naam, punten: s.punten.length / 3, driehoeken: s.driehoeken.length / 3, botten: s.botten ? s.botten.length : 0, delen: losse.length, dubbel: g.gelast, spiegel: !!s.spiegel, randen: randen(g) };
       r.blind = blind(s, maat);
       r.blindGelast = g.gelast ? blind(g, maat) : r.blind;
       r.blindGesplitst = 0; // delen die ook los nog geen bot zien (alleen zinvol met botten)
-      if (s.botten) for (const d of losse) r.blindGesplitst += blind(d, maat).delen ? 1 : 0;
+      r.blindGelastGesplitst = 0; // hetzelfde na samenvoegen
+      if (s.botten) {
+        for (const d of losse) r.blindGesplitst += blind(d, maat).delen ? 1 : 0;
+        if (g.gelast) for (const d of splits(g)) r.blindGelastGesplitst += blind(d, maat).delen ? 1 : 0; else r.blindGelastGesplitst = r.blindGesplitst;
+      }
       r.beeld = { punten: s.punten, puntenGelast: g.punten };
       uit.punten += r.punten; uit.driehoeken += r.driehoeken;
       uit.stukken.push(r);
     }
     return uit;
   }
-  return { lees, controleer, las, delen, LAS };
+  return { lees, controleer, las, delen, LAS, GRENS };
 });

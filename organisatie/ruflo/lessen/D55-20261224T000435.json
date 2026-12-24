@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D55-20261224T000435",
+   "namespace": "dortus",
+   "value": "Keur een check ook op wat hij stil overslaat en op elk vinkje dat de uitslag omdraait",
+   "tags": [
+    "D55"
+   ],
+   "createdAt": 1798070677792,
+   "updatedAt": 1798070677792
+  }
+ ]
+}

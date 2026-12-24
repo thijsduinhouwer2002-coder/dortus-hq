@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D60-20261224T003327",
+   "namespace": "dortus",
+   "value": "Japanse media: tiplijn staat op de contactpagina; metacul-frontier.com heeft een open zoekfunctie (rest_route) voor bewijsartikelen, WebSearch vond die niet. Eerst robots.txt.",
+   "tags": [
+    "D60"
+   ],
+   "createdAt": 1798072410197,
+   "updatedAt": 1798072410197
+  }
+ ]
+}

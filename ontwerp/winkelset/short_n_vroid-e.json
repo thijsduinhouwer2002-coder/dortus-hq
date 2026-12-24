@@ -1,36 +1,35 @@
 {
- "uitleg": "VRoid E, KLAARGEZET op 23 dec 23:25, begin en buigen waren er toen nog niet. Idee: de heup snijdt dwars door de rok (groene lijn, GEZIEN in knop). Eerst PROEF draaien zodra de opnames er zijn en in los_draai nakijken of de rok echt in delen ligt; zo niet, dan klopt 'it cut through her skirt' niet en vervalt deze lijst. Velden: zie short_n_sjabloon.json.",
+ "uitleg": "VRoid E. De oude zin 'it cut through her skirt' is vervallen: in los_draai (GEZIEN 24 dec) blijft de jurk een stuk met de romp en komen de benen er onderuit. De groene lijn lijkt alleen op een snede, en daar gaat de film nu over. Velden: zie short_n_sjabloon.json.",
  "figuur": "vroid-e",
  "fps": 30,
  "overgeslagen": [],
  "plank_s": 0,
  "maat": 54,
  "knippen": [
-  {"bron": "knop", "deel": "groot", "van": 0.0, "duur": 1.8, "houd": 0.6},
-  {"bron": "begin", "deel": "start", "van": 0.1, "duur": 2.2},
-  {"bron": "knop", "deel": "voor_klik", "van": 1.0, "duur": 1.0, "vak": [330, 0, 720], "klik": "klik_rig"},
+  {"bron": "buigen", "deel": "geheel", "van": 0.0, "duur": 2.3},
+  {"bron": "begin", "deel": "start", "van": 0.1, "duur": 1.8},
+  {"bron": "knop", "deel": "voor_klik", "van": 1.05, "duur": 0.9, "vak": [330, 0, 720], "klik": "klik_rig"},
   {"bron": "knop", "deel": "resultaat", "van": 0.0, "duur": 1.9},
   {"bron": "buigen", "deel": "naar_los", "van": 0.8, "duur": 1.4, "vak": [200, 0, 864], "klik": "klik_los", "sprong_ok": true},
-  {"bron": "buigen", "deel": "los_draai", "van": 0.0, "duur": 2.9},
-  {"bron": "buigen", "deel": "geheel", "van": 0.0, "duur": 2.3}
+  {"bron": "buigen", "deel": "los_draai", "van": 0.0, "duur": 2.9}
  ],
  "teksten": [
-  {"zin": "it cut\nthrough\nher skirt", "van": 0.0, "tot": 1.8, "x": 64, "y": 1240},
+  {"zin": "@open", "van": 0.0, "tot": 2.3, "x": 64, "y": 1230},
   {"zin": "{wacht} later", "van": 5.0, "tot": 6.9, "x": 64, "y": 170},
-  {"zin": "@slot", "van": 11.2, "tot": 13.5, "x": 64, "y": 1240}
+  {"zin": "@slot", "van": 8.5, "tot": 11.2, "x": 64, "y": 1230}
  ],
  "varianten": {
-  "rok": {"slot": "cut skirt\nor\nstiff legs?"}
+  "jurk": {"open": "looks like\nit cut\nher dress", "slot": "it didn't.\nstill one\npiece"}
  },
  "plaats": {
-  "titel": "Cut the skirt or keep her legs stiff?",
+  "titel": "That green line on her dress is not a cut",
   "beschrijving": [
-   "We make this add-on, Click Joints Pro for Blender. It cut this anime character into {delen} parts with joints in between. The hip joint also goes through the skirt. A script moves the mouse, the camera and the figure; the cuts come from the add-on. We put the colors back on the cut faces and left out {wacht} of waiting.{render} Results vary by model.",
+   "We make this add-on, Click Joints Pro for Blender. It cut this anime character into {delen} parts with joints in between. The green line on the dress looks like a cut, but the dress stays in one piece with the body and the legs come out from under it. Green is the add-on's fit color. A script moves the mouse, the camera and the figure; the cuts come from the add-on. We put the colors back on the cut faces and left out {wacht} of waiting.{render} Results vary by model.",
    "",
    "Model: VRoid AvatarSample_E, listed as CC0 on OpenGameArt. We modified it: mesh closed, colors changed, cut into parts.",
    "",
-   "The add-on: first link on our channel page, or https://dortus.com/yt/?utm_source=yt-skirt-vroid-e&utm_medium=short&utm_campaign=figuren"
+   "The add-on: first link on our channel page, or https://dortus.com/yt/?utm_source=yt-dress-vroid-e&utm_medium=short&utm_campaign=figuren"
   ],
-  "reactie": "Cut the skirt, or leave it whole and give up the hips?"
+  "reactie": "Her hips are hinges, hidden under the dress. We haven't checked how far the legs swing before they touch it."
  }
 }

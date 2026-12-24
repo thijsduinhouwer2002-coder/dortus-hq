@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D63-20261224T005209",
+   "namespace": "dortus",
+   "value": "Maze Gift: andere speling geeft ander doolhof, dus altijd beide delen opnieuw printen; oude 100 en 200 euro zijn 82 mm hoog",
+   "tags": [
+    "D63"
+   ],
+   "createdAt": 1798073531459,
+   "updatedAt": 1798073531459
+  }
+ ]
+}
