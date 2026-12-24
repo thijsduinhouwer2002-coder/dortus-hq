@@ -23,6 +23,9 @@ Het origineel blijft verborgen in het bestand staan. Remove Zipper haalt het ter
 ## Wat het niet goed kan
 - Hele dunne delen, zoals een lampenvoet of stok: de rits wordt heel klein (er komt een melding).
 - Modellen van veel losse of platte stukjes: het werkt, maar ziet er rommeliger uit.
+- Delen die elkaar alleen raken: soms gaat maar één deel open en zie je scherven. Teken de lijn op één deel, of zet er eerst een Remesh modifier op (Voxel, kleine Voxel Size).
+- Plotselinge overgangen, zoals een smalle flessenhals. Losse delen op een skelet.
+- Van 91 geprobeerde modellen in Blender 5.3 waren er 53 goed en 38 matig, 0 fout, 0 vastlopers (oordeel met het oog, versie 0.9.8, twee ervan met 0.9.7).
 - Doekberekening en shape keys staan stil zoals ze waren toen de rits erop ging.
 - Rechtstreeks naar GLB of FBX: zonder tandjes. Eerst Copy as Plain Mesh, en dat is één stilstaande houding.
 - Zware scans: ongeveer 10 tot 20 seconden bij 100.000 vlakjes, een minuut bij 500.000.
