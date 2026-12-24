@@ -1,0 +1,22 @@
+Pick your printer. Click once. Every part fits your bed.
+
+Press Split to fit and Click Cuts plans every cut for you, so each part fits your bed, with pins, pin holes and an engraved part number on the cut faces where they fit. Click Cuts then checks every part: green when it fits, is watertight and has enough wall around its holes, or orange or red with the reason. Set Colors to Check to see it on the model. Print the small fit test block first to find the clearance for your printer.
+
+Helmets, masks and armor: where a wall is too thin for a pin hole, Click Cuts adds a small boss on the inside of the wall, so the outside stays clean. On our 330 mm test helmet, 10 of 12 joints got pins with a 3 mm wall, and 6 of 12 with a 2 mm wall. Magnets and rods did not fit in the 3 mm wall. Helmet or armor without a wall (one layer of faces)? Give it a wall first with a Solidify modifier, and apply it. Otherwise Click Cuts may close the openings, and the helmet comes out solid instead of hollow.
+
+Made for busts, cosplay helmets and props, terrain and statues that are too big for one print.
+
+- Split to fit: one button cuts the selected model into parts that fit your printer bed, with pins, pin holes and part numbers where they fit.
+- Your printer: 9 printers with their usable bed size, or type your own size.
+- Fit test: print one small block with your own pin at four clearances, pick the one that fits, and Click Cuts keeps it for that printer and material.
+- Draw cut: after a split, click a part, click Draw cut and drag a line where you want an extra cut, for example at the shoulder. The part that comes off lights up before you cut.
+- Check: every part is green (fits, watertight, enough wall around the holes), orange or red, with the reason. Look at each part yourself, too: on 15 of our 23 test models at least one part came out as two or more loose bits, and Click Cuts does not warn about this.
+- Pins, magnets or rods: printed pins with your own clearance. Or switch Joint to Magnets (5x2, 6x2, 6x3, 8x3 or 10x3 mm) or Rods (a metal rod, wooden dowel or carbon tube you buy). Where a face is too small, it tells you to glue that joint. Magnets and rods are not included.
+- Glue in number order: each next part fits onto one you already have.
+- Lay parts flat: on export, every part is turned so a cut face lies on the bed, if it still fits your printer. On by default.
+- Make watertight when the model has holes, on a copy.
+- Export all parts and pins as STL in millimeters. Wrong unit is caught at once, with Convert to mm.
+
+Blender 4.5 and newer. Do not use it in Blender 4.2 to 4.4: there it can lose pieces of a model that is made of overlapping parts, and the panel can still say "all fit the bed". The models that lost pieces there came out complete in 4.5 and 5.3. A newer Blender is free and installs next to your old one. Still look at every part before you print. In any version, open surfaces without thickness, such as a cape or a helmet shell, can disappear. On Linux, get Blender from blender.org. The version from Ubuntu's own packages does not cut properly.
+
+Where to find it: press N in the 3D viewport and open the Click Cuts tab, or right-click your model and choose Split to fit (Click Cuts).

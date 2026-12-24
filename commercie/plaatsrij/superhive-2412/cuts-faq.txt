@@ -1,0 +1,71 @@
+Which Blender versions does it work with?
+4.5 and newer, as an extension. Do not use it in Blender 4.2 to 4.4: there it can lose pieces of a model that is made of overlapping parts, and the panel can still say "all fit the bed". The models that lost pieces there came out complete in 4.5 and 5.3. A newer Blender is free and installs next to your old one. Did you split a model in an older Blender? Split it again in 4.5 or newer before you print. Still look at every part before you print. In any version, open surfaces without thickness, such as a cape or a helmet shell, can disappear. On Linux, get Blender from blender.org. The version from Ubuntu's own packages does not cut properly.
+
+How do I install it?
+Drag click_cuts-1.1.21.zip into the Blender window and confirm. Do not unzip it. Or go to Edit > Preferences > Get Extensions, open the drop-down menu at the top right, choose Install from Disk and pick the zip. Then press N in the 3D viewport and open the Click Cuts tab, or click your model, right-click it and choose Split to fit.
+
+The install failed or I got a folder instead of a zip. What now?
+Safari on a Mac can unzip downloads by itself, and Blender cannot install a folder. Download it again with another browser, such as Chrome or Firefox, and drag the zip into Blender without opening it. Also check your Blender version: click the Blender logo at the top left, then About Blender. Use Blender 4.5 or newer. In versions before 4.2, Click Cuts does not install at all. Still stuck? Send a message through the store with your Blender version and a screenshot of the error.
+
+Why not just use my slicer's cut tool?
+With a slicer's cut tool you usually place each cut and connector yourself. Click Cuts plans all the cuts so every part fits your bed, checks each part (green fits, orange or red tells you why), numbers the parts, and uses the clearance from your own fit test print.
+
+Which connectors?
+Printed pins (round, or a D-pin with one flat side where a face only has room for one pin, so the part cannot spin), holes for disc magnets (5x2, 6x2, 6x3, 8x3 or 10x3 mm; you buy the magnets), or holes for a rod you buy (metal rod, wooden dowel or carbon tube, any diameter from 2 to 20 mm). Magnet and rod holes get your clearance on the diameter and 0.3 mm extra depth for glue. No dovetails or snap keys.
+
+How do I glue the magnets?
+Glue the magnets with matching poles: stick a magnet to the one already glued before you press it in.
+
+My pins are too loose or too tight. What do I do?
+Print the fit test first (More settings, step 3, Make fit test): one small block with your own pin at four clearances. Click the clearance where the pin goes in by hand and does not wobble. Click Cuts remembers it for that printer and material and uses it for every split after that. All four wrong? Set Clearance (mm) a step lower or higher and make a new fit test.
+
+Does the fit test work for magnets?
+The fit test uses a pin. With Magnets, the same clearance goes on the diameter of the magnet hole, half on each side: a 6 mm magnet with 0.20 mm clearance gets a hole of 6.2 mm across.
+
+Can I choose where it cuts, so it does not go through a character's face?
+Yes. Split to fit cuts along the X, Y and Z axes. After splitting, click a part, click Draw cut and drag a line where you want it cut, for example an arm at the shoulder or under the chin. The part that comes off lights up white before you cut, and it gets pins and numbers like the other cuts. Click Cuts does not find those places by itself.
+
+Can I move the cuts?
+Yes. Open More settings, step 2: every cut has a row, for example Cut X (mm). Drag or type to move it, or remove it. Then click Split to fit again: your moved cuts are kept.
+
+Do parts lie flat for printing?
+Yes. Lay parts flat (on by default) turns every part on export so a cut face with a hole or a number lies on the bed, if it still fits your printer. Otherwise the part keeps its own way up.
+
+A part is red. What now?
+The row in More settings, step 4 says why: too big (pick the right printer, or add a cut), not watertight (try Make watertight with a larger Voxel (mm)), or too little wall around a hole (a smaller pin or magnet, or a higher Min. wall (mm) so holes stay further from the edge). Orange means the wall around a hole is thinner than Min. wall (mm).
+
+In which order do I glue the parts?
+Glue the parts in number order: each next part fits onto one you already have. The numbers on a cut face, like 3-5, tell you which two parts meet there.
+
+Thin or hollow models, like a helmet?
+Where the wall is too thin for a pin hole, Click Cuts adds a small boss on the inside of the wall at the cut, with the pin hole in it, so the outside stays as it was. On our 330 mm test helmet, 10 of 12 joints got pins with a 3 mm wall, and 6 of 12 with a 2 mm wall. This works for pins; with magnets or rods, or where there is no room for a boss, Click Cuts tells you which joints to glue. Helmet or armor without a wall (one layer of faces)? Give it a wall first with a Solidify modifier, and apply it. Otherwise Click Cuts may close the openings, and the helmet comes out solid instead of hollow.
+
+Does it fix broken meshes?
+It closes the mesh, but it does not repair the design. Split to fit joins loose seams and fills holes first, and keeps the detail. If that is not enough, it makes a voxel copy: details smaller than the voxel size (1 mm by default) can get lost. Very large or detailed models may need to be cleaned first.
+
+Does it work on a model from Meshy or Tripo?
+Yes, on the GLB or OBJ file you download from them. Such models often come in split at their texture seams: Split to fit joins those seams first, so the model keeps its detail when the seams are the only openings, then cuts it into parts that fit your bed, with pins and, where there is room, part numbers. Where a cut face has no room for a pin, it tells you to glue that joint. Tested on two Meshy models and one Tripo model in Blender 5.3.
+
+Split to fit says "Wrong unit?"
+Your model is 1000 times too big or too small for the scene, usually a model made in mm in a scene in meters. Open More settings, step 2, and click Convert to mm. It sets the scene unit; your model does not change.
+
+Where are my files?
+In a click_cuts folder next to your .blend file, one file per part (piece_01.stl and so on) plus the pins and a README.txt that lists the parts. Sizes are in millimeters. If the .blend is not saved yet, they go to a temporary folder: save first, or pick a Folder in More settings, step 4.
+
+Is my original model changed?
+No. It is hidden, not changed, and the parts go into a new collection called Click Cuts pieces. Split again and the old parts are replaced. Ctrl+Z undoes a split.
+
+How fast is it?
+Tested on a 1 million face scan in Blender 5.3: about 40 seconds (2-core test machine). Big models show a time estimate under Split to fit.
+
+How much memory?
+Very large models (3 million faces) need a lot of memory: about 5 GB in Blender 5.3.
+
+Does it work with Click Joints Pro?
+Yes, side by side. Splitting makes it fit on the bed. Click Joints Pro makes it move.
+
+Can I sell what I print with it?
+The Click Cuts license covers the add-on, not your models or prints. What you may do with a model depends on that model's own license.
+
+Something does not work?
+Send a message through the store or mail thijs@dortus.com, with your Blender version and, if you can, the model or a screenshot of the panel.

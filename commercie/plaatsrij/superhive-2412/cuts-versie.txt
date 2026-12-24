@@ -1,0 +1,10 @@
+1.1.21: a big update for Superhive buyers, with everything added since 1.0.0.
+- Thin walls, like a helmet or a mask, can get pins too, where there is room: a small boss on the inside of the wall holds the pin hole.
+- Draw cut: drag a line across a part where you want an extra cut.
+- Rods as a third joint, next to pins and magnets. Rods are not included.
+- Where a cut face only has room for one pin, that pin now has a flat side, so the part cannot spin.
+- Type the size you want to print, in millimeters.
+- Part numbers follow the glue order, and export adds a README.txt that lists every part.
+- Fixed: glTF and GLB models that came in split at their texture seams keep their detail when the seams are the only openings.
+- Fixed: scaled or mirrored models split correctly.
+Please use Blender 4.5 or newer. In 4.2 to 4.4 a split can lose pieces of a model that is made of overlapping parts, and the panel can still say "all fit the bed". Did you split a model in 4.2 to 4.4? Split it again in 4.5 or newer before you print. Exported as 3MF before? Export again as STL.
