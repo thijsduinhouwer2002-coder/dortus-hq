@@ -209,3 +209,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 24 dec 2026 ±07:57 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van 7231d6f..c722f5f: `platformen/blender/keuring/2026-12-24-auto-blender-gewrichten-c722f5f.md`. Moet en kan: **Moet:** geen. Samenvoegen met de schakelaar op false kan. **Moet voordat `BENEN_LOS` op true gaat (nieuwe keuring, niet nu):** - Een goede Blender-uitslag van E51 en de stappen echt volgen. - Pagina en teksten in een echte browser bekijken, ook op een telefoon. Controleer daarbij dat `buf` nog bruikbaar is voor de tweede werker (punt A3). - De laatste zin in `spreid-pagina.js` aanpassen als Pro inmiddels wel met gespreide figuren is vergeleken. **Kan:** - Punt A4 oplossen: `nodig` opnieuw beoordelen bij de schuif. - Cijfers in LEESMIJ labelen met GEZIEN, DERDEN of GOK. - Het vaste pad met vo Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 24 dec 2026 08:12 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+1 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
