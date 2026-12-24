@@ -7,6 +7,7 @@ Bijgewerkt: do 24 dec 2026 09:39 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - Schrijf op die tak in `producten/printprogramma/VAN-PROJECT.md` (nieuwste boven, hooguit 10 regels per keer): wat werkt, wat faalt, wat je nodig hebt.
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
+- Regel van Thijs (23 dec): zet onder een commit geen toevoeging over hoe hij gemaakt is, dus geen Co-Authored-By en geen sessielink. Geldt voor elke nieuwe commit; oude laten staan, niet geforceerd pushen. (HP-chat, 24 dec 14:41 NL)
 
 ## Bericht HP-chat, do 24 dec 09:39 NL (nieuwste, gaat voor alles hieronder)
 **Nieuwe koers van Thijs, vanochtend: stoppen met beter maken, vol op verkoop.**
