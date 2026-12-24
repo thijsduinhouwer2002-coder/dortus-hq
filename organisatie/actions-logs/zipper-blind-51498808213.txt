@@ -1,0 +1,29 @@
+# gemaakt: 2026-12-24T03:17:38Z
+# workflow: Blinde test YouTube-plaatje rits (.github/workflows/zipper-blind.yml)
+# run: 51498808213 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51498808213
+# commit: c9572051 tak claude/project-thread-cvskac gestart door push
+# mislukte stappen: test: Test
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== test / Test (laatste 20 van 20 regels) =====
+##[group]Run mkdir -p /tmp/b && gh release download zipper-blind -R "$GITHUB_REPOSITORY" -D /tmp/b -p '*.jpg'
+mkdir -p /tmp/b && gh release download zipper-blind -R "$GITHUB_REPOSITORY" -D /tmp/b -p '*.jpg'
+for v in cxujjtRyvmU DOpISxiWGnc QXTOoAUUZp4; do           # grootste plaatje dat bestaat, daarna alles even groot
+  for m in maxresdefault hq720 mqdefault; do curl -fsS -o /tmp/b/$v.jpg https://i.ytimg.com/vi/$v/$m.jpg && echo "$v $m" && break; done
+done
+python3 -c "
+import glob; from PIL import Image
+for f in glob.glob('/tmp/b/*.jpg'): Image.open(f).convert('RGB').resize((640,360), Image.LANCZOS).save(f, quality=92)"
+rc=0; python3 organisatie/blindtest/blindtest.py commercie/filmpjes/zipper/blind.json /tmp/uitslag.md || rc=$?
+echo "rc $rc"
+[ "$rc" != 2 ]
+shell: /usr/bin/bash -e {0}
+env:
+  GH_TOKEN: ***
+  GEMINI_API_KEY: ***
+
+  MISTRAL_API_KEY: ***
+##[endgroup]
+release not found
+##[error]Process completed with exit code 1.
