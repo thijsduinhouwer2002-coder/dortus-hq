@@ -2,9 +2,9 @@ import { modelToStl } from "../export/stl";
 import type { Model, Setting, Values } from "../model";
 import type { GiftText } from "../shape";
 import { CONTENTS, whatFits } from "../shape/contents";
-import { fileName } from "./file-name";
+import { boxFileName, LEVELS } from "./file-name";
 import { Maker, type Info } from "./maker";
-import { readSeed } from "./seed";
+import { randomSeed, readSeed } from "./seed";
 import { Viewer, type View } from "./viewer";
 
 /** Kleuren van het voorbeeld: het deksel en het doosje, met een achtergrond die erbij past. */
@@ -16,8 +16,9 @@ const WRAPS = [
   { name: "Lilac", moving: "#8a6fd1", still: "#fbe37a", stage: "#e3daf6" },
 ];
 
-const LEVELS = ["Easy", "Medium", "Hard"];
-const NUMBER_HINT = "Write this number down. With the same level, size and gap it brings this maze back, and the preview shows the way out.";
+const NUMBER_HINT = "Keep this number. Enter it here with the same level, size and space, and the preview shows the way out.";
+const GAP_HINT = "Lid too tight? Choose more space and print both parts again. The maze changes with it.";
+const PROMISE = "We check every file by computer: closed walls, and room for the pin all the way. How easily the lid turns depends on your printer, so print it a few days early and try it before you wrap it.";
 
 function element<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -41,7 +42,8 @@ export async function startApp(host: HTMLElement): Promise<void> {
 
   const stage = element("section", { className: "stage", ariaLabel: "3D preview" });
   const message = element("p", { className: "message", role: "alert" });
-  const downloadButton = element("button", { type: "button", className: "download", disabled: true }, "Download STL");
+  const downloadButton = element("button", { type: "button", className: "download", disabled: true });
+  const status = element("p", { className: "status", role: "status" });
   const form = element("form", { className: "panel" });
   form.addEventListener("submit", (event) => event.preventDefault());
   downloadButton.addEventListener("click", download);
@@ -51,16 +53,17 @@ export async function startApp(host: HTMLElement): Promise<void> {
       {},
       element("p", { className: "brand" }, "Maze Gift"),
       element("h1", {}, "A gift box with a maze for a lock"),
-      element("p", { className: "lead" }, "The lid only comes off when they find the way through."),
+      element("p", { className: "lead" }, "Type a name, download one file and print it. The maze is hidden under the lid, so they have to feel their way out."),
     ),
     message,
-    element("div", { className: "downloads" }, downloadButton),
+    element("div", { className: "downloads" }, downloadButton, status, element("p", { className: "promise" }, PROMISE)),
   );
   host.append(stage, form);
   host.style.setProperty("--stage", wrap.stage);
 
   const waiting = element("p", { className: "waiting" }, "Making your box");
   stage.append(waiting);
+  showState("busy");
 
   let maker: Maker;
   let info: Info;
@@ -71,9 +74,12 @@ export async function startApp(host: HTMLElement): Promise<void> {
     console.error(error);
     waiting.remove();
     message.textContent = "This page could not start. Reload it or try another browser.";
+    showState("blocked");
     return;
   }
   const values: Values = { ...Object.fromEntries(info.settings.map((s) => [s.key, s.default])), ...CONTENTS[0]!.values };
+  // Iedereen een eigen doolhof, anders kent iemand die er al een kreeg de weg.
+  values.seed = randomSeed(info.settings.find((s) => s.key === "seed")!);
   const sliders = new Map<string, () => void>();
   const fits = element("p", { className: "fits" });
   const contents = contentsPicker();
@@ -82,7 +88,7 @@ export async function startApp(host: HTMLElement): Promise<void> {
     textField("Name on the box", "name", "Emma"),
     textField("Message on top (optional)", "message", "Happy birthday"),
   );
-  message.after(contents, levelPicker(), wrapPicker(), sizeSettings(), howTo());
+  message.after(contents, levelPicker(), wrapPicker(), sizeSettings(), howTo(), element("p", { className: "promise in-flow" }, PROMISE));
   showSize();
 
   const viewer = createViewer(stage);
@@ -101,6 +107,7 @@ export async function startApp(host: HTMLElement): Promise<void> {
     });
     viewer.onProgress = (progress, playing) => {
       if (document.activeElement !== scrub || playing) scrub.value = String(Math.round(progress * 1000));
+      scrub.ariaValueText = `${Math.round(progress * 100)}% open`;
       if (!playing) isOpening = progress > 0.5;
       openButton.textContent = isOpening ? "Close the box" : "Open the box";
     };
@@ -188,20 +195,20 @@ export async function startApp(host: HTMLElement): Promise<void> {
     const names = whatFits(values).map((c) => c.label.toLowerCase());
     fits.textContent = names.length > 0
       ? `Room for: ${names.join(", ")}.`
-      : "Too small for rolled cash or a gift card.";
+      : "Too small for cash or a gift card.";
     const exact = CONTENTS.findIndex((c) => c.values.size === values.size && c.values.height === values.height);
     const inputs = contents.querySelectorAll("input");
     inputs[exact < 0 ? CONTENTS.length : exact]!.checked = true;
   }
 
   function levelPicker(): HTMLElement {
-    const field = choices("Maze", "level", LEVELS, values.difficulty! - 1, (index) => {
+    const field = choices("How hard is the maze?", "level", LEVELS, values.difficulty! - 1, (index) => {
       values.difficulty = index + 1;
       schedule();
     });
     const seed = info.settings.find((s) => s.key === "seed")!;
     const number = element("input", { type: "text", inputMode: "numeric", autocomplete: "off", value: String(values.seed) });
-    const hint = element("p", { className: "hint" }, NUMBER_HINT);
+    const hint = element("p", { className: "hint", role: "status" }, NUMBER_HINT);
     number.addEventListener("input", () => {
       const typed = readSeed(number.value, seed);
       hint.textContent = typed === undefined ? `Type a whole number from ${seed.min} to ${seed.max}.` : NUMBER_HINT;
@@ -209,7 +216,7 @@ export async function startApp(host: HTMLElement): Promise<void> {
         // Zonder geldig nummer hoort er geen bestand bij wat er staat.
         current = false;
         clearTimeout(timer);
-        downloadButton.disabled = true;
+        showState("blocked");
         return;
       }
       values.seed = typed;
@@ -223,8 +230,7 @@ export async function startApp(host: HTMLElement): Promise<void> {
     });
     const button = element("button", { type: "button", className: "quiet" }, "New maze");
     button.addEventListener("click", () => {
-      const old = values.seed;
-      while (values.seed === old) values.seed = seed.min + Math.floor(Math.random() * (seed.max - seed.min + 1));
+      values.seed = randomSeed(seed, values.seed);
       number.value = String(values.seed);
       hint.textContent = NUMBER_HINT;
       schedule();
@@ -237,7 +243,7 @@ export async function startApp(host: HTMLElement): Promise<void> {
   }
 
   function wrapPicker(): HTMLElement {
-    const field = choices("Colors in the preview", "wrap", WRAPS.map((w) => w.name), 0, (index) => {
+    const field = choices("Preview colors (your filament decides the real ones)", "wrap", WRAPS.map((w) => w.name), 0, (index) => {
       wrap = WRAPS[index]!;
       paint();
     });
@@ -250,7 +256,7 @@ export async function startApp(host: HTMLElement): Promise<void> {
 
   function sizeSettings(): HTMLElement {
     const shown = info.settings.filter((s) => s.key !== "seed" && s.key !== "difficulty");
-    return element("details", {}, element("summary", {}, "Size and fit"), ...shown.map(slider), fits);
+    return element("details", {}, element("summary", {}, "Change the size or fit"), ...shown.map(slider), fits);
   }
 
   function slider(setting: Setting): HTMLElement {
@@ -269,23 +275,24 @@ export async function startApp(host: HTMLElement): Promise<void> {
       input.value = String(values[setting.key]);
       output.textContent = label(values[setting.key]!);
     });
-    return element("label", { className: "slider" }, element("span", {}, setting.label), output, input);
+    const row = element("label", { className: "slider" }, element("span", {}, setting.label), output, input);
+    return setting.key === "gap" ? element("div", {}, row, element("p", { className: "hint" }, GAP_HINT)) : row;
   }
 
   function howTo(): HTMLElement {
     return element(
       "ol",
       { className: "steps" },
-      element("li", {}, "Print the parts as they lie in the file."),
-      element("li", {}, "Put your gift inside."),
-      element("li", {}, "To close it, hold the name above the opening in the rim and follow the blue line down. Drag the bar under the preview from right to left to see every turn."),
+      element("li", {}, "Print both parts the way they lie in the file. The slopes in the maze are drawn to print without supports, and supports in there are hard to get out."),
+      element("li", {}, "Put the gift in. Roll cash up from the short side, so the roll stands as tall as the note's short side."),
+      element("li", {}, "Close it through the maze: hold the name above the opening in the rim and follow the blue line down. Slide the bar under the preview from right to left to see each turn."),
     );
   }
 
   /** De download hoort altijd bij wat er is ingevuld, dus die wacht tot het nieuwe doosje klaar is. */
   function schedule(delay = 0): void {
     current = false;
-    downloadButton.disabled = true;
+    showState("busy");
     clearTimeout(timer);
     timer = window.setTimeout(request, delay);
   }
@@ -297,7 +304,17 @@ export async function startApp(host: HTMLElement): Promise<void> {
   }
 
   function settle(usable: boolean): void {
-    if (current) downloadButton.disabled = !usable;
+    if (current) showState(usable ? "ready" : "blocked");
+  }
+
+  /** Op de knop staat altijd of het doosje nog gemaakt wordt. Een schermlezer hoort het ook. */
+  function showState(state: "busy" | "ready" | "blocked"): void {
+    downloadButton.disabled = state !== "ready";
+    downloadButton.ariaBusy = String(state === "busy");
+    downloadButton.textContent = state === "busy" ? "Making your box..." : "Download STL";
+    const spoken = { busy: "Making your box...", ready: "Your box is ready to download.", blocked: "" }[state];
+    // Alleen bij een verandering, anders klinkt het bij elke letter opnieuw.
+    if (status.textContent !== spoken) status.textContent = spoken;
   }
 
   function paint(): void {
@@ -311,7 +328,7 @@ export async function startApp(host: HTMLElement): Promise<void> {
   function download(): void {
     try {
       const url = URL.createObjectURL(modelToStl(model));
-      element("a", { href: url, download: `${fileName(text.name)}.stl` }).click();
+      element("a", { href: url, download: `${boxFileName(text.name, values)}.stl` }).click();
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
     } catch (error) {
       console.error(error);

@@ -36,3 +36,20 @@ Ook: twee vragen zijn geen vraag. `Blenderも3Dプリンターも初めてです
 - GIF: 80 beelden, 2,6 MB, werkt; dat BOOTH een GIF toont is GEZIEN bij 9026417. Grootste maat onbekend.
 ## 6. Regels van BOOTH
 Verboden zijn pagina's die vooral naar andere producten of alleen naar buiten leiden (guidelines, GEZIEN); links naar gids, gratis versie en artikel vallen daar niet onder. Naam telt 70 tekens. Tags 54 + 3 - 1 = 56 klopt; de grenzen voor naam en tags vond ik niet, de hulppagina's weigerden curl. Kan: `オリジナルフィギュア` weglaten, om dezelfde reden als `フィギュアデータ`.
+
+# Nakeuring, 24 dec 02:15, D62
+**Akkoord op de tekst: nee zoals hij er nu staat, 7,5. Met de vervangtekst hieronder letterlijk erin: ja, 8, zonder nieuwe keuring.** De hoofdtegel: 8, maar pas vooraan na een geslaagde blinde test.
+- **De vijf punten zijn goed verwerkt.** Gratis tegen Pro staat direct onder de gratis link, FBX en de menunamen (Japans en Engels) kloppen, en in het pakket staat geen link of prijs naar een andere winkel. De oude zinnen die vervangen moeten worden staan elk precies één keer live (GEZIEN). Alleen vier zinnen Japans krijgen nog iets, zie hieronder.
+- **Nieuw moet-punt, door nieuwe meting.** dortus.com meldt sinds vannacht: zes andere VRoid-personages met kleren kregen met Pro 1.2.30 maar 8, 6, 3, 3, 2 en 0 van de 9 gewrichten; de 0 is AvatarSample_B (GEZIEN, /click-joints/docs/ en /ja/avatar/). Alleen "9 en 8" noemen is dan te mooi voor iemand die ¥3.000 betaalt. Mijn eerdere "feiten kloppen" gold voor de oude docs.
+- **Tegel:** `うちの子を、可動フィギュアに。`, `Blenderアドオン` en `無料版あり` zijn goed Japans, en op 300 pixels goed leesbaar. De badge is eerlijk: er is een aparte versie van ¥0, de link staat als eerste in de tekst en het verschil staat eronder. Niet veranderen in `無料`. Dat 3-ja niet op plek 2 komt, is terecht: het is hetzelfde beeld.
+
+**Laatste vervangtekst (moet):**
+1. ⚠ eerste punt: `・入る関節の数は、モデルによって大きく違います。VRoidのサンプルアバター1体では9か所すべてに入りましたが、服を着た別のVRoidキャラクター6体では、9か所中8、6、3、3、2、0か所でした。買う前に、無料デモで確認するのがおすすめです。`
+2. ⚠ derde punt: `・顔や髪の毛先は、元のモデルより粗くなります。VRoidの目はテクスチャなので、プリントには出ません。STLに色は付きません。`
+3. できること, nieuw: `VRoidのサンプルアバター1体（高さ30 cm）では、9か所すべてに関節が入りました。服を着た別の6体では、9か所中8、6、3、3、2、0か所でした。`
+4. 正直に, nieuw: `VRoidのサンプルアバター1体では9か所すべて、服を着た別のVRoidキャラクター6体では8、6、3、3、2、0か所、`
+5. Q&A 1, na `17 cmでは4か所だけでした。`: `服を着た別の6体では、0〜8か所と差がありました。`
+6. Stap 1: `（Bone Dir は「Temperance」、日本語表示では「テンペランス（平均的）」）` (naam volgens keuring-d52)
+
+**Kan:** Q&A verkopen: `A. Pro は個人利用向けです。作ったフィギュアを販売する場合は、商用ライセンス（Studio）が必要です。`
+**Voor de hoofdchat:** de gratis BOOTH-pagina (9296940), waar onze eerste link heen gaat, heeft zelf nog een kooplink naar Gumroad met $19 (GEZIEN). Zelfde mogelijke probleem met artikel 7. Ook de live Pro-pagina noemt nu nog alleen "9か所すべて" voor VRoid.

@@ -56,7 +56,7 @@ test("een goed doosje komt door de keuring en mag gedownload worden", { timeout:
 test("een doosje met een gat wordt geweigerd, met uitleg", { timeout: 60_000 }, () => {
   const log = vi.spyOn(console, "error").mockImplementation(() => {});
   damage = ({ parts: [box, ...rest] }) => ({ parts: [{ ...box!, indices: box!.indices.slice(3) }, ...rest] });
-  expect(ask("Emma")).toEqual({ error: expect.stringContaining("found a fault in the shape, so you can't download it") });
+  expect(ask("Emma")).toEqual({ error: expect.stringContaining("the shape has a fault, so you can't download it") });
   expect(log).toHaveBeenCalled();
   log.mockRestore();
 });

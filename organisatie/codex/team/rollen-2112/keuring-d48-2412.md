@@ -35,3 +35,26 @@ Wat ik keurde: `producten/bind-to-rig/bone-heat-check/` (stand 24 dec, niet live
 - Sitemap: `<url><loc>https://dortus.com/click-bind/bone-heat-check/</loc><lastmod>DATUM</lastmod></url>`, plus een regel in `llms.txt`.
 - Engelse gids, boven de lijst met stappen: `<p>Not sure which fix you need? <a href="/click-bind/bone-heat-check/" data-umami-event="naar-bone-heat-check" data-umami-event-pagina="gids-bone-heat">Drop your model in the free check</a>. It stays on your computer.</p>`
 - Meten: `bone-heat-check-klaar` met `{ soort, botten: "ja"/"nee", verborgen: "ja"/"nee" }`, nooit de bestandsnaam. Link naar Click Bind: `naar-click-bind`, pagina `bone-heat-check`, zonder utm.
+
+# Nakeuring, do 24 dec 2026, D55. **Akkoord: nee, nog drie kleine punten. Cijfer 7,5**
+Zelf gedraaid: `test-klein`, `test-keuring` (21 van 21), `test.js` (cijfers ongewijzigd), ruim 50 eigen bestanden, een eigen nagespeelde pagina en `exportproef-check.js` op de uitvoer die al klaarstond in `dortus-uitgaven/bone-heat-exportproef`. Piek van mijn eigen bestanden 162 MB. Geen browser gezien.
+| Punt | Uitslag |
+|---|---|
+| 1 vinkje | Goed: "Check for doubled points first", samenvoegen blijft staan. Staat wel standaard uit, zie B. |
+| 2 uitleg en 3 niet-gekoppeld | **Tekst staat er, maar de aanname klopt niet (die was van mij).** Zie A. |
+| 4, 5, 6 advies | Goed: botten op 1, daarna splitsen; telling na samenvoegen; controle op lege punten. |
+| 7 schermlezer | Goed: de uitslag is zichtbaar en krijgt dan de focus. |
+| 8 grenzen | Goed: 500.001 driehoeken stopt (.stl en .obj), 151 MB en .obj van 61 MB worden niet geopend, omgevallen werker rekent niet opnieuw. Kapotte .stl krijgt de juiste melding. |
+| 9 Click Bind | Klopt met de meting: 44/5/49 tegen Surface Heat, bruikbaar 45 tegen 40 voor de voxelkopie. "The free ways" is te ruim, want Automatic Weights haalde er 8: maak er `the two best free ways, a voxel copy and Surface Heat` van. |
+## Moet voor live
+**A. De mesh waar het om gaat, wordt nu overgeslagen.** GEZIEN bij Knight-ruw-gekoppeld: Blender gaf de fout en exporteerde juist `Knight_Body` zonder koppeling. De check zegt dan "Not checked: Knight_Body". Zijn de andere meshes goed, dan leest de bezoeker "We found no hidden parts in the meshes we could check".
+- Oplossing: de botten staan wel in het bestand, ook na Ctrl+Z (alle 4 de ctrlz-bestanden hebben een skin). Geef een mesh zonder skin de botten van de skin in het bestand, en houd zijn punten op hun plek in de scene. Alleen meshes die aan een bot hangen (wapen, hoed) blijven "Not checked".
+- Zelf nagerekend op alle 8 bestanden: niets overgeslagen, Knight ruw 20 verborgen delen (echt fout), CesiumMan 0 (echt goed), na samenvoegen overal 0. Dat past bij wat Blender deed.
+- Tip wordt: `How to make the file: in Blender, select the mesh and its armature and choose File > Export > glTF 2.0. Under Include, tick Selected Objects.` De zin over undo weg. `exportproef-check.js` eist nu nog dat botten na Ctrl+Z ontbreken: die eis omdraaien.
+
+**B. Vinkje vooraf aan** als `asset.generator` met `Khronos glTF Blender I/O` begint. Nu krijgt Knight-samen, dat in Blender zonder fout en zonder lege punten koppelde, de kop "will probably fail", terwijl de bezoeker precies onze uitleg volgde. Met het vinkje aan staat er "Check for doubled points first", en dat klopt.
+
+**C. `<script defer src="/utm-door.js"></script>` in de kop**, zoals op de gids en /click-bind/. Zonder die regel raakt de herkomst van een bezoeker kwijt die hier binnenkomt en later koopt.
+
+Klaar als `exportproef-check.js` geen MIS geeft, `test.js` dezelfde 17 uitslagen houdt, en iemand de pagina breed en op een telefoon heeft bekeken (kop met drie links: geef "How sure is this" de klasse `nav-hide-sm` als hij niet past).
+**Kan:** `.bhc #stand:empty` niet op `display: none` (een schermlezer kan de eerste melding missen; vermoeden); een tekst-.stl op een regel of zonder `endsolid` heet nu "damaged"; de extensie Surface Heat uit de link is door ons niet zelf geinstalleerd, onze meting gebruikte een eigen bouw uit de broncode.

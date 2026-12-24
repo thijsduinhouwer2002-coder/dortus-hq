@@ -48,9 +48,12 @@ test("te klein wordt ook te klein genoemd, en dat klopt met de driehoeken", { ti
   const ids = (size: number, height: number) => whatFits({ ...start, size, height }).map((c) => c.id);
   expect(ids(54, 90)).toEqual(["cash"]);
   expect(ids(56, 85)).toEqual(["cash"]);
-  expect(ids(36, 75)).toEqual([]);
+  expect(ids(36, 85)).toEqual(["cash"]);
+  // Oude biljetten van 100 en 200 euro zijn 82 mm breed, dus 80 is te laag.
+  expect(ROLL.tall).toBe(82);
+  expect(ids(36, 80)).toEqual([]);
   expect(ids(60, 120)).toEqual(["cash", "card"]);
   expect(touches("card", { ...start, size: 54, height: 90 })).not.toEqual([]);
   expect(touches("card", { ...start, size: 56, height: 85 })).not.toEqual([]);
-  expect(touches("cash", { ...start, size: 36, height: 75 })).not.toEqual([]);
+  expect(touches("cash", { ...start, size: 36, height: 80 })).not.toEqual([]);
 });

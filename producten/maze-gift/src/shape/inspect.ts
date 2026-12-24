@@ -35,6 +35,6 @@ export function inspect(model: Model, moves: Assembly, values: Values): string |
   if (shape.length + lid.length === 0) return undefined;
   console.error("Maze Gift check:", [...shape, ...lid].join(" "));
   return shape.length > 0
-    ? "We checked this box and found a fault in the shape, so you can't download it. Press New maze or change the name or size a little."
-    : "We checked this box and the lid would get stuck on the way out, so you can't download it. Press New maze or change the size a little.";
+    ? "Our computer check found that the shape has a fault, so you can't download it. Press New maze or change the name or size a little."
+    : "Our computer check found that the lid would get stuck on the way out, so you can't download it. Press New maze or change the size a little.";
 }

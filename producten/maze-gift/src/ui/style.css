@@ -1,7 +1,7 @@
 :root {
   --ink: #2b1a2c;
   --soft: #6d5a6b;
-  --line: #ddd0da;
+  --line: #94828f;
   --accent: #8f1f45;
   --stage: #f7d5d6;
   color: var(--ink);
@@ -289,6 +289,31 @@ input[type="range"] {
   font-size: 19px;
 }
 
+.download[aria-busy="true"] {
+  background: var(--soft);
+  opacity: 1;
+}
+
+.status {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+.promise {
+  margin: 10px 0 0;
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.promise.in-flow {
+  display: none;
+  margin: 0;
+}
+
+.contents .choices {
+  flex-wrap: wrap;
+}
+
 .steps {
   display: grid;
   gap: 6px;
@@ -376,6 +401,15 @@ input[type="range"] {
 
 /* Weinig hoogte: de keuzeknoppen onder elkaar naast het doosje, zodat dat groter kan. */
 @media (max-width: 820px), (max-height: 480px) {
+  /* De knop blijft in beeld staan. De uitleg eronder zou te veel plek innemen, dus die staat bij de stappen. */
+  .downloads .promise {
+    display: none;
+  }
+
+  .promise.in-flow {
+    display: block;
+  }
+
   .view {
     top: 10px;
     left: 10px;

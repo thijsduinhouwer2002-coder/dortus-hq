@@ -14,11 +14,14 @@ export type Content = {
 
 /** Een bankpas en de meeste cadeaukaarten: 85,60 bij 53,98 mm (ISO/IEC 7810, ID-1). Een dikte tot 2 mm telt mee. */
 export const CARD = { width: 53.98, tall: 85.6, thick: 2 };
-/** Briefgeld opgerold langs de lange kant. Zo hoog als het breedste gangbare biljet: 77 mm, van 50 euro en hoger. */
-export const ROLL = { across: 25, tall: 77 };
+/**
+ * Briefgeld, opgerold vanaf de korte kant. De rol is dan zo hoog als het biljet breed is. De oude biljetten
+ * van 100 en 200 euro zijn het breedst: 82 mm. De nieuwe zijn 77 mm, een dollarbiljet 66,3 mm.
+ */
+export const ROLL = { across: 25, tall: 82 };
 
 export const CONTENTS: Content[] = [
-  { id: "cash", label: "Rolled cash", values: { size: 36, height: 80 }, needs: { across: ROLL.across, tall: ROLL.tall } },
+  { id: "cash", label: "Cash", values: { size: 36, height: 85 }, needs: { across: ROLL.across, tall: ROLL.tall } },
   {
     id: "card", label: "Gift card", values: { size: 56, height: 90 },
     needs: { across: Math.hypot(CARD.width, CARD.thick), tall: CARD.tall },

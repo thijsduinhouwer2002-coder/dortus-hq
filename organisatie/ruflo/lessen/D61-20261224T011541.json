@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D61-20261224T011541",
+   "namespace": "dortus",
+   "value": "Keuring uitgave: draai de controlecommando's van een draaiboek letterlijk op de HP; rtk verbergt regels achter grep -E, en shellvariabelen bestaan niet meer in de volgende aanroep",
+   "tags": [
+    "D61"
+   ],
+   "createdAt": 1798074942733,
+   "updatedAt": 1798074942733
+  }
+ ]
+}

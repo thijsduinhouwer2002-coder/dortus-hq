@@ -5,7 +5,7 @@ export const settings: Setting[] = [
   { key: "height", label: "Inside height", min: 40, max: 120, step: 5, default: 80, unit: "mm" },
   { key: "difficulty", label: "Difficulty", min: 1, max: 3, step: 1, default: 2 },
   { key: "seed", label: "Maze number", min: 1, max: 9999, step: 1, default: 1 },
-  { key: "gap", label: "Gap between parts", min: 0.3, max: 0.6, step: 0.05, default: 0.4, unit: "mm" },
+  { key: "gap", label: "Space between box and lid", min: 0.3, max: 0.6, step: 0.05, default: 0.4, unit: "mm" },
 ];
 
 /** Hoeveel de zijkant van een groef wijkt per mm diepte. Zo heeft de bovenkant geen steun nodig bij het printen. */
