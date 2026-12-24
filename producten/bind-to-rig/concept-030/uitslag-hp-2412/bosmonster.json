@@ -1,0 +1,74 @@
+{
+ "id": "bosmonster",
+ "groep": "nieuw",
+ "reserve": false,
+ "licentie": "CC0, CDmir, OpenGameArt.org",
+ "heur": "TEMPERANCE",
+ "blender": "5.3.0",
+ "status": "KLAAR",
+ "routes": {
+  "automatisch": {
+   "leeg": 176,
+   "leeg_deel": 0.04727,
+   "fout_pct": 8.03,
+   "rek_max_pct": 3.18,
+   "rek_extra_pct": 1.0,
+   "afwijking_gem_pct": 0.24,
+   "afwijking_max_pct": 44.85,
+   "pp": 73.4,
+   "tv": 76.1,
+   "tijd_s": 1.27,
+   "foutmeldingen": 0
+  },
+  "click_bind": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 3.04,
+   "rek_max_pct": 2.43,
+   "rek_extra_pct": 2.13,
+   "afwijking_gem_pct": 0.056,
+   "afwijking_max_pct": 6.44,
+   "pp": 69.6,
+   "tv": 68.3,
+   "tijd_s": 5.39,
+   "methode": "fast",
+   "snel_fout": null,
+   "snel_info": {
+    "stukken": 96,
+    "delen": 0,
+    "blokmaat": 0.458170313305325
+   },
+   "delen": "off",
+   "delen_fout": null,
+   "hulpbotten": [
+    "IK-Mouth"
+   ],
+   "handen": [],
+   "pose_waarschuwingen": [],
+   "pose_fout": null,
+   "oppervlak_fout": null,
+   "beeld": "C:\\Users\\thijs\\Projects\\dortus-uitgaven\\bindmeting-030\\bosmonster.png"
+  }
+ },
+ "piek_ram_mb": 603.7,
+ "punten": 3723,
+ "meshes": 2,
+ "botten": 64,
+ "hoogte": 41.2353,
+ "naden": 8,
+ "maker": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 0.0,
+  "rek_max_pct": 4.12,
+  "rek_extra_pct": 0.0,
+  "afwijking_gem_pct": 0.0,
+  "afwijking_max_pct": 0.0,
+  "pp": 100.0,
+  "tv": 100.0,
+  "leeg_deel_maker": 0.0
+ },
+ "beweegt_deel": 0.2208,
+ "code": "063ce8da2ed5df43017de9425619c59faa4693a6e44bdbb23e90df0743320547",
+ "start_tot_eind_s": 30.6
+}

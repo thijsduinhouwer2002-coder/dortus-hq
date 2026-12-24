@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E22-20261224T032339",
+   "namespace": "dortus",
+   "value": "Gewrichten voorspellen lukt door de doorsnede uit een blokjesmodel weg te halen en te kijken of het lid los is",
+   "tags": [
+    "E22"
+   ],
+   "createdAt": 1798082621005,
+   "updatedAt": 1798082621005
+  }
+ ]
+}

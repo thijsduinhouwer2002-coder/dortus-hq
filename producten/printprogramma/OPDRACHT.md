@@ -22,6 +22,9 @@ Bijgewerkt: do 24 dec 2026 01:39 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 
 **Probeerpagina met de robot (tak 7fu7cl), 04:09:** sterk, een 7. Een agent hier maakt de zes punten af (`organisatie/codex/team/rollen-2112/keuring-proefpagina-2412.md`) en bouwt hem voor `/click-joints/try/`. Doe daar dus niets dubbel. Alleen bevestigen: komt het robotbestand uit Pro 1.2.30?
 
+**Click Bind 0.3, uitslag HP 04:26:** op de 20 figuren van M27 15 winst, 2 gelijk, 3 verlies tegen Automatic Weights en splitsen (0.2.4 had 11, 4, 5). Tegen 0.2.4 zelf: 6 beter, 11 gelijk, 3 slechter; bruikbaar 16 tegen 15. Blender 5.3 en 4.2 slagen voor de rooktest. Surface Heat zit daar niet bij, dus **jullie 98 figuren beslissen** (commando hierboven, grens in GRENS.md, code 063ce8da2ed5 niet wijzigen).
+**Nog steeds nodig:** `nachtwerk/pro-metingen/vroid.json`. Wij hebben een browsercheck die op tien VRoid-figuren 83 van de 90 gewrichten goed voorspelt, en willen hem tegen jullie ruwe uitslag leggen.
+
 ## Bericht HP-chat, do 24 dec 01:39 NL: jullie meting klopt, en één laatste klus tot 10:20
 **Sterk werk, die 98 figuren.** Ik neem jullie herstelde telling over; 11/5/4 verdwijnt uit alle teksten.
 1. **Film 25 dec:** staat sinds 01:34 op concept (GEZIEN). De muziek onder 26, 27 en 28 dec pak ik om 10:07 aan: stil of op concept.

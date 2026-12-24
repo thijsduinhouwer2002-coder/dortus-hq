@@ -1,0 +1,75 @@
+{
+ "id": "scifi-soldaat",
+ "groep": "nieuw",
+ "reserve": false,
+ "licentie": "CC0, Irondust, OpenGameArt.org",
+ "heur": "TEMPERANCE",
+ "blender": "5.3.0",
+ "status": "KLAAR",
+ "routes": {
+  "automatisch": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 18.86,
+   "rek_max_pct": 2.34,
+   "rek_extra_pct": 0.98,
+   "afwijking_gem_pct": 2.42,
+   "afwijking_max_pct": 35.97,
+   "pp": 89.9,
+   "tv": 89.6,
+   "tijd_s": 0.41,
+   "foutmeldingen": 0
+  },
+  "click_bind": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 16.02,
+   "rek_max_pct": 30.92,
+   "rek_extra_pct": 30.92,
+   "afwijking_gem_pct": 2.77,
+   "afwijking_max_pct": 76.81,
+   "pp": 74.5,
+   "tv": 71.8,
+   "tijd_s": 2.07,
+   "methode": "fast",
+   "snel_fout": null,
+   "snel_info": {
+    "stukken": 4,
+    "delen": 4,
+    "blokmaat": 0.02433656769014405
+   },
+   "delen": "on",
+   "delen_fout": null,
+   "hulpbotten": [],
+   "handen": [],
+   "pose_waarschuwingen": [
+    "check the area around heel.02.R when the right knee bends (stretches 31% of the height)",
+    "check the area around heel.02.L when the left knee bends (stretches 31% of the height)"
+   ],
+   "pose_fout": null,
+   "oppervlak_fout": null,
+   "beeld": "C:\\Users\\thijs\\Projects\\dortus-uitgaven\\bindmeting-030\\scifi-soldaat.png"
+  }
+ },
+ "piek_ram_mb": 589.6,
+ "punten": 1698,
+ "meshes": 3,
+ "botten": 63,
+ "hoogte": 1.987,
+ "naden": 0,
+ "maker": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 0.0,
+  "rek_max_pct": 2.34,
+  "rek_extra_pct": 0.0,
+  "afwijking_gem_pct": 0.0,
+  "afwijking_max_pct": 0.0,
+  "pp": 100.0,
+  "tv": 100.0,
+  "leeg_deel_maker": 0.0
+ },
+ "beweegt_deel": 0.3934,
+ "code": "063ce8da2ed5df43017de9425619c59faa4693a6e44bdbb23e90df0743320547",
+ "start_tot_eind_s": 22.1
+}
