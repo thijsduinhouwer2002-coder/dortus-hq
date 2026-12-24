@@ -1,0 +1,13 @@
+diff --git a/ja/click-joints/free/index.html b/ja/click-joints/free/index.html
+index f2d1bd0f804ca820ba1b1ca403ac37e0c49c4c3f..1b8b07db7187338be35e325541c4d1fda88a003a 100644
+--- a/ja/click-joints/free/index.html
++++ b/ja/click-joints/free/index.html
+@@ -99,7 +99,7 @@
+ 
+           <h2 id="stuck">うまくいかないとき</h2>
+           <ul>
+-            <li><strong>2つ目のひざで「Too close ...」や「Too thin ...」と出た：</strong>手順6から8をもう一度行います。<strong>Exploded view</strong> がもうオフなら、手順6は飛ばしてください。</li>
++            <li><strong>2つ目のひざで「Too close ...」や「Too thin ...」と出た：</strong>まだ何も切られていません。バージョン0.1.14以前では、<strong>Exploded view</strong> をオフ、<strong>Bend</strong>（ベンド）を0にします。そのあと胸（2）をクリックし、今見えているもう片方のひざ（3）に3Dカーソルを置き直してから、<strong>Place joint</strong> をクリックします。</li>
+             <li><strong>ちがう場所で切れてしまった：</strong>すぐに <strong>Ctrl + Z</strong> で元に戻し、3Dカーソルを置き直します。メッセージが出て何も切られなかったときは、元に戻す必要はありません。</li>
+             <li><strong>それ以外：</strong>どこで止まったかを教えてください。<a href="/click-joints/feedback/?utm_source=ja-gratis-hulp" hreflang="en" data-umami-event="naar-feedback" data-umami-event-pagina="ja-gratis-hulp">質問は1つ、クリック1回</a>です（英語のページ）。</li>
+           </ul>

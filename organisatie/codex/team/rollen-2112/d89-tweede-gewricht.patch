@@ -1,0 +1,91 @@
+diff --git a/click-joints/docs/index.html b/click-joints/docs/index.html
+index 70e73983c065f9784a5a84761e60ecc916f59500..a5ac7a7a60535f842d59fd8cb442793166a23cb6 100644
+--- a/click-joints/docs/index.html
++++ b/click-joints/docs/index.html
+@@ -178,7 +178,7 @@
+               <p>Press <strong>N</strong> and open the tab <strong>Click Joints</strong>. Select your character (a VRoid avatar has a body, a face and hair: click the body, Make watertight joins the rest to it) and click <a href="#check">Check mesh</a>; if it says the mesh is not watertight, click <em>Make watertight</em>.</p>
+               <p><strong>Before you place a joint:</strong> save a copy of your file (<em>File &gt; Save Copy</em>) and set <a href="#clearance">Clearance</a> and <a href="#fittest-opening">Opening</a> in step 2 of the panel. Changing them later does nothing to joints you already cut. In Pro, print <a href="#fittest">Fit test: ball</a> and <a href="#fittest-opening">Fit test: ball opening</a> first to pick both. In the free version, keep the defaults and test one joint of your model first.</p>
+               <p><strong>Pro:</strong> click <a href="#from-rig">Figure from rig</a>. Pro tries to place the main joints at once (on a full figure this takes a few minutes, on a detailed one 10 minutes or more; Blender can look frozen while it works): ball joints at the shoulders and neck, at the hips a ball joint or a hinge that swings the leg forward, and hinges with an end stop at the elbows and knees. Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning. The list shows how far each joint bends. Missing a joint, or no rig (then you do not see <em>Figure from rig</em>)? Put the 3D cursor on a joint with <strong>Shift + right click</strong> and click <a href="#presets">Shoulder, Elbow, Hip, Knee, Ankle or Neck</a> in the panel <em>Figure joints</em>.<br />
+-              <strong>Free:</strong> <strong>Shift + right click</strong> on the joint to put the 3D cursor there, then click <a href="#place">Place joint</a>. Do this for each joint. Before the next joint, turn off <em>Exploded view</em> and click the part you want to cut. Practise first: <a href="/click-joints/free/" data-umami-event="naar-gratis-hulp" data-umami-event-pagina="click-joints-docs" data-umami-event-plek="stap3">two knees on the sample character, in 9 steps</a>.</p>
++              <strong>Free:</strong> <strong>Shift + right click</strong> on the joint to put the 3D cursor there, then click <a href="#place">Place joint</a>. Do this for each joint. Before each new joint, click the part you want to cut, then set the 3D cursor on the joint where you see it now. In version 0.1.14 or older, first turn off <em>Exploded view</em> and set <em>Bend</em> to 0. Practise first: <a href="/click-joints/free/" data-umami-event="naar-gratis-hulp" data-umami-event-pagina="click-joints-docs" data-umami-event-plek="stap3">two knees on the sample character, in 9 steps</a>.</p>
+             </li>
+             <li>
+               <h3>Export STL or 3MF and print</h3>
+diff --git a/click-joints/free/index.html b/click-joints/free/index.html
+index 5424cdc7a5168d4d849b1eb6edbcc9fb81d3551b..73657e9f10c097c62b10d427e56ddc9e83f43eef 100644
+--- a/click-joints/free/index.html
++++ b/click-joints/free/index.html
+@@ -79,7 +79,7 @@
+ 
+           <h2 id="stuck">Stuck?</h2>
+           <ul>
+-            <li><strong>Too close or too thin at the second knee?</strong> Repeat steps 6 to 8. Skip step 6 if <em>Exploded view</em> is already off.</li>
++            <li><strong>Too close or too thin at the second knee?</strong> Nothing was cut. In version 0.1.14 or older, turn off <em>Exploded view</em> and set <em>Bend</em> to 0. In every version: click the chest (2), set the 3D cursor on the other knee (3) where you see it now, and click <em>Place joint</em>.</li>
+             <li><strong>Made a cut in the wrong place?</strong> Press <strong>Ctrl + Z</strong> immediately, then set the 3D cursor again. Do not undo a refused cut.</li>
+             <li><strong>Something else?</strong> Tell us where it stopped: <a href="/click-joints/feedback/?utm_source=gratis-hulp" data-umami-event="naar-feedback" data-umami-event-pagina="gratis-hulp">one question, one click</a>.</li>
+           </ul>
+diff --git a/click-joints/vroid/index.html b/click-joints/vroid/index.html
+index b45058ba26c886c822feb03712df72d5fede293f..0001ce59ee15946926c76e1ec0a1106986176acb 100644
+--- a/click-joints/vroid/index.html
++++ b/click-joints/vroid/index.html
+@@ -170,7 +170,7 @@
+             <li id="joints">
+               <h3>Place the joints with Click Joints</h3>
+               <p>Install Click Joints: in Blender, open <em>Edit &gt; Preferences &gt; Get Extensions</em>, search for <strong>joints</strong> and press <em>Install</em>. Press <strong>N</strong> and open the tab <strong>Click Joints</strong>. Click the body (a VRoid character has a body, a face and hair) and click <a href="/click-joints/docs/#check">Check mesh</a>; if it says the mesh is not watertight, click <em>Make watertight</em>, which joins the rest to it.</p>
+-              <p><strong>Free:</strong> one joint per click. <strong>Shift + right click</strong> on a joint to put the 3D cursor there, then click <a href="/click-joints/docs/#place">Place joint</a>. Do this for each joint. Before the next joint, turn off <em>Exploded view</em> and click the part you want to cut.<br />
++              <p><strong>Free:</strong> one joint per click. <strong>Shift + right click</strong> on a joint to put the 3D cursor there, then click <a href="/click-joints/docs/#place">Place joint</a>. Do this for each joint. Before each new joint, click the part you want to cut, then set the 3D cursor on the joint where you see it now. In version 0.1.14 or older, first turn off <em>Exploded view</em> and set <em>Bend</em> to 0.<br />
+               <strong>Pro:</strong> your VRoid character already has a skeleton. Pro reads it: click <a href="/click-joints/docs/#from-rig">Figure from rig</a> and it places ball joints at the shoulders and neck, at the hips a ball joint or a hinge that swings the leg forward, and hinges with an end stop at the elbows and knees. The list shows how far each joint bends, in degrees. Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning. If a joint is skipped, you can try it by hand, at a spot you pick.</p>
+               <figure class="frame" style="max-width: 600px; margin: 0.6rem 0 0.8rem"><span class="frame-media"><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="Blender screenshot: the VRoid sample character on the left, the Click Joints panel on the right with Rig found: Armature, Figure from rig, Make figurine and Load sample character." width="600" height="402" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption class="small" style="margin-top: 0.3rem">A real screenshot in Blender (Pro): when a skeleton is found, the panel says Rig found, with Figure from rig right under it.</figcaption></figure>
+             </li>
+diff --git a/ja/click-joints/vroid/index.html b/ja/click-joints/vroid/index.html
+index 4e3a20ded09cf83c5857ae6296782ca5b3770558..0a4a612bc74bf36d90ed29024538aa0226d0b97a 100644
+--- a/ja/click-joints/vroid/index.html
++++ b/ja/click-joints/vroid/index.html
+@@ -156,6 +156,8 @@
+             </li>
+           </ol>
+ 
++          <p><strong>次の関節を入れる前に：</strong>切りたいパーツをクリックして選び、関節が今見えている位置に3Dカーソルを置きます。無料版0.1.14以前と Pro では、その前に Exploded view をオフ、Bend（ベンド）を0にしてください。「Too close ...」や「Too thin ...」と出たときも同じです。</p>
++
+           <h3 id="yours">プリントしてもいいの？</h3>
+           <p>自分で作ったキャラクターは、あなたのものです。VRoid Studioのプリセットや、BOOTHなどで購入したアイテムには、それぞれの利用規約があります。プリントを販売する前に確認してください。</p>
+         </div>
+diff --git a/ko/avatar/index.html b/ko/avatar/index.html
+index c6998ec565146b7f6cded2c5258ebedc135d98ad..513c9f212443b31dfec68c17decaebee72f7db6a 100644
+--- a/ko/avatar/index.html
++++ b/ko/avatar/index.html
+@@ -98,7 +98,7 @@
+             <li><strong>블렌더(무료, 4.2 이상, Pro는 4.5 이상 권장)에서 캐릭터를 엽니다.</strong> VRoid의 .vrm: 확장자를 .glb로 바꾸고 File &gt; Import &gt; glTF 2.0으로 엽니다. Bone Dir은 Temperance로 설정하세요. Mixamo 캐릭터나 FBX로 받은 VRChat 아바타: File &gt; Import &gt; FBX.</li>
+             <li><strong>높이를 약 30 cm로 키웁니다.</strong> 아마튜어(Armature)를 선택하고 S 키로 크기를 조절한 뒤, 메시를 선택하고 N 키를 눌러 Dimensions Z로 확인하세요. 애니풍 캐릭터는 팔이 가늘어서 너무 작으면 팔꿈치 관절이 들어가지 않고 건너뜁니다.</li>
+             <li><strong>N 키를 눌러 Click Joints 탭을 열고 Check mesh를 클릭합니다.</strong> 처음이라면 Edit &gt; Preferences &gt; Get Extensions에서 joints를 검색해 Install을 누릅니다. 닫힌 메시가 아니라고 나오면 Make watertight를 클릭하세요.</li>
+-            <li><strong>관절을 넣습니다.</strong> 무료 버전: Shift + 우클릭으로 3D 커서를 관절 위치에 두고 Place joint를 클릭, 하나씩 넣습니다. Pro: Figure from rig를 클릭하면 스켈레톤을 읽어 어깨, 목, 고관절, 팔꿈치, 무릎에 관절을 한 번에 넣습니다. 목록에서 관절마다 몇 도까지 굽혀지는지 볼 수 있습니다. 일부 관절은 경고 없이 빠질 수 있으니 출력하기 전에 모든 관절을 확인하세요.</li>
++            <li><strong>관절을 넣습니다.</strong> 무료 버전: Shift + 우클릭으로 3D 커서를 관절 위치에 두고 Place joint를 클릭, 하나씩 넣습니다. 다음 관절을 넣기 전에 자를 파츠를 클릭해 선택하고, 지금 보이는 관절 위치에 3D 커서를 놓으세요. 버전 0.1.14 이하에서는 먼저 Exploded view를 끄고 Bend(굽히기) 값을 0으로 되돌리세요. Pro: Figure from rig를 클릭하면 스켈레톤을 읽어 어깨, 목, 고관절, 팔꿈치, 무릎에 관절을 한 번에 넣습니다. 목록에서 관절마다 몇 도까지 굽혀지는지 볼 수 있습니다. 일부 관절은 경고 없이 빠질 수 있으니 출력하기 전에 모든 관절을 확인하세요.</li>
+             <li><strong>패널의 3단계에서 STL 또는 3MF를 고르고 Export를 클릭하면</strong> 파츠마다 파일이 하나씩 생깁니다. 내 프린터로 출력하세요.</li>
+           </ol>
+           <figure class="frame" style="max-width: 600px; margin: 1rem 0"><span class="frame-media"><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="블렌더 화면: 왼쪽에 VRoid 샘플 캐릭터, 오른쪽에 Click Joints 패널. Rig found: Armature, Figure from rig 등의 버튼이 보입니다." width="600" height="402" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption class="small">블렌더의 실제 화면(Pro): 스켈레톤을 찾으면 Rig found가 표시되고, 그 아래에 Figure from rig가 있습니다. 애드온 화면은 영어입니다.</figcaption></figure>
+diff --git a/zh-hans/avatar/index.html b/zh-hans/avatar/index.html
+index c467aa3ef450b431214a4f85be6fee097424eb53..e39b9ae36feb5f91ae36debaef498e79701c8dc2 100644
+--- a/zh-hans/avatar/index.html
++++ b/zh-hans/avatar/index.html
+@@ -96,7 +96,7 @@
+             <li><strong>在 Blender（免费，4.2 或更新，Pro 推荐 4.5 或更新）里打开角色。</strong>VRoid 的 .vrm：把扩展名改成 .glb，用 File &gt; Import &gt; glTF 2.0 打开，Bone Dir 选 Temperance。Mixamo 或 VRChat 的 FBX：File &gt; Import &gt; FBX。</li>
+             <li><strong>把高度缩放到约 30 cm。</strong>选中骨架按 S 键缩放，再选中网格按 N 键，看 Dimensions 的 Z 值。动漫角色手臂很细，太小的话肘部关节会被跳过。</li>
+             <li><strong>按 N 键，打开 Click Joints 面板，点 Check mesh</strong>（第一次使用：在 Edit &gt; Preferences &gt; Get Extensions 搜索 joints，点 Install），如果提示不是封闭网格，就点 Make watertight。</li>
+-            <li><strong>放关节。</strong>免费版：Shift + 右键把 3D 游标放到关节位置，点 Place joint，一次一个。Pro：点 Figure from rig，根据骨架一次放置肩、颈、髋、肘、膝的关节。列表会显示每个关节能弯多少度。有些关节可能被跳过而没有提示，打印前请检查每个关节。</li>
++            <li><strong>放关节。</strong>免费版：Shift + 右键把 3D 游标放到关节位置，点 Place joint，一次一个。放置下一个关节之前，先选中要切割的零件，再把 3D 游标放到现在看到的关节位置。0.1.14 及更早版本：请先关闭 Exploded view，并把 Bend（弯曲）调回 0。Pro：点 Figure from rig，根据骨架一次放置肩、颈、髋、肘、膝的关节。列表会显示每个关节能弯多少度。有些关节可能被跳过而没有提示，打印前请检查每个关节。</li>
+             <li><strong>在面板第 3 步选择 STL 或 3MF，点 Export</strong>，每个零件一个文件，用你自己的打印机打印。</li>
+           </ol>
+           <figure class="frame" style="max-width: 600px; margin: 1rem 0"><span class="frame-media"><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="Blender 截图：左边是 VRoid 示例角色，右边是 Click Joints 面板，有 Rig found: Armature、Figure from rig 等按钮。" width="600" height="402" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption class="small">Blender 中的真实截图（Pro）：找到骨架后显示 Rig found，下面就是 Figure from rig。插件界面为英文。</figcaption></figure>
+diff --git a/zh-hant/avatar/index.html b/zh-hant/avatar/index.html
+index 319a286f53e14bfd8b4ff0fe9a3cbcebc7aeeb23..387a6fab2745f0eb93cf464a6abab3b56c95d3c4 100644
+--- a/zh-hant/avatar/index.html
++++ b/zh-hant/avatar/index.html
+@@ -96,7 +96,7 @@
+             <li><strong>在 Blender（免費，4.2 或更新版本，Pro 建議 4.5 或更新版本）裡開啟角色。</strong>VRoid 的 .vrm：把副檔名改成 .glb，用 File &gt; Import &gt; glTF 2.0 開啟，Bone Dir 選 Temperance。Mixamo 或 VRChat 的 FBX：File &gt; Import &gt; FBX。</li>
+             <li><strong>把高度縮放到約 30 cm。</strong>選取骨架按 S 鍵縮放，再選取網格按 N 鍵，看 Dimensions 的 Z 值。動漫角色的手臂很細，太小的話手肘關節會被略過。</li>
+             <li><strong>按 N 鍵，開啟 Click Joints 面板，點 Check mesh</strong>（第一次使用：在 Edit &gt; Preferences &gt; Get Extensions 搜尋 joints，點 Install），如果顯示不是封閉網格，就點 Make watertight。</li>
+-            <li><strong>放關節。</strong>免費版：Shift + 右鍵把 3D 游標放到關節位置，點 Place joint，一次一個。Pro：點 Figure from rig，依照骨架一次放置肩、頸、髖、肘、膝的關節。清單會顯示每個關節能彎幾度。有些關節可能被略過而沒有提示，列印前請檢查每個關節。</li>
++            <li><strong>放關節。</strong>免費版：Shift + 右鍵把 3D 游標放到關節位置，點 Place joint，一次一個。放置下一個關節之前，先選取要切割的零件，再把 3D 游標放到現在看到的關節位置。0.1.14 及更早版本：請先關閉 Exploded view，並把 Bend（彎曲）調回 0。Pro：點 Figure from rig，依照骨架一次放置肩、頸、髖、肘、膝的關節。清單會顯示每個關節能彎幾度。有些關節可能被略過而沒有提示，列印前請檢查每個關節。</li>
+             <li><strong>在面板第 3 步選擇 STL 或 3MF，點 Export</strong>，每個零件一個檔案，用你自己的印表機列印。</li>
+           </ol>
+           <figure class="frame" style="max-width: 600px; margin: 1rem 0"><span class="frame-media"><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="Blender 截圖：左邊是 VRoid 範例角色，右邊是 Click Joints 面板，有 Rig found: Armature、Figure from rig 等按鈕。" width="600" height="402" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption class="small">Blender 中的實際截圖（Pro）：找到骨架後顯示 Rig found，下面就是 Figure from rig。附加元件的介面為英文。</figcaption></figure>

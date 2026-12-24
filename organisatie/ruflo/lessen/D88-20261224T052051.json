@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D88-20261224T052051",
+   "namespace": "dortus",
+   "value": "Sitepatch keuren: draai d57-controle.py links op een kopie; die merkt ook als testcijfers verdwijnen, en lees de zin erna mee (geld terug, dan Send it to us)",
+   "tags": [
+    "D88"
+   ],
+   "createdAt": 1798089651903,
+   "updatedAt": 1798089651903
+  }
+ ]
+}
