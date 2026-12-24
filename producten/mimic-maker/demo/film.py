@@ -1,9 +1,9 @@
-import sys; sys.path.insert(0,'/home/user/m/t'); import lib; sys.path.insert(0,'/home/user/m/vast'); from lib import *
+import sys; sys.path.insert(0,'/home/user/m/t'); import lib; sys.path.insert(0,'/home/user/m/vast2'); from lib import *
 from mimic_maker import build,clips
 SC,A,B,STEP,OUT=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),sys.argv[5]
 RESX=int(os.environ.get('RX',1920)); os.makedirs(OUT,exist_ok=True)
 reset(); sc=bpy.context.scene
-cam=stage((RESX,RESX*9//16),int(os.environ.get('SP',14)))
+cam=stage((RESX,int(os.environ.get('RY',RESX*9//16))),int(os.environ.get('SP',14)))
 sc.render.use_persistent_data=True; sc.render.image_settings.file_format='JPEG'; sc.render.image_settings.quality=93
 sc.cycles.max_bounces=4; sc.cycles.diffuse_bounces=2; sc.cycles.glossy_bounces=2; sc.cycles.use_adaptive_sampling=True
 bpy.data.objects['fl'].hide_render=True
@@ -53,6 +53,12 @@ if SC=='kist':
     put('coin_stack_medium',(-2.6,-.6,0),20,1.0); put('coin_stack_small',(-1.9,-1.7,0),0,.7); put('barrel_large',(4.4,2.6,0),10,2.8); put('box_small',(-4.4,2.6,0),15,2.2); put('candle_triple',(2.4,-.8,0),0,.8); put('keg',(-6.8,2.4,0),20,2.4)
     warm((2.4,-1.3,1.3),130,.2); warm((-5,1,4),420,.4); warm((5,1,4.4),300,.4)
     camkey([(0,(2.6,-9.5,2.4),(0,0,1.25),42),(44,(1.0,-8.4,2.0),(0,0,1.4),36),(90,(.4,-8.0,1.8),(0,0,1.6),34),(108,(.2,-8.2,1.8),(0,-.3,1.9),31),(140,(.2,-8.4,1.9),(0,0,1.6),34)])
+if SC=='voorna':          # standaardinstellingen, dus wat je echt krijgt na een klik
+    world((.10,.10,.2),.7); room(3,2,5)
+    r=mimic('chest',(0,0,0),0,3.0); line(r,[(0,'Disguise'),(10,'Idle')])
+    put('coin_stack_medium',(-2.5,-.6,0),20,1.0); put('candle_triple',(2.3,-.8,0),0,.8)
+    warm((2.4,-1.3,1.3),130,.2); warm((-5,1,4),420,.4); warm((5,1,4.4),300,.4)
+    camkey([(0,(-1.6,-9.2,2.3),(0,0,1.0),60)])
 if SC=='groep':
     world((.13,.13,.24),.9); room(5,2,8)
     P=[('oven',-7.7,1.6,2.8),('keg',-3.8,1.9,2.6),('fridge_B',0,2.4,3.6),('cabinet_medium',3.9,1.9,3.0),(os.environ.get('LAATST','stove_multi'),7.7,1.6,2.8),
