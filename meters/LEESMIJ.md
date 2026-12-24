@@ -38,6 +38,12 @@ Links die op Blender Extensions, itch of Superhive landen (zoals `*-twijfel`) st
 
 **Proef hulppagina (sinds 23 dec):** `meters/proef_hulppagina.py` zet in `bronnen.md` zelf de uitslag: DOORGAAN, STOPPEN, GEEN UITSLAG of "loopt nog". Bezoek komt uit `organisatie/meten/paginas.csv`, kliks uit `hulp-pro-rig`. De grens staat vast in dat script. Toets: `python3 meters/proef_hulppagina_test.py`.
 
+## Echt, wij of automaat (sinds 24 dec)
+
+`meters/echt.py` verdeelt de bezoekers van dortus.com per dag over echt, wij, automaat en niet te zeggen, en geeft voor echt een onderkant en een bovenkant. De regels staan bovenaan het script (`REGELS`) en in `meters/echt.md`. Vanaf de eerste run bewaart het ook het land per bron, per verwijzer en per pagina in `meters/land.csv`, want Amami gooit het na 7 dagen weg. De landen van 27 nov tot en met 22 dec komen uit oude versies van `organisatie/scorebord.md`; 15 dec ontbreekt. Draait in de workflow Bronnen, hooguit twee dagen per run. Toets: `python3 meters/echt_test.py`.
+
+**Eigen bezoek voorkomen.** Het meetscript stuurt niets als in de browser `umami.disabled` staat (GEZIEN in analytics.amami.dev/script.js, 24 dec). Een keer per browser en per profiel, op dortus.com: `localStorage.setItem('umami.disabled', '1')`. Opnieuw na het wissen van sitegegevens; een privévenster telt altijd mee. In een script met Playwright, voor het openen: `context.add_init_script("localStorage.setItem('umami.disabled', '1')")`. `curl` telt nooit mee.
+
 ## Vraag aan gratis gebruikers (sinds 14 dec)
 
 Pagina `https://dortus.com/click-joints/feedback/` vraagt "Did you get a print out of Click Joints? What stopped you?" met zes antwoorden. Telling:

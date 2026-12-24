@@ -1,6 +1,6 @@
 # Bronnen (conversie, 11 dec 2026): meting per utm-bron en per knop op dortus.com, 's avonds voor het
 # dagrapport van 21:30 NL. Alleen meters/bronnen.py; leest Amami en Gumroad met leessleutels, schrijft
-# alleen meters/bronnen.md en meters/bronnen.csv. Niets naar buiten, kost niets. 's Ochtends draait
+# alleen bronnen.md, bronnen.csv, land.csv, echt.csv en echt.md in meters/. Niets naar buiten, kost niets. 's Ochtends draait
 # hetzelfde script in de workflow Scorebord.
 name: Bronnen
 
@@ -18,7 +18,7 @@ jobs:
       group: bronnen   # eigen groep: een gedeelde groep annuleerde de run (11 dec); botsingen vangt de lus hieronder op
       cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,8 +34,10 @@ jobs:
           for poging in 1 2 3 4 5; do
             git fetch -q --depth=1 origin main
             git reset -q --hard origin/main
+            # E25 24 dec: eerst echt, wij of automaat (land.csv, echt.csv, echt.md); bronnen.py zet het blok bovenaan
+            python3 meters/echt.py || echo "echt faalde, bronnen gaat wel door"
             python3 meters/bronnen.py
-            git add meters/bronnen.md meters/bronnen.csv
+            git add meters/bronnen.md meters/bronnen.csv meters/land.csv meters/echt.csv meters/echt.md
             if git diff --cached --quiet; then echo "niets nieuw"; exit 0; fi
             git commit -q -m "Bronnen $(date -u +'%F %H:%M') (workflow Bronnen, run ${GITHUB_RUN_ID})"
             python3 organisatie/controle/check.py HEAD~1 HEAD

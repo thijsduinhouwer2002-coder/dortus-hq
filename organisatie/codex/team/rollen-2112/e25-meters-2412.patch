@@ -1,0 +1,865 @@
+diff --git a/.github/workflows/bronnen.yml b/.github/workflows/bronnen.yml
+index 6ad99e9..d15cef8 100644
+--- a/.github/workflows/bronnen.yml
++++ b/.github/workflows/bronnen.yml
+@@ -1,6 +1,6 @@
+ # Bronnen (conversie, 11 dec 2026): meting per utm-bron en per knop op dortus.com, 's avonds voor het
+ # dagrapport van 21:30 NL. Alleen meters/bronnen.py; leest Amami en Gumroad met leessleutels, schrijft
+-# alleen meters/bronnen.md en meters/bronnen.csv. Niets naar buiten, kost niets. 's Ochtends draait
++# alleen bronnen.md, bronnen.csv, land.csv, echt.csv en echt.md in meters/. Niets naar buiten, kost niets. 's Ochtends draait
+ # hetzelfde script in de workflow Scorebord.
+ name: Bronnen
+ 
+@@ -18,7 +18,7 @@ jobs:
+       group: bronnen   # eigen groep: een gedeelde groep annuleerde de run (11 dec); botsingen vangt de lus hieronder op
+       cancel-in-progress: false
+     runs-on: ubuntu-latest
+-    timeout-minutes: 10
++    timeout-minutes: 30
+     steps:
+       - uses: actions/checkout@v4
+         with:
+@@ -34,8 +34,10 @@ jobs:
+           for poging in 1 2 3 4 5; do
+             git fetch -q --depth=1 origin main
+             git reset -q --hard origin/main
++            # E25 24 dec: eerst echt, wij of automaat (land.csv, echt.csv, echt.md); bronnen.py zet het blok bovenaan
++            python3 meters/echt.py || echo "echt faalde, bronnen gaat wel door"
+             python3 meters/bronnen.py
+-            git add meters/bronnen.md meters/bronnen.csv
++            git add meters/bronnen.md meters/bronnen.csv meters/land.csv meters/echt.csv meters/echt.md
+             if git diff --cached --quiet; then echo "niets nieuw"; exit 0; fi
+             git commit -q -m "Bronnen $(date -u +'%F %H:%M') (workflow Bronnen, run ${GITHUB_RUN_ID})"
+             python3 organisatie/controle/check.py HEAD~1 HEAD
+diff --git a/meters/LEESMIJ.md b/meters/LEESMIJ.md
+index 56e29bc..579682b 100644
+--- a/meters/LEESMIJ.md
++++ b/meters/LEESMIJ.md
+@@ -38,6 +38,12 @@ Links die op Blender Extensions, itch of Superhive landen (zoals `*-twijfel`) st
+ 
+ **Proef hulppagina (sinds 23 dec):** `meters/proef_hulppagina.py` zet in `bronnen.md` zelf de uitslag: DOORGAAN, STOPPEN, GEEN UITSLAG of "loopt nog". Bezoek komt uit `organisatie/meten/paginas.csv`, kliks uit `hulp-pro-rig`. De grens staat vast in dat script. Toets: `python3 meters/proef_hulppagina_test.py`.
+ 
++## Echt, wij of automaat (sinds 24 dec)
++
++`meters/echt.py` verdeelt de bezoekers van dortus.com per dag over echt, wij, automaat en niet te zeggen, en geeft voor echt een onderkant en een bovenkant. De regels staan bovenaan het script (`REGELS`) en in `meters/echt.md`. Vanaf de eerste run bewaart het ook het land per bron, per verwijzer en per pagina in `meters/land.csv`, want Amami gooit het na 7 dagen weg. De landen van 27 nov tot en met 22 dec komen uit oude versies van `organisatie/scorebord.md`; 15 dec ontbreekt. Draait in de workflow Bronnen, hooguit twee dagen per run. Toets: `python3 meters/echt_test.py`.
++
++**Eigen bezoek voorkomen.** Het meetscript stuurt niets als in de browser `umami.disabled` staat (GEZIEN in analytics.amami.dev/script.js, 24 dec). Een keer per browser en per profiel, op dortus.com: `localStorage.setItem('umami.disabled', '1')`. Opnieuw na het wissen van sitegegevens; een privévenster telt altijd mee. In een script met Playwright, voor het openen: `context.add_init_script("localStorage.setItem('umami.disabled', '1')")`. `curl` telt nooit mee.
++
+ ## Vraag aan gratis gebruikers (sinds 14 dec)
+ 
+ Pagina `https://dortus.com/click-joints/feedback/` vraagt "Did you get a print out of Click Joints? What stopped you?" met zes antwoorden. Telling:
+diff --git a/meters/bronnen.py b/meters/bronnen.py
+index 63e0d3e..cda48c1 100644
+--- a/meters/bronnen.py
++++ b/meters/bronnen.py
+@@ -23,6 +23,7 @@ REPO = os.path.dirname(HIER)
+ sys.path.insert(0, os.path.join(REPO, "organisatie", "controle"))
+ import scorebord_amami as amami  # noqa: E402
+ 
++import echt  # noqa: E402
+ import proef_hulppagina  # noqa: E402
+ 
+ START = dt.date(2026, 12, 10)  # eerste bronnen live op 10 dec; nulmeting die avond
+@@ -345,7 +346,7 @@ def maak_md(alles, noten, gemeten):
+          f"Gemeten {gemeten} (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). "
+          "Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt "
+          "(Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive "
+-         "landt, zien wij bezoek noch verkoop per bron: daar staat \"niet meetbaar\". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.", "",
++         "landt, zien wij bezoek noch verkoop per bron: daar staat \"niet meetbaar\". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.", *echt.blok(echt.lees(echt.ECHT)), "",
+          f"## Per bron (utm_source): sinds 10 dec, en vandaag ({vandaag})", "",
+          "| Bron | Waar de link staat | Bezoek dortus.com | Verkopen Gumroad | Omzet USD | Vandaag bezoek | Vandaag verkopen |",
+          "|---|---|---|---|---|---|---|"]
+diff --git a/meters/echt.csv b/meters/echt.csv
+new file mode 100644
+index 0000000..8b34acd
+--- /dev/null
++++ b/meters/echt.csv
+@@ -0,0 +1,27 @@
++datum,bezoekers,echt,wij,automaat,onzeker,echt_onder,echt_boven,methode
++2026-11-27,4,3,0,1,0,3,3,land
++2026-11-28,17,1,0,0,16,1,17,land
++2026-11-29,15,6,0,1,8,6,14,land
++2026-11-30,35,5,2,0,28,5,33,land
++2026-12-01,36,6,1,2,27,6,33,land
++2026-12-02,19,7,1,6,5,7,12,land
++2026-12-03,58,7,4,2,45,7,52,land
++2026-12-04,28,3,1,0,24,6,27,land
++2026-12-05,61,19,0,7,35,19,54,land
++2026-12-06,30,5,0,9,16,5,21,land
++2026-12-07,45,10,4,1,30,10,40,land
++2026-12-08,92,5,8,2,77,5,82,land
++2026-12-09,15,7,2,0,6,7,13,land
++2026-12-10,28,7,1,8,12,7,19,land
++2026-12-11,25,5,7,8,5,5,10,land
++2026-12-12,12,5,1,2,4,5,9,land
++2026-12-13,33,6,0,10,17,9,23,land
++2026-12-14,47,21,4,10,12,21,33,land
++2026-12-15,40,0,0,0,40,10,40,geen land
++2026-12-16,24,6,0,7,11,6,17,land
++2026-12-17,24,5,2,8,9,5,14,land
++2026-12-18,21,3,1,8,9,4,12,land
++2026-12-19,34,4,2,23,5,6,9,land
++2026-12-20,21,3,0,15,3,3,6,land
++2026-12-21,44,3,1,38,2,3,5,land
++2026-12-22,61,5,3,34,19,5,24,land
+diff --git a/meters/echt.md b/meters/echt.md
+new file mode 100644
+index 0000000..8920cb6
+--- /dev/null
++++ b/meters/echt.md
+@@ -0,0 +1,58 @@
++# Hoe echt is het bezoek op dortus.com?
++
++Gemaakt door `meters/echt.py`. De aantallen komen van Amami (GEZIEN); de verdeling is een schatting (GOK) met de regels onderaan. De onderkant is geen harde ondergrens: een automaat kan ook uit een gewoon land komen.
++
++| Dag | Bezoekers | Waarschijnlijk echt | Waarschijnlijk wij | Automaat | Niet te zeggen | Methode |
++|---|---|---|---|---|---|---|
++| 2026-12-22 | 61 | 5 tot 24 | 3 | 34 | 19 | land |
++| 2026-12-21 | 44 | 3 tot 5 | 1 | 38 | 2 | land |
++| 2026-12-20 | 21 | 3 tot 6 | 0 | 15 | 3 | land |
++| 2026-12-19 | 34 | 6 tot 9 | 2 | 23 | 5 | land |
++| 2026-12-18 | 21 | 4 tot 12 | 1 | 8 | 9 | land |
++| 2026-12-17 | 24 | 5 tot 14 | 2 | 8 | 9 | land |
++| 2026-12-16 | 24 | 6 tot 17 | 0 | 7 | 11 | land |
++| 2026-12-15 | 40 | 10 tot 40 | 0 | 0 | 40 | geen land |
++| 2026-12-14 | 47 | 21 tot 33 | 4 | 10 | 12 | land |
++| 2026-12-13 | 33 | 9 tot 23 | 0 | 10 | 17 | land |
++| 2026-12-12 | 12 | 5 tot 9 | 1 | 2 | 4 | land |
++| 2026-12-11 | 25 | 5 tot 10 | 7 | 8 | 5 | land |
++| 2026-12-10 | 28 | 7 tot 19 | 1 | 8 | 12 | land |
++| 2026-12-09 | 15 | 7 tot 13 | 2 | 0 | 6 | land |
++| 2026-12-08 | 92 | 5 tot 82 | 8 | 2 | 77 | land |
++| 2026-12-07 | 45 | 10 tot 40 | 4 | 1 | 30 | land |
++| 2026-12-06 | 30 | 5 tot 21 | 0 | 9 | 16 | land |
++| 2026-12-05 | 61 | 19 tot 54 | 0 | 7 | 35 | land |
++| 2026-12-04 | 28 | 6 tot 27 | 1 | 0 | 24 | land |
++| 2026-12-03 | 58 | 7 tot 52 | 4 | 2 | 45 | land |
++| 2026-12-02 | 19 | 7 tot 12 | 1 | 6 | 5 | land |
++| 2026-12-01 | 36 | 6 tot 33 | 1 | 2 | 27 | land |
++| 2026-11-30 | 35 | 5 tot 33 | 2 | 0 | 28 | land |
++| 2026-11-29 | 15 | 6 tot 14 | 0 | 1 | 8 | land |
++| 2026-11-28 | 17 | 1 tot 17 | 0 | 0 | 16 | land |
++| 2026-11-27 | 4 | 3 tot 3 | 0 | 1 | 0 | land |
++
++Methode "sessie" kijkt per bezoeker naar land, browser, scherm en kliks. "land" is grover: oude dagen, alleen het land. "geen land": die dag is het land niet bewaard, dus bijna alles is onzeker.
++
++## De regels, van boven naar beneden
++
++| Regel | Bak | Wanneer |
++|---|---|---|
++| A1 | automaat | Browser is de oude Edge (naam "edge"). Die versie is sinds 2021 uit dienst; de gewone Edge heet "edge-chromium". |
++| A2 | automaat | Geen schermmaat, of 0x0, of 800x600 (de standaard van een browser zonder venster). |
++| W1 | wij | Land is Nederland. Een echte Nederlander telt hier dus ook bij ons. |
++| A3 | automaat | China, Hongkong of Singapore, met Chrome op een computer, en nergens op geklikt. |
++| O1 | onzeker | China, Hongkong of Singapore, maar dan met een andere browser, een telefoon of een klik. |
++| O2 | onzeker | Verenigde Staten: echte Amerikanen, automaten die links nakijken en onze eigen servers zijn niet te scheiden. |
++| O3 | onzeker | Land onbekend. |
++| E1 | echt | Al het andere. |
++
++Bij "land" gelden alleen de landen: Nederland is wij; China, Hongkong en Singapore automaat; de VS en onbekend onzeker; de rest echt.
++Bezoek met een verwijzer tilt de onderkant op, behalve van: bing.com, gumroad.com, github.com, com.slack, mail.google.com, com.google.android.gm.
++
++## Land per bron en per pagina, alle gemeten dagen samen
++
++Per bron en per pagina is er nog geen land. Dat begint bij de eerste run met de sleutel.
++
++## Noten
++
++- Geen AMAMI_API_KEY: alleen de dagen die al in land.csv staan.
+diff --git a/meters/echt.py b/meters/echt.py
+new file mode 100644
+index 0000000..6885ab7
+--- /dev/null
++++ b/meters/echt.py
+@@ -0,0 +1,361 @@
++"""Hoeveel van het bezoek op dortus.com is echt? (E25, 24 dec 2026)
++
++Amami zegt niet wie een bezoeker is. Dit script verdeelt de bezoekers van elke dag over vier bakken, met de regels
++hieronder (REGELS), en geeft voor echte mensen een onderkant en een bovenkant. Wat niet te zeggen is, telt alleen in de
++bovenkant mee. De bakken zijn een inschatting (GOK); de getallen waar ze op rusten zijn GEZIEN (Amami).
++
++Schrijft:
++- meters/land.csv   bezoekers per dag en per land: totaal, per bron (utm), per verwijzer en per pagina;
++- meters/echt.csv   per dag de vier bakken, met de onderkant en de bovenkant;
++- meters/echt.md    hetzelfde als leesbare tabel, met de regels erbij.
++Nooit losse bezoekers in de repo: geen sessie-id, stad, scherm of tijdstip, en kleine landen heten samen "overig".
++
++Draait in de workflow Bronnen, voor bronnen.py. Lokaal: python3 meters/echt.py --droog (schrijft niets; zonder sleutel
++alleen de oude dagen uit land.csv). Toets: python3 meters/echt_test.py
++"""
++import csv
++import datetime as dt
++import os
++import re
++import sys
++
++HIER = os.path.dirname(os.path.abspath(__file__))
++REPO = os.path.dirname(HIER)
++sys.path.insert(0, os.path.join(REPO, "organisatie", "controle"))
++import check  # noqa: E402
++import scorebord_amami as amami  # noqa: E402
++
++LAND = os.path.join(HIER, "land.csv")
++ECHT = os.path.join(HIER, "echt.csv")
++MD = os.path.join(HIER, "echt.md")
++SCOREBORD = os.path.join(REPO, "organisatie", "scorebord-data.csv")
++LAND_KOP = ["datum", "soort", "naam", "land", "bezoekers"]
++ECHT_KOP = ["datum", "bezoekers", "echt", "wij", "automaat", "onzeker", "echt_onder", "echt_boven", "methode"]
++
++AUTOMAAT_LANDEN = ("CN", "HK", "SG")
++VASTE_LANDEN = (*AUTOMAAT_LANDEN, "US", "NL", "JP", "KR")  # deze staan apart, de rest heet "overig"
++# Verwijzers die niets bewijzen. Bing: 27 nov tot en met 22 dec liep "van bing.com" gelijk op met een Edge-versie die niet
++# meer bestaat en met bezoek uit de VS. De andere openen wijzelf ook, of een automaat die links nakijkt.
++GEEN_BEWIJS = ("geen", "bing.com", "gumroad.com", "github.com", "com.slack", "mail.google.com", "com.google.android.gm")
++REGELS = (
++    ("A1", "automaat", "Browser is de oude Edge (naam \"edge\"). Die versie is sinds 2021 uit dienst; de gewone Edge heet \"edge-chromium\"."),
++    ("A2", "automaat", "Geen schermmaat, of 0x0, of 800x600 (de standaard van een browser zonder venster)."),
++    ("W1", "wij", "Land is Nederland. Een echte Nederlander telt hier dus ook bij ons."),
++    ("A3", "automaat", "China, Hongkong of Singapore, met Chrome op een computer, en nergens op geklikt."),
++    ("O1", "onzeker", "China, Hongkong of Singapore, maar dan met een andere browser, een telefoon of een klik."),
++    ("O2", "onzeker", "Verenigde Staten: echte Amerikanen, automaten die links nakijken en onze eigen servers zijn niet te scheiden."),
++    ("O3", "onzeker", "Land onbekend."),
++    ("E1", "echt", "Al het andere."),
++)
++BAK = {code: bak for code, bak, _ in REGELS}
++DAGEN_PER_RUN = 2   # Amami wil 7 seconden tussen vragen; een dag kost hooguit 25 vragen
++PER_BLADZIJDE = 200
++
++
++# ---------------------------------------------------------------- de regels
++def regel_van(s):
++    """Code uit REGELS voor een sessie van Amami (country, browser, device, screen, events)."""
++    land = str(s.get("country") or "").upper()
++    browser = str(s.get("browser") or "").lower()
++    scherm = str(s.get("screen") or "").lower().replace(" ", "")
++    if browser == "edge":
++        return "A1"
++    if scherm in ("", "0x0", "800x600"):
++        return "A2"
++    if land == "NL":
++        return "W1"
++    if land in AUTOMAAT_LANDEN:
++        computer = str(s.get("device") or "").lower() in ("laptop", "desktop")
++        return "A3" if browser == "chrome" and computer and not heel(s.get("events")) else "O1"
++    if land == "US":
++        return "O2"
++    return "E1" if land else "O3"
++
++
++def bakken_sessies(sessies):
++    b = dict.fromkeys(("echt", "wij", "automaat", "onzeker"), 0)
++    for s in sessies:
++        b[BAK[regel_van(s)]] += 1
++    return b
++
++
++def bakken_landen(landen):
++    """Voor dagen waarvan alleen het land bekend is: grover, want browser en scherm hangen dan niet aan een bezoeker vast."""
++    b = dict.fromkeys(("echt", "wij", "automaat", "onzeker"), 0)
++    for land, n in landen.items():
++        b["wij" if land == "NL" else "automaat" if land in AUTOMAAT_LANDEN
++          else "onzeker" if land in ("US", "onbekend") else "echt"] += n
++    return b
++
++
++def met_grenzen(datum, bezoekers, b, bewezen, methode):
++    """bewezen = bezoeken met een verwijzer die een mens nodig heeft. Dat tilt de onderkant op, nooit boven de bovenkant."""
++    boven = b["echt"] + b["onzeker"]
++    return dict(datum=datum, bezoekers=bezoekers, **b, echt_onder=min(boven, max(b["echt"], bewezen)),
++                echt_boven=boven, methode=methode)
++
++
++# ---------------------------------------------------------------- kleine hulpjes
++def heel(w):
++    try:
++        return int(float(w or 0))
++    except (TypeError, ValueError):
++        return 0
++
++
++def rijen_uit(antwoord):
++    r = antwoord.get("data") if isinstance(antwoord, dict) else antwoord
++    return [x for x in r if isinstance(x, dict)] if isinstance(r, list) else None
++
++
++def naam_schoon(naam):
++    """Een bezoeker kan zelf een utm of verwijzer verzinnen: wat niet op een gewone naam lijkt, komt niet in de repo."""
++    naam = str(naam or "").strip().lower()
++    if not re.fullmatch(r"[a-z0-9._-]{1,60}", naam) or re.search(r"\d{6}", naam) or any(p.search(naam) for _, p, _ in check.REGELS):
++        return "(anders)"
++    return naam
++
++
++def groepeer(landen):
++    uit = {}
++    for land, n in landen.items():
++        k = land if land in VASTE_LANDEN or land == "onbekend" else "overig"
++        uit[k] = uit.get(k, 0) + n
++    return uit
++
++
++def lees(bestand):
++    if not os.path.exists(bestand):
++        return []
++    with open(bestand, encoding="utf-8", newline="") as f:
++        return list(csv.DictReader(f))
++
++
++def schrijf(bestand, kop, rijen):
++    with open(bestand, "w", encoding="utf-8", newline="") as f:
++        w = csv.DictWriter(f, fieldnames=kop, lineterminator="\n")
++        w.writeheader()
++        w.writerows(rijen)
++
++
++def bewezen_bezoek(verwijzers):
++    return sum(n for v, n in verwijzers.items() if v not in GEEN_BEWIJS)
++
++
++def uit_scorebord(bestand=SCOREBORD):
++    """({dag: bezoekers}, {dag: {verwijzer: bezoeken}}) uit de cijfers die scorebord.py bewaart."""
++    totaal, verwijzers = {}, {}
++    for r in lees(bestand):
++        if r["platform"] != "dortus.com":
++            continue
++        if r["product"] == "dortus.com" and r["maat"] == "bezoekers":
++            totaal[r["datum"]] = heel(r["waarde"])
++        elif r["product"].startswith("verwijzer "):
++            verwijzers.setdefault(r["datum"], {})[r["product"][len("verwijzer "):]] = heel(r["waarde"])
++    return totaal, verwijzers
++
++
++# ---------------------------------------------------------------- meten
++def per_land(vraag, land=None, soort="country"):
++    """{naam: bezoekers} van metrics; None als Amami niet antwoordt."""
++    params = {"type": soort, "limit": 500}
++    if land:
++        params["country"] = land
++    rijen = rijen_uit(vraag("metrics", params))
++    if rijen is None:
++        return None
++    uit = {}
++    for r in rijen:
++        n = heel(amami.getal_uit(r.get("y")))
++        uit[str(r.get("x") or "")] = uit.get(str(r.get("x") or ""), 0) + n
++    return uit
++
++
++def haal_sessies(vraag):
++    """Alle sessies van de dag, of None. Blijven in het geheugen; alleen de tellingen gaan naar de repo."""
++    alle = {}
++    for blad in range(1, 11):
++        rijen = rijen_uit(vraag("sessions", {"page": blad, "pageSize": PER_BLADZIJDE}))
++        if rijen is None or any("country" not in r or "browser" not in r for r in rijen):
++            return None
++        voor = len(alle)
++        for r in rijen:
++            alle[str(r.get("id") or f"zonder-{len(alle)}")] = r
++        if len(rijen) < PER_BLADZIJDE or len(alle) == voor:
++            break
++    return list(alle.values())
++
++
++def meet_dag(datum, vraag, noten):
++    """(rijen voor land.csv, rij voor echt.csv) of None als deze dag niet te vertrouwen is."""
++    landen = per_land(vraag)
++    if landen is None:
++        noten.append(f"{datum}: landen niet leesbaar, dag niet opgeslagen.")
++        return None
++    landen = {k.upper() if k else "onbekend": n for k, n in landen.items()}
++    aanwezig = [x for x in VASTE_LANDEN if landen.get(x)]
++    # Doet het landfilter wel iets? Zo niet, dan zou elk land de cijfers van iedereen krijgen.
++    if aanwezig:
++        proef = per_land(vraag, aanwezig[0])
++        if proef is None or {k.upper() for k, n in proef.items() if n} != {aanwezig[0]}:
++            noten.append(f"{datum}: Amami filtert niet op land, dag niet opgeslagen.")
++            return None
++    rijen = [dict(zip(LAND_KOP, (datum, "totaal", "site", k, n))) for k, n in sorted(groepeer(landen).items())]
++    verwijzers = {}
++    for soort, maat, naam_van in (("bron", "query", lambda q: naam_schoon(amami.utm_uit_query(q)) if amami.utm_uit_query(q) else ""),
++                                  ("verwijzer", "referrer", lambda v: naam_schoon(amami.verwijzer_van(v)) if v else ""),
++                                  ("pagina", "path", amami.pad_schoon)):
++        som = {}  # (naam, land) -> aantal
++        for land in (None, *aanwezig):
++            cijfers = per_land(vraag, land, maat)
++            if cijfers is None:
++                noten.append(f"{datum}: {soort} per land niet leesbaar, dag niet opgeslagen.")
++                return None
++            for x, n in cijfers.items():
++                naam = naam_van(x)
++                if naam:
++                    som[(naam, land)] = som.get((naam, land), 0) + n
++        for naam in sorted({k[0] for k in som}):
++            totaal = som.get((naam, None), 0)
++            if soort == "verwijzer":
++                verwijzers[naam] = totaal
++            delen = {x: som[(naam, x)] for x in aanwezig if som.get((naam, x))}
++            delen["overig"] = max(0, totaal - sum(delen.values()))
++            rijen += [dict(zip(LAND_KOP, (datum, soort, naam, k, n))) for k, n in sorted(delen.items()) if n]
++    sessies = haal_sessies(vraag)
++    if sessies:
++        return rijen, met_grenzen(datum, len(sessies), bakken_sessies(sessies), bewezen_bezoek(verwijzers), "sessie")
++    if sessies is None:
++        noten.append(f"{datum}: sessies niet leesbaar, alleen het land gebruikt.")
++    return rijen, met_grenzen(datum, sum(landen.values()), bakken_landen(landen), bewezen_bezoek(verwijzers), "land")
++
++
++def meet(land_rijen, echt_rijen, noten, vandaag=None):
++    """Vult de hele dagen aan die nog geen cijfers per pagina hebben, de oudste eerst."""
++    sleutel = os.environ.get("AMAMI_API_KEY", "").strip()
++    if not sleutel:
++        noten.append("Geen AMAMI_API_KEY: alleen de dagen die al in land.csv staan.")
++        return land_rijen, echt_rijen
++    import bronnen
++    site = bronnen.site_id()
++    if not site:
++        noten.append("Website-id niet gevonden op dortus.com, niets nieuws gemeten.")
++        return land_rijen, echt_rijen
++    vandaag = vandaag or dt.datetime.now(bronnen.TZ).date()
++    klaar = {r["datum"] for r in land_rijen if r["soort"] == "pagina"}
++    gedaan = 0
++    for terug in range(amami.AMAMI_DAGEN, 0, -1):
++        dag = vandaag - dt.timedelta(days=terug)
++        d = dag.isoformat()
++        if d in klaar:
++            continue
++        if gedaan == DAGEN_PER_RUN:
++            break
++        begin = dt.datetime.combine(dag, dt.time(0), bronnen.TZ)
++        eind = dt.datetime.combine(dag + dt.timedelta(days=1), dt.time(0), bronnen.TZ)
++        bereik = {"startAt": int(begin.timestamp() * 1000), "endAt": int(eind.timestamp() * 1000) - 1}
++        uit = meet_dag(d, lambda pad, p: amami.amami_get(f"/websites/{site}/{pad}", dict(bereik, **p), sleutel), noten)
++        if uit is None:  # Amami weigert: volgende run opnieuw, niet zes keer achter elkaar
++            break
++        gedaan += 1
++        land_rijen = [r for r in land_rijen if r["datum"] != d] + uit[0]
++        echt_rijen = [r for r in echt_rijen if r["datum"] != d] + [uit[1]]
++    return land_rijen, echt_rijen
++
++
++def oude_dagen(land_rijen, echt_rijen, totaal, verwijzers):
++    """Dagen zonder sessies: opnieuw uitrekenen uit land.csv en de cijfers van het scorebord. Dag zonder land: alles onzeker."""
++    vast = {r["datum"] for r in echt_rijen if r["methode"] == "sessie"}
++    per_dag = {}
++    for r in land_rijen:
++        if r["soort"] == "totaal":
++            per_dag.setdefault(r["datum"], {})[r["land"]] = heel(r["bezoekers"])
++    uit = [r for r in echt_rijen if r["datum"] in vast]
++    if not per_dag:
++        return uit
++    for d in sorted(set(per_dag) | {x for x in totaal if x >= min(per_dag)}):
++        if d in vast:
++            continue
++        landen = dict(per_dag.get(d, {}))
++        n = max(totaal.get(d, 0), sum(landen.values()))
++        landen["onbekend"] = landen.get("onbekend", 0) + n - sum(landen.values())
++        uit.append(met_grenzen(d, n, bakken_landen(landen), bewezen_bezoek(verwijzers.get(d, {})), "land" if d in per_dag else "geen land"))
++    return sorted(uit, key=lambda r: r["datum"])
++
++
++# ---------------------------------------------------------------- tonen
++def som_van(echt_rijen, van, tot):
++    z = [r for r in echt_rijen if van <= r["datum"] <= tot]
++    return len(z), {k: sum(heel(r[k]) for r in z) for k in ("bezoekers", "echt_onder", "echt_boven", "wij", "automaat", "onzeker")}
++
++
++def blok(echt_rijen, dagen=7):
++    """Kort blok voor meters/bronnen.md."""
++    z = sorted(echt_rijen, key=lambda r: r["datum"])[-dagen:]
++    if not z:
++        return []
++    r = ["", "## Hoe echt is dit bezoek?", "",
++         "Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting per dag, regels in `meters/echt.md`:", "",
++         "| | " + " | ".join(x["datum"][5:] for x in z) + " |", "|---|" + "---|" * len(z),
++         "| Alle bezoekers | " + " | ".join(str(x["bezoekers"]) for x in z) + " |",
++         "| **Waarschijnlijk echt** | " + " | ".join(f"{x['echt_onder']} tot {x['echt_boven']}" for x in z) + " |"]
++    for naam, k in (("Waarschijnlijk wij", "wij"), ("Waarschijnlijk automaat", "automaat"), ("Niet te zeggen (telt mee in de bovenkant)", "onzeker")):
++        r.append(f"| {naam} | " + " | ".join(str(x[k]) for x in z) + " |")
++    return r
++
++
++def bron_tabel(land_rijen):
++    """Per bron en verwijzer: hoeveel komt uit landen waar het bezoek waarschijnlijk echt is?"""
++    per = {}
++    for r in land_rijen:
++        if r["soort"] in ("bron", "verwijzer", "pagina"):
++            t = per.setdefault((r["soort"], r["naam"]), {})
++            t[r["land"]] = t.get(r["land"], 0) + heel(r["bezoekers"])
++    if not per:
++        return ["", "Per bron en per pagina is er nog geen land. Dat begint bij de eerste run met de sleutel."]
++    r = ["", "| Soort | Naam | Bezoekers | Uit gewone landen | VS | Nederland | China, Hongkong, Singapore |", "|---|---|---|---|---|---|---|"]
++    for (soort, naam), t in sorted(per.items(), key=lambda x: (x[0][0], -sum(x[1].values()), x[0][1])):
++        gewoon = sum(n for k, n in t.items() if k in ("JP", "KR", "overig"))
++        r.append(f"| {soort} | {naam} | {sum(t.values())} | {gewoon} | {t.get('US', 0)} | {t.get('NL', 0)} | "
++                 f"{sum(t.get(k, 0) for k in AUTOMAAT_LANDEN)} |")
++    return r
++
++
++def maak_md(land_rijen, echt_rijen, noten):
++    r = ["# Hoe echt is het bezoek op dortus.com?", "",
++         "Gemaakt door `meters/echt.py`. De aantallen komen van Amami (GEZIEN); de verdeling is een schatting (GOK) met de regels onderaan. "
++         "De onderkant is geen harde ondergrens: een automaat kan ook uit een gewoon land komen.", "",
++         "| Dag | Bezoekers | Waarschijnlijk echt | Waarschijnlijk wij | Automaat | Niet te zeggen | Methode |", "|---|---|---|---|---|---|---|"]
++    for x in sorted(echt_rijen, key=lambda x: x["datum"], reverse=True):
++        r.append(f"| {x['datum']} | {x['bezoekers']} | {x['echt_onder']} tot {x['echt_boven']} | {x['wij']} | {x['automaat']} | {x['onzeker']} | {x['methode']} |")
++    r += ["", "Methode \"sessie\" kijkt per bezoeker naar land, browser, scherm en kliks. \"land\" is grover: oude dagen, alleen het land. "
++          "\"geen land\": die dag is het land niet bewaard, dus bijna alles is onzeker.", "",
++          "## De regels, van boven naar beneden", "", "| Regel | Bak | Wanneer |", "|---|---|---|"]
++    r += [f"| {code} | {bak} | {wanneer} |" for code, bak, wanneer in REGELS]
++    r += ["", "Bij \"land\" gelden alleen de landen: Nederland is wij; China, Hongkong en Singapore automaat; de VS en onbekend onzeker; de rest echt.",
++          "Bezoek met een verwijzer tilt de onderkant op, behalve van: " + ", ".join(x for x in GEEN_BEWIJS if x != "geen") + ".",
++          "", "## Land per bron en per pagina, alle gemeten dagen samen"]
++    r += bron_tabel(land_rijen)
++    if noten:
++        r += ["", "## Noten", ""] + [f"- {n}" for n in noten]
++    return "\n".join(r) + "\n"
++
++
++def main():
++    droog = "--droog" in sys.argv
++    noten = []
++    land_rijen, echt_rijen = meet(lees(LAND), lees(ECHT), noten)
++    echt_rijen = oude_dagen(land_rijen, echt_rijen, *uit_scorebord())
++    md = maak_md(land_rijen, echt_rijen, noten)
++    if droog:
++        sys.stdout.buffer.write(md.encode("utf-8"))
++        return
++    schrijf(LAND, LAND_KOP, sorted(land_rijen, key=lambda r: tuple(str(r[k]) for k in LAND_KOP[:4])))
++    schrijf(ECHT, ECHT_KOP, echt_rijen)
++    with open(MD, "w", encoding="utf-8", newline="\n") as f:
++        f.write(md)
++    print(f"echt: {len(echt_rijen)} dagen, {len(noten)} noten")
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/meters/echt_test.py b/meters/echt_test.py
+new file mode 100644
+index 0000000..e3d070b
+--- /dev/null
++++ b/meters/echt_test.py
+@@ -0,0 +1,179 @@
++"""Toets voor meters/echt.py (E25, 24 dec 2026). Nagemaakte antwoorden plus echte oude dagen; geen sleutel, geen netwerk.
++
++python3 meters/echt_test.py
++"""
++import datetime as dt
++import os
++import sys
++import unittest
++from unittest.mock import patch
++
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import bronnen  # noqa: E402
++import echt  # noqa: E402
++
++
++def sessie(land, browser="chrome", apparaat="laptop", scherm="1536x864", events=0, **kw):
++    return dict(country=land, browser=browser, device=apparaat, screen=scherm, events=events, **kw)
++
++
++class NepAmami:
++    """Bezoekers als (sessie, pad, query, verwijzer); beantwoordt metrics en sessions zoals Umami."""
++    def __init__(self, bezoek, filter_werkt=True, sessies=True, stuk=()):
++        self.bezoek, self.filter_werkt, self.sessies, self.stuk = bezoek, filter_werkt, sessies, stuk
++        self.vragen = []
++
++    def __call__(self, pad, p):
++        self.vragen.append((pad, dict(p)))
++        if pad == "sessions":
++            blad = [dict(s, id=f"geheim-{i}", city="Geheimstad") for i, (s, *_) in enumerate(self.bezoek)]
++            begin = (p["page"] - 1) * p["pageSize"]
++            return {"data": blad[begin:begin + p["pageSize"]]} if self.sessies else None
++        if p["type"] in self.stuk:
++            return None
++        tel = {}
++        for s, pagina, query, verwijzer in self.bezoek:
++            if self.filter_werkt and p.get("country") and s["country"] != p["country"]:
++                continue
++            x = {"country": s["country"], "path": pagina, "query": query, "referrer": verwijzer}[p["type"]]
++            tel[x] = tel.get(x, 0) + 1
++        return [{"x": k, "y": n} for k, n in tel.items()]
++
++
++BEZOEK = [(sessie("CN"), "/", "", ""), (sessie("CN", events=1), "/avatar/", "", ""), (sessie("US"), "/avatar/", "utm_source=vrm-dev", ""),
++          (sessie("US", browser="edge"), "/", "", "bing.com"), (sessie("NL"), "/click-joints/", "", ""),
++          (sessie("JP", "ios", "mobile", "390x844"), "/click-joints/press/", "", "www.moguravr.com"),
++          (sessie("BR"), "/yt/", "utm_source=yt-knie-2312&utm_medium=social", "youtube.com")]
++
++
++class Regels(unittest.TestCase):
++    def test_elke_regel(self):
++        for s, code in ((sessie("DE", browser="edge"), "A1"), (sessie("DE", browser="edge-chromium"), "E1"),
++                        (sessie("FR", scherm=""), "A2"), (sessie("FR", scherm="0x0"), "A2"), (sessie("FR", scherm="800x600"), "A2"),
++                        (sessie("NL"), "W1"), (sessie("CN"), "A3"), (sessie("SG", apparaat="desktop"), "A3"),
++                        (sessie("CN", events=2), "O1"), (sessie("HK", "ios", "mobile", "390x844"), "O1"),
++                        (sessie("US"), "O2"), (sessie("US", events=3), "O2"), (sessie(None), "O3"), (sessie("JP"), "E1")):
++            self.assertEqual(echt.regel_van(s), code, s)
++
++    def test_gewone_laptop_met_vergroting_is_geen_automaat(self):  # 1920x1080 op 150% geeft 1280x720
++        self.assertEqual(echt.regel_van(sessie("DE", scherm="1280x720")), "E1")
++
++    def test_elke_regel_staat_in_het_overzicht(self):
++        md = echt.maak_md([], [], [])
++        for code, bak, wanneer in echt.REGELS:
++            self.assertIn(f"| {code} | {bak} | {wanneer} |", md)
++
++    def test_onderkant_nooit_boven_bovenkant(self):
++        r = echt.met_grenzen("2026-12-30", 5, dict(echt=1, wij=3, automaat=0, onzeker=1), 9, "land")
++        self.assertEqual((r["echt_onder"], r["echt_boven"]), (2, 2))
++
++    def test_bing_bewijst_niets(self):
++        self.assertEqual(echt.bewezen_bezoek({"bing.com": 15, "gumroad.com": 6, "moguravr.com": 11, "geen": 0}), 11)
++
++
++class Meten(unittest.TestCase):
++    def test_dag_met_sessies(self):
++        noten = []
++        rijen, dag = echt.meet_dag("2026-12-24", NepAmami(BEZOEK), noten)
++        self.assertEqual(noten, [])
++        self.assertEqual({k: dag[k] for k in ("bezoekers", "echt", "wij", "automaat", "onzeker", "echt_onder", "echt_boven", "methode")},
++                         dict(bezoekers=7, echt=2, wij=1, automaat=2, onzeker=2, echt_onder=2, echt_boven=4, methode="sessie"))
++        tel = {(r["soort"], r["naam"], r["land"]): r["bezoekers"] for r in rijen}
++        self.assertEqual(tel[("bron", "vrm-dev", "US")], 1)
++        self.assertEqual(tel[("bron", "yt-knie-2312", "overig")], 1)
++        self.assertEqual(tel[("verwijzer", "moguravr.com", "JP")], 1)
++        self.assertEqual(tel[("pagina", "/avatar", "CN")], 1)
++        self.assertEqual(tel[("pagina", "/avatar", "US")], 1)
++        self.assertNotIn(("pagina", "/avatar", "overig"), tel)
++
++    def test_niets_over_losse_bezoekers(self):
++        rijen, dag = echt.meet_dag("2026-12-24", NepAmami(BEZOEK), [])
++        tekst = str(rijen) + str(dag)
++        for geheim in ("geheim", "Geheimstad", "390x844", "1536x864", "BR"):
++            self.assertNotIn(geheim, tekst)
++
++    def test_verzonnen_utm_komt_niet_in_de_repo(self):
++        nep = [(sessie("DE"), "/", "utm_source=iemand%40voorbeeld.nl", ""), (sessie("DE"), "/iemand@voorbeeld.nl", "", "")]
++        rijen, _ = echt.meet_dag("2026-12-24", NepAmami(nep), [])
++        self.assertNotIn("voorbeeld", str(rijen))
++        self.assertIn("(anders)", str(rijen))
++
++    def test_landfilter_dat_niets_doet_wordt_geweigerd(self):
++        noten = []
++        self.assertIsNone(echt.meet_dag("2026-12-24", NepAmami(BEZOEK, filter_werkt=False), noten))
++        self.assertIn("filtert niet op land", noten[0])
++
++    def test_halve_meting_wordt_niet_bewaard(self):
++        for stuk in ("country", "query", "referrer", "path"):
++            self.assertIsNone(echt.meet_dag("2026-12-24", NepAmami(BEZOEK, stuk=(stuk,)), []), stuk)
++
++    def test_zonder_sessies_telt_het_land(self):
++        noten = []
++        _, dag = echt.meet_dag("2026-12-24", NepAmami(BEZOEK, sessies=False), noten)
++        self.assertEqual((dag["methode"], dag["echt"], dag["wij"], dag["automaat"], dag["onzeker"]), ("land", 2, 1, 2, 2))
++        self.assertEqual(len(noten), 1)
++
++    def test_meer_dan_een_bladzijde(self):
++        nep = NepAmami([(sessie("DE"), "/", "", "")] * 450)
++        self.assertEqual(len(echt.haal_sessies(nep)), 450)
++        self.assertEqual(len(nep.vragen), 3)
++
++    def test_hooguit_twee_dagen_per_run_en_nooit_dubbel(self):
++        nep = NepAmami(BEZOEK)
++        klaar = [dict(datum="2026-12-18", soort="pagina", naam="/", land="US", bezoekers=1)]
++        with patch.dict(os.environ, AMAMI_API_KEY="nep"), patch.object(bronnen, "site_id", lambda: "x"), \
++                patch.object(echt.amami, "amami_get", lambda pad, p, s: nep(pad.split("/")[-1], p)):
++            land, dagen = echt.meet(klaar, [], [], vandaag=dt.date(2026, 12, 24))
++        self.assertEqual([d["datum"] for d in dagen], ["2026-12-19", "2026-12-20"])
++        self.assertEqual(land[0], klaar[0])
++
++    def test_zonder_sleutel_blijft_alles_staan(self):
++        with patch.dict(os.environ, AMAMI_API_KEY=""):
++            self.assertEqual(echt.meet([1], [2], []), ([1], [2]))
++
++
++class OudeDagen(unittest.TestCase):
++    """Echte dagen, uit land.csv en scorebord-data.csv."""
++    @classmethod
++    def setUpClass(cls):
++        land = [r for r in echt.lees(echt.LAND) if r["datum"] <= "2026-12-22"]
++        cls.dagen = {r["datum"]: r for r in echt.oude_dagen(land, [], *echt.uit_scorebord())}
++
++    def test_bakken_tellen_op_tot_alle_bezoekers(self):
++        for d, r in self.dagen.items():
++            self.assertEqual(r["echt"] + r["wij"] + r["automaat"] + r["onzeker"], r["bezoekers"], d)
++            self.assertLessEqual(r["echt_onder"], r["echt_boven"], d)
++
++    def test_8_december_is_vooral_niet_te_zeggen(self):  # 92 bezoekers, 76 uit de VS, 8 uit Nederland
++        r = self.dagen["2026-12-08"]
++        self.assertEqual((r["bezoekers"], r["echt"], r["wij"], r["automaat"], r["onzeker"]), (92, 5, 8, 2, 77))
++
++    def test_14_december_mogura_blijft_echt(self):  # 17 uit Japan, artikel op MoguLive
++        self.assertGreaterEqual(self.dagen["2026-12-14"]["echt_onder"], 17)
++
++    def test_21_december_is_vooral_automaat(self):  # 38 van 44 uit China, Hongkong en Singapore
++        self.assertEqual((self.dagen["2026-12-21"]["automaat"], self.dagen["2026-12-21"]["echt_boven"]), (38, 5))
++
++    def test_dag_zonder_land_is_eerlijk(self):
++        r = self.dagen["2026-12-15"]
++        self.assertEqual((r["methode"], r["echt_onder"], r["echt_boven"]), ("geen land", 10, 40))
++
++    def test_gemeten_sessiedag_wordt_niet_overschreven(self):
++        s = dict(datum="2026-12-14", bezoekers=1, methode="sessie")
++        uit = echt.oude_dagen(echt.lees(echt.LAND), [s], *echt.uit_scorebord())
++        self.assertEqual([r for r in uit if r["datum"] == "2026-12-14"], [s])
++
++
++class Blok(unittest.TestCase):
++    def test_blok_staat_in_bronnen_md(self):
++        with patch.object(echt, "lees", lambda b: [echt.met_grenzen("2026-12-22", 61, dict(echt=5, wij=3, automaat=34, onzeker=19), 0, "land")]):
++            md = bronnen.maak_md({}, [], "nu")
++        self.assertIn("| **Waarschijnlijk echt** | 5 tot 24 |", md)
++        self.assertIn("| Waarschijnlijk wij | 3 |", md)
++
++    def test_zonder_cijfers_geen_blok(self):
++        self.assertEqual(echt.blok([]), [])
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/meters/land.csv b/meters/land.csv
+new file mode 100644
+index 0000000..ed90b07
+--- /dev/null
++++ b/meters/land.csv
+@@ -0,0 +1,139 @@
++datum,soort,naam,land,bezoekers
++2026-11-27,totaal,site,HK,1
++2026-11-27,totaal,site,KR,1
++2026-11-27,totaal,site,overig,2
++2026-11-28,totaal,site,US,16
++2026-11-28,totaal,site,overig,1
++2026-11-29,totaal,site,HK,1
++2026-11-29,totaal,site,US,8
++2026-11-29,totaal,site,overig,6
++2026-11-30,totaal,site,NL,2
++2026-11-30,totaal,site,US,28
++2026-11-30,totaal,site,overig,5
++2026-12-01,totaal,site,NL,1
++2026-12-01,totaal,site,SG,2
++2026-12-01,totaal,site,US,27
++2026-12-01,totaal,site,overig,6
++2026-12-02,totaal,site,HK,2
++2026-12-02,totaal,site,NL,1
++2026-12-02,totaal,site,SG,4
++2026-12-02,totaal,site,US,5
++2026-12-02,totaal,site,overig,7
++2026-12-03,totaal,site,HK,1
++2026-12-03,totaal,site,NL,4
++2026-12-03,totaal,site,SG,1
++2026-12-03,totaal,site,US,44
++2026-12-03,totaal,site,onbekend,1
++2026-12-03,totaal,site,overig,7
++2026-12-04,totaal,site,NL,1
++2026-12-04,totaal,site,US,24
++2026-12-04,totaal,site,overig,3
++2026-12-05,totaal,site,CN,3
++2026-12-05,totaal,site,HK,2
++2026-12-05,totaal,site,JP,5
++2026-12-05,totaal,site,SG,2
++2026-12-05,totaal,site,US,35
++2026-12-05,totaal,site,overig,14
++2026-12-06,totaal,site,CN,4
++2026-12-06,totaal,site,HK,2
++2026-12-06,totaal,site,SG,3
++2026-12-06,totaal,site,US,14
++2026-12-06,totaal,site,onbekend,2
++2026-12-06,totaal,site,overig,5
++2026-12-07,totaal,site,CN,1
++2026-12-07,totaal,site,NL,4
++2026-12-07,totaal,site,US,26
++2026-12-07,totaal,site,onbekend,4
++2026-12-07,totaal,site,overig,10
++2026-12-08,totaal,site,HK,1
++2026-12-08,totaal,site,NL,8
++2026-12-08,totaal,site,SG,1
++2026-12-08,totaal,site,US,76
++2026-12-08,totaal,site,onbekend,1
++2026-12-08,totaal,site,overig,5
++2026-12-09,totaal,site,NL,2
++2026-12-09,totaal,site,US,6
++2026-12-09,totaal,site,overig,7
++2026-12-10,totaal,site,CN,6
++2026-12-10,totaal,site,NL,1
++2026-12-10,totaal,site,SG,2
++2026-12-10,totaal,site,US,8
++2026-12-10,totaal,site,onbekend,4
++2026-12-10,totaal,site,overig,7
++2026-12-11,totaal,site,HK,5
++2026-12-11,totaal,site,NL,7
++2026-12-11,totaal,site,SG,3
++2026-12-11,totaal,site,US,5
++2026-12-11,totaal,site,overig,5
++2026-12-12,totaal,site,CN,1
++2026-12-12,totaal,site,NL,1
++2026-12-12,totaal,site,SG,1
++2026-12-12,totaal,site,US,4
++2026-12-12,totaal,site,overig,5
++2026-12-13,totaal,site,CN,1
++2026-12-13,totaal,site,HK,2
++2026-12-13,totaal,site,JP,1
++2026-12-13,totaal,site,SG,7
++2026-12-13,totaal,site,US,12
++2026-12-13,totaal,site,onbekend,5
++2026-12-13,totaal,site,overig,5
++2026-12-14,totaal,site,CN,2
++2026-12-14,totaal,site,HK,4
++2026-12-14,totaal,site,JP,17
++2026-12-14,totaal,site,NL,4
++2026-12-14,totaal,site,SG,4
++2026-12-14,totaal,site,US,9
++2026-12-14,totaal,site,onbekend,3
++2026-12-14,totaal,site,overig,4
++2026-12-16,totaal,site,CN,4
++2026-12-16,totaal,site,HK,2
++2026-12-16,totaal,site,JP,2
++2026-12-16,totaal,site,KR,1
++2026-12-16,totaal,site,SG,1
++2026-12-16,totaal,site,US,7
++2026-12-16,totaal,site,onbekend,4
++2026-12-16,totaal,site,overig,3
++2026-12-17,totaal,site,CN,6
++2026-12-17,totaal,site,HK,2
++2026-12-17,totaal,site,JP,1
++2026-12-17,totaal,site,NL,2
++2026-12-17,totaal,site,US,6
++2026-12-17,totaal,site,onbekend,3
++2026-12-17,totaal,site,overig,4
++2026-12-18,totaal,site,CN,3
++2026-12-18,totaal,site,HK,2
++2026-12-18,totaal,site,JP,1
++2026-12-18,totaal,site,NL,1
++2026-12-18,totaal,site,SG,3
++2026-12-18,totaal,site,US,6
++2026-12-18,totaal,site,onbekend,3
++2026-12-18,totaal,site,overig,2
++2026-12-19,totaal,site,CN,15
++2026-12-19,totaal,site,HK,5
++2026-12-19,totaal,site,NL,2
++2026-12-19,totaal,site,SG,3
++2026-12-19,totaal,site,US,2
++2026-12-19,totaal,site,onbekend,3
++2026-12-19,totaal,site,overig,4
++2026-12-20,totaal,site,CN,10
++2026-12-20,totaal,site,HK,4
++2026-12-20,totaal,site,JP,1
++2026-12-20,totaal,site,SG,1
++2026-12-20,totaal,site,US,3
++2026-12-20,totaal,site,overig,2
++2026-12-21,totaal,site,CN,3
++2026-12-21,totaal,site,HK,13
++2026-12-21,totaal,site,KR,1
++2026-12-21,totaal,site,NL,1
++2026-12-21,totaal,site,SG,22
++2026-12-21,totaal,site,US,2
++2026-12-21,totaal,site,overig,2
++2026-12-22,totaal,site,CN,21
++2026-12-22,totaal,site,HK,8
++2026-12-22,totaal,site,JP,2
++2026-12-22,totaal,site,KR,1
++2026-12-22,totaal,site,NL,3
++2026-12-22,totaal,site,SG,5
++2026-12-22,totaal,site,US,17
++2026-12-22,totaal,site,onbekend,2
++2026-12-22,totaal,site,overig,2

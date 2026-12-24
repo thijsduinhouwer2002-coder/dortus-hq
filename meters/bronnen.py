@@ -23,6 +23,7 @@ REPO = os.path.dirname(HIER)
 sys.path.insert(0, os.path.join(REPO, "organisatie", "controle"))
 import scorebord_amami as amami  # noqa: E402
 
+import echt  # noqa: E402
 import proef_hulppagina  # noqa: E402
 
 START = dt.date(2026, 12, 10)  # eerste bronnen live op 10 dec; nulmeting die avond
@@ -345,7 +346,7 @@ def maak_md(alles, noten, gemeten):
          f"Gemeten {gemeten} (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). "
          "Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt "
          "(Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive "
-         "landt, zien wij bezoek noch verkoop per bron: daar staat \"niet meetbaar\". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.", "",
+         "landt, zien wij bezoek noch verkoop per bron: daar staat \"niet meetbaar\". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.", *echt.blok(echt.lees(echt.ECHT)), "",
          f"## Per bron (utm_source): sinds 10 dec, en vandaag ({vandaag})", "",
          "| Bron | Waar de link staat | Bezoek dortus.com | Verkopen Gumroad | Omzet USD | Vandaag bezoek | Vandaag verkopen |",
          "|---|---|---|---|---|---|---|"]

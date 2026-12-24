@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E25-20261224T030248",
+   "namespace": "dortus",
+   "value": "Bezoek uit de VS liep gelijk op met bing.com en een oude Edge: automaten, niet wij. Meetscript heeft al een schakelaar umami.disabled.",
+   "tags": [
+    "E25"
+   ],
+   "createdAt": 1798081370143,
+   "updatedAt": 1798081370143
+  }
+ ]
+}
