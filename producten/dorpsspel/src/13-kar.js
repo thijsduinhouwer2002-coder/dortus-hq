@@ -1,0 +1,12 @@
+// De meelkar van Teun en de mand van Bol. Staat voor 20-wereld.js, zodat de wereld de kar kan neerzetten: 78 x 50, voet onderaan, bomen links, bak rechts.
+D.T.kar = (vol = true) => doe(78, 50, p => {
+  // trekbomen, met een steunpoot zodat hij recht blijft staan
+  for (let i = 0; i < 26; i++) p.rect(2 + i, 32 - (i >> 3), 1, 3, i % 9 === 8 ? '#6b4038' : '#a86f4a').set(2 + i, 32 - (i >> 3), '#e0ac74'); p.rect(12, 34, 3, 13, '#7d4c40').rect(12, 34, 1, 13, '#b67e54').rect(1, 31, 3, 5, '#4b4560');
+  if (vol) { const t = ['#9a8470', '#cdb79a', '#ead9bd', '#fbf0d8'].map(K); [[36, 13, 9, 8, 1], [66, 14, 8, 7, 2], [51, 9, 10, 8, 3]].forEach(([x, y, a, b, s]) => { p.schaduwbol(x, y, a, b, t, s, .06); p.rect(x - 3, y - b - 1, 6, 3, '#ead9bd').rect(x - 3, y - b + 1, 6, 1, '#8f5a34').rect(x - 2, y, 4, 4, '#b98036').rect(x - 1, y + 1, 2, 2, '#ead9bd'); }); }
+  // bak van planken met ijzeren hoeken
+  p.rect(25, 17, 51, 17, '#a86f4a').rect(25, 17, 51, 1, '#f3cc92').rect(25, 18, 51, 1, '#dba66c').rect(25, 22, 51, 1, '#7d4c40').rect(25, 23, 51, 1, '#c98f5a').rect(25, 28, 51, 1, '#7d4c40').rect(25, 29, 51, 1, '#c98f5a').rect(25, 33, 51, 2, '#6b4038'); for (const x of [26, 49, 72]) p.rect(x, 17, 3, 17, '#6c728c').rect(x, 17, 1, 17, '#a3abb5').rect(x + 1, 19, 1, 1, '#2a2140').rect(x + 1, 31, 1, 1, '#2a2140');
+  for (let i = 0; i < 16; i++) { const x = 30 + R(i, 1, 77) * 40 | 0, y = 19 + R(i, 2, 77) * 12 | 0; p.rect(x, y, 2 + (i & 1), 1, i & 1 ? '#f3e9d8' : '#8f5a42'); }
+  // een groot wiel ervoor
+  for (let y = -13; y <= 13; y++) for (let x = -13; x <= 13; x++) { const r = Math.hypot(x, y), s = Math.min(Math.abs(x), Math.abs(y), Math.abs(Math.abs(x) - Math.abs(y)) * .7); if (r < 13.3 && r > 11.7) p.set(52 + x, 35 + y, x + y < 0 ? '#8a90a6' : '#4b4f68'); else if (r <= 11.7 && r > 8.8) p.set(52 + x, 35 + y, x + y < -4 ? '#dba66c' : x + y < 6 ? '#a86f4a' : '#7d4c40'); else if (r <= 3) p.set(52 + x, 35 + y, r < 1.3 ? '#c9d0cc' : '#4b4560'); else if (r <= 8.8) p.set(52 + x, 35 + y, s < 1 ? '#c08a58' : '#3b2432'); }
+});
+D.SPUL.mand = { naam: 'Mand', een: 'een mand', groot: 1, c: doe(18, 16, p => p.tekst(1, 1, ['....BBBBBBBB....', '..bB........Bb..', '.bB..........Bb.', '.b............b.', '.b............b.', 'lllllllllllllllB', 'BqqqqqqqqqqqqqqB', 'BlllllllllllllBb', '.BbbBllbBllbBBb.', '.lBBbBBlbBBlbBb.', '.BllbBllbBllbBb.', '..bBBlbBBlbBBb..', '..BbbBBbbBBbbb..', '...bbbbbbbbbb...'], { b: '#7d4c40', B: '#b67e54', l: '#f0c890', q: '#3b2432' })) };

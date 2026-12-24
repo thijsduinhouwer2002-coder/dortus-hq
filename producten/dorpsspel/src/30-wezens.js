@@ -34,13 +34,16 @@ D.BOUW = {
   kaat: { kop: 1, v: [4, 5, 5, 4, 5, 6, 6, 7, 7, 8, 8, 8], z: [[3, 3], [3, 4], [3, 4], [3, 3], [4, 3], [4, 4], [5, 4], [5, 5], [6, 5], [6, 5], [6, 6], [6, 6]], been: [-4, 1, 3], stand: 'los', doet: 'hoed' },
   mina: { kop: 7, v: [3, 4, 4, 5, 6], z: [[2, 2], [3, 3], [3, 3], [4, 3], [4, 4]], been: [-3, 1, 2], stand: 'los', doet: 'hurk' },
   sjaan: { kop: 0, v: [4, 6, 6, 5, 4, 4, 6, 7, 7, 7, 7, 7, 6], z: [[3, 3], [3, 5], [3, 5], [3, 4], [3, 3], [4, 3], [5, 3], [5, 4], [5, 4], [5, 4], [5, 4], [5, 4], [4, 4]], been: [-4, 1, 3], stand: 'heup', doet: 'doek' },
-  schim: { kop: 0, v: [5, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8], z: [[4, 3], [5, 4], [5, 4], [5, 4], [5, 4], [5, 4], [5, 4], [5, 4], [5, 4], [6, 4], [6, 4], [6, 4], [6, 4]], been: [-5, 1, 4], stand: 'geen', doet: 'geen' } };
+  schim: { kop: 0, v: [5, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8], z: [[4, 3], [5, 4], [5, 4], [5, 4], [5, 4], [5, 4], [5, 4], [5, 4], [5, 4], [6, 4], [6, 4], [6, 4], [6, 4]], been: [-5, 1, 4], stand: 'geen', doet: 'geen' },
+  teun: { kop: -1, v: [4, 6, 6, 6, 5, 5, 5, 5, 5, 5, 5, 5], z: [[3, 3], [4, 4], [4, 4], [4, 4], [4, 4], [4, 4], [4, 4], [4, 4], [4, 3], [4, 3], [4, 3], [4, 3]], been: [-5, 1, 3], stand: 'los', doet: 'nek' } };
+// Molenaar Teun. Hij slaapt staand, tenzij je hem wakker zet: m.wakker = true. Hij leunt in beeld naar links, tegen de achterkant van de kar (D.T.kar): zijn x is kar.x + 86, zijn y is kar.y + 48.
+D.TEUN = { wie: 'teun', huid: '#e8b896', haar: '#b9a48c', shirt: '#8a9cb4', broek: '#6b5a5c', schort: '#efe6d6', hoed: 'pet' };
 
 D.mens = u => {
   const K = D.kleur, meng = (k, m, a) => D.mix(typeof k === 'string' ? K(k) : k, m, a), don = (k, a = .3) => meng(k, [40, 24, 80], a), lic = (k, a = .3) => meng(k, [255, 246, 214], a);
-  const wie = { bakker: 'bol', hoog: 'prul', doek: 'truus', stro: 'kaat', strik: 'mina' }[u.hoed] || (u.schort ? 'sjaan' : 'schim'), B = D.BOUW[wie], OOG = '#2a2140', cx = 12, C = {};
+  const wie = { bakker: 'bol', hoog: 'prul', doek: 'truus', stro: 'kaat', strik: 'mina', pet: 'teun' }[u.hoed] || (u.schort ? 'sjaan' : 'schim'), B = D.BOUW[wie], OOG = '#2a2140', cx = 12, C = {};
   // q: st pas (-1, 0, 1), x en y verschuiving van romp en hoofd, arm houding, adem, dicht (ogen), kijk (-1, 0, 1), lamp, kop (portret)
-  const maak = (r, q) => { const p = new D.Doek(24, 34), zij = r === 'rechts', rug = r === 'boven', st = q.st || 0, kop = q.kop ?? B.kop, ux = cx + (q.x || 0), uy = q.y || 0, h0 = 6 + kop + uy, t0 = h0 + 10, n = B.v.length, zoom = t0 + n;
+  const maak = (r, q) => { const p = new D.Doek(24, 34), zij = r === 'rechts', rug = r === 'boven', st = q.st || 0, kop = q.kop ?? B.kop, ux = cx + (q.x || 0), uy = q.y || 0, knik = q.knik || 0, h0 = 6 + kop + uy + knik, t0 = h0 + 10 - knik, n = B.v.length, zoom = t0 + n;
     // benen lopen door tot onder de rok of jas
     const laars = wie === 'schim' ? '#6a4632' : wie === 'truus' ? '#3a2a38' : '#4a3040', been = (x, op, w, voor) => { p.rect(x, zoom - 2, w, Math.max(1, 32 - zoom - op), voor ? u.broek : don(u.broek, .25)).rect(x, 30 - op - (wie === 'truus' || wie === 'schim' ? 1 : 0), w + (zij ? 1 : 0), wie === 'truus' || wie === 'schim' ? 3 : 2, voor ? laars : don(laars, .2)); };
     const [bl, br, bw] = B.been; if (zij) { const g = q.kort ? 1 : wie === 'prul' || wie === 'sjaan' ? 2 : 3; been(cx - 2 - st * g, st > 0 ? 1 : 0, bw, 0); been(cx - 1 + st * g, st < 0 ? 1 : 0, bw, 1); } else { been(cx + bl, st > 0 ? 2 : 0, bw, 1); been(cx + br, st < 0 ? 2 : 0, bw, 1); }
@@ -64,7 +67,7 @@ D.mens = u => {
     const rok = u.jurk || wie === 'sjaan', mid = wie === 'mina' ? 2 : 5; for (let j = 0; j < n; j++) { const [a, b] = zij ? B.z[j] : [B.v[j], B.v[j]], sw = j > n * .6 && (rok || wie === 'schim' || wie === 'prul') ? st : 0; if (q.adem && j === 0) p.rect(ux - 2, t0, 4, 1, don(huid, .3)); for (let i = -a; i < b; i++) { let k = u.shirt; if (wie === 'sjaan' && j > mid) k = u.broek; k = i < -a + 2 ? lic(k, .24) : i > b - 3 ? don(k) : k; if (rok && j > mid && (i + 20) % 4 === 0) k = don(k, .2); if (j === n - 1) k = don(k, .25); if (q.adem && j === 0 && Math.abs(i) > 2) continue; p.set(ux + i + (j === n - 1 ? sw : sw && j > n * .8 ? sw : 0), t0 + j, k); } }
     // wat iemand draagt
     if (wie === 'prul') { if (!rug) { p.rect(zij ? ux + 2 : ux - 1, t0, 2, 6, '#e8dcc8'); if (!zij) p.rect(ux - 1, t0 + 7, 1, 5, don(u.shirt, .5)); [[-3, 1], [-3, 2], [-2, 3], [-1, 4], [0, 4], [1, 3], [2, 2], [2, 1]].forEach(([a, b]) => p.set(ux + a + (zij ? 1 : 0), t0 + b + 1, '#f0b840')); p.rect(ux - 1 + (zij ? 2 : 0), t0 + 6, 2, 2, '#ffe08a'); } else p.rect(ux - 1, t0 + 7, 1, 5, don(u.shirt, .5)); }
-    else if (u.schort && !rug) { const lang = wie === 'bol' ? 8 : wie === 'truus' ? 10 : 11, v = zij ? 4 : wie === 'bol' ? 5 : 4; for (let j = 1; j < lang; j++) { const rand = zij ? B.z[j][1] : 0, w = j < 3 ? v - 1 : v; for (let i = zij ? rand - w : -w; i < (zij ? rand : w); i++) p.set(ux + i, t0 + j, i > (zij ? rand - 2 : w - 2) ? don(u.schort, .2) : u.schort); } if (!zij) p.rect(ux - 2, t0 + lang - 4, 4, 1, don(u.schort, .3)); }
+    else if (u.schort && !rug) { const lang = wie === 'bol' ? 8 : wie === 'truus' ? 10 : wie === 'teun' ? 10 : 11, v = zij ? 4 : wie === 'bol' ? 5 : 4; for (let j = 1; j < lang; j++) { const rand = zij ? B.z[j][1] : 0, w = j < 3 ? v - 1 : v; for (let i = zij ? rand - w : -w; i < (zij ? rand : w); i++) p.set(ux + i, t0 + j, i > (zij ? rand - 2 : w - 2) ? don(u.schort, .2) : u.schort); } if (!zij) p.rect(ux - 2, t0 + lang - 4, 4, 1, don(u.schort, .3)); }
     else if (u.schort) p.rect(ux - B.v[4], t0 + 4, B.v[4] * 2, 1, u.schort).rect(ux - 1, t0 + 5, 2, 2, u.schort);
     if (wie === 'kaat') p.rect(ux - B.v[3] + (zij ? 1 : 0), t0 + 4, zij ? 6 : B.v[3] * 2, 1, '#e8d4a8');
     if (wie === 'bol' && rug) p.rect(ux - 1, t0 + 5, 2, 3, u.schort);
@@ -95,22 +98,23 @@ D.mens = u => {
     return p.rand(.3).klaar(); };
 
   // de pas past bij de persoon: Bol waggelt, Prul loopt mank (zie mank), Truus stampt, Kaat stapt door, Mina huppelt, Sjaan wiegt
-  const PAS = { bol: st => ({ x: st, y: 0 }), truus: st => ({ y: st ? 1 : 0, x: 0 }), kaat: st => ({ y: st ? -1 : 0 }), mina: st => ({ y: st ? -3 : 0 }), sjaan: st => ({ x: -st, y: 0 }), schim: st => ({ y: st ? 1 : 0 }) }[wie];
-  const seed = Object.keys(D.BOUW).indexOf(wie) * 2.63, mem = {}, beeld = (r, q) => mem[r + JSON.stringify(q)] ||= maak(r, q);
+  const PAS = { bol: st => ({ x: st, y: 0 }), truus: st => ({ y: st ? 1 : 0, x: 0 }), kaat: st => ({ y: st ? -1 : 0 }), mina: st => ({ y: st ? -3 : 0 }), sjaan: st => ({ x: -st, y: 0 }), schim: st => ({ y: st ? 1 : 0 }), teun: st => ({ x: st, y: 0 }) }[wie];
+  const scheef = (c, n) => { const d = D.mk(24, 34), g = d.getContext('2d'); for (let y = 0; y < 34; y++) g.drawImage(c, 0, y, 24, 1, -Math.round(Math.max(0, 28 - y) / 28 * n), y, 24, 1); return d; };   // leunen: voeten blijven staan, de rest zakt opzij
+  const seed = Object.keys(D.BOUW).indexOf(wie) * 2.63, mem = {}, beeld = (r, q) => mem[r + JSON.stringify(q)] ||= q.leun ? scheef(maak(r, q), q.leun) : maak(r, q);
   let ik = null; const zelf = () => ik ||= D.S && (D.S.mensen?.find(m => m.beeld === C) || (D.spel?.wie.schim.beeld === C ? D.spel.wie.schim : null));
   const licht = () => wie === 'prul' && D.S.stap?.[0] === 'n' && D.S.fase === 'spel' ? { lamp: 1 } : {};
   const loopt = m => { if (m.loopt && D.praatNu?.() && D.S.stap !== 'herberg') m.loopt = false; return m.loopt; };   // wie aangesproken wordt, blijft niet halverwege een stap hangen
   // Prul loopt een beetje mank: op zijn linkerbeen zakt hij een pixel, en die pas is korter en sneller voorbij
   const mank = m => { const f = m.f % 4, links = (m.r === 'boven' || m.r === 'rechts' && !m.links) ? 3 : 1, op = Math.floor(f) === links; return op && f % 1 > .65 ? { st: 0 } : op ? { st: links === 1 ? 1 : -1, y: 1, kort: 1 } : { st: [0, 1, 0, -1][f & 3] }; };
   const stap = (m, f) => { if (wie === 'prul') return { arm: 'rug', ...mank(m), ...licht() }; const st = [0, 1, 0, -1][f & 3]; return { st, arm: 'los', ...PAS(st), ...licht() }; };
-  const stil = m => { const t = D.S.t + seed, q = { adem: Math.sin(t * 1.9) > .35 ? 1 : 0, ...licht() }; if (wie === 'truus' && D.S.kamer === 'truus') return { slaap: 1, dicht: 1 }; if (wie === 'schim') return q; const k = t % 4.3, d = t % 11; if (k < .13) q.dicht = 1;
+  const stil = m => { const t = D.S.t + seed, q = { adem: Math.sin(t * 1.9) > .35 ? 1 : 0, ...licht() }; if (wie === 'truus' && D.S.kamer === 'truus') return { slaap: 1, dicht: 1 }; if (wie === 'schim') return q; if (wie === 'teun' && !m.wakker) return { dicht: 1, arm: 'over', leun: 4, knik: Math.sin(t * .8) > -.2 ? 2 : 1 }; const k = t % 4.3, d = t % 11; if (k < .13) q.dicht = 1;
     // in een gesprek: wie praat beweegt mee met zijn zinnen, de rest luistert, knippert en kijkt weleens opzij
     const gs = D.praatNu?.(); if (gs) { if (gs.regels[gs.i][0] === m.id && gs.n < gs.tekst.length) q.adem = (t * 6 | 0) & 1; else if (m.r === 'onder' && d > 2 && d < 3.4) q.kijk = 1; else if (m.r === 'onder' && d > 6 && d < 7.2) q.kijk = -1; return q; }
     if (m.arm) q.arm = m.arm; if (d > 2 && d < 3.6) q.kijk = 1; else if (d > 3.6 && d < 5) q.kijk = -1; if (d > 7.5 && d < 9.6 && !q.lamp && !(m.rent)) { q.arm = B.doet; if (B.doet === 'doek') q.stap = (t * 4 | 0) & 1; if (B.doet === 'hurk') { q.y = (t * 3 | 0) & 1; } } return q; };
   const nu = () => { const m = zelf(); return !m || !D.tekent ? null : loopt(m) ? stap(m, Math.floor(m.f)) : stil(m); }, PORTRET = { kop: wie === 'prul' ? 0 : 1, arm: 'los' };
   for (const r of ['onder', 'boven', 'rechts']) D.keus(C, r, () => { const q = nu(); if (!q) return [beeld(r, PORTRET)]; if (q.slaap) return [beeld('onder', { dicht: 1, y: 1, arm: 'los' })]; const c = beeld(r, q); return [c, c, c, c]; });
   // iedere bewoner heeft een eigen hoed die met zijn hoofd meebeweegt
-  if (u.hoed && D.hoeden[u.hoed]) { const bron = u.hoed, id = `${bron} van ${wie}`, hm = {}; D.keus(D.hoeden, id, () => { const q = nu(), m = zelf(), dx = q ? q.x || 0 : 0, dy = q ? B.kop + (q.y || 0) + (m.loopt && Math.floor(m.f) & 1 ? 1 : 0) : PORTRET.kop; return hm[dx + ',' + dy] ||= D.hoedop(wie === 'mina' ? D.strikje : D.hoeden[bron], dx, dy + (bron === 'doek' || bron === 'stro' ? 1 : 0)); }); u.hoed = id; }
+  if (u.hoed && D.hoeden[u.hoed]) { const bron = u.hoed, id = `${bron} van ${wie}`, hm = {}; D.keus(D.hoeden, id, () => { const q = nu(), m = zelf(), dx = q ? (q.x || 0) - (q.leun ? q.leun - 1 : 0) : 0, dy = q ? B.kop + (q.y || 0) + (q.knik || 0) + (m.loopt && Math.floor(m.f) & 1 ? 1 : 0) : PORTRET.kop; return hm[dx + ',' + dy] ||= D.hoedop(wie === 'mina' ? D.strikje : D.hoeden[bron], dx, dy + (bron === 'doek' || bron === 'stro' ? 1 : 0)); }); u.hoed = id; }
   return C;
 };
 D.hoedop = (c, dx, dy) => { const d = D.mk(24, 16 + Math.max(0, dy)); d.getContext('2d').drawImage(c, dx, dy); return d; };
@@ -124,12 +128,13 @@ D.hoeden = (() => {
   H.doek = doe(p => { p.rect(cx - 6, y + 2, 12, 4, '#cb5f4f').rect(cx - 5, y + 1, 10, 1, '#e58a5e').rect(cx + 6, y + 4, 2, 4, '#a8434a').rect(cx + 3, y + 2, 3, 4, '#a8434a'); [[-4, 3], [-1, 4], [2, 3]].forEach(([a, b]) => p.set(cx + a, y + b, '#fff4d8')); });
   H.strik = doe(p => { p.tekst(cx - 8, y - 2, ['.ll..........dd.', 'lrrr........rrdd', 'lrrrrr.ww.rrrrdd', 'lrrrrrddddrrrrdd', 'lrrrrrddddrrrrd.', 'lrrr..dddd..rrd.', '.rr...r..d...dd.', '.....rr..dd.....'], { l: '#ffb8b4', r: '#f27a86', d: '#c4638f', w: '#ffb8b4' }); });
   H.eigen = doe(p => { p.schaduwbol(cx - .5, y + 3, 6, 4.5, ['#a8434a', '#e2553f', '#f4c752', '#ffe58a'].map(K), 1, 0); p.rect(cx - 6, y + 5, 11, 1, '#a8434a').rect(cx - 1, y - 4, 1, 3, '#6b4038').rect(cx - 6, y - 5, 5, 1, '#5f8fb8').rect(cx, y - 5, 5, 1, '#9cc8dc'); });
+  H.pet = doe(p => { p.rect(cx - 6, y + 1, 12, 4, '#d8cdbd').rect(cx - 5, y, 9, 1, '#f3ead9').rect(cx - 6, y + 1, 2, 3, '#f3ead9').rect(cx + 3, y + 1, 3, 4, '#ab9c98').rect(cx - 6, y + 4, 12, 1, '#8f7f86').rect(cx - 7, y + 5, 14, 2, '#b8a9a2').rect(cx - 7, y + 5, 14, 1, '#e6dccb').set(cx - 1, y, '#ffffff'); });
   H.pad = doe(p => { p.schaduwbol(cx - .5, y + 1, 9, 5.5, ['#26406e', '#3a66a0', '#58a0d0', '#8ee0ec', '#d6fff6'].map(K), 1, 0); p.rect(cx - 9, y + 5, 18, 1, '#cdb8c8'); [[-5, -1], [1, -3], [4, 1]].forEach(([a, b]) => p.rect(cx + a, y + b, 2, 2, '#d6fff6')); });
   return H;
 })();
 D.strikje = (() => { const p = new D.Doek(24, 16); p.tekst(6, 6, ['.ll......dd.', 'lrrr....rrrd', 'lrrrrddrrrrd', '.rrr.dd.rrd.', '..r......d..'], { l: '#ffb8b4', r: '#e0606e', d: '#a8486a' }); return p.rand(.3).klaar(); })();
 // Op Gloop zakt een geleende hoed een stukje in zijn hoofd. Hangt de hoed nog aan de haak, dan is het gewoon de hoed.
-for (const id of ['bakker', 'doek', 'stro', 'hoog', 'strik']) { const los = D.hoeden[id], op = D.hoedop(los, 0, 3); D.keus(D.hoeden, id, () => D.tekent && D.S?.ik.hoed === id ? op : los); }
+for (const id of ['bakker', 'doek', 'stro', 'hoog', 'strik', 'pet']) { const los = D.hoeden[id], op = D.hoedop(los, 0, 3); D.keus(D.hoeden, id, () => D.tekent && D.S?.ik.hoed === id ? op : los); }
 
 // De hond: vier poten die om de beurt gaan, gaan zitten als hij wacht, en ook van voren en van achteren.
 D.hond = (() => {

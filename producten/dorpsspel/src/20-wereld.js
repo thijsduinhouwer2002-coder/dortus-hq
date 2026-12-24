@@ -53,7 +53,9 @@ D.wereld = (() => {
   zet(T.kraam('#e2553f'), 462, 428, { b: [56, 16] }); sloop(zet(T.kraam('#4c8fb0'), 652, 432, { b: [56, 16] }), 'de kraam', 652, 432);
   [[505, 350], [616, 350], [502, 468], [606, 470], [300, 420], [838, 418], [500, 541], [452, 682]].forEach(([x, y], i) => { const d = zet(T.lantaarn(), x, y, { b: [6, 5] }), l = { x, y: y - 32, r: 62 }; lampen.push(l); if (i === 1 || i === 2) { l.uit = true; sloop(d, 'de lantaarn', x, y, l); } });
   const los = (f, l, b) => l.forEach(([x, y], i) => zet(f(i), x, y, { b }));
-  los(() => T.ton(), [[328, 342], [343, 348], [800, 344], [330, 330], [1006, 420]], [12, 7]);
+  los(() => T.ton(), [[328, 342], [343, 348], [330, 330], [1006, 420]], [12, 7]);
+  // de regenton van Truus kan weg, dus zijn schaduw zit niet in de grond
+  const ton = zet(T.ton(), 800, 344, { b: [12, 7], schaduw: false }), tonvak = bots[bots.length - 1];
   los(i => T.krat(i % 3), [[338, 366], [420, 430], [696, 434], [284, 458]], [14, 8]);
   { const d = zet(T.bank(), 520, 366); muurtje(505, 358, 30, 3); void d; } sloop(zet(T.bank(), 600, 366, { b: [30, 8] }), 'het bankje', 600, 366);
   // hek rondom, met een poortje onderaan. x, y, w, h is de binnenkant
@@ -113,6 +115,14 @@ D.wereld = (() => {
   [[347, 278, 335], [588, 236, 301], [778, 284, 339], [905, 360, 413]].forEach(([x, y, v], i) => { const d = { c: T.gat(i + 2), x: x - 17, y: y - 14, voet: v, wieg: 0 }; dingen.push(d); daken.push(d); });
   posters0.forEach(([x, y]) => { posters.push(zet(T.poster(), x, y, { b: [8, 5] })); });
   const brug = zet(T.brug(false), 1164, 494, { schaduw: false, voet: 1 }); brug.heel = T.brug(true);
+  // dag 3 bij Truus en Bol. Pas na de bomen, zodat het bos blijft zoals het was. plek = waar Gloop staat
+  const slag = c => { const s = D.mk(c.width + 26, 20), q = s.getContext('2d'); q.setTransform(1, 0, -.62, .42, 16, 18); q.drawImage(c, -(c.width >> 1), 2 - c.height); q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = 'rgba(27,42,99,.3)'; q.fillRect(0, 0, s.width, s.height); return s; };
+  Object.assign(ton, { c: T.regenton(), x: 790, y: 321, plek: { x: 800, y: 352 } }); const tonslag = { c: slag(ton.c), x: 784, y: 325, voet: 2, wieg: 0 }; dingen.push(tonslag);
+  const hoepel = zet(T.hoepel(), 807, 340, { voet: 340, schaduw: false }), zak = zet(T.zakover(), 801, 342, { voet: 341, b: [10, 5], schaduw: false }); hoepel.plek = { x: 801, y: 350 }; zak.half = zak.c; zak.over = T.zakover(true);
+  for (const x of [720, 734]) zet(T.tang(), x, 324, { voet: 339, schaduw: false }); const hoepelmuur = zet(T.hoepelmuur(), 727, 324, { voet: 339, schaduw: false }); hoepelmuur.weg = true;
+  const broodje = zet(T.broodje(), 357, 324, { voet: 335, schaduw: false }); Object.assign(broodje, { weg: true, plek: { x: 362, y: 346 } });
+  const GOOT = Object.fromEntries(['heel', 'los', 'links', 'vast'].map(s => [s, T.goot(s)])), goot = { x: 792, y: 356, ding: { c: GOOT.los, x: 683, y: 292, voet: 339, wieg: 0 }, stand: 'los' }; dingen.push(goot.ding);
+  const zetGoot = s => { goot.stand = s; goot.ding.c = GOOT[s]; };
   // grond
   const p = new D.Doek(W, H), gr = ['#4b9552', '#58a453', '#68b256', '#7dc05c'].map(K), zd = ['#b98a5c', '#cfa06a', '#dfb67c', '#eecb94'].map(K), aa = ['#59364a', '#6f4450', '#87555a'].map(K);
   const isWater = new Uint8Array(W * H), bijVeld = (x, y) => velden.some(v => x > v[0] - 9 && x < v[0] + v[2] + 9 && y > v[1] - 9 && y < v[1] + v[3] + 9);
@@ -145,6 +155,8 @@ D.wereld = (() => {
   const inBots = (x, y) => { for (let i = 0; i < bots.length; i++) { const b = bots[i]; if (x > b[0] && x < b[0] + b[2] && y > b[1] && y < b[1] + b[3]) return true; } return false; };
   const los1 = (x, y) => x < 14 || y < 40 || x > W - 14 || y > H - 8 || x > 1112 || (vijver(x, y) < 1.04 && !(brugHeel && opBrug(x, y)) && !(x > 718 && x < 752 && y < 540)), los0 = (x, y) => los1(x, y) || inBots(x, y);
   // Een gat waar Gloop net niet of net wel in past, is een val. Alles waar geen vak van 17 bij 10 in kan is dicht,
+  // dag 4: de meelkar van Teun, stil voor de kapotte brug
+  const kar = T.kar ? zet(T.kar(), 1010, 508, { schaduw: false }) : { weg: true }, karvak = [984, 495, 52, 12]; kar.weg = true;
   // en ook wat je vanaf het plein niet kunt bereiken. Het kippenhok telt niet mee: daar lopen alleen de kippen.
   const BW = 17, BH = 10; let dicht = null;
   const vast = (x, y) => (dicht !== null && x > 0 && y > 0 && x < W && y < H && dicht[(y | 0) * W + (x | 0)] === 1) || los0(x, y);
@@ -161,8 +173,10 @@ D.wereld = (() => {
   g.globalAlpha = .55; for (let i = 0; i < 34; i++) { const x = 500 + R(i, 1, 95) * 200 | 0, y = 350 + R(i, 2, 95) * 130 | 0; g.fillStyle = i % 3 ? '#e0509c' : '#ffbcd0'; const l = 3 + R(i, 3, 95) * 9 | 0; g.fillRect(x, y, l, 2); g.fillRect(x + 1, y + 2, l - 2, 1); g.fillRect(x + l / 2 | 0, y - 1, 2, 1); } for (const q of paden) for (let i = 1; i < q.length; i++) { const [a, b] = [q[i - 1], q[i]], n2 = Math.hypot(b[0] - a[0], b[1] - a[1]) / 13 | 0; for (let k = 0; k < n2; k++) { if (R(k, i, a[0]) > .5) continue; const x = a[0] + (b[0] - a[0]) * k / n2 + Math.sin(k * .9) * 4 | 0, y = a[1] + (b[1] - a[1]) * k / n2 | 0, l = 5 + R(k, i, 9) * 8 | 0; g.fillStyle = '#e0509c'; g.fillRect(x - (l >> 1), y, l, 3); g.fillRect(x - (l >> 1) + 1, y - 1, l - 2, 5); g.fillStyle = '#ffbcd0'; g.fillRect(x - (l >> 1) + 2, y, 2, 1); } } g.globalAlpha = 1;
   // looprooster van 8 bij 8, voor de bewoners. Elke 3 pixels een proefpunt, anders gaat een route dwars door een lantaarnpaal
   const RB = W >> 3, RH = H >> 3, rooster = new Uint8Array(RB * RH), maakRooster = () => { const bot = botkaart(0), vol = (x, y) => los1(x, y) || dicht[y * W + x] === 1 || bot[y * W + x] === 1; for (let j = 0; j < RH; j++) for (let i = 0; i < RB; i++) { const x = i * 8 + 4, y = j * 8 + 4; let q = 0; for (let a = -9; a <= 9 && !q; a += 3) for (const b of [1, 3, 6]) if (vol(x + a, y - b)) { q = 1; break; } rooster[j * RB + i] = q; } const b = 60 * RB + 69, rij = [b], af = new Uint8Array(RB * RH).fill(1); af[b] = 0; for (let k = 0; k < rij.length; k++) for (const d of [1, -1, RB, -RB]) { const c = rij[k] + d; if (c < 0 || c >= af.length || !af[c] || rooster[c]) continue; af[c] = 0; rij.push(c); } rooster.set(af); }; maakRooster(); const maakBrug = () => { brugHeel = true; Object.assign(brug, { c: brug.heel }); maakDicht(); maakRooster(); };
+  const zetTon = waar => { const i = bots.indexOf(tonvak); ton.weg = tonslag.weg = !waar; if (waar === i >= 0) return; if (waar) bots.push(tonvak); else bots.splice(i, 1); maakDicht(); maakRooster(); };
   const pad = (x0, y0, x1, y1) => { const cel = (x, y) => { let b = -1, m = 1e9; const I = x >> 3, J = y >> 3; for (let j = J - 4; j <= J + 4; j++) for (let i = I - 4; i <= I + 4; i++) { if (i < 0 || j < 0 || i >= RB || j >= RH || rooster[j * RB + i]) continue; const d = (i * 8 + 4 - x) ** 2 + (j * 8 + 4 - y) ** 2; if (d < m) { m = d; b = j * RB + i; } } return b; }; const a = cel(x0, y0), z = cel(x1, y1); if (a < 0 || z < 0) return null; const van = new Int32Array(RB * RH).fill(-1), rij = [z]; van[z] = z; for (let k = 0; k < rij.length && van[a] < 0; k++) { const c = rij[k], i = c % RB; for (const d of [1, -1, RB, -RB]) { const q = c + d; if (q < 0 || q >= van.length || van[q] >= 0 || rooster[q] || (d === 1 && i === RB - 1) || (d === -1 && i === 0)) continue; van[q] = c; rij.push(q); } } if (van[a] < 0) return null; const punt = c => [c % RB * 8 + 4, (c / RB | 0) * 8 + 4], uit = [punt(a)]; let c = a, n2 = 0; while (c !== z && n2++ < 2000) { c = van[c]; uit.push(punt(c)); } return uit; };
   // plekken voor het verhaal: steeds waar je staat, behalve bakdak (de nok) en kool (tussen de kolen)
-  const plekken = { dicht: [{ x: 930, y: 424, id: 'altijd' }, { x: 278, y: 386, id: 'omstandig' }, { x: 850, y: 330, id: 'maandag' }], vellen, lei: { x: 761, y: 352 }, bakdak: { x: 408, y: 251 }, bakdakvoet: { x: 408, y: 362 }, kool: { x: 391, y: 508 }, bank: { x: 520, y: 367 }, put: { x: 560, y: 420 }, prikbord: { x: 520, y: 328 }, brood: { x: 392, y: 345 } };
+  const zetKar = waar => { const i = bots.indexOf(karvak); kar.weg = !waar; if (waar === i >= 0) return; if (waar) bots.push(karvak); else bots.splice(i, 1); maakDicht(); maakRooster(); };
+  const plekken = { dicht: [{ x: 930, y: 424, id: 'altijd' }, { x: 278, y: 386, id: 'omstandig' }, { x: 850, y: 330, id: 'maandag' }], vellen, lei: { x: 761, y: 352 }, bakdak: { x: 408, y: 251 }, bakdakvoet: { x: 408, y: 362 }, kool: { x: 391, y: 508 }, bank: { x: 520, y: 367 }, put: { x: 560, y: 420 }, prikbord: { x: 520, y: 328 }, brood: { x: 392, y: 345 }, vis: { x: 735, y: 533 }, goot, zetGoot, ton, zetTon, hoepel, zak, broodje, hoepelmuur, kar, zetKar };
   return { ...plekken, pad, schoon, posters, kapot, daken, brug, maakBrug, hok, hokpoort, grond, dingen, lampen, bots, isWater, vast, vijver };
 })();
