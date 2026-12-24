@@ -65,6 +65,116 @@ def bends(obj):
     return [m for m in obj.modifiers if m.type in {"ARMATURE", "LATTICE"} and m.show_viewport and m.object]
 
 
+# modifiers that move a model but can't be taken along
+STAY = {"CAST", "CLOTH", "CORRECTIVE_SMOOTH", "CURVE", "DISPLACE", "HOOK", "LAPLACIANDEFORM", "MESH_CACHE", "MESH_DEFORM",
+        "MESH_SEQUENCE_CACHE", "OCEAN", "SHRINKWRAP", "SIMPLE_DEFORM", "SOFT_BODY", "SURFACE_DEFORM", "WARP", "WAVE"}
+MOVE = "uz_key_"                                     # how far a shape key moves each point
+PART_MOVE = "part_key_"                              # the same, on a model of several parts
+
+
+def standing_still(obj):
+    """Names of what moves the original but not the result."""
+    names = [m.name for ob in parts_of(obj) + [obj] for m in ob.modifiers if m.show_viewport and m.type in STAY]
+    if obj.parent is not None and obj.parent_type in {"ARMATURE", "LATTICE"}:
+        names.append("%s (as parent, use a modifier instead)" % obj.parent.name)
+    return names
+
+
+def note_keys(context, obj, mesh):
+    """Write on every point of the straight mesh where each shape key takes it.
+
+    Returns ([(object, key name, value now)], all of them worked). Measured on a copy, so it also works below a Mirror
+    or Subdivision modifier.
+    """
+    joined = parts_of(obj)
+    if joined:                                       # as_one wrote them down already
+        names, now = obj.get("uz_keys") or [], obj.get("uz_keys_now") or []
+        for i in range(len(names)):
+            mesh.attributes[PART_MOVE + str(i)].name = MOVE + str(i)
+        return [(obj.get("uz_part_%d" % int(n.split(":", 1)[0])), n.split(":", 1)[1], v) for n, v in zip(names, now)], \
+            not obj.get("uz_keys_lost")
+    keys = obj.data.shape_keys if obj.type == "MESH" else None
+    if keys is None or len(keys.key_blocks) < 2:
+        return [], True
+    if not keys.use_relative:
+        return [], False
+    copy = obj.copy()
+    copy.data = obj.data.copy()
+    copy.animation_data_clear()
+    copy.data.shape_keys.animation_data_clear()
+    context.scene.collection.objects.link(copy)
+    found, fine = [], True
+    try:
+        copy.hide_viewport = False
+        copy.show_only_shape_key = False
+        for m in bends(copy):
+            m.show_viewport = False
+        blocks = copy.data.shape_keys.key_blocks
+
+        def points():
+            context.view_layer.update()
+            ev = copy.evaluated_get(context.evaluated_depsgraph_get())
+            me = ev.to_mesh()
+            co = np.empty(len(me.vertices) * 3)
+            me.vertices.foreach_get("co", co)
+            ev.to_mesh_clear()
+            return co.reshape(-1, 3) @ np.array(copy.matrix_world)[:3, :3].T
+
+        for real, k in zip(keys.key_blocks, blocks):
+            k.slider_min, k.slider_max = -10, 10
+            k.value = real.value
+        base = points()
+        if len(base) != len(mesh.vertices):
+            return [], False
+        size = float(np.linalg.norm(np.ptp(base, axis=0)))
+        for real, k in list(zip(keys.key_blocks, blocks))[1:]:
+            k.value = real.value + 1
+            move = points() - base if not k.mute else np.zeros((0, 3))
+            k.value = real.value
+            if len(move) != len(base):
+                fine = fine and k.mute
+                continue
+            if np.abs(move).max() < size * 1e-6:
+                continue
+            layer = mesh.attributes.new(MOVE + str(len(found)), "FLOAT_VECTOR", "POINT")
+            layer.data.foreach_set("vector", move.astype(np.float32).ravel())
+            found.append((obj, real.name, real.value))
+    finally:
+        data = copy.data
+        bpy.data.objects.remove(copy)
+        bpy.data.meshes.remove(data)
+        context.view_layer.update()
+    return found, fine
+
+
+def keys_along(new, keys):
+    """The noted moves become shape keys of the result, driven by those of the original."""
+    if not keys:
+        return
+    mesh = new.data
+    base = coords_of(mesh)
+    moves = []
+    for i in range(len(keys)):
+        value = np.empty(len(mesh.vertices) * 3, np.float32)
+        mesh.attributes[MOVE + str(i)].data.foreach_get("vector", value)
+        moves.append(value.reshape(-1, 3))
+    for i in range(len(keys)):
+        mesh.attributes.remove(mesh.attributes[MOVE + str(i)])
+    new.shape_key_add(name="Basis", from_mix=False)
+    for (owner, name, now), move in zip(keys, moves):
+        if owner is None or not np.any(move):
+            continue
+        k = new.shape_key_add(name=name, from_mix=False)
+        k.data.foreach_set("co", (base + move).ravel())
+        k.slider_min, k.slider_max = -10, 10
+        drive = k.driver_add("value").driver
+        var = drive.variables.new()
+        var.targets[0].id_type = "KEY"
+        var.targets[0].id = owner.data.shape_keys
+        var.targets[0].data_path = 'key_blocks["%s"].value' % bpy.utils.escape_identifier(name)
+        drive.expression = "%s - %.6f" % (var.name, now)      # the zipper was made on the shape of that moment
+
+
 def straight_mesh(context, obj, line=None):
     """The model without its armature: (mesh, place, line laid on that straight model)."""
     mods = bends(obj)
@@ -97,6 +207,90 @@ def moved_line(a, b, place, line):
         turn = normal.rotation_difference(b.polygons[i].normal)
         n.append(turn @ Vector(m))
     return np.array(p) + np.array(place), np.array(n)
+
+
+def as_one(context, parts, first):
+    """All parts of a model as one new object, or None when they hang on different bones.
+
+    The parts themselves are not changed. first: the part that gives the name.
+    """
+    rigs = [bends(ob) for ob in parts]
+    used = {tuple(m.object.name for m in r) for r in rigs if r}
+    if len(used) > 1 or any(ob.parent_type == "BONE" for ob in parts):
+        return None
+    made, copies, keys, all_keys = [], [], [], True
+    try:
+        for i, ob in enumerate(parts):
+            try:
+                mesh, place, _line = straight_mesh(context, ob)
+            except rt.RouteError:
+                continue                                    # a part without a surface
+            clean_attributes(mesh)
+            found, fine = note_keys(context, ob, mesh)
+            all_keys = all_keys and fine
+            for k, (_ob, name, now) in enumerate(found):
+                mesh.attributes[MOVE + str(k)].name = PART_MOVE + str(len(keys))
+                keys.append(("%d:%s" % (i, name), now))
+            copy = bpy.data.objects.new(first.name + " Parts", mesh)
+            copies.append(mesh)
+            made.append(copy)
+            context.scene.collection.objects.link(copy)
+            copy.location = place
+            for g in ob.vertex_groups:
+                copy.vertex_groups.new(name=g.name)
+        if not made:
+            raise rt.RouteError('"%s" has no surface to put a zipper on' % first.name)
+        context.view_layer.update()
+        whole = made[0]
+        if len(made) > 1:
+            with context.temp_override(active_object=whole, object=whole, selected_objects=made,
+                                       selected_editable_objects=made):
+                bpy.ops.object.join()
+        # the middle of the first part stays the middle of the whole
+        shift = first.matrix_world.to_translation() - whole.location
+        whole.data.transform(Matrix.Translation(-shift))
+        whole.location = first.matrix_world.to_translation()
+        for m in next((r for r in rigs if r), []):
+            copy_modifier(m, whole)
+        made = [whole]
+        home = first.users_collection
+        if home and home[0] != context.scene.collection:
+            home[0].objects.link(whole)
+            context.scene.collection.objects.unlink(whole)
+        if first.parent is not None:
+            whole.parent = first.parent
+            whole.matrix_parent_inverse = first.parent.matrix_world.inverted_safe()
+        for i, ob in enumerate(parts):
+            whole["uz_part_%d" % i] = ob
+        if keys:
+            whole["uz_keys"], whole["uz_keys_now"] = [k[0] for k in keys], [float(k[1]) for k in keys]
+        whole["uz_keys_lost"] = not all_keys
+        context.view_layer.update()
+        for mesh in copies:
+            if mesh != whole.data and mesh.users == 0:
+                bpy.data.meshes.remove(mesh)
+        return whole
+    except Exception:
+        for ob in made:
+            bpy.data.objects.remove(ob, do_unlink=True)
+        raise
+
+
+def area_of(obj):
+    """Surface in square meters, to compare parts."""
+    if obj.type != "MESH":
+        return 0.0
+    area = np.empty(len(obj.data.polygons))
+    obj.data.polygons.foreach_get("area", area)
+    return float(area.sum()) * abs(obj.matrix_world.determinant()) ** (2 / 3)
+
+
+def parts_of(obj):
+    """The parts that as_one put together, empty for a normal object."""
+    if obj is None:
+        return []
+    return [ob for ob in (obj.get(k) for k in list(obj.keys()) if k.startswith("uz_part_"))
+            if isinstance(ob, bpy.types.Object) and ob.name in bpy.data.objects]
 
 
 def outward(mesh, bvh, run):
@@ -261,6 +455,8 @@ def zip_up(context, obj, look=None, line=None):
     whole = None
     try:
         clean_attributes(mesh)
+        keys, all_keys = note_keys(context, obj, mesh)
+        look["follow"] = look["follow"] or bool(keys)
         part = rt.islands(mesh)
         shell.keep_shading(mesh)
         turned = rt.turn_parts(mesh, part)
@@ -278,7 +474,7 @@ def zip_up(context, obj, look=None, line=None):
                 # no real front: take the side that the user is looking at
                 sides = {"FRONT": -eye[1], "BACK": eye[1], "RIGHT": eye[0], "LEFT": -eye[0]}
                 first = max(sides, key=sides.get)
-            p, n = rt.from_view(bvh, part, lo, hi, look["where"], first)
+            p, n = rt.from_view(bvh, part, lo, hi, look["where"], first, rt.bulk(mesh), look.get("least", 1.0))
             route = rt.finish(bvh, p, n, lo, hi, look["trim"], look["width"], top)
         if outward(mesh, bvh, (route.p, route.n)):
             mesh.flip_normals()
@@ -288,6 +484,9 @@ def zip_up(context, obj, look=None, line=None):
         sizes(look, med, route)
         look["told"] = ["Parts of this model were inside out (flipped normals). They are fixed in the result"] \
             if turned else []
+        still = standing_still(obj) + ([] if all_keys else ["Shape Keys"])
+        if still:
+            look["told"].append("The result keeps the shape of this moment, it does not move along with: " + ", ".join(still))
         if look["size"] < diag * 0.006:
             look["told"].append("The zipper came out very small, because there is little room here. "
                                 "Try another Side or a bigger Zipper Size")
@@ -300,7 +499,8 @@ def zip_up(context, obj, look=None, line=None):
             bvh, _lo, _hi = tree_of(mesh)
         if look["inside"] == "COPY" and (bowl or hollow(bvh, route, med)):
             look["inside"] = "THIN"
-            look["told"].append("This model is hollow or has thin walls, so nothing was put inside")
+            look["told"].append("This model is hollow or has thin walls, so there is one plain layer behind the zipper. "
+                                "Set Inside to Empty if you don't want it")
         if top:
             route = rt.stretch_start(route, look["size"] * 0.2)
         out = shell.build(mesh, route, look, obj.name + " Zipper", bvh)
@@ -312,13 +512,15 @@ def zip_up(context, obj, look=None, line=None):
         new.parent = obj                     # moves along with the original, also when that is animated
         new.matrix_parent_inverse = obj.matrix_world.inverted_safe()
         bend_along(obj, new)
+        keys_along(new, keys)
         inner = None
         core, core_bvh = (mesh, bvh) if whole is None else (whole, tree_of(whole)[0])
-        if look["inside"] == "COPY":
-            inner = shrunk_copy(core, core_bvh, route, look, med, obj.name + " Inside")
+        if look["inside"] in {"COPY", "THIN"}:
+            inner = shrunk_copy(core, core_bvh, route, look, med, obj.name + " Inside", look["inside"] == "THIN")
             if inner is not None:
                 inner.location = place
                 bend_along(obj, inner)
+                keys_along(inner, keys)
         elif look["inside"] == "BALLS":
             inner = balls(core, core_bvh, route, look, med, obj.name + " Inside")
             if inner is None:
@@ -326,6 +528,7 @@ def zip_up(context, obj, look=None, line=None):
             else:
                 inner.location = place
                 bend_along(obj, inner)
+                keys_along(inner, keys)
         elif look["inside"] == "OBJECT" and look["inside_object"] is not None:
             inner = fitted(look["inside_object"], lo, hi, place, obj.name + " Inside", context, route,
                            look["thickness"] * 2)
@@ -353,14 +556,18 @@ def bend_along(obj, new):
         for group, weight, points in ball:
             new.vertex_groups[group].add(points, weight, "REPLACE")
     for i, m in enumerate(mods):
-        copy = new.modifiers.new(m.name, m.type)
-        for prop in m.bl_rna.properties:
-            if not prop.is_readonly and prop.identifier not in {"name", "rna_type"}:
-                try:
-                    setattr(copy, prop.identifier, getattr(m, prop.identifier))
-                except (AttributeError, TypeError):
-                    pass
+        copy_modifier(m, new)
         new.modifiers.move(len(new.modifiers) - 1, i)
+
+
+def copy_modifier(m, new):
+    copy = new.modifiers.new(m.name, m.type)
+    for prop in m.bl_rna.properties:
+        if not prop.is_readonly and prop.identifier not in {"name", "rna_type"}:
+            try:
+                setattr(copy, prop.identifier, getattr(m, prop.identifier))
+            except (AttributeError, TypeError):
+                pass
 
 
 def zip_line(context, curve, look=None):
@@ -563,8 +770,26 @@ def fused(mesh, bvh, route, width, med):
     return new
 
 
-def shrunk_copy(mesh, bvh, route, look, med, name):
-    """The same model a little smaller, in one clear colour. Only the part you can see through the opening."""
+def real_edge(e, bvh, up, far):
+    """Points on an open edge, or nothing when the model just goes on in a loose neighbour."""
+    mid = (e.verts[0].co + e.verts[1].co) / 2
+    face = e.link_faces[0]
+    along = (e.verts[1].co - e.verts[0].co).normalized()
+    out = mid - face.calc_center_median()
+    out = (out - along * out.dot(along)).normalized()
+    way = Vector(up[e.verts[0].index])
+    for reach in (0.15, 0.5):
+        if bvh.ray_cast(mid + out * far * reach + way * far * 0.6, -way, far * 1.2)[0] is not None:
+            return []
+    count = max(2, min(40, int((e.verts[1].co - e.verts[0].co).length / max(far, 1e-9)) + 2))
+    return [e.verts[0].co.lerp(e.verts[1].co, k / (count - 1)) for k in range(count)]
+
+
+def shrunk_copy(mesh, bvh, route, look, med, name, thin=False):
+    """The same model a little smaller, in one clear colour. Only the part you can see through the opening.
+
+    thin: one layer close behind the opening, for a model with nothing in it. You only see it from the outside.
+    """
     f = rt.field(route, coords_of(mesh))
     half = f["half"] * look["width"]
     near = (np.abs(f["d"]) < half * 1.8) & (shell.deep_enough(f) > 0)
@@ -606,6 +831,8 @@ def shrunk_copy(mesh, bvh, route, look, med, name):
         half = f["half"] * look["width"]
         u = np.clip((np.abs(f["d"]) - half * 0.75) / half, 0, 1)
         want = gap + u * u * (3 - 2 * u) * half * 0.55
+        if thin:
+            want = np.full(len(co), look["thickness"] * 2.2)
         step = want.copy()
         flat = np.zeros(len(co), bool)               # no room behind this point
         most = np.full(len(co), np.inf)
@@ -614,12 +841,12 @@ def shrunk_copy(mesh, bvh, route, look, med, name):
             if hit[0] is not None:
                 step[i] = min(want[i], hit[3] * 0.3)
                 # a fin or an ear moves away with the fabric, so its copy would be left in plain view
-                flat[i] = step[i] < look["thickness"] * 0.8 or hit[3] < half[i] * 0.3
+                flat[i] = not thin and (step[i] < look["thickness"] * 0.8 or hit[3] < half[i] * 0.3)
                 most[i] = hit[3] * 0.4
         new = co - nor * step[:, None]
         # a point that still comes out of the model is not used
         beside = (np.abs(f["d"]) > half * 0.7) & (np.abs(f["d"]) < half * 2.4)      # behind the opening it does no harm
-        for i in np.nonzero(beside)[0]:
+        for i in np.nonzero(beside & (not thin))[0]:
             spot, normal, _i, _d = bvh.find_nearest(Vector(new[i]))
             if spot is not None and (Vector(new[i]) - spot).dot(normal) > -gap * 0.1:
                 flat[i] = True
@@ -627,6 +854,19 @@ def shrunk_copy(mesh, bvh, route, look, med, name):
         step = np.minimum(even(bm, step), most)
         new = co - nor * step[:, None]
         far = (np.abs(f["d"]) > half * 1.8) | (shell.deep_enough(f) <= 0) | (np.abs(f["along"]) > half * 0.8)
+        if thin:
+            far |= (np.abs(f["d"]) > half * 1.25) | ((nor * f["n"]).sum(1) < 0.1)
+        # under the hem of a skirt or the edge of a sheet it would peep out
+        rim = [i for e in bm.edges if e.is_boundary and not all(far[v.index] for v in e.verts)
+               for i in real_edge(e, bvh, f["n"], float(np.max(step)) * 3)]
+        if rim:
+            tree = KDTree(len(rim))
+            for i, x in enumerate(rim):
+                tree.insert(x, i)
+            tree.balance()
+            aside = (np.abs(f["d"]) > half * 0.95) | (np.abs(f["along"]) > half * 0.02)
+            for i in np.nonzero(aside & ~far)[0]:
+                flat[i] |= tree.find(Vector(co[i]))[2] < step[i] * 2.5
         for v, x in zip(bm.verts, new):
             v.co = x
         gone = [fc for fc in bm.faces if all(far[v.index] for v in fc.verts) or any(flat[v.index] for v in fc.verts)]
@@ -645,7 +885,7 @@ def shrunk_copy(mesh, bvh, route, look, med, name):
             me.attributes.remove(old)
         else:                                        # Blender 4.2 to 4.4
             me.normals_split_custom_set(np.zeros((len(me.loops), 3)).tolist())
-    me.materials.append(hardware.material(name, look["inside_color"], 0.0, 0.35))
+    me.materials.append(hardware.material(name, look["inside_color"], 0.0, 0.35, one_sided=thin))
     me.materials[-1]["uz_role"] = "inside"
     return bpy.data.objects.new(name, me)
 
@@ -758,8 +998,14 @@ def ride(mesh, new, put, each):
         tree.insert(v.co, v.index)
     tree.balance()
     weights = []
-    for n, p in enumerate(put):
-        near = mesh.vertices[tree.find(Vector(p))[1]]
+    skin = [tree.find(Vector(p))[1] for p in put]
+    for a in [a for a in mesh.attributes if a.name.startswith(MOVE)]:
+        value = np.empty(len(mesh.vertices) * 3, np.float32)
+        a.data.foreach_get("vector", value)
+        new.data.attributes.new(a.name, "FLOAT_VECTOR", "POINT").data.foreach_set(
+            "vector", np.repeat(value.reshape(-1, 3)[skin], each, axis=0).ravel())
+    for n in range(len(put)):
+        near = mesh.vertices[skin[n]]
         weights.append([(g.group, g.weight, list(range(n * each, (n + 1) * each))) for g in near.groups])
     RIDES[new.name] = weights
 

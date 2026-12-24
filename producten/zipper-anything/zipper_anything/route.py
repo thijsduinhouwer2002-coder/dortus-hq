@@ -12,6 +12,7 @@ import numpy as np
 from mathutils import Vector
 
 STEPS = 240          # points on a finished route
+MIN_ROOM = 0.025     # below this value a place is not worth it, see room()
 
 
 class RouteError(Exception):
@@ -195,8 +196,11 @@ def calm(bvh, run, look, across, long, leap):
     return (0.05 + 0.95 * (good / count) ** 1.4) * max(0.0, 1.0 - 1.2 * rough) * 0.6 ** gaps
 
 
-def scan(bvh, part, lo, hi, view, rows=161):
-    """Best straight line over the model as seen from one side: (hits, score)."""
+def scan(bvh, part, lo, hi, view, rows=161, middle=None):
+    """Best straight line over the model as seen from one side: (hits, score).
+
+    middle: where most of the model is, for a figure with something big on one side.
+    """
     look, travel = VIEWS[view]
     look = np.array(look, float)
     size, mid = hi - lo, (hi + lo) / 2
@@ -211,6 +215,10 @@ def scan(bvh, part, lo, hi, view, rows=161):
         axis = 2
     across = np.abs(np.cross(look, travel))
     reach = float(size[axis])
+    if middle is not None:
+        aside = float((middle - mid) @ across)
+        if abs(aside) > 0.06 * float(size @ across):
+            mid = mid + across * aside
     best, best_score = [], 0.0
     # The middle first. Other columns only win when they are clearly longer.
     for off in (0.0, 0.12, -0.12, 0.24, -0.24, 0.34, -0.34):
@@ -227,6 +235,15 @@ def scan(bvh, part, lo, hi, view, rows=161):
     return best, best_score / max(diag, 1e-9)
 
 
+def bulk(mesh):
+    """Middle of the surface, counted by area."""
+    n = len(mesh.polygons)
+    centre, area = np.empty(n * 3), np.empty(n)
+    mesh.polygons.foreach_get("center", centre)
+    mesh.polygons.foreach_get("area", area)
+    return (centre.reshape(-1, 3) * area[:, None]).sum(0) / max(float(area.sum()), 1e-30)
+
+
 def has_front(co, lo, hi):
     """False for a cube, a ball or a bottle: front and back look the same, so any side will do."""
     size = np.maximum(hi - lo, 1e-12)
@@ -234,22 +251,71 @@ def has_front(co, lo, hi):
     return abs(float(y.mean())) > 0.012 or abs(float((y ** 3).mean())) > 0.004
 
 
-def from_view(bvh, part, lo, hi, view, first="FRONT"):
-    if view == "AUTO":
-        run, score = scan(bvh, part, lo, hi, first)
-        for other, worth in (("TOP", 0.4), ("SIDE", 0.25), ("BACK", 0.25)):
-            if score > worth:
-                break
-            r2, s2 = scan(bvh, part, lo, hi, other)
-            if s2 * worth > score:
-                run, score = r2, s2 * worth
-    else:
-        run, score = scan(bvh, part, lo, hi, view)
-    if len(run) < 8:
-        raise RouteError("No room for a zipper on this side. Pick another side or draw your own line")
-    p = np.array([h[0] for h in run])
-    n = np.array([h[1] for h in run])
-    return p, n
+# how much a side counts for Automatic: the front unless another side has clearly more room
+WORTH = (("FRONT", 1.0), ("TOP", 0.38), ("SIDE", 0.36), ("RIGHT", 0.33), ("BACK", 0.2), ("LEFT", 0.25))
+
+
+def widest(route):
+    """The stretch (from, to: 0 to 1) that leaves out a narrow neck or tail at the ends of a line."""
+    N = len(route.p)
+    marks = np.linspace(0, N - 1, 25).astype(int)
+    half = route.half[marks]
+    best, most = (0.0, 1.0), 0.0
+    for i in range(len(marks)):
+        for j in range(i + 8, len(marks)):
+            inside = half[i:j + 1]
+            low = float(np.sort(inside)[len(inside) // 8])
+            value = (route.s[marks[j]] - route.s[marks[i]]) * low ** 0.8
+            if value > most * (1.0 if i or j < len(marks) - 1 else 0.7):
+                best, most = (marks[i] / (N - 1), marks[j] / (N - 1)), value
+    return best
+
+
+def room(bvh, run, score, lo, hi):
+    """The best stretch of a line and what it is worth: long, smooth and wide."""
+    p, n = np.array([h[0] for h in run]), np.array([h[1] for h in run])
+    diag = float(np.linalg.norm(hi - lo))
+    try:
+        route = finish(bvh, p, n, lo, hi)
+    except RouteError:
+        return p, n, 0.0
+    a, b = widest(route)
+    if (a, b) != (0.0, 1.0):
+        s = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))])
+        first, last = np.searchsorted(s, [(0.05 + 0.9 * a) * s[-1], (0.05 + 0.9 * b) * s[-1]])
+        if last - first >= 8:
+            p, n = p[first:last + 1], n[first:last + 1]
+            score *= (b - a) ** 0.5
+    half = route.half[int(a * (STEPS - 1)):int(b * (STEPS - 1)) + 1]
+    if abs(p[-1] - p[0])[2] < 0.5 * np.linalg.norm(p[-1] - p[0]) and half[:80].mean() < 0.7 * half[-80:].mean():
+        p, n = p[::-1], n[::-1]                       # a lying zipper opens at its wide end
+    wide = float(np.median(half)) / diag
+    return p, n, score * min(1.0, wide / 0.07)
+
+
+def from_view(bvh, part, lo, hi, view, first="FRONT", middle=None, least=1.0):
+    """Points and normals of the line. least: how much better than the minimum an automatic place has to be."""
+    if view != "AUTO":
+        run, score = scan(bvh, part, lo, hi, view, middle=middle)
+        if len(run) < 8:
+            raise RouteError("No room for a zipper on this side. Pick another side or draw your own line")
+        return room(bvh, run, score, lo, hi)[:2]
+    best, most = None, 0.0
+    for other, worth in WORTH:
+        if other == "FRONT":
+            other = first
+        elif other == first:
+            continue
+        run, score = scan(bvh, part, lo, hi, other, middle=middle)
+        if len(run) < 8:
+            continue
+        p, n, value = room(bvh, run, score, lo, hi)
+        if value * worth > most:
+            best, most = (p, n), value * worth
+    if best is None or most < MIN_ROOM * least:
+        raise RouteError("This model is too thin or has too many small parts to place a zipper by itself. "
+                         "Use Draw Zipper and draw a line on its widest part")
+    return best
 
 
 def on_surface(bvh, p, n, lift):
@@ -349,8 +415,8 @@ def measure(bvh, route, lo, hi, width):
     s = route.s
     full = np.interp(s, s[pick], halves)
     curv = np.interp(s, s[pick], curvs)
-    cap = min(route.length * 0.20, float(np.median(halves)) * 0.62) * width
-    half = np.minimum(cap, full * 0.62 * max(width, 1.0))
+    cap = min(route.length * 0.20, float(np.median(halves)) * 0.5) * width
+    half = np.minimum(cap, full * 0.5 * max(width, 1.0))
     # in a sharp bend the two sides have less room
     bend = np.abs(smooth((np.gradient(route.fwd, axis=0) * route.b).sum(1), 60)) / (route.length / (N - 1))
     half = np.minimum(half, 0.8 / np.maximum(bend, 1e-9))

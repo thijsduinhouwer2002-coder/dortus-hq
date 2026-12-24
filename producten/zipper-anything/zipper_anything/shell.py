@@ -375,10 +375,14 @@ def shallower(faces, co, normal, depth, spot):
     a, b, c = co[tri[:, 0]], co[tri[:, 1]], co[tri[:, 2]]
     out = np.cross(b - a, c - a)
     size = (out * out).sum(1)
+    # a sliver between points on one line turns over at the smallest rounding, and nobody sees it
+    long = np.maximum(((b - a) ** 2).sum(1), ((c - a) ** 2).sum(1))
+    real = size > 1e-4 * long * long
     for _ in range(8):
         low = co - normal * depth[:, None]
         a, b, c = low[tri[:, 0]], low[tri[:, 1]], low[tri[:, 2]]
         bad = (np.cross(b - a, c - a) * out).sum(1) < 0.1 * size
+        bad &= real
         if not bad.any():
             return
         fold = np.zeros(spot.max() + 1, bool)

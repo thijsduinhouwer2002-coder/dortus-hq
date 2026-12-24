@@ -53,6 +53,99 @@ def punten(ob, stand):
     return [v.co.copy() for v in me.vertices], me
 
 
+def t_delen():
+    """Een model van losse objecten krijgt samen een rits, en Remove geeft de losse delen terug."""
+    leeg()
+    romp = bol(radius=1)
+    romp.name = "Romp"
+    hoofd = bol(radius=0.6, location=(0, 0, 1.4))
+    hoofd.name = "Hoofd"
+    leg = bpy.data.objects.new("Leeg", None)
+    bpy.context.collection.objects.link(leg)
+    hoofd.parent = leg
+    knoop = bol(radius=0.05, location=(0, -1.0, 0.2))
+    knoop.name = "Knoop"
+    for o in (romp, hoofd, knoop):
+        o.select_set(True)
+    voor = {o.name: (len(o.data.vertices), [round(x, 4) for r in o.matrix_world for x in r]) for o in (romp, hoofd, knoop)}
+    n, w = rits()
+    goed("delen: samen een rits", n is not None and len(n.data.vertices) > 1000, w)
+    if n is None:
+        return
+    onder = min((n.matrix_world @ v.co).z for v in n.data.vertices)
+    boven = max((n.matrix_world @ v.co).z for v in n.data.vertices)
+    goed("delen: alles zit erin", onder < -0.95 and boven > 1.9, (onder, boven))
+    goed("delen: losse delen weg", all(not o.visible_get() for o in (romp, hoofd, knoop)))
+    bpy.ops.zipper.add()                      # Update
+    n = bpy.context.active_object
+    goed("delen: Update werkt", make.result_of(n) == n and len(make.parts_of(make.original_of(n))) == 3)
+    bpy.ops.zipper.remove()
+    na = {o.name: (len(o.data.vertices), [round(x, 4) for r in o.matrix_world for x in r]) for o in (romp, hoofd, knoop)}
+    goed("delen: Remove geeft alles terug", voor == na and all(o.visible_get() and o.select_get() for o in (romp, hoofd, knoop)))
+    goed("delen: niets blijft liggen", len(bpy.context.scene.objects) == 4,
+         [o.name for o in bpy.context.scene.objects])
+    # op een skelet
+    leeg()
+    bpy.ops.object.armature_add()
+    rig = bpy.context.object
+    delen = []
+    for naam, z in (("A", 0.4), ("B", 1.1)):
+        o = bol(radius=0.5, location=(0, 0, z))
+        o.name = naam
+        g = o.vertex_groups.new(name="Bone")
+        g.add(range(len(o.data.vertices)), 1.0, "REPLACE")
+        o.modifiers.new("Rig", "ARMATURE").object = rig
+        delen.append(o)
+    for o in delen:
+        o.select_set(True)
+    n, w = rits()
+    goed("delen: samen op een skelet", n is not None and any(m.type == "ARMATURE" for m in n.modifiers), w)
+    if n is None:
+        return
+    p0 = punten(n, 0.0)[0]
+    rig.pose.bones[0].location = (1, 0, 0)
+    bpy.context.view_layer.update()
+    p1 = punten(n, 0.0)[0]
+    goed("delen: beweegt mee", len(p0) == len(p1) and all(abs((b - a).length - 1) < 1e-3 for a, b in zip(p0, p1)))
+
+
+def t_sleutels():
+    """Shape keys bewegen mee, ook op een model van twee delen."""
+    for delen in (1, 2):
+        leeg()
+        a = bol(radius=1)
+        a.shape_key_add(name="Basis")
+        k = a.data.shape_keys and a.shape_key_add(name="Omhoog")
+        for p in k.data:
+            p.co.z += 1.0
+        a.data.shape_keys.key_blocks["Omhoog"].value = 0
+        if delen == 2:
+            b = bol(radius=0.3, location=(0, 0, 1.6))
+            b.select_set(True)
+            a.select_set(True)
+            bpy.context.view_layer.objects.active = a
+        n, w = rits()
+        goed("sleutels: rits %d" % delen, n is not None, w)
+        if n is None:
+            continue
+        p0 = punten(n, 0.0)[0]
+        a.data.shape_keys.key_blocks["Omhoog"].value = 1
+        bpy.context.view_layer.update()
+        p1 = punten(n, 0.0)[0]
+        mee = sum(abs((q - p).z - 1) < 1e-3 for p, q in zip(p0, p1)) / len(p0)
+        goed("sleutels: beweegt mee %d" % delen, mee > (0.99 if delen == 1 else 0.6) and (delen == 1 or mee < 0.999), mee)
+
+
+def t_te_dun():
+    """Een stok is niet geschikt: dan komt er uitleg en verandert er niets."""
+    leeg()
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.01, depth=3)
+    ob = bpy.context.object
+    n, w = rits()
+    goed("te dun geeft uitleg", n is None and "Draw Zipper" in w, w)
+    goed("te dun verandert niets", ob.visible_get() and len(bpy.context.scene.objects) == 1)
+
+
 def t_basis():
     leeg()
     ob = bol()
@@ -353,7 +446,8 @@ def t_meteen():
     bpy.ops.mesh.delete(type="FACE")
     bpy.ops.object.mode_set(mode="OBJECT")
     n, w = rits()
-    goed("open doos krijgt niets erin, met melding", not n.children and "hollow" in str(list(n["uz_told"])))
+    goed("open doos krijgt een dunne laag, met melding", len(n.children) == 1 and "hollow" in str(list(n["uz_told"]))
+         and n.children[0].data.materials[0].use_backface_culling)
 
 
 def t_ballen():
@@ -476,7 +570,7 @@ def t_dicht():
     goed("dichte rits heeft geen gaten", door <= 3, door)
 
 
-for toets in (t_plat, t_dicht, t_losse_vlakjes, t_dubbele_wand, t_beweging, t_ballen, t_meteen, t_binnenstebuiten, t_basis, t_bewaren, t_schaal, t_soorten, t_lijnen, t_binnen, t_kapot):
+for toets in (t_delen, t_sleutels, t_te_dun, t_plat, t_dicht, t_losse_vlakjes, t_dubbele_wand, t_beweging, t_ballen, t_meteen, t_binnenstebuiten, t_basis, t_bewaren, t_schaal, t_soorten, t_lijnen, t_binnen, t_kapot):
     if len(sys.argv) > 1 and toets.__name__ not in sys.argv[1:] and "--" not in sys.argv and "-P" not in sys.argv:
         continue
     try:

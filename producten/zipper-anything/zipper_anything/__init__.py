@@ -151,11 +151,14 @@ def put_state(new, state):
             ad.action_slot = state["slot"]
 
 
-def run(op, context, ob, line=None, old=None, loose=False):
-    """Make the zipper; an old result is only removed once the new one is there."""
+def run(op, context, ob, line=None, old=None, loose=False, last=True, least=1.0):
+    """Make the zipper; an old result is only removed once the new one is there.
+
+    last: False when there is something else to try, so an error is not shown yet. least: see route.from_view.
+    """
     st = settings(context)
     look = look_of(st)
-    look["eye"] = eye_of(context)
+    look["eye"], look["least"] = eye_of(context), least
     if look["inside"] == "OBJECT":
         if look["inside_object"] is None:
             op.report({"ERROR"}, "Pick an object to put inside first, or set Inside to Same Shape")
@@ -172,7 +175,8 @@ def run(op, context, ob, line=None, old=None, loose=False):
     try:
         new = make.zip_line(context, ob, look) if loose else make.zip_up(context, ob, look, line)
     except route.RouteError as err:
-        op.report({"ERROR"}, str(err))
+        if last:
+            op.report({"ERROR"}, str(err))
         return {"CANCELLED"}
     except Exception as err:          # never leave the user with a half result and a wall of text
         traceback.print_exc()
@@ -195,15 +199,41 @@ def run(op, context, ob, line=None, old=None, loose=False):
         make.take_off(old)
         new.name = state["name"]
     else:
-        hide_away(ob)
+        for part in make.parts_of(ob) + [ob]:
+            hide_away(part)
     select_only(context, new)
     return {"FINISHED"}
+
+
+def all_parts(op, context, ob):
+    """The selected parts of a model as one object, or the object itself when it is alone."""
+    parts = [o for o in context.selected_objects if o != ob and usable(o) and make.result_of(o) is None
+             and not (o.type == "CURVE" and is_line(o))]
+    if not parts:
+        if ob.parent and any(o.type == "MESH" and o != ob for o in ob.parent.children):
+            op.report({"INFO"}, 'Only "%s" gets the zipper. To zip all parts as one, select them all first' % ob.name)
+        return ob
+    whole = make.as_one(context, [ob] + parts, ob)
+    if whole is None:
+        op.report({"INFO"}, 'Only "%s" gets the zipper, because the parts hang on different bones. '
+                            "To zip them as one, join them first (Ctrl J)" % ob.name)
+        return ob
+    return whole
+
+
+def let_go(ob):
+    """Throw away the joined copy when no zipper came out."""
+    if make.parts_of(ob) and ob.get("uz_hidden") is None:
+        mesh = ob.data
+        bpy.data.objects.remove(ob, do_unlink=True)
+        if mesh.users == 0:
+            bpy.data.meshes.remove(mesh)
 
 
 class ZIPPER_OT_add(bpy.types.Operator):
     bl_idname = "zipper.add"
     bl_label = "Add Zipper"
-    bl_description = ("Put a zipper on the selected object. On a curve you get a zipper along that curve. "
+    bl_description = ("Put a zipper on the selected model. Several selected parts get one zipper together. On a curve you get a zipper along that curve. "
                       "Select a model and then Shift-select a curve to lay the zipper on the model")
     bl_options = {"REGISTER", "UNDO"}
 
@@ -236,11 +266,23 @@ class ZIPPER_OT_add(bpy.types.Operator):
             return run(self, context, models[0], line=line)
         if curves:
             return run(self, context, curves[0], loose=True)
-        family = [o for o in ob.parent.children if o.type == "MESH" and o != ob] if ob.parent else []
-        if others or family:
-            self.report({"INFO"}, 'Only "%s" gets the zipper. To zip all parts as one, select them and join them first '
-                                  "(Ctrl J)" % ob.name)
-        return run(self, context, ob)
+        try:
+            ob = all_parts(self, context, ob)
+        except route.RouteError as err:
+            self.report({"ERROR"}, str(err))
+            return {"CANCELLED"}
+        parts = make.parts_of(ob)
+        result = run(self, context, ob, last=not parts)
+        if result == {"CANCELLED"}:
+            let_go(ob)
+            # no room on the whole: one of the big parts alone may do
+            parts = sorted(parts, key=make.area_of, reverse=True)[:3]
+            for ob in parts:
+                result = run(self, context, ob, last=ob == parts[-1], least=4.0)
+                if result == {"FINISHED"}:
+                    self.report({"INFO"}, 'There was no good place on all parts together, so "%s" got the zipper' % ob.name)
+                    break
+        return result
 
 
 def is_line(ob):
@@ -289,12 +331,18 @@ class ZIPPER_OT_draw(bpy.types.Operator):
         if ob is None:
             self.report({"ERROR"}, "The original model is gone, so this zipper cannot be changed any more")
             return {"CANCELLED"}
+        self.ob = None
         try:
+            if old is None:
+                ob = all_parts(self, context, ob)
+            self.ob = ob
             mesh, place = make.plain_mesh(ob, context.evaluated_depsgraph_get())
             self.bvh, lo, hi = make.tree_of(mesh)
             bpy.data.meshes.remove(mesh)
         except route.RouteError as err:
             self.report({"ERROR"}, str(err))
+            if self.ob is not None:
+                let_go(self.ob)
             return {"CANCELLED"}
         self.ob, self.old, self.place = ob, old, np.array(place)
         self.reach = float(np.linalg.norm(hi - lo))
@@ -347,10 +395,12 @@ class ZIPPER_OT_draw(bpy.types.Operator):
     def modal(self, context, event):
         if context.area is None:
             self.finish(context)
+            let_go(self.ob)
             return {"CANCELLED"}
         context.area.tag_redraw()
         if event.type in {"ESC", "RIGHTMOUSE"}:
             self.finish(context)
+            let_go(self.ob)
             return {"CANCELLED"}
         if event.type == "LEFTMOUSE" and event.value == "PRESS":
             self.down = True
@@ -368,7 +418,10 @@ class ZIPPER_OT_draw(bpy.types.Operator):
                 return {"RUNNING_MODAL"}
             self.finish(context)
             line = np.array(self.points) + self.place, np.array(self.normals)
-            return run(self, context, self.ob, line=line, old=self.old)
+            result = run(self, context, self.ob, line=line, old=self.old)
+            if result == {"CANCELLED"}:
+                let_go(self.ob)
+            return result
         if event.type in {"MIDDLEMOUSE", "WHEELUPMOUSE", "WHEELDOWNMOUSE", "TRACKPADPAN", "TRACKPADZOOM"}:
             return {"PASS_THROUGH"}
         return {"RUNNING_MODAL"}
@@ -399,7 +452,7 @@ class ZIPPER_OT_animate(OnResult, bpy.types.Operator):
         if scene.frame_end < end:
             scene.frame_end = end
         scene.frame_set(start)
-        self.report({"INFO"}, "Frames %d to %d. Press Space to play" % (start, end))
+        self.report({"INFO"}, "Frames %d to %d. The zipper starts closed. Press Space to play" % (start, end))
         return {"FINISHED"}
 
 
@@ -415,8 +468,17 @@ class ZIPPER_OT_remove(OnResult, bpy.types.Operator):
         if old is None:
             self.report({"WARNING"}, "Zipper removed. The original model was no longer in this file")
             return {"FINISHED"}
-        bring_back(old)
-        select_only(context, old)
+        parts = make.parts_of(old)
+        for ob in parts or [old]:
+            bring_back(ob)
+        if parts:
+            mesh = old.data
+            bpy.data.objects.remove(old, do_unlink=True)
+            if mesh.users == 0:
+                bpy.data.meshes.remove(mesh)
+        select_only(context, parts[0] if parts else old)
+        for ob in parts[1:]:
+            ob.select_set(True)
         return {"FINISHED"}
 
 
@@ -491,8 +553,9 @@ class ZIPPER_PT_look(bpy.types.Panel):
             col.prop(st, "metal")
             col.prop(st, "tape_color")
             col.prop(st, "lining_color")
-            if st.inside == "COPY":
-                col.prop(st, "inside_color")
+            row = col.row()
+            row.enabled = st.inside == "COPY"
+            row.prop(st, "inside_color")
             col.separator()
             col.label(text="Press Update after changing these:")
         col.prop(st, "ends")
@@ -514,8 +577,9 @@ class ZIPPER_PT_look(bpy.types.Panel):
         col.prop(st, "metal")
         col.prop(st, "tape_color")
         col.prop(st, "lining_color")
-        if st.inside == "COPY":
-            col.prop(st, "inside_color")
+        row = col.row()
+        row.enabled = st.inside == "COPY"
+        row.prop(st, "inside_color")
 
 
 CLASSES = (ZipperSettings, ZIPPER_OT_add, ZIPPER_OT_edges, ZIPPER_OT_draw, ZIPPER_OT_animate, ZIPPER_OT_remove,
