@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E19-20261224T024649",
+   "namespace": "dortus",
+   "value": "VRoid: broek of lange jas laat beide benen aan elkaar vast, dat kost knieen en heupen; kijk eerst naar de kier tussen de benen, niet naar het blokje",
+   "tags": [
+    "E19"
+   ],
+   "createdAt": 1798080410160,
+   "updatedAt": 1798080410160
+  }
+ ]
+}

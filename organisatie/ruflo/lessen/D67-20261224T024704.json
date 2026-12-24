@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D67-20261224T024704",
+   "namespace": "dortus",
+   "value": "Keur winkelcijfers ook op wat een bijzin suggereert: 'all with clothes' liet lijken dat de avatar met 9 van 9 geen kleding had",
+   "tags": [
+    "D67"
+   ],
+   "createdAt": 1798080425107,
+   "updatedAt": 1798080425107
+  }
+ ]
+}
