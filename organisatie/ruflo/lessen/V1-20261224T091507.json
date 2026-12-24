@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V1-20261224T091507",
+   "namespace": "dortus",
+   "value": "Partners zoeken: volg op YouTube de aanbevolen video's vanaf een lijstvideo; land en mailadres staan op de kanaalpagina /about, maar de meeste makers zetten geen adres neer",
+   "tags": [
+    "V1"
+   ],
+   "createdAt": 1798103707970,
+   "updatedAt": 1798103707970
+  }
+ ]
+}
