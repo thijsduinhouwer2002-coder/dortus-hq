@@ -3,7 +3,7 @@ name: Blinde test YouTube-plaatje rits
 on:
   push:
     branches: [claude/project-thread-cvskac]
-    paths: ["commercie/filmpjes/zipper/blind.json"]
+    paths: ["commercie/filmpjes/zipper/blind.json", ".github/workflows/zipper-blind.yml"]
 permissions:
   contents: write                                                    # nodig om een conceptrelease te lezen
 jobs:
@@ -19,7 +19,12 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
         run: |
-          mkdir -p /tmp/b && gh release download zipper-blind -R "$GITHUB_REPOSITORY" -D /tmp/b -p '*.jpg'
+          mkdir -p /tmp/b && mkdir -p /tmp/r /tmp/l
+          gh release download zipper-film-5 -R "$GITHUB_REPOSITORY" -D /tmp/r -p 'banaan-4van6.tgz'   # daar zit beeld 34 in
+          tar -xzf /tmp/r/banaan-4van6.tgz -C /tmp/r
+          curl -fsSL -o /tmp/l/i.zip https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
+          unzip -qj /tmp/l/i.zip '*InterDisplay-ExtraBold.otf' '*InterDisplay-SemiBold.otf' -d /tmp/l
+          python3 commercie/filmpjes/zipper/plaatje.py "$(find /tmp/r -name banaan_0034.jpg)" /tmp/l /tmp/b/plaatje.jpg
           for v in cxujjtRyvmU DOpISxiWGnc QXTOoAUUZp4; do           # grootste plaatje dat bestaat, daarna alles even groot
             for m in maxresdefault hq720 mqdefault; do curl -fsS -o /tmp/b/$v.jpg https://i.ytimg.com/vi/$v/$m.jpg && echo "$v $m" && break; done
           done
