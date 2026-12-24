@@ -30,6 +30,7 @@ h2 { margin: 0 0 .5em; font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.0
 h3 { margin: .4em 0; font-size: 1.1rem; }
 .about p { max-width: 56ch; margin: 0 0 1em; }
 .buy { display: inline-block; padding: 14px 22px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; }
+.near { display: block; margin-top: 12px; text-align: center; background: var(--accent); color: var(--ink); }
 .soon { font-weight: 700; }
 @media (max-width: 640px) {
   h1 { font-size: min(10.2vw, 2.5rem); }

@@ -7,13 +7,13 @@ import { SAMPLES } from "./samples";
 import { Zipper, type Inside } from "./zipper";
 
 /** Zet hier de winkelpagina neer zodra de add-on te koop is, met een eigen utm_source. Leeg betekent: nog niet te koop. */
-const SHOP_URL = "";
+const SHOP_URL: string = "";
 const MAX_INPUT = 1_500_000;
 
 const page = (samples: string) => `
 <section class="stage">
   <canvas aria-label="3D model with a zipper. Drag the zipper to open it."></canvas>
-  <header><h1>Unzip your model.</h1><p class="hint">Grab the zipper and pull. A taste of our Blender add-on.</p></header>
+  <header><h1>Unzip your model.</h1><p class="hint">Grab the zipper and pull. This is <strong>Zipper Anything</strong>, our Blender add-on.</p></header>
   <p class="message" role="status" hidden></p>
   <div class="panel">
     <label class="pull"><span class="hidden">Zipper</span><input type="range" min="0" max="1000" value="0" aria-label="Zipper, closed to open"></label>
@@ -27,6 +27,7 @@ const page = (samples: string) => `
         <button type="button" data-inside="chrome" style="--c:linear-gradient(135deg,#fff,#7f8a90)" aria-label="Chrome"></button>
       </span>
     </div>
+    ${SHOP_URL ? `<a class="buy near" href="${SHOP_URL}">Get Zipper Anything for Blender</a>` : ""}
     <input type="file" accept=".glb,.stl,.obj,.fbx,.ply" hidden>
   </div>
 </section>
@@ -34,7 +35,7 @@ const page = (samples: string) => `
   <div>
     <h2>Do this in Blender, on your own scene</h2>
     <p>Zipper Anything is a Blender add-on. Pick a model and it gets a real zipper: teeth, tape, slider and lining, animated and ready to render.</p>
-    ${SHOP_URL ? `<a class="buy" href="${SHOP_URL}">Get the add-on</a>` : `<p class="soon">The add-on is coming soon.</p>`}
+    ${SHOP_URL ? `<a class="buy" href="${SHOP_URL}">Get Zipper Anything</a>` : `<p class="soon">The add-on is coming soon.</p>`}
   </div>
   <div>
     <h3>About this page</h3>
