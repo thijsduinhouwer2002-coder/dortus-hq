@@ -1,0 +1,74 @@
+name: "Zipper-film: 3D-beelden en schermopnames"
+
+# 24 dec 2026. Banaan en watermeloen (eigen modellen) met Zipper Anything 1.0.0 van tak project-thread-7v7n6k, vast op een
+# commit. Uitvoer gaat naar een concept-release (niet openbaar), zonder de add-on. Niets geplaatst.
+on:
+  push:
+    branches: ["claude/project-thread-cvskac"]
+    paths: ["commercie/filmpjes/zipper/start.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  RITS: "4dedf3cf829e9c47f5a2a924e1a581765afbc18d"
+  DOOS: "zipper-film-${{ github.run_number }}"
+
+jobs:
+  doos:
+    runs-on: ubuntu-latest
+    outputs:
+      lijst: ${{ steps.l.outputs.lijst }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: |
+          gh release create "$DOOS" --draft -R "$GITHUB_REPOSITORY" --title "Concept: $DOOS" --notes "Losse beelden, niet geplaatst."
+          echo "lijst=$(grep '^{' commercie/filmpjes/zipper/start.txt | jq -sc .)" >> "$GITHUB_OUTPUT"
+  werk:
+    needs: doos
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        taak: ${{ fromJSON(needs.doos.outputs.lijst) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/apt-snel
+        with:
+          pakketten: xvfb openbox libgl1 libegl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 zip ffmpeg tesseract-ocr x11-xserver-utils
+      - name: Blender 5.3.0 en de rits
+        run: |
+          B="release/Blender5.3/blender-5.3.0-linux-x64.tar.xz"
+          for u in "https://download.blender.org/$B" "https://ftp.nluug.nl/pub/graphics/blender/$B" "https://mirrors.ocf.berkeley.edu/blender/$B"; do
+            curl -fsSL --retry 3 --retry-delay 10 -o /tmp/b.tar.xz "$u" && break
+            rm -f /tmp/b.tar.xz
+          done
+          mkdir -p /tmp/blender /tmp/r && tar -xf /tmp/b.tar.xz -C /tmp/blender --strip-components=1
+          git fetch -q --depth=1 origin "$RITS"
+          git archive "$RITS" producten/zipper-anything | tar -x -C /tmp/r
+          (cd /tmp/r/producten/zipper-anything/zipper_anything && zip -qr /tmp/zipper_anything.zip . -x '*__pycache__*')
+      - name: Maken
+        env:
+          ZA_VOORBEELD: /tmp/r/producten/zipper-anything/voorbeeld
+          NAAM: ${{ matrix.taak.naam }}
+          DEEL: ${{ matrix.taak.deel }}
+          STAAND: ${{ matrix.taak.staand }}
+          ZA_STAND: ${{ matrix.taak.stand }}
+        run: |
+          D=commercie/filmpjes/zipper; N=$NAAM-${DEEL//\//van}$ZA_STAND
+          [ "$STAAND" = 1 ] && N=staand-$N
+          M=/tmp/uit/$N; mkdir -p "$M"
+          if [ "${{ matrix.taak.soort }}" = render ]; then
+            /tmp/blender/blender -b --factory-startup --python-exit-code 1 --python $D/scenes.py -- "$NAAM" "$M" --deel "$DEEL" > /tmp/log.txt 2>&1 || true
+            ls "$M" | wc -l
+          else
+            python3 -m pip install -q --target /tmp/pylib mss==9.0.2 python-xlib
+            bash $D/neem.sh "$M" /tmp/zipper_anything.zip "$NAAM" || true
+          fi
+          grep -vE "Draw window|^Fra:|Saved" /tmp/log.txt | tail -50 | cut -c1-300
+          cp /tmp/log.txt "$M/"; rm -f "$M"/*.pgm; tar -czf "/tmp/$N.tgz" -C /tmp/uit "$N"
+          for i in 1 2 3 4; do gh release upload "$DOOS" "/tmp/$N.tgz" -R "$GITHUB_REPOSITORY" --clobber && break; sleep $((i*7)); done
