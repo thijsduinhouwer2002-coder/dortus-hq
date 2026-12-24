@@ -126,10 +126,11 @@ def hollow(bvh, route, med):
     return count > 0 and thin > 0.5 * count
 
 
-def clear_out(mesh, bvh, route, width):
+def clear_out(mesh, bvh, route, width, other):
     """Take away what sits hidden right behind the opening, such as a second wall or the back of an eye.
 
     Only faces that are covered on both sides, so nothing you could see before is gone.
+    other: True per face that is not part of the skin with the zipper. Folds in that skin itself stay.
     """
     n = len(mesh.polygons)
     centre, normal = np.empty(n * 3), np.empty(n * 3)
@@ -143,6 +144,7 @@ def clear_out(mesh, bvh, route, width):
     f = rt.field(route, centre[maybe])
     half = f["half"] * width
     go = (np.abs(f["d"]) < half * 1.5) & (f["h"] < 0) & (f["h"] > -1.5 * half) & (np.abs(f["along"]) < half * 0.5)
+    go &= other[maybe] | ((normal[maybe] * f["n"]).sum(1) < -0.2)
     gone = []
     # directions evenly spread, fewer for a model with many small faces
     count = 92 if go.sum() < 4000 else 42
@@ -291,7 +293,7 @@ def zip_up(context, obj, look=None, line=None):
         under = [part[bvh.find_nearest(Vector(x))[2]] for x in route.p[::6]]
         here = max(set(under), key=under.count)
         bowl = open_top(mesh, part, here, lo, hi)
-        if look["inside"] in {"COPY", "BALLS"} and not bowl and clear_out(mesh, bvh, route, look["width"]):
+        if look["inside"] in {"COPY", "BALLS"} and not bowl and clear_out(mesh, bvh, route, look["width"], part != here):
             bvh, _lo, _hi = tree_of(mesh)
         if look["inside"] == "COPY" and (bowl or hollow(bvh, route, med)):
             look["inside"] = "THIN"
@@ -501,9 +503,27 @@ def shrunk_copy(mesh, bvh, route, look, med, name):
     half = f["half"] * look["width"]
     near = (np.abs(f["d"]) < half * 1.8) & (shell.deep_enough(f) > 0)
     reach = f["dist"] < half * 2.5
+    # only the parts you cut through: a wheel or a button next to the opening stays on the outside
+    part = rt.islands(mesh)
+    votes = {}
+    for i in range(0, len(route.p), 6):
+        for side in (-0.3, 0.0, 0.3):
+            wide = float(route.half[i]) * look["width"]
+            hit = bvh.ray_cast(Vector(route.p[i] + route.b[i] * side * wide + route.n[i] * wide),
+                               Vector(-route.n[i]), wide * 2.5)
+            if hit[0] is not None:
+                votes[part[hit[2]]] = votes.get(part[hit[2]], 0) + (1 if side else 3)
+    seen = {k for k, v in votes.items() if v > 0.05 * sum(votes.values())}
+    other = np.nonzero(~np.isin(part, list(seen)))[0] if seen else []
     bm = bmesh.new()
     try:
         bm.from_mesh(mesh)
+        if len(other):
+            bm.faces.ensure_lookup_table()
+            bmesh.ops.delete(bm, geom=[bm.faces[i] for i in other], context="FACES_ONLY")
+            mine = np.isin(part, list(seen))
+            bvh = BVHTree.FromPolygons(coords_of(mesh).tolist(),
+                                       [tuple(p.vertices) for p, own in zip(mesh.polygons, mine) if own])
         for e in [k for k in bm.loops.layers.float_vector.keys() if k == shell.NORMALS]:
             bm.loops.layers.float_vector.remove(bm.loops.layers.float_vector[e])
         bm.faces.ensure_lookup_table()

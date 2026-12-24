@@ -71,15 +71,25 @@ def shoot(bvh, origin, direction, reach, part=None):
     return (np.array(hit), normal) if part is None else (np.array(hit), normal, part[i], i)
 
 
-def longest_run(hits, jump, hop):
-    """Longest stretch of neighbouring hits without a big leap in depth, or a small one between loose parts."""
-    best, run = [], []
-    for h in hits:
-        if h is None or (run and np.linalg.norm(h[0] - run[-1][0]) > (jump if h[2] == run[-1][2] else hop)):
-            best, run = max(best, run, key=len), []
-        if h is not None:
-            run.append(h)
-    return max(best, run, key=len)
+def runs_of(hits, jump, hop, fine):
+    """Stretches of neighbouring hits without a big leap in depth, or a small one between loose parts.
+
+    Every stretch with smaller leaps in it, such as the rim of a bowl, is also given in pieces.
+    """
+    def cut(most, least):
+        out, run = [], []
+        for h in hits:
+            if h is None or (run and np.linalg.norm(h[0] - run[-1][0]) > (most if h[2] == run[-1][2] else least)):
+                out.append(run)
+                run = []
+            if h is not None:
+                run.append(h)
+        return [x for x in out + [run] if len(x) >= 8]
+
+    out = cut(jump, hop)
+    sizes = {len(x) for x in out}
+    pieces = [(x, 0.75) for x in cut(fine, 0.0) if len(x) not in sizes]
+    return sorted([(x, 1.0) for x in out] + pieces, key=lambda x: len(x[0]), reverse=True)[:6]
 
 
 VIEWS = {
@@ -158,20 +168,24 @@ def islands(mesh):
     return label[spot[corner[first]]]
 
 
-def calm(bvh, run, look, across, long):
-    """0.2 to 1: how smooth the line is and how much skin there is on both sides of it."""
+def calm(bvh, run, look, across, long, leap):
+    """0.1 to 1: how smooth the line is and how much skin there is on both sides of it."""
     p = np.array([h[0] for h in run])
     depth = p @ look
     step = np.linalg.norm(np.diff(p, axis=0), axis=1).sum()
     jumps = np.abs(np.diff(depth))
     rough = jumps[jumps > 0.02 * long].sum() / max(step, 1e-12)
+    apart = np.linalg.norm(np.diff(p, axis=0), axis=1) > max(leap * 0.4, 1.7 * step / len(run))
+    gaps = sum(bool(far) and a[2] != b[2] for far, a, b in zip(apart, run, run[1:]))      # from one loose part to another
     good = count = 0
     for i in np.linspace(len(run) * 0.1, len(run) * 0.9 - 1, 7).astype(int):
-        for side in (-0.12, 0.12):
+        for side in (-0.12, -0.06, 0.06, 0.12):
             hit = shoot(bvh, p[i] + across * side * long - look * long, look, long * 2)
             count += 1
-            good += hit is not None and abs(float((hit[0] - p[i]) @ look)) < 0.16 * long
-    return 0.2 + 0.8 * good / count * max(0.0, 1.0 - 1.6 * rough)
+            # a line right beside a sharp edge has no skin to pull aside
+            good += (hit is not None and abs(float((hit[0] - p[i]) @ look)) < 0.9 * abs(side) * long
+                     and float(hit[1] @ run[i][1]) > 0.2)
+    return (0.05 + 0.95 * (good / count) ** 1.4) * max(0.0, 1.0 - 1.2 * rough) * 0.6 ** gaps
 
 
 def scan(bvh, part, lo, hi, view, rows=161):
@@ -197,13 +211,12 @@ def scan(bvh, part, lo, hi, view, rows=161):
         hits = []
         for f in np.linspace(-0.5, 0.5, rows):
             hits.append(shoot(bvh, start + travel * f * reach, look, diag * 3, part))
-        run = longest_run(hits, max(diag * 0.12, 8 * reach / rows), max(diag * 0.02, 2.5 * reach / rows))
-        if len(run) < 8:
-            continue
-        long = np.linalg.norm(run[-1][0] - run[0][0])
-        score = long * (1.0 if off == 0 else 0.7 - abs(off)) * calm(bvh, run, look, across, long)
-        if score > best_score:
-            best, best_score = run, score
+        for run, worth in runs_of(hits, max(diag * 0.12, 8 * reach / rows), max(diag * 0.02, 2.5 * reach / rows),
+                           max(diag * 0.014, 2.8 * reach / rows)):
+            long = float(np.linalg.norm(run[-1][0] - run[0][0]))
+            score = worth * long * (1.0 if off == 0 else 0.7 - abs(off)) * calm(bvh, run, look, across, long, diag * 0.03)
+            if score > best_score:
+                best, best_score = run, score
     return best, best_score / max(diag, 1e-9)
 
 
