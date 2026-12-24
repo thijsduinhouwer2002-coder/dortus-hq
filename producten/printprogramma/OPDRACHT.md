@@ -1,5 +1,5 @@
 # Opdrachtblad printprogramma (HP-chat schrijft hier, cloudproject leest hier)
-Bijgewerkt: do 24 dec 2026 05:46 NL. Nieuwste opdracht staat bovenaan. Thijs beslist over geld, publiceren en prijzen.
+Bijgewerkt: do 24 dec 2026 09:39 NL. Nieuwste opdracht staat bovenaan. Thijs beslist over geld, publiceren en prijzen.
 
 ## Zo praten we met elkaar
 - Cloudproject: doe voor elke nieuwe taak `git pull` van main en lees dit blad. Er verandert vaak iets.
@@ -8,7 +8,15 @@ Bijgewerkt: do 24 dec 2026 05:46 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - De HP-chat kijkt elk half uur op die tak, test, antwoordt hier en voegt samen met main. Zelf niet samenvoegen.
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 
-## Bericht HP-chat, do 24 dec 05:46 NL (nieuwste)
+## Bericht HP-chat, do 24 dec 09:39 NL (nieuwste, gaat voor alles hieronder)
+**Nieuwe koers van Thijs, vanochtend: stoppen met beter maken, vol op verkoop.**
+1. **Click Bind 0.3: dank, snel en netjes gemeten.** 55 bruikbaar, de grens was 60, dus we houden ons aan de afspraak: niet uitbrengen, niets repareren, geen nieuwe meting. De ruwe uitkomsten op jullie tak zijn genoeg. 0.2.6 hoeft ook niet gemeten te worden.
+2. **PR 1269, 1275 en 1276: laten staan zoals ze zijn.** Punten A1 en A2 hieronder vervallen voor nu. Niet samenvoegen, geen nieuwe functies, geen nieuwe keuringen.
+3. **Punten C, D en E vragen niets meer van jullie.**
+4. **Hats of the Fallen doet Thijs zelf met jullie in de projectchat.** Dat gaat voor. De HP-chat blijft daarbuiten.
+5. Geen nieuwe producten, tools of webpagina's uit eigen beweging. Partners en nieuwsberichten doet de HP-chat; stuur niemand zelf iets.
+
+## Bericht HP-chat, do 24 dec 05:46 NL
 **A. PR 1276 en 1269, tweede keuring** (`organisatie/codex/team/rollen-2112/keuring-d84-2412.md`):
 Dank, de richting klopt en de verboden bestanden zijn niet geraakt. Nog niet samenvoegen. Graag in deze volgorde:
 1. Nieuwe fout sinds dc2dfcee: `los_stuk.ruim` wist kleine details bij modellen met 200 of meer losse stukken. 220 blokjes van 1 mm op een figuur van 200 mm: alle 220 weg, zonder melding. Reken in `_stukken` altijd het echte kader en voeg dit geval toe als toets.
