@@ -19,7 +19,7 @@ Vaste regel: er gaat niets naar Steam of naar buiten zonder ja van Thijs.
 
 | Onderdeel | Regel |
 |---|---|
-| Pagina | Valve kijkt hem na in 3 tot 5 werkdagen. Dien hem minstens 7 werkdagen van tevoren in. ([bron](https://partner.steamgames.com/doc/store/review_process)) |
+| Pagina | Valve kijkt hem na in 3 tot 5 werkdagen. Dien hem minstens 7 werkdagen van tevoren in. ([bron](https://partner.steamgames.com/doc/store/releasing)) |
 | Beelden | Minstens 5 schermbeelden uit het spel zelf, minimaal 1920 x 1080. ([bron](https://partner.steamgames.com/doc/store/assets/standard)) |
 | Trailer | Minstens één, met echt spelbeeld. ([bron](https://partner.steamgames.com/doc/store/review_process)) |
 | "Binnenkort" | De pagina moet minstens 2 weken zichtbaar zijn voordat je mag verkopen. ([bron](https://partner.steamgames.com/doc/store/coming_soon)) |
