@@ -1,0 +1,36 @@
+{
+  "titel": "BOOTH Click Joints Pro (9296907), hoofdtegel voor 29 dec: nieuwe VRoid-tegel met badge tegen 3-ja, 1e-ja en het live beeld (D43, 24 dec)",
+  "rol": "You are a Japanese VRChat user. You made your avatar in VRoid Studio and you want a small poseable figure of it to 3D print. You have little Blender experience. You browse BOOTH (booth.pm) and only see the small square image of each product in the search list. You read Japanese first. Based on this image alone, which product would you click first?",
+  "ons": [
+    {
+      "naam": "Nieuwe tegel: VRoid in drie houdingen, うちの子を、可動フィギュアに。, badge 無料版あり (render)",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/winkelset/blindtest/booth-2412-tegel.jpg"
+    },
+    {
+      "naam": "3-ja: zelfde beeld, kop ポーズを変えて楽しめる。 (render)",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/winkelset/blindtest/booth-2412-3ja.jpg"
+    },
+    {
+      "naam": "1e-ja: hond, VRoid en robot in delen, うちの子を、可動フィギュアに。 (render)",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/ontwerp/winkelset/blindtest/booth-2412-1eja.jpg"
+    },
+    {
+      "naam": "Live hoofdbeeld BOOTH Pro (curl 23 dec): あなたのアバターを、その手に。",
+      "url": "https://booth.pximg.net/c/300x300_a2_g5/7c7e8012-64bb-4b2e-b7c0-92392d3fe357/i/9296907/840ca7cd-eac1-4440-85de-7dcc5b91ac7f_base_resized.jpg"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "Pose to Print, Meshwright, ¥3.500, rig naar printfiguur (curl 24 dec)",
+      "url": "https://booth.pximg.net/c/300x300_a2_g5/95e14f20-636b-4a8d-943e-d4bd67569d8e/i/9089234/c19f82a8-fe12-4eb9-8fa4-6735d601d667_base_resized.jpg"
+    },
+    {
+      "naam": "まるふし, vanaf ¥800, 683 hartjes, kogelgewrichten in VRChat (curl 23 dec)",
+      "url": "https://booth.pximg.net/c/300x300_a2_g5/a2b9da91-4af0-42eb-82e8-7e32b3c20e22/i/9026417/dd66d9b4-699b-48c3-920f-570cc6881fb0_base_resized.jpg"
+    },
+    {
+      "naam": "VRMかんたんにいじるやつ, ¥2.000, 2.352 hartjes, VRM bewerken (curl 23 dec)",
+      "url": "https://booth.pximg.net/c/300x300_a2_g5/40475184-5299-40ef-89f6-2eb65ef078a8/i/8821789/8c6b2285-c277-456c-90bf-f8a77a3a56f6_base_resized.jpg"
+    }
+  ]
+}
