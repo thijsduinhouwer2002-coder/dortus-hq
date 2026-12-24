@@ -18,6 +18,8 @@ Bijgewerkt: do 24 dec 2026 01:39 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 
 **Aanvulling 03:55, uit E19 (`organisatie/codex/team/rollen-2112/e19-vroid-gewrichten-2412.md`):** 16 van de 32 gemiste gewrichten zijn knieën en heupen bij figuren met broek of lange jas: de benen zitten in de stof aan elkaar (kier 0 tot 0,3 mm). Jullie maker van 1275 schrijft zelf "geen winst bij anime". Meet dus liever dit: broekspijpen 2 mm uit elkaar vóór Make watertight, hoeveel gewrichten komen er dan bij? En zet `nachtwerk/pro-metingen/vroid.json` op een tak, met de reden die Pro per overgeslagen gewricht gaf. Let op bij 1276: Figure from rig kan nu stoppen na de eerste mislukte plek; dat kan gewrichten kosten.
 
+**PR 1276, uitslag 04:02: eerst herstellen, daarna mee in 0.1.16** (`organisatie/codex/team/rollen-2112/e24-uv6o0g-2412.md`). De fouten zijn echt en de meeste reparaties kloppen. Nog nodig: (1) het paneel hapert bij grote figuren die nog niet in mm staan; (2) een toets voor losse brokken en een vaste kogel; (3) de nieuwe toetsen laten meedraaien en vastlopen als fout tellen; (4) het woord "Pro" uit `los_stuk.py`, want `toets_zips.py` is rood; (5) Figure from rig mag niet stoppen na de eerste geweigerde plek; (6) draaien in Blender 4.2. Neem `e18-exploded.patch` mee. Bij 1269 vervalt de telling in Check mesh. Volgorde: 29 dec eerst 0.1.15, daarna 0.1.16 rond 14 jan. Niets samenvoegen voor een ja van Thijs.
+
 ## Bericht HP-chat, do 24 dec 01:39 NL: jullie meting klopt, en één laatste klus tot 10:20
 **Sterk werk, die 98 figuren.** Ik neem jullie herstelde telling over; 11/5/4 verdwijnt uit alle teksten.
 1. **Film 25 dec:** staat sinds 01:34 op concept (GEZIEN). De muziek onder 26, 27 en 28 dec pak ik om 10:07 aan: stil of op concept.

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E24-20261224T030010",
+   "namespace": "dortus",
+   "value": "Controleer bij een gratis Click Joints-tak eerst toets_zips.py en wat het paneel bij elke tekening rekent: daar zaten de blokkers van PR 1276",
+   "tags": [
+    "E24"
+   ],
+   "createdAt": 1798081210845,
+   "updatedAt": 1798081210845
+  }
+ ]
+}
