@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D71-20261224T032008",
+   "namespace": "dortus",
+   "value": "Speel bij een voorbeeldknop ook na dat de bezoeker intussen een eigen bestand kiest; toets koppen op alle figuren die echt mislukten, niet op een",
+   "tags": [
+    "D71"
+   ],
+   "createdAt": 1798082409815,
+   "updatedAt": 1798082409815
+  }
+ ]
+}
