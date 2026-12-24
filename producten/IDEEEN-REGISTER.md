@@ -134,3 +134,4 @@ Niet meegeteld: draaispeeltje (8,0, is nu een knop in Flick Maker) en Name Drago
 | Ruimtelijk inzicht oefenen (tandartstoets) | 23 dec | 6,0 | afgekeurd | cursussen hebben het al | geen | P idee-buiten-print |
 | Practicumles voor techniekdocenten | 15 dec | geen | wacht | vraagtest niet terug te vinden | twee scholen zeggen ja op €19 | `organisatie/codex/kansen.md` |
 | Ruim 60 kleine vakproblemen: borduren, breien, zagen, glas, muzieklijst, vertaling, boekhouding, verhuur, bagage, logboek, munten, vinyl, recepten, foto-archief, boekomslag | 21 en 22 dec | geen | geen bouwbesluit | gratis hulp of geen betaling | betaling voor precies die stap | PK |
+| Zipper Anything (rits in elk model, opent, unzip) | 24 dec | 5,8, nu 4 (GOK) | afgekeurd | 2 van 10 toonbaar, grens 7; tot 387 s wachten; Peel Effect en Easy Dissolve zonder teller | iemand vraagt er betaald om, of Bunkai haalt 300 verkopen | R e52, e27 |

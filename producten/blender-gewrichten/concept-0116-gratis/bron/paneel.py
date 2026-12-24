@@ -137,14 +137,18 @@ def tekens(context):
 
 
 def waarom(layout, context):
-    """De reden van de laatste weigering, zolang het object waar hij over ging nog gekozen is."""
-    tekst, naam = context.scene.get("cj_melding") or ("", "")
-    ob = context.active_object
-    if tekst and naam == (ob.name if ob is not None else ""):
-        kolom = layout.box().column(align=True)
-        breedte = tekens(context) if context.region is not None else 34  # zonder venster is er geen zijbalk
-        for i, regel in enumerate(textwrap.wrap(tekst, width=breedte, break_on_hyphens=False)):
-            kolom.label(text=regel, icon="ERROR" if i == 0 else "BLANK1", translate=False)
+    """De reden van de laatste weigering, zolang het object waar hij over ging nog gekozen en niet veranderd is."""
+    tekst, bij = context.scene.get("cj_melding") or ("", "")
+    if tekst and bij == gewricht.melding_bij(context):
+        regels(layout.box(), context, tekst, "ERROR")
+
+
+def regels(layout, context, tekst, icoon):
+    """Lange tekst op regels die in de zijbalk passen."""
+    kolom = layout.column(align=True)
+    breedte = tekens(context) if context.region is not None else 34  # zonder venster is er geen zijbalk
+    for i, regel in enumerate(textwrap.wrap(tekst, width=breedte, break_on_hyphens=False)):
+        kolom.label(text=regel, icon=icoon if i == 0 else "BLANK1", translate=False)
 
 
 def oefenhulp(layout, context):
@@ -212,7 +216,8 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
             mee, buiten = gesloten.figuur_delen(context, ob)
             if len(mee) > 1:
                 waar = "on this rig" if gesloten.rig_van(ob) is not None else "selected"
-                stap.label(text=f"+ {len(mee) - 1} part{'s' if len(mee) > 2 else ''} {waar}, joined into one",
+                klaar = "" if gewricht.EERSTE_HULP[0] else ", joined into one"
+                stap.label(text=f"+ {len(mee) - 1} part{'s' if len(mee) > 2 else ''} {waar}{klaar}",
                            icon="LINKED")
             for naam, reden in buiten[:3]:
                 stap.label(text=f"Left out: {naam} ({reden})", icon="BLANK1")
@@ -224,7 +229,10 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
             grote_knop(let, "click_joints.zet_om_mm", "Convert to mm", "DRIVER_DISTANCE")
         stap.label(text="Shift + right click sets the 3D cursor")
         stap.row(align=True).prop(inst, "as_bron", expand=True)
-        if ob is not None and "cj_gesloten" in ob and not ob["cj_gesloten"]:
+        is_open = ob is not None and "cj_gesloten" in ob and not ob["cj_gesloten"]
+        if gewricht.EERSTE_HULP[0] and is_open and ob.get("cj_net") != gewricht.net(ob):
+            is_open = False  # het net is daarna bewerkt: niets meer beweren, Check mesh kijkt opnieuw
+        if is_open:
             stap.label(text="Mesh is not watertight", icon="ERROR")
             stap.prop(inst, "voxel_mm")
             grote_knop(stap, "click_joints.maak_gesloten", "Make watertight", "MOD_REMESH")
@@ -233,6 +241,10 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
             grote_knop(stap, "click_joints.maak_gesloten", f"Join {len(mee)} parts into one", "MOD_REMESH")
         else:
             grote_knop(stap, "click_joints.controleer", "Check mesh", "VIEWZOOM")
+        if gewricht.EERSTE_HULP[0] and (is_open or len(mee) > 1):
+            if len(mee) > 1:
+                regels(stap, context, "Makes one copy, can take minutes. Save first. Your parts stay, hidden.", "INFO")
+            stap.operator("click_joints.controleer", text="Check mesh", icon="VIEWZOOM")
 
         stap = layout.box()
         stap.label(text="2  Joint", icon="MESH_UVSPHERE")

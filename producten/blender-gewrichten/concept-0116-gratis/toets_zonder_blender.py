@@ -79,6 +79,13 @@ class Uit(ast.NodeTransformer):
         k.values = [w for w, x in zip(k.values, fout) if not x]
         return k.values[0] if len(k.values) == 1 else k
 
+    def visit_IfExp(self, k):
+        self.generic_visit(k)
+        return k.orelse if isinstance(k.test, ast.Constant) and k.test.value is False else k
+
+    def visit_ImportFrom(self, k):      # alleen nodig om de schakelaar te kunnen lezen
+        return None if ast.unparse(k) == "from . import gewricht" else k
+
     def visit_If(self, k):
         self.generic_visit(k)
         return k.orelse if isinstance(k.test, ast.Constant) and k.test.value is False else k
@@ -93,15 +100,15 @@ def kaal(z, naam, weg=()):
     return boom
 
 
-NIEUW_G = {"EERSTE_HULP", "is_model", "startkubus", "onder_cursor", "_wijs_aan"}
+NIEUW_G = {"EERSTE_HULP", "DUN", "KUBUS", "net", "melding_bij", "is_model", "startkubus", "onder_cursor", "_wijs_aan"}
 g = kaal(Z, "gewricht.py", NIEUW_G)
 eis("gewricht.py met de schakelaar uit is regel voor regel 0.1.15-c", ast.dump(g) == ast.dump(kaal(C, "gewricht.py")))
 eis("  en gebruikt dan niets van het nieuwe", not NIEUW_G & {k.attr if isinstance(k, ast.Attribute) else getattr(k, "id", "") for k in ast.walk(g)})
 v = kaal(Z, "voorbeeld.py", {"breng_in_beeld", "invoke"})
-v.body = [s for s in v.body if ast.unparse(s) != "from . import gewricht"]
 eis("voorbeeld.py ook, op de nieuwe knopstap na", ast.dump(v) == ast.dump(kaal(C, "voorbeeld.py")))
 knop = next(k for k in ast.walk(kaal(Z, "voorbeeld.py")) if isinstance(k, ast.FunctionDef) and k.name == "invoke")
 eis("  en die knopstap doet dan alleen execute", [ast.unparse(s) for s in knop.body] == ["uit = self.execute(context)", "return uit"])
+eis("gesloten.py met de schakelaar uit is regel voor regel 0.1.15-c", ast.dump(kaal(Z, "gesloten.py")) == ast.dump(kaal(C, "gesloten.py")))
 eis("rekenbestanden gelijk aan 0.1.15-c", all(Z.read(n) == C.read(n) for n in C.namelist() if n not in bouw_zip.ANDERS))
 
 
@@ -114,6 +121,9 @@ class V(tuple):
         return V(x - y for x, y in zip(self, a))
 
     length = property(lambda s: sum(x * x for x in s) ** 0.5)
+
+    def dot(self, a):
+        return sum(x * y for x, y in zip(self, a))
 
     def copy(self):
         return self
@@ -138,9 +148,9 @@ class Ob(dict):
     def __init__(self, name, lo=(0, 0, 0), hi=(1, 1, 1), zie=True, soort="MESH", mat=None, punten=100, gekozen=False, **k):
         super().__init__(k)
         self.name, self.type, self.zie, self.matrix_world, self.gekozen = name, soort, zie, mat or M(), gekozen
-        self.lo, self.hi, self.modifiers, self.parent, self.users_collection = lo, hi, [], None, [MagicMock()]
+        self.lo, self.hi, self.modifiers, self.parent, self.users_collection, self.library = lo, hi, [], None, [MagicMock()], None
         self.bound_box = [(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
-        self.data = NS(polygons=[0] * punten, vertices=[0] * (8 if name.startswith("Cube") else punten))
+        self.data = NS(polygons=[0] * punten, edges=[0] * punten, vertices=[NS(co=V(h)) for h in self.bound_box] + [NS(co=V(lo))] * (punten - 8), library=None)
         self.dimensions = V((b - a) * self.matrix_world.s for a, b in zip(lo, hi))
 
     __hash__ = object.__hash__
@@ -161,11 +171,25 @@ class Ob(dict):
         return self
 
     def closest_point_on_mesh(self, p, depsgraph=None):
-        q = [min(max(c, a), b) for c, a, b in zip(p, self.lo, self.hi)]
+        q, n = [min(max(c, a), b) for c, a, b in zip(p, self.lo, self.hi)], None
         if tuple(q) == tuple(p):      # binnen: naar het dichtste vlak
             i, w = min(((i, w) for i in range(3) for w in (self.lo[i], self.hi[i])), key=lambda x: abs(p[x[0]] - x[1]))
             q[i] = w
-        return True, V(q), V((0, 0, 1)), 0
+            n = [0, 0, 0]
+            n[i] = 1 if w == self.hi[i] else -1
+        return True, V(q), V(n or [c - d for c, d in zip(p, q)]), 0
+
+
+class NepBVH:
+    """Meet op het blok zelf, in wereldmaten, zoals de BVH in _plaats."""
+    def __init__(self, ob):
+        self.ob = ob
+
+    def find_nearest(self, p):
+        m = self.ob.matrix_world
+        _, q, n, i = self.ob.closest_point_on_mesh(m.inverted_safe() @ p)
+        q = m @ q
+        return q, n, i, (q - p).length
 
 
 class Lijst(list):
@@ -185,10 +209,10 @@ def wereld(objecten, actief, cursor=(9, 9, 9), stand="OBJECT", **inst):
     s = Scene()
     s.objects, s.cursor = lijst, NS(location=V(cursor))
     s.click_joints = NS(**{**dict(uit_elkaar=True, soort="KOGEL", formaat="STL", as_bron="KIJK", exportmap=""), **inst})
-    s.collection = MagicMock()
+    s.collection, s.unit_settings = MagicMock(), NS(scale_length=1.0)
 
     class Ctx:
-        scene, view_layer, mode, area = s, NS(objects=lijst), stand, MagicMock(type="VIEW_3D")
+        scene, view_layer, mode, area = s, NS(objects=lijst, update=lambda: None), stand, MagicMock(type="VIEW_3D")
         region, preferences, window_manager = NS(width=285), NS(system=NS(ui_scale=1.0)), MagicMock()
         active_object = property(lambda _: lijst.active if lijst.active is not None and lijst.active.visible_get() else None)
 
@@ -225,8 +249,11 @@ def laad(z, pakket, namen, init=None, manifest=None):
     pk.passing.ICONEN, pk.passing.fit_tekst = {"groen": "CHECKMARK"}, lambda k, w: "Good fit"
     pk.exporteer.hint = lambda s: None
     pk.schaal.buiten_bereik = lambda o, s: False
-    pk.gesloten.rig_van = lambda o: None
-    pk.gesloten.figuur_delen = lambda c, o: ([o] + [x for x in c.view_layer.objects if x is not None and x is not o and x.type == "MESH" and x.gekozen and x.zie], [])
+    pk.cursor_lid.passing, sys.modules[f"{pakket}.uit_elkaar"].echte_matrix = pk.passing, lambda o: o.matrix_world
+    for naam, functie in (("passing", "binnen"), ("cursor_lid", "op_huid")):      # deze twee metingen zijn de echte code uit de zip
+        ruimte = {"RAND_MM": 0.5}
+        exec(compile(ast.Module([k for k in ast.parse(tekst(z, naam + ".py")).body if getattr(k, "name", "") == functie], []), naam, "exec"), ruimte)
+        setattr(getattr(pk, naam), functie, ruimte[functie])
     for naam in namen:
         mod = types.ModuleType(f"{pakket}.{naam}")
         mod.__package__ = pakket
@@ -269,20 +296,30 @@ sys.modules["bpy"] = maak_bpy()
 for n in ("bmesh", "bpy.props", "mathutils", "mathutils.bvhtree"):
     sys.modules[n] = MagicMock()
 sys.modules["mathutils"].Vector = V
-MODS = ("gewricht", "paneel", "voorbeeld")
+for n in ("numpy",):
+    sys.modules[n] = MagicMock()
+MODS = ("gesloten", "gewricht", "paneel", "voorbeeld")
 nieuw, oud = laad(Z, "cj16", MODS), laad(C, "cj15", MODS)
 HULP = nieuw.gewricht.EERSTE_HULP
 eis("schakelaar staat uit tot __init__.py hem aanzet", HULP == [False])
 
 # ---------- 3. wie krijgt het nieuwe gedrag?
 man = tekst(Z, "blender_manifest.toml")
-pk = laad(Z, "gratis", ("gewricht",), tekst(Z, "__init__.py"), man)
+pk = laad(Z, "gratis", ("gesloten", "gewricht"), tekst(Z, "__init__.py"), man)
 pk.register()
 eis("gratis build: schakelaar aan na aanzetten", pk.gewricht.EERSTE_HULP == [True])
+meldcode = types.ModuleType("meldcode")
+exec(compile(tekst(Z, "meld.py"), os.path.join(HIER, "geen-map", "meld.py"), "exec"), meldcode.__dict__)
+meldcode.__file__ = os.path.join(HIER, "geen-map", "meld.py")
+eis("meld.manifest geeft zonder manifest nog steeds Click Joints terug", meldcode.manifest() == ("Click Joints", "unknown"))
+pk = laad(Z, "kapot", ("gesloten", "gewricht"), tekst(Z, "__init__.py"), man)
+pk.meld.manifest = meldcode.manifest
+pk.register()
+eis("  en dan blijft de schakelaar uit", pk.gewricht.EERSTE_HULP == [False])
 with open(INIT_PRO, encoding="utf-8") as f:
     init_pro = f.read()
 sys.modules["ander.betaald"] = MagicMock()      # zoals e2e/maak_zip.sh Pro bouwt: zelfde bestanden, eigen naam, stuk achter __init__.py
-pk = laad(Z, "ander", ("gewricht",), "", man)
+pk = laad(Z, "ander", ("gesloten", "gewricht"), "", man)
 pk.betaald = sys.modules["ander.betaald"]
 exec(compile(tekst(Z, "__init__.py") + init_pro, "ander/__init__.py", "exec"), pk.__dict__)
 pk.meld.manifest = lambda: (re.search(r'^name = "(.*)"', re.sub(r"(?m)^name = .*", 'name = "Click Joints Pro"', man), re.M).group(1), "0")
@@ -313,7 +350,7 @@ def knoppen(log):
 
 
 FIG = ((-.068, -.014, 0), (.068, .014, .117))
-kubus = Ob("Cube", (-1, -1, -1), (1, 1, 1))
+kubus = Ob("Cube", (-1, -1, -1), (1, 1, 1), punten=8)
 f1 = Ob("Sample character", *FIG, cj_voorbeeld=True)
 a = Ob("Fig_A", *FIG, cj_deel="A", cj_bron="Fig", cj_passing="groen", cj_wand_mm=2.0)
 b = Ob("Fig_B", *FIG, cj_deel="B", cj_bron="Fig", cj_passing="groen", cj_wand_mm=2.0)
@@ -324,7 +361,7 @@ TAFERELEN = {"leeg": ([], None), "kubus": ([kubus], kubus), "voorbeeld": ([kubus
              "delen": ([lijf, been], lijf), "open": ([Ob("X", cj_gesloten=False)], None), "skelet": ([rig, lijf], rig)}
 for naam, (obs, act) in TAFERELEN.items():
     c = wereld(obs, act if act is not None or not obs else obs[0])
-    c.scene["cj_melding"], c.scene["cj_laatste_export"] = ["Too thin", act.name if act else ""], ["C:/x/a.stl"]
+    c.scene["cj_melding"], c.scene["cj_laatste_export"] = ["Too thin", nieuw.gewricht.melding_bij(c)], ["C:/x/a.stl"]
     HULP[0] = False
     eis(f"paneel met schakelaar uit gelijk aan 0.1.15-c: {naam}", plat(teken(nieuw, c)) == plat(teken(oud, c)))
 HULP[0] = True
@@ -333,8 +370,17 @@ for naam in ("leeg", "kubus", "voorbeeld", "kubus voor voorbeeld", "eerste paar"
     c = wereld(obs, act)
     eis(f"paneel met schakelaar aan, nog niets misgegaan, ook gelijk: {naam}", plat(teken(nieuw, c)) == plat(teken(oud, c)))
 t = teken(nieuw, wereld([lijf, been], lijf))
-eis("twee dichte delen gekozen: knop Join 2 parts into one in plaats van Check mesh", "Join 2 parts into one" in knoppen(t) and "Check mesh" not in knoppen(t))
+eis("twee dichte delen gekozen: knop Join 2 parts into one, en Check mesh blijft bereikbaar", "Join 2 parts into one" in knoppen(t) and knoppen(t).count("Check mesh") == 1)
+eis("  het paneel zegt niet dat ze al samen zijn, wel wat er met de delen gebeurt", "+ 1 part selected" in regels(t) and "joined into one" not in regels(t)
+    and "Makes one copy, can take minutes. Save first. Your parts stay, hidden." in regels(t))
 eis("  en die knop is Make watertight", ("op", "click_joints.maak_gesloten", "Join 2 parts into one") in plat(t))
+fig2, fig3 = Ob("Body2", *FIG, gekozen=True), Ob("Leg2", *FIG, gekozen=True)
+kubus.gekozen = True
+t = teken(nieuw, wereld([kubus, fig2, fig3], fig2))
+eis("alles gekozen, ook de startkubus: die telt niet mee en dat staat er", "Join 2 parts into one" in knoppen(t) and "Left out: Cube (start cube)" in regels(t))
+t = teken(nieuw, wereld([kubus, fig2, fig3], kubus))
+eis("  ook als de kubus zelf het gekozen object is", "Join 2 parts into one" in knoppen(t) and "Left out: Cube (start cube)" in regels(t))
+kubus.gekozen = False
 c = wereld([lijf], lijf)
 eis("voor de eerste export geen knop voor de map", "Open export folder" not in knoppen(teken(nieuw, c)))
 c.scene["cj_laatste_export"] = [os.path.join("C:", "mijn map", "a.stl"), "b"]
@@ -364,15 +410,13 @@ g.solver_naam = lambda: "MANIFOLD"
 g.as_en_punt = lambda c, inst, kijk=None: (c.scene.cursor.location, V((0, 1, 0)), inst.as_bron)
 g.cursor_naar_lid = kern_bereikt
 g.gespiegeld = lambda o: False
-g.cursor_lid.op_huid = lambda bvh, p, u: getattr(g, "raakt", False)
-g.passing.binnen = lambda bvh, p: getattr(g, "erin", False)
+g.BVHTree.FromBMesh = lambda _bm: NepBVH(sys.modules["bpy"].context.active_object)
 g.is_gesloten = lambda o, dg=None: (not o.get("open"), 12 if o.get("open") else 0)
 
 
-def klik(ctx, in_beeld=True, raakt=True, erin=False, knop=Knop):
+def klik(ctx, in_beeld=True):
     """(uitslag, meldingen); uitslag KERN = door naar de rekenkern van 0.1.15."""
-    g.raakt, g.erin = raakt, erin
-    k = knop(in_beeld)
+    k = Knop(in_beeld)
     if not k.poll(ctx):
         return "GRIJS", []
     try:
@@ -389,6 +433,7 @@ romp, arm, ver = deel("Body", 0), deel("Arm", .3), deel("Hat", .6)
 c = wereld([romp, arm, ver, rig], romp, (.35, 0, .05))
 romp.gekozen = True
 eis("cursor op de arm, romp gekozen: snijdt de arm", klik(c)[0] == "KERN" and c.active_object is arm and arm.gekozen and not romp.gekozen)
+eis("  en tekent het paneel opnieuw", c.area.tag_redraw.called)
 eis("  en noemt een dicht deel niet open", "cj_gesloten" not in arm and "cj_melding" not in c.scene)
 c = wereld([romp, arm, rig], rig, (.35, 0, .05))
 eis("skelet gekozen: knop niet grijs, snijdt de arm", klik(c)[0] == "KERN" and c.active_object is arm)
@@ -401,26 +446,58 @@ eis("vanuit een script (in_beeld uit) blijft het gekozen deel staan", klik(c, in
 dubbel = deel("Coat", .3)
 c = wereld([dubbel, arm], arm, (.35, 0, .05))
 eis("twee delen op dezelfde plek: het gekozen deel wint", klik(c)[0] == "KERN" and c.active_object is arm)
+dicht = Ob("Near", (.3, .0001, 0), (.4, .1, .1))
+for volgorde in ([romp, arm, dicht], [romp, dicht, arm]):
+    c = wereld(volgorde, romp, (.35, 0, .05))
+    klik(c)
+    eis("twee delen vlak naast elkaar, geen van beide gekozen: het dichtste wint", c.active_object is arm)
 half = Ob("Small", (30, 0, 0), (40, 10, 10), mat=M(0.01))
 c = wereld([romp, half], romp, (.35, 0, .05))
 eis("deel met eigen schaal wordt ook gevonden", klik(c)[0] == "KERN" and c.active_object is half)
 c = wereld([romp, arm], romp, (.35, -.002, .05))
-eis("cursor 2 mm naast de arm telt niet als erop", (klik(c, raakt=False), c.active_object) == (("CANCELLED", [("WARNING", "The 3D cursor is not on Body. Shift + right-click the spot on "
-    "your model, then click Place joint.")]), romp))
+NAAST = "Nothing was cut: the 3D cursor is not on your model. Shift + right-click the spot where you want the joint, then click Place joint."
+eis("cursor 2 mm naast de arm telt niet als erop", (klik(c), c.active_object) == (("CANCELLED", [("WARNING", NAAST)]), romp))
+for mm, erop in ((.4, True), (.6, False), (1.2, False)):
+    c = wereld([romp, arm], romp, (.35, -mm / 1000, .05))
+    klik(c)
+    eis(f"  grens 0,5 mm: {mm} mm ernaast telt {'wel' if erop else 'niet'}", (c.active_object is arm) == erop)
 g.ruim_op = MagicMock()
 g.vormen.bol.reset_mock()
-klik(wereld([f1], f1, (0, 0, 5)), raakt=False)
+klik(wereld([f1], f1, (0, 0, 5)))
 eis("  en laat niets achter: hulpcollectie weg, geen rode bol", g.ruim_op.called and not g.vormen.bol.called)
-eis("cursor midden in het lid mag gewoon", klik(wereld([f1], f1, (0, 0, .05)), raakt=False, erin=True)[0] == "KERN")
-eis("as met de hand op 3D cursor: geen nieuwe weigering", klik(wereld([f1], f1, (0, 0, 5), as_bron="CURSOR"), raakt=False)[0] == "KERN")
-KUBUS = "The start cube is in front of your model."
+eis("cursor midden in het lid mag gewoon", klik(wereld([f1], f1, (0, 0, .05)))[0] == "KERN")
+eis("as met de hand op 3D cursor: geen nieuwe weigering", klik(wereld([f1], f1, (0, 0, 5), as_bron="CURSOR"))[0] == "KERN")
+KUBUS = "The start cube is in the way. Click the cube and press H to hide it. Then Shift + right-click the spot on your model and click Place joint."
 r = klik(wereld([kubus, f1], f1, (0, -1, 0)))
-eis("cursor op de startkubus: zegt dat, snijdt niets", r[0] == "CANCELLED" and r[1][0][1].startswith(KUBUS))
+eis("cursor op de startkubus: zegt dat, snijdt niets", r == ("CANCELLED", [("WARNING", KUBUS)]))
 r = klik(wereld([kubus, f1], kubus, (0, 0, 5)))
-eis("startkubus gekozen, cursor nergens op: ook", r[0] == "CANCELLED" and r[1][0][1].startswith(KUBUS))
+eis("startkubus gekozen, cursor nergens op: ook", r == ("CANCELLED", [("WARNING", KUBUS)]))
 eis("kubus alleen in het bestand mag je snijden", klik(wereld([kubus], kubus, (0, -1, 0)))[0] == "KERN")
-eigen = Ob("Cube.001", (-1, -1, -1), (1, 1, 1))
-eis("eigen kubus met een andere naam ook", klik(wereld([eigen, f1], eigen, (0, -1, 0)))[0] == "KERN")
+
+
+def blok(naam, x0, x1, **k):
+    return Ob(naam, (x0, -.1, -.1), (x1, .1, .1), punten=8, **k)
+
+
+KUB = ((-1, -1, -1), (1, 1, 1))
+armen = [blok("Cube.001", .9, 1.5), blok("Cube.002", -1.5, -.9)]
+EIGEN = {"geschaald tot romp, met armen": (Ob("Cube", *KUB, punten=8, mat=M(.05)), armen + [f1]),
+         "net aangepast tot romp": (Ob("Cube", (-.2, -.1, 0), (.2, .1, .5), punten=8), [f1]),
+         "verschoven": (Ob("Cube", *KUB, punten=8, mat=M(1, (0, 0, .5))), [f1]),
+         "met modifier": (Ob("Cube", *KUB, punten=8), [f1]),
+         "fijner net in dezelfde maat": (Ob("Cube", *KUB, punten=98), [f1]),
+         "onveranderd, met zelfgebouwde armen": (Ob("Cube", *KUB, punten=8), armen),
+         "onveranderd, ander model staat ernaast": (Ob("Cube", *KUB, punten=8), [Ob("Mine", (3, 0, 0), (4, 1, 1))]),
+         "andere naam": (Ob("Cube.001", *KUB, punten=8), [f1])}
+EIGEN["met modifier"][0].modifiers.append(NS(type="SUBSURF"))
+for naam, (eigen, rest) in EIGEN.items():
+    m, plek = eigen.matrix_world, V((0, eigen.lo[1], (eigen.lo[2] + eigen.hi[2]) / 2))
+    c = wereld([eigen] + rest, eigen, m @ plek)
+    eis(f"eigen model dat Cube heet, {naam}: gewoon snijden", klik(c)[0] == "KERN" and c.active_object is eigen)
+    eigen.gekozen, gekozen = True, [o.select_set(True) for o in rest]
+    eis("  en telt mee in Join", f"Join {1 + len(rest)} parts into one" in knoppen(teken(nieuw, c)))
+    for o in rest:
+        o.gekozen = False
 rood = Ob("Body_joint_too_thin", (.3, 0, 0), (.4, .1, .1), cj_passing="rood")
 c = wereld([rood, arm], rood, (.35, 0, .05))
 eis("rood draadbolletje gekozen: snijdt het deel eronder", klik(c)[0] == "KERN" and c.active_object is arm)
@@ -429,35 +506,97 @@ eis("alleen een rood bolletje over: niet snijden", r[0] == "CANCELLED" and r[1][
 eis("leeg bestand en alleen een skelet: knop grijs", klik(wereld([], None))[0] == "GRIJS" and klik(wereld([rig], rig))[0] == "GRIJS")
 eis("skelet in Pose Mode: knop grijs, zoals 0.1.15", klik(wereld([rig, arm], rig, stand="POSE"))[0] == "GRIJS")
 c = wereld([romp, arm], romp, (.35, 0, .05), stand="EDIT_MESH")
-eis("in Edit Mode geen ander deel kiezen", klik(c)[0] == "KERN" and c.active_object is romp)
+eis("in Edit Mode geen ander deel kiezen", klik(c) == ("CANCELLED", [("WARNING", NAAST)]) and c.active_object is romp)
 
 # ---------- 6. muur b2 en de reden die blijft staan, van klik tot paneel
 glb = deel("Robot", 0, open=True)
 c = wereld([glb, ver], glb, (.05, 0, .05))
 r = klik(c)
 t = teken(nieuw, c)
-eis("open .glb: melding noemt Make watertight en die knop staat er nu", "Click Make watertight first" in r[1][0][1] and "Make watertight" in knoppen(t) and "Check mesh" not in knoppen(t))
-eis("  reden staat ook in het paneel, onder Place joint", r[1][0][1] in regels(t) and [x[1] for x in t if x[0] != "prop"].index("click_joints.plaats")
-    < next(i for i, x in enumerate([x for x in t if x[0] != "prop"]) if x[1].startswith("The mesh Robot")))
-eis("  regels passen in de zijbalk", max(len(x[1]) for x in t if x[0] == "label" and x[1] in r[1][0][1]) <= 34)
+OPEN = "Robot has open or bad edges (12), so it cannot be cut yet. Click Make watertight under 1 Place. Then Shift + right-click the spot again and click Place joint."
+eis("open .glb: melding noemt Make watertight en die knop staat er nu", r[1][0][1] == OPEN and "Make watertight" in knoppen(t) and "Mesh is not watertight" in regels(t))
+eis("  Check mesh blijft ernaast bereikbaar", knoppen(t).count("Check mesh") == 1)
+eis("  reden staat ook in het paneel, onder Place joint", OPEN in regels(t) and [x[1] for x in t if x[0] != "prop"].index("click_joints.plaats")
+    < next(i for i, x in enumerate([x for x in t if x[0] != "prop"]) if x[1].startswith("Robot has open")))
+eis("  regels passen in de zijbalk", max(len(x[1]) for x in t if x[0] == "label" and x[1] in OPEN) <= 34)
 c.view_layer.objects.active = ver
-eis("  reden weg zodra je een ander object kiest (zoals na Make watertight)", r[1][0][1] not in regels(teken(nieuw, c)))
+eis("  reden weg zodra je een ander object kiest (zoals na Make watertight)", OPEN not in regels(teken(nieuw, c)))
 c.view_layer.objects.active = glb
+c.scene.unit_settings.scale_length = .1
+eis("  reden weg na Convert to mm", OPEN not in regels(teken(nieuw, c)))
+c.scene.unit_settings.scale_length = 1.0
+eis("  en anders blijft hij staan", OPEN in regels(teken(nieuw, c)))
+
+
+def hersteld(t):
+    """Niets zegt nog dat het model open is, en Check mesh is de grote knop."""
+    return "watertight" not in regels(t) and OPEN not in regels(t) and "Make watertight" not in knoppen(t) and knoppen(t).count("Check mesh") == 1
+
+
 glb["open"] = False
+glb.data.polygons.append(0)
+eis("gebruiker dicht het gat zelf: de bewering is meteen weg, zonder klik", hersteld(teken(nieuw, c)))
+glb.data.polygons.pop()      # nu een herstel dat je aan de aantallen niet ziet, zoals omgekeerde vlakken
+eis("  herstel zonder ander aantal vlakken: nog niet te zien", not hersteld(teken(nieuw, c)))
+eis("  Place joint ziet het wel en zet het merk op goed", klik(c)[0] == "KERN" and glb["cj_gesloten"] is True and hersteld(teken(nieuw, c)))
+
+
+class Check(nieuw.gesloten.CLICK_JOINTS_OT_controleer):
+    def report(self, *_a):
+        pass
+
+
+nieuw.gesloten.is_gesloten = g.is_gesloten
+glb["open"] = True
 klik(c)
-t = teken(nieuw, c)
-eis("  na een nieuwe klik is de oude reden weg", "The mesh Robot" not in regels(t))
-glb["cj_gesloten"] = False
-klik(c)
-eis("  een merk dat Check mesh zette, wist Place joint niet", glb["cj_gesloten"] is False)
+glb["open"] = False
+Check().execute(c)
+eis("  Check mesh ook, en de oude reden is dan weg", glb["cj_gesloten"] is True and hersteld(teken(nieuw, c)))
+glb["open"] = True
+del glb["cj_net"]
+Check().execute(c)
+eis("  Check mesh op een open model: Make watertight en Check mesh allebei", {"Make watertight", "Check mesh"} <= set(knoppen(teken(nieuw, c))))
+glb["open"] = False
+eis("  een merk dat Check mesh zette, zet Place joint op goed zodra het model dicht is", klik(c)[0] == "KERN" and hersteld(teken(nieuw, c)))
 c = wereld([glb], glb, (.05, 0, .05))
 glb["open"] = True
-del glb["cj_gesloten"]
+del glb["cj_gesloten"], glb["cj_net"]
 HULP[0] = False
 r = klik(c)
-eis("schakelaar uit: zelfde weigering, geen merk en geen reden bewaard", r[0] == "CANCELLED" and "cj_gesloten" not in glb and "cj_melding" not in c.scene)
+eis("schakelaar uit: weigering met de tekst van 0.1.15-c, geen merk en geen reden bewaard", r == ("CANCELLED", [("ERROR", "The mesh Robot is not watertight (12 edges "
+    "without exactly 2 faces). Click Make watertight first.")]) and "cj_gesloten" not in glb and "cj_net" not in glb and "cj_melding" not in c.scene)
 c = wereld([romp, arm], romp, (.35, 0, .05))
 eis("schakelaar uit: gekozen deel blijft staan, ook via de knop", klik(c)[0] == "KERN" and c.active_object is romp)
+
+
+class Maak(nieuw.gesloten.CLICK_JOINTS_OT_maak_gesloten):
+    def report(self, *_a):
+        pass
+
+
+def samen(objecten, actief, hulp):
+    """Klik op Join: (namen die in de kopie gaan, namen die daarna nog te zien zijn)."""
+    HULP[0], gebruikt = hulp, []
+
+    def kopie(_c, delen, _voxel, naam):
+        gebruikt.extend(o.name for o in delen)
+        k = Ob(naam, cj_voxel=0.0)
+        k.modifiers = MagicMock()
+        objecten.append(k)
+        c.view_layer.objects.append(k)
+        return k, 0
+    nieuw.gesloten.dichte_kopie = kopie
+    c = wereld(objecten, actief, voxel_mm=.5)
+    for o in objecten:
+        o.gekozen, o.zie, o.hide_set = True, True, lambda aan, o=o: setattr(o, "zie", not aan)
+    Maak().execute(c)
+    eis(f"  Join met {actief.name} gekozen, hulp {hulp}: niets gewist, de kopie is gekozen", all(o in c.view_layer.objects for o in objecten) and c.active_object is objecten[-1])
+    return gebruikt, [o.name for o in objecten if o.zie]
+
+
+eis("Join laat de startkubus buiten de kopie en verbergt alleen de delen", samen([kubus, fig2, fig3], fig2, True) == (["Body2", "Leg2"], ["Cube", "Body2_gesloten"]))
+eis("  ook als de kubus het gekozen object is", samen([kubus, fig2, fig3], kubus, True) == (["Body2", "Leg2"], ["Cube", "Body2_gesloten"]))
+eis("  schakelaar uit: zoals 0.1.15-c, met de kubus erbij", samen([kubus, fig2, fig3], fig2, False)[0] == ["Body2", "Cube", "Leg2"])
 HULP[0] = True
 g.STIL[0] = True
 k = Knop()
@@ -467,6 +606,28 @@ eis("stille stand schrijft ook niets in het paneel", not k.meld and "cj_melding"
 g.STIL[0] = False
 g.meld(k, {"INFO"}, "Joint placed. Good fit")
 eis("een gelukt gewricht zet geen waarschuwing in het paneel", "cj_melding" not in c.scene)
+
+# de drie weigeringen in de rekenkern zelf, elk met de nieuwe en de oude tekst
+g.vormen.frame_voor = lambda p, r: M()
+MAAT = dict(r=2.0, s=.2, midden_z=1.0, schuif=0.0, open_r=1.0, nek_r=1.0)
+g.steel, g.snij = lambda m: (0, 0, 0), lambda *_a: (NS(data={"open": True}), NS(data={"open": True}))
+g.een_lid.bereid, g.een_lid.HEEL_VLAK = lambda *_a: (True, None), [False]
+g.passing.smalste_breedte, g.schaal.klein_noot = lambda b, f: .02, lambda o, s: ""
+g.cursor_naar_lid = lambda c, bvh, p, r, u, k: (p, r, "centred in the limb")
+KERN = {"te dicht": (35, "groen", "Too close to another joint. Shift + right-click a spot farther away (keep 35 mm between joints), then click Place joint.",
+                     "Too close to another joint (keep 35 mm apart)."),
+        "te dun": (None, "rood", "Nothing was cut: too thin here for a ball joint. Shift + right-click a thicker spot, then click Place joint. The red wire ball only marks this spot.",
+                   "Too thin here for a ball joint. Try a thicker spot. Cursor was on the surface: centred in the limb. Ball centre "),
+        "snede mislukt": (None, "groen", "The cut did not work here. Your model is unchanged. Set the 3D cursor a little farther along the limb and click Place joint again.",
+                          "The cut gave no watertight parts (bad edges: part A 12, part B 12); the mesh is unchanged.")}
+for naam, (mm, kleur, nieuwe, oude) in KERN.items():
+    g.te_dicht, g.beste_maat = lambda *_a, mm=mm: mm, lambda *_a, kleur=kleur: (MAAT, kleur, 1.0, "")
+    for hulp in (True, False):
+        HULP[0] = hulp
+        c = wereld([f1], f1, (0, 0, .05), kogel_auto=False, kogel_mm=5.0, speling_mm=.2)
+        gezegd = klik(c)[1][0][1]
+        eis(f"{naam}: tekst met hulp {hulp}", gezegd == nieuwe if hulp else gezegd.startswith(oude), gezegd)
+        eis("  en blijft alleen met hulp in het paneel staan", ("".join(c.scene.get("cj_melding", [""])[:1]) == nieuwe) == hulp)
 
 # ---------- 7. voorbeeldfiguur in beeld
 vb = nieuw.voorbeeld
@@ -479,13 +640,15 @@ class Laad(vb.CLICK_JOINTS_OT_voorbeeld):
         pass
 
 
-def beeld(aan, via, soort="VIEW_3D"):
+def beeld(aan, via, soort="VIEW_3D", mag=True):
     HULP[0] = aan
     ops.reset_mock()
+    ops.poll.return_value = mag
     c = wereld([f1], f1)
     c.area = MagicMock(type=soort, regions=[NS(type="UI"), NS(type="WINDOW")])
     type(c).temp_override = MagicMock()
-    eis(f"  laden lukt (hulp {aan}, {via}, {soort})", (Laad().invoke(c, None) if via == "knop" else Laad().execute(c)) == {"FINISHED"})
+    if (Laad().invoke(c, None) if via == "knop" else Laad().execute(c)) != {"FINISHED"}:
+        eis("voorbeeld laden", False, (aan, via, soort))
     if ops.called:
         eis("  Frame Selected op het 3D-beeld, niet op de zijbalk", type(c).temp_override.call_args.kwargs["region"].type == "WINDOW")
     return ops.called
@@ -493,4 +656,5 @@ def beeld(aan, via, soort="VIEW_3D"):
 
 eis("knop Load sample character brengt het figuur in beeld", beeld(True, "knop"))
 eis("script, andere build of ander venster: beeld blijft staan", not beeld(True, "script") and not beeld(False, "knop") and not beeld(True, "knop", "IMAGE_EDITOR"))
+eis("mag Frame Selected even niet, dan wordt het niet geroepen", not beeld(True, "knop", mag=False))
 print(f"ALLES GOED: {N[0]} toetsen")

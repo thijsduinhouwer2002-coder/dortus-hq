@@ -275,6 +275,8 @@ _voortgang_diepte = [0]
 
 # 0.1.16: hulp voor wie voor het eerst op de knoppen klikt. Aan in __init__.py. Uit = precies het gedrag van 0.1.15.
 EERSTE_HULP = [False]
+DUN = ("Nothing was cut: too thin here for a ball joint. Shift + right-click a thicker spot, then click Place joint. "
+       "The red wire ball only marks this spot.")
 
 
 STIL = [False]  # 11 dec (kopersreis, R1): aan tijdens een knop die veel plekken na elkaar probeert
@@ -288,10 +290,20 @@ def meld(op, soort, tekst):
     if STIL[0] and "ERROR" not in soort:
         return
     if EERSTE_HULP[0] and "INFO" not in soort:
-        # De statusbalk wist een reden na 5 seconden; het paneel laat hem staan zolang hetzelfde object gekozen is.
-        ob = bpy.context.active_object
-        bpy.context.scene["cj_melding"] = [tekst, ob.name if ob is not None else ""]
+        # De statusbalk wist een reden na 5 seconden; het paneel laat hem staan zolang hij nog klopt (melding_bij).
+        bpy.context.scene["cj_melding"] = [tekst, melding_bij(bpy.context)]
     op.report(soort, tekst)
+
+
+def net(ob):
+    """Aantal punten, randen en vlakken. Verandert dat, dan is het net bewerkt en telt een oud oordeel niet meer."""
+    return f"{len(ob.data.vertices)}/{len(ob.data.edges)}/{len(ob.data.polygons)}" if ob.type == "MESH" else ""
+
+
+def melding_bij(context):
+    """Waar een bewaarde reden bij hoort: het gekozen object, zijn net en de eenheid van de scene."""
+    ob = context.active_object
+    return "" if ob is None else f"{ob.name} {net(ob)} {context.scene.unit_settings.scale_length:g}"
 
 
 def is_model(ob):
@@ -300,10 +312,21 @@ def is_model(ob):
             and not (ob.get("cj_passing") == "rood" and not ob.get("cj_deel")))
 
 
+KUBUS = {(x, y, z) for x in (-1.0, 1.0) for y in (-1.0, 1.0) for z in (-1.0, 1.0)}
+
+
 def startkubus(context, ob):
-    """De kubus van een nieuw bestand, terwijl er ook een ander model staat."""
-    return (ob.name == "Cube" and len(ob.data.vertices) == 8
-            and any(is_model(o) and o is not ob for o in context.view_layer.objects))
+    """De onveranderde kubus van een nieuw bestand (2 x 2 x 2, op de oorsprong), met een ander model erin of erdoorheen.
+    Bij twijfel False: iemands eigen model kan ook nog "Cube" heten, en wie zelf met blokken bouwt heeft "Cube.001"."""
+    if (ob is None or ob.name != "Cube" or ob.type != "MESH" or len(ob.data.vertices) != 8 or len(ob.modifiers)
+            or {tuple(round(c, 4) for c in ob.matrix_world @ v.co) for v in ob.data.vertices} != KUBUS):
+        return False
+    for o in context.view_layer.objects:
+        if is_model(o) and not o.name.startswith("Cube"):
+            hoeken = [o.matrix_world @ Vector(h) for h in o.bound_box]
+            if all(min(h[i] for h in hoeken) < 1 and max(h[i] for h in hoeken) > -1 for i in range(3)):
+                return True
+    return False
 
 
 def onder_cursor(context):
@@ -378,8 +401,8 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             meld(self, {"WARNING"}, "Shift + right-click the spot on your model first, then click Place joint.")
             return False
         if startkubus(context, doel):
-            meld(self, {"WARNING"}, "The start cube is in front of your model. Click the cube, press H, then "
-                                     "Shift + right-click the spot on your model.")
+            meld(self, {"WARNING"}, "The start cube is in the way. Click the cube and press H to hide it. Then Shift + "
+                                     "right-click the spot on your model and click Place joint.")
             return False
         if doel is not context.active_object:
             if not doel.select_get():  # samen gekozen delen blijven samen gekozen, voor Make watertight
@@ -414,10 +437,13 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
         inst = context.scene.click_joints
         dg = context.evaluated_depsgraph_get()
         ok, fout = is_gesloten(bron, dg)  # geëvalueerd: niet toegepaste modifiers tellen mee
-        if EERSTE_HULP[0] and not ok:
-            bron["cj_gesloten"] = False  # dan staat de knop uit de melding hieronder ook in het paneel
+        if EERSTE_HULP[0] and (not ok or "cj_gesloten" in bron):
+            # Open: dan staat de knop uit de melding hieronder ook in het paneel. Inmiddels dicht: dan verdwijnt hij weer.
+            bron["cj_gesloten"], bron["cj_net"] = ok, net(bron)
         if not ok:
-            meld(self, {"ERROR"}, f"The mesh {bron.name} is not watertight ({fout} edges without exactly "
+            meld(self, {"ERROR"}, f"{bron.name} has open or bad edges ({fout}), so it cannot be cut yet. Click Make "
+                                   "watertight under 1 Place. Then Shift + right-click the spot again and click Place joint."
+                                   if EERSTE_HULP[0] else f"The mesh {bron.name} is not watertight ({fout} edges without exactly "
                                    "2 faces). Click Make watertight first.")
             return {"CANCELLED"}
         u = eenheid_per_mm(context.scene)
@@ -448,8 +474,8 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
         if EERSTE_HULP[0] and self.in_beeld and as_bron == "KIJK" and not (
                 cursor_lid.op_huid(bvh, punt, u) or passing.binnen(bvh, punt)):
             ruim_op(hulp)
-            meld(self, {"WARNING"}, f"The 3D cursor is not on {bron.name}. Shift + right-click the spot on your model, "
-                                     "then click Place joint.")
+            meld(self, {"WARNING"}, "Nothing was cut: the 3D cursor is not on your model. Shift + right-click the spot "
+                                     "where you want the joint, then click Place joint.")
             return {"CANCELLED"}
         punt, richting, bijgesteld = cursor_naar_lid(context, bvh, punt, richting, u, self.kijk_richting)
         op_huid = f" Cursor was on the surface: {bijgesteld}." if bijgesteld else ""
@@ -501,7 +527,9 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             # Regel Daan (ronde j): de bolnaad mag niet in kom of trechter van een ander gewricht komen.
             ruim_op(hulp)
             bron["cj_te_dicht_mm"] = nodig
-            meld(self, {"WARNING"}, f"Too close to another joint (keep {nodig} mm apart).")
+            meld(self, {"WARNING"}, f"Too close to another joint. Shift + right-click a spot farther away (keep {nodig} mm "
+                                     "between joints), then click Place joint."
+                                     if EERSTE_HULP[0] else f"Too close to another joint (keep {nodig} mm apart).")
             return {"CANCELLED"}
         if kleur == "rood":
             ruim_op(hulp)
@@ -512,7 +540,7 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             if inst.soort == "KOGEL":
                 # Regel Daan (ronde j): haalt zelfs de stand 20 graden geen Good fit en is hij rood (Too thin),
                 # dan niet snijden; Tight blijft Tight. Het rode draadteken blijft als plek-aanwijzing.
-                meld(self, {"WARNING"}, TE_DUN + op_huid + plek + schaal.klein_noot(bron, context.scene))
+                meld(self, {"WARNING"}, (DUN if EERSTE_HULP[0] else TE_DUN + op_huid + plek) + schaal.klein_noot(bron, context.scene))
             else:
                 meld(self, {"WARNING"}, f"{passing.fit_tekst(kleur, wand)}. Nothing was cut; pick a thicker spot "
                                          "or a smaller diameter." + auto_noot + schaal.klein_noot(bron, context.scene))
@@ -545,7 +573,9 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
         uitslag = [is_gesloten(d.data) for d in (deel_a, deel_b)]
         if not all(ok for ok, _ in uitslag):
             ruim_op(hulp)
-            meld(self, {"ERROR"}, "The cut gave no watertight parts (bad edges: part A "
+            meld(self, {"ERROR"}, "The cut did not work here. Your model is unchanged. Set the 3D cursor a little farther "
+                                   "along the limb and click Place joint again."
+                                   if EERSTE_HULP[0] else "The cut gave no watertight parts (bad edges: part A "
                                    f"{uitslag[0][1]}, part B {uitslag[1][1]}); the mesh is unchanged.")
             return {"CANCELLED"}
         for deel, letter in ((deel_a, "A"), (deel_b, "B")):

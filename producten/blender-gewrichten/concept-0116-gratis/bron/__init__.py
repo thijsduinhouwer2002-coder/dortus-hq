@@ -7,7 +7,9 @@ MODULES = (eigenschappen, gesloten, gewricht, exporteer, schaal, voorbeeld, waai
 
 
 def register():
-    gewricht.EERSTE_HULP[0] = meld.manifest()[0] == "Click Joints"  # een build met een andere naam houdt het oude gedrag
+    naam, versie = meld.manifest()
+    # Een build met een andere naam houdt het oude gedrag. Is het manifest niet te lezen ("unknown"), dan ook.
+    gewricht.EERSTE_HULP[0] = naam == "Click Joints" and versie != "unknown"
     for m in MODULES:
         for k in m.KLASSEN:
             bpy.utils.register_class(k)

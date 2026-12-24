@@ -1,15 +1,15 @@
 ## 0.1.16 (unreleased)
 
 ### New
-- Load sample character now moves the view to the sample character, so you see it right away.
-- "Open export folder" appears under Export after your first export.
-- Several parts selected? The panel now has "Join parts into one".
+- Load sample character now zooms in on the sample character.
+- After an export, "Open export folder" appears under the Export button.
+- Several parts selected? One button joins them into one watertight copy. Your own parts stay in the file, hidden.
 
 ### Fixed
-- Place joint now cuts the part under the 3D cursor, also when you had another part, the skeleton or the face selected.
-- When the 3D cursor is not on your model, Place joint now says so instead of "Too thin here", and leaves no red ball behind.
-- When a mesh is not watertight, the Make watertight button is now right there in the panel.
-- When a joint is refused, the reason stays in the panel. Before, it was gone after a few seconds.
+- Place joint now cuts the part under the 3D cursor, even if another part, the skeleton or the face is selected.
+- If the 3D cursor is not on your model, Place joint now tells you so. Before, it said "Too thin here".
+- If your mesh is not watertight, Place joint now shows the Make watertight button in the panel, under 1 Place.
+- If Place joint refuses a spot, the reason now stays in the panel. Before, it was gone after a few seconds.
 
 ### Changed
 - The shape of the joints, the fit and the export files are the same as in 0.1.15.

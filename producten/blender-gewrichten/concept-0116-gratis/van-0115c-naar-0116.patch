@@ -1,10 +1,12 @@
 --- a/producten/blender-gewrichten/click_joints/__init__.py
 +++ b/producten/blender-gewrichten/click_joints/__init__.py
-@@ -7,6 +7,7 @@
+@@ -7,6 +7,9 @@
  
  
  def register():
-+    gewricht.EERSTE_HULP[0] = meld.manifest()[0] == "Click Joints"  # een build met een andere naam houdt het oude gedrag
++    naam, versie = meld.manifest()
++    # Een build met een andere naam houdt het oude gedrag. Is het manifest niet te lezen ("unknown"), dan ook.
++    gewricht.EERSTE_HULP[0] = naam == "Click Joints" and versie != "unknown"
      for m in MODULES:
          for k in m.KLASSEN:
              bpy.utils.register_class(k)
@@ -18,28 +20,95 @@
  name = "Click Joints"
  tagline = "Articulated, poseable 3D print figures: ball joints, bend range"
  maintainer = "Dortus <thijs@dortus.com>"
+--- a/producten/blender-gewrichten/click_joints/gesloten.py
++++ b/producten/blender-gewrichten/click_joints/gesloten.py
+@@ -50,6 +50,7 @@
+     zichtbare meshes op dezelfde rig als de bron; zonder rig de geselecteerde meshes. De bron staat altijd eerst.
+     buiten: [(naam, reden)] voor meshes die erbij horen maar niet mee kunnen. Delen die al gesneden zijn (cj_deel)
+     of al een gesloten kopie zijn, tellen niet mee."""
++    from . import gewricht  # hier, want gewricht importeert gesloten
+     rig = rig_van(bron)
+     mee, buiten = [bron], []
+     laag = getattr(context, "view_layer", None) or bpy.context.view_layer  # paneeltoets geeft een nep-context
+@@ -63,10 +64,14 @@
+         if not hoort:
+             continue
+         reden = waarom_niet(o)
++        if gewricht.EERSTE_HULP[0] and gewricht.startkubus(context, o):
++            reden = "start cube"
+         if reden:
+             buiten.append((o.name, reden))
+         else:
+             mee.append(o)
++    if gewricht.EERSTE_HULP[0] and len(mee) > 1 and gewricht.startkubus(context, bron):
++        mee, buiten = mee[1:], buiten + [(bron.name, "start cube")]
+     return mee, buiten
+ 
+ 
+@@ -274,9 +279,14 @@
+         return context.active_object is not None and context.active_object.type == "MESH"
+ 
+     def execute(self, context):
++        from . import gewricht
+         ob = context.active_object
+         ok, fout = is_gesloten(ob)
+         ob["cj_gesloten"] = ok
++        if gewricht.EERSTE_HULP[0]:
++            ob["cj_net"] = gewricht.net(ob)
++            if ok:
++                context.scene.pop("cj_melding", None)
+         if ok:
+             self.report({"INFO"}, f"{ob.name} is watertight")
+         else:
+@@ -296,11 +306,14 @@
+         return context.active_object is not None and context.active_object.type == "MESH"
+ 
+     def execute(self, context):
++        from . import gewricht
+         bron = context.active_object
+         inst = context.scene.click_joints
+         # Issue 675: haar, kleren en ogen op dezelfde rig (of de andere geselecteerde meshes) gaan mee in één dichte
+         # mesh. Eén mesh: precies zoals voor 675.
+         mee, buiten = figuur_delen(context, bron)
++        if gewricht.EERSTE_HULP[0]:
++            bron = mee[0]  # niet de startkubus, als die gekozen was
+         kopie, fout = dichte_kopie(context, mee, inst.voxel_mm * eenheid_per_mm(context.scene), bron.name + "_gesloten")
+         if kopie is None:
+             self.report({"ERROR"}, "Make watertight failed: " + fout_tekst(fout))
 --- a/producten/blender-gewrichten/click_joints/gewricht.py
 +++ b/producten/blender-gewrichten/click_joints/gewricht.py
-@@ -273,6 +273,10 @@
+@@ -273,6 +273,12 @@
  _voortgang_diepte = [0]
  
  
 +# 0.1.16: hulp voor wie voor het eerst op de knoppen klikt. Aan in __init__.py. Uit = precies het gedrag van 0.1.15.
 +EERSTE_HULP = [False]
++DUN = ("Nothing was cut: too thin here for a ball joint. Shift + right-click a thicker spot, then click Place joint. "
++       "The red wire ball only marks this spot.")
 +
 +
  STIL = [False]  # 11 dec (kopersreis, R1): aan tijdens een knop die veel plekken na elkaar probeert
  
  
-@@ -283,7 +287,47 @@
+@@ -283,7 +289,68 @@
      blijft: die wordt in bpy.ops een fout die de aanroeper leest. Hier staat STIL nooit aan."""
      if STIL[0] and "ERROR" not in soort:
          return
 +    if EERSTE_HULP[0] and "INFO" not in soort:
-+        # De statusbalk wist een reden na 5 seconden; het paneel laat hem staan zolang hetzelfde object gekozen is.
-+        ob = bpy.context.active_object
-+        bpy.context.scene["cj_melding"] = [tekst, ob.name if ob is not None else ""]
++        # De statusbalk wist een reden na 5 seconden; het paneel laat hem staan zolang hij nog klopt (melding_bij).
++        bpy.context.scene["cj_melding"] = [tekst, melding_bij(bpy.context)]
      op.report(soort, tekst)
++
++
++def net(ob):
++    """Aantal punten, randen en vlakken. Verandert dat, dan is het net bewerkt en telt een oud oordeel niet meer."""
++    return f"{len(ob.data.vertices)}/{len(ob.data.edges)}/{len(ob.data.polygons)}" if ob.type == "MESH" else ""
++
++
++def melding_bij(context):
++    """Waar een bewaarde reden bij hoort: het gekozen object, zijn net en de eenheid van de scene."""
++    ob = context.active_object
++    return "" if ob is None else f"{ob.name} {net(ob)} {context.scene.unit_settings.scale_length:g}"
 +
 +
 +def is_model(ob):
@@ -48,10 +117,21 @@
 +            and not (ob.get("cj_passing") == "rood" and not ob.get("cj_deel")))
 +
 +
++KUBUS = {(x, y, z) for x in (-1.0, 1.0) for y in (-1.0, 1.0) for z in (-1.0, 1.0)}
++
++
 +def startkubus(context, ob):
-+    """De kubus van een nieuw bestand, terwijl er ook een ander model staat."""
-+    return (ob.name == "Cube" and len(ob.data.vertices) == 8
-+            and any(is_model(o) and o is not ob for o in context.view_layer.objects))
++    """De onveranderde kubus van een nieuw bestand (2 x 2 x 2, op de oorsprong), met een ander model erin of erdoorheen.
++    Bij twijfel False: iemands eigen model kan ook nog "Cube" heten, en wie zelf met blokken bouwt heeft "Cube.001"."""
++    if (ob is None or ob.name != "Cube" or ob.type != "MESH" or len(ob.data.vertices) != 8 or len(ob.modifiers)
++            or {tuple(round(c, 4) for c in ob.matrix_world @ v.co) for v in ob.data.vertices} != KUBUS):
++        return False
++    for o in context.view_layer.objects:
++        if is_model(o) and not o.name.startswith("Cube"):
++            hoeken = [o.matrix_world @ Vector(h) for h in o.bound_box]
++            if all(min(h[i] for h in hoeken) < 1 and max(h[i] for h in hoeken) > -1 for i in range(3)):
++                return True
++    return False
 +
 +
 +def onder_cursor(context):
@@ -79,7 +159,7 @@
  
  
  @contextlib.contextmanager
-@@ -316,13 +360,42 @@
+@@ -316,13 +383,42 @@
  
      @classmethod
      def poll(cls, context):
@@ -102,8 +182,8 @@
 +            meld(self, {"WARNING"}, "Shift + right-click the spot on your model first, then click Place joint.")
 +            return False
 +        if startkubus(context, doel):
-+            meld(self, {"WARNING"}, "The start cube is in front of your model. Click the cube, press H, then "
-+                                     "Shift + right-click the spot on your model.")
++            meld(self, {"WARNING"}, "The start cube is in the way. Click the cube and press H to hide it. Then Shift + "
++                                     "right-click the spot on your model and click Place joint.")
 +            return False
 +        if doel is not context.active_object:
 +            if not doel.select_get():  # samen gekozen delen blijven samen gekozen, voor Make watertight
@@ -123,28 +203,65 @@
          NAAR_ECHT[0] = naar_echt(context, context.active_object) if self.in_beeld else None
          try:
              return self._met_voortgang(context)
-@@ -341,6 +414,8 @@
+@@ -341,8 +437,13 @@
          inst = context.scene.click_joints
          dg = context.evaluated_depsgraph_get()
          ok, fout = is_gesloten(bron, dg)  # geëvalueerd: niet toegepaste modifiers tellen mee
-+        if EERSTE_HULP[0] and not ok:
-+            bron["cj_gesloten"] = False  # dan staat de knop uit de melding hieronder ook in het paneel
++        if EERSTE_HULP[0] and (not ok or "cj_gesloten" in bron):
++            # Open: dan staat de knop uit de melding hieronder ook in het paneel. Inmiddels dicht: dan verdwijnt hij weer.
++            bron["cj_gesloten"], bron["cj_net"] = ok, net(bron)
          if not ok:
-             meld(self, {"ERROR"}, f"The mesh {bron.name} is not watertight ({fout} edges without exactly "
+-            meld(self, {"ERROR"}, f"The mesh {bron.name} is not watertight ({fout} edges without exactly "
++            meld(self, {"ERROR"}, f"{bron.name} has open or bad edges ({fout}), so it cannot be cut yet. Click Make "
++                                   "watertight under 1 Place. Then Shift + right-click the spot again and click Place joint."
++                                   if EERSTE_HULP[0] else f"The mesh {bron.name} is not watertight ({fout} edges without exactly "
                                     "2 faces). Click Make watertight first.")
-@@ -370,6 +445,12 @@
+             return {"CANCELLED"}
+         u = eenheid_per_mm(context.scene)
+@@ -370,6 +471,12 @@
          bm.free()
          stap(1)
          cursor_punt = punt.copy()
 +        if EERSTE_HULP[0] and self.in_beeld and as_bron == "KIJK" and not (
 +                cursor_lid.op_huid(bvh, punt, u) or passing.binnen(bvh, punt)):
 +            ruim_op(hulp)
-+            meld(self, {"WARNING"}, f"The 3D cursor is not on {bron.name}. Shift + right-click the spot on your model, "
-+                                     "then click Place joint.")
++            meld(self, {"WARNING"}, "Nothing was cut: the 3D cursor is not on your model. Shift + right-click the spot "
++                                     "where you want the joint, then click Place joint.")
 +            return {"CANCELLED"}
          punt, richting, bijgesteld = cursor_naar_lid(context, bvh, punt, richting, u, self.kijk_richting)
          op_huid = f" Cursor was on the surface: {bijgesteld}." if bijgesteld else ""
          frame = vormen.frame_voor(punt, richting)
+@@ -420,7 +527,9 @@
+             # Regel Daan (ronde j): de bolnaad mag niet in kom of trechter van een ander gewricht komen.
+             ruim_op(hulp)
+             bron["cj_te_dicht_mm"] = nodig
+-            meld(self, {"WARNING"}, f"Too close to another joint (keep {nodig} mm apart).")
++            meld(self, {"WARNING"}, f"Too close to another joint. Shift + right-click a spot farther away (keep {nodig} mm "
++                                     "between joints), then click Place joint."
++                                     if EERSTE_HULP[0] else f"Too close to another joint (keep {nodig} mm apart).")
+             return {"CANCELLED"}
+         if kleur == "rood":
+             ruim_op(hulp)
+@@ -431,7 +540,7 @@
+             if inst.soort == "KOGEL":
+                 # Regel Daan (ronde j): haalt zelfs de stand 20 graden geen Good fit en is hij rood (Too thin),
+                 # dan niet snijden; Tight blijft Tight. Het rode draadteken blijft als plek-aanwijzing.
+-                meld(self, {"WARNING"}, TE_DUN + op_huid + plek + schaal.klein_noot(bron, context.scene))
++                meld(self, {"WARNING"}, (DUN if EERSTE_HULP[0] else TE_DUN + op_huid + plek) + schaal.klein_noot(bron, context.scene))
+             else:
+                 meld(self, {"WARNING"}, f"{passing.fit_tekst(kleur, wand)}. Nothing was cut; pick a thicker spot "
+                                          "or a smaller diameter." + auto_noot + schaal.klein_noot(bron, context.scene))
+@@ -464,7 +573,9 @@
+         uitslag = [is_gesloten(d.data) for d in (deel_a, deel_b)]
+         if not all(ok for ok, _ in uitslag):
+             ruim_op(hulp)
+-            meld(self, {"ERROR"}, "The cut gave no watertight parts (bad edges: part A "
++            meld(self, {"ERROR"}, "The cut did not work here. Your model is unchanged. Set the 3D cursor a little farther "
++                                   "along the limb and click Place joint again."
++                                   if EERSTE_HULP[0] else "The cut gave no watertight parts (bad edges: part A "
+                                    f"{uitslag[0][1]}, part B {uitslag[1][1]}); the mesh is unchanged.")
+             return {"CANCELLED"}
+         for deel, letter in ((deel_a, "A"), (deel_b, "B")):
 --- a/producten/blender-gewrichten/click_joints/paneel.py
 +++ b/producten/blender-gewrichten/click_joints/paneel.py
 @@ -1,10 +1,11 @@
@@ -160,7 +277,7 @@
  
  
  # Plekken voor uitbreidingen (issue 70): elke functie krijgt (layout, context) en tekent op die plek in het paneel.
-@@ -130,12 +131,28 @@
+@@ -130,12 +131,32 @@
      return False
  
  
@@ -170,14 +287,18 @@
 +
 +
 +def waarom(layout, context):
-+    """De reden van de laatste weigering, zolang het object waar hij over ging nog gekozen is."""
-+    tekst, naam = context.scene.get("cj_melding") or ("", "")
-+    ob = context.active_object
-+    if tekst and naam == (ob.name if ob is not None else ""):
-+        kolom = layout.box().column(align=True)
-+        breedte = tekens(context) if context.region is not None else 34  # zonder venster is er geen zijbalk
-+        for i, regel in enumerate(textwrap.wrap(tekst, width=breedte, break_on_hyphens=False)):
-+            kolom.label(text=regel, icon="ERROR" if i == 0 else "BLANK1", translate=False)
++    """De reden van de laatste weigering, zolang het object waar hij over ging nog gekozen en niet veranderd is."""
++    tekst, bij = context.scene.get("cj_melding") or ("", "")
++    if tekst and bij == gewricht.melding_bij(context):
++        regels(layout.box(), context, tekst, "ERROR")
++
++
++def regels(layout, context, tekst, icoon):
++    """Lange tekst op regels die in de zijbalk passen."""
++    kolom = layout.column(align=True)
++    breedte = tekens(context) if context.region is not None else 34  # zonder venster is er geen zijbalk
++    for i, regel in enumerate(textwrap.wrap(tekst, width=breedte, break_on_hyphens=False)):
++        kolom.label(text=regel, icon=icoon if i == 0 else "BLANK1", translate=False)
 +
 +
  def oefenhulp(layout, context):
@@ -190,7 +311,7 @@
      for stap in _HULP.splitlines():
          kolom = inhoud.column(align=True)
          for regel in textwrap.wrap(stap, width=breedte, break_on_hyphens=False):
-@@ -189,6 +206,7 @@
+@@ -189,12 +210,14 @@
          stap = layout.box()
          stap.label(text="1  Place", icon="PIVOT_CURSOR")
          stap.label(text=f"Mesh: {ob.name if ob else 'select a mesh'}")
@@ -198,7 +319,23 @@
          if ob is not None and ob.type == "MESH" and not ob.get("cj_deel"):
              # Issue 675: zie je vóór de knop dat haar en kleren mee gaan (of waarom een deel buiten blijft).
              mee, buiten = gesloten.figuur_delen(context, ob)
-@@ -210,6 +228,9 @@
+             if len(mee) > 1:
+                 waar = "on this rig" if gesloten.rig_van(ob) is not None else "selected"
+-                stap.label(text=f"+ {len(mee) - 1} part{'s' if len(mee) > 2 else ''} {waar}, joined into one",
++                klaar = "" if gewricht.EERSTE_HULP[0] else ", joined into one"
++                stap.label(text=f"+ {len(mee) - 1} part{'s' if len(mee) > 2 else ''} {waar}{klaar}",
+                            icon="LINKED")
+             for naam, reden in buiten[:3]:
+                 stap.label(text=f"Left out: {naam} ({reden})", icon="BLANK1")
+@@ -206,12 +229,22 @@
+             grote_knop(let, "click_joints.zet_om_mm", "Convert to mm", "DRIVER_DISTANCE")
+         stap.label(text="Shift + right click sets the 3D cursor")
+         stap.row(align=True).prop(inst, "as_bron", expand=True)
+-        if ob is not None and "cj_gesloten" in ob and not ob["cj_gesloten"]:
++        is_open = ob is not None and "cj_gesloten" in ob and not ob["cj_gesloten"]
++        if gewricht.EERSTE_HULP[0] and is_open and ob.get("cj_net") != gewricht.net(ob):
++            is_open = False  # het net is daarna bewerkt: niets meer beweren, Check mesh kijkt opnieuw
++        if is_open:
              stap.label(text="Mesh is not watertight", icon="ERROR")
              stap.prop(inst, "voxel_mm")
              grote_knop(stap, "click_joints.maak_gesloten", "Make watertight", "MOD_REMESH")
@@ -207,8 +344,14 @@
 +            grote_knop(stap, "click_joints.maak_gesloten", f"Join {len(mee)} parts into one", "MOD_REMESH")
          else:
              grote_knop(stap, "click_joints.controleer", "Check mesh", "VIEWZOOM")
++        if gewricht.EERSTE_HULP[0] and (is_open or len(mee) > 1):
++            if len(mee) > 1:
++                regels(stap, context, "Makes one copy, can take minutes. Save first. Your parts stay, hidden.", "INFO")
++            stap.operator("click_joints.controleer", text="Check mesh", icon="VIEWZOOM")
  
-@@ -231,6 +252,8 @@
+         stap = layout.box()
+         stap.label(text="2  Joint", icon="MESH_UVSPHERE")
+@@ -231,6 +264,8 @@
              stap.label(text="Each joint can take minutes", icon="BLANK1")
          teken(STAP2, stap, context)
          grote_knop(stap, "click_joints.plaats", "Place joint", "MOD_BOOLEAN")
@@ -217,7 +360,7 @@
          teken(STAP2_KEUS, stap, context)
          stap.prop(inst, "uit_elkaar", icon="MOD_EXPLODE")
  
-@@ -267,6 +290,11 @@
+@@ -267,6 +302,11 @@
          rij = stap.row(align=True)
          rij.prop(inst, "formaat", expand=True)  # keuze STL of 3MF als twee knoppen (Daan, beoordeling 2)
          grote_knop(stap, "click_joints.exporteer", f"Export {inst.formaat}", "FILE_3D")

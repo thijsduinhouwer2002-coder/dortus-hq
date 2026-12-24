@@ -1,7 +1,7 @@
 """Bouwt de gratis Click Joints 0.1.16 (concept) op de INHOUD van de zip van 0.1.15-c, niet op main.
   python bouw_zip.py        bouwt click_joints-0.1.16.zip naast dit bestand (elke keer dezelfde bytes) en vergelijkt
   python bouw_zip.py kijk   vergelijkt alleen de zip die er al staat
-Alleen de vijf bestanden in bron/ vervangen die van 0.1.15-c. Stopt als er iets anders verschilt, of als 0.1.15-c zelf veranderd is.
+Alleen de zes bestanden in bron/ vervangen die van 0.1.15-c. Stopt als er iets anders verschilt, of als 0.1.15-c zelf veranderd is.
 Moet 0.1.16 op een andere 0.1.15 komen: eerst bron/ daarop nalopen (van-0115c-naar-0116.patch), dan pas OUD_SHA aanpassen."""
 import difflib
 import hashlib
@@ -14,7 +14,7 @@ OUD = os.path.join(HIER, "..", "concept-0115-c", "click_joints-0.1.15.zip")
 OUD_SHA = "daca3e723f8ff5503b5ea000db3484d0cd48efd5a2dfbd0fe10a13b658600dbf"
 NIEUW = os.path.join(HIER, "click_joints-0.1.16.zip")
 PATCH = os.path.join(HIER, "van-0115c-naar-0116.patch")
-ANDERS = ["__init__.py", "blender_manifest.toml", "gewricht.py", "paneel.py", "voorbeeld.py"]
+ANDERS = ["__init__.py", "blender_manifest.toml", "gesloten.py", "gewricht.py", "paneel.py", "voorbeeld.py"]
 
 
 def sha(b):
