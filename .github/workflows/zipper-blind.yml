@@ -24,7 +24,13 @@ jobs:
           tar -xzf /tmp/r/banaan-4van6.tgz -C /tmp/r
           curl -fsSL -o /tmp/l/i.zip https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
           unzip -qj /tmp/l/i.zip '*InterDisplay-ExtraBold.otf' '*InterDisplay-SemiBold.otf' -d /tmp/l
-          python3 commercie/filmpjes/zipper/plaatje.py "$(find /tmp/r -name banaan_0034.jpg)" /tmp/l /tmp/b/plaatje.jpg
+          gh release download zipper-film-9 -R "$GITHUB_REPOSITORY" -D /tmp/r -p 'banaan-MATERIAL.tgz'
+          tar -xzf /tmp/r/banaan-MATERIAL.tgz -C /tmp/r
+          command -v ffmpeg || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
+          ffmpeg -v error -y -i "$(find /tmp/r -name scherm-ruw.ts)" -vf 'select=eq(n\,190)' -frames:v 1 /tmp/r/paneel.png
+          for k in render kaart schuif; do
+            python3 commercie/filmpjes/zipper/plaatje.py "$(find /tmp/r -name banaan_0034.jpg)" /tmp/l /tmp/b/$k.jpg $k /tmp/r/paneel.png
+          done
           for v in cxujjtRyvmU DOpISxiWGnc QXTOoAUUZp4; do           # grootste plaatje dat bestaat, daarna alles even groot
             for m in maxresdefault hq720 mqdefault; do curl -fsS -o /tmp/b/$v.jpg https://i.ytimg.com/vi/$v/$m.jpg && echo "$v $m" && break; done
           done

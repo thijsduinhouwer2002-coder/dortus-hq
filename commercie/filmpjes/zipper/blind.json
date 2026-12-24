@@ -3,8 +3,16 @@
  "rol": "You make 3D art in Blender as a hobby. You want to put a zipper on one of your models. You searched YouTube for 'blender zipper' and see these four thumbnails, small, in the results. Which video would you click first?",
  "ons": [
   {
-   "naam": "banaan half open met rits, met kaartje Blender add-on",
-   "url": "file:///tmp/b/plaatje.jpg"
+   "naam": "a: banaan met kop, klein 3D render, made in Blender",
+   "url": "file:///tmp/b/render.jpg"
+  },
+  {
+   "naam": "b: banaan met kop en kaartje Blender add-on",
+   "url": "file:///tmp/b/kaart.jpg"
+  },
+  {
+   "naam": "c: banaan met kop en het echte Open-schuifje uit Blender",
+   "url": "file:///tmp/b/schuif.jpg"
   }
  ],
  "concurrenten": [
