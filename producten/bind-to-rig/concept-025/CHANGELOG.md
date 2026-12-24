@@ -7,7 +7,7 @@ Click Bind for Blender. The newest version is on top.
 - Your old weights are saved first, in a copy of the mesh named "<object> before Click Bind". Binding again without painting makes no extra copy. To go back, pick that mesh in the Data tab. Your new mesh stays in the file too.
 - A loose prop weighted fully to a socket bone, such as a sword, stays on that socket. Click Bind warns you when it takes an object off its bone.
 - Moving a character to a new rig with mostly the same bone names replaces the old rig, and the message names it.
-- A mesh that also follows another rig, such as a face rig, keeps following it, and Click Bind tells you. If the two rigs share only some bone names, it stops and explains how to keep both.
+- A mesh that also follows another rig, such as a face rig, keeps following it, and Click Bind tells you. If the two rigs share only some bone names, it stops and explains what to do. This also happens when your new rig has many extra bones, such as fingers.
 - A mesh linked from another file is refused, with the steps to fix it. Before, its new weights were gone after reopening the file.
 - Only a selected rig is used. Before, a rig you clicked earlier could be used by mistake.
 - A character that is already on its rig stays exactly where it is, so binding twice gives exactly the same weights, also on a rotated rig.
