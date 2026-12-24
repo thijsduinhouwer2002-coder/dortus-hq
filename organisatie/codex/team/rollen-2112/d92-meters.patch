@@ -1,0 +1,701 @@
+diff --git a/.github/workflows/bronnen.yml b/.github/workflows/bronnen.yml
+index d15cef86a8..f63fa44428 100644
+--- a/.github/workflows/bronnen.yml
++++ b/.github/workflows/bronnen.yml
+@@ -1,6 +1,6 @@
+ # Bronnen (conversie, 11 dec 2026): meting per utm-bron en per knop op dortus.com, 's avonds voor het
+ # dagrapport van 21:30 NL. Alleen meters/bronnen.py; leest Amami en Gumroad met leessleutels, schrijft
+-# alleen bronnen.md, bronnen.csv, land.csv, echt.csv en echt.md in meters/. Niets naar buiten, kost niets. 's Ochtends draait
++# alleen bronnen.md, bronnen.csv, nieuwe-paginas.md, land.csv, echt.csv en echt.md in meters/. Niets naar buiten, kost niets. 's Ochtends draait
+ # hetzelfde script in de workflow Scorebord.
+ name: Bronnen
+ 
+@@ -37,7 +37,7 @@ jobs:
+             # E25 24 dec: eerst echt, wij of automaat (land.csv, echt.csv, echt.md); bronnen.py zet het blok bovenaan
+             python3 meters/echt.py || echo "echt faalde, bronnen gaat wel door"
+             python3 meters/bronnen.py
+-            git add meters/bronnen.md meters/bronnen.csv meters/land.csv meters/echt.csv meters/echt.md
++            git add meters/bronnen.md meters/bronnen.csv meters/nieuwe-paginas.md meters/land.csv meters/echt.csv meters/echt.md
+             if git diff --cached --quiet; then echo "niets nieuw"; exit 0; fi
+             git commit -q -m "Bronnen $(date -u +'%F %H:%M') (workflow Bronnen, run ${GITHUB_RUN_ID})"
+             python3 organisatie/controle/check.py HEAD~1 HEAD
+diff --git a/.github/workflows/scorebord.yml b/.github/workflows/scorebord.yml
+index 8e2edc0f47..f5111c9ce8 100644
+--- a/.github/workflows/scorebord.yml
++++ b/.github/workflows/scorebord.yml
+@@ -72,6 +72,7 @@ jobs:
+             # Meter 23 nov: herkomst per Gumroad-verkoop (zonder persoonsgegevens) en één regel per bron per dag
+             git add organisatie/scorebord.md organisatie/scorebord-data.csv organisatie/meten
+             git add meters/bronnen.md meters/bronnen.csv 2>/dev/null || true
++            git add meters/nieuwe-paginas.md 2>/dev/null || true
+             if git diff --cached --quiet; then echo "niets nieuw"; exit 0; fi
+             git commit -q -m "Scorebord $(date -u +%F) (workflow Scorebord, run ${GITHUB_RUN_ID})"
+             python3 organisatie/controle/check.py HEAD~1 HEAD
+diff --git a/meters/LEESMIJ.md b/meters/LEESMIJ.md
+index 579682b381..32e8eb6a0b 100644
+--- a/meters/LEESMIJ.md
++++ b/meters/LEESMIJ.md
+@@ -9,8 +9,8 @@ Bovenaan een korte tabel met de 10 belangrijkste meters en het verschil met de v
+ | Groep | Wat | Bron |
+ |---|---|---|
+ | 1. Verkoop | Betaalde verkopen en bruto omzet per product (Click Joints Pro, Click Cuts, Split Pro) per winkel, en per `utm_source`. Ook hoeveel betaalde producten met een code gratis weggingen. | Gumroad: API `/v2/sales` met secret `GUMROAD_ACCESS_TOKEN` (alleen lezen; zonder sleutel, lokaal, uit `organisatie/meten/verkopen.csv` van het scorebord). Superhive: `organisatie/meten/verkopen-superhive.csv` (verkoopmeldingen, met de hand). BOOTH: `organisatie/meten/verkopen-booth.csv` (met de hand uit de verkoopmail in thijs@dortus.com; yen als kaal getal, dus `3000`, wordt niet omgerekend naar dollars). itch.io: onbekend, geen verkoop-API zonder sleutel. |
+-| 2. Zoekplek | Plek van ons eerste product bij een zoekterm. 1 is bovenaan, lager is beter. "niet in top N" = niet gevonden in de N uitslagen die de site in één keer geeft. | itch.io zoekpagina (54 uitslagen), Printables openbare GraphQL `searchPrints2` (100), Gumroad Discover JSON (tot 90), Blender Extensions zoekpagina. |
+-| 2b. Zoekplek per winkel (breed) | `meters/zoekplek.py` meet elke ochtend in dezelfde workflow ±10 termen per winkel (itch.io, Gumroad, Superhive, Blender Extensions, BOOTH, Printables, Thingiverse, Cults3D, DuckDuckGo en Bing voor dortus.com) en schrijft `meters/zoekplek.md` (met nr 1 tot 3 per term) en historie in `meters/zoekplek.csv`. Termen: `TERMEN` bovenaan het script. Thingiverse, Cults3D en Bing staan op onbekend met de reden (sleutel, Cloudflare, bot-uitslagen). | zelfde bronnen plus Superhive-zoekpagina (48), BOOTH-zoekpagina, DuckDuckGo html. |
++| 2. Zoekplek | Plek van ons eerste product bij een zoekterm. 1 is bovenaan, lager is beter. "niet in top N" = niet gevonden in de N uitslagen die de site in één keer geeft. | Printables openbare GraphQL `searchPrints2` (100), Gumroad Discover JSON (tot 90), Blender Extensions zoekpagina. itch.io sinds 24 dec niet meer: robots.txt verbiedt `/search`. |
++| 2b. Zoekplek per winkel (breed) | `meters/zoekplek.py` meet elke ochtend in dezelfde workflow ±10 termen per winkel (itch.io, Gumroad, Superhive, Blender Extensions, BOOTH, Printables, Thingiverse, Cults3D, DuckDuckGo en Bing voor dortus.com) en schrijft `meters/zoekplek.md` (met nr 1 tot 3 per term) en historie in `meters/zoekplek.csv`. Termen: `TERMEN` bovenaan het script. Thingiverse, Cults3D, Bing en itch.io staan op onbekend met de reden (sleutel, Cloudflare, bot-uitslagen, robots.txt). | zelfde bronnen plus Superhive-zoekpagina (48), BOOTH-zoekpagina, DuckDuckGo html. |
+ | 3. Beoordelingen | Aantal beoordelingen per productpagina; BOOTH heeft geen beoordelingen, daar tellen we de hartjes (verlanglijst). | Gumroad `<product>.json` (`ratings.count`), itch.io `ratingCount` in de pagina (ontbreekt = 0), Superhive `reviewCount`, BOOTH `booth.pm/ja/items/<nr>.json` (`wish_lists_count`), Blender Extensions, Printables. |
+ | 4. Gratis downloads | Downloads van de gratis Click Joints op Blender Extensions, van elk Printables-model en van de gratis Gumroad-producten (alleen met sleutel). | Productpagina's, Printables `userModels`. |
+ | 5. Steam | Verlanglijsten Hats of the Fallen: handmatig. Kan alleen met een Financial API-sleutel (`STEAM_FINANCIAL_API_KEY`, ontbreekt) en er is nog geen openbare Steam-pagina. | |
+@@ -38,9 +38,11 @@ Links die op Blender Extensions, itch of Superhive landen (zoals `*-twijfel`) st
+ 
+ **Proef hulppagina (sinds 23 dec):** `meters/proef_hulppagina.py` zet in `bronnen.md` zelf de uitslag: DOORGAAN, STOPPEN, GEEN UITSLAG of "loopt nog". Bezoek komt uit `organisatie/meten/paginas.csv`, kliks uit `hulp-pro-rig`. De grens staat vast in dat script. Toets: `python3 meters/proef_hulppagina_test.py`.
+ 
++**Nieuwe gratis pagina's (sinds 24 dec):** `meters/nieuwe_paginas.py` schrijft bij elke run van `bronnen.py` de tabel `meters/nieuwe-paginas.md`: bezoek, gebruik van het hulpje, klik naar gratis, klik naar Pro. Leeg is niet gemeten. Toets: `python3 meters/nieuwe_paginas_test.py`.
++
+ ## Echt, wij of automaat (sinds 24 dec)
+ 
+-`meters/echt.py` verdeelt de bezoekers van dortus.com per dag over echt, wij, automaat en niet te zeggen, en geeft voor echt een onderkant en een bovenkant. De regels staan bovenaan het script (`REGELS`) en in `meters/echt.md`. Vanaf de eerste run bewaart het ook het land per bron, per verwijzer en per pagina in `meters/land.csv`, want Amami gooit het na 7 dagen weg. De landen van 27 nov tot en met 22 dec komen uit oude versies van `organisatie/scorebord.md`; 15 dec ontbreekt. Draait in de workflow Bronnen, hooguit twee dagen per run. Toets: `python3 meters/echt_test.py`.
++`meters/echt.py` verdeelt de bezoekers van dortus.com per dag over echt, wij, automaat en niet te zeggen, en geeft voor echt een onderkant en een bovenkant. De regels staan bovenaan het script (`REGELS`) en in `meters/echt.md`. Vanaf de eerste run bewaart het ook het land per bron, per verwijzer en per pagina in `meters/land.csv`, want Amami gooit het na 7 dagen weg. De landen van 27 nov tot en met 22 dec komen uit oude versies van `organisatie/scorebord.md`; 15 dec ontbreekt. Draait in de workflow Bronnen. De vier bakken per sessie krijgt elke hele dag meteen; land per bron en per pagina gaat met hooguit twee dagen per run. Toets: `python3 meters/echt_test.py`.
+ 
+ **Eigen bezoek voorkomen.** Het meetscript stuurt niets als in de browser `umami.disabled` staat (GEZIEN in analytics.amami.dev/script.js, 24 dec). Een keer per browser en per profiel, op dortus.com: `localStorage.setItem('umami.disabled', '1')`. Opnieuw na het wissen van sitegegevens; een privévenster telt altijd mee. In een script met Playwright, voor het openen: `context.add_init_script("localStorage.setItem('umami.disabled', '1')")`. `curl` telt nooit mee.
+ 
+@@ -51,7 +53,7 @@ Pagina `https://dortus.com/click-joints/feedback/` vraagt "Did you get a print o
+ - **Antwoorden:** elke klik op een antwoord is één Amami-event: `feedback-geprint`, `feedback-vast-blender`, `feedback-twijfel-model`, `feedback-geen-printer`, `feedback-gratis-genoeg`, `feedback-anders`. Dezelfde bezoeker die twee keer hetzelfde antwoord klikt telt één keer; een ander antwoord kiezen telt wel mee (het aandeel telt dus kliks, niet personen). Elk event heeft `bron` (utm_source van de link). Ze staan in `KNOPPEN`, dus per dag in `bronnen.csv` en `bronnen.md`. Ook `naar-feedback` (klik op de link in docs en free-kit) en `feedback-tekst` (tekst verstuurd).
+ - **Vrije tekst:** event `feedback-tekst` met eventdata `keuze`, `bron`, `tekst` (hooguit 450 tekens). De tekst komt NIET in de repo (kan een naam of adres bevatten). Lezen in het Amami-dashboard, Events, `feedback-tekst`, eventdata `tekst`. Amami bewaart maar 7 dagen: de hoofdchat leest de teksten elke 3 dagen en zet een samenvatting zonder namen of adressen in `meters/stand.md`. Wie de teller blokkeert, kan via mailto naar support@dortus.com sturen; die mails tellen met de hand mee.
+ - **Uitslag:** aandeel per antwoord = event per antwoord gedeeld door de som van de zes. Labels GEZIEN (Amami). Pas conclusies trekken vanaf 20 antwoorden; daaronder is het een GOK.
+-
++
+ ## Eigen gratis zip en teller in de eigen build (sinds 14 dec)
+ 
+ Gekozen ideeën 1 en 2 uit `producten/blender-gewrichten/gratis-tegen-pro-2026-12-14.md`. Telling:
+diff --git a/meters/bronnen.py b/meters/bronnen.py
+index cda48c1691..82682fd793 100644
+--- a/meters/bronnen.py
++++ b/meters/bronnen.py
+@@ -4,7 +4,7 @@ Per utm_source: bezoek op dortus.com (Amami, bezoeken met die utm_source) en bet
+ (Gumroad /v2/sales: vers uit de API als GUMROAD_ACCESS_TOKEN er is, anders uit organisatie/meten/verkopen.csv
+ die scorebord.py schrijft). Per knop op dortus.com: kliks (Amami-events), en koop-gumroad-pro en -studio samen ook per plek.
+ Plus Superhive-verkopen uit organisatie/meten/verkopen-superhive.csv (met de hand).
+-Schrijft meters/bronnen.md en meters/bronnen.csv (datum, bron, maat, waarde, label).
++Schrijft meters/bronnen.md en meters/bronnen.csv (datum, bron, maat, waarde, label), en meters/nieuwe-paginas.md.
+ 
+ Draait in de workflow Scorebord (06:41 UTC, na scorebord.py) en in de workflow Bronnen (19:50 UTC, alleen dit
+ script), met dezelfde leessleutels. Lokaal: python3 meters/bronnen.py --droog (schrijft niets; zonder sleutels
+@@ -24,6 +24,7 @@ sys.path.insert(0, os.path.join(REPO, "organisatie", "controle"))
+ import scorebord_amami as amami  # noqa: E402
+ 
+ import echt  # noqa: E402
++import nieuwe_paginas  # noqa: E402
+ import proef_hulppagina  # noqa: E402
+ 
+ START = dt.date(2026, 12, 10)  # eerste bronnen live op 10 dec; nulmeting die avond
+@@ -114,6 +115,17 @@ BRONNEN = {
+     "yt-lang-figuur": ("YouTube, lange film eigen actiefiguur, robot (eind dec)", "dortus"),
+     "dortus-cj-yours": ("Click Joints-pagina: koopknop onder Will it work on your character (23 dec)", "dortus"),
+     "yt-lang-vroid": ("YouTube, lange VRoid-film zonder stem (24 dec 13:30)", "dortus"),
++    "dortus-cj-try": ("dortus.com/click-joints/try, proefpagina met robot, Pro- en Studio-knop (24 dec)", "gumroad"),
++    "dortus-kerst-try": ("Kortingsregel op /click-joints/try/ van dortus.com, rechtstreeks naar Gumroad (24 dec)", "gumroad"),
++    # D92 24 dec: vervolgkliks vanaf de gewrichtencheck; utm-door.js geeft een interne link niet door aan Gumroad
++    "joint-check": ("dortus.com/click-joints/joint-check, links naar /click-joints/ en /click-joints/free/ (24 dec)", "dortus"),
++    # D82, tellen zodra d82-site.patch geplaatst is
++    "dortus-avatar": ("dortus.com/avatar, koopknoppen Pro (D82, zodra geplaatst)", "gumroad"),
++    "dortus-kit-knop": ("dortus.com/avatar/free-kit, knop Make one of your own avatar (D82, zodra geplaatst)", "gumroad"),
++    # D78, YouTube Shorts, landen op dortus.com/yt
++    "yt-hips-kat-piloot": ("YouTube Short kat, link naar dortus.com/yt (gepland 28 dec)", "dortus"),
++    "yt-face-tekenpop": ("YouTube Short tekenpop, link naar dortus.com/yt (gepland 13 jan)", "dortus"),
++    "yt-cut-robot": ("YouTube Short robot nieuw, link naar dortus.com/yt (gepland 16 jan)", "dortus"),
+     "yt-fab-robot": ("YouTube Short Robot, hero or henchman (24 dec 20:00)", "dortus"),
+     "yt-schaal-2412": ("YouTube Short Schaal, link naar dortus.com/yt (24 dec)", "dortus"),
+     "yt-arm-2612": ("YouTube Short Arm, link naar dortus.com/yt (26 dec)", "dortus"),
+@@ -142,6 +154,34 @@ KNOPPEN = {
+     "hulp-pro-rig": ("Hulppagina gratis: See what Pro does with a rig (23 dec)", False),
+     "hulp-naar-pro": ("Hulppagina gratis: See what Pro does differently (23 dec)", False),
+     "docs-naar-gids": ("Docs: eerste scherm naar de 4 stappen (11 dec)", False),
++    # proefpagina dortus.com/click-joints/try/ (24 dec); stopgrens in rollen-2112/keuring-proefpagina-2412.md, deel 4
++    "naar-proef": ("Click Joints-pagina: Try it here, onder de film (24 dec)", False),
++    "proef-start": ("Proefpagina: robot aangeraakt en laden begonnen (een keer per bezoek)", False),
++    "proef-gewricht": ("Proefpagina: gewricht geplaatst met een tik (elk gewricht een keer per bezoek)", False),
++    "proef-alles": ("Proefpagina: Add all 9 joints", False),
++    "proef-fout": ("Proefpagina: robot laden mislukt", False),
++    "naar-click-joints": ("Naar de Click Joints-pagina (voorpagina, Click Bind en proefpagina samen)", False),
++    # D92 24 dec: nieuwe gratis pagina's; per pagina staan ze in meters/nieuwe-paginas.md
++    "naar-gewrichtencheck": ("Naar de gewrichtencheck (VRoid-gids en proefpagina samen)", False),
++    "gewrichten-check-klaar": ("Gewrichtencheck: eigen figuur nagekeken", False),
++    "naar-bone-heat-check": ("Naar de Bone Heat-check (gids en Click Bind-hulp samen)", False),
++    "bone-heat-check-klaar": ("Bone Heat-check: eigen bestand nagekeken", False),
++    "bone-heat-check-proef": ("Bone Heat-check: ons voorbeeld bekeken", False),
++    "naar-bind-help": ("Click Bind-pagina: naar de hulppagina", False),
++    "naar-gids-bone-heat": ("Click Bind-hulp: naar de gids Bone Heat", False),
++    "bind-help-mail": ("Click Bind-hulp: mail aan ons", False),
++    "naar-tools-maze-puzzle-box": ("Tools: naar het doolhofdoosje", False),
++    "mazepuzzlebox-klaar": ("Doolhofdoosje: eerste doosje gemaakt (gaat vanzelf bij openen, dus geen gebruik)", False),
++    "mazepuzzlebox-melding": ("Doolhofdoosje: foutmelding getoond", False),
++    "mazepuzzlebox-download": ("Doolhofdoosje: STL gedownload", False),
++    "naar-tools": ("Naar het overzicht van de tools", False),
++    "naar-tools-hinge-box": ("Naar tool hinge box", False),
++    "naar-tools-fit": ("Naar tool fit", False),
++    "naar-gratis": ("Naar de gratis Click Joints (alle pagina's samen)", False),
++    "naar-click-bind": ("Naar de Click Bind-pagina (alle pagina's samen)", False),
++    "naar-docs": ("Naar de docs (alle pagina's samen)", False),
++    "mail-link": ("Link naar jezelf mailen (telefoon)", False),
++    "naar-werkt-het": ("Naar de testuitslagen (D82, zodra geplaatst)", False),
+     "pro-demo-mail": ("Mail voor een Pro demo (11 dec)", False),
+     "print-foto-mail": ("Mail met een printfoto (11 dec)", False),
+     "beoordeel-extensions": ("Beoordeel op Extensions", False),
+@@ -155,7 +195,7 @@ KNOPPEN = {
+     "feedback-anders": ("Vraag gratis: iets anders", False),
+     "feedback-tekst": ("Vraag gratis: tekst verstuurd (tekst zelf alleen in Amami, niet in de repo)", False),
+ }
+-PLEKKEN = {"docs-gif": "docs-gif", "already-free": "dortus-already-free", "onder-download": "dortus-free-kit-top", "yours": "dortus-cj-yours"}
++PLEKKEN = {"docs-gif": "docs-gif", "already-free": "dortus-already-free", "onder-download": "dortus-free-kit-top", "yours": "dortus-cj-yours", "demo": "dortus-cj-try"}
+ CSV = os.path.join(HIER, "bronnen.csv")
+ MD = os.path.join(HIER, "bronnen.md")
+ VERKOPEN = os.path.join(REPO, "organisatie", "meten", "verkopen.csv")
+@@ -194,8 +234,9 @@ def lijst(r):
+     return r.get("data", []) if isinstance(r, dict) else r
+ 
+ 
+-def amami_dagen(rijen, noten):
+-    """Per dag (Amami bewaart 7 dagen): bezoek per utm_source, kliks per knop, koop-gumroad-pro per plek."""
++def amami_dagen(rijen, noten, oud=()):
++    """Per dag (Amami bewaart 7 dagen): bezoek per utm_source, kliks per knop, koop-gumroad-pro per plek.
++    oud = sleutels die al in bronnen.csv staan."""
+     sleutel = os.environ.get("AMAMI_API_KEY", "").strip()
+     if not sleutel:
+         noten.append("Bezoek en kliks: onbekend, geen AMAMI_API_KEY (alleen in de workflows Scorebord en Bronnen).")
+@@ -232,6 +273,8 @@ def amami_dagen(rijen, noten):
+                     tel[str(x["x"])] = tel.get(str(x["x"]), 0) + int(amami.getal_uit(x.get("y")) or 0)
+             for k, n in tel.items():
+                 rijen[(d, "knop:" + k, "kliks")] = (n, "GEZIEN, Amami event")
++            nieuwe_paginas.meet_dag(rijen, noten, d, tel, oud, nu.date(), lambda ev: lijst(amami.amami_get(
++                f"/websites/{site}/event-data/values", dict(bereik, eventName=ev, event=ev, propertyName="pagina"), sleutel)))
+         else:
+             noten.append(f"Kliks per knop {d}: Amami niet leesbaar.")
+         # Meter 21 dec (meetgat 8): Pro en Studio samen per plek; de bron (utm_source) is voor beide links gelijk
+@@ -393,10 +436,10 @@ def maak_md(alles, noten, gemeten):
+ def main():
+     droog = "--droog" in sys.argv
+     nieuw, noten = {}, []
+-    amami_dagen(nieuw, noten)
++    alles = lees_oud()
++    amami_dagen(nieuw, noten, alles)
+     gumroad_dagen(nieuw, noten)
+     superhive_dagen(nieuw, noten)
+-    alles = lees_oud()
+     if any("(vers)" in label for _, label in nieuw.values()):
+         # De volledige lijst is vers gelezen: wat er nu niet meer in staat, is verschoven naar een andere dag of terugbetaald.
+         alles.update({k: ("0", label) for k, (w, label) in alles.items()
+@@ -414,6 +457,7 @@ def main():
+             w.writerow([*k, *alles[k]])
+     with open(MD, "w", encoding="utf-8", newline="\n") as f:
+         f.write(md)
++    nieuwe_paginas.schrijf(alles)
+     print(f"bronnen: {len(nieuw)} metingen, {len(noten)} noten")
+ 
+ 
+diff --git a/meters/echt.py b/meters/echt.py
+index 6885ab7951..50c31d1202 100644
+--- a/meters/echt.py
++++ b/meters/echt.py
+@@ -143,7 +143,9 @@ def bewezen_bezoek(verwijzers):
+ 
+ 
+ def uit_scorebord(bestand=SCOREBORD):
+-    """({dag: bezoekers}, {dag: {verwijzer: bezoeken}}) uit de cijfers die scorebord.py bewaart."""
++    """({dag: bezoekers}, {dag: {verwijzer: bezoeken}}) uit de cijfers die scorebord.py bewaart.
++    Een dag die daar niet (meer) in staat, bijvoorbeeld omdat het bestand ontbreekt, komt uit echt.csv: een gemeten
++    dag mag nooit stil verdwijnen (D92, KeyError 2026-12-15 in een kopie zonder scorebord-data.csv)."""
+     totaal, verwijzers = {}, {}
+     for r in lees(bestand):
+         if r["platform"] != "dortus.com":
+@@ -152,6 +154,10 @@ def uit_scorebord(bestand=SCOREBORD):
+             totaal[r["datum"]] = heel(r["waarde"])
+         elif r["product"].startswith("verwijzer "):
+             verwijzers.setdefault(r["datum"], {})[r["product"][len("verwijzer "):]] = heel(r["waarde"])
++    for r in lees(ECHT):
++        if r["datum"] not in totaal and r["methode"] != "sessie":
++            totaal[r["datum"]] = heel(r["bezoekers"])
++            verwijzers.setdefault(r["datum"], {"(eerder gemeten)": heel(r["echt_onder"])})
+     return totaal, verwijzers
+ 
+ 
+@@ -230,18 +236,35 @@ def meet_dag(datum, vraag, noten):
+     return rijen, met_grenzen(datum, sum(landen.values()), bakken_landen(landen), bewezen_bezoek(verwijzers), "land")
+ 
+ 
+-def meet(land_rijen, echt_rijen, noten, vandaag=None):
+-    """Vult de hele dagen aan die nog geen cijfers per pagina hebben, de oudste eerst."""
++def amami_klaar(noten):
++    """(sleutel, website-id, module bronnen) of None met een noot erbij."""
+     sleutel = os.environ.get("AMAMI_API_KEY", "").strip()
+     if not sleutel:
+         noten.append("Geen AMAMI_API_KEY: alleen de dagen die al in land.csv staan.")
+-        return land_rijen, echt_rijen
++        return None
+     import bronnen
+     site = bronnen.site_id()
+     if not site:
+         noten.append("Website-id niet gevonden op dortus.com, niets nieuws gemeten.")
++        return None
++    return sleutel, site, bronnen
++
++
++def vraag_van(dag, klaar):
++    """Functie die Amami iets vraagt over deze ene dag (Amsterdamse tijd)."""
++    sleutel, site, bronnen = klaar
++    begin = dt.datetime.combine(dag, dt.time(0), bronnen.TZ)
++    eind = dt.datetime.combine(dag + dt.timedelta(days=1), dt.time(0), bronnen.TZ)
++    bereik = {"startAt": int(begin.timestamp() * 1000), "endAt": int(eind.timestamp() * 1000) - 1}
++    return lambda pad, p: amami.amami_get(f"/websites/{site}/{pad}", dict(bereik, **p), sleutel)
++
++
++def meet(land_rijen, echt_rijen, noten, vandaag=None):
++    """Vult de hele dagen aan die nog geen cijfers per pagina hebben, de oudste eerst."""
++    toegang = amami_klaar(noten)
++    if not toegang:
+         return land_rijen, echt_rijen
+-    vandaag = vandaag or dt.datetime.now(bronnen.TZ).date()
++    vandaag = vandaag or dt.datetime.now(toegang[2].TZ).date()
+     klaar = {r["datum"] for r in land_rijen if r["soort"] == "pagina"}
+     gedaan = 0
+     for terug in range(amami.AMAMI_DAGEN, 0, -1):
+@@ -251,18 +274,48 @@ def meet(land_rijen, echt_rijen, noten, vandaag=None):
+             continue
+         if gedaan == DAGEN_PER_RUN:
+             break
+-        begin = dt.datetime.combine(dag, dt.time(0), bronnen.TZ)
+-        eind = dt.datetime.combine(dag + dt.timedelta(days=1), dt.time(0), bronnen.TZ)
+-        bereik = {"startAt": int(begin.timestamp() * 1000), "endAt": int(eind.timestamp() * 1000) - 1}
+-        uit = meet_dag(d, lambda pad, p: amami.amami_get(f"/websites/{site}/{pad}", dict(bereik, **p), sleutel), noten)
++        uit = meet_dag(d, vraag_van(dag, toegang), noten)
+         if uit is None:  # Amami weigert: volgende run opnieuw, niet zes keer achter elkaar
+             break
+         gedaan += 1
+         land_rijen = [r for r in land_rijen if r["datum"] != d] + uit[0]
+-        echt_rijen = [r for r in echt_rijen if r["datum"] != d] + [uit[1]]
++        if uit[1]["methode"] == "sessie" or not any(r["datum"] == d and r["methode"] == "sessie" for r in echt_rijen):
++            echt_rijen = [r for r in echt_rijen if r["datum"] != d] + [uit[1]]
+     return land_rijen, echt_rijen
+ 
+ 
++def meet_sessies(echt_rijen, noten, vandaag=None):
++    """De vier bakken per sessie voor elke hele dag die Amami nog heeft. Kost een of twee vragen per dag, dus alle dagen in
++    een run; de cijfers per pagina (tot 25 vragen per dag) blijven bij meet(). Zonder dit bleven de nieuwste dagen,
++    die iedereen leest, dagenlang op de grove methode "land" staan (D92, run 51497854710)."""
++    toegang = amami_klaar([])  # de noot staat er al door meet()
++    if not toegang:
++        return echt_rijen
++    vandaag = vandaag or dt.datetime.now(toegang[2].TZ).date()
++    klaar = {r["datum"] for r in echt_rijen if r["methode"] == "sessie"}
++    for terug in range(amami.AMAMI_DAGEN, 0, -1):
++        dag = vandaag - dt.timedelta(days=terug)
++        d = dag.isoformat()
++        if d in klaar:
++            continue
++        vraag = vraag_van(dag, toegang)
++        sessies = haal_sessies(vraag)
++        verwijzers = per_land(vraag, soort="referrer") if sessies else None
++        if not sessies or verwijzers is None:
++            noten.append(f"{d}: geen sessies van Amami gekregen, deze dag houdt de methode \"land\".")
++            if sessies is None:  # Amami weigert: volgende run opnieuw
++                break
++            continue
++        per = {}
++        for x, n in verwijzers.items():
++            if x:
++                naam = naam_schoon(amami.verwijzer_van(x))
++                per[naam] = per.get(naam, 0) + n
++        echt_rijen = [r for r in echt_rijen if r["datum"] != d] + [
++            met_grenzen(d, len(sessies), bakken_sessies(sessies), bewezen_bezoek(per), "sessie")]
++    return echt_rijen
++
++
+ def oude_dagen(land_rijen, echt_rijen, totaal, verwijzers):
+     """Dagen zonder sessies: opnieuw uitrekenen uit land.csv en de cijfers van het scorebord. Dag zonder land: alles onzeker."""
+     vast = {r["datum"] for r in echt_rijen if r["methode"] == "sessie"}
+@@ -345,6 +398,7 @@ def main():
+     droog = "--droog" in sys.argv
+     noten = []
+     land_rijen, echt_rijen = meet(lees(LAND), lees(ECHT), noten)
++    echt_rijen = meet_sessies(echt_rijen, noten)
+     echt_rijen = oude_dagen(land_rijen, echt_rijen, *uit_scorebord())
+     md = maak_md(land_rijen, echt_rijen, noten)
+     if droog:
+diff --git a/meters/echt_test.py b/meters/echt_test.py
+index e3d070bd66..85934c04b4 100644
+--- a/meters/echt_test.py
++++ b/meters/echt_test.py
+@@ -127,6 +127,26 @@ class Meten(unittest.TestCase):
+         self.assertEqual([d["datum"] for d in dagen], ["2026-12-19", "2026-12-20"])
+         self.assertEqual(land[0], klaar[0])
+ 
++    def sessies(self, nep, oud):
++        noten = []
++        with patch.dict(os.environ, AMAMI_API_KEY="nep"), patch.object(bronnen, "site_id", lambda: "x"), \
++                patch.object(echt.amami, "amami_get", lambda pad, p, s: nep(pad.split("/")[-1], p)):
++            return {r["datum"]: r for r in echt.meet_sessies(oud, noten, vandaag=dt.date(2026, 12, 24))}, noten
++
++    def test_alle_dagen_krijgen_in_een_run_de_methode_sessie(self):  # D92: 20 tot en met 22 dec bleven op "land" staan
++        nep = NepAmami(BEZOEK)
++        oud = [dict(datum="2026-12-18", methode="sessie"), dict(datum="2026-12-22", methode="land")]
++        dagen, noten = self.sessies(nep, oud)
++        self.assertEqual({d: r["methode"] for d, r in dagen.items()}, {f"2026-12-{x}": "sessie" for x in range(18, 24)})
++        self.assertEqual((dagen["2026-12-22"]["echt_onder"], dagen["2026-12-22"]["echt_boven"]), (2, 4))
++        self.assertEqual((noten, len(nep.vragen)), ([], 10))  # vijf dagen, twee vragen per dag
++
++    def test_weigert_amami_dan_blijft_de_oude_dag(self):
++        nep = NepAmami(BEZOEK, sessies=False)
++        oud = [dict(datum="2026-12-22", methode="land")]
++        dagen, noten = self.sessies(nep, oud)
++        self.assertEqual((list(dagen.values()), len(noten), len(nep.vragen)), (oud, 1, 1))
++
+     def test_zonder_sleutel_blijft_alles_staan(self):
+         with patch.dict(os.environ, AMAMI_API_KEY=""):
+             self.assertEqual(echt.meet([1], [2], []), ([1], [2]))
+@@ -158,6 +178,11 @@ class OudeDagen(unittest.TestCase):
+         r = self.dagen["2026-12-15"]
+         self.assertEqual((r["methode"], r["echt_onder"], r["echt_boven"]), ("geen land", 10, 40))
+ 
++    def test_gemeten_dag_verdwijnt_niet_zonder_scorebord(self):  # D92: KeyError 2026-12-15 in een kopie van de repo
++        land = [r for r in echt.lees(echt.LAND) if r["datum"] <= "2026-12-22"]
++        dagen = {r["datum"]: r for r in echt.oude_dagen(land, [], *echt.uit_scorebord("bestaat-niet.csv"))}
++        self.assertEqual(dagen["2026-12-15"], self.dagen["2026-12-15"])
++
+     def test_gemeten_sessiedag_wordt_niet_overschreven(self):
+         s = dict(datum="2026-12-14", bezoekers=1, methode="sessie")
+         uit = echt.oude_dagen(echt.lees(echt.LAND), [s], *echt.uit_scorebord())
+diff --git a/meters/meet.py b/meters/meet.py
+index 10f03ec5d5..aab9697ab3 100644
+--- a/meters/meet.py
++++ b/meters/meet.py
+@@ -56,12 +56,15 @@ BLENDER = {"Click Joints (gratis)": "click-joints", "Click Cuts Lite (gratis)":
+ PRINTABLES_GEBRUIKER = "5743372"  # Thijs (Dortus), openbaar profielnummer
+ 
+ # Zoekwoorden: uit organisatie/lat/vindbaar/meet.py en commercie/vindbaar/2026-12-08-*.md
+-ZOEK_ITCH = ["blender joints", "ball joint blender", "stl splitter", "split stl", "split model 3d print"]
+ ZOEK_PRINTABLES = ["dummy 13", "dummy 13 grip", "articulated figure", "split model", "ball joint tolerance",
+                    "joint tolerance", "clearance test", "vroid"]
+ ZOEK_GUMROAD = ["ball joint blender", "articulated figure", "stl splitter", "split stl", "vroid figure"]
+ ZOEK_BLENDER = ["ball joint", "3d print", "joints", "split"]
+ 
++# Wat we bewust niet meer meten: staat als zin onder de groep in stand.md
++NIET_MEER = {"zoek": "itch.io, plek op zoekwoorden: wordt sinds 24 dec 2026 niet meer gemeten. itch.io verbiedt automaten "
++                     "op /search in robots.txt. De oude cijfers staan nog in `meters/geschiedenis.csv`."}
++
+ # Bovenaan in de verschiltabel (sleutels uit geschiedenis.csv)
+ KOP = [
+     ("Betaalde verkopen, alle winkels", "verkoop|totaal|betaald"),
+@@ -72,7 +75,6 @@ KOP = [
+     ("Printables downloads, alle modellen", "downloads|Printables|totaal"),
+     ("Beoordelingen, alle winkels", "reviews|totaal|aantal"),
+     ("BOOTH verlanglijst (hartjes), alle items", "reviews|BOOTH|totaal"),
+-    ("itch.io 'blender joints', plek", "zoek|itch.io|blender joints"),
+     ("Printables 'dummy 13', plek", "zoek|Printables|dummy 13"),
+     ("Blender Extensions 'ball joint', plek", "zoek|Blender|ball joint"),
+ ]
+@@ -258,21 +260,6 @@ def verkoop():
+ 
+ # ------------------------------------------------------------------ 2. zoekplek
+ 
+-def plek_itch(term):
+-    url = "https://itch.io/search?q=" + urllib.parse.quote_plus(term)
+-    h, code = curl(url)
+-    if not h:
+-        return None, None, url, f"pagina niet leesbaar ({code})"
+-    lijst = []
+-    for u in re.findall(r'class="title game_link"[^>]*href="([^"]+)"', h):
+-        if u not in lijst:
+-            lijst.append(u)
+-    for i, u in enumerate(lijst, 1):
+-        if "thijs-dortus.itch.io" in u:
+-            return i, len(lijst), url, u.rsplit("/", 1)[-1]
+-    return 0, len(lijst), url, ""
+-
+-
+ def plek_printables(term):
+     q = {"query": "query($q:String!){ searchPrints2(query:$q, limit:100, offset:0){ totalCount items{ id user{ id } } } }",
+          "variables": {"q": term}}
+@@ -323,7 +310,7 @@ def plek_blender(term):
+ 
+ 
+ def zoekplek():
+-    for winkel, termen, f in (("itch.io", ZOEK_ITCH, plek_itch), ("Printables", ZOEK_PRINTABLES, plek_printables),
++    for winkel, termen, f in (("Printables", ZOEK_PRINTABLES, plek_printables),
+                               ("Gumroad Discover", ZOEK_GUMROAD, plek_gumroad), ("Blender", ZOEK_BLENDER, plek_blender)):
+         for t in termen:
+             plek, n, url, toel = f(t)
+@@ -519,6 +506,8 @@ def schrijf(droog):
+                 w = f"onbekend ({m['toel']})"
+             toel = "" if m["waarde"] is None else m["toel"]
+             r.append(f"| {m['onderwerp']} | {w} | {vs(m) or '-'} | {m['wanneer']} | {m['label']} | {m['bron']} | {toel} |")
++        if g in NIET_MEER:
++            r += ["", NIET_MEER[g]]
+     r += ["", "Plek: 1 is bovenaan; lager is beter. GEZIEN = op het meetmoment zelf met curl gezien op de bron. "
+           "onbekend = kon niet zonder sleutel of de pagina weigerde; de reden staat erbij.", ""]
+     tekst = "\n".join(r).replace("—", ",")
+diff --git a/meters/zoekplek.py b/meters/zoekplek.py
+index 2c664437db..e3a0864cbc 100644
+--- a/meters/zoekplek.py
++++ b/meters/zoekplek.py
+@@ -162,16 +162,8 @@ class Onbekend(Exception):
+ # ------------------------------------------------------------------ per winkel: lijst [(id_of_url, titel)] in volgorde
+ 
+ def zoek_itch(term):
+-    url = "https://itch.io/search?q=" + urllib.parse.quote_plus(term)
+-    for poging in range(2):  # itch geeft af en toe een lege pagina (gezien 8 dec); dan één keer opnieuw
+-        h, code = curl(url)
+-        if not h:
+-            raise Onbekend(f"pagina niet leesbaar ({code})")
+-        lijst = [(u, html.unescape(t)) for u, t in re.findall(r'class="title game_link"[^>]*href="([^"]+)"[^>]*>([^<]*)<', h)]
+-        if lijst:
+-            break
+-        time.sleep(10)
+-    return url, uniek(lijst)
++    """Vraagt niets op: itch.io verbiedt automaten op /search in robots.txt (GEZIEN 24 dec 2026)."""
++    raise Onbekend("wordt sinds 24 dec niet meer gemeten: robots.txt van itch.io verbiedt /search")
+ 
+ 
+ def zoek_gumroad(term):
+diff --git a/meters/nieuwe-paginas.md b/meters/nieuwe-paginas.md
+new file mode 100644
+index 0000000000..65a548f375
+--- /dev/null
++++ b/meters/nieuwe-paginas.md
+@@ -0,0 +1,14 @@
++# Nieuwe gratis pagina's op dortus.com
++
++Nog geen hele dag gemeten. De eerste is 2026-12-24.
++
++| Pagina | Bezoek | Gebruik van het hulpje | Klik naar gratis | Klik naar Pro of productpagina |
++|---|---|---|---|---|
++| /tools/maze-puzzle-box/ |  |  | n.v.t. |  |
++| /click-bind/bone-heat-check/ |  |  | n.v.t. |  |
++| /click-joints/try/ |  |  |  |  |
++| /click-joints/joint-check/ |  |  |  |  |
++| /click-bind/help/ |  | n.v.t. | n.v.t. |  |
++
++Leeg is niet gemeten, n.v.t. is: staat niet op die pagina. Cijfers van Amami (GEZIEN); eigen bezoek en automaten zitten erin. Gebruik: doolhofdoosje STL gedownload; Bone Heat-check eigen bestand of ons voorbeeld; try robot aangeraakt; joint-check eigen figuur nagekeken. Klik naar Pro: op try de koopknoppen plus de Click Joints-pagina, bij Click Bind de Click Bind-pagina, op de andere de Click Joints-pagina.
++Gemaakt door `meters/nieuwe_paginas.py`; alle losse knoppen staan in `meters/bronnen.md`.
+diff --git a/meters/nieuwe_paginas.py b/meters/nieuwe_paginas.py
+new file mode 100644
+index 0000000000..a2d3ac700e
+--- /dev/null
++++ b/meters/nieuwe_paginas.py
+@@ -0,0 +1,110 @@
++"""Vaste, korte tabel "nieuwe gratis pagina's" (D92, 24 dec 2026): meters/nieuwe-paginas.md.
++
++Per pagina: bezoek, gebruik van het hulpje, klik naar gratis, klik naar Pro of de productpagina. Alleen hele dagen sinds
++START. Een vak is leeg zolang het cijfer niet gemeten is; "n.v.t." als die knop niet op de pagina staat.
++Bezoek komt uit organisatie/meten/paginas.csv (Scorebord, 's ochtends). Gebruik komt uit events die alleen op die pagina
++bestaan. De andere kliks bestaan op meer pagina's: daarvan vraagt bronnen.py de eigenschap "pagina" op bij Amami.
++Eigen bezoek en automaten zitten erin. Een pagina erbij: regel in PAGINAS. Toets: python3 meters/nieuwe_paginas_test.py
++"""
++import csv
++import datetime as dt
++import os
++
++HIER = os.path.dirname(os.path.abspath(__file__))
++BEZOEK = os.path.join(os.path.dirname(HIER), "organisatie", "meten", "paginas.csv")
++MD = os.path.join(HIER, "nieuwe-paginas.md")
++START = "2026-12-24"
++KOOP = ("koop-gumroad-pro", "koop-gumroad-studio")
++# pad: (naam bij data-umami-event-pagina, events voor gebruik, events naar gratis, events naar Pro of productpagina)
++PAGINAS = {
++    "/tools/maze-puzzle-box": ("tools-maze-puzzle-box", ("mazepuzzlebox-download",), (), ("naar-click-joints",)),
++    "/click-bind/bone-heat-check": ("bone-heat-check", ("bone-heat-check-klaar", "bone-heat-check-proef"), (), ("naar-click-bind",)),
++    "/click-joints/try": ("click-joints-try", ("proef-start",), ("naar-gratis",), (*KOOP, "naar-click-joints")),
++    "/click-joints/joint-check": ("joint-check", ("gewrichten-check-klaar",), ("naar-gratis",), ("naar-click-joints",)),
++    "/click-bind/help": ("click-bind-help", (), (), ("naar-click-bind",)),
++}
++GEDEELD = sorted({ev for _, _, gratis, pro in PAGINAS.values() for ev in (*gratis, *pro)})
++
++
++def sleutel(dag, event, naam):
++    return dag, "knop:" + event, "kliks pagina " + naam
++
++
++def meet_dag(rijen, noten, dag, tel, oud, vandaag, haal):
++    """Zet van elk gedeeld event de kliks per pagina in rijen. tel = {event: kliks} van die dag; haal(event) geeft de rijen
++    van Amami (event-data/values, eigenschap pagina). Bij 0 kliks is er niets te vragen, en een oude dag die al
++    gemeten is wordt overgeslagen: elke vraag kost 7 seconden."""
++    if dag < START:
++        return
++    namen = [p[0] for p in PAGINAS.values()]
++    oude_dag = dag < (vandaag - dt.timedelta(days=1)).isoformat()
++    for ev in GEDEELD:
++        per = {}
++        if tel.get(ev):
++            if oude_dag and all(sleutel(dag, ev, n) in oud for n in namen):
++                continue
++            antwoord = haal(ev)
++            if not isinstance(antwoord, list):
++                noten.append(f"Kliks {ev} per pagina {dag}: Amami niet leesbaar.")
++                continue
++            for x in antwoord:
++                if isinstance(x, dict):
++                    w = x.get("total", x.get("y"))
++                    naam = str(x.get("value") or x.get("x") or "")
++                    per[naam] = per.get(naam, 0) + int(w if isinstance(w, (int, float)) else 0)
++        for n in namen:
++            rijen[sleutel(dag, ev, n)] = (per.get(n, 0), "GEZIEN, Amami event, eigenschap pagina")
++
++
++def lees_bezoek(bestand=BEZOEK):
++    """{dag: {pad: bezoeken}} voor elke gemeten hele dag vanaf START. Geeft Amami geen bezoeken, dan de bezoekers."""
++    dagen = {}
++    if os.path.exists(bestand):
++        with open(bestand, encoding="utf-8", newline="") as f:
++            for r in csv.DictReader(f):
++                if r["datum"] >= START:
++                    dagen.setdefault(r["datum"], {})[r["pad"]] = int(r["bezoeken"] or r["bezoekers"] or 0)
++    return dagen
++
++
++def tabel(alles, bestand=BEZOEK):
++    """alles = de regels van bronnen.py: (dag, bron, maat) -> (waarde, label)."""
++    bezoek = lees_bezoek(bestand)
++    dagen = sorted(bezoek)
++    gemist = set()
++
++    def kliks(events, naam=None):
++        if not events:
++            return "n.v.t."
++        som, gezien = 0, False
++        for d in dagen:
++            ws = [alles.get(sleutel(d, ev, naam) if naam else (d, "knop:" + ev, "kliks")) for ev in events]
++            # een event dat niemand gebruikte staat niet altijd in de csv; op een gemeten dag staat koop-gumroad-pro er wel
++            if naam is None and (d, "knop:" + KOOP[0], "kliks") in alles:
++                ws = [w or (0,) for w in ws]
++            if None in ws:
++                gemist.add(d)
++                continue
++            gezien = True
++            som += sum(int(float(w[0] or 0)) for w in ws)
++        return str(som) if gezien else ""
++
++    r = ["# Nieuwe gratis pagina's op dortus.com", "",
++         f"Hele dagen, {dagen[0]} tot en met {dagen[-1]}." if dagen else f"Nog geen hele dag gemeten. De eerste is {START}.", "",
++         "| Pagina | Bezoek | Gebruik van het hulpje | Klik naar gratis | Klik naar Pro of productpagina |", "|---|---|---|---|---|"]
++    for pad, (naam, gebruik, gratis, pro) in PAGINAS.items():
++        b = str(sum(bezoek[d].get(pad, 0) for d in dagen)) if dagen else ""
++        r.append(f"| {pad}/ | {b} | {kliks(gebruik)} | {kliks(gratis, naam)} | {kliks(pro, naam)} |")
++    r += ["", "Leeg is niet gemeten, n.v.t. is: staat niet op die pagina. Cijfers van Amami (GEZIEN); eigen bezoek en automaten zitten erin. "
++          "Gebruik: doolhofdoosje STL gedownload; Bone Heat-check eigen bestand of ons voorbeeld; try robot aangeraakt; "
++          "joint-check eigen figuur nagekeken. Klik naar Pro: op try de koopknoppen plus de Click Joints-pagina, "
++          "bij Click Bind de Click Bind-pagina, op de andere de Click Joints-pagina.",
++          "Gemaakt door `meters/nieuwe_paginas.py`; alle losse knoppen staan in `meters/bronnen.md`."]
++    if gemist:
++        r += ["", f"Let op: van {len(gemist)} van de {len(dagen)} dagen ontbreken kliks, dus die aantallen kunnen te laag zijn."]
++    return "\n".join(r) + "\n"
++
++
++def schrijf(alles, bestand=MD):
++    with open(bestand, "w", encoding="utf-8", newline="\n") as f:
++        f.write(tabel(alles))
+diff --git a/meters/nieuwe_paginas_test.py b/meters/nieuwe_paginas_test.py
+new file mode 100644
+index 0000000000..e37ee10423
+--- /dev/null
++++ b/meters/nieuwe_paginas_test.py
+@@ -0,0 +1,101 @@
++"""python3 meters/nieuwe_paginas_test.py      Nagemaakte cijfers, geen sleutel, geen netwerk."""
++import datetime as dt
++import os
++import sys
++import tempfile
++import unittest
++from unittest.mock import patch
++
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import bronnen  # noqa: E402
++import nieuwe_paginas as p  # noqa: E402
++
++A, B = "2026-12-24", "2026-12-25"
++VANDAAG = dt.date(2026, 12, 25)
++
++
++class Meten(unittest.TestCase):
++    def meet(self, tel, antwoord=None, dag=A, oud=(), vandaag=VANDAAG):
++        rijen, noten, vragen = {}, [], []
++
++        def haal(ev):
++            vragen.append(ev)
++            return antwoord
++        p.meet_dag(rijen, noten, dag, tel, oud, vandaag, haal)
++        return rijen, noten, vragen
++
++    def test_nul_kliks_kost_geen_vraag(self):
++        rijen, noten, vragen = self.meet({"naar-gratis": 0})
++        self.assertEqual((vragen, noten), ([], []))
++        self.assertEqual(rijen[p.sleutel(A, "naar-gratis", "joint-check")][0], 0)
++
++    def test_kliks_van_andere_paginas_tellen_niet_mee(self):
++        rijen, _, vragen = self.meet({"naar-gratis": 9}, [{"value": "click-joints", "total": 7}, {"value": "joint-check", "total": 2}])
++        self.assertEqual(vragen, ["naar-gratis"])
++        self.assertEqual([rijen[p.sleutel(A, "naar-gratis", n)][0] for n in ("joint-check", "click-joints-try")], [2, 0])
++
++    def test_niet_leesbaar_is_geen_nul(self):
++        rijen, noten, _ = self.meet({"naar-gratis": 9}, None)
++        self.assertNotIn(p.sleutel(A, "naar-gratis", "joint-check"), rijen)
++        self.assertEqual(len(noten), 1)
++
++    def test_oude_dag_niet_opnieuw(self):
++        oud = {p.sleutel(A, "naar-gratis", v[0]) for v in p.PAGINAS.values()}
++        self.assertEqual(self.meet({"naar-gratis": 9}, [], oud=oud, vandaag=dt.date(2026, 12, 27))[2], [])
++        self.assertEqual(self.meet({"naar-gratis": 9}, [], oud=oud)[2], ["naar-gratis"])  # gisteren wel: die dag was nog niet om
++
++    def test_voor_de_start_niets(self):
++        self.assertEqual(self.meet({"naar-gratis": 9}, [], dag="2026-12-23"), ({}, [], []))
++
++
++class Tabel(unittest.TestCase):
++    def tabel(self, bezoek, alles):
++        with tempfile.TemporaryDirectory() as m:
++            f = os.path.join(m, "paginas.csv")
++            with open(f, "w", encoding="utf-8") as h:
++                h.write("datum,pad,bezoekers,bezoeken,weergaven\n" + bezoek)
++            t = p.tabel(alles, f)
++        return {r.split(" | ")[0][2:]: [c.strip(" |") for c in r.split(" | ")[1:]] for r in t.splitlines() if r.startswith("| /")}, t
++
++    def test_zonder_dagen_leeg(self):
++        rij, t = self.tabel(f"2026-12-23,/click-joints/try,9,9,9\n", {})
++        self.assertEqual(rij["/click-joints/try/"], ["", "", "", ""])
++        self.assertIn("De eerste is 2026-12-24", t)
++
++    def test_echte_cijfers(self):
++        alles = {(A, "knop:proef-start", "kliks"): ("2", ""), (A, "knop:koop-gumroad-pro", "kliks"): ("6", "")}
++        for ev, n in (("naar-gratis", 1), ("koop-gumroad-pro", 3), ("koop-gumroad-studio", 0), ("naar-click-joints", 1)):
++            alles[p.sleutel(A, ev, "click-joints-try")] = (str(n), "")
++        rij, t = self.tabel(f"{A},/click-joints/try,4,5,6\n", alles)
++        self.assertEqual(rij["/click-joints/try/"], ["5", "2", "1", "4"])
++        self.assertEqual(rij["/tools/maze-puzzle-box/"][:3], ["0", "0", "n.v.t."])  # gemeten dag, niemand geweest
++
++    def test_dag_zonder_kliks_wordt_gemeld(self):
++        rij, t = self.tabel(f"{A},/click-joints/try,4,5,6\n", {})
++        self.assertEqual(rij["/click-joints/try/"], ["5", "", "", ""])
++        self.assertIn("van 1 van de 1 dagen", t)
++
++
++class InBronnen(unittest.TestCase):
++    def test_elk_event_heeft_een_naam(self):
++        for _, gebruik, gratis, pro in p.PAGINAS.values():
++            for ev in (*gebruik, *gratis, *pro):
++                self.assertIn(ev, bronnen.KNOPPEN)
++
++    def test_bronnen_vraagt_kliks_per_pagina(self):
++        def nep(pad, params, sleutel):
++            if pad.endswith("/event-data/values"):
++                return [{"value": "joint-check", "total": 2}] if params["propertyName"] == "pagina" else []
++            return [{"x": "naar-gratis", "y": 5}] if params.get("type") == "event" else []
++        rijen, noten = {}, []
++        with patch.dict(os.environ, AMAMI_API_KEY="nep"), patch.object(bronnen, "site_id", lambda: "x"), \
++                patch.object(bronnen.amami, "amami_get", nep), patch.object(bronnen, "dagen", lambda: iter([dt.date(2026, 12, 24)])), \
++                patch.object(bronnen.amami, "AMAMI_DAGEN", 100000):
++            bronnen.amami_dagen(rijen, noten)
++        self.assertEqual(noten, [])
++        self.assertEqual(rijen[p.sleutel(A, "naar-gratis", "joint-check")][0], 2)
++        self.assertEqual(rijen[(A, "knop:naar-gratis", "kliks")][0], 5)
++
++
++if __name__ == "__main__":
++    unittest.main()

@@ -4,7 +4,7 @@ Per utm_source: bezoek op dortus.com (Amami, bezoeken met die utm_source) en bet
 (Gumroad /v2/sales: vers uit de API als GUMROAD_ACCESS_TOKEN er is, anders uit organisatie/meten/verkopen.csv
 die scorebord.py schrijft). Per knop op dortus.com: kliks (Amami-events), en koop-gumroad-pro en -studio samen ook per plek.
 Plus Superhive-verkopen uit organisatie/meten/verkopen-superhive.csv (met de hand).
-Schrijft meters/bronnen.md en meters/bronnen.csv (datum, bron, maat, waarde, label).
+Schrijft meters/bronnen.md en meters/bronnen.csv (datum, bron, maat, waarde, label), en meters/nieuwe-paginas.md.
 
 Draait in de workflow Scorebord (06:41 UTC, na scorebord.py) en in de workflow Bronnen (19:50 UTC, alleen dit
 script), met dezelfde leessleutels. Lokaal: python3 meters/bronnen.py --droog (schrijft niets; zonder sleutels
@@ -24,6 +24,7 @@ sys.path.insert(0, os.path.join(REPO, "organisatie", "controle"))
 import scorebord_amami as amami  # noqa: E402
 
 import echt  # noqa: E402
+import nieuwe_paginas  # noqa: E402
 import proef_hulppagina  # noqa: E402
 
 START = dt.date(2026, 12, 10)  # eerste bronnen live op 10 dec; nulmeting die avond
@@ -114,6 +115,17 @@ BRONNEN = {
     "yt-lang-figuur": ("YouTube, lange film eigen actiefiguur, robot (eind dec)", "dortus"),
     "dortus-cj-yours": ("Click Joints-pagina: koopknop onder Will it work on your character (23 dec)", "dortus"),
     "yt-lang-vroid": ("YouTube, lange VRoid-film zonder stem (24 dec 13:30)", "dortus"),
+    "dortus-cj-try": ("dortus.com/click-joints/try, proefpagina met robot, Pro- en Studio-knop (24 dec)", "gumroad"),
+    "dortus-kerst-try": ("Kortingsregel op /click-joints/try/ van dortus.com, rechtstreeks naar Gumroad (24 dec)", "gumroad"),
+    # D92 24 dec: vervolgkliks vanaf de gewrichtencheck; utm-door.js geeft een interne link niet door aan Gumroad
+    "joint-check": ("dortus.com/click-joints/joint-check, links naar /click-joints/ en /click-joints/free/ (24 dec)", "dortus"),
+    # D82, tellen zodra d82-site.patch geplaatst is
+    "dortus-avatar": ("dortus.com/avatar, koopknoppen Pro (D82, zodra geplaatst)", "gumroad"),
+    "dortus-kit-knop": ("dortus.com/avatar/free-kit, knop Make one of your own avatar (D82, zodra geplaatst)", "gumroad"),
+    # D78, YouTube Shorts, landen op dortus.com/yt
+    "yt-hips-kat-piloot": ("YouTube Short kat, link naar dortus.com/yt (gepland 28 dec)", "dortus"),
+    "yt-face-tekenpop": ("YouTube Short tekenpop, link naar dortus.com/yt (gepland 13 jan)", "dortus"),
+    "yt-cut-robot": ("YouTube Short robot nieuw, link naar dortus.com/yt (gepland 16 jan)", "dortus"),
     "yt-fab-robot": ("YouTube Short Robot, hero or henchman (24 dec 20:00)", "dortus"),
     "yt-schaal-2412": ("YouTube Short Schaal, link naar dortus.com/yt (24 dec)", "dortus"),
     "yt-arm-2612": ("YouTube Short Arm, link naar dortus.com/yt (26 dec)", "dortus"),
@@ -142,6 +154,34 @@ KNOPPEN = {
     "hulp-pro-rig": ("Hulppagina gratis: See what Pro does with a rig (23 dec)", False),
     "hulp-naar-pro": ("Hulppagina gratis: See what Pro does differently (23 dec)", False),
     "docs-naar-gids": ("Docs: eerste scherm naar de 4 stappen (11 dec)", False),
+    # proefpagina dortus.com/click-joints/try/ (24 dec); stopgrens in rollen-2112/keuring-proefpagina-2412.md, deel 4
+    "naar-proef": ("Click Joints-pagina: Try it here, onder de film (24 dec)", False),
+    "proef-start": ("Proefpagina: robot aangeraakt en laden begonnen (een keer per bezoek)", False),
+    "proef-gewricht": ("Proefpagina: gewricht geplaatst met een tik (elk gewricht een keer per bezoek)", False),
+    "proef-alles": ("Proefpagina: Add all 9 joints", False),
+    "proef-fout": ("Proefpagina: robot laden mislukt", False),
+    "naar-click-joints": ("Naar de Click Joints-pagina (voorpagina, Click Bind en proefpagina samen)", False),
+    # D92 24 dec: nieuwe gratis pagina's; per pagina staan ze in meters/nieuwe-paginas.md
+    "naar-gewrichtencheck": ("Naar de gewrichtencheck (VRoid-gids en proefpagina samen)", False),
+    "gewrichten-check-klaar": ("Gewrichtencheck: eigen figuur nagekeken", False),
+    "naar-bone-heat-check": ("Naar de Bone Heat-check (gids en Click Bind-hulp samen)", False),
+    "bone-heat-check-klaar": ("Bone Heat-check: eigen bestand nagekeken", False),
+    "bone-heat-check-proef": ("Bone Heat-check: ons voorbeeld bekeken", False),
+    "naar-bind-help": ("Click Bind-pagina: naar de hulppagina", False),
+    "naar-gids-bone-heat": ("Click Bind-hulp: naar de gids Bone Heat", False),
+    "bind-help-mail": ("Click Bind-hulp: mail aan ons", False),
+    "naar-tools-maze-puzzle-box": ("Tools: naar het doolhofdoosje", False),
+    "mazepuzzlebox-klaar": ("Doolhofdoosje: eerste doosje gemaakt (gaat vanzelf bij openen, dus geen gebruik)", False),
+    "mazepuzzlebox-melding": ("Doolhofdoosje: foutmelding getoond", False),
+    "mazepuzzlebox-download": ("Doolhofdoosje: STL gedownload", False),
+    "naar-tools": ("Naar het overzicht van de tools", False),
+    "naar-tools-hinge-box": ("Naar tool hinge box", False),
+    "naar-tools-fit": ("Naar tool fit", False),
+    "naar-gratis": ("Naar de gratis Click Joints (alle pagina's samen)", False),
+    "naar-click-bind": ("Naar de Click Bind-pagina (alle pagina's samen)", False),
+    "naar-docs": ("Naar de docs (alle pagina's samen)", False),
+    "mail-link": ("Link naar jezelf mailen (telefoon)", False),
+    "naar-werkt-het": ("Naar de testuitslagen (D82, zodra geplaatst)", False),
     "pro-demo-mail": ("Mail voor een Pro demo (11 dec)", False),
     "print-foto-mail": ("Mail met een printfoto (11 dec)", False),
     "beoordeel-extensions": ("Beoordeel op Extensions", False),
@@ -155,7 +195,7 @@ KNOPPEN = {
     "feedback-anders": ("Vraag gratis: iets anders", False),
     "feedback-tekst": ("Vraag gratis: tekst verstuurd (tekst zelf alleen in Amami, niet in de repo)", False),
 }
-PLEKKEN = {"docs-gif": "docs-gif", "already-free": "dortus-already-free", "onder-download": "dortus-free-kit-top", "yours": "dortus-cj-yours"}
+PLEKKEN = {"docs-gif": "docs-gif", "already-free": "dortus-already-free", "onder-download": "dortus-free-kit-top", "yours": "dortus-cj-yours", "demo": "dortus-cj-try"}
 CSV = os.path.join(HIER, "bronnen.csv")
 MD = os.path.join(HIER, "bronnen.md")
 VERKOPEN = os.path.join(REPO, "organisatie", "meten", "verkopen.csv")
@@ -194,8 +234,9 @@ def lijst(r):
     return r.get("data", []) if isinstance(r, dict) else r
 
 
-def amami_dagen(rijen, noten):
-    """Per dag (Amami bewaart 7 dagen): bezoek per utm_source, kliks per knop, koop-gumroad-pro per plek."""
+def amami_dagen(rijen, noten, oud=()):
+    """Per dag (Amami bewaart 7 dagen): bezoek per utm_source, kliks per knop, koop-gumroad-pro per plek.
+    oud = sleutels die al in bronnen.csv staan."""
     sleutel = os.environ.get("AMAMI_API_KEY", "").strip()
     if not sleutel:
         noten.append("Bezoek en kliks: onbekend, geen AMAMI_API_KEY (alleen in de workflows Scorebord en Bronnen).")
@@ -232,6 +273,8 @@ def amami_dagen(rijen, noten):
                     tel[str(x["x"])] = tel.get(str(x["x"]), 0) + int(amami.getal_uit(x.get("y")) or 0)
             for k, n in tel.items():
                 rijen[(d, "knop:" + k, "kliks")] = (n, "GEZIEN, Amami event")
+            nieuwe_paginas.meet_dag(rijen, noten, d, tel, oud, nu.date(), lambda ev: lijst(amami.amami_get(
+                f"/websites/{site}/event-data/values", dict(bereik, eventName=ev, event=ev, propertyName="pagina"), sleutel)))
         else:
             noten.append(f"Kliks per knop {d}: Amami niet leesbaar.")
         # Meter 21 dec (meetgat 8): Pro en Studio samen per plek; de bron (utm_source) is voor beide links gelijk
@@ -393,10 +436,10 @@ def maak_md(alles, noten, gemeten):
 def main():
     droog = "--droog" in sys.argv
     nieuw, noten = {}, []
-    amami_dagen(nieuw, noten)
+    alles = lees_oud()
+    amami_dagen(nieuw, noten, alles)
     gumroad_dagen(nieuw, noten)
     superhive_dagen(nieuw, noten)
-    alles = lees_oud()
     if any("(vers)" in label for _, label in nieuw.values()):
         # De volledige lijst is vers gelezen: wat er nu niet meer in staat, is verschoven naar een andere dag of terugbetaald.
         alles.update({k: ("0", label) for k, (w, label) in alles.items()
@@ -414,6 +457,7 @@ def main():
             w.writerow([*k, *alles[k]])
     with open(MD, "w", encoding="utf-8", newline="\n") as f:
         f.write(md)
+    nieuwe_paginas.schrijf(alles)
     print(f"bronnen: {len(nieuw)} metingen, {len(noten)} noten")
 
 

@@ -56,11 +56,14 @@ BLENDER = {"Click Joints (gratis)": "click-joints", "Click Cuts Lite (gratis)": 
 PRINTABLES_GEBRUIKER = "5743372"  # Thijs (Dortus), openbaar profielnummer
 
 # Zoekwoorden: uit organisatie/lat/vindbaar/meet.py en commercie/vindbaar/2026-12-08-*.md
-ZOEK_ITCH = ["blender joints", "ball joint blender", "stl splitter", "split stl", "split model 3d print"]
 ZOEK_PRINTABLES = ["dummy 13", "dummy 13 grip", "articulated figure", "split model", "ball joint tolerance",
                    "joint tolerance", "clearance test", "vroid"]
 ZOEK_GUMROAD = ["ball joint blender", "articulated figure", "stl splitter", "split stl", "vroid figure"]
 ZOEK_BLENDER = ["ball joint", "3d print", "joints", "split"]
+
+# Wat we bewust niet meer meten: staat als zin onder de groep in stand.md
+NIET_MEER = {"zoek": "itch.io, plek op zoekwoorden: wordt sinds 24 dec 2026 niet meer gemeten. itch.io verbiedt automaten "
+                     "op /search in robots.txt. De oude cijfers staan nog in `meters/geschiedenis.csv`."}
 
 # Bovenaan in de verschiltabel (sleutels uit geschiedenis.csv)
 KOP = [
@@ -72,7 +75,6 @@ KOP = [
     ("Printables downloads, alle modellen", "downloads|Printables|totaal"),
     ("Beoordelingen, alle winkels", "reviews|totaal|aantal"),
     ("BOOTH verlanglijst (hartjes), alle items", "reviews|BOOTH|totaal"),
-    ("itch.io 'blender joints', plek", "zoek|itch.io|blender joints"),
     ("Printables 'dummy 13', plek", "zoek|Printables|dummy 13"),
     ("Blender Extensions 'ball joint', plek", "zoek|Blender|ball joint"),
 ]
@@ -258,21 +260,6 @@ def verkoop():
 
 # ------------------------------------------------------------------ 2. zoekplek
 
-def plek_itch(term):
-    url = "https://itch.io/search?q=" + urllib.parse.quote_plus(term)
-    h, code = curl(url)
-    if not h:
-        return None, None, url, f"pagina niet leesbaar ({code})"
-    lijst = []
-    for u in re.findall(r'class="title game_link"[^>]*href="([^"]+)"', h):
-        if u not in lijst:
-            lijst.append(u)
-    for i, u in enumerate(lijst, 1):
-        if "thijs-dortus.itch.io" in u:
-            return i, len(lijst), url, u.rsplit("/", 1)[-1]
-    return 0, len(lijst), url, ""
-
-
 def plek_printables(term):
     q = {"query": "query($q:String!){ searchPrints2(query:$q, limit:100, offset:0){ totalCount items{ id user{ id } } } }",
          "variables": {"q": term}}
@@ -323,7 +310,7 @@ def plek_blender(term):
 
 
 def zoekplek():
-    for winkel, termen, f in (("itch.io", ZOEK_ITCH, plek_itch), ("Printables", ZOEK_PRINTABLES, plek_printables),
+    for winkel, termen, f in (("Printables", ZOEK_PRINTABLES, plek_printables),
                               ("Gumroad Discover", ZOEK_GUMROAD, plek_gumroad), ("Blender", ZOEK_BLENDER, plek_blender)):
         for t in termen:
             plek, n, url, toel = f(t)
@@ -519,6 +506,8 @@ def schrijf(droog):
                 w = f"onbekend ({m['toel']})"
             toel = "" if m["waarde"] is None else m["toel"]
             r.append(f"| {m['onderwerp']} | {w} | {vs(m) or '-'} | {m['wanneer']} | {m['label']} | {m['bron']} | {toel} |")
+        if g in NIET_MEER:
+            r += ["", NIET_MEER[g]]
     r += ["", "Plek: 1 is bovenaan; lager is beter. GEZIEN = op het meetmoment zelf met curl gezien op de bron. "
           "onbekend = kon niet zonder sleutel of de pagina weigerde; de reden staat erbij.", ""]
     tekst = "\n".join(r).replace("—", ",")

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D92-20261224T053813",
+   "namespace": "dortus",
+   "value": "Test die op data uit de repo leunt faalt in een kopie zonder organisatie/scorebord-data.csv; draai meters-toetsen in de hele repo",
+   "tags": [
+    "D92"
+   ],
+   "createdAt": 1798090694056,
+   "updatedAt": 1798090694056
+  }
+ ]
+}

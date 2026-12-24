@@ -127,6 +127,26 @@ class Meten(unittest.TestCase):
         self.assertEqual([d["datum"] for d in dagen], ["2026-12-19", "2026-12-20"])
         self.assertEqual(land[0], klaar[0])
 
+    def sessies(self, nep, oud):
+        noten = []
+        with patch.dict(os.environ, AMAMI_API_KEY="nep"), patch.object(bronnen, "site_id", lambda: "x"), \
+                patch.object(echt.amami, "amami_get", lambda pad, p, s: nep(pad.split("/")[-1], p)):
+            return {r["datum"]: r for r in echt.meet_sessies(oud, noten, vandaag=dt.date(2026, 12, 24))}, noten
+
+    def test_alle_dagen_krijgen_in_een_run_de_methode_sessie(self):  # D92: 20 tot en met 22 dec bleven op "land" staan
+        nep = NepAmami(BEZOEK)
+        oud = [dict(datum="2026-12-18", methode="sessie"), dict(datum="2026-12-22", methode="land")]
+        dagen, noten = self.sessies(nep, oud)
+        self.assertEqual({d: r["methode"] for d, r in dagen.items()}, {f"2026-12-{x}": "sessie" for x in range(18, 24)})
+        self.assertEqual((dagen["2026-12-22"]["echt_onder"], dagen["2026-12-22"]["echt_boven"]), (2, 4))
+        self.assertEqual((noten, len(nep.vragen)), ([], 10))  # vijf dagen, twee vragen per dag
+
+    def test_weigert_amami_dan_blijft_de_oude_dag(self):
+        nep = NepAmami(BEZOEK, sessies=False)
+        oud = [dict(datum="2026-12-22", methode="land")]
+        dagen, noten = self.sessies(nep, oud)
+        self.assertEqual((list(dagen.values()), len(noten), len(nep.vragen)), (oud, 1, 1))
+
     def test_zonder_sleutel_blijft_alles_staan(self):
         with patch.dict(os.environ, AMAMI_API_KEY=""):
             self.assertEqual(echt.meet([1], [2], []), ([1], [2]))
@@ -157,6 +177,11 @@ class OudeDagen(unittest.TestCase):
     def test_dag_zonder_land_is_eerlijk(self):
         r = self.dagen["2026-12-15"]
         self.assertEqual((r["methode"], r["echt_onder"], r["echt_boven"]), ("geen land", 10, 40))
+
+    def test_gemeten_dag_verdwijnt_niet_zonder_scorebord(self):  # D92: KeyError 2026-12-15 in een kopie van de repo
+        land = [r for r in echt.lees(echt.LAND) if r["datum"] <= "2026-12-22"]
+        dagen = {r["datum"]: r for r in echt.oude_dagen(land, [], *echt.uit_scorebord("bestaat-niet.csv"))}
+        self.assertEqual(dagen["2026-12-15"], self.dagen["2026-12-15"])
 
     def test_gemeten_sessiedag_wordt_niet_overschreven(self):
         s = dict(datum="2026-12-14", bezoekers=1, methode="sessie")

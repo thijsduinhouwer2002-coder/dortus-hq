@@ -162,16 +162,8 @@ class Onbekend(Exception):
 # ------------------------------------------------------------------ per winkel: lijst [(id_of_url, titel)] in volgorde
 
 def zoek_itch(term):
-    url = "https://itch.io/search?q=" + urllib.parse.quote_plus(term)
-    for poging in range(2):  # itch geeft af en toe een lege pagina (gezien 8 dec); dan één keer opnieuw
-        h, code = curl(url)
-        if not h:
-            raise Onbekend(f"pagina niet leesbaar ({code})")
-        lijst = [(u, html.unescape(t)) for u, t in re.findall(r'class="title game_link"[^>]*href="([^"]+)"[^>]*>([^<]*)<', h)]
-        if lijst:
-            break
-        time.sleep(10)
-    return url, uniek(lijst)
+    """Vraagt niets op: itch.io verbiedt automaten op /search in robots.txt (GEZIEN 24 dec 2026)."""
+    raise Onbekend("wordt sinds 24 dec niet meer gemeten: robots.txt van itch.io verbiedt /search")
 
 
 def zoek_gumroad(term):

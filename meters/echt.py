@@ -143,7 +143,9 @@ def bewezen_bezoek(verwijzers):
 
 
 def uit_scorebord(bestand=SCOREBORD):
-    """({dag: bezoekers}, {dag: {verwijzer: bezoeken}}) uit de cijfers die scorebord.py bewaart."""
+    """({dag: bezoekers}, {dag: {verwijzer: bezoeken}}) uit de cijfers die scorebord.py bewaart.
+    Een dag die daar niet (meer) in staat, bijvoorbeeld omdat het bestand ontbreekt, komt uit echt.csv: een gemeten
+    dag mag nooit stil verdwijnen (D92, KeyError 2026-12-15 in een kopie zonder scorebord-data.csv)."""
     totaal, verwijzers = {}, {}
     for r in lees(bestand):
         if r["platform"] != "dortus.com":
@@ -152,6 +154,10 @@ def uit_scorebord(bestand=SCOREBORD):
             totaal[r["datum"]] = heel(r["waarde"])
         elif r["product"].startswith("verwijzer "):
             verwijzers.setdefault(r["datum"], {})[r["product"][len("verwijzer "):]] = heel(r["waarde"])
+    for r in lees(ECHT):
+        if r["datum"] not in totaal and r["methode"] != "sessie":
+            totaal[r["datum"]] = heel(r["bezoekers"])
+            verwijzers.setdefault(r["datum"], {"(eerder gemeten)": heel(r["echt_onder"])})
     return totaal, verwijzers
 
 
@@ -230,18 +236,35 @@ def meet_dag(datum, vraag, noten):
     return rijen, met_grenzen(datum, sum(landen.values()), bakken_landen(landen), bewezen_bezoek(verwijzers), "land")
 
 
-def meet(land_rijen, echt_rijen, noten, vandaag=None):
-    """Vult de hele dagen aan die nog geen cijfers per pagina hebben, de oudste eerst."""
+def amami_klaar(noten):
+    """(sleutel, website-id, module bronnen) of None met een noot erbij."""
     sleutel = os.environ.get("AMAMI_API_KEY", "").strip()
     if not sleutel:
         noten.append("Geen AMAMI_API_KEY: alleen de dagen die al in land.csv staan.")
-        return land_rijen, echt_rijen
+        return None
     import bronnen
     site = bronnen.site_id()
     if not site:
         noten.append("Website-id niet gevonden op dortus.com, niets nieuws gemeten.")
+        return None
+    return sleutel, site, bronnen
+
+
+def vraag_van(dag, klaar):
+    """Functie die Amami iets vraagt over deze ene dag (Amsterdamse tijd)."""
+    sleutel, site, bronnen = klaar
+    begin = dt.datetime.combine(dag, dt.time(0), bronnen.TZ)
+    eind = dt.datetime.combine(dag + dt.timedelta(days=1), dt.time(0), bronnen.TZ)
+    bereik = {"startAt": int(begin.timestamp() * 1000), "endAt": int(eind.timestamp() * 1000) - 1}
+    return lambda pad, p: amami.amami_get(f"/websites/{site}/{pad}", dict(bereik, **p), sleutel)
+
+
+def meet(land_rijen, echt_rijen, noten, vandaag=None):
+    """Vult de hele dagen aan die nog geen cijfers per pagina hebben, de oudste eerst."""
+    toegang = amami_klaar(noten)
+    if not toegang:
         return land_rijen, echt_rijen
-    vandaag = vandaag or dt.datetime.now(bronnen.TZ).date()
+    vandaag = vandaag or dt.datetime.now(toegang[2].TZ).date()
     klaar = {r["datum"] for r in land_rijen if r["soort"] == "pagina"}
     gedaan = 0
     for terug in range(amami.AMAMI_DAGEN, 0, -1):
@@ -251,16 +274,46 @@ def meet(land_rijen, echt_rijen, noten, vandaag=None):
             continue
         if gedaan == DAGEN_PER_RUN:
             break
-        begin = dt.datetime.combine(dag, dt.time(0), bronnen.TZ)
-        eind = dt.datetime.combine(dag + dt.timedelta(days=1), dt.time(0), bronnen.TZ)
-        bereik = {"startAt": int(begin.timestamp() * 1000), "endAt": int(eind.timestamp() * 1000) - 1}
-        uit = meet_dag(d, lambda pad, p: amami.amami_get(f"/websites/{site}/{pad}", dict(bereik, **p), sleutel), noten)
+        uit = meet_dag(d, vraag_van(dag, toegang), noten)
         if uit is None:  # Amami weigert: volgende run opnieuw, niet zes keer achter elkaar
             break
         gedaan += 1
         land_rijen = [r for r in land_rijen if r["datum"] != d] + uit[0]
-        echt_rijen = [r for r in echt_rijen if r["datum"] != d] + [uit[1]]
+        if uit[1]["methode"] == "sessie" or not any(r["datum"] == d and r["methode"] == "sessie" for r in echt_rijen):
+            echt_rijen = [r for r in echt_rijen if r["datum"] != d] + [uit[1]]
     return land_rijen, echt_rijen
+
+
+def meet_sessies(echt_rijen, noten, vandaag=None):
+    """De vier bakken per sessie voor elke hele dag die Amami nog heeft. Kost een of twee vragen per dag, dus alle dagen in
+    een run; de cijfers per pagina (tot 25 vragen per dag) blijven bij meet(). Zonder dit bleven de nieuwste dagen,
+    die iedereen leest, dagenlang op de grove methode "land" staan (D92, run 51497854710)."""
+    toegang = amami_klaar([])  # de noot staat er al door meet()
+    if not toegang:
+        return echt_rijen
+    vandaag = vandaag or dt.datetime.now(toegang[2].TZ).date()
+    klaar = {r["datum"] for r in echt_rijen if r["methode"] == "sessie"}
+    for terug in range(amami.AMAMI_DAGEN, 0, -1):
+        dag = vandaag - dt.timedelta(days=terug)
+        d = dag.isoformat()
+        if d in klaar:
+            continue
+        vraag = vraag_van(dag, toegang)
+        sessies = haal_sessies(vraag)
+        verwijzers = per_land(vraag, soort="referrer") if sessies else None
+        if not sessies or verwijzers is None:
+            noten.append(f"{d}: geen sessies van Amami gekregen, deze dag houdt de methode \"land\".")
+            if sessies is None:  # Amami weigert: volgende run opnieuw
+                break
+            continue
+        per = {}
+        for x, n in verwijzers.items():
+            if x:
+                naam = naam_schoon(amami.verwijzer_van(x))
+                per[naam] = per.get(naam, 0) + n
+        echt_rijen = [r for r in echt_rijen if r["datum"] != d] + [
+            met_grenzen(d, len(sessies), bakken_sessies(sessies), bewezen_bezoek(per), "sessie")]
+    return echt_rijen
 
 
 def oude_dagen(land_rijen, echt_rijen, totaal, verwijzers):
@@ -345,6 +398,7 @@ def main():
     droog = "--droog" in sys.argv
     noten = []
     land_rijen, echt_rijen = meet(lees(LAND), lees(ECHT), noten)
+    echt_rijen = meet_sessies(echt_rijen, noten)
     echt_rijen = oude_dagen(land_rijen, echt_rijen, *uit_scorebord())
     md = maak_md(land_rijen, echt_rijen, noten)
     if droog:
