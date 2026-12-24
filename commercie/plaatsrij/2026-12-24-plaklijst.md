@@ -3,7 +3,7 @@ Voor de HP-chat. **Dit is de enige lijst.** Hij vervangt de plakteksten in `2026
 
 87 tekstvelden op 13 pagina's, in volgorde van belang. Elke oude tekst is op 24 dec rond 02:10 NL letterlijk teruggevonden op de echte pagina. Vind je hem niet meer, dan heeft iemand de pagina gewijzigd: stop en meld het.
 
-**Keuring:** GOED. Twee aparte keurders, 24 dec, laatste rond 02:20 NL. De eerste vond acht punten, die zijn verwerkt. De tweede las de hele lijst opnieuw en vond niets dat nog moet. De vijf nieuwe velden over modellen zonder skelet (1.14, 2.6, 2.7, 3.5, 4.6) en 1.6 zijn daarna apart gekeurd: GOED, na één ronde verbeteren.
+**Keuring:** GOED. Twee aparte keurders, 24 dec, laatste rond 02:20 NL. De eerste vond acht punten, die zijn verwerkt. De tweede las de hele lijst opnieuw en vond niets dat nog moet. De vijf nieuwe velden over modellen zonder skelet (1.14, 2.6, 2.7, 3.5, 4.6) en 1.6 zijn daarna apart gekeurd: GOED, na één ronde verbeteren. Daarna is de uitslag van een klant uit alle nieuwe teksten gehaald, want daar is geen toestemming voor gevonden. In plaats daarvan staan er twee testfiguren, met de zin die al op dortus.com staat. De Japanse vertaling daarvan (4.2) is niet apart gekeurd.
 
 ## Voor de HP-chat, eerst dit
 1. **Kijk welke zip van Click Cuts op Superhive staat.** De FAQ en de handleiding daar noemen nog `click_cuts-1.0.0.zip`, de andere winkels hebben 1.1.21. Is het echt 1.0.0: zet eerst 1.1.21 erin, dan pas deel 11.
@@ -43,7 +43,7 @@ Pro reads the rig and places the joints in one click. On one VRoid sample avatar
 
 **Nieuw:**
 ```
-Pro reads the rig and places the joints in one click. It tries nine joints. How many it places depends a lot on your model. On one VRoid sample avatar it placed all 9. On six other VRoid characters, all with clothes, it placed 8, 6, 3, 3, 2 and 0. On our test figure with a Mixamo rig it placed 7 and skipped both hips. On one buyer's own Mixamo model, Pro 1.2.24 placed 4 of 9: both elbows and both knees. Send us your character first and we'll show you what you get, free.
+Pro reads the rig and places the joints in one click. It tries nine joints. How many it places depends a lot on your model. On one VRoid sample avatar it placed all 9. On six other VRoid characters, all with clothes, it placed 8, 6, 3, 3, 2 and 0. On our test figure with a Mixamo rig it placed 7 and skipped both hips. Two stocky game figures got 3 and 2. Send us your character first and we'll show you what you get, free.
 ```
 
 **Waarom:** De grootste overdrijving: 9 en 8 klinken als de ondergrens, en dat is het niet. Het getal van de koper was juist te laag.
@@ -220,7 +220,7 @@ Pro reads the rig and places the joints in one click. On one VRoid sample avatar
 
 **Nieuw:**
 ```
-Pro reads the rig and places the joints in one click. It tries nine joints. How many it places depends a lot on your model. On one VRoid sample avatar it placed all 9. On six other VRoid characters, all with clothes, it placed 8, 6, 3, 3, 2 and 0. On our test figure with a Mixamo rig it placed 7 and skipped both hips. On one buyer's own Mixamo model, Pro 1.2.24 placed 4 of 9: both elbows and both knees. Send us your character first and we'll show you what you get, free.
+Pro reads the rig and places the joints in one click. It tries nine joints. How many it places depends a lot on your model. On one VRoid sample avatar it placed all 9. On six other VRoid characters, all with clothes, it placed 8, 6, 3, 3, 2 and 0. On our test figure with a Mixamo rig it placed 7 and skipped both hips. Two stocky game figures got 3 and 2. Send us your character first and we'll show you what you get, free.
 ```
 
 **Waarom:** Zelfde zin als op Gumroad.
@@ -234,7 +234,7 @@ Results differ per model: on the VRoid sample avatar Pro placed 9 of 9 joints in
 
 **Nieuw:**
 ```
-Results differ a lot per model. Pro tries nine joints. On one VRoid sample avatar it placed all 9. On six other VRoid characters, all with clothes, it placed 8, 6, 3, 3, 2 and 0. On our test figure with a Mixamo rig it placed 7 and skipped both hips. On one buyer's own Mixamo model, Pro 1.2.24 placed 4 of 9: both elbows and both knees.
+Results differ a lot per model. Pro tries nine joints. On one VRoid sample avatar it placed all 9. On six other VRoid characters, all with clothes, it placed 8, 6, 3, 3, 2 and 0. On our test figure with a Mixamo rig it placed 7 and skipped both hips. Two stocky game figures got 3 and 2.
 ```
 
 **Waarom:** Zelfde fout, tweede plek. Stond nog in geen enkel voorstel.
@@ -321,7 +321,7 @@ Pro reads the rig and places the joints in one click. On one VRoid sample avatar
 
 **Nieuw:**
 ```
-Pro reads the rig and places the joints in one click. It tries nine joints. How many it places depends a lot on your model. On one VRoid sample avatar it placed all 9. On six other VRoid characters, all with clothes, it placed 8, 6, 3, 3, 2 and 0. On our test figure with a Mixamo rig it placed 7 and skipped both hips. On one buyer's own Mixamo model, Pro 1.2.24 placed 4 of 9: both elbows and both knees. Send us your character first and we'll show you what you get, free.
+Pro reads the rig and places the joints in one click. It tries nine joints. How many it places depends a lot on your model. On one VRoid sample avatar it placed all 9. On six other VRoid characters, all with clothes, it placed 8, 6, 3, 3, 2 and 0. On our test figure with a Mixamo rig it placed 7 and skipped both hips. Two stocky game figures got 3 and 2. Send us your character first and we'll show you what you get, free.
 ```
 
 **Waarom:** Zelfde zin als op Gumroad. itch stond nog in geen enkel voorstel van vannacht.
@@ -409,10 +409,10 @@ Pro は最大9か所に関節を入れます。入る数はモデルによって
 
 **Nieuw:**
 ```
-・結果はキャラクターごとに大きく違います。VRoidのサンプルアバター1体では9か所すべて、服を着たほかの6体では8、6、3、3、2、0か所でした。Mixamo リグのテスト用フィギュアでは7か所、ある購入者の方の Mixamo モデルでは両ひじと両ひざの4か所でした。
+・結果はキャラクターごとに大きく違います。VRoidのサンプルアバター1体では9か所すべて、服を着たほかの6体では8、6、3、3、2、0か所でした。Mixamo リグのテスト用フィギュアでは7か所、ずんぐりしたゲームキャラクター2体では3か所と2か所でした。
 ```
 
-**Waarom:** NL: 9 bij het voorbeeld, 8, 6, 3, 3, 2, 0 bij zes andere met kleding, 4 bij de koper.
+**Waarom:** NL: 9 bij het voorbeeld, 8, 6, 3, 3, 2, 0 bij zes andere met kleding, 3 en 2 bij twee gedrongen spelfiguren.
 
 ### 4.3 Punt "Make figurine" weghalen
 
@@ -479,7 +479,7 @@ On one VRoid sample avatar (30 cm, Blender 5.3) Pro placed 9 of 9 joints, on ano
 
 **Nieuw:**
 ```
-Pro tries nine joints. On one VRoid sample avatar it placed all 9. On six other VRoid characters, all with clothes, it placed 8, 6, 3, 3, 2 and 0. On one buyer's own Mixamo model, Pro 1.2.24 placed 4 of 9: both elbows and both knees.
+Pro tries nine joints. On one VRoid sample avatar it placed all 9. On six other VRoid characters, all with clothes, it placed 8, 6, 3, 3, 2 and 0. Two stocky game figures got 3 and 2.
 ```
 
 **Waarom:** Zelfde zin als bij Pro. De zin erna ("Some joints may be skipped ...") blijft.
@@ -890,7 +890,7 @@ on one VRoid sample avatar (30 cm, Blender 5.3) it placed 9 of 9 joints, on anot
 
 **Nieuw:**
 ```
-it tries nine joints. On one VRoid sample avatar it placed all 9. On six other VRoid characters, all with clothes, it placed 8, 6, 3, 3, 2 and 0. On one buyer's own Mixamo model, Pro 1.2.24 placed 4 of 9: both elbows and both knees.
+it tries nine joints. On one VRoid sample avatar it placed all 9. On six other VRoid characters, all with clothes, it placed 8, 6, 3, 3, 2 and 0. Two stocky game figures got 3 and 2.
 ```
 
 **Waarom:** Zelfde zin als bij Pro.
