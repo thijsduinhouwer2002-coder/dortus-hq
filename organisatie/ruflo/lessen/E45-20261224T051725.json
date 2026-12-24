@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E45-20261224T051725",
+   "namespace": "dortus",
+   "value": "Click Bind: drie bindwijzen proberen en de kleinste rek in de proefhouding houden gaf 57 van 98 bruikbaar tegen 45 voor 0.2.4 alleen; eerst met 0.3 herrekenen en op 20 nieuwe figuren toetsen",
+   "tags": [
+    "E45"
+   ],
+   "createdAt": 1798089446177,
+   "updatedAt": 1798089446177
+  }
+ ]
+}
