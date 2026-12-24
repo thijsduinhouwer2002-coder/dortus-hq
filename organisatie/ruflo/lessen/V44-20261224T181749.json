@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V44-20261224T181749",
+   "namespace": "dortus",
+   "value": "Mails keuren: zoek in eigen posts en voorwaarden naar AI-weigering voor je schrijft, en laat accounts met het label !no-unauthenticated weg",
+   "tags": [
+    "V44"
+   ],
+   "createdAt": 1798136269552,
+   "updatedAt": 1798136269552
+  }
+ ]
+}

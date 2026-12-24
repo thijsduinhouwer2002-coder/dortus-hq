@@ -577,3 +577,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 24 dec 17:41 NL Gestart: V43 (Pro demo beter zichtbaar waar gratis gebruikers vastlopen, 19:15, zuinig). V40 loopt. Weektegoed 45% GEZIEN 17:40.
 - 24 dec 17:52 NL V43 klaar en geplaatst (B en C; A wacht tot de proef op /free/ om is, 20 jan). V40 loopt.
 - 24 dec 19:12 NL VERKOOP Superhive 19:09 ($13,30). V40 klaar: 17 kopersmails; V44 keurt (21:00), wie geen AI wil wordt niet benaderd.
+- 24 dec 19:21 NL V44 klaar en verwerkt. Geen agents meer actief. Les: figurenverkopers zijn vaak tegen AI; zoek kopers eerder via winkels (Superhive, BlendKit) dan via koude mail.
