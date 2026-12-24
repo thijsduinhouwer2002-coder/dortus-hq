@@ -58,3 +58,4 @@
 - 21 dec 21:52 NL N4: titelvoorstel Gumroad Pro "Click Joints Pro (Blender add-on): your VRoid character as a poseable 3D print" klaar om te plaatsen: organisatie/codex/team/rollen-2112/n4-2112.md sectie Titel, gekeurd door aparte keurder (nakeuring 8/8/8); nog één blik Daan of Lotte
 - 21 dec 21:53 NL N2: Superhive Click Joints Pro excerpt (sectie 10) klaar om te plaatsen: organisatie/codex/team/rollen-2112/n2-2112.md sectie 10, gekeurd door Claude-keurder (los van de maker)
 - 21 dec 22:03 NL N2: Superhive Click Joints Pro categorie (sectie 11) klaar om in te stellen, eerst nulmeting (a): organisatie/codex/team/rollen-2112/n2-2112.md sectie 11, gekeurd door Claude-keurder (los van de maker)
+- 24 dec 19:26 NL Vier zoekgidsen live, gekeurd door twee aparte keurders. Graag opname aanvragen in Search Console en vier punten nalopen: commercie/vindbaar/2026-12-24-zoekgidsen.md
