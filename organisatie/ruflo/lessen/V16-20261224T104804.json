@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V16-20261224T104804",
+   "namespace": "dortus",
+   "value": "Kijk bij een partner die al verkocht eerst op zijn eigen site: daar stond een catalogus die ons rapport van 22 dec miste",
+   "tags": [
+    "V16"
+   ],
+   "createdAt": 1798109284736,
+   "updatedAt": 1798109284736
+  }
+ ]
+}

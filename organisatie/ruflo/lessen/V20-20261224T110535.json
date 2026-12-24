@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V20-20261224T110535",
+   "namespace": "dortus",
+   "value": "Zoek eerst een bestaande e2e-toets voor je een kopersreis opnieuw schrijft: toetsen_reis_vroid.py deed de partnerstappen al",
+   "tags": [
+    "V20"
+   ],
+   "createdAt": 1798110336520,
+   "updatedAt": 1798110336520
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V14-20261224T104551",
+   "namespace": "dortus",
+   "value": "Herinneringen: YouTube-land via curl op /about corrigeert gokken in kaarten (een VS bleek India, een Taiwan bleek Canada); van 57 eerste mails 14-18 dec bleven er 27 over na EU, VK, antwoorden en onbekend land",
+   "tags": [
+    "V14"
+   ],
+   "createdAt": 1798109151734,
+   "updatedAt": 1798109151734
+  }
+ ]
+}

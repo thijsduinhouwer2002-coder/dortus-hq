@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V19-20261224T110158",
+   "namespace": "dortus",
+   "value": "Japanse menunamen van Blender haal je uit locale/ja/LC_MESSAGES/blender.mo met Python gettext; naam van het Armature-object blijft Engels",
+   "tags": [
+    "V19"
+   ],
+   "createdAt": 1798110120246,
+   "updatedAt": 1798110120246
+  }
+ ]
+}
