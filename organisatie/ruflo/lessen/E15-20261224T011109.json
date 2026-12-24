@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E15-20261224T011109",
+   "namespace": "dortus",
+   "value": "Keuring van een gratis Click Joints-PR: vergelijk altijd ook main met de laatst uitgebrachte zip; main had een ongekeurde Make watertight-wijziging die stil mee zou gaan",
+   "tags": [
+    "E15"
+   ],
+   "createdAt": 1798074670160,
+   "updatedAt": 1798074670160
+  }
+ ]
+}

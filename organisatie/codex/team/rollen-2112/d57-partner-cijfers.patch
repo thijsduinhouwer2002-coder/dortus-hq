@@ -1,0 +1,13 @@
+diff --git a/partners/index.html b/partners/index.html
+index d864315..4498060 100644
+--- a/partners/index.html
++++ b/partners/index.html
+@@ -174,7 +174,7 @@
+         <div>
+           <h3>Please don&rsquo;t promise</h3>
+           <ul>
+-            <li><strong>That it works on every character.</strong> Pro can skip joints. It placed 9 of 9 on one VRoid sample avatar and 7 of 9 on our Mixamo test figure.</li>
++            <li><strong>That it works on every character.</strong> Pro can skip joints. It placed 9 of 9 on one VRoid sample avatar. On six others, all with clothes, it placed 8, 6, 3, 3, 2 and 0. On our Mixamo test figure it placed 7 of 9.</li>
+             <li><strong>That the printed joints will fit right away.</strong> That depends on the printer and the material, so viewers should print one joint first.</li>
+             <li><strong>That our pictures show a print.</strong> They are renders. Printed one yourself? Show that.</li>
+             <li><strong>That any avatar may be printed or sold.</strong> The avatar&rsquo;s own licence decides that.</li>

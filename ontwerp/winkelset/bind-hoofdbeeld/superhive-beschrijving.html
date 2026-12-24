@@ -1,34 +1,42 @@
-<p><strong>Raise the arm. Keep the hand.</strong></p>
-<p>You raise the arm bone, and the arm stays put or the hand tears apart. Click Bind is a Blender add-on for characters that Automatic Weights cannot handle. Select your meshes and the rig you already have, click <strong>Bind to rig</strong>, and start posing. It works offline.</p>
-<p><em>Main image: the same low-poly character, rig and pose in Blender. Left: loose parts separated, then Automatic Weights. Right: Click Bind. Only the background was colored.</em></p>
+<p><strong>Blender says "Bone Heat Weighting: failed to find solution for one or more bones", or the arm moves and the hand tears apart?</strong></p>
+<p>Try one click before you paint by hand. Click Bind is a Blender add-on that tries another way to bind your character to the rig it already has. Select your meshes and the rig, click <strong>Bind to rig</strong>, read the report and pose. It works offline.</p>
+<p><em>Main image: one character that bound well, with the same rig and pose in Blender both times. Left: loose parts separated without merging doubles first, then Automatic Weights. Right: Click Bind. We used this character while building the add-on, so do not expect this on every model. Only the background was colored.</em></p>
 <h3>Why not just do it for free?</h3>
-<p>Try that first. Separate the loose parts, parent again with Automatic Weights, and pose an arm and a knee. If it looks right, you do not need Click Bind. The steps are in the FAQ.</p>
-<p>Here is what we measured when it does not look right:</p>
+<p>Try that first. There are three free routes:</p>
 <ul>
-<li><strong>Three low-poly KayKit characters made of loose, rigid parts.</strong> Of every 100 points that should move, 38 to 99 ended up out of place with Automatic Weights, and 73 to 91 after separating the loose parts first. With Click Bind it was 0 to 2.</li>
-<li><strong>Two VRoid sample avatars.</strong> The gap is smaller: 18 to 19 out of place after separating the loose parts, 13 to 14 with Click Bind.</li>
-<li><strong>All 20 characters we compared.</strong> Against the better of those two free routes, Click Bind came out ahead on 11, level on 5 and behind on 4. On the ten characters we had never tried before, it was 3, 4 and 3. On three of the 20 it stretched a part far out of shape; the report warned about all three. One game soldier was not done after 15 minutes, so we stopped it.</li>
+<li>Merge doubles, separate the loose parts and parent again with Automatic Weights. The steps are in the FAQ.</li>
+<li>Make a voxel copy of your character, weight that, and transfer the weights to the original.</li>
+<li>Use the free add-on Surface Heat Diffuse Skinning.</li>
 </ul>
-<p>That was one pose per character: an arm up, a thigh forward, a knee bent. We counted a point as out of place when it was more than 2% of the character's height from where the original weights put it. We did not include the free voxel remesh route or other add-ons.</p>
+<p>Pose an arm and a knee. If it looks right, you do not need Click Bind. What you pay for is one button and a report, not a closer match than the free routes.</p>
+<h3>What we measured on 98 characters</h3>
+<p>We removed the weights from 98 rigged characters from 69 makers, bound each one again in Blender 5.3 and compared one pose with the original weights.</p>
+<ul>
+<li><strong>A usable start:</strong> 45 of 98 with Click Bind, 40 with a voxel copy, 30 with Surface Heat and 8 with Automatic Weights. So with Click Bind, more than half still needed too much work.</li>
+<li><strong>Closer to the original weights:</strong> against Surface Heat, Click Bind came closer on 44, about even on 5 and further off on 49. Against the voxel copy it was 31, 34 and 33. Against Automatic Weights it was 81, 9 and 8.</li>
+<li><strong>Where it failed:</strong> on five characters, two of them VRoid avatars, Click Bind left 90% or more of the vertices without a weight. The report shows how many are left.</li>
+</ul>
+<p>A usable start means: at most 1% of the vertices without a weight, at most 25% of the vertices that should move more than 2% of the character's height away from where they should be, and no edge stretched by more than 10% of the character's height beyond the original. A script made the voxel copies. We built Surface Heat from its public source code and did not try the ready-made download.</p>
 <h3>$14.99 once. Not usable on your character? Full refund within 30 days.</h3>
 <p>Message us through Superhive within 30 days and we will approve a full refund. No subscription.</p>
-<h3>Three steps to a character that moves</h3>
+<h3>Three steps to your first pose</h3>
 <ol>
 <li>Select your meshes and the armature, in Object Mode. Save a copy of your file first.</li>
-<li>Click <strong>Bind to rig</strong>. In our tests it usually took under a minute; one detailed character took two.</li>
+<li>Click <strong>Bind to rig</strong>. On our laptop it usually took under a minute.</li>
 <li>Pose. Read the report, then try the pose that gave you trouble.</li>
 </ol>
 <h3>What the button does for you</h3>
 <ul>
-<li><strong>Loose parts stay whole.</strong> Arms, tunic or helmet as separate pieces? Each piece keeps to its own bones.</li>
-<li><strong>Layers do not block the weights.</strong> Click Bind builds a temporary closed surface around your character, lets Blender weight that, and moves the weights back to your own meshes.</li>
+<li><strong>The voxel copy, in one click.</strong> Click Bind builds a temporary closed surface around your character, lets Blender weight that, and moves the weights back to your own meshes.</li>
+<li><strong>Loose parts.</strong> Arms, tunic or helmet as separate pieces? Click Bind tries to keep each piece with its own bones. It does not always pick the right bone.</li>
 <li><strong>Control bones stay out.</strong> IK targets and weapon slots that it recognizes get no weight. You can add them back in the panel.</li>
 <li><strong>A report every time.</strong> It shows how many vertices have no weight and which bones got nothing, and warns you where a part stretches far. It does not catch every pinch, so try a knee bend yourself.</li>
 </ul>
 <h3>Is it right for your character?</h3>
 <ul>
-<li><strong>Best fit:</strong> low-poly characters built from separate rigid parts, like the KayKit ones we tested. Other kits can turn out differently.</li>
-<li><strong>Good fit:</strong> VRoid avatars with layered clothing that give you "Bone Heat Weighting: failed to find solution for one or more bones". Arms and fingers followed the rig. With the knee bent about 80 degrees, the leg pinched just above the knee and the shoe stretched out of shape, so expect some weight painting there.</li>
+<li><strong>Best odds:</strong> characters with one smooth skin. 9 of 13 came out as a usable start.</li>
+<li><strong>About half:</strong> robots and characters built from separate hard parts, 22 of 46.</li>
+<li><strong>Expect more work:</strong> creatures (4 of 9), layered clothing (6 of 17) and VRoid or anime avatars (4 of 13). On the three VRoid samples where we bent the knee about 80 degrees, the leg pinched just above the knee and the shoe stretched out of shape.</li>
 <li><strong>Skip it</strong> if Automatic Weights already work, if you do not have a skeleton that lines up yet, or for scanned statues. Click Bind does not build the rig for you.</li>
 <li><strong>Blender:</strong> 4.2 or newer. We tested it on 4.2 LTS, 4.3 and 5.3.</li>
 </ul>

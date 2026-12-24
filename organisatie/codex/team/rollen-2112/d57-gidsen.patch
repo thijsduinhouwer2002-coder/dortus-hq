@@ -1,0 +1,418 @@
+diff --git a/ja/avatar/gids/vroid-figure-3d-print/index.html b/ja/avatar/gids/vroid-figure-3d-print/index.html
+index f505bbc8316ec4c634aae47ef7a14cf76158809e..6f766bc813e16674d2570dd084cdbf6dc00445ef 100644
+--- a/ja/avatar/gids/vroid-figure-3d-print/index.html
++++ b/ja/avatar/gids/vroid-figure-3d-print/index.html
+@@ -38,19 +38,19 @@
+     "@context": "https://schema.org",
+     "@type": "HowTo",
+     "name": "VRoidアバターをフィギュアにして3Dプリントする方法",
+-    "description": "VRoid StudioからVRMを書き出し、Blenderで開いてmm単位にし、髪やスカートに厚みをつけて閉じたメッシュにし、STLまたは3MFで書き出します。置物として、または関節のある可動フィギュアとして。",
++    "description": "VRoid StudioからVRMを書き出し、Blenderで開いてmm単位にし、髪やスカートに厚みをつけて閉じたメッシュにし、STLで書き出します。置物として、または関節のある可動フィギュアとして。",
+     "tool": [
+       { "@type": "HowToTool", "name": "VRoid Studio" },
+       { "@type": "HowToTool", "name": "Blender 4.2以降" },
+-      { "@type": "HowToTool", "name": "Click Joints Pro（Blenderアドオン、可動フィギュアの場合）" }
++      { "@type": "HowToTool", "name": "Click Joints（Blenderアドオン、無料版とPro）" }
+     ],
+     "step": [
+       { "@type": "HowToStep", "name": "利用規約を確認する", "text": "そのアバターを自分用にプリントしてよいか確認します。" },
+       { "@type": "HowToStep", "name": "VRMを書き出す", "text": "VRoid StudioでVRMとして書き出します。ポリゴン数は高めにします。" },
+-      { "@type": "HowToStep", "name": "Blenderで開く", "text": "VRMアドオンで読み込むか、拡張子を.glbに変えてglTFインポーターで開きます。" },
+-      { "@type": "HowToStep", "name": "mm単位にする", "text": "Unit Scaleを0.001、LengthをMillimetersにして、高さを約300 mmにします。" },
++      { "@type": "HowToStep", "name": "Blenderで開く", "text": "拡張子を.glbに変え、ファイル > インポート > glTF 2.0（File > Import > glTF 2.0）で開きます。ボーンの方向（Bone Dir）はテンペランス（Temperance）にします。" },
++      { "@type": "HowToStep", "name": "mm単位にする", "text": "単位の倍率（Unit Scale）を0.001、長さ（Length）をミリメートル（Millimeters）にして、高さを約300 mmにします。" },
+       { "@type": "HowToStep", "name": "プリントできる形にする", "text": "髪とスカートに厚みをつけ、パーツを結合して閉じたメッシュにします。" },
+-      { "@type": "HowToStep", "name": "書き出す", "text": "STLまたは3MF（mm単位）で書き出します。" }
++      { "@type": "HowToStep", "name": "書き出す", "text": "STL（mm単位）で書き出します。" }
+     ],
+     "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+     "inLanguage": "ja"
+@@ -79,8 +79,10 @@
+         <div class="head">
+           <p class="eyebrow">ガイド &middot; VRoid と Blender で3Dプリント</p>
+           <h1 style="margin-bottom: 0.9rem">VRoidアバターをフィギュアにして3Dプリントする方法</h1>
+-          <p class="lede">VRoid Studioで作ったアバターを、机の上に置けるフィギュアにしたい。このページでは、VRMの書き出しから、Blender（無料）での準備、3Dプリント用のファイルを作るまでを順番に説明します。置物としてプリントする方法と、ポーズを変えられる可動フィギュアにする方法の両方です。</p>
+-          <p class="free-kit-line" style="margin-top:0.8rem"><a href="/ja/avatar/free-kit/" data-umami-event="gratis-kit-link" data-umami-event-pagina="ja-gids">VRoidサンプルアバターの無料プリントキット</a>もあります（CC0、10パーツ・9関節）。</p>
++          <p class="lede">VRoid Studioで作ったアバターを、机の上に置けるフィギュアにしたい。このページでは、VRMの書き出しから、Blender（無料）での準備、3Dプリント用のファイルを作るまでを順番に説明します。置物（ポーズを固定したフィギュア）としてプリントする方法と、ポーズを変えられる可動フィギュアにする方法の両方です。</p>
++          <p style="margin-top:0.8rem"><strong>まずは無料で：</strong><a href="https://dortus.booth.pm/items/9296940?utm_source=dortus-gids-ja-vroid-boven&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-booth-gratis" data-umami-event-pagina="ja-gids-vroid-figure" data-umami-event-plek="boven">無料版 Click Joints（BOOTH、¥0）</a>を入れて、<a href="/ja/click-joints/free/" data-umami-event="naar-gratis-hulp" data-umami-event-pagina="ja-gids-vroid-figure" data-umami-event-plek="boven">サンプルキャラクターの両ひざに関節を入れてみましょう</a>（9つの手順）。</p>
++          <p style="margin-top:0.4rem">キャラクターがまだない方、Blenderがはじめての方は、<a href="/ja/click-joints/vroid/">VRoid Studioから始めるガイド</a>が分かりやすいです。</p>
++          <p class="free-kit-line" style="margin-top:0.4rem"><a href="/ja/avatar/free-kit/" data-umami-event="gratis-kit-link" data-umami-event-pagina="ja-gids">VRoidサンプルアバターの無料プリントキット</a>もあります（CC0、10パーツ・9関節）。</p>
+           <p style="margin-top:0.4rem">pixivFACTORYのVRoid向け3Dプリントサービスの終了後に、別の方法を探している方は<a href="/ja/avatar/gids/vroid-figure-after-pixivfactory/">こちら</a>。</p>
+         </div>
+       </div>
+@@ -90,40 +92,58 @@
+       <div class="wrap">
+         <div class="prose">
+ 
++          <p>Blenderのメニューは「日本語（English）」で書いています。Click Joints のパネルは英語表示なので、ボタン名は英語のままです。Blenderを日本語で使っている場合、<strong>Export STL</strong> など一部のボタンは日本語（STLをエクスポート）で表示されます。</p>
++
+           <h3 id="licence">はじめに：プリントしてよいか確認</h3>
+           <p>自分で作ったアバターなら、自分用にプリントできます。購入したアバターやテクスチャを使っている場合は、利用規約に「3Dプリント」や「グッズ化」についての記載があるか確認してください。書いていなければ、制作者に聞くのが確実です。自分のものではないアバターのプリントを販売してはいけません。</p>
+ 
+           <h3 id="export">手順1：VRMを書き出す</h3>
+-          <p>VRoid Studioでアバターを開き、VRMとして書き出します。書き出し画面でポリゴン数を減らせますが、プリントでは平らな面が目立つので、高めのままにしてください。</p>
++          <p>VRoid Studioでアバターを開き、右上のエクスポートアイコンから<strong>VRMエクスポート</strong>を選びます。書き出し画面でポリゴン数を減らせますが、プリントでは平らな面が目立つので、高めのままにしてください。</p>
+           <p>VRChatのアバターの場合は、VRChat からはファイルを取り出せません。元になった .vrm、.fbx、.blend を使います（<a href="/avatar/gids/vrchat-avatar-3d-print/">英語のガイド</a>）。</p>
+ 
+           <h3 id="import">手順2：Blenderで開く</h3>
+-          <p>Blender 4.2以降を使います（Click Joints Pro には4.5以降がおすすめ）。方法は2つあります。</p>
++          <p>Blender 4.2以降を使います（Click Joints Pro には4.5以降がおすすめ）。</p>
+           <ol>
+-            <li><strong>VRMアドオン（無料、Blender Extensions）</strong>を入れると、.vrm をそのまま読み込めます。</li>
+-            <li><strong>Blender標準のglTFインポーター。</strong>.vrm の中身は glTF です。拡張子を <em>.vrm</em> から <em>.glb</em> に変えてから、File、Import、glTF 2.0 で開きます。Bone Dir は「Temperance」にします。ボーンが正しい向きになり、あとで関節を入れるときに役立ちます。</li>
++            <li>ファイル名を <em>avatar.vrm</em> から <em>avatar.glb</em> に変えます。.vrm の中身は glTF なので、Blenderの標準機能で開けます。Windowsで「.vrm」の部分が見えないときは、先にエクスプローラーの <strong>表示 &gt; 表示 &gt; ファイル名拡張子</strong> をオンにします。</li>
++            <li>Blenderを開き、マウスを3Dビューの上に置いて <strong>A</strong> キー、<strong>Delete</strong> キーの順に押し、最初からある立方体などを消します。</li>
++            <li><strong>ファイル &gt; インポート &gt; glTF 2.0</strong>（File &gt; Import &gt; glTF 2.0）を選びます。画面の右側で <strong>ボーンの方向</strong>（Bone Dir）を <strong>テンペランス（平均的）</strong>（Temperance） にしてから、読み込みます。ボーンが正しい向きになり、あとで関節を入れるときに役立ちます。</li>
+           </ol>
++          <p>無料の VRMアドオン（Blender Extensions）を入れると、.vrm をそのまま読み込むこともできます。ただし、Click Joints ではまだテストしていません。</p>
+ 
+           <h3 id="scale">手順3：mm単位で大きさを決める</h3>
+-          <p>VRoidのアバターはメートル単位、実物大で読み込まれます。Sceneタブの Units で、<em>Unit Scale</em> を 0.001、<em>Length</em> を Millimeters にします。これで Blender の1単位が1 mmになり、STLファイルやスライサーと同じ単位になります。</p>
+-          <p>次に、N キーで <em>Dimensions</em> を見ながら、高さを約300 mmにします。最後に Ctrl A、Scale で大きさを確定します。アニメ調のアバターは腕や手首が細いので、小さくすると折れやすくなります。</p>
++          <p>VRoidのアバターは、実物大（約1.5 m）で読み込まれます。STLファイルやスライサーに合わせて、単位をmmに変え、高さを約300 mmにします。</p>
++          <ol>
++            <li>画面右側のプロパティで <strong>シーン</strong>（Scene）タブを開き、<strong>単位</strong>（Units）の <strong>単位の倍率</strong>（Unit Scale）を 0.001、<strong>長さ</strong>（Length）を <strong>ミリメートル</strong>（Millimeters）にします。高さの表示が約1.5 mmになりますが、これで正常です。</li>
++            <li>画面右上の一覧（アウトライナー）で、<strong>アーマチュア</strong>（Armature、骨組み）の行をクリックします。マウスを3Dビューの上に戻し、<strong>S</strong> キー、<strong>200</strong>、<strong>Enter</strong> キーの順に押します。</li>
++            <li>一覧でアーマチュアの左の ▶ をクリックして開き、体（Body）の行をクリックします。マウスを3Dビューの上に戻し、<strong>N</strong> キーの <strong>アイテム</strong>（Item）タブで、<strong>寸法</strong>（Dimensions）の Z が約300 mmになったか確認します。画面からはみ出したら、<strong>ビュー &gt; 選択をフレームイン</strong>（View &gt; Frame Selected）を選びます。</li>
++            <li><strong>A</strong> キーですべてを選び、<strong>オブジェクト &gt; 適用 &gt; スケール</strong>（Object &gt; Apply &gt; Scale、Ctrl + A）で大きさを確定します。これを忘れると、手順4の厚みがmmの数字どおりになりません。</li>
++          </ol>
++          <p>アニメ調のアバターは腕や手首が細いので、小さくすると折れやすくなります。</p>
+ 
+           <h3 id="fix">手順4：プリントできる形にする</h3>
+-          <p>ゲーム用のアバターは、画面できれいに見えるように作られていて、中身の詰まった形ではありません。よくある問題と直し方です。</p>
+-          <ul>
+-            <li><strong>髪とスカートは厚みのない1枚の面です。</strong>このままではプリントできません。Solidify モディファイアーで厚みをつけます（高さ300 mmなら1〜2 mm）。</li>
+-            <li><strong>パーツがたくさんに分かれています。</strong>体、髪、服、目は別々のオブジェクトです。Ctrl J で結合し、Voxel Remesh などで1つの閉じたメッシュにします。厚みのない布はこのときに消えることがあるので、結果を確認してください。</li>
+-            <li><strong>服の下の肌</strong>は画面では見えませんが、プリントでは服から飛び出すことがあります。服の下に完全に隠れている部分は削除します。</li>
+-            <li><strong>目や顔はテクスチャです。</strong>カラープリンターでなければ色は出ません。目の部分には何も出ず、髪にはすき間やギザギザが出ることがあります。目はプリントのあとで塗装します。</li>
+-            <li><strong>穴がないか</strong>、書き出す前に無料の 3D Print Toolbox で確認します。</li>
+-          </ul>
++          <p>ゲーム用のアバターは、画面できれいに見えるように作られていて、中身の詰まった形ではありません。次の順番で直します。置物にする方は、先に<a href="#statue">手順5a</a>でポーズを決めてください。1つにまとめたあとは、ボーンで動かせなくなります。</p>
++          <ol>
++            <li><strong>髪に厚みをつけます。</strong>厚みのない面は、そのままではプリントできません。一覧で髪（Hair）の行をクリックし、プロパティの <strong>モディファイアー</strong>（Modifiers）タブで <strong>モディファイアーを追加 &gt; 生成 &gt; ソリッド化</strong>（Add Modifier &gt; Generate &gt; Solidify）を選びます。高さ300 mmなら、<strong>幅</strong>（Thickness、厚みのこと）を1〜2 mmにします。</li>
++            <li><strong>スカートも同じです。</strong>VRoidの服は体と同じメッシュに入っているので、先に分けます。一覧で体（Body）の行をクリックし、マウスを3Dビューの上に戻して <strong>Tab</strong> キー、<strong>A</strong> キー、<strong>P</strong> キーの順に押し、<strong>マテリアルで</strong>（By Material）を選びます。もう一度 <strong>Tab</strong> キーを押し、スカートだけを選んで厚みをつけます。Pro を使う場合は、スカートのような薄い服に自動で少し厚みが付くので、ここは飛ばせます。</li>
++            <li><strong>全体を1つの閉じたメッシュにします。</strong>無料版 Click Joints なら、一覧で体（Body）を選び、<strong>N</strong> キーの <strong>Click Joints</strong> タブで <strong>Check mesh</strong>、続けて <strong>Make watertight</strong> を押すだけです。同じアーマチュアの体・顔・髪・服をまとめ、穴をふさいだコピーを作ります。元のモデルは非表示で残ります。<br />手作業なら、体・顔・髪・服をすべて選び、<strong>オブジェクト &gt; 変換 &gt; メッシュ</strong>（Object &gt; Convert &gt; Mesh）でポーズと厚みを確定し、<strong>オブジェクト &gt; 統合</strong>（Object &gt; Join、Ctrl + J）で結合してから、<strong>モディファイアーを追加 &gt; 生成 &gt; リメッシュ</strong>（Remesh）の <strong>ボクセル</strong>（Voxel）を使います。<strong>ボクセルサイズ</strong>（Voxel Size）は、まず 0.5 mm で試してください。小さすぎると、Blenderがとても重くなります。</li>
++            <li><strong>結果を見ます。</strong>厚みのない布は、まとめたときに消えることがあります。顔や髪の先は、画面で見るより少し粗くなります。服の下の肌が飛び出していたら、元のモデルに戻り、隠れている部分を削除してからやり直します。手作業の場合は、無料の 3D Print Toolbox で穴がないかも確認します。</li>
++          </ol>
++          <p><strong>目や顔の色はテクスチャです。</strong>STLに色は付きません。目の部分には何も出ず、髪にはすき間やギザギザが出ることがあります。目はプリントのあとで塗装します。</p>
+ 
+           <h3 id="statue">手順5a：置物としてプリントする</h3>
+-          <p>Pose Mode でリグを使ってポーズを決め、Armature モディファイアーを適用します。そのあと、全体を STL または 3MF（mm単位）で書き出します。いちばん簡単な方法ですが、ポーズはずっと同じままです。</p>
++          <p>いちばん簡単な方法です。ポーズはあとから変えられません。</p>
++          <ol>
++            <li>一覧でアーマチュアをクリックし、3Dビューの左上のメニューを <strong>ポーズモード</strong>（Pose Mode）に切り替えます。</li>
++            <li>ボーンをクリックし、<strong>R</strong> キーで回してポーズを決めます。ボーンが体に隠れているときは、アーマチュアのプロパティにある <strong>ビューポート表示 &gt; 最前面</strong>（Viewport Display &gt; In Front）をオンにします。</li>
++            <li><strong>オブジェクトモード</strong>（Object Mode）に戻し、<a href="#fix">手順4</a>で1つにまとめます。Make watertight は、いま見えているポーズのままコピーを作ります。</li>
++            <li>できたコピーを選んだまま、<strong>ファイル &gt; エクスポート &gt; STL (.stl)</strong>（File &gt; Export &gt; STL）を選び、<strong>選択物のみ</strong>（Selection Only）をオンにして書き出します。</li>
++          </ol>
+ 
+           <h3 id="poseable">手順5b：可動フィギュアとしてプリントする</h3>
+-          <p>VRoidのアバターには、最初から人型のリグがあります。ひじ、ひざ、肩、股関節、首にボーンがあります。手作業で可動フィギュアにするには、関節ごとにメッシュを切り、ヒンジやボールジョイントを正しい隙間で作る必要があります。1日かかることもあり、ひざが逆に曲がるかどうかはプリントするまで分かりません。</p>
+-          <p>私たちは <a href="/ja/avatar/">Click Joints Pro</a> という Blender アドオンを作っています。<em>Figure from rig</em> を押すと、リグを読み取り、ひじとひざには、リグに曲がる範囲の設定があればその角度、なければ135度で止まるヒンジ、肩と首にはボールジョイントを入れます（股関節は、ボールジョイントが入らないときは脚を前に振るヒンジになります）。隙間はmm単位で設定できます。同じリグについている服や髪も、体と一緒に切られます。各関節がどこまで曲がるかは、角度で表示されます。結果はモデルによって違います。一部の関節がスキップされることがあるので、警告が出ていなくても、プリントする前にすべての関節を確認してください。最後に、すべてのパーツを STL または 3MF で書き出します。アドオンの画面表示は英語です。</p>
++          <p>関節を手作業で作るなら、1か所ごとにメッシュを切り、ヒンジやボールジョイントを正しいすき間で作る必要があります。1日かかることもあり、ひざが逆に曲がらないかどうかは、プリントするまで分かりません。私たちの Blender アドオン Click Joints は、この作業をボタンで行います。</p>
++          <p><strong>無料版：</strong>手順4で1つにまとめたら、ひざを <strong>Shift + 右クリック</strong> して <strong>Place joint</strong> をクリックします。ボールジョイントが1か所入り、2つのパーツに分かれます。続けて別の関節を入れる手順は、<a href="/ja/click-joints/vroid/#joints-free" data-umami-event="naar-vroid-gids" data-umami-event-pagina="ja-gids-vroid-figure">こちら</a>にくわしく書きました。</p>
++          <p><strong><a href="/ja/avatar/">Pro</a>：</strong>VRoidのアバターに最初から入っているボーンを読み取ります。<strong>Figure from rig</strong> を押すと、肩と首にボールジョイント、ひじとひざにストッパー付きのヒンジ、股関節にボールジョイントか、脚を前に振るヒンジを入れます。ひじとひざが止まる角度は、ボーンに曲がる範囲の設定があればその角度、なければ135度です。同じリグについている服や髪も、体と一緒に切られます。各関節がどこまで曲がるかは、プリントする前に角度で確認できます。</p>
++          <p>結果はモデルによって違います。一部の関節がスキップされることがあるので、警告が出ていなくても、プリントする前にすべての関節を確認してください。最後に、<strong>ファイル &gt; 名前を付けて保存</strong>（File &gt; Save As）で保存してから、<strong>Export STL</strong> ですべてのパーツを書き出します。</p>
+         </div>
+ 
+         <figure class="frame avatar-fig">
+@@ -132,18 +152,18 @@
+             <span class="frame-media"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="同じアバターのパーツを首と肩のボールジョイント、股関節のヒンジで離したレンダー。" width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+             <span class="frame-media"><img src="/click-joints/media/results/vroid-joints.jpg" alt="ひじとひざをヒンジで曲げた横からのレンダー。" width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+           </div>
+-          <figcaption><strong>テストした内容。</strong> VRoidの無料サンプルアバター AvatarSample_D（CC0）を高さ30 cmにして、Click Joints Pro 1.2.25（Blender 5.3.0）で Make watertight と Figure from rig を実行しました。9つの関節すべてが入りました。ひざは0〜135度、ひじは0〜約130度曲がるヒンジ、股関節は脚を前に振れるヒンジ（左は0〜56度、右は0〜60度）、首と両肩はボールジョイント（±20度）です。服を着た別のVRoidキャラクター6体では、Pro 1.2.30 が入れた関節は9か所中8、6、3、3、2、0か所でした。画像はBlenderのレンダーで、プリントした写真ではありません。Pro 1.2.25 から、スカートのような厚みのない服には少しだけ厚み（高さ30 cmで約0.75 mm）が付き、パーツに残ります。股関節がスカートを切るところでは、裾が破れることがあります（このアバターでは前側が破れました）。「Thin clothing」で Leave it out も選べます。アバターごとに結果は違います。一部の関節がスキップされることがあるので、警告が出ていなくても、プリントする前にすべての関節を確認してください。<a href="/click-joints/#results">すべての結果（英語）</a></figcaption>
++          <figcaption><strong>テストした内容。</strong> VRoidの無料サンプルアバター AvatarSample_D（CC0）を高さ30 cmにして、Click Joints Pro 1.2.25（Blender 5.3.0）で Make watertight と Figure from rig を実行しました。9つの関節すべてが入りました。ひざは0〜135度、ひじは0〜約130度曲がるヒンジ、股関節は脚を前に振れるヒンジ（左は0〜56度、右は0〜60度）、首と両肩はボールジョイント（±20度）です。服を着た別のVRoidキャラクター6体では、Pro 1.2.30 が入れた関節は9か所中8、6、3、3、2、0か所でした。画像はBlenderのレンダーで、プリントした写真ではありません。Pro 1.2.25 から、スカートのような厚みのない服には少しだけ厚み（高さ30 cmで約0.75 mm）が付き、パーツに残ります。股関節がスカートを切るところでは、裾が破れることがあります（このアバターでは前側が破れました）。厚みを付けたくない場合は、「Thin clothing」で Leave it out を選べます。アバターごとに結果は違います。一部の関節がスキップされることがあるので、警告が出ていなくても、プリントする前にすべての関節を確認してください。<a href="/click-joints/#results" hreflang="en">すべての結果（英語）</a></figcaption>
+         </figure>
+ 
+         <div class="prose">
+           <h3 id="numbers">知っておくと便利なこと</h3>
+           <ul>
+-            <li><strong>大きさは約30 cm。</strong>アニメ調の腕は細く、ヒンジには場所が必要です。小さいフィギュアでは、ひじがスキップされることがあります。警告が出ていなくても、プリントする前にすべての関節を確認してください。</li>
+-            <li><strong>隙間は0.20 mmから。</strong>フィギュア全体をプリントする前に、ご自身のモデルの関節を1か所だけプリントして、はめ合いを確認してください。プリンターごとに合う隙間は違います。</li>
++            <li><strong>大きさは約30 cm。</strong>アニメ調の腕は細く、ヒンジには場所が必要です。小さいフィギュアでは、ひじに関節が入らないことがあります。</li>
++            <li><strong>すき間は0.20 mmから。</strong>ちょうどよいすき間は、プリンターによって違います。フィギュア全体をプリントする前に、関節を1か所だけプリントして、はまり具合を確認してください。</li>
+             <li><strong>長いスカートやコート</strong>は脚を覆うので、股関節を入れる場所がないことがあります。ひざは入る場合があります。</li>
+-            <li><strong>まず試したい方へ：</strong>無料版 Click Joints は、ボールジョイントとピンジョイントを1つずつ作れます（<a href="/ja/click-joints/free/" data-umami-event="naar-gratis-hulp" data-umami-event-pagina="ja-gids-vroid-figure">はじめかた、9つの手順</a>）。Figure from rig とストッパー付きヒンジは Pro だけの機能です。</li>
++            <li><strong>無料版とPro：</strong>無料版で作れるのは、ボールジョイントとピンジョイントです。Figure from rig とストッパー付きヒンジは Pro だけの機能です。</li>
+           </ul>
+-          <p>手順をもっとくわしく：<a href="/ja/avatar/">あなたのアバターを、机の上で動かせるフィギュアに</a>。</p>
++          <p>Pro でできることは、<a href="/ja/avatar/">あなたのアバターを、机の上で動かせるフィギュアに</a>をご覧ください。</p>
+         </div>
+ 
+         <div class="prose" style="padding-block: 0; margin-top: 2rem">
+@@ -152,9 +172,9 @@
+         </div>
+         <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem">
+           <a class="btn btn-primary" href="/ja/avatar/?utm_source=dortus-gids-ja-vroid&amp;utm_medium=gids&amp;utm_campaign=demo#pro-demo" data-umami-event="gids-demo" data-umami-event-pagina="ja-gids-vroid-figure">無料の Pro デモを申し込む <span class="arrow" aria-hidden="true">&rarr;</span></a>
++          <a class="btn btn-line" href="https://dortus.booth.pm/items/9296940?utm_source=dortus-gids-ja-vroid-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-booth-gratis" data-umami-event-pagina="ja-gids-vroid-figure">無料版を試す（BOOTH、¥0）</a>
+           <a class="btn btn-line" href="https://dortus.booth.pm/items/9296907?utm_source=dortus-gids-ja-vroid-pro&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-booth-pro" data-umami-event-pagina="ja-gids-vroid-figure">BOOTHで Click Joints Pro（¥3,000）</a>
+           <a class="btn btn-line" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-gids-ja-vroid&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="ja-gids-vroid-figure">Gumroadで購入（$19）</a>
+-          <a class="btn btn-line" href="https://dortus.booth.pm/items/9296940?utm_source=dortus-gids-ja-vroid-gratis&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-booth-gratis" data-umami-event-pagina="ja-gids-vroid-figure">無料版を試す（BOOTH、¥0）</a>
+         </div>
+         <p style="margin-top: 0.8rem; font-size: 0.9rem">Gumroadの価格は税抜です。日本を含む対象地域では、購入時に税が加算されます。</p>
+         <p class="small" style="margin-top:.6rem">気に入ったら、BOOTHで♡（スキ）を押してもらえるとうれしいです。</p>
+diff --git a/ja/avatar/gids/vroid-figure-after-pixivfactory/index.html b/ja/avatar/gids/vroid-figure-after-pixivfactory/index.html
+index f68bca36c2976b517cd819bf8552d18c33888cd8..97965d84f123418505c347583bf2c9b9ea9fde72 100644
+--- a/ja/avatar/gids/vroid-figure-after-pixivfactory/index.html
++++ b/ja/avatar/gids/vroid-figure-after-pixivfactory/index.html
+@@ -45,7 +45,7 @@
+     "headline": "VRoidフィギュアの作り方：pixivFACTORY終了後、自分のアバターを3Dプリントする",
+     "description": "pixivFACTORYのVRoid Studio向け3Dプリントサービス終了後に、自分のVRoidアバターをフィギュアにする方法。VRMからBlender、関節つきのSTLまで。",
+     "datePublished": "2026-12-12",
+-    "dateModified": "2026-12-15",
++    "dateModified": "2026-12-24",
+     "image": "https://dortus.com/click-joints/media/results/vroid-exploded.jpg",
+     "author": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+     "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+@@ -79,7 +79,7 @@
+       "name": "Blenderを使ったことがなくても大丈夫ですか？",
+       "acceptedAnswer": {
+         "@type": "Answer",
+-        "text": "はい。このページの手順で、使うメニューとキーをすべて書いています。アドオンの画面表示は英語です。"
++        "text": "はい。メニューとキーを1つずつ書いた、はじめての方向けのガイドがあります。Click Joints のパネルは英語表示です。"
+       }
+     },
+     {
+@@ -139,6 +139,7 @@
+             <p style="margin:0"><a class="btn btn-primary" href="https://dortus.booth.pm/items/9318023?utm_source=ja-pixivgids-kit-boven&amp;utm_medium=gids&amp;utm_campaign=gratis-kit" data-umami-event="gratis-kit-booth" data-umami-event-pagina="ja-gids-pixivfactory">BOOTHで無料キットを受け取る（¥0） <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+             <p class="small" style="margin:.6rem 0 0">気に入ったら、BOOTHで♡（スキ）を押してもらえるとうれしいです。</p>
+           </div>
++          <p style="margin-top:0.8rem"><strong>自分で関節を入れてみたい方は：</strong><a href="/ja/click-joints/free/" data-umami-event="naar-gratis-hulp" data-umami-event-pagina="ja-gids-pixivfactory" data-umami-event-plek="boven">無料版 Click Joints のはじめかた</a>へ。サンプルキャラクターの両ひざに、9つの手順で関節を入れます。</p>
+         </div>
+       </div>
+     </section>
+@@ -149,28 +150,29 @@
+ 
+           <h3 id="pixivfactory">pixivFACTORYのVRoid向け3Dプリントサービスは終了しています</h3>
+           <p>VRoid Studioから3Dプリント用のデータを書き出して注文できた pixivFACTORY の3Dプリントサービスは、公式ページに「このサービスは終了しました」と表示されています（<a href="https://factory.pixiv.net/archive/vroid" rel="nofollow noopener">pixivFACTORY のページ</a>、2026年12月12日に確認）。</p>
+-          <p>先にお伝えしておくと、私たちは印刷サービスではありません。注文すればフィギュアが届く、というしくみの代わりにはなりません。私たちが作っているのは、Blender で3Dプリント用のデータを作るためのアドオンです。プリントは、ご自分の3Dプリンターか、STLデータを受け付ける3Dプリントサービスで行います。</p>
++          <p>私たちはプリントサービスではないので、注文してフィギュアが届くわけではありません。作っているのは、3Dプリント用のデータを自分で作るための Blender アドオンです。プリントは、ご自分の3Dプリンターか、STLデータを受け付ける3Dプリントサービスで行います。</p>
+ 
+           <h3 id="difference">何がちがう？</h3>
+           <ul>
+             <li><strong>プリントするのはあなた。</strong>データを作って、自分のプリンターか3Dプリントサービスでプリントします。仕上がりはプリンターと設定しだいです。</li>
+             <li><strong>単色です。</strong>色はプリントされません。目や顔はテクスチャなので、プリントのあとで塗装します。</li>
+             <li><strong>関節の形はデータに入っています。</strong>ひじとひざはストッパー付きのヒンジ、肩と首はボールジョイント。ボールと受け側、ヒンジの形は、それぞれのパーツのデータに含まれています（ストッパー付きのヒンジは Pro の機能です）。</li>
+-            <li><strong>大きめがおすすめ。</strong>アニメ調の腕は細いので、ヒンジには場所が必要です。高さ約30 cmで作るのが目安です（pixivFACTORYのフィギュアは10〜15 cmでした）。</li>
++            <li><strong>大きさは約30 cm。</strong>pixivFACTORYのフィギュア（10〜15 cm）より大きめです。アニメ調の細い腕に関節を入れるには、場所が必要です。</li>
+             <li><strong>動かなくてもいい場合は。</strong>ポーズを決めた置物でよければ、Pro の Make figurine で、関節のない一体のフィギュアも作れます。丸い台座（磁石用の穴付き）も付きますが、モデルによっては台座が消えることがあるので、プリントする前にファイルを確認してください。</li>
+           </ul>
+ 
+           <h3 id="steps">作り方：VRMからSTLまで</h3>
++          <p>全体の流れです。クリックする場所まで知りたい方は、<a href="/ja/click-joints/vroid/#steps">はじめての方向けのガイド</a>をご覧ください。</p>
+           <ol>
+-            <li><strong>VRMを書き出す。</strong>VRoid StudioでアバターをVRMとして書き出します。ポリゴン数は高めのままにします。</li>
+-            <li><strong>Blenderで開く（無料）。</strong>Blender 4.2以降を使います（Click Joints Pro には4.5以降がおすすめ）。拡張子を .vrm から .glb に変えて、File、Import、glTF 2.0 で開きます。Bone Dir は「Temperance」にします。</li>
+-            <li><strong>高さ約30 cmにする。</strong>アーマチュアを選んで S キーで拡大・縮小し、メッシュの高さを約0.3 mにします（N キーの Item タブ、Dimensions Z で確認）。</li>
+-            <li><strong>メッシュを閉じる。</strong>Click Joints タブ（N キー）で Check mesh を押し、not watertight と出たら Make watertight を押します。</li>
+-            <li><strong>関節を入れる。</strong><a href="https://dortus.booth.pm/items/9296907?utm_source=ja-pixivgids-pro-stap&amp;utm_medium=gids&amp;utm_campaign=pro-stap" data-umami-event="koop-booth-pro" data-umami-event-pagina="ja-gids-pixivfactory">Click Joints Pro</a> の Figure from rig を押すと、VRoidのリグを読み取って関節を入れます。各関節の可動域が一覧に出ます。</li>
+-            <li><strong>書き出す。</strong>Export で、パーツごとに STL または 3MF（mm単位）を書き出します。</li>
+-            <li><strong>プリントする。</strong>フィギュア全体をプリントする前に、ご自身のモデルの関節を1か所だけプリントして、はめ合いを確認してください。プリンターごとに合うすき間は違います。</li>
++            <li><strong>VRMを書き出す。</strong>VRoid Studioの右上のエクスポートアイコンから、VRMエクスポートを選びます。ポリゴン数は高めのままにします。</li>
++            <li><strong>Blenderで開く（無料）。</strong>Blender 4.2以降を使います（Click Joints Pro には4.5以降がおすすめ）。ファイル名の .vrm を .glb に変えて、<strong>ファイル &gt; インポート &gt; glTF 2.0</strong>（File &gt; Import &gt; glTF 2.0）で開きます。<strong>ボーンの方向</strong>（Bone Dir）は <strong>テンペランス（平均的）</strong>（Temperance） にします。</li>
++            <li><strong>高さを約30 cmにする。</strong>右上の一覧で <strong>アーマチュア</strong>（Armature）をクリックし、3Dビューの上で <strong>S</strong> キー、<strong>0.2</strong>、<strong>Enter</strong> キーの順に押します。一覧でアーマチュアの左の ▶ を開いて体（Body）をクリックし、3Dビューの上で <strong>N</strong> キーの <strong>アイテム</strong>（Item）タブで、<strong>寸法</strong>（Dimensions）の Z が約0.3 mか確認します。</li>
++            <li><strong>メッシュを閉じる。</strong>体を選んだまま、<strong>N</strong> キーの <strong>Click Joints</strong> タブで Check mesh を押します。not watertight（穴がある）と出たら、Make watertight を押します。</li>
++            <li><strong>関節を入れる。</strong>無料版は、関節の場所を <strong>Shift + 右クリック</strong> して Place joint を押し、1か所ずつ入れます。<a href="https://dortus.booth.pm/items/9296907?utm_source=ja-pixivgids-pro-stap&amp;utm_medium=gids&amp;utm_campaign=pro-stap" data-umami-event="koop-booth-pro" data-umami-event-pagina="ja-gids-pixivfactory">Click Joints Pro</a> は、Figure from rig を押すと、VRoidのボーンを読み取って関節をまとめて入れます。</li>
++            <li><strong>書き出す。</strong>ファイルを保存してから Export STL を押すと、パーツごとにmm単位のSTLファイルができます。</li>
++            <li><strong>プリントする。</strong>フィギュア全体をプリントする前に、関節を1か所だけプリントして、はまり具合を確認してください。ちょうどよいすき間は、プリンターによって違います。</li>
+           </ol>
+-          <p>Blenderでの準備（mm単位、髪やスカートの厚みなど）をもっとくわしく：<a href="/ja/avatar/gids/vroid-figure-3d-print/">VRoidアバターをフィギュアにして3Dプリントする方法</a>。</p>
++          <p>髪やスカートに厚みをつけたい方、置物にしたい方は、<a href="/ja/avatar/gids/vroid-figure-3d-print/">VRoidアバターをフィギュアにして3Dプリントする方法</a>をご覧ください。</p>
+         </div>
+ 
+         <figure class="frame avatar-fig">
+@@ -179,30 +181,26 @@
+             <span class="frame-media"><img src="/click-joints/media/results/vroid-exploded.jpg" alt="同じアバターのパーツを首と肩のボールジョイント、股関節のヒンジで離したレンダー。" width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+             <span class="frame-media"><img src="/click-joints/media/results/vroid-joints.jpg" alt="ひざをヒンジで曲げた横からのレンダー。" width="800" height="1000" loading="lazy" style="display:block; width:100%; height:auto" /></span>
+           </div>
+-          <figcaption><strong>テストした内容。</strong> VRoidの無料サンプルアバター AvatarSample_D（CC0）を高さ30 cmにして、Click Joints Pro 1.2.25（Blender 5.3.0）で Make watertight と Figure from rig を実行しました。9つの関節すべてが入りました。ひざは0〜135度、ひじは0〜約130度曲がるヒンジ、股関節は脚を前に振れるヒンジ（左は0〜56度、右は0〜60度）、首と両肩はボールジョイント（±20度）です。服を着た別のVRoidキャラクター6体では、Pro 1.2.30 が入れた関節は9か所中8、6、3、3、2、0か所でした。画像はBlenderのレンダーで、プリントした写真ではありません。スカートの扱いは Pro 1.2.25 で変わりました（下の「正直に」をご覧ください）。</figcaption>
++          <figcaption><strong>テストした内容。</strong> VRoidの無料サンプルアバター AvatarSample_D（CC0）を高さ30 cmにして、Click Joints Pro 1.2.25（Blender 5.3.0）で Make watertight と Figure from rig を実行しました。9つの関節すべてが入りました。ひざは0〜135度、ひじは0〜約130度曲がるヒンジ、股関節は脚を前に振れるヒンジ（左は0〜56度、右は0〜60度）、首と両肩はボールジョイント（±20度）です。服を着た別のVRoidキャラクター6体では、Pro 1.2.30 が入れた関節は9か所中8、6、3、3、2、0か所でした。画像はBlenderのレンダーで、プリントした写真ではありません。スカートの扱いは Pro 1.2.25 で変わりました（下の「うまくいかないこともあります」をご覧ください）。</figcaption>
+         </figure>
+ 
+         <div class="prose">
+-          <h3 id="honest">正直に：うまくいかないこと</h3>
++          <h3 id="honest">うまくいかないこともあります</h3>
+           <ul>
+             <li><strong>スカートのような厚みのない服</strong>は、Pro 1.2.25 から、消えずにパーツに残るようになりました。Make watertight と Figure from rig のときに、少しだけ厚み（高さ300 mmで約0.75 mm）を付けます。VRoidのサンプルアバター AvatarSample_D では、スカートがSTLに残り、9つの関節すべてが入りました。ただし、股関節のヒンジがスカートを切るので、裾が破れることがあります（このアバターでは前側）。</li>
+             <li><strong>ワンピースの場合。</strong>以前のバージョンで、ワンピースを着たサンプルアバター2体を試したところ、ワンピースは残りましたが、関節は9つ中8つで、首の関節は入りませんでした（自分で選んだ位置に、手で入れてみることはできます）。約0.75 mmはとても薄いので、そのままプリントできるかはプリンターと設定しだいです。厚みを付けたくない場合は、パネルの「Thin clothing」で Leave it out を選べます。無料キットにもスカートが入っています（胴体パーツと一体です）。</li>
+             <li><strong>結果はアバターごとに違います。</strong>一部の関節がスキップされることがあるので、警告が出ていなくても、プリントする前にすべての関節を確認してください。</li>
+             <li><strong>長いスカートやコート</strong>は脚を覆うので、股関節を入れる場所がないことがあります。</li>
+-            <li><strong>アドオンの画面表示は英語です。</strong>Blenderを少しだけ使います。</li>
+           </ul>
+ 
+-          <h3 id="licence">プリントしてよいアバター？</h3>
+-          <p>自分で作ったアバターなら、自分用にプリントできます。購入したアバターやテクスチャを使っている場合は、利用規約に3Dプリントやグッズ化についての記載があるか確認してください。</p>
+-
+           <h3 id="free-or-pro">無料版と Pro</h3>
+-          <p>無料版 Click Joints は、関節を1か所ずつ自分で入れます。Pro は Figure from rig のボタンひとつで、リグから関節を入れます。結果はモデルによって違います。ストッパー付きのヒンジも Pro だけの機能です。</p>
++          <p>無料版 Click Joints は、ボールジョイントかピンジョイントを1か所ずつ、自分で選んだ場所に入れます。Pro は、Figure from rig のボタンひとつで、主な関節をまとめて入れます。ストッパー付きのヒンジも Pro だけの機能です。</p>
+         </div>
+         <div class="prose faq" style="margin-top: 1.6rem">
+           <h3 id="faq">よくある質問</h3>
+           <details><summary>pixivFACTORYでVRoidフィギュアはまだ注文できますか？</summary><p>いいえ。pixivFACTORYのVRoid向け3Dプリントサービスは終了しています。以前のページはアーカイブページに移り、「終了しました」と表示されています（2026年12月15日に確認）。いまは、データを自分で作るか作ってもらい、自宅のプリンターか3Dプリントサービスでプリントします。</p></details>
+           <details><summary>3Dプリンターを持っていなくても作れますか？</summary><p>はい。Click Joints はパーツごとに STL または 3MF（mm単位）を書き出します。自分のプリンターがなくても、STLデータを受け付ける3Dプリントサービスに入稿できます。</p></details>
+-          <details><summary>Blenderを使ったことがなくても大丈夫ですか？</summary><p>はい。このページの手順で、使うメニューとキーをすべて書いています。アドオンの画面表示は英語です。</p></details>
++          <details><summary>Blenderを使ったことがなくても大丈夫ですか？</summary><p>はい。メニューとキーを1つずつ書いた、<a href="/ja/click-joints/vroid/">はじめての方向けのガイド</a>があります。Click Joints のパネルは英語表示です。</p></details>
+           <details><summary>どのくらいの大きさがいいですか？</summary><p>高さ約30 cmがおすすめです。アニメ調の腕は細く、ヒンジには場所が必要です。pixivFACTORYのフィギュアは10〜15 cmで、関節はありませんでした。</p></details>
+           <details><summary>色つきでプリントされますか？</summary><p>いいえ。パーツごとに単色でプリントするデータです。目や顔はテクスチャなので、プリントのあとで塗装します。このページの画像はBlenderのレンダーで、プリントした写真ではありません。</p></details>
+           <details><summary>BOOTHで買ったアバターもプリントしていいですか？</summary><p>利用規約を確認してください。自分で作ったアバターなら、自分用にプリントできます。購入したアバターやテクスチャは、3Dプリントやグッズ化についての記載があるか確認してください。</p></details>
+diff --git a/ja/click-joints/vroid/index.html b/ja/click-joints/vroid/index.html
+index 7a03866f8c43a4c77019916ce33db70a623fa092..8ebc7f052845a3565c9256577369a1579def418f 100644
+--- a/ja/click-joints/vroid/index.html
++++ b/ja/click-joints/vroid/index.html
+@@ -34,6 +34,9 @@
+     .guide-steps p { margin: 0 0 0.6rem; }
+     .vroid-fig { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 0.8rem; margin: 1.6rem 0 0.4rem; max-width: 980px; align-items: end; }
+     @media (max-width: 640px) { .vroid-fig { grid-template-columns: 1fr 1fr; } .vroid-fig figure:first-child { grid-column: 1 / -1; } }
++    .guide-steps li ol { padding-left: 1.4rem; margin: 0 0 0.8rem; }
++    .guide-steps li ol li { margin-bottom: 0.4rem; }
++    .guide-steps h4 { margin: 1.1rem 0 0.4rem; font-size: 1.05rem; }
+     .shot { max-width: 600px; margin: 0.6rem 0 0.8rem; }
+     .shot figcaption { font-size: 0.9rem; margin-top: 0.3rem; }
+     .sources li { margin-bottom: 0.4rem; font-size: 0.95rem; }
+@@ -55,10 +58,10 @@
+     "step": [
+       { "@type": "HowToStep", "name": "VRoid Studioでキャラクターを作る", "text": "プリセットのアイテムを選び、顔・体・衣装のスライダーを動かします。髪はペンツールで描けます。" },
+       { "@type": "HowToStep", "name": "VRMで書き出す", "text": "VRoid Studioで右上のエクスポートアイコンをクリックし、「VRMエクスポート」を選びます。" },
+-      { "@type": "HowToStep", "name": "Blenderで開く", "text": ".vrm の拡張子を .glb に変え、File > Import > glTF 2.0 で開きます。Bone Dir は Temperance にします。" },
+-      { "@type": "HowToStep", "name": "高さを約30cmにする", "text": "細い腕にも関節が入るように、キャラクターの高さを約30cmにします。" },
++      { "@type": "HowToStep", "name": "Blenderで開く", "text": ".vrm の拡張子を .glb に変え、ファイル > インポート > glTF 2.0（File > Import > glTF 2.0）で開きます。ボーンの方向（Bone Dir）はテンペランス（Temperance）にします。" },
++      { "@type": "HowToStep", "name": "高さを約30cmにする", "text": "アーマチュアを選び、S、0.2、Enter の順に押して、キャラクターの高さを約30cmにします。" },
+       { "@type": "HowToStep", "name": "関節を入れる", "text": "Make watertight をクリック。無料版は3Dカーソルの位置に1回のクリックで関節を1つ。Pro は Figure from rig でスケルトンから主な関節をまとめて入れます。結果はモデルによって違います。" },
+-      { "@type": "HowToStep", "name": "書き出してプリントする", "text": "すべてのパーツをmm単位のSTLまたは3MFで書き出し、自分のプリンターでプリントします。" }
++      { "@type": "HowToStep", "name": "書き出してプリントする", "text": "Export STL で、すべてのパーツをmm単位で書き出し、自分のプリンターでプリントします。" }
+     ],
+     "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+     "inLanguage": "ja"
+@@ -70,9 +73,9 @@
+     "@type": "FAQPage",
+     "inLanguage": "ja",
+     "mainEntity": [
+-      { "@type": "Question", "name": "Blenderを使ったことがなくても大丈夫ですか？", "acceptedAnswer": { "@type": "Answer", "text": "はい。このページの手順で使うメニューとキーだけを書いています。アドオンの画面表示は英語です。" } },
++      { "@type": "Question", "name": "Blenderを使ったことがなくても大丈夫ですか？", "acceptedAnswer": { "@type": "Answer", "text": "はい。使うメニューとキーは、すべてこのページの手順に書いてあります。Click Joints のパネルは英語表示です。" } },
+       { "@type": "Question", "name": "無料版とProのちがいは？", "acceptedAnswer": { "@type": "Answer", "text": "無料版は1回のクリックでボールジョイントかピンジョイントを1つ入れます。Pro（BOOTH ¥3,000、買い切り）は Figure from rig でスケルトンから主な関節をまとめて入れ、90°・115°・135°のどれかで止まるヒンジも使えます。結果はモデルによって違います。" } },
+-      { "@type": "Question", "name": "このページの画像は実際のプリントですか？", "acceptedAnswer": { "@type": "Answer", "text": "いいえ。Blenderのレンダー画像です。フィギュア全体をプリントする前に、ご自身のモデルの関節を1か所だけプリントして、はめ合いを確認してください。" } },
++      { "@type": "Question", "name": "このページの画像は実際のプリントですか？", "acceptedAnswer": { "@type": "Answer", "text": "いいえ。Blenderのレンダー画像です。フィギュア全体をプリントする前に、ご自身のモデルの関節を1か所だけプリントして、はまり具合を確認してください。" } },
+       { "@type": "Question", "name": "作ったフィギュアを販売できますか？", "acceptedAnswer": { "@type": "Answer", "text": "Pro は個人利用です。販売するなら Studio（$49、商用利用、Gumroad）を選んでください。キャラクター自体の権利は別です。VRoid Studioのプリセットや購入したアイテムは、それぞれの利用規約を確認してください。" } }
+     ]
+   }
+@@ -107,6 +110,7 @@
+             VRoid Studioなら無料で作れます。Click Joints は、それを本物の関節が付いたプリント用パーツにします。
+             Blenderの経験は不要です。必要な手順とメニューは、このページに全部書いてあります。
+           </p>
++          <p style="margin-top: 0.8rem"><strong>最初の一歩：</strong>キャラクターを作る前に、<a href="/ja/click-joints/free/" data-umami-event="naar-gratis-hulp" data-umami-event-pagina="ja-vroid-gids" data-umami-event-plek="boven">無料版とサンプルキャラクターで、ひざの関節を2つ作ってみる</a>こともできます（9つの手順）。</p>
+         </div>
+         <div class="vroid-fig">
+           <figure class="frame" style="margin: 0"><span class="frame-media"><img src="/click-joints/media/results/vroid-pose.jpg" alt="レンダー画像：VRoidのサンプルアバターをClick Joints Proのパーツにして、関節でポーズを付けたところ。" width="800" height="1000" style="display:block; width:100%; height:auto" /></span></figure>
+@@ -121,6 +125,7 @@
+       <div class="wrap">
+         <div class="prose">
+           <h2 id="steps-title" style="margin-top: 0.3rem">キャラクターからフィギュアまで、6つの手順</h2>
++          <p>Blenderのメニューは「日本語（English）」で書いています。Click Joints のパネルは英語表示なので、ボタン名は英語のままです。Blenderを日本語で使っている場合、<strong>Export STL</strong> など一部のボタンは日本語（STLをエクスポート）で表示されます。</p>
+ 
+           <ol class="guide-steps">
+             <li id="make">
+@@ -134,25 +139,51 @@
+             </li>
+             <li id="blender">
+               <h3>Blenderで開く</h3>
+-              <p><a href="https://www.blender.org/download/">blender.org</a> からBlenderをダウンロードします。無料で、バージョン4.2以降が必要です（Pro は4.5以降がおすすめです。4.2では、多くの関節がスキップされることがあります）。<code>.vrm</code> を開く無料の方法は2つあります。</p>
+-              <p><strong>Click Joints でテストした方法：</strong><em>avatar.vrm</em> の名前を <em>avatar.glb</em> に変えて（読み込み画面には .glb と .gltf しか表示されません）、<em>File &gt; Import &gt; glTF 2.0</em> を選びます。<em>Bone Dir</em> を <em>Temperance</em> にすると、ボーンが正しい向きになります。<br />
+-              <strong>または VRM Add-on for Blender</strong>（無料、Blender Extensions）。<em>File &gt; Import &gt; VRM (.vrm)</em> が追加され、ファイルをそのまま開けます。Click Joints ではまだテストしていません。関節がスキップされたら、1つ目の方法を使ってください。</p>
++              <p><a href="https://www.blender.org/download/">blender.org</a> からBlenderをダウンロードします。無料で、バージョン4.2以降が必要です（Pro は4.5以降がおすすめです。4.2では、多くの関節がスキップされることがあります）。</p>
++              <ol>
++                <li><strong>ファイル名を変える：</strong><em>avatar.vrm</em> を <em>avatar.glb</em> に変えます（Blenderの読み込み画面には .glb と .gltf しか表示されません）。Windowsで「.vrm」の部分が見えないときは、先にエクスプローラーの <strong>表示 &gt; 表示 &gt; ファイル名拡張子</strong> をオンにします。</li>
++                <li><strong>最初からあるものを消す：</strong>Blenderを開き、マウスを3Dビューの上に置いて <strong>A</strong> キー、<strong>Delete</strong> キーの順に押します。立方体が残っていると、キャラクターがその中に隠れてしまいます。</li>
++                <li><strong>読み込む：</strong><strong>ファイル &gt; インポート &gt; glTF 2.0</strong>（File &gt; Import &gt; glTF 2.0）を選び、<em>avatar.glb</em> をクリックします。</li>
++                <li><strong>ボーンの向きを合わせる：</strong>同じ画面の右側で、<strong>ボーンの方向</strong>（Bone Dir）を <strong>テンペランス（平均的）</strong>（Temperance） にしてから、右下の <strong>glTF 2.0をインポート</strong>（Import glTF 2.0）をクリックします。設定が見えないときは、右上の歯車のアイコンをクリックします。</li>
++              </ol>
++              <p>これが Click Joints でテストした方法です。無料の <strong>VRM Add-on for Blender</strong>（Blender Extensions）を入れると、<strong>ファイル &gt; インポート &gt; VRM (.vrm)</strong>（File &gt; Import）から .vrm をそのまま開くこともできますが、Click Joints ではまだテストしていません。関節がスキップされたら、上の方法で読み込み直してください。</p>
+             </li>
+             <li id="size">
+               <h3>高さを約30 cmにする</h3>
+-              <p>アーマチュアを選んで <strong>S</strong> キーを押し、キャラクターが約0.3 mになるまで縮小します（VRoidのキャラクターは読み込むと約1.5 mあります）。確認するには、メッシュを選んで <strong>N</strong> キーを押し、<em>Dimensions</em> の Z を見ます。アニメ風の細い腕にヒンジを入れるには、このくらいの大きさが必要です。ずっと小さいと、ひじはスキップされます。高さが合っていれば、Click Joints のパネルに <a href="/click-joints/docs/#convert">Convert to mm</a> が出ていても押さないでください。単位が違うときだけクリックし、もう一度高さを確認します。</p>
++              <p>VRoidのキャラクターは、約1.5 mの大きさで読み込まれます。5分の1に縮めると、約30 cmになります。</p>
++              <ol>
++                <li>画面右上の一覧（アウトライナー）で、<strong>アーマチュア</strong>（Armature、キャラクターの骨組み）の行をクリックします。</li>
++                <li>マウスを3Dビューの上に戻し、<strong>S</strong> キー、<strong>0.2</strong>、<strong>Enter</strong> キーの順に押します。</li>
++                <li>一覧でアーマチュアの左の ▶ をクリックして開き、体（Body）の行をクリックします。小さくて見えにくいときは、3Dビューの上のメニューから <strong>ビュー &gt; 選択をフレームイン</strong>（View &gt; Frame Selected）を選びます。</li>
++                <li>マウスを3Dビューの上に戻し、<strong>N</strong> キーを押して <strong>アイテム</strong>（Item）タブを開き、<strong>寸法</strong>（Dimensions）の Z を見ます。0.3 m前後ならできあがりです。ちがうときは、もう一度アーマチュアを選び、大きさを調整してください。</li>
++              </ol>
++              <p>アニメ風の細い腕に関節を入れるには、このくらいの大きさが必要です。ずっと小さいと、ひじには入りません。高さが合っていれば、Click Joints のパネルに <a href="/click-joints/docs/#convert" hreflang="en">Convert to mm</a> が出ていても押さないでください。</p>
+             </li>
+             <li id="joints">
+               <h3>Click Joints で関節を入れる</h3>
+-              <p>Click Joints をインストールします。Blenderで <em>Edit &gt; Preferences &gt; Get Extensions</em> を開き、<strong>joints</strong> で検索して <em>Install</em>。BOOTHの無料版のzipなら、右上の矢印から <em>Install from Disk</em> を選びます。<strong>N</strong> キーを押して <strong>Click Joints</strong> タブを開きます。体をクリックして（VRoidのキャラクターは体・顔・髪に分かれています）、<a href="/click-joints/docs/#check">Check mesh</a> をクリック。watertight ではないと表示されたら <em>Make watertight</em> をクリックすると、残りのパーツが体にまとめられます。</p>
+-              <figure class="shot frame"><span class="frame-media"><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="Blenderの画面：左にVRoidのサンプルキャラクター、右にClick Jointsパネル。パネルには Rig found: Armature、Figure from rig、Make figurine、Load sample character のボタン。" width="600" height="402" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption>Blenderでの実際の画面（Pro）。スケルトンが見つかると「Rig found」と表示され、その下に Figure from rig があります。</figcaption></figure>
+-              <p><strong>無料版：</strong>1回のクリックで関節を1つ。関節を入れたい場所で <strong>Shift + 右クリック</strong> して3Dカーソルを置き、<a href="/click-joints/docs/#place">Place joint</a> をクリック。これを関節ごとに繰り返します。はじめての方は、先に<a href="/ja/click-joints/free/" data-umami-event="naar-gratis-hulp" data-umami-event-pagina="ja-vroid-gids">サンプルキャラクターの両ひざで練習</a>できます（9つの手順）。<br />
+-              <strong>Pro：</strong>VRoidのキャラクターには最初からスケルトンがあります。Pro はそれを読み取ります。<a href="/click-joints/docs/#from-rig">Figure from rig</a> をクリックすると、肩と首にボールジョイント、股関節にはボールジョイントか脚を前に振るヒンジ、ひじとひざにはストッパー付きのヒンジを入れます。一覧に、各関節が何度まで曲がるかが表示されます。結果はモデルによって違います。一部の関節がスキップされることがあるので、警告が出ていなくても、プリントする前にすべての関節を確認してください。スキップされた関節は、自分で選んだ位置に手で入れてみることもできます。</p>
++              <p><strong>インストール：</strong><a href="https://booth.pm/ja/items/9296940?utm_source=ja-vroidstart-stap5&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-booth-gratis" data-umami-event-pagina="ja-vroid-gids" data-umami-event-plek="stap5">BOOTHの無料版のzip（¥0）</a>をダウンロードします。zipは解凍しないでください。Blenderで <strong>編集 &gt; プリファレンス &gt; エクステンションを入手</strong>（Edit &gt; Preferences &gt; Get Extensions）を開き、右上の矢印から <strong>ディスクからインストール</strong>（Install from Disk）を選んで、zipを指定します。<br />
++              Blenderの中から入れることもできます。同じ画面で <strong>joints</strong> と検索し、Click Joints をインストールします。<strong>オンラインアクセスを許可</strong>（Allow Online Access）というボタンが出ていたら、先にクリックしてください。</p>
++              <p><strong>穴をふさぐ：</strong>3Dビューで <strong>N</strong> キーを押し、<strong>Click Joints</strong> タブを開きます。一覧で体（Body）の行をクリックし、<a href="/click-joints/docs/#check" hreflang="en">Check mesh</a> をクリック。「Mesh is not watertight」（メッシュに穴がある）と出たら、<strong>Make watertight</strong> をクリックします。体・顔・髪が1つの閉じたコピーにまとまり、元のモデルは非表示で残ります。顔や髪の先は、画面で見るより少し粗くなります。無料版では、髪やスカートのような薄い部分に穴があいたり、消えたりすることがあります。その場合は、新しいファイルに .glb を読み込み直し、<a href="/ja/avatar/gids/vroid-figure-3d-print/#scale">こちらのガイドの手順3と4</a>で厚みをつけてください。</p>
++              <p><strong>バックアップを残す：</strong>関節を入れる前に、<strong>ファイル &gt; コピーを保存</strong>（File &gt; Save Copy）でコピーを作っておくと、あとでやり直せます。</p>
++              <figure class="shot frame"><span class="frame-media"><img src="/click-joints/media/quickstart/stap3-avatar.png" alt="Blenderの画面：左にVRoidのサンプルキャラクター、右にClick Jointsパネル。パネルには Rig found: Armature、Figure from rig、Make figurine、Load sample character のボタン。" width="600" height="402" loading="lazy" style="display:block; width:100%; height:auto" /></span><figcaption>Blenderでの実際の画面（Pro）。「Rig found」と Figure from rig は、Pro だけに表示されます。</figcaption></figure>
++              <h4 id="joints-free">無料版：関節を1つずつ入れる</h4>
++              <p>はじめての方は、先に<a href="/ja/click-joints/free/" data-umami-event="naar-gratis-hulp" data-umami-event-pagina="ja-vroid-gids">サンプルキャラクターの両ひざで練習</a>しておくと、流れがつかめます（9つの手順）。自分のキャラクターでも、最初はひざがおすすめです。</p>
++              <ol>
++                <li><strong>ビュー &gt; 視点 &gt; フロント（前）</strong>（View &gt; Viewpoint &gt; Front）を選びます。背中が見えたら、<strong>バック（後）</strong>（Back）に切り替えます。</li>
++                <li>ひざを <strong>Shift + 右クリック</strong> します。赤と白の小さな円（3Dカーソル）が、そこに移動します。</li>
++                <li><a href="/click-joints/docs/#place" hreflang="en">Place joint</a> をクリックします。数分かかることもあります。</li>
++                <li><strong>Exploded view</strong> をオフにして、離れて表示されているパーツを元の位置に戻します。</li>
++                <li>次に切りたいほうのパーツ（もう片方のひざなら、体のほう）をクリックして選び、2と3を繰り返します（Exploded view はオフのままで大丈夫です）。骨組みが選ばれてしまうときは、画面右上の一覧でパーツの行をクリックします。</li>
++              </ol>
++              <p>「Too thin ...」と出たときは、まだ何も切られていません。もう少し太い場所で試してください。首は、髪が背中にくっついていると入らないことがあります。</p>
++              <h4 id="joints-pro">Pro：主な関節をまとめて入れる</h4>
++              <p>VRoidのキャラクターには、最初からボーンが入っています。Pro の <a href="/click-joints/docs/#from-rig" hreflang="en">Figure from rig</a> をクリックすると、そのボーンを読み取り、肩と首にボールジョイント、ひじとひざにストッパー付きのヒンジ、股関節にボールジョイントか、脚を前に振るヒンジを入れます。10分以上かかることもあります。各関節が何度まで曲がるかは、一覧で確認できます。</p>
++              <p>結果はモデルによって違います。一部の関節がスキップされることがあるので、警告が出ていなくても、プリントする前にすべての関節を確認してください。スキップされた関節は、位置を選んで手で入れてみることもできます。</p>
+             </li>
+             <li id="print">
+-              <h3>STLか3MFで書き出して、自分でプリントする</h3>
+-              <p>まず <code>.blend</code> ファイルを保存します。パネルの手順3で <a href="/click-joints/docs/#format">STL か 3MF</a> を選んで <em>Export</em> をクリック。パーツごとに1つのファイルになり、単位はmmです。3MF は Bambu Studio、PrusaSlicer、Cura で開けます。</p>
+-              <p>プリンターはそれぞれ違います。フィギュア全体をプリントする前に、ご自身のモデルの関節を1か所だけプリントして、はめ合いを確認してください。必要に応じて<a href="/click-joints/docs/#clearance">クリアランス</a>を調整してください。</p>
++              <h3>STLで書き出して、自分でプリントする</h3>
++              <p>まず <strong>ファイル &gt; 名前を付けて保存</strong>（File &gt; Save As）で保存します。次に、Click Joints パネルの <strong>3 Fit and export</strong> で <a href="/click-joints/docs/#format" hreflang="en">STL</a> を選び、<strong>Export STL</strong> をクリックします。保存した .blend ファイルの隣に <code>click_joints</code> フォルダーができ、パーツごとに1つずつ、mm単位のファイルが入ります。3MF も選べます。</p>
++              <p>フィギュア全体をプリントする前に、関節を1か所だけプリントして、はまり具合を確認してください。ちょうどよいすき間は、プリンターによって違います。きつい、またはゆるいときは、バックアップのファイルに戻り、<a href="/click-joints/docs/#clearance" hreflang="en">Clearance</a>（すき間）を変えてから、関節を入れ直します。</p>
+             </li>
+           </ol>
+ 
+@@ -173,13 +204,13 @@
+           <a class="btn btn-line" href="https://booth.pm/ja/items/9296907?utm_source=ja-vroidstart-pro&amp;utm_medium=gids&amp;utm_campaign=pro" data-umami-event="naar-booth-pro" data-umami-event-pagina="ja-vroid-gids">Click Joints Pro（BOOTH ¥3,000）</a>
+         </div>
+         <p class="small" style="margin-top:.6rem">気に入ったら、BOOTHで♡（スキ）を押してもらえるとうれしいです。</p>
+-        <p style="margin-top: 0.8rem; font-size: 0.9rem">BOOTHのアカウントがない方は、Blender Extensions から無料版を入手できます：<a href="https://extensions.blender.org/add-ons/click-joints/?utm_source=ja-vroidstart-extensions&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="ja-vroid-gids">extensions.blender.org</a>。先にプリンターを試したいなら、<a href="/ja/avatar/free-kit/" data-umami-event="gratis-kit-link" data-umami-event-pagina="ja-vroid-gids">VRoidサンプルフィギュアの無料プリントキット</a>。もう .vrm がある方、置物としてプリントしたい方は <a href="/ja/avatar/gids/vroid-figure-3d-print/">VRoidアバターをフィギュアにして3Dプリントする方法</a> へ。</p>
++        <p style="margin-top: 0.8rem; font-size: 0.9rem">BOOTHのアカウントがない方は、Blender Extensions から無料版を入手できます：<a href="https://extensions.blender.org/add-ons/click-joints/?utm_source=ja-vroidstart-extensions&amp;utm_medium=gids&amp;utm_campaign=gratis" data-umami-event="naar-extensions" data-umami-event-pagina="ja-vroid-gids">extensions.blender.org</a>。先にプリンターを試したいなら、<a href="/ja/avatar/free-kit/" data-umami-event="gratis-kit-link" data-umami-event-pagina="ja-vroid-gids">VRoidサンプルフィギュアの無料プリントキット</a>。ポーズを決めた置物にしたい方、髪やスカートに厚みをつけたい方は <a href="/ja/avatar/gids/vroid-figure-3d-print/">VRoidアバターをフィギュアにして3Dプリントする方法</a> へ。</p>
+ 
+         <div class="prose faq" style="margin-top: 2.2rem">
+           <h2 id="faq">よくある質問</h2>
+-          <details><summary>Blenderを使ったことがなくても大丈夫ですか？</summary><p>はい。このページの手順で使うメニューとキーだけを書いています。アドオンの画面表示は英語です。</p></details>
++          <details><summary>Blenderを使ったことがなくても大丈夫ですか？</summary><p>はい。使うメニューとキーは、すべてこのページの手順に書いてあります。Click Joints のパネルは英語表示です。</p></details>
+           <details><summary>無料版とProのちがいは？</summary><p>無料版は1回のクリックでボールジョイントかピンジョイントを1つ入れます。Pro（BOOTH ¥3,000、買い切り）は Figure from rig でスケルトンから主な関節をまとめて入れ、90°・115°・135°のどれかで止まるヒンジも使えます。結果はモデルによって違います。</p></details>
+-          <details><summary>このページの画像は実際のプリントですか？</summary><p>いいえ。Blenderのレンダー画像です。フィギュア全体をプリントする前に、ご自身のモデルの関節を1か所だけプリントして、はめ合いを確認してください。</p></details>
++          <details><summary>このページの画像は実際のプリントですか？</summary><p>いいえ。Blenderのレンダー画像です。フィギュア全体をプリントする前に、ご自身のモデルの関節を1か所だけプリントして、はまり具合を確認してください。</p></details>
+           <details><summary>作ったフィギュアを販売できますか？</summary><p>Pro は個人利用です。販売するなら Studio（$49、商用利用、Gumroad）を選んでください。キャラクター自体の権利は別です。VRoid Studioのプリセットや購入したアイテムは、それぞれの利用規約を確認してください。</p></details>
+           <p style="margin-top: 1.2rem">Blenderの「自動のウェイトで」でエラーが出て、キャラがボーンについてこないときは、<a href="/ja/click-bind/gids/bone-heat-weighting-failed/">ボーンヒートウェイトのエラーの対処法</a>をご覧ください。</p>
+         </div>
+diff --git a/sitemap.xml b/sitemap.xml
+index cd27d3cbcb95997d3e9eae335b243780c92affbb..f1eb2241d07a50ddd30f6980854ab59340294f94 100644
+--- a/sitemap.xml
++++ b/sitemap.xml
+@@ -27,8 +27,8 @@
+   <url><loc>https://dortus.com/ja/avatar/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/avatar/free-kit/</loc><lastmod>2026-12-08</lastmod></url>
+   <url><loc>https://dortus.com/ja/avatar/free-kit/</loc><lastmod>2026-12-08</lastmod></url>
+-  <url><loc>https://dortus.com/ja/avatar/gids/vroid-figure-3d-print/</loc><lastmod>2026-12-23</lastmod></url>
+-  <url><loc>https://dortus.com/ja/avatar/gids/vroid-figure-after-pixivfactory/</loc><lastmod>2026-12-15</lastmod></url>
++  <url><loc>https://dortus.com/ja/avatar/gids/vroid-figure-3d-print/</loc><lastmod>2026-12-24</lastmod></url>
++  <url><loc>https://dortus.com/ja/avatar/gids/vroid-figure-after-pixivfactory/</loc><lastmod>2026-12-24</lastmod></url>
+   <url><loc>https://dortus.com/avatar/vroid-figure/</loc><lastmod>2026-12-15</lastmod></url>
+   <url><loc>https://dortus.com/ja/click-cuts/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/ja/click-cuts/gids/cosplay-prop-3d-print/</loc><lastmod>2026-12-23</lastmod></url>
+@@ -61,7 +61,7 @@
+   <url><loc>https://dortus.com/click-cuts/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/ja/click-joints/free/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/ja/click-joints/docs/</loc><lastmod>2026-12-23</lastmod></url>
+-  <url><loc>https://dortus.com/ja/click-joints/vroid/</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://dortus.com/ja/click-joints/vroid/</loc><lastmod>2026-12-24</lastmod></url>
+   <url><loc>https://dortus.com/ja/click-bind/gids/bone-heat-weighting-failed/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/ko/click-bind/gids/bone-heat-weighting-failed/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/zh-hans/click-bind/gids/bone-heat-weighting-failed/</loc><lastmod>2026-12-23</lastmod></url>

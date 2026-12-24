@@ -1,0 +1,1121 @@
+diff --git a/avatar/index.html b/avatar/index.html
+index c7f72b40834a827587709c442a4472d166e40d3a..520084320ab9da6b56bae2b0f524e84eb0aed831 100644
+--- a/avatar/index.html
++++ b/avatar/index.html
+@@ -205,6 +205,7 @@
+       <p class="footer-legal">
+         Click Joints is made by <a href="/">Dortus</a>. Blender is a trademark of the Blender Foundation. VRoid and VRChat are trademarks of their owners. Dortus is not affiliated with the Blender Foundation, pixiv (VRoid) or VRChat.
+       </p>
++      <p class="footer-legal">Make videos about avatars? <a href="/partners/" data-umami-event="naar-partners" data-umami-event-pagina="avatar">Earn 40% on Click Joints Pro</a>.</p>
+     </div>
+   </footer>
+ 
+diff --git a/click-bind/index.html b/click-bind/index.html
+index 8b12232a8080526c9cbf3b8e94136b1f7da6b6bd..de27835141b208a2a638b3916d8d8cba687f03fd 100644
+--- a/click-bind/index.html
++++ b/click-bind/index.html
+@@ -223,7 +223,7 @@
+   <footer>
+     <div class="wrap">
+       <div>&copy; 2026 Dortus</div>
+-      <nav aria-label="Footer"><a href="/">Home</a><a href="/click-joints/">Click Joints</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/support.html">Support</a></nav>
++      <nav aria-label="Footer"><a href="/">Home</a><a href="/click-joints/">Click Joints</a><a href="/partners/" data-umami-event="naar-partners" data-umami-event-pagina="click-bind">Partners</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/support.html">Support</a></nav>
+       <p class="tm">Blender is a trademark of the Blender Foundation. Dortus is not affiliated with the Blender Foundation.</p>
+     </div>
+   </footer>
+diff --git a/click-joints/creators/index.html b/click-joints/creators/index.html
+index 5bbf5481694e2760d722b7430ec969177a7a669b..38531899f61971bf2f17913d5feac7274657c16a 100644
+--- a/click-joints/creators/index.html
++++ b/click-joints/creators/index.html
+@@ -61,7 +61,7 @@
+           <h1 style="margin-bottom: 0.9rem">Post about Click Joints in five minutes, earn 40%</h1>
+           <p class="lede">
+             Your viewers made an avatar. Show them it can become a figure on their desk. Pick an image, copy a post,
+-            paste your own link. Once you have your link, that takes five minutes. You get 40% of every Pro or Studio sale through your link.
++            paste your own link. Once you have your link, that takes five minutes. You get 40% of every Pro or Studio sale through your link, after Gumroad&rsquo;s fees.
+           </p>
+         </div>
+       </div>
+@@ -78,8 +78,9 @@
+         <p class="kit-note">
+           Gumroad remembers a click on your link for 30 days, so a buyer who comes back later still counts
+           (<a href="https://gumroad.com/help/article/333-affiliates-on-gumroad">Gumroad help</a>).
+-          Want a free Pro licence to show it on stream or in a video? Write to
+-          <a href="mailto:thijs@dortus.com?subject=Click%20Joints%20creator%20kit" data-umami-event="affiliate-mail" data-umami-event-pagina="creators">thijs@dortus.com</a> after you sign up.
++          What you earn per sale and when you get paid: <a href="/partners/" data-umami-event="naar-partners" data-umami-event-pagina="creators">partner program</a>.
++          Questions? Write to
++          <a href="mailto:thijs@dortus.com?subject=Click%20Joints%20creator%20kit" data-umami-event="affiliate-mail" data-umami-event-pagina="creators">thijs@dortus.com</a>.
+         </p>
+       </div>
+     </section>
+diff --git a/click-joints/index.html b/click-joints/index.html
+index 902366754c90528b384f715b8d037ecd08a34f8c..c1131fef788a42a73734538c2d06a51b4d96a8d6 100644
+--- a/click-joints/index.html
++++ b/click-joints/index.html
+@@ -377,9 +377,10 @@
+       </div>
+       <div id="creators">
+         <h3>For creators: earn 40% of every sale you bring in</h3>
+-        <p>VTuber, figure maker or Blender teacher? Get 40% of every Pro or Studio sale through your own Gumroad affiliate link, plus a free Pro licence to show it: apply, then <a href="mailto:thijs@dortus.com?subject=Click%20Joints%20affiliate" data-umami-event="affiliate-mail" data-umami-event-pagina="click-joints">email us</a>.</p>
++        <p>VTuber, figure maker or Blender teacher? Get 40% of every Pro or Studio sale, after Gumroad&rsquo;s fees, through your own Gumroad affiliate link. Questions? <a href="mailto:thijs@dortus.com?subject=Click%20Joints%20affiliate" data-umami-event="affiliate-mail" data-umami-event-pagina="click-joints">Email us</a>.</p>
+         <div class="cta">
+           <a class="btn gold" href="https://duinhouwer8.gumroad.com/affiliates?utm_source=dortus&amp;utm_medium=affiliate-blok&amp;utm_campaign=click-joints" data-umami-event="affiliate-aanmelden" data-umami-event-pagina="click-joints">Become an affiliate</a>
++          <a class="btn" href="/partners/" data-umami-event="naar-partners" data-umami-event-pagina="click-joints">What you earn</a>
+           <a class="btn" href="/click-joints/creators/" data-umami-event="creator-kit" data-umami-event-pagina="click-joints">Creator kit</a>
+         </div>
+       </div>
+@@ -390,7 +391,7 @@
+   <footer>
+     <div class="wrap">
+       <div>&copy; 2026 Dortus</div>
+-      <nav aria-label="Footer"><a href="/">Home</a><a href="/click-joints/docs/">Docs</a><a href="/click-joints/press/">Press kit</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="#support">Support</a><a href="/ja/avatar/" hreflang="ja" lang="ja">日本語</a><a href="/ko/click-joints/" hreflang="ko" lang="ko">한국어</a></nav>
++      <nav aria-label="Footer"><a href="/">Home</a><a href="/click-joints/docs/">Docs</a><a href="/click-joints/press/">Press kit</a><a href="/partners/" data-umami-event="naar-partners" data-umami-event-pagina="click-joints-footer">Partners</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="#support">Support</a><a href="/ja/avatar/" hreflang="ja" lang="ja">日本語</a><a href="/ko/click-joints/" hreflang="ko" lang="ko">한국어</a></nav>
+       <p class="other">Guides: <a href="/click-joints/gids/ball-joint-3d-print-blender/">ball joint in Blender</a> &middot; <a href="/click-joints/gids/articulated-figure-3d-print-blender/">articulated figure from your rig</a> &middot; <a href="/click-joints/gids/mixamo-character-3d-print/">Mixamo character</a> &middot; <a href="/click-joints/gids/ai-3d-model-poseable/">Meshy or Tripo character</a> &middot; <a href="/click-joints/vroid/">no 3D model yet? Start in VRoid Studio</a> &middot; <a href="/avatar/gids/vroid-vrm-to-3d-print/">VRoid avatar to 3D print</a> &middot; <a href="/avatar/vroid-figure/" data-umami-event="naar-vroid-figure" data-umami-event-pagina="click-joints">VRoid figure that moves</a> &middot; <a href="/click-joints/gids/">all guides</a> &middot; <a href="/click-joints/docs/" data-umami-event="naar-docs" data-umami-event-pagina="click-joints">documentation</a></p>
+       <p class="tm">Blender is a trademark of the Blender Foundation. Dortus is not affiliated with the Blender Foundation.</p>
+     </div>
+diff --git a/click-joints/press/index.html b/click-joints/press/index.html
+index c2533ba70751e8536a4d39a5ff0f235e3c3ce637..44ff5f7b846225f2994daae973672f001fa4032a 100644
+--- a/click-joints/press/index.html
++++ b/click-joints/press/index.html
+@@ -84,8 +84,8 @@
+             <a href="#contact">Contact</a>
+           </nav>
+           <p style="margin-top: 1rem">
+-            You may use everything on this page in articles and videos about Click Joints and Click Bind. Questions, a free Pro
+-            licence to review it, or other images: <a href="mailto:thijs@dortus.com?subject=Press%20kit">thijs@dortus.com</a>.
++            You may use everything on this page in articles and videos about Click Joints and Click Bind. Questions or
++            other images: <a href="mailto:thijs@dortus.com?subject=Press%20kit">thijs@dortus.com</a>.
+           </p>
+           <p style="margin-top: 1.2rem"><strong>Came here from an article?</strong> Click Joints Pro is a one-time purchase. The Gumroad price excludes tax.</p>
+           <div class="btns" style="margin-top: 0.8rem">
+@@ -267,6 +267,7 @@
+       <div class="wrap">
+         <h2 id="contact-title">Contact and coverage</h2>
+         <p>Questions, a quote or another image: Thijs at Dortus, <a href="mailto:thijs@dortus.com?subject=Press%20kit">thijs@dortus.com</a>. Want to show Pro on your own character? Email your rigged model and you get pictures of the joints Pro placed and what it skipped.</p>
++        <p>Making a video or a guide? You can earn 40% on Click Joints Pro through your own link: <a href="/partners/" data-umami-event="naar-partners" data-umami-event-pagina="press">partner program</a>.</p>
+         <ul class="pk-list">
+           <li><a href="https://digitalproduction.com/2026/12/10/click-joints-blender-3d-printed-figures/">&ldquo;Click Joints gives my 3D-printed action figure a fighting chance of waving&rdquo;</a>, Bela Beier, Digital Production, 10 December 2026.</li>
+           <li><a href="https://www.moguravr.com/click-joints-pro-vroid-3dprint/" hreflang="ja"><span lang="ja">VRMアバターを可動フィギュアとして3DプリントできるBlenderアドオン「Click Joints Pro」公開</span></a>, MoguLive, 14 December 2026 (Japanese).</li>
+diff --git a/index.html b/index.html
+index 19d760d0a0b6044b77b8bd252ae3ab010096d10b..33e9bc2aa35eb09a23c89c898001786e6ed765ac 100644
+--- a/index.html
++++ b/index.html
+@@ -248,7 +248,7 @@
+     <div class="wrap">
+       <div>&copy; 2026 Dortus</div>
+       <nav aria-label="Footer"><a href="/click-joints/">Click Joints</a><a href="/click-joints/docs/">Docs</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/click-joints/#support">Support</a><a href="mailto:thijs@dortus.com">thijs@dortus.com</a><a href="/ja/avatar/" hreflang="ja" lang="ja" data-umami-event="naar-ja" data-umami-event-pagina="home" data-umami-event-plek="footer">日本語</a></nav>
+-      <p class="other">For creators: <a href="/click-joints/#creators" data-umami-event="naar-affiliate" data-umami-event-pagina="home" data-umami-event-plek="footer">earn 40% of every Click Joints Pro sale you bring in</a>.</p>
++      <p class="other">For creators: <a href="/partners/" data-umami-event="naar-affiliate" data-umami-event-pagina="home" data-umami-event-plek="footer">earn 40% of every Click Joints Pro sale you bring in</a>.</p>
+       <p class="other"><a href="/click-joints/gids/">Guides</a>: <a href="/avatar/gids/vroid-vrm-to-3d-print/">VRoid to 3D print</a> &middot; <a href="/avatar/gids/vrchat-avatar-3d-print/">VRChat avatar to 3D print</a> &middot; <a href="/click-joints/gids/mixamo-character-3d-print/">Mixamo character to 3D print</a> &middot; <a href="/click-joints/gids/make-model-poseable-3d-print/">Make a model poseable</a> &middot; <a href="/click-joints/gids/ball-joint-3d-print-blender/">Ball joints in Blender</a> &middot; <a href="/click-joints/gids/print-in-place-joints/">Print-in-place joints</a> &middot; <a href="/click-joints/vroid/">No 3D model yet? Start in VRoid Studio</a> &middot; <a href="/click-joints/free/">First steps with the free version</a></p>
+       <p class="other">Other tools: <a href="/click-cuts/">Click Cuts</a> &middot; <a href="/tools/" data-umami-event="naar-tools" data-umami-event-pagina="home" data-umami-event-plek="footer">free 3D printing tools</a></p>
+       <p class="tm">Blender is a trademark of the Blender Foundation. VRoid is a trademark of its owner. Meshy and Tripo are named only as examples of tools; Dortus is not affiliated with the Blender Foundation, pixiv (VRoid), Meshy or Tripo.</p>
+diff --git a/partners.html b/partners.html
+index dfe66d75a0c752e9a381802d5a3bd75aa5441b5d..d8c7c134eae76293a107131d5540954e4a7f651c 100644
+--- a/partners.html
++++ b/partners.html
+@@ -42,6 +42,7 @@
+ <section class="band">
+ <div class="wrap">
+ <div class="head">
++<p>Looking for the partner program for video makers? <a href="/partners/">Earn 40% on Click Joints Pro</a>.</p>
+ <p class="eyebrow" style="color: var(--brand-text)">For Solution Partners</p>
+ <h1 style="margin-bottom: 0.9rem">The email attachment problem your JSM customers already have</h1>
+ <p class="lede">
+diff --git a/partners/demo-vertical.jpg b/partners/demo-vertical.jpg
+new file mode 100644
+index 0000000000000000000000000000000000000000..6a91d0acba599c41a506d9f29d6b1b9e19ab8bfc
+GIT binary patch
+literal 42247
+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
+NFI)UATfF?*|36dH|AGJj
+
+literal 0
+HcmV?d00001
+
+diff --git a/partners/index.html b/partners/index.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..d864315b7614f114cd3fa8f45071d15d07018f75
+--- /dev/null
++++ b/partners/index.html
+@@ -0,0 +1,238 @@
++<!DOCTYPE html>
++<html lang="en">
++<head>
++  <meta charset="utf-8" />
++  <meta name="viewport" content="width=device-width, initial-scale=1" />
++  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
++  <meta name="referrer" content="strict-origin-when-cross-origin" />
++  <title>Click Joints Pro partner program: earn 40% per sale</title>
++  <meta name="description" content="Make videos about VRoid, VTubing, Blender or 3D printing? Earn 40% of every Click Joints Pro sale through your own Gumroad link. Images and film included." />
++  <meta name="theme-color" content="#1d1426" />
++  <link rel="icon" href="/assets/dortus-door-small.svg" type="image/svg+xml" />
++  <link rel="apple-touch-icon" href="/assets/dortus-door-512.png" />
++  <link rel="canonical" href="https://dortus.com/partners/" />
++  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
++  <link rel="stylesheet" href="/dortus.css" />
++  <meta property="og:title" content="Show your viewers their own character as a figure. Earn 40%." />
++  <meta property="og:description" content="The Click Joints Pro partner program: your own link, 40% of every sale, images and film ready to use." />
++  <meta property="og:type" content="website" />
++  <meta property="og:url" content="https://dortus.com/partners/" />
++  <meta property="og:site_name" content="Dortus" />
++  <meta property="og:image" content="https://dortus.com/click-joints/og-droom-1200.jpg?v=2212" />
++  <meta property="og:image:alt" content="3D render: a dog, a VRoid sample avatar and a robot in printable parts with joints, made with Click Joints Pro. Text: Your character, made to pose. Blender add-on." />
++  <meta name="twitter:card" content="summary_large_image" />
++  <style>
++    .p-min { margin: 0; border-top: 1px solid var(--line); }
++    .p-min div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 6px 28px; padding: 14px 0; border-bottom: 1px solid var(--line); }
++    .p-min dt { font: 700 18px/1.4 var(--head); }
++    .p-min dd { margin: 0; color: var(--ink-2); max-width: 76ch; }
++    .plans.p-two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 800px; }
++    .steps code { font-size: .92em; color: var(--ink); overflow-wrap: anywhere; }
++    .p-kit { display: grid; grid-template-columns: 1fr 1fr 1.78fr 3.16fr; gap: 20px; align-items: start; }
++    .p-kit figure { margin: 0; }
++    .p-kit video, .p-kit img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); background: #0d0a14; }
++    .p-kit figcaption { margin: 10px 2px 0; font-size: 14px; color: var(--ink-3); }
++    .p-more { margin: 20px 0 0; color: var(--ink-2); font-size: 15px; }
++    .p-say ul { margin: 0; padding-left: 20px; color: var(--ink-2); font-size: 15px; }
++    .p-say li { margin: 6px 0; }
++    .p-say strong { color: var(--ink); }
++    @media (max-width: 900px) {
++      .plans.p-two { grid-template-columns: 1fr; }
++      .p-kit { grid-template-columns: 1fr 1fr; }
++      .p-kit .wide { grid-column: 1 / -1; }
++    }
++    @media (max-width: 640px) { .p-min div { grid-template-columns: 1fr; } }
++  </style>
++  <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
++  <script defer src="/utm-door.js"></script>
++</head>
++<body class="cj">
++  <a class="skip" href="#main">Skip to content</a>
++
++  <header class="site-header">
++    <div class="wrap">
++      <a class="brand" href="/"><img src="/assets/dortus-door-512.png" alt="" />Dortus</a>
++      <nav aria-label="Main"><a href="#earn">What you earn</a><a href="#start">How to start</a><a href="#images">Images and film</a><a href="#honest">What to say</a><a href="#questions">Questions</a><a href="/click-joints/">Click Joints</a></nav>
++    </div>
++  </header>
++
++  <main id="main" class="wrap">
++
++    <section class="cj-hero" aria-labelledby="kop">
++      <h1 id="kop">Show your viewers their own character as a figure. <em>Earn&nbsp;40%.</em></h1>
++      <p class="lead">They made an avatar, and it only lives on a screen. Show them how it can become a figure for their desk, with joints to pose it. You earn 40% of every Click Joints Pro sale through your link. At the regular price that is about $6.30 for Personal and $16.75 for Studio, after Gumroad&rsquo;s fees.</p>
++      <figure class="droom">
++        <img src="/click-joints/creators/click-joints-en-16x9.jpg?v=2212" width="1920" height="1080" fetchpriority="high" alt="3D render: a dog, a VRoid sample avatar and a robot in printable parts with joints, made with Click Joints Pro. Text: Your character, made to pose. Blender add-on." />
++        <figcaption>3D render. Three characters in the parts Click Joints Pro made.</figcaption>
++      </figure>
++      <div class="cta">
++        <a class="btn gold big" href="https://duinhouwer8.gumroad.com/affiliates?utm_source=dortus&amp;utm_medium=partners&amp;utm_campaign=hero" data-umami-event="affiliate-aanmelden" data-umami-event-pagina="partners" data-umami-event-plek="hero">Get my partner link</a>
++        <a class="btn big" href="#earn">What you earn</a>
++      </div>
++      <p class="note">Free to join. One short form on Gumroad. No minimum number of followers.</p>
++    </section>
++
++    <section id="minute" aria-labelledby="minute-title">
++      <div class="section-head">
++        <h2 id="minute-title">The whole deal in one minute</h2>
++      </div>
++      <dl class="p-min">
++        <div><dt>What it is</dt><dd><a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="partners" data-umami-event-plek="minuut">Click Joints Pro</a> is a Blender add-on. It reads the rig of a VRoid or Mixamo character, adds the joints in one click and saves every part as an STL file for 3D printing. Results vary by model.</dd></div>
++        <div><dt>Who it&rsquo;s for</dt><dd>Viewers who have a character of their own: VRoid and VTuber fans, Blender users, people who 3D print figures. A small channel is fine.</dd></div>
++        <div><dt>What you get</dt><dd>40% of every sale through your link, after Gumroad&rsquo;s fees. Gumroad pays you.</dd></div>
++        <div><dt>How you get your link</dt><dd>Fill in one form on Gumroad. Once we approve it, your link arrives by email.</dd></div>
++        <div><dt>What you can use</dt><dd>The images and films below. No need to ask first.</dd></div>
++        <div><dt>What to tell viewers</dt><dd>That it is a partner link, and that results vary by model. <a href="#honest">What not to promise</a>.</dd></div>
++      </dl>
++    </section>
++
++    <section id="earn" aria-labelledby="earn-title">
++      <div class="section-head">
++        <h2 id="earn-title">What you earn per sale</h2>
++        <p>Your share after Gumroad&rsquo;s fees, for a sale at the regular price, paid by card. One link covers both versions: the buyer picks.</p>
++      </div>
++      <div class="plans p-two">
++        <div class="plan">
++          <h3>Pro Personal</h3>
++          <p class="price">$6.30 <span>to you</span></p>
++          <p class="who">40% of a $19 sale, after fees</p>
++          <ul>
++            <li>For one person who wants to print their own characters</li>
++          </ul>
++        </div>
++        <div class="plan">
++          <h3>Pro Studio</h3>
++          <p class="price">$16.75 <span>to you</span></p>
++          <p class="who">40% of a $49 sale, after fees</p>
++          <ul>
++            <li>For people who sell the figures, prints or STL files they make</li>
++          </ul>
++        </div>
++      </div>
++      <p class="plans-note sale-xmas">Until Dec 26, Click Joints Pro is 30% off on Gumroad. Your 40% is then a share of the lower price: about $4.31 for Personal and $11.63 for Studio.</p>
++      <p class="plans-note">How we got there: on a $19 sale, Gumroad&rsquo;s <a href="https://gumroad.com/help/article/66-gumroads-fees">fees</a> are 10% + $0.50 plus 2.9% + $0.30 for the card, $3.25 together. You get 40% of the $15.75 that is left. In some countries buyers get a lower price on Gumroad, up to 40% less, and then your share is lower too. Gumroad pays out from a balance of $100: about 16 Personal or 6 Studio sales.</p>
++    </section>
++
++    <section id="start" aria-labelledby="start-title">
++      <div class="section-head">
++        <h2 id="start-title">How to start</h2>
++      </div>
++      <ol class="steps">
++        <li><strong>Fill in the form on Gumroad</strong>Add a link to your channel and one line on what you make. You need a free Gumroad account, because that is how you get paid.</li>
++        <li><strong>Get your link by email</strong>We look at every application. Once you are approved, Gumroad emails you your link. It looks like <code>gumroad.com/a/1234567</code>.</li>
++        <li><strong>Make your video or post</strong>Use your own character, or the images and films below.</li>
++        <li><strong>Add your link and say it is a partner link</strong>Someone who clicks and buys within 30 days counts as your sale, even if they come back later.</li>
++      </ol>
++      <div class="cta left">
++        <a class="btn gold" href="https://duinhouwer8.gumroad.com/affiliates?utm_source=dortus&amp;utm_medium=partners&amp;utm_campaign=start" data-umami-event="affiliate-aanmelden" data-umami-event-pagina="partners" data-umami-event-plek="start">Get my partner link</a>
++      </div>
++    </section>
++
++    <section id="images" aria-labelledby="images-title">
++      <div class="section-head">
++        <h2 id="images-title">Images and film, ready to use</h2>
++        <p>Free to use in your videos and posts about Click Joints. The images are 3D renders and the films are Blender recordings without sound, so you can put your own voice over them.</p>
++      </div>
++      <div class="p-kit">
++        <figure>
++          <video src="/click-joints/media/demo-pro-9x16.mp4" poster="demo-vertical.jpg" width="1080" height="1920" controls muted playsinline preload="none" aria-label="Vertical screen recording in Blender with Click Joints Pro: a VRoid sample avatar is cut into parts with joints, the left knee bends up to its stop, and every part is exported as an STL file."></video>
++          <figcaption>From avatar to STL files, 30 seconds. <a href="/click-joints/media/demo-pro-9x16.mp4" download data-umami-event="kit-download" data-umami-event-pagina="partners" data-umami-event-bestand="demo-pro-9x16">MP4, vertical</a> or <a href="/click-joints/media/demo-pro.mp4" download data-umami-event="kit-download" data-umami-event-pagina="partners" data-umami-event-bestand="demo-pro">MP4, wide</a></figcaption>
++        </figure>
++        <figure>
++          <img src="/click-joints/creators/click-joints-en-9x16.jpg?v=2212" width="1080" height="1920" loading="lazy" alt="Vertical 3D render: the dog, the avatar and the robot in parts. Text: Your character, made to pose." />
++          <figcaption>Shorts, Reels, TikTok. <a href="/click-joints/creators/click-joints-en-9x16.jpg" download data-umami-event="kit-download" data-umami-event-pagina="partners" data-umami-event-bestand="click-joints-en-9x16">1080 &times; 1920</a></figcaption>
++        </figure>
++        <figure class="wide">
++          <img src="/click-joints/creators/click-joints-en-1x1.jpg?v=2212" width="1200" height="1200" loading="lazy" alt="Square 3D render: the dog, the avatar and the robot in parts. Text: Your character, made to pose." />
++          <figcaption>X, Bluesky, Instagram. <a href="/click-joints/creators/click-joints-en-1x1.jpg" download data-umami-event="kit-download" data-umami-event-pagina="partners" data-umami-event-bestand="click-joints-en-1x1">1200 &times; 1200</a></figcaption>
++        </figure>
++        <figure class="wide">
++          <img src="/click-joints/press/click-joints-pro-three-poses-1920.jpg" width="1920" height="1080" loading="lazy" alt="3D render: the same VRoid sample avatar as a figure in three poses, side by side. Text: A new pose every day." />
++          <figcaption>YouTube and blogs. <a href="/click-joints/press/click-joints-pro-three-poses-1920.jpg" download data-umami-event="kit-download" data-umami-event-pagina="partners" data-umami-event-bestand="three-poses">1920 &times; 1080</a></figcaption>
++        </figure>
++      </div>
++      <p class="p-more">Short vertical films, 10 seconds each: <a href="/click-joints/media/clips/clip-1-avatar-one-click.mp4" download data-umami-event="kit-download" data-umami-event-pagina="partners" data-umami-event-bestand="clip-1">one click, a figure with joints</a>, <a href="/click-joints/media/clips/clip-2-knee-stop.mp4" download data-umami-event="kit-download" data-umami-event-pagina="partners" data-umami-event-bestand="clip-2">the knee stops at 135&deg;</a> and <a href="/click-joints/media/clips/clip-3-red-past-limit.mp4" download data-umami-event="kit-download" data-umami-event-pagina="partners" data-umami-event-bestand="clip-3">too far turns red</a>. The three characters in all sizes, in English and Japanese: <a href="/click-joints/creators/click-joints-creator-images.zip" download data-umami-event="kit-download" data-umami-event-pagina="partners" data-umami-event-bestand="images-zip">ZIP, 1.1 MB</a>.</p>
++      <div class="box">
++        <div>
++          <h3>Post texts to copy, in English and Japanese</h3>
++          <p>More images, films and facts are in the <a href="/click-joints/press/">press kit</a>.</p>
++        </div>
++        <a class="btn" href="/click-joints/creators/" data-umami-event="creator-kit" data-umami-event-pagina="partners">Open the creator kit</a>
++      </div>
++    </section>
++
++    <section id="honest" aria-labelledby="honest-title">
++      <div class="section-head">
++        <h2 id="honest-title">What to say, and what not to promise</h2>
++      </div>
++      <div class="install p-say">
++        <div>
++          <h3>Always say it is a partner link</h3>
++          <p>We ask this of every partner, and the law requires it in many countries. Say it in the video and write it right next to the link, where people see it before they click. Also use the paid promotion or ad label if your platform asks for one.</p>
++          <p>For example: <strong>&ldquo;This is a partner link. If you buy through it, I get a share of the price.&rdquo;</strong></p>
++        </div>
++        <div>
++          <h3>Please don&rsquo;t promise</h3>
++          <ul>
++            <li><strong>That it works on every character.</strong> Pro can skip joints. It placed 9 of 9 on one VRoid sample avatar and 7 of 9 on our Mixamo test figure.</li>
++            <li><strong>That the printed joints will fit right away.</strong> That depends on the printer and the material, so viewers should print one joint first.</li>
++            <li><strong>That our pictures show a print.</strong> They are renders. Printed one yourself? Show that.</li>
++            <li><strong>That any avatar may be printed or sold.</strong> The avatar&rsquo;s own licence decides that.</li>
++          </ul>
++        </div>
++      </div>
++    </section>
++
++    <section id="ideas" aria-labelledby="ideas-title">
++      <div class="section-head">
++        <h2 id="ideas-title">Three video ideas to start with</h2>
++      </div>
++      <div class="works">
++        <div><h3>&ldquo;I turned my avatar into a figure&rdquo;</h3><p>For VTubers and VRoid makers. Load your own avatar, press Figure from rig and show which joints it placed and which it skipped.</p></div>
++        <div><h3>&ldquo;How far does this arm bend?&rdquo;</h3><p>For Blender channels. Place a ball joint in the shoulder with the free version, bend it and watch the spot turn red past the limit. Then show what Pro does from the rig.</p></div>
++        <div><h3>&ldquo;Will this joint fit?&rdquo;</h3><p>For 3D printing channels. Print one joint first, show how it fits on your printer, then print the rest of the figure.</p></div>
++      </div>
++    </section>
++
++    <section id="questions" aria-labelledby="questions-title">
++      <div class="section-head">
++        <h2 id="questions-title">Questions</h2>
++      </div>
++      <div class="ask">
++        <details><summary>When do I get paid?</summary><p>Gumroad pays you, not us. A sale can be paid out after 7 days, on Gumroad&rsquo;s payout schedule, to your bank account or PayPal depending on your country. Gumroad pays out once your balance reaches $100, and some countries have a higher minimum. Anything else you earn on Gumroad counts towards it too. For PayPal payouts, Gumroad takes a 2% fee. See <a href="https://gumroad.com/help/article/13-getting-paid">Getting paid by Gumroad</a>.</p></details>
++        <details><summary>How long does my link count?</summary><p>30 days after the click. If someone clicks another partner&rsquo;s link after yours, that partner gets the sale.</p></details>
++        <details><summary>Does it also count on Superhive, BOOTH or itch.io?</summary><p>No. The 40% is for sales on Gumroad through your Gumroad link.</p></details>
++        <details><summary>Can a sale be missed?</summary><p>Yes, if the browser blocks cookies. Gumroad also has a link that works without them: <code>gumroad.com/l/click-joints-pro?affiliate_id=1234567</code>, with the number from your own link. See <a href="https://gumroad.com/help/article/249-affiliate-faq">Gumroad&rsquo;s help for partners</a>.</p></details>
++        <details><summary>What if a buyer gets a refund?</summary><p>Then your share of that sale goes back too.</p></details>
++        <details><summary>Do my viewers need to know Blender?</summary><p>No Blender experience needed for the first figure: the <a href="/click-joints/docs/">guide</a> starts at installing the add-on. They do need Blender, which is free, and a character. To hold the figure in their hands, they also need a 3D printer or a print service.</p></details>
++        <details><summary>Can they try it before they buy?</summary><p>Yes. The <a href="/click-joints/#install">free version of Click Joints</a> places one joint at a time. That makes a video useful for viewers who don&rsquo;t want to buy anything.</p></details>
++        <details><summary>Do I need Pro myself?</summary><p>To show Figure from rig on your own character, yes. Without Pro, you can place one joint with the free version and use our films for the rest.</p></details>
++        <details><summary>May I be critical?</summary><p>Please do. Show what works and what doesn&rsquo;t on your model. You don&rsquo;t need our approval before you publish.</p></details>
++        <details><summary>What is not allowed?</summary><p>Spam, pretending to be Dortus, showing a render as a printed figure, and made-up discount codes.</p></details>
++        <details><summary>I have another question</summary><p>Write to Thijs: <a href="mailto:thijs@dortus.com?subject=Partner%20program" data-umami-event="affiliate-mail" data-umami-event-pagina="partners">thijs@dortus.com</a>.</p></details>
++      </div>
++    </section>
++
++    <section class="final" aria-label="Become a partner">
++      <h2>Your next video could put an avatar on someone&rsquo;s desk.</h2>
++      <div class="cta">
++        <a class="btn gold big" href="https://duinhouwer8.gumroad.com/affiliates?utm_source=dortus&amp;utm_medium=partners&amp;utm_campaign=bottom" data-umami-event="affiliate-aanmelden" data-umami-event-pagina="partners" data-umami-event-plek="onder">Get my partner link</a>
++      </div>
++    </section>
++
++    <section class="about" aria-label="About">
++      <p>Dortus is Thijs, from the Netherlands. The avatars pictured are sample avatars by VRoid Project, listed as CC0 on <a href="https://opengameart.org/content/vroid-studio-cc0-models">OpenGameArt</a>. Amounts and Gumroad&rsquo;s terms checked on 23 December 2026.</p>
++    </section>
++  </main>
++
++  <footer>
++    <div class="wrap">
++      <div>&copy; 2026 Dortus</div>
++      <nav aria-label="Footer"><a href="/">Home</a><a href="/click-joints/">Click Joints</a><a href="/click-joints/press/">Press kit</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
++      <p class="tm">Blender is a trademark of the Blender Foundation. VRoid is a trademark of its owner. Dortus is not affiliated with the Blender Foundation, pixiv (VRoid) or Gumroad.</p>
++    </div>
++  </footer>
++
++  <script src="/sale-2212.js" defer></script>
++</body>
++</html>
+diff --git a/sitemap.xml b/sitemap.xml
+index 6875c40f890b817117d917a20b49c323863eea12..b32e94086d7851d083b3dc0f9b6020337bf803b3 100644
+--- a/sitemap.xml
++++ b/sitemap.xml
+@@ -18,6 +18,7 @@
+   <url><loc>https://dortus.com/click-joints/merch/</loc><lastmod>2026-12-15</lastmod></url>
+   <url><loc>https://dortus.com/ja/click-joints/merch/</loc><lastmod>2026-12-15</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/gids/</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://dortus.com/partners/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/creators/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/prints/</loc><lastmod>2026-12-13</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/gids/print-in-place-joints/</loc><lastmod>2026-12-08</lastmod></url>

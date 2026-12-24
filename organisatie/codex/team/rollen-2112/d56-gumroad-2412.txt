@@ -1,0 +1,73 @@
+PLAKTEKST GUMROAD, Click Bind (duinhouwer8.gumroad.com/l/clickbind) - 24 dec 2026 - CONCEPT, eerst apart keuren
+Alleen wat verandert. De rest blijft staan. Elke OUD-tekst staat nu precies 1 keer op de live pagina (curl, 24 dec 01:57).
+Cijfers: 98 figuren, nagerekend uit de ruwe json (zie d56-clickbind-2412.md). Punt 3 van "What we tested" (Mixamo) blijft.
+
+1. Grote kop bovenaan   [waarom: belofte; dezelfde kop staat al op dortus.com]
+OUD:
+You raise the arm bone. The arm finally follows.
+NIEUW:
+Bone Heat Weighting failed? Try one click before you paint by hand.
+
+2. Eerste alinea   [waarom: meer dan de helft gaf geen bruikbaar begin]
+OUD:
+Bend the fingers, too, and see your character strike its first pose. Click Bind is a Blender add-on for when Automatic Weights fail.
+NIEUW:
+You raise the arm bone and the arm stays put. Click Bind is a Blender add-on that tries another way to bind your character when Automatic Weights fail.
+
+3. Bijschrift onder beeld 1   [waarom: uitgekozen goed voorbeeld]
+OUD:
+A VRoid sample avatar with the same rig both times: Blender's Automatic Weights, then Click Bind.
+NIEUW:
+One VRoid sample avatar that bound well, with the same rig both times: Blender's Automatic Weights, then Click Bind.
+
+4. Onder "Stuck in a T-pose", alinea "The test"   [waarom: gratis route ontbrak]
+OUD:
+Click Bind gave all 25,152 a weight.
+NIEUW:
+Click Bind gave all 25,152 a weight. A free fix, separating the loose parts first, did too. This avatar is a good example, not a promise.
+
+5. "How it works", punt "Separate pieces stay whole." (ook het vette kopje)   [waarom: klopt niet altijd]
+OUD:
+Separate pieces stay whole. Arms, tunic or helmet as loose parts? Each piece keeps to its own bones.
+NIEUW:
+Loose parts. Arms, tunic or helmet as separate pieces? Click Bind tries to keep each piece with its own bones. It does not always pick the right bone.
+
+6. "Is it right", punt "Yes:" (vet woord wordt "Check your rig first:")   [waarom: VRoid en anime deden het juist het slechtst, 4 van 13]
+OUD:
+Yes: anime-style characters like VRoid avatars, with layered clothing, overlapping surfaces or open edges. You need a skeleton that already lines up: Click Bind does not build the rig for you.
+NIEUW:
+Check your rig first: you need a skeleton that already lines up. Click Bind does not build the rig for you. Best odds in our test: characters with one smooth skin.
+
+7. "Is it right", punt "Do Automatic Weights already work?"   [waarom: zelfde zin als dortus.com]
+OUD:
+On our clean test models Click Bind did no better.
+NIEUW:
+On the 16 test characters where it reached almost every vertex, Click Bind did no better overall.
+
+8. "What we tested", punt 1 (vet: "98 characters from 69 makers,")   [waarom: drie gelukte VRoids zonder de twee die leeg bleven]
+OUD:
+Three VRoid sample avatars where Automatic Weights failed: every vertex got a weight and the raised arm followed the rig. With the knee bent about 80 degrees, the leg pinched just above the knee and the shoe stretched out of shape, so expect some weight painting there.
+NIEUW:
+98 characters from 69 makers, one pose each, compared with their original weights. A usable start: 45 with Click Bind, 40 with a voxel copy, 30 with the free add-on Surface Heat Diffuse Skinning and 8 with Automatic Weights. So with Click Bind, more than half still needed too much work. Against Surface Heat, Click Bind came closer to the original weights on 44, about even on 5 and further off on 49. Against the voxel copy it was 31, 34 and 33. On five characters, two of them VRoid avatars, Click Bind left 90% or more of the vertices without a weight. (Usable: at most 1% of the vertices without a weight, at most 25% of the vertices that should move more than 2% of the character's height away from where they should be, and no edge stretched by more than 10% of the character's height beyond the original.)
+
+9. "What we tested", punt 2 (vet: "By type,")   [waarom: KayKit is gebruikt bij het bouwen, en andere sets zijn nu wel getest]
+OUD:
+Nine KayKit characters made of separate rigid pieces: the raised arm and bent knee followed the rig. Other low-poly kits are not tested yet.
+NIEUW:
+By type, a usable start with Click Bind: one smooth skin 9 of 13, robots and separate hard parts 22 of 46, creatures 4 of 9, layered clothing 6 of 17, VRoid and anime avatars 4 of 13. On the three VRoid samples where we bent the knee about 80 degrees, the leg pinched just above the knee and the shoe stretched out of shape.
+
+10. "Before you buy", "Can I fix the error for free?", laatste stuk   [waarom: Surface Heat ontbrak]
+OUD:
+uses only Blender.
+NIEUW:
+uses only Blender, including the voxel copy. The free add-on Surface Heat Diffuse Skinning is worth a try as well. With Click Bind you pay for one button and a report, not for a closer match.
+
+NA OPSLAAN (Git Bash), goed is 0 0 0 1 1 1:
+curl -s https://duinhouwer8.gumroad.com/l/clickbind > g.html; for z in "finally follows.</h2>" "Yes:" "Other low-poly kits" "further off on 49" "layered clothing 6 of 17" "not for a closer match"; do python -X utf8 -c "import sys,re,html;t=re.search(r'data-page=\"([^\"]*)\"',open('g.html',encoding='utf8').read())[1];import json;print(json.loads(html.unescape(t))['props']['product']['description_html'].count(sys.argv[1]))" "$z"; done
+Vraagt Gumroad na opslaan "notify your customers?": wegklikken.
+
+BUNDEL (duinhouwer8.gumroad.com/l/pose-and-print-bundle), "What we tested", punt Click Bind   [waarom: alleen de drie gelukte VRoids]
+OUD:
+on three VRoid sample avatars where Blender's Automatic Weights failed, every vertex got a weight.
+NIEUW:
+in our test on 98 characters, 45 came out as a usable start, against 40 with a free voxel copy, 30 with the free add-on Surface Heat Diffuse Skinning and 8 with Automatic Weights. On five characters, 90% or more of the vertices stayed without a weight.
