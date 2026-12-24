@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-v12-20261224T102255",
+   "namespace": "dortus",
+   "value": "Partneradres van Gumroad-verkopers zoeken: profiel heeft zelden een mail; kijk op de productpagina, de eigen linktr.ee en de contactpagina; land staat in de country-regel van de YouTube-kanaalpagina (kale curl werkt)",
+   "tags": [
+    "v12"
+   ],
+   "createdAt": 1798107775763,
+   "updatedAt": 1798107775763
+  }
+ ]
+}

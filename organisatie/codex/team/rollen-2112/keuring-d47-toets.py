@@ -3,7 +3,8 @@
   python keuring-d47-toets.py          alles; einde 0 en "UITSLAG: GOED" = door naar stap 1, anders niet uitgeven
 Eerst d47-bouw-direct.py draaien. Vier proeven per versie: gratis, direct (elk: 0.1.14 installeren, gewricht, bijwerken naar 0.1.15,
 tweede gewricht, export, uit, aan, terug naar 0.1.14), Pro ernaast, en gratis over Pro heen (dat laatste is een melding, geen fout).
-Geschreven door de keurder op 24 dec, zelf nog niet in Blender gedraaid."""
+Geschreven door de keurder op 24 dec. Eerste run 24 dec 11:23: telde het verborgen origineel mee (4 in plaats van 3).
+Sinds 11:30 tellen zichtbare delen, en moet elk verborgen deel de bron zijn van een paar A en B."""
 import hashlib
 import os
 import subprocess
@@ -56,7 +57,13 @@ def in_blender(proef):
         return op in dir(bpy.ops.click_joints)
 
     def delen():
-        return [o for o in bpy.context.scene.objects if o.get("cj_deel")]
+        """Wat de gebruiker ziet. Het deel dat opnieuw is doorgesneden blijft met opzet verborgen staan (gewricht.py regel 3 en 488)."""
+        return [o for o in bpy.context.scene.objects if o.get("cj_deel") and o.visible_get()]
+
+    def reserve():
+        """Elk verborgen deel moet echt de bron zijn van precies twee zichtbare delen, A en B; iets anders is een los stuk."""
+        weg = [o for o in bpy.context.scene.objects if o.get("cj_deel") and not o.visible_get()]
+        return len(weg), all(sorted(d["cj_deel"] for d in delen() if d.get("cj_bron") == o.name) == ["A", "B"] for o in weg)
 
     def gewricht(ob, kant, plek, verwacht):
         """Elleboog zoals in e2e/toetsen_voorbeeld.py: cursor in de onderarm, as langs de arm."""
@@ -74,6 +81,7 @@ def in_blender(proef):
         except RuntimeError as e:
             r = str(e).strip()[:200]
         stap(f"gewricht geplaatst, {verwacht} delen", r == {"FINISHED"} and len(delen()) == verwacht, f"{r}, {len(delen())}")
+        stap("verborgen reserve klopt", reserve() == (verwacht - 2, True), str(reserve()))
 
     def bijwerken(soort):
         eigen = "bl_ext.user_default.click_joints"
@@ -112,7 +120,7 @@ def in_blender(proef):
         addon_utils.enable(eigen, default_set=True)
         stap("weer aan", aan() and heeft("plaats"))
         installeer(soort + "14")
-        stap("terug naar 0.1.14 kan, delen blijven", aan() and heeft("plaats") and manifest()[1] == "0.1.14" and len(delen()) == 3)
+        stap("terug naar 0.1.14 kan, delen blijven", aan() and heeft("plaats") and manifest()[1] == "0.1.14" and len(delen()) == 3 and reserve() == (1, True))
 
     if proef in ("gratis", "direct"):
         bijwerken(proef)

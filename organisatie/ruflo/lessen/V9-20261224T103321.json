@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V9-20261224T103321",
+   "namespace": "dortus",
+   "value": "Partners zoeken: YouTube-hashtagpagina's en kanaalpagina's met curl leveren land, adres en datum; gewoon webzoeken gaf in 7 vragen niets. Eerst naam zoeken in outreach, want veel printers zijn al gemaild",
+   "tags": [
+    "V9"
+   ],
+   "createdAt": 1798108401838,
+   "updatedAt": 1798108401838
+  }
+ ]
+}
