@@ -575,3 +575,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 24 dec 16:54 NL V39 en V41 klaar. Lek: tussen ja en ophalen van de licentie; snel antwoord helpt. V42 keurt vervolgberichten (18:30); open belofte van 10 dec (w04) GEZIEN in mailbox, krijgt voorrang. w03 niet sturen (beantwoord op 7 dec, EU). V40 loopt.
 - 24 dec 17:12 NL V42 klaar en verwerkt. Weektegoed 44% GEZIEN op de projectpagina, reset wo 30 dec 21:00: nieuwe agents alleen als het echt nodig is, antwoorden gaat voor. V40 loopt nog.
 - 24 dec 17:41 NL Gestart: V43 (Pro demo beter zichtbaar waar gratis gebruikers vastlopen, 19:15, zuinig). V40 loopt. Weektegoed 45% GEZIEN 17:40.
+- 24 dec 17:52 NL V43 klaar en geplaatst (B en C; A wacht tot de proef op /free/ om is, 20 jan). V40 loopt.
