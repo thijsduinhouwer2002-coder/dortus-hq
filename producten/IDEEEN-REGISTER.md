@@ -128,6 +128,8 @@ Niet meegeteld: draaispeeltje (8,0, is nu een knop in Flick Maker) en Name Drago
 |---|---|---|---|---|---|---|
 | TypeScript-fouten leesbaar in JetBrains | 18 nov | 7 | wacht | geen besluit gevonden | proef: mag een plug-in dat venster vervangen | N afkijken-2026-11-18/I |
 | Bison & Flex, Rollwright, Ebb, zes Atlassian-apps | nov | geen | live, vriezer | te klein | besluit Thijs | `organisatie/vriezer.md` |
+| House & Rooms (heel huis en losse kamers verhuren, Airbnb, Booking.com, iCal, dubbele boeking) | 24 dec | 5 (GOK) | loopt | proefversie klaar en getest met nagebootste platforms; Host Tools doet het voor $59 per maand bij 4 advertenties, InnDesk op Wix doet iets vergelijkbaars | n.v.t. | `producten/house-and-rooms/` |
+| Abonnementen voor scholen en kleine bedrijven: toegankelijke Google Docs, tijdsloten in Forms, foto's naar Slides, Wix-boekingen, Wix-veiling, SEPA-bestand, vakberekening | 24 dec | 2 tot 5 | afgekeurd | goede kleine makers geven de kern al gratis weg | een nieuwe maker laat betalers zien | `producten/house-and-rooms/onderzoek/` |
 | Klopt (TikTok Shop naar boekhouding) | 10 nov | geen | wacht | KvK moet een jaar oud zijn | dat jaar is om | `organisatie/archief/besluiten-t-m-2026-11-24.md` |
 | Chrome-extensie (agenda) | 17 nov | geen | afgekeurd | Calendar Bulk staat er al | geen | zelfde |
 | Winkels en platformen (Shopify 5, Notion 3, Stream Deck 3, Telegram 4 en 30 andere) | nov | 2 tot 6 | afgekeurd | geen geld bij kleine makers | feit staat daar per winkel | zelfde, "Platformen" |
