@@ -1,6 +1,18 @@
 # Meting per bron en per knop (sinds 10 dec 2026)
 
-Gemeten 2026-12-24 01:04 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
+Gemeten 2026-12-24 04:19 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
+
+## Hoe echt is dit bezoek?
+
+Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting per dag, regels in `meters/echt.md`:
+
+| | 12-16 | 12-17 | 12-18 | 12-19 | 12-20 | 12-21 | 12-22 |
+|---|---|---|---|---|---|---|---|
+| Alle bezoekers | 24 | 24 | 21 | 34 | 21 | 44 | 61 |
+| **Waarschijnlijk echt** | 6 tot 17 | 5 tot 14 | 5 tot 14 | 7 tot 18 | 3 tot 6 | 3 tot 5 | 5 tot 24 |
+| Waarschijnlijk wij | 0 | 2 | 1 | 2 | 0 | 1 | 3 |
+| Waarschijnlijk automaat | 7 | 8 | 6 | 14 | 15 | 38 | 34 |
+| Niet te zeggen (telt mee in de bovenkant) | 11 | 9 | 9 | 11 | 3 | 2 | 19 |
 
 ## Per bron (utm_source): sinds 10 dec, en vandaag (2026-12-24)
 
