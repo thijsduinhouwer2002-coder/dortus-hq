@@ -1,5 +1,5 @@
 # D43: BOOTH-pagina Click Joints Pro (9296907), volledig pakket voor 29 dec
-STATUS 24 dec: de vijf moet-punten uit [de keuring](keuring-d43-2412.md) (7, nog geen akkoord) zijn verwerkt; nakeuring en blinde test nodig. Niets geplaatst. Geen Japanse lezer heeft dit gezien. GEZIEN met gewone curl op 23 dec, 23:00 tot 23:25 NL; robots.txt van BOOTH laat artikelpagina's toe.
+STATUS 24 dec: de vijf moet-punten uit [de keuring](keuring-d43-2412.md) (7, nog geen akkoord) en de zes vervangzinnen uit de nakeuring (ja, 8) zijn verwerkt; blinde test nodig. Niets geplaatst. Geen Japanse lezer heeft dit gezien. GEZIEN met gewone curl op 23 dec, 23:00 tot 23:25 NL; robots.txt van BOOTH laat artikelpagina's toe.
 **Plakbare tekst: [d43-booth-pro-2312.txt](d43-booth-pro-2312.txt).** Bouwt voort op [M65](m65-boothpro-2312.md): meting afsluiten (deel 1), zoekwoorden (2), plaatsen (7) en terugmeten op 5 jan blijven gelden. Naam, begin, uitleg, vragen, tags en beeldvolgorde komen nu van hier. Prijs ¥3.000, categorie en zip blijven.
 
 ## 1. Vijf hulpen die goed lopen (hartjes zijn bewaringen, geen verkopen; BOOTH toont geen verkoopteller)
@@ -33,11 +33,11 @@ Anders dan M65 blijft VRoid・VRM vooraan, want met zo'n begin staan we nu op 1 
 | ▶ 無料版（¥0）で先に試す。無料版は関節を1か所ずつ手で入れます。Pro はリグを読み取り、主な関節をまとめて配置します。 | Probeer eerst de gratis versie. Daarin zet je elk gewricht zelf, één voor één. Pro leest je rig en plaatst de belangrijkste gewrichten in één keer. **(waarom ¥3.000)** |
 | ▶ 買う前に、お手持ちのキャラクターで無料デモ ▶ MoguLive（Mogura VR）で紹介されました（記事の内容は掲載時点のものです） | Gratis demo met je eigen personage vóór je koopt. MoguLive schreef erover (14 dec 2026; inhoud van toen). Nooit "aanbevolen" of "getest". |
 | ✅ 必要なもの：リグ付きキャラクター、Blender 4.5以降、3Dプリンター（お持ちでない場合は…出力サービスも使えます） | Nodig: personage met rig (2 armen, 2 benen), Blender 4.5 of nieuwer, printer of een printservice die STL aanneemt. |
-| ⚠ 入る関節の数はモデルによって違います。…1体は9か所すべて、別の1体は首を除く8か所に入りました。 | Het aantal gewrichten verschilt per model. Bij één VRoid-voorbeeld alle 9, bij een ander 8, zonder nek. |
-| ⚠ 高さは約25 cm以上がおすすめ。顔や髪の毛先は粗くなります。STLに色は付きません。BOOTHで購入したアバターでは、まだテストしていません。画面表示は主に英語です。 | Liefst 25 cm of hoger. Gezicht en haarpunten worden grover. STL heeft geen kleur. Nog niet getest met avatars die op BOOTH gekocht zijn. Het paneel is vooral Engels; er is een Japanse gids. |
+| ⚠ 入る関節の数は、モデルによって大きく違います。…1体では9か所すべて…服を着た別のVRoidキャラクター6体では、9か所中8、6、3、3、2、0か所でした。買う前に、無料デモで確認するのがおすすめです。 | Het aantal gewrichten verschilt sterk per model. Bij één VRoid-voorbeeld alle 9, bij zes andere geklede VRoid-personages 8, 6, 3, 3, 2 en 0 van de 9. Controleer het vóór je koopt met de gratis demo. |
+| ⚠ 高さは約25 cm以上がおすすめ。顔や髪の毛先は粗くなります。VRoidの目はテクスチャなので、プリントには出ません。STLに色は付きません。BOOTHで購入したアバターでは、まだテストしていません。画面表示は主に英語です。 | Liefst 25 cm of hoger. Gezicht en haarpunten worden grover. VRoid-ogen zijn een textuur en komen niet in de print. STL heeft geen kleur. Nog niet getest met avatars die op BOOTH gekocht zijn. Het paneel is vooral Engels; er is een Japanse gids. |
 | 画像はBlenderのレンダーと操作画面です。プリントした写真ではありません。… | Beelden zijn renders en schermbeelden, geen foto's van prints. VRoid op beeld: 8 gewrichten, nek vast; robot: 9 en 10 delen; de voorpoten van de hond gebruiken botnamen van armen. |
 
-**Blijft live staan:** できること, 正直に, 無料版・Pro・Studio, 無料デモ, 動作環境, 利用規約, 更新情報. De zinnen die daarin veranderen (9 of 8 gewrichten, en Studio zonder Gumroad) staan onderaan het .txt. De poppenalinea (`自作ドールの…` met link) is uit het begin gehaald: haalt de proef de grens van M65, zet hem dan terug onder ⚠; zo niet, gebruik M65 4C.
+**Blijft live staan:** できること, 正直に, 無料版・Pro・Studio, 無料デモ, 動作環境, 利用規約, 更新情報. De zinnen die daarin veranderen (aantallen gewrichten, en Studio zonder Gumroad) staan onderaan het .txt. De poppenalinea (`自作ドールの…` met link) is uit het begin gehaald: haalt de proef de grens van M65, zet hem dan terug onder ⚠; zo niet, gebruik M65 4C.
 **Weg:** "腕を上げたり" en "首をかしげたり". De schouder draait ±20 graden en op de beelden zit de VRoid-nek vast. Zwaaien komt uit de elleboog, precies wat beeld 3 toont.
 
 ## 4. Stap voor stap (blok 使い方)
@@ -53,7 +53,7 @@ Anders dan M65 blijft VRoid・VRM vooraan, want met zo'n begin staan we nu op 1 
 ## 5. De drie grootste twijfels (bovenaan in Q&A)
 | Vraag | Antwoord in het Nederlands |
 |---|---|
-| うちの子でも、うまくいきますか？ (Lukt het met mijn personage?) | Best als armen en benen los van het lijf staan. Lange rok of benen aan elkaar: heup kan ontbreken. Zelfde VRoid-voorbeeld: op 25 en 30 cm alle 9, op 17 cm maar 4. Twijfel? Gratis demo, met wat wel en niet lukte. |
+| うちの子でも、うまくいきますか？ (Lukt het met mijn personage?) | Best als armen en benen los van het lijf staan. Lange rok of benen aan elkaar: heup kan ontbreken. Zelfde VRoid-voorbeeld: op 25 en 30 cm alle 9, op 17 cm maar 4. Zes andere geklede personages: 0 tot 8. Twijfel? Gratis demo, met wat wel en niet lukte. |
 | Blenderも3Dプリンターも初めてですが、大丈夫ですか？ (Alles is nieuw, kan dat?) | Met alleen de handelingen uit de stappen kom je er. Geen printer: een printservice die STL aanneemt. Begin met één gewricht in de gratis versie. |
 | プリントした関節がきついとき、ゆるいときは、どうすればいいですか？ (Wat als het klemt of los zit?) | Terug naar het opgeslagen bestand, Clearance (begint op 0,20 mm) groter of kleiner. Pro heeft Fit test. Hangt af van printer en materiaal. Binnen 14 dagen geld terug. |
 
@@ -77,5 +77,12 @@ Tegel gemaakt met `booth-2412/maak_tegel.py`: bestaande renders, opmaak en lette
 ## 8. Keuze voor Thijs: Studio als eigen artikel op BOOTH
 De kooplink naar Gumroad en de upgrade van $30 staan nu live en kunnen onder artikel 7 van BOOTH vallen (kopen buiten BOOTH om; vermoeden van de keurder, zekerheid midden). In dit pakket zijn ze weg. Gevolg: wie op BOOTH figuren wil verkopen, ziet dat Studio nodig is maar niet waar. **Voorstel: ja, Studio als eigen artikel**, zelfde zip met de zakelijke licentie. Prijs bepaalt Thijs; MoguLive noemde ¥7.800, onze prijs elders is $49.
 
-## 9. Mijn Japans
+## 9. Gratis BOOTH-pagina 9296940 (GEZIEN 24 dec; aparte wijziging, nog niet gekeurd)
+Nu live, onder `■ 体全体を動かせるフィギュアにしたいなら`:
+- Weg: `海外カード・ドル払いの方：Gumroad（$19） https://duinhouwer8.gumroad.com/l/click-joints-pro?option=…&utm_source=booth-free-cj&utm_medium=free-addon&utm_campaign=pro-link`
+- Weg: `Gumroadの価格は税抜です。日本を含む対象地域では、購入時に税が加算されます。`
+- In de plaats van beide: `入る関節の数は、モデルによって大きく違います。買う前に、お手持ちのキャラクターで無料デモを試せます。くわしくは、上のPro版のページをご覧ください。` (Het aantal gewrichten verschilt sterk per model. Vóór je koopt kun je een gratis demo met je eigen personage proberen. Zie de Pro-pagina hierboven.)
+- Blijft: de regel erboven met de BOOTH-link naar Pro.
+
+## 10. Mijn Japans
 De zes twijfels zijn beoordeeld: naam en eerste zin blijven, vier zinnen vervangen. Nieuw en nog door niemand bekeken: 「販売には商用ライセンス（Studio）が必要です。Pro には含まれません。」. Woordkeuze is gelijk aan D49: 関節, 可動フィギュア, 無料版. Een Japanse lezer blijft nodig.

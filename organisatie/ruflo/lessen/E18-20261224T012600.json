@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E18-20261224T012600",
+   "namespace": "dortus",
+   "value": "Click Joints: Place joint leest cursor in beeld, model op echte plek; Exploded view of Bend aan geeft tweede gewricht ernaast. Terugrekenen alleen bij klik (invoke), want Figure from rig geeft de echte plek.",
+   "tags": [
+    "E18"
+   ],
+   "createdAt": 1798075561804,
+   "updatedAt": 1798075561804
+  }
+ ]
+}

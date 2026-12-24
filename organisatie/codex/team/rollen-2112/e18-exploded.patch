@@ -1,0 +1,88 @@
+diff --git a/producten/blender-gewrichten/click_joints/gewricht.py b/producten/blender-gewrichten/click_joints/gewricht.py
+index 4243888..ae4208b 100644
+--- a/producten/blender-gewrichten/click_joints/gewricht.py
++++ b/producten/blender-gewrichten/click_joints/gewricht.py
+@@ -10,7 +10,7 @@ import time
+ 
+ import bmesh
+ import bpy
+-from bpy.props import FloatVectorProperty
++from bpy.props import BoolProperty, FloatVectorProperty
+ from mathutils import Vector
+ from mathutils.bvhtree import BVHTree
+ 
+@@ -26,6 +26,21 @@ from .maat import STEEL_KEGEL, TE_DUN, beste_maat, kies_auto, kraag_profielen, k
+ EXACT_ZELF = False
+ # Alleen voor de test: een vaste solver ("EXACT" of "MANIFOLD") in plaats van de keuze per versie.
+ FORCEER_SOLVER = None
++# Alleen tijdens Place joint via de knop: van beeld naar echte plek (Exploded view en Bend verschuiven deel B in beeld).
++NAAR_ECHT = [None]
++
++
++def naar_echt(context, ob):
++    """Matrix van waar deel B in beeld staat naar waar het echt staat, of None als er niets verschoven is."""
++    if ob.get("cj_deel") != "B":
++        return None
++    context.view_layer.update()
++    return uit_elkaar.echte_matrix(ob) @ ob.matrix_world.inverted_safe()
++
++
++def recht(richting):
++    """Richting uit het beeld, meegedraaid naar de echte stand."""
++    return richting if NAAR_ECHT[0] is None else (NAAR_ECHT[0].to_3x3() @ richting).normalized()
+ 
+ 
+ def solver_naam():
+@@ -55,21 +70,22 @@ def kijkrichting(context, kijk=None):
+     """Kijkrichting in wereldcoördinaten, of None zonder 3D-weergave. Een meegegeven kijk (eigenschap kijk_richting
+     van de operator, lengte groter dan 0) gaat voor, zodat de toets in Blender zonder venster een kijker heeft."""
+     if kijk is not None and Vector(kijk).length > 1e-9:
+-        return Vector(kijk).normalized()
++        return recht(Vector(kijk).normalized())
+     rv3d = kijk_regio(context)
+     if rv3d is None:
+         return None
+-    return (rv3d.view_rotation @ Vector((0, 0, -1))).normalized()
++    return recht((rv3d.view_rotation @ Vector((0, 0, -1))).normalized())
+ 
+ 
+ def as_en_punt(context, inst, kijk=None):
+     """(punt, as, bron van de as). Bron is "KIJK" of "CURSOR"; zonder 3D-weergave valt KIJK terug op CURSOR."""
+     cursor = context.scene.cursor
++    punt = cursor.location.copy() if NAAR_ECHT[0] is None else NAAR_ECHT[0] @ cursor.location
+     if inst.as_bron == "KIJK":
+         richting = kijkrichting(context, kijk)
+         if richting is not None:
+-            return cursor.location.copy(), richting, "KIJK"
+-    return cursor.location.copy(), cursor.matrix.col[2].xyz.normalized(), "CURSOR"
++            return punt, richting, "KIJK"
++    return punt, recht(cursor.matrix.col[2].xyz.normalized()), "CURSOR"
+ 
+ 
+ def cursor_naar_lid(context, bvh, punt, richting, u, kijk=None):
+@@ -295,12 +311,25 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
+ 
+     # Alleen voor de toets zonder venster: een kijkrichting in plaats van de 3D-weergave (0, 0, 0 = de weergave).
+     kijk_richting: FloatVectorProperty(size=3, default=(0.0, 0.0, 0.0), options={"HIDDEN", "SKIP_SAVE"})
++    # Aan via de knop (invoke): de gebruiker zette de cursor op het deel zoals het in beeld staat. Scripts geven de echte plek.
++    in_beeld: BoolProperty(default=False, options={"HIDDEN", "SKIP_SAVE"})
+ 
+     @classmethod
+     def poll(cls, context):
+         return context.active_object is not None and context.active_object.type == "MESH"
+ 
++    def invoke(self, context, event):
++        self.in_beeld = True
++        return self.execute(context)
++
+     def execute(self, context):
++        NAAR_ECHT[0] = naar_echt(context, context.active_object) if self.in_beeld else None
++        try:
++            return self._met_voortgang(context)
++        finally:
++            NAAR_ECHT[0] = None
++
++    def _met_voortgang(self, context):
+         # Mixamo-proef 10 dec (punt 5): op 234.000 vlakken duurt Place joint minuten. Blender toont de voortgang als
+         # getal op de muiswijzer (progress_begin); de stappen: model ingelezen, maat gekozen, gesneden, gemeten.
+         with voortgang(context.window_manager, 4) as stap:

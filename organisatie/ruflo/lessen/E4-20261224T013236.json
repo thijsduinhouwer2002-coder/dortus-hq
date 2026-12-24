@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E4-20261224T013236",
+   "namespace": "dortus",
+   "value": "Naamdraak: keur de STL-bytes zelf, niet het model; wandmeting vond 7 van 381 tekens onder 0,8 mm die de oude vormtoets miste",
+   "tags": [
+    "E4"
+   ],
+   "createdAt": 1798075958362,
+   "updatedAt": 1798075958362
+  }
+ ]
+}

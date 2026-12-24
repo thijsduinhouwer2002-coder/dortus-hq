@@ -181,6 +181,51 @@ export class Tree {
     return hits;
   }
 
+  /** De eerste driehoek die een straal raakt tussen `from` en `limit`, met de afstand. De richting moet lengte 1 hebben. */
+  firstHit(origin: readonly number[], direction: readonly number[], from: number, limit = Infinity): { distance: number; at: number } | undefined {
+    const { boxes, triangles: t } = this;
+    const [x, y, z] = origin as [number, number, number];
+    // Precies langs een as zou delen door nul geven.
+    const [dx, dy, dz] = direction.map((d) => (Math.abs(d) < 1e-12 ? 1e-12 : d)) as [number, number, number];
+    const stack = [0];
+    let best = limit, at = -1;
+    while (stack.length > 0) {
+      const node = stack.pop()!;
+      const box = node * 6;
+      const x0 = (boxes[box]! - x) / dx, x1 = (boxes[box + 3]! - x) / dx;
+      const y0 = (boxes[box + 1]! - y) / dy, y1 = (boxes[box + 4]! - y) / dy;
+      const z0 = (boxes[box + 2]! - z) / dz, z1 = (boxes[box + 5]! - z) / dz;
+      const enter = Math.max(from, Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1));
+      const leave = Math.min(best, Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1));
+      if (enter > leave + 1e-9) continue;
+      const size = this.size[node]!;
+      if (size === 0) {
+        stack.push(node + 1, this.second[node]!);
+        continue;
+      }
+      const start = this.first[node]! * 9;
+      for (let i = start; i < start + size * 9; i += 9) {
+        const ux = t[i + 3]! - t[i]!, uy = t[i + 4]! - t[i + 1]!, uz = t[i + 5]! - t[i + 2]!;
+        const vx = t[i + 6]! - t[i]!, vy = t[i + 7]! - t[i + 1]!, vz = t[i + 8]! - t[i + 2]!;
+        const px = dy * vz - dz * vy, py = dz * vx - dx * vz, pz = dx * vy - dy * vx;
+        const determinant = ux * px + uy * py + uz * pz;
+        if (determinant === 0) continue;
+        const wx = x - t[i]!, wy = y - t[i + 1]!, wz = z - t[i + 2]!;
+        const u = (wx * px + wy * py + wz * pz) / determinant;
+        if (u < -1e-9 || u > 1 + 1e-9) continue;
+        const qx = wy * uz - wz * uy, qy = wz * ux - wx * uz, qz = wx * uy - wy * ux;
+        const v = (dx * qx + dy * qy + dz * qz) / determinant;
+        if (v < -1e-9 || u + v > 1 + 1e-9) continue;
+        const distance = (vx * qx + vy * qy + vz * qz) / determinant;
+        if (distance > from && distance < best) {
+          best = distance;
+          at = i;
+        }
+      }
+    }
+    return at < 0 ? undefined : { distance: best, at };
+  }
+
   /**
    * Kleinste afstand tot een andere boom, 0 als ze elkaar raken.
    * Is er nergens minder ruimte dan `limit`, dan komt `limit` terug.

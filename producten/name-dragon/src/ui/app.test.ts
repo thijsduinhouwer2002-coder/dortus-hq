@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
-import { fileName, nameHint, sizeText } from "./app";
+import { fileName } from "../export/fileName";
+import { nameHint, sizeText } from "./app";
 import { MAX_NAME_LENGTH } from "../shape/name";
 
 test("de bestandsnaam is veilig en herkenbaar", () => {

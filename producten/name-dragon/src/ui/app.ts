@@ -1,4 +1,4 @@
-import { modelToStl } from "../export/stl";
+import { fileName } from "../export/fileName";
 import type { Setting, Values } from "../model";
 import type { Dragon } from "../shape";
 import { cleanName, readName } from "../shape/name";
@@ -36,20 +36,6 @@ function element<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
-const PLAIN: Record<string, string> = { ø: "o", ł: "l", đ: "d", ð: "d", þ: "th", æ: "ae", œ: "oe", ß: "ss", ı: "i" };
-
-/** Alleen gewone letters: sommige browsers gooien een bestandsnaam met accenten helemaal weg. */
-export function fileName(name: string): string {
-  const slug = name
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .replace(/[^a-z0-9]/g, (sign) => PLAIN[sign] ?? "-")
-    .replace(/-+/g, "-")
-    .replace(/^-|-$/g, "");
-  return slug ? `name-dragon-${slug}.stl` : "name-dragon.stl";
-}
-
 export function startApp(host: HTMLElement): void {
   let name = START_NAME;
   let palette = PALETTES[0]!;
@@ -59,6 +45,8 @@ export function startApp(host: HTMLElement): void {
   /** Tijdens het rekenen is er weer iets veranderd. */
   let stale = false;
   let saveWhenReady = false;
+  /** Er wordt een bestand gemaakt en gekeurd, met deze naam. */
+  let making: string | undefined;
   let timer = 0;
   let ready = false;
   /** De uitleg onder het naamveld gaat over tekens die zijn weggevallen. */
@@ -90,7 +78,7 @@ export function startApp(host: HTMLElement): void {
     element(
       "aside",
       { className: "panel" },
-      element("header", {}, element("h1", {}, "Name Dragon"), element("p", {}, "Type a name. Print a dragon that moves.")),
+      element("header", {}, element("h1", {}, "Name Dragon"), element("p", {}, "Type a name. Get a dragon with a joint behind every letter.")),
       element("div", { className: "field" }, element("label", { htmlFor: "name" }, "Name"), input, hint),
       sliders,
       element("fieldset", {}, element("legend", {}, "Preview color"), swatches),
@@ -145,6 +133,7 @@ export function startApp(host: HTMLElement): void {
     console.error(event);
     loading.remove();
     busy = false;
+    making = undefined;
     message.textContent = "The dragon could not load. Refresh the page or try another browser.";
   });
 
@@ -162,9 +151,20 @@ export function startApp(host: HTMLElement): void {
     }
     busy = false;
     loading.remove();
-    if (stale) return rebuild();
-    if ("error" in reply) {
-      console.error(reply.error);
+    const wanted = making;
+    making = undefined;
+    if (stale) {
+      // Tijdens het keuren is er iets veranderd: eerst de nieuwe draak, en daarna daarvan het bestand.
+      if (wanted !== undefined) saveWhenReady = true;
+      return rebuild();
+    }
+    if (wanted !== undefined) {
+      if ("file" in reply) deliver(reply.file, wanted);
+      else fail("problems" in reply ? reply.problems.join("\n") : "error" in reply ? reply.error : "no file");
+      return showDownload();
+    }
+    if (!("model" in reply)) {
+      console.error("error" in reply ? reply.error : reply);
       model = undefined;
       size.textContent = "";
       message.textContent = "This dragon could not be made. Try another name or move a slider back.";
@@ -246,7 +246,7 @@ export function startApp(host: HTMLElement): void {
 
   function showDownload(): void {
     download.disabled = name.trim() === "" || !model;
-    download.textContent = saveWhenReady ? "Preparing…" : "Download STL";
+    download.textContent = saveWhenReady || making !== undefined ? "Checking your file…" : "Download STL";
   }
 
   function paint(): void {
@@ -255,19 +255,28 @@ export function startApp(host: HTMLElement): void {
 
   function save(): void {
     if (timer) rebuild();
+    // Er is al een bestand onderweg. Is er sindsdien iets veranderd, dan regelt `receive` het nieuwe.
+    if (making !== undefined) return;
     // Nooit een oude draak meegeven: eerst afmaken wat er nu op de pagina staat.
     saveWhenReady = busy;
     showDownload();
     if (busy || !model || name.trim() === "") return;
-    try {
-      const url = URL.createObjectURL(modelToStl(model));
-      element("a", { href: url, download: fileName(name.trim()) }).click();
-      setTimeout(() => URL.revokeObjectURL(url), 10_000);
-      message.textContent = "";
-    } catch (error) {
-      console.error(error);
-      message.textContent = "The file could not be made. Please try again.";
-    }
+    message.textContent = "";
+    making = name.trim();
+    busy = true;
+    worker.postMessage({ name: making, values: { ...values }, file: true } satisfies Request);
+    showDownload();
+  }
+
+  function deliver(file: ArrayBuffer, title: string): void {
+    const url = URL.createObjectURL(new Blob([file], { type: "model/stl" }));
+    element("a", { href: url, download: fileName(title) }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  }
+
+  function fail(reason: string): void {
+    console.error(reason);
+    message.textContent = "This file did not pass our checks, so we did not save it. Try another name or move a slider back.";
   }
 }
 
