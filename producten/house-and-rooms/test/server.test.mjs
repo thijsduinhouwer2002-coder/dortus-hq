@@ -41,7 +41,10 @@ test('van boeking tot dichte kamer, over echt netwerkverkeer en na een herstart'
     for (const id of ['h', 'r2', 'r1']) await w.pull(body.key, id);
     const v = (await w.call('/api/houses/' + body.key)).body;
     assert.equal(v.conflicts.length, 0, 'echo overleeft de herstart');
-    assert.equal(v.alerts.length, 0);
+    assert.deepEqual(v.alerts.map((a) => a.type), ['ask'], 'de boeking stond er al bij het begin');
+    const { body: told } = await w.call(`/api/houses/${body.key}/mark`, 'POST', { ...v.ask[0], nights: [D, addDays(D, 1)], as: 'guest' });
+    assert.equal(told.alerts.length, 0);
+    for (const m of [null, { channelId: 'x' }, { channelId: 'r1', as: 'weg', nights: [] }, { channelId: 'r1', as: 'gone', nights: ['__proto__'] }]) assert.equal((await w.call(`/api/houses/${body.key}/mark`, 'POST', m)).status, 400);
     // Wijzig de naam: geheugen en agendalinks blijven.
     const links = v.channels.map((c) => c.feedUrl.split('/ical/')[1]);
     const put = await w.call('/api/houses/' + body.key, 'PUT', { ...w.setup, name: 'Nieuw' });

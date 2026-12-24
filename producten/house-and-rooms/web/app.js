@@ -6,6 +6,8 @@ const newId = () => crypto.randomUUID().slice(0, 13);
 const key = () => location.hash.slice(1);
 const ago = (t) => { if (!t) return 'never'; const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 90 ? `${m} min ago` : `${Math.round(m / 60)} hours ago`; };
 
+const nightsOf = (r) => { const out = []; for (let d = r.start; d < r.end; d = new Date(Date.parse(d) + 864e5).toISOString().slice(0, 10)) out.push(d); return out; };
+
 async function api(path, method = 'GET', data) {
   const r = await fetch('/api/houses' + path, { method, headers: { 'content-type': 'application/json' }, body: data && JSON.stringify(data) });
   const out = await r.json();
@@ -30,6 +32,10 @@ function setup(draft) {
   const remove = (what, fn) => { const b = el('button', { type: 'button', className: 'plain', textContent: 'Remove', ariaLabel: `Remove ${what}` }); b.onclick = () => { fn(); setup(draft); }; return b; };
   const add = (textContent, fn) => { const b = el('button', { type: 'button', className: 'add', textContent }); b.onclick = () => { fn(); setup(draft); }; return b; };
 
+  const zones = [...new Set([draft.tz, ...Intl.supportedValuesOf('timeZone')])];
+  const zone = el('select', {}, ...zones.map((z) => el('option', { value: z, textContent: z.replaceAll('_', ' '), selected: z === draft.tz })));
+  zone.onchange = () => { draft.tz = zone.value; };
+  const place = el('section', {}, el('h2', { textContent: 'Your house' }), el('div', { className: 'line' }, field('Name of the house', draft.name, (v) => { draft.name = v; }), el('label', {}, 'Time zone of the house ', zone)));
   const rooms = el('section', {}, el('h2', { textContent: '1. Your rooms' }), ...draft.spaces.map((s) => el('div', { className: 'line' }, field('Room name', s.name, (v) => { s.name = v; }), draft.spaces.length > 1 ? remove(s.name, () => {
     draft.spaces = draft.spaces.filter((x) => x !== s);
     draft.listings.forEach((l) => { l.spaces = l.spaces.filter((x) => x !== s.id); });
@@ -54,7 +60,7 @@ function setup(draft) {
     if (key()) show(await api('/' + key(), 'PUT', draft));
     else { const made = await api('', 'POST', draft); history.replaceState(null, '', '#' + made.key); show(await api('/' + made.key)); }
   });
-  app.replaceChildren(el('h1', { textContent: 'Set up your house' }), el('p', { textContent: 'Do your platforms already share calendars with each other? Remove those links first, otherwise one booking can look like two.' }), rooms, listings, el('section', {}, save));
+  app.replaceChildren(el('h1', { textContent: 'Set up your house' }), el('p', { textContent: 'Do your platforms already share calendars with each other? Remove those links first, otherwise one booking can look like two.' }), place, rooms, listings, el('section', {}, save));
 }
 
 function show(h) {
@@ -63,12 +69,14 @@ function show(h) {
   const nameOf = (id) => h.listings.find((l) => l.id === id)?.name;
   const button = (textContent, fn, className = 'add') => { const b = el('button', { type: 'button', textContent, className }); b.onclick = () => fn(b); return b; };
 
-  const warnings = el('section', { className: 'warnings' }, ...h.alerts.filter((a) => a.type !== 'conflict').map((a) => el('p', { className: a.level, textContent: a.text })), ...h.conflicts.map((c) => {
-    const nights = []; for (let d = c.start; d < c.end; d = new Date(Date.parse(d) + 864e5).toISOString().slice(0, 10)) nights.push(d);
-    const side = (x) => x.channelId ? button(`${nameOf(x.listingId)} on ${PLATFORMS[x.source]} is not a booking`, (b) => redo(b, '/not-a-booking', { channelId: x.channelId, nights })) : null;
+  const warnings = el('section', { className: 'warnings' }, ...h.alerts.filter((a) => !['conflict', 'ask'].includes(a.type)).map((a) => el('p', { className: a.level, textContent: a.text })), ...h.conflicts.map((c) => {
+    const side = (x) => x.channelId ? button(`${nameOf(x.listingId)} on ${PLATFORMS[x.source]} is gone`, (b) => redo(b, '/mark', { channelId: x.channelId, nights: nightsOf(c), as: 'gone' })) : null;
     return el('div', { className: 'red' }, el('p', { textContent: `${c.certain ? 'Double booking' : 'Possible double booking'}: ${nameOf(c.a.listingId)} and ${nameOf(c.b.listingId)}, ${c.start} to ${c.end}. Check both platforms. Cancelled one already? Tell us which one is gone.` }), side(c.a), side(c.b));
   }));
-  if (!warnings.children.length) warnings.append(el('p', { className: 'green', textContent: 'No warnings. Every calendar was read and collected.' }));
+  const where = (id) => { const c = h.channels.find((x) => x.id === id); return `${nameOf(c.listingId)} on ${PLATFORMS[c.platform]}`; };
+  if (h.ask.length) warnings.append(el('div', { className: 'orange' }, el('p', { textContent: 'These nights were already closed when you connected the calendar. Is a guest staying, or did you close them by hand? Until you answer, everything that clashes stays closed, and we cannot check these nights for double bookings.' }), ...h.ask.map((r) => el('div', { className: 'line' }, el('span', { textContent: `${where(r.channelId)}, ${r.start} to ${r.end}` }), button('A guest', (b) => redo(b, '/mark', { channelId: r.channelId, nights: nightsOf(r), as: 'guest' })), button('Closed by hand', (b) => redo(b, '/mark', { channelId: r.channelId, nights: nightsOf(r), as: 'closed' }))))));
+  if (h.gone.length) warnings.append(el('div', { className: 'note' }, el('p', { textContent: 'You told us these guests are gone:' }), ...h.gone.map((r) => el('div', { className: 'line' }, el('span', { textContent: `${where(r.channelId)}, ${r.start} to ${r.end}` }), button('Undo, there is a guest', (b) => redo(b, '/mark', { channelId: r.channelId, nights: nightsOf(r), as: 'guest' }))))));
+  if (!h.alerts.length) warnings.prepend(el('p', { className: 'green', textContent: 'No warnings. Every calendar was read and collected.' }));
 
   const word = { free: 'open', booked: 'booked', blocked: 'closed', conflict: 'double booking' };
   const table = el('table', {}, el('thead', {}, el('tr', {}, el('td'), ...h.grid.nights.map((n) => el('th', { scope: 'col', textContent: `${Number(n.slice(8))}/${Number(n.slice(5, 7))}` })))), el('tbody', {}, ...h.grid.rows.map((r) => el('tr', {}, el('th', { scope: 'row', textContent: r.name }), ...r.cells.map((c, i) => {

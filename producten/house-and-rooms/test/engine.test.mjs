@@ -19,6 +19,7 @@ function setup() {
   w.fetch = (id, down = false) => { if (!down) w.read(id); S.pull(sims[id], E.serveFeed(state, id, w.now)); };
   w.round = (hours = 1) => { w.now += hours * H; channels.forEach((c) => w.read(c.id)); channels.forEach((c) => w.fetch(c.id)); };
   w.free = (id, n) => !S.platformBusy(sims[id]).has(n);
+  w.round();
   return w;
 }
 
@@ -86,14 +87,15 @@ test('storing: oude boekingen blijven dicht en na twee uur komt er een waarschuw
   assert.equal(E.blockedFor(w.state, 'r1-booking', w.now).length, 2);
   assert.ok(E.alerts(w.state, w.now).some((a) => a.type === 'import' && a.channelId === 'house-airbnb'));
 });
-test('ineens lege agenda wordt pas na drie keer geloofd', () => {
+test('ineens lege agenda wordt pas na een uur geloofd, ook bij een nacht', () => {
   const w = setup();
-  const b = S.book(w.sims['house-airbnb'], '2027-02-01', '2027-02-08');
+  const b = S.book(w.sims['house-airbnb'], '2027-02-01', '2027-02-02');
   w.round();
   S.cancel(w.sims['house-airbnb'], b.id);
+  for (let i = 0; i < 5; i++) { w.now += 60000; w.read('house-airbnb'); }
+  assert.equal(E.blockedFor(w.state, 'r1-booking', w.now).length, 1);
+  assert.ok(E.alerts(w.state, w.now).some((a) => a.type === 'empty'));
   w.now += H; w.read('house-airbnb');
-  assert.equal(E.blockedFor(w.state, 'r1-booking', w.now).length, 7);
-  w.read('house-airbnb'); w.read('house-airbnb');
   assert.equal(E.blockedFor(w.state, 'r1-booking', w.now).length, 0);
 });
 test('platform dat onze agenda niet meer ophaalt geeft na een dag een waarschuwing', () => {
@@ -107,10 +109,90 @@ test('nieuwe gast op net vrijgekomen nachten wordt binnen de wachttijd herkend',
   const b = S.book(w.sims['house-airbnb'], '2027-02-01', '2027-02-03');
   w.round(); w.round();
   S.cancel(w.sims['house-airbnb'], b.id);
-  w.now += H; w.read('house-airbnb'); w.fetch('r1-booking');
+  w.now += H; w.read('house-airbnb'); w.now += H; w.read('house-airbnb'); w.fetch('r1-booking'); // een uur wachten: lege agenda
   assert.ok(S.book(w.sims['r1-booking'], '2027-02-01', '2027-02-03'));
   for (let i = 0; i < 8; i++) w.round();
   assert.equal(w.free('house-airbnb', '2027-02-01'), false);
+});
+test('volgende gast op een weggeklikte nacht wordt wel gezien (K3)', () => {
+  const w = setup();
+  const h = S.book(w.sims['house-airbnb'], '2027-02-01', '2027-02-02');
+  const k = S.book(w.sims['r1-booking'], '2027-02-01', '2027-02-02');
+  w.round();
+  S.cancel(w.sims['r1-booking'], k.id);
+  E.mark(w.state, 'r1-booking', ['2027-02-01'], 'gone', w.now);
+  assert.equal(E.open(w.state, 'gone').length, 1);
+  w.round();
+  assert.equal(E.conflicts(w.state, w.now).length, 0);
+  S.cancel(w.sims['house-airbnb'], h.id);
+  w.round(); w.now += H; w.read('house-airbnb'); w.fetch('r1-booking');
+  assert.ok(S.book(w.sims['r1-booking'], '2027-02-01', '2027-02-02'));
+  for (let i = 0; i < 8; i++) w.round();
+  assert.equal(w.free('house-airbnb', '2027-02-01'), false);
+});
+test('verkeerd weggeklikt is terug te draaien', () => {
+  const w = setup();
+  S.book(w.sims['house-airbnb'], '2027-02-01', '2027-02-02');
+  S.book(w.sims['r1-booking'], '2027-02-01', '2027-02-02');
+  w.round();
+  E.mark(w.state, 'r1-booking', ['2027-02-01'], 'gone', w.now);
+  E.mark(w.state, 'r1-booking', ['2027-02-01'], 'guest', w.now);
+  assert.equal(E.conflicts(w.state, w.now).length, 1);
+});
+test('nachten die al dicht waren bij het begin worden een vraag, geen berg meldingen (K6)', () => {
+  const w = setup();
+  for (const c of w.state.channels) Object.assign(c, { lastOk: null, nights: {}, served: {}, released: {} });
+  const h = S.book(w.sims['house-airbnb'], '2027-02-01', '2027-02-02');
+  const hand = Object.keys(w.sims).filter((id) => id !== 'house-airbnb');
+  const closed = Object.fromEntries(hand.map((id) => [id, S.createPlatform('booking')]));
+  for (const id of hand) { S.book(closed[id], '2027-02-01', '2027-02-02'); E.applyImport(w.state, id, S.exportIcs(closed[id]), w.now); }
+  w.read('house-airbnb');
+  assert.equal(E.conflicts(w.state, w.now).length, 0);
+  assert.equal(E.open(w.state, 'ask').length, 7);
+  assert.equal(E.blockedFor(w.state, 'r1-booking', w.now).length, 1, 'tot het antwoord blijft alles dicht');
+  for (const id of hand) E.mark(w.state, id, ['2027-02-01'], 'closed', w.now);
+  S.cancel(w.sims['house-airbnb'], h.id);
+  w.read('house-airbnb'); w.now += 2 * H; w.read('house-airbnb');
+  for (const id of hand) E.applyImport(w.state, id, S.exportIcs(closed[id]), w.now);
+  for (const id of hand) assert.equal(E.blockedFor(w.state, id, w.now).length, 0, id);
+});
+test('gast die uitsteekt buiten onze blokkade wordt gezien, ook als het platform laat verwerkt (deel van K2)', () => {
+  const w = setup();
+  S.book(w.sims['house-airbnb'], '2027-02-01', '2027-02-03');
+  w.now += H; w.read('house-airbnb'); w.read('r1-booking');
+  const late = E.serveFeed(w.state, 'r1-booking', w.now);
+  S.book(w.sims['r1-booking'], '2027-02-02', '2027-02-05');
+  S.pull(w.sims['r1-booking'], late);
+  w.read('r1-booking');
+  assert.equal(E.conflicts(w.state, w.now).length, 1);
+});
+test('twee blokken op dezelfde nacht: er is een echte gast bij', () => {
+  const w = setup();
+  S.book(w.sims['house-airbnb'], '2027-02-01', '2027-02-02');
+  w.now += H; w.read('house-airbnb'); w.fetch('r1-booking');
+  const one = S.exportIcs(w.sims['r1-booking']);
+  const ev = one.slice(one.indexOf('BEGIN:VEVENT'), one.indexOf('END:VCALENDAR'));
+  E.applyImport(w.state, 'r1-booking', one.replace('END:VCALENDAR', ev + 'END:VCALENDAR'), w.now);
+  assert.equal(E.conflicts(w.state, w.now).length, 1);
+});
+test('de lopende nacht gaat nooit te vroeg open (K7)', () => {
+  const w = setup();
+  w.state.tz = 'Australia/Sydney';
+  S.book(w.sims['house-airbnb'], '2027-02-10', '2027-02-12');
+  w.round();
+  w.now = Date.parse('2027-02-10T13:30:00Z');
+  w.read('house-airbnb');
+  assert.ok(E.blockedFor(w.state, 'r1-booking', w.now).includes('2027-02-10'));
+});
+test('bekend gat: gast helemaal binnen een laat verwerkte blokkade blijft onzichtbaar (rest van K2)', { todo: 'eerst meten bij een echt platform' }, () => {
+  const w = setup();
+  S.book(w.sims['house-airbnb'], '2027-02-01', '2027-02-03');
+  w.now += H; w.read('house-airbnb'); w.read('r1-booking');
+  const late = E.serveFeed(w.state, 'r1-booking', w.now);
+  S.book(w.sims['r1-booking'], '2027-02-01', '2027-02-02');
+  S.pull(w.sims['r1-booking'], late);
+  w.read('r1-booking');
+  assert.equal(E.conflicts(w.state, w.now).length, 1);
 });
 test('zelf een periode dichtzetten blokkeert wat ermee botst', () => {
   const w = setup();
@@ -175,7 +257,7 @@ test('300 willekeurige reeksen: niets blijft hangen en geen botsing blijft onopg
     // De verhuurder ruimt meldingen op die niet meer kloppen (gast is al geannuleerd). Hij weet dat zelf.
     for (let again = 0; again < 3; again++) {
       for (const c of E.conflicts(w.state, w.now)) for (let n = c.start; n < c.end; n = addDays(n, 1)) for (const x of [c.a, c.b]) {
-        if (!truth.some((t) => t.id === x.channelId && t.n === n)) { E.notABooking(w.state, x.channelId, [n]); helped++; }
+        if (!truth.some((t) => t.id === x.channelId && t.n === n)) { E.mark(w.state, x.channelId, [n], 'gone', w.now); helped++; }
       }
       for (let i = 0; i < 4; i++) w.round();
     }

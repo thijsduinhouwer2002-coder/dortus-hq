@@ -25,6 +25,7 @@ button:disabled { opacity: .5; }
 .red, .problem { background: #fdecea; color: #7a1710; }
 .red button { margin: 0 .6rem .4rem 0; }
 .orange { background: #fff4de; color: #664200; }
+.note { background: #f1effb; }
 .green { background: #e5f5ee; color: #075c3f; }
 .problem { padding: .7rem 1rem; border-radius: 6px; margin-top: .8rem; flex-basis: 100%; }
 .scroll { overflow-x: auto; }

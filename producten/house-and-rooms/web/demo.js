@@ -25,9 +25,10 @@ export function mount(root) {
     now = Date.now();
     first = addDays(new Date(now).toISOString().slice(0, 10), 7);
     const channels = LISTINGS.flatMap((l) => Object.keys(PLATFORMS).map((platform) => ({ id: `${l.id}-${platform}`, listingId: l.id, platform })));
-    state = E.createState({ tz: 'UTC', spaces: ['1', '2', '3'].map((id) => ({ id, name: 'Room ' + id })), listings: LISTINGS, channels });
+    state = E.createState({ tz: 'UTC', emptyWait: 0, spaces: ['1', '2', '3'].map((id) => ({ id, name: 'Room ' + id })), listings: LISTINGS, channels });
     sims = Object.fromEntries(channels.map((c) => [c.id, S.createPlatform(c.platform)]));
     waiting = false;
+    sync();
     S.book(sims['r1-booking'], nights()[1], nights()[2]);
     sync();
     status.textContent = 'Room 1 is booked on Booking.com. So the whole house is closed that night, and rooms 2 and 3 stay open. Now you: click any open night to book it.';
@@ -85,7 +86,7 @@ export function mount(root) {
     // Een opgeloste dubbele boeking: in de demo weten we zelf welke gast weg is, in het echt klikt de verhuurder dat aan.
     for (let i = 0; i < 3; i++) {
       for (const c of E.conflicts(state, now)) for (let n = c.start; n < c.end; n = addDays(n, 1)) for (const x of [c.a, c.b]) {
-        if (!sims[x.channelId].bookings.some((b) => b.start === n)) E.notABooking(state, x.channelId, [n]);
+        if (!sims[x.channelId].bookings.some((b) => b.start === n)) E.mark(state, x.channelId, [n], 'gone', now);
       }
       sync();
     }

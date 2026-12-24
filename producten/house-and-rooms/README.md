@@ -24,15 +24,19 @@ Voor verhuurders die hetzelfde huis als geheel en per kamer verhuren, op Airbnb,
 
 **Wat overblijft voor de verhuurder.** Is een dubbele boeking geannuleerd, dan kan een platform dat alles "dicht" noemt niet laten zien of de gast weg is. De verhuurder klikt dan aan welke boeking weg is.
 
-## Moet af voor er een echte klant op mag (zie `keuring-2026-12-24.md`)
-- Een platform dat onze agenda pas later verwerkt, of zelf achterloopt, kan een dubbele boeking verbergen (K2).
-- "Is not a booking" verbergt ook een volgende gast op die nacht (K3).
-- Een geldige maar lege agenda opent nachten te snel (K4).
-- Nachten die de verhuurder zelf al had gesloten geven valse meldingen (K6).
-- De tijdzone wordt niet aan de verhuurder getoond (K7).
-- Een proef met echte accounts. Zonder die proef weten we niet hoe erg K2 is.
+## Moet af voor er een echte klant op mag
+- **Rest van K2, bekend gat.** Verwerkt een platform onze agenda pas na een tijdje, en boekt een gast in dat gat precies binnen de nachten die wij dichtzetten, dan zien we die dubbele boeking niet. Alleen bij platforms die niet zeggen of het een gast is. Er staat een test voor klaar (als `todo`). Meten met een echt account hoe vaak dit kan.
+- Een proef met echte accounts op Airbnb, Booking.com en Vrbo.
 
-Hersteld na de keuring: trage oude leesbeurt (K1), platform aangezien voor mens (K5), eigen link als invoer (K8).
+Hersteld na de keuring van 24 dec (`keuring-2026-12-24.md`):
+- K1: een trage oude leesbeurt overschrijft geen nieuwere.
+- K2 deels: een gast die buiten onze blokkade uitsteekt, of die als tweede blok op dezelfde nacht staat, zien we wel.
+- K3: een weggeklikte boeking verbergt geen volgende gast, en wegklikken is terug te draaien.
+- K4: een ineens lege agenda geloven we pas na een uur, met meteen een melding.
+- K5: een platform wordt niet meer aangezien voor een mens.
+- K6: wat bij het begin al dicht was, vragen we: gast of met de hand gesloten?
+- K7: de tijdzone is te zien en te kiezen, en vannacht blijft altijd dicht.
+- K8: onze eigen link als invoer geeft een fout.
 
 ## Nog niet
 Echte platforms, mail bij een melding, betalen, hosting, accounts, limieten tegen misbruik. De tekst waarmee Airbnb een gast aanduidt ("Reserved") is een aanname tot we een echte agenda hebben gezien.

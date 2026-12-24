@@ -6,7 +6,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import * as E from './engine.mjs';
 import { fetchCalendar, checkUrl } from './safe-fetch.mjs';
-import { cleanSetup, cleanManual } from './input.mjs';
+import { cleanSetup, cleanManual, cleanMark } from './input.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FILES = { '/': 'web/index.html', '/app.js': 'web/app.js', '/app.css': 'web/app.css' };
@@ -75,7 +75,7 @@ export async function startServer({ dir, port = 8080, allowLocal = false, pollMs
     return {
       name: s.name, tz: s.tz, spaces: s.spaces, listings: s.listings, manual: s.manual,
       channels: s.channels.map((c) => ({ id: c.id, listingId: c.listingId, platform: c.platform, importUrl: c.importUrl, feedUrl: `${origin}/ical/${c.token}.ics`, lastOk: c.lastOk, lastErr: c.lastErr, lastFetch: c.lastFetch })),
-      grid: E.grid(s, t), alerts: E.alerts(s, t), conflicts: E.conflicts(s, t),
+      grid: E.grid(s, t), alerts: E.alerts(s, t), conflicts: E.conflicts(s, t), ask: E.open(s, 'ask'), gone: E.open(s, 'gone'),
     };
   };
   const body = (req) => new Promise((resolve, reject) => {
@@ -122,7 +122,7 @@ export async function startServer({ dir, port = 8080, allowLocal = false, pollMs
         await readHouse(key);
         return send(201, { key });
       }
-      const api = /^\/api\/houses\/([A-Za-z0-9_-]{32})(?:\/(refresh|manual|not-a-booking))?$/.exec(url.pathname);
+      const api = /^\/api\/houses\/([A-Za-z0-9_-]{32})(?:\/(refresh|manual|mark))?$/.exec(url.pathname);
       if (!api || !houses.has(api[1])) return send(404, { error: 'Not found' });
       const [, key, action] = api;
       if (!action && req.method === 'GET') return send(200, publicView(key, origin));
@@ -156,7 +156,7 @@ export async function startServer({ dir, port = 8080, allowLocal = false, pollMs
         if (input.remove) state.manual = state.manual.filter((m) => m.id !== input.remove);
         else state.manual.push({ id: newKey(), since: now(), ...cleanManual(input, state) });
       }
-      if (action === 'not-a-booking') E.notABooking(state, String(input.channelId), Array.isArray(input.nights) ? input.nights.slice(0, 1100).map(String) : []);
+      if (action === 'mark') { const m = cleanMark(input, state); E.mark(state, m.channelId, m.nights, m.as, now()); }
       await save(key);
       return send(200, publicView(key, origin));
     } catch (e) {

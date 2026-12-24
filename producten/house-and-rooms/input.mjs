@@ -32,11 +32,18 @@ export function cleanSetup(input, old, checkUrl, newToken) {
 }
 
 export function cleanManual(input, state) {
-  need(state.listings.some((l) => l.id === input.listingId), 'Pick a listing.');
+  need(input && state.listings.some((l) => l.id === input.listingId), 'Pick a listing.');
   const day = /^\d{4}-\d{2}-\d{2}$/;
   const real = (d) => day.test(d) && !Number.isNaN(Date.parse(d)) && new Date(d).toISOString().slice(0, 10) === d;
   need(real(input.start) && real(input.end) && input.start < input.end, 'The last day must be after the first day.');
   need(Date.parse(input.end) - Date.parse(input.start) <= 1000 * 86400000, 'This period is too long.');
   need(state.manual.length < 500, 'Too many blocked periods.');
   return { listingId: input.listingId, start: input.start, end: input.end };
+}
+
+export function cleanMark(input, state) {
+  need(input && state.channels.some((c) => c.id === input.channelId), 'Unknown calendar link.');
+  need(['guest', 'closed', 'gone'].includes(input.as), 'Unknown answer.');
+  need(Array.isArray(input.nights) && input.nights.length <= 1100 && input.nights.every((n) => /^\d{4}-\d{2}-\d{2}$/.test(n)), 'Unknown nights.');
+  return { channelId: input.channelId, nights: input.nights, as: input.as };
 }
