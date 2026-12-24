@@ -19,7 +19,7 @@ D.wereld = (() => {
   // silhouet van een tekening plat op de grond leggen
   const werp = (c, x, y, ox, oy, laag = .42) => { const s = D.mk(c.width, c.height), g = s.getContext('2d'); g.drawImage(c, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#000'; g.fillRect(0, 0, s.width, s.height); sg.save(); sg.transform(1, 0, -.62, laag, x, y); sg.drawImage(s, -ox, -oy); sg.restore(); };
   const zet = (c, x, y, o = {}) => { const ox = o.ox ?? c.width >> 1, oy = o.oy ?? c.height - 2; const ding = { c, x: x - ox, y: y - oy, voet: o.voet ?? y, wieg: o.wieg || 0 }; dingen.push(ding); if (o.schaduw !== false) werp(c, x, y - 1, ox, oy, o.laag); if (o.b) muurtje(x - o.b[0] / 2, y - o.b[1], o.b[0], o.b[1]); return ding; };
-  const daken = [];
+  const daken = [], posters = [];
   // spullen die Gloop gesloopt heeft: beginnen als hoop, de smid maakt ze heel
   const kapot = [], sloop = (ding, naam, x, y, lamp) => { const heel = ding.c, stuk = lamp ? T.om(heel) : T.stuk(heel, kapot.length + 3), hx = ding.x, hy = ding.y; Object.assign(ding, lamp ? { c: stuk, x: x - 21, y: y - 13 } : { c: stuk, x: ding.x - 6 }); kapot.push({ naam, x, y, ding, heel, hx, hy, lamp, gemaakt: false }); };
   const huis = (x, y, o) => { const h = T.huis(o); dingen.push({ c: h.c, x: x - h.ox, y: y - h.oy, voet: y, huis: 1 });
@@ -65,7 +65,7 @@ D.wereld = (() => {
 
   // sporen van de rampnacht: gaten in daken en posters
   [[347, 278, 335], [588, 236, 301], [778, 284, 339], [905, 360, 413]].forEach(([x, y, v], i) => { const d = { c: T.gat(i + 2), x: x - 17, y: y - 14, voet: v, wieg: 0 }; dingen.push(d); daken.push(d); });
-  [[618, 312], [292, 424], [474, 566], [836, 384], [452, 372]].forEach(([x, y]) => zet(T.poster(), x, y, { b: [8, 5] }));
+  [[618, 312], [292, 424], [474, 566], [836, 384], [452, 372], [606, 770]].forEach(([x, y]) => { posters.push(zet(T.poster(), x, y, { b: [8, 5] })); });
   // spullen in het Fluisterbos
   [[1460, 300, 0], [1540, 296, 1], [1444, 366, 2], [1560, 360, 0], [1420, 330, 1]].forEach(([x, y, s]) => zet(T.zuil(s), x, y, { b: [16, 8] })); zet(T.beeld(), 1500, 322, { b: [38, 14] });
   [[1290, 420, 0], [1385, 470, 1], [1450, 600, 0], [1530, 540, 1], [1660, 340, 0], [1690, 250, 1], [1290, 590, 1], [1560, 420, 0], [1690, 640, 1], [1395, 345, 0]].forEach(([x, y, s]) => { zet(T.zwam(s), x, y, { b: [12, 6] }); lampen.push({ x, y: y - 28, r: 46, koel: s ? [230, 130, 230] : [110, 200, 230] }); });
@@ -108,10 +108,11 @@ D.wereld = (() => {
   let brugHeel = false; const opBrug = (x, y) => x > 1100 && x < 1228 && y > 452 && y < 486;
   const vast = (x, y) => x < 14 || y < 40 || x > W - 14 || y > H - 8 || (vijver(x, y) < 1.04 && !(brugHeel && opBrug(x, y)) && !(x > 718 && x < 752 && y < 540)) || bots.some(b => x > b[0] && x < b[0] + b[2] && y > b[1] && y < b[1] + b[3]);
   dingen.sort((a, b) => a.voet - b.voet);
-  // groene slierten van de rampnacht
+  // roze slierten van de rampnacht. Het schone dorp bewaren we voor de intro.
+  const schoon = D.mk(W, H); schoon.getContext('2d').drawImage(grond, 0, 0);
   g.globalAlpha = .55; for (let i = 0; i < 34; i++) { const x = 500 + R(i, 1, 95) * 200 | 0, y = 350 + R(i, 2, 95) * 130 | 0; g.fillStyle = i % 3 ? '#e0509c' : '#ffbcd0'; const l = 3 + R(i, 3, 95) * 9 | 0; g.fillRect(x, y, l, 2); g.fillRect(x + 1, y + 2, l - 2, 1); g.fillRect(x + l / 2 | 0, y - 1, 2, 1); } for (const q of paden) for (let i = 1; i < q.length; i++) { const [a, b] = [q[i - 1], q[i]], n2 = Math.hypot(b[0] - a[0], b[1] - a[1]) / 13 | 0; for (let k = 0; k < n2; k++) { if (R(k, i, a[0]) > .5) continue; const x = a[0] + (b[0] - a[0]) * k / n2 + Math.sin(k * .9) * 4 | 0, y = a[1] + (b[1] - a[1]) * k / n2 | 0, l = 5 + R(k, i, 9) * 8 | 0; g.fillStyle = '#e0509c'; g.fillRect(x - (l >> 1), y, l, 3); g.fillRect(x - (l >> 1) + 1, y - 1, l - 2, 5); g.fillStyle = '#ffbcd0'; g.fillRect(x - (l >> 1) + 2, y, 2, 1); } } g.globalAlpha = 1;
   // looprooster van 8 bij 8, voor de bewoners
   const RB = W >> 3, RH = H >> 3, rooster = new Uint8Array(RB * RH), maakRooster = () => { for (let j = 0; j < RH; j++) for (let i = 0; i < RB; i++) { const x = i * 8 + 4, y = j * 8 + 4; rooster[j * RB + i] = vast(x, y - 1) || vast(x, y - 6) || vast(x - 6, y - 1) || vast(x + 6, y - 1) || vast(x - 6, y - 6) || vast(x + 6, y - 6) ? 1 : 0; } }; maakRooster(); const maakBrug = () => { brugHeel = true; Object.assign(brug, { c: brug.heel }); maakRooster(); };
   const pad = (x0, y0, x1, y1) => { const cel = (x, y) => { let b = -1, m = 1e9; const I = x >> 3, J = y >> 3; for (let j = J - 4; j <= J + 4; j++) for (let i = I - 4; i <= I + 4; i++) { if (i < 0 || j < 0 || i >= RB || j >= RH || rooster[j * RB + i]) continue; const d = (i * 8 + 4 - x) ** 2 + (j * 8 + 4 - y) ** 2; if (d < m) { m = d; b = j * RB + i; } } return b; }; const a = cel(x0, y0), z = cel(x1, y1); if (a < 0 || z < 0) return null; const van = new Int32Array(RB * RH).fill(-1), rij = [z]; van[z] = z; for (let k = 0; k < rij.length && van[a] < 0; k++) { const c = rij[k], i = c % RB; for (const d of [1, -1, RB, -RB]) { const q = c + d; if (q < 0 || q >= van.length || van[q] >= 0 || rooster[q] || (d === 1 && i === RB - 1) || (d === -1 && i === 0)) continue; van[q] = c; rij.push(q); } } if (van[a] < 0) return null; const punt = c => [c % RB * 8 + 4, (c / RB | 0) * 8 + 4], uit = [punt(a)]; let c = a, n2 = 0; while (c !== z && n2++ < 2000) { c = van[c]; uit.push(punt(c)); } return uit; };
-  return { pad, kapot, daken, brug, maakBrug, vlieger, hout, kuilen, grond, dingen, lampen, bots, isWater, vast, vijver };
+  return { pad, schoon, posters, kapot, daken, brug, maakBrug, vlieger, hout, kuilen, grond, dingen, lampen, bots, isWater, vast, vijver };
 })();

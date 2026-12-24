@@ -1,5 +1,7 @@
 # Script van het eerste uur
 
+> **Let op:** het verhaal hierin is verouderd. Het nieuwe voorstel staat in [het nieuwe verhaal, kort](verhaal-kort.md). Zodra dat akkoord is, wordt dit bestand omgewerkt. De regels voor de hoeden en de buik blijven.
+
 Tweede versie, 24 december 2026. Hoort bij het [plan](plan.md). De minuten zijn een gok, dat meten we als iemand het speelt.
 
 **Nieuw:** de inventaris (op verzoek van Thijs), en de eerste hoed komt nu rond minuut 20 in plaats van 30. **Nog niet besloten door Thijs:** of Gloop dingen opslokt. Wordt dat nee, dan krijgt hij een gewone rugzak. De spullen hieronder doen dan hetzelfde.
@@ -8,7 +10,7 @@ Tweede versie, 24 december 2026. Hoort bij het [plan](plan.md). De minuten zijn 
 
 Gloop slokt iets op en spuugt het ergens anders weer uit. Je ziet het ding door zijn doorzichtige buik zweven. Onder in beeld staan dezelfde dingen in vakjes.
 
-- **Zes vakjes om te beginnen.** Klein past in één vakje, groot in twee. Van gelijke kleine spullen passen er vijf in één vakje. Later krijg je meer ruimte.
+- **Zes vakjes om te beginnen.** Klein past in één vakje, groot in twee. Gelijke spullen stapelen zonder grens. Gereedschap neemt nooit plek in, want Gloop is zelf het gereedschap. Later krijg je meer ruimte.
 - **Een kist thuis** voor de rest. Er gaat nooit iets verloren.
 - **Mengen:** kies twee dingen in je buik en Gloop schudt zijn buik. Er komt iets nieuws uit. Past het niet, dan krijg je een boer en je spullen terug.
 - **Slijm heb je altijd.** Dat kost geen vakje.

@@ -54,13 +54,8 @@ D.WET = [
   ['Iedereen ruilt van hoed', 'Alle hoeden in het dorp wisselen van hoofd.', 'ruil'],
   ['Gratis brood op het plein', 'Iedereen loopt naar het plein. Handig als je achter iemand wilt komen.', 'plein']];
 D.VIS = ['Een schoen. Een grote schoen.', 'Een vis! Hij kijkt teleurgesteld.', 'Een brief, helemaal nat: "Bestel honing. Veel honing. P."'];
-D.OPENING = [
-  'Vannacht heeft een monster het dorp gesloopt.',
-  'Kraam plat. Lantaarns om. Overal roze slijm.',
-  'Dat monster ben jij. Alleen weet je er niks meer van.',
-  'Een ding klopt niet. Je hoofd voelt zo leeg. Alsof er iets weg is.',
-  'Je mag blijven als je alles weer heel maakt. Hout zoeken, hameren, sorry zeggen.',
-  'Maar in dit dorp kijkt niemand naar je gezicht. Ze kijken alleen naar je hoed. Daar kun je iets mee. Zeker als het donker is.'];
+// de intro: wat het dorp denkt dat er gebeurde. Wat er echt gebeurde vertellen we hier niet.
+D.INTRO = { feest: 'Er was feest in het dorp.', wind: 'Toen stak de wind op.', monster: 'En ineens stond daar een monster.', stil: 'Daarna was het heel stil.', later: 'Een maand later', wakker: 'Dat monster ben jij. Je weet er niks meer van.', doel: 'Maak het dorp weer heel.', raadsel: 'En ontdek wat er die nacht echt gebeurde.' };
 // losse praatjes per dag, als er niks bijzonders is
 D.DAG = {
   moes: ['Het bos fluistert. Meestal over jou.', 'Markt? Ik ruil met eekhoorns.', 'Regen. Eindelijk normaal weer.', 'De zwammen gloeien harder. Er komt iets.', 'Ga naar je vergadering. Zeg dat ik ziek ben.'],

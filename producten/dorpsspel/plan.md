@@ -1,5 +1,7 @@
 # Gloop en de gestolen hoeden: script en plan
 
+> **Let op:** het verhaal hierin is verouderd. Het nieuwe voorstel staat in [het nieuwe verhaal, kort](verhaal-kort.md). Zodra dat akkoord is, wordt dit bestand omgewerkt. De regels voor de hoeden en de buik blijven.
+
 Tweede opzet, 24 december 2026. Verwerkt: het gekozen einde, 40 uur speeltijd en het [onderzoek naar zes spellen](onderzoek-spellen.md). Alles mag nog anders.
 
 **In één zin:** jij bent Gloop, het monster dat het dorp sloopte. Je repareert alles, maakt vrienden en spaart hoeden. Zet je er een op, dan denkt iedereen dat jij die persoon bent.
