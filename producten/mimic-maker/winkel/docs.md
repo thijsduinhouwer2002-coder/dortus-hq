@@ -13,7 +13,7 @@
 4. Press **Space** to see it move. Under **Clips** you pick another move.
 5. Click **Surprise Me** for other teeth, eyes and colors. Or drag the sliders under **Look**: the monster changes while you drag.
 
-The face is on the wrong side? Change **Front**.
+The face is on the wrong side? Not every model looks the same way. Change **Front** and it turns.
 A lid or door that is parented to your prop comes along by itself. Your prop is made of loose objects? Select them all and switch on **Selection Is One Prop**.
 Want a room full? Select several props and click **Make Mimics**: each one gets its own.
 
@@ -47,7 +47,7 @@ Hop stays on the spot: move the mimic from your own code. The bite in Chomp land
 - **One material:** in the file all the new parts share one material with one small picture of flat colors. So a mimic costs your game one extra draw call. In Blender you still have separate materials to recolor. FBX in Unity: click Extract Textures on the model if the colors are missing.
 - Changing a slider builds the mimic again. Changes you made by hand to the mimic are lost then. Turn off **Update While I Drag** once you start editing.
 - **Size:** the mouth, teeth, eyes and tongue of a simple prop add about 1,500 to 2,500 triangles on Low, 3,000 to 5,000 on Medium and 11,000 to 17,000 on High. The panel shows the total. Pick it under Look > Detail.
-- Big models of more than 60,000 faces take a few seconds. Then you press the cube button to rebuild.
+- Heavy models take a while: about 25 seconds for a million triangles on our test computer. Blender is busy then, not stuck. Above 60,000 faces the sliders don't rebuild by themselves: press the cube button.
 - Blender materials that glTF or FBX can't carry (procedural ones) won't show up in your game. That goes for any export from Blender.
 - **Tested in Godot 4.5** with GLB and FBX. Drag the file into your project; the clips are in the AnimationPlayer. Set Idle, Hop and Disguise to loop there. Not tested by us in Unity or Unreal.
 - The add-on works offline and collects nothing.

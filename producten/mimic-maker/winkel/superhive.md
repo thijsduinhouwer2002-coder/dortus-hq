@@ -37,11 +37,13 @@ Mimic Maker turns the props you already have into monsters. Your chest, your arm
 ### Kind to your work
 - Your original prop is never changed, and one button brings it back
 - Light on your game: a simple chest of 700 triangles becomes a mimic of about 2,300 on Low, and all the new parts share one extra material
-- No Blender experience needed: install, click a prop, click Make Mimic
+- No Blender experience needed: install, click a prop, click Make Mimic. You do need a prop: one of your own, or a free model you import. No props at all? Start with the cube Blender opens with
 - Works offline
 
 ### Good to know before you buy
 - Best on props with some body: chests, barrels, furniture, pots, cars. Tables and stools bite with their top. On very thin things, like a lamp post or a fence, the mouth gets tiny and the add-on tells you.
+- Is the face on the wrong side? Not every model looks the same way. Change Front and it turns.
+- Heavy models take a while: about 25 seconds for a million triangles on our test computer. Blender is busy then, not stuck.
 - The front opens and the back is the hinge. The mouth is always sideways, not upright.
 - Hop jumps on the spot. Your game moves the monster around.
 - Letters, knives, fences and bare trees: it works, but the mouth is too small to scare anyone. A flat plane can't get a mouth at all.
@@ -57,9 +59,10 @@ Mimic Maker turns the props you already have into monsters. Your chest, your arm
 
 ## Beelden, in deze volgorde
 1. Film (YouTube)
-2. `1-tien-voorwerpen.jpg` (tien verschillende in één kamer, dat heeft niemand anders)
+2. `1-negen-voorwerpen.jpg` (hoofdbeeld: negen verschillende voorwerpen in één kamer)
 3. `2-kist-voor-na.jpg`
 4. `3-zes-varianten.jpg`
 5. `4-acht-clips.jpg`
 6. `5-paneel.png`
+7. `6-godot.jpg` (echte opname uit Godot 4.5)
 Alle voorwerpen op de beelden: Kay Lousberg, KayKit, CC0.
