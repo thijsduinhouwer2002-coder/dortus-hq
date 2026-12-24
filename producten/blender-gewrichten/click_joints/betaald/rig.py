@@ -1132,6 +1132,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         uit_voeten = heeft_voeten(arm, lijst)
         koppen = gewricht_koppen(arm, lijst)
         schuin_bvh = {}  # per soort gewricht de mesh van voor de eerste schuine snede
+        schuin_uit = set()  # lukte de ene kant alleen recht, dan de andere kant ook recht: twee gelijke heupen
         schuin_eerst = {}  # per soort gewricht de stand die aan de ene kant lukte, voor een gelijke andere kant
         for i_stap, (botnaam, sleutel, naam) in enumerate(lijst):
             self._stap(1 + int(98 * i_stap / len(lijst)))  # Mixamo-proef 10 dec (punt 5): 745 s zonder voortgang
@@ -1192,7 +1193,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                     eerst = [kandidaten[precies_vanaf]] if precies_vanaf is not None else []
                     from .nek_ruim import nek_ruim_plekken
                     kandidaten = kandidaten + nek_ruim_plekken(context, doel, eerst + [kandidaten[0]])
-                if sleutel in ("HIP", "SHOULDER") and ander_kant(naam) in koppen:
+                if sleutel in ("HIP", "SHOULDER") and ander_kant(naam) in koppen and sleutel not in schuin_uit:
                     # Proef 23 dec: eerst een schuin vlak langs lies of oksel, dicht bij het echte gewricht. Weigert de
                     # snede of buigt hij te weinig, dan de gewone plekken hierboven, precies zoals voorheen.
                     tussen = (koppen[naam] + koppen[ander_kant(naam)]) / 2
@@ -1301,7 +1302,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 # Vangnet (16 nov run 11): een kogel die volgens de beweegproef niet beweegt is een kapot
                                 # gewricht (gezien: Rigify-heup naast de knie). Snede terugdraaien, volgende plek proberen.
                                 draai_terug(context, doel, voor)
-                                ok, melding, geblokkeerd = False, None, True
+                                ok, melding, geblokkeerd = False, None, geblokkeerd or i >= schuin_n
                                 continue
                             if ok and soort == "HINGE" and any(stukken(d) > 1 for d in nieuw or []
                                                                if d.get("cj_deel") in ("A", "B") and d.type == "MESH"):
@@ -1333,6 +1334,9 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 _log_maat(naam, nieuw, eenheid_per_mm(context.scene), fout)
                             if fout:
                                 draai_terug(context, doel, voor)
+                                if i < schuin_n:  # de reden van een schuine poging telt niet: de gewone plek komt nog
+                                    ok, melding = False, None
+                                    continue
                                 ok, melding, vangnet = False, fout, fout
                                 continue
                             if i < schuin_n:
@@ -1416,6 +1420,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                         overgeslagen.append(f"{naam} ({LIJM_TEKST})")
                         continue
             if ok:
+                if soort != "HINGE" and i >= schuin_n:
+                    schuin_uit.add(sleutel)
                 gelukt.append(naam)
                 noem_lid(context, doel, nieuw, m.to_translation(), arm.matrix_world @ pb.head,
                          arm.matrix_world @ pb.tail, sleutel, naam, bot_punten(arm, pb, m.to_translation()))
