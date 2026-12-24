@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D72-20261224T033700",
+   "namespace": "dortus",
+   "value": "Controleer bij een voor-en-na-clip of een gratis stap hetzelfde plaatje geeft: bij de KayKit Knight maakt Deform uit op de stuurbotten de hand ook heel",
+   "tags": [
+    "D72"
+   ],
+   "createdAt": 1798083422903,
+   "updatedAt": 1798083422903
+  }
+ ]
+}

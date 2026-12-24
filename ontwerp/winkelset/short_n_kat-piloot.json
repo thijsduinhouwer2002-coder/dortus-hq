@@ -10,8 +10,8 @@
  "knippen": [
   {"bron": "buigen", "deel": "nek", "van": 0.0, "duur": 2.5},
   {"bron": "knop", "deel": "dichtbij", "van": 0.0, "duur": 1.8},
-  {"bron": "begin", "deel": "start", "van": 0.3, "duur": 1.0},
-  {"bron": "knop", "deel": "voor_klik", "van": 1.1, "duur": 0.9, "vak": [330, 0, 720], "klik": "klik_rig"},
+  {"bron": "begin", "deel": "start", "van": 0.0, "duur": 0.6},
+  {"bron": "knop", "deel": "voor_klik", "van": 0.7, "duur": 1.3, "vak": [330, 0, 720], "klik": "klik_rig"},
   {"bron": "knop", "deel": "resultaat", "van": 0.0, "duur": 1.8},
   {"bron": "buigen", "deel": "knie_buigt", "van": 0.1, "duur": 2.0, "vak": [0, 380, 540]},
   {"bron": "buigen", "deel": "los_draai", "van": 0.2, "duur": 1.6},

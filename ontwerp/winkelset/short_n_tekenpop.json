@@ -6,8 +6,8 @@
  "plank_s": 0,
  "maat": 54,
  "knippen": [
-  {"bron": "begin", "deel": "gezicht", "van": 0.45, "duur": 2.4, "houd": 0.8},
-  {"bron": "knop", "deel": "voor_klik", "van": 0.8, "duur": 1.2, "klik": "klik_rig"},
+  {"bron": "begin", "deel": "gezicht", "van": 0.45, "duur": 2.0, "houd": 0.4},
+  {"bron": "knop", "deel": "voor_klik", "van": 0.8, "duur": 1.2, "vak": [330, 0, 720], "klik": "klik_rig"},
   {"bron": "knop", "deel": "resultaat", "van": 0.0, "duur": 2.1},
   {"bron": "buigen", "deel": "nek", "van": 0.1, "duur": 2.2},
   {"bron": "buigen", "deel": "arm_buigt", "van": 0.2, "duur": 1.7, "vak": [0, 380, 540]},
@@ -15,9 +15,9 @@
   {"bron": "buigen", "deel": "losse_kop", "van": 0.0, "duur": 2.4, "houd": 0.8}
  ],
  "teksten": [
-  {"zin": "@open", "van": 0.0, "tot": 2.4, "x": 64, "y": 170},
-  {"zin": "{wacht} later", "van": 3.6, "tot": 5.7, "x": 64, "y": 170},
-  {"zin": "@slot", "van": 12.2, "tot": 14.6, "x": 64, "y": 200}
+  {"zin": "@open", "van": 0.0, "tot": 2.0, "x": 64, "y": 170},
+  {"zin": "{wacht} later", "van": 3.2, "tot": 5.3, "x": 64, "y": 170},
+  {"zin": "@slot", "van": 11.8, "tot": 14.2, "x": 64, "y": 200}
  ],
  "varianten": {
   "gezicht": {"open": "187,558 faces\nand no face", "slot": "ten parts now.\nstill no face"}

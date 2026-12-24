@@ -2,6 +2,7 @@ import { beforeAll, expect, test } from "vitest";
 import { checkModel } from "../check";
 import { defaultValues, type Part } from "../model";
 import { glyphs } from "./font";
+import { finest } from "./text";
 import { COVER, maxMessage, maxName, mazeGift, ready, unsupported } from "./index";
 
 const empty = { name: "", message: "" };
@@ -22,7 +23,8 @@ const names = [
 ];
 
 test.each(names)('"%s" geeft een goed printbestand', { timeout: 60_000 }, (name) => {
-  for (const size of [36, 60]) for (const gap of [0.3, 0.6]) build(name, name, { size, gap });
+  // Bovenop is minder plek dan rondom, dus fijne tekens krijgen daar geen lange boodschap.
+  for (const size of [36, 60]) for (const gap of [0.3, 0.6]) build(name, finest(name) ? "" : name, { size, gap });
 });
 
 test("een lange boodschap past, ook over meer regels", () => {
@@ -47,6 +49,21 @@ test("naam en boodschap komen echt op de deksel", () => {
   expect(volume(engraved)).toBeLessThan(volume(plain) - 50);
 });
 
+test("alleen tekens met heel dunne lijnen tellen als fijn", () => {
+  expect(finest("Zoë François")?.letter).toBe("ç");
+  expect(finest("Åsa Ů")!.scale * 0.073).toBeCloseTo(0.8, 1);
+  expect(finest("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789éèêëäöüñøæßšžłđąę,.!?&'-♥")).toBeUndefined();
+});
+
+test("een fijn accent maakt de naam groter, en past dat niet, dan staat er waarom", () => {
+  build("Åsa", "Åsa ♥");
+  build("François", "Bo");
+  build("Ngọc Ẩn", "");
+  const attempt = (name: string, message = "", change = {}) => () => mazeGift({ name, message }).build({ ...start, ...change });
+  expect(attempt("Å".repeat(maxName), "", { size: 36 })).toThrow('has lines that get too thin to print at this size');
+  expect(attempt("", "Félicitations François pour ton diplôme")).toThrow('"ç" has lines that get too thin to print at this size. Make the box wider or the message shorter, or type "c" instead.');
+});
+
 test("wat niet kan, geeft een duidelijke zin", () => {
   const attempt = (name: string, message = "", change = {}) => () => mazeGift({ name, message }).build({ ...start, ...change });
   expect(attempt("Emma 😀")).toThrow('Sorry, "😀" can\'t be printed. Please leave it out.');
@@ -60,11 +77,13 @@ test("wat niet kan, geeft een duidelijke zin", () => {
 });
 
 test("elk teken van het lettertype geeft een dicht onderdeel", { timeout: 120_000 }, () => {
+  // Alleen de kleine ª heeft op geen enkele deksel lijnen van 0,8 mm.
+  expect(() => mazeGift({ name: "ª", message: "" }).build(start)).toThrow("too thin to print");
   const letters = Object.keys(glyphs).filter((letter) => letter.normalize("NFC") === letter && letter.trim() !== "");
   const wrong: string[] = [];
   // Vier op een deksel: genoeg om ze allemaal te zien zonder dat het lang duurt.
   for (let i = 0; i < letters.length; i += 4) {
-    const name = letters.slice(i, i + 4).join("");
+    const name = letters.slice(i, i + 4).join("").replace("ª", "");
     const model = mazeGift({ name, message: "" }).build({ ...start, height: 40 });
     for (const issue of checkModel({ parts: model.parts.filter((part) => part.name === COVER) }).issues) wrong.push(`${name}: ${issue.message}`);
   }

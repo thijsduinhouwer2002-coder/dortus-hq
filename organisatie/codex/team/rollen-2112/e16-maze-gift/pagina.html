@@ -6,13 +6,13 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.amami.dev 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://analytics.amami.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <title>Maze puzzle box generator: free STL with a name · Dortus</title>
   <meta name="description" content="Type a name, choose a maze and download a puzzle gift box as an STL for your 3D printer. Sized for cash or a gift card. Free, no account." />
-  <link rel="canonical" href="https://dortus.com/tools/maze-gift/" />
+  <link rel="canonical" href="https://dortus.com/tools/maze-puzzle-box/" />
   <meta property="og:title" content="Make a gift box they have to solve" />
   <meta property="og:description" content="Type a name, choose a maze and download a puzzle gift box as an STL for your 3D printer. Sized for cash or a gift card. Free, no account." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://dortus.com/tools/maze-gift/" />
+  <meta property="og:url" content="https://dortus.com/tools/maze-puzzle-box/" />
   <meta property="og:site_name" content="Dortus" />
-  <meta property="og:image" content="https://dortus.com/tools/maze-gift/maze-gift-box.png" />
+  <meta property="og:image" content="https://dortus.com/tools/maze-puzzle-box/maze-puzzle-box.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Drawing of a round gift box with a maze around it, next to its lid with the name Emma" />
@@ -51,7 +51,7 @@
     <div class="wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
       <nav class="nav" aria-label="Primary">
-        <a href="/tools/" data-umami-event="naar-tools" data-umami-event-pagina="tools-maze-gift" data-umami-event-plek="nav">Free tools</a>
+        <a href="/tools/" data-umami-event="naar-tools" data-umami-event-pagina="tools-maze-puzzle-box" data-umami-event-plek="nav">Free tools</a>
         <a class="btn btn-primary" href="#tool">Make a box <span class="arrow" aria-hidden="true">&darr;</span></a>
       </nav>
     </div>
@@ -60,19 +60,20 @@
   <main id="main">
     <section class="world-hero world-hero-blue mg-hero">
       <div class="wrap">
-        <p class="eyebrow">Free &middot; in your browser &middot; no account</p>
+        <p class="eyebrow">Free maze puzzle box generator &middot; no account</p>
         <h1>Make a gift box they have to solve</h1>
         <p class="lede">Type their name and put cash, a gift card or a small present inside. The maze is hidden under the lid, so they have to feel their way out.</p>
       </div>
     </section>
 
-    <section class="mg-tool" id="tool" aria-label="Maze gift box generator">
+    <section class="mg-tool" id="tool" aria-label="Maze puzzle box generator">
       <div class="wrap">
         <div id="app">
-          <p class="mg-load" role="status">Loading the maze maker. This can take a few seconds on a phone.</p>
+          <p class="mg-load" role="status">Loading the maze maker. This can take a little while on a phone.</p>
         </div>
         <noscript><p class="mg-by">The maze maker needs JavaScript. Turn it on and reload this page.</p></noscript>
-        <p class="mg-by">Made by <a href="/">Dortus</a>. What you type stays in your browser. The boxes are free to make for yourself and as gifts.</p>
+        <p class="mg-by">Made by <a href="/">Dortus</a>. We also make <a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="tools-maze-puzzle-box" data-umami-event-plek="onder-programma">Click Joints</a>, a Blender add-on for figures you can pose. What you type stays in your browser.</p>
+        <p class="mg-by">Print as many boxes as you like for yourself and as gifts. Want to sell them? <a href="/support.html">Write to us</a> first.</p>
       </div>
     </section>
 
@@ -83,7 +84,7 @@
           <p>The box has a maze of grooves around the outside. A small pin on the inside of the lid runs through those grooves, so the lid only slides off when you turn and lift it along the right path. There is one way out.</p>
           <ol>
             <li>Type a name and choose how hard the maze is.</li>
-            <li>Press <strong>Open the box</strong> to watch the lid find its way in the preview.</li>
+            <li>Watch the lid find its way in the preview. Drag the bar under it to go through the maze yourself.</li>
             <li>Download the STL. The box and the lid are both in that one file. Print both.</li>
             <li>Put the gift in and close the box through the maze. The blue line in the preview shows the way.</li>
           </ol>
@@ -92,7 +93,7 @@
           <table class="mg-sizes">
             <thead><tr><th scope="col">What goes inside</th><th scope="col">Inside, width x height</th><th scope="col">Outside, about</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Rolled cash</th><td>{{CASH}} mm</td><td>{{CASH_BUITEN}} mm</td></tr>
+              <tr><th scope="row">Cash, rolled up</th><td>{{CASH}} mm</td><td>{{CASH_BUITEN}} mm</td></tr>
               <tr><th scope="row">Gift card, without its sleeve</th><td>{{CARD}} mm</td><td>{{CARD_BUITEN}} mm</td></tr>
             </tbody>
           </table>
@@ -107,7 +108,7 @@
             <li><strong>Infill:</strong> 15%.</li>
             <li><strong>Material:</strong> PLA is an easy one to begin with.</li>
             <li><strong>Position:</strong> print both parts the way they lie in the file, at 100% size.</li>
-            <li><strong>Supports:</strong> leave them out of the grooves, because supports in there are hard to get out. The sides of the grooves are sloped for that. They lean further than 45 degrees, so your slicer may still suggest supports.</li>
+            <li><strong>Supports:</strong> leave them out of the grooves, because supports in there are hard to get out. The grooves have sloped sides, drawn to print without supports. They lean further than 45 degrees, so your slicer may still suggest them.</li>
           </ul>
           <p>How easily the lid turns depends on your printer. Print the box a few days early and try it before you wrap it. Want to try the fit first? Make a short box with an inside height of 40 mm and keep the same space between the parts.</p>
 
@@ -125,13 +126,13 @@
 
           <h2 id="faq">Questions</h2>
           <h3>Is it free?</h3>
-          <p>Yes. There is no account and no watermark, and you can make as many boxes as you like.</p>
+          <p>Yes, for yourself and for gifts. There is no account and no watermark.</p>
           <h3>Can I sell the boxes I print?</h3>
-          <p>The boxes are free to make for yourself and as gifts. Do you want to sell them? <a href="/support.html">Write to us</a> first.</p>
+          <p>Not without asking us first. For yourself and as gifts you can print as many as you like. If you want to sell them, <a href="/support.html">write to us</a>.</p>
           <h3>Which file do I get?</h3>
           <p>One STL file with two parts, the box and the lid, in millimeters. Bambu Studio, OrcaSlicer, PrusaSlicer and Cura all open STL files.</p>
           <h3>How long can the name be?</h3>
-          <p>Up to 20 characters, and the optional message on top up to 40. Latin letters with accents work, emoji and other scripts do not.</p>
+          <p>Up to 20 characters, and the optional message on top up to 40. Letters with accents work, but a few with very fine lines, like &Aring; or &ccedil;, need room: in a long name the page may ask for a wider box. Emoji do not work.</p>
           <h3>Do you check the box before I download it?</h3>
           <p>Yes, by computer. For every box the page checks that both parts are closed shapes and that the pin has room all the way to the exit. If something is wrong, you can't download it. How easily the lid turns still depends on your printer.</p>
           <h3>Is every maze different?</h3>
@@ -140,8 +141,8 @@
           <p>Yes. The box is made in your browser, and the name and message are not sent to us. We do count visits and downloads, without the name.</p>
 
           <h2>More free tools</h2>
-          <p>Need a different kind of box? The <a href="/tools/hinge-box/" data-umami-event="naar-tools-hinge-box" data-umami-event-pagina="tools-maze-gift" data-umami-event-plek="onderaan">hinge box generator</a> makes one with a lid on a hinge. Not sure if a model fits your printer? Use the <a href="/tools/fit/" data-umami-event="naar-tools-fit" data-umami-event-pagina="tools-maze-gift" data-umami-event-plek="onderaan">printer fit check</a>. Or see <a href="/tools/" data-umami-event="naar-tools" data-umami-event-pagina="tools-maze-gift" data-umami-event-plek="onderaan">all free tools</a>.</p>
-          <p>Do you use Blender? We also make <a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="tools-maze-gift" data-umami-event-plek="onderaan">Click Joints</a>, an add-on for 3D printed figures you can pose.</p>
+          <p>Need a different kind of box? The <a href="/tools/hinge-box/" data-umami-event="naar-tools-hinge-box" data-umami-event-pagina="tools-maze-puzzle-box" data-umami-event-plek="onderaan">hinge box generator</a> makes one with a lid on a hinge. Not sure if a model fits your printer? Use the <a href="/tools/fit/" data-umami-event="naar-tools-fit" data-umami-event-pagina="tools-maze-puzzle-box" data-umami-event-plek="onderaan">printer fit check</a>. Or see <a href="/tools/" data-umami-event="naar-tools" data-umami-event-pagina="tools-maze-puzzle-box" data-umami-event-plek="onderaan">all free tools</a>.</p>
+          <p>Do you use Blender? We also make <a href="/click-joints/" data-umami-event="naar-click-joints" data-umami-event-pagina="tools-maze-puzzle-box" data-umami-event-plek="onderaan">Click Joints</a>, an add-on for 3D printed figures you can pose.</p>
         </div>
       </div>
     </section>

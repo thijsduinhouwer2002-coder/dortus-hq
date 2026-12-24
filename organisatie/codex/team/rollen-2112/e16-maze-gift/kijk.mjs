@@ -1,4 +1,4 @@
-// Kleine server om de klaargezette site te bekijken: node kijk.mjs <map van de site>   daarna http://localhost:8123/tools/maze-gift/
+// Kleine server om de klaargezette site te bekijken: node kijk.mjs <map van de site>   daarna http://localhost:8123/tools/maze-puzzle-box/
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
@@ -9,4 +9,4 @@ createServer(async (vraag, antwoord) => {
   if (pad === "" || /[\\/]$/.test(pad)) pad = join(pad, "index.html");
   try { const b = await readFile(join(map, pad)); antwoord.writeHead(200, { "content-type": soort[extname(pad)] ?? "application/octet-stream" }).end(b); }
   catch { antwoord.writeHead(404).end("404"); }
-}).listen(poort, "127.0.0.1", () => console.log(`http://localhost:${poort}/tools/maze-gift/   (stoppen met Ctrl C)`));
+}).listen(poort, "127.0.0.1", () => console.log(`http://localhost:${poort}/tools/maze-puzzle-box/   (stoppen met Ctrl C)`));

@@ -38,20 +38,21 @@ function stl(m) { const b = Buffer.alloc(84 + 50 * m.T.length); b.writeUInt32LE(
 const stlTekst = (m) => "solid a\n" + m.T.map((t) => "facet normal 0 0 0\nouter loop\n" + t.map((p) => "vertex " + m.P[p].join(" ")).join("\n") + "\nendloop\nendfacet").join("\n") + "\nendsolid a\n";
 
 // genoeg pagina om pagina.js echt te laten lopen
-function pagina(Werker) {
+function pagina(Werker, haal) {
   const ids = {}, w = {}, El = () => {
     const e = { kinderen: [], bij: {}, eigen: "", hidden: false, checked: false, width: 900, height: 520, gefocust: 0, classList: { toggle() {} }, dataset: {}, setAttribute(k, v) { e[k] = v; }, addEventListener(t, f) { e.bij[t] = f; }, append(...x) { e.kinderen.push(...x); }, scrollIntoView() {}, focus() { e.gefocust++; }, getContext: () => ({ clearRect() {}, fillRect() {} }) };
     Object.defineProperty(e, "textContent", { get: () => e.eigen + e.kinderen.map((q) => (typeof q === "string" ? q : q.textContent)).join("\n"), set: (v) => { e.eigen = String(v); e.kinderen = []; } });
     return e;
   };
   for (const m of HTML.matchAll(/\sid="([\w-]+)"/g)) ids[m[1]] = El();
-  const metingen = [], open = [], ctx = { document: { getElementById: (i) => ids[i] || null, createElement: El }, setTimeout, clearTimeout, TextDecoder, console, performance };
+  const metingen = [], open = [], ctx = { fetch: haal, File: class { constructor(d, naam) { this.name = naam; this.size = d[0].size; this.arrayBuffer = () => d[0].arrayBuffer(); } }, document: { getElementById: (i) => ids[i] || null, createElement: El }, setTimeout, clearTimeout, TextDecoder, console, performance };
   ctx.window = { addEventListener: (t, f) => { w[t] = f; }, umami: { track: (n, d) => metingen.push([n, d]) } }; ctx.self = ctx;
   if (Werker) ctx.Worker = Werker;
   vm.createContext(ctx);
   for (const f of ["kern.js", "advies.js", "pagina.js"]) vm.runInContext(fs.readFileSync(path.join(__dirname, f), "utf8"), ctx, f);
   const naar = vm.runInContext("(b)=>{const u=new Uint8Array(b.length);u.set(b);return u.buffer}", ctx);
-  return { ids, metingen, open, async sleep(naam, b, size) {
+  const wacht = async () => { for (let i = 0; i < 300; i++) { await new Promise((r) => setTimeout(r, 10)); if (!/^(Checking|Loading)/.test(ids.stand.textContent)) break; } };
+  return { ids, metingen, open, naar, wacht, async sleep(naam, b, size) {
     w.drop({ type: "drop", preventDefault() {}, dataTransfer: { files: [{ name: naam, size: size || b.length, arrayBuffer: async () => { open.push(naam); return naar(b); } }] } });
     for (let i = 0; i < 300; i++) { await new Promise((r) => setTimeout(r, 10)); if (!/^Checking/.test(ids.stand.textContent)) break; }
     const li = ids.stappen.kinderen;
@@ -72,10 +73,10 @@ class EchteWerker {
 }
 const T = [], toets = (naam, f) => T.push([naam, f]);
 const naadMesh = () => samen(LIJF, ...FLAP), naad = () => glb([naadMesh()]), BL = { asset: { version: "2.0", generator: "Khronos glTF Blender I/O v5.3.43" } };
-const GOED = "With the doubled points merged, this mesh looks fine", FOUT = "Automatic Weights will probably fail on this mesh", EERST = "Merge the doubled points first";
+const GOED = "1 hidden part in this file, 0 after merging doubled points", FOUT = "Automatic Weights will probably fail on this mesh", EERST = "Merge the doubled points first";
 toets("1a verborgen delen alleen door dubbele punten: de telling na samenvoegen beslist, de stap samenvoegen blijft", async () => {
   const a = await pagina().sleep("a.glb", glb([naadMesh()], BL)); A.equal(a.kop, GOED); A.doesNotMatch(a.uitleg, /probably fail|no hidden/);
-  A.match(a.uitleg, /As the file is now, 1 part cannot see the nearest bone\. After merging doubled points: 0 hidden parts\./); A.match(a.uitleg, /Already merged them in Blender\? Then the export split the seams again, and your mesh is fine on this point\. If it still fails, go to step 2\./);
+  A.match(a.uitleg, /As the file is now, 1 part cannot see the nearest bone\. After merging doubled points: 0 hidden parts\./); A.match(a.uitleg, /Did you download this model\? Then your Blender scene probably has the doubled points too, and Automatic Weights can fail: start with step 1\. Already merged them in Blender\? Then the export split the seams again: go to step 2\./);
   A.equal(a.stappen[0], "Merge the doubled points"); A.match(a.tekst[0], /Zero\? Then the export made them, and you can go to the next step\./); A.equal(a.stappen[1], "Check the bones");
 });
 toets("1b na samenvoegen nog verborgen delen: dan pas 'probably fail', met beide tellingen", async () => {
@@ -93,7 +94,7 @@ toets("1d .obj met dubbele punten: die zijn echt, dus geen woord over de export"
 toets("1e punten zonder gewicht in het bestand: de binding is mislukt, dat staat er", async () => {
   const heel = Object.assign(naadMesh(), { bot: () => 0 }), stuk = Object.assign(naadMesh(), { bot: (k) => (k < 8 ? 0 : 2) }); // 2 = neutral_bone
   let a = await pagina().sleep("a.glb", glb([heel], BL)); A.equal(a.kop, GOED); A.match(a.uitleg, /Every point in this file already has a weight\./);
-  a = await pagina().sleep("a.glb", glb([stuk], BL)); A.equal(a.kop, EERST); A.match(a.uitleg, /In this file, 8 points have no weight, so the last parenting failed at least in part\./); A.doesNotMatch(a.uitleg, /mesh is fine/);
+  a = await pagina().sleep("a.glb", glb([stuk], BL)); A.equal(a.kop, EERST); A.match(a.uitleg, /In this file, 8 points have no weight, so the last parenting failed at least in part\./); A.doesNotMatch(a.uitleg, /Already merged/);
   a = await pagina().sleep("a.glb", glb([naadMesh()], BL)); A.doesNotMatch(a.uitleg, /weight, so/);
 });
 toets("2 uitleg hoe je het bestand maakt", () => {
@@ -161,7 +162,7 @@ toets("8f de echte werker geeft dezelfde uitslag; zonder werker stopt de pagina 
 });
 toets("9 Click Bind met prijs en grens, zonder utm, en meten zonder bestandsnaam", async () => {
   const h = HTML.replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
-  A.ok(h.includes("Rather not do the voxel copy by hand? We make Click Bind ($14.99), a Blender add-on with a button that does it for you. Your character needs a rig that already fits. On the 98 characters we tested, it came out about level with the two best free ways, a voxel copy and Surface Heat, so try the free steps first."));
+  A.ok(h.includes("Rather not do the voxel copy by hand? We make Click Bind ($14.99), a Blender add-on with a button that does it for you. Your character needs a rig that already fits. On 98 test characters, a usable start came out on 45 with Click Bind, 40 with a voxel copy and 30 with the free add-on Surface Heat Diffuse Skinning. We used eight of these characters while building Click Bind. On the other 90, it was 37, 35 and 26. Surface Heat came closer to the original weights on 49 of the 98, Click Bind on 44, so try the free steps first."));
   A.doesNotMatch(HTML, /utm_/); const p = pagina(); await p.sleep("geheime-naam.glb", naad());
   A.equal(JSON.stringify(p.metingen), JSON.stringify([["bone-heat-check-klaar", { soort: "glb", botten: "ja", verborgen: "ja", nasamenvoegen: "nee" }]]));
 });
@@ -181,8 +182,28 @@ toets("11 .fbx en .blend: zeggen wat te doen; geen accept-lijst; .stl krijgt gee
   A.match((await pagina().sleep("a.fbx", Buffer.from("x"))).stand, /Open it in Blender and choose File > Export > glTF 2\.0\./); A.doesNotMatch(HTML, /accept=/);
   A.doesNotMatch((await pagina().sleep("a.obj", obj(samen(LIJF, LIJF)))).weten, /\.glb/);
 });
-toets("12 pagina past in dortus.com en staat nog op noindex", () => {
-  for (const s of ['name="robots" content="noindex"', 'href="/styles.css"', 'class="site-header"', 'class="site-footer"', "https://dortus.com/click-bind/bone-heat-check/", "Content-Security-Policy", "<title>Free Bone Heat Weighting check for your Blender mesh</title>", 'class="skip-link"', '<script defer src="/utm-door.js"></script>']) A.ok(HTML.includes(s), s);
+const RIDDER = fs.readFileSync(path.join(__dirname, "sample-knight.glb")), blob = (p) => ({ ok: true, blob: async () => ({ size: RIDDER.length, arrayBuffer: async () => p.naar(RIDDER) }) });
+toets("14a voorbeeldknop: 20 verborgen delen, 0 na samenvoegen, vinkje uit, eigen meting", async () => {
+  const gevraagd = [], p = pagina(null, async (u) => { gevraagd.push(u); return blob(p); }); p.ids.proef.bij.click(); await p.wacht();
+  A.deepEqual(gevraagd, ["sample-knight.glb"]); A.equal(p.ids.uit.hidden, false); A.equal(p.ids.eigen.checked, false); A.equal(p.ids.kop.textContent, FOUT); A.match(p.ids.uitleg.textContent, /As the file is now, 20 parts cannot see the nearest bone\. After merging doubled points: 0 hidden parts\./);
+  A.deepEqual(p.metingen.map((m) => m[0]), ["bone-heat-check-proef"]);
+});
+toets("14b eigen bestand wint altijd van een voorbeeld dat nog laadt, ook als dat laden mislukt", async () => {
+  for (const lukt of [true, false]) {
+    let los; const p = pagina(null, () => new Promise((goed, fout) => { los = () => (lukt ? goed(blob(p)) : fout(new Error("weg"))); }));
+    p.ids.proef.bij.click(); const a = await p.sleep("a.obj", obj(samen(LIJF))); los(); await new Promise((r) => setTimeout(r, 400)); await p.wacht();
+    A.equal(p.ids.kop.textContent, a.kop); A.match(p.ids.cijfers.textContent, /8 points/); A.equal(p.ids.stand.textContent, ""); A.deepEqual(p.metingen.map((m) => m[0]), ["bone-heat-check-klaar"]);
+  }
+});
+toets("14c voorbeeld niet te laden: nette melding, oude uitslag weg", async () => {
+  for (const haal of [async () => ({ ok: false }), async () => { throw new Error("geen net"); }]) { const p = pagina(null, haal); await p.sleep("a.obj", obj(samen(LIJF))); p.ids.proef.bij.click(); await p.wacht(); A.equal(p.ids.uit.hidden, true); A.match(p.ids.stand.textContent, /The sample could not be loaded/); }
+});
+toets("15 deelbeeld en voorbeeldbestand zijn er, op de plek waar de pagina ze zoekt", () => {
+  A.ok(HTML.includes('property="og:image" content="https://dortus.com/click-bind/bone-heat-check/og-bone-check.jpg"')); const j = fs.readFileSync(path.join(__dirname, "og-bone-check.jpg")); A.equal(j.readUInt16BE(0), 0xffd8); A.equal(RIDDER.length, 175840);
+});
+toets("12 pagina past in dortus.com en is vindbaar (live sinds 24 dec, dus zonder noindex)", () => {
+  A.doesNotMatch(HTML, /noindex/);
+  for (const s of ['href="/styles.css"', 'class="site-header"', 'class="site-footer"', "https://dortus.com/click-bind/bone-heat-check/", "Content-Security-Policy", "<title>Free Bone Heat Weighting check for your Blender mesh</title>", 'class="skip-link"', '<script defer src="/utm-door.js"></script>']) A.ok(HTML.includes(s), s);
   const css = fs.readFileSync(path.join(__dirname, "pagina.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, ""); for (const m of css.matchAll(/(^|\})\s*([^{}@]+)\{/g)) for (const s of m[2].split(",")) A.ok(s.trim().startsWith(".bhc"), s);
 });
 toets("13 de acht bestanden uit de exportproef in Blender 5.3 (exportproef-samenvatting.json)", () => {

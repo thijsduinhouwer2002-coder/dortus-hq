@@ -1,6 +1,6 @@
 # Bone Heat-check (D48, 23 en 24 dec 2026)
 
-Status: concept, NIET live. `noindex` staat aan. Gekeurd door D55 op 24 dec (6,5, nakeuring 7,5, `organisatie/codex/team/rollen-2112/keuring-d48-2412.md`); de punten uit beide zijn verwerkt. Sitepatch: `d48-bone-check-2412.patch` in dezelfde map. Nog niet in een browser bekeken. Bedoeld pad: `/click-bind/bone-heat-check/`, met `/styles.css`, kop en voet van dortus.com.
+Status: LIVE sinds 24 dec op https://dortus.com/click-bind/bone-heat-check/. Tweede versie (kop, voorbeeldknop, deelbeeld; keuring `keuring-e23-2412.md`) staat klaar als `d48-bone-check-2-2412.patch` in `organisatie/codex/team/rollen-2112`. `index.html` hier is gelijk aan de site, dus zonder `noindex`.
 
 Pagina waar je een .glb, .vrm, .obj of .stl in sleept. Alles gebeurt in de browser. Je krijgt: hoeveel losse delen geen bot kunnen zien, waar ze zitten (oranje), en de gratis stappen in Blender in de volgorde die bij dit bestand past.
 
@@ -30,7 +30,7 @@ Vergeleken met Blender 5.3.0 op 17 modellen (GEZIEN: `dortus-uitgaven/bindmeting
 - Zonder botten mist hij kleine dichte delen (knoop op een jas). Een tweede manier die de knoop wel vond, scoorde slechter op echte figuren (12 van 17), dus de eerste is gebleven. Die keuze is wel op deze 17 gemaakt.
 - "Merging should bring the hidden parts to 0" is berekend; in Blender nagedaan bij een figuur, Knight.
 - Een .glb uit Blender heeft altijd open naden, ook als de mesh in Blender heel is (GEZIEN, exportproef). De pagina toont daarom altijd twee tellingen, nu en na samenvoegen. Het vinkje "I exported this .glb from Blender myself" staat vooraf aan als Blender het bestand schreef; dan beslist de telling na samenvoegen over de kop. Bij een ander bestand beslist de ruwe telling. Heeft een bestand punten zonder gewicht, dan is de binding echt mislukt en staat er "Merge the doubled points first".
-- Gevolg: ook een gedownload model dat ooit met Blender is gemaakt krijgt het vinkje, en dus een mildere kop. De ruwe telling en stap 1 staan er dan wel. De tabel hierboven gaat over de ruwe telling.
+- Een gedownload model dat ooit met Blender is gemaakt krijgt ook het vinkje. Bij 6 van de 13 figuren die echt mislukten stond daardoor "this mesh looks fine" (fout, D71). De kop noemt nu alleen de twee tellingen ("19 hidden parts in this file, 0 after merging doubled points") en de uitleg zegt wat te doen voor wie downloadde en voor wie al samenvoegde. `test.js` keurt "looks fine" en "no hidden" af bij elk figuur dat lege punten had.
 - Meshes zonder huid tellen mee zodra er een skelet in het bestand zit (Blender laat de huid weg als geen punt gewicht kreeg, en na Ctrl+Z). Alleen meshes die star aan een bot hangen niet; die worden met naam gemeld.
 - Grenzen aan de grootte: 500.000 driehoeken, 150 MB (.obj 60 MB). Gemeten in node: 126.000 driehoeken 4,6 s rekentijd en piek 168 MB. Bij 500.000 dus ongeveer 20 s en 0,5 GB (GOK, niet gedraaid). Lukt de werker op de achtergrond niet, dan stopt de pagina al bij 100.000.
 - Samengeperste .glb (Draco, meshopt; onder andere Tripo Ranger) leest hij niet; hij zegt dan wat te doen.
@@ -56,9 +56,8 @@ C:/Users/thijs/tools/blender/blender-5.3.0-windows-x64/blender.exe -b --factory-
 
 Gekoppeld of na Ctrl+Z geeft dezelfde tellingen, dus de bezoeker mag allebei insturen. Samenvoegen haalt de fout bij Knight echt weg. De metingen staan in `exportproef-samenvatting.json` (de .glb's niet in de repo); `test-keuring.js` toetst ermee. Opnieuw opslaan: `exportproef-check.js <map> --schrijf`.
 
-## Voor live
-1. Een blik in de browser op telefoon en breed scherm.
-2. De sitepatch: pagina zonder `noindex`, sitemap, `llms.txt` en de link in de gids.
-3. De pagina meet `bone-heat-check-klaar` met soort bestand, botten, verborgen en verborgen na samenvoegen (ja of nee). Nooit de bestandsnaam.
+## Voorbeeldknop en meten
+- "Try it with a sample knight" haalt `sample-knight.glb` op (KayKit, CC0, gelijk aan `Knight-ruw-ctrlz.glb` uit de exportproef). Het eigen bestand van de bezoeker wint altijd, ook als het voorbeeld nog laadt.
+- Meting: `bone-heat-check-klaar` voor eigen bestanden, `bone-heat-check-proef` voor het voorbeeld, met soort, botten, verborgen en nasamenvoegen (ja of nee). Nooit de bestandsnaam.
 
-Bestanden: `index.html`, `pagina.css`, `pagina.js`, `werker.js` (rekent op de achtergrond), `kern.js` (lezers en meting), `advies.js` (uitleg), `test.js`, `test-klein.js`, `test-keuring.js`, `waarheid.json`, `exportproef.py`, `exportproef-check.js`, `exportproef-samenvatting.json`.
+Bestanden: `index.html`, `pagina.css`, `pagina.js`, `werker.js` (rekent op de achtergrond), `kern.js` (lezers en meting), `advies.js` (uitleg), `test.js`, `test-klein.js`, `test-keuring.js`, `waarheid.json`, `exportproef.py`, `exportproef-check.js`, `exportproef-samenvatting.json`, `sample-knight.glb`, `og-bone-check.jpg`.

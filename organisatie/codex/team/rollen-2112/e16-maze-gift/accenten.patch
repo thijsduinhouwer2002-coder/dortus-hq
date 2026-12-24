@@ -1,0 +1,202 @@
+diff --git a/producten/maze-gift/src/shape/stroke.ts b/producten/maze-gift/src/shape/stroke.ts
+new file mode 100644
+index 0000000000..c07605820e
+--- /dev/null
++++ b/producten/maze-gift/src/shape/stroke.ts
+@@ -0,0 +1,55 @@
++import type { Vec2 } from "./kernel";
++
++/** Tegenoverliggende randen tellen als lijn als ze hooguit zo'n 18 graden scheef staan. Een punt heeft geen dikte. */
++const PARALLEL = 0.95;
++/** Zo ver liggen de meetpunten op een rand uit elkaar, bij lettergrootte 1. */
++const GRID = 0.015;
++const NUDGE = 5e-5;
++
++type Edge = { x: number; y: number; dx: number; dy: number; length: number };
++
++/** De dunste lijn van een teken bij lettergrootte 1. Omtrekken die over elkaar heen vallen, tellen als één vorm. */
++export function thinnestStroke(outlines: Vec2[][]): number {
++  const edges: Edge[] = [];
++  for (const outline of outlines) {
++    outline.forEach(([x, y], i) => {
++      const [u, v] = outline[(i + 1) % outline.length]!, length = Math.hypot(u - x, v - y);
++      if (length > 0) edges.push({ x, y, dx: (u - x) / length, dy: (v - y) / length, length });
++    });
++  }
++  const inside = (x: number, y: number) => {
++    let winding = 0;
++    for (const e of edges) {
++      const below = e.y <= y;
++      if (below === e.y + e.dy * e.length <= y) continue;
++      const side = e.dx * (y - e.y) - (x - e.x) * e.dy;
++      if (below && side > 0) winding++;
++      else if (!below && side < 0) winding--;
++    }
++    return winding !== 0;
++  };
++
++  let thinnest = Infinity;
++  for (const e of edges) {
++    const spots = Math.ceil(e.length / GRID);
++    for (let k = 0; k < spots; k++) {
++      const along = ((k + 0.5) / spots) * e.length;
++      const x = e.x + e.dx * along, y = e.y + e.dy * along;
++      for (const side of [1, -1]) {
++        const nx = -e.dy * side, ny = e.dx * side;
++        if (!inside(x + nx * NUDGE, y + ny * NUDGE) || inside(x - nx * NUDGE, y - ny * NUDGE)) continue;
++        // De eerste rand waar je de letter aan de overkant weer uit komt.
++        const crossings = edges.flatMap((f) => {
++          const facing = nx * f.dy - ny * f.dx;
++          if (Math.abs(facing) < 1e-9) return [];
++          const away = ((f.x - x) * f.dy - (f.y - y) * f.dx) / facing;
++          const at = ((f.x - x) * ny - (f.y - y) * nx) / facing;
++          return away > NUDGE && away < thinnest && at >= 0 && at <= f.length ? [{ away, facing: Math.abs(facing) }] : [];
++        }).sort((a, b) => a.away - b.away);
++        const exit = crossings.find(({ away }) => !inside(x + nx * (away + NUDGE), y + ny * (away + NUDGE)));
++        if (exit && exit.facing >= PARALLEL) thinnest = exit.away;
++      }
++    }
++  }
++  return thinnest;
++}
+diff --git a/producten/maze-gift/src/shape/text.test.ts b/producten/maze-gift/src/shape/text.test.ts
+index 7ff2db4740..cf3d3f0845 100644
+--- a/producten/maze-gift/src/shape/text.test.ts
++++ b/producten/maze-gift/src/shape/text.test.ts
+@@ -2,6 +2,7 @@ import { beforeAll, expect, test } from "vitest";
+ import { checkModel } from "../check";
+ import { defaultValues, type Part } from "../model";
+ import { glyphs } from "./font";
++import { finest } from "./text";
+ import { COVER, maxMessage, maxName, mazeGift, ready, unsupported } from "./index";
+ 
+ const empty = { name: "", message: "" };
+@@ -22,7 +23,8 @@ const names = [
+ ];
+ 
+ test.each(names)('"%s" geeft een goed printbestand', { timeout: 60_000 }, (name) => {
+-  for (const size of [36, 60]) for (const gap of [0.3, 0.6]) build(name, name, { size, gap });
++  // Bovenop is minder plek dan rondom, dus fijne tekens krijgen daar geen lange boodschap.
++  for (const size of [36, 60]) for (const gap of [0.3, 0.6]) build(name, finest(name) ? "" : name, { size, gap });
+ });
+ 
+ test("een lange boodschap past, ook over meer regels", () => {
+@@ -47,6 +49,21 @@ test("naam en boodschap komen echt op de deksel", () => {
+   expect(volume(engraved)).toBeLessThan(volume(plain) - 50);
+ });
+ 
++test("alleen tekens met heel dunne lijnen tellen als fijn", () => {
++  expect(finest("Zoë François")?.letter).toBe("ç");
++  expect(finest("Åsa Ů")!.scale * 0.073).toBeCloseTo(0.8, 1);
++  expect(finest("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789éèêëäöüñøæßšžłđąę,.!?&'-♥")).toBeUndefined();
++});
++
++test("een fijn accent maakt de naam groter, en past dat niet, dan staat er waarom", () => {
++  build("Åsa", "Åsa ♥");
++  build("François", "Bo");
++  build("Ngọc Ẩn", "");
++  const attempt = (name: string, message = "", change = {}) => () => mazeGift({ name, message }).build({ ...start, ...change });
++  expect(attempt("Å".repeat(maxName), "", { size: 36 })).toThrow('has lines that get too thin to print at this size');
++  expect(attempt("", "Félicitations François pour ton diplôme")).toThrow('"ç" has lines that get too thin to print at this size. Make the box wider or the message shorter, or type "c" instead.');
++});
++
+ test("wat niet kan, geeft een duidelijke zin", () => {
+   const attempt = (name: string, message = "", change = {}) => () => mazeGift({ name, message }).build({ ...start, ...change });
+   expect(attempt("Emma 😀")).toThrow('Sorry, "😀" can\'t be printed. Please leave it out.');
+@@ -60,11 +77,13 @@ test("wat niet kan, geeft een duidelijke zin", () => {
+ });
+ 
+ test("elk teken van het lettertype geeft een dicht onderdeel", { timeout: 120_000 }, () => {
++  // Alleen de kleine ª heeft op geen enkele deksel lijnen van 0,8 mm.
++  expect(() => mazeGift({ name: "ª", message: "" }).build(start)).toThrow("too thin to print");
+   const letters = Object.keys(glyphs).filter((letter) => letter.normalize("NFC") === letter && letter.trim() !== "");
+   const wrong: string[] = [];
+   // Vier op een deksel: genoeg om ze allemaal te zien zonder dat het lang duurt.
+   for (let i = 0; i < letters.length; i += 4) {
+-    const name = letters.slice(i, i + 4).join("");
++    const name = letters.slice(i, i + 4).join("").replace("ª", "");
+     const model = mazeGift({ name, message: "" }).build({ ...start, height: 40 });
+     for (const issue of checkModel({ parts: model.parts.filter((part) => part.name === COVER) }).issues) wrong.push(`${name}: ${issue.message}`);
+   }
+diff --git a/producten/maze-gift/src/shape/text.ts b/producten/maze-gift/src/shape/text.ts
+index 28262ca4af..cec91d4e88 100644
+--- a/producten/maze-gift/src/shape/text.ts
++++ b/producten/maze-gift/src/shape/text.ts
+@@ -1,5 +1,6 @@
+ import { glyphs } from "./font";
+ import type { Vec2 } from "./kernel";
++import { thinnestStroke } from "./stroke";
+ 
+ export type GiftText = { name: string; message: string };
+ 
+@@ -13,8 +14,16 @@ const CAPITAL = 0.705;
+ const SMALLEST = 4.5;
+ const LINE = 1.15;
+ 
+-const heart: Vec2[] = Array.from({ length: 48 }, (_, i): Vec2 => {
+-  const t = (-i / 48) * 2 * Math.PI;
++/** Twee lijnen van een spuitmond van 0,4 mm, dezelfde grens als bij Name Dragon. */
++const MIN_STROKE = 0.8;
++/**
++ * Gewone letters hebben lijnen vanaf 0,084 bij lettergrootte 1; daarvoor geldt SMALLEST. Tekens met dunnere
++ * lijnen dan dit, zoals het rondje van de Å en het staartje van de ç, moeten zelf MIN_STROKE halen.
++ */
++const FINE = 0.08;
++
++/** Zonder de onderste punt, die wordt te dun om te printen. */
++const heart: Vec2[] = Array.from({ length: 48 }, (_, i) => (-i / 48) * 2 * Math.PI).filter((t) => Math.abs(t + Math.PI) > 0.4).map((t): Vec2 => {
+   const x = 16 * Math.sin(t) ** 3;
+   const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+   return [0.42 + x * 0.0225, 0.375 + y * 0.0225];
+@@ -58,6 +67,26 @@ function glyphOf(letter: string): Glyph | undefined {
+   return { width: width / 1000, outlines };
+ }
+ 
++const strokes = new Map<string, number>();
++
++/** Het teken met de dunste lijnen, en de lettergrootte die het nodig heeft. Niets als er alleen gewone letters in staan. */
++export function finest(text: string): { letter: string; scale: number } | undefined {
++  let found: { letter: string; scale: number } | undefined;
++  for (const letter of new Set(text)) {
++    let stroke = strokes.get(letter);
++    if (stroke === undefined) strokes.set(letter, (stroke = thinnestStroke(glyphOf(letter)!.outlines)));
++    const scale = MIN_STROKE / stroke;
++    if (stroke < FINE && (!found || scale > found.scale)) found = { letter, scale };
++  }
++  return found;
++}
++
++function tooThin(letter: string, where: "name" | "message"): Error {
++  const plain = letter.normalize("NFD").replace(/\p{M}/gu, "");
++  const instead = plain !== letter && plain !== "" ? `, or type "${plain}" instead` : ", or leave it out";
++  return new Error(`"${letter}" has lines that get too thin to print at this size. Make the box wider or the ${where} shorter${instead}.`);
++}
++
+ type Line = { left: number; right: number; outlines: Vec2[][] };
+ 
+ /** Eén regel bij lettergrootte 1. `left` en `right` zijn de randen van wat je echt ziet. */
+@@ -98,11 +127,14 @@ export function layOutName(name: string, around: number, capital: number): Vec2[
+   if (name === "") return [];
+   const line = setLine(name);
+   const width = line.right - line.left;
+-  const inView = Math.max(READABLE / CAPITAL, (around * IN_VIEW) / width);
++  const fine = finest(name);
++  // Met een fijn accent mag de naam verder om de deksel lopen, zodat het accent dik genoeg blijft.
++  const inView = Math.max(READABLE / CAPITAL, (around * IN_VIEW) / width, fine ? fine.scale * 1.001 : 0);
+   const scale = Math.min(capital / CAPITAL, inView, (around * AT_MOST) / width);
+   if (scale * CAPITAL < SMALLEST) {
+     throw new Error("This name is too long for this box. Make the box wider or the name shorter.");
+   }
++  if (fine && scale < fine.scale) throw tooThin(fine.letter, "name");
+   return place(line, scale, 0);
+ }
+ 
+@@ -118,6 +150,8 @@ export function layOutMessage(message: string, radius: number, capital: number):
+   if (!best || best.scale * CAPITAL < SMALLEST) {
+     throw new Error("This message is too long for this lid. Make the box wider or the message shorter.");
+   }
++  const fine = finest(message);
++  if (fine && best.scale < fine.scale) throw tooThin(fine.letter, "message");
+   const { scale, lines } = best;
+   return lines.flatMap((line, i) => place(line, scale, heightOf(i, lines.length) * scale));
+ }

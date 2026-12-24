@@ -1,4 +1,4 @@
-/** Zet Maze Gift op dortus.com/tools/maze-gift/. De bron van het programma zelf blijft ongewijzigd. */
+/** Zet Maze Gift op dortus.com/tools/maze-puzzle-box/. De bron van het programma zelf blijft ongewijzigd. */
 import "../ui/style.css";
 import "./site.css";
 import { startApp } from "../ui/app";
@@ -21,7 +21,8 @@ const click = HTMLAnchorElement.prototype.click;
 HTMLAnchorElement.prototype.click = function (this: HTMLAnchorElement) {
   if (/\.stl$/i.test(this.download)) {
     const [, level = "?", size = "?"] = /-(easy|medium|hard)-(\d+x\d+)-gap[\d.]+\.stl$/i.exec(this.download) ?? [];
-    track("mazegift-download", { niveau: level, maat: size });
+    track("mazepuzzlebox-download", { niveau: level, maat: size });
+    this.download = this.download.replace(/^maze-gift/, "maze-puzzle-box");
   }
   click.call(this);
 };
@@ -46,11 +47,11 @@ function watch(): void {
   if (host.classList.contains("is-busy") !== busy) host.classList.toggle("is-busy", busy);
   if (!button.disabled && !ready) {
     ready = true;
-    track("mazegift-klaar");
+    track("mazepuzzlebox-klaar");
   }
   if (fault && !failed) {
     failed = true;
-    track("mazegift-melding", { moment: ready ? "later" : "eerste doosje" });
+    track("mazepuzzlebox-melding", { moment: ready ? "later" : "eerste doosje" });
   }
 }
 

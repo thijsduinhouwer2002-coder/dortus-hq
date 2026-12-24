@@ -34,3 +34,14 @@ Knippen: buigen/nek 0,0 duur 2,5 · knop/dichtbij 0,0 duur 1,8 · begin/start 0,
 1. Kat: nieuwe volgorde en tekst, dan PROEF=1. Alleen de tekstbreedte is nagerekend, niet of er iets onder de tekst ligt. 2. Hele film een keer afspelen op telefoonmaat, met de gekozen muziek; de naamsregel van D41 in de beschrijving. 3. Van D42 dezelfde figuren niet ook plaatsen.
 ## Kan
 Niet allebei op een dag: zelfde opnamestijl en deels dezelfde stukken. Tekenpop pas na de cijfers van de kat.
+
+# Nakeuring films · do 24 dec 2026, 04:28 NL · D59
+**Akkoord: kat-piloot NEE (7), een knip te gaan. Tekenpop NEE (7), geen fout, wel te traag.** Bekeken (GEZIEN): 12 beelden per film, vier beelden rond elke knip op 390 x 693, en het verschil tussen alle beelden nagemeten. Niet met eigen ogen afgespeeld, geen geluid.
+**In orde bij allebei:** elke tekst klopt met zijn beeld, staat 1,8 s of langer, bedekt niets en verdwijnt precies op de knip. Geen flits, geen haperende of dubbele beelden; de grote sprongen zitten alleen op de knippen. Titel, beschrijving en reactie: akkoord in beide films.
+**Kat, moet:** van 4,7 tot 5,3 s steekt zijn staart als een los stompje tussen zijn benen uit, met oranje rand. Dat leest als iets anders en wordt het gesprek in de reacties. Stond ook al in de vorige versie; ik zag het toen niet.
+- Zet `begin/start` op van 0,0 duur 0,6 en `knop/voor_klik` op van 0,7 duur 1,3 (vak en klik gelijk). In de bron is het stompje tot beeld 17 niet te zien. Totaal blijft 14,0 s, alle teksttijden blijven staan.
+- Kan: van 6,8 tot 8,0 s zie je het weer, maar klein, grijs en zonder rand. Mag blijven.
+**Tekenpop, moet voor een 8:** van 1,5 tot 3,6 s beweegt bijna alleen de muis, en het getal in het paneel is op een telefoon te klein. Daardoor valt de grap weg.
+- Zet `begin/gezicht` op duur 2,0 met houd 0,4, en geef `knop/voor_klik` vak [330, 0, 720] zoals bij de kat. Dan staat "Large model: 187,558 faces" groot in beeld, vlak na de tekst.
+- Teksten: opening 0,0 tot 2,0 · wachttijd 3,2 tot 5,3 · slot 11,8 tot 14,2. Film wordt 14,2 s.
+**Daarna:** geen nieuwe keuring nodig. De hoofdchat bekijkt bij de kat 4,3 tot 6,2 s en bij de tekenpop 0 tot 3,2 s; is dat goed, dan JA met een 8 voor allebei (GOK), zodra de muziek en de naamsregel erbij zijn. Kat eerst.
