@@ -56,6 +56,12 @@ def teksten(z):
 eis("geen Pro, prijs, winkel of ander product in de zip", not [t for t in teksten(Z) if VERKOOP.search(t[1])], [t for t in teksten(Z) if VERKOOP.search(t[1])])
 woord = re.compile(r"\bpro\b|betaald|\bpaid\b", re.I)      # ook niet in uitleg bij de code, zoals toets_direct_zip.py eist
 eis("ook in de uitleg bij de code geen Pro", not [n for n in Z.namelist() if woord.search(tekst(Z, n))])
+INTERN = re.compile(r"\b(daan|lotte|bram|chris|olaf|iris|codex|claude|regisseur|controleur|kapitein|hoofdchat|masterplan|kopers?\w*|klant\w*|(na)?keuring|besluit|"
+                    r"opdracht|GOK|ronde [a-z0-9]|\w+ronde R\d|meetrun|e2e|nachtproef|tussenreactie|kan-?punt|conversie|downloads?|reviews op|cleave|split 3d|jointlab|"
+                    r"click cuts|figure from rig|concurrent\w*|ontwerp\.md|architectuur|toetsen_\w+)\b|\b(?-i:GEZIEN|DERDEN)\b|\brun \d|\bissue\b|#\d{3,4}\b|"
+                    r"\b(moet|punt|kan) \d|\b\d{1,2} (nov|dec)\b|\(R\d+", re.I)
+eis("geen interne opmerkingen in de zip, ook niet in de uitleg", not [n for n in Z.namelist() if INTERN.search(tekst(Z, n))],
+    [(n, INTERN.search(tekst(Z, n)).group(0)) for n in Z.namelist() if INTERN.search(tekst(Z, n))])
 adres = re.compile(r"https?://[^\s\"')]+")
 eis("geen nieuwe links", {a for _, t in teksten(Z) for a in adres.findall(t)} == {a for _, t in teksten(C) for a in adres.findall(t)})
 with open(os.path.join(HIER, "CHANGELOG-0.1.16.md"), encoding="utf-8") as f:
@@ -94,13 +100,15 @@ class Uit(ast.NodeTransformer):
 def kaal(z, naam, weg=()):
     """De code als boom, met de schakelaar uit en zonder de nieuwe, dan ongebruikte namen uit `weg`."""
     boom = Uit().visit(ast.parse(tekst(z, naam)))
-    for k in ast.walk(boom):
+    for k in ast.walk(boom):      # uitleg in de code telt niet mee, zie bouw_zip.zonder_uitleg
+        if isinstance(k, (ast.Module, ast.ClassDef, ast.FunctionDef)) and ast.get_docstring(k) is not None:
+            k.body = k.body[1:] or [ast.Pass()]
         if isinstance(k, (ast.Module, ast.ClassDef)):
             k.body = [s for s in k.body if (s.targets[0].id if isinstance(s, ast.Assign) and isinstance(s.targets[0], ast.Name) else getattr(s, "name", "")) not in weg]
     return boom
 
 
-NIEUW_G = {"EERSTE_HULP", "DUN", "KUBUS", "net", "melding_bij", "is_model", "startkubus", "onder_cursor", "_wijs_aan"}
+NIEUW_G = {"EERSTE_HULP", "DUN", "KUBUS", "BOUWVORMEN", "net", "melding_bij", "is_model", "startkubus", "onder_cursor", "_wijs_aan"}
 g = kaal(Z, "gewricht.py", NIEUW_G)
 eis("gewricht.py met de schakelaar uit is regel voor regel 0.1.15-c", ast.dump(g) == ast.dump(kaal(C, "gewricht.py")))
 eis("  en gebruikt dan niets van het nieuwe", not NIEUW_G & {k.attr if isinstance(k, ast.Attribute) else getattr(k, "id", "") for k in ast.walk(g)})
@@ -109,7 +117,7 @@ eis("voorbeeld.py ook, op de nieuwe knopstap na", ast.dump(v) == ast.dump(kaal(C
 knop = next(k for k in ast.walk(kaal(Z, "voorbeeld.py")) if isinstance(k, ast.FunctionDef) and k.name == "invoke")
 eis("  en die knopstap doet dan alleen execute", [ast.unparse(s) for s in knop.body] == ["uit = self.execute(context)", "return uit"])
 eis("gesloten.py met de schakelaar uit is regel voor regel 0.1.15-c", ast.dump(kaal(Z, "gesloten.py")) == ast.dump(kaal(C, "gesloten.py")))
-eis("rekenbestanden gelijk aan 0.1.15-c", all(Z.read(n) == C.read(n) for n in C.namelist() if n not in bouw_zip.ANDERS))
+eis("rekenbestanden: code gelijk aan 0.1.15-c", all(bouw_zip.zonder_uitleg(Z.read(n)) == bouw_zip.zonder_uitleg(C.read(n)) for n in C.namelist() if n not in bouw_zip.CODE))
 
 
 # ---------- nagemaakt Blender
@@ -149,6 +157,7 @@ class Ob(dict):
         super().__init__(k)
         self.name, self.type, self.zie, self.matrix_world, self.gekozen = name, soort, zie, mat or M(), gekozen
         self.lo, self.hi, self.modifiers, self.parent, self.users_collection, self.library = lo, hi, [], None, [MagicMock()], None
+        self.children, self.constraints, self.material_slots = [], [], []
         self.bound_box = [(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
         self.data = NS(polygons=[0] * punten, edges=[0] * punten, vertices=[NS(co=V(h)) for h in self.bound_box] + [NS(co=V(lo))] * (punten - 8), library=None)
         self.dimensions = V((b - a) * self.matrix_world.s for a, b in zip(lo, hi))
@@ -380,6 +389,15 @@ t = teken(nieuw, wereld([kubus, fig2, fig3], fig2))
 eis("alles gekozen, ook de startkubus: die telt niet mee en dat staat er", "Join 2 parts into one" in knoppen(t) and "Left out: Cube (start cube)" in regels(t))
 t = teken(nieuw, wereld([kubus, fig2, fig3], kubus))
 eis("  ook als de kubus zelf het gekozen object is", "Join 2 parts into one" in knoppen(t) and "Left out: Cube (start cube)" in regels(t))
+eis("  met eronder wat je doet als hij er wel bij hoort", "Left out: Cube (start cube) Part of your model? Rename it." in regels(t))
+leeg = [Ob(f"Empty{i}", *FIG, punten=8, gekozen=True) for i in range(4)]
+for o in leeg:
+    o.data.polygons.clear()
+t = teken(nieuw, wereld([fig2, fig3] + leeg + [kubus], fig2))
+eis("  ook als er meer dan drie delen buiten blijven", "Left out: Cube (start cube)" in regels(t))
+kubus.name = "Torso"
+eis("  en na hernoemen telt hij mee", "Join 3 parts into one" in knoppen(teken(nieuw, wereld([kubus, fig2, fig3], fig2))))
+kubus.name = "Cube"
 kubus.gekozen = False
 c = wereld([lijf], lijf)
 eis("voor de eerste export geen knop voor de map", "Open export folder" not in knoppen(teken(nieuw, c)))
@@ -470,6 +488,12 @@ eis("as met de hand op 3D cursor: geen nieuwe weigering", klik(wereld([f1], f1, 
 KUBUS = "The start cube is in the way. Click the cube and press H to hide it. Then Shift + right-click the spot on your model and click Place joint."
 r = klik(wereld([kubus, f1], f1, (0, -1, 0)))
 eis("cursor op de startkubus: zegt dat, snijdt niets", r == ("CANCELLED", [("WARNING", KUBUS)]))
+kubus.material_slots.append(NS(material=NS(name="Material")))
+f1.material_slots.append(NS(material=NS(name="Material.001")))
+eis("  ook met zijn gewone materiaal, en een model met een eigen kopie daarvan", klik(wereld([kubus, f1], f1, (0, -1, 0)))[1] == [("WARNING", KUBUS)])
+vloer, weg = Ob("Plane", (-5, -5, -.1), (5, 5, 0)), Ob("Hidden", *FIG, zie=False)
+eis("  en met een vloer erbij", klik(wereld([kubus, f1, vloer], f1, (0, -1, 0)))[1] == [("WARNING", KUBUS)])
+eis("een verborgen model telt niet: dan is de kubus zelf het model", klik(wereld([kubus, weg], kubus, (0, -1, 0)))[0] == "KERN")
 r = klik(wereld([kubus, f1], kubus, (0, 0, 5)))
 eis("startkubus gekozen, cursor nergens op: ook", r == ("CANCELLED", [("WARNING", KUBUS)]))
 eis("kubus alleen in het bestand mag je snijden", klik(wereld([kubus], kubus, (0, -1, 0)))[0] == "KERN")
@@ -488,8 +512,22 @@ EIGEN = {"geschaald tot romp, met armen": (Ob("Cube", *KUB, punten=8, mat=M(.05)
          "fijner net in dezelfde maat": (Ob("Cube", *KUB, punten=98), [f1]),
          "onveranderd, met zelfgebouwde armen": (Ob("Cube", *KUB, punten=8), armen),
          "onveranderd, ander model staat ernaast": (Ob("Cube", *KUB, punten=8), [Ob("Mine", (3, 0, 0), (4, 1, 1))]),
-         "andere naam": (Ob("Cube.001", *KUB, punten=8), [f1])}
+         "andere naam": (Ob("Cube.001", *KUB, punten=8), [f1]),
+         "onveranderd, model overlapt alleen in de breedte": (Ob("Cube", *KUB, punten=8), [Ob("Mine", (0, 3, 3), (.5, 4, 4))]),
+         "met kind": (Ob("Cube", *KUB, punten=8), [f1]), "met ouder": (Ob("Cube", *KUB, punten=8), [f1]), "met constraint": (Ob("Cube", *KUB, punten=8), [f1]),
+         "met eigen materiaal": (Ob("Cube", *KUB, punten=8), [f1]), "zelfde materiaal als een ander deel": (Ob("Cube", *KUB, punten=8), [Ob("Head", *FIG)]),
+         "gebruikt door een ander deel": (Ob("Cube", *KUB, punten=8), [Ob("Head2", *FIG)])}
+for vorm in ("Sphere", "Icosphere", "Cylinder.003", "Cone", "Torus", "Plane", "Suzanne"):
+    EIGEN[f"onveranderd, met een {vorm} erdoorheen"] = (Ob("Cube", *KUB, punten=8), [Ob(vorm, (-.5, -.5, -.5), (.5, .5, 1.5))])
 EIGEN["met modifier"][0].modifiers.append(NS(type="SUBSURF"))
+EIGEN["met kind"][0].children.append(f1)
+EIGEN["met ouder"][0].parent = Ob("Empty", soort="EMPTY")
+EIGEN["met constraint"][0].constraints.append(NS(type="COPY_LOCATION"))
+EIGEN["met eigen materiaal"][0].material_slots.append(NS(material=NS(name="Robot blue")))
+STAAL = NS(name="Material")
+EIGEN["zelfde materiaal als een ander deel"][0].material_slots.append(NS(material=STAAL))
+EIGEN["zelfde materiaal als een ander deel"][1][0].material_slots.append(NS(material=STAAL))
+EIGEN["gebruikt door een ander deel"][1][0].modifiers.append(NS(type="BOOLEAN", object=EIGEN["gebruikt door een ander deel"][0]))
 for naam, (eigen, rest) in EIGEN.items():
     m, plek = eigen.matrix_world, V((0, eigen.lo[1], (eigen.lo[2] + eigen.hi[2]) / 2))
     c = wereld([eigen] + rest, eigen, m @ plek)
@@ -536,7 +574,12 @@ def hersteld(t):
 glb["open"] = False
 glb.data.polygons.append(0)
 eis("gebruiker dicht het gat zelf: de bewering is meteen weg, zonder klik", hersteld(teken(nieuw, c)))
-glb.data.polygons.pop()      # nu een herstel dat je aan de aantallen niet ziet, zoals omgekeerde vlakken
+glb.data.polygons.pop()
+for soort in ("vertices", "edges"):
+    getattr(glb.data, soort).append(0)
+    eis(f"  ook als alleen het aantal {soort} verandert", hersteld(teken(nieuw, c)))
+    getattr(glb.data, soort).pop()
+# nu een herstel dat je aan de aantallen niet ziet, zoals omgekeerde vlakken
 eis("  herstel zonder ander aantal vlakken: nog niet te zien", not hersteld(teken(nieuw, c)))
 eis("  Place joint ziet het wel en zet het merk op goed", klik(c)[0] == "KERN" and glb["cj_gesloten"] is True and hersteld(teken(nieuw, c)))
 

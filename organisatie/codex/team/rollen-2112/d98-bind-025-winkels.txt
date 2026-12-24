@@ -1,0 +1,55 @@
+CLICK BIND 0.2.5, WISSELBLOK (D98, do 24 dec 2026) - CONCEPT, eerst apart keuren
+
+PAS GEBRUIKEN als draai_025.py ALLES GOED geeft EN de zip van 0.2.5 in die winkel staat. Tot dan zijn deze zinnen niet waar.
+BOOTH heeft nog 0.2.3: daar blijft "save a copy first" staan tot die zip ook gewisseld is.
+SITE: na d98-bind.patch in de sitekopie: git apply d98-bind-025.patch (verkooppagina, hulppagina en perskit).
+Hoofdkop, cijfers en volgorde blijven gelijk: 0.2.5 maakt de uitkomst niet beter, alleen veiliger.
+
+1. SUPERHIVE beschrijving, stap 1
+OUD:
+Save a copy of your file first: Click Bind removes the bone weights your meshes already have and doesn't keep a backup. Then select
+NIEUW:
+Save your file. If your meshes already have bone weights, Click Bind first saves them in a copy of the mesh, in the same file, and then replaces them. Then select
+
+2. SUPERHIVE beschrijving, What you get
+OUD:
+Click Bind 0.2.4 as a Blender extension ZIP
+NIEUW:
+Click Bind 0.2.5 as a Blender extension ZIP
+
+3. SUPERHIVE beschrijving en GUMROAD, The full test
+OUD:
+compared one pose with the original weights.</p>
+NIEUW:
+compared one pose with the original weights. We ran this test with version 0.2.4; for characters without old weights, 0.2.5 calculates the same weights.</p>
+
+4. GUMROAD, stap 1
+OUD:
+<strong>Save a copy</strong> of your file first: Click Bind removes the bone weights your meshes already have and doesn't keep a backup. Then select
+NIEUW:
+<strong>Save your file.</strong> If your meshes already have bone weights, Click Bind first saves them in a copy of the mesh, in the same file, and then replaces them. Then select
+
+5. SUPERHIVE FAQ en GUMROAD, What happens to the weights I have now?
+OUD:
+Click Bind replaces them and doesn't keep a backup, so save a copy of your file first. Helper bones it leaves out lose their weights too. Ctrl+Z puts your old weights back until you close the file.
+NIEUW:
+Click Bind first saves them in a copy of the mesh, in the same file, and then replaces them. Ctrl+Z puts them back until you close the file. After that, pick the mesh with "before Click Bind" in its name in the Data tab. You get the whole mesh as it was before the bind, so other changes you made to it since then go back too.
+
+6. SUPERHIVE FAQ en GUMROAD, When does it refuse?
+OUD:
+If a mesh shares its data with another object,
+NIEUW:
+If a mesh is linked from another file, shares its data with another object,
+
+7. GUMROAD, laatste regel
+OUD:
+Version 0.2.4
+NIEUW:
+Version 0.2.5
+
+WAT IS NIEUW (Superhive versienotitie en Gumroad, zonder klanten te mailen):
+- Your old weights are saved first, in a copy of the mesh. To go back later, pick that mesh in the Data tab.
+- A loose prop weighted fully to a socket bone, such as a sword, stays on that bone.
+- Moving a character to a new rig with mostly the same bone names replaces the old rig, and the message names it.
+- A mesh that also follows another rig, such as a face rig, keeps following it, and Click Bind tells you.
+- A mesh linked from another file is refused, with the steps to fix it.

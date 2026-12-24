@@ -8,8 +8,8 @@ import bpy
 from . import exporteer, gesloten, gewricht, passing, schaal
 
 
-# Plekken voor uitbreidingen (issue 70): elke functie krijgt (layout, context) en tekent op die plek in het paneel.
-# Bij Cleave en Split 3D Print hoort elke knop bij zijn stap (lat kop Paneel). In deze versie blijven ze leeg.
+# Plekken voor uitbreidingen: elke functie krijgt (layout, context) en tekent op die plek in het paneel.
+# Elke knop hoort bij zijn stap. In deze versie blijven ze leeg.
 BOVEN = []  # boven stap 1
 STAP2 = []  # in stap 2 onder Clearance
 STAP2_KEUS = []  # in stap 2 onder Place joint
@@ -37,14 +37,14 @@ def buig_graden(ob):
     stand, grens = ob.get("cj_hoek", -1), ob.get("cj_grens_graden", -1.0)
     if stand is None or stand <= 0 or grens is None or grens <= 0:
         return None
-    gemeten = ob.get("cj_buig_graden")  # beweegproef (ronde k): nooit meer dan de kleinste gemeten richting
+    gemeten = ob.get("cj_buig_graden")  # beweegproef: nooit meer dan de kleinste gemeten richting
     if gemeten:
         grens = min(grens, min(gemeten))
     return int(math.floor(min(stand, grens) + 1e-6))
 
 
 def richting_graden(ob, k):
-    """Getal op de gradenboog (Daan, beoordeling 3): de gemeten grens in richting k, op dezelfde manier als
+    """Getal op de gradenboog: de gemeten grens in richting k, op dezelfde manier als
     buig_graden (nooit meer dan stand en rekensom, naar beneden afgerond). None bij rood of zonder stand."""
     if buig_graden(ob) is None or ob.get("cj_passing") == "rood":
         return None
@@ -56,8 +56,8 @@ def richting_graden(ob, k):
 
 
 def buig_tekst(ob):
-    """Regel "Bends ±N°" in stap 3, of None: niet bij rood en niet zonder stand (regel Daan: nooit meer graden
-    dan berekend). Los van draw, zodat de achtergrondtest de tekst kan toetsen."""
+    """Regel "Bends ±N°" in stap 3, of None: niet bij rood en niet zonder stand (nooit meer graden
+    dan berekend)."""
     hoek = buig_graden(ob)
     if hoek is None or ob.get("cj_passing") == "rood":
         return None
@@ -70,7 +70,7 @@ GROOT_VLAKKEN = 150_000  # daarboven zegt het paneel vooraf dat een gewricht min
 def kogel_plek_tekst(inst, scene):
     """Waar het kogelmidden landt: zoveel mm voorbij de cursor langs de as (maat.maten, zonder het model te meten).
     Met Auto kiest Click Joints de maat pas bij Place joint; dan de verhouding (1,4 keer de straal = 0,7 keer de
-    diameter, voor kleine kogels iets meer). Kort: de zijbalk is standaard zo'n 35 tekens breed (lokaal schermbeeld)."""
+    diameter, voor kleine kogels iets meer). Kort: de zijbalk is standaard zo'n 35 tekens breed."""
     from .eigenschappen import eenheid_per_mm
     from .maat import maten
     if inst.kogel_auto:
@@ -175,7 +175,7 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
         ob = context.active_object
         layout = self.layout
         teken(BOVEN, layout, context)
-        # 0.1.9 (stap 2 masterplan): bovenaan, zodat een nieuwe gebruiker zonder eigen model meteen iets ziet werken.
+        # Bovenaan, zodat een nieuwe gebruiker zonder eigen model meteen iets ziet werken.
         layout.operator("click_joints.voorbeeld", icon="USER")
         oefenhulp(layout, context)
         # Na H geeft Blender geen active_object meer, maar de kubus is in de laag nog wel het actieve object.
@@ -212,7 +212,7 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
         stap.label(text=f"Mesh: {ob.name if ob else 'select a mesh'}")
         mee = []
         if ob is not None and ob.type == "MESH" and not ob.get("cj_deel"):
-            # Issue 675: zie je vóór de knop dat haar en kleren mee gaan (of waarom een deel buiten blijft).
+            # Zo zie je vóór de knop dat haar en kleren mee gaan (of waarom een deel buiten blijft).
             mee, buiten = gesloten.figuur_delen(context, ob)
             if len(mee) > 1:
                 waar = "on this rig" if gesloten.rig_van(ob) is not None else "selected"
@@ -221,6 +221,8 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
                            icon="LINKED")
             for naam, reden in buiten[:3]:
                 stap.label(text=f"Left out: {naam} ({reden})", icon="BLANK1")
+                if reden == "start cube":
+                    stap.label(text="Part of your model? Rename it.", icon="BLANK1")
         if schaal.buiten_bereik(ob, context.scene):
             let = stap.box()
             let.alert = True
@@ -254,12 +256,12 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
         rij.prop(inst, "kogel_auto", toggle=True)
         stap.prop(inst, "speling_mm", slider=True)
         if inst.soort == "KOGEL":
-            stap.prop(inst, "opening", slider=True)  # 14 dec: klikrand, te vinden met de Fit test: opening
-            stap.prop(inst, "kraag")  # 14 dec: kraag-naad, korte steel (maat.KRAAG_WAND_MM)
-            # Mixamo-proef 10 dec (punt 2): de koper verwachtte de kogel op de cursor; hij ligt een stuk verder langs de as.
+            stap.prop(inst, "opening", slider=True)  # klikrand
+            stap.prop(inst, "kraag")  # kraag-naad, korte steel (maat.KRAAG_WAND_MM)
+            # Je verwacht de kogel op de cursor; hij ligt een stuk verder langs de as.
             stap.label(text=kogel_plek_tekst(inst, context.scene), icon="INFO")
         if ob is not None and ob.type == "MESH" and len(ob.data.polygons) > GROOT_VLAKKEN:
-            # Mixamo-proef 10 dec (punt 5): 234.000 vlakken gaf 60 tot 260 s per gewricht zonder dat je iets zag.
+            # 234.000 vlakken kost 60 tot 260 s per gewricht zonder dat je iets zag.
             stap.label(text=f"Large model: {len(ob.data.polygons):,} faces", icon="TIME")
             stap.label(text="Each joint can take minutes", icon="BLANK1")
         teken(STAP2, stap, context)
@@ -288,7 +290,7 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
                 blok = stap.column(align=True)
                 blok.prop(inst, "toon_bereik", icon="LIGHT_SPOT")
                 blok.prop(inst, "pose_graden", slider=True)
-                blok.label(text="Direction")  # Daan, beoordeling 3 kan-punt 3: niet twee rijen graden zonder kop
+                blok.label(text="Direction")  # niet twee rijen graden zonder kop
                 rij = blok.grid_flow(row_major=True, columns=4, even_columns=True, align=True)
                 rij.prop(inst, "pose_richting", expand=True)
                 blok.operator("click_joints.reset_pose", icon="LOOP_BACK")
@@ -298,9 +300,9 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
         stap.prop(inst, "exportmap")
         tip = exporteer.hint(context.scene)
         if tip:
-            stap.label(text=tip, icon="INFO")  # één korte regel (Daan, tussenreactie 2)
+            stap.label(text=tip, icon="INFO")  # één korte regel
         rij = stap.row(align=True)
-        rij.prop(inst, "formaat", expand=True)  # keuze STL of 3MF als twee knoppen (Daan, beoordeling 2)
+        rij.prop(inst, "formaat", expand=True)  # keuze STL of 3MF als twee knoppen
         grote_knop(stap, "click_joints.exporteer", f"Export {inst.formaat}", "FILE_3D")
         laatste = context.scene.get("cj_laatste_export")
         if gewricht.EERSTE_HULP[0] and laatste:

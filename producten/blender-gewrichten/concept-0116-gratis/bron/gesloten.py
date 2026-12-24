@@ -35,7 +35,7 @@ def rig_van(ob):
 
 
 def waarom_niet(ob):
-    """Reden waarom een mesh niet mee kan in het figuur, of None als hij mee kan (zoals Sculpt Join, issue 675)."""
+    """Reden waarom een mesh niet mee kan in het figuur, of None als hij mee kan."""
     if ob.data is None or len(ob.data.polygons) == 0:
         return "no faces"
     if ob.library is not None or ob.data.library is not None:
@@ -44,7 +44,7 @@ def waarom_niet(ob):
 
 
 def figuur_delen(context, bron):
-    """(mee, buiten) voor Make watertight en een figuur uit een rig (issue 675).
+    """(mee, buiten) voor Make watertight en een figuur uit een rig.
 
     Een personage is zelden één mesh: MPFB zet haar, ogen en elk kledingstuk als eigen mesh op de rig. Mee gaan de
     zichtbare meshes op dezelfde rig als de bron; zonder rig de geselecteerde meshes. De bron staat altijd eerst.
@@ -72,6 +72,8 @@ def figuur_delen(context, bron):
             mee.append(o)
     if gewricht.EERSTE_HULP[0] and len(mee) > 1 and gewricht.startkubus(context, bron):
         mee, buiten = mee[1:], buiten + [(bron.name, "start cube")]
+    if gewricht.EERSTE_HULP[0]:
+        buiten.sort(key=lambda b: b[1] != "start cube")  # het paneel toont er drie; deze hoort er altijd bij
     return mee, buiten
 
 
@@ -85,7 +87,7 @@ def samen_mesh(context, delen, naar):
         me.transform(terug @ echte_matrix(o))
         bm.from_mesh(me)  # voegt toe aan wat er al in bm staat
         bpy.data.meshes.remove(me)
-    # Daan #745 moet 1 (echte MPFB-mens met pak, 1 dec): lichaam (mond, ogen) en kleren (hals, polsen, enkels) zijn
+    # Bij een MPFB-mens met pak zijn lichaam (mond, ogen) en kleren (hals, polsen, enkels)
     # open. De voxel remesh maakte daar losse flarden van zonder knie erin (alle 9 gewrichten "joint outside the
     # mesh"). Eerst elk gat dichten: een pijp wordt een dichte buis om het been, de mond een vlak. Daarna één stuk.
     dicht_gaten(bm)
@@ -115,7 +117,7 @@ def dicht_mesh(me):
 
 def maten(me):
     """Breedte, diepte en hoogte van de mesh in eigen coördinaten (numpy), of None zonder vlakken.
-    Alleen punten van een vlak tellen (Daan #786 kan 2): een losse punt ver van het figuur valt bij de remesh weg
+    Alleen punten van een vlak tellen: een losse punt ver van het figuur valt bij de remesh weg
     en gaf anders een valse "much smaller"."""
     if not me.vertices or not me.loops:
         return None
@@ -127,7 +129,7 @@ def maten(me):
     return co.max(axis=0) - co.min(axis=0)
 
 
-# Regisseur 2 dec (0.1.4, GEZIEN ook op main 3 dec): een tekenpop van 220 mm met een gat van ±3 mm in de dij werd
+# Zonder gaten te dichten: een tekenpop van 220 mm met een gat van ±3 mm in de dij werd
 # een klont van 1.208 vlakken, 108 x 27,5 x 215,5 mm (was 125,5 x 34,6 x 220), en toch "Watertight copy made".
 # Een voxel remesh van een open mesh weet niet wat binnen is. Nu dichten we eerst de gaten; blijft de kopie toch
 # zoveel kleiner dan het origineel, dan is er iets misgegaan en zeggen we dat, in plaats van stil een kapot figuur.
@@ -135,9 +137,8 @@ def maten(me):
 MIN_MAAT = 0.92
 
 
-# Daan #745 moet 1, proef 1 dec (GEZIEN, 5.3.0): een MPFB-mens op ware grootte (1,7 m) met pak kreeg voxels van
-# 0,5 mm, 3400 op de lengte; Blender liep vol (meer dan 4,5 GB) en werd na 22 s gedood, werk van de koper weg. Een
-# figuur van 150 mm heeft er 300. Langste zijde hooguit zoveel voxels; anders wordt de voxel groter (en dat meldt de knop).
+# Een MPFB-mens op ware grootte (1,7 m) met pak kreeg voxels van 0,5 mm, 3400 op de lengte, en dan loopt het geheugen
+# vol (meer dan 4,5 GB). Een figuur van 150 mm heeft er 300. Langste zijde hooguit zoveel voxels; anders wordt de voxel groter (en dat meldt de knop).
 MAX_VOXELS = 600
 
 
@@ -152,16 +153,15 @@ def veilige_voxel(me, voxel):
     return max(voxel, lang / MAX_VOXELS)
 
 
-# Daan #755 moet 1 (1 dec): ook met hooguit 600 voxels op de lengte liep een MPFB-mens van 1,7 m met pak in Blender
-# 4.2 LTS vol (CI 14,5 GB; lokaal GEZIEN: remesh 337.684 vlakken, daarna de eerste snede tot het geheugen op was).
+# Ook met hooguit 600 voxels op de lengte liep een MPFB-mens van 1,7 m met pak in Blender
+# 4.2 LTS vol (14,5 GB: remesh 337.684 vlakken, daarna de eerste snede tot het geheugen op was).
 # Niet de remesh is te groot, maar wat erna komt: 4.2 heeft alleen de Exact-solver, en die booleans eten geheugen
 # naar het aantal vlakken. Figuur van 150 mm: 80.186 vlakken, onder 1 GB. In 4.5+ (Manifold) liep 337.684 goed.
 # Dus met de Exact-solver hooguit zoveel vlakken na de remesh; anders nog eens met een grotere voxel. Een brede pose
 # of dik figuur heeft meer oppervlak en dus meer vlakken: die tellen zo vanzelf mee. Op elke machine hetzelfde.
-# Alleen bij meer delen samen (kleren, haar): één mesh blijft precies zoals voor 675. Proef 1 dec (GEZIEN, 4.2.23):
-# de studio-robot (één mesh, 220 mm) sneed in 4.2 wel goed, maar met de grens (107.964 vlakken, voxel 0,79 mm)
-# gaf geen enkele snede meer gesloten delen. GOK waarom kleren zwaarder zijn: op ware grootte ligt het pak verder van
-# het lichaam dan één voxel, dus blijven lichaam en pak als schillen in elkaar zitten.
+# Alleen bij meer delen samen (kleren, haar), niet bij één mesh: een robot uit één mesh van 220 mm sneed in 4.2 goed, maar
+# met de grens (107.964 vlakken, voxel 0,79 mm) gaf geen enkele snede meer gesloten delen. Kleren zijn waarschijnlijk
+# zwaarder omdat het pak op ware grootte verder van het lichaam ligt dan één voxel. Dan blijven lichaam en pak als schillen in elkaar zitten.
 MAX_VLAKKEN_EXACT = 120_000
 
 
@@ -190,13 +190,13 @@ def dichte_kopie(context, delen, voxel, naam):
         dicht_mesh(basis)  # een STL van een modelsite heeft vaak een gaatje (zie MIN_MAAT)
     else:
         basis = samen_mesh(context, delen, naar)
-    # #1182: de remesh rekent in de eigen eenheden van het object. Een Mixamo-FBX staat onder een rig met schaal 0,01,
+    # De remesh rekent in de eigen eenheden van het object. Een Mixamo-FBX staat onder een rig met schaal 0,01,
     # dus zonder deze deling werd de voxel 100 keer te fijn (en de melding "Voxel raised to" 100 keer te groot).
     schaal_obj = max(abs(x) for x in naar.to_scale()) or 1.0
     voxel = veilige_voxel(basis, voxel / schaal_obj)
     me = _remesh(context, basis, naar, bron.name, voxel)
     from .gewricht import solver_naam  # hier, want gewricht importeert gesloten
-    # Daan #758 kan 1: hooguit 3 keer, want één grotere voxel komt niet altijd onder de grens.
+    # Hooguit 3 keer, want één grotere voxel komt niet altijd onder de grens.
     for _ in range(3):
         if not (len(delen) > 1 and solver_naam() == "EXACT" and len(me.polygons) > MAX_VLAKKEN_EXACT):
             break
@@ -210,7 +210,7 @@ def dichte_kopie(context, delen, voxel, naam):
     ok, fout = is_gesloten(me)
     if not ok:
         bpy.data.meshes.remove(me)
-        # 0 foute randen en toch niet gesloten: leeg of binnenstebuiten, dus ook een deel kwijt (proef 3 dec,
+        # 0 foute randen en toch niet gesloten: leeg of binnenstebuiten, dus ook een deel kwijt (een
         # arm met gat zonder dichten: eerst "0 bad edges. Try a larger voxel size", wat niet helpt).
         return None, (fout if fout else "kleiner")
     if voor is not None and (na is None or np.any(na < voor * MIN_MAAT - 2 * voxel)):
@@ -228,7 +228,7 @@ def dichte_kopie(context, delen, voxel, naam):
 def fout_tekst(fout):
     """Uitleg bij een mislukte dichte_kopie: fout is een aantal foute randen of "kleiner"."""
     if fout == "kleiner":
-        # Daan #786 moet 1: Fill Holes staat standaard op Sides 4, en dunne delen vallen weg onder de voxel.
+        # Fill Holes staat standaard op Sides 4, en dunne delen vallen weg onder de voxel.
         return ("the copy came out much smaller than your model, so part of it was lost. Your model was not "
                 "changed. Parts thinner than the voxel size get lost: try a smaller voxel size. For large holes: "
                 "Edit Mode, select all, Mesh > Clean Up > Fill Holes, set Sides to 0, then try again.")
@@ -309,8 +309,8 @@ class CLICK_JOINTS_OT_maak_gesloten(bpy.types.Operator):
         from . import gewricht
         bron = context.active_object
         inst = context.scene.click_joints
-        # Issue 675: haar, kleren en ogen op dezelfde rig (of de andere geselecteerde meshes) gaan mee in één dichte
-        # mesh. Eén mesh: precies zoals voor 675.
+        # Haar, kleren en ogen op dezelfde rig (of de andere geselecteerde meshes) gaan mee in één dichte
+        # mesh.
         mee, buiten = figuur_delen(context, bron)
         if gewricht.EERSTE_HULP[0]:
             bron = mee[0]  # niet de startkubus, als die gekozen was

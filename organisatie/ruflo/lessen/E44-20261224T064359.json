@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E44-20261224T064359",
+   "namespace": "dortus",
+   "value": "Uitleg in uitgeleverde code opschonen: vergelijk de codeboom zonder commentaar en docstrings, dan is bewezen dat de werking gelijk bleef",
+   "tags": [
+    "E44"
+   ],
+   "createdAt": 1798094640034,
+   "updatedAt": 1798094640034
+  }
+ ]
+}

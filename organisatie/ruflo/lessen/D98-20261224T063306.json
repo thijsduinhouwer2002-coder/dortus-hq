@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D98-20261224T063306",
+   "namespace": "dortus",
+   "value": "Click Bind-tekst: belofte met 'can' zolang minder dan de helft bruikbaar is; eerst wat je krijgt, dan soorten figuren, dan prijs, cijfers als laatste; per versie een losse wisselpatch klaarleggen",
+   "tags": [
+    "D98"
+   ],
+   "createdAt": 1798093986859,
+   "updatedAt": 1798093986859
+  }
+ ]
+}

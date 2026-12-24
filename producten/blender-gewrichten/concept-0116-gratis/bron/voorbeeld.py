@@ -1,4 +1,4 @@
-"""Load sample character (0.1.8): zet een klein, gesloten voorbeeldfiguur in de scene, zodat iemand zonder eigen
+"""Load sample character: zet een klein, gesloten voorbeeldfiguur in de scene, zodat iemand zonder eigen
 model meteen Place joint kan proberen.
 
 Het figuur wordt hier in code gebouwd (bollen, ellipsoïden en cilinders, samen door een voxel-remesh tot één gesloten
