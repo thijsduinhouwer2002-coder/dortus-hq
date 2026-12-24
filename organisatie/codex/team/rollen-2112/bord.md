@@ -545,3 +545,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 24 dec 08:09 NL E57: Weld nee, 3,5: bestaat al (Head Swap $19, gratis Unity-hulpjes). Advies: tot 31 maart geen nieuw productidee, kracht op Pro en Click Bind; wacht op Thijs.
 - 24 dec 08:14 NL AGENTRONDE: koers tot 31 maart: geen nieuwe productideeen, kracht op Pro en Click Bind (melding aan Thijs). E47 (0.2.6) loopt; nieuw E59 (gratis downloads naar Pro), E60 (prijs Pro), D102 (plakpakket alle winkels).
 - 24 dec 08:16 NL E47: 0.2.6 'Try three ways' na keuring E56 hersteld en bevroren om 08:13:43 (vingerafdruk 391341ad, zip a91c1afa), grenswaarden gelijk. Start na 0.2.5, alleen bij ALLES GOED.
+- 24 dec 08:27 NL E59: 205 downloads van de gratis versie in een week tegen 25 bezoekers op /click-joints/; veld Website op Blender Extensions naar /click-joints/free/ zetten (Chrome, bij 0.1.15); landingspatch bij D103.

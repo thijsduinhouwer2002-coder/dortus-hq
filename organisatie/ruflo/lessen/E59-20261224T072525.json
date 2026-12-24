@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E59-20261224T072525",
+   "namespace": "dortus",
+   "value": "Gratis naar Pro: hooguit 12 van 100 downloads komen op onze pagina; de link vanaf het platform telt zwaarder dan de tekst",
+   "tags": [
+    "E59"
+   ],
+   "createdAt": 1798097125549,
+   "updatedAt": 1798097125549
+  }
+ ]
+}
