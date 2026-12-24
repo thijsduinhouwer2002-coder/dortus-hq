@@ -185,6 +185,13 @@ def calm(bvh, run, look, across, long, leap):
             # a line right beside a sharp edge has no skin to pull aside
             good += (hit is not None and abs(float((hit[0] - p[i]) @ look)) < 0.9 * abs(side) * long
                      and float(hit[1] @ run[i][1]) > 0.2)
+    # down in a cup or between two walls nobody sees it
+    along = np.cross(look, across)
+    free = [shoot(bvh, p[i] - look * long * 0.02, unit(way - look), long * 20) is None
+            for i in np.linspace(len(run) * 0.15, len(run) * 0.85 - 1, 5).astype(int)
+            for way in (across, -across, along, -along)]
+    if look[2] < -0.5 and sum(free) < 0.4 * len(free):
+        gaps += 3
     return (0.05 + 0.95 * (good / count) ** 1.4) * max(0.0, 1.0 - 1.2 * rough) * 0.6 ** gaps
 
 
