@@ -27,18 +27,18 @@ def build(blender, out, kind):
         src = pathlib.Path(tmp) / 'click_together'
         shutil.copytree(HERE / 'click_together', src, ignore=shutil.ignore_patterns('__pycache__'))
         init = src / '__init__.py'
-        text = init.read_text()
+        text = init.read_text(encoding='utf-8')
         if len(ONLY.findall(text)) != 3:
             sys.exit('Expected three direct-only parts')
-        init.write_text(ONLY.sub('' if kind == 'extensions' else r'\1', text))
+        init.write_text(ONLY.sub('' if kind == 'extensions' else r'\1', text), encoding='utf-8')
         if kind == 'extensions':
             manifest = src / 'blender_manifest.toml'
-            text = manifest.read_text()
+            text = manifest.read_text(encoding='utf-8')
             if text.count(WEBSITE) != 1:
                 sys.exit('Website line not found in the manifest')
-            manifest.write_text(text.replace(WEBSITE, SUPPORT))
+            manifest.write_text(text.replace(WEBSITE, SUPPORT), encoding='utf-8')
             for f in sorted(src.iterdir()):
-                hit = FORBIDDEN.search(f.read_text())
+                hit = FORBIDDEN.search(f.read_text(encoding='utf-8'))
                 if hit:
                     sys.exit('Not allowed on extensions.blender.org: %s in %s' % (hit.group(), f.name))
         folder = pathlib.Path(out) / kind
