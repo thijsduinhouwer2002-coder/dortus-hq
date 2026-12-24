@@ -1,6 +1,6 @@
 # Meting per bron en per knop (sinds 10 dec 2026)
 
-Gemeten 2026-12-24 04:19 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
+Gemeten 2026-12-24 06:51 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
 
 ## Hoe echt is dit bezoek?
 
@@ -91,6 +91,14 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | yt-lang-figuur | YouTube, lange film eigen actiefiguur, robot (eind dec) | 0 | 0 | 0.00 | 0 | 0 |
 | dortus-cj-yours | Click Joints-pagina: koopknop onder Will it work on your character (23 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | yt-lang-vroid | YouTube, lange VRoid-film zonder stem (24 dec 13:30) | 0 | 0 | 0.00 | 0 | 0 |
+| dortus-cj-try | dortus.com/click-joints/try, proefpagina met robot, Pro- en Studio-knop (24 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| dortus-kerst-try | Kortingsregel op /click-joints/try/ van dortus.com, rechtstreeks naar Gumroad (24 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| joint-check | dortus.com/click-joints/joint-check, links naar /click-joints/ en /click-joints/free/ (24 dec) | 0 | 0 | 0.00 | 0 | 0 |
+| dortus-avatar | dortus.com/avatar, koopknoppen Pro (D82, zodra geplaatst) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| dortus-kit-knop | dortus.com/avatar/free-kit, knop Make one of your own avatar (D82, zodra geplaatst) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| yt-hips-kat-piloot | YouTube Short kat, link naar dortus.com/yt (gepland 28 dec) | 0 | 0 | 0.00 | 0 | 0 |
+| yt-face-tekenpop | YouTube Short tekenpop, link naar dortus.com/yt (gepland 13 jan) | 0 | 0 | 0.00 | 0 | 0 |
+| yt-cut-robot | YouTube Short robot nieuw, link naar dortus.com/yt (gepland 16 jan) | 0 | 0 | 0.00 | 0 | 0 |
 | yt-fab-robot | YouTube Short Robot, hero or henchman (24 dec 20:00) | 0 | 0 | 0.00 | 0 | 0 |
 | yt-schaal-2412 | YouTube Short Schaal, link naar dortus.com/yt (24 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | yt-arm-2612 | YouTube Short Arm, link naar dortus.com/yt (26 dec) | 0 | 0 | 0.00 | 0 | 0 |
@@ -109,7 +117,7 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | thangs | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | 0 |
 | vrm-dev | andere bron (niet door ons gezet of ouder) | 10 | 0 | 0.00 | 0 | 0 |
 | youtube-cuts-lang | andere bron (niet door ons gezet of ouder) | 6 | 0 | 0.00 | 0 | 0 |
-| youtube-cuts-lang-comment | andere bron (niet door ons gezet of ouder) | 4 | 0 | 0.00 | 0 | 0 |
+| youtube-cuts-lang-comment | andere bron (niet door ons gezet of ouder) | 5 | 0 | 0.00 | 1 | 0 |
 | youtube-cuts-short-comment | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | onbekend |
 | yt-demo-pro | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | onbekend |
 | yt-droom-en-dortus | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | onbekend |
@@ -137,6 +145,32 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | hulp-pro-rig | Hulppagina gratis: See what Pro does with a rig (23 dec) | nee | 0 | 0 |
 | hulp-naar-pro | Hulppagina gratis: See what Pro does differently (23 dec) | nee | 0 | 0 |
 | docs-naar-gids | Docs: eerste scherm naar de 4 stappen (11 dec) | nee | 0 | 0 |
+| naar-proef | Click Joints-pagina: Try it here, onder de film (24 dec) | nee | 0 | 0 |
+| proef-start | Proefpagina: robot aangeraakt en laden begonnen (een keer per bezoek) | nee | 0 | 0 |
+| proef-gewricht | Proefpagina: gewricht geplaatst met een tik (elk gewricht een keer per bezoek) | nee | 0 | 0 |
+| proef-alles | Proefpagina: Add all 9 joints | nee | 0 | 0 |
+| proef-fout | Proefpagina: robot laden mislukt | nee | 0 | 0 |
+| naar-click-joints | Naar de Click Joints-pagina (voorpagina, Click Bind en proefpagina samen) | nee | 6 | 0 |
+| naar-gewrichtencheck | Naar de gewrichtencheck (VRoid-gids en proefpagina samen) | nee | 0 | 0 |
+| gewrichten-check-klaar | Gewrichtencheck: eigen figuur nagekeken | nee | 0 | 0 |
+| naar-bone-heat-check | Naar de Bone Heat-check (gids en Click Bind-hulp samen) | nee | 0 | 0 |
+| bone-heat-check-klaar | Bone Heat-check: eigen bestand nagekeken | nee | 0 | 0 |
+| bone-heat-check-proef | Bone Heat-check: ons voorbeeld bekeken | nee | 0 | 0 |
+| naar-bind-help | Click Bind-pagina: naar de hulppagina | nee | 0 | 0 |
+| naar-gids-bone-heat | Click Bind-hulp: naar de gids Bone Heat | nee | 0 | 0 |
+| bind-help-mail | Click Bind-hulp: mail aan ons | nee | 0 | 0 |
+| naar-tools-maze-puzzle-box | Tools: naar het doolhofdoosje | nee | 0 | 0 |
+| mazepuzzlebox-klaar | Doolhofdoosje: eerste doosje gemaakt (gaat vanzelf bij openen, dus geen gebruik) | nee | 0 | 0 |
+| mazepuzzlebox-melding | Doolhofdoosje: foutmelding getoond | nee | 0 | 0 |
+| mazepuzzlebox-download | Doolhofdoosje: STL gedownload | nee | 0 | 0 |
+| naar-tools | Naar het overzicht van de tools | nee | 0 | 0 |
+| naar-tools-hinge-box | Naar tool hinge box | nee | 0 | 0 |
+| naar-tools-fit | Naar tool fit | nee | 0 | 0 |
+| naar-gratis | Naar de gratis Click Joints (alle pagina's samen) | nee | 6 | 0 |
+| naar-click-bind | Naar de Click Bind-pagina (alle pagina's samen) | nee | 0 | 0 |
+| naar-docs | Naar de docs (alle pagina's samen) | nee | 1 | 0 |
+| mail-link | Link naar jezelf mailen (telefoon) | nee | 0 | 0 |
+| naar-werkt-het | Naar de testuitslagen (D82, zodra geplaatst) | nee | 0 | 0 |
 | pro-demo-mail | Mail voor een Pro demo (11 dec) | nee | 0 | 0 |
 | print-foto-mail | Mail met een printfoto (11 dec) | nee | 0 | 0 |
 | beoordeel-extensions | Beoordeel op Extensions | nee | 0 | 0 |
@@ -156,9 +190,6 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | mail-vak-getoond | ander event | ? | 1 | 0 |
 | menu-pro | ander event | ? | 4 | 0 |
 | naar-avatar | ander event | ? | 1 | 0 |
-| naar-click-joints | ander event | ? | 6 | 0 |
-| naar-docs | ander event | ? | 1 | 0 |
-| naar-gratis | ander event | ? | 6 | 0 |
 | naar-ja | ander event | ? | 2 | 0 |
 | naar-tools-split | ander event | ? | 6 | 0 |
 | pro-kaart-getoond | ander event | ? | 1 | 0 |
@@ -175,6 +206,7 @@ Kliks op koop-gumroad-pro en koop-gumroad-studio samen per plek (oude bronnen va
 | already-free | dortus-already-free | 0 |
 | onder-download | dortus-free-kit-top | 0 |
 | yours | dortus-cj-yours | 0 |
+| demo | dortus-cj-try | 0 |
 
 ## Proef: hulppagina gratis Click Joints laat zien wat Pro doet
 
@@ -295,5 +327,6 @@ Grens, vooraf vastgelegd: oordeel bij 60 bezoeken of op 20 januari. 4 of meer kl
 | 2026-12-23 | knop:naar-gratis | kliks | 1 |
 | 2026-12-23 | knop:naar-ja | kliks | 1 |
 | 2026-12-23 | yt-knie-2312 | bezoek dortus.com | 2 |
+| 2026-12-24 | youtube-cuts-lang-comment | bezoek dortus.com | 1 |
 
 Nullen per dag staan alleen in de csv. Een dag die nog loopt, telt tot het meetmoment.
