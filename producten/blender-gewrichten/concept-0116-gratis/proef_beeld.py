@@ -2,6 +2,10 @@
 Opent Blender met een venster, dus even van muis en toetsenbord afblijven (ongeveer een minuut). Geen andere Blender open.
   python -X utf8 producten/blender-gewrichten/concept-0116-gratis/proef_beeld.py 5.3      daarna met 4.2
 Uitvoer: dortus-uitgaven/e44-0116/beeld-<versie>/ met drie schermbeelden en uitslag.json. Code 0: goed. 1: niet goed. 2 of 3: niet gestart.
+  ... proef_beeld.py droog     toetst alleen het oordeel over het beeld, zonder Blender
+Gemeten wordt de echte huid van het figuur, niet de hoeken van zijn kader: bij schuin kijken ligt een lege hoek onder de hand net buiten
+beeld terwijl het figuur er helemaal op staat. De hele huid moet in het vrije deel staan (naast zijbalk, knoppen en kop) en minstens 30%
+van de hoogte vullen. Elke run zet het beeld daarna drie keer expres verkeerd (te ver weg, ernaast, achter de zijbalk) en eist dat dat wordt betrapt.
 De startkubus blijft gewoon staan. Bekijk de beelden ook zelf: a = na laden, b = na het gewricht, c = na een weigering."""
 import json
 import os
@@ -11,6 +15,57 @@ import zipfile
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 STAP = [0]
+MIN_PCT = 30
+
+
+def vrij_deel(venster, randen):
+    """(links, onder, rechts, boven) van het 3D-beeld dat niet onder een balk ligt, in beeldpunten van het venster.
+    venster: (x, y, breedte, hoogte); randen: lijst (soort, x, y, breedte, hoogte) van de andere gebieden."""
+    vx, vy, b, h = venster
+    links, onder, rechts, boven = 0, 0, b, h
+    for soort, x, y, rb, rh in randen:
+        if rb <= 1 or rh <= 1:      # dicht
+            continue
+        if soort == "TOOLS":
+            links = max(links, x + rb - vx)
+        elif soort == "UI":
+            rechts = min(rechts, x - vx)
+        elif soort in ("HEADER", "TOOL_HEADER"):
+            if y + rh / 2 > vy + h / 2:
+                boven = min(boven, y - vy)
+            else:
+                onder = max(onder, y + rh - vy)
+    return links, onder, rechts, boven
+
+
+def oordeel(punten, vrij, hoogte):
+    """(goed, hoogte in %, reden). punten: elk punt van de huid in beeldpunten, of None als het achter de kijker ligt."""
+    if not punten or any(p is None for p in punten):
+        return False, 0, "deels achter de kijker"
+    xs, ys = [p[0] for p in punten], [p[1] for p in punten]
+    pct = 100 * (max(ys) - min(ys)) / hoogte
+    if min(xs) < vrij[0] or max(xs) > vrij[2] or min(ys) < vrij[1] or max(ys) > vrij[3]:
+        return False, round(pct), "deels buiten beeld of achter een balk"
+    return pct >= MIN_PCT, round(pct), "" if pct >= MIN_PCT else "te klein"
+
+
+def droog():
+    """Het oordeel op nagemaakte beelden, met de maten van het scherm van 5.3."""
+    vrij = vrij_deel((2, 93, 1311, 773), [("UI", 973, 93, 340, 710), ("TOOLS", 2, 93, 62, 710), ("HEADER", 2, 834, 1311, 32), ("TOOL_HEADER", 2, 803, 1311, 31)])
+    if vrij != (62, 0, 971, 710):
+        return f"FOUT: vrij deel is {vrij}"
+
+    def vlak(x, y, b, h):
+        return [(x, y), (x + b, y), (x, y + h), (x + b, y + h)]
+    for naam, punten, goed in (("zoals in 5.3", vlak(552, 159, 279, 471), True), ("29% hoog", vlak(552, 159, 100, 224), False), ("31% hoog", vlak(552, 159, 100, 240), True),
+                               ("stipje", vlak(650, 380, 8, 14), False), ("onder uit beeld", vlak(552, -4, 279, 471), False), ("half achter de zijbalk", vlak(800, 159, 279, 471), False),
+                               ("achter de knoppen links", vlak(30, 159, 279, 471), False), ("onder de kop", vlak(552, 300, 279, 471), False),
+                               ("achter de kijker", vlak(552, 159, 279, 471) + [None], False)):
+        uit = oordeel(punten, vrij, 773)
+        if uit[0] != goed:
+            return f"FOUT: {naam}: {uit}"
+        print(f"goed  {naam}: {uit}")
+    return ""
 
 
 def binnen(kaart, uit):
@@ -43,6 +98,34 @@ def binnen(kaart, uit):
         with bpy.context.temp_override(window=venster, area=gebied, region=reg["WINDOW"]):
             bpy.ops.screen.screenshot(filepath=os.path.join(uit, naam + ".png"))
 
+    def meet(f):
+        """Oordeel over figuur f zoals het nu in beeld staat, plus het vrije deel en het kader van de huid in beeldpunten."""
+        _, gebied, reg = plek()
+        w, rv3d = reg["WINDOW"], gebied.spaces.active.region_3d
+        punten = [vu.location_3d_to_region_2d(w, rv3d, f.matrix_world @ p.co) for p in f.data.vertices]
+        vrij = vrij_deel((w.x, w.y, w.width, w.height), [(r.type, r.x, r.y, r.width, r.height) for r in gebied.regions if r.type != "WINDOW"])
+        zie = [p for p in punten if p is not None]
+        huid = [round(g(p[i] for p in zie)) for g in (min, max) for i in (0, 1)] if zie else []
+        return (*oordeel(punten, vrij, w.height), vrij, huid)
+
+    def tegenproef(f):
+        """Zet het beeld expres verkeerd; elk verkeerd beeld moet worden afgekeurd. Daarna alles terug."""
+        venster, gebied, reg = plek()
+        rv3d = gebied.spaces.active.region_3d
+        afstand, midden = rv3d.view_distance, rv3d.view_location.copy()
+        opzij = rv3d.view_rotation @ Vector((1, 0, 0))
+        uit_ = {}
+
+        def zet(d, waar):
+            rv3d.view_distance, rv3d.view_location = d, waar
+            with bpy.context.temp_override(window=venster, area=gebied, region=reg["WINDOW"]):
+                rv3d.update()
+        for naam, d, schuif in (("te ver weg", 3 * afstand, 0), ("uit beeld", afstand, 2 * afstand), ("achter de zijbalk", afstand, -0.4 * afstand)):
+            zet(d, midden + opzij * schuif)
+            uit_[naam] = list(meet(f)[:3])
+        zet(afstand, midden)
+        return uit_
+
     def wijs(mm):
         """Shift + rechtsklik op de plek waar punt mm van het figuur in beeld staat: (geraakt object, plek)."""
         _, gebied, reg = plek()
@@ -67,16 +150,19 @@ def binnen(kaart, uit):
             R["voor"] = round(gebied.spaces.active.region_3d.view_distance, 3)
             R["laden"] = knop(bpy.ops.click_joints.voorbeeld)
         elif STAP[0] == 3:
-            w, rv3d = reg["WINDOW"], gebied.spaces.active.region_3d
+            rv3d = gebied.spaces.active.region_3d
             R["na"] = round(rv3d.view_distance, 3)
             f = bpy.context.view_layer.objects.active
-            hoeken = [vu.location_3d_to_region_2d(w, rv3d, f.matrix_world @ Vector(h)) for h in f.bound_box]
-            R["in_beeld"] = all(h is not None and 0 <= h.x <= w.width and 0 <= h.y <= w.height for h in hoeken)
-            if R["in_beeld"]:
-                R["hoogte_pct"] = round(100 * (max(h.y for h in hoeken) - min(h.y for h in hoeken)) / w.height)
-            if not R["in_beeld"] or R["hoogte_pct"] < 30:
-                R["fout"].append("figuur niet of te klein in beeld")
+            goed, R["hoogte_pct"], R["beeldreden"], R["vrij"], R["huid"] = meet(f)
+            R["in_beeld"] = goed
+            if not goed:
+                R["fout"].append(f"figuur niet goed in beeld: {R['beeldreden']} ({R['hoogte_pct']}%)")
             beeld("a-na-laden")
+            R["tegenproef"] = tegenproef(f)
+            if any(u[0] for u in R["tegenproef"].values()):
+                R["fout"].append("de proef keurt een expres verkeerd beeld goed")
+            if list(meet(f)) != [goed, R["hoogte_pct"], R["beeldreden"], R["vrij"], R["huid"]]:
+                R["fout"].append("beeld staat na de tegenproef niet terug")
             R["knie"], p, R["knie_xy"] = wijs((11, 0, 26))
             if R["knie"] != "Sample character":
                 R["fout"].append(f"een klik op de knie raakt {R['knie']}")
@@ -116,6 +202,10 @@ def binnen(kaart, uit):
 
 def buiten():
     versie = (sys.argv[1:] or ["5.3"])[0]
+    mis = droog()
+    if mis or versie == "droog":
+        print(mis or "GOED: het oordeel over het beeld klopt")
+        return 1 if mis else 0
     vol = {"4.2": "4.2.23", "5.3": "5.3.0"}.get(versie)
     if vol is None:
         print("FOUT: kies 5.3 of 4.2")
