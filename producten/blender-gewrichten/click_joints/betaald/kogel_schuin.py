@@ -30,6 +30,8 @@ KOGEL_DEEL = 0.3               # kogel minstens dit deel van de smalste breedte 
 SPLEET_MAX = 1.8               # de spleet loopt hooguit zo veel keer verder dan de gewone kraag
 HOOGSTE = 5                    # hooguit zo veel plekken echt proberen, elke snede kost seconden
 
+STRALEN = tuple(Vector(r).normalized() for r in ((1, 1, 1), (-0.7, 0.1, -0.7), (0.13, -0.98, 0.17)))
+
 
 @contextmanager
 def naad_in_vlak(aan=True, bol=None, wijd=False):
@@ -39,7 +41,7 @@ def naad_in_vlak(aan=True, bol=None, wijd=False):
     bol: lijstje dat de laatste straal van de bolnaad plus speling krijgt (een_lid_diep.BOL). wijd: de spleet
     tot door de huid laten lopen (spleet_straal). Alleen bij de heup; bij de schouder sneed dat een hap uit de flank."""
     from . import een_lid_diep
-    oud = maatmod.zet_naad, gewricht.kraag_profielen
+    oud = maatmod.zet_naad, gewricht.kraag_profielen, passing.binnen
 
     def zet_naad(maat, bvh, frame, u):
         straal = passing.grootste_straal(bvh, frame, (maat["midden_z"],))
@@ -55,16 +57,23 @@ def naad_in_vlak(aan=True, bol=None, wijd=False):
                 bol[0] = (maat["naad_r"] + maat["s"], None)
         maat["onder_z"] = min(maat["onder_z"], maat["midden_z"] - maat["naad_r"] - 0.4 * maat["r"])
         return maat
+    def binnen(bvh, p):
+        # De kern kijkt alleen naar de normaal van de dichtstbijzijnde plek. Bij een scherpe rand is dat soms het verkeerde
+        # vlak: na de linkerheup leek een punt midden in de romp erbuiten te liggen, en dan kreeg de rechterheup een
+        # andere kogel dan links (GEZIEN, MakeHuman 200 mm). Drie stralen die alle drie "binnen" zeggen gaan voor.
+        from .rig import _snijpunten
+        return oud[2](bvh, p) or all(_snijpunten(bvh, p, r) % 2 for r in STRALEN)
+
     def kraag_profielen(maat, groot, *a):
         if "kraag_r" in maat and bol is not None and bol[0] is not None:
             maat = dict(maat, kraag_r=max(maat["kraag_r"], bol[0][0] - maat["s"]))
         return oud[1](maat, groot, *a)
     if aan:
-        maatmod.zet_naad, gewricht.kraag_profielen = zet_naad, kraag_profielen
+        maatmod.zet_naad, gewricht.kraag_profielen, passing.binnen = zet_naad, kraag_profielen, binnen
     try:
         yield
     finally:
-        maatmod.zet_naad, gewricht.kraag_profielen = oud
+        maatmod.zet_naad, gewricht.kraag_profielen, passing.binnen = oud
 
 
 def spleet_straal(maat, bvh, frame, helft, n=48):
