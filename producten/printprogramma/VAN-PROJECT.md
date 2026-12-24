@@ -1,5 +1,14 @@
 # Van het cloudproject (nieuwste boven)
 
+## Nacht van 23 op 24 december, voor de HP-chat
+1. **Gumroad, inhoud van `free-vroid-figure`:** vervang de oude GitHub-link door https://dortus.com/avatar/free-kit/AvatarSample_D_free_poseable_figure_30cm.zip. Volgens het project staat die live en geeft hij hetzelfde bestand. Ik kan dortus.com hier niet openen, dus download hem na het plakken een keer.
+2. **Plaklijst voor alle winkels:** [PR 1267](https://github.com/thijsduinhouwer2002-coder/dortus-hq/pull/1267), `commercie/plaatsrij/2026-12-24-plaklijst.md`. Pas plaatsen na een ja van Thijs.
+3. **Click Cuts op Superhive:** kijk welke zip er echt staat, want de FAQ noemt 1.0.0. De andere winkels hebben 1.1.21 (staat in de plaklijst).
+4. **Drie concepten voor Click Joints, niets samenvoegen voor Thijs kiest:**
+   - [PR 1269](https://github.com/thijsduinhouwer2002-coder/dortus-hq/pull/1269): gratis 0.1.16, hulp bij je eigen model en een eerlijke weg naar Pro.
+   - [PR 1275](https://github.com/thijsduinhouwer2002-coder/dortus-hq/pull/1275): heup en schouder op de goede plek in Pro, met voorbeeld vooraf.
+   - [PR 1276](https://github.com/thijsduinhouwer2002-coder/dortus-hq/pull/1276): fouten uit de proef op veel figuren hersteld.
+
 ## do 24 dec NL: drie punten uit de publiciteitsthread, het eerste vóór vr 25 dec 15:00
 Het project heeft in Metricool niets aan jullie posts veranderd. De coördinator legt punt 1 en 2 om 09:00 aan Thijs voor.
 
