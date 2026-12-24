@@ -41,12 +41,12 @@ Helemaal uitgeschreven in [het script van het eerste uur](script-eerste-uur.md).
 
 | Minuut | Wat er gebeurt |
 |---|---|
-| 0 tot 6 | Wakker worden. Prul: "Opruimen, of wegwezen!" |
-| 6 tot 18 | Klussen voor Truus en Kaat, als jezelf: lantaarns en kippen. |
-| 18 tot 21 | Bol laat je niet binnen. Truus wel. Je snapt zelf dat je een hoed nodig hebt. |
-| 21 tot 32 | De eerste hoed: verdienen of stelen. |
-| 32 tot 42 | Als Truus bij Bol. Dan komt de echte Truus binnen. |
-| 42 tot 60 | Verstoppertje met Mina, het eerste feestje, en een vraag die je naar hoofdstuk 2 trekt. |
+| 0 tot 10 | Wakker worden. Prul: "Opruimen, of wegwezen!" Lantaarns rechtzetten voor Truus. |
+| 10 tot 12 | Bol laat je niet binnen. Truus wel. Je snapt zelf dat je een hoed nodig hebt. |
+| 12 tot 20 | De eerste hoed: verdienen of stelen. |
+| 20 tot 30 | Als Truus bij Bol. Dan komt de echte Truus binnen. |
+| 30 tot 43 | Weer als Gloop: kippen vangen voor Kaat, verstoppertje met Mina. |
+| 43 tot 60 | Een honingtaart die een herinnering losmaakt, het eerste feestje, en een vraag die je naar hoofdstuk 2 trekt. |
 
 ## Zo weet je altijd wat je moet doen
 
@@ -56,8 +56,9 @@ Helemaal uitgeschreven in [het script van het eerste uur](script-eerste-uur.md).
 
 - Linksboven: één doel van hooguit zes woorden, met een teller.
 - Aan de rand: één pijl, alleen voor dat doel. Bij geheimen geen pijl, want zoeken is daar juist leuk.
-- Rechtsboven: de dag. Hout en spijkers zie je alleen even als je iets vindt.
+- Rechtsboven: de dag. 
 - Bij Gloop: de toets die nu werkt, zoals "E: rechtzetten".
+- Onderaan: zes vakjes met wat je bij je hebt.
 
 **In het boekje staat de rest:** wie, waar, waarom, en wat diegene precies zei. Hooguit drie klussen tegelijk, en altijd één die nu kan. Kan iets nog niet, dan staat het apart: "Later: eerst de brug."
 
@@ -80,7 +81,22 @@ Die keuzes bepalen samen het einde. Zo is stelen nooit gratis.
 
 **Waarom dit beter is.** Nieuwe dingen spreiden houdt mensen vast. Zelfs in een negatieve Stardew-recensie na 55 uur staat dat het spel "continually opens up in a lot of unexpected ways" ([reviews](https://steamcommunity.com/app/413150/negativereviews/?browsefilter=toprated)). Eén hoed per 2 uur is mijn gok, dat getal komt niet uit het onderzoek.
 
-**Het zwakke punt.** Je hebt lang maar één of twee hoeden, terwijl de hoeden de grap van het spel zijn. Daarom moet Gloop zelf ook leuk zijn om te besturen. In het script staat daarvoor een nieuw idee: slokken.
+**Het zwakke punt.** Je hebt lang maar één of twee hoeden, terwijl de hoeden de grap van het spel zijn. Daarom moet Gloop zelf ook leuk zijn om te besturen. Dat doen het slokken en mengen, zie "De inventaris".
+
+## De inventaris
+
+Belangrijk voor Thijs: je moet er echt iets mee kunnen. Voorstel: **Gloops buik is de inventaris.** Wat je opslokt zie je zweven. Je begint met zes vakjes, krijgt er later meer, en hebt thuis een kist.
+
+**Met elk ding kun je minstens twee dingen.** Vier soorten gebruik:
+
+1. **Repareren**, zoals een plank op een dak.
+2. **Weggeven.** Iedereen heeft iets waar hij blij van wordt, en iets waar hij van schrikt.
+3. **Afleiden**, zoals een stok voor de hond.
+4. **Mengen:** twee dingen in je buik worden iets nieuws, zoals een plank en slijm een plakplank.
+
+Zo is er vaak meer dan één oplossing. De spullen van het eerste uur staan in [het script](script-eerste-uur.md). Voor 40 uur denk ik aan ongeveer 60 spullen en 40 mengsels, dat is een gok.
+
+**Het gevaar:** een inventaris wordt snel een verzamelklus. Daarom nooit 40 keer hetzelfde vragen, en niks laten kapotgaan.
 
 ## Elke dag en nacht
 
@@ -121,9 +137,10 @@ Dit is een **gok met een rekenregel**, geen meting: een uur met alleen nieuwe di
 
 ## Wat er al vaststaat, en wat nog open is
 
-**Gekozen door Thijs:** Gloop was de burgemeester, het einde met de hoge hoed, ongeveer 40 uur, en één blijvende hoed per hoofdstuk.
+**Gekozen door Thijs:** Gloop was de burgemeester, het einde met de hoge hoed, ongeveer 40 uur, één blijvende hoed per hoofdstuk, en een inventaris waar je echt iets mee doet.
 
 **Nog open:**
 
-1. **Kan Gloop dingen opslokken en uitspugen?** Advies: ja. Dit maakt het eerste uur leuk zonder hoeden.
-2. **Waar mag je van hoed wisselen?** Advies: alleen thuis bij de kapstok, anders komt het gewissel terug.
+1. **Is Gloops buik de inventaris, of een gewone rugzak?** Advies: de buik. Dat past alleen bij dit spel, en maakt klussen grappig.
+2. **Eerste hoed rond minuut 20?** Advies: ja. Eerder is hij niks waard, later duurt de grap te lang.
+3. **Waar mag je van hoed wisselen?** Advies: alleen thuis bij de kapstok, anders komt het gewissel terug.
