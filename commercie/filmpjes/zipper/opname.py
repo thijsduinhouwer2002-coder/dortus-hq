@@ -50,14 +50,17 @@ def schuif_open(duur=2.4):
         open_waarde(1.0)
         rits().update_tag()
         return
-    x0 = z[0] + 45
-    yield from naar(x0, q[1], .5)
+    x0 = z[0] + 12 + (z[2] - 40) * open_waarde()                     # pak de schuif waar hij staat: eerst dicht, dan open
+    yield from naar(x0, q[1] , .5)
     yield .15
     xknop(1, True)
     film["kliks"].append(round(tijd(), 3))
     deel("sleep begin")
     yield .1
-    yield glij(z[0] + z[2] - 12, q[1], duur, boog=0)
+    yield glij(z[0] + 8, q[1], .9, boog=0)
+    yield .25
+    deel("weer open")
+    yield glij(z[0] + z[2] - 8, q[1], duur, boog=0)
     yield .2
     xknop(1, False)
     deel("sleep eind")
@@ -95,7 +98,7 @@ def verloop():
     if VOL == "SOLID":
         sp.shading.color_type = "MATERIAL"
         ob.active_material.diffuse_color = (.96, .54, .02, 1) if WAT == "banaan" else (.08, .25, .05, 1)
-    sp.overlay.show_outline_selected = WAT == "banaan"
+    sp.overlay.show_outline_selected = False           # de oranje rand valt over de tandjes
     s.render.fps = 30
     s.frame_end = 120
     st = s.zipper_anything
@@ -103,9 +106,9 @@ def verloop():
     st.inside_color = (.93, .70, .33, 1) if WAT == "banaan" else (.80, .05, .04, 1)
     st.lining_color = (.90, .70, .30, 1) if WAT == "banaan" else (.80, .88, .62, 1)
     if WAT == "banaan":
-        zet_weergave(Quaternion((0, 0, 1), .34) @ Quaternion((1, 0, 0), math.radians(84)), Vector((0, .3, 1.55)), 7.6)
+        zet_weergave(Quaternion((0, 0, 1), .34) @ Quaternion((1, 0, 0), math.radians(84)), Vector((0, .3, 1.55)), 5.9)
     else:
-        zet_weergave(Quaternion((0, 0, 1), .10) @ Quaternion((1, 0, 0), math.radians(74)), Vector((0, 0, 1.0)), 6.6)
+        zet_weergave(Quaternion((0, 0, 1), .10) @ Quaternion((1, 0, 0), math.radians(74)), Vector((0, 0, 1.0)), 5.0)
     yield .5
     for _ in range(14):
         teken()
@@ -165,14 +168,14 @@ def verloop():
     else:
         yield from druk("Draw Zipper", vak=rect("UI"))
         yield .3
-        # een slinger over de schil, van linksboven naar rechtsonder
+        # een glimlach over de schil
         from mathutils.bvhtree import BVHTree
         boom = BVHTree.FromPolygons([v_.co for v_ in ob.data.vertices], [tuple(p.vertices) for p in ob.data.polygons])
         plek = []
         for i in range(61):
             t = i / 60
             x = -.95 + 1.9 * t
-            z = .42 * math.sin(t * 2 * math.pi) + .10
+            z = .42 * (x / .95) ** 2 - .28
             h = boom.ray_cast(Vector((x, -5, z)), Vector((0, 1, 0)))
             plek.append(scherm_punt(tuple(h[0] + ob.location)))
         yield from naar(*plek[0], .6)
