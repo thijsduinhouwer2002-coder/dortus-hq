@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D78-20261224T043450",
+   "namespace": "dortus",
+   "value": "YouTube weigert het teken groter-dan in beschrijvingen; controleer oude teksten op beloften en op versie voor plaatsen",
+   "tags": [
+    "D78"
+   ],
+   "createdAt": 1798086891090,
+   "updatedAt": 1798086891090
+  }
+ ]
+}

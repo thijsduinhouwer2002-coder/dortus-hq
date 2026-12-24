@@ -1,0 +1,21 @@
+diff --git a/ja/click-joints/free/index.html b/ja/click-joints/free/index.html
+index f2d1bd0f804ca820ba1b1ca403ac37e0c49c4c3f..582de06422130fa80fca6d168f90f5d947715242 100644
+--- a/ja/click-joints/free/index.html
++++ b/ja/click-joints/free/index.html
+@@ -99,14 +99,14 @@
+ 
+           <h2 id="stuck">うまくいかないとき</h2>
+           <ul>
+-            <li><strong>2つ目のひざで「Too close ...」や「Too thin ...」と出た：</strong>手順6から8をもう一度行います。<strong>Exploded view</strong> がもうオフなら、手順6は飛ばしてください。</li>
++            <li><strong>2つ目のひざで「Too close ...」や「Too thin ...」と出た：</strong>まだ何も切られていません。<strong>Exploded view</strong> をオフにします。<strong>Bend</strong>（ベンド）を動かした場合は、0に戻します。そのあと胸（2）をクリックし、もう片方のひざ（3）に3Dカーソルを置き直してから、<strong>Place joint</strong> をクリックします。</li>
+             <li><strong>ちがう場所で切れてしまった：</strong>すぐに <strong>Ctrl + Z</strong> で元に戻し、3Dカーソルを置き直します。メッセージが出て何も切られなかったときは、元に戻す必要はありません。</li>
+             <li><strong>それ以外：</strong>どこで止まったかを教えてください。<a href="/click-joints/feedback/?utm_source=ja-gratis-hulp" hreflang="en" data-umami-event="naar-feedback" data-umami-event-pagina="ja-gratis-hulp">質問は1つ、クリック1回</a>です（英語のページ）。</li>
+           </ul>
+           <p>うまくいったら、<a href="https://extensions.blender.org/add-ons/click-joints/reviews/new/" data-umami-event="beoordeel-extensions" data-umami-event-pagina="ja-gratis-hulp" data-umami-event-plek="na-stappen">Blender Extensions で率直な評価</a>をお聞かせください。これから試す方の参考になります。</p>
+ 
+           <h2 id="own">次は、自分のキャラクターで</h2>
+-          <p>ファイルのコピーを保存してから、キャラクターの高さを約30 cmにし、<strong>Check mesh</strong> をクリックします。メッシュが閉じていない（not watertight）と出たら、<strong>Make watertight</strong> をクリックします。あとは関節ごとに同じ流れです。3Dカーソルを置く、<strong>Place joint</strong>、<strong>Exploded view</strong> をオフ、次に切るパーツをクリック。フィギュア全体をプリントする前に、関節を1か所だけプリントして、はめ合いを確認してください。</p>
++          <p>ファイルのコピーを保存してから、キャラクターの高さを約30 cmにし、<strong>Check mesh</strong> をクリックします。メッシュが閉じていない（not watertight）と出たら、<strong>Make watertight</strong> をクリックします。あとは関節ごとに同じ流れです。3Dカーソルを置く、<strong>Place joint</strong>、<strong>Exploded view</strong> をオフ、次に切るパーツをクリック。<strong>Bend</strong> を動かした場合は、次の3Dカーソルを置く前に0に戻します。フィギュア全体をプリントする前に、関節を1か所だけプリントして、はめ合いを確認してください。</p>
+           <ul>
+             <li><strong>VRoidのキャラクターを使う方：</strong>VRMの書き出しから大きさの合わせ方までは、<a href="/ja/avatar/gids/vroid-figure-3d-print/" data-umami-event="naar-vroid-figuur-gids" data-umami-event-pagina="ja-gratis-hulp">VRoidアバターをフィギュアにして3Dプリントする方法</a>にまとめました。</li>
+             <li><strong>3Dモデルがまだない方：</strong><a href="/ja/click-joints/vroid/" data-umami-event="naar-vroid-gids" data-umami-event-pagina="ja-gratis-hulp" data-umami-event-plek="eigen-figuur">無料のVRoid Studioでキャラクターを作るところから</a>始められます。</li>
