@@ -1,40 +1,35 @@
-# E18: tweede gewricht naast de plek door Exploded view (24 dec, 02:25)
+# E18: tweede gewricht en Exploded view, herstel in gratis 0.1.15 (24 dec, 03:50)
 
-**Uitslag: het vermoeden klopt in de code, maar is nog niet in Blender gemeten.** Onze uitleg /free/ en de hulp in 0.1.15 leiden mensen er goed omheen (stap 6). Advies: 0.1.15 op 29 dec ongewijzigd uitbrengen, de zin op de site aanvullen, en de patch meenemen in 0.1.16. Eerst de proef draaien.
+**Uitslag: fout bewezen, herstel zit in `concept-0115-c`, beide zips gebouwd. De nieuwe eindproef moet de hoofdchat nog draaien.** Mijn eerdere advies (wachten op 0.1.16) is vervallen: ik verwachtte een verkeerd geplaatst gewricht, het is een weigering bij gewricht 2.
 
-## 1. De code (GEZIEN)
-- `gewricht.py` is byte voor byte gelijk in 0.1.14, in 0.1.15-b en op main. PR 1269 wijzigt het bestand wel, maar niet dit stuk. De fout zit dus in alle vier.
-- Place joint rekent het model terug naar de echte plek (`uit_elkaar.echte_matrix`), maar leest cursor en kijkrichting zoals ze in beeld staan (`as_en_punt`).
-- **Volgorde die misgaat:** knie 1, Place joint (Exploded view staat standaard aan, deel B schuift 1,5 keer de kogel langs de as) > B aanklikken, bij een knie is dat het hele bovenlijf > cursor op knie 2 zoals je hem ziet > Place joint.
-- **Gaat goed:** Exploded view uit voordat je de cursor zet, of verder snijden aan deel A (dat schuift niet).
-- **Tweede weg, nieuw:** staat Bend niet op 0, dan is B in beeld gedraaid en gaat het ook mis met Exploded view uit.
-- Berekend voor de voorbeeldfiguur (GOK tot de proef): kogel 7,5 tot 9 mm, dus 11 tot 13,5 mm te hoog. Die plek ligt precies op de huid van het bovenbeen: waarschijnlijk komt er zonder waarschuwing een gewricht in het bovenbeen. Bij een elleboog ligt de plek boven de arm: waarschijnlijk een weigering.
-- **Pro (alleen gemeld):** zelfde fout bij Place joint, de knoppen per lichaamsdeel en Place hinge (`scharnier.assen` leest de cursor ook rauw). Figure from rig niet: die geeft de echte plek van het bot door.
+## Gemeten door de hoofdchat (GEZIEN, 4.2.23 en 5.3.0 gelijk; logs in Temp/e18-b_1s7rva)
+| Geval | 0.1.15-b | met patch |
+|---|---|---|
+| knie 2 of elleboog, Exploded uit | goed | goed, zelfde plek |
+| knie 2, Exploded aan | geweigerd: "Too close to another joint" | goed, 0,00 mm ernaast |
+| elleboog, Exploded aan | geweigerd: "Too thin here" | goed, 0,00 mm ernaast |
+| knie 2, Bend 15, Exploded aan of uit | geweigerd: "Too thin here" | goed, 0,08 mm ernaast |
+| script met echte plek (zo werkt Figure from rig) | goed | goed |
+| cursor gezet, dan pas Exploded uit | geweigerd | geweigerd |
 
-## 2. De proef (staat klaar, niet gedraaid; de droge proef is goed)
-`python C:/Users/thijs/Projects/dortus-hq/organisatie/codex/team/rollen-2112/e18-exploded-proef.py`
-Acht gevallen, in 4.2 en 5.3, met de zip zoals hij is en met de patch. Per geval: mm naast de plek, hoogte van de kogel, dicht, heel. Code 0 = de fout is er nu en is weg met de patch. Neemt het Blender-slot en stopt als er al een Blender draait. Duur niet gemeten; grens 15 minuten per start, vier starts.
+Alle delen dicht en heel. In Pro zit dezelfde fout bij Place joint, de knoppen per lichaamsdeel en Place hinge (uit de code gelezen, daar niets gewijzigd).
 
-## 3. Herstelling: `e18-exploded.patch` (niet toegepast; toets: dezelfde proef, NU fout, HERSTELD goed)
-- Alleen `gewricht.py`. Klik je op de knop, dan rekent Place joint cursor en kijkrichting terug met dezelfde verschuiving als het deel. Dekt ook Bend. Past op 0.1.15-b, main en PR 1269 (GEZIEN, git apply --check).
-- Scripts en Figure from rig roepen de knop aan zonder klik en houden hun gedrag. Dat is nodig: altijd terugrekenen zou Figure from rig en `e2e/toetsen_uit_elkaar.py` breken, want die geven de echte plek.
-- Lost niet op: cursor zetten met Exploded view aan en het daarna pas uitzetten. Je ziet de cursor dan wel naast het been staan.
-- **Nu meenemen of niet:** dan moet `bouw_zip.py` een derde bestand toelaten, klopt "The joints, the fit and the export are the same as in 0.1.14" niet meer, en moeten schermproef en keuring opnieuw. De echte klik is zonder scherm niet te toetsen. Winst op 29 dec is klein: hulp en paneel zeggen al "Turn off Exploded view". **Dus 0.1.16.** Anders alleen als de proef ook met Exploded view uit een fout toont.
-- Voor de volgende Pro vanaf main: `kogel_huid.py` erft de herstelling, Place hinge en de knoppen per lichaamsdeel niet. Apart toetsen.
+## Wat er in concept c anders is dan in b
+- `gewricht.py`: 0.1.14 plus precies `e18-exploded.patch` (toets vergelijkt regel voor regel). Verder geen rekencode.
+- `paneel.py`: hulp stap 6 ("The body floats up to show the ball ..."), stap 8 ("where you see it now"), de regel bij weigering en de tip na het eerste gewricht. Nog steeds negen stappen en 43 regels.
+- CHANGELOG en release notes: nieuw blok "Fixed". Sha's in `d47-zips.json`.
+- Toetsen: `toets_zonder_blender.py` 43 (was 40, GEZIEN goed). `toets_0115.py`: beide zips, nieuw schermdeel met Exploded view aan via de echte knop, en de acht gevallen hierboven. Geen controle weg of ruimer. Wel nieuwe verwachte tekst voor de tip, en 30 in plaats van 15 minuten tijd, want er zijn meer sneden.
 
-## 4. De uitleg
-| Pagina (live gelezen 24 dec) | Oordeel |
-|---|---|
-| /click-joints/free/, /docs/, /vroid/ | goed: Exploded view uit voor het volgende gewricht. Bend ontbreekt |
-| Japans: /ja/click-joints/docs/ | goed, noemt ook Bend |
-| Japans: d57-japans.patch (/free/) | goed: stap 6. Bend ontbreekt |
-| Japans: /ja/click-joints/vroid/ | **leidt nu langs de fout** ("herhaal per gewricht"); d57-gidsen.patch lost dat op, d57-japans.patch alleen niet |
-| /ko/avatar/, /zh-hans/avatar/, /zh-hant/avatar/ | **leiden langs de fout**: "een voor een", zonder Exploded view |
+## Cursor gezet, dan pas Exploded view uit: wordt dat uitgelegd?
+De melding zelf niet: "Too close to another joint (keep 35 mm apart)" noemt de oorzaak niet. Er wordt niets gesneden. Nieuw in c: de tip bovenin blijft staan en eindigt op "Then set the 3D cursor.", en de hulp zegt "Always set the 3D cursor after you use Exploded view or Bend, not before." De tip verschijnt alleen bij het tweede gewricht. Voor 0.1.16: de oorzaak in de melding zelf.
 
-Vervangzin onder "Stuck?" op /free/ (concept, eerst keuren):
-> **Made a cut in the wrong place?** Press **Ctrl + Z** immediately. Turn off *Exploded view* and set *Bend* to 0, then set the 3D cursor again. Do not undo a refused cut.
-
-Japans (concept, eerst keuren):
-> **ちがう場所で切れてしまった：**すぐに **Ctrl + Z** で元に戻します。**Exploded view** をオフ、**Bend** を0にしてから、3Dカーソルを置き直します。メッセージが出て何も切られなかったときは、元に戻す必要はありません。
-
-Koreaans en Chinees: zet achter "een voor een" de zin "Before the next joint, turn off Exploded view and click the part you want to cut", vertaald en gekeurd.
+## Zinnen voor de uitleg (concept, eerst keuren; Japans, Koreaans en Chinees door een taalkeurder)
+Stap 6 "zet Exploded view uit" blijft op de site: goed voor elke versie. /docs/ en /vroid/ niet wijzigen, want Pro heeft het nog nodig.
+- **/free/, "Too close or too thin", mag nu:** Nothing was cut. In version 0.1.14 or older, turn off *Exploded view* and set *Bend* to 0. In every version: click the chest, set the 3D cursor on the knee where you see it now, and click *Place joint*.
+- **/free/, achter stap 6, pas na de uitgave:** From version 0.1.15 you can leave it on.
+- **Japans, zelfde regel:** まだ何も切られていません。バージョン0.1.14以前では、Exploded view をオフ、Bend を0にします。そのあと胸をクリックし、今見えているひざに3Dカーソルを置き直してから、Place joint をクリックします。
+- **Japans, achter stap 6, pas na de uitgave:** バージョン0.1.15からは、オンのままでも大丈夫です。
+- **/ko/avatar/, mag nu:** 다음 관절을 넣기 전에 자르려는 파트를 클릭하세요. 버전 0.1.14 이하에서는 먼저 Exploded view를 끄세요.
+- **/zh-hans/avatar/, mag nu:** 放下一个关节之前，先点选要切的部件。0.1.14 及更早版本请先关闭 Exploded view。
+- **/zh-hant/avatar/, mag nu:** 放下一個關節之前，先點選要切的部件。0.1.14 及更早版本請先關閉 Exploded view。
+- /ja/click-joints/vroid/ wordt goed met `d57-gidsen.patch`.

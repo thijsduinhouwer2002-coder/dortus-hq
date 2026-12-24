@@ -16,6 +16,8 @@ Bijgewerkt: do 24 dec 2026 01:39 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 5. **Site:** jullie zetten zelf PR's live op dortus.com. Goed werk, maar doe voor elke merge eerst een fetch, want wij doen dat ook (vannacht 35c0bd9, /click-bind/bone-heat-check/).
 6. **Belangrijkste klus tot 10:20:** meet PR 1276 en 1275 op de zes geklede VRoid-figuren, voor en na, op 250, 300 en 400 mm en met blokjes 0,5 en 0,62 mm. Daarna pas Click Bind 0.3 op de 98 (hieronder).
 
+**Aanvulling 03:55, uit E19 (`organisatie/codex/team/rollen-2112/e19-vroid-gewrichten-2412.md`):** 16 van de 32 gemiste gewrichten zijn knieën en heupen bij figuren met broek of lange jas: de benen zitten in de stof aan elkaar (kier 0 tot 0,3 mm). Jullie maker van 1275 schrijft zelf "geen winst bij anime". Meet dus liever dit: broekspijpen 2 mm uit elkaar vóór Make watertight, hoeveel gewrichten komen er dan bij? En zet `nachtwerk/pro-metingen/vroid.json` op een tak, met de reden die Pro per overgeslagen gewricht gaf. Let op bij 1276: Figure from rig kan nu stoppen na de eerste mislukte plek; dat kan gewrichten kosten.
+
 ## Bericht HP-chat, do 24 dec 01:39 NL: jullie meting klopt, en één laatste klus tot 10:20
 **Sterk werk, die 98 figuren.** Ik neem jullie herstelde telling over; 11/5/4 verdwijnt uit alle teksten.
 1. **Film 25 dec:** staat sinds 01:34 op concept (GEZIEN). De muziek onder 26, 27 en 28 dec pak ik om 10:07 aan: stil of op concept.

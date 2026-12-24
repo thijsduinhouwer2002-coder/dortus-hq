@@ -1,0 +1,87 @@
+diff --git a/click-bind/bone-heat-check/index.html b/click-bind/bone-heat-check/index.html
+index 1f6b664..3094c35 100644
+--- a/click-bind/bone-heat-check/index.html
++++ b/click-bind/bone-heat-check/index.html
+@@ -12,12 +12,15 @@
+   <link rel="alternate icon" href="/assets/app-icon.png" />
+   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+   <link rel="canonical" href="https://dortus.com/click-bind/bone-heat-check/" />
+-  <meta property="og:title" content="Free Bone Heat Weighting check for your Blender mesh" />
++  <meta property="og:title" content="Why does Bone Heat Weighting fail? Drop your mesh and see" />
+   <meta property="og:description" content="Drop your .glb, .obj or .stl and see which parts can make Automatic Weights fail in Blender, with the free fixes in order. Your file is not uploaded." />
+   <meta property="og:type" content="website" />
+   <meta property="og:url" content="https://dortus.com/click-bind/bone-heat-check/" />
+   <meta property="og:site_name" content="Dortus" />
+-  <meta property="og:image" content="https://dortus.com/click-bind/media/og-1200.jpg" />
++  <meta property="og:image" content="https://dortus.com/click-bind/bone-heat-check/og-bone-check.jpg" />
++  <meta property="og:image:width" content="1200" />
++  <meta property="og:image:height" content="630" />
++  <meta property="og:image:alt" content="A character drawn as points. The parts that cannot see their nearest bone are orange." />
+   <meta name="twitter:card" content="summary_large_image" />
+   <link rel="stylesheet" href="/styles.css" />
+   <link rel="stylesheet" href="pagina.css" />
+@@ -59,6 +62,7 @@
+             <strong>Drop a .glb, .obj or .stl here</strong>
+             <span>or click to choose a file. It stays on your computer: your file is not uploaded.</span>
+           </label>
++          <p>No file at hand? <button type="button" id="proef" class="proef">Try it with a sample knight</button> <span class="small">(176 KB, by <a href="https://kaylousberg.itch.io/kaykit-adventurers" rel="noopener">KayKit</a>, CC0). In Blender 5.3 it gave the error until we merged its doubled points.</span></p>
+           <p>How to make the file: in Blender, select the mesh and its armature and choose File &gt; Export &gt; glTF 2.0. Under Include, tick Selected Objects.</p>
+           <p id="stand" role="status" aria-live="polite"></p>
+ 
+diff --git a/click-bind/bone-heat-check/pagina.css b/click-bind/bone-heat-check/pagina.css
+index 69a0585..c40507e 100644
+--- a/click-bind/bone-heat-check/pagina.css
++++ b/click-bind/bone-heat-check/pagina.css
+@@ -16,3 +16,6 @@
+ .bhc #stappen > li { margin: 0 0 1.3rem; }
+ .bhc #stappen strong { display: block; color: var(--ink); }
+ .bhc #stappen ul { margin: 0.5rem 0 0; }
++.bhc .proef { padding: 0.45rem 0.9rem; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--paper-2); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
++.bhc .proef:hover { border-color: var(--ink); }
++.bhc .proef:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+diff --git a/click-bind/bone-heat-check/pagina.js b/click-bind/bone-heat-check/pagina.js
+index 4ca0acd..17fb837 100644
+--- a/click-bind/bone-heat-check/pagina.js
++++ b/click-bind/bone-heat-check/pagina.js
+@@ -20,7 +20,7 @@
+     w.onerror = (e) => { e.preventDefault(); w.terminate(); gestart ? klaar({ fout: "The check stopped halfway, probably because the model is too heavy for this browser. Export only the mesh that fails." }) : hier(); };
+     w.postMessage({ naam, buf });
+   }
+-  async function pak(f) {
++  async function pak(f, proef) {
+     if (!f) return;
+     const nr = ++beurt, obj = /\.obj$/i.test(f.name);
+     $("uit").hidden = true;
+@@ -33,7 +33,7 @@
+       if (nr !== beurt) return;
+       if (a.fout) return zeg(a.fout, true);
+       laatste = a.uit;
+-      $("eigen").checked = laatste.uitBlender; // Blenders export knipt naden open, dus dan telt de telling na samenvoegen
++      $("eigen").checked = laatste.uitBlender && !proef; // Blenders export knipt naden open, dus dan telt de telling na samenvoegen
+       $("eigenrij").hidden = !(laatste.soort === "glb" && laatste.stukken.some((s) => s.dubbel));
+       const v = toon();
+       $("uit").hidden = false;
+@@ -41,7 +41,7 @@
+       $("kop").focus({ preventScroll: true }); // zo leest een schermlezer de uitslag voor
+       $("kop").scrollIntoView({ block: "start" });
+       // alleen soort bestand en ja of nee, nooit de naam of iets uit het model
+-      if (window.umami) window.umami.track("bone-heat-check-klaar", { soort: laatste.soort, botten: laatste.rig ? "ja" : "nee", verborgen: v.rauw ? "ja" : "nee", nasamenvoegen: v.gelast ? "ja" : "nee" });
++      if (window.umami) window.umami.track(proef ? "bone-heat-check-proef" : "bone-heat-check-klaar", { soort: laatste.soort, botten: laatste.rig ? "ja" : "nee", verborgen: v.rauw ? "ja" : "nee", nasamenvoegen: v.gelast ? "ja" : "nee" });
+     });
+   }
+   function toon() {
+@@ -83,6 +83,14 @@
+     });
+   }
+   $("kies").addEventListener("change", (e) => { pak(e.target.files[0]); e.target.value = ""; });
++  $("proef").addEventListener("click", async () => {
++    zeg("Loading the sample ...");
++    try {
++      const r = await fetch("sample-knight.glb");
++      if (!r.ok) throw 0;
++      pak(new File([await r.blob()], "sample-knight.glb"), true);
++    } catch (e) { zeg("The sample could not be loaded. Try again, or drop your own file.", true); }
++  });
+   $("eigen").addEventListener("change", toon);
+   ["dragover", "dragleave", "drop"].forEach((t) => window.addEventListener(t, (e) => {
+     e.preventDefault();
