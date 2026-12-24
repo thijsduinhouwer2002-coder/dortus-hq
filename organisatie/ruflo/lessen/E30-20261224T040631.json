@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E30-20261224T040631",
+   "namespace": "dortus",
+   "value": "Laat het echte paneel met een nagemaakte layout tekenen na elke melding: zo vind je knoppen die een melding noemt maar die er niet staan",
+   "tags": [
+    "E30"
+   ],
+   "createdAt": 1798085192665,
+   "updatedAt": 1798085192665
+  }
+ ]
+}

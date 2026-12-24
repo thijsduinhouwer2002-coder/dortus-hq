@@ -1,0 +1,36 @@
+diff --git a/meters/bronnen.py b/meters/bronnen.py
+index cda48c1..c431834 100644
+--- a/meters/bronnen.py
++++ b/meters/bronnen.py
+@@ -114,6 +114,8 @@ BRONNEN = {
+     "yt-lang-figuur": ("YouTube, lange film eigen actiefiguur, robot (eind dec)", "dortus"),
+     "dortus-cj-yours": ("Click Joints-pagina: koopknop onder Will it work on your character (23 dec)", "dortus"),
+     "yt-lang-vroid": ("YouTube, lange VRoid-film zonder stem (24 dec 13:30)", "dortus"),
++    "dortus-cj-try": ("dortus.com/click-joints/try, proefpagina met robot, Pro- en Studio-knop (24 dec)", "gumroad"),
++    "dortus-kerst-try": ("Kortingsregel op /click-joints/try/ van dortus.com, rechtstreeks naar Gumroad (24 dec)", "gumroad"),
+     "yt-fab-robot": ("YouTube Short Robot, hero or henchman (24 dec 20:00)", "dortus"),
+     "yt-schaal-2412": ("YouTube Short Schaal, link naar dortus.com/yt (24 dec)", "dortus"),
+     "yt-arm-2612": ("YouTube Short Arm, link naar dortus.com/yt (26 dec)", "dortus"),
+@@ -142,6 +144,13 @@ KNOPPEN = {
+     "hulp-pro-rig": ("Hulppagina gratis: See what Pro does with a rig (23 dec)", False),
+     "hulp-naar-pro": ("Hulppagina gratis: See what Pro does differently (23 dec)", False),
+     "docs-naar-gids": ("Docs: eerste scherm naar de 4 stappen (11 dec)", False),
++    # proefpagina dortus.com/click-joints/try/ (24 dec); stopgrens in rollen-2112/keuring-proefpagina-2412.md, deel 4
++    "naar-proef": ("Click Joints-pagina: Try it here, onder de film (24 dec)", False),
++    "proef-start": ("Proefpagina: robot aangeraakt en laden begonnen (een keer per bezoek)", False),
++    "proef-gewricht": ("Proefpagina: gewricht geplaatst met een tik (elk gewricht een keer per bezoek)", False),
++    "proef-alles": ("Proefpagina: Add all 9 joints", False),
++    "proef-fout": ("Proefpagina: robot laden mislukt", False),
++    "naar-click-joints": ("Naar de Click Joints-pagina (voorpagina, Click Bind en proefpagina samen)", False),
+     "pro-demo-mail": ("Mail voor een Pro demo (11 dec)", False),
+     "print-foto-mail": ("Mail met een printfoto (11 dec)", False),
+     "beoordeel-extensions": ("Beoordeel op Extensions", False),
+@@ -155,7 +164,7 @@ KNOPPEN = {
+     "feedback-anders": ("Vraag gratis: iets anders", False),
+     "feedback-tekst": ("Vraag gratis: tekst verstuurd (tekst zelf alleen in Amami, niet in de repo)", False),
+ }
+-PLEKKEN = {"docs-gif": "docs-gif", "already-free": "dortus-already-free", "onder-download": "dortus-free-kit-top", "yours": "dortus-cj-yours"}
++PLEKKEN = {"docs-gif": "docs-gif", "already-free": "dortus-already-free", "onder-download": "dortus-free-kit-top", "yours": "dortus-cj-yours", "demo": "dortus-cj-try"}
+ CSV = os.path.join(HIER, "bronnen.csv")
+ MD = os.path.join(HIER, "bronnen.md")
+ VERKOPEN = os.path.join(REPO, "organisatie", "meten", "verkopen.csv")

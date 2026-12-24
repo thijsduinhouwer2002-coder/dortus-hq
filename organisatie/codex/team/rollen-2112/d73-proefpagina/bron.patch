@@ -1,0 +1,559 @@
+diff --git a/producten/click-joints-proef/README.md b/producten/click-joints-proef/README.md
+index 2afd2c7..d6fb423 100644
+--- a/producten/click-joints-proef/README.md
++++ b/producten/click-joints-proef/README.md
+@@ -2,7 +2,7 @@
+ 
+ Voor `dortus.com/click-joints/try/`: tik op een knie of elleboog, het gewricht verschijnt, en sleep het lid. Alles draait in de browser van de bezoeker.
+ 
+-- **Robot:** onze eigen robot. De negen gewrichten, hun vorm en hun stops komen uit het Blender-bestand dat Click Joints Pro 1.2.30 maakte. Goud is wat Pro maakte. Bij de ellebogen is dat veel: Pro haalt daar de binnenkant van de onderarm weg, zodat de arm tot 140 graden kan vouwen.
++- **Robot:** onze eigen robot. De negen gewrichten, hun vorm en hun stops komen uit het Blender-bestand dat Click Joints Pro maakte. Nagemeten op 24 dec: het is de robot van `commercie/filmpjes/studio/figuur_robot.py` op 300 mm, met dezelfde assen en scharnieren als ons eigen bestand op 220 mm. Het bestand bewaart zelf geen versienummer, dus de pagina noemt er ook geen. Goud is wat Pro maakte. Bij de ellebogen is dat veel: Pro haalt daar de binnenkant van de onderarm weg, zodat de arm tot 140 graden kan vouwen.
+ - **Licht:** eerst staat er alleen een foto. Het 3D-deel en `robot.bin` komen pas binnen als iemand de robot aanraakt (of het 3D-deel al als de muis eroverheen gaat).
+ - **Eigen keuze van de pagina, niet van Pro:** de benen stoppen als de voeten elkaar raken.
+ 
+@@ -11,8 +11,9 @@ Voor `dortus.com/click-joints/try/`: tik op een knie of elleboog, het gewricht v
+ npm install
+ npm test
+ npm run build
++npm run rook
+ ```
+-Zet daarna de inhoud van `dist/` in `click-joints/try/` van de site-repo. Die pagina gebruikt daar `/dortus.css`, `/utm-door.js`, `/sale-2212.js` en een plaatje uit `/click-joints/media/`.
++`EIGEN FIGUUR` in `index.html` is de plek voor de check van je eigen figuur, onder de robot. Zet daarna de inhoud van `dist/` in `click-joints/try/` van de site-repo. Die pagina gebruikt daar `/dortus.css`, `/utm-door.js`, `/sale-2212.js` en een plaatje uit `/click-joints/media/`.
+ 
+ ## De robot opnieuw maken
+ Nodig: een `.blend` met de robot na "Figure from rig" (staat bij Thijs) en Python met `bpy`.
+diff --git a/producten/click-joints-proef/package.json b/producten/click-joints-proef/package.json
+index 092557c..6cf7140 100644
+--- a/producten/click-joints-proef/package.json
++++ b/producten/click-joints-proef/package.json
+@@ -5,7 +5,8 @@
+   "type": "module",
+   "scripts": {
+     "build": "tsc && vite build",
+-    "test": "vitest run"
++    "test": "vitest run",
++    "rook": "node rook.mjs"
+   },
+   "dependencies": {
+     "three": "^0.188.0"
+diff --git a/producten/click-joints-proef/pagina/index.html b/producten/click-joints-proef/pagina/index.html
+index 1063d7b..79cea1b 100644
+--- a/producten/click-joints-proef/pagina/index.html
++++ b/producten/click-joints-proef/pagina/index.html
+@@ -15,12 +15,14 @@
+   <link rel="preload" href="robot.webp" as="image" fetchpriority="high" />
+   <link rel="stylesheet" href="/dortus.css" />
+   <link rel="stylesheet" href="try.css" />
+-  <meta property="og:title" content="Tap a knee. Drag it. That's the joint you get." />
++  <meta property="og:title" content="Tap a knee. Drag it. See how the joint bends." />
+   <meta property="og:description" content="Bend a robot with the joints Click Joints Pro made for it, in your browser." />
+   <meta property="og:type" content="website" />
+   <meta property="og:url" content="https://dortus.com/click-joints/try/" />
+   <meta property="og:site_name" content="Dortus" />
+   <meta property="og:image" content="https://dortus.com/click-joints/try/og.jpg" />
++  <meta property="og:image:width" content="1200" />
++  <meta property="og:image:height" content="630" />
+   <meta property="og:image:alt" content="3D render of a toy robot with a bent knee and elbow. The joints are gold." />
+   <meta name="twitter:card" content="summary_large_image" />
+   <script defer src="https://analytics.amami.dev/script.js" data-website-id="15a913ac-0312-4c10-bfbb-8c7c412fcd06" data-domains="dortus.com"></script>
+@@ -39,7 +41,7 @@
+     <section id="try" aria-labelledby="kop">
+       <div class="try-text">
+         <h1 id="kop">Tap a knee. <em>Now bend it.</em></h1>
+-        <p class="lead">Do this with your own VRoid avatar or Mixamo character. Click Joints cuts it into parts with moving joints, ready to 3D print. It runs in Blender, a free 3D program for your computer. Works best when the legs don't touch.</p>
++        <p class="lead">Picture your own character on your desk, posed like this. Click Joints Pro cuts it into moving parts for 3D printing. This robot is our sample and it works well: Pro placed all 9 joints. VRoid avatars with clothes often get fewer. <a href="#eerlijk">What about mine?</a></p>
+       </div>
+       <div class="try-stage">
+         <canvas aria-hidden="true"></canvas>
+@@ -71,20 +73,22 @@
+           <a class="btn big" href="/click-joints/#install" data-umami-event="naar-gratis" data-umami-event-pagina="click-joints-try" data-umami-event-plek="demo">Try it free</a>
+         </div>
+         <p class="note sale-xmas"><a style="color:#ffd25c;font-weight:700" href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=1mHrvgaPRTHFGYM4QWZSCA%3D%3D&amp;utm_source=dortus-kerst-try&amp;utm_medium=click-joints&amp;utm_campaign=xmas30" data-umami-event="koop-gumroad-pro" data-umami-event-pagina="click-joints-try" data-umami-event-plek="xmas-30">30% off on Gumroad · Dec 22–26</a></p>
++        <p class="note">Both run in Blender, a free 3D program for your computer.</p>
+         <p class="note">Pay once, for your own figures. Selling prints? <a href="https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ%3D%3D&amp;utm_source=dortus-cj-try&amp;utm_medium=click-joints&amp;utm_campaign=studio" data-umami-event="koop-gumroad-studio" data-umami-event-pagina="click-joints-try" data-umami-event-plek="demo">Get Studio, $49</a>. 14-day money back on Gumroad, tax not included.</p>
+         <p class="note only-phone"><a href="mailto:?subject=Click%20Joints&amp;body=https%3A%2F%2Fdortus.com%2Fclick-joints%2Ftry%2F" data-umami-event="mail-link" data-umami-event-pagina="click-joints-try" data-umami-event-plek="demo">On your phone? Email yourself the link</a></p>
+         <noscript><p class="note">Bending the robot needs JavaScript. You can <a href="/click-joints/#demo-pro">watch the recording</a> instead.</p></noscript>
+       </div>
+     </section>
+ 
++    <!-- EIGEN FIGUUR -->
+     <section aria-labelledby="verschil">
+       <div class="section-head">
+         <h2 id="verschil">Free or Pro?</h2>
+-        <p>Free adds ball joints and pins, one at a time, where you put them. Pro reads your character's rig (the bones inside it), adds hinges too, and does the whole figure in one click.</p>
++        <p>Free adds ball joints and pins, one at a time, where you put them. Pro reads your character's rig (the bones inside it), adds hinges too, and tries all nine joints in one click. How many it places depends on your model.</p>
+       </div>
+       <figure class="try-avatar">
+         <img src="/click-joints/media/results/vroid-pose.jpg" width="800" height="1000" loading="lazy" alt="Render, not a print: a VRoid sample avatar as a figure, posed on its joints." />
+-        <figcaption><strong>A VRoid avatar after the same click</strong>This is a render, not a photo of a print. In this pose Pro placed 8 joints and skipped the neck.</figcaption>
++        <figcaption><strong>A VRoid avatar, posed on its joints</strong>This is a render, not a photo of a print. Pro placed 8 joints here and skipped the neck. STL files have no colour, and the eyes come out blank.</figcaption>
+       </figure>
+     </section>
+ 
+@@ -95,18 +99,19 @@
+       <div class="works">
+         <div>
+           <h3>Same joints</h3>
+-          <p>Pro 1.2.30 made these nine joints in our own 30 cm robot, in one click with the standard settings. The shapes and the stops come from that file. We made it lighter for the web and coloured everything Pro made gold.</p>
++          <p>Click Joints Pro made these nine joints in our own 30 cm robot, in one click. The shapes and the stops come from that file. We added one stop ourselves: the legs halt where the feet would touch. We made it lighter for the web and coloured everything Pro made gold.</p>
+         </div>
+         <div>
+           <h3>Your character may differ</h3>
+-          <p>Pro can skip a joint. On our VRoid sample, with clothes, it placed 9 of 9. On six other dressed VRoid avatars it placed 8, 6, 3, 3, 2 and 0. The most common reason: legs or trousers that touch each other. On our Mixamo test figure it placed 7, without the hips, and on one buyer's own model 4: both elbows and both knees. It also picks the joint type: this robot got ball joints at the hips, the VRoid sample got hinges. Check every joint before you print.</p>
++          <p>Look between the legs. A short skirt or a dress above the knee works best. With a long coat, or trousers whose legs touch, Pro usually skips the knees and hips.</p>
++          <p>In our tests one VRoid sample avatar in a skirt got all 9 joints. Six others got 8, 6, 3, 3, 2 and 0, and the neck and shoulders were often skipped too. With an earlier Pro version our own test figure with a Mixamo rig got 7, without the hips. Check every joint before you print.</p>
+         </div>
+         <div>
+           <h3>In Blender it works like this</h3>
+-          <p>You click <em>Figure from rig</em> and move a <em>Bend</em> slider instead of dragging a leg. Then you export one STL per part, the file your printer software opens. This page is a 3D preview, not a photo of a print.</p>
++          <p>You click <em>Figure from rig</em> and move a <em>Bend</em> slider instead of dragging a leg. The click can take ten minutes or more. Then you export one STL per part, the file your printer software opens. This page is a 3D preview, not a photo of a print.</p>
+         </div>
+       </div>
+-      <p class="plans-note">Want to see it in Blender itself? <a href="/click-joints/#demo-pro" data-umami-event="naar-click-joints" data-umami-event-pagina="click-joints-try" data-umami-event-plek="onder">Watch the recording</a>. Not sure about your own character? <a href="/click-joints/#pro-demo" data-umami-event="naar-pro-demo" data-umami-event-pagina="click-joints-try" data-umami-event-plek="onder">Email it to us</a> and see its joints first, free.</p>
++      <p class="plans-note">Want to see it in Blender itself? <a href="/click-joints/#demo-pro" data-umami-event="naar-click-joints" data-umami-event-pagina="click-joints-try" data-umami-event-plek="onder">Watch the recording</a>. Not sure about your own character? <a href="/click-joints/#install" data-umami-event="naar-gratis" data-umami-event-pagina="click-joints-try" data-umami-event-plek="onder">Try the free version</a> on it first: you add the joints one at a time. And if Pro doesn't work for you, you have 14 days to get your money back on Gumroad.</p>
+     </section>
+   </main>
+ 
+diff --git a/producten/click-joints-proef/pagina/try.css b/producten/click-joints-proef/pagina/try.css
+index fb39263..ad69bc0 100644
+--- a/producten/click-joints-proef/pagina/try.css
++++ b/producten/click-joints-proef/pagina/try.css
+@@ -19,6 +19,7 @@
+ .try-dot.main:hover::before { inset: 6px; }
+ .try-dot:focus-visible { outline: 3px solid var(--gold); border-radius: 50%; }
+ .try-dot.done { opacity: 0; pointer-events: none; }
++.try-dot.done:focus-visible { opacity: 1; }
+ .try-load { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); margin: 0; padding: 8px 16px; border-radius: 10px; background: #1d1426; font-weight: 600; font-size: 15px; visibility: hidden; white-space: nowrap; }
+ .loading .try-load { visibility: visible; }
+ .loading .try-dot { pointer-events: none; }
+@@ -33,6 +34,8 @@
+ .try-buttons .btn:disabled { opacity: .45; cursor: default; }
+ .try-buttons .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+ .try-buy { margin-top: 26px; }
++.try-text .lead a { color: var(--gold); }
++.works p + p { margin-top: 10px; }
+ .try-avatar { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 24px; align-items: center; margin: 24px 0 0; }
+ .try-avatar img { display: block; width: 100%; height: auto; border-radius: 16px; }
+ .try-avatar figcaption { max-width: 40ch; color: var(--ink-2); }
+diff --git a/producten/click-joints-proef/rook.mjs b/producten/click-joints-proef/rook.mjs
+new file mode 100644
+index 0000000..6b5fe1a
+--- /dev/null
++++ b/producten/click-joints-proef/rook.mjs
+@@ -0,0 +1,35 @@
++/** Rooktoets op de gebouwde bestanden: valt het 3D-deel zelf een keer weg, dan haalt de volgende tik het opnieuw op.
++ *  Draaien na `npm run build`: node rook.mjs */
++import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++import { pathToFileURL } from "node:url";
++
++const map = mkdtempSync(join(tmpdir(), "proef-"));
++const wacht = () => new Promise((klaar) => setTimeout(klaar, 100));
++const maak = () => Object.assign(new EventTarget(), { style: {}, classList: { add() {}, remove() {}, toggle() {} }, setAttribute() {}, getAttribute: () => null, append() {}, textContent: "" });
++const delen = {}, root = Object.assign(maak(), { querySelector: (q) => (delen[q] ??= maak()), querySelectorAll: () => [] });
++const geteld = [];
++globalThis.window = globalThis;
++globalThis.umami = { track: (naam) => geteld.push(naam) };
++globalThis.document = { baseURI: "https://dortus.com/click-joints/try/", querySelector: () => root, getElementsByTagName: () => [], createElement: maak };
++console.error = () => {};
++let fout = 0;
++const toets = (wat, goed) => { console.log(goed ? "goed" : "FOUT", wat); if (!goed) fout = 1; };
++try {
++  copyFileSync(new URL("dist/try.js", import.meta.url), join(map, "try.js"));
++  writeFileSync(join(map, "package.json"), '{"type":"module"}');
++  await import(pathToFileURL(join(map, "try.js")).href);
++  const foto = delen[".try-photo"], say = delen[".try-say"];
++  foto.dispatchEvent(new Event("click"));
++  await wacht();
++  toets("zonder robot-3d.js: melding dat je opnieuw kunt tikken", say.textContent === "The 3D robot didn't load. Tap it to try again.");
++  writeFileSync(join(map, "robot-3d.js"), "export const open = async () => { globalThis.geopend = true; return {}; };");
++  foto.dispatchEvent(new Event("click"));
++  await wacht();
++  toets("bestand weer bereikbaar: tweede tik laadt de robot", globalThis.geopend === true && say.textContent === "Tap a knee or elbow, then drag.");
++  toets("meten: een start, een fout", geteld.join() === "proef-start,proef-fout");
++} finally {
++  rmSync(map, { recursive: true, force: true });
++}
++process.exitCode = fout;
+diff --git a/producten/click-joints-proef/src/nep.ts b/producten/click-joints-proef/src/nep.ts
+new file mode 100644
+index 0000000..b4897dd
+--- /dev/null
++++ b/producten/click-joints-proef/src/nep.ts
+@@ -0,0 +1,30 @@
++/** Alleen voor de toetsen: net genoeg nagebootste browser om try.ts en view.ts echt te laten draaien. */
++import { readFileSync } from "node:fs";
++
++export class Nep extends EventTarget {
++  style: Record<string, string> = {};
++  hidden = false;
++  disabled = false;
++  textContent = "";
++  innerHTML = "";
++  value = "";
++  max = "";
++  clientWidth = 600;
++  clientHeight = 600;
++  parentElement: Nep | undefined;
++  attributes = new Map<string, string>();
++  classes = new Set<string>();
++  classList = { add: (c: string) => void this.classes.add(c), remove: (c: string) => void this.classes.delete(c), toggle: (c: string, on: boolean) => void (on ? this.classes.add(c) : this.classes.delete(c)) };
++  setAttribute(name: string, value: string): void { this.attributes.set(name, value); }
++  getAttribute(name: string): string | null { return this.attributes.get(name) ?? null; }
++  append(...parts: (Nep | string)[]): void { this.textContent = parts.map((p) => (typeof p === "string" ? p : p.textContent)).join(""); }
++  focus(): void { Nep.focused = this; }
++  getBoundingClientRect(): object { return { left: 0, top: 0, width: this.clientWidth, height: this.clientHeight }; }
++  get ownerDocument(): Nep { return this; }
++  setPointerCapture(): void { /* Niets nodig. */ }
++  click(detail = 0): void { this.dispatchEvent(Object.assign(new Event("click"), { detail })); }
++  static focused: Nep | undefined;
++}
++
++/** De robot van de pagina, zoals fetch hem geeft. */
++export const robotFile = (): Response => new Response(readFileSync(new URL("../pagina/robot.bin", import.meta.url)));
+diff --git a/producten/click-joints-proef/src/try.test.ts b/producten/click-joints-proef/src/try.test.ts
+new file mode 100644
+index 0000000..46db2f3
+--- /dev/null
++++ b/producten/click-joints-proef/src/try.test.ts
+@@ -0,0 +1,86 @@
++import { readFileSync } from "node:fs";
++import { beforeEach, expect, test, vi } from "vitest";
++import { Nep } from "./nep";
++import type { State } from "./view";
++
++const NAMES = ["Neck", "Left shoulder", "Left elbow", "Right shoulder", "Right elbow", "Left hip", "Left knee", "Right hip", "Right knee"];
++const open = vi.fn();
++vi.mock("./view", () => ({ open }));
++
++let parts: Record<string, Nep>, dots: Nep[], counted: [string, Record<string, string>][];
++let tell: (state: State) => void;
++const placed = new Set<number>();
++const state = (index: number): State => ({ index, degrees: 0, limit: 120, hinge: true, over: false, placed: placed.add(index).size });
++const view = {
++  place: (index: number) => tell(state(index)),
++  placeAll: () => NAMES.forEach((_, i) => tell(state(i))),
++  grab: () => true, apart: () => {}, bend: () => {}, reset: () => placed.clear(),
++};
++const settle = () => new Promise((done) => setTimeout(done, 20));
++const count = (name: string) => counted.filter(([n]) => n === name).length;
++
++beforeEach(async () => {
++  vi.resetModules();
++  vi.spyOn(console, "error").mockImplementation(() => {});
++  placed.clear();
++  counted = [];
++  dots = NAMES.map(() => new Nep());
++  parts = {};
++  const root = Object.assign(new Nep(), {
++    querySelector: (query: string) => (parts[query] ??= new Nep()),
++    querySelectorAll: () => dots,
++  });
++  parts["#try"] = root;
++  vi.stubGlobal("window", globalThis);
++  vi.stubGlobal("umami", { track: (name: string, data: Record<string, string>) => counted.push([name, data]) });
++  vi.stubGlobal("document", { baseURI: "https://dortus.com/click-joints/try/", querySelector: () => root, createElement: () => new Nep() });
++  open.mockReset();
++  open.mockImplementation(async (_canvas: unknown, _url: unknown, changed: typeof tell) => { tell = changed; return view; });
++  await import("./try");
++});
++
++test("een keer slecht bereik: tikken laadt de robot opnieuw", async () => {
++  open.mockRejectedValueOnce(new TypeError("Failed to fetch"));
++  parts[".try-photo"]!.click(1);
++  await settle();
++  expect(parts[".try-say"]!.textContent).toBe("The 3D robot didn't load. Tap it to try again.");
++  expect(count("proef-fout")).toBe(1);
++  parts[".try-photo"]!.click(1);
++  await settle();
++  expect(open).toHaveBeenCalledTimes(2);
++  expect(parts["#try"]!.classes.has("live")).toBe(true);
++  expect(parts[".try-say"]!.textContent).toBe("Tap a knee or elbow, then drag.");
++  expect(count("proef-start")).toBe(1);
++});
++
++test("meten: ook wie op de robot zelf tikt telt, elk gewricht een keer, en Add all telt niet als negen tikken", async () => {
++  parts[".try-photo"]!.click(1);
++  await settle();
++  tell(state(6));
++  tell(state(6));
++  expect(counted.filter(([n]) => n === "proef-gewricht").map(([, d]) => d.gewricht)).toEqual(["Left knee"]);
++  parts[".try-all"]!.click(1);
++  await settle();
++  expect(count("proef-alles")).toBe(1);
++  expect(count("proef-gewricht")).toBe(1);
++});
++
++test("mislukt het laden, dan telt een tik op een stip niet als gewricht", async () => {
++  open.mockRejectedValueOnce(new TypeError("Failed to fetch"));
++  dots[6]!.click();
++  await settle();
++  expect(count("proef-gewricht")).toBe(0);
++});
++
++test("toetsenbord: na Start over blijf je bij de knoppen", async () => {
++  parts[".try-all"]!.click();
++  await settle();
++  parts[".try-reset"]!.click();
++  expect(Nep.focused).toBe(parts[".try-all"]);
++});
++
++test("toetsenbord: een gebruikte stip is weer te zien zodra je erop staat", () => {
++  const css = readFileSync(new URL("../pagina/try.css", import.meta.url), "utf8");
++  expect(css.includes(".try-dot.done:focus-visible { opacity: 1; }")).toBe(true);
++  expect(css.indexOf(".try-dot.done:focus-visible")).toBeGreaterThan(css.indexOf(".try-dot.done {"));
++});
+diff --git a/producten/click-joints-proef/src/try.ts b/producten/click-joints-proef/src/try.ts
+index 54a9da2..b2dd013 100644
+--- a/producten/click-joints-proef/src/try.ts
++++ b/producten/click-joints-proef/src/try.ts
+@@ -8,18 +8,34 @@ const $ = <T extends HTMLElement>(query: string) => root.querySelector<T>(query)
+ const canvas = $<HTMLCanvasElement>("canvas"), photo = $(".try-photo"), dots = [...root.querySelectorAll<HTMLButtonElement>(".try-dot")];
+ const say = $(".try-say"), kind = $(".try-kind"), slider = $<HTMLInputElement>("input"), bend = $(".try-bend"), all = $<HTMLButtonElement>(".try-all"), apart = $<HTMLButtonElement>(".try-apart"), reset = $<HTMLButtonElement>(".try-reset");
+ 
++const START = "Tap a knee or elbow, then drag.";
+ let count = 0, view: View | undefined, loading: Promise<View | undefined> | undefined, chosen = -1;
+ 
++/** Het 3D-deel. Een browser kan een mislukte import onthouden, dus een nieuwe poging krijgt een nieuw adres. */
++let part: Promise<typeof import("./view")> | undefined, tries = 0;
++const fetchPart = () => (part ??= (tries++ ? import(/* @vite-ignore */ new URL(/* @vite-ignore */ `robot-3d.js?${tries}`, import.meta.url).href) as Promise<typeof import("./view")> : import("./view")).catch((problem: unknown) => {
++  part = undefined;
++  throw problem;
++}));
++
+ const track = (name: string, data: Record<string, string> = {}) => {
+   try { (window as unknown as { umami?: { track: (name: string, data: object) => void } }).umami?.track(name, { pagina: "click-joints-try", ...data }); } catch { /* Meten mag nooit iets stukmaken. */ }
+ };
+ 
++/** Elk gewricht telt een keer per bezoek, of je nu op een stip of op de robot zelf tikt. */
++const seen = new Set<number>();
++const used = (index: number) => {
++  if (!seen.has(index)) track("proef-gewricht", { gewricht: NAMES[index]! });
++  seen.add(index);
++};
++
+ function partsText(): void {
+   say.textContent = count === 1 ? "1 joint, 2 parts to print." : `${count} joints, ${count + 1} parts to print.`;
+ }
+ 
+ function changed(state: State): void {
+   const first = chosen !== state.index;
++  used(state.index);
+   count = state.placed;
+   all.disabled = count === 9;
+   apart.hidden = reset.hidden = count === 0;
+@@ -37,13 +53,15 @@ function changed(state: State): void {
+   if (first || !kind.textContent) kind.textContent = !state.hinge ? "Ball joint. Free and Pro both make these." : NAMES[state.index]!.includes("elbow") ? "Hinge with an end stop, made by Pro. It cuts away the inside of the arm so it can fold." : "Hinge with an end stop, made by Pro.";
+ }
+ 
++let started = false;
+ function load(): Promise<View | undefined> {
+   return (loading ??= (async () => {
+     root.classList.add("loading");
+-    track("proef-start");
++    if (!started) track("proef-start");
++    started = true;
+     try {
+       if (!("DecompressionStream" in window)) throw new Error("no DecompressionStream");
+-      const { open } = await import("./view");
++      const { open } = await fetchPart();
+       view = await open(canvas, new URL("robot.bin", document.baseURI).href, changed, (places) => places.forEach((p, i) => {
+         dots[i]!.style.left = `${p.x}px`;
+         dots[i]!.style.top = `${p.y}px`;
+@@ -51,10 +69,14 @@ function load(): Promise<View | undefined> {
+       }));
+       photo.hidden = true;
+       root.classList.add("live");
++      say.textContent = START;
++      kind.textContent = "";
+       return view;
+     } catch (problem) {
+       console.error(problem);
+-      say.textContent = "The 3D robot can't load in this browser.";
++      loading = undefined;
++      track("proef-fout");
++      say.textContent = "The 3D robot didn't load. Tap it to try again.";
+       kind.innerHTML = `<a href="/click-joints/#demo-pro">Watch the Blender recording instead</a>`;
+       return undefined;
+     } finally {
+@@ -63,15 +85,8 @@ function load(): Promise<View | undefined> {
+   })());
+ }
+ 
+-const seen = new Set<number>();
+-const placed = (index: number) => {
+-  if (!seen.has(index)) track("proef-gewricht", { gewricht: NAMES[index]! });
+-  seen.add(index);
+-};
+-
+ dots.forEach((dot, index) => {
+   dot.addEventListener("pointerdown", (event) => {
+-    placed(index);
+     if (view) return void view.grab(event, index);
+     // Nog aan het laden. Houdt iemand vast tot het klaar is, dan gaat het slepen gewoon door.
+     let last: PointerEvent | undefined = event;
+@@ -88,12 +103,19 @@ dots.forEach((dot, index) => {
+     });
+   });
+   // Toetsenbord: Enter of spatie geeft een klik zonder aanraking ervoor.
+-  dot.addEventListener("click", (event) => { if (event.detail === 0) void load().then((v) => { placed(index); v?.place(index, true); slider.focus(); }); });
++  dot.addEventListener("click", (event) => { if (event.detail === 0) void load().then((v) => { v?.place(index, true); if (v) slider.focus(); }); });
+   dot.addEventListener("touchstart", (event) => { if (view) event.preventDefault(); }, { passive: false });
+ });
+ photo.addEventListener("click", () => void load());
+-photo.addEventListener("pointerenter", () => void import("./view"), { once: true });
+-all.addEventListener("click", () => { track("proef-alles"); void load().then((v) => v?.placeAll()); });
++photo.addEventListener("pointerenter", () => void fetchPart().catch(() => { /* Tikken probeert het opnieuw. */ }), { once: true });
++all.addEventListener("click", () => {
++  track("proef-alles");
++  void load().then((v) => {
++    // Alles tegelijk is een tik, geen negen.
++    if (v) NAMES.forEach((_, index) => seen.add(index));
++    v?.placeAll();
++  });
++});
+ apart.addEventListener("click", () => {
+   const on = apart.getAttribute("aria-pressed") !== "true";
+   apart.setAttribute("aria-pressed", String(on));
+@@ -112,8 +134,10 @@ reset.addEventListener("click", () => {
+   chosen = -1;
+   bend.hidden = apart.hidden = reset.hidden = true;
+   all.disabled = false;
+-  say.textContent = "Tap a knee or elbow, then drag.";
++  say.textContent = START;
+   kind.textContent = "";
++  // Deze knop verdwijnt. Zonder dit begint wie met het toetsenbord werkt weer bovenaan de pagina.
++  all.focus();
+ });
+ slider.addEventListener("input", () => view?.bend(chosen, Number(slider.value)));
+ 
+diff --git a/producten/click-joints-proef/src/view.test.ts b/producten/click-joints-proef/src/view.test.ts
+new file mode 100644
+index 0000000..b199bb7
+--- /dev/null
++++ b/producten/click-joints-proef/src/view.test.ts
+@@ -0,0 +1,66 @@
++import { beforeEach, expect, test, vi } from "vitest";
++import { Nep, robotFile } from "./nep";
++
++let frame: (time: number) => void = () => {};
++let seen: (entries: { isIntersecting: boolean }[]) => void = () => {};
++let draws = 0;
++vi.mock("three", async (original) => ({
++  ...(await original<typeof import("three")>()),
++  WebGLRenderer: class {
++    shadowMap = {};
++    setPixelRatio(): void {}
++    setSize(): void {}
++    render(): void { draws++; }
++    setAnimationLoop(loop: (time: number) => void): void { frame = loop; }
++  },
++  PMREMGenerator: class { fromScene(): object { return { texture: null }; } },
++}));
++const { open } = await import("./view");
++
++let clock = 0;
++const run = (ms: number) => { for (let t = 0; t < ms; t += 16) frame((clock += 16)); };
++let placed: boolean[] = [];
++const start = async () => {
++  const canvas = new Nep();
++  canvas.parentElement = new Nep();
++  return open(canvas as unknown as HTMLCanvasElement, "robot.bin", () => {}, (dots) => { placed = dots.map((d) => d.hidden); });
++};
++
++beforeEach(() => {
++  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
++  clock = performance.now();
++  vi.stubGlobal("window", globalThis);
++  vi.stubGlobal("devicePixelRatio", 1);
++  vi.stubGlobal("addEventListener", () => {});
++  vi.stubGlobal("matchMedia", () => ({ matches: false }));
++  vi.stubGlobal("fetch", async () => robotFile());
++  vi.stubGlobal("ResizeObserver", class { observe(): void {} });
++  vi.stubGlobal("IntersectionObserver", class { constructor(tell: typeof seen) { seen = tell; } observe(): void {} });
++});
++
++test("Add all 9 joints zet ze alle negen", async () => {
++  const view = await start();
++  view.placeAll();
++  vi.advanceTimersByTime(1000);
++  run(100);
++  expect(placed).toEqual(Array(9).fill(true));
++});
++
++test("Start over vlak na Add all: er komt geen gewricht terug", async () => {
++  const view = await start();
++  view.placeAll();
++  vi.advanceTimersByTime(200);
++  view.reset();
++  vi.advanceTimersByTime(2000);
++  run(100);
++  expect(placed).toEqual(Array(9).fill(false));
++});
++
++test("snel weg en terug scrollen: de robot blijft tekenen", async () => {
++  const view = await start();
++  seen([{ isIntersecting: false }, { isIntersecting: true }]);
++  view.place(6, true);
++  draws = 0;
++  run(100);
++  expect(draws).toBeGreaterThan(0);
++});
+diff --git a/producten/click-joints-proef/src/view.ts b/producten/click-joints-proef/src/view.ts
+index 298cbea..cb12961 100644
+--- a/producten/click-joints-proef/src/view.ts
++++ b/producten/click-joints-proef/src/view.ts
+@@ -37,6 +37,8 @@ const LEG_ROOM = 5;
+ const NEAR = 18;
+ 
+ export async function open(canvas: HTMLCanvasElement, robotUrl: string, changed: (state: State) => void, moved: (dots: { x: number; y: number; hidden: boolean }[]) => void): Promise<View> {
++  // Eerst het bestand: mislukt dat, dan is er nog niets gebouwd en kan het zo opnieuw.
++  const file = await unpack(await fetch(robotUrl));
+   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+   renderer.shadowMap.enabled = true;
+@@ -59,7 +61,7 @@ export async function open(canvas: HTMLCanvasElement, robotUrl: string, changed:
+   floor.receiveShadow = true;
+   scene.add(floor);
+ 
+-  const robot = assemble(await unpack(await fetch(robotUrl)));
++  const robot = assemble(file);
+   // Millimeter en z omhoog wordt 3 hoog en y omhoog.
+   robot.root.rotation.x = -Math.PI / 2;
+   robot.root.scale.setScalar(0.01);
+@@ -80,6 +82,7 @@ export async function open(canvas: HTMLCanvasElement, robotUrl: string, changed:
+ 
+   let pose: { goal: THREE.Quaternion; degrees: number }[] = [], told = 0;
+   let spread = 0, spreadGoal = 0, dirty = 3, before = performance.now();
++  let timers: number[] = [];
+   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+ 
+   function resize(): void {
+@@ -324,7 +327,7 @@ export async function open(canvas: HTMLCanvasElement, robotUrl: string, changed:
+   new ResizeObserver(resize).observe(canvas.parentElement!);
+   resize();
+   let visible = true;
+-  new IntersectionObserver(([entry]) => { visible = entry!.isIntersecting; }).observe(canvas);
++  new IntersectionObserver((entries) => { visible = entries.at(-1)!.isIntersecting; }).observe(canvas);
+   renderer.setAnimationLoop((time) => {
+     const dt = Math.min(Math.max((time - before) / 1000, 0), 0.05);
+     before = time;
+@@ -343,7 +346,8 @@ export async function open(canvas: HTMLCanvasElement, robotUrl: string, changed:
+       dirty = 3;
+     },
+     placeAll: () => {
+-      joints.forEach((j, i) => setTimeout(() => { show(j); tell(i); dirty = 3; }, calm ? 0 : i * 90));
++      timers.forEach(clearTimeout);
++      timers = joints.map((j, i) => window.setTimeout(() => { show(j); tell(i); dirty = 3; }, calm ? 0 : i * 90));
+     },
+     apart: (on) => {
+       if (on === Boolean(spreadGoal)) return;
+@@ -356,6 +360,7 @@ export async function open(canvas: HTMLCanvasElement, robotUrl: string, changed:
+     },
+     bend: (index, degrees) => { show(joints[index]!); aim(index, degrees); tell(index); },
+     reset: () => {
++      timers.forEach(clearTimeout);
+       spreadGoal = 0;
+       joints.forEach((j, i) => { j.placed = false; aim(i, 0); });
+       camera.position.setFromSphericalCoords(8.6, START.polar, START.azimuth);

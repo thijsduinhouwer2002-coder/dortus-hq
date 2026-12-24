@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D76-20261224T035938",
+   "namespace": "dortus",
+   "value": "Bij een voorspeller altijd ook de score zonder afgestelde grenzen meten: 81 van 90 zonder, 79 bij weglaten, 83 afgesteld",
+   "tags": [
+    "D76"
+   ],
+   "createdAt": 1798084779846,
+   "updatedAt": 1798084779846
+  }
+ ]
+}

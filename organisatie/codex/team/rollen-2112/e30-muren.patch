@@ -1,0 +1,220 @@
+diff --git a/producten/blender-gewrichten/click_joints/gewricht.py b/producten/blender-gewrichten/click_joints/gewricht.py
+index ae4208b..3db5ee6 100644
+--- a/producten/blender-gewrichten/click_joints/gewricht.py
++++ b/producten/blender-gewrichten/click_joints/gewricht.py
+@@ -283,6 +283,8 @@ def meld(op, soort, tekst):
+     blijft: die wordt in bpy.ops een fout die de aanroeper leest. Hier staat STIL nooit aan."""
+     if STIL[0] and "ERROR" not in soort:
+         return
++    if "INFO" not in soort:
++        bpy.context.scene["cj_melding"] = tekst  # het paneel laat hem staan; de statusbalk wist hem na 5 seconden
+     op.report(soort, tekst)
+ 
+ 
+@@ -303,6 +305,42 @@ def voortgang(wm, stappen):
+             wm.progress_end()
+ 
+ 
++def is_model(ob):
++    """Een zichtbare mesh die je kunt snijden, dus niet het rode draadbolletje van een geweigerde plek."""
++    return (ob is not None and ob.type == "MESH" and ob.visible_get()
++            and not (ob.get("cj_passing") == "rood" and not ob.get("cj_deel")))
++
++
++def startkubus(context, ob):
++    """De kubus van een nieuw bestand, terwijl er ook een ander model staat."""
++    return (ob.name == "Cube" and len(ob.data.vertices) == 8
++            and any(is_model(o) and o is not ob for o in context.view_layer.objects))
++
++
++def onder_cursor(context):
++    """De zichtbare mesh waar de 3D-cursor in beeld op ligt, of None. Het gekozen object gaat voor als het ook raakt."""
++    dg, punt = context.evaluated_depsgraph_get(), context.scene.cursor.location
++    marge = cursor_lid.RAND_MM * eenheid_per_mm(context.scene)
++    beste = None
++    for ob in context.view_layer.objects:
++        if not is_model(ob) or not len(ob.data.polygons):
++            continue
++        m = ob.matrix_world
++        try:
++            raak, p, _, _ = ob.closest_point_on_mesh(m.inverted_safe() @ punt, depsgraph=dg)
++        except RuntimeError:  # geen net om op te meten, bijvoorbeeld in Edit Mode
++            continue
++        if not raak:
++            continue
++        d = (m @ p - punt).length
++        if d <= max(marge, 1e-3 * max(ob.dimensions)):
++            if ob is context.view_layer.objects.active:
++                return ob
++            if beste is None or d < beste[0]:
++                beste = (d, ob)
++    return beste[1] if beste else None
++
++
+ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
+     bl_idname = "click_joints.plaats"
+     bl_label = "Place joint"
+@@ -316,13 +354,30 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
+ 
+     @classmethod
+     def poll(cls, context):
+-        return context.active_object is not None and context.active_object.type == "MESH"
++        ob = context.active_object
++        return (ob is not None and ob.type == "MESH") or any(is_model(o) for o in context.view_layer.objects)
+ 
+     def invoke(self, context, event):
+         self.in_beeld = True
+         return self.execute(context)
+ 
+     def execute(self, context):
++        context.scene["cj_melding"] = ""
++        if self.in_beeld:  # snijd wat onder de cursor ligt, ook als het skelet, de kubus of een ander deel gekozen is
++            raak = onder_cursor(context)
++            if raak is not None and startkubus(context, raak):
++                meld(self, {"WARNING"}, "The start cube is in front of your model. Click the cube, press H, then "
++                                         "Shift + right-click the spot on your model.")
++                return {"CANCELLED"}
++            if raak is not None and raak is not context.active_object:
++                if not raak.select_get():  # samen gekozen delen blijven samen gekozen, voor Make watertight
++                    for o in context.view_layer.objects:
++                        if o is not None:
++                            o.select_set(o is raak)
++                context.view_layer.objects.active = raak
++        if context.active_object is None or context.active_object.type != "MESH":
++            meld(self, {"WARNING"}, "Shift + right-click the spot on your model first, then click Place joint.")
++            return {"CANCELLED"}
+         NAAR_ECHT[0] = naar_echt(context, context.active_object) if self.in_beeld else None
+         try:
+             return self._met_voortgang(context)
+@@ -342,6 +397,7 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
+         dg = context.evaluated_depsgraph_get()
+         ok, fout = is_gesloten(bron, dg)  # geëvalueerd: niet toegepaste modifiers tellen mee
+         if not ok:
++            bron["cj_gesloten"] = False  # dan staat de knop uit deze melding ook in het paneel
+             meld(self, {"ERROR"}, f"The mesh {bron.name} is not watertight ({fout} edges without exactly "
+                                    "2 faces). Click Make watertight first.")
+             return {"CANCELLED"}
+@@ -370,6 +426,11 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
+         bm.free()
+         stap(1)
+         cursor_punt = punt.copy()
++        if self.in_beeld and not cursor_lid.op_huid(bvh, punt, u) and not passing.binnen(bvh, punt):
++            ruim_op(hulp)
++            meld(self, {"WARNING"}, f"The 3D cursor is not on {bron.name}. Shift + right-click the spot on your model, "
++                                     "then click Place joint.")
++            return {"CANCELLED"}
+         punt, richting, bijgesteld = cursor_naar_lid(context, bvh, punt, richting, u, self.kijk_richting)
+         op_huid = f" Cursor was on the surface: {bijgesteld}." if bijgesteld else ""
+         frame = vormen.frame_voor(punt, richting)
+diff --git a/producten/blender-gewrichten/click_joints/paneel.py b/producten/blender-gewrichten/click_joints/paneel.py
+index 3e74edf..5dcb52a 100644
+--- a/producten/blender-gewrichten/click_joints/paneel.py
++++ b/producten/blender-gewrichten/click_joints/paneel.py
+@@ -1,5 +1,6 @@
+ """Zijbalk (N), tabblad Click Joints: drie genummerde stappen met elk één grote knop."""
+ import math
++import os
+ import textwrap
+ 
+ import bpy
+@@ -130,12 +131,28 @@ def wacht_op_voorbeeld(context, ob):
+     return False
+ 
+ 
++def tekens(context):
++    """Hoeveel tekens er op een regel van de zijbalk passen."""
++    if context.region is None:  # zonder venster
++        return 34
++    return max(15, min(55, int(context.region.width / context.preferences.system.ui_scale / 7) - 6))
++
++
++def waarom(layout, context):
++    """De reden van de laatste weigering. In de statusbalk staat hij maar 5 seconden."""
++    tekst = context.scene.get("cj_melding")
++    if tekst:
++        kolom = layout.box().column(align=True)
++        for i, regel in enumerate(textwrap.wrap(tekst, width=tekens(context), break_on_hyphens=False)):
++            kolom.label(text=regel, icon="ERROR" if i == 0 else "NONE", translate=False)
++
++
+ def oefenhulp(layout, context):
+     kop, inhoud = layout.panel("click_joints_sample_help", default_closed=True)
+     kop.label(text="First steps: two knees")
+     if inhoud is None:
+         return
+-    breedte = max(15, min(55, int(context.region.width / context.preferences.system.ui_scale / 7) - 6))
++    breedte = tekens(context)
+     for stap in _HULP.splitlines():
+         kolom = inhoud.column(align=True)
+         for regel in textwrap.wrap(stap, width=breedte, break_on_hyphens=False):
+@@ -189,6 +206,7 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
+         stap = layout.box()
+         stap.label(text="1  Place", icon="PIVOT_CURSOR")
+         stap.label(text=f"Mesh: {ob.name if ob else 'select a mesh'}")
++        mee = []
+         if ob is not None and ob.type == "MESH" and not ob.get("cj_deel"):
+             # Issue 675: zie je vóór de knop dat haar en kleren mee gaan (of waarom een deel buiten blijft).
+             mee, buiten = gesloten.figuur_delen(context, ob)
+@@ -210,6 +228,9 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
+             stap.label(text="Mesh is not watertight", icon="ERROR")
+             stap.prop(inst, "voxel_mm")
+             grote_knop(stap, "click_joints.maak_gesloten", "Make watertight", "MOD_REMESH")
++        elif len(mee) > 1:  # dichte losse delen: Check mesh zegt "watertight" en dan kwam deze knop nooit
++            stap.prop(inst, "voxel_mm")
++            grote_knop(stap, "click_joints.maak_gesloten", f"Join {len(mee)} parts into one", "MOD_REMESH")
+         else:
+             grote_knop(stap, "click_joints.controleer", "Check mesh", "VIEWZOOM")
+ 
+@@ -231,6 +252,7 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
+             stap.label(text="Each joint can take minutes", icon="BLANK1")
+         teken(STAP2, stap, context)
+         grote_knop(stap, "click_joints.plaats", "Place joint", "MOD_BOOLEAN")
++        waarom(stap, context)
+         teken(STAP2_KEUS, stap, context)
+         stap.prop(inst, "uit_elkaar", icon="MOD_EXPLODE")
+ 
+@@ -267,6 +289,11 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
+         rij = stap.row(align=True)
+         rij.prop(inst, "formaat", expand=True)  # keuze STL of 3MF als twee knoppen (Daan, beoordeling 2)
+         grote_knop(stap, "click_joints.exporteer", f"Export {inst.formaat}", "FILE_3D")
++        laatste = context.scene.get("cj_laatste_export")
++        if laatste and os.path.isdir(os.path.dirname(laatste[0])):
++            stap.operator("wm.path_open", text="Open export folder", icon="FILE_FOLDER").filepath = os.path.dirname(laatste[0])
++            stap.label(text="Print at 100%. Scaling")
++            stap.label(text="changes the gap in the joint.")
+ 
+ 
+ KLASSEN = (CLICK_JOINTS_PT_paneel,)
+diff --git a/producten/blender-gewrichten/click_joints/voorbeeld.py b/producten/blender-gewrichten/click_joints/voorbeeld.py
+index d54b463..c9dfaf0 100644
+--- a/producten/blender-gewrichten/click_joints/voorbeeld.py
++++ b/producten/blender-gewrichten/click_joints/voorbeeld.py
+@@ -89,6 +89,16 @@ def maak_figuur(context):
+     return ob
+ 
+ 
++def breng_in_beeld(context):
++    """View > Frame Selected in elk 3D-venster. Het figuur is 12 cm en staat anders als een stipje in de startkubus."""
++    for gebied in context.screen.areas if context.screen else ():
++        regio = next((r for r in gebied.regions if r.type == "WINDOW"), None)
++        if gebied.type == "VIEW_3D" and regio is not None:
++            with context.temp_override(area=gebied, region=regio):
++                if bpy.ops.view3d.view_selected.poll():
++                    bpy.ops.view3d.view_selected()
++
++
+ class CLICK_JOINTS_OT_voorbeeld(bpy.types.Operator):
+     bl_idname = "click_joints.voorbeeld"
+     bl_label = "Load sample character"
+@@ -100,6 +110,11 @@ class CLICK_JOINTS_OT_voorbeeld(bpy.types.Operator):
+     def poll(cls, context):
+         return context.mode == "OBJECT"
+ 
++    def invoke(self, context, event):  # alleen via de knop
++        uit = self.execute(context)
++        breng_in_beeld(context)
++        return uit
++
+     def execute(self, context):
+         ob = maak_figuur(context)
+         self.report({"INFO"}, f"{ob.name} added: Shift + right click on an arm or leg, then click Place joint")
