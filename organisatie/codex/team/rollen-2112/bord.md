@@ -563,3 +563,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 24 dec 14:43 NL V29 gestart: bedrijven met een groot publiek van 3D-makers (uiterlijk 19:00). V27 en V28 lopen.
 - 24 dec 14:59 NL V29 klaar: BlendKit beste kans (4 jan), Superhive-bundel (5 jan), JLC3DP-voorbeeldverhaal (wacht op Thijs: iemand moet de print ontvangen en fotograferen). Teksten prive, nog keuren. V30 gestart: Click Bind op BlendKit en Pro-pagina daar bijwerken (uiterlijk 17:30). V27 en V28 lopen.
 - 24 dec 15:13 NL V30 klaar: Click Bind 0.2.5 en Pro-pagina voor BlendKit; V31 keurt (uiterlijk 17:00). Antwoordpercentage mails geteld: ongeveer 1 op 7 of 8, geen soort wint (organisatie/meten/wat-werkt.md). V27 en V28 lopen.
+- 24 dec 15:29 NL V30 en V31 verwerkt: BlendKit Pro live ververst, Click Bind ingediend. Dagelijks status kijken op blendkit.com/my-assets. Tijdens hun keuring: draai_025.py in 5.2 LTS (zware Blender-test, pas bij genoeg geheugen). V27 en V28 lopen.
