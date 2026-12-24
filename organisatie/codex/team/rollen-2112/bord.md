@@ -560,3 +560,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 24 dec 13:49 NL Lange VRoid-film stond om 13:30 op concept (muziek), dus niets te controleren. V23 klaar (itch-kerstpost 16:00). V18 en V24 lopen.
 - 24 dec 14:13 NL V25 klaar: 24 van 30 mails goed (17 op ma 28 dec, 7 in januari), prive klaar-om-te-sturen-3.md. V24 klaar: 11 mails Click Bind, nog keuren, gratis Click Bind vraagt ja Thijs. Gestart: V26 (keuring Click Bind-mails), V27 (Japan ronde 2), V28 (landen waar kerst geen vrije dag is).
 - 24 dec 14:34 NL V26 klaar: 9 mails Click Bind goed voor 29 en 30 dec, versie A (gratis exemplaar, wacht op ja Thijs) of B; per persoon maar een versie. V27 en V28 lopen.
+- 24 dec 14:43 NL V29 gestart: bedrijven met een groot publiek van 3D-makers (uiterlijk 19:00). V27 en V28 lopen.
