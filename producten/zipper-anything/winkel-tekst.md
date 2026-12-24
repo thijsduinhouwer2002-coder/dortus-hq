@@ -1,6 +1,6 @@
 # Winkelpagina Zipper Anything (concept, niets staat live)
 
-Winkel: **Superhive** eerst, **Gumroad** op dezelfde dag. Prijs: **$19**, één versie, zakelijk gebruik voor één persoon.
+Winkel: **Superhive** eerst, **Gumroad** op dezelfde dag. Prijs: **$19**, één versie.
 
 ## Title
 Zipper Anything: Working Zippers That Open Your Model
