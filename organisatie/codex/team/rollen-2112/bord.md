@@ -572,3 +572,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 24 dec 16:24 NL V37 klaar: beide gastartikelen af (HTML, zes beelden, zip; hoofdchat zelf bekeken, ja). Mails c1 (BlendKit, ma 4 jan 10:00) en c2 (Superhive, di 5 jan 16:30) klaar, prive bedrijven-klaar.md. V38 loopt.
 - 24 dec 16:34 NL V38 klaar: 10 mails aan lijstenmakers voor 4 tot 7 jan (prive), V39 keurt (19:00). Gestart: V40, kopers voor 29 tot 31 dec (21:30).
 - 24 dec 16:41 NL Gestart: V41 (van antwoord naar verkoop: iedereen die ooit terugschreef, 20:30). V39 en V40 lopen.
+- 24 dec 16:54 NL V39 en V41 klaar. Lek: tussen ja en ophalen van de licentie; snel antwoord helpt. V42 keurt vervolgberichten (18:30); open belofte van 10 dec (w04) GEZIEN in mailbox, krijgt voorrang. w03 niet sturen (beantwoord op 7 dec, EU). V40 loopt.
