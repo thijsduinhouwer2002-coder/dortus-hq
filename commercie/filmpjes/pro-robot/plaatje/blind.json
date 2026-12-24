@@ -1,0 +1,28 @@
+{
+ "titel": "YouTube-plaatje Click Joints Pro (robot) tegen drie YouTube-video's over een poseerbaar figuur uit Blender",
+ "rol": "You make 3D characters in Blender and own a home 3D printer. You want to turn your character into an action figure with moving joints. You searched YouTube for 'blender action figure joints 3d print' and see these four thumbnails, small, in the results. Which video would you click first?",
+ "ons": [
+  {
+   "naam": "a: robot heel en in delen, RIG TO FIGURE",
+   "url": "file:///tmp/b/a.jpg"
+  },
+  {
+   "naam": "b: hetzelfde met kaartje Blender add-on. 3D print files",
+   "url": "file:///tmp/b/b.jpg"
+  }
+ ],
+ "concurrenten": [
+  {
+   "naam": "Turn ANY 3D Model Into an ACTION FIGURE! Blender Auto Joints (YouTube, 1.408 keer bekeken op 24 dec)",
+   "url": "file:///tmp/b/IBObASfadOo.jpg"
+  },
+  {
+   "naam": "Ball Joints in Blender (EASY) (YouTube, 29.846 keer bekeken)",
+   "url": "file:///tmp/b/iXOR3AQp-NY.jpg"
+  },
+  {
+   "naam": "Blender from Scratch for Action Figures (YouTube, 12.995 keer bekeken)",
+   "url": "file:///tmp/b/XtfSeCm7cbo.jpg"
+  }
+ ]
+}
