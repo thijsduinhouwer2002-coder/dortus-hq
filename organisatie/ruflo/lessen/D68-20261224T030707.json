@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D68-20261224T030707",
+   "namespace": "dortus",
+   "value": "Zoek bij het einde van een actie ook in de geplande posten van Metricool: daar stond een TikTok met korting die in geen draaiboek stond",
+   "tags": [
+    "D68"
+   ],
+   "createdAt": 1798081628994,
+   "updatedAt": 1798081628994
+  }
+ ]
+}

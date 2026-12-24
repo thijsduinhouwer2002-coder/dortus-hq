@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D70-20261224T031027",
+   "namespace": "dortus",
+   "value": "Winkeltekst Pro: zeg welk soort kleding goed gaat in plaats van losse cijfers; klantuitslag alleen na ja om te tonen",
+   "tags": [
+    "D70"
+   ],
+   "createdAt": 1798081828618,
+   "updatedAt": 1798081828618
+  }
+ ]
+}

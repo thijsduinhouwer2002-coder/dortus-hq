@@ -512,3 +512,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 24 dec 04:02 NL E24: PR 1276 (gratis deel) eerst herstellen, zes punten terug naar het project; bedoeld voor 0.1.16 rond 14 jan, samen met e18 en 1269.
 - 24 dec 04:06 NL E25: bezoek geschoond: 762 bezoekers 2 t/m 22 dec, waarschijnlijk 155 tot 522 echt, sinds 9 dec 7 tot 17 per dag (GOK). Patch in de meters gezet, workflow Bronnen gestart. Agentregel 22: eigen bezoek niet meetellen.
 - 24 dec 04:09 NL D61: 0.1.15-c ja (8) als de volledige toets 8 van 8 geeft. D69: probeerpagina van het project 7, D73 maakt hem af voor /click-joints/try/.
+- 24 dec 04:17 NL D70: Pro-winkelteksten klaar om te plakken na ja van Thijs (d70-pro-teksten-2412.md). D68: draaiboek 27 dec 07:00 klaar (d68-27dec-2412.md, d68-m61.sh). E27: Zipper Anything 5,8 (een keer verkopen, eerst Windows-proef), Props That Bite 4,8 (stoppen, hooguit gratis); Thijs beslist.
