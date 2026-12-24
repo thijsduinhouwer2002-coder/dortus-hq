@@ -1,6 +1,6 @@
 # projecten.json: uitleg van de velden
 
-`organisatie/projecten.json` is de ene bron voor de stand per project. Het dashboard (`dashboard/bouw.py`, elk half uur naar de tak `dashboard`) leest het; de hoofdchat-ronde werkt het elk uur bij. Een push die dit bestand raakt, bouwt het dashboard meteen opnieuw.
+`organisatie/projecten.json` is de ene bron voor de stand per project. Het dashboard (`dashboard/bouw.py`, een paar keer per dag naar de tak `dashboard`) leest het; de hoofdchat-ronde werkt het elk uur bij. Een push die dit bestand raakt, bouwt het dashboard meteen opnieuw.
 
 **Regels:** geen persoonsgegevens van Thijs (schrijf "staat bij Thijs"); elk getal krijgt een label GEZIEN, DERDEN of GOK; verzin niets, schrijf "nog geen schatting" als een keuring geen bedrag of kans geeft. Bij elke wijziging aan een project ook `laatste_update` bijwerken.
 

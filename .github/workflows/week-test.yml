@@ -6,17 +6,15 @@ name: Week-test (volgende Blender, IDE en Obsidian)
 # Rood blokkeert niets: de job melden zet een bericht onderaan berichten/<eigenaar>.md (Bram, Chris, Olaf) met de
 # versie en de stap, plus de plaatjes die sterk veranderden sinds de vorige geslaagde week-test.
 # Versies kiezen en melden: organisatie/controle/weektest.py. Beeldvergelijking: organisatie/controle/beelden.sh.
-# GitHub laat geplande runs in deze repo vaak vallen (hoofdchat 19 nov), dus hij start ook bij elke push naar main.
+# 24 dec 2026: niet meer bij elke push. GitHub laat geplande runs vaak vallen, dus het schema probeert het elke dag.
 # De eerste stap kijkt dan of de week-test deze week al liep (bestand week-test/week.txt op de tak schermen, met
 # de ISO-week) en stopt anders meteen; wie draait, zet eerst de week in dat bestand (een push die botst = een ander
 # was eerder). Met de hand starten (workflow_dispatch) draait altijd.
 
 on:
   schedule:
-    - cron: '37 3 * * 1'   # maandag 04:37 NL (wintertijd), buiten het hele uur
+    - cron: '37 3 * * *'   # 04:37 NL (wintertijd), buiten het hele uur; de eerste die lukt in een week draait, de rest stopt meteen
   workflow_dispatch:
-  push:
-    branches: [main]
 
 permissions:
   contents: write   # schermen, referentiebeelden en berichten
