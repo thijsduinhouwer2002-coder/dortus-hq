@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E33-20261224T044127",
+   "namespace": "dortus",
+   "value": "Kijk eerst welke winkelconcepten al klaarstaan maar nooit gepubliceerd zijn, voor je nieuwe winkels zoekt",
+   "tags": [
+    "E33"
+   ],
+   "createdAt": 1798087288671,
+   "updatedAt": 1798087288671
+  }
+ ]
+}

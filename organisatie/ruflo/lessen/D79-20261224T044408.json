@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D79-20261224T044408",
+   "namespace": "dortus",
+   "value": "Keuring kopersbestanden: vraag eerst waar het bestand echt staat (nachtwerk/ is niet in git), en controleer of een .blend uit 5.x in 4.2 opent (header BLENDER17 niet) en hoe lang Figure from rig rekent",
+   "tags": [
+    "D79"
+   ],
+   "createdAt": 1798087448826,
+   "updatedAt": 1798087448826
+  }
+ ]
+}

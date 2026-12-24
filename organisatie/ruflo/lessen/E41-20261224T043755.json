@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E41-20261224T043755",
+   "namespace": "dortus",
+   "value": "Hulppagina voor een add-on: haal knop- en meldingteksten uit de code en laat een toetsscript ze op de pagina terugzoeken; menunamen van Blender staan in scripts/ van de lokale Blender",
+   "tags": [
+    "E41"
+   ],
+   "createdAt": 1798087076651,
+   "updatedAt": 1798087076651
+  }
+ ]
+}

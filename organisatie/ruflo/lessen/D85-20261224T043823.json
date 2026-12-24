@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D85-20261224T043823",
+   "namespace": "dortus",
+   "value": "Bij keuren van een sitepagina: laat bij het weghalen van de kerstregel ook de assert in het plaatsscript nalopen, anders stopt het na 27 dec.",
+   "tags": [
+    "D85"
+   ],
+   "createdAt": 1798087104888,
+   "updatedAt": 1798087104888
+  }
+ ]
+}

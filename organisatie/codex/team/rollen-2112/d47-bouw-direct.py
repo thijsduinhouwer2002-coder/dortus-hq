@@ -14,7 +14,7 @@ HQ = os.path.abspath(os.path.join(HIER, "..", "..", "..", ".."))
 # D47_ZIPS, D47_CONCEPT en D47_UIT zijn alleen voor een droge proef
 with open(os.environ.get("D47_ZIPS", os.path.join(HIER, "d47-zips.json")), encoding="utf-8") as f:
     VAST = json.load(f)
-GRATIS = os.path.join(os.environ.get("D47_CONCEPT", os.path.join(HQ, "producten/blender-gewrichten/concept-0115-b")), "click_joints-0.1.15.zip")
+GRATIS = os.path.join(os.environ.get("D47_CONCEPT", os.path.join(HQ, "producten/blender-gewrichten/concept-0115-c")), "click_joints-0.1.15.zip")
 GRATIS_SHA = VAST["gratis"]
 OUD = os.path.join(HQ, "../dortus-uitgaven/click-joints-0.1.14/click_joints_direct-0.1.14.zip")
 OUD_SHA = "a40d40675d08ecd3f259fd70c7efdb326e0aa49b4555e7ab19edcd6a94c70091"

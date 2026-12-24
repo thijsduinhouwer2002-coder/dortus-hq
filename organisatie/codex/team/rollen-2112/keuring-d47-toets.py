@@ -14,7 +14,7 @@ import tomllib
 HIER = os.path.dirname(os.path.abspath(__file__))
 HQ = os.path.abspath(os.path.join(HIER, "..", "..", "..", ".."))
 UIT = os.path.abspath(os.path.join(HQ, "..", "dortus-uitgaven"))
-CONCEPT = os.path.join(HQ, "producten/blender-gewrichten/concept-0115-b")
+CONCEPT = os.path.join(HQ, "producten/blender-gewrichten/concept-0115-c")
 ZIPS = {
     "gratis14": (f"{UIT}/click-joints-0.1.14/click_joints-0.1.14.zip", "00280f6862d0847597abbfc20efaa12147f676ff31bea774411d66e1716f6f6c"),
     "direct14": (f"{UIT}/click-joints-0.1.14/click_joints_direct-0.1.14.zip", "a40d40675d08ecd3f259fd70c7efdb326e0aa49b4555e7ab19edcd6a94c70091"),

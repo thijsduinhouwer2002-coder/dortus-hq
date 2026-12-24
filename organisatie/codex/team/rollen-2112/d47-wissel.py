@@ -19,7 +19,7 @@ import zipfile
 HIER = os.path.dirname(os.path.abspath(__file__))
 HQ = os.path.abspath(os.path.join(HIER, "..", "..", "..", ".."))
 # D47_ZIPS, D47_CONCEPT, D47_UIT en D47_REF zijn alleen voor een droge proef
-CONCEPT = os.environ.get("D47_CONCEPT", os.path.join(HQ, "producten/blender-gewrichten/concept-0115-b"))
+CONCEPT = os.environ.get("D47_CONCEPT", os.path.join(HQ, "producten/blender-gewrichten/concept-0115-c"))
 UITGAVE = os.environ.get("D47_UIT", os.path.join(HQ, "../dortus-uitgaven/click-joints-0.1.15"))
 with open(os.environ.get("D47_ZIPS", os.path.join(HIER, "d47-zips.json")), encoding="utf-8") as f:
     VAST = json.load(f)
@@ -75,7 +75,7 @@ if wat == "hq":
     klaar["producten/blender-gewrichten/uitgave/click_joints-0.1.15.zip"] = zip_(os.path.join(CONCEPT, "click_joints-0.1.15.zip"), NIEUW)
     wissel(W, '  VERSIE: "0.1.14"\n', '  VERSIE: "0.1.15"\n')
     wissel(W, "  TAG: click-joints-v0.1.14\n", """  # 0.1.15: hulp "First steps: two knees" en tips. NIET uit main gebouwd: de 0.1.14-zip met alleen andere:
-  # """ + ", ".join(VAST["anders_dan_0114"]) + """ (concept-0115-b/bouw_zip.py). Main houdt met opzet de oude paneel.py, anders komt de hulp in Pro.
+  # """ + ", ".join(VAST["anders_dan_0114"]) + """ (concept-0115-c/bouw_zip.py). Main houdt met opzet de oude paneel.py, anders komt de hulp in Pro.
   TAG: click-joints-v0.1.15
 """)
     wissel(W, "uitgave/click_joints-0.1.14.zip\n", "uitgave/click_joints-0.1.15.zip\n")
