@@ -29,24 +29,25 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {film: intro, w: 1920, h: 1080, van: 90, tot: 123}
-          - {film: intro, w: 1920, h: 1080, van: 123, tot: 157}
-          - {film: intro, w: 1920, h: 1080, van: 157, tot: 191}
-          - {film: intro, w: 1920, h: 1080, van: 191, tot: 225}
+          - {film: intro, w: 1920, h: 1080, van: 75, tot: 105}
+          - {film: intro, w: 1920, h: 1080, van: 105, tot: 135}
+          - {film: intro, w: 1920, h: 1080, van: 135, tot: 165}
+          - {film: intro, w: 1920, h: 1080, van: 165, tot: 195}
+          - {film: intro, w: 1920, h: 1080, van: 195, tot: 225}
           - {film: outro, w: 1920, h: 1080, van: 0, tot: 30}
           - {film: outro, w: 1920, h: 1080, van: 30, tot: 60}
           - {film: outro, w: 1920, h: 1080, van: 60, tot: 90}
           - {film: outro, w: 1920, h: 1080, van: 90, tot: 120}
           - {film: outro, w: 1920, h: 1080, van: 120, tot: 150}
           - {film: outro, w: 1920, h: 1080, van: 150, tot: 180}
-          - {film: short, w: 1080, h: 1920, van: 0, tot: 36}
-          - {film: short, w: 1080, h: 1920, van: 36, tot: 72}
-          - {film: short, w: 1080, h: 1920, van: 72, tot: 108}
-          - {film: short, w: 1080, h: 1920, van: 108, tot: 145}
-          - {film: short, w: 1080, h: 1920, van: 145, tot: 181}
-          - {film: short, w: 1080, h: 1920, van: 181, tot: 217}
-          - {film: short, w: 1080, h: 1920, van: 217, tot: 253}
-          - {film: short, w: 1080, h: 1920, van: 253, tot: 290}
+          - {film: short, w: 1080, h: 1920, van: 64, tot: 92}
+          - {film: short, w: 1080, h: 1920, van: 92, tot: 120}
+          - {film: short, w: 1080, h: 1920, van: 120, tot: 148}
+          - {film: short, w: 1080, h: 1920, van: 148, tot: 177}
+          - {film: short, w: 1080, h: 1920, van: 177, tot: 205}
+          - {film: short, w: 1080, h: 1920, van: 205, tot: 233}
+          - {film: short, w: 1080, h: 1920, van: 233, tot: 261}
+          - {film: short, w: 1080, h: 1920, van: 261, tot: 290}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/apt-snel

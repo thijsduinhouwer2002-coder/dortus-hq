@@ -1,9 +1,9 @@
 F=(0,-1,0); A=(0,1,0)
 ST={}
-VUIST={"Left shoulder":(19,F,10),"Left elbow":120,"Right shoulder":(12,A,0),"Right elbow":80,"Neck":(6,F,16),"Left knee":0,"Right knee":0,"Left hip":(8,(1,0,0),0),"Right hip":(8,(-1,0,0),0)}
-REN={"Left shoulder":(19,A,0),"Left elbow":85,"Right shoulder":(19,F,0),"Right elbow":95,"Neck":(4,F,-10),"Left hip":(19,F,0),"Left knee":75,"Right hip":(14,A,0),"Right knee":22}
-FLEX={"Left shoulder":(19,(1,0,0),-80),"Left elbow":118,"Right shoulder":(19,(-1,0,0),80),"Right elbow":118,"Neck":(5,A,0),"Left hip":(12,(1,0,0),0),"Right hip":(12,(-1,0,0),0),"Left knee":0,"Right knee":0}
-ZWAAI={"Left shoulder":(10,(1,0,0),0),"Left elbow":15,"Right shoulder":(19,(-1,0,0),95),"Right elbow":105,"Neck":(8,(-1,0,0),-14),"Left hip":(5,(1,0,0),0),"Right hip":(5,(-1,0,0),0),"Left knee":0,"Right knee":0}
+VUIST={"Left shoulder":(19,F,10),"Left elbow":120,"Right shoulder":(12,A,0),"Right elbow":80,"Neck":(6,F,16),"Left knee":0,"Right knee":0,"Left hip":(0,(1,0,0),0),"Right hip":(0,(-1,0,0),0)}
+REN={"Left shoulder":(19,A,0),"Left elbow":85,"Right shoulder":(19,F,0),"Right elbow":95,"Neck":(4,F,-10),"Left hip":(19,F,0),"Left knee":75,"Right hip":(0,A,0),"Right knee":0}
+FLEX={"Left shoulder":(19,(1,0,0),-80),"Left elbow":118,"Right shoulder":(19,(-1,0,0),80),"Right elbow":118,"Neck":(5,A,0),"Left hip":(0,(1,0,0),0),"Right hip":(0,(-1,0,0),0),"Left knee":0,"Right knee":0}
+ZWAAI={"Left shoulder":(10,(1,0,0),0),"Left elbow":15,"Right shoulder":(19,(-1,0,0),95),"Right elbow":105,"Neck":(8,(-1,0,0),-14),"Left hip":(0,(1,0,0),0),"Right hip":(0,(-1,0,0),0),"Left knee":0,"Right knee":0}
 def meng(p,q,t):
     r={}
     for n in B:
@@ -21,12 +21,15 @@ def spoor(f,keys):
             t=ease((f-f0)/(f1-f0)); return meng(p,q,t) if isinstance(p,dict) else p+(q-p)*t
     return keys[-1][1]
 AF={"Neck":26,"Left shoulder":26,"Right shoulder":26,"Left elbow":20,"Right elbow":20,"Left hip":26,"Right hip":26,"Left knee":22,"Right knee":22}
+VOET={}
 def grond():
     """laagste punt op de vloer"""
     z=1e9
     for o in d:
-        if "shin" in o.name or "thigh" in o.name or "body" in o.name:
-            mw=o.matrix_world; z=min(z,min((mw@Vector(c)).z for c in o.bound_box))
+        if "shin" in o.name:
+            if o.name not in VOET:
+                c=np.empty(len(o.data.vertices)*3); o.data.vertices.foreach_get("co",c); c=c.reshape(-1,3); VOET[o.name]=c[c[:,2]<c[:,2].min()+25]
+            M=np.array(o.matrix_world); z=min(z,float((VOET[o.name]@M[2,:3]+M[2,3]).min()))
     return z
 def stand(pose,u):
     zet(B,romp,R,T,pose,u,AF); bpy.context.view_layer.update(); z=grond()
@@ -57,7 +60,7 @@ else:
         AZI=[(0,-28.),(100,-14.),(158,-46.),(214,6.),(290,18.)]; AFST=[(0,1080.),(60,1000.),(290,980.)]; Z=[(0,205.),(60,190.),(290,190.)]
     else:
         POSE=[(0,FLEX),(8,FLEX),(38,ZWAAI),(58,ZWAAI),(88,VUIST),(108,VUIST),(140,REN),(160,REN),(180,REN)]; UIT=[(0,0.)]
-        AZI=[(0,20.),(88,-16.),(140,-48.),(180,-56.)]; AFST=[(0,780.),(180,750.)]; Z=[(0,152.),(180,152.)]
+        AZI=[(0,20.),(88,-16.),(140,-48.),(180,-48.)]; AFST=[(0,780.),(180,750.)]; Z=[(0,152.),(180,152.)]
     for f in range(a,b,st):
         p=f"{uit}/{f:03d}.jpg"
         if os.path.exists(p): continue
