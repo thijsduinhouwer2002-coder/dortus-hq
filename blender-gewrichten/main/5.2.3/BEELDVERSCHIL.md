@@ -4,7 +4,7 @@ Referentie: referentie uit run 49653299805, commit b3e3ddd3d9c5538e4e6fe126d275c
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
-| 1-paneel-x.png | 1 px (0.000%), ruis | |
+| 1-paneel-x.png | gelijk | |
 | 10-winkel-paneel-x.png | gelijk | |
 | 13-pro-knie-schoon-x.png | gelijk | |
 | 13-pro-knie-x.png | gelijk | |
@@ -22,7 +22,7 @@ Referentie: referentie uit run 49653299805, commit b3e3ddd3d9c5538e4e6fe126d275c
 | 19-mens-paneel.png | gelijk | |
 | 19-mens-x.png | gelijk | |
 | 2-gewricht-x.png | gelijk | |
-| 20-testkaart.png | 1 px (0.000%), ruis | |
+| 20-testkaart.png | gelijk | |
 | 20d-testkaart-getal.png | 1 px (0.000%), ruis | |
 | 20h-testkaart-scharnier.png | gelijk | |
 | 3-kijkrichting-x.png | gelijk | |
