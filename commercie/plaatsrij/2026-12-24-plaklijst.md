@@ -1,13 +1,15 @@
 # Plaklijst winkels: één tekst per veld · do 24 dec 2026 · niets geplaatst
 Voor de HP-chat. **Dit is de enige lijst.** Hij vervangt de plakteksten in `2026-12-23-gumroad-stilte.md`, `2026-12-24-gumroad-discover.md`, `2026-12-24-gumroad-pro-testkopers.md` en `2026-12-24-winkels-eerlijk.md`. Alleen deel D daarvan (Click Bind op Superhive) blijft nog gelden, zie onderaan.
 
-87 tekstvelden op 13 pagina's, in volgorde van belang. Elke oude tekst is op 24 dec rond 02:10 NL letterlijk teruggevonden op de echte pagina. Vind je hem niet meer, dan heeft iemand de pagina gewijzigd: stop en meld het.
+105 tekstvelden op 13 pagina's, in volgorde van belang. Elke oude tekst is op 24 dec rond 02:10 NL letterlijk teruggevonden op de echte pagina. De oude teksten over de Blender-versie van Click Cuts zijn rond 06:15 NL teruggevonden. Vind je iets niet meer, dan heeft iemand de pagina gewijzigd: stop en meld het.
 
-**Keuring:** GOED. Twee aparte keurders, 24 dec, laatste rond 02:20 NL. De eerste vond acht punten, die zijn verwerkt. De tweede las de hele lijst opnieuw en vond niets dat nog moet. De vijf nieuwe velden over modellen zonder skelet (1.14, 2.6, 2.7, 3.5, 4.6) en 1.6 zijn daarna apart gekeurd: GOED, na één ronde verbeteren. Daarna is de uitslag van een klant uit alle nieuwe teksten gehaald, want daar is geen toestemming voor gevonden. In plaats daarvan staan er twee testfiguren, met de zin die al op dortus.com staat. De Japanse vertaling daarvan (4.2) is niet apart gekeurd.
+**Keuring:** GOED. Twee aparte keurders, 24 dec, laatste rond 02:20 NL. De eerste vond acht punten, die zijn verwerkt. De tweede las de hele lijst opnieuw en vond niets dat nog moet. De vijf nieuwe velden over modellen zonder skelet (1.14, 2.6, 2.7, 3.5, 4.6) en 1.6 zijn daarna apart gekeurd: GOED, na één ronde verbeteren. Daarna is de uitslag van een klant uit alle nieuwe teksten gehaald, want daar is geen toestemming voor gevonden. In plaats daarvan staan er twee testfiguren, met de zin die al op dortus.com staat. De Japanse vertaling daarvan (4.2) is niet apart gekeurd. De velden over de Blender-versie van Click Cuts (10.9 tot en met 10.12, 11.5 tot en met 11.11, 12.7 tot en met 12.9, 13.5 tot en met 13.8) zijn op 24 dec apart gekeurd: GOED, na één ronde verbeteren.
 
 ## Voor de HP-chat, eerst dit
 1. **Kijk welke zip van Click Cuts op Superhive staat.** De FAQ en de handleiding daar noemen nog `click_cuts-1.0.0.zip`, de andere winkels hebben 1.1.21. Is het echt 1.0.0: zet eerst 1.1.21 erin, dan pas deel 11.
 2. **Zet op zo 27 dec om 07:00 ook de gratis Gumroad-pagina in je rondje** (`/l/click-joints-free`). Daar staat `Pro is 30% off through December 26. Already applied at checkout.` Die plek ontbreekt in M61. Zie deel 17.
+
+3. **Zet bij Click Cuts op Superhive de Blender-versies in de productinstellingen op 4.5 tot en met 5.3.** Er staat nu `4.2 - 5.3`. Hoort bij keuze 1, samen met 11.5. Ik heb dat scherm niet gezien.
 
 ## Voor Thijs: de uitslag van een klant staat nog openbaar
 We noemen op zeven winkelpagina's hoe Pro het deed op het model van een klant, zonder naam. In ons logboek staat alleen dat de klant het model liet gebruiken **om te testen** (`commercie/geplaatst.md`, 8 dec 20:09). Een ja om de uitslag te tonen heb ik niet gevonden. **Weet jij van een ja?**
@@ -34,7 +36,7 @@ Nagekeken op 24 dec rond 04:30 NL. Schoon: dortus.com, Click Cuts en Click Bind 
 ## Eerst een ja van Thijs
 | Nr | Vraag | Advies | Bij nee |
 |---|---|---|---|
-| 1 | **Mogen de teksten van deel 1 tot en met 15 in de winkels?** | Ja. Nu beloven we op vier winkels te veel gewrichten. We hebben 0 beoordelingen, dus de eerste teleurgestelde koper telt zwaar. Nadeel: een deel haakt af. | Doe dan in elk geval 1.1, 2.1, 2.2, 3.1, 4.1, 4.2, 5.1, 6.1 en 9.1 (het aantal gewrichten) |
+| 1 | **Mogen de teksten van deel 1 tot en met 15 in de winkels?** | Ja. Nu beloven we op vier winkels te veel gewrichten. We hebben 0 beoordelingen, dus de eerste teleurgestelde koper telt zwaar. Nadeel: een deel haakt af. | Doe dan in elk geval 1.1, 2.1, 2.2, 3.1, 4.1, 4.2, 5.1, 6.1 en 9.1 (het aantal gewrichten), en 10.9, 10.12, 11.5, 11.6, 12.7, 12.9, 13.5 en 13.6 (de Blender-versie van Click Cuts: een koper kan daar een deel van zijn model kwijtraken) |
 | 2 | **Noemen we het gratis Surface Heat bij Click Bind?** (7.11, 7.12, 8.9) | Ja. Kopers vinden het toch, en het staat al op dortus.com. Nadeel: een deel koopt dan niet. | 7.11 en 7.12 overslaan. Van 8.9 alleen het eerste stuk plakken, tot en met de link |
 | 3 | **Nieuwe naam voor Click Bind op BOOTH?** (8.11) | Ja. De oude zegt dat het ook lukt bij figuren waar het mislukt. | 8.11 overslaan |
 | 4 | **Click Cuts op Gumroad: Supporter ($29) weg?** Zelfde download als Standard ($19), dus een keuze die niets toevoegt. | Ja. Raakt het prijsaanbod, daarom vragen we het. | Laten staan |
@@ -1075,6 +1077,62 @@ Want to split a figure STL with pegs? Click Cuts makes printed pins (pegs) with 
 
 **Waarom:** Zoekwoorden die een echte klant elders gebruikte.
 
+### 10.9 Blender-versie (belangrijkste punt van dit deel)
+
+**Oud:**
+```
+Blender: 4.2 or newer. Tested in 4.2 and 5.3 on every change.
+```
+
+**Nieuw:**
+```
+Blender: 4.5 or newer. Do not use it in Blender 4.2 to 4.4: there it can lose pieces of a model that is made of overlapping parts, and the panel can still say "all fit the bed". The models that lost pieces there came out complete in 4.5 and 5.3. A newer Blender is free and installs next to your old one. Still look at every part before you print. In any version, open surfaces without thickness, such as a cape or a helmet shell, can disappear. On Linux, get Blender from blender.org. The version from Ubuntu's own packages does not cut properly.
+```
+
+**Waarom:** Gemeten: in 4.2 en 4.4 verdween bij een figuur 85% van de inhoud, en het paneel zei toch "all fit the bed". In 4.5 en 5.3 waren die modellen compleet. Wel verdwenen bij een ridder ook in 5.3 de helm en de cape. Staat ook op dortus.com.
+
+### 10.10 Punt "Meshy or Tripo"
+
+**Oud:**
+```
+tested on two Meshy models and one Tripo model, in Blender 4.2 and 5.3.
+```
+
+**Nieuw:**
+```
+tested on two Meshy models and one Tripo model, in Blender 5.3.
+```
+
+**Waarom:** 4.2 tot 4.4 raden we af, dus ook geen tijden of geheugen daarvoor.
+
+### 10.11 Vraag "Is it fast on big models?"
+
+**Oud:**
+```
+A scan with 1 million faces took about 40 seconds in Blender 5.3, and about 3 minutes in Blender 4.2 to 4.4. With 3 million faces it needs about 5 GB of memory in Blender 5.3, and about 9 GB in 4.2 to 4.4.
+```
+
+**Nieuw:**
+```
+A scan with 1 million faces took about 40 seconds in Blender 5.3. With 3 million faces it needs about 5 GB of memory there.
+```
+
+**Waarom:** 4.2 tot 4.4 raden we af, dus ook geen tijden of geheugen daarvoor.
+
+### 10.12 Japans stuk, Blender-versie
+
+**Oud:**
+```
+Blender 4.2以降。変更のたびに Blender 4.2 と 5.3 でテストしています。
+```
+
+**Nieuw:**
+```
+Blender 4.5以降で使ってください。Blender 4.2～4.4 にもインストールできますが、使わないでください。パーツどうしが重なり合ったモデルでは一部が失われることがあり、それでもパネルに「すべてベッドに収まります」と表示される場合があります。そこで一部が失われたモデルも、Blender 4.5 と 5.3 ではすべて残りました。新しい Blender は無料で、古いバージョンと並べてインストールできます。ただし、どのバージョンでも、マントやヘルメットのような厚みのない開いた面は消えることがあります。プリントの前に、各パーツを確認してください。Linux では blender.org の Blender を使ってください。Ubuntu のパッケージ版では正しく切断できません。
+```
+
+**Waarom:** NL: gebruik 4.5 of nieuwer; in 4.2 tot 4.4 kan een model van overlappende delen stukken verliezen terwijl het paneel zegt dat alles past; die modellen waren in 4.5 en 5.3 compleet; een nieuwe Blender is gratis en kan naast de oude. Bekijk elk deel, want dunne open vlakken (cape, helm) kunnen in elke versie verdwijnen. Op Linux: haal Blender van blender.org.
+
 ## 11. Click Cuts · Superhive
 https://superhivemarket.com/products/click-cuts
 Eerst punt 1 bij "Voor de HP-chat" doen.
@@ -1134,6 +1192,101 @@ Export all parts and pins as STL in millimeters.
 ```
 
 **Waarom:** 3MF kan fouten geven. dortus.com zegt: houd het op STL.
+
+### 11.5 Blender-versie in de tekst (belangrijkste punt van dit deel)
+
+**Oud:**
+```
+Blender 4.2 and newer. Tested in Blender 4.2 and 5.3 on every change.
+```
+
+**Nieuw:**
+```
+Blender 4.5 and newer. Do not use it in Blender 4.2 to 4.4: there it can lose pieces of a model that is made of overlapping parts, and the panel can still say "all fit the bed". The models that lost pieces there came out complete in 4.5 and 5.3. A newer Blender is free and installs next to your old one. Still look at every part before you print. In any version, open surfaces without thickness, such as a cape or a helmet shell, can disappear. On Linux, get Blender from blender.org. The version from Ubuntu's own packages does not cut properly.
+```
+
+**Waarom:** Gemeten: in 4.2 en 4.4 verdween bij een figuur 85% van de inhoud, en het paneel zei toch "all fit the bed". In 4.5 en 5.3 waren die modellen compleet. Wel verdwenen bij een ridder ook in 5.3 de helm en de cape. Staat ook op dortus.com.
+
+### 11.6 Tab FAQ, "Which Blender versions does it work with?"
+
+**Oud:**
+```
+4.2 and newer, as an extension. Tested in Blender 4.2 and 5.3 on every change.
+```
+
+**Nieuw:**
+```
+4.5 and newer, as an extension. Do not use it in Blender 4.2 to 4.4: there it can lose pieces of a model that is made of overlapping parts, and the panel can still say "all fit the bed". The models that lost pieces there came out complete in 4.5 and 5.3. A newer Blender is free and installs next to your old one. Still look at every part before you print. In any version, open surfaces without thickness, such as a cape or a helmet shell, can disappear. On Linux, get Blender from blender.org. The version from Ubuntu's own packages does not cut properly. Did you split a model in an older Blender? Split it again in 4.5 or newer before you print.
+```
+
+**Waarom:** Gemeten: in 4.2 en 4.4 verdween bij een figuur 85% van de inhoud, en het paneel zei toch "all fit the bed". In 4.5 en 5.3 waren die modellen compleet. Wel verdwenen bij een ridder ook in 5.3 de helm en de cape. Staat ook op dortus.com.
+
+### 11.7 Tab FAQ, installeren lukt niet
+
+**Oud:**
+```
+Click Cuts needs Blender 4.2 or newer and does not install in older versions.
+```
+
+**Nieuw:**
+```
+Use Blender 4.5 or newer. In versions before 4.2, Click Cuts does not install at all.
+```
+
+**Waarom:** Zelfde reden.
+
+### 11.8 Tab FAQ, hoe snel
+
+**Oud:**
+```
+In Blender 4.2 to 4.4 the same scan takes about 3 minutes. Big models show
+```
+
+**Nieuw:**
+```
+Big models show
+```
+
+**Waarom:** 4.2 tot 4.4 raden we af, dus ook geen tijden of geheugen daarvoor.
+
+### 11.9 Tab FAQ, hoeveel geheugen
+
+**Oud:**
+```
+need a lot of memory in Blender 4.2 to 4.4: about 9 GB. Blender 5.3 needs about 5 GB. With 8 GB of memory, use Blender 5.3 for models that big.
+```
+
+**Nieuw:**
+```
+need a lot of memory: about 5 GB in Blender 5.3.
+```
+
+**Waarom:** 4.2 tot 4.4 raden we af, dus ook geen tijden of geheugen daarvoor.
+
+### 11.10 Tab Documentation, installeren
+
+**Oud:**
+```
+open Blender 4.2 or newer.
+```
+
+**Nieuw:**
+```
+open Blender 4.5 or newer.
+```
+
+**Waarom:** Zelfde reden.
+
+### 11.11 Tab Documentation, grote modellen
+
+**Oud:**
+```
+In Blender 4.2 to 4.4 the same scan takes about 3 minutes and needs about twice the memory, so for very big scans use a newer Blender.
+```
+
+**Nieuw:** weghalen, de zinnen erna blijven.
+
+**Waarom:** 4.2 tot 4.4 raden we af, dus ook geen tijden of geheugen daarvoor.
 
 ## 12. Click Cuts · itch.io
 https://thijs-dortus.itch.io/click-cuts
@@ -1222,6 +1375,48 @@ For helmets, masks and armor: thin walls get pins too, where there is room.
 
 **Waarom:** Zelfde als op Gumroad.
 
+### 12.7 Blender-versie (belangrijkste punt van dit deel)
+
+**Oud:**
+```
+Blender 4.2 and newer. Tested in Blender 4.2 and 5.3 on every change.
+```
+
+**Nieuw:**
+```
+Blender 4.5 and newer. Do not use it in Blender 4.2 to 4.4: there it can lose pieces of a model that is made of overlapping parts, and the panel can still say "all fit the bed". The models that lost pieces there came out complete in 4.5 and 5.3. A newer Blender is free and installs next to your old one. Still look at every part before you print. In any version, open surfaces without thickness, such as a cape or a helmet shell, can disappear. On Linux, get Blender from blender.org. The version from Ubuntu's own packages does not cut properly.
+```
+
+**Waarom:** Gemeten: in 4.2 en 4.4 verdween bij een figuur 85% van de inhoud, en het paneel zei toch "all fit the bed". In 4.5 en 5.3 waren die modellen compleet. Wel verdwenen bij een ridder ook in 5.3 de helm en de cape. Staat ook op dortus.com.
+
+### 12.8 Vraag "How fast is it?"
+
+**Oud:**
+```
+In Blender 4.2 to 4.4 the same scan takes about 3 minutes. Big models show
+```
+
+**Nieuw:**
+```
+Big models show
+```
+
+**Waarom:** 4.2 tot 4.4 raden we af, dus ook geen tijden of geheugen daarvoor.
+
+### 12.9 Japans stuk, Blender-versie
+
+**Oud:**
+```
+Blender 4.2以降。変更のたびに Blender 4.2 と 5.3 でテストしています。
+```
+
+**Nieuw:**
+```
+Blender 4.5以降で使ってください。Blender 4.2～4.4 にもインストールできますが、使わないでください。パーツどうしが重なり合ったモデルでは一部が失われることがあり、それでもパネルに「すべてベッドに収まります」と表示される場合があります。そこで一部が失われたモデルも、Blender 4.5 と 5.3 ではすべて残りました。新しい Blender は無料で、古いバージョンと並べてインストールできます。ただし、どのバージョンでも、マントやヘルメットのような厚みのない開いた面は消えることがあります。プリントの前に、各パーツを確認してください。Linux では blender.org の Blender を使ってください。Ubuntu のパッケージ版では正しく切断できません。
+```
+
+**Waarom:** NL: gebruik 4.5 of nieuwer; in 4.2 tot 4.4 kan een model van overlappende delen stukken verliezen terwijl het paneel zegt dat alles past; die modellen waren in 4.5 en 5.3 compleet; een nieuwe Blender is gratis en kan naast de oude. Bekijk elk deel, want dunne open vlakken (cape, helm) kunnen in elke versie verdwijnen. Op Linux: haal Blender van blender.org.
+
 ## 13. Click Cuts · BOOTH
 https://dortus.booth.pm/items/9304014
 Japans, niet gelezen door een moedertaalspreker.
@@ -1281,6 +1476,59 @@ Japans, niet gelezen door een moedertaalspreker.
 ```
 
 **Waarom:** NL: "waar het past".
+
+### 13.5 Blender-versie (belangrijkste punt van dit deel)
+
+**Oud:**
+```
+・Blender 4.2以降。変更のたびに Blender 4.2 と 5.3 でテストしています。
+```
+
+**Nieuw:**
+```
+・Blender 4.5以降で使ってください。Blender 4.2～4.4 にもインストールできますが、使わないでください。パーツどうしが重なり合ったモデルでは一部が失われることがあり、それでもパネルに「すべてベッドに収まります」と表示される場合があります。そこで一部が失われたモデルも、Blender 4.5 と 5.3 ではすべて残りました。新しい Blender は無料で、古いバージョンと並べてインストールできます。ただし、どのバージョンでも、マントやヘルメットのような厚みのない開いた面は消えることがあります。プリントの前に、各パーツを確認してください。Linux では blender.org の Blender を使ってください。Ubuntu のパッケージ版では正しく切断できません。
+```
+
+**Waarom:** NL: gebruik 4.5 of nieuwer; in 4.2 tot 4.4 kan een model van overlappende delen stukken verliezen terwijl het paneel zegt dat alles past; die modellen waren in 4.5 en 5.3 compleet; een nieuwe Blender is gratis en kan naast de oude. Bekijk elk deel, want dunne open vlakken (cape, helm) kunnen in elke versie verdwijnen. Op Linux: haal Blender van blender.org.
+
+### 13.6 Vraag over Blender-versies
+
+**Oud:**
+```
+A. 4.2以降です。
+```
+
+**Nieuw:**
+```
+A. 4.5以降で使ってください。古い Blender で分割したモデルは、プリントする前に 4.5以降でもう一度分割してください。
+```
+
+**Waarom:** NL: gebruik 4.5 of nieuwer; al gesplitst in een oude Blender, splits dan opnieuw voor je print.
+
+### 13.7 Vraag over snelheid, één zin
+
+**Oud:**
+```
+Blender 4.2〜4.4 では同じデータで約3分かかります。
+```
+
+**Nieuw:** weghalen, de zinnen erna blijven.
+
+**Waarom:** 4.2 tot 4.4 raden we af, dus ook geen tijden of geheugen daarvoor.
+
+### 13.8 Vraag over geheugen
+
+**Oud:**
+```
+とても大きいモデル（300万面）では、Blender 4.2〜4.4 で約9 GB 必要です。Blender 5.3 では約5 GB です。メモリが8 GBなら、そのくらい大きいモデルには Blender 5.3 を使ってください。
+```
+
+**Nieuw:**
+```
+とても大きいモデル（300万面）では、Blender 5.3 で約5 GB 必要です。
+```
+
+**Waarom:** 4.2 tot 4.4 raden we af, dus ook geen tijden of geheugen daarvoor.
 
 ## 14. Labels op Gumroad (tab Share)
 Pro en Click Cuts: niets doen, die zijn op 23 dec vernieuwd.
