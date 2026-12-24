@@ -86,10 +86,10 @@ def maak(n, t, d):
     if n == "blokje":
         if t > 14.6: im = snij(shot("buiten", 0), zacht(0, (t - 14.6) / 4)); pil(im, (110, 130), "Outside: just the seam", 50, ease((t - 14.8) / .4)); render_label(im); return im
         f = t if t < 5.4 else max(5.4, t - 2.7); im = snij(shot("blokje", f * FPS), VOL)
-        pil(im, (110, 130), "Inside of the helmet", 50, ease((t - .3) / .4) * (1 - ease((t - 2.8) / .4))); pil(im, (110, 130), "Wall: 4 mm", 50, ease((t - 3.2) / .4) * (1 - ease((t - 6.6) / .4)))
-        pil(im, (110, 130), "Blocks with pin holes", 50, ease((t - 7.) / .4) * (1 - ease((t - 11) / .4)), (255, 199, 71)); render_label(im); return im
+        pil(im, (110, 520), "Inside of the helmet", 50, ease((t - .3) / .4) * (1 - ease((t - 2.8) / .4))); pil(im, (110, 520), "Wall: 4 mm", 50, ease((t - 3.2) / .4) * (1 - ease((t - 6.6) / .4)))
+        pil(im, (110, 520), "Blocks with pin holes", 50, ease((t - 7.) / .4) * (1 - ease((t - 11) / .4)), (255, 199, 71)); render_label(im); return im
     if n == "lijm":
-        r = ln(VOL, (1120, 560, 1920, 1010), ease((t - .5) / 1.4)); im = snij(ui("14"), r); a = ease((t - 2.9) / .4); s = B / (r[2] - r[0])
+        r = ln(VOL, (1120, 560, 1920, 1010), ease((t - .5) / 1.4)); r = ln(r, (1300, 670, 1920, 1018.75), ease((t - 1.9) / (d - 1.9))); im = snij(ui("14"), r); a = ease((t - 2.9) / .4); s = B / (r[2] - r[0])
         if a > 0:
             laag = Image.new("RGBA", im.size); ImageDraw.Draw(laag).rounded_rectangle(((1532 - r[0]) * s, (908 - r[1]) * s, (1866 - r[0]) * s, (972 - r[1]) * s), 14, outline=(255, 199, 71, round(255 * a)), width=7); im.paste(laag, (0, 0), laag)
         return im
@@ -98,14 +98,14 @@ def maak(n, t, d):
     if n == "vier":
         f = min(95, 14 + t * FPS); r = zacht(0, u, 1, 1.03); im = snij(shot("vier", f), r); pil(im, (110, 130), "Bambu Lab A1: 4 parts", 58, ease((t - 1.) / .4), (255, 199, 71)); render_label(im); return im
     if n == "proef":
-        return scherm(t, [(0, "23"), (2.9, "24")], [(0, 1500, 620), (1.2, 1500, 620), (2.5, 1700, 402)], KL[n], [(0, (820, 90, 1920, 708.75)), (3.4, (820, 90, 1920, 708.75)), (4.6, (675, 1, 1890, 684.4))])
+        return scherm(t, [(0, "23"), (2.9, "24")], [(0, 1500, 620), (1.2, 1500, 620), (2.5, 1700, 402)], KL[n], [(0, (820, 90, 1920, 708.75)), (2.88, (820, 90, 1920, 708.75)), (2.9, (675, 1, 1890, 684.4))])
     if n == "export":
         im = scherm(t, [(0, "20"), (1.25, "21")], [(0, 1400, 700), (1.05, 1720, 507)], KL[n], [(0, PAN), (2.1, PAN), (3.1, VOL)])
         for i, x in enumerate(["piece_01.stl", "piece_02.stl", "piece_03.stl", "piece_04.stl", "pins_3mm_x4.stl", "pins_5mm_x4.stl"]):
             pil(im, (150, 300 + 86 * i), x, 40, ease((t - 3.0 - .22 * i) / .3), dik="SemiBold")
         return im
     im = snij(shot("eind", min(107, t * FPS * .9)), zacht(0, u)); a = ease((t - 4.6) / .5)
-    pil(im, (110, 330), "Click Cuts", 96, a, (255, 199, 71)); pil(im, (110, 480), "Add-on for Blender 4.2 and newer", 40, a); pil(im, (110, 565), "Link in the description", 40, a); render_label(im); return im
+    pil(im, (110, 330), "Click Cuts", 96, a, (255, 199, 71)); pil(im, (110, 480), "Add-on for Blender", 40, a); pil(im, (110, 565), "4.5 and newer", 40, a); pil(im, (110, 650), "Link in the description", 40, a); render_label(im); return im
 def op(T):
     n, a, d, _ = [x for x in DEEL if T >= x[1] - 1e-6][-1]; return maak(n, T - a, d)
 if PROEF:
@@ -115,13 +115,16 @@ if PROEF:
 SR = 48000; gel = np.zeros(round(TOT * SR) + SR, np.float32)
 def erbij(x, T): i = round(T * SR); gel[i:i + len(x)] += x
 tik = (np.random.default_rng(1).normal(size=1200) * np.exp(-np.arange(1200) / 130) * .12).astype(np.float32); srt = []
-def st(T): return f"{int(T // 3600):02d}:{int(T // 60) % 60:02d}:{int(T) % 60:02d},{round(T % 1 * 1000) % 1000:03d}"
+def st(T): ms = round(T * 1000); return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
 for n, a, d, z in DEEL:
     x, sr = sf.read(f"{W}/stem/{n}.wav", dtype="float32"); m = round(len(x) * SR / sr); erbij(np.interp(np.arange(m) * sr / SR, np.arange(len(x)), x).astype(np.float32), a + VOOR)
     for k in KL.get(n, []): erbij(tik, a + k)
-    zin = [q.strip() + "." for q in z.replace("four point two", "4.2").rstrip(".").replace("? ", "?|").replace(". ", "|").split("|")]; zin = [q[:-1] if q.endswith("?.") else q for q in zin]; tot = sum(map(len, zin)); T = a + VOOR
+    zin = [q.strip() + "." for q in z.replace("four point five", "4.5").rstrip(".").replace("? ", "?|").replace(". ", "|").split("|")]; zin = [q[:-1] if q.endswith("?.") else q for q in zin]; tot = sum(map(len, zin)); T = a + VOOR
     for q in zin: e = T + DUUR[n] * len(q) / tot; srt.append(f"{len(srt) + 1}\n{st(T)} --> {st(e - .05)}\n{q}\n"); T = e
 gel *= .89 / np.abs(gel).max(); sf.write(f"{W}/geluid.wav", gel[:round(TOT * SR)], SR); open(UIT[:-4] + ".srt", "w").write("\n".join(srt))
 p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{B}x{H}", "-r", str(FPS), "-i", "-", "-i", f"{W}/geluid.wav", "-af", "loudnorm=I=-15:TP=-1.5", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", "-shortest", UIT], stdin=subprocess.PIPE)
-for i in range(round(TOT * FPS)): p.stdin.write(op(i / FPS).tobytes())
+from multiprocessing import Pool
+def bytes_(i): return op(i / FPS).tobytes()
+with Pool(3) as pool:
+    for x in pool.imap(bytes_, range(round(TOT * FPS)), chunksize=12): p.stdin.write(x)
 p.stdin.close(); sys.exit(p.wait())
