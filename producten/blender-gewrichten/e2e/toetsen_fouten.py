@@ -209,6 +209,28 @@ def alles():
     bvh = BVHTree.FromPolygons([v.co for v in pen_blok.data.vertices], [p.vertices for p in pen_blok.data.polygons])
     stap("pen: met gat is hij vrij", not los.pen_in_b(bvh, Matrix(), {"r": 4.0, "top_z": 12.0}, 0.0, 1.0))
 
+    # Tweede gewricht via de knop, met Exploded view aan: de cursor staat op deel B zoals het in beeld staat.
+    inst = sc.click_joints
+    inst.soort, inst.as_bron, inst.kogel_auto, inst.uit_elkaar = "KOGEL", "CURSOR", True, True
+    lang = ob("lang", staaf(10, 200))
+    for x in [x for x in bpy.data.objects if x.get("cj_deel")]:
+        bpy.data.objects.remove(x)
+    sc.cursor.matrix = Matrix.Translation((0, 0, -50))
+    bpy.ops.click_joints.plaats()
+    b = next((x for x in bpy.data.objects if x.get("cj_deel") == "B"), None)
+    schuif = b.delta_location.z if b else 0.0
+    kies(b)
+    sc.cursor.matrix = Matrix.Translation((0, 0, 40 + schuif))
+    # Zonder venster slaat Blender invoke over; in_beeld is precies wat invoke zet.
+    r = bpy.ops.click_joints.plaats(in_beeld=True)
+    tweede = [x for x in bpy.data.objects if x.get("cj_deel") and x.name.startswith("lang_B_")]
+    plek = tweede[0]["cj_centrum"][2] if tweede else None
+    stap(f"tweede gewricht met Exploded view: op de echte plek ({r}, {schuif:.0f} mm verschoven, kogel op {plek})",
+         schuif > 5 and len(tweede) == 2 and abs(plek - 40) < 12)
+    for x in [x for x in bpy.data.objects if x.name.startswith("lang")]:
+        bpy.data.objects.remove(x)
+    inst.uit_elkaar = False
+
     # Keuring 24 dec: 220 losse knoopjes van 1 mm op het figuur mogen niet stil verdwijnen.
     inst = sc.click_joints
     inst.soort, inst.as_bron, inst.kogel_auto = "KOGEL", "CURSOR", True
