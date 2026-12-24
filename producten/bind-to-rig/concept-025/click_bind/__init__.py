@@ -33,6 +33,7 @@ def melding(r, n_meshes, fijn_aan=True):
     """Lines for the report and the panel, and whether it is a warning."""
     zonder = r["botten_zonder_gewicht_echt"]
     eind_met = r["botten_eind"] - (len(r["botten_zonder_gewicht"]) - len(zonder))  # tip bones that did get weight
+    waarschuwing = bool(r["lege_punten"])
     regels = [f"Bound {n_meshes} mesh(es) in {r['tijd_totaal_s']} s",
               f"{r['lege_punten']} of {r['punten']} vertices without weight",
               f"{r['botten_met_gewicht'] - eind_met} of {r['botten_vervormend'] - r['botten_eind']} bones used"
@@ -40,15 +41,25 @@ def melding(r, n_meshes, fijn_aan=True):
     if r.get("kopieen"):
         k = r["kopieen"]
         regels.append("Old weights saved as mesh: " + ", ".join(f"'{n}'" for n in k[:2]) + (f" and {len(k) - 2} more" if len(k) > 2 else ""))
-        regels.append("To go back, pick that mesh in the Data tab")
+        regels.append("To go back, pick that mesh in the Data tab: the whole mesh as it was. The new one stays in the file too")
     if r.get("op_socket"):
         regels.append("Props left on their socket: " + ", ".join(r["op_socket"][:4]))
     if r.get("hulp_gewist"):
         h = r["hulp_gewist"]
         regels.append("Old weights taken off helper bones: " + ", ".join(h[:4]) + (" ..." if len(h) > 4 else ""))
+    if r.get("rig_vervangen"):
+        regels.append(f"Moved to rig '{r['rig']}' from " + ", ".join(f"'{n}'" for n in r["rig_vervangen"][:3]))
+    for n in (r.get("rig_ook") or [])[:3]:
+        regels.append(f"Still follows rig '{n}' too. If that is your old rig, remove its Armature modifier or the mesh moves twice")
+        waarschuwing = True
+    for soort, kop, hint in (("bot", "Taken off its bone: ", ". To keep a prop stiff, press Ctrl+Z and leave it out"),
+                             ("ouder", "Parent is now the rig: ", "")):
+        wie = [t for s, t in r.get("ouders") or [] if s == soort]
+        if wie:
+            regels.append(kop + ", ".join(wie[:3]) + (f" and {len(wie) - 3} more" if len(wie) > 3 else "") + hint)
+            waarschuwing |= soort == "bot"
     if zonder:
         regels.append("No weight: " + ", ".join(zonder[:4]) + (" ..." if len(zonder) > 4 else ""))
-    waarschuwing = bool(r["lege_punten"])
     if r.get("hulpbotten"):
         h = r["hulpbotten"]
         regels.append("Helper bones skipped: " + ", ".join(h[:4]) + (" ..." if len(h) > 4 else ""))

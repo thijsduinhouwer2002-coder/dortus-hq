@@ -1,5 +1,5 @@
 """F1: alle proeven van Click Bind 0.2.5 achter elkaar, in Blender 5.3 en 4.2. Gewone Python start Blender steeds zelf.
-  python -B -X utf8 draai_025.py            alles, 66 korte starts van Blender (GOK: 10 tot 20 minuten)
+  python -B -X utf8 draai_025.py            alles, 78 korte starts van Blender (GOK: 15 tot 25 minuten)
   python -B -X utf8 draai_025.py --snel     zonder de gelijkheidsproef op drie figuren
 Verder: --versie 5.3 (een versie), --wacht (wacht tot er geen andere Blender draait).
 Test de zip in dist/, uitgepakt in een tijdelijke map, tegen de zip van 0.2.4. Blender krijgt eigen tijdelijke instellingen, dus de
@@ -101,7 +101,7 @@ def versie_draaien(p, oud, nieuw, werk):
     V = p.versie
     rc, t = p.draai("validate", None, los=["--command", "extension", "validate", NIEUW])
     zeg(f"{V} Blender keurt de zip goed", rc == 0, "" if rc == 0 else t[-200:])
-    for naam in ("p1_oude_gewichten", "p2_tweede_rig", "p3_gelinkt", "p4_verkeerde_rig", "f1", "f2", "f3", "f4", "f5", "g1", "g2"):
+    for naam in ("p1_oude_gewichten", "p2_tweede_rig", "p3_gelinkt", "p4_verkeerde_rig", "f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "g1", "g2"):
         script, extra = (os.path.join(E34, naam + ".py"), ()) if naam[0] == "p" else (os.path.join(HIER, "proef", "f_proeven.py"), (naam,))
         u = {}
         for v, m in (("0.2.4", oud), ("0.2.5", nieuw)):

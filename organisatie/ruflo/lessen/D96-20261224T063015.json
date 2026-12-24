@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D96-20261224T063015",
+   "namespace": "dortus",
+   "value": "Keuring uitgavetekst: begin met wat de gebruiker zag, niet met de functienaam; open het persformulier zelf (3DPrint.com heeft geen tekstveld)",
+   "tags": [
+    "D96"
+   ],
+   "createdAt": 1798093816381,
+   "updatedAt": 1798093816381
+  }
+ ]
+}

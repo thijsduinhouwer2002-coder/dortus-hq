@@ -70,5 +70,25 @@ bpy.ops.object.click_bind()  # nog een keer: zelfde uitkomst, geen kopie van ons
 W2, staat2 = foto()
 if staat2[1] or any(not np.array_equal(a, b) for a, b in zip(W, W2)):
     fout.append(f"tweede keer binden: {staat2[1]} meshes erbij of andere gewichten")
-print(kop, "FOUT: " + "; ".join(fout) if fout else f"OK: {punten} punten precies gelijk, {sum(w.shape[1] for w in W)} groepen, {len(W)} meshes", flush=True)
+# zoals een koper die het eerst met Ctrl+P probeerde: de oude gewichten mogen de uitkomst niet veranderen, en ze zijn bewaard
+for o in objs:
+    o.vertex_groups.clear()
+bpy.ops.object.parent_set(type="ARMATURE_AUTO")
+had = [any(g.weight > 0 for v in o.data.vertices for g in v.groups) for o in objs]
+bpy.ops.object.click_bind()
+W3, staat3 = foto()
+anders = socket = 0
+for a, b, s1, s3 in zip(W, W3, staat[0], staat3[0]):
+    n1, n3 = {n: i for i, n in enumerate(s1[1])}, {n: i for i, n in enumerate(s3[1])}
+    over = [i for n, i in n3.items() if n not in n1]  # groepen van overgeslagen botten: alleen hele losse stukken aan een socket
+    vast = (b[:, over] > 0).any(axis=1) if over else np.zeros(len(b), dtype=bool)
+    d = np.max([np.abs(a[:, i] - (b[:, n3[n]] if n in n3 else 0)) for n, i in n1.items()], axis=0)
+    anders += int((d[~vast] > 1e-6).sum())
+    socket += int(vast.sum())
+if anders:
+    fout.append(f"na Ctrl+P {anders} punten anders dan zonder")
+if staat3[1] != sum(had):
+    fout.append(f"na Ctrl+P {staat3[1]} kopieen, {sum(had)} verwacht")
+ctrl_p = f"; eerst Ctrl+P: zelfde uitkomst, {staat3[1]} kopieen, {socket} punten aan een socket gelaten"
+print(kop, "FOUT: " + "; ".join(fout) if fout else f"OK: {punten} punten precies gelijk, {sum(w.shape[1] for w in W)} groepen, {len(W)} meshes" + ctrl_p, flush=True)
 sys.exit(bool(fout))

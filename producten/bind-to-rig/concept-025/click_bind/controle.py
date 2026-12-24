@@ -1,20 +1,10 @@
 """Click Bind: checks before binding. Anything unsafe is reported before the scene changes."""
-from . import hulp
+from . import bewaren, hulp
 
 
 def _gelinkt(o):
     """Blender does not save changes to linked data, so new weights would be gone after reopening the file."""
     return o.library is not None or o.data.library is not None or o.data.override_library is not None
-
-
-def _andere_rig(o, arm, namen):
-    """(rig, bone names) of another rig that moves this mesh through the same vertex groups, or None."""
-    for m in o.modifiers:
-        if m.type == "ARMATURE" and m.object is not None and m.object != arm and m.use_vertex_groups:
-            zelfde = [b.name for b in m.object.data.bones if b.use_deform and b.name in namen]
-            if zelfde:
-                return m.object, zelfde
-    return None
 
 
 def problemen(objs, arm):
@@ -45,8 +35,10 @@ def problemen(objs, arm):
         if spiegel:
             uit.append(f"'{o.name}' has a Mirror modifier ({spiegel[0]}): Click Bind uses the mesh without "
                        "modifiers, apply or remove the Mirror first")
-        ander = _andere_rig(o, arm, eigen)
-        if ander:
-            uit.append(f"'{o.name}' already follows another rig, '{ander[0].name}', with the same bone names "
-                       f"({', '.join(ander[1][:3])}). Remove that Armature modifier first, or bind to '{ander[0].name}'")
+        for rig, zelfde in bewaren.andere_rigs(o, arm, eigen):
+            if zelfde and not bewaren.vervangt(zelfde, eigen):  # some shared names: both rigs would move the same weights
+                botten = ", ".join(zelfde[:3]) + (f" and {len(zelfde) - 3} more" if len(zelfde) > 3 else "")
+                uit.append(f"'{o.name}' also follows rig '{rig.name}', and both rigs have {botten}. To keep both rigs, turn off "
+                           f"Deform on {'that bone' if len(zelfde) == 1 else 'those bones'} in '{rig.name}'. If '{arm.name}' "
+                           f"replaces '{rig.name}', remove the Armature modifier of '{rig.name}' instead")
     return uit

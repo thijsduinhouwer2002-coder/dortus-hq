@@ -346,10 +346,15 @@ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=T
     # old weights: save them first for every mesh, then write
     alle, sockets = {*botten, *skip}, _hulp.houders(arm, skip)
     oud = [_bewaren.lees(o, alle) for o, _ in klaar]
-    r["kopieen"] = [k for k in [_bewaren.bewaar(o, w, alle) for (o, _), w in zip(klaar, oud)] if k]
+    rigs = [_bewaren.andere_rigs(o, arm, botten) for o, _ in klaar]
+    weg = [[a for a, zelfde in rs if _bewaren.vervangt(zelfde, botten)] for rs in rigs]  # rigs that this one replaces
+    r["kopieen"] = [k for k in [_bewaren.bewaar(o, w, alle, bool(x)) for (o, _), w, x in zip(klaar, oud, weg)] if k]
+    r["rig"], r["rig_vervangen"] = arm.name, sorted({a.name for x in weg for a in x})
+    r["rig_ook"] = sorted({a.name for rs, x in zip(rigs, weg) for a, _ in rs if a not in x})
+    r["ouders"] = [p for p in [_bewaren.oude_ouder(o, arm, x, objs) for (o, _), x in zip(klaar, weg)] if p]
     op_socket, gewist = set(), set()
-    for (obj, Wo), w in zip(klaar, oud):
-        vast = _bewaren.vast_op(w, sockets, len(Wo))
+    for (obj, Wo), w, x in zip(klaar, oud, weg):
+        vast = _bewaren.vast_op(obj, w, sockets, hoogte)
         for p in vast.values():
             Wo[p] = 0
         gebruikt |= Wo.max(axis=0) > 1e-4
@@ -362,7 +367,7 @@ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=T
         obj.parent_type, obj.parent_bone = "OBJECT", ""  # a mesh parented to a bone would move twice
         obj.matrix_parent_inverse = arm.matrix_world.inverted()
         obj.matrix_world = mwc
-        _bewaren.modifier(obj, arm)
+        _bewaren.modifier(obj, arm, x)
 
     r["op_socket"], r["hulp_gewist"] = sorted(op_socket), sorted(gewist)
     r["onzeker_ingevuld"] = tot_onzeker

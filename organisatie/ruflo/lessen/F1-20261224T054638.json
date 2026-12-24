@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-F1-20261224T054638",
+   "namespace": "dortus",
+   "value": "Click Bind: tweede rig met 75% dezelfde botnamen is een vervanging, minder is twijfel; socketgrens per heel los stuk, niet per punt; proeven toetsen door de code expres stuk te maken",
+   "tags": [
+    "F1"
+   ],
+   "createdAt": 1798091199152,
+   "updatedAt": 1798091199152
+  }
+ ]
+}
