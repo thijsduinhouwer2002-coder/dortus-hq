@@ -1,9 +1,9 @@
 # Plaklijst winkels: één tekst per veld · do 24 dec 2026 · niets geplaatst
 Voor de HP-chat. **Dit is de enige lijst.** Hij vervangt de plakteksten in `2026-12-23-gumroad-stilte.md`, `2026-12-24-gumroad-discover.md`, `2026-12-24-gumroad-pro-testkopers.md` en `2026-12-24-winkels-eerlijk.md`. Alleen deel D daarvan (Click Bind op Superhive) blijft nog gelden, zie onderaan.
 
-105 tekstvelden op 13 pagina's, in volgorde van belang. Elke oude tekst is op 24 dec rond 02:10 NL letterlijk teruggevonden op de echte pagina. De oude teksten over de Blender-versie van Click Cuts zijn rond 06:15 NL teruggevonden. Vind je iets niet meer, dan heeft iemand de pagina gewijzigd: stop en meld het.
+109 tekstvelden op 13 pagina's, in volgorde van belang. Elke oude tekst is op 24 dec rond 02:10 NL letterlijk teruggevonden op de echte pagina. De oude teksten over de Blender-versie van Click Cuts zijn rond 06:15 NL teruggevonden. Vind je iets niet meer, dan heeft iemand de pagina gewijzigd: stop en meld het.
 
-**Keuring:** GOED. Twee aparte keurders, 24 dec, laatste rond 02:20 NL. De eerste vond acht punten, die zijn verwerkt. De tweede las de hele lijst opnieuw en vond niets dat nog moet. De vijf nieuwe velden over modellen zonder skelet (1.14, 2.6, 2.7, 3.5, 4.6) en 1.6 zijn daarna apart gekeurd: GOED, na één ronde verbeteren. Daarna is de uitslag van een klant uit alle nieuwe teksten gehaald, want daar is geen toestemming voor gevonden. In plaats daarvan staan er twee testfiguren, met de zin die al op dortus.com staat. De Japanse vertaling daarvan (4.2) is niet apart gekeurd. De velden over de Blender-versie van Click Cuts (10.9 tot en met 10.12, 11.5 tot en met 11.11, 12.7 tot en met 12.9, 13.5 tot en met 13.8) zijn op 24 dec apart gekeurd: GOED, na één ronde verbeteren.
+**Keuring:** GOED. Twee aparte keurders, 24 dec, laatste rond 02:20 NL. De eerste vond acht punten, die zijn verwerkt. De tweede las de hele lijst opnieuw en vond niets dat nog moet. De vijf nieuwe velden over modellen zonder skelet (1.14, 2.6, 2.7, 3.5, 4.6) en 1.6 zijn daarna apart gekeurd: GOED, na één ronde verbeteren. Daarna is de uitslag van een klant uit alle nieuwe teksten gehaald, want daar is geen toestemming voor gevonden. In plaats daarvan staan er twee testfiguren, met de zin die al op dortus.com staat. De Japanse vertaling daarvan (4.2) is niet apart gekeurd. De velden over de Blender-versie van Click Cuts (10.9 tot en met 10.12, 11.5 tot en met 11.11, 12.7 tot en met 12.9, 13.5 tot en met 13.8) zijn op 24 dec apart gekeurd: GOED, na één ronde verbeteren. De vier velden over graden en deel 19 zijn op 24 dec rond 09:25 NL apart gekeurd: de metingen kloppen, vijf tekstpunten zijn verwerkt.
 
 ## Voor de HP-chat, eerst dit
 1. **Kijk welke zip van Click Cuts op Superhive staat.** De FAQ en de handleiding daar noemen nog `click_cuts-1.0.0.zip`, de andere winkels hebben 1.1.21. Is het echt 1.0.0: zet eerst 1.1.21 erin, dan pas deel 11.
@@ -36,7 +36,7 @@ Nagekeken op 24 dec rond 04:30 NL. Schoon: dortus.com, Click Cuts en Click Bind 
 ## Eerst een ja van Thijs
 | Nr | Vraag | Advies | Bij nee |
 |---|---|---|---|
-| 1 | **Mogen de teksten van deel 1 tot en met 15 in de winkels?** | Ja. Nu beloven we op vier winkels te veel gewrichten. We hebben 0 beoordelingen, dus de eerste teleurgestelde koper telt zwaar. Nadeel: een deel haakt af. | Doe dan in elk geval 1.1, 2.1, 2.2, 3.1, 4.1, 4.2, 5.1, 6.1 en 9.1 (het aantal gewrichten), en 10.9, 10.12, 11.5, 11.6, 12.7, 12.9, 13.5 en 13.6 (de Blender-versie van Click Cuts: een koper kan daar een deel van zijn model kwijtraken) |
+| 1 | **Mogen de teksten van deel 1 tot en met 15 en deel 19 in de winkels?** | Ja. Nu beloven we op vier winkels te veel gewrichten. We hebben 0 beoordelingen, dus de eerste teleurgestelde koper telt zwaar. Nadeel: een deel haakt af. | Doe dan in elk geval 1.1, 2.1, 2.2, 3.1, 4.1, 4.2, 5.1, 6.1 en 9.1 (het aantal gewrichten), en 10.9, 10.12, 11.5, 11.6, 12.7, 12.9, 13.5 en 13.6 (de Blender-versie van Click Cuts: een koper kan daar een deel van zijn model kwijtraken) |
 | 2 | **Noemen we het gratis Surface Heat bij Click Bind?** (7.11, 7.12, 8.9) | Ja. Kopers vinden het toch, en het staat al op dortus.com. Nadeel: een deel koopt dan niet. | 7.11 en 7.12 overslaan. Van 8.9 alleen het eerste stuk plakken, tot en met de link |
 | 3 | **Nieuwe naam voor Click Bind op BOOTH?** (8.11) | Ja. De oude zegt dat het ook lukt bij figuren waar het mislukt. | 8.11 overslaan |
 | 4 | **Click Cuts op Gumroad: Supporter ($29) weg?** Zelfde download als Standard ($19), dus een keuze die niets toevoegt. | Ja. Raakt het prijsaanbod, daarom vragen we het. | Laten staan |
@@ -232,6 +232,20 @@ No rig, like a sculpt or a plain STL? Then it is not one click: you place each j
 
 **Waarom:** De pagina zegt niets over een model zonder skelet. Het kan wel, maar met de hand. Getest op 24 dec met Pro 1.2.30, zie onderaan.
 
+### 1.15 Stappen, stap 3
+
+**Oud:**
+```
+Bend every joint. Red means too far.
+```
+
+**Nieuw:**
+```
+Bend every joint. Red means too far. Arms or legs can meet before that, so look from the side too.
+```
+
+**Waarom:** Pro meet vlak bij het scharnier. Bij een gewone mensfiguur zei de lijst 140 graden, maar de onderarm raakte de bovenarm al bij ongeveer 110. Er wordt dan niets rood. (GEZIEN, 24 dec, verkochte versie 1.2.30.)
+
 ## 2. Click Joints Pro · Superhive
 https://superhivemarket.com/products/click-joints-pro
 
@@ -333,6 +347,34 @@ No rig? Then it is not one click: you place each joint by hand with the six body
 
 **Waarom:** Zelfde reden.
 
+### 2.8 Stappen, stap 3
+
+**Oud:**
+```
+Bend every joint. Red means too far.
+```
+
+**Nieuw:**
+```
+Bend every joint. Red means too far. Arms or legs can meet before that, so look from the side too.
+```
+
+**Waarom:** Pro meet vlak bij het scharnier. Bij een gewone mensfiguur zei de lijst 140 graden, maar de onderarm raakte de bovenarm al bij ongeveer 110. Er wordt dan niets rood. (GEZIEN, 24 dec, verkochte versie 1.2.30.)
+
+### 2.9 Tab Documentation, controlelijst
+
+**Oud:**
+```
+Show bend range on: drag Bend and check that nothing turns red before the pose you want.
+```
+
+**Nieuw:**
+```
+Show bend range on, Exploded view off: drag Bend and look at the joint from the side. Nothing should turn red, and the arm or leg should not run into itself, before the pose you want.
+```
+
+**Waarom:** Zelfde reden.
+
 ## 3. Click Joints Pro · itch.io
 https://thijs-dortus.itch.io/click-joints-pro
 
@@ -405,6 +447,20 @@ Place each joint by hand with the body-part buttons. Expect trial and error: on 
 ```
 
 **Waarom:** Zelfde reden.
+
+### 3.6 Stappen, stap 3
+
+**Oud:**
+```
+Bend every joint. Red means too far.
+```
+
+**Nieuw:**
+```
+Bend every joint. Red means too far. Arms or legs can meet before that, so look from the side too.
+```
+
+**Waarom:** Pro meet vlak bij het scharnier. Bij een gewone mensfiguur zei de lijst 140 graden, maar de onderarm raakte de bovenarm al bij ongeveer 110. Er wordt dan niets rood. (GEZIEN, 24 dec, verkochte versie 1.2.30.)
 
 ## 4. Click Joints Pro · BOOTH
 https://dortus.booth.pm/items/9296907
@@ -1581,6 +1637,18 @@ Weghalen: elk beeld met "25,152 of 25,152" (volgens ons logboek één op BOOTH b
 
 Staat op een beeld of kaartje van Pro "9 of 9 joints" bij de VRoid-figuur: vervangen door "9 of 9 on this avatar. 0 to 8 on six others we tested." Bij de robot mag 9 blijven staan.
 
+## 19. Gratis figuur G: de heup buigt minder ver (na keuze 1)
+Op drie sites staat dat de heupen van de gratis figuur AvatarSample_G van 0 tot 56 graden buigen. In de STL-bestanden zelf raakt het bovenbeen de voorkant van de kleding al bij 40 graden. Gemeten op 24 dec in Blender op de bestanden van GitHub. Bij figuur F vonden we eerder hetzelfde (39 graden), daar is de tekst al aangepast.
+
+| Waar | Oud | Nieuw |
+|---|---|---|
+| Printables 1957720 en Cults3D (figuur G) | `Hips: hinges that bend 0° to 56°` | `Hips: hinges that swing the leg forward 0° to 39°. There the thigh meets the front of the clothes.` |
+| Thangs 1680794 | `Hips: hinges that bend 0 to 56 degrees` | `Hips: hinges that swing the leg forward 0 to 39 degrees. There the thigh meets the front of the clothes.` |
+
+De oude zinnen komen van onze plakkaart van 15 dec. Ik heb deze pagina's vandaag niet zelf gezien, dus kijk eerst of de zin er nog staat. Cults3D vraagt in het bewerkscherm om geen tekst van AI: daar beslist Thijs. Bij de gratis figuur D klopt alles: knie 135, elleboog ongeveer 130, heup bijna 60.
+
+Ook de meegeleverde README.txt van figuur G zegt `0 tot 56` bij beide heupen. Die moet op Printables, Cults3D, Thangs en GitHub ook 0 tot 39 worden. De bestanden zelf blijven gelijk. Een nieuwe README is nog niet gemaakt.
+
 ## Click Bind op Superhive: later
 De pagina is nog niet openbaar (24 dec: geen toegang). Komt hij door de keuring, neem dan deel D uit `2026-12-24-winkels-eerlijk.md`, samen met zip 0.2.4. De nieuwe naam daar valt onder keuze 3, en de vraag over gratis oplossingen onder keuze 2.
 
@@ -1603,4 +1671,4 @@ Ja. Eén zin op `/click-bind/` was fout: er waren twee Tripo-figuren getest, nie
 Pro 1.2.30, Blender 5.3, zes figuren van 30 cm waarvan het skelet was weggehaald, negen plekken per figuur, tot zes pogingen per plek. Een script zette de cursor, geen mens. Een keurder herhaalde het met een ander script. Beeld en ruwe uitslag: `nachtwerk/zonder-skelet/`. Hoort bij 1.14, 2.6, 2.7, 3.5 en 4.6.
 
 ## Niet gezien
-De kassa's, het Superhive-dashboard en de zip die daar te downloaden is, de Jinxxy-pagina's, en de beelden in de winkels.
+De kassa's, het Superhive-dashboard en de zip die daar te downloaden is, de Jinxxy-pagina's, en de beelden op BOOTH. De beelden van Click Joints op Gumroad, Superhive, itch.io en extensions.blender.org zijn op 24 dec rond 09:15 NL bekeken: er staat geen fout aantal graden op.
