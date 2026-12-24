@@ -36,7 +36,6 @@ def changed(self, context):
 def _later():
     try:
         if bpy.context.mode == 'OBJECT' and rig_of(bpy.context.object):
-            follow(bpy.context)
             bpy.ops.mimic.rebuild('EXEC_DEFAULT')
     except RuntimeError:
         pass                              # the message is already on screen
@@ -99,7 +98,7 @@ def follow(context):
     """The sliders still stood on another mimic: take over the look of this one, and change only what was just dragged."""
     global _quiet
     s, rig = context.scene.mimic, rig_of(context.object)
-    if not s.was or s.shown == rig.get('mimic_id'):
+    if not s.was or s.shown in {'*', rig.get('mimic_id')}:       # *: picked up with the eyedropper, for any mimic
         return
     was = json.loads(s.was)
     new = {k: v for k, v in look(s).items() if v != was.get(k)}
@@ -304,6 +303,7 @@ class MIMIC_OT_rebuild(bpy.types.Operator):
         if not src or len(src) < len(rig.mimic_sources):
             self.report({'ERROR'}, "The original prop is gone, so this mimic can't be rebuilt. It still works as it is")
             return {'CANCELLED'}
+        follow(context)
         clip = (rig.animation_data.action or {}).get('mimic_clip', 'Idle') if rig.animation_data else 'Idle'
         frame = context.scene.frame_current
         place, moved = rig.matrix_world.copy(), tuple(rig.get('mimic_place', ()))
@@ -437,7 +437,7 @@ class MIMIC_OT_export(bpy.types.Operator):
 
 
 class MIMIC_OT_load(bpy.types.Operator):
-    """Copy the settings of this mimic to the panel"""
+    """Copy the look of this mimic to the panel. Then click another mimic and press the cube to give it the same look"""
     bl_idname = 'mimic.load'
     bl_label = "Read Settings From This Mimic"
 
@@ -448,6 +448,7 @@ class MIMIC_OT_load(bpy.types.Operator):
 
     def execute(self, context):
         restore(rig_of(context.object), context.scene.mimic)
+        context.scene.mimic.shown = '*'
         return {'FINISHED'}
 
 

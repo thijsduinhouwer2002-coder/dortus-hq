@@ -1,3 +1,6 @@
+# 1.1.4 (niet uitgebracht)
+- De knop Rebuild (het kubusje) nam bij een ander monster het uiterlijk van het vorige over. Gevonden door de tester. Wil je juist wel kopieren: klik op Read Settings From This Mimic, kies het andere monster en klik op Rebuild.
+
 # 1.1.3 (niet uitgebracht)
 Na een test op 30 nieuwe voorwerpen van andere makers, een meetronde en twee keuringen:
 - De punt van de tong steekt bij happen niet meer door de lip. Hersteld door de meetploeg.

@@ -496,10 +496,15 @@ def meubels():
     oud, S.live = dict(b['mimic_settings']), False
     kies(b)
     S.smile = .123
-    mimic_maker.follow(bpy.context)
     bpy.ops.mimic.rebuild()
     nu = dict(bpy.context.object['mimic_settings'])
     ok('schuif op een andere mimic verandert alleen die ene instelling', {k for k in nu if nu[k] != oud[k]} == {'smile'}, {k for k in nu if nu[k] != oud[k]})
+    b = bpy.context.object
+    kies(a)
+    bpy.ops.mimic.load()
+    kies(b)
+    bpy.ops.mimic.rebuild()
+    ok('uiterlijk kopieren met het pipet', dict(bpy.context.object['mimic_settings']) == dict(a['mimic_settings']))
     # de naam blijft bij opnieuw bouwen, dus ook de naam van het bestand
     naam = bpy.context.object.name
     for _ in range(3):
