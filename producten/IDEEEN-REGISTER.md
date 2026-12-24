@@ -135,3 +135,7 @@ Niet meegeteld: draaispeeltje (8,0, is nu een knop in Flick Maker) en Name Drago
 | Practicumles voor techniekdocenten | 15 dec | geen | wacht | vraagtest niet terug te vinden | twee scholen zeggen ja op €19 | `organisatie/codex/kansen.md` |
 | Ruim 60 kleine vakproblemen: borduren, breien, zagen, glas, muzieklijst, vertaling, boekhouding, verhuur, bagage, logboek, munten, vinyl, recepten, foto-archief, boekomslag | 21 en 22 dec | geen | geen bouwbesluit | gratis hulp of geen betaling | betaling voor precies die stap | PK |
 | Zipper Anything (rits in elk model, opent, unzip) | 24 dec | 5,8, nu 4 (GOK) | afgekeurd | 2 van 10 toonbaar, grens 7; tot 387 s wachten; Peel Effect en Easy Dissolve zonder teller | iemand vraagt er betaald om, of Bunkai haalt 300 verkopen | R e52, e27 |
+| Weld (twee figuren aan elkaar lassen, hoofd wisselen, versmelten, gewicht blijft) | 24 dec | 5,8 | wacht | Merge Master 700+ op $60, maar vier betaalde buren | proefdag: 7 van 10 paren goed en gratis weg hooguit 4 | R e55 |
+| Foam Pattern (schuim, cosplay, uitslag, naaipatroon uit model) | 24 dec | 5,0 | wacht | twee nieuwe add-ons zonder teller | een van beide toont 50+, dan proefdag | R e55 |
+| Name Any Print (namenlijst op elk model) | 24 dec | 4,0 | afgekeurd | Printago heeft gratis stand, script gratis | drie verkopers bieden geld | R e55 |
+| 3D-printer als tekenmachine, model naar lijntekening | 24 dec | 3 | afgekeurd | 3DPlotter doet beide, BambuPlot gratis, wij hebben geen printer | geen | R e55 |
