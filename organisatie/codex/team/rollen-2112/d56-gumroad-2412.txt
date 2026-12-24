@@ -1,6 +1,6 @@
 PLAKTEKST GUMROAD, Click Bind (duinhouwer8.gumroad.com/l/clickbind) - 24 dec 2026 - CONCEPT, eerst apart keuren
-Alleen wat verandert. De rest blijft staan. Elke OUD-tekst staat nu precies 1 keer op de live pagina (curl, 24 dec 01:57).
-Cijfers: 98 figuren, nagerekend uit de ruwe json (zie d56-clickbind-2412.md). Punt 3 van "What we tested" (Mixamo) blijft.
+Dit is de enige lijst voor Click Bind en de bundel op Gumroad; hij vervangt deel 7 en 9.2 van de plaklijst. Elke OUD-tekst staat precies 1 keer op de live pagina (curl, 24 dec 03:05); het veld Summary (nr 13) is niet helemaal te zien met curl.
+Cijfers: 98 figuren, nagerekend uit de ruwe json (zie d56-clickbind-2412.md). De keuze per veld tegenover de plaklijst van het cloudproject staat in d56-clickbind-2412.md.
 
 1. Grote kop bovenaan   [waarom: belofte; dezelfde kop staat al op dortus.com]
 OUD:
@@ -18,7 +18,7 @@ You raise the arm bone and the arm stays put. Click Bind is a Blender add-on tha
 OUD:
 A VRoid sample avatar with the same rig both times: Blender's Automatic Weights, then Click Bind.
 NIEUW:
-One VRoid sample avatar that bound well, with the same rig both times: Blender's Automatic Weights, then Click Bind.
+One VRoid sample avatar that bound well, with the same rig both times: Blender's Automatic Weights, then Click Bind. Of 13 VRoid and anime avatars in our test, 4 were a usable start.
 
 4. Onder "Stuck in a T-pose", alinea "The test"   [waarom: gratis route ontbrak]
 OUD:
@@ -48,7 +48,7 @@ On the 16 test characters where it reached almost every vertex, Click Bind did n
 OUD:
 Three VRoid sample avatars where Automatic Weights failed: every vertex got a weight and the raised arm followed the rig. With the knee bent about 80 degrees, the leg pinched just above the knee and the shoe stretched out of shape, so expect some weight painting there.
 NIEUW:
-98 characters from 69 makers, one pose each, compared with their original weights. A usable start: 45 with Click Bind, 40 with a voxel copy, 30 with the free add-on Surface Heat Diffuse Skinning and 8 with Automatic Weights. So with Click Bind, more than half still needed too much work. Against Surface Heat, Click Bind came closer to the original weights on 44, about even on 5 and further off on 49. Against the voxel copy it was 31, 34 and 33. On five characters, two of them VRoid avatars, Click Bind left 90% or more of the vertices without a weight. (Usable: at most 1% of the vertices without a weight, at most 25% of the vertices that should move more than 2% of the character's height away from where they should be, and no edge stretched by more than 10% of the character's height beyond the original.)
+98 characters from 69 makers, one pose each, compared with their original weights. A usable start: 45 with Click Bind, 40 with a voxel copy, 30 with the free add-on Surface Heat Diffuse Skinning and 8 with Automatic Weights. So with Click Bind, more than half still needed too much work. We used eight of these characters while building Click Bind. On the other 90, it was 37 with Click Bind, 35 with the voxel copy, 26 with Surface Heat and 5 with Automatic Weights. Against Surface Heat, Click Bind came closer to the original weights on 44, about even on 5 and further off on 49. Against the voxel copy it was 31, 34 and 33. On five characters, two of them VRoid avatars, Click Bind left 90% or more of the vertices without a weight. (Usable: at most 1% of the vertices without a weight, at most 25% of the vertices that should move more than 2% of the character's height away from where they should be, and no edge stretched by more than 10% of the character's height beyond the original.)
 
 9. "What we tested", punt 2 (vet: "By type,")   [waarom: KayKit is gebruikt bij het bouwen, en andere sets zijn nu wel getest]
 OUD:
@@ -60,14 +60,52 @@ By type, a usable start with Click Bind: one smooth skin 9 of 13, robots and sep
 OUD:
 uses only Blender.
 NIEUW:
-uses only Blender, including the voxel copy. The free add-on Surface Heat Diffuse Skinning is worth a try as well. With Click Bind you pay for one button and a report, not for a closer match.
+uses only Blender, including the voxel copy. The free add-on Surface Heat Diffuse Skinning is worth a try as well. What you pay for: the voxel copy route in one click instead of a list of steps by hand, plus a report. You do not pay for a closer match.
 
-NA OPSLAAN (Git Bash), goed is 0 0 0 1 1 1:
-curl -s https://duinhouwer8.gumroad.com/l/clickbind > g.html; for z in "finally follows.</h2>" "Yes:" "Other low-poly kits" "further off on 49" "layered clothing 6 of 17" "not for a closer match"; do python -X utf8 -c "import sys,re,html;t=re.search(r'data-page=\"([^\"]*)\"',open('g.html',encoding='utf8').read())[1];import json;print(json.loads(html.unescape(t))['props']['product']['description_html'].count(sys.argv[1]))" "$z"; done
+11. "What we tested", punt 3 (Mixamo), laatste zin   [waarom: de mislukte Tripo ontbrak]
+OUD:
+On one, a jacket flap under the arm still stretches a little.
+NIEUW:
+On one, a jacket flap under the arm still stretches a little. On another Tripo character, no vertex got a weight.
+
+12. "How it works", punt 3   [waarom: plaklijst 7.9]
+OUD:
+A report every time. It shows how many vertices have no weight and which bones got nothing. It also checks a raised arm and a bent knee, and tells you where a part stretches far. It does not catch every pinch, so try a knee bend yourself.
+NIEUW:
+A report every time. It shows how many vertices have no weight and which bones got nothing, and warns you if even one vertex was left empty. It also checks a few arm and knee poses for parts that stretch far. No warning does not mean every weight is right, so pose the character yourself.
+
+13. Samenvatting (Summary), het hele veld   [waarom: plaklijst 7.5; "Tested on VRoid avatars" klinkt als een aanrader]
+OUD (volgens de plaklijst):
+Raise an arm, bend the fingers and pose your character on the rig you already have. A Blender add-on for when Automatic Weights fail with "Bone Heat Weighting: failed to find solution". Tested on VRoid avatars. Results vary by model. Not usable on your character? Full refund within 30 days.
+NIEUW:
+Blender says "Bone Heat Weighting: failed to find solution" and your character stays put? Click Bind tries another way to bind it to the rig you already have, in one click, and reports what still needs work. Results vary by model. Not usable on your character? Full refund within 30 days.
+
+14. Twee nieuwe vragen, direct onder "Can I fix the error for free?" (vraag vet)   [waarom: plaklijst 7.13 en 7.14, met de soldaat erbij]
+NIEUW:
+How long does it take?
+On the cloud computer we tested with: under 10 seconds for 91 of our 98 characters, and 54 seconds for the slowest. Our laptop is slower: about 17 seconds was typical in an earlier test of 20 characters. One game soldier with about 39,000 vertices had not finished when our 15-minute test run ended, so we stopped it.
+
+Importing a .glb, or a .vrm renamed to .glb?
+Set Bone Dir to Temperance in Blender's import settings before you bind. We used that setting for all 98 characters, so our results only count for that setting. When we tried Blender's default on some of them, two got no weights at all. With Temperance, one of those two still had about 90% of its vertices without a weight.
+
+NA OPSLAAN (Git Bash), goed is 0 0 0 1 1 1 1:
+curl -s https://duinhouwer8.gumroad.com/l/clickbind > g.html; for z in "finally follows.</h2>" "Yes:" "Other low-poly kits" "further off on 49" "layered clothing 6 of 17" "not pay for a closer match" "On another Tripo character"; do python -X utf8 -c "import sys,re,html;t=re.search(r'data-page=\"([^\"]*)\"',open('g.html',encoding='utf8').read())[1];import json;print(json.loads(html.unescape(t))['props']['product']['description_html'].count(sys.argv[1]))" "$z"; done
 Vraagt Gumroad na opslaan "notify your customers?": wegklikken.
 
-BUNDEL (duinhouwer8.gumroad.com/l/pose-and-print-bundle), "What we tested", punt Click Bind   [waarom: alleen de drie gelukte VRoids]
+BUNDEL, 1 (duinhouwer8.gumroad.com/l/pose-and-print-bundle), "What we tested", punt Click Bind   [waarom: alleen de drie gelukte VRoids]
 OUD:
 on three VRoid sample avatars where Blender's Automatic Weights failed, every vertex got a weight.
 NIEUW:
-in our test on 98 characters, 45 came out as a usable start, against 40 with a free voxel copy, 30 with the free add-on Surface Heat Diffuse Skinning and 8 with Automatic Weights. On five characters, 90% or more of the vertices stayed without a weight.
+in our test on 98 characters, 45 came out as a usable start, against 40 with a free voxel copy, 30 with the free add-on Surface Heat Diffuse Skinning and 8 with Automatic Weights. On five characters, 90% or more of the vertices stayed without a weight. We used eight of these characters while building Click Bind. On the other 90, it was 37 with Click Bind, 35 with the voxel copy, 26 with Surface Heat and 5 with Automatic Weights.
+
+BUNDEL, 2, zelfde punt, laatste zin   [waarom: de mislukte Tripo ontbrak]
+OUD:
+The other three had small parts that still need a touch-up.
+NIEUW:
+The other three had small parts that still need a touch-up. On another Tripo character, no vertex got a weight.
+
+BUNDEL, 3, alinea onder "Click Bind: when the arm stays put."   [waarom: plaklijst 9.3, geen garantie]
+OUD:
+That is what Click Bind is made for. It always shows a report, and you may still need to paint some weights by hand.
+NIEUW:
+Click Bind tries another way to bind it, in one click. It always shows a report, and you may still need to paint some weights by hand. Results vary by model, so try the free fixes first.

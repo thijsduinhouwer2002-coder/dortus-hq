@@ -67,6 +67,7 @@ def klantgroep():
 
 
 def knop(**k):
+    bpy.context.view_layer.update()  # anders geeft de laag lege plekken na het importeren (gezien 24 dec)
     ns["kies"](arm, objs)
     try:
         return bpy.ops.object.click_bind(**k)

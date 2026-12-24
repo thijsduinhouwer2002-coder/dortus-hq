@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D56-20261224T021741",
+   "namespace": "dortus",
+   "value": "Noem bij elke meting welke testfiguren bij het bouwen zijn gebruikt en geef de telling ook zonder die figuren",
+   "tags": [
+    "D56"
+   ],
+   "createdAt": 1798078662140,
+   "updatedAt": 1798078662140
+  }
+ ]
+}

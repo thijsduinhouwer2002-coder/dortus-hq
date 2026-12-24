@@ -1082,3 +1082,4 @@ Ronde 18 mail 6 (Joey Carlino, affiliate) VERSTUURD do 17 dec 17:00 NL (Gmail Ve
 - 23 dec 21:52 NL dortus.com live: links naar gratis gidsen op voorpagina, /click-joints/, gidsen en /tools/joint/; lastmod in sitemap hersteld. Gekeurd D39 (twee zinnen geschrapt).
 - 24 dec 01:34 NL YouTube-film Bone Heat (25 dec 15:00) op concept gezet in Metricool: tekst en beeld 5:39 kloppen niet meer met de meting op 98 figuren.
 - 24 dec 02:54 NL dortus.com live: /click-bind/bone-heat-check/, gratis controle in de browser waarom Bone Heat Weighting faalt (.glb, .obj, .stl, niets geupload), link vanuit de gids, sitemap 76. Zelf bekeken op computer en telefoon.
+- 24 dec 03:37 NL dortus.com live: Click Bind-pagina's met eerlijke telling op 98 figuren (D56, gekeurd D64: 8).

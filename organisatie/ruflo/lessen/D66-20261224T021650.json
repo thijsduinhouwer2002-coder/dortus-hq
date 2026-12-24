@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-D66-20261224T021650",
+   "namespace": "dortus",
+   "value": "Pagina keuren: vergelijk stappen in de tekst met de knoptekst op de schermfoto; na automatisch afspelen klopt 'Press Open' niet meer",
+   "tags": [
+    "D66"
+   ],
+   "createdAt": 1798078611358,
+   "updatedAt": 1798078611358
+  }
+ ]
+}
