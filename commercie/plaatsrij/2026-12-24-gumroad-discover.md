@@ -1,4 +1,6 @@
 # Klaar voor Gumroad Discover: per veld oud en nieuw · do 24 dec 2026, 00:20 NL · VOORSTEL, niets geplaatst
+> **Hier niet meer uit plakken.** De teksten staan nu in [de plaklijst](2026-12-24-plaklijst.md). Dit blijft staan als onderzoek.
+
 Voor de HP-chat. Prijzen, versies, covers en kortingscode blijven zoals ze zijn. Oude teksten GEZIEN op 24 dec 00:10 NL, zonder de productpagina's te openen als bezoeker.
 
 **Keuring:** aparte keurder, 24 dec 00:30 NL. Eerst nee door drie te sterke beloften; de letterlijke vervangingen zijn overgenomen, daarmee ja. Pro 8, Click Cuts 8, Click Bind 8, bundel 8, gratis versie en figuur 7,5. De keurder koos bij alle drie de nieuwe tegel, voordat die de tekst las.

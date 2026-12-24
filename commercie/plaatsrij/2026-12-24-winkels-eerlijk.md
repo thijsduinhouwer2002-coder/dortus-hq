@@ -1,4 +1,6 @@
 # Winkelteksten eerlijk maken: Gumroad, Superhive en BOOTH · do 24 dec 2026, 01:15 NL · VOORSTEL, niets geplaatst
+> **Hier niet meer uit plakken.** De teksten staan nu in [de plaklijst](2026-12-24-plaklijst.md). Alleen deel D (Click Bind op Superhive) geldt nog. Dit blijft staan als onderzoek.
+
 **Keuring:** aparte keurder, 01:12 NL. Eerst nee door zes punten; die zijn letterlijk overgenomen, daarmee ja.
 
 Vannacht is nagemeten wat Click Joints Pro en Click Bind echt kunnen. Een deel van onze winkelteksten belooft meer. dortus.com is aangepast; dit is wat er in de winkels moet veranderen. Prijzen, productnamen en kortingen blijven gelijk (bij Click Bind op BOOTH en Superhive staat een voorstel voor de titel, apart gemarkeerd).

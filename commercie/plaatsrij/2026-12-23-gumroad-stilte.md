@@ -1,4 +1,6 @@
 # Gumroad stil: oorzaak en plakteksten · wo 23 dec 2026, 23:45 NL · gekeurd door aparte keurder, moet-punten verwerkt, NIETS geplaatst
+> **Hier niet meer uit plakken.** De teksten staan nu in [de plaklijst](2026-12-24-plaklijst.md). Dit blijft staan als onderzoek.
+
 
 **Uitslag:** toeval bij weinig bezoek is genoeg om de stilte te verklaren. We zien geen bewijs van een storing, maar sluiten een lek in de kassa niet uit. Rond 13 bezoeken per dag en 1 betaalde verkoop per 100 bezoeken geeft ongeveer één verkoop per 7 tot 8 dagen. De laatste betaalde Gumroad-verkoop was 16 dec, dus 7,3 dagen geleden.
 

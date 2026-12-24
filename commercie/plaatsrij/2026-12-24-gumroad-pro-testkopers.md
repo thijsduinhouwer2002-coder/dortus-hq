@@ -1,4 +1,6 @@
 # Click Joints Pro: wat vijf testkopers zeiden, en de Gumroad-teksten · do 24 dec 2026 · gekeurd door aparte keurder (8), NIETS geplaatst op Gumroad
+> **Hier niet meer uit plakken.** De teksten staan nu in [de plaklijst](2026-12-24-plaklijst.md). Dit blijft staan als onderzoek.
+
 
 **Let op: dit waren vijf Claudes in een rol, geen echte kopers.** Ze zagen beelden en tekst, geen spelende films. Het is een manier om onduidelijkheden te vinden, geen bewijs voor meer verkoop (GOK).
 
