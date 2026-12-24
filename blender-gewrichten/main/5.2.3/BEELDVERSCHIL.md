@@ -1,10 +1,10 @@
 ## Beeldvergelijking Click Joints, Blender 5.2.3 (main)
-GROOT: 1 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
+GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
 Referentie: referentie uit run 49653299805, commit b3e3ddd3d9c5538e4e6fe126d275c168973c2c65, commitdatum 1797370549, 2026-12-15T22:37:46Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
-| 1-paneel-x.png | 1 px (0.000%), ruis | |
+| 1-paneel-x.png | gelijk | |
 | 10-winkel-paneel-x.png | gelijk | |
 | 13-pro-knie-schoon-x.png | gelijk | |
 | 13-pro-knie-x.png | gelijk | |
@@ -30,8 +30,8 @@ Referentie: referentie uit run 49653299805, commit b3e3ddd3d9c5538e4e6fe126d275c
 | 30-delen-na-x.png | gelijk | |
 | 30a-delen-voor-paneel.png | gelijk | |
 | 30a-delen-voor-x.png | gelijk | |
-| 4-material-preview-x.png | 2435 px (0.117%), x 342 tot 1236, y 144 tot 808 | GROOT |
-| 5-waaier-x.png | 28 px (0.001%), ruis | |
+| 4-material-preview-x.png | gelijk | |
+| 5-waaier-x.png | gelijk | |
 | 6-rood-x.png | gelijk | |
 | 7-plat-x.png | gelijk | |
 | 8-winkel-x.png | gelijk | |
