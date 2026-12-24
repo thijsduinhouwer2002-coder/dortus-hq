@@ -559,12 +559,26 @@ def solve(D, kind, seed=0):
     return info
 
 
-def to_scene(D):
-    """From our own frame to the scene: the first character stays where its object stands."""
-    f = D.first
-    a = math.atan2(f.face[1], f.face[0]) - math.atan2(f.fwd[1], f.fwd[0])
+FACING = ('handshake', 'highfive', 'punch', 'hug')
+
+
+def to_scene(D, kind):
+    """From our own frame to the scene: the first character stays where its object stands.
+
+    Side by side it also keeps looking the same way. Face to face it turns towards the
+    second one. If both stand on the same spot it turns sideways, so that the front view
+    shows both.
+    """
+    f, g = D.first, D.second
     hip = f.P[f.i('hips')]
+    if kind in FACING:
+        now = g.P[g.i('hips')] - hip
+        want = (f.C[:3, :3] @ (g.home - f.home)) * [1, 1, 0]
+        if np.linalg.norm(want) < .3 * f.H:
+            want = np.array([1., 0, 0])
+    else:
+        now, want = f.face, f.fwd
     back = np.eye(4)
-    back[:3, :3] = turn((0, 0, 1), -a)
+    back[:3, :3] = turn((0, 0, 1), math.atan2(want[1], want[0]) - math.atan2(now[1], now[0]))
     back[:3, 3] = -back[:3, :3] @ np.array([hip[0], hip[1], 0])
     return np.linalg.inv(f.C) @ back

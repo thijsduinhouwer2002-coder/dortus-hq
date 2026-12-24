@@ -193,6 +193,18 @@ def meshes_of(arm):
     return out
 
 
+def curves_of(obj):
+    """Animation curves of the action on this object, in old and new Blender versions."""
+    ad = obj.animation_data
+    action = ad.action if ad else None
+    if action is None:
+        return []
+    if not getattr(action, 'layers', None):
+        return list(getattr(action, 'fcurves', []))
+    return [c for layer in action.layers for strip in layer.strips for bag in strip.channelbags
+            if bag.slot == ad.action_slot for c in bag.fcurves]
+
+
 def check_controls(arm, wanted):
     """Rigs that are steered by constraints or drivers would undo our pose."""
     chain = set()
@@ -319,6 +331,7 @@ class Figure:
         feet = np.isin(s.top, s.kids(s.ix[s.map['Lfo']]) + s.kids(s.ix[s.map['Rfo']]))
         floor = s.V[feet if feet.any() else slice(None)][:, 2].min()
         hip = p('hips')
+        s.home = np.array(hip)      # where the hips are in the scene, at rest
         C = np.eye(4)
         C[:3, :3] = k * turn((0, 0, 1), r)
         C[:3, 3] = -C[:3, :3] @ np.array([hip[0], hip[1], floor])
@@ -697,12 +710,27 @@ class Figure:
         return [i for i in range(len(s.bn)) if i not in keep]
 
     def keyframe(s, frame):
-        for i in s.moved():
-            n = s.bn[i]
+        """Store the pose in the animation.
+
+        A file such as a Mixamo character has an animation that only stands still. There the
+        pose goes on every key, so that it stays when the timeline moves. A real movement only
+        gets keys on this frame.
+        """
+        still = all(np.ptp([k.co[1] for k in c.keyframe_points] or [0]) < 1e-3 for c in curves_of(s.arm))
+        names = {s.bn[i] for i in s.moved()}
+        for n in names:
             pb = s.arm.pose.bones[n]
             turned = {'QUATERNION': 'rotation_quaternion', 'AXIS_ANGLE': 'rotation_axis_angle'}
             for path in ('location', turned.get(pb.rotation_mode, 'rotation_euler'), 'scale'):
                 pb.keyframe_insert(path, frame=frame, group=n)
+        if still:
+            for c in curves_of(s.arm):
+                if c.data_path.startswith('pose.bones["') and c.data_path.split('"')[1] in names:
+                    v = c.evaluate(frame)
+                    for k in c.keyframe_points:
+                        k.co[1] = k.handle_left[1] = k.handle_right[1] = v
+                    c.update()
+        return still
 
     def apply(s, D):
         """Set the pose. Returns how far the bones end up from where we want them."""

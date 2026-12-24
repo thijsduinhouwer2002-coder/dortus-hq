@@ -47,7 +47,7 @@ def is_animated(obj):
 
 class Settings(bpy.types.PropertyGroup):
     first: PointerProperty(name='First', type=bpy.types.Object, poll=is_armature,
-                           description='Armature of the first character. This one stays where it is')
+                           description='Armature of the first character. This one stays where it is, and punches in Caught Punch')
     second: PointerProperty(name='Second', type=bpy.types.Object, poll=is_armature,
                             description='Armature of the second character. This one comes to the first')
     pose: EnumProperty(name='Pose', items=POSE_ITEMS, description='What the two characters do',
@@ -57,7 +57,7 @@ class Settings(bpy.types.PropertyGroup):
                            description='Another number gives a slightly different outcome. Try this when it goes wrong')
     keyframe: BoolProperty(name='Keyframe if Animated', default=True,
                            description='When a character has an animation, such as a Mixamo file, store the pose as '
-                                       'keyframes on this frame. Otherwise the animation takes over again')
+                                       'keyframes too. Otherwise the animation takes over again')
     result: StringProperty()
     good: BoolProperty()
 
@@ -147,7 +147,7 @@ class CLICKTOGETHER_OT_touch(bpy.types.Operator):
                 info = e.value
                 break
             yield .1 + .9 * (p or 0)
-        T = poses.to_scene(D)
+        T = poses.to_scene(D, s.pose)
         if self.scene.frame_current != self.frame:
             self.scene.frame_set(self.frame)
         before = [(pb, pb.matrix_basis.copy()) for o in (a, b) for pb in o.pose.bones]
@@ -159,9 +159,7 @@ class CLICKTOGETHER_OT_touch(bpy.types.Operator):
                                   'Only plain skeletons work for now')
         info['animated'] = [f.arm.name for f in (one, two) if is_animated(f.arm)]
         if s.keyframe:
-            for f in (one, two):
-                if is_animated(f.arm):
-                    f.keyframe(self.frame)
+            info['still'] = all([f.keyframe(self.frame) for f in (one, two) if is_animated(f.arm)])
         self.info = info
         yield 1
 
@@ -190,8 +188,10 @@ class CLICKTOGETHER_OT_touch(bpy.types.Operator):
         else:
             s.result = 'Not quite: an elbow bends too far. Try another Variation'
         if i['animated']:
-            if s.keyframe:
-                s.result += '. Keyframes set on frame %d' % self.frame
+            if s.keyframe and not i['still']:
+                s.result += '. Keyframes set on frame %d only' % self.frame
+            elif s.keyframe:
+                s.result += '. Stored in the animation too'
             else:
                 s.result += '. Careful: the animation will replace this pose'
         self.report({'INFO'} if i['ok'] else {'WARNING'}, s.result)

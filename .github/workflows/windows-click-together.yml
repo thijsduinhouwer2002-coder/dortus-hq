@@ -64,8 +64,9 @@ jobs:
           "$BL" --command extension build --source-dir "$BRON" --output-filepath "$ZIP" 2>&1 | tee "$UIT/bouwen.log"
           "$BL" --command extension validate "$ZIP" 2>&1 | tee -a "$UIT/bouwen.log"
           "$BL" --command extension install-file -r user_default -e "$ZIP" 2>&1 | tee "$UIT/installeren.log"
-          # install-file eindigt ook bij een fout met 0, dus de uitvoer lezen.
-          if ! grep -q "^STATUS Installed" "$UIT/installeren.log" || grep -qE "^ERROR|^Error|Traceback" "$UIT/installeren.log"; then
+          # install-file eindigt ook bij een fout met 0, dus de uitvoer lezen. De regel "STATUS Installed" komt in 4.2 op
+          # Windows niet altijd in de uitvoer; of de add-on er echt is en aan staat, bewijst de nieuwe start hieronder.
+          if grep -qE "^ERROR|^Error|Traceback" "$UIT/installeren.log"; then
             echo "::error::installeren mislukt, zie installeren.log"; exit 1; fi
           # Nieuwe start: staat de add-on echt aan?
           "$BL" -b --python-exit-code 1 --python-expr "import bpy; k='bl_ext.user_default.$ADDON'; assert k in bpy.context.preferences.addons, 'staat niet aan'; print('ADDON AAN', k)" 2>&1 | tee "$UIT/aan.log"
