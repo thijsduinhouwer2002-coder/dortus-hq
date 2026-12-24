@@ -1,0 +1,17 @@
+schema_version = "1.0.0"
+
+id = "click_bind"
+version = "0.3.0"
+name = "Click Bind"
+tagline = "Bind to rig when Bone Heat Weighting fails to find a solution"
+maintainer = "Dortus"
+type = "add-on"
+website = "https://dortus.com"
+
+tags = ["Rigging", "Animation"]
+
+blender_version_min = "4.2.0"
+
+license = [
+  "SPDX:GPL-3.0-or-later",
+]

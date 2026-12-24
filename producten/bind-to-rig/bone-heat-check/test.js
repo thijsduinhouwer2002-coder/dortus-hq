@@ -5,7 +5,7 @@ const rij = [], som = (q, f) => q.stukken.reduce((a, s) => a + f(s), 0);
 for (const w of W.modellen) {
   const b = fs.readFileSync(path.join(wortel, w.pad)), t = process.cpuUsage().user;
   const m = K.lees(w.pad, b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)), r = K.controleer(m), ms = Math.round((process.cpuUsage().user - t) / 1000), z = K.controleer(m, { zonderBotten: true });
-  for (const eigen of [false, true]) { const a = advies(r, eigen); if (w.leeg > 0 && (!a.slecht || /no hidden/.test(a.kop) || (som(r, (s) => s.blindGelast.delen) < som(r, (s) => s.blind.delen) && !a.stappen.some((s) => s.t === "Merge the doubled points")))) { console.log("MIS advies:", w.naam, eigen ? "vinkje aan" : "vinkje uit", a.kop); process.exitCode = 1; } }
+  { const a = advies(r); if (w.leeg > 0 && (!a.slecht || /no hidden/.test(a.kop) || (som(r, (s) => s.blindGelast.delen) < som(r, (s) => s.blind.delen) && !a.stappen.some((s) => s.t === "Merge the doubled points")))) { console.log("MIS advies:", w.naam, a.kop); process.exitCode = 1; } }
   rij.push({ naam: w.naam, fout: w.fout, leeg: w.leeg, punten: r.punten, delen: som(r, (s) => s.delen), blind: som(r, (s) => s.blind.delen), blindPt: som(r, (s) => s.blind.punten), x10: som(r, (s) => s.blind.groter), gelast: som(r, (s) => s.blindGelast.delen), split: som(r, (s) => s.blindGesplitst), splitEcht: w.split, zonder: som(z, (s) => s.blind.delen), hoogte: +r.maat.toFixed(2), ms });
 }
 console.table(rij);
@@ -17,4 +17,4 @@ tel("zonder botten: minstens 1 punt zonder gewicht", (r) => r.zonder > 0, (r) =>
 tel("simpele regel (meer dan 1 los deel): fout", (r) => r.delen > 1, (r) => r.fout);
 tel("na splitsen: nog een foutmelding", (r) => r.split > 0, (r) => r.splitEcht > 0, rij.filter((r) => r.splitEcht !== undefined));
 console.log("aantal lege punten, waar Blender niet stopte:", rij.filter((r) => !r.fout).map((r) => `${r.naam} echt ${r.leeg} voorspeld ${r.blindPt}`).join("; "));
-console.log(process.exitCode ? "advies: MIS" : "advies: bij elk model met lege punten een waarschuwing en de stap samenvoegen waar die helpt, vinkje aan en uit");
+console.log(process.exitCode ? "advies: MIS" : "advies: bij elk model met lege punten een waarschuwing en de stap samenvoegen waar die helpt");

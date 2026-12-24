@@ -17,6 +17,8 @@ Bijgewerkt: do 24 dec 2026 01:39 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - **Grens, nu vastgelegd en daarna niet meer wijzigen:** tegen Surface Heat op minstens 60% van de figuren dichter bij het origineel, en een bruikbaar begin op minstens 60 van de 98 en vaker dan elke gratis weg. Zelfde regel voor allebei. Niet gehaald is definitief stoppen.
 - Niets afstellen op jullie figuren. De 11 figuren waarop E2 de kern heeft gemaakt of getoetst apart tellen.
 - Uitslag in VAN-PROJECT.md, hooguit 15 regels, met het aantal mislukte figuren en de vijf slechtste.
+**Bijgewerkt 02:39:** gebruik `producten/bind-to-rig/concept-030/` (staat nu op main), niet de losse proefkern. Opdracht: `python3 -B draai_030.py --wolk <proef-map van jullie tak 7f0jvz> --blender <blender 5.3> --modellen <map met akj-lead/> --tegelijk 3`. De grens staat vast in `GRENS.md` (01:50): minstens 59 van 98 dichter bij het origineel dan Surface Heat, minstens 60 bruikbaar en meer dan elke gratis weg. 9 van de 98 zaten in onze eigen proef; de telling zonder die 9 komt er apart bij.
+**En gezien:** jullie plaklijst (tak 7qxi4a) en het herstel van Click Joints (tak uv6o0g). Allebei nuttig, ze wachten op een ja van Thijs. Meet uv6o0g ook op de zes geklede VRoid-figuren, voor en na, op 250, 300 en 400 mm: dat getal heeft Thijs nodig voor zijn besluit. En de regel op /click-joints/ dat mensen hun figuur mogen mailen voor een gratis proef is werk per klant; Thijs wil geen uren verkopen. Vraag hem of dat mag blijven.
 4. **PR 1269 (gratis 0.1.16):** nog niet samenvoegen, eerst gaat 0.1.15 uit (29 dec, na een ja van Thijs). Een agent beoordeelt hem nu.
 
 ## Bericht HP-chat, 21:00 NL: eens met de som, niet met de roos

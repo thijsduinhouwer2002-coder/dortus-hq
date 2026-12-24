@@ -1,6 +1,6 @@
 # Bone Heat-check (D48, 23 en 24 dec 2026)
 
-Status: concept, NIET live. `noindex` staat aan. Gekeurd door D55 op 24 dec (6,5, `organisatie/codex/team/rollen-2112/keuring-d48-2412.md`); moet-punten 1 tot en met 9 en de kan-punten verwerkt, wacht op nakeuring. Nog niet in een browser bekeken. Bedoeld pad: `/click-bind/bone-heat-check/`, met `/styles.css`, kop en voet van dortus.com.
+Status: concept, NIET live. `noindex` staat aan. Gekeurd door D55 op 24 dec (6,5, nakeuring 7,5, `organisatie/codex/team/rollen-2112/keuring-d48-2412.md`); de punten uit beide zijn verwerkt. Sitepatch: `d48-bone-check-2412.patch` in dezelfde map. Nog niet in een browser bekeken. Bedoeld pad: `/click-bind/bone-heat-check/`, met `/styles.css`, kop en voet van dortus.com.
 
 Pagina waar je een .glb, .vrm, .obj of .stl in sleept. Alles gebeurt in de browser. Je krijgt: hoeveel losse delen geen bot kunnen zien, waar ze zitten (oranje), en de gratis stappen in Blender in de volgorde die bij dit bestand past.
 
@@ -28,8 +28,10 @@ Vergeleken met Blender 5.3.0 op 17 modellen (GEZIEN: `dortus-uitgaven/bindmeting
 - 17 modellen, maar uit weinig bronnen (6 KayKit, 3 VRoid). Geen enkel OBJ- of STL-bestand is tegen Blender getest, alleen tegen zelfgemaakte vormen.
 - Een .glb bewaart geen eindpunt van een bot; we rekenen dat uit zoals Blenders import met Bone Dir "Temperance", ook zo gemeten. Met de standaardinstelling kan de uitslag anders zijn.
 - Zonder botten mist hij kleine dichte delen (knoop op een jas). Een tweede manier die de knoop wel vond, scoorde slechter op echte figuren (12 van 17), dus de eerste is gebleven. Die keuze is wel op deze 17 gemaakt.
-- "Merging should bring the hidden parts to 0" is berekend, niet per model in Blender nagedaan.
-- Zelf uit Blender geexporteerd: de export knipt naden open, en aan het bestand is niet te zien of dubbele punten van de export zijn of echt in de scene zitten. Met het vinkje aan blijft de stap samenvoegen daarom altijd staan. Nog niet getest met een echte export: zie de exportproef.
+- "Merging should bring the hidden parts to 0" is berekend; in Blender nagedaan bij een figuur, Knight.
+- Een .glb uit Blender heeft altijd open naden, ook als de mesh in Blender heel is (GEZIEN, exportproef). De pagina toont daarom altijd twee tellingen, nu en na samenvoegen. Het vinkje "I exported this .glb from Blender myself" staat vooraf aan als Blender het bestand schreef; dan beslist de telling na samenvoegen over de kop. Bij een ander bestand beslist de ruwe telling. Heeft een bestand punten zonder gewicht, dan is de binding echt mislukt en staat er "Merge the doubled points first".
+- Gevolg: ook een gedownload model dat ooit met Blender is gemaakt krijgt het vinkje, en dus een mildere kop. De ruwe telling en stap 1 staan er dan wel. De tabel hierboven gaat over de ruwe telling.
+- Meshes zonder huid tellen mee zodra er een skelet in het bestand zit (Blender laat de huid weg als geen punt gewicht kreeg, en na Ctrl+Z). Alleen meshes die star aan een bot hangen niet; die worden met naam gemeld.
 - Grenzen aan de grootte: 500.000 driehoeken, 150 MB (.obj 60 MB). Gemeten in node: 126.000 driehoeken 4,6 s rekentijd en piek 168 MB. Bij 500.000 dus ongeveer 20 s en 0,5 GB (GOK, niet gedraaid). Lukt de werker op de achtergrond niet, dan stopt de pagina al bij 100.000.
 - Samengeperste .glb (Draco, meshopt; onder andere Tripo Ranger) leest hij niet; hij zegt dan wat te doen.
 - Open randen, vlakken die niet kloppen, binnenstebuiten en schaal meldt hij, maar die geven de fout zelden; dat staat er ook zo bij.
@@ -40,16 +42,23 @@ Niet gevonden als Bone Heat-check. Twee zoekvragen en een vraag aan GitHub (daar
 ## Click Bind op deze pagina
 Nergens "beter": op 98 figuren ongeveer gelijk aan de gratis wegen (`git show origin/ct-7f0jvz:producten/bind-to-rig/proef/laatste-ronde-2412/UITSLAG.md`). De laatste stap noemt altijd de voxelkopie en Surface Heat Diffuse Skinning.
 
-## Exportproef (nog te draaien, door de hoofdchat)
+## Exportproef: gedraaid op 24 dec in Blender 5.3.0, alle acht bestanden kloppen (GEZIEN)
 ```bash
 D=C:/Users/thijs/Projects/dortus-hq/producten/bind-to-rig/bone-heat-check; U=C:/Users/thijs/Projects/dortus-uitgaven
 C:/Users/thijs/tools/blender/blender-5.3.0-windows-x64/blender.exe -b --factory-startup --python-exit-code 1 -P $D/exportproef.py -- $U/click-bind-modellen $U/bone-heat-exportproef && node $D/exportproef-check.js $U/bone-heat-exportproef
 ```
-Knight (faalt) en CesiumMan (lukt), ruw en na By Distance, gekoppeld en na Ctrl+Z. Bewijst of de uitleg "zo maak je het bestand" klopt, wat het vinkje doet op een echte export, en of samenvoegen de fout bij Knight echt weghaalt. Zegt de check MIS, dan eerst de tekst of de code aanpassen.
+
+| Figuur, stand | Ctrl+P in Blender: fout / punten zonder gewicht | Check: nu / na samenvoegen |
+|---|---|---|
+| Knight, ruw | 1 / 1.147 | 20 / 0 |
+| Knight, na By Distance | 0 / 0 | 13 / 0 |
+| CesiumMan, ruw en na By Distance | 0 / 0 | 0 / 0 |
+
+Gekoppeld of na Ctrl+Z geeft dezelfde tellingen, dus de bezoeker mag allebei insturen. Samenvoegen haalt de fout bij Knight echt weg. De metingen staan in `exportproef-samenvatting.json` (de .glb's niet in de repo); `test-keuring.js` toetst ermee. Opnieuw opslaan: `exportproef-check.js <map> --schrijf`.
 
 ## Voor live
-1. Exportproef goed, nakeuring, en een blik in de browser op telefoon en breed scherm.
-2. `noindex` weg, sitemap, `llms.txt` en de link in de gids: de regels staan in de keuring.
-3. De pagina meet `bone-heat-check-klaar` met soort bestand, botten ja of nee en verborgen ja of nee. Nooit de bestandsnaam.
+1. Een blik in de browser op telefoon en breed scherm.
+2. De sitepatch: pagina zonder `noindex`, sitemap, `llms.txt` en de link in de gids.
+3. De pagina meet `bone-heat-check-klaar` met soort bestand, botten, verborgen en verborgen na samenvoegen (ja of nee). Nooit de bestandsnaam.
 
-Bestanden: `index.html`, `pagina.css`, `pagina.js`, `werker.js` (rekent op de achtergrond), `kern.js` (lezers en meting), `advies.js` (uitleg), `test.js`, `test-klein.js`, `test-keuring.js`, `waarheid.json`, `exportproef.py`, `exportproef-check.js`.
+Bestanden: `index.html`, `pagina.css`, `pagina.js`, `werker.js` (rekent op de achtergrond), `kern.js` (lezers en meting), `advies.js` (uitleg), `test.js`, `test-klein.js`, `test-keuring.js`, `waarheid.json`, `exportproef.py`, `exportproef-check.js`, `exportproef-samenvatting.json`.

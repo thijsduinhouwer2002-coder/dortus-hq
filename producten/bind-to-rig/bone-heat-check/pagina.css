@@ -5,7 +5,7 @@
 .bhc .vak.over, .bhc .vak:hover, .bhc .vak:focus-within { border-color: var(--ink); }
 .bhc .vak:focus-within { outline: 3px solid var(--brand); outline-offset: 3px; }
 .bhc .prose { padding-top: 0; }
-.bhc #stand:empty { display: none; }
+.bhc #stand:empty { margin: 0; }
 .bhc #stand.mis { color: #a61b1b; font-weight: 600; }
 .bhc #kop { margin-top: 1.4rem; padding-top: 0; border-top: 0; scroll-margin-top: 5.5rem; }
 .bhc figure { margin: 1.4rem 0; }

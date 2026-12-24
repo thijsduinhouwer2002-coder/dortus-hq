@@ -109,26 +109,30 @@
       });
       return m;
     });
+    const aanBot = (i) => { while (ouder[i] >= 0) { i = ouder[i]; if (skins.some((s) => s.joints.includes(i))) return true; } return false; };
+    // Alles in scenecoordinaten. si = skin van de mesh; zonder skin (mislukte binding, of Ctrl+Z) staan de botten waar hun node staat.
     function botten(si) {
-      const ibm = new Map(bind);
-      skinIbm[si].forEach((v, k) => ibm.set(k, v));
       const info = new Map();
-      ibm.forEach((ib, j) => { const m = omgekeerd(ib); if (m) info.set(j, { m, k: [] }); });
+      let M = I4;
+      if (si === undefined) bind.forEach((_, j) => info.set(j, { m: wm(j), k: [] }));
+      else {
+        for (const [j, ib] of skinIbm[si]) { const q = maal(wm(j), ib), d = det3(q); if (Math.abs(d) > 1e-27 && isFinite(d)) { M = q; break; } } // van bindruimte naar de scene
+        const ibm = new Map(bind);
+        skinIbm[si].forEach((v, k) => ibm.set(k, v));
+        ibm.forEach((ib, j) => { const m = omgekeerd(ib); if (m) info.set(j, { m: maal(M, m), k: [] }); });
+      }
       const wortels = [];
       info.forEach((o, j) => {
         let q = ouder[j];
         while (q >= 0 && !info.has(q)) q = ouder[q];
         if (q >= 0) info.get(q).k.push(j); else wortels.push(j);
       });
-      // Schaal van bindruimte naar meters in de scene
-      let s = 1, spiegel = false;
-      for (const [j, ib] of skinIbm[si]) { const d = Math.cbrt(det3(maal(wm(j), ib))); if (Math.abs(d) > 1e-9 && isFinite(d)) { s = Math.abs(d); spiegel = d < 0; break; } }
       const uit = [];
       const kol = (m, c) => { const l = Math.hypot(m[c * 4], m[c * 4 + 1], m[c * 4 + 2]) || 1; return [m[c * 4] / l, m[c * 4 + 1] / l, m[c * 4 + 2] / l]; };
       // Eindpunt van een bot: zoals Blenders import "Temperance" (glTF bewaart alleen het begin)
       const loop = (j, as, lengte) => {
-        const o = info.get(j), kop = [o.m[12] * s, o.m[13] * s, o.m[14] * s], R = [kol(o.m, 0), kol(o.m, 1), kol(o.m, 2)];
-        const v = o.k.map((c) => { const q = info.get(c).m; return [q[12] * s - kop[0], q[13] * s - kop[1], q[14] * s - kop[2]]; }).filter((d) => Math.hypot(...d) > 0.004);
+        const o = info.get(j), kop = [o.m[12], o.m[13], o.m[14]], R = [kol(o.m, 0), kol(o.m, 1), kol(o.m, 2)];
+        const v = o.k.map((c) => { const q = info.get(c).m; return [q[12] - kop[0], q[13] - kop[1], q[14] - kop[2]]; }).filter((d) => Math.hypot(...d) > 0.004);
         let L = lengte, a = as;
         if (v.length) {
           L = Math.min(...v.map((d) => Math.hypot(...d)));
@@ -142,23 +146,27 @@
         o.k.forEach((c) => loop(c, a, L));
       };
       wortels.forEach((j) => loop(j, null, null));
-      if (spiegel) for (const b of uit) { b.a[0] *= -1; b.b[0] *= -1; }
-      return { botten: uit, schaal: s, spiegel };
+      return { botten: uit, M };
     }
 
     const stukken = [];
     nodes.forEach((n, ni) => {
       if (n.mesh === undefined) return;
       const P = [], T = [], mesh = js.meshes[n.mesh];
+      let zonderGewicht = null; // punten zonder gewicht in het bestand; null = het bestand zegt niets over gewichten
       for (const pr of mesh.primitives) {
         const modus = pr.mode === undefined ? 4 : pr.mode;
         if (modus < 4 || pr.attributes.POSITION === undefined) continue;
         const pos = acc(pr.attributes.POSITION), ix = pr.indices !== undefined ? acc(pr.indices) : null, nIx = ix ? ix.length : pos.length / 3;
-        const nr = new Map();
+        const nr = new Map(), JW = [];
+        for (let k = 0; pr.attributes["JOINTS_" + k] !== undefined && pr.attributes["WEIGHTS_" + k] !== undefined; k++) JW.push([acc(pr.attributes["JOINTS_" + k]), acc(pr.attributes["WEIGHTS_" + k])]);
+        const joints = n.skin !== undefined ? skins[n.skin].joints : null;
+        // Blender zet punten zonder gewicht bij de export op "neutral_bone", en laat de skin weg als geen enkel punt gewicht heeft
+        const heeftGewicht = (i) => !!joints && JW.some(([J, G]) => [0, 1, 2, 3].some((c) => G[i * 4 + c] > 1e-4 && !/^neutral_bone/.test((nodes[joints[J[i * 4 + c]]] || {}).name || "")));
         const pk = (k) => { // elke primitive krijgt eigen punten, net als bij de import in Blender
           const i = ix ? ix[k] : k;
           let q = nr.get(i);
-          if (q === undefined) { q = P.length / 3; nr.set(i, q); P.push(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]); }
+          if (q === undefined) { q = P.length / 3; nr.set(i, q); P.push(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]); if (JW.length) zonderGewicht = (zonderGewicht || 0) + (heeftGewicht(i) ? 0 : 1); }
           return q;
         };
         const tri = (a, b, c) => { if (a !== b && b !== c && a !== c) T.push(a, b, c); };
@@ -167,23 +175,14 @@
         else for (let k = 1; k + 1 < nIx; k++) tri(pk(0), pk(k), pk(k + 1));
       }
       if (!T.length) return;
-      let bt = null, spiegel = false;
-      if (n.skin !== undefined) {
-        const b = botten(n.skin);
-        spiegel = b.spiegel;
-        for (let k = 0; k < P.length; k++) P[k] *= spiegel && k % 3 === 0 ? -b.schaal : b.schaal;
-        bt = b.botten.length ? b.botten : null;
-      } else {
-        const m = wm(ni);
-        spiegel = det3(m) < 0;
-        for (let k = 0; k < P.length; k += 3) {
-          const x = P[k], y = P[k + 1], z = P[k + 2];
-          for (let c = 0; c < 3; c++) P[k + c] = m[c] * x + m[4 + c] * y + m[8 + c] * z + m[12 + c];
-        }
+      const b = skins.length ? botten(n.skin) : null, m = b && n.skin !== undefined ? b.M : wm(ni);
+      for (let k = 0; k < P.length; k += 3) {
+        const x = P[k], y = P[k + 1], z = P[k + 2];
+        for (let c = 0; c < 3; c++) P[k + c] = m[c] * x + m[4 + c] * y + m[8 + c] * z + m[12 + c];
       }
-      stukken.push({ naam: n.name || mesh.name || "mesh " + (stukken.length + 1), punten: Float64Array.from(P), driehoeken: Int32Array.from(T), botten: bt, spiegel });
+      stukken.push({ naam: n.name || mesh.name || "mesh " + (stukken.length + 1), punten: Float64Array.from(P), driehoeken: Int32Array.from(T), botten: b && b.botten.length ? b.botten : null, spiegel: det3(m) < 0, aanBot: n.skin === undefined && aanBot(ni), zonderGewicht });
     });
-    return { soort: "glb", stukken };
+    return { soort: "glb", uitBlender: /^Khronos glTF Blender I\/O/.test((js.asset || {}).generator || ""), stukken };
   }
 
   function* regels(tekst) { // regel voor regel, zodat een groot bestand niet twee keer in het geheugen staat
@@ -461,12 +460,12 @@
     for (const s of model.stukken) for (let i = 0; i < s.punten.length; i++) { const k = i % 3; if (s.punten[i] < lo[k]) lo[k] = s.punten[i]; if (s.punten[i] > hi[k]) hi[k] = s.punten[i]; }
     const maat = Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]);
     const rig = !zonder && model.stukken.some((s) => s.botten);
-    const uit = { soort: model.soort, maat, rig, over: [], punten: 0, driehoeken: 0, stukken: [] };
+    const uit = { soort: model.soort, uitBlender: !!model.uitBlender, maat, rig, over: [], punten: 0, driehoeken: 0, stukken: [] };
     const lasmaat = Math.min(LAS, maat * 1e-3) || LAS; // bij een piepklein model niet het hele model samenvoegen
     for (const bron of model.stukken) {
-      if (model.stukken.some((s) => s.botten) && !bron.botten) { uit.over.push(bron.naam); continue; } // hangt niet aan het skelet: melden, niet stil overslaan
+      if (bron.aanBot && model.stukken.some((s) => !s.aanBot)) { uit.over.push(bron.naam); continue; } // hangt star aan een bot: melden, niet stil overslaan
       const s = zonder ? Object.assign({}, bron, { botten: null }) : bron, g = las(s, lasmaat), losse = splits(s);
-      const r = { naam: s.naam, punten: s.punten.length / 3, driehoeken: s.driehoeken.length / 3, botten: s.botten ? s.botten.length : 0, delen: losse.length, dubbel: g.gelast, spiegel: !!s.spiegel, randen: randen(g) };
+      const r = { naam: s.naam, punten: s.punten.length / 3, driehoeken: s.driehoeken.length / 3, botten: s.botten ? s.botten.length : 0, delen: losse.length, dubbel: g.gelast, spiegel: !!s.spiegel, zonderGewicht: s.zonderGewicht === undefined ? null : s.zonderGewicht, randen: randen(g) };
       r.blind = blind(s, maat);
       r.blindGelast = g.gelast ? blind(g, maat) : r.blind;
       r.blindGesplitst = 0; // delen die ook los nog geen bot zien (alleen zinvol met botten)

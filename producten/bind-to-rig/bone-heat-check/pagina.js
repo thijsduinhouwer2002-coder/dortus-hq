@@ -33,7 +33,7 @@
       if (nr !== beurt) return;
       if (a.fout) return zeg(a.fout, true);
       laatste = a.uit;
-      $("eigen").checked = false;
+      $("eigen").checked = laatste.uitBlender; // Blenders export knipt naden open, dus dan telt de telling na samenvoegen
       $("eigenrij").hidden = !(laatste.soort === "glb" && laatste.stukken.some((s) => s.dubbel));
       const v = toon();
       $("uit").hidden = false;
@@ -41,7 +41,7 @@
       $("kop").focus({ preventScroll: true }); // zo leest een schermlezer de uitslag voor
       $("kop").scrollIntoView({ block: "start" });
       // alleen soort bestand en ja of nee, nooit de naam of iets uit het model
-      if (window.umami) window.umami.track("bone-heat-check-klaar", { soort: laatste.soort, botten: laatste.rig ? "ja" : "nee", verborgen: v.blind ? "ja" : "nee" });
+      if (window.umami) window.umami.track("bone-heat-check-klaar", { soort: laatste.soort, botten: laatste.rig ? "ja" : "nee", verborgen: v.rauw ? "ja" : "nee", nasamenvoegen: v.gelast ? "ja" : "nee" });
     });
   }
   function toon() {
@@ -49,7 +49,7 @@
     $("kop").textContent = a.kop;
     $("uitleg").textContent = a.uitleg;
     $("cijfers").textContent = `${n === 1 ? "1 mesh" : n + " meshes"}, ${g(a.delen)} loose part${a.delen === 1 ? "" : "s"}, ${g(laatste.punten)} points, ${g(laatste.driehoeken)} triangles, ${laatste.rig ? "with bones" : "no bones"}. ${a.nietGezien}`.trim();
-    $("oranje").hidden = !a.blind;
+    $("oranje").textContent = a.alleenDubbel ? "Orange: hidden as long as the points are doubled." : a.faalt ? "Orange: hidden parts." : "";
     const ol = $("stappen"); ol.textContent = "";
     for (const s of a.stappen) {
       const li = maak("li"), ul = maak("ul");

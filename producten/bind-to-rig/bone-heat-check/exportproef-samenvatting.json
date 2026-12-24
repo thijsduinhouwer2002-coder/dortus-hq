@@ -1,0 +1,1069 @@
+{
+ "blender": "5.3.0",
+ "bestanden": [
+  {
+   "bestand": "Knight-ruw-gekoppeld.glb",
+   "figuur": "Knight",
+   "stand": "ruw",
+   "soort": "gekoppeld",
+   "meshes": 6,
+   "puntenBlender": 3716,
+   "fout": 1,
+   "zonderGewicht": 1147,
+   "meting": {
+    "soort": "glb",
+    "uitBlender": true,
+    "maat": 2.3145,
+    "rig": true,
+    "over": [],
+    "punten": 3740,
+    "driehoeken": 4148,
+    "stukken": [
+     {
+      "naam": "Knight_ArmLeft",
+      "punten": 486,
+      "driehoeken": 594,
+      "botten": 41,
+      "delen": 20,
+      "dubbel": 187,
+      "spiegel": false,
+      "zonderGewicht": 0,
+      "randen": {
+       "open": 0,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 1,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     },
+     {
+      "naam": "Knight_ArmRight",
+      "punten": 486,
+      "driehoeken": 594,
+      "botten": 41,
+      "delen": 20,
+      "dubbel": 187,
+      "spiegel": false,
+      "zonderGewicht": 0,
+      "randen": {
+       "open": 0,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 1,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     },
+     {
+      "naam": "Knight_Body",
+      "punten": 1161,
+      "driehoeken": 1052,
+      "botten": 41,
+      "delen": 98,
+      "dubbel": 621,
+      "spiegel": false,
+      "zonderGewicht": 1161,
+      "randen": {
+       "open": 22,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 3,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 18,
+       "punten": 118,
+       "groter": 18
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     },
+     {
+      "naam": "Knight_Head",
+      "punten": 727,
+      "driehoeken": 956,
+      "botten": 41,
+      "delen": 26,
+      "dubbel": 200,
+      "spiegel": false,
+      "zonderGewicht": 6,
+      "randen": {
+       "open": 80,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 8,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 2,
+       "punten": 6,
+       "groter": 2
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     },
+     {
+      "naam": "Knight_LegLeft",
+      "punten": 439,
+      "driehoeken": 476,
+      "botten": 41,
+      "delen": 24,
+      "dubbel": 199,
+      "spiegel": false,
+      "zonderGewicht": 0,
+      "randen": {
+       "open": 0,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 1,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     },
+     {
+      "naam": "Knight_LegRight",
+      "punten": 441,
+      "driehoeken": 476,
+      "botten": 41,
+      "delen": 26,
+      "dubbel": 201,
+      "spiegel": false,
+      "zonderGewicht": 0,
+      "randen": {
+       "open": 0,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 1,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     }
+    ]
+   }
+  },
+  {
+   "bestand": "Knight-ruw-ctrlz.glb",
+   "figuur": "Knight",
+   "stand": "ruw",
+   "soort": "ctrlz",
+   "meshes": 6,
+   "puntenBlender": 3716,
+   "fout": 1,
+   "zonderGewicht": 1147,
+   "meting": {
+    "soort": "glb",
+    "uitBlender": true,
+    "maat": 2.3145,
+    "rig": true,
+    "over": [],
+    "punten": 3740,
+    "driehoeken": 4148,
+    "stukken": [
+     {
+      "naam": "Knight_ArmLeft",
+      "punten": 486,
+      "driehoeken": 594,
+      "botten": 41,
+      "delen": 20,
+      "dubbel": 187,
+      "spiegel": false,
+      "zonderGewicht": null,
+      "randen": {
+       "open": 0,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 1,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     },
+     {
+      "naam": "Knight_ArmRight",
+      "punten": 486,
+      "driehoeken": 594,
+      "botten": 41,
+      "delen": 20,
+      "dubbel": 187,
+      "spiegel": false,
+      "zonderGewicht": null,
+      "randen": {
+       "open": 0,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 1,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     },
+     {
+      "naam": "Knight_Body",
+      "punten": 1161,
+      "driehoeken": 1052,
+      "botten": 41,
+      "delen": 98,
+      "dubbel": 621,
+      "spiegel": false,
+      "zonderGewicht": null,
+      "randen": {
+       "open": 22,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 3,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 18,
+       "punten": 118,
+       "groter": 18
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     },
+     {
+      "naam": "Knight_Head",
+      "punten": 727,
+      "driehoeken": 956,
+      "botten": 41,
+      "delen": 26,
+      "dubbel": 200,
+      "spiegel": false,
+      "zonderGewicht": null,
+      "randen": {
+       "open": 80,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 8,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 2,
+       "punten": 6,
+       "groter": 2
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     },
+     {
+      "naam": "Knight_LegLeft",
+      "punten": 439,
+      "driehoeken": 476,
+      "botten": 41,
+      "delen": 24,
+      "dubbel": 199,
+      "spiegel": false,
+      "zonderGewicht": null,
+      "randen": {
+       "open": 0,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 1,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     },
+     {
+      "naam": "Knight_LegRight",
+      "punten": 441,
+      "driehoeken": 476,
+      "botten": 41,
+      "delen": 26,
+      "dubbel": 201,
+      "spiegel": false,
+      "zonderGewicht": null,
+      "randen": {
+       "open": 0,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 1,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     }
+    ]
+   }
+  },
+  {
+   "bestand": "Knight-samen-gekoppeld.glb",
+   "figuur": "Knight",
+   "stand": "samen",
+   "soort": "gekoppeld",
+   "meshes": 6,
+   "puntenBlender": 2145,
+   "fout": 0,
+   "zonderGewicht": 0,
+   "meting": {
+    "soort": "glb",
+    "uitBlender": true,
+    "maat": 2.3145,
+    "rig": true,
+    "over": [],
+    "punten": 3553,
+    "driehoeken": 4148,
+    "stukken": [
+     {
+      "naam": "Knight_ArmLeft",
+      "punten": 457,
+      "driehoeken": 594,
+      "botten": 41,
+      "delen": 16,
+      "dubbel": 158,
+      "spiegel": false,
+      "zonderGewicht": 0,
+      "randen": {
+       "open": 0,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 1,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     },
+     {
+      "naam": "Knight_ArmRight",
+      "punten": 457,
+      "driehoeken": 594,
+      "botten": 41,
+      "delen": 16,
+      "dubbel": 158,
+      "spiegel": false,
+      "zonderGewicht": 0,
+      "randen": {
+       "open": 0,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 1,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     },
+     {
+      "naam": "Knight_Body",
+      "punten": 1121,
+      "driehoeken": 1052,
+      "botten": 41,
+      "delen": 73,
+      "dubbel": 581,
+      "spiegel": false,
+      "zonderGewicht": 0,
+      "randen": {
+       "open": 22,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 3,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 13,
+       "punten": 106,
+       "groter": 13
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     },
+     {
+      "naam": "Knight_Head",
+      "punten": 682,
+      "driehoeken": 956,
+      "botten": 41,
+      "delen": 20,
+      "dubbel": 155,
+      "spiegel": false,
+      "zonderGewicht": 0,
+      "randen": {
+       "open": 80,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 8,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     },
+     {
+      "naam": "Knight_LegLeft",
+      "punten": 418,
+      "driehoeken": 476,
+      "botten": 41,
+      "delen": 18,
+      "dubbel": 178,
+      "spiegel": false,
+      "zonderGewicht": 0,
+      "randen": {
+       "open": 0,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 1,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     },
+     {
+      "naam": "Knight_LegRight",
+      "punten": 418,
+      "driehoeken": 476,
+      "botten": 41,
+      "delen": 18,
+      "dubbel": 178,
+      "spiegel": false,
+      "zonderGewicht": 0,
+      "randen": {
+       "open": 0,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 1,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     }
+    ]
+   }
+  },
+  {
+   "bestand": "Knight-samen-ctrlz.glb",
+   "figuur": "Knight",
+   "stand": "samen",
+   "soort": "ctrlz",
+   "meshes": 6,
+   "puntenBlender": 2145,
+   "fout": 0,
+   "zonderGewicht": 0,
+   "meting": {
+    "soort": "glb",
+    "uitBlender": true,
+    "maat": 2.3145,
+    "rig": true,
+    "over": [],
+    "punten": 3553,
+    "driehoeken": 4148,
+    "stukken": [
+     {
+      "naam": "Knight_ArmLeft",
+      "punten": 457,
+      "driehoeken": 594,
+      "botten": 41,
+      "delen": 16,
+      "dubbel": 158,
+      "spiegel": false,
+      "zonderGewicht": null,
+      "randen": {
+       "open": 0,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 1,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     },
+     {
+      "naam": "Knight_ArmRight",
+      "punten": 457,
+      "driehoeken": 594,
+      "botten": 41,
+      "delen": 16,
+      "dubbel": 158,
+      "spiegel": false,
+      "zonderGewicht": null,
+      "randen": {
+       "open": 0,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 1,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     },
+     {
+      "naam": "Knight_Body",
+      "punten": 1121,
+      "driehoeken": 1052,
+      "botten": 41,
+      "delen": 73,
+      "dubbel": 581,
+      "spiegel": false,
+      "zonderGewicht": null,
+      "randen": {
+       "open": 22,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 3,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 13,
+       "punten": 106,
+       "groter": 13
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     },
+     {
+      "naam": "Knight_Head",
+      "punten": 682,
+      "driehoeken": 956,
+      "botten": 41,
+      "delen": 20,
+      "dubbel": 155,
+      "spiegel": false,
+      "zonderGewicht": null,
+      "randen": {
+       "open": 80,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 8,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     },
+     {
+      "naam": "Knight_LegLeft",
+      "punten": 418,
+      "driehoeken": 476,
+      "botten": 41,
+      "delen": 18,
+      "dubbel": 178,
+      "spiegel": false,
+      "zonderGewicht": null,
+      "randen": {
+       "open": 0,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 1,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     },
+     {
+      "naam": "Knight_LegRight",
+      "punten": 418,
+      "driehoeken": 476,
+      "botten": 41,
+      "delen": 18,
+      "dubbel": 178,
+      "spiegel": false,
+      "zonderGewicht": null,
+      "randen": {
+       "open": 0,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 1,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     }
+    ]
+   }
+  },
+  {
+   "bestand": "CesiumMan-ruw-gekoppeld.glb",
+   "figuur": "CesiumMan",
+   "stand": "ruw",
+   "soort": "gekoppeld",
+   "meshes": 1,
+   "puntenBlender": 3273,
+   "fout": 0,
+   "zonderGewicht": 0,
+   "meting": {
+    "soort": "glb",
+    "uitBlender": true,
+    "maat": 1.5066,
+    "rig": true,
+    "over": [],
+    "punten": 3273,
+    "driehoeken": 4672,
+    "stukken": [
+     {
+      "naam": "Cesium_Man",
+      "punten": 3273,
+      "driehoeken": 4672,
+      "botten": 19,
+      "delen": 138,
+      "dubbel": 935,
+      "spiegel": false,
+      "zonderGewicht": 0,
+      "randen": {
+       "open": 0,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 1,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     }
+    ]
+   }
+  },
+  {
+   "bestand": "CesiumMan-ruw-ctrlz.glb",
+   "figuur": "CesiumMan",
+   "stand": "ruw",
+   "soort": "ctrlz",
+   "meshes": 1,
+   "puntenBlender": 3273,
+   "fout": 0,
+   "zonderGewicht": 0,
+   "meting": {
+    "soort": "glb",
+    "uitBlender": true,
+    "maat": 1.5066,
+    "rig": true,
+    "over": [],
+    "punten": 3273,
+    "driehoeken": 4672,
+    "stukken": [
+     {
+      "naam": "Cesium_Man",
+      "punten": 3273,
+      "driehoeken": 4672,
+      "botten": 19,
+      "delen": 138,
+      "dubbel": 935,
+      "spiegel": false,
+      "zonderGewicht": null,
+      "randen": {
+       "open": 0,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 1,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     }
+    ]
+   }
+  },
+  {
+   "bestand": "CesiumMan-samen-gekoppeld.glb",
+   "figuur": "CesiumMan",
+   "stand": "samen",
+   "soort": "gekoppeld",
+   "meshes": 1,
+   "puntenBlender": 2338,
+   "fout": 0,
+   "zonderGewicht": 0,
+   "meting": {
+    "soort": "glb",
+    "uitBlender": true,
+    "maat": 1.5066,
+    "rig": true,
+    "over": [],
+    "punten": 2612,
+    "driehoeken": 4672,
+    "stukken": [
+     {
+      "naam": "Cesium_Man",
+      "punten": 2612,
+      "driehoeken": 4672,
+      "botten": 19,
+      "delen": 8,
+      "dubbel": 274,
+      "spiegel": false,
+      "zonderGewicht": 0,
+      "randen": {
+       "open": 0,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 1,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     }
+    ]
+   }
+  },
+  {
+   "bestand": "CesiumMan-samen-ctrlz.glb",
+   "figuur": "CesiumMan",
+   "stand": "samen",
+   "soort": "ctrlz",
+   "meshes": 1,
+   "puntenBlender": 2338,
+   "fout": 0,
+   "zonderGewicht": 0,
+   "meting": {
+    "soort": "glb",
+    "uitBlender": true,
+    "maat": 1.5066,
+    "rig": true,
+    "over": [],
+    "punten": 2612,
+    "driehoeken": 4672,
+    "stukken": [
+     {
+      "naam": "Cesium_Man",
+      "punten": 2612,
+      "driehoeken": 4672,
+      "botten": 19,
+      "delen": 8,
+      "dubbel": 274,
+      "spiegel": false,
+      "zonderGewicht": null,
+      "randen": {
+       "open": 0,
+       "veel": 0,
+       "tegen": 0,
+       "nul": 0,
+       "dubbel": 0,
+       "binnen": 0,
+       "delen": 1,
+       "dicht": 1
+      },
+      "blind": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGelast": {
+       "delen": 0,
+       "punten": 0,
+       "groter": 0
+      },
+      "blindGesplitst": 0,
+      "blindGelastGesplitst": 0
+     }
+    ]
+   }
+  }
+ ]
+}

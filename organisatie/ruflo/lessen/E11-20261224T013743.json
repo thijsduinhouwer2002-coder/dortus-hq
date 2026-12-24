@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-E11-20261224T013743",
+   "namespace": "dortus",
+   "value": "Meet eerst of je lezer het figuur recht zet: twee van de drie slechte uitslagen kwamen door een scheef geladen glb, niet door de rekenkern",
+   "tags": [
+    "E11"
+   ],
+   "createdAt": 1798076265004,
+   "updatedAt": 1798076265004
+  }
+ ]
+}
