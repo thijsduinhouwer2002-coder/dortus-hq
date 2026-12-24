@@ -571,3 +571,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 24 dec 16:15 NL Gestart: V37 (gastartikelen afmaken, 18:30) en V38 (lijsten met beste add-ons 2027, 20:00). Metricool GEZIEN: TikTok 'How many parts is this robot?' gaat 18:00 uit; vijf YouTube-films (24, 25, 26, 27 dec) staan op concept om de muziek. Project: Zipper gestopt, 5 en 4 van 10 bij grens 7. BOOTH geen nieuw bericht. 2,56 GB vrij.
 - 24 dec 16:24 NL V37 klaar: beide gastartikelen af (HTML, zes beelden, zip; hoofdchat zelf bekeken, ja). Mails c1 (BlendKit, ma 4 jan 10:00) en c2 (Superhive, di 5 jan 16:30) klaar, prive bedrijven-klaar.md. V38 loopt.
 - 24 dec 16:34 NL V38 klaar: 10 mails aan lijstenmakers voor 4 tot 7 jan (prive), V39 keurt (19:00). Gestart: V40, kopers voor 29 tot 31 dec (21:30).
+- 24 dec 16:41 NL Gestart: V41 (van antwoord naar verkoop: iedereen die ooit terugschreef, 20:30). V39 en V40 lopen.
