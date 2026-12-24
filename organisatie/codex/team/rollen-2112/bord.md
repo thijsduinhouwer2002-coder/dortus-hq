@@ -565,3 +565,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 24 dec 15:13 NL V30 klaar: Click Bind 0.2.5 en Pro-pagina voor BlendKit; V31 keurt (uiterlijk 17:00). Antwoordpercentage mails geteld: ongeveer 1 op 7 of 8, geen soort wint (organisatie/meten/wat-werkt.md). V27 en V28 lopen.
 - 24 dec 15:29 NL V30 en V31 verwerkt: BlendKit Pro live ververst, Click Bind ingediend. Dagelijks status kijken op blendkit.com/my-assets. Tijdens hun keuring: draai_025.py in 5.2 LTS (zware Blender-test, pas bij genoeg geheugen). V27 en V28 lopen.
 - 24 dec 15:37 NL V27 klaar: 25 Japanse mails voor 26 en 27 dec (prive); V32 keurt (uiterlijk 18:30). V28 loopt. YouTube geeft agents een robotcontrole: vandaag geen YouTube meer met curl.
+- 24 dec 15:41 NL Gestart: V33 (gastartikel voor BlendKit en Superhive, 19:00) en V34 (Click Bind op itch en andere winkels, 18:30). V28 en V32 lopen. 2,33 GB vrij.
