@@ -41,7 +41,7 @@ def taper(s, length, size, open_top=False):
 def deep_enough(f):
     """1 for the skin near the zipper, 0 for the far side of the model."""
     low = -np.maximum(f["half"] * 0.9, 0)
-    return np.clip((f["h"] - low) / (0.45 * f["half"]) + 0.0, 0, 1)
+    return np.clip((f["h"] - low) / (0.6 * f["half"]), 0, 1)
 
 
 def inside_reach(f, width):
@@ -53,15 +53,19 @@ def refine(bm, route, width, detail, begin, seam_step):
     limit = 70000 * detail
     # a long thin zipper does not need finer faces than its own length asks for
     med = max(float(np.median(route.half)), route.length / 25)
+    for e in bm.edges:
+        e.tag = False
     for _round in range(14):
-        bm.verts.ensure_lookup_table()
-        bm.edges.ensure_lookup_table()
-        co = coords(bm)
-        idx = np.array([(e.verts[0].index, e.verts[1].index) for e in bm.edges], dtype=int).reshape(-1, 2)
-        if not len(idx):
+        # edges far from the zipper were tagged in the first round and never come back
+        edges = [e for e in bm.edges if not e.tag]
+        if not edges:
             return
-        a, b = co[idx[:, 0]], co[idx[:, 1]]
+        a, b = np.array([(*e.verts[0].co, *e.verts[1].co) for e in edges], float).reshape(-1, 2, 3).transpose(1, 0, 2)
         mid, long = (a + b) / 2, np.linalg.norm(b - a, axis=1)
+        if _round == 0:
+            _place, far = rt.nearest(route, mid)
+            for i in np.nonzero(far - long > REACH * 1.3 * max(float(route.half.max()) * width, route.length / 25))[0]:
+                edges[i].tag = True
         fine = med / (18.0 * detail)
         cand = np.nonzero(long > fine)[0]
         if not len(cand):
@@ -75,12 +79,12 @@ def refine(bm, route, width, detail, begin, seam_step):
         go = cand[(gap < REACH * half * 1.02) & (long[cand] > want * 1.35) & front]
         if not len(go) or len(bm.faces) + 3 * len(go) > limit + 2.5 * begin:
             return
-        faces = {fc for i in go for fc in bm.edges[i].link_faces if len(fc.verts) > 3}
-        edges = [bm.edges[i] for i in go]
+        faces = {fc for i in go for fc in edges[i].link_faces if len(fc.verts) > 3}
+        split = [edges[i] for i in go]
         if faces:
             bmesh.ops.triangulate(bm, faces=list(faces))
-        edges = [e for e in edges if e.is_valid]
-        out = bmesh.ops.subdivide_edges(bm, edges=edges, cuts=1, use_grid_fill=False)
+        split = [e for e in split if e.is_valid]
+        out = bmesh.ops.subdivide_edges(bm, edges=split, cuts=1, use_grid_fill=False)
         ngons = {fc for e in out["geom_inner"] + out["geom_split"] if isinstance(e, bmesh.types.BMEdge)
                  for fc in e.link_faces if len(fc.verts) > 4}
         if ngons:
@@ -299,6 +303,7 @@ def fabric(bm, source, route, look, bvh, parts, lining_slot):
     normal = rt.unit(total[spot])
     mend(data, pairs, spot, np.abs(f["d"]) > 1.1 * f["half"])
     keep_out(pairs, spot, bvh, data, med, thick)
+    unfold(bm, pairs, spot, data, np.abs(f["d"]) > 0.25 * f["half"])
     look["raised"] = raised(f, data, side, route, med)
 
     # a strand that the cut missed, for example in a deep fold, would hang across the opening
@@ -456,6 +461,46 @@ def keep_out(pairs, spot, bvh, data, med, thick):
     soft = soften(fixed.copy(), fixed, pairs, 12)[spot]
     soft *= np.clip(np.abs(data["full"]) / (med * 0.15), 0, 1)
     data["up"] += data["nrm"] * soft[:, None]
+
+
+def unfold(bm, pairs, spot, data, free):
+    """Where the moving fabric would crumple against skin that stays, such as an armpit, spread the move out."""
+    moves = np.abs(data["full"]) > 1e-6
+    tri = np.array([(fc.verts[0].index, fc.verts[i].index, fc.verts[i + 1].index)
+                    for fc in bm.faces if any(moves[v.index] for v in fc.verts)
+                    for i in range(1, len(fc.verts) - 1)], int).reshape(-1, 3)
+    if not len(tri):
+        return
+    co, ax, ang, n = data["co"], data["tan"], data["ang"], spot.max() + 1
+    base = data["cen"] + turned(co - data["cen"], ax, ang) - co
+
+    def out(x):
+        return np.cross(x[tri[:, 1]] - x[tri[:, 0]], x[tri[:, 2]] - x[tri[:, 0]])
+
+    old = out(co)
+    want = turned(old, ax[tri[:, 0]], ang[tri[:, 0]] * 0.5)
+    size = np.maximum((old * old).sum(1), 1e-30)
+    share = np.maximum(np.bincount(pairs.ravel(), minlength=n), 1)[:, None]
+    fixed = np.bincount(spot, ~free, n) > 0
+    first = np.zeros(n, int)
+    first[spot] = np.arange(len(spot))
+    a, b = pairs[:, 0], pairs[:, 1]
+    zone = np.zeros(n)
+    for _ in range(5):
+        move = base + turned(data["up"], ax, ang)
+        bad = (out(co + move) * want).sum(1) < 0.12 * size
+        if not bad.any():
+            return
+        zone[spot[tri[bad].ravel()]] = 1.0
+        near = soften(zone.copy(), zone, pairs, 8)
+        near = np.clip(near * 1.5, 0, 1) * ~fixed
+        went = move[first]
+        calm = went.copy()
+        for _k in range(15):
+            total = np.stack([np.bincount(a, calm[b, c], n) + np.bincount(b, calm[a, c], n) for c in range(3)], 1)
+            calm += (total / share - calm) * near[:, None]
+        extra = (calm - went)[spot] * free[:, None]
+        data["up"] = data["up"] + turned(extra, ax, -ang)
 
 
 def raised(f, data, side, route, med):

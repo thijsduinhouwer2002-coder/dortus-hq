@@ -144,18 +144,29 @@ def clear_out(mesh, bvh, route, width):
     half = f["half"] * width
     go = (np.abs(f["d"]) < half * 1.5) & (f["h"] < 0) & (f["h"] > -1.5 * half) & (np.abs(f["along"]) < half * 0.5)
     gone = []
-    ways = np.array([(x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1) if x or y or z], float)
-    ways = ways @ np.array(((0.8, 0.36, -0.48), (-0.6, 0.48, -0.64), (0, 0.8, 0.6)))
+    # directions evenly spread, fewer for a model with many small faces
+    count = 92 if go.sum() < 4000 else 42
+    k = np.arange(count) + 0.5
+    down, turn = 1 - 2 * k / count, k * np.pi * (1 + 5 ** 0.5)
+    ways = np.stack([np.cos(turn) * np.sqrt(1 - down ** 2), np.sin(turn) * np.sqrt(1 - down ** 2), down], 1)
+    ways = [(way, Vector(way)) for way in ways[np.random.default_rng(1).permutation(count)]]
+
+    def hidden(x, way, out, wide):
+        spot = np.array(bvh.find_nearest(Vector(x))[0])          # the middle of a bent face can lie beside it
+        front, back = Vector(spot + way * wide * 0.01), Vector(spot - way * wide * 0.01)
+        return bvh.ray_cast(front, Vector(out), wide * 1.6)[0] is not None and all(
+            bvh.ray_cast(front if d @ way > 0 else back, vec)[0] is not None for d, vec in ways)
+
     for i, out, wide in zip(maybe[go], f["n"][go], half[go]):
-        side = 1.0 if normal[i] @ out > 0 else -1.0
-        spot = np.array(bvh.find_nearest(Vector(centre[i]))[0])      # the middle of a bent face can lie beside it
-        start, behind = spot + normal[i] * wide * 0.01, spot - normal[i] * wide * 0.01
-        front, back = (start, behind) if side > 0 else (behind, start)
-        if bvh.ray_cast(Vector(front), Vector(out), wide * 1.6)[0] is None:
-            continue
-        if any(bvh.ray_cast(Vector(front if way @ out > 0 else back), Vector(way))[0] is None for way in ways):
-            continue
-        gone.append(i)
+        way = normal[i] if normal[i] @ out > 0 else -normal[i]
+        if bvh.ray_cast(Vector(centre[i] + way * wide * 0.01), Vector(out), wide * 1.6)[0] is None:
+            continue                                                 # plain skin, by far the most faces
+        corners = [np.array(mesh.vertices[v].co) for v in mesh.polygons[i].vertices]
+        small = max(np.linalg.norm(c - centre[i]) for c in corners) < wide * 0.06
+        points = [centre[i]] if small else [centre[i]] + [0.94 * c + 0.06 * centre[i] for c in corners] + [
+            0.47 * (a + b) + 0.06 * centre[i] for a, b in zip(corners, corners[1:] + corners[:1])]
+        if all(hidden(x, way, out, wide) for x in points):
+            gone.append(i)
     if not gone or len(gone) == n:
         return 0
     bm = bmesh.new()

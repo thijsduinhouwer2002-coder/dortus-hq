@@ -27,7 +27,7 @@ Need a normal zipper on a jacket, a hoodie, a bag or a pencil case? Same button.
 - A loose zipper along any curve, without a model
 - Moves along with armatures, lattices, parents and object animation
 - Metal, chunky and coil teeth, three pull tabs, four metals, your own tape and lining colors
-- Inside: a smaller copy of your model, any object from your scene, or nothing
+- Inside: a smaller copy of your model, a pile of colorful balls, any object from your scene, or nothing
 - Your original stays as it was. Remove Zipper brings it back
 - The file opens and renders on computers without the add-on, because the result is plain geometry nodes
 - Copy as Plain Mesh for export to other programs
@@ -36,13 +36,14 @@ Need a normal zipper on a jacket, a hoodie, a bag or a pencil case? Same button.
 - The mesh under the zipper is cut and gets extra faces near the line. Your original is kept, hidden, in the same file.
 - One zipper per object. Models made of several objects need to be joined first (Ctrl J).
 - Very thin parts, such as a lamp post or a stick, get a very small zipper.
+- Hollow models, such as scanned busts and open boxes, get no copy inside. Choose Balls or your own object there.
 - Models built from many loose pieces and flat sheets work, but look less good. Draw the line on one piece.
 - A line with a sharp corner makes the teeth bunch up. Gentle curves look best.
 - Cloth simulation and shape keys are frozen as they are when you add the zipper.
 - Exporting straight to GLB or FBX leaves out the teeth. Use Copy as Plain Mesh first. That copy is one still pose, not an animation.
-- Big scans take a while: about 5 seconds for 100,000 faces, about half a minute for a million.
+- Big scans take a while: roughly 10 to 20 seconds for 100,000 faces and about a minute for 500,000.
 
-**Works in** Blender 4.2 LTS, 4.5 LTS, 5.0 and 5.3. Tested in those versions, on Windows, Mac and Linux it installs the same way because it is plain Python.
+**Works in** Blender 4.2 LTS, 4.5 LTS, 5.0 and 5.3. Tested in those versions on Linux. It is plain Python without extra downloads, so Windows and Mac use the same file.
 
 **License** GPL-3.0 for the code. Use everything you make with it for anything, also paid work.
 

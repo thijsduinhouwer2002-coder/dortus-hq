@@ -419,8 +419,35 @@ def t_dubbele_wand():
     goed("dubbele wand: geen melding dat het model hol is", not list(n["uz_told"]), list(n["uz_told"]))
 
 
-for toets in (t_losse_vlakjes, t_dubbele_wand, t_beweging, t_ballen, t_meteen, t_binnenstebuiten, t_basis, t_bewaren, t_schaal, t_soorten, t_lijnen, t_binnen, t_kapot):
-    if len(sys.argv) > 1 and toets.__name__ in ("",):
+def t_dicht():
+    """Een dichte rits: van buiten kijk je nergens door de huid heen. Vlakken achter een pit of knoop blijven staan."""
+    import random
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    leeg()
+    bpy.ops.mesh.primitive_cube_add(size=2)
+    ob = bpy.context.object
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=.45, location=(0, -1, 0))
+    knoop = bpy.context.object
+    ob.select_set(True)
+    bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.join()
+    boom = BVHTree.FromObject(ob, bpy.context.evaluated_depsgraph_get())
+    n, w = rits()
+    co, me = punten(n, 0.0)
+    na = BVHTree.FromPolygons([n.matrix_world @ c for c in co], [tuple(p.vertices) for p in me.polygons])
+    random.seed(1)
+    door = 0
+    for _ in range(3000):
+        start = Vector([random.gauss(0, 1) for _ in range(3)]).normalized() * 5
+        kant = (Vector([random.uniform(-1, 1) for _ in range(3)]) - start).normalized()
+        a, b = boom.ray_cast(start, kant), na.ray_cast(start, kant)
+        door += a[0] is not None and (b[0] is None or b[3] > a[3] + .05)
+    goed("dichte rits heeft geen gaten", door <= 3, door)
+
+
+for toets in (t_dicht, t_losse_vlakjes, t_dubbele_wand, t_beweging, t_ballen, t_meteen, t_binnenstebuiten, t_basis, t_bewaren, t_schaal, t_soorten, t_lijnen, t_binnen, t_kapot):
+    if len(sys.argv) > 1 and toets.__name__ not in sys.argv[1:] and "--" not in sys.argv and "-P" not in sys.argv:
         continue
     try:
         toets()
