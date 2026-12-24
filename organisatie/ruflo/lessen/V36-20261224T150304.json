@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V36-20261224T150304",
+   "namespace": "dortus",
+   "value": "Partnermails keuren: open de eigen winkelpagina (Gumroad) van de maker voor een controleerbare eerste zin; Hongkong eist adres, telefoon en tweetalige afmeldzin in elke reclamemail; Singapore ADV pas boven 100 per dag of 1000 per 30 dagen",
+   "tags": [
+    "V36"
+   ],
+   "createdAt": 1798124585037,
+   "updatedAt": 1798124585037
+  }
+ ]
+}

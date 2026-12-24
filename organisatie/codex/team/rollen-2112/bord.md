@@ -567,3 +567,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 24 dec 15:37 NL V27 klaar: 25 Japanse mails voor 26 en 27 dec (prive); V32 keurt (uiterlijk 18:30). V28 loopt. YouTube geeft agents een robotcontrole: vandaag geen YouTube meer met curl.
 - 24 dec 15:41 NL Gestart: V33 (gastartikel voor BlendKit en Superhive, 19:00) en V34 (Click Bind op itch en andere winkels, 18:30). V28 en V32 lopen. 2,33 GB vrij.
 - 24 dec 15:48 NL V34 klaar: Click Bind ligt klaar voor itch (en CGTrader, zwak). WACHT OP THIJS: itch vraagt rechtstreeks naar AI, eerlijk is ja; onze pagina's daar tonen dat al sinds 3 dec (GEZIEN live). Niet plaatsen zonder ja.
+- 24 dec 16:12 NL V32, V33, V35 en V36 klaar en verwerkt (mails ingepland). Open: wissels V35 in de twee gastartikelen verwerken voor 4 jan, nieuwe c1 en c2 nalezen.

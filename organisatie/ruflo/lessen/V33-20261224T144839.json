@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V33-20261224T144839",
+   "namespace": "dortus",
+   "value": "Gastartikel: Superhive-blog en CG Cookie geven curl 403; Blendkit plaatste al een stuk van een maker zelf (Profiler 2021) en interviews van 1.400 woorden; voor twee winkels twee echt verschillende teksten schrijven",
+   "tags": [
+    "V33"
+   ],
+   "createdAt": 1798123720235,
+   "updatedAt": 1798123720235
+  }
+ ]
+}

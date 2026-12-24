@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V32-20261224T144834",
+   "namespace": "dortus",
+   "value": "Japanse partnermails keuren: controleer of een bedankje of getal bij de juiste mijlpaal hoort, zeg bij betaalde reviewers vooraf dat het alleen om het product gaat, en vermijd ugoku figure (klinkt als motor)",
+   "tags": [
+    "V32"
+   ],
+   "createdAt": 1798123715025,
+   "updatedAt": 1798123715025
+  }
+ ]
+}
