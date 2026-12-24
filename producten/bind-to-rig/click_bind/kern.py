@@ -33,6 +33,10 @@ HAND_MAX_VLAKKEN = 60000
 GLAD_KEER = 3           # smoothing passes on the skin
 GLAD_FACTOR = 0.5
 MAX_BOTTEN = 4
+# shared skin: (voxel size factor, thickness in voxels) to try in turn, until it misses at most HUID_MIST of the model
+HUID_POGINGEN = ((1.0, 0), (1.15, 0), (1.4, 0), (1.8, 0), (1.0, 2.5), (1.4, 3.5))
+HUID_MIST = 0.05        # share of the model farther than HUID_VER voxels from the skin, plus skin without weight
+HUID_VER = 4.0
 VER = 2.0               # hands: ignore the fine skin beyond VER * voxel size from the vertex
 
 
@@ -67,6 +71,57 @@ def _heat(huid, arm, botten):
             if j is not None:
                 W[vt.index, j] = g.weight
     return W
+
+
+def _huid_met_gewicht(bm, v, arm, botten, botpunten):
+    """The shared skin with heat weights. On open or very thin meshes the remesh can lose whole limbs, and heat
+    weighting can fail at one voxel size and work at another. So try a few sizes, then the same with thickened faces,
+    and keep the skin that misses the smallest share of the model. Returns (skin, weights, size, pieces, tries)."""
+    punten = [vt.co.copy() for vt in bm.verts if vt.link_faces]
+    if not punten:
+        raise ValueError("the selected meshes have no faces")
+    punten = punten[:: max(1, len(punten) // 5000)]
+    beste = None
+    for poging, (f, dik) in enumerate(HUID_POGINGEN, 1):
+        h, eilanden = _huid(bm.copy(), v * f, "cb_huid", botpunten, dik=dik * v)
+        if not len(h.data.polygons):
+            _weg(h)
+            continue
+        kaal = _kaal(h, punten, HUID_VER * v)
+        if beste is not None and kaal >= beste[0]:  # already worse, no need to weight it
+            _weg(h)
+            continue
+        W = _heat(h, arm, botten)
+        mist = kaal + float((W.sum(axis=1) <= 1e-6).mean())
+        if beste is None or mist < beste[0]:
+            if beste is not None:
+                _weg(beste[1])
+            beste = (mist, h, W, v * f, eilanden)
+        else:
+            _weg(h)
+        if mist <= HUID_MIST:
+            break
+    if beste is None:
+        raise RuntimeError("the shared skin came out empty")
+    return (*beste[1:], poging)
+
+
+def _kaal(huid, punten, ver):
+    """Share of the model's vertices that lie outside the skin and farther than ver from it: parts that the remesh
+    lost. A vertex inside the skin, such as an arm stub in the torso, is not lost."""
+    boom = BVHTree.FromPolygons([vt.co for vt in huid.data.vertices], [tuple(p.vertices) for p in huid.data.polygons])
+    n = 0
+    for p in punten:
+        loc, nrm, _i, d = boom.find_nearest(p)
+        n += loc is None or (d > ver and (p - loc).dot(nrm) > 0)
+    return n / max(len(punten), 1)
+
+
+def _naar_afstand(P, botten_w):
+    """Weights by distance to the bones, for points without heat weights."""
+    D = np.stack([_delen._segafstand(P, np.array(k[:]), np.array(s[:])) for k, s in botten_w], axis=1)
+    G = 1.0 / np.maximum(D, 1e-6) ** 4
+    return (G / G.sum(axis=1, keepdims=True)).astype(np.float32)
 
 
 def glad(W, randen, keer=GLAD_KEER, factor=GLAD_FACTOR, vast=None):
@@ -226,14 +281,16 @@ def _bind(objs, arm, v=None, glad_keer=GLAD_KEER, handen_fijn=True, los_houden=T
         bmesh.ops.triangulate(bmz, faces=bmz.faces)
         vis = BVHTree.FromBMesh(bmz)
         bmz.free()
-    huid, r["huid_eilanden_voor"] = _huid(bm, v, "cb_huid", botpunten)
+    huid, W, v, r["huid_eilanden_voor"], pogingen = _huid_met_gewicht(bm, v, arm, botten, botpunten)
+    bm.free()
+    r["huid_pogingen"] = pogingen
     r["voxel_m"] = round(v, 4)
     r["huid_vlakken"] = len(huid.data.polygons)
-    r["tijd_remesh_s"] = round(time.perf_counter() - t0, 2)
-    t1 = time.perf_counter()
-    W = _heat(huid, arm, botten)
-    r["tijd_heat_s"] = round(time.perf_counter() - t1, 2)
-    r["huid_lege_punten"] = int((W.sum(axis=1) <= 1e-6).sum())
+    r["tijd_huid_s"] = round(time.perf_counter() - t0, 2)
+    leeg = W.sum(axis=1) <= 1e-6
+    r["huid_lege_punten"] = int(leeg.sum())
+    if leeg.any():  # a piece of skin that heat weighting skipped at every size: use the distance to the bones
+        W[leeg] = _naar_afstand(np.array([huid.data.vertices[i].co[:] for i in np.flatnonzero(leeg)]), botten_w)
     W = glad(W, _randen(huid.data), glad_keer)
     grof = _boom(huid, W)
     _weg(huid)

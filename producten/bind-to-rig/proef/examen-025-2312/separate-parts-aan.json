@@ -1,0 +1,2764 @@
+{
+ "kyle": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 11.11,
+  "rek_max_pct": 4.18,
+  "rek_extra_pct": 4.18,
+  "afwijking_gem_pct": 0.494,
+  "afwijking_max_pct": 16.85,
+  "pp": 84.0,
+  "tv": 79.8,
+  "tijd_s": 2.26,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [],
+  "handen": [
+   {
+    "bot": "Left_Wrist_Joint_01",
+    "voxel_m": 0.0029,
+    "vlakken": 9506,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 0.52
+   },
+   {
+    "bot": "Right_Wrist_Joint_01",
+    "voxel_m": 0.0029,
+    "vlakken": 9630,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 0.52
+   }
+  ],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 35,
+   "delen_met_botten": 34,
+   "modulair": true,
+   "delen_aangesloten": 1,
+   "punten_beperkt": 2844,
+   "indeling": [
+    [
+     "Head",
+     "Hip",
+     "Left_Shoulder_Joint_01",
+     "Neck",
+     "Ribs",
+     "Right_Shoulder_Joint_01"
+    ],
+    [
+     "Left_Ankle_Joint_01",
+     "Left_Knee_Joint_01"
+    ],
+    [
+     "Right_Ankle_Joint_01",
+     "Right_Knee_Joint_01"
+    ],
+    [
+     "Left_Thumb_Joint_01a",
+     "Left_Wrist_Joint_01"
+    ],
+    [
+     "Left_Index_Finger_Joint_01a"
+    ],
+    [
+     "Left_Index_Finger_Joint_01b"
+    ],
+    [
+     "Left_Index_Finger_Joint_01c"
+    ],
+    [
+     "Left_Middle_Finger_Joint_01a"
+    ],
+    [
+     "Left_Middle_Finger_Joint_01b"
+    ],
+    [
+     "Left_Middle_Finger_Joint_01c"
+    ],
+    [
+     "Left_Pinky_Finger_Joint_01a"
+    ],
+    [
+     "Left_Pinky_Finger_Joint_01b"
+    ]
+   ]
+  },
+  "pose_rek": 0.0513,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.012,
+  "huid_eilanden_voor": 1,
+  "huid_pogingen": 1
+ },
+ "ufps-robot": {
+  "leeg": 2,
+  "leeg_deel": 4e-05,
+  "fout_pct": 23.7,
+  "rek_max_pct": 34.29,
+  "rek_extra_pct": 34.29,
+  "afwijking_gem_pct": 0.671,
+  "afwijking_max_pct": 34.29,
+  "pp": 34.8,
+  "tv": 33.6,
+  "tijd_s": 19.94,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [
+   "Left_LowerArm_Attach",
+   "Left_Offhand_IK",
+   "Right_LowerArm_Attach",
+   "Right_Offhand_IK"
+  ],
+  "handen": [],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 885,
+   "delen_met_botten": 69,
+   "modulair": false,
+   "delen_aangesloten": 796,
+   "punten_beperkt": 40683,
+   "indeling": [
+    [
+     "Hips",
+     "Hips_Offset"
+    ],
+    [
+     "Left_UpperLeg"
+    ],
+    [
+     "Left_Foot"
+    ],
+    [
+     "Left_ToesEnd"
+    ],
+    [
+     "Right_UpperLeg"
+    ],
+    [
+     "Right_Foot"
+    ],
+    [
+     "Right_ToesEnd"
+    ],
+    [
+     "Chest",
+     "Chest_Noodle",
+     "Front_Chest_Plate",
+     "UpperChest",
+     "UpperChest_Offset"
+    ],
+    [
+     "Enging_Block"
+    ],
+    [
+     "Left_Engine_Pipe_Exhaust"
+    ],
+    [
+     "Right_Engine_Pipe_Exhaust"
+    ],
+    [
+     "Left_Shoulder",
+     "Left_UpperArm_Shoulder_Plate"
+    ]
+   ]
+  },
+  "pose_rek": 0.0,
+  "lege_punten": 2,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0153,
+  "huid_eilanden_voor": 7,
+  "huid_pogingen": 1
+ },
+ "ufps-terra": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 5.31,
+  "rek_max_pct": 2.47,
+  "rek_extra_pct": 2.47,
+  "afwijking_gem_pct": 0.057,
+  "afwijking_max_pct": 5.82,
+  "pp": 28.8,
+  "tv": 33.6,
+  "tijd_s": 11.68,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [
+   "Left_Offhand_IK",
+   "Right_Offhand_IK"
+  ],
+  "handen": [
+   {
+    "bot": "Left_Hand",
+    "voxel_m": 0.0041,
+    "vlakken": 6134,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 0.61
+   },
+   {
+    "bot": "Right_Hand",
+    "voxel_m": 0.0031,
+    "vlakken": 10258,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 1.09
+   }
+  ],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 549,
+   "delen_met_botten": 6,
+   "modulair": false,
+   "delen_aangesloten": 528,
+   "punten_beperkt": 33433,
+   "indeling": [
+    [
+     "Chest",
+     "Chest_Noodle",
+     "Hips",
+     "Hips_Noodle",
+     "Left_Hand",
+     "Left_Hand_End"
+    ],
+    [
+     "Backpack"
+    ],
+    [
+     "Left_Eye",
+     "Left_Eyelid"
+    ],
+    [
+     "Right_Eye"
+    ],
+    [
+     "Jaw_End"
+    ],
+    [
+     "Right_Eyelid"
+    ]
+   ]
+  },
+  "pose_rek": 0.0505,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0127,
+  "huid_eilanden_voor": 4,
+  "huid_pogingen": 1
+ },
+ "ybot": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 9.19,
+  "rek_max_pct": 0.96,
+  "rek_extra_pct": 0.96,
+  "afwijking_gem_pct": 0.172,
+  "afwijking_max_pct": 5.84,
+  "pp": 70.2,
+  "tv": 68.7,
+  "tijd_s": 4.95,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [],
+  "handen": [
+   {
+    "bot": "mixamorig:RightHand",
+    "voxel_m": 0.0036,
+    "vlakken": 6936,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 0.54
+   },
+   {
+    "bot": "mixamorig:LeftHand",
+    "voxel_m": 0.0036,
+    "vlakken": 6970,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 0.56
+   }
+  ],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 95,
+   "delen_met_botten": 47,
+   "modulair": true,
+   "delen_aangesloten": 48,
+   "punten_beperkt": 26025,
+   "indeling": [
+    [
+     "mixamorig:Hips"
+    ],
+    [
+     "mixamorig:Spine",
+     "mixamorig:Spine1"
+    ],
+    [
+     "mixamorig:LeftShoulder",
+     "mixamorig:RightShoulder",
+     "mixamorig:Spine2"
+    ],
+    [
+     "mixamorig:Neck"
+    ],
+    [
+     "mixamorig:Head"
+    ],
+    [
+     "mixamorig:RightArm"
+    ],
+    [
+     "mixamorig:RightForeArm"
+    ],
+    [
+     "mixamorig:RightHand"
+    ],
+    [
+     "mixamorig:RightHandThumb1"
+    ],
+    [
+     "mixamorig:RightHandThumb2"
+    ],
+    [
+     "mixamorig:RightHandThumb3"
+    ],
+    [
+     "mixamorig:RightHandIndex1"
+    ]
+   ]
+  },
+  "pose_rek": 0.0096,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0121,
+  "huid_eilanden_voor": 1,
+  "huid_pogingen": 1
+ },
+ "agchow": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 7.15,
+  "rek_max_pct": 0.67,
+  "rek_extra_pct": 0.67,
+  "afwijking_gem_pct": 0.112,
+  "afwijking_max_pct": 5.77,
+  "pp": 68.0,
+  "tv": 68.1,
+  "tijd_s": 3.95,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [],
+  "handen": [],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 42,
+   "delen_met_botten": 16,
+   "modulair": false,
+   "delen_aangesloten": 26,
+   "punten_beperkt": 11848,
+   "indeling": [
+    [
+     "spine",
+     "spine.001"
+    ],
+    [
+     "Eyes",
+     "Head",
+     "HeadTop",
+     "spine.004"
+    ],
+    [
+     "shoulder.L"
+    ],
+    [
+     "forearm.L"
+    ],
+    [
+     "hand.L"
+    ],
+    [
+     "shoulder.R"
+    ],
+    [
+     "forearm.R"
+    ],
+    [
+     "hand.R"
+    ],
+    [
+     "thigh.L"
+    ],
+    [
+     "shin.L"
+    ],
+    [
+     "foot.L",
+     "toe.L"
+    ],
+    [
+     "thigh.R"
+    ]
+   ]
+  },
+  "pose_rek": 0.0071,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0116,
+  "huid_eilanden_voor": 1,
+  "huid_pogingen": 1
+ },
+ "gdq-gdbot": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 59.17,
+  "rek_max_pct": 7.81,
+  "rek_extra_pct": 7.81,
+  "afwijking_gem_pct": 0.839,
+  "afwijking_max_pct": 32.14,
+  "pp": 72.4,
+  "tv": 69.6,
+  "tijd_s": 9.63,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [
+   "foot_IK.L",
+   "foot_IK.L.001",
+   "foot_IK.R",
+   "foot_IK.R.001",
+   "hand_IK.L",
+   "hand_IK.R",
+   "hand_IK_target.L",
+   "hand_IK_target.R",
+   "lowerarm_IK.L",
+   "lowerarm_IK.R",
+   "upperarm_IK.L",
+   "upperarm_IK.R"
+  ],
+  "handen": [
+   {
+    "bot": "hand.L",
+    "voxel_m": 0.0045,
+    "vlakken": 21698,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 2.02
+   },
+   {
+    "bot": "hand.R",
+    "voxel_m": 0.0045,
+    "vlakken": 16006,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 1.33
+   }
+  ],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 107,
+   "delen_met_botten": 40,
+   "modulair": false,
+   "delen_aangesloten": 63,
+   "punten_beperkt": 6586,
+   "indeling": [
+    [
+     "hips"
+    ],
+    [
+     "upperleg.L"
+    ],
+    [
+     "lowerleg.L"
+    ],
+    [
+     "leg_scale_1_max.L"
+    ],
+    [
+     "upperleg.R"
+    ],
+    [
+     "lowerleg.R"
+    ],
+    [
+     "leg_scale_1_max.R"
+    ],
+    [
+     "neck"
+    ],
+    [
+     "head"
+    ],
+    [
+     "upperarm.L",
+     "upperarm_FK.L"
+    ],
+    [
+     "lowerarm.L",
+     "lowerarm_FK.L"
+    ],
+    [
+     "hand.L",
+     "hand_FK.L"
+    ]
+   ]
+  },
+  "pose_rek": 0.087,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.011,
+  "huid_eilanden_voor": 15,
+  "huid_pogingen": 1
+ },
+ "godot-platform": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 76.08,
+  "rek_max_pct": 11.66,
+  "rek_extra_pct": 11.66,
+  "afwijking_gem_pct": 1.028,
+  "afwijking_max_pct": 23.83,
+  "pp": 52.7,
+  "tv": 49.6,
+  "tijd_s": 2.77,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [
+   "MASTER"
+  ],
+  "handen": [],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 1,
+   "delen_met_botten": 1,
+   "modulair": false,
+   "delen_aangesloten": 0,
+   "punten_beperkt": 1266,
+   "indeling": [
+    [
+     "chest",
+     "head",
+     "headtracker",
+     "l-foot",
+     "l-leg",
+     "l-thigh"
+    ]
+   ]
+  },
+  "pose_rek": 0.0189,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0141,
+  "huid_eilanden_voor": 1,
+  "huid_pogingen": 1
+ },
+ "q-george": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 11.35,
+  "rek_max_pct": 0.83,
+  "rek_extra_pct": 0.83,
+  "afwijking_gem_pct": 0.541,
+  "afwijking_max_pct": 27.08,
+  "pp": 73.9,
+  "tv": 73.7,
+  "tijd_s": 2.53,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [
+   "PoleTarget.L",
+   "PoleTarget.R"
+  ],
+  "handen": [],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 61,
+   "delen_met_botten": 30,
+   "modulair": true,
+   "delen_aangesloten": 31,
+   "punten_beperkt": 7628,
+   "indeling": [
+    [
+     "Chest"
+    ],
+    [
+     "Neck"
+    ],
+    [
+     "Head"
+    ],
+    [
+     "Shoulder.L"
+    ],
+    [
+     "UpperArm.L"
+    ],
+    [
+     "LowerArm.L"
+    ],
+    [
+     "PalmI.L",
+     "PalmP.L",
+     "PalmR.L",
+     "PalmT.L"
+    ],
+    [
+     "Pinky1.L",
+     "Pinky2.L"
+    ],
+    [
+     "Ring1.L",
+     "Ring2.L"
+    ],
+    [
+     "Index1.L",
+     "Index2.L"
+    ],
+    [
+     "Thumb1.L",
+     "Thumb2.L"
+    ],
+    [
+     "Shoulder.R"
+    ]
+   ]
+  },
+  "pose_rek": 0.0032,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0483,
+  "huid_eilanden_voor": 3,
+  "huid_pogingen": 1
+ },
+ "sm-golem": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 6.53,
+  "rek_max_pct": 0.55,
+  "rek_extra_pct": 0.55,
+  "afwijking_gem_pct": 0.242,
+  "afwijking_max_pct": 17.93,
+  "pp": 80.0,
+  "tv": 79.1,
+  "tijd_s": 4.84,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [
+   "Root"
+  ],
+  "handen": [],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 52,
+   "delen_met_botten": 26,
+   "modulair": false,
+   "delen_aangesloten": 26,
+   "punten_beperkt": 7471,
+   "indeling": [
+    [
+     "Pelvis"
+    ],
+    [
+     "Chest"
+    ],
+    [
+     "Head"
+    ],
+    [
+     "Shoulder.L"
+    ],
+    [
+     "Forearm.L",
+     "Palm.L"
+    ],
+    [
+     "Hand_Inner.L"
+    ],
+    [
+     "Hand_Front.L"
+    ],
+    [
+     "Hand_Outer.L"
+    ],
+    [
+     "Hand_Knuckle.L"
+    ],
+    [
+     "Shoulder.R"
+    ],
+    [
+     "Forearm.R"
+    ],
+    [
+     "Palm.R"
+    ]
+   ]
+  },
+  "pose_rek": 0.0,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0139,
+  "huid_eilanden_voor": 1,
+  "huid_pogingen": 1
+ },
+ "vuena-robot": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 0.0,
+  "rek_max_pct": 0.0,
+  "rek_extra_pct": 0.0,
+  "afwijking_gem_pct": 0.0,
+  "afwijking_max_pct": 0.0,
+  "pp": 88.2,
+  "tv": 84.7,
+  "tijd_s": 2.94,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [],
+  "handen": [],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 32,
+   "delen_met_botten": 15,
+   "modulair": false,
+   "delen_aangesloten": 16,
+   "punten_beperkt": 2233,
+   "indeling": [
+    [
+     "mixamorig:Hips"
+    ],
+    [
+     "mixamorig:LeftShoulder",
+     "mixamorig:RightShoulder",
+     "mixamorig:Spine",
+     "mixamorig:Spine1",
+     "mixamorig:Spine2"
+    ],
+    [
+     "mixamorig:Head",
+     "mixamorig:Neck"
+    ],
+    [
+     "mixamorig:LeftArm"
+    ],
+    [
+     "mixamorig:LeftForeArm"
+    ],
+    [
+     "mixamorig:RightArm"
+    ],
+    [
+     "mixamorig:RightForeArm"
+    ],
+    [
+     "mixamorig:LeftUpLeg"
+    ],
+    [
+     "mixamorig:LeftLeg"
+    ],
+    [
+     "mixamorig:LeftFoot"
+    ],
+    [
+     "mixamorig:RightUpLeg"
+    ],
+    [
+     "mixamorig:RightLeg"
+    ]
+   ]
+  },
+  "pose_rek": 0.0572,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0142,
+  "huid_eilanden_voor": 1,
+  "huid_pogingen": 1
+ },
+ "vuena-knight": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 0.0,
+  "rek_max_pct": 0.0,
+  "rek_extra_pct": 0.0,
+  "afwijking_gem_pct": 0.0,
+  "afwijking_max_pct": 0.0,
+  "pp": 70.0,
+  "tv": 71.3,
+  "tijd_s": 4.21,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [],
+  "handen": [],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 44,
+   "delen_met_botten": 16,
+   "modulair": false,
+   "delen_aangesloten": 26,
+   "punten_beperkt": 3340,
+   "indeling": [
+    [
+     "mixamorig:Hips"
+    ],
+    [
+     "mixamorig:LeftShoulder",
+     "mixamorig:RightShoulder",
+     "mixamorig:Spine",
+     "mixamorig:Spine1",
+     "mixamorig:Spine2"
+    ],
+    [
+     "mixamorig:Head",
+     "mixamorig:Neck"
+    ],
+    [
+     "mixamorig:LeftArm"
+    ],
+    [
+     "mixamorig:LeftForeArm"
+    ],
+    [
+     "mixamorig:RightArm"
+    ],
+    [
+     "mixamorig:RightForeArm"
+    ],
+    [
+     "mixamorig:LeftUpLeg"
+    ],
+    [
+     "mixamorig:LeftLeg"
+    ],
+    [
+     "mixamorig:LeftFoot"
+    ],
+    [
+     "mixamorig:RightUpLeg"
+    ],
+    [
+     "mixamorig:RightLeg"
+    ]
+   ]
+  },
+  "pose_rek": 0.0567,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0142,
+  "huid_eilanden_voor": 1,
+  "huid_pogingen": 1
+ },
+ "ut-skelet": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 28.99,
+  "rek_max_pct": 11.09,
+  "rek_extra_pct": 11.09,
+  "afwijking_gem_pct": 0.483,
+  "afwijking_max_pct": 19.66,
+  "pp": 91.5,
+  "tv": 88.7,
+  "tijd_s": 2.19,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [],
+  "handen": [],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 16,
+   "delen_met_botten": 14,
+   "modulair": false,
+   "delen_aangesloten": 2,
+   "punten_beperkt": 544,
+   "indeling": [
+    [
+     "Bip001 Pelvis"
+    ],
+    [
+     "Bip001 L Thigh"
+    ],
+    [
+     "Bip001 L Calf"
+    ],
+    [
+     "Bip001 R Thigh"
+    ],
+    [
+     "Bip001 R Calf"
+    ],
+    [
+     "Bip001 Spine"
+    ],
+    [
+     "Bip001 L Forearm"
+    ],
+    [
+     "Bip001 R Forearm"
+    ],
+    [
+     "Bip001 Spine1"
+    ],
+    [
+     "Bip001 Head"
+    ],
+    [
+     "Bip001 R UpperArm"
+    ],
+    [
+     "Bip001 L Foot"
+    ]
+   ]
+  },
+  "pose_rek": 0.0,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0074,
+  "huid_eilanden_voor": 2,
+  "huid_pogingen": 5
+ },
+ "stride-knight": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 65.21,
+  "rek_max_pct": 4.47,
+  "rek_extra_pct": 4.47,
+  "afwijking_gem_pct": 5.745,
+  "afwijking_max_pct": 70.8,
+  "pp": 60.8,
+  "tv": 56.5,
+  "tijd_s": 5.3,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [
+   "c100:chr:jointroot_000",
+   "c100:chr:weapon"
+  ],
+  "handen": [
+   {
+    "bot": "c100:chr:LeftHand",
+    "voxel_m": 0.0048,
+    "vlakken": 17080,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 1.96
+   },
+   {
+    "bot": "c100:chr:RightHand",
+    "voxel_m": 0.0048,
+    "vlakken": 6634,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 0.61
+   }
+  ],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 50,
+   "delen_met_botten": 11,
+   "modulair": true,
+   "delen_aangesloten": 34,
+   "punten_beperkt": 9630,
+   "indeling": [
+    [
+     "c100:chr:CenterRoot",
+     "c100:chr:LeftHip",
+     "c100:chr:RightHip"
+    ],
+    [
+     "c100:chr:CenterHead"
+    ],
+    [
+     "c100:chr:LeftShoulder"
+    ],
+    [
+     "c100:chr:LeftElbow"
+    ],
+    [
+     "c100:chr:LeftIndexFingerA",
+     "c100:chr:LeftIndexFingerB",
+     "c100:chr:LeftIndexFingerC",
+     "c100:chr:LeftMiddleFingerA",
+     "c100:chr:LeftMiddleFingerB",
+     "c100:chr:LeftMiddleFingerC"
+    ],
+    [
+     "c100:chr:RightShoulder"
+    ],
+    [
+     "c100:chr:RightIndexFingerA",
+     "c100:chr:RightIndexFingerB",
+     "c100:chr:RightIndexFingerC",
+     "c100:chr:RightMiddleFingerA",
+     "c100:chr:RightMiddleFingerB",
+     "c100:chr:RightMiddleFingerC"
+    ],
+    [
+     "c100:chr:LeftMiddleToe"
+    ],
+    [
+     "c100:chr:RearCloth_01",
+     "c100:chr:RearCloth_02"
+    ],
+    [
+     "c100:chr:RightMiddleToe"
+    ],
+    [
+     "c100:chr:RightElbow"
+    ]
+   ]
+  },
+  "pose_rek": 0.0423,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0148,
+  "huid_eilanden_voor": 18,
+  "huid_pogingen": 2
+ },
+ "stride-mann": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 12.63,
+  "rek_max_pct": 4.82,
+  "rek_extra_pct": 4.82,
+  "afwijking_gem_pct": 0.232,
+  "afwijking_max_pct": 6.59,
+  "pp": 47.3,
+  "tv": 48.6,
+  "tijd_s": 3.69,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [
+   "CATRigLArmIKTarget",
+   "CATRigRArmIKTarget"
+  ],
+  "handen": [
+   {
+    "bot": "CATRigLArmPalm",
+    "voxel_m": 0.003,
+    "vlakken": 9854,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 0.77
+   },
+   {
+    "bot": "CATRigRArmPalm",
+    "voxel_m": 0.003,
+    "vlakken": 9626,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 0.67
+   }
+  ],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 34,
+   "delen_met_botten": 12,
+   "modulair": false,
+   "delen_aangesloten": 22,
+   "punten_beperkt": 13198,
+   "indeling": [
+    [
+     "CATRigHub001",
+     "CATRigHub001Bone002",
+     "CATRigLLeg1",
+     "CATRigRLeg1",
+     "CATRigSpine1",
+     "CATRigSpine2"
+    ],
+    [
+     "CATRig1Boneupleft"
+    ],
+    [
+     "CATRigAnkleleft",
+     "CATRigLLegAnkle"
+    ],
+    [
+     "CATRig1Bonesiderightup"
+    ],
+    [
+     "CATRigAnkleright"
+    ],
+    [
+     "CATRigLArm1"
+    ],
+    [
+     "CATRigLArm2"
+    ],
+    [
+     "CATRigLArmDigit11",
+     "CATRigLArmDigit12",
+     "CATRigLArmDigit13",
+     "CATRigLArmDigit21",
+     "CATRigLArmDigit22",
+     "CATRigLArmDigit23"
+    ],
+    [
+     "CATRigNeck1",
+     "CATRigNeck2"
+    ],
+    [
+     "CATRigRArm1"
+    ],
+    [
+     "CATRigRArm2"
+    ],
+    [
+     "CATRigRArmDigit11",
+     "CATRigRArmDigit12",
+     "CATRigRArmDigit13",
+     "CATRigRArmDigit21",
+     "CATRigRArmDigit22",
+     "CATRigRArmDigit23"
+    ]
+   ]
+  },
+  "pose_rek": 0.0,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0123,
+  "huid_eilanden_voor": 5,
+  "huid_pogingen": 1
+ },
+ "warrior": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 36.98,
+  "rek_max_pct": 2.75,
+  "rek_extra_pct": 2.66,
+  "afwijking_gem_pct": 0.468,
+  "afwijking_max_pct": 9.97,
+  "pp": 56.1,
+  "tv": 51.8,
+  "tijd_s": 5.22,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [
+   "100820_kl_npc",
+   "Bip001 Prop1"
+  ],
+  "handen": [],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 41,
+   "delen_met_botten": 18,
+   "modulair": false,
+   "delen_aangesloten": 20,
+   "punten_beperkt": 2546,
+   "indeling": [
+    [
+     "Bip001 Pelvis",
+     "Bip001 Spine"
+    ],
+    [
+     "Bip001 L Thigh",
+     "Bip001 R Thigh"
+    ],
+    [
+     "Bip001 L Calf"
+    ],
+    [
+     "Bip001 R Calf"
+    ],
+    [
+     "Bip001 Head"
+    ],
+    [
+     "Bip001 L UpperArm"
+    ],
+    [
+     "Bip001 L Hand"
+    ],
+    [
+     "Bip001 L Finger0"
+    ],
+    [
+     "Bip001 R UpperArm"
+    ],
+    [
+     "Bip001 R Hand"
+    ],
+    [
+     "Bip001 R Finger0"
+    ],
+    [
+     "Bip001 L Finger01"
+    ]
+   ]
+  },
+  "pose_rek": 0.0,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0068,
+  "huid_eilanden_voor": 3,
+  "huid_pogingen": 6
+ },
+ "cocos-soldier": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 45.5,
+  "rek_max_pct": 11.62,
+  "rek_extra_pct": 11.62,
+  "afwijking_gem_pct": 0.688,
+  "afwijking_max_pct": 21.71,
+  "pp": 67.7,
+  "tv": 66.6,
+  "tijd_s": 5.59,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [],
+  "handen": [],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 14,
+   "delen_met_botten": 5,
+   "modulair": false,
+   "delen_aangesloten": 8,
+   "punten_beperkt": 717,
+   "indeling": [
+    [
+     "Bip001 L Clavicle",
+     "Bip001 L Forearm",
+     "Bip001 L UpperArm",
+     "Bip001 Neck",
+     "Bip001 Pelvis",
+     "Bip001 R Clavicle"
+    ],
+    [
+     "Bip001 L Calf",
+     "Bip001 L Foot",
+     "Bip001 L Thigh",
+     "Bip001 L Toe0",
+     "Bip001 L Toe0Nub",
+     "Bip001 R Calf"
+    ],
+    [
+     "Bip001 HeadNub"
+    ],
+    [
+     "Bip001 Head"
+    ],
+    [
+     "sword01"
+    ]
+   ]
+  },
+  "pose_rek": 0.0,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.013,
+  "huid_eilanden_voor": 7,
+  "huid_pogingen": 5
+ },
+ "m3-spartan": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 18.26,
+  "rek_max_pct": 1.97,
+  "rek_extra_pct": 1.97,
+  "afwijking_gem_pct": 0.199,
+  "afwijking_max_pct": 10.2,
+  "pp": 80.3,
+  "tv": 73.9,
+  "tijd_s": 56.79,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [
+   "RL_BoneRoot"
+  ],
+  "handen": [
+   {
+    "bot": "leftHand",
+    "voxel_m": 0.0043,
+    "vlakken": 38118,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 6.69
+   },
+   {
+    "bot": "rightHand",
+    "voxel_m": 0.0043,
+    "vlakken": 34782,
+    "lege_punten_huid": 34768,
+    "terugval": true,
+    "status": "coarse",
+    "tijd_s": 7.31
+   }
+  ],
+  "pose_waarschuwingen": [
+   "check the area around Armature when the right arm is raised (stretches 28% of the height)",
+   "check the area around Armature when the right elbow bends (stretches 32% of the height)"
+  ],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 1443,
+   "delen_met_botten": 21,
+   "modulair": false,
+   "delen_aangesloten": 1422,
+   "punten_beperkt": 33160,
+   "indeling": [
+    [
+     "chest",
+     "head",
+     "hips",
+     "leftLowerLeg",
+     "leftShoulder",
+     "leftUpperLeg"
+    ],
+    [
+     "leftUpperArm"
+    ],
+    [
+     "leftLowerArm"
+    ],
+    [
+     "leftHand"
+    ],
+    [
+     "leftThumbMetacarpal"
+    ],
+    [
+     "leftThumbProximal"
+    ],
+    [
+     "leftThumbDistal"
+    ],
+    [
+     "leftIndexProximal"
+    ],
+    [
+     "leftIndexIntermediate"
+    ],
+    [
+     "leftIndexDistal"
+    ],
+    [
+     "leftMiddleProximal"
+    ],
+    [
+     "leftMiddleIntermediate"
+    ]
+   ]
+  },
+  "pose_rek": 0.3176,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0129,
+  "huid_eilanden_voor": 19,
+  "huid_pogingen": 1
+ },
+ "u-warrior": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 36.08,
+  "rek_max_pct": 14.09,
+  "rek_extra_pct": 14.07,
+  "afwijking_gem_pct": 0.485,
+  "afwijking_max_pct": 21.84,
+  "pp": 42.1,
+  "tv": 43.5,
+  "tijd_s": 1.28,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [
+   "Weapon_jnt"
+  ],
+  "handen": [],
+  "pose_waarschuwingen": [
+   "check the area around Hips when the right arm is raised (stretches 17% of the height)"
+  ],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 19,
+   "delen_met_botten": 5,
+   "modulair": false,
+   "delen_aangesloten": 10,
+   "punten_beperkt": 2602,
+   "indeling": [
+    [
+     "LeftHand",
+     "LeftIndexDistal",
+     "LeftIndexIntermediate",
+     "LeftIndexProximal",
+     "LeftLittleDistal",
+     "LeftLittleIntermediate"
+    ],
+    [
+     "LeftFoot",
+     "LeftLowerLeg",
+     "LeftToes",
+     "LeftUpperLeg"
+    ],
+    [
+     "RightFoot",
+     "RightLowerLeg",
+     "RightToes",
+     "RightUpperLeg"
+    ],
+    [
+     "Left_armor_jnt"
+    ],
+    [
+     "Right_armor_jnt"
+    ]
+   ]
+  },
+  "pose_rek": 0.1677,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0226,
+  "huid_eilanden_voor": 5,
+  "huid_pogingen": 1
+ },
+ "cocos-paladin": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 17.32,
+  "rek_max_pct": 3.9,
+  "rek_extra_pct": 3.9,
+  "afwijking_gem_pct": 0.252,
+  "afwijking_max_pct": 9.71,
+  "pp": 61.3,
+  "tv": 57.3,
+  "tijd_s": 9.95,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [],
+  "handen": [
+   {
+    "bot": "LeftHand",
+    "voxel_m": 0.0037,
+    "vlakken": 26558,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 3.0
+   },
+   {
+    "bot": "RightHand",
+    "voxel_m": 0.0037,
+    "vlakken": 16252,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 1.01
+   }
+  ],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 31,
+   "delen_met_botten": 8,
+   "modulair": false,
+   "delen_aangesloten": 18,
+   "punten_beperkt": 7482,
+   "indeling": [
+    [
+     "LeftLeg",
+     "LeftUpLeg"
+    ],
+    [
+     "RightLeg",
+     "RightUpLeg"
+    ],
+    [
+     "LeftHand",
+     "LeftHandIndex1",
+     "LeftHandIndex2",
+     "LeftHandIndex3",
+     "LeftHandMiddle1",
+     "LeftHandMiddle2"
+    ],
+    [
+     "Head",
+     "Neck"
+    ],
+    [
+     "RightHand",
+     "RightHandIndex1",
+     "RightHandIndex2",
+     "RightHandIndex3",
+     "RightHandMiddle1",
+     "RightHandMiddle2"
+    ],
+    [
+     "RightHandThumb3"
+    ],
+    [
+     "Shield_joint"
+    ],
+    [
+     "HeadTop_End"
+    ]
+   ]
+  },
+  "pose_rek": 0.0964,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.012,
+  "huid_eilanden_voor": 1,
+  "huid_pogingen": 5
+ },
+ "mix-vampire": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 47.25,
+  "rek_max_pct": 15.41,
+  "rek_extra_pct": 15.41,
+  "afwijking_gem_pct": 0.589,
+  "afwijking_max_pct": 17.48,
+  "pp": 56.5,
+  "tv": 55.5,
+  "tijd_s": 5.55,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [],
+  "handen": [
+   {
+    "bot": "mixamorig:LeftHand",
+    "voxel_m": 0.0059,
+    "vlakken": 652,
+    "lege_punten_huid": 8,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 0.15
+   },
+   {
+    "bot": "mixamorig:RightHand",
+    "voxel_m": 0.0059,
+    "vlakken": 5354,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 0.51
+   }
+  ],
+  "pose_waarschuwingen": [
+   "check the area around mixamorig:Hips when the right knee bends (stretches 15% of the height)",
+   "check the area around mixamorig:Hips when the left knee bends (stretches 15% of the height)"
+  ],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 44,
+   "delen_met_botten": 12,
+   "modulair": true,
+   "delen_aangesloten": 26,
+   "punten_beperkt": 7717,
+   "indeling": [
+    [
+     "mixamorig:Hips"
+    ],
+    [
+     "mixamorig:L_A_skirt1",
+     "mixamorig:L_A_skirt2",
+     "mixamorig:L_A_skirt3",
+     "mixamorig:L_B_skirt1",
+     "mixamorig:L_B_skirt2",
+     "mixamorig:L_C_skirt2"
+    ],
+    [
+     "mixamorig:LeftFoot"
+    ],
+    [
+     "mixamorig:R_B_skirt1"
+    ],
+    [
+     "mixamorig:RightFoot"
+    ],
+    [
+     "mixamorig:Head",
+     "mixamorig:Neck",
+     "mixamorig:Spine",
+     "mixamorig:Spine1"
+    ],
+    [
+     "mixamorig:LeftHand",
+     "mixamorig:LeftHandIndex1",
+     "mixamorig:LeftHandIndex2",
+     "mixamorig:LeftHandIndex3",
+     "mixamorig:LeftHandMiddle1",
+     "mixamorig:LeftHandMiddle2"
+    ],
+    [
+     "mixamorig:RightHand",
+     "mixamorig:RightHandIndex1",
+     "mixamorig:RightHandIndex2",
+     "mixamorig:RightHandIndex3",
+     "mixamorig:RightHandMiddle1",
+     "mixamorig:RightHandMiddle2"
+    ],
+    [
+     "mixamorig:L_horn1"
+    ],
+    [
+     "LeftEye"
+    ],
+    [
+     "mixamorig:HeadTop_End"
+    ],
+    [
+     "RightEye"
+    ]
+   ]
+  },
+  "pose_rek": 0.1548,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0252,
+  "huid_eilanden_voor": 21,
+  "huid_pogingen": 3
+ },
+ "mix-vanguard": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 21.71,
+  "rek_max_pct": 4.93,
+  "rek_extra_pct": 4.93,
+  "afwijking_gem_pct": 0.257,
+  "afwijking_max_pct": 7.29,
+  "pp": 64.4,
+  "tv": 68.3,
+  "tijd_s": 4.37,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [],
+  "handen": [
+   {
+    "bot": "mixamorig:LeftHand",
+    "voxel_m": 0.0044,
+    "vlakken": 8362,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 0.54
+   },
+   {
+    "bot": "mixamorig:RightHand",
+    "voxel_m": 0.0044,
+    "vlakken": 8372,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 0.52
+   }
+  ],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 55,
+   "delen_met_botten": 12,
+   "modulair": false,
+   "delen_aangesloten": 43,
+   "punten_beperkt": 7349,
+   "indeling": [
+    [
+     "mixamorig:Hips",
+     "mixamorig:LeftLeg",
+     "mixamorig:LeftUpLeg",
+     "mixamorig:RightLeg",
+     "mixamorig:RightUpLeg",
+     "mixamorig:Spine"
+    ],
+    [
+     "mixamorig:LeftFoot"
+    ],
+    [
+     "mixamorig:RightFoot"
+    ],
+    [
+     "mixamorig:LeftShoulder",
+     "mixamorig:RightShoulder",
+     "mixamorig:Spine1",
+     "mixamorig:Spine2"
+    ],
+    [
+     "mixamorig:LeftArm"
+    ],
+    [
+     "mixamorig:LeftForeArm"
+    ],
+    [
+     "mixamorig:LeftHand",
+     "mixamorig:LeftHandIndex1",
+     "mixamorig:LeftHandIndex2",
+     "mixamorig:LeftHandIndex3",
+     "mixamorig:LeftHandMiddle1",
+     "mixamorig:LeftHandMiddle2"
+    ],
+    [
+     "mixamorig:Neck"
+    ],
+    [
+     "mixamorig:Head"
+    ],
+    [
+     "mixamorig:RightArm"
+    ],
+    [
+     "mixamorig:RightForeArm"
+    ],
+    [
+     "mixamorig:RightHand",
+     "mixamorig:RightHandIndex1",
+     "mixamorig:RightHandIndex2",
+     "mixamorig:RightHandIndex3",
+     "mixamorig:RightHandMiddle1",
+     "mixamorig:RightHandMiddle2"
+    ]
+   ]
+  },
+  "pose_rek": 0.0493,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0123,
+  "huid_eilanden_voor": 3,
+  "huid_pogingen": 1
+ },
+ "archer": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 28.48,
+  "rek_max_pct": 2.89,
+  "rek_extra_pct": 2.89,
+  "afwijking_gem_pct": 0.494,
+  "afwijking_max_pct": 11.99,
+  "pp": 49.1,
+  "tv": 49.7,
+  "tijd_s": 3.24,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [],
+  "handen": [
+   {
+    "bot": "Bip001 L Hand",
+    "voxel_m": 0.0051,
+    "vlakken": 10864,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 0.58
+   },
+   {
+    "bot": "Bip001 R Hand",
+    "voxel_m": 0.0028,
+    "vlakken": 8236,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 0.59
+   }
+  ],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 47,
+   "delen_met_botten": 13,
+   "modulair": false,
+   "delen_aangesloten": 30,
+   "punten_beperkt": 1367,
+   "indeling": [
+    [
+     "Bip001 L Clavicle",
+     "Bip001 Neck",
+     "Bip001 Pelvis",
+     "Bip001 R Clavicle",
+     "Bip001 Spine",
+     "Bip001 Spine1"
+    ],
+    [
+     "Bip001 L Foot"
+    ],
+    [
+     "Bip001 R Foot"
+    ],
+    [
+     "Bip001 L Forearm"
+    ],
+    [
+     "Bip001 L Finger0",
+     "Bip001 L Finger01",
+     "Bip001 L Finger1",
+     "Bip001 L Finger11",
+     "Bip001 L Finger2",
+     "Bip001 L Finger21"
+    ],
+    [
+     "Bip001 Ponytail1",
+     "Bip001 Ponytail11",
+     "Bip001 Ponytail12"
+    ],
+    [
+     "Bip001 Ponytail2",
+     "Bip001 Ponytail21"
+    ],
+    [
+     "Bip001 R Forearm"
+    ],
+    [
+     "Bip001 R Finger0",
+     "Bip001 R Finger01",
+     "Bip001 R Finger1",
+     "Bip001 R Finger11",
+     "Bip001 R Finger2",
+     "Bip001 R Finger21"
+    ],
+    [
+     "Bip001 L Thigh"
+    ],
+    [
+     "Bow_Wing01"
+    ],
+    [
+     "Bow_Wing02"
+    ]
+   ]
+  },
+  "pose_rek": 0.0176,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0111,
+  "huid_eilanden_voor": 35,
+  "huid_pogingen": 1
+ },
+ "bab-elf": {
+  "leeg": 6,
+  "leeg_deel": 0.00087,
+  "fout_pct": 61.47,
+  "rek_max_pct": 47.87,
+  "rek_extra_pct": 47.87,
+  "afwijking_gem_pct": 2.403,
+  "afwijking_max_pct": 53.6,
+  "pp": 69.4,
+  "tv": 69.8,
+  "tijd_s": 8.97,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [],
+  "handen": [],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 12,
+   "delen_met_botten": 6,
+   "modulair": true,
+   "delen_aangesloten": 3,
+   "punten_beperkt": 4608,
+   "indeling": [
+    [
+     "mixamorig:Hips",
+     "mixamorig:LeftShoulder",
+     "mixamorig:RightArm",
+     "mixamorig:RightForeArm",
+     "mixamorig:RightShoulder",
+     "mixamorig:Spine"
+    ],
+    [
+     "mixamorig:LeftHand"
+    ],
+    [
+     "mixamorig:RightHand"
+    ],
+    [
+     "mixamorig:LeftLeg",
+     "mixamorig:LeftUpLeg"
+    ],
+    [
+     "mixamorig:LeftFoot"
+    ],
+    [
+     "mixamorig:RightFoot",
+     "mixamorig:RightLeg"
+    ]
+   ]
+  },
+  "pose_rek": 0.0724,
+  "lege_punten": 6,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0129,
+  "huid_eilanden_voor": 2,
+  "huid_pogingen": 5
+ },
+ "q-doctor": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 5.07,
+  "rek_max_pct": 5.15,
+  "rek_extra_pct": 4.63,
+  "afwijking_gem_pct": 0.051,
+  "afwijking_max_pct": 6.81,
+  "pp": 95.0,
+  "tv": 96.3,
+  "tijd_s": 2.77,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [
+   "Bone",
+   "PoleTarget.L",
+   "PoleTarget.R"
+  ],
+  "handen": [],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 31,
+   "delen_met_botten": 2,
+   "modulair": false,
+   "delen_aangesloten": 29,
+   "punten_beperkt": 10044,
+   "indeling": [
+    [
+     "Abdomen",
+     "Fist.L",
+     "Fist.R",
+     "Hips",
+     "LowerArm.L",
+     "LowerArm.R"
+    ],
+    [
+     "Head"
+    ]
+   ]
+  },
+  "pose_rek": 0.0517,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0216,
+  "huid_eilanden_voor": 3,
+  "huid_pogingen": 1
+ },
+ "vroid-shino": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 39.42,
+  "rek_max_pct": 7.9,
+  "rek_extra_pct": 7.9,
+  "afwijking_gem_pct": 0.29,
+  "afwijking_max_pct": 18.32,
+  "pp": 36.3,
+  "tv": 37.9,
+  "tijd_s": 10.83,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [
+   "Root"
+  ],
+  "handen": [
+   {
+    "bot": "J_Bip_L_Hand",
+    "voxel_m": 0.0029,
+    "vlakken": 5052,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 0.52
+   },
+   {
+    "bot": "J_Bip_R_Hand",
+    "voxel_m": 0.0029,
+    "vlakken": 5044,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 0.55
+   }
+  ],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 83,
+   "delen_met_botten": 20,
+   "modulair": false,
+   "delen_aangesloten": 63,
+   "punten_beperkt": 22879,
+   "indeling": [
+    [
+     "J_Bip_C_Chest",
+     "J_Bip_C_Hips",
+     "J_Bip_C_Neck",
+     "J_Bip_C_Spine",
+     "J_Bip_C_UpperChest",
+     "J_Bip_L_Hand"
+    ],
+    [
+     "HairJoint-38cdccb9-4500-49c5-8a0d-def1e7c03f3a",
+     "HairJoint-ac5d02cc-38cd-4155-838f-640d26291f5b",
+     "J_Sec_L_Bust1",
+     "J_Sec_R_Bust1"
+    ],
+    [
+     "J_Adj_L_FaceEyeSet",
+     "J_Adj_R_FaceEyeSet"
+    ],
+    [
+     "HairJoint-1906a1ce-1b58-4a73-8500-32a1e759a35c"
+    ],
+    [
+     "HairJoint-0d9961ed-f925-45ac-b491-6815dbb9da79",
+     "HairJoint-4b19ab6e-33be-4ff7-9048-3e528cf52d76"
+    ],
+    [
+     "HairJoint-ea9b0d11-3499-419f-b9ed-4e7c4f789a18"
+    ],
+    [
+     "HairJoint-15cbe406-4099-45b5-856c-8c5abbdadeef",
+     "HairJoint-aabbd2b4-0b1a-449e-a67c-282631e03201"
+    ],
+    [
+     "HairJoint-1b387e37-081e-4fbe-8dd9-7d85bb0ad3ed",
+     "HairJoint-60421b4c-bee2-4d6b-8ff9-a2cc1da1bea4"
+    ],
+    [
+     "HairJoint-028f7d9a-b8a4-4d92-b7c6-bcf3a0f01695",
+     "HairJoint-84ada00a-a986-4cea-87cf-9c0f68b18a7b"
+    ],
+    [
+     "HairJoint-31d1f4de-c7b3-470d-80bc-d01bf2b2f3cc",
+     "HairJoint-ec053d53-1f0e-461d-92d1-b15ce5b0440b"
+    ],
+    [
+     "HairJoint-adec11db-72d9-4ee5-9d13-21501122b31d",
+     "HairJoint-b47a78b7-5d12-4c93-b611-8522faa11860"
+    ],
+    [
+     "HairJoint-a37fc5ef-4292-4cd9-806e-bd3ea7c61ff8"
+    ]
+   ]
+  },
+  "pose_rek": 0.0791,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.011,
+  "huid_eilanden_voor": 2,
+  "huid_pogingen": 5
+ },
+ "vroid-shibu": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 55.18,
+  "rek_max_pct": 18.62,
+  "rek_extra_pct": 18.62,
+  "afwijking_gem_pct": 0.395,
+  "afwijking_max_pct": 31.68,
+  "pp": 29.9,
+  "tv": 31.2,
+  "tijd_s": 6.75,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [
+   "Root"
+  ],
+  "handen": [
+   {
+    "bot": "J_Bip_L_Hand",
+    "voxel_m": 0.0038,
+    "vlakken": 7436,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 1.62
+   },
+   {
+    "bot": "J_Bip_R_Hand",
+    "voxel_m": 0.0038,
+    "vlakken": 8332,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 1.24
+   }
+  ],
+  "pose_waarschuwingen": [
+   "check the area around J_Bip_L_Thumb1 when the left arm is raised (stretches 19% of the height)",
+   "check the area around J_Sec_L_SkirtSide0 when the left elbow bends (stretches 15% of the height)",
+   "check the area around J_Bip_R_Thumb1 when the right arm is raised (stretches 21% of the height)",
+   "check the area around J_Bip_R_Thumb2 when the right elbow bends (stretches 15% of the height)"
+  ],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 76,
+   "delen_met_botten": 21,
+   "modulair": false,
+   "delen_aangesloten": 55,
+   "punten_beperkt": 23847,
+   "indeling": [
+    [
+     "J_Bip_C_Chest",
+     "J_Bip_C_Head",
+     "J_Bip_C_Hips",
+     "J_Bip_C_Neck",
+     "J_Bip_C_Spine",
+     "J_Bip_C_UpperChest"
+    ],
+    [
+     "J_Sec_L_SkirtBack0",
+     "J_Sec_L_SkirtBack1",
+     "J_Sec_L_SkirtBack2",
+     "J_Sec_L_SkirtFront0",
+     "J_Sec_L_SkirtFront1",
+     "J_Sec_L_SkirtFront2"
+    ],
+    [
+     "J_Adj_L_FaceEyeSet",
+     "J_Adj_R_FaceEyeSet"
+    ],
+    [
+     "HairJoint-535acb8b-04f1-4807-8564-bcde390e8d9d",
+     "HairJoint-a04788eb-7a77-4b6e-95a1-3f403354b3fc"
+    ],
+    [
+     "HairJoint-900f4eb5-ad8f-49c8-a862-358f11add7c6"
+    ],
+    [
+     "HairJoint-6346d9ad-cf3d-482c-b671-f83145042ac7"
+    ],
+    [
+     "HairJoint-0db13061-2c8b-4731-b8fe-864e6080e928",
+     "HairJoint-3e473c0c-8279-48c2-89f4-1210d66869f9"
+    ],
+    [
+     "HairJoint-1275757f-6fe5-4d78-be03-7138f9d26007",
+     "HairJoint-74486861-7fd4-4229-a39c-53391b427112"
+    ],
+    [
+     "HairJoint-7c3e840e-e897-4444-9f28-c78b33eaa6d6"
+    ],
+    [
+     "HairJoint-31f3a8c7-c08e-4c02-9b56-d3e8688f2fba",
+     "HairJoint-5b7d4f8d-4a41-452f-b278-3e04ef74d159"
+    ],
+    [
+     "HairJoint-0436323a-45d9-4b3f-9caf-8c613e7ab228",
+     "HairJoint-140a6dba-15a2-4230-8f22-928cebc7e306"
+    ],
+    [
+     "HairJoint-753e682b-3480-43d0-b85d-71fbb4429587"
+    ]
+   ]
+  },
+  "pose_rek": 0.2118,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.011,
+  "huid_eilanden_voor": 26,
+  "huid_pogingen": 1
+ },
+ "wv-ann": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 40.4,
+  "rek_max_pct": 15.32,
+  "rek_extra_pct": 15.29,
+  "afwijking_gem_pct": 0.508,
+  "afwijking_max_pct": 28.98,
+  "pp": 25.0,
+  "tv": 25.2,
+  "tijd_s": 19.28,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [],
+  "handen": [
+   {
+    "bot": "Hand_L",
+    "voxel_m": 0.0029,
+    "vlakken": 15316,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 2.39
+   },
+   {
+    "bot": "Hand_R",
+    "voxel_m": 0.0038,
+    "vlakken": 9072,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 1.42
+   }
+  ],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 75,
+   "delen_met_botten": 19,
+   "modulair": false,
+   "delen_aangesloten": 56,
+   "punten_beperkt": 17685,
+   "indeling": [
+    [
+     "HairJoint_15.001",
+     "Neck"
+    ],
+    [
+     "HairJoint_1.001",
+     "HairJoint_7.001",
+     "Shoulder_L",
+     "Shoulder_R",
+     "Thumb1_L",
+     "Thumb1_R"
+    ],
+    [
+     "HairJoint_3"
+    ],
+    [
+     "HairJoint_23.001"
+    ],
+    [
+     "Hand_L",
+     "Index1_L",
+     "Index2_L",
+     "Little1_L",
+     "Little2_L",
+     "Little3_L"
+    ],
+    [
+     "Hand_R",
+     "Index1_R",
+     "Index2_R",
+     "Little1_R",
+     "Little2_R",
+     "Little3_R"
+    ],
+    [
+     "J_Bip_L_ToeBase_end",
+     "ToeBase_L"
+    ],
+    [
+     "LowerLeg_R",
+     "UpperLeg_R"
+    ],
+    [
+     "Dress_Front_R",
+     "Dress_Rear_R"
+    ],
+    [
+     "J_Bip_R_ToeBase_end",
+     "ToeBase_R"
+    ],
+    [
+     "HairJoint_21.001"
+    ],
+    [
+     "HairJoint_23"
+    ]
+   ]
+  },
+  "pose_rek": 0.0945,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0106,
+  "huid_eilanden_voor": 2,
+  "huid_pogingen": 5
+ },
+ "wv-drake": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 1.25,
+  "rek_max_pct": 6.54,
+  "rek_extra_pct": 6.54,
+  "afwijking_gem_pct": 0.047,
+  "afwijking_max_pct": 6.98,
+  "pp": 54.5,
+  "tv": 44.0,
+  "tijd_s": 8.1,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [
+   "Root"
+  ],
+  "handen": [
+   {
+    "bot": "Hand_L",
+    "voxel_m": 0.0038,
+    "vlakken": 7688,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 0.65
+   },
+   {
+    "bot": "Hand_R",
+    "voxel_m": 0.0038,
+    "vlakken": 7790,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 0.64
+   }
+  ],
+  "pose_waarschuwingen": [
+   "check the area around UpperArm_L when the left arm is raised (stretches 11% of the height)"
+  ],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 123,
+   "delen_met_botten": 11,
+   "modulair": false,
+   "delen_aangesloten": 112,
+   "punten_beperkt": 24098,
+   "indeling": [
+    [
+     "Bone.001",
+     "Bone.002"
+    ],
+    [
+     "Chest",
+     "Cloak_Mid",
+     "LowerArm_L",
+     "LowerArm_R",
+     "Shoulder_L",
+     "Shoulder_R"
+    ],
+    [
+     "Hair_CenterBack",
+     "Neck"
+    ],
+    [
+     "FaceEye_L",
+     "FaceEye_R",
+     "Hair_CenterFront",
+     "Hair_CenterFront1",
+     "Hair_LeftBack",
+     "Hair_LeftBack1"
+    ],
+    [
+     "Hair_CenterBack1"
+    ],
+    [
+     "Hand_L",
+     "Index1_L",
+     "Index2_L",
+     "Index3_L",
+     "Little1_L",
+     "Little2_L"
+    ],
+    [
+     "Hand_R",
+     "Index1_R",
+     "Index2_R",
+     "Index3_R",
+     "Little1_R",
+     "Little2_R"
+    ],
+    [
+     "UpperLeg_L",
+     "UpperLeg_R"
+    ],
+    [
+     "Foot_L",
+     "J_Bip_L_ToeBase_end",
+     "ToeBase_L"
+    ],
+    [
+     "Foot_R",
+     "J_Bip_R_ToeBase_end",
+     "ToeBase_R"
+    ],
+    [
+     "Bone"
+    ]
+   ]
+  },
+  "pose_rek": 0.1083,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0134,
+  "huid_eilanden_voor": 17,
+  "huid_pogingen": 2
+ },
+ "wv-rabbit": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 7.82,
+  "rek_max_pct": 2.08,
+  "rek_extra_pct": 2.08,
+  "afwijking_gem_pct": 0.165,
+  "afwijking_max_pct": 11.3,
+  "pp": 66.8,
+  "tv": 64.5,
+  "tijd_s": 3.59,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [
+   "Tail Control",
+   "left ear control",
+   "right ear control"
+  ],
+  "handen": [
+   {
+    "bot": "left hand",
+    "voxel_m": 0.0044,
+    "vlakken": 7626,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 0.66
+   },
+   {
+    "bot": "right hand",
+    "voxel_m": 0.0044,
+    "vlakken": 7624,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 0.7
+   }
+  ],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 34,
+   "delen_met_botten": 9,
+   "modulair": false,
+   "delen_aangesloten": 25,
+   "punten_beperkt": 13241,
+   "indeling": [
+    [
+     "hips",
+     "left upper leg",
+     "right upper leg"
+    ],
+    [
+     "left foot",
+     "left toes"
+    ],
+    [
+     "right foot",
+     "right toes"
+    ],
+    [
+     "spine"
+    ],
+    [
+     "chest"
+    ],
+    [
+     "head",
+     "left eye",
+     "left hand",
+     "left index distal",
+     "left index intermediate",
+     "left index proximal"
+    ],
+    [
+     "Tail"
+    ],
+    [
+     "left lower leg"
+    ],
+    [
+     "right lower leg"
+    ]
+   ]
+  },
+  "pose_rek": 0.0215,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0152,
+  "huid_eilanden_voor": 5,
+  "huid_pogingen": 1
+ },
+ "orc-cook": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 14.91,
+  "rek_max_pct": 5.36,
+  "rek_extra_pct": 5.36,
+  "afwijking_gem_pct": 0.409,
+  "afwijking_max_pct": 14.02,
+  "pp": 61.0,
+  "tv": 58.0,
+  "tijd_s": 5.99,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [],
+  "handen": [
+   {
+    "bot": "L_Hand",
+    "voxel_m": 0.004,
+    "vlakken": 4882,
+    "lege_punten_huid": 4880,
+    "terugval": true,
+    "status": "coarse",
+    "tijd_s": 0.62
+   }
+  ],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 11,
+   "delen_met_botten": 2,
+   "modulair": false,
+   "delen_aangesloten": 9,
+   "punten_beperkt": 5697,
+   "indeling": [
+    [
+     "FacialBone",
+     "Head",
+     "Hip",
+     "L_Calf",
+     "L_CalfTwist01",
+     "L_CalfTwist02"
+    ],
+    [
+     "R_Eye"
+    ]
+   ]
+  },
+  "pose_rek": 0.0,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0067,
+  "huid_eilanden_voor": 6,
+  "huid_pogingen": 1
+ },
+ "m3-peepo": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 43.35,
+  "rek_max_pct": 3.76,
+  "rek_extra_pct": 3.76,
+  "afwijking_gem_pct": 0.314,
+  "afwijking_max_pct": 9.45,
+  "pp": 15.7,
+  "tv": 23.9,
+  "tijd_s": 17.53,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [
+   "RL_BoneRoot"
+  ],
+  "handen": [
+   {
+    "bot": "Left_wrist",
+    "voxel_m": 0.0032,
+    "vlakken": 24204,
+    "lege_punten_huid": 24152,
+    "terugval": true,
+    "status": "coarse",
+    "tijd_s": 5.2
+   },
+   {
+    "bot": "Right_wrist",
+    "voxel_m": 0.0032,
+    "vlakken": 17146,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 1.87
+   }
+  ],
+  "pose_waarschuwingen": [
+   "check the area around LeftEye when the right arm is raised (stretches 13% of the height)",
+   "check the area around zz_jiggle_belly when the left arm is raised (stretches 10% of the height)",
+   "nothing moves when the left wrist bends: bones zz_jiggle_eye_L_001 and below have no weight"
+  ],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 8,
+   "delen_met_botten": 3,
+   "modulair": false,
+   "delen_aangesloten": 4,
+   "punten_beperkt": 4305,
+   "indeling": [
+    [
+     "Chest",
+     "Hips",
+     "Left_arm",
+     "Left_elbow",
+     "Left_wrist",
+     "Middle_001_L"
+    ],
+    [
+     "zz_jiggle_eye_R"
+    ],
+    [
+     "zz_jiggle_head"
+    ]
+   ]
+  },
+  "pose_rek": 0.1277,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0077,
+  "huid_eilanden_voor": 1,
+  "huid_pogingen": 1
+ },
+ "m3-rocketpool": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 71.21,
+  "rek_max_pct": 3.55,
+  "rek_extra_pct": 3.13,
+  "afwijking_gem_pct": 0.613,
+  "afwijking_max_pct": 6.3,
+  "pp": 63.3,
+  "tv": 62.6,
+  "tijd_s": 5.2,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [
+   "RL_BoneRoot"
+  ],
+  "handen": [],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 2,
+   "delen_met_botten": 1,
+   "modulair": false,
+   "delen_aangesloten": 1,
+   "punten_beperkt": 21232,
+   "indeling": [
+    [
+     "Head",
+     "Hips",
+     "LeftArm",
+     "LeftFoot",
+     "LeftForeArm",
+     "LeftHand"
+    ]
+   ]
+  },
+  "pose_rek": 0.0,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0128,
+  "huid_eilanden_voor": 1,
+  "huid_pogingen": 1
+ },
+ "u-male": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 2.71,
+  "rek_max_pct": 3.06,
+  "rek_extra_pct": 3.06,
+  "afwijking_gem_pct": 0.096,
+  "afwijking_max_pct": 4.23,
+  "pp": 77.7,
+  "tv": 75.3,
+  "tijd_s": 2.42,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [],
+  "handen": [
+   {
+    "bot": "LeftHand",
+    "voxel_m": 0.0033,
+    "vlakken": 6880,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 0.39
+   },
+   {
+    "bot": "RightHand",
+    "voxel_m": 0.0031,
+    "vlakken": 7380,
+    "lege_punten_huid": 0,
+    "terugval": false,
+    "status": "refined",
+    "tijd_s": 0.5
+   }
+  ],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 1,
+   "delen_met_botten": 1,
+   "modulair": false,
+   "delen_aangesloten": 0,
+   "punten_beperkt": 6997,
+   "indeling": [
+    [
+     "Chest",
+     "Head",
+     "Hips",
+     "Jaw",
+     "LeftEye",
+     "LeftHand"
+    ]
+   ]
+  },
+  "pose_rek": 0.0363,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0121,
+  "huid_eilanden_voor": 1,
+  "huid_pogingen": 1
+ },
+ "ken-anim1": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 21.64,
+  "rek_max_pct": 4.14,
+  "rek_extra_pct": 4.14,
+  "afwijking_gem_pct": 0.582,
+  "afwijking_max_pct": 12.35,
+  "pp": 73.5,
+  "tv": 71.4,
+  "tijd_s": 1.66,
+  "delen": "on",
+  "delen_fout": null,
+  "hulpbotten": [
+   "LeftFootCtrl",
+   "LeftFootIK",
+   "LeftFootIK_end",
+   "RightFootCtrl",
+   "RightFootIK",
+   "RightFootIK_end"
+  ],
+  "handen": [],
+  "pose_waarschuwingen": [],
+  "oppervlak_fout": null,
+  "delen_info": {
+   "delen": 1,
+   "delen_met_botten": 1,
+   "modulair": false,
+   "delen_aangesloten": 0,
+   "punten_beperkt": 773,
+   "indeling": [
+    [
+     "Chest",
+     "Head",
+     "Hips",
+     "HipsCtrl",
+     "LeftArm",
+     "LeftFoot"
+    ]
+   ]
+  },
+  "pose_rek": 0.0405,
+  "lege_punten": 0,
+  "huid_lege_punten": 0,
+  "voxel_m": 0.0251,
+  "huid_eilanden_voor": 1,
+  "huid_pogingen": 1
+ }
+}

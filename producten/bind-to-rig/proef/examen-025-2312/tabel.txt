@@ -1,0 +1,171 @@
+geldig 34 niet []
+id | soort | fout/rek/goede bot/tijd: automatisch | splitsen | voxelkopie | surface_heat | surface_heat_zonder_hulpbotten | click_bind_024 | click_bind | 0.2.4 tegen SHD | 0.2.5 tegen SHD | 0.2.5 tegen 0.2.4 | pogingen
+kyle | robot | 1/1/83/0.1 | 7/1/74/0.1 | 7/2/70/0.8 | 9/6/78/0.9 | 9/6/78/0.9 | 18/1/77/2.3 | 11/4/84/2.4 | VERLIES | WINST | WINST | 1
+ufps-robot | robot | LEEG 77/24/11/0.6 | 37/25/39/1.6 | 42/23/36/8.3 | 37/38/37/2.3 | 14/38/39/2.3 | 19/21/39/17.6 | 19/21/39/17.5 | gelijk | gelijk | gelijk | 1
+ufps-terra | losse stijve delen | LEEG 4/2/25/1.6 | 4/2/29/1.5 | 4/2/28/3.1 | 3/2/31/2.0 | 3/2/31/1.9 | 5/2/28/10.8 | 5/2/28/11.0 | gelijk | gelijk | gelijk | 1
+ybot | robot | 3/4/74/0.5 | 3/4/74/0.6 | 4/1/68/1.4 | 8/6/67/1.4 | 8/6/67/1.5 | 9/1/70/4.7 | 9/1/70/4.8 | WINST | WINST | gelijk | 1
+agchow | robot | LEEG 104/7/4/0.0 | 18/32/63/1.5 | 18/2/65/2.8 | 15/20/61/0.3 | 15/20/61/0.3 | 17/2/63/3.6 | 17/2/63/3.7 | WINST | WINST | gelijk | 1
+gdq-gdbot | robot | LEEG 66/25/36/0.1 | 56/29/40/0.1 | 63/24/38/5.7 | 60/24/48/1.2 | 52/24/55/1.1 | 65/18/49/9.0 | 65/18/49/9.2 | gelijk | gelijk | gelijk | 1
+godot-platform | robot | 71/21/55/0.0 | 91/25/54/0.0 | 76/12/52/2.3 | 67/27/52/0.1 | 67/27/52/0.1 | 76/12/53/2.5 | 76/12/53/2.5 | VERLIES | VERLIES | gelijk | 1
+q-george | robot | LEEG 100/0/0/0.0 | 24/32/62/0.2 | 22/20/70/1.9 | 19/27/66/0.2 | 19/27/66/0.2 | 11/1/74/2.1 | 11/1/74/2.1 | WINST | WINST | gelijk | 1
+sm-golem | losse stijve delen | LEEG 35/60/56/0.1 | 26/17/67/0.1 | 38/9/71/8.0 | 13/65/66/0.3 | 14/28/66/0.3 | 43/26/66/4.4 | 43/26/66/4.7 | VERLIES | VERLIES | gelijk | 1
+vuena-robot | losse stijve delen | LEEG 100/0/0/0.0 | 32/43/60/0.1 | 96/5/73/2.4 | 11/8/69/0.1 | 9/8/71/0.1 | 83/5/72/2.9 | 83/5/72/2.9 | VERLIES | VERLIES | gelijk | 1
+vuena-knight | losse stijve delen | LEEG 100/0/0/0.0 | 62/43/50/0.1 | 151/4/59/3.5 | 28/15/52/0.1 | 28/15/52/0.1 | 154/5/57/3.9 | 154/5/57/3.9 | VERLIES | VERLIES | gelijk | 1
+ut-skelet | losse stijve delen | 67/7/74/0.0 | 64/5/73/0.0 | 54/11/70/0.8 | 49/13/59/0.1 | 50/13/59/0.1 | 52/6/69/0.8 | 64/4/69/2.0 | gelijk | VERLIES | VERLIES | 5
+stride-knight | losse stijve delen | 68/25/68/0.2 | 51/23/68/0.2 | 53/5/66/2.3 | 36/70/67/0.4 | 55/70/63/0.4 | LEEG 66/48/48/3.4 | 65/4/61/5.0 | VERLIES | VERLIES | WINST | 2
+stride-mann | losse stijve delen | LEEG 11/4/48/0.4 | 9/4/52/0.4 | 11/2/50/1.7 | 9/5/55/0.7 | 9/5/55/0.7 | 11/2/52/3.2 | 11/2/52/3.2 | WINST | WINST | gelijk | 1
+warrior | losse stijve delen | LEEG 100/0/0/0.0 | 22/19/59/0.1 | 27/7/55/2.8 | 17/10/58/0.1 | 18/9/56/0.1 | LEEG 100/0/0/0.8 | 27/4/48/5.0 | VERLIES | VERLIES | WINST | 6
+cocos-soldier | losse stijve delen | LEEG 50/4/60/0.0 | 36/4/68/0.0 | 45/27/66/3.9 | 37/7/64/0.1 | 37/7/65/0.1 | 166/53/18/0.6 | 52/28/62/4.8 | VERLIES | VERLIES | WINST | 5
+m3-spartan | losse stijve delen | LEEG 100/0/0/0.2 | 64/33/69/1.4 | 72/27/75/2.8 | 38/41/74/0.8 | 39/41/74/0.9 | 69/22/77/54.5 | 69/22/77/56.1 | VERLIES | VERLIES | gelijk | 1
+u-warrior | kleding in lagen | 18/1/50/0.1 | 24/2/52/0.1 | LEEG 100/0/0/1.0 | 25/8/56/0.1 | 26/8/54/0.1 | 32/4/45/1.2 | 32/4/45/1.2 | VERLIES | VERLIES | gelijk | 1
+cocos-paladin | kleding in lagen | LEEG 20/4/68/0.2 | 9/2/74/0.2 | 10/17/73/3.4 | 8/5/77/0.3 | 8/5/77/0.5 | 40/10/64/5.3 | 21/9/67/9.8 | VERLIES | VERLIES | WINST | 5
+mix-vampire | kleding in lagen | LEEG 100/0/0/0.1 | 55/4/63/0.2 | 54/39/63/9.1 | 57/19/61/0.4 | 57/19/61/0.4 | 30/0/34/3.0 | 47/15/56/4.8 | gelijk | gelijk | VERLIES | 3
+mix-vanguard | kleding in lagen | LEEG 100/0/2/0.1 | 31/29/65/0.1 | 21/5/69/2.4 | 16/8/70/0.3 | 17/9/70/0.2 | 21/5/69/4.1 | 21/5/69/4.2 | WINST | WINST | gelijk | 1
+archer | kleding in lagen | LEEG 23/2/47/0.0 | 26/2/51/0.0 | LEEG 100/0/0/0.4 | 11/24/48/0.1 | 11/24/48/0.1 | 31/34/50/3.0 | 31/34/50/3.0 | VERLIES | VERLIES | gelijk | 1
+bab-elf | kleding in lagen | LEEG 100/0/0/0.0 | 36/54/75/0.9 | 56/6/81/3.1 | 72/46/62/0.2 | 72/46/62/0.2 | 79/43/53/2.3 | 61/48/69/8.6 | VERLIES | gelijk | WINST | 5
+q-doctor | kleding in lagen | LEEG 100/0/0/0.0 | 133/41/68/0.4 | 8/6/95/2.3 | 26/21/90/0.3 | 34/21/88/0.2 | 5/7/94/2.5 | 5/7/94/2.6 | WINST | WINST | gelijk | 1
+vroid-shino | vroid/anime | LEEG 100/0/2/0.2 | 22/14/40/0.9 | 18/4/50/3.7 | 18/16/41/0.8 | 16/7/41/0.8 | 18/6/49/5.8 | 18/6/44/10.1 | WINST | WINST | gelijk | 5
+vroid-shibu | vroid/anime | LEEG 14/15/13/0.4 | 11/15/40/0.9 | 13/4/57/4.2 | 12/15/38/1.0 | 8/11/39/0.9 | 8/10/54/5.7 | 8/10/54/5.8 | gelijk | gelijk | gelijk | 1
+wv-ann | vroid/anime | LEEG 100/0/0/0.2 | 21/7/37/0.6 | 26/9/32/6.4 | 25/13/36/0.7 | 25/12/37/0.7 | 52/12/20/6.3 | 23/10/28/18.4 | VERLIES | WINST | WINST | 5
+wv-drake | vroid/anime | LEEG 100/0/0/0.2 | 6/17/54/1.0 | 2/3/54/3.3 | 3/16/47/0.9 | 3/9/48/0.9 | 9/14/50/6.0 | 3/7/56/7.5 | VERLIES | WINST | WINST | 2
+wv-rabbit | wezen | LEEG 100/0/0/0.1 | 20/14/60/0.2 | 1/2/69/1.2 | 5/8/69/0.3 | 5/8/70/0.3 | 2/2/70/3.3 | 2/2/70/3.4 | WINST | WINST | gelijk | 1
+orc-cook | wezen | LEEG 29/14/45/0.1 | 24/34/55/0.1 | 16/6/61/4.9 | 19/15/48/0.3 | 19/15/48/0.3 | 15/5/58/5.7 | 15/5/58/5.7 | WINST | WINST | gelijk | 1
+m3-peepo | wezen | 41/9/25/0.1 | 52/26/20/0.1 | 33/2/18/11.4 | 21/7/16/0.3 | 20/8/15/0.3 | 39/11/16/17.8 | 39/11/16/18.2 | VERLIES | VERLIES | gelijk | 1
+m3-rocketpool | gladde huid | LEEG 46/28/50/0.3 | 112/39/47/0.3 | 67/2/60/5.9 | 59/43/53/1.0 | 67/43/52/0.9 | 71/4/63/5.0 | 71/4/63/5.1 | VERLIES | VERLIES | gelijk | 1
+u-male | gladde huid | 2/1/78/0.2 | 2/1/78/0.2 | 3/3/74/1.2 | 1/4/78/0.3 | 1/4/78/0.3 | 3/3/78/2.3 | 3/3/78/2.2 | gelijk | gelijk | gelijk | 1
+ken-anim1 | gladde huid | 31/7/70/0.0 | 31/7/70/0.0 | 33/5/70/1.6 | 38/3/60/0.1 | 22/4/66/0.1 | 22/4/74/1.7 | 22/4/74/1.7 | WINST | WINST | gelijk | 1
+
+ALLES 34 winst/gelijk/verlies
+   tegen surface_heat 0.2.4 (10, 7, 17) 0.2.5 (13, 7, 14)
+   tegen surface_heat_zonder_hulpbotten 0.2.4 (8, 8, 18) 0.2.5 (11, 8, 15)
+   tegen voxelkopie 0.2.4 (2, 19, 13) 0.2.5 (2, 20, 12)
+   tegen splitsen 0.2.4 (8, 11, 15) 0.2.5 (9, 10, 15)
+   tegen automatisch 0.2.4 (10, 19, 5) 0.2.5 (13, 17, 4)
+   0.2.5 tegen 0.2.4 (8, 24, 2)
+      automatisch                     mislukt 25 bruikbaar 4 goede bot 30.7 fout mid 67.8 rek mid 2.1 tijd mid 0.07
+      splitsen                        mislukt 0 bruikbaar 8 goede bot 57.4 fout mid 25.9 rek mid 16.6 tijd mid 0.21
+      voxelkopie                      mislukt 2 bruikbaar 13 goede bot 57.0 fout mid 29.9 rek mid 4.8 tijd mid 2.80
+      surface_heat                    mislukt 0 bruikbaar 12 goede bot 57.5 fout mid 19.0 rek mid 15.0 tijd mid 0.34
+      surface_heat_zonder_hulpbotten  mislukt 0 bruikbaar 14 goede bot 57.7 fout mid 18.2 rek mid 11.8 tijd mid 0.34
+      click_bind_024                  mislukt 2 bruikbaar 13 goede bot 54.5 fout mid 30.4 rek mid 5.6 tijd mid 3.50
+      click_bind                      mislukt 0 bruikbaar 16 goede bot 59.3 fout mid 22.3 rek mid 5.3 tijd mid 4.83
+
+HARD 17 winst/gelijk/verlies
+   tegen surface_heat 0.2.4 (4, 4, 9) 0.2.5 (5, 3, 9)
+   tegen surface_heat_zonder_hulpbotten 0.2.4 (4, 2, 11) 0.2.5 (5, 1, 11)
+   tegen voxelkopie 0.2.4 (1, 10, 6) 0.2.5 (1, 10, 6)
+   tegen splitsen 0.2.4 (2, 6, 9) 0.2.5 (2, 6, 9)
+   tegen automatisch 0.2.4 (4, 10, 3) 0.2.5 (4, 11, 2)
+   0.2.5 tegen 0.2.4 (4, 12, 1)
+      automatisch                     mislukt 12 bruikbaar 2 goede bot 35.0 fout mid 68.2 rek mid 4.0 tijd mid 0.07
+      splitsen                        mislukt 0 bruikbaar 4 goede bot 58.8 fout mid 32.4 rek mid 23.3 tijd mid 0.14
+      voxelkopie                      mislukt 0 bruikbaar 5 goede bot 59.6 fout mid 42.0 rek mid 6.8 tijd mid 2.75
+      surface_heat                    mislukt 0 bruikbaar 6 goede bot 59.1 fout mid 18.8 rek mid 14.9 tijd mid 0.35
+      surface_heat_zonder_hulpbotten  mislukt 0 bruikbaar 6 goede bot 59.4 fout mid 17.8 rek mid 14.9 tijd mid 0.30
+      click_bind_024                  mislukt 2 bruikbaar 6 goede bot 53.7 fout mid 52.2 rek mid 5.0 tijd mid 3.39
+      click_bind                      mislukt 0 bruikbaar 6 goede bot 60.3 fout mid 43.3 rek mid 4.5 tijd mid 4.71
+
+ANDERS 17 winst/gelijk/verlies
+   tegen surface_heat 0.2.4 (6, 3, 8) 0.2.5 (8, 4, 5)
+   tegen surface_heat_zonder_hulpbotten 0.2.4 (4, 6, 7) 0.2.5 (6, 7, 4)
+   tegen voxelkopie 0.2.4 (1, 9, 7) 0.2.5 (1, 10, 6)
+   tegen splitsen 0.2.4 (6, 5, 6) 0.2.5 (7, 4, 6)
+   tegen automatisch 0.2.4 (6, 9, 2) 0.2.5 (9, 6, 2)
+   0.2.5 tegen 0.2.4 (4, 12, 1)
+      automatisch                     mislukt 13 bruikbaar 2 goede bot 26.5 fout mid 46.4 rek mid 0.9 tijd mid 0.09
+      splitsen                        mislukt 0 bruikbaar 4 goede bot 55.9 fout mid 24.5 rek mid 14.0 tijd mid 0.23
+      voxelkopie                      mislukt 2 bruikbaar 8 goede bot 54.4 fout mid 21.2 rek mid 4.3 tijd mid 3.29
+      surface_heat                    mislukt 0 bruikbaar 6 goede bot 55.8 fout mid 19.2 rek mid 15.1 tijd mid 0.33
+      surface_heat_zonder_hulpbotten  mislukt 0 bruikbaar 8 goede bot 56.0 fout mid 19.0 rek mid 9.4 tijd mid 0.34
+      click_bind_024                  mislukt 0 bruikbaar 7 goede bot 55.3 fout mid 21.6 rek mid 5.8 tijd mid 4.14
+      click_bind                      mislukt 0 bruikbaar 10 goede bot 58.3 fout mid 20.9 rek mid 7.0 tijd mid 5.07
+
+gladde huid 3 winst/gelijk/verlies
+   tegen surface_heat 0.2.4 (1, 1, 1) 0.2.5 (1, 1, 1)
+   tegen surface_heat_zonder_hulpbotten 0.2.4 (0, 3, 0) 0.2.5 (0, 3, 0)
+   tegen voxelkopie 0.2.4 (1, 2, 0) 0.2.5 (1, 2, 0)
+   tegen splitsen 0.2.4 (1, 1, 1) 0.2.5 (1, 1, 1)
+   tegen automatisch 0.2.4 (1, 1, 1) 0.2.5 (1, 1, 1)
+   0.2.5 tegen 0.2.4 (0, 3, 0)
+      automatisch                     mislukt 1 bruikbaar 1 goede bot 66.0 fout mid 30.6 rek mid 7.3 tijd mid 0.19
+      splitsen                        mislukt 0 bruikbaar 1 goede bot 65.0 fout mid 30.6 rek mid 7.3 tijd mid 0.20
+      voxelkopie                      mislukt 0 bruikbaar 1 goede bot 68.0 fout mid 33.2 rek mid 2.6 tijd mid 1.58
+      surface_heat                    mislukt 0 bruikbaar 1 goede bot 63.7 fout mid 37.7 rek mid 4.2 tijd mid 0.31
+      surface_heat_zonder_hulpbotten  mislukt 0 bruikbaar 2 goede bot 65.3 fout mid 22.4 rek mid 4.2 tijd mid 0.31
+      click_bind_024                  mislukt 0 bruikbaar 2 goede bot 71.5 fout mid 21.6 rek mid 3.6 tijd mid 2.29
+      click_bind                      mislukt 0 bruikbaar 2 goede bot 71.5 fout mid 21.6 rek mid 3.6 tijd mid 2.25
+
+kleding in lagen 7 winst/gelijk/verlies
+   tegen surface_heat 0.2.4 (2, 1, 4) 0.2.5 (2, 2, 3)
+   tegen surface_heat_zonder_hulpbotten 0.2.4 (2, 1, 4) 0.2.5 (2, 2, 3)
+   tegen voxelkopie 0.2.4 (0, 5, 2) 0.2.5 (0, 5, 2)
+   tegen splitsen 0.2.4 (2, 1, 4) 0.2.5 (2, 1, 4)
+   tegen automatisch 0.2.4 (2, 4, 1) 0.2.5 (3, 3, 1)
+   0.2.5 tegen 0.2.4 (2, 4, 1)
+      automatisch                     mislukt 6 bruikbaar 1 goede bot 23.8 fout mid 100.0 rek mid 0.0 tijd mid 0.05
+      splitsen                        mislukt 0 bruikbaar 2 goede bot 64.1 fout mid 30.6 rek mid 4.0 tijd mid 0.19
+      voxelkopie                      mislukt 2 bruikbaar 2 goede bot 54.3 fout mid 53.9 rek mid 5.7 tijd mid 2.35
+      surface_heat                    mislukt 0 bruikbaar 3 goede bot 66.2 fout mid 24.9 rek mid 19.0 tijd mid 0.26
+      surface_heat_zonder_hulpbotten  mislukt 0 bruikbaar 2 goede bot 65.7 fout mid 25.7 rek mid 19.0 tijd mid 0.24
+      click_bind_024                  mislukt 0 bruikbaar 2 goede bot 58.3 fout mid 30.9 rek mid 7.3 tijd mid 2.98
+      click_bind                      mislukt 0 bruikbaar 3 goede bot 64.4 fout mid 30.9 rek mid 8.8 tijd mid 4.19
+
+losse stijve delen 10 winst/gelijk/verlies
+   tegen surface_heat 0.2.4 (1, 2, 7) 0.2.5 (1, 1, 8)
+   tegen surface_heat_zonder_hulpbotten 0.2.4 (1, 2, 7) 0.2.5 (1, 1, 8)
+   tegen voxelkopie 0.2.4 (0, 6, 4) 0.2.5 (0, 6, 4)
+   tegen splitsen 0.2.4 (0, 4, 6) 0.2.5 (0, 4, 6)
+   tegen automatisch 0.2.4 (2, 7, 1) 0.2.5 (2, 8, 0)
+   0.2.5 tegen 0.2.4 (3, 6, 1)
+      automatisch                     mislukt 8 bruikbaar 0 goede bot 33.1 fout mid 67.8 rek mid 2.9 tijd mid 0.05
+      splitsen                        mislukt 0 bruikbaar 2 goede bot 59.4 fout mid 34.0 rek mid 17.9 tijd mid 0.10
+      voxelkopie                      mislukt 0 bruikbaar 2 goede bot 61.3 fout mid 48.9 rek mid 5.9 tijd mid 2.76
+      surface_heat                    mislukt 0 bruikbaar 4 goede bot 59.5 fout mid 22.3 rek mid 11.4 tijd mid 0.24
+      surface_heat_zonder_hulpbotten  mislukt 0 bruikbaar 4 goede bot 59.1 fout mid 22.7 rek mid 10.8 tijd mid 0.21
+      click_bind_024                  mislukt 2 bruikbaar 2 goede bot 48.8 fout mid 67.3 rek mid 5.5 tijd mid 3.29
+      click_bind                      mislukt 0 bruikbaar 2 goede bot 59.2 fout mid 57.7 rek mid 4.7 tijd mid 4.78
+
+robot 7 winst/gelijk/verlies
+   tegen surface_heat 0.2.4 (3, 2, 2) 0.2.5 (4, 2, 1)
+   tegen surface_heat_zonder_hulpbotten 0.2.4 (3, 0, 4) 0.2.5 (4, 0, 3)
+   tegen voxelkopie 0.2.4 (1, 4, 2) 0.2.5 (1, 4, 2)
+   tegen splitsen 0.2.4 (2, 2, 3) 0.2.5 (2, 2, 3)
+   tegen automatisch 0.2.4 (2, 3, 2) 0.2.5 (2, 3, 2)
+   0.2.5 tegen 0.2.4 (1, 6, 0)
+      automatisch                     mislukt 4 bruikbaar 2 goede bot 37.6 fout mid 71.4 rek mid 7.1 tijd mid 0.07
+      splitsen                        mislukt 0 bruikbaar 2 goede bot 58.0 fout mid 23.6 rek mid 24.9 tijd mid 0.22
+      voxelkopie                      mislukt 0 bruikbaar 3 goede bot 57.3 fout mid 22.2 rek mid 11.6 tijd mid 2.30
+      surface_heat                    mislukt 0 bruikbaar 2 goede bot 58.5 fout mid 18.8 rek mid 24.2 tijd mid 0.94
+      surface_heat_zonder_hulpbotten  mislukt 0 bruikbaar 2 goede bot 59.8 fout mid 15.2 rek mid 24.5 tijd mid 0.89
+      click_bind_024                  mislukt 0 bruikbaar 4 goede bot 60.6 fout mid 17.7 rek mid 2.0 tijd mid 3.62
+      click_bind                      mislukt 0 bruikbaar 4 goede bot 61.7 fout mid 17.0 rek mid 4.2 tijd mid 3.69
+
+vroid/anime 4 winst/gelijk/verlies
+   tegen surface_heat 0.2.4 (1, 1, 2) 0.2.5 (3, 1, 0)
+   tegen surface_heat_zonder_hulpbotten 0.2.4 (0, 2, 2) 0.2.5 (2, 2, 0)
+   tegen voxelkopie 0.2.4 (0, 0, 4) 0.2.5 (0, 1, 3)
+   tegen splitsen 0.2.4 (1, 2, 1) 0.2.5 (2, 1, 1)
+   tegen automatisch 0.2.4 (1, 3, 0) 0.2.5 (3, 1, 0)
+   0.2.5 tegen 0.2.4 (2, 2, 0)
+      automatisch                     mislukt 4 bruikbaar 0 goede bot 3.9 fout mid 100.0 rek mid 0.0 tijd mid 0.21
+      splitsen                        mislukt 0 bruikbaar 1 goede bot 42.8 fout mid 16.2 rek mid 14.3 tijd mid 0.90
+      voxelkopie                      mislukt 0 bruikbaar 3 goede bot 48.2 fout mid 15.5 rek mid 4.1 tijd mid 3.93
+      surface_heat                    mislukt 0 bruikbaar 0 goede bot 40.5 fout mid 15.1 rek mid 15.4 tijd mid 0.89
+      surface_heat_zonder_hulpbotten  mislukt 0 bruikbaar 2 goede bot 40.9 fout mid 12.1 rek mid 10.3 tijd mid 0.89
+      click_bind_024                  mislukt 0 bruikbaar 1 goede bot 43.5 fout mid 13.3 rek mid 11.2 tijd mid 5.93
+      click_bind                      mislukt 0 bruikbaar 3 goede bot 45.4 fout mid 12.9 rek mid 8.2 tijd mid 8.77
+
+wezen 3 winst/gelijk/verlies
+   tegen surface_heat 0.2.4 (2, 0, 1) 0.2.5 (2, 0, 1)
+   tegen surface_heat_zonder_hulpbotten 0.2.4 (2, 0, 1) 0.2.5 (2, 0, 1)
+   tegen voxelkopie 0.2.4 (0, 2, 1) 0.2.5 (0, 2, 1)
+   tegen splitsen 0.2.4 (2, 1, 0) 0.2.5 (2, 1, 0)
+   tegen automatisch 0.2.4 (2, 1, 0) 0.2.5 (2, 1, 0)
+   0.2.5 tegen 0.2.4 (0, 3, 0)
+      automatisch                     mislukt 2 bruikbaar 0 goede bot 23.4 fout mid 41.3 rek mid 9.1 tijd mid 0.09
+      splitsen                        mislukt 0 bruikbaar 0 goede bot 45.2 fout mid 23.9 rek mid 26.0 tijd mid 0.12
+      voxelkopie                      mislukt 0 bruikbaar 2 goede bot 49.1 fout mid 16.2 rek mid 2.4 tijd mid 4.86
+      surface_heat                    mislukt 0 bruikbaar 2 goede bot 44.1 fout mid 19.2 rek mid 7.6 tijd mid 0.34
+      surface_heat_zonder_hulpbotten  mislukt 0 bruikbaar 2 goede bot 44.4 fout mid 19.0 rek mid 7.6 tijd mid 0.34
+      click_bind_024                  mislukt 0 bruikbaar 2 goede bot 48.0 fout mid 14.6 rek mid 5.3 tijd mid 5.71
+      click_bind                      mislukt 0 bruikbaar 2 goede bot 48.0 fout mid 14.6 rek mid 5.3 tijd mid 5.68

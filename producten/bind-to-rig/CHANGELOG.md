@@ -2,6 +2,12 @@
 
 Click Bind for Blender. The newest version is on top.
 
+## 0.2.5 (draft, not released)
+
+- When heat weighting fails on the shared skin, or the skin misses part of the model, Click Bind now tries other sizes and then thicker faces. No limb stays behind without weight.
+- Separate parts: weight is only held back for bones that clearly belong to another part, so sleeves and coats keep their arm weights.
+- Binding takes longer on models that need a second try.
+
 ## 0.2.4 (23 Dec 2026)
 
 - Short English comments in the source code. Binding, panel and messages work the same as in 0.2.3.

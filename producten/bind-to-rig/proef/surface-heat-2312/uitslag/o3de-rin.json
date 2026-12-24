@@ -1,0 +1,136 @@
+{
+ "id": "o3de-rin",
+ "groep": "nieuw",
+ "reserve": false,
+ "licentie": "Apache-2.0 OR MIT (LICENSE van de repo; niets apart bij het model gezien)",
+ "heur": "TEMPERANCE",
+ "blender": "5.3.0",
+ "status": "KLAAR",
+ "routes": {
+  "automatisch": {
+   "leeg": 19072,
+   "leeg_deel": 0.35214,
+   "fout_pct": 61.25,
+   "rek_max_pct": 3.87,
+   "rek_extra_pct": 3.87,
+   "afwijking_gem_pct": 2.162,
+   "afwijking_max_pct": 40.18,
+   "pp": 25.6,
+   "tv": 43.6,
+   "tijd_s": 2.16,
+   "foutmeldingen": 3
+  },
+  "splitsen": {
+   "leeg": 4521,
+   "leeg_deel": 0.08347,
+   "fout_pct": 22.94,
+   "rek_max_pct": 3.87,
+   "rek_extra_pct": 3.87,
+   "afwijking_gem_pct": 0.381,
+   "afwijking_max_pct": 18.0,
+   "pp": 36.3,
+   "tv": 42.7,
+   "tijd_s": 6.05,
+   "foutmeldingen": 1,
+   "delen": 1043,
+   "eerst_gelast": false,
+   "leeg_zonder_lassen": 4521
+  },
+  "surface_heat": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 16.9,
+   "rek_max_pct": 24.68,
+   "rek_extra_pct": 24.68,
+   "afwijking_gem_pct": 0.298,
+   "afwijking_max_pct": 15.74,
+   "pp": 38.7,
+   "tv": 38.6,
+   "tijd_s": 3.16
+  },
+  "surface_heat_zonder_hulpbotten": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 14.57,
+   "rek_max_pct": 10.93,
+   "rek_extra_pct": 10.93,
+   "afwijking_gem_pct": 0.241,
+   "afwijking_max_pct": 11.74,
+   "pp": 39.3,
+   "tv": 39.1,
+   "tijd_s": 3.13
+  },
+  "voxelkopie": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 12.99,
+   "rek_max_pct": 11.99,
+   "rek_extra_pct": 11.99,
+   "afwijking_gem_pct": 0.227,
+   "afwijking_max_pct": 15.85,
+   "pp": 38.8,
+   "tv": 44.2,
+   "tijd_s": 5.28,
+   "foutmeldingen": 0,
+   "leeg_kopie": 0
+  },
+  "click_bind": {
+   "leeg": 936,
+   "leeg_deel": 0.01728,
+   "fout_pct": 53.04,
+   "rek_max_pct": 4.23,
+   "rek_extra_pct": 4.23,
+   "afwijking_gem_pct": 1.384,
+   "afwijking_max_pct": 20.95,
+   "pp": 23.4,
+   "tv": 23.7,
+   "tijd_s": 15.95,
+   "delen": "on",
+   "delen_fout": null,
+   "hulpbotten": [
+    "root"
+   ],
+   "handen": [
+    {
+     "bot": "L_wrist_JNT",
+     "voxel_m": 0.0027,
+     "vlakken": 12064,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 1.75
+    },
+    {
+     "bot": "R_wrist_JNT",
+     "voxel_m": 0.0027,
+     "vlakken": 11970,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 1.76
+    }
+   ],
+   "pose_waarschuwingen": [],
+   "oppervlak_fout": null
+  }
+ },
+ "piek_ram_mb": 803.5,
+ "punten": 54160,
+ "meshes": 25,
+ "botten": 181,
+ "hoogte": 1.773,
+ "naden": 98,
+ "maker": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 0.0,
+  "rek_max_pct": 2.78,
+  "rek_extra_pct": 0.0,
+  "afwijking_gem_pct": 0.0,
+  "afwijking_max_pct": 0.0,
+  "pp": 100.0,
+  "tv": 100.0,
+  "leeg_deel_maker": 0.0
+ },
+ "beweegt_deel": 0.2676
+}

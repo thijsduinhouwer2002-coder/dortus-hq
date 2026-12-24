@@ -1,0 +1,143 @@
+{
+ "id": "vroid-a",
+ "groep": "nieuw",
+ "reserve": false,
+ "licentie": "VRoid gebruiksvoorwaarden AvatarSample_A/B/C (geen CC0; vrij te gebruiken onder voorwaarden, volgens README van de repo)",
+ "heur": "TEMPERANCE",
+ "blender": "5.3.0",
+ "status": "KLAAR",
+ "routes": {
+  "automatisch": {
+   "leeg": 8067,
+   "leeg_deel": 0.44745,
+   "fout_pct": 35.68,
+   "rek_max_pct": 13.78,
+   "rek_extra_pct": 13.78,
+   "afwijking_gem_pct": 0.432,
+   "afwijking_max_pct": 22.51,
+   "pp": 20.2,
+   "tv": 43.2,
+   "tijd_s": 0.32,
+   "foutmeldingen": 1
+  },
+  "splitsen": {
+   "leeg": 44,
+   "leeg_deel": 0.00244,
+   "fout_pct": 19.82,
+   "rek_max_pct": 12.66,
+   "rek_extra_pct": 12.66,
+   "afwijking_gem_pct": 0.283,
+   "afwijking_max_pct": 19.43,
+   "pp": 38.0,
+   "tv": 39.3,
+   "tijd_s": 0.47,
+   "foutmeldingen": 3,
+   "delen": 308,
+   "eerst_gelast": false,
+   "leeg_zonder_lassen": 44
+  },
+  "surface_heat": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 37.2,
+   "rek_max_pct": 15.49,
+   "rek_extra_pct": 15.49,
+   "afwijking_gem_pct": 0.547,
+   "afwijking_max_pct": 19.36,
+   "pp": 34.5,
+   "tv": 35.5,
+   "tijd_s": 0.57
+  },
+  "surface_heat_zonder_hulpbotten": {
+   "leeg": 0,
+   "leeg_deel": 0.0,
+   "fout_pct": 30.44,
+   "rek_max_pct": 11.92,
+   "rek_extra_pct": 11.92,
+   "afwijking_gem_pct": 0.443,
+   "afwijking_max_pct": 19.36,
+   "pp": 37.3,
+   "tv": 37.9,
+   "tijd_s": 0.56
+  },
+  "voxelkopie": {
+   "leeg": 4,
+   "leeg_deel": 0.00022,
+   "fout_pct": 29.37,
+   "rek_max_pct": 8.44,
+   "rek_extra_pct": 8.44,
+   "afwijking_gem_pct": 0.371,
+   "afwijking_max_pct": 20.14,
+   "pp": 36.5,
+   "tv": 36.7,
+   "tijd_s": 6.04,
+   "foutmeldingen": 0,
+   "leeg_kopie": 156
+  },
+  "click_bind": {
+   "leeg": 16287,
+   "leeg_deel": 0.90338,
+   "fout_pct": 66.5,
+   "rek_max_pct": 28.09,
+   "rek_extra_pct": 28.09,
+   "afwijking_gem_pct": 1.196,
+   "afwijking_max_pct": 28.47,
+   "pp": 6.8,
+   "tv": 52.1,
+   "tijd_s": 2.68,
+   "delen": "off",
+   "delen_fout": null,
+   "hulpbotten": [
+    "Root"
+   ],
+   "handen": [
+    {
+     "bot": "J_Bip_L_Hand",
+     "voxel_m": 0.0033,
+     "vlakken": 5378,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 0.52
+    },
+    {
+     "bot": "J_Bip_R_Hand",
+     "voxel_m": 0.0025,
+     "vlakken": 9350,
+     "lege_punten_huid": 0,
+     "terugval": false,
+     "status": "refined",
+     "tijd_s": 0.62
+    }
+   ],
+   "pose_waarschuwingen": [
+    "check the area around J_Bip_L_LowerArm when the left arm is raised (stretches 28% of the height)",
+    "check the area around J_Bip_L_LowerArm when the left elbow bends (stretches 16% of the height)",
+    "check the area around J_Bip_R_LowerArm when the right arm is raised (stretches 28% of the height)",
+    "check the area around J_Bip_R_Thumb1 when the right elbow bends (stretches 16% of the height)",
+    "nothing moves when the left knee bends: bones J_Bip_L_UpperLeg and below have no weight",
+    "nothing moves when the right knee bends: bones J_Bip_R_UpperLeg and below have no weight"
+   ],
+   "oppervlak_fout": null
+  }
+ },
+ "piek_ram_mb": 646.1,
+ "punten": 18029,
+ "meshes": 3,
+ "botten": 103,
+ "hoogte": 1.6131,
+ "naden": 4190,
+ "maker": {
+  "leeg": 0,
+  "leeg_deel": 0.0,
+  "fout_pct": 0.0,
+  "rek_max_pct": 2.85,
+  "rek_extra_pct": 0.0,
+  "afwijking_gem_pct": 0.0,
+  "afwijking_max_pct": 0.0,
+  "pp": 100.0,
+  "tv": 100.0,
+  "leeg_deel_maker": 0.0
+ },
+ "beweegt_deel": 0.1452
+}

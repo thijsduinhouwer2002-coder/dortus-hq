@@ -1,0 +1,204 @@
+diff -ru a/click_bind/delen.py b/click_bind/delen.py
+--- a/click_bind/delen.py	2026-12-23 23:42:31.012591586 +0000
++++ b/click_bind/delen.py	2026-12-23 23:42:31.013710508 +0000
+@@ -27,6 +27,12 @@
+ BOOM = 0.3             # a second bone tree in a part counts from this share of the largest one's length
+ KLEIN = 0.08          # a loose piece smaller than this (share of the height) is a joint piece, not a cloak
+ VREEMD = 0.95          # a part without bones keeps the skin weights if this share of them lies on other parts
++STIJF = 0.70           # hard pieces: on average this share of a piece's weight hangs on one bone
++STIJF_STUKKEN = 8      # ... and the character has at least this many pieces
++STIJF_STUK = 0.5       # a piece follows one bone if that bone holds at least this share of its weight
++GEWRICHT = 0.35        # a ball around the shoulder or hip: the joint lies within this share of its radius from the middle
++SLEUTELBEEN = 0.75     # a first arm bone shorter than this share of the next one is a collar bone
++SAMEN = 0.7            # a piece both legs pull at: the second leg holds at least this share of the first
+ AANSLUIT = 0.03        # touching another part: within this share of the model height
+ 
+ 
+@@ -266,6 +272,90 @@
+     return uit, rapport
+ 
+ 
++def _aandelen(objs, Ws, hoogte):
++    """Per object: the piece number of each vertex, and per piece the share of its weight on each bone."""
++    uit = []
++    for obj, W in zip(objs, Ws):
++        lab, w = _delen(obj, hoogte)
++        lab = np.unique(lab, return_inverse=True)[1].reshape(-1)
++        som = W.sum(axis=1, keepdims=True)
++        N = np.where(som > 1e-6, W / np.maximum(som, 1e-9), 0)
++        S = np.zeros((int(lab.max()) + 1 if len(lab) else 0, W.shape[1]))
++        np.add.at(S, lab, N)
++        S /= np.maximum(S.sum(axis=1, keepdims=True), 1e-9)
++        uit.append((lab, w, S))
++    return uit
++
++
++def stijf(objs, Ws, hoogte):
++    """Is this character built from hard pieces? Returns (yes or no, mean share on one bone, number of pieces)."""
++    aandelen = _aandelen(objs, Ws, hoogte)
++    n = sum(len(lab) for lab, _w, _S in aandelen)
++    stuks = sum(len(S) for _lab, _w, S in aandelen)
++    deel = sum(float((S.max(axis=1)[lab]).sum()) for lab, _w, S in aandelen if len(S)) / max(n, 1)
++    return stuks >= STIJF_STUKKEN and deel >= STIJF, round(deel, 3), stuks
++
++
++def verstijf(objs, arm, botten, Ws, hoogte):
++    """Every hard piece follows one bone, so it turns but never bends. Returns (new weights, number of pieces)."""
++    from .botten import _kanten
++    from .posecontrole import ledematen
++    naam_j = {nm: j for j, nm in enumerate(botten)}
++    mw = arm.matrix_world
++
++    def ouder(j):
++        x = arm.data.bones[botten[j]].parent
++        while x is not None and x.name not in naam_j:
++            x = x.parent
++        return naam_j[x.name] if x is not None else None
++
++    leden = ledematen(arm, botten, hoogte)
++    lang = lambda b: (mw.to_3x3() @ b.vector).length  # noqa: E731
++    kant = _kanten(arm, botten)[0]
++    aandelen = _aandelen(objs, Ws, hoogte)
++    zlo = min(float(w[:, 2].min()) for _lab, w, _S in aandelen if len(w))
++
++    def lid_begin(j):
++        """Does an arm or leg start at this bone? It hangs on the torso, or on a short collar bone high up."""
++        o = ouder(j)
++        if not kant[j] or o is None or STUUR.search(botten[j]):
++            return False
++        if not kant[o]:
++            return True
++        b = arm.data.bones[botten[o]]
++        return ouder(o) is not None and not kant[ouder(o)] and (mw @ b.head_local).z > zlo + 0.55 * hoogte \
++            and lang(b) < SLEUTELBEEN * lang(arm.data.bones[botten[j]])
++
++    begin = [j for j in range(len(botten)) if lid_begin(j)]
++    dijen = {naam_j[kt[0].name] for _s, kt in leden["been"] if kt[0].name in naam_j}
++    koppen = {j: np.array((mw @ arm.data.bones[botten[j]].head_local)[:]) for j in begin}
++    uit, aantal = [W.copy() for W in Ws], 0
++    for oi, (lab, w, S) in enumerate(aandelen):
++        orde = np.argsort(lab, kind="stable")
++        for k, idx in enumerate(np.split(orde, np.cumsum(np.bincount(lab, minlength=len(S)))[:-1])):
++            a, b = (int(x) for x in np.argsort(-S[k])[:2]) if S.shape[1] > 1 else (0, 0)
++            deel, doel = S[k][a], a
++            if a != b and {a, b} <= dijen and S[k][b] >= SAMEN * S[k][a] and ouder(a) is not None \
++                    and ouder(a) == ouder(b):
++                deel, doel = S[k][a] + S[k][b], ouder(a)  # both legs pull at it: this is the pelvis
++            elif ouder(a) == b or ouder(b) == a:
++                deel = S[k][a] + S[k][b]                  # a piece near a joint, shared by the two bones there
++            if deel < STIJF_STUK:
++                continue
++            P = w[idx]
++            lo, hi = P.min(axis=0), P.max(axis=0)
++            straal, midden = float((hi - lo).max()) / 2, (lo + hi) / 2
++            for j in begin:  # the ball of a shoulder or hip turns with the limb, not with the torso
++                if ouder(j) == doel and np.linalg.norm(koppen[j] - midden) <= GEWRICHT * straal \
++                        and straal < lang(arm.data.bones[botten[j]]):
++                    doel = j
++                    break
++            uit[oi][idx] = 0
++            uit[oi][idx, doel] = 1
++            aantal += 1
++    return uit, aantal
++
++
+ def _modulair(arm, botten, deel_van, hoogte):
+     """Is the character built from separate parts? Yes if an arm lies in another part than the torso it hangs on. A
+     continuous skin has arm and chest in one part."""
+diff -ru a/click_bind/kern.py b/click_bind/kern.py
+--- a/click_bind/kern.py	2026-12-23 23:42:31.010438082 +0000
++++ b/click_bind/kern.py	2026-12-23 23:42:31.011523376 +0000
+@@ -376,14 +376,16 @@
+         klaar.append((obj, Wo))
+ 
+     # 6. separate parts: only their own bones
+-    r["delen"] = "off"
++    r["delen"], stijf = "off", False
+     hoogte = float(np.ptp(np.array([(o.matrix_world @ Vector(c)).z for o in objs for c in o.bound_box])))
+     if delen != "OFF":
+         try:
+-            Ws, rd = _delen.bescherm([o for o, _ in klaar], arm, botten, [W for _, W in klaar], hoogte,
+-                                     auto=delen == "AUTO")
++            Ws, rd = _delen.bescherm([o for o, _ in klaar], arm, botten, [W for _, W in klaar], hoogte)
++            # a robot or puppet built from hard pieces shows itself after this step: almost every piece then hangs on
++            # one bone. Clothes and skin never do
++            stijf, rd["stijf"], rd["stukken"] = _delen.stijf([o for o, _ in klaar], Ws, hoogte)
+             r["delen_info"] = rd
+-            if delen == "ON" or (rd["modulair"] and rd["delen_met_botten"] >= MIN_DELEN):
++            if delen == "ON" or stijf or (rd["modulair"] and rd["delen_met_botten"] >= MIN_DELEN):
+                 klaar = [(o, W) for (o, _), W in zip(klaar, Ws)]
+                 r["delen"] = "on"
+         except Exception as e:  # if this step fails, keep the weights from the shared skin
+@@ -396,6 +398,13 @@
+             klaar = [(o, W) for (o, _), W in zip(klaar, Ws)]
+         except Exception as e:  # noqa: BLE001  if this step fails, keep the weights as they are
+             r["oppervlak_fout"] = f"{type(e).__name__}: {e}"
++    # hard pieces do not bend: each one follows a single bone
++    if stijf:
++        try:
++            Ws, r["stijve_stukken"] = _delen.verstijf([o for o, _ in klaar], arm, botten, [W for _, W in klaar], hoogte)
++            klaar = [(o, W) for (o, _), W in zip(klaar, Ws)]
++        except Exception as e:  # noqa: BLE001  if this step fails, keep the weights as they are
++            r["stijf_fout"] = f"{type(e).__name__}: {e}"
+     klaar = [(o, beperk(W)) for o, W in klaar]
+ 
+     # 7. pose check on the new weights: arm raised, knee bent. Nothing in the scene moves
+diff -ru a/proef/herstel_025.py b/proef/herstel_025.py
+--- a/proef/herstel_025.py	2026-12-23 23:42:31.014732514 +0000
++++ b/proef/herstel_025.py	2026-12-23 23:42:31.015808704 +0000
+@@ -8,6 +8,10 @@
+ 3. vrij_bot: een jas met wijde mouw, met daarin een schouderbot en onderarmbot maar een bovenarmbot dat net buiten de
+    stof valt. De mouw hoort bij de bovenarm te blijven horen, ook als losse delen beschermd worden.
+ 4. losse_delen: een blokpop uit losse, stijve delen houdt elk deel bij zijn eigen bot (dit ging al goed).
++5. stijf: dezelfde pop met een bol om elke schouder en heup. Click Bind hoort dit zelf te herkennen (knop op Auto), elk
++   deel hoort aan precies een bot te hangen, en een schouderbol draait mee met de bovenarm.
++6. niet_stijf: hetzelfde lijf als een doorlopende huid met tien losse knopen erop. Dat is geen losse-delenfiguur: de
++   elleboog hoort soepel te blijven.
+ """
+ import importlib
+ import os
+@@ -172,6 +176,44 @@
+ slecht = {n: round(float(eigen[n][nr == k].mean()), 2) for k, n in enumerate(DELEN) if eigen[n][nr == k].mean() < 0.75}
+ proef("losse_delen", r["delen"] == "on" and not slecht and zonder(o) == 0, f"delen {r['delen']}, te weinig eigen gewicht: {slecht}")
+ 
++# 5
++leeg()
++arm = rig(POP)
++STUKKEN = dict(DELEN)
++for k, x in (("L", 1), ("R", -1)):
++    STUKKEN[f"bovenarm.{k} bol"] = doos(0.25 * x, 0.39 * x, 0.07, 1.43, 1.57)
++    STUKKEN[f"dij.{k} bol"] = doos(0.05 * x, 0.21 * x, 0.08, 0.87, 1.03)
++o, nr = blokken("pop", list(STUKKEN.values()))
++r = kern.bind([o], arm)
++slecht = {}
++for k, n in enumerate(STUKKEN):
++    bot = n.split(" ")[0]
++    w = gewicht(o, bot)[nr == k]
++    if bot == "borst":  # romp: heup of borst, maar niet allebei
++        w = np.maximum(w, gewicht(o, "heup")[nr == k])
++    if w.min() < 0.99:
++        slecht[n] = round(float(w.mean()), 2)
++proef("stijf", r.get("stijve_stukken") == len(STUKKEN) and not slecht,
++      f"{r.get('stijve_stukken')} van {len(STUKKEN)} delen stijf, niet aan een bot: {slecht}")
++
++# 6
++leeg()
++arm = rig(POP)
++lijf, _nr = blokken("lijf", [doos(-0.28, 0.28, 0.12, 0.85, 1.7), doos(-0.97, 0.97, 0.08, 1.42, 1.58),
++                             doos(-0.12, 0.12, 0.12, 1.6, 2.02), doos(0.03, 0.24, 0.1, 0.0, 0.95),
++                             doos(-0.24, -0.03, 0.1, 0.0, 0.95)], n=8)
++lijf.data.remesh_voxel_size = 0.03
++for x in bpy.context.view_layer.objects:
++    x.select_set(x is lijf)
++bpy.context.view_layer.objects.active = lijf
++bpy.ops.object.voxel_remesh()
++knoop, _nr = blokken("knopen", [doos(-0.02, 0.02, 0.15, 0.9 + 0.07 * i, 0.93 + 0.07 * i) for i in range(10)], n=2)
++r = kern.bind([lijf, knoop], arm)
++A, C = gewicht(lijf, "bovenarm.L"), gewicht(lijf, "onderarm.L")
++soepel = int(((A > 0.2) & (C > 0.2)).sum())
++proef("niet_stijf", not r.get("stijve_stukken") and soepel > 0 and zonder(lijf) == 0,
++      f"stijve stukken {r.get('stijve_stukken')}, {soepel} soepele punten in de elleboog, {r['delen_info']}")
++
+ print(f"CB_HERSTEL {sum(uitslag)} van {len(uitslag)}", bpy.app.version_string, flush=True)
+ if not all(uitslag):
+     raise SystemExit(1)

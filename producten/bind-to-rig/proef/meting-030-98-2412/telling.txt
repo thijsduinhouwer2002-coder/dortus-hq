@@ -1,0 +1,25 @@
+98 figuren. Bruikbaar: {'automatic_weights': 8, 'losse_delen': 23, 'voxelkopie': 40, 'surface_heat': 30, 'click_bind_024': 45, 'click_bind_030': 55}
+
+Posecontrole van 0.3 (waarschuwt / figuren). Winst en verlies volgens maat.vergelijk
+  tegen surface_heat       {'winst': '11 van 71', 'gelijk': '1 van 3', 'verlies': '10 van 24'}
+  tegen voxelkopie         {'winst': '13 van 58', 'gelijk': '4 van 21', 'verlies': '5 van 19'}
+  tegen automatic_weights  {'winst': '21 van 93', 'gelijk': '0 van 2', 'verlies': '1 van 3'}
+  tegen click_bind_024     {'winst': '15 van 57', 'gelijk': '1 van 17', 'verlies': '6 van 24'}
+  click_bind_030: waarschuwt bij niet bruikbaar 18 van 43, bij bruikbaar 4 van 55
+  click_bind_024: waarschuwt bij niet bruikbaar 27 van 53, bij bruikbaar 2 van 45
+   posecontrole zelf mislukt: []
+
+Keuze op de kleinste rek_max_pct (niet mislukt), achteraf op dezelfde 98
+  click_bind_030: bruikbaar 55, hooguit mogelijk 55; tegen 0.3 beter/gelijk/slechter 0/98/0
+  click_bind_024 + voxelkopie + losse_delen: bruikbaar 57, hooguit mogelijk 57; tegen 0.3 beter/gelijk/slechter 33/22/43
+  click_bind_030 + voxelkopie: bruikbaar 58, hooguit mogelijk 64; tegen 0.3 beter/gelijk/slechter 12/69/17
+  click_bind_030 + voxelkopie + losse_delen: bruikbaar 57, hooguit mogelijk 65; tegen 0.3 beter/gelijk/slechter 14/64/20
+  click_bind_030 + click_bind_024 + voxelkopie + losse_delen: bruikbaar 61, hooguit mogelijk 69; tegen 0.3 beter/gelijk/slechter 25/53/20
+  click_bind_030 + voxelkopie + surface_heat: bruikbaar 58, hooguit mogelijk 67; tegen 0.3 beter/gelijk/slechter 14/66/18
+  automatic_weights + losse_delen + voxelkopie + surface_heat + click_bind_024 + click_bind_030: bruikbaar 61, hooguit mogelijk 72; tegen 0.3 beter/gelijk/slechter 25/54/19
+
+Niet bruikbaar met 0.3: 43 | alleen te veel foute punten 21 | alleen te veel rek 8 | allebei 14 | mislukt 0
+Net niet (fout 25 tot 30 en rek tot 10, of rek 10 tot 12 en fout tot 25): [('quaternius-mike', 25.41, 4.05), ('mix-goblin', 29.24, 4.94), ('o3de-rin', 25.98, 7.32), ('q-george', 26.44, 11.64), ('vuena-knight', 29.31, 2.99), ('stride-mann', 27.77, 2.41), ('bab-elf', 19.14, 11.71), ('wv-ann', 29.05, 6.44), ('cc-raider', 27.62, 4.02), ('tool0-golem', 26.1, 6.23)]
+Meeste foute punten: [('q-zombie', 84.5, 5.15), ('gdq-gdbot', 81.13, 6.75), ('q-doctor', 76.18, 5.39), ('br-hexweaver', 72.32, 10.05), ('m3-spartan', 65.92, 17.32)]
+Meeste rek: [('neon-robot', 19.21, 88.35), ('stride-knight', 63.07, 40.28), ('mix-guard', 47.24, 38.46), ('sm-golem', 11.97, 35.88), ('br-golem', 35.17, 24.88)]
+Tijd 0.3: midden 0.4 s, langste 5.83 s

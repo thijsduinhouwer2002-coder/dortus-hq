@@ -1,0 +1,98 @@
+
+## 30 eerste 30 bruikbaar {'automatisch': 3, 'splitsen': 12, 'voxelkopie': 15, 'surface_heat': 12, 'click_bind_024': 19, 'click_bind_025': 23, 'nieuw': 23}
+   click_bind_024 tegen surface_heat  oud(scheef) 12/4/14 | zelfde regel 12/12/6 | zonder regel 13/3/14
+   click_bind_024 tegen automatisch   oud(scheef) 17/11/2 | zelfde regel 17/12/1 | zonder regel 24/4/2
+   click_bind_024 tegen voxelkopie    oud(scheef) 6/13/11 | zelfde regel 6/22/2 | zonder regel 7/12/11
+   click_bind_024 tegen splitsen      oud(scheef) 14/7/9 | zelfde regel 14/12/4 | zonder regel 17/4/9
+   click_bind_025 tegen surface_heat  oud(scheef) 14/8/8 | zelfde regel 14/10/6 | zonder regel 18/4/8
+   click_bind_025 tegen automatisch   oud(scheef) 21/7/2 | zelfde regel 21/8/1 | zonder regel 27/1/2
+   click_bind_025 tegen voxelkopie    oud(scheef) 9/15/6 | zelfde regel 9/19/2 | zonder regel 12/12/6
+   click_bind_025 tegen splitsen      oud(scheef) 17/6/7 | zelfde regel 17/9/4 | zonder regel 20/3/7
+   nieuw tegen surface_heat  oud(scheef) 14/6/10 | zelfde regel 14/9/7 | zonder regel 17/3/10
+   nieuw tegen automatisch   oud(scheef) 21/7/2 | zelfde regel 21/8/1 | zonder regel 27/1/2
+   nieuw tegen voxelkopie    oud(scheef) 11/13/6 | zelfde regel 11/17/2 | zonder regel 14/10/6
+   nieuw tegen splitsen      oud(scheef) 17/6/7 | zelfde regel 17/9/4 | zonder regel 20/3/7
+
+## 34 tweede 34 bruikbaar {'automatisch': 4, 'splitsen': 8, 'voxelkopie': 13, 'surface_heat': 12, 'click_bind_024': 13, 'click_bind_025': 16, 'nieuw': 21}
+   click_bind_024 tegen surface_heat  oud(scheef) 10/7/17 | zelfde regel 10/18/6 | zonder regel 15/2/17
+   click_bind_024 tegen automatisch   oud(scheef) 10/19/5 | zelfde regel 10/20/4 | zonder regel 27/2/5
+   click_bind_024 tegen voxelkopie    oud(scheef) 2/19/13 | zelfde regel 2/27/5 | zonder regel 10/11/13
+   click_bind_024 tegen splitsen      oud(scheef) 8/11/15 | zelfde regel 8/20/6 | zonder regel 17/2/15
+   click_bind_025 tegen surface_heat  oud(scheef) 13/7/14 | zelfde regel 13/16/5 | zonder regel 18/2/14
+   click_bind_025 tegen automatisch   oud(scheef) 13/17/4 | zelfde regel 13/17/4 | zonder regel 29/1/4
+   click_bind_025 tegen voxelkopie    oud(scheef) 2/20/12 | zelfde regel 2/27/5 | zonder regel 10/12/12
+   click_bind_025 tegen splitsen      oud(scheef) 9/10/15 | zelfde regel 9/19/6 | zonder regel 16/3/15
+   nieuw tegen surface_heat  oud(scheef) 18/7/9 | zelfde regel 18/12/4 | zonder regel 23/2/9
+   nieuw tegen automatisch   oud(scheef) 19/12/3 | zelfde regel 19/12/3 | zonder regel 30/1/3
+   nieuw tegen voxelkopie    oud(scheef) 8/17/9 | zelfde regel 8/22/4 | zonder regel 14/11/9
+   nieuw tegen splitsen      oud(scheef) 15/9/10 | zelfde regel 15/14/5 | zonder regel 22/2/10
+
+## 34 laatste 34 bruikbaar {'automatisch': 1, 'splitsen': 3, 'voxelkopie': 12, 'surface_heat': 6, 'click_bind_024': 13, 'click_bind_025': 16, 'nieuw': 18}
+   click_bind_024 tegen surface_heat  oud(scheef) 11/5/18 | zelfde regel 11/20/3 | zonder regel 16/0/18
+   click_bind_024 tegen automatisch   oud(scheef) 13/20/1 | zelfde regel 13/20/1 | zonder regel 30/3/1
+   click_bind_024 tegen voxelkopie    oud(scheef) 7/18/9 | zelfde regel 7/22/5 | zonder regel 14/11/9
+   click_bind_024 tegen splitsen      oud(scheef) 11/13/10 | zelfde regel 11/22/1 | zonder regel 23/1/10
+   click_bind_025 tegen surface_heat  oud(scheef) 15/6/13 | zelfde regel 15/18/1 | zonder regel 21/0/13
+   click_bind_025 tegen automatisch   oud(scheef) 15/19/0 | zelfde regel 15/19/0 | zonder regel 33/1/0
+   click_bind_025 tegen voxelkopie    oud(scheef) 9/19/6 | zelfde regel 9/22/3 | zonder regel 17/11/6
+   click_bind_025 tegen splitsen      oud(scheef) 14/16/4 | zelfde regel 14/20/0 | zonder regel 28/2/4
+   nieuw tegen surface_heat  oud(scheef) 17/9/8 | zelfde regel 17/16/1 | zonder regel 26/0/8
+   nieuw tegen automatisch   oud(scheef) 17/17/0 | zelfde regel 17/17/0 | zonder regel 33/1/0
+   nieuw tegen voxelkopie    oud(scheef) 12/18/4 | zelfde regel 12/19/3 | zonder regel 22/8/4
+   nieuw tegen splitsen      oud(scheef) 16/15/3 | zelfde regel 16/18/0 | zonder regel 29/2/3
+
+## 64 64 bruikbaar {'automatisch': 7, 'splitsen': 20, 'voxelkopie': 28, 'surface_heat': 24, 'click_bind_024': 32, 'click_bind_025': 39, 'nieuw': 44}
+   click_bind_024 tegen surface_heat  oud(scheef) 22/11/31 | zelfde regel 22/30/12 | zonder regel 28/5/31
+   click_bind_024 tegen automatisch   oud(scheef) 27/30/7 | zelfde regel 27/32/5 | zonder regel 51/6/7
+   click_bind_024 tegen voxelkopie    oud(scheef) 8/32/24 | zelfde regel 8/49/7 | zonder regel 17/23/24
+   click_bind_024 tegen splitsen      oud(scheef) 22/18/24 | zelfde regel 22/32/10 | zonder regel 34/6/24
+   click_bind_025 tegen surface_heat  oud(scheef) 27/15/22 | zelfde regel 27/26/11 | zonder regel 36/6/22
+   click_bind_025 tegen automatisch   oud(scheef) 34/24/6 | zelfde regel 34/25/5 | zonder regel 56/2/6
+   click_bind_025 tegen voxelkopie    oud(scheef) 11/35/18 | zelfde regel 11/46/7 | zonder regel 22/24/18
+   click_bind_025 tegen splitsen      oud(scheef) 26/16/22 | zelfde regel 26/28/10 | zonder regel 36/6/22
+   nieuw tegen surface_heat  oud(scheef) 32/13/19 | zelfde regel 32/21/11 | zonder regel 40/5/19
+   nieuw tegen automatisch   oud(scheef) 40/19/5 | zelfde regel 40/20/4 | zonder regel 57/2/5
+   nieuw tegen voxelkopie    oud(scheef) 19/30/15 | zelfde regel 19/39/6 | zonder regel 28/21/15
+   nieuw tegen splitsen      oud(scheef) 32/15/17 | zelfde regel 32/23/9 | zonder regel 42/5/17
+
+## 98 98 bruikbaar {'automatisch': 8, 'splitsen': 23, 'voxelkopie': 40, 'surface_heat': 30, 'click_bind_024': 45, 'click_bind_025': 55, 'nieuw': 62}
+   click_bind_024 tegen surface_heat  oud(scheef) 33/16/49 | zelfde regel 33/50/15 | zonder regel 44/5/49
+   click_bind_024 tegen automatisch   oud(scheef) 40/50/8 | zelfde regel 40/52/6 | zonder regel 81/9/8
+   click_bind_024 tegen voxelkopie    oud(scheef) 15/50/33 | zelfde regel 15/71/12 | zonder regel 31/34/33
+   click_bind_024 tegen splitsen      oud(scheef) 33/31/34 | zelfde regel 33/54/11 | zonder regel 57/7/34
+   click_bind_025 tegen surface_heat  oud(scheef) 42/21/35 | zelfde regel 42/44/12 | zonder regel 57/6/35
+   click_bind_025 tegen automatisch   oud(scheef) 49/43/6 | zelfde regel 49/44/5 | zonder regel 89/3/6
+   click_bind_025 tegen voxelkopie    oud(scheef) 20/54/24 | zelfde regel 20/68/10 | zonder regel 39/35/24
+   click_bind_025 tegen splitsen      oud(scheef) 40/32/26 | zelfde regel 40/48/10 | zonder regel 64/8/26
+   nieuw tegen surface_heat  oud(scheef) 49/22/27 | zelfde regel 49/37/12 | zonder regel 66/5/27
+   nieuw tegen automatisch   oud(scheef) 57/36/5 | zelfde regel 57/37/4 | zonder regel 90/3/5
+   nieuw tegen voxelkopie    oud(scheef) 31/48/19 | zelfde regel 31/58/9 | zonder regel 50/29/19
+   nieuw tegen splitsen      oud(scheef) 48/30/20 | zelfde regel 48/41/9 | zonder regel 71/7/20
+
+## laatste stijf 21 bruikbaar {'automatisch': 0, 'splitsen': 2, 'voxelkopie': 4, 'surface_heat': 3, 'click_bind_024': 8, 'click_bind_025': 8, 'nieuw': 10}
+   click_bind_024 tegen surface_heat  oud(scheef) 7/3/11 | zelfde regel 7/13/1 | zonder regel 10/0/11
+   click_bind_024 tegen automatisch   oud(scheef) 8/13/0 | zelfde regel 8/13/0 | zonder regel 19/2/0
+   click_bind_024 tegen voxelkopie    oud(scheef) 5/12/4 | zelfde regel 5/15/1 | zonder regel 11/6/4
+   click_bind_024 tegen splitsen      oud(scheef) 6/9/6 | zelfde regel 6/15/0 | zonder regel 14/1/6
+   click_bind_025 tegen surface_heat  oud(scheef) 8/4/9 | zelfde regel 8/13/0 | zonder regel 12/0/9
+   click_bind_025 tegen automatisch   oud(scheef) 8/13/0 | zelfde regel 8/13/0 | zonder regel 21/0/0
+   click_bind_025 tegen voxelkopie    oud(scheef) 5/13/3 | zelfde regel 5/16/0 | zonder regel 12/6/3
+   click_bind_025 tegen splitsen      oud(scheef) 7/12/2 | zelfde regel 7/14/0 | zonder regel 18/1/2
+   nieuw tegen surface_heat  oud(scheef) 10/7/4 | zelfde regel 10/11/0 | zonder regel 17/0/4
+   nieuw tegen automatisch   oud(scheef) 10/11/0 | zelfde regel 10/11/0 | zonder regel 21/0/0
+   nieuw tegen voxelkopie    oud(scheef) 8/12/1 | zelfde regel 8/13/0 | zonder regel 17/3/1
+   nieuw tegen splitsen      oud(scheef) 9/11/1 | zelfde regel 9/12/0 | zonder regel 19/1/1
+
+## laatste ander 13 bruikbaar {'automatisch': 1, 'splitsen': 1, 'voxelkopie': 8, 'surface_heat': 3, 'click_bind_024': 5, 'click_bind_025': 8, 'nieuw': 8}
+   click_bind_024 tegen surface_heat  oud(scheef) 4/2/7 | zelfde regel 4/7/2 | zonder regel 6/0/7
+   click_bind_024 tegen automatisch   oud(scheef) 5/7/1 | zelfde regel 5/7/1 | zonder regel 11/1/1
+   click_bind_024 tegen voxelkopie    oud(scheef) 2/6/5 | zelfde regel 2/7/4 | zonder regel 3/5/5
+   click_bind_024 tegen splitsen      oud(scheef) 5/4/4 | zelfde regel 5/7/1 | zonder regel 9/0/4
+   click_bind_025 tegen surface_heat  oud(scheef) 7/2/4 | zelfde regel 7/5/1 | zonder regel 9/0/4
+   click_bind_025 tegen automatisch   oud(scheef) 7/6/0 | zelfde regel 7/6/0 | zonder regel 12/1/0
+   click_bind_025 tegen voxelkopie    oud(scheef) 4/6/3 | zelfde regel 4/6/3 | zonder regel 5/5/3
+   click_bind_025 tegen splitsen      oud(scheef) 7/4/2 | zelfde regel 7/6/0 | zonder regel 10/1/2
+   nieuw tegen surface_heat  oud(scheef) 7/2/4 | zelfde regel 7/5/1 | zonder regel 9/0/4
+   nieuw tegen automatisch   oud(scheef) 7/6/0 | zelfde regel 7/6/0 | zonder regel 12/1/0
+   nieuw tegen voxelkopie    oud(scheef) 4/6/3 | zelfde regel 4/6/3 | zonder regel 5/5/3
+   nieuw tegen splitsen      oud(scheef) 7/4/2 | zelfde regel 7/6/0 | zonder regel 10/1/2
