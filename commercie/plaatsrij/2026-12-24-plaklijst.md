@@ -3,7 +3,11 @@ Voor de HP-chat. **Dit is de enige lijst.** Hij vervangt de plakteksten in `2026
 
 82 tekstvelden op 13 pagina's, in volgorde van belang. Elke oude tekst is op 24 dec rond 02:10 NL letterlijk teruggevonden op de echte pagina. Vind je hem niet meer, dan heeft iemand de pagina gewijzigd: stop en meld het.
 
-**Keuring:** aparte keurder, 24 dec 02:25 NL. Eerst nee door acht punten (Japans, vetgedrukt, plekken); letterlijk overgenomen. Alle cijfers klopten. Daarna toegevoegd uit het advies van de keurder: 1.12, 2.5, 13.3 en 13.4.
+**Keuring:** GOED. Twee aparte keurders, 24 dec, laatste rond 02:20 NL. De eerste vond acht punten, die zijn verwerkt. De tweede las de hele lijst opnieuw en vond niets dat nog moet.
+
+## Voor de HP-chat, eerst dit
+1. **Kijk welke zip van Click Cuts op Superhive staat.** De FAQ en de handleiding daar noemen nog `click_cuts-1.0.0.zip`, de andere winkels hebben 1.1.21. Is het echt 1.0.0: zet eerst 1.1.21 erin, dan pas deel 11.
+2. **Zet op zo 27 dec om 07:00 ook de gratis Gumroad-pagina in je rondje** (`/l/click-joints-free`). Daar staat `Pro is 30% off through December 26. Already applied at checkout.` Die plek ontbreekt in M61. Zie deel 17.
 
 ## Eerst een ja van Thijs
 | Nr | Vraag | Advies | Bij nee |
@@ -15,7 +19,7 @@ Voor de HP-chat. **Dit is de enige lijst.** Hij vervangt de plakteksten in `2026
 | 5 | **Fooivraag aan de kassa van Gumroad uit?** Bij software voelt dat vreemd. | Ja. Kleine winst (GOK). | Laten staan |
 | 6 | **Mogen de startkaarten en de oefenrobot naar kopers?** (deel 16) | Ja, begin met Pro op Gumroad. Zonder robot werkt de Pro-kaart niet. | Niets uploaden |
 
-**Na ja op keuze 4:** Click Cuts > Product > Versions: verwijder Supporter. Open daarna één link van dortus.com met `option=` in een venster zonder inlog. Is Standard niet meer gekozen: stop en meld het, dan moeten 56 links worden aangepast.
+**Na ja op keuze 4:** Click Cuts > Product > Versions: verwijder Supporter. Open daarna één link van dortus.com met `option=` in een venster zonder inlog. Is Standard niet meer gekozen: stop en meld het, dan moeten ruim 50 links worden aangepast.
 **Na ja op keuze 5:** Checkout > Form: zet de vraag om een fooi uit, als die schakelaar er staat.
 
 **Niet meer vragen:** de Gumroad-kopers nog eens mailen om een beoordeling. Bijna allemaal zijn ze al gevraagd (`nachtwerk/beoordelingen.md`).
@@ -24,6 +28,7 @@ Voor de HP-chat. **Dit is de enige lijst.** Hij vervangt de plakteksten in `2026
 - Per product op Gumroad eerst tab **Share** opslaan, pagina herladen, dan **Product** opslaan. Op 16 dec zette Share een oude titel terug, dus kijk de titel als laatste na.
 - Nergens aankomen: prijzen, kortingscode, versies, links en beelden die hier niet staan.
 - Vet zetten in deel 7. 7.1: "You need", "Best odds in our test:", "About half:", "Expect more work:". 7.2: "Left more than 1% of the vertices without a weight:", "A usable start:", "When it fails, it can fail badly.", "Knees and shoes:", "Separate hard parts:". De laatste alinea van 7.2 cursief. 7.8, 7.9 en 7.10: de eerste zin. 7.12, 7.13 en 7.14: de vraag.
+- Ook vet, als het er nu vet staat: "Yes:" in 1.12, 2.4 en 3.3, "Check first:" in 10.1, "Check:" in 11.3 en 12.3.
 - Controle na elke pagina: de oude zin is weg, de nieuwe staat er één keer.
 
 ## 1. Click Joints Pro · Gumroad
@@ -985,7 +990,7 @@ Want to split a figure STL with pegs? Click Cuts makes printed pins (pegs) with 
 
 ## 11. Click Cuts · Superhive
 https://superhivemarket.com/products/click-cuts
-**Kijk eerst welke zip hier te downloaden is.** De FAQ en de handleiding noemen `click_cuts-1.0.0.zip`, de andere winkels hebben 1.1.21. Is het echt 1.0.0: eerst 1.1.21 erin.
+Eerst punt 1 bij "Voor de HP-chat" doen.
 
 ### 11.1 Eerste alinea
 
@@ -1213,7 +1218,7 @@ Pro en Click Cuts: niets doen, die zijn op 23 dec vernieuwd.
 Voor een tegel is ook een ja van Daan of Lotte nodig (hoofdbeeld van een winkelpagina).
 
 ## 16. Startkaarten (na keuze 6)
-Eén A4 per product, naast de zip.
+Eén A4 per product, naast de zip. `nachtwerk/` is de map `/mnt/project-files/nachtwerk/` in de projectbestanden.
 
 | Volgorde | Winkel en product | Bestanden |
 |---|---|---|
@@ -1255,10 +1260,7 @@ De pagina is nog niet openbaar (24 dec: geen toegang). Komt hij door de keuring,
 | Bon-tekst en Superhive-tekst uit `beoordelingen.md` | De startkaart vraagt al netjes om een eerlijke beoordeling |
 
 ## Klopt dit met dortus.com?
-Ja, op één punt na, en daar zit de site fout. Op `/click-bind/` staat dat we één Tripo-figuur probeerden en dat die de rig volgde. Het waren er twee, en bij de tweede kreeg geen enkel punt gewicht. Nieuwe zin voor de site:
-```
-We also tried one character made in Meshy and two made in Tripo. Two followed the rig and still needed a touch-up. On the other Tripo character, no vertex got a weight.
-```
+Ja. Eén zin op `/click-bind/` was fout: er waren twee Tripo-figuren getest, niet één, en bij de tweede kreeg geen enkel punt gewicht. Dat is op 24 dec verbeterd en staat live.
 
 ## Niet gezien
 De kassa's, het Superhive-dashboard en de zip die daar te downloaden is, de Jinxxy-pagina's, en de beelden in de winkels.
