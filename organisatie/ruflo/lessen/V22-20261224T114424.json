@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V22-20261224T114424",
+   "namespace": "dortus",
+   "value": "Japanse koude mails: altijd slotzin yoroshiku, PR-vermelding bij commissie, en kijk ook naar oudere videos van het kanaal voor een betere opening dan de nieuwste",
+   "tags": [
+    "V22"
+   ],
+   "createdAt": 1798112665309,
+   "updatedAt": 1798112665309
+  }
+ ]
+}
