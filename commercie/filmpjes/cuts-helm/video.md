@@ -1,6 +1,6 @@
 # Helmvideo Click Cuts: titel, beschrijving en script
 
-STATUS: film klaar en gekeurd (keuring-2026-12-24.md), wacht op Thijs. Niets geplaatst. Voor plaatsing nog: miniatuur door de blinde test, stem een keer helemaal beluisteren.
+STATUS: live op YouTube sinds 25 dec 2026 (NL tijd), na ja van Thijs op de keuzekaart: https://youtu.be/J8pO7x3YKdE. Miniatuur nu nog een beeld uit de film; de eigen miniatuur wacht op de blinde test. BlenderNation nog niet verstuurd.
 
 Versie: de schermbeelden zijn opgenomen met 1.1.21. Dezelfde helm opnieuw geknipt met de winkelzip van 1.1.22 (24 dec): alle delen en pennen gelijk tot op 0,0001 mm (GEZIEN). In 1.1.22 is alleen de zelf getekende snede veranderd, en die zit niet in de film.
 
