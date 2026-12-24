@@ -221,3 +221,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 24 dec 2026 08:20 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23, 5.2.3). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 24 dec 2026 ±09:02 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van fbc9b99..3fb3b5f: `platformen/blender/keuring/2026-12-24-auto-blender-gewrichten-3fb3b5f.md`. Moet en kan: **Moet:** geen voor het opslaan van dit concept. **Kan (en nodig vóór uitbrengen):** - Bewijs bij de zip van 0.1.16: sha256 en een groene e2e-run in 4.2, 5.2 en 5.3, volgens "Wanneer is het af" in `ontwerp.md`. - De patch en `toets_zonder_blender.py` laten nakijken. Controleer of er geen toets is versoepeld en of `gewricht.py` onder ±400 regels blijft of wordt opgesplitst. - De changelog inkorten tot 5 regels, onder 1024 tekens, voordat `click-joints-uitgave.yml` hem gebruikt. - `architectuur.md` bijwerken bij het samenvoegen naar `main`. - Het manifest wijst naar `https://dortus.com/click-joi Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
