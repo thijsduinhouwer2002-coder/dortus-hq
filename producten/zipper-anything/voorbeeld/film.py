@@ -169,7 +169,11 @@ def dans():
     bpy.ops.object.mode_set(mode="OBJECT")
     groep = [ob.vertex_groups.new(name=n) for n in ("heup", "borst")]
     for v in ob.data.vertices:
-        w = soepel(max(v.co.z, .9 * (abs(v.co.x) - .85) * 4), -1.0, .35)
+        romp = math.hypot(v.co.x / (.80 + .10 * math.sin((v.co.z + 1.2) * 1.5)), v.co.y / .5)
+        diep = min(1, max(0, (.56 - v.co.z) / 1.61))                 # onder de oksel hangt de mouw los van de romp
+        as_ = .70 + .66 * diep + .10 * math.sin(diep * math.pi)
+        mouw = math.hypot(abs(v.co.x) - as_, v.co.y + .14 * diep) / (.345 - .085 * diep) < romp + .25
+        w = soepel(max(v.co.z, -.42) if mouw else v.co.z, -1.0, .35)
         groep[0].add([v.index], 1 - w, "REPLACE")
         groep[1].add([v.index], w, "REPLACE")
     ob.modifiers.new("Botten", "ARMATURE").object = arm
