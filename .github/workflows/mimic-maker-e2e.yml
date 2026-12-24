@@ -42,8 +42,8 @@ jobs:
       - name: Inpakken, valideren en installeren zoals een koper
         run: |
           bash maak_zip.sh
-          /tmp/blender/blender --command extension validate dist/mimic_maker-*.zip
-          /tmp/blender/blender --command extension install-file -r user_default -e dist/mimic_maker-*.zip
+          /tmp/blender/blender --command extension validate dist/*.zip
+          /tmp/blender/blender --command extension install-file -r user_default -e dist/*.zip
           /tmp/blender/blender -b --python-expr "import bpy; bpy.ops.mesh.primitive_cube_add(); r=bpy.ops.mimic.make(); assert r=={'FINISHED'}, r; print('KOPER OK')" | tee /tmp/koper.log
           grep -q "KOPER OK" /tmp/koper.log
       - name: Toetsen

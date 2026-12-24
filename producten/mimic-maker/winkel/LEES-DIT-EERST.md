@@ -1,4 +1,4 @@
-# Mimic Maker: verkooppakket in het kort
+# Props That Bite: verkooppakket in het kort
 
 **Wat is het?** Een add-on voor Blender. Je klikt een voorwerp aan, bijvoorbeeld een kist of een koelkast. Eén klik later is het een monster dat bijt, met botten en acht bewegingen, klaar voor je spel.
 
@@ -7,13 +7,13 @@
 ## Wat zit er in deze map
 | Bestand | Wat |
 |---|---|
-| `mimic-maker-film.mp4` | film van 27 seconden, zonder geluid |
+| `film.mp4` | film van 27 seconden, zonder geluid |
 | `1-` tot `6-` | zes winkelbeelden, `1-negen-voorwerpen.jpg` is het hoofdbeeld |
 | `winkelpagina.md` | de Engelse tekst om te plakken |
 | `handleiding-koper.md` | de Engelse handleiding voor kopers |
 | `godot-bewijs.mp4` | opname uit de spelmotor Godot 4.5 |
-| `godot-voorbeeld.zip` | hetzelfde Godot-project, om zelf te openen |
-| `mimic_maker-1.1.1.zip` | de add-on zelf |
+| `godot-voorbeeld.zip` | hetzelfde Godot-project, om zelf te openen. Niet voor kopers |
+| `props_that_bite-1.1.2.zip` | de add-on zelf, code gelijk aan 1.1.1 dat getest is |
 
 ## Prijs: $24, de eerste twee weken 20% korting ($19.20)
 - **Waarom niet lager:** in onze eigen telling haalde bij onbekende makers 5% van de producten van $20 tot $30 de 100 verkopen, tegen 1% van $10 tot $15. Dat bewijst niet dat duurder beter verkoopt. Het laat wel zien dat goedkoop zijn je niet redt.
@@ -53,6 +53,9 @@ Ik heb deze producten niet gekocht of geprobeerd. Het verschil komt van hun eige
 - **Springen gaat op de plek.** Het spel zelf moet het monster verplaatsen.
 - **Zware modellen duren lang:** 25 seconden bij een miljoen driehoeken.
 - **Een leunstoel** wordt minder mooi: de bek komt alleen in de leuningen.
+
+## Nog te beslissen door jou: de naam
+"Props That Bite" is een werknaam. Eerst heette het Mimic Maker, maar DAZ verkocht al 3D-animatiesoftware die Mimic heet. Het gewone woord "mimic" voor een kistmonster staat nog wel in de knoppen en de tekst. Of dat mag en of de nieuwe naam vrij is, heb ik niet door een jurist laten nakijken. Andere naam? Geef hem door, omzetten is één opdracht plus een nieuw eindbeeld voor de film.
 
 ## Wat is getest
 - **39 vaste modellen:** 32 goed, 7 matig, 0 fout. Gedaan door een aparte tester.

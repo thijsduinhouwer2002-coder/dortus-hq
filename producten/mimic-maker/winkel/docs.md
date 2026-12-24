@@ -1,7 +1,7 @@
-# Mimic Maker: getting started
+# Props That Bite: getting started
 
 ## Install (one minute)
-1. Download `mimic_maker-1.1.1.zip`. Do not unzip it.
+1. Download `props_that_bite-1.1.2.zip`. Do not unzip it.
 2. Open Blender 4.2 or newer.
 3. Drag the zip file into the Blender window and click OK.
    No luck? Go to Edit > Preferences > Get Extensions, click the small arrow at the top right, choose Install from Disk, and pick the zip.
@@ -51,5 +51,8 @@ Hop stays on the spot: move the mimic from your own code. The bite in Chomp land
 - Blender materials that glTF or FBX can't carry (procedural ones) won't show up in your game. That goes for any export from Blender.
 - **Tested in Godot 4.5** with GLB and FBX. Drag the file into your project; the clips are in the AnimationPlayer. Set Idle, Hop and Disguise to loop there. Not tested by us in Unity or Unreal.
 - The add-on works offline and collects nothing.
+
+## License
+The code is GPL-3.0-or-later; the full text is in the zip. What you make with it is yours, also for paid work. The rights to your own props stay as they were.
 
 Questions? thijs@dortus.com

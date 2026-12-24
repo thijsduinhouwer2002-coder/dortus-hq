@@ -1,8 +1,8 @@
 schema_version = "1.0.0"
-id = "mimic_maker"
-version = "1.1.1"
-name = "Mimic Maker"
-tagline = "Turn any prop into a biting monster, rigged and animated"
+id = "props_that_bite"
+version = "1.1.2"
+name = "Props That Bite"
+tagline = "Turn your props into biting monsters, rigged and animated"
 maintainer = "Dortus <thijs@dortus.com>"
 type = "add-on"
 tags = ["Animation", "Rigging", "Game Engine"]

@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Mimic Maker: turn any prop into a biting monster, rigged and animated."""
+"""Turn any prop into a biting monster, rigged and animated."""
 import os
 import random
 import bpy
 from bpy.props import (BoolProperty, CollectionProperty, EnumProperty, FloatProperty, IntProperty, PointerProperty, StringProperty)
 from . import build, clips, export
+from .naam import NAME
 
 SOURCES = {'MESH', 'CURVE', 'SURFACE', 'FONT', 'META'}
 HEAVY = 60_000                            # from here a rebuild takes seconds, so not while dragging
@@ -393,7 +394,7 @@ class Side:
 
 
 class MIMIC_PT_main(Side, bpy.types.Panel):
-    bl_label = "Mimic Maker"
+    bl_label = NAME
 
     def draw(self, context):
         L, s = self.layout, context.scene.mimic

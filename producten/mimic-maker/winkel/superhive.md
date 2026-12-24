@@ -1,6 +1,6 @@
-# Superhive: complete winkelpagina voor Mimic Maker (klaargezet, niets geplaatst)
+# Superhive: complete winkelpagina voor Props That Bite (klaargezet, niets geplaatst)
 
-**Prijs:** advies $24, met 20% introductiekorting de eerste twee weken ($19.20). Eén licentie, ook voor commercieel werk.
+**Prijs:** advies $24, met 20% introductiekorting de eerste twee weken ($19.20). Kies in de winkel de licentie GPL en zet geen grens op het aantal personen of computers.
 Waarom geen $12: in onze eigen telling haalde bij onbekende makers 5% van de producten van $20 tot $30 de 100 verkopen, tegen 1% van $10 tot $15. Dat bewijst niet dat duurder beter verkoopt, wel dat goedkoop niemand redt.
 **Winkel:** Superhive, daar zoeken Blender-mensen al. Tweede plek later: itch.io, daar zitten de kleine gamemakers.
 **Wat er al te koop is:** kant en klare mimic-kisten met beweging. In de Unity Asset Store staan er meerdere: [een pakket van $49.90 met 4 beoordelingen](https://assetstore.unity.com/packages/3d/characters/creatures/mimic-monster-pack-49874) en [een pakket van $50 met 10 beoordelingen](https://assetstore.unity.com/packages/3d/characters/creatures/mimic-chests-and-regular-chests-with-gold-and-gems-too-37789) (GEZIEN 24 dec, prijs en aantal uit de pagina zelf). Er wordt dus betaald voor mimics, maar wel weinig, en het zijn modellen, geen gereedschap. Een andere pagina met lage prijs ($4.99) heeft 0 beoordelingen. Of mensen voor een gereedschap betalen weten we niet.
@@ -9,7 +9,7 @@ Waarom geen $12: in onze eigen telling haalde bij onbekende makers 5% van de pro
 **AI-vraag van de winkel:** eerlijk ja, de code is met hulp van AI geschreven. De beelden zijn echte renders uit Blender.
 
 ## Title
-Mimic Maker: Turn Your Props Into Monsters
+Props That Bite: Turn Your Game Props Into Monsters
 
 ## Tagline
 Pick a chest, a fridge or a burger. One click later it bites.
@@ -17,7 +17,7 @@ Pick a chest, a fridge or a burger. One click later it bites.
 ## Description
 **That chest in your dungeon? It just blinked.**
 
-Mimic Maker turns the props you already have into monsters. Your chest, your armchair, your fridge. It finds the best place for a mouth, then adds gums, teeth, a tongue and eyes, and gives the whole thing bones and moves.
+Props That Bite turns the props you already have into monsters. Your chest, your armchair, your fridge. It finds the best place for a mouth, then adds gums, teeth, a tongue and eyes, and gives the whole thing bones and moves.
 
 **Your players won't see it coming.** Asleep, a mimic looks just like your normal prop. Then it wakes up.
 
@@ -50,10 +50,14 @@ Mimic Maker turns the props you already have into monsters. Your chest, your arm
 - The handle of a mug is held at both ends, so it breaks in two when the mouth opens. Both ends are closed.
 - Tested in Godot 4.5: GLB and FBX both open with the right size, colors, bones and all eight clips. Not tested by us in Unity or Unreal. If something looks wrong there, write us.
 
+## License
+The code is GPL-3.0-or-later. What you make with it is yours, also for paid work. The rights to your own props stay as they were.
+
 ## FAQ
 **Does it work with my own models?** Yes, meshes with some volume. Parts can be loose, open or overlapping. A lid that is parented to the chest comes along by itself. If your prop is made of loose objects, select them and switch on Selection Is One Prop.
 **Can I sell games or models I make with it?** Yes. What you make is yours, as long as you had the rights to the prop.
 **Can I edit the mimic afterwards?** Yes. It is a normal mesh on a normal skeleton. Turn off Update While I Drag first, so a slider doesn't build it again.
+**Was AI used?** Yes, the code was written with the help of AI. The pictures and the film are real renders from Blender and a real recording from Godot, not AI images.
 **Can I add my own animations?** Yes, the bones have plain names like jaw, tongue_1 and eye_1.
 **Which Blender do I need?** 4.2 or newer. Tested in 4.2, 4.5, 5.2 and 5.3.
 
@@ -65,4 +69,7 @@ Mimic Maker turns the props you already have into monsters. Your chest, your arm
 5. `4-acht-clips.jpg`
 6. `5-paneel.png`
 7. `6-godot.jpg` (echte opname uit Godot 4.5)
-Alle voorwerpen op de beelden: Kay Lousberg, KayKit, CC0.
+## Credits (in het Engels op de pagina)
+Props and rooms in the pictures and the film: KayKit by Kay Lousberg (kaylousberg.com), CC0. They are not included. The monster parts are made by Props That Bite.
+
+In de film: chest, trunk, oven, keg, fridge, cabinet, stove, burger, stool, pumpkin, jack-o'-lantern en potato crate, allemaal uit KayKit. Geen muziek.

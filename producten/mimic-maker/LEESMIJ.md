@@ -1,8 +1,8 @@
-# Mimic Maker
+# Props That Bite (werknaam, eerst Mimic Maker)
 Blender-add-on: elk voorwerp wordt een happend monster met botten en acht spelclips. Gemaakt in de nacht van 23 op 24 dec 2026. **Niets staat te koop.** Thijs beslist.
 
 - `mimic_maker/` de add-on. `build.py` snijdt en bouwt, `shape.py` zoekt de rand van de snede, `clips.py` maakt de beweging, `export.py` schrijft GLB en FBX, `__init__.py` de knoppen.
-- `bash maak_zip.sh` maakt `dist/mimic_maker-<versie>.zip`.
+- `bash maak_zip.sh` maakt `dist/props_that_bite-<versie>.zip`. Andere naam? `python3 hernoem.py "Nieuwe Naam"`.
 - `test/toets.py` alle toetsen. `.github/workflows/mimic-maker-e2e.yml` draait ze in Blender 4.2, 4.5, 5.2 en 5.3 en maakt schermfoto's van het paneel.
 - `demo/` de demo voor de browser en het filmscript. De modellen daarvoor zijn van Kay Lousberg (CC0) en zitten niet in de repo.
 - `winkel/` winkelpagina en handleiding in het Engels.

@@ -1,3 +1,7 @@
+# 1.1.2 (niet uitgebracht)
+- Werknaam: Props That Bite. De naam staat op één plek (`mimic_maker/naam.py`), omzetten gaat met `hernoem.py`.
+- De volledige licentietekst (GPL 3.0) zit nu in de zip. Verder is de code gelijk aan 1.1.1.
+
 # 1.1.1 (niet uitgebracht)
 Na de tweede testronde:
 - Zware modellen met veel losse delen zijn weer snel. Een koelkast van 209.000 driehoeken kwam in 1.1.0 niet klaar.
