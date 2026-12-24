@@ -3,6 +3,8 @@ Voor de HP-chat. Prijzen, versies, covers en kortingscode blijven zoals ze zijn.
 
 **Keuring:** aparte keurder, 24 dec 00:30 NL. Eerst nee door drie te sterke beloften; de letterlijke vervangingen zijn overgenomen, daarmee ja. Pro 8, Click Cuts 8, Click Bind 8, bundel 8, gratis versie en figuur 7,5. De keurder koos bij alle drie de nieuwe tegel, voordat die de tekst las.
 
+**Eerlijke teksten voor de rest van de pagina's:** zie [winkels eerlijk](2026-12-24-winkels-eerlijk.md).
+
 ## Eerst dit
 1. **We staan er nog niet in.** Nodig: $100 saldo (22 dec: $97,24) en daarna een controle van gemiddeld 3 weken. Zie `m58-discover-2312.md`.
 2. **Click Bind, de bundel en de gratis versie zijn niet meteen zichtbaar.** Gumroad wil per product minstens 1 geslaagde verkoop. Betaald verkocht zijn alleen Pro (5) en Click Cuts (2) (`verkopen.csv`). Een gratis download telt misschien ook (niet bevestigd). Begin dus met Pro en Click Cuts.
@@ -32,7 +34,7 @@ Voor de HP-chat. Prijzen, versies, covers en kortingscode blijven zoals ze zijn.
 | Zin 1 | `Character stuck on a screen? Pose it on your desk.` | `Your rigged 3D character as a poseable figure on your desk.` |
 | Zin 2 | `Click Joints Pro is a Blender add-on that turns your 3D character into a poseable figure you can 3D print.` | `Click Joints Pro is a Blender add-on that reads your character's rig, adds joints where they fit and saves the parts for your 3D printer.` |
 
-**Waarom de titel:** de uitslag verschilt sterk per VRoid-pop. De filmploeg meldde vannacht één pop met 4 van de 9 gewrichten en één die na 15 minuten nog niet klaar was (`plan-30-dagen.md` in de nachtmap, zelf niet nagedaan). Onze voorbeeldpop haalt er 9. VRoid vooraan belooft dus te veel. Het blijft in labels en tekst staan.
+**Waarom de titel:** de uitslag verschilt sterk per VRoid-pop. De filmploeg meldde vannacht één pop met 4 van de 9 gewrichten en één die na 15 minuten nog niet klaar was (`plan-30-dagen.md` in de nachtmap, zelf niet nagedaan). Nagemeten met 1.2.30: onze voorbeeldpop haalt er 9, zes andere met kleding 8, 6, 3, 3, 2 en 0. VRoid vooraan belooft dus te veel. Het blijft in labels en tekst staan.
 **Nadeel:** in zoekmachines kan "VRoid" in de titel helpen. Kijk na 7 dagen met `meters/zoekplek.py` (meet DuckDuckGo, Bing en winkels, geen Google). Zakken we daar, dan terug.
 
 ## 2. Click Cuts (/l/click-cuts)
