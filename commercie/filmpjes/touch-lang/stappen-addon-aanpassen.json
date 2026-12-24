@@ -1,0 +1,187 @@
+{
+ "instel": {},
+ "stappen": [
+  {
+   "doe": "opname",
+   "aan": false
+  },
+  {
+   "doe": "python",
+   "code": "\nfor n in 'AB': bpy.ops.import_scene.gltf(filepath='/home/maker/Documents/Duo/Character'+n+'.glb')\n"
+  },
+  {
+   "doe": "python",
+   "code": "\nrigs=sorted([o for o in bpy.data.objects if o.type=='ARMATURE'],key=lambda o:o.name)\nfor o,n in zip(rigs,('CharacterA','CharacterB')): o.name=n\nA,B=rigs\nbelicht()\nstokjes()\nfor o in bpy.context.selected_objects: o.select_set(False)\nbpy.context.view_layer.objects.active=None\nA.location.x,B.location.x=0,-1.4\nc=bpy.data.collections.get('glTF_not_exported')\nif c: bpy.context.view_layer.layer_collection.children[c.name].exclude=True\nov=v3d()[1].spaces.active.overlay; ov.show_bones=False; ov.show_extras=False; ov.show_object_origins=False\nSTAT=__import__('sys').modules['bl_ext.user_default.click_together'].STATUS\n"
+  },
+  {
+   "doe": "python",
+   "code": "s=bpy.context.scene.click_together; s.first,s.second=A,B; s.pose='handhold'; s.variation=0\nbpy.ops.click_together.touch()\nprint('UITSLAG',s.result,flush=True)\nfor o in bpy.context.selected_objects: o.select_set(False)\nbpy.context.view_layer.objects.active=None\n\nfor o in rigs:\n    for b in o.pose.bones:\n        if any(w in b.name for w in ('Thumb','Index','Middle','Ring','Little','Bust','Eye','Shoulder','Toe')): b.hide=True\nv3d()[1].spaces.active.overlay.show_bones=True\n"
+  },
+  {
+   "doe": "beeld",
+   "duur": 0.1,
+   "kijk": [
+    198,
+    5
+   ],
+   "midden": [
+    -0.2,
+    0,
+    0.95
+   ],
+   "afstand": 2.15
+  },
+  {
+   "doe": "opname",
+   "aan": true
+  },
+  {
+   "doe": "merk",
+   "naam": "aanpassen"
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.2
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "bot": "CharacterA/J_Bip_C_Chest"
+   },
+   "duur": 0.5,
+   "rust": 0.1,
+   "na": 0.1
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "bot": "CharacterB/J_Bip_C_Chest"
+   },
+   "duur": 0.4,
+   "rust": 0.1,
+   "na": 0.1,
+   "met": "shift"
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.6
+  },
+  {
+   "doe": "toets",
+   "toets": "ctrl+Tab",
+   "na": 0.3
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.5
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "bot": "CharacterB/J_Bip_C_Head"
+   },
+   "duur": 0.5,
+   "rust": 0.1,
+   "na": 0.1
+  },
+  {
+   "doe": "muis",
+   "naar": {
+    "bot": "CharacterB/J_Bip_C_Head",
+    "deel": 0,
+    "dx": 0,
+    "dy": -150
+   },
+   "duur": 0.25
+  },
+  {
+   "doe": "toets",
+   "toets": "r",
+   "na": 0.07
+  },
+  {
+   "doe": "toets",
+   "toets": "z",
+   "na": 0.07
+  },
+  {
+   "doe": "muis",
+   "naar": {
+    "bot": "CharacterB/J_Bip_C_Head",
+    "deel": 0,
+    "dx": -105,
+    "dy": -105
+   },
+   "duur": 0.9
+  },
+  {
+   "doe": "klik",
+   "na": 0.1
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "bot": "CharacterA/J_Bip_R_UpperLeg"
+   },
+   "duur": 0.5,
+   "rust": 0.1,
+   "na": 0.1
+  },
+  {
+   "doe": "muis",
+   "naar": {
+    "bot": "CharacterA/J_Bip_R_UpperLeg",
+    "deel": 0,
+    "dx": -60,
+    "dy": 170
+   },
+   "duur": 0.25
+  },
+  {
+   "doe": "toets",
+   "toets": "r",
+   "na": 0.07
+  },
+  {
+   "doe": "toets",
+   "toets": "x",
+   "na": 0.07
+  },
+  {
+   "doe": "muis",
+   "naar": {
+    "bot": "CharacterA/J_Bip_R_UpperLeg",
+    "deel": 0,
+    "dx": 0,
+    "dy": 170
+   },
+   "duur": 0.8
+  },
+  {
+   "doe": "klik",
+   "na": 0.1
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.72
+  },
+  {
+   "doe": "beeld",
+   "duur": 2.0,
+   "midden": [
+    -0.2,
+    0,
+    1.2
+   ],
+   "afstand": 1.15,
+   "kijk": [
+    186,
+    6
+   ]
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.587
+  }
+ ]
+}

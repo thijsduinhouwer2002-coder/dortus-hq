@@ -1,0 +1,143 @@
+{
+ "instel": {},
+ "stappen": [
+  {
+   "doe": "opname",
+   "aan": false
+  },
+  {
+   "doe": "beeld",
+   "duur": 0.1,
+   "kijk": [
+    180,
+    3
+   ],
+   "midden": [
+    -0.7,
+    0,
+    1.02
+   ],
+   "afstand": 2.7
+  },
+  {
+   "doe": "python",
+   "code": "ov=v3d()[1].spaces.active.overlay; ov.show_bones=False; ov.show_extras=False; ov.show_object_origins=False"
+  },
+  {
+   "doe": "opname",
+   "aan": true
+  },
+  {
+   "doe": "merk",
+   "naam": "import"
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.05
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "File",
+    "vak": "boven"
+   },
+   "duur": 0.35,
+   "rust": 0.1,
+   "na": 0.1
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "Import",
+    "vak": "nieuw"
+   },
+   "duur": 0.35,
+   "rust": 0.1,
+   "na": 0.1
+  },
+  {
+   "doe": "muis",
+   "naar": [
+    400,
+    455
+   ],
+   "duur": 0.25
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "glTF 2.0"
+   },
+   "duur": 0.35,
+   "rust": 0.1,
+   "na": 0.2
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "CharacterA.glb"
+   },
+   "duur": 0.4,
+   "rust": 0.1,
+   "na": 0.1
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "CharacterB.glb"
+   },
+   "duur": 0.25,
+   "rust": 0.1,
+   "na": 0.1,
+   "met": "shift"
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "Import glTF 2.0",
+    "welke": -1
+   },
+   "duur": 0.45,
+   "rust": 0.1,
+   "na": 0
+  },
+  {
+   "doe": "python",
+   "code": "belicht()"
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.133
+  },
+  {
+   "doe": "muis",
+   "naar": [
+    760,
+    600
+   ],
+   "duur": 0.3
+  },
+  {
+   "doe": "toets",
+   "toets": "g",
+   "na": 0.07
+  },
+  {
+   "doe": "toets",
+   "toets": "x",
+   "na": 0.07
+  },
+  {
+   "doe": "muis",
+   "naar": [
+    1307,
+    600
+   ],
+   "duur": 0.6
+  },
+  {
+   "doe": "klik",
+   "na": 0.5
+  }
+ ]
+}

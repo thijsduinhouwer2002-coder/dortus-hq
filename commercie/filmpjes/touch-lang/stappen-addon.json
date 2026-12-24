@@ -1,0 +1,209 @@
+{
+ "instel": {},
+ "stappen": [
+  {
+   "doe": "opname",
+   "aan": false
+  },
+  {
+   "doe": "python",
+   "code": "\nfor n in 'AB': bpy.ops.import_scene.gltf(filepath='/home/maker/Documents/Duo/Character'+n+'.glb')\n"
+  },
+  {
+   "doe": "python",
+   "code": "\nrigs=sorted([o for o in bpy.data.objects if o.type=='ARMATURE'],key=lambda o:o.name)\nfor o,n in zip(rigs,('CharacterA','CharacterB')): o.name=n\nA,B=rigs\nbelicht()\nstokjes()\nfor o in bpy.context.selected_objects: o.select_set(False)\nbpy.context.view_layer.objects.active=None\nA.location.x,B.location.x=0,-1.4\nc=bpy.data.collections.get('glTF_not_exported')\nif c: bpy.context.view_layer.layer_collection.children[c.name].exclude=True\nov=v3d()[1].spaces.active.overlay; ov.show_bones=False; ov.show_extras=False; ov.show_object_origins=False\nSTAT=__import__('sys').modules['bl_ext.user_default.click_together'].STATUS\n"
+  },
+  {
+   "doe": "python",
+   "code": "\nM=__import__('sys').modules['bl_ext.user_default.click_together']\ndef _paneel(context):\n    for r in v3d()[1].regions:\n        if r.type=='UI': r.tag_redraw()\nM.CLICKTOGETHER_OT_touch.redraw=staticmethod(_paneel)\n"
+  },
+  {
+   "doe": "beeld",
+   "duur": 0.1,
+   "kijk": [
+    180,
+    3
+   ],
+   "midden": [
+    -0.7,
+    0,
+    1.02
+   ],
+   "afstand": 2.7
+  },
+  {
+   "doe": "opname",
+   "aan": true
+  },
+  {
+   "doe": "merk",
+   "naam": "knop"
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.2
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "punt3d": [
+     -1.4,
+     0,
+     1.15
+    ]
+   },
+   "duur": 0.5,
+   "rust": 0.1,
+   "na": 0.1
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "punt3d": [
+     0,
+     0,
+     1.2
+    ]
+   },
+   "duur": 0.5,
+   "rust": 0.1,
+   "na": 0.1,
+   "met": "shift"
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.8
+  },
+  {
+   "doe": "toets",
+   "toets": "n",
+   "na": 0.3
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.6
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tab": "Click Together"
+   },
+   "duur": 0.7,
+   "rust": 0.1,
+   "na": 0.1
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.8
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "Use Selected",
+    "vak": "paneel"
+   },
+   "duur": 0.6,
+   "rust": 0.1,
+   "na": 0.1
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.7
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "Handshake",
+    "vak": "paneel"
+   },
+   "duur": 0.5,
+   "rust": 0.1,
+   "na": 0.1
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.3
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "Holding Hands",
+    "vak": "nieuw"
+   },
+   "duur": 0.5,
+   "rust": 0.1,
+   "na": 0.1
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.6
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "Make Them Touch",
+    "vak": "paneel"
+   },
+   "duur": 0.6,
+   "rust": 0.1,
+   "na": 0
+  },
+  {
+   "doe": "merk",
+   "naam": "zoeken"
+  },
+  {
+   "doe": "python",
+   "code": "belicht.__globals__['INSTEL']['lussen']=0"
+  },
+  {
+   "doe": "wacht_tot",
+   "waar": "STAT['progress']<0",
+   "max": 200
+  },
+  {
+   "doe": "python",
+   "code": "belicht.__globals__['INSTEL']['lussen']=3; print('UITSLAG',bpy.context.scene.click_together.result,flush=True)"
+  },
+  {
+   "doe": "merk",
+   "naam": "raakt"
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.6
+  },
+  {
+   "doe": "muis",
+   "naar": {
+    "tekst": "They touch",
+    "vak": "paneel",
+    "dx": 130,
+    "dy": 14
+   },
+   "duur": 0.7
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.3
+  },
+  {
+   "doe": "beeld",
+   "duur": 5,
+   "kijk": [
+    180,
+    3
+   ],
+   "midden": [
+    -0.2,
+    0,
+    1.2
+   ],
+   "afstand": 1.5
+  },
+  {
+   "doe": "wacht",
+   "sec": 1.0
+  }
+ ]
+}
