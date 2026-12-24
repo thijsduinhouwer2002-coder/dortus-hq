@@ -39,3 +39,19 @@ Live 22 dec 05:08 NL. Tot 29 dec niets anders wijzigen aan BOOTH Pro, echte fout
 | ドール 3Dプリント | niet in eerste 300 (369) | plek 52 van 370 |
 
 Dit bewijst alleen dat we gevonden kunnen worden, niet dat het bezoek of verkoop oplevert.
+
+## Tweede meting, 24 dec 09:48 tot 09:50 NL (GEZIEN met curl, vaste volgorde van BOOTH)
+| Zoekopdracht | Resultaten | Pro 22 dec 05:03 (voor) | Pro 22 dec 05:08 | Pro nu |
+|---|---|---|---|---|
+| ドール | 46.774 | niet in eerste 300 | niet gemeten | niet in eerste 296 |
+| ドール 3Dプリント | 373 | niet in eerste 300 | plek 52 | plek 52 |
+| ドール Blender | 155 | niet gevonden | plek 25 | plek 25 |
+| ドール アドオン | 3 | niet gevonden | plek 1 | plek 1 |
+| 球体関節 Blender | 48 | plek 8 | niet gemeten | plek 8 |
+| 球体関節 3Dプリント | 23 | plek 2 | niet gemeten | plek 2 |
+| 可動フィギュア 3Dプリント | 205 | plek 15 | niet gemeten | plek 15 |
+
+- **Gevonden: ja, op alle drie de proefzoekopdrachten**, en de plekken zijn na twee dagen gelijk gebleven.
+- **Bewaaracties Pro: 19, gelijk aan 22 dec.** Geen nieuwe interesse zichtbaar. Tags: 54.
+- **Orders:** 1 bekend (19 dec, van voor de proef). De orderlijst in BOOTH is deze meting niet geopend. Bezoek met utm_campaign=doll-2212: ook niet gekeken.
+- Niets gewijzigd. Op 29 dec beoordelen op bezoek en betaalde orders: doorgaan of stoppen.
