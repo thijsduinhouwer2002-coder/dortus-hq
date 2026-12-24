@@ -18,17 +18,24 @@
   D.VOORAF = {
     d3: ['Het dorp werd vernield, en iedereen zag jou. Jij sliep in de grot.', 'Overdag maak je heel wat kapot is. Op het oogstfeest stemmen ze of je mag blijven.', '\'s Nachts leende je de hoofddoek van Truus. Als Truus mocht je de herberg wel in.'],
     d5: ['Bol sliep nooit door: om vier uur \'s nachts geeft hij brood door zijn luik.', 'Jij leende zijn muts en wanten, en deed het een nacht voor hem.', 'In zijn boek stond een klant met veertig potten. Bol praat er liever niet over.'],
-    n3: ['Het karrenpad is vrij, en je bent op de akkers geweest.', 'In de herberg wordt vanavond gestemd. Kinderen mogen er niet bij.', 'Mina wil weten wat haar moeder daar zegt. Jij past overal onderdoor.'],
-    d6: ['Je leende de strik van Mina en zat bij de stemming onder de tafel.', 'Vijf bonen waren zwart, één was wit. Prul zei het andersom.', 'Kaat bracht je aan de hand naar huis. Ze dacht dat je Mina was.'],
+    n3: ['Het karrenpad is vrij, en je bent op de akkers geweest.', 'In de herberg is vanavond "geen vergadering". Kinderen mogen er niet bij.', 'Mina wil weten wat haar moeder daar zegt. Jij past overal onderdoor.'],
+    d6: ['Je leende de strik van Mina en zat onder de tafel bij een vergadering die er niet was.', 'Vijf bonen waren zwart, één was wit. Prul zei: vijf wit, één zwart.', 'Kaat bracht je aan de hand naar huis. Ze dacht dat je Mina was.'],
     d7: ['In de grot ligt nog de afdruk van jouw buik, met kaarsvet ertegenaan.', 'Je lag er dus echt, die nacht. Bijna niemand wil het geloven.', 'De molen van Teun staat stil. Hij mist een zeil.'],
     n4: ['Jij hing als vierde zeil aan de molen, en Teun kan weer malen.', 'Door de kijker leerde je zes mensen kennen aan hoe ze bewegen.', 'Teun moet vannacht waken. Hij heeft er zelf niet veel vertrouwen in.'],
-    d8: ['Je waakte een nacht met de pet van Teun op, en keek door zes ramen.', 'Er brandde licht in het dichte pand. Bobbel sleepte je deken weg.', 'De brug wacht op een beugel. Die smeedt Truus, en ze komt een hand tekort.'] };
+    d8: ['Je waakte een nacht met de pet van Teun op, en keek door zes ramen.', 'Er brandde licht in het dichte pand. Bobbel sleepte je deken weg.', 'De molen wacht op een beugel. Die smeedt Truus.'],
+    d9: ['Jij hield het hete ijzer vast, en Truus sloeg. De molen van Teun draait weer.', 'In de herberg zette Sjaan een bord voor je neer. Je mocht op een krat bij het raam.', 'Kaat en Teun praten al drie jaar niet met elkaar. En het dak van het hok lekt.'],
+    d11: ['De kolen zijn van het land, en Kaat en Teun zeggen weer iets tegen elkaar.', 'Je kaartte mee door het raam van de herberg, vanaf je krat.', 'Bij oma Riek hangt vandaag de was buiten. Bobbel is er ook.'],
+    n6: ['Bobbel liet het touw los en de was van Riek hangt weer.', 'Ze vertelde bij elke lap van haar deken een verhaal, tot ze in slaap viel.', 'Je hebt vijf geuren bij je. Vannacht slaapt Kaat naast haar moeder.'],
+    d12: ['In de droom van Riek stond een tent. Haar deken is er een stuk van.', 'Je had de slaapmuts van Kaat op, en Riek dacht dat jij haar dochter was.', 'Vanochtend staat Riek voor haar huis. Ze is al vroeg op.'],
+    d13: ['Je gleed met zakken meel bij de molen naar beneden. In het wiel van een kar zat een klein mandje klem.', 'Op je krat bij de herberg ligt nu een kussen.', 'Het touw is van de slagboom. De haven is open, en de steiger mist planken.'],
+    n7: ['De steiger ligt er weer, en je hebt een eigen kaartje voor de pont.', 'Op het vel staat: mistwacht, vijf uur. Fenna en Joop.', 'Joop is ziek, zegt hij. Hij slaapt met zijn pet op zijn gezicht.'],
+    d14: ['Je zat als Joop bij Fenna in de roeiboot en belde de boot door de mist naar binnen.', 'In de nacht van het feest voer er iemand naar de overkant. Zonder lamp.', 'Het is rustdag. De boot van kwart over zes ligt aan de steiger.'] };
   const dicht = () => { if (!D.vooraf.aan) return; D.vooraf.aan = false; $('vooraf').hidden = true; M.klank.kies?.(); S.sinds = 0; S.wijs = 14; };
   D.vooraf = { aan: false, dicht, open: k => { const l = D.VOORAF[k]; if (!l || S.fase !== 'spel') return; $('voorafregels').replaceChildren(...l.map(t => { const p = document.createElement('p'); p.textContent = t; return p; })); $('vooraf').hidden = false; D.vooraf.aan = true; } };
   $('voorafdicht').onclick = e => { e.target.blur(); dicht(); };
 
   // ---- de knoppen
-  const NAAM = { d5: 'Dag 5', n3: 'Nacht 3', d6: 'Dag 6', d7: 'Dag 7', n4: 'Nacht 4', d8: 'Dag 8', d9: 'Dag 9', n5: 'Nacht 5', d10: 'Dag 10', n6: 'Nacht 6' }, nieuw = $('beginknop').onclick;
+  const NAAM = { d5: 'Dag 5', n3: 'Nacht 3', d6: 'Dag 6', d7: 'Dag 7', n4: 'Nacht 4', d8: 'Dag 8', d9: 'Dag 9', n5: 'Nacht 5', d10: 'Dag 10', d11: 'Dag 11', n6: 'Nacht 6', d12: 'Dag 12', d13: 'Dag 13', n7: 'Nacht 7', d14: 'Dag 14' }, nieuw = $('beginknop').onclick;
   const weg = () => { M.klank.start(); document.activeElement?.blur(); $('begin').hidden = true; };
   let ja = null; const klaar = () => { ja = null; $('zeker').hidden = true; $('beginblok').hidden = false; };
   // is er iets bewaard, dan eerst even vragen
@@ -46,4 +53,18 @@
     if (D.vooraf.aan) { if (ok || k === 'escape') { stop(); if (!e.repeat) dicht(); } else if (k !== 'm' && k !== 'f') stop(); return; }
     if (!$('zeker').hidden && !$('begin').hidden) { if (k === 'tab') return; stop(); if (e.repeat) return; if (k === 'escape') $('zekernee').onclick(); if (/^arrow|^[ad]$/.test(k)) (document.activeElement === $('zekerja') ? $('zekernee') : $('zekerja')).focus(); if (ok) (document.activeElement === $('zekerja') ? $('zekerja') : $('zekernee')).onclick(); return; }
     if (!$('begin').hidden && S.fase === 'titel') { const l = [...$('beginblok').querySelectorAll('button')].filter(q => q.offsetParent), i = l.indexOf(document.activeElement); if (/^arrow/.test(k)) { stop(); l[(i + (k === 'arrowdown' || k === 'arrowright' ? 1 : -1) + l.length) % l.length].focus(); } else if (ok && i > 0) { stop(); if (!e.repeat) l[i].onclick(); } } }, true);
+
+  // ---- net klaar met een klusje op het hele scherm: wie nog op de knop staat te drukken, slaat dan niet het gesprek erna over
+  { let was = false, tot = -1; const stap = D.stap; D.stap = dt => { const uit = stap(dt), nu = M.SCHERMEN.some(n => D[n]?.aan); if (was && !nu) tot = S.t + .8; was = nu; if (tot > S.t + 1) tot = -1; return uit; };
+    addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (S.t < tot && S.fase === 'spel' && !was && (k === ' ' || k === 'e' || k === 'enter')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true); }
+
+  // ---- het boekje in bladzijden: past de lijst niet, dan blader je met de pijltjes of met de knoppen eronder
+  { const boek = $('boek'), lijst = $('lijst'), rij = document.createElement('p'), knop = (t, d) => { const b = document.createElement('button'); b.textContent = t; b.onclick = e => { e.target.blur(); blader(d); }; return b; }, waar = document.createElement('span'); let blz = 0, vol = [];
+    waar.style.cssText = 'margin:0 calc(var(--p)*6)'; rij.id = 'boekblad'; rij.hidden = true; rij.append(knop('Vorige', -1), waar, knop('Volgende', 1)); lijst.after(rij);
+    const toon = () => { vol.forEach((l, i) => l.forEach(q => { q.style.display = i === blz ? '' : 'none'; })); waar.textContent = `${blz + 1} van ${vol.length}`; }, blader = d => { const n = Math.max(0, Math.min(vol.length - 1, blz + d)); if (n !== blz) { blz = n; M.klank.schrijf?.(); toon(); } };
+    // meten hoeveel er op een bladzijde past: de hoogte die het boekje mag hebben, min alles wat er al staat
+    const deel = () => { $('boekheel').style.marginBottom = '0'; const l = [...lijst.children]; l.forEach(q => { q.style.display = ''; }); blz = 0; vol = [l]; rij.hidden = true; boek.style.minWidth = ''; if (boek.scrollHeight <= boek.clientHeight + 1 || l.length < 2) return; rij.hidden = false; boek.style.boxSizing = 'border-box'; boek.style.minWidth = boek.offsetWidth + 'px'; const onder = boek.getBoundingClientRect().bottom, ruim = onder - lijst.getBoundingClientRect().top - rij.offsetHeight * 1.7; vol = [[]]; let h = 0;
+      for (const q of l) { const s = getComputedStyle(q), a = q.offsetHeight * (boek.getBoundingClientRect().height / boek.offsetHeight) + parseFloat(s.marginTop); if (h + a > ruim && vol.at(-1).length) { vol.push([]); h = 0; } vol.at(-1).push(q); h += a; } if (vol.length < 2) { rij.hidden = true; return; } toon(); };
+    new MutationObserver(() => { if (!boek.hidden) deel(); }).observe(boek, { attributes: true, attributeFilter: ['hidden'] });
+    addEventListener('keydown', e => { if (boek.hidden || rij.hidden) return; const k = e.key.toLowerCase(), d = k === 'arrowright' || k === 'arrowdown' || k === 'd' || k === 's' ? 1 : k === 'arrowleft' || k === 'arrowup' || k === 'a' || k === 'w' ? -1 : 0; if (d) { e.preventDefault(); if (!e.repeat) blader(d); } }, true); }
 })();

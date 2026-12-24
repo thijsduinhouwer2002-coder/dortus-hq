@@ -60,7 +60,7 @@
     if (!M.hond.weg) k(M.hond, 24, 'aaien', () => { M.klank.woef(); M.roep(M.hond, '♥'); M.hond.wacht = 1.5; }, -14); };
   R.kamer = id => { const n = S.oord, g = D.gebied[n], d = g.deuren.find(q => q.naar === id); const k = D.kamers[id]; k.gebied = n; k.deur.kamer = id; M.BUITEN[id] = [...M.zoekVrij(d.x, d.y + 10), n]; M.kamerIn(id); };
   // de pijl. Een doel buiten het dorp geef je als [x, y, 'haven'] of [x, y, 'akkers']
-  R.wijs = d => { const p = d[2], n = S.oord || null, wil = p?.[2] && p[2] !== 'dorp' ? p[2] : null; if (!p) { if (!n || d[4] === 'rust') return d; const l = S.los.filter(q => q.kamer === n && !q.eigen && !LATEN.includes(q.id)).sort((a, b) => Math.hypot(a.x - ik.x, a.y - ik.y) - Math.hypot(b.x - ik.x, b.y - ik.y))[0]; return l ? [d[0], d[1], [l.x, l.y - 18], d[3], d[4]] : d; }
+  R.wijs = d => { start(); const p = d[2], n = S.oord || null, wil = p?.[2] && p[2] !== 'dorp' ? p[2] : null; if (!p) { if (!n || d[4] === 'rust') return d; const l = S.los.filter(q => q.kamer === n && !q.eigen && !LATEN.includes(q.id)).sort((a, b) => Math.hypot(a.x - ik.x, a.y - ik.y) - Math.hypot(b.x - ik.x, b.y - ik.y))[0]; return l ? [d[0], d[1], [l.x, l.y - 18], d[3], d[4]] : d; }
     if (!n && !wil) return d; let q; if (S.kamer && S.kamer !== n) q = [D.kamers[S.kamer].deur.x, D.kamers[S.kamer].deur.y - 14]; else if (wil === n) return d; else q = n ? WEG[n].daar.uit : WEG[wil].dorp.uit; return [d[0], d[1], q, d[3], d[4]]; };
   if (D.gebiedklank) D.gebiedklank.plek = S => S.oord && S.kamer === S.oord ? S.oord : null;
 })();

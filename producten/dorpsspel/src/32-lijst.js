@@ -49,7 +49,9 @@
   const $ = id => document.getElementById(id), kader = e => { const x = e.offsetLeft, y = e.offsetTop; return [x, y, x + e.offsetWidth, y + e.offsetHeight]; }, raakt = (a, b, m) => a[0] < b[2] + m && a[2] > b[0] - m && a[1] < b[3] + m && a[3] > b[1] - m;
   const schik = () => {
     const B = el.clientWidth, H2 = el.clientHeight, u = parseFloat(el.style.getPropertyValue('--u')), m = 2 * u, film = D.S.fase === 'film', p = parseFloat(el.style.getPropertyValue('--k'));
-    for (const id of ['tip', 'meld']) { const e = $(id); if (!e.hidden) e.style.left = Math.round((B - e.offsetWidth) / 2) + 'px'; }
+    { const e = $('meld'); if (!e.hidden) e.style.left = Math.round((B - e.offsetWidth) / 2) + 'px'; }
+    // de hint hangt vlak onder Gloop. Staat daar al iets, dan boven zijn hoofd
+    { const e = $('tip'); if (!e.hidden) { const b = e.offsetWidth, h = e.offsetHeight, q = e.plek || [.5, .9, .8], x = Math.round(Math.max(3 * u, Math.min(B - 3 * u - b, q[0] * B - b / 2))), bezet = ['onder', 'knoppen', 'meld'].map($).filter(o => o.offsetWidth).map(kader), z = B / D.W; if (e.mijd) { const X = e.mijd[0] * B, Y = e.mijd[1] * H2; bezet.push([X - 9 * z, Y - 22 * z, X + 9 * z, Y + 20 * z]); } let y = Math.round(q[1] * H2); if (y + h > H2 - 3 * u || bezet.some(v => raakt([x, y, x + b, y + h], v, u))) y = Math.round(Math.max(3 * u, q[2] * H2 - h)); e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.bottom = 'auto'; } }
     const lijst = [...document.querySelectorAll('.ballon')].filter(e => !e.hidden); if (!lijst.length) return;
     const vast = ['doel', 'klok', 'onder', 'knoppen', 'tip', 'meld', 'praat'].map($).filter(e => e.offsetWidth).map(kader); if (film && !$('briefje').hidden) { const f = $('briefje'), x = B / 2, y = H2 * .44; vast.push([x - f.offsetWidth / 2, y - f.offsetHeight / 2, x + f.offsetWidth / 2, y + f.offsetHeight / 2]); }
     const boven = film ? 30 * p + m : 4 * u, onder = H2 - (film ? 44 * p + m : 4 * u);

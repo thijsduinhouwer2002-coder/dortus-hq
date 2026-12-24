@@ -7,7 +7,8 @@ D.sprong = D.sprong || {};
   const EIGEN = { luik: ['Er zit een kattenluik in. Het is iets kleiner dan ik.'], psst: 'Psst. Hier. Bij het raam.', slaap: ['Naar je hol', 'Het is laat. En stil.'], hoed: 'De hoed, zoals ik hem het laatst zag' };
   const STAP = { n3Strik: 1258, n3Hoed: 1262, n3Loop: 1410, n3Bonen: 1425, n3Slaap: 1500 };
   for (const [st, u] of Object.entries(STAP)) { M.STAPPEN.push(st); M.UUR[st] = u; M.DAGVAN[st] = 5; M.NODIG[st] = 'kaat'; if (D.DOEL.n3[st]) D.DOEL[st] = D.DOEL.n3[st]; }
-  D.DOEL.n3Slaap = EIGEN.slaap; D.BOEK.n3bonen = D.BOEK.n3.bonen; D.BOEK.n3stoel = D.BOEK.n3.stoel;
+  D.DOEL.n3Slaap = EIGEN.slaap; D.DOEL.n3Hand = ['Pak de hand van Kaat', 'Ze wacht op je. Blijf je staan, dan komt ze je halen.']; D.BOEK.n3bonen = D.BOEK.n3.bonen; // wie de helft van de bonen niet meer weet, krijgt de halve aanwijzing
+  const STOEL = mis => mis >= 3 ? '"Haar stoel was leeg."  Mina, over Truus' : D.BOEK.n3.stoel; Object.defineProperty(D.BOEK, 'n3stoel', { configurable: true, enumerable: true, get: () => STOEL(D.S.keus?.bonen_mis) });
   const keus = () => S.keus = S.keus || {}, st3 = () => S.n3 = S.n3 || {}, ver = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
   // ---- het schuurtje achter de herberg, met het luik en een ton. Staat er altijd.
@@ -77,18 +78,22 @@ D.sprong = D.sprong || {};
     const rx = ik.x - m.x, ry = ik.y - m.y, a = Math.hypot(rx, ry), voor = rx * W.hx + ry * W.hy;
     if (W.schrik) { W.schrik = Math.max(0, W.schrik - dt); m.loopt = false; if (W.schrik > .9) { [ik.x, ik.y] = [W.x, W.y]; ik.loopt = false; } if (!W.schrik) { W.vast = true; W.fout = 0; klank.pak(); } W.x = ik.x; W.y = ik.y; if (!W.schrik && a > 34) W.vast = false; return; }
     if (W.vast && voor > 27) { h.vooruit = (h.vooruit || 0) + 1; W.vast = false; W.schrik = 2.3; klank.schrik?.(); zeg(L.vooruit, 1.7); const [X, Y] = [m.x + rx * .55, m.y + ry * .55 + 5]; Object.assign(hond, { x: X, y: Y, route: null, wacht: 2.4, r: 'rechts', links: rx < 0 }); hond.hop = 0; S.straksblaf = 1; setTimeout(() => klank.woef(), 350); W.x = ik.x; W.y = ik.y; return; }
-    if (W.vast && a > 40) { W.vast = false; W.los = 0; h.loskeer = (h.loskeer || 0) + 1; klank.fout(); zeg(L.handlos, 3.5); }
-    if (!W.vast) { m.loopt = false; kijk(m, rx, ry * .6); W.los = (W.los || 0) + dt; if (W.los > 9) { W.los = 0; zeg(L.handlos, 3.5); } W.x = ik.x; W.y = ik.y; return; }
+    if (W.vast && a > 58) { W.vast = false; W.los = 0; h.loskeer = (h.loskeer || 0) + 1; klank.fout(); zeg(L.handlos, 3.5); }
+    if (!W.vast) { W.los = (W.los || 0) + dt; W.x = ik.x; W.y = ik.y; m.loopt = false;
+      // na een paar tellen komt ze je zelf halen, en ze pakt je hand weer
+      if (W.los > 3 && a > 24 && D.loop(m, ik.x, ik.y - 2, 52, dt)) m.route = null; else if (W.los <= 3 || a <= 24) { m.route = null; kijk(m, rx, ry * .6); } if (W.los > 3.4 && a <= 24 || W.los > 8 && a < 57) weerhand(); return; }
     // de vraag: ze gaat langzamer lopen en wacht af
     if (h.vraag) { h.vraag += dt; if (h.vraag > 8) antwoord(1); } if (W.na && (W.na[0] -= dt) <= 0) { zeg(W.na[1], 4.2); W.na = null; }
-    let v = VAART * (h.vraag ? .55 : 1) * (.92 + .08 * Math.sin(W.t * 5.2)) * Math.min(1, W.t * 1.5); if (voor < -16) v *= .72; let over = v * dt;
+    let v = VAART * (h.vraag ? .55 : 1) * (.92 + .08 * Math.sin(W.t * 5.2)) * Math.min(1, W.t * 1.5); if (voor < -16) v *= .72; if (a > 34) v *= .55; if (a > 46) v *= .5; let over = v * dt;
     while (over > 0 && W.r.length) { const [X, Y] = W.r[0], dx = X - m.x, dy = Y - m.y, l = Math.hypot(dx, dy); if (l <= over) { m.x = X; m.y = Y; over -= l; W.r.shift(); continue; } m.x += dx / l * over; m.y += dy / l * over; const u = Math.min(1, dt * 6); W.hx += (dx / l - W.hx) * u; W.hy += (dy / l - W.hy) * u; over = 0; }
     m.loopt = true; m.f += dt * v / 5; kijk(m, W.hx * 1.2, W.hy); const n = !W.r.length ? W.naar : Math.min(W.naar, Math.floor(W.van + (W.naar - W.van) * (1 - lang(W.r, m.x, m.y) / W.tot) + 1e-6)); if (n > h.n) { h.n = n; W.tel = 1; } W.tel = Math.max(0, (W.tel || 0) - dt * 1.3);
     const z = ZINNEN[h.zin || 0]; if (z && h.n >= z[0] && !W.na && !h.vraag) { h.zin = (h.zin || 0) + 1; zeg(z[1][1], z[1] === VRAAG ? 7 : 5.2); if (z[1] === VRAAG) h.vraag = .01; }
     W.x = ik.x; W.y = ik.y;
     if (!W.r.length) { if (!S.oord) { W.vast = true; return D.reis.naar('akkers'); } if (h.vraag || W.na) { m.loopt = false; return; } h.n = ALLES; W.dt = 0; } };
-  T.n3Loop = { overal: true, doel: d => S.oord && S.oord !== 'akkers' ? d('n3Loop', [60, 600]) : d('n3Loop', W3?.vast === false && !W3.schrik ? [wie.kaat.x, wie.kaat.y - 44, ...(S.oord ? [S.oord] : [])] : null), tik: loop,
-    kansen: k => { const W = W3; if (!W?.r || S.kamer && S.kamer !== S.oord) return; if (W.schrik || W.dt !== undefined || !st3().begonnen) return k(hond, 1e5, null, () => {}, 1e4); if (W.vast) return k(hond, 1e5, (st3().knepen || 0) < 2 || st3().vraag ? 'knijpen' : null, knijp, 1e4); k(wie.kaat, 38, 'hand pakken', () => { W.vast = true; W.schrik = 0; W.knijp = 1; klank.pak(); }, 1e4); },
+  // van waar ze nu staat weer terug naar haar weg
+  const weerhand = () => { const W = W3, m = wie.kaat; if (!W?.r) return; if (W.r.length) { const p = M.kiesHier().pad(m.x, m.y, ...W.r[0]); if (p?.length) W.r = [...p, ...W.r]; } m.route = null; W.vast = true; W.schrik = 0; W.los = 0; W.knijp = 1; klank.pak(); };
+  T.n3Loop = { overal: true, doel: d => S.oord && S.oord !== 'akkers' ? d('n3Loop', [60, 600]) : d(W3?.vast === false && !W3.schrik ? 'n3Hand' : 'n3Loop', W3?.vast === false && !W3.schrik ? [wie.kaat.x, wie.kaat.y - 44, ...(S.oord ? [S.oord] : [])] : null), tik: loop,
+    kansen: k => { const W = W3; if (!W?.r || S.kamer && S.kamer !== S.oord) return; if (W.schrik || W.dt !== undefined || !st3().begonnen) return k(hond, 1e5, null, () => {}, 1e4); if (W.vast) return k(hond, 1e5, (st3().knepen || 0) < 2 || st3().vraag ? 'knijpen' : null, knijp, 1e4); k(wie.kaat, 52, 'hand pakken', weerhand, 1e4); k(hond, 1e5, null, () => {}, 5e3); },
     spuug: () => W3?.vast ? { id: 'klont', t: null, f: () => {} } : null };
 
   // ---- 4. betalen bij Mina. Kaat loopt eerst naar huis, zonder iemand om te tellen voor.
@@ -97,7 +102,7 @@ D.sprong = D.sprong || {};
     let over = 44 * dt; while (over > 0 && ziel.r.length) { const [X, Y] = ziel.r[0], dx = X - m.x, dy = Y - m.y, l = Math.hypot(dx, dy); if (l <= over) { m.x = X; m.y = Y; over -= l; ziel.r.shift(); continue; } m.x += dx / l * over; m.y += dy / l * over; kijk(m, dx, dy); over = 0; } m.loopt = true; m.f += dt * 9;
     if (!h.psst && ver(m, RAAM) > 150) { h.psst = 1; klank.praat('mina'); roep(raamplek, EIGEN.psst, 4.5); } if (!ziel.r.length || ver(m, ik) > 420) { h.weg = 0; m.binnen = true; m.kamer = null; m.loopt = false; ziel = null; } };
   const raamplek = { x: 417, y: 629, kamer: 'akkers' };
-  const betaal = () => { klank.pak(); D.tafels.open({ deel: 'bank', onthoud: st3().bank = st3().bank || {}, klaar: u => { Object.assign(keus(), { bonen: u.zwart, bonen_per: u.bonen, kaat_boon: u.kaat_boon }); noteer('n3stoel', 1); S.zwartF = () => { S.ballon = []; ik.hoed = null; S.handschoen = 0; wie.mina.hoed = wie.mina.eigen; naar('n3Slaap'); M.meld(D.MELD.boek, 2.5); }; S.zwart = .5; } }); };
+  const betaal = () => { klank.pak(); D.tafels.open({ deel: 'bank', onthoud: st3().bank = st3().bank || {}, klaar: u => { Object.assign(keus(), { bonen: u.zwart, bonen_per: u.bonen, kaat_boon: u.kaat_boon }); keus().bonen_mis = u.mis; noteer('n3stoel', 1); S.zwartF = () => { S.ballon = []; ik.hoed = null; S.handschoen = 0; wie.mina.hoed = wie.mina.eigen; naar('n3Slaap'); M.meld(D.MELD.boek, 2.5); }; S.zwart = .5; } }); };
   T.n3Bonen = { overal: true, doel: d => d('n3Bonen', st3().psst || !st3().weg ? [RAAM.x, RAAM.y - 40, 'akkers'] : null), tik: dt => { kaatweg(dt); wie.mina.binnen = true; if (S.oord === 'akkers' && !st3().weg && !st3().psst) st3().psst = 1; }, kansen: k => { if (S.kamer === 'akkers' && (st3().psst || !st3().weg)) k(RAAM, 34, 'bij het raam', betaal, 60); } };
 
   // ---- 5. alleen naar je hol

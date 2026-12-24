@@ -5,7 +5,7 @@
   D.VONDST = ['hoepel']; // laten zien mag, neerleggen niet. Zet er gerust meer bij
   Object.assign(D.DENK, { vondst: ['Die hou ik bij me.', 'Nee. Dit laat ik niet slingeren.'], wekkerbuiten: ['Niet hier. Ik moet hem straks weer terugzetten.', 'Als hij hier afgaat, is het hele dorp wakker.'] });
   Object.assign(D.MELD, { schrok: 'Ze draait zich om. Dit gaat één keer goed.' });
-  Object.assign(D.DOEL, { rust: ['Vrije tijd', 'Praat met iemand, of ga op het bankje zitten. Er komt zo weer iets.'], rustlaat: ['Het is avond', 'In je hol onder de herberg gaat de tijd sneller.'], kringen: ['Vraag Bol naar zijn plank', 'Er stonden kringen in het stof. Veertig.'], mandenweg: ['Er ligt nog een mand', 'Alle zes gehaald. Nu nog bij Bol krijgen.'] });
+  Object.assign(D.DOEL, { rust: ['Vrije tijd', 'Praat met iemand, of ga op het bankje zitten. Er komt zo weer iets.'], rustlaat: ['Het is avond', 'In je hol onder de herberg gaat de tijd sneller.'], kringen: ['Vraag Bol naar zijn plank', 'Er stonden kringen in het stof. Heel veel.'], mandenweg: ['Er ligt nog een mand', 'Alle zes gehaald. Nu nog bij Bol krijgen.'] });
   D.PRULWEER = ['Weer bij de rand van het plein.', 'Prul zegt niets meer. Hij wijst alleen.', 'Weer de rand van het plein. Er zit al een kuiltje waar je altijd staat.', 'Prul schrijft de tijd op. Zijn potlood is bijna op.', '"Wij worden hier ook moe van." Hij loopt een stukje met je mee.'];
   D.DEURPERHOED = { doek: D.DEURHOED, bakker: ['Bol? Is het al vier uur?', 'Nu geen brood, Bol. Morgen graag.', 'Kun je weer niet slapen, Bol?'], strik: ['Mina? Naar bed. Nu.', 'Mina, weet je moeder dat je buiten bent?'], pet: ['Teun? Als jij hier bent, wie waakt er dan?', 'Ga zitten, Teun. Niet liggen. Zitten.'], hoog: ['Burgemeester? Kan dit niet op een briefje?', 'Wij zijn dicht, burgemeester.'], stro: ['Kaat? Is er weer een kip weg?', 'Morgen tel je maar verder, Kaat.'] };
   for (const [k, b] of [['strik', 'mina'], ['pet', 'teun'], ['hoog', 'prul'], ['stro', 'kaat'], ['bakker', 'bol'], ['doek', 'truus']]) if (wie[b]?.eigen && wie[b].eigen !== k) D.DEURPERHOED[wie[b].eigen] = D.DEURPERHOED[k];
@@ -15,7 +15,7 @@
   const laat = () => S.tijd > 1140 && S.stap[0] !== 'n' && !S.kamer, dag = () => M.vdag(), gedaan = () => S.avond ||= {};
   const RAAM = (dag0, als, raam, plek, wieken, regels, tip) => ({ id: 'raam' + dag0 + wieken, als: () => laat() && dag() === dag0 && als(), raam, plek: { x: plek[0], y: plek[1], hoog: plek[1] - raam[1] + 14 }, wieken, regels, tip });
   const RAMEN = [
-    RAAM(1, () => S.stap === 'avond1', [226, 414], [226, 452], 'mina', ['Slaapt hij nu onder de vloer van Sjaan?', 'Daar slaapt hij altijd, Mina.', 'Maar nu is hij daar alleen.', 'Ogen dicht.'], 'Bij Kaat staat een raam op een kier.'),
+    RAAM(1, () => S.stap === 'avond1', [226, 414], [226, 452], 'mina', ['Slaapt hij nu onder de vloer van Sjaan?', 'Daar slaapt hij altijd, Mina.', 'Maar nu mag hij niet naar boven.', 'Ogen dicht.'], 'Bij Kaat staat een raam op een kier.'),
     RAAM(3, () => true, [520, 278], [522, 324], 'prul', ['Geachte dorpsgenoten. Nee. Beste mensen.', 'Wij begrijpen dat u bang bent. Nee. Ik ook.', 'Streep dat maar weer door.'], 'In het raadhuis praat iemand hardop, en er is niemand anders.'),
     RAAM(4, () => true, [416, 316], [420, 362], 'bol', ['Ei, honing, meel. Ei, honing...', 'Nog vijf uur. Als ik nu slaap. Nou ja. Vier.', 'Welterusten, oven.'], 'Bij de bakkerij zingt iemand zachtjes.')];
   const nu = () => RAMEN.find(r => r.als() && !gedaan()[r.id]);
@@ -49,7 +49,7 @@
     const r = nu(); if (r && !luister) { const x = r.raam[0] - cx | 0, y = r.raam[1] - cy - 14 - (Math.sin(S.t * 3) > 0 ? 1 : 0) | 0; g.fillStyle = '#1c0d22'; g.fillRect(x - 5, y - 1, 11, 7); g.fillStyle = '#ffe9b0'; for (const i of [0, 1, 2]) if ((S.t * 2.5 | 0) % 4 > i - 1) g.fillRect(x - 3 + i * 3, y + 1 + (i & 1), 2, 2); } };
 
   // ander zinnetje bij de grot op avond 2 en 3
-  { let l = D.DENK.grot; Object.defineProperty(D.DENK, 'grot', { configurable: true, enumerable: true, set: v => { l = v; }, get: () => laat() && dag() === 2 ? ['De stenen zijn nog warm. Die onthouden de dag langer dan ik.', 'Binnen druipt iets. Dat ben ik nu eens niet.'] : laat() && dag() === 3 ? ['Ik zeg goedenavond. Het duurt even voor het terugkomt.'] : l }); }
+  { let l = D.DENK.grot; Object.defineProperty(D.DENK, 'grot', { configurable: true, enumerable: true, set: v => { l = v; }, get: () => laat() && dag() === 2 ? ['De stenen zijn nog warm. Ik zou hier zo weer in slaap vallen.', 'Binnen druipt iets. Dat ben ik nu eens niet.'] : laat() && dag() === 3 ? ['Ik zeg goedenavond. Het duurt even voor het terugkomt.'] : l }); }
   // is er vanavond iets te doen, dan staat dat in het boekje
   const doel = D.doel; D.doel = () => { const d = doel(); if (!d || d[2] || !['rust', 'avond1'].includes(d[4])) return d; const r = nu(); return r ? [d[0], r.tip, null, d[3], d[4]] : bobbel() ? [d[0], 'Bobbel graaft bij de moestuin. Hij kijkt steeds om.', null, d[3], d[4]] : d; };
   // wat hier in S staat (avond, gemeld, praatn) gaat vanzelf mee in de bewaring

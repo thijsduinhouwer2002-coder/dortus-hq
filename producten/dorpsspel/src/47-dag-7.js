@@ -8,8 +8,8 @@ D.sprong = D.sprong || {};
   const TEUN = [206, 338], KAAL = [188, 332], DEUR = [206, 296, 'akkers'], LADDER = { x: 272, y: 143, kamer: 'molen' }, NAAST = [300, 150], PUNT = { x: KAAL[0], y: KAAL[1], kamer: 'akkers' };
   const STAP = { d7: 600, d7zeil: 720, d7kijker: 840, d7wacht: 960, d7vrij: 1230, d7avond: 1315 };
   for (const s in STAP) { if (!M.STAPPEN.includes(s)) M.STAPPEN.push(s); M.UUR[s] = STAP[s]; M.DAGVAN[s] = 7; }
-  RUST.d7vrij = ['d7avond', 70]; RUST.d7avond = ['n4In', 24]; if (!M.THUIS.includes('d7avond')) M.THUIS.push('d7avond');
-  Object.assign(D.DOEL, { d7: ['Ga kijken bij de molen', 'Hij staat al de hele ochtend stil. Teun ook.'], d7zeil: X4.zeil, d7kijker: X4.kijker, d7wacht: ['Luister naar Teun', 'Er was net iemand op de trap.'], d7waak: X4.waak });
+  RUST.d7vrij = ['d7avond', 50]; RUST.d7avond = ['n4In', 24]; if (!M.THUIS.includes('d7avond')) M.THUIS.push('d7avond');
+  Object.assign(D.DOEL, { d7: ['Ga kijken bij de molen', 'Hij staat al de hele ochtend stil. Teun ook.'], d7zeil: X4.zeil, d7kijker: X4.kijker, d7wacht: ['Luister naar Teun', 'Er was net iemand op de trap.'], d7waak: ['Wacht bij Teun tot het donker is', 'Boven aan de trap in de molen kun je gaan zitten. Je mag eerst ook nog wat anders doen.'] });
 
   // ---- de molen met een kale wiek. De tekening van stand 0, met onderin de latten van een andere stand zonder doek ertussen
   const A = D.gebied.akkers, tikA = A.tik; let was = null, ding = null;
@@ -52,18 +52,23 @@ D.sprong = D.sprong || {};
   const waken = () => { S.sinds = 0; naar('d7vrij'); };
 
   // ---- 4. vrije tijd, en de avond
-  const rust = () => [...D.DOEL.d7waak, null, undefined, 'd7waak'], blijft = dt => { if (d7().in && !binnen()) { d7().in = 0; terug(); } else if (d7().in) teun(dt); };
+  // geen verborgen klok: het doel zegt hoe lang het nog duurt, en in de molen mag het meteen
+  const uren = () => { const r = Math.max(0, S.rustT || 0) + (S.stap === 'd7vrij' ? RUST.d7avond[1] : 0); return r > 45 ? 'nog twee uur' : r > 12 ? 'nog een uur' : 'bijna'; }, rust = d => d('d7waak', S.kamer === 'molen' ? [LADDER.x, LADDER.y - 62] : S.kamer && S.kamer !== S.oord ? null : DEUR, uren());
+  const wacht = () => M.overgang(() => { S.mensen.forEach(m => { if (!m.gebied) Object.assign(m, { binnen: true, route: null }); }); if (wie.bol.hoed === 'stro') wie.bol.hoed = wie.bol.eigen; S.tijd = Math.max(S.tijd, 1315); naar('n4In'); if (binnen()) Object.assign(ik, { x: 278, y: 160, r: 'boven', links: false }); }), wachtkans = k => { if (binnen()) k(LADDER, 34, 'wachten', wacht, 30); };
+  const blijft = dt => { if (d7().in && !binnen()) { d7().in = 0; terug(); } else if (d7().in) teun(dt); };
   const bol = dt => { blijft(dt); const m = wie.bol; if (S.tijd > 1080 && m.hoed === 'stro') m.hoed = m.eigen; if (S.tijd > 1080 && !d7().muts && !S.kamer && !m.binnen && afst(m, ik) < 90) { d7().muts = 1; kijk(m, ik.x - m.x, ik.y - m.y); m.wacht = 5; klank.praat('bol'); roep(m, L.muts, 4.5); } };
   T.d7vrij = { overal: true, doel: rust, tik: bol,
     // de wiek blijft speelgoed
-    kansen: k => { if (buiten() && D.wiek) k(PUNT, 28, 'eraan hangen', () => D.wiek.open({ onthoud: S.wiek2 = {}, klaar: () => { S.wiek2 = null; Object.assign(ik, { x: 176, y: 344, r: 'rechts' }); } }), 6); } };
-  T.d7avond = { overal: true, tik: dt => { bol(dt); }, doel: rust, kansen: k => { if (binnen()) k(LADDER, 30, 'wachten', () => M.overgang(() => naar('n4In')), 30); } };
-  const laat = T.laat; T.laat = () => { if (S.stap === 'd7avond' || S.stap === 'd7vrij' && S.tijd > 1080) return ['wachten', () => M.overgang(() => { S.mensen.forEach(m => { m.binnen = true; m.route = null; }); if (wie.bol.hoed === 'stro') wie.bol.hoed = wie.bol.eigen; S.tijd = Math.max(S.tijd, 1315); naar('n4In'); })]; return laat?.(); };
+    kansen: k => { wachtkans(k); if (buiten() && D.wiek) k(PUNT, 28, 'eraan hangen', () => D.wiek.open({ onthoud: S.wiek2 = {}, klaar: () => { S.wiek2 = null; Object.assign(ik, { x: 176, y: 344, r: 'rechts' }); } }), 6); } };
+  T.d7avond = { overal: true, tik: dt => { bol(dt); }, doel: rust, kansen: wachtkans };
+  const laat = T.laat; T.laat = () => { if (S.stap === 'd7avond' || S.stap === 'd7vrij' && S.tijd > 1080) return ['wachten', wacht]; return laat?.(); };
 
   // ---- alles klaar voor deze dag, waar je ook vandaan komt
   const schoon = () => { for (const q of M.SCHERMEN) { if (D[q]?.aan) D[q].dicht?.(); } D.verstop?.stop?.(); Object.assign(S, { zwart: 0, zwartF: null, straks: null, wachtOp: null, nacht: 0, betrapt: Math.min(S.betrapt || 0, 2), fx: [], ballon: [], vis: null, zit: 0, fase: 'spel', schoon: true, d7: {}, n4: null, wiek: null, wiek2: null }); S.dag = Math.max(7, S.dag); const k = keus(); for (const q of ['log_pand', 'log_ruil', 'log_sjaan_rivier', 'bel', 'molen']) delete k[q]; delete k.deken; ik.weg = false; hond.weg = false; ik.hoed = null; M.eruit('wekker'); D.manden?.opruimen?.(); w.zetKar?.(false); D.reis.open('akkers'); S.deur.molen = true; for (const id in wie) wie[id].hoed = wie[id].eigen;
     // Teun hoort op de akkers. Kwam hij nog niet voor, dan nu, met zijn eigen gezicht. In het dorp zie je hem vandaag niet
     if (!wie.teun) { const m = wie.teun = M.mens('teun', 'Molenaar Teun', { ...D.TEUN }, [1085, 468], [[1082, 470]], 0); S.mensen.push(m); } wie.teun.beeld.wie = wie.teun; wie.teun.wakker = true; };
+  // zinnen van Teun en Bol die na deze dagen niet meer kloppen
+  const gewoon = D.gewoon, OUD = { teun: [7, /^Ben jij Gloop\?|^Zonder brug geen meel/], bol: [8, /^Slaap jij een beetje/] }; D.gewoon = m => { const l = gewoon(m), q = OUD[m.id]; if (!q || M.vdag() < q[0]) return l; const u = l.filter(z => !q[1].test(z)); return u.length ? u : l; };
   M.d7klaar = schoon;
   D.sprong.d7 = () => { schoon(); M.wakker([['bol', 404, 358]], 560, 776); S.vdag = 7; naar('d7'); };
 })();

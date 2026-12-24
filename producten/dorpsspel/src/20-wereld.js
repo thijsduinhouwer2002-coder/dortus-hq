@@ -65,7 +65,7 @@ D.wereld = (() => {
   dingen.push({ c: T.bordomstandig(), x: 252, y: 255, voet: 277 }, { c: T.bordmaandag(), x: 887, y: 235, voet: 259 }); zet(T.bordaltijd(), 971, 426, { b: [38, 5] });
   zet(T.put(), 560, 412, { oy: 50, b: [40, 20] });
   zet(T.kraam('#e2553f'), 462, 428, { b: [56, 16] }); sloop(zet(T.kraam('#4c8fb0'), 652, 432, { b: [56, 16] }), 'de kraam', 652, 432);
-  [[505, 350], [616, 350], [502, 468], [606, 470], [300, 420], [838, 418], [500, 541], [452, 682]].forEach(([x, y], i) => { const d = zet(T.lantaarn(), x, y, { b: [6, 5] }), l = { x, y: y - 32, r: 62 }; lampen.push(l); if (i === 1 || i === 2) { l.uit = true; sloop(d, 'de lantaarn', x, y, l); } });
+  [[505, 350], [616, 350], [502, 468], [606, 470], [300, 420], [838, 418], [500, 541], [452, 682]].forEach(([x, y], i) => { const d = zet(T.lantaarn(), x, y, { b: [14, 9] }), l = { x, y: y - 32, r: 62 }; lampen.push(l); if (i === 1 || i === 2) { l.uit = true; sloop(d, 'de lantaarn', x, y, l); } });
   const los = (f, l, b) => l.forEach(([x, y], i) => zet(f(i), x, y, { b }));
   los(() => T.ton(), [[328, 342], [343, 348], [330, 330], [1006, 420]], [12, 7]);
   // de regenton van Truus kan weg, dus zijn schaduw zit niet in de grond
@@ -80,7 +80,8 @@ D.wereld = (() => {
     for (const [X, Y] of [[x0 - 3, y + 1], [x0 + b + 3, y + 1], [x0 - 3, y1 + 1], [x0 + b + 3, y1 + 1]]) zet(s.paal(), X, Y, { b: [6, 6] }); if (s === AKKERHEK) for (const X of [m - 15, m + 15]) zet(T.hekpaal(), X, y1 + 1, { b: [5, 5] }); return [m, y1]; };
   const hok = [88, 484, 112, 70], hokpoort = omheining(...hok, RENHEK); zet(T.scharrel(108, 66), 144, 553, { voet: 400, schaduw: false }); zet(T.nachthok(), 118, 534, { b: [44, 14] }); zet(T.voerbak(), 180, 506, { schaduw: false }); zet(T.waterbak(), 186, 540, { schaduw: false });
   zet(T.hol(), 1040, 268, { b: [44, 16] }); [[1000, 278, 0], [1080, 282, 1], [1066, 344, 0], [1004, 356, 1]].forEach(([x, y, q]) => { zet(T.zwam(q), x, y, { b: [12, 6] }); lampen.push({ x, y: y - 28, r: 46, koel: q ? [230, 130, 230] : [110, 200, 230] }); });
-  zet(T.hol(), 560, 752, { b: [44, 16] }); zet(T.prikbord(), 520, 318, { b: [24, 6] }); zet(T.oven(), 452, 338, { b: [26, 10] }); zet(T.aambeeld(), 690, 356, { b: [18, 8] });
+  zet(T.hol(), 560, 752, { b: [44, 16] }); zet(T.prikbord(), 520, 318, { b: [24, 6] }); zet(T.oven(), 452, 338, { b: [26, 10] }); muurtje(462, 330, 10, 13); // tussen de oven en de houtstapel paste Gloop net niet
+  zet(T.aambeeld(), 690, 356, { b: [18, 8] });
   zet(T.was(), 128, 456, { b: [58, 4] }); zet(T.ton(), 506, 664, { b: [12, 7] }); zet(T.ton(), 632, 664, { b: [12, 7] }); zet(T.bank(), 604, 670, { b: [30, 8] }); los(() => T.brievenbus(), [[264, 448], [866, 396], [490, 676]], [6, 4]);
   los(() => T.hooi(), [[62, 588], [84, 598]], [22, 10]); los(() => T.stronk(), [[1000, 560], [446, 716], [878, 168], [806, 176]], [16, 8]);
   // akkers met hek
