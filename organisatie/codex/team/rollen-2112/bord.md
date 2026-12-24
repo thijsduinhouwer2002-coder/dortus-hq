@@ -573,3 +573,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 24 dec 16:34 NL V38 klaar: 10 mails aan lijstenmakers voor 4 tot 7 jan (prive), V39 keurt (19:00). Gestart: V40, kopers voor 29 tot 31 dec (21:30).
 - 24 dec 16:41 NL Gestart: V41 (van antwoord naar verkoop: iedereen die ooit terugschreef, 20:30). V39 en V40 lopen.
 - 24 dec 16:54 NL V39 en V41 klaar. Lek: tussen ja en ophalen van de licentie; snel antwoord helpt. V42 keurt vervolgberichten (18:30); open belofte van 10 dec (w04) GEZIEN in mailbox, krijgt voorrang. w03 niet sturen (beantwoord op 7 dec, EU). V40 loopt.
+- 24 dec 17:12 NL V42 klaar en verwerkt. Weektegoed 44% GEZIEN op de projectpagina, reset wo 30 dec 21:00: nieuwe agents alleen als het echt nodig is, antwoorden gaat voor. V40 loopt nog.
