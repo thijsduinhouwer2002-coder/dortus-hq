@@ -14,8 +14,8 @@ s.paste(helft(a,610,600),(0,0)); s.paste(helft(b,640,600),(960,0)); ImageDraw.Dr
 tekst(s,'Your prop',480,990,88); tekst(s,'One click later',1440,990,88); bew(s,'2-kist-voor-na')
 if os.path.exists('film/wissel_0090.jpg'):
     s=Image.new('RGB',(1920,1080))
-    for k in range(6): s.paste(Image.open(f'film/wissel_{k*16+8:04d}.jpg').convert('RGB').crop((160,20,1120,560)).resize((640,360),Image.LANCZOS),(640*(k%3),360*(k//3)+(180 if False else 0)))
-    s=s.crop((0,0,1920,720)); t=Image.new('RGB',(1920,1080),(27,22,32)); t.paste(s,(0,0)); tekst(t,'One chest, six monsters',960,900,96); bew(t,'3-zes-varianten')
+    for k in range(6): s.paste(Image.open(f'film/wissel_{(8,24,40,62,72,88)[k]:04d}.jpg').convert('RGB').crop((128,0,1152,720)).resize((640,450),Image.LANCZOS),(640*(k%3),450*(k//3)))
+    ImageDraw.Draw(s).rectangle((0,900,1920,1080),fill=(27,22,32)); tekst(s,'One chest, six monsters',960,988,92); bew(s,'3-zes-varianten')
 t=Image.new('RGB',(1920,1080),(27,22,32))
 for k,n in enumerate(('Disguise','Wake','Idle','Hop','Chomp','Hurt','Hide','Death')):
     x,y=480*(k%4),(k//4)*420; t.paste(Image.open(f'still/c_{n}.jpg').convert('RGB').resize((480,360),Image.LANCZOS),(x,y)); tekst(t,n,x+240,y+388,40)
