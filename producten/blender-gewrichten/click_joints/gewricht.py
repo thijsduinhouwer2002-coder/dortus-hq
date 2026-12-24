@@ -267,6 +267,41 @@ def snij_kogel(hulp, werk, frame, maat, solver, groot):
     return deel_a, deel_b
 
 
+def snij_heel(hulp, werk, frame, maat, soort, solver, u):
+    """Snijdt en kijkt of er niets van het figuur verdwenen is. Zo ja: opnieuw met Exact, en als dat ook misgaat met
+    Self Intersection aan (8 tot 16 keer trager, daarom niet altijd). Geeft (deel A, deel B, solver, mm2 kwijt)."""
+    global EXACT_ZELF
+    pogingen = [(solver, EXACT_ZELF)]
+    if solver != "EXACT":
+        pogingen.append(("EXACT", False))
+    if not EXACT_ZELF:
+        pogingen.append(("EXACT", True))
+    voor, stand_zelf = {o.name for o in hulp.objects}, EXACT_ZELF
+    beste = None
+    try:
+        for methode, zelf in pogingen:
+            for ob in [o for o in hulp.objects if o.name not in voor and (beste is None or o not in beste[:2])]:
+                me = ob.data
+                bpy.data.objects.remove(ob)
+                if me is not None and me.users == 0:
+                    bpy.data.meshes.remove(me)
+            if beste is not None and een_lid.STAND.get("h") is not None:
+                een_lid.STAND["solver"], een_lid.STAND["bronnen"] = methode, {}
+            EXACT_ZELF = zelf
+            deel_a, deel_b = snij(hulp, werk, frame, maat, soort, methode)
+            if len(deel_a.data.vertices) == len(deel_b.data.vertices) == len(werk.data.vertices):
+                return deel_a, deel_b, methode, 0.0  # niets gesneden: daar heeft _plaats een eigen melding voor
+            weg = los_stuk.kwijt(hulp, werk, deel_a, deel_b, u)
+            dicht = all(is_gesloten(d.data)[0] for d in (deel_a, deel_b))
+            if beste is None or (dicht and weg < beste[3]):
+                beste = (deel_a, deel_b, methode, weg)
+            if weg <= los_stuk.KWIJT_MM2:
+                break
+        return beste
+    finally:
+        EXACT_ZELF = stand_zelf
+
+
 def verhuis(ob, naam, bron):
     for c in list(ob.users_collection):
         c.objects.unlink(ob)
@@ -477,7 +512,7 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
                 meld(self, {"WARNING"}, f"Too close to another joint (keep {nodig} mm apart).")
                 return {"CANCELLED"}
         try:
-            deel_a, deel_b = snij(hulp, werk, frame, maat, inst.soort, solver)
+            deel_a, deel_b, gegevens["cj_solver"], weg = snij_heel(hulp, werk, frame, maat, inst.soort, solver, u)
         finally:
             een_lid.reset()
         stap(3)
@@ -491,6 +526,10 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
             # 24 dec: de snijmethode deed niets, elk deel is nog het hele figuur. Nooit "Joint placed" zonder snede.
             ruim_op(hulp)
             meld(self, {"ERROR"}, NIET_GESNEDEN)
+            return {"CANCELLED"}
+        if weg > los_stuk.KWIJT_MM2:
+            ruim_op(hulp)
+            meld(self, {"WARNING"}, los_stuk.MELD_KWIJT)
             return {"CANCELLED"}
         # 23 dec: gesloten is niet genoeg. Geen brokken los van het figuur en geen kogel die in deel B vastzit.
         _, los = los_stuk.ruim(werk, deel_a, deel_b, u)

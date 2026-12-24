@@ -197,6 +197,36 @@ def alles():
         bpy.ops.wm.stl_export(filepath=zelf, export_selected_objects=True, apply_modifiers=True)
         stap("STL met Subdivision: driehoeken in de stand voor renderen", ons == os.path.getsize(zelf))
 
+    # Blender 4.2 en 4.4 lieten met Exact soms een stuk van het figuur weg; de delen waren wel dicht ("Good fit").
+    def hoogte():
+        return [round(max(v.co.z for v in x.data.vertices), 1) for x in bpy.data.objects if x.get("cj_deel") == "B"]
+
+    echt, keer = g.snij, [0, 0]  # [aantal sneden, aantal dat een stuk kwijtraakt]
+
+    def kapot(*args):
+        deel_a, deel_b = echt(*args)
+        keer[0] += 1
+        if keer[0] <= keer[1]:
+            for v in deel_b.data.vertices:
+                v.co.z = min(v.co.z, 40.0) if v.co.z > 45 else v.co.z
+        return deel_a, deel_b
+    g.snij = kapot
+    try:
+        # Self Intersection geeft op dit figuur open randen in 4.2: dan is niets snijden ook goed.
+        mag = ([50.0],) if nieuw else ([50.0], [])
+        for stuk, tekst, klopt in ((1, "stuk weg bij de eerste snede: opnieuw gesneden, geen half figuur", mag),
+                                   (99, "stuk steeds weg: niets gesneden, geen Good fit", ([],))):
+            for x in [x for x in bpy.data.objects if x.get("cj_deel")]:
+                bpy.data.objects.remove(x)
+            o.hide_set(False)
+            kies(o)
+            keer[:] = 0, stuk
+            bpy.ops.click_joints.plaats()
+            stap(tekst, hoogte() in klopt and keer[0] > 1)
+    finally:
+        g.snij = echt
+    stap("na de extra pogingen staat Self Intersection weer uit", g.EXACT_ZELF is False)
+
 
 def dicht_van(o):
     kies(o)

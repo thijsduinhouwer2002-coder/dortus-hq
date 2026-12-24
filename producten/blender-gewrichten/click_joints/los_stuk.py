@@ -130,3 +130,59 @@ def kogel_in_b(bvh_b, centrum, r, as_, u):
         if plek is not None and afstand > 0.02 * u and (p - plek).dot(normaal) < 0:
             return True
     return False
+
+
+MELD_KWIJT = ("Part of the model would disappear with a cut here, so nothing was cut. Try a spot a little further along "
+              "the limb, or click Make watertight first.")
+KWIJT_MM2 = 15.0  # zoveel oppervlak mag er ongemerkt weg
+KWIJT_MM = 0.5    # zo ver mag het figuur van de delen liggen: Pro haalt dunne snippers op de rand van de snede weg
+
+
+def _in_vorm(bvh, p, marge):
+    """True als p in de vorm ligt, of minder dan marge erbuiten."""
+    plek, normaal, _i, afstand = bvh.find_nearest(p)
+    return plek is not None and (afstand <= marge or (p - plek).dot(normaal) < 0)
+
+
+def _bvh(ob):
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    uit = BVHTree.FromBMesh(bm)
+    bm.free()
+    return uit
+
+
+def kwijt(hulp, werk, deel_a, deel_b, u, n=4000):
+    """Oppervlak van het figuur (mm2) dat in geen van beide delen zit en ook niet door de snijvormen hoort te gaan.
+
+    24 dec: Exact zonder Self Intersection liet in Blender 4.2 en 4.4 soms het grootste deel van een figuur weg, met
+    "Good fit" (vis: 81 procent). De delen waren gesloten, dus daar viel het niet op."""
+    me = werk.data
+    me.calc_loop_triangles()
+    p = np.empty(len(me.vertices) * 3)
+    me.vertices.foreach_get("co", p)
+    t = np.empty(len(me.loop_triangles) * 3, dtype=np.int32)
+    me.loop_triangles.foreach_get("vertices", t)
+    q = p.reshape(-1, 3)[t.reshape(-1, 3)]
+    opp = np.linalg.norm(np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]), axis=1) / 2
+    totaal = float(opp.sum())
+    if totaal <= 0:
+        return 0.0
+    toeval = np.random.default_rng(1)
+    k = np.minimum(np.searchsorted(np.cumsum(opp), toeval.random(n) * totaal), len(opp) - 1)
+    r1, r2 = np.sqrt(toeval.random((n, 1))), toeval.random((n, 1))
+    punten = (1 - r1) * q[k, 0] + r1 * (1 - r2) * q[k, 1] + r1 * r2 * q[k, 2]
+    delen = [_bvh(deel_a), _bvh(deel_b)]
+    vormen = {o.name.split(".")[0]: o for o in hulp.objects}
+    van_a = [_bvh(vormen[x]) for x in ("cj_boven", "cj_naad_a") if x in vormen]
+    van_b = [_bvh(vormen[x]) for x in ("cj_snij_b" if "cj_snij_b" in vormen else "cj_onder", "cj_snijvorm", "cj_gat")
+             if x in vormen]
+    weg = 0
+    for co in punten:
+        co = Vector(co)
+        if any(_in_vorm(b, co, KWIJT_MM * u) for b in delen):
+            continue
+        if any(_in_vorm(b, co, 0.1 * u) for b in van_a) and any(_in_vorm(b, co, 0.1 * u) for b in van_b):
+            continue  # de spleet en de kom horen weg
+        weg += 1
+    return weg / n * totaal / u ** 2 if weg >= 3 else 0.0
