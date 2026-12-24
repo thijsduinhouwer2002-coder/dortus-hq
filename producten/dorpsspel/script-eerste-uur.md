@@ -1,6 +1,6 @@
 # Script van het eerste uur
 
-> **Let op:** het verhaal hierin is verouderd. Het nieuwe voorstel staat in [het nieuwe verhaal, kort](verhaal-kort.md). Zodra dat akkoord is, wordt dit bestand omgewerkt. De regels voor de hoeden en de buik blijven.
+> **Let op:** het verhaal hierin is verouderd. Het nieuwe voorstel staat in [het nieuwe verhaal, kort](verhaal-kort.md). Zodra dat akkoord is, wordt dit bestand omgewerkt. Ook de hoedenregels zijn anders geworden. De buik blijft.
 
 Tweede versie, 24 december 2026. Hoort bij het [plan](plan.md). De minuten zijn een gok, dat meten we als iemand het speelt.
 
