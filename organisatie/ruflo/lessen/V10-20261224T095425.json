@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V10-20261224T095425",
+   "namespace": "dortus",
+   "value": "Joint-check vertalen: pagina.js leest window.JOINT_CHECK_TEXT, vertaling in teksten.js; test-ja.js vergelijkt oude en nieuwe Engelse uitvoer; site-kopie met git clone --shared --no-checkout plus read-tree is licht",
+   "tags": [
+    "V10"
+   ],
+   "createdAt": 1798106066251,
+   "updatedAt": 1798106066251
+  }
+ ]
+}

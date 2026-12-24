@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-V13-20261224T100213",
+   "namespace": "dortus",
+   "value": "Japanse vertaling keuren: leg Blender in de eerste alinea uit en vertaal 'does the whole figure' als alles in een klik, met erbij dat lastige plekken worden overgeslagen",
+   "tags": [
+    "V13"
+   ],
+   "createdAt": 1798106535310,
+   "updatedAt": 1798106535310
+  }
+ ]
+}

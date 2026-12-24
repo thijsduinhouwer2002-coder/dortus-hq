@@ -1,0 +1,21 @@
+【リリース情報】VRoidアバターを可動フィギュアにするとき、どこに関節が入りそうかをブラウザで調べられる無料ページを公開
+
+MoguLive編集部 御中
+
+オランダのDortusのThijsです。12月14日は「Click Joints Pro」をご紹介いただき、ありがとうございました。今回は、無料のWebページのお知らせです。
+
+VRoid Studioで作ったアバター（.vrm）をドロップすると、3Dプリント用の可動フィギュアにするとき、首・肩・ひじ・股関節・ひざの9か所のうち、どこに関節が入りそうかを表示します。入りにくいところは、理由もわかります。VRoid Studioで衣装を替えて書き出し直せば、結果を比べられます。
+
+高さ30cmのVRoidキャラクター10体で比べたところ、90か所中79か所で、有料のBlenderアドオン「Click Joints Pro」の実際の結果と一致しました。あくまで目安です。
+
+■概要
+開発：Dortus
+公開日：2026年12月24日
+利用料：無料（登録不要）
+利用環境：Webブラウザ（日本語対応、Blender不要）
+ファイル：アップロードされず、お使いの端末内で処理
+URL：https://dortus.com/ja/click-joints/joint-check/?utm_source=mogulive-check&utm_medium=nieuws&utm_campaign=check-ja
+画像（3Dレンダー。実物の写真ではありません。記事でご自由にお使いください）：https://dortus.com/ja/click-joints/joint-check/og.jpg
+
+どうぞよろしくお願いいたします。
+Thijs（Dortus）
