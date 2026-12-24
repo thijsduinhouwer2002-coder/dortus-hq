@@ -10,9 +10,10 @@ import bmesh
 import bpy
 import numpy as np
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 from mathutils.kdtree import KDTree
 
-from . import hardware, route as rt, shell
+from . import hardware, nodes, route as rt, shell
 
 ROWS, SIDES = 72, 33
 SPAN = 1.75          # how far it goes sideways, in half widths of the opening
@@ -54,6 +55,90 @@ def fill_gaps(a):
         mean = np.where(ok, near, 0).sum(0) / np.maximum(count, 1)
         a = np.where(gone & (count > 0), mean, a)
     return np.where(np.isfinite(a), a, 0.0)
+
+
+def keep_hidden(context, new, inner, route, look, med):
+    """Beside the opening the body has to stay under the skin, whatever the skin does while it slides aside.
+
+    Looks at the real result at a few positions of the slider. What sticks out is pressed in, or left out.
+    """
+    mod = nodes.modifier(new)
+    was, bent = nodes.read(mod, "Open"), [m for m in new.modifiers if m != mod and m.show_viewport]
+    me = inner.data
+    co = np.empty(len(me.vertices) * 3)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    f = rt.field(route, co)
+    half = f["half"] * look["width"]
+    ends = shell.taper(f["s"], route.length, max(look["taper"] * route.length, 1e-9), look["ends"] == "OPEN")
+    vee, trees = float(nodes.read(mod, "V Length")), []
+    spread = min(1.0, float(nodes.read(mod, "Spread")))
+    try:
+        for m in bent:
+            m.show_viewport = False
+        for stand in (0.0, 0.3, 0.6, 1.0):
+            nodes.put(mod, "Open", stand)
+            new.update_tag()
+            context.view_layer.update()
+            ev = new.evaluated_get(context.evaluated_depsgraph_get())
+            skin = ev.to_mesh()
+            p, first = np.empty(len(skin.vertices) * 3), np.empty(len(skin.polygons), np.int32)
+            corner = np.empty(len(skin.loops), np.int32)
+            skin.vertices.foreach_get("co", p)
+            skin.polygons.foreach_get("loop_start", first)
+            skin.loops.foreach_get("vertex_index", corner)
+            ev.to_mesh_clear()
+            p = p.reshape(-1, 3)
+            _w, dist = rt.nearest(route, p)
+            near = np.minimum.reduceat(dist[corner], first) < 3.2 * float(route.half.max()) * look["width"]
+            stop = np.append(first[1:], len(corner))
+            faces = [corner[a:b].tolist() for a, b in zip(first[near], stop[near])]
+            g = np.clip((stand * route.length - f["s"]) / max(vee, 1e-9), 0, 1)
+            edge = half * ends * g * g * (3 - 2 * g) * spread
+            trees.append((BVHTree.FromPolygons(p.tolist(), faces), np.abs(f["d"]) > edge * 1.12 + look["size"] * 1.0))
+    finally:
+        for m in bent:
+            m.show_viewport = True
+        nodes.put(mod, "Open", was)
+        new.update_tag()
+        context.view_layer.update()
+
+    def sticks_out(ids):
+        out = []
+        for i in ids:
+            for tree, covered in trees:
+                # three rays close together, one alone can slip through a seam
+                if covered[i] and all(tree.ray_cast(Vector(co[i] + f["n"][i] * med * 0.002 + f["t"][i] * x * med
+                                                           + f["b"][i] * x * 0.6 * med), Vector(f["n"][i]),
+                                                    med * 2.5)[0] is None for x in (0.0, 0.013, -0.017)):
+                    out.append(i)
+                    break
+        return out
+
+    pairs = np.empty(len(me.edges) * 2, np.int32)
+    me.edges.foreach_get("vertices", pairs)
+    pairs = pairs.reshape(-1, 2)
+    bad = sticks_out(range(len(co)))
+    for _ in range(6):
+        if not bad:
+            break
+        push = np.zeros(len(co))
+        push[bad] = 0.15 * med
+        push = shell.soften(push.copy(), push, pairs, 14)
+        co -= f["n"] * push[:, None]
+        bad = sticks_out(range(len(co)))
+    if inner.data.shape_keys is None:
+        me.vertices.foreach_set("co", co.ravel())
+    if bad:
+        # only at the outer rim, a hole in the middle would be worse
+        rim = [i for i in bad if abs(f["d"][i]) > 0.9 * half[i] or abs(f["along"][i]) > 0.05 * half[i]]
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        bm.verts.ensure_lookup_table()
+        bmesh.ops.delete(bm, geom=[bm.verts[i] for i in rim], context="VERTS")
+        bm.to_mesh(me)
+        bm.free()
+    me.update()
 
 
 def even_weights(bm, verts, shape):
@@ -109,7 +194,7 @@ def make(mesh, bvh, route, look, med, name, thin=False):
         if behind[0] is None:
             continue
         room[i] = behind[3]
-        if behind[3] < 0.45 * med and not thin:
+        if behind[3] < 0.9 * med and not thin:
             # a thin wall with space behind it: the body goes behind the wall
             more = bvh.ray_cast(behind[0] + way * near * 0.05, way, 4 * med)
             if more[0] is not None and more[3] > 0.5 * med:
@@ -130,18 +215,16 @@ def make(mesh, bvh, route, look, med, name, thin=False):
     level = np.minimum(level, blur(ground, 2) + gap * 0.3)
     # not out of the back of something thin
     most = np.where(np.isfinite(room), room * (0.35 if thin else 0.55), np.inf)
-    most = blur(lowest(lowest(np.minimum(most, 4 * med), 3, 0), 2, 1), 5)
+    most = np.minimum(most, 4 * med)
+    # a button or an eye that sticks through the skin is not a thin place: only wide thin places count
+    most = -lowest(lowest(-most, 5, 0), 3, 1)
+    most = blur(lowest(lowest(most, 7, 0), 4, 1), 6)
     deep = np.minimum(deep, np.maximum(most, near * 0.4))
+    if thin:
+        deep = deep + np.clip((np.abs(D) - 0.8) / 0.5, 0, 1) ** 2 * 0.3 * med
     height = level - deep
     new = co + n * height.ravel()[:, None]
-    use = seen.copy()
-    # beside the opening, a point that is outside the model would show: leave it out
-    aside = (np.abs(D) > 1.05) | (np.abs(extra)[:, None] > 0)
-    for k in np.nonzero(aside.ravel())[0]:
-        spot, normal, _i, _d = bvh.find_nearest(Vector(new[k]))
-        if spot is not None and (Vector(new[k]) - spot).dot(normal) > -near * 0.1:
-            use.ravel()[k] = False
-    use |= ~aside
+    use = np.ones(shape, bool)                   # what would show beside the opening is caught in keep_hidden
     if thin:
         use = seen & (np.abs(D) < 1.3) & (np.abs(extra)[:, None] < 0.3 * past)
     bm = bmesh.new()

@@ -155,6 +155,32 @@ def slit(bm, route, width):
     return len(seam)
 
 
+def hollow_out(bm, route, bvh, width):
+    """Take away what hides right behind the skin where the opening comes: a second layer, a loose part.
+
+    The faces are small here already, so a part that also shows elsewhere keeps the piece that shows.
+    """
+    faces = list(bm.faces)
+    centre = np.array([fc.calc_center_median() for fc in faces]).reshape(-1, 3)
+    f = rt.field(route, centre)
+    half = f["half"] * width
+    maybe = (np.abs(f["d"]) < half * 1.2) & (np.abs(f["along"]) < half * 0.1) & (f["h"] < half) & (f["h"] > -1.6 * half)
+    gone = []
+    for i in np.nonzero(maybe)[0]:
+        far = float(half[i])
+        hit = bvh.ray_cast(Vector(centre[i] + f["n"][i] * far * 2.5), Vector(-f["n"][i]), far * 2.5)
+        if hit[0] is not None and hit[3] < far * 2.46:
+            gone.append(faces[i])
+    if gone and len(gone) < len(faces):
+        bmesh.ops.delete(bm, geom=gone, context="FACES")
+        # new points would land in the holes this leaves in the list, and the notes per point go by order
+        temp = bpy.data.meshes.new("Zipper Temp")
+        bm.to_mesh(temp)
+        bm.clear()
+        bm.from_mesh(temp)
+        bpy.data.meshes.remove(temp)
+
+
 def build(source, route, look, name, bvh):
     """Mesh with fabric, lining, tape, tooth points and the slider path.
 
@@ -327,6 +353,8 @@ def fabric(bm, source, route, look, bvh, parts, lining_slot):
     if not slit(bm, route, width):
         raise rt.RouteError("The zipper line does not touch the surface. Draw it again, a bit longer")
 
+    if look["inside"] != "NONE":
+        hollow_out(bm, route, bvh, width)
     bm.normal_update()
     bm.faces.index_update()
     bm.verts.index_update()
@@ -380,6 +408,9 @@ def fabric(bm, source, route, look, bvh, parts, lining_slot):
     # with nothing inside you look at the back of the model: then line all of it
     whole = look["inside"] == "NONE" and len(bm.faces) < 300000
     # models for printing have an inner wall that looks the other way: that needs no lining
+    if not whole:
+        # farther away nobody sees it, and in a sharp fold such as an armpit it would come out
+        moving &= (np.abs(f["d"]) < 1.7 * f["half"] * width) & (np.abs(f["along"]) < f["half"])
     inner = moving & ((normal * f["n"]).sum(1) < -0.2)
     below = [fc for fc in bm.faces if whole or
              any(moving[v.index] for v in fc.verts) and not all(inner[v.index] for v in fc.verts)]

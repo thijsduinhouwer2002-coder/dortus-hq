@@ -559,6 +559,7 @@ def zip_up(context, obj, look=None, line=None):
         if look["inside"] in {"COPY", "THIN"}:
             inner = filling.make(core, core_bvh, route, look, med, obj.name + " Inside", look["inside"] == "THIN")
             if inner is not None:
+                filling.keep_hidden(context, new, inner, route, look, med)
                 inner.location = place
                 bend_along(obj, inner)
                 keys_along(inner, keys)

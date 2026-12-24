@@ -19,7 +19,7 @@ TOP = 0.42
 ANGLES = ((0, 1.0), (15, 0.9), (-15, 0.9), (32, 0.78), (-32, 0.78), (50, 0.72), (-50, 0.72), (70, 0.82), (-70, 0.82),
           (90, 0.92))
 NAMED = {"FRONT": 0, "RIGHT": 90, "BACK": 180, "LEFT": -90, "SIDE": 90}
-ENOUGH = 0.035       # a line that is worth less is not good enough
+ENOUGH = 0.004       # a line that is worth less is not good enough
 CLEAN = 0.93         # a line over creases counts this much
 
 
@@ -88,7 +88,7 @@ def obstacles(depth, face, cell):
     return hard, hard | (crease > 1.1) | (face < 0.3)
 
 
-def lines(far, cell, tall, facing=False):
+def lines(far, cell, tall, facing=False, upright=False):
     """Good straight stretches in one picture: (value, middle row and column, direction, from, to, half width)."""
     ny, nx = far.shape
     found = []
@@ -123,8 +123,11 @@ def lines(far, cell, tall, facing=False):
                     high = middle[0] / (ny / 2)
                     if tall:                              # belly before face
                         low = (at[0] + min(go[0] * t[i], go[0] * t[j]) - mid[0]) / (ny / 2)
-                        value *= max(0.2, 1 - 0.45 * max(0.0, high - 0.1) - 1.6 * max(0.0, -high - 0.06)
+                        value *= max(0.2, 1 - 0.9 * max(0.0, high - 0.1) - 1.6 * max(0.0, -high - 0.06)
                                      - 0.5 * max(0.0, -low - 0.5))
+                    elif facing or upright:               # an animal: the body before a leg
+                        low = (at[0] + min(go[0] * t[i], go[0] * t[j]) - mid[0]) / (ny / 2)
+                        value *= max(0.2, 1 - 0.8 * max(0.0, -high - 0.05) - 0.8 * max(0.0, -low - 0.45))
                     found.append((value * cell, tuple(at), tuple(go), t[i], t[j], need * cell))
     return found
 
@@ -140,11 +143,40 @@ def thin(bvh, route):
     return few / len(spots)
 
 
+def apart(found, count):
+    """The best lines that are really different from each other."""
+    out = []
+    for x in sorted(found, key=lambda x: -x[0]):
+        ends = np.array(x[1])[None] + np.array(x[2])[None] * np.array([[x[3]], [x[4]]])
+        long = x[4] - x[3]
+        if all(max(np.linalg.norm(ends - e, axis=1).max(), np.linalg.norm(ends[::-1] - e, axis=1).max()) > 0.3 * long
+               and np.linalg.norm(ends - e, axis=1).max() > 0.3 * long for e in out):
+            out.append(ends)
+            yield x
+        if len(out) >= count:
+            break
+
+
 def wobble(route):
     """How much the line goes in and out, such as over a nose and a neck, in radians. One even bend is fine."""
     fwd = route.fwd[::6]
     turn = (np.diff(fwd, axis=0) * route.n[::6][:-1]).sum(1)
     return float(np.minimum(turn[turn > 0].sum(), -turn[turn < 0].sum())) * 2
+
+
+def rough(bvh, route):
+    """How far the skin beside the line is from a smooth round shape, in half widths: folds, a face, a joint."""
+    off = []
+    for i in range(12, len(route.p) - 11, 18):
+        half = float(route.half[i])
+        d = np.linspace(-1.2, 1.2, 9)
+        low = []
+        for x in d:
+            hit = bvh.ray_cast(Vector(route.p[i] + route.b[i] * x * half + route.n[i] * half), Vector(-route.n[i]), half * 3)
+            low.append(half - hit[3] if hit[0] is not None else -2 * half)
+        low = np.array(low) / half
+        off.append(np.abs(low - np.polyval(np.polyfit(d, low, 2), d)).max())
+    return float(np.mean(off))
 
 
 def open_view(bvh, route, diag):
@@ -169,12 +201,12 @@ def best(bvh, lo, hi, view, first, width=1.0, part=None, tell=False):
         depth, face, cell, x0, y0, near = picture(bvh, corners, look, right, up)
         hard, soft = obstacles(depth, face, cell)
         for bad, factor in ((soft, 1.0), (hard, CLEAN)):
-            got = sorted(lines(clearance(bad), cell, tall and up[2] > 0.5, up[2] > 0.5 and abs(look[0]) < 0.9), key=lambda x: -x[0])[:4]
+            got = apart(lines(clearance(bad), cell, tall and up[2] > 0.5, up[2] > 0.5 and abs(look[0]) < 0.9, up[2] > 0.5), 7)
             todo += [(v * worth * factor / diag, at, go, i, j, w, look, right, up, cell, x0, y0, near)
                      for v, at, go, i, j, w in got]
     todo.sort(key=lambda x: -x[0])
     top, most = None, 0.0
-    for v, at, go, i, j, _w, look, right, up, cell, x0, y0, near in todo[:14]:
+    for v, at, go, i, j, _w, look, right, up, cell, x0, y0, near in todo[:60]:
         if v <= most:
             break
         p, n, own = [], [], []
@@ -196,17 +228,19 @@ def best(bvh, lo, hi, view, first, width=1.0, part=None, tell=False):
         off = np.linalg.norm(route.p - rt.resample(p, len(route.p)), axis=1).max()
         v *= (1 - 0.5 * thin(bvh, route)) * (0.2 + 0.8 * open_view(bvh, route, diag)) * (0.6 if off > 0.06 * diag else 1.0)
         wob = wobble(route)
-        v *= 1 - 0.55 * min(1.0, max(0.0, wob - 0.25) / 1.2)
+        v *= 1 - 0.72 * min(1.0, max(0.0, wob - 0.25) / 1.4)
         # nobody looks from below
         v *= 1 - min(0.8, 1.3 * max(0.0, -float(route.n[:, 2].mean()) - 0.15))
+        v *= min(1.0, route.length / (0.28 * diag)) ** 0.6
         # from one loose part to the next there is a gap or a step
         other = 1 - max(own.count(k) for k in set(own)) / len(own)
-        v *= 1.0 if other < 0.02 else 0.7
+        v *= 1.0 if other < 0.02 else 0.5
+        v *= 1 - min(0.8, 3.0 * max(0.0, rough(bvh, route) - 0.01))
         # what comes out in the end has to be big enough to see
         v *= min(1.0, float(np.median(route.half)) / max(0.10 * route.length, 1e-12)) ** 0.5
         if tell:
-            print("%.3f" % v, look.round(1), "from", round(_w / diag, 3), "long %.2f half %.3f wobble %.2f thin %.2f open %.2f off %.3f other %.2f" % (
-                route.length / diag, float(np.median(route.half)) / diag, wob, thin(bvh, route), open_view(bvh, route, diag), off / diag, other))
+            print("%.3f" % v, look.round(1), "from", round(_w / diag, 3), "long %.2f half %.3f wobble %.2f thin %.2f open %.2f off %.3f other %.2f rough %.2f" % (
+                route.length / diag, float(np.median(route.half)) / diag, wob, thin(bvh, route), open_view(bvh, route, diag), off / diag, other, rough(bvh, route)))
         if v > most:
             half = route.half
             if abs(p[-1] - p[0])[2] < 0.5 * np.linalg.norm(p[-1] - p[0]) and half[:80].mean() < 0.7 * half[-80:].mean():
