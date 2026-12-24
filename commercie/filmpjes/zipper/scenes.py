@@ -12,7 +12,7 @@ def banaan():
     ob = FR.banaan()
     t = time.time()
     n, mod = Z.rits(ob, dict(inside="COPY", inside_color=(.93, .70, .33, 1), teeth="METAL", metal="GOLD", slider="TAB",
-                            tape_color=(.02, .02, .025, 1), lining_color=(.90, .70, .30, 1), scale=WAARDE.get("scale", .9), width=WAARDE.get("width", 1.0)))
+                            tape_color=(.02, .02, .025, 1), lining_color=(.90, .70, .30, 1), scale=WAARDE.get("scale", 1.2), width=WAARDE.get("width", 1.0)))
     print("REKENTIJD", time.time() - t, len(ob.data.polygons), flush=True)
     cam = Z.studio((.20, .50, .66), (0, -9, .5), (0, 0, 0), 60, min(v.co.z for v in ob.data.vertices) - .01)
     for o in bpy.data.objects:

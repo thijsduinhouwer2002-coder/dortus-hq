@@ -1,0 +1,31 @@
+name: Blinde test YouTube-plaatje rits
+# Draait alleen op de filmtak. Het eigen plaatje komt uit een conceptrelease, de uitslag staat in het log. Niets gaat naar main.
+on:
+  push:
+    branches: [claude/project-thread-cvskac]
+    paths: ["commercie/filmpjes/zipper/blind.json"]
+permissions:
+  contents: write                                                    # nodig om een conceptrelease te lezen
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install -q pillow
+      - name: Test
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+        run: |
+          mkdir -p /tmp/b && gh release download zipper-blind -R "$GITHUB_REPOSITORY" -D /tmp/b -p '*.jpg'
+          for v in cxujjtRyvmU DOpISxiWGnc QXTOoAUUZp4; do           # grootste plaatje dat bestaat, daarna alles even groot
+            for m in maxresdefault hq720 mqdefault; do curl -fsS -o /tmp/b/$v.jpg https://i.ytimg.com/vi/$v/$m.jpg && echo "$v $m" && break; done
+          done
+          python3 -c "
+          import glob; from PIL import Image
+          for f in glob.glob('/tmp/b/*.jpg'): Image.open(f).convert('RGB').resize((640,360), Image.LANCZOS).save(f, quality=92)"
+          rc=0; python3 organisatie/blindtest/blindtest.py commercie/filmpjes/zipper/blind.json /tmp/uitslag.md || rc=$?
+          echo "rc $rc"
+          [ "$rc" != 2 ]

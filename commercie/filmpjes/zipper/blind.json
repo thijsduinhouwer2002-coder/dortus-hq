@@ -1,0 +1,24 @@
+{
+ "titel": "YouTube-plaatje Zipper Anything tegen drie YouTube-video's over een rits in Blender",
+ "rol": "You make 3D art in Blender as a hobby. You want to put a zipper on one of your models. You searched YouTube for 'blender zipper' and see these four thumbnails, small, in the results. Which video would you click first?",
+ "ons": [
+  {
+   "naam": "banaan half open met rits",
+   "url": "file:///tmp/b/plaatje.jpg"
+  }
+ ],
+ "concurrenten": [
+  {
+   "naam": "Blender Zipper Generator: Instructional Video (YouTube, 6.276 keer bekeken op 24 dec)",
+   "url": "file:///tmp/b/cxujjtRyvmU.jpg"
+  },
+  {
+   "naam": "How to Create A Zipper Rig in Blender 2.80 (YouTube, 28.125 keer bekeken)",
+   "url": "file:///tmp/b/DOpISxiWGnc.jpg"
+  },
+  {
+   "naam": "ZIPPERS in Blender are EASY! (YouTube, 15.547 keer bekeken)",
+   "url": "file:///tmp/b/QXTOoAUUZp4.jpg"
+  }
+ ]
+}
