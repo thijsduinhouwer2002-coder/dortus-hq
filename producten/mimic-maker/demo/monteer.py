@@ -8,7 +8,7 @@ SCENES=[('kist',140),('groep',216),('wissel',96),('zijkant',90),('slot',96)]
 T=[('kist',4,40,'Just a chest?',78,640),('kist',84,138,'It bites.',88,640),
    ('groep',4,60,'Your own props',74,640),('groep',72,214,'One click. Now they bite.',74,640),
    ('wissel',2,94,'Make each one different',74,640),('zijkant',2,88,'8 moves. Saves as GLB or FBX',70,640),
-   ('slot',30,999,NAAM,118,560),('slot',36,999,'for Blender',56,650)]
+   ('slot',30,999,NAAM,118,120),('slot',36,999,'for Blender',56,212)]
 W,H=1280,720
 def laag(t,s,y):
     im=Image.new('RGBA',(W,H)); ImageDraw.Draw(im).text((W//2,y),t,font=F(s),fill='white',anchor='mm',stroke_width=max(2,s//13),stroke_fill=(20,14,24)); b=im.getbbox(); return im.crop(b),b[:2]

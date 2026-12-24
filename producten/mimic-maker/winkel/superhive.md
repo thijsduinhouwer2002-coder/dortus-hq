@@ -57,7 +57,7 @@ The code is GPL-3.0-or-later. What you make with it is yours, also for paid work
 **Does it work with my own models?** Yes, meshes with some volume. Parts can be loose, open or overlapping. A lid that is parented to the chest comes along by itself. If your prop is made of loose objects, select them and switch on Selection Is One Prop.
 **Can I sell games or models I make with it?** Yes. What you make is yours, as long as you had the rights to the prop.
 **Can I edit the mimic afterwards?** Yes. It is a normal mesh on a normal skeleton. Turn off Update While I Drag first, so a slider doesn't build it again.
-**Was AI used?** Yes, the code was written with the help of AI. The pictures and the film are real renders from Blender and a real recording from Godot, not AI images.
+**Was AI used?** Yes, the code and the text on this page were written with the help of AI. The pictures and the film are real renders from Blender and a real recording from Godot, not AI images.
 **Can I add my own animations?** Yes, the bones have plain names like jaw, tongue_1 and eye_1.
 **Which Blender do I need?** 4.2 or newer. Tested in 4.2, 4.5, 5.2 and 5.3.
 
