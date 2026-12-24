@@ -129,10 +129,10 @@ for n in namen:
 # STL-controle en de ontbrekende vroid-toets); daarna op verzoek van de hoofdchat afgewerkt: 0 open randen in de kit-STL's,
 # toetsen_vroid_haar 9 van 9 (proef/2026-12-16-watertight/). Gratis uitgave pas na besluit van de hoofdchat.
 # Opnieuw 23 dec (gratis 0.1.16, nog niet uitgebracht): wegwijs.py erbij (korte tips voor een eigen model), paneel.py toont ze,
-# gesloten.py telt losse stukken bij Check mesh en noemt de kopie "_watertight", gewricht.py onthoudt alleen of er gesneden is.
+# gesloten.py noemt de kopie "_watertight", gewricht.py onthoudt alleen of er gesneden is.
 # Keuring in de pull request van 23 dec (gratis-naar-pro-2312). Nergens de betaalde versie.
-# 24 dec: gewricht.py en wegwijs.py: na een geweigerde snede telt Place joint de losse stukken, zodat Join into one verschijnt (apart gekeurd).
-# 24 dec, na de keuring van PR 1269: wegwijs.py telt de binnenwand van een hol model niet meer als los stuk.
+# 24 dec, na keuring D84 en E15: het tellen van losse stukken is er weer uit (dat doet in_elkaar uit PR 1276), net als de tip over
+# Exploded view; geen kubustip naast het voorbeeldfiguur. Over van deze wijziging in gesloten.py: alleen de naam "_watertight".
 GEKEURD = {
     "__init__.py": "2948cf491efbd565f52a490a56de2a270e3fc01497c62c695885cc3e6151d699",
     "cursor_lid.py": "9c5586fab2b0a0753eaec33d5b9903904ad6c584ae1f2794b6df756dcf0f25cd",
@@ -141,21 +141,21 @@ GEKEURD = {
     "drie_mf.py": "2cf1603e681bb5c4d1fb9a3f6fb46d73b7c264800ee6adf566a65d0f73f4f1f3",
     "eigenschappen.py": "21f4025730aa40ce5037e892961bab76f0784716661625674541e049c3bdb89b",
     "exporteer.py": "54784f75634f87f3ccada9dfda4dcbd3aecc20ea7b3517dc748c0672479b0433",
-    "gesloten.py": "948045eb1cb9dc47d3a40043611378c603f8eb5ee4e8add3359fcd52dd8c9bb3",
+    "gesloten.py": "76fcf1aeb74f3b575d2a06d45fb6e329357e3fa163f2161e34d5cfcbfc743663",
     "een_lid.py": "c22cd99e23a8e1de933132bbb5c965ec579cb131684573740f4c56c877f9c91c",
-    "gewricht.py": "cd2e4ece8a2e95f0bc50c89cacc3e47af6f3b580f79102b6c8193887f8ed353e",
+    "gewricht.py": "d31a5c6d63a33e14ef19daaffa1c1378506e76ef1bc4a02416b71e22f3b71e3d",
     "gradenboog.py": "159a503b3621da1073c8c29ee026454c9146a9b46a90d0028fec97096612e251",
     "kleur.py": "9f98ca165bfbe06d5c5737185bd4eee973accb8818563dbec0c794c2e5c9e1c4",
     "maat.py": "4193f0e1149b8bc25d0d7322fa9b93aab90535bf2a603e4784126e3b2b1f0806",
     "meld.py": "3ee6859ec72152e14178b9f9560302a10fa1a841d9aab7deb1b92b08ca5dfd3c",
-    "paneel.py": "1a48e699e8ec343224cea4196cf1adeb94a0d0f4ef6d072ec03cd82624ef2bae",
+    "paneel.py": "518265b1822f4ae73360cb75a4b3cf5f1a49fb767f7ef5c8d11f8b090ac50fa6",
     "passing.py": "184a3265a7c5a4925f8c9bcd88727ef735df6fcb2e2ef4f88445898666675671",
     "schaal.py": "646124d04f8b043d02e27f1b3084c6ee8f204e5e785823d7a31d1e002613cdbe",
     "uit_elkaar.py": "164a8308dc78c10bfb03def8da4f1d6e03ec3577b03fb671a42933a619a142ea",
     "voorbeeld.py": "556d56a5b799312d727b53a416968e7a13126592b694e8b0dff2e2e5af88d12e",
     "vormen.py": "03575cd00fad6b14044a87d132fca53e4c34b045afc9cc77ba993030bb1b8af6",
     "waaier.py": "a08c0456fdfe5077f866a3652fb4d0608f6db9c3565963d41c10917d9a380c77",
-    "wegwijs.py": "19da96acba37ab9fc7b52e7806e0bcbe395fc92e6092cf4280c64acf561f8ccf",
+    "wegwijs.py": "9c902f9790b59af0c98da286deefc3c8609df2c6a295152d3599b1ce6dce9b76",
 }
 anders = sorted(set(namen) ^ set(GEKEURD))
 anders += [n for n in namen if n in GEKEURD and hashlib.sha256(zg.read(n)).hexdigest() != GEKEURD[n]]

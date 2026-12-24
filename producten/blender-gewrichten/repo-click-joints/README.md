@@ -12,7 +12,7 @@ Or drag [this link](https://extensions.blender.org/download/sha256:00280f6862d08
 
 Using the free version? [Make two moving knees on the sample character](https://dortus.com/click-joints/free/?utm_source=web-github-readme-free&utm_medium=readme), in 9 steps.
 
-Does your character already have a rig? **Click Joints Pro** ($19 once) reads it and adds the joints in one click. In our tests in Blender it placed 9 of 9 joints on one VRoid sample avatar, 8 on another, and 7 of 9 on a test figure with a Mixamo rig. Yours may get fewer, so check every joint before you print. [See what to expect for VRoid, Mixamo and VRChat](https://dortus.com/click-joints/?utm_source=web-github-readme-yours&utm_medium=readme#yours), or read the [details below](#pro-in-addition-to-everything-above).
+Does your character already have a rig? **Click Joints Pro** ($19 once) reads it and adds the joints in one click. Results vary by model and some joints may be skipped, so check every joint before you print. [See what to expect for VRoid, Mixamo and VRChat](https://dortus.com/click-joints/?utm_source=web-github-readme-yours&utm_medium=readme#yours), or read the [details below](#pro-in-addition-to-everything-above).
 
 ## Free
 

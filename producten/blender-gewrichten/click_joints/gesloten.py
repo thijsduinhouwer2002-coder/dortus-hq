@@ -325,8 +325,6 @@ class CLICK_JOINTS_OT_controleer(bpy.types.Operator):
         ok, fout = is_gesloten(ob)
         ob["cj_gesloten"] = ok
         if ok:
-            from .wegwijs import losse_stukken  # hier, want wegwijs importeert gesloten
-            ob["cj_stukken"] = losse_stukken(ob.data)
             self.report({"INFO"}, f"{ob.name} is watertight")
         else:
             self.report({"WARNING"}, f"{ob.name} is not watertight: {fout} edges without exactly 2 faces. "

@@ -123,12 +123,6 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
             grote_knop(stap, "click_joints.maak_gesloten", "Make watertight", "MOD_REMESH")
         else:
             grote_knop(stap, "click_joints.controleer", "Check mesh", "VIEWZOOM")
-            los = wegwijs.stukken_regels(ob)
-            if los:
-                wegwijs.teken(stap, los)
-                if "cj_voxel" not in ob:
-                    stap.prop(inst, "voxel_mm")
-                    grote_knop(stap, "click_joints.maak_gesloten", "Join into one", "MOD_REMESH")
 
         stap = layout.box()
         stap.label(text="2  Joint", icon="MESH_UVSPHERE")
