@@ -189,3 +189,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 24 dec 2026 06:38 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 1 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 24 dec 2026 ±07:16 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 6f32011..b077e47: `platformen/blender/keuring/2026-12-24-auto-blender-gewrichten-b077e47.md`. Moet en kan: **Moet:** geen. **Kan:** - Zet de meetuitslag (`tabel.md`) met GEZIEN erbij voordat "spreiden geeft meer gewrichten" ergens als feit komt. - Controleer dat `lezer.js`, `gewrichten.js` en `e19-meet-vroid.py` bestaan en dat `VERSIES["1.2.30"]` klopt. - Zet "voorspeld" en de tijdschatting expliciet als GOK, en label de `kier`- en `smal`-standen als niet-gebruikersgedrag. - Haal de gebruikersnaam uit de paden (zet ze in een omgevingsvariabele). - Maak `houding.js` en `tel.js` leesbaarder met kortere regels. - Voorkom dubbele runs bij `--hoek 0`. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
