@@ -17,7 +17,6 @@ import numpy as np
 LIMB = {'arm': ('up', 'lo', 'ha'), 'leg': ('th', 'kn', 'fo')}
 LABEL = dict(sho='shoulder', up='upper arm', lo='forearm', ha='hand', th='thigh', kn='shin', fo='foot')
 SIDE = {'L': 'left', 'R': 'right'}
-VRM = dict(sho='Shoulder', up='UpperArm', lo='LowerArm', ha='Hand', th='UpperLeg', kn='LowerLeg', fo='Foot')
 
 # Joined body words -> cost. A low cost is a sure name, a high cost needs help from the chain.
 WORDS = dict(
@@ -128,7 +127,7 @@ class _Name:
 
 
 class _Rig:
-    def __init__(s, names, parents, heads, tails, vrm):
+    def __init__(s, names, parents, heads, tails):
         s.names = list(names)
         s.n = len(s.names)
         s.par = [int(p) if p is not None else -1 for p in parents]
@@ -159,7 +158,6 @@ class _Rig:
             for x in s.N:
                 x.extra += 0 if x.isdef else 2
         s.ix = {n: i for i, n in reversed(list(enumerate(s.names)))}
-        s.vrm = {k: s.ix[v] for k, v in (vrm or {}).items() if v in s.ix}
         ok = [i for i in range(s.n) if not s.N[i].help] or list(range(s.n))
         s.size = max(float(np.ptp(s.H[ok], axis=0).max()), 1e-9)
         s.zmin, s.zmax = float(s.H[ok, 2].min()), float(s.H[ok, 2].max())
@@ -183,10 +181,9 @@ class _Rig:
 
     # ---------------------------------------------------------------- names
     def candidates(s, slot, side):
-        key = SIDE[side] + VRM[slot]
-        out = [(-10., s.vrm[key])] if key in s.vrm else []
+        out = []
         for i, x in enumerate(s.N):
-            if x.side != side or x.help or x.part or s.vrm.get(key) == i:
+            if x.side != side or x.help or x.part:
                 continue
             c = WORDS[slot].get(x.core)
             if c is not None:
@@ -443,8 +440,6 @@ def _limbs(r, problems):
 
 
 def _head(r, ups, ths):
-    if 'head' in r.vrm:
-        return r.vrm['head']
     limbs = [q for q in ups + ths if q is not None]
     c = []
     for i, x in enumerate(r.N):
@@ -484,13 +479,13 @@ def _head(r, ups, ths):
     return line[-2]
 
 
-def find(names, parents, heads, tails=None, vrm=None):
+def find(names, parents, heads, tails=None):
     """Return (map, problems). See the module text. problems is empty when the rig is usable."""
     empty = dict(hips=None, spine=[], neck=None, head=None,
                  **{sd + k: None for sd in 'LR' for k in ('sho', 'up', 'lo', 'ha', 'th', 'kn', 'fo')})
     if len(names) == 0:
         return empty, ['This armature has no bones']
-    r = _Rig(names, parents, heads, tails, vrm)
+    r = _Rig(names, parents, heads, tails)
     problems = []
     got = _limbs(r, problems)
     M = dict(empty)
@@ -509,10 +504,8 @@ def find(names, parents, heads, tails=None, vrm=None):
             continue
         trunk = r.common([u, o]) if o is not None else -1
         line = [q for q in (r.between(u, trunk) if trunk >= 0 else r.anc[u][1:][::-1])]
-        c = r.vrm.get(SIDE[sd] + VRM['sho'])
-        if c is None:
-            named = [(p, i) for p, i in r.candidates('sho', sd) if i in line or r.defrig]
-            c = min(named)[1] if named else None
+        named = [(p, i) for p, i in r.candidates('sho', sd) if i in line or r.defrig]
+        c = min(named)[1] if named else None
         if c is None and trunk >= 0:
             c = next((q for q in line if not r.N[q].help and r.N[q].side in (sd, None)), None)
         M[sd + 'sho'] = c if c != u and (c is None or r.under(u, c) or r.defrig) else None
@@ -528,10 +521,8 @@ def find(names, parents, heads, tails=None, vrm=None):
     floor = r.zmin
     if legs and knee:
         floor = (min(r.H[q][2] for q in legs) + 2 * max(r.H[q][2] for q in knee)) / 3
-    hips = r.vrm.get('hips')
-    if hips is not None and limbs and not any(r.under(q, hips) for q in limbs):
-        hips = None
-    if hips is None and limbs:
+    hips = None
+    if limbs:
         c = []
         for i, x in enumerate(r.N):
             if x.core in ('hips', 'hip', 'pelvis') and (x.isdef or not r.defrig) and not x.side and not x.help and i not in limbs + arms:
@@ -560,17 +551,14 @@ def find(names, parents, heads, tails=None, vrm=None):
         carry = [q for q in line if arms and all(r.under(a, q) for a in arms)]
         if not carry and arms:  # arms hang elsewhere: go by height
             carry = [q for q in line if r.H[q][2] < max(r.H[a][2] for a in arms)]
-        neck = r.vrm.get('neck')
-        if neck not in line:
-            neck = next((q for q in line if r.N[q].core.startswith('neck') and not r.N[q].side), None)
+        neck = next((q for q in line if r.N[q].core.startswith('neck') and not r.N[q].side), None)
         if neck is None:
             after = [q for q in line if carry and q not in carry and not r.N[q].help]
             neck = after[0] if after else None
         M['neck'] = neck
         spine = line[:line.index(neck)] if neck is not None else line
         spine = [q for q in spine if not r.N[q].help] or spine
-        told = [r.vrm[k] for k in ('spine', 'chest', 'upperChest') if r.vrm.get(k) in spine]
-        spine = told or [q for q in spine if q in carry] or spine
+        spine = [q for q in spine if q in carry] or spine
         M['spine'] = spine
         if not spine:
             problems.append('No spine bone found between the hips and the head')
@@ -619,55 +607,11 @@ def _verify(r, M, problems):
 
 
 # -------------------------------------------------------------------- Blender
-# direct-only >
-def _vrm_names(data):
-    """The bone mapping of the VRM add-on for Blender (VRM 0 and VRM 1) as {'leftUpperArm': bone name}."""
-    ext = getattr(data, 'vrm_addon_extension', None)
-    if ext is None:
-        return {}
-
-    def bone(node):
-        for a in ('bone_name', 'value'):  # 'value' in old versions of the add-on
-            v = getattr(node, a, None)
-            if isinstance(v, str) and v:
-                return v
-        return ''
-
-    def one():
-        hb = ext.vrm1.humanoid.human_bones
-        keys = ['hips', 'spine', 'chest', 'upperChest', 'neck', 'head'] + [s + v for s in SIDE.values()
-                                                                         for v in VRM.values()]
-        out = {}
-        for k in keys:
-            h = getattr(hb, re.sub(r'([A-Z])', lambda m: '_' + m.group(1).lower(), k), None)
-            if h is not None and bone(h.node):
-                out[k] = bone(h.node)
-        return out
-
-    def zero():
-        return {h.bone: bone(h.node) for h in ext.vrm0.humanoid.human_bones if h.bone and bone(h.node)}
-
-    order = (zero, one) if str(getattr(ext, 'spec_version', '')).startswith('0') else (one, zero)
-    for f in order:
-        try:
-            m = f()
-        except (AttributeError, TypeError, ReferenceError):
-            continue
-        if len(m) >= 10:
-            return m
-    return {}
-
-
-# < direct-only
 def from_armature(obj):
     """find() for a Blender armature object, in the world space of its rest pose."""
     bones = sorted(obj.data.bones, key=lambda b: len(b.parent_recursive))  # parents first, order kept
     ix = {b.name: i for i, b in enumerate(bones)}
     m = obj.matrix_world
-    args = [[b.name for b in bones], [ix[b.parent.name] if b.parent else -1 for b in bones],
-            np.array([m @ b.head_local for b in bones]).reshape(-1, 3),
-            np.array([m @ b.tail_local for b in bones]).reshape(-1, 3)]
-    # direct-only >
-    args.append(_vrm_names(obj.data))
-    # < direct-only
-    return find(*args)
+    return find([b.name for b in bones], [ix[b.parent.name] if b.parent else -1 for b in bones],
+                np.array([m @ b.head_local for b in bones]).reshape(-1, 3),
+                np.array([m @ b.tail_local for b in bones]).reshape(-1, 3))

@@ -78,6 +78,7 @@ def depth(points, tree, near, mind=0):
     return out
 
 
+# direct-only >
 def outer(tree, origin, direction, reach):
     """Outermost point of the surface, seen from origin in this direction, and its normal."""
     if isinstance(tree, Dist):
@@ -111,6 +112,7 @@ def outer(tree, origin, direction, reach):
 
 # ---------------------------------------------------------------- distance grid
 
+# < direct-only
 class Grid:
     """Signed distance to the rest mesh on a regular grid, with the body part of each cell."""
 

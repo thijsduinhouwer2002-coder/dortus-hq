@@ -11,7 +11,10 @@ import math
 import numpy as np
 from mathutils import Vector
 
-from .figure import Dist, RigError, SIZE, bvh, cross, depth, outer, turn, unit
+from .figure import Dist, RigError, SIZE, bvh, cross, depth, turn, unit
+# direct-only >
+from .figure import outer
+# < direct-only
 
 Z = np.array([0, 0, 1.])
 
@@ -96,6 +99,7 @@ class Pair:
         yaw = np.clip(math.atan2(np.cross(f.face, flat)[2], f.face @ flat) * k, -.7, .7)
         pitch = np.clip(math.atan2(-t[2], np.linalg.norm(t[:2])) * k, -.3, .3)
         f.rotw('head', turn((0, 0, 1), yaw) @ turn(f.left, pitch))
+    # direct-only >
 
     def torso(s, f):
         f.TT = f.tree(f.verts() if f.mode == 'mesh' else None, 'torF')
@@ -105,11 +109,15 @@ class Pair:
         o = start + Z * up
         r = outer(f.TT, o, direction, f.H * .45)
         return r if r else (o + unit(direction) * .08 * f.H, unit(direction))
+    # < direct-only
 
 
 # ------------------------------------------------------------------ the poses
 # Each one sets both characters and returns the wanted contacts: (character + hand, target).
-# Target 'BRh' is a hand, 'Bt' the trunk, 'B' the whole body.
+# Target 'BRh' is the right hand of B.
+# direct-only >
+# Target 'Bt' is the trunk, 'B' the whole body.
+# < direct-only
 
 def handshake(D, x):
     A, B = D.A, D.B
@@ -294,23 +302,33 @@ def _hand_points(D, con, kind, k):
     return float(np.linalg.norm(q[0] - q[1]))
 
 
+# direct-only >
+def _gap_body(g, v, target):
+    """The same for a hand on the trunk or on the whole body."""
+    if g.mode == 'sdf':
+        return max(0., float(Dist(g, 'tor' if target.endswith('t') else 'full').dist(v).min()))
+    if len(v) > 300:
+        v = v[np.linspace(0, len(v) - 1, 300).astype(int)]
+    T = g.TT if target.endswith('t') else g.T
+    return min((T.find_nearest(Vector(p))[3] or 9) for p in v.tolist())
+
+
+# < direct-only
 def _gap(D, c):
+    """Distance between a hand and its target. Also notes how deep the hands go into each other."""
     f, g = (D.A, D.B) if c[0][0] == 'A' else (D.B, D.A)
     v = f.V_[f.hand[c[0][1]]['vi']]
-    hand = len(c[1]) == 3
+    # direct-only >
+    if len(c[1]) != 3:
+        return _gap_body(g, v, c[1])
+    # < direct-only
     if g.mode == 'sdf':
-        m = float(Dist(g, c[1][1] if hand else ('tor' if c[1].endswith('t') else 'full')).dist(v).min())
-        if hand:
-            D.hp = max(D.hp, -m / D.h)
+        m = float(Dist(g, c[1][1]).dist(v).min())
+        D.hp = max(D.hp, -m / D.h)
         return max(0., m)
-    if hand:
-        faces = g.hand_faces(c[1][1])
-        T = bvh(g.V_, faces if len(faces) else g.Fs)
-        D.hp = max(D.hp, depth(v, T, .1 * D.h).max() / D.h)
-    else:
-        if len(v) > 300:
-            v = v[np.linspace(0, len(v) - 1, 300).astype(int)]
-        T = g.TT if c[1].endswith('t') else g.T
+    faces = g.hand_faces(c[1][1])
+    T = bvh(g.V_, faces if len(faces) else g.Fs)
+    D.hp = max(D.hp, depth(v, T, .1 * D.h).max() / D.h)
     return min((T.find_nearest(Vector(p))[3] or 9) for p in v.tolist())
 
 
@@ -344,12 +362,16 @@ def cost(D, fn, x):
     twist = sum(max(0, w - 70) / 100 for f in (A, B) for w in f.wt.values())
     c = sum(min(g, .3) * 8 + (g > .012) * .15 for g in gaps) + 3 * max(0, worst - .007) + 11 * total + 3 * own
     c += .15 * twist + .02 * max(0, bend - 135) + 4 * (A.miss + B.miss) / h
-    if len(con[0][1]) == 3:
-        c += 12 * max(0, D.hp - .0025)
-        c += 4 * max(0, _hand_points(D, con, 'palm', 1) / h - (.008 if D.flat else .016))
-        if D.flat:
-            c += 5 * max(0, _hand_points(D, con, 'tip', .85) / h - .012)
-    return float(c), dict(gap=float(max(gaps)), pen=float(worst))
+    info = dict(gap=float(max(gaps)), pen=float(worst))
+    # direct-only >
+    if len(con[0][1]) != 3:
+        return float(c), info
+    # < direct-only
+    c += 12 * max(0, D.hp - .0025)
+    c += 4 * max(0, _hand_points(D, con, 'palm', 1) / h - (.008 if D.flat else .016))
+    if D.flat:
+        c += 5 * max(0, _hand_points(D, con, 'tip', .85) / h - .012)
+    return float(c), info
 
 
 def find_overlap(D, fn, x):

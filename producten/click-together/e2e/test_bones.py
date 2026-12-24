@@ -84,17 +84,6 @@ def anonymous(n):
     return ['Bone.%03d' % i for i in range(n)]
 
 
-def fake_vrm(m, v0):
-    """An object laid out like the property groups of the VRM add-on."""
-    node = lambda b: types.SimpleNamespace(node=types.SimpleNamespace(bone_name=b))
-    snake = lambda k: ''.join('_' + c.lower() if c.isupper() else c for c in k)
-    zero = [types.SimpleNamespace(bone=k, node=types.SimpleNamespace(bone_name=v)) for k, v in m.items()] if v0 else []
-    one = types.SimpleNamespace(**({} if v0 else {snake(k): node(v) for k, v in m.items()}))
-    hum = lambda x: types.SimpleNamespace(humanoid=types.SimpleNamespace(human_bones=x))
-    return types.SimpleNamespace(vrm_addon_extension=types.SimpleNamespace(
-        spec_version='0.0' if v0 else '1.0', vrm0=hum(zero), vrm1=hum(one)))
-
-
 def real():
     try:
         import bpy
@@ -124,16 +113,6 @@ def real():
         names, par = list(ix), [ix[b.parent.name] if b.parent else -1 for b in bones]
         W = arm.matrix_world
         H, T = np.array([W @ b.head_local for b in bones]), np.array([W @ b.tail_local for b in bones])
-        if vrm:
-            m, p = B.find(names, par, H, T, vrm)
-            check('real %s with VRM mapping' % name, m, ref, p)
-            hidden = {n: 'x%d' % i for i, n in enumerate(names)}  # mapping only, names say nothing
-            m, p = B.find(list(hidden.values()), par, H, T, {k: hidden[v] for k, v in vrm.items()})
-            want = {k: [hidden[x] for x in v] if isinstance(v, list) else hidden[v] for k, v in ref.items()}
-            check('real %s VRM mapping, names hidden' % name, m, want, p)
-            for v0 in (True, False):
-                got = B._vrm_names(fake_vrm(vrm, v0))
-                results.append(('vrm layout', all(got[k] == vrm[k] for k in got) and len(got) >= 18))
         # robot: its feet hang loose. Mousey: collarbone as long as the upper arm. Only names can tell there.
         if name not in ('robot', 'Mousey'):
             an = anonymous(len(names))
@@ -240,9 +219,9 @@ def made(side, limbs, hips, spine, neck, head, root=None, toe=None, extra=(), cl
     return g, m
 
 
-def run(label, g, m, problem=None, turns=(0, 90, 200), scale=(1, 100, .01), vrm=None, tails=None):
+def run(label, g, m, problem=None, turns=(0, 90, 200), scale=(1, 100, .01), tails=None):
     for d, sc in zip(turns, scale):
-        got, p = B.find(g.n, g.p, turned(g.h, d, sc), tails, vrm)
+        got, p = B.find(g.n, g.p, turned(g.h, d, sc), tails)
         check('made %s, turned %d' % (label, d), got, m, p, problem)
 
 
@@ -383,9 +362,6 @@ def odd(LR, U):
         if n != 'Hand.L':
             g2.add(n, g.n[p] if p >= 0 else None, h)
     run('no left hand', g2, dict(m, Lha=None), 'No left hand bone found')
-    # wrong VRM entries are ignored
-    ok = dict(leftUpperArm='nope', leftHand='UpperArm.L', hips='Toe.L')
-    run('broken VRM mapping', g, m, vrm=ok)
     # one oddly named bone is found through the other side
     for lost, key in (('UpperArm.L', 'Lup'), ('LowerArm.R', 'Rlo'), ('Hand.L', 'Lha'), ('UpperLeg.R', 'Rth'), ('Foot.L', 'Lfo')):
         g4, m4 = base()
