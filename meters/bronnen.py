@@ -119,6 +119,9 @@ BRONNEN = {
     "itch-touch-free": ("itch, gratis Click Together naar Click Joints Free", "elders"),
     "itch-touch-pro": ("itch, gratis Click Together naar Pro", "elders"),
     "booth-winkel": ("BOOTH, winkelpagina, veld website", "dortus"),
+    "yt-short-vrm-1": ("YouTube Short, VRM naar STL, deel 1 (dec)", "dortus"),
+    "yt-short-vrm-2": ("YouTube Short, VRM naar STL, deel 2 (dec)", "dortus"),
+    "yt-short-vrm-3": ("YouTube Short, VRM naar STL, deel 3 (dec)", "dortus"),
     "extensions-feedback": ("Blender Extensions beschrijving, regel naar de vraag (plaatsrij 14 dec)", "dortus"),
     # live op itch en BOOTH (curl 21 dec 21:02-21:06 NL), stonden nog niet in de meter (v3-v4-2112.md)
     "itch": ("gedeeld: itch gratis Click Joints (docs #from-rig) en itch STL splitter (tools/split, Gumroad Split Pro)", "dortus"),
