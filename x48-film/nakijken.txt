@@ -1,0 +1,23 @@
+T1: metingen {}
+T2: metingen {}
+T3: metingen {'seconden': 10, 'melding': 'They touch (10 s)'}
+T4: metingen {'seconden': 8, 'melding': 'They touch (8 s)'}
+T5: metingen {'seconden': 8, 'melding': 'They touch (8 s)'}
+T6: metingen {'seconden': 10, 'melding': 'They touch (10 s)', 'proefdraai': -32.5}
+T7: metingen {}
+goed renders op volle grootte
+goed draai 108 beelden (108 verwacht)
+goed duur 2:54.3 (tussen 1:40 en 3:20)
+  0:00 Two characters holding hands
+  0:14 Why it goes wrong by hand
+  0:30 Install the free add-on
+  0:48 Bring in two characters
+  1:09 Make them hold hands
+  1:35 Check the hands
+  1:53 Change it, or pick another pose
+  2:13 What still goes wrong
+  2:41 Try it on your own two
+goed 9 hoofdstukken (9 verwacht)
+goed resultaat in stem en beeld op 0.6 s (binnen 5)
+Zelf bekijken: contactblad.png, elke LET OP hierboven, de vingers in T4 dichtbij, en de film een keer met geluid.
+GOED: /tmp/klaar/make-two-characters-hold-hands.mp4: gemiddeld -17.2 dB, piek -1.8 dB

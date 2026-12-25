@@ -1,16 +1,13 @@
 {
  "merken": {
   "menu": 0.0,
-  "kies": 3.3
+  "kies": 3.3,
+  "opzij": 6.367,
+  "einde": 9.5
  },
- "vangnet": [
-  {
-   "t": 5.4,
-   "wat": "eis 'beide bestanden gekozen' niet gehaald met de muis, zelf gedaan"
-  }
- ],
+ "vangnet": [],
  "metingen": {},
- "fout": "RuntimeError('geen 3D-venster in beeld')",
+ "fout": null,
  "kliks": [
   {
    "t": 0.7,
@@ -71,19 +68,46 @@
   {
    "t": 4.9,
    "beeld": 147,
-   "x": 78,
+   "x": 94,
+   "y": 173,
+   "knop": 1,
+   "label": null,
+   "vak": null
+  },
+  {
+   "t": 6.2,
+   "beeld": 186,
+   "x": 1820,
    "y": 1024,
    "knop": 1,
-   "label": "CharacterB.glb",
+   "label": "Import glTF 2.0",
    "vak": [
-    23,
+    1762,
     1016,
-    111,
+    116,
     15
    ]
+  },
+  {
+   "t": 8.1,
+   "beeld": 243,
+   "x": 1307,
+   "y": 600,
+   "knop": 1,
+   "label": null,
+   "vak": null
   }
  ],
- "toetsen": [],
- "duur": 5.4,
- "echte_sec": 18.7
+ "toetsen": [
+  {
+   "t": 6.967,
+   "toets": "g"
+  },
+  {
+   "t": 7.067,
+   "toets": "x"
+  }
+ ],
+ "duur": 9.5,
+ "echte_sec": 48.3
 }

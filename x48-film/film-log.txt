@@ -1,0 +1,69 @@
+14 scenes, 420 woorden; handen vasthouden 10 s, knuffel 5 min
+[0;93m2026-12-25 20:01:24.493190570 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+  stem haak: 7.01 s, langste stilte 0.56 s, piek 0.52, klanken op hun plek 94%
+  stem mis: 5.14 s, langste stilte 0.41 s, piek 0.52, klanken op hun plek 100%
+  stem gewoon: 15.42 s, langste stilte 0.62 s, piek 0.63, klanken op hun plek 97%
+  stem installeren: 16.17 s, langste stilte 0.62 s, piek 0.53, klanken op hun plek 99%
+  stem figuren: 19.99 s, langste stilte 0.62 s, piek 0.64, klanken op hun plek 98%
+  stem knop: 10.83 s, langste stilte 0.62 s, piek 0.64, klanken op hun plek 99%
+  stem zoeken: 12.65 s, langste stilte 0.62 s, piek 0.61, klanken op hun plek 95%
+  stem controleren: 8.20 s, langste stilte 0.48 s, piek 0.58, klanken op hun plek 98%
+  stem variatie: 7.85 s, langste stilte 0.47 s, piek 0.57, klanken op hun plek 96%
+  stem aanpassen: 9.61 s, langste stilte 0.62 s, piek 0.52, klanken op hun plek 95%
+  stem meer: 7.62 s, langste stilte 0.43 s, piek 0.54, klanken op hun plek 92%
+  stem eerlijk: 15.37 s, langste stilte 0.49 s, piek 0.63, klanken op hun plek 99%
+  stem grenzen: 10.78 s, langste stilte 0.62 s, piek 0.73, klanken op hun plek 99%
+  stem eind: 8.06 s, langste stilte 0.62 s, piek 0.62, klanken op hun plek 96%
+14 scenes, 174.27 s
+contactblad: /tmp/klaar/contactblad.png
+14 scenes, 174.27 s
+geluid: -15.1 LUFS, piek -2.0 dBTP (8 s)
+  300/5228 beelden (40 s)
+  600/5228 beelden (51 s)
+  900/5228 beelden (57 s)
+  1200/5228 beelden (71 s)
+  1500/5228 beelden (71 s)
+  1800/5228 beelden (73 s)
+  2100/5228 beelden (96 s)
+  2400/5228 beelden (97 s)
+  2700/5228 beelden (99 s)
+  3000/5228 beelden (112 s)
+  3300/5228 beelden (120 s)
+  3600/5228 beelden (130 s)
+  3900/5228 beelden (142 s)
+  4200/5228 beelden (174 s)
+  4500/5228 beelden (183 s)
+  4628/5228 beelden (188 s)
+  4928/5228 beelden (190 s)
+  5228/5228 beelden (192 s)
+klaar in 198 s: /tmp/klaar/make-two-characters-hold-hands.mp4
+  beeld 174.27 s, 5228 beelden (waarvan 4513 getekend), geluid 174.27 s
+  -15.1 LUFS, piek -1.8 dBTP, 56 ondertitels, 9 hoofdstukken
+55 Japanse ondertitels: make-two-characters-hold-hands.ja.srt
+LET OP te snel om te lezen: 8 (7.2 per s), 11 (7.1 per s), 12 (7.6 per s), 22 (8.0 per s), 24 (7.5 per s), 36 (7.6 per s), 41 (7.1 per s), 52 (7.6 per s)
+beschrijving en 2075 bytes
+beschrijving ja 3163 bytes
+T1: metingen {}
+T2: metingen {}
+T3: metingen {'seconden': 10, 'melding': 'They touch (10 s)'}
+T4: metingen {'seconden': 8, 'melding': 'They touch (8 s)'}
+T5: metingen {'seconden': 8, 'melding': 'They touch (8 s)'}
+T6: metingen {'seconden': 10, 'melding': 'They touch (10 s)', 'proefdraai': -32.5}
+T7: metingen {}
+goed renders op volle grootte
+goed draai 108 beelden (108 verwacht)
+goed duur 2:54.3 (tussen 1:40 en 3:20)
+  0:00 Two characters holding hands
+  0:14 Why it goes wrong by hand
+  0:30 Install the free add-on
+  0:48 Bring in two characters
+  1:09 Make them hold hands
+  1:35 Check the hands
+  1:53 Change it, or pick another pose
+  2:13 What still goes wrong
+  2:41 Try it on your own two
+goed 9 hoofdstukken (9 verwacht)
+goed resultaat in stem en beeld op 0.6 s (binnen 5)
+Zelf bekijken: contactblad.png, elke LET OP hierboven, de vingers in T4 dichtbij, en de film een keer met geluid.
+GOED: /tmp/klaar/make-two-characters-hold-hands.mp4: gemiddeld -17.2 dB, piek -1.8 dB
+klaar, uitkomst 0
