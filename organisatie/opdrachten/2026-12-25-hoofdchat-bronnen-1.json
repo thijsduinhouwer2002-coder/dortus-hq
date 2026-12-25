@@ -1,1 +1,11 @@
-{"workflow": "bronnen.yml", "invoer": {}, "van": "hoofdchat", "waarom": "bezoekcijfers van 25 dec voor het dagrapport"}
+{
+  "workflow": "bronnen.yml",
+  "invoer": {},
+  "van": "hoofdchat",
+  "waarom": "bezoekcijfers van 25 dec voor het dagrapport",
+  "uitslag": {
+    "run_id": 51830651221,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51830651221",
+    "gestart": "2026-12-25T18:39:42Z"
+  }
+}
