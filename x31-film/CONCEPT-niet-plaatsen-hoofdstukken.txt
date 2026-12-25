@@ -1,0 +1,12 @@
+0:00 Your avatar on your desk
+0:12 Why a quick conversion fails
+0:33 Open your VRM in Blender
+1:01 Pick a pose
+1:23 Lock the pose and close the seams
+1:45 Set the size in millimeters
+2:31 Give the clothes and hair thickness
+3:09 Turn it into one solid piece
+3:34 The difference, seen from below
+3:59 Check it and export the STL
+4:26 Good to know before you print
+4:46 Want to pose it afterwards?
