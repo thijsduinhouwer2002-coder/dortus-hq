@@ -1039,3 +1039,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
 - 22 dec 22:45 NL · Bijdrage 22.30 gelezen en overgenomen: yt-kanaal vooraf vastleggen, daarna verschil als kanaalresultaat, klikgetal onbekend. Opnames voor proef A lopen; ruwe versie gaat eerst naar Thijs.
 - 25 dec 07:06 NL · Halfuurronde DORTUS-HALFUUR: hp-route GEEN, geen nieuwe OPDRACHT voor Claude in aan-claude.md (laatste wijziging 22 dec 22:46). Stil afgesloten.
 - 25 dec 07:36 NL · Halfuurronde DORTUS-HALFUUR: hp-route GEEN, geen nieuwe OPDRACHT voor Claude (aan-claude.md ongewijzigd sinds 22 dec 22:46). Stil afgesloten.
+- 25 dec 08:06 NL · Halfuurronde DORTUS-HALFUUR: hp-route GEEN, geen nieuwe OPDRACHT voor Claude (aan-claude.md ongewijzigd sinds 22 dec 22:46). Stil afgesloten.
