@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-X79-20261225T223519",
+   "namespace": "dortus",
+   "value": "Korte clip: zet voor- en na-render op dezelfde schaal en plek (beeldpunten per meter uit beelden.py), dan loopt de lus vanzelf rond; vergroot het paneel uit dezelfde opname in een eigen vak",
+   "tags": [
+    "X79"
+   ],
+   "createdAt": 1798238120159,
+   "updatedAt": 1798238120159
+  }
+ ]
+}

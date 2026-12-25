@@ -1,0 +1,103 @@
+name: "Korte clip Click Together (X79)"
+
+# CONCEPT van X79, 25 dec 2026. De hoofdchat zet dit bestand in .github/workflows/ en de naam op de lijst in opdracht.py.
+# Haalt de schone opname (T3) en twee renders uit eerdere runs van x48-film.yml en maakt er een lus van 6 tot 9 seconden van, in drie maten.
+# Job maak: alleen lezen, uitkomst als artefact. Job kijk: zet die uitkomst op de tak schermen, map x79-clip/. Geen release, geen geheimen, geen geld.
+on:
+  workflow_dispatch:
+    inputs:
+      opnames:
+        description: "runnummer van x48-film.yml met ui-T3"
+        type: string
+        default: "51818803987"
+      renders:
+        description: "runnummer van x48-film.yml met render-beelden-hand en render-draai-6 op volle grootte"
+        type: string
+        default: "51825460938"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: x79-clip
+  cancel-in-progress: false
+
+env:
+  MAP: organisatie/codex/team/rollen-2112/x79-clip
+
+jobs:
+  maak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Runnummers controleren
+        env:
+          OPNAMES: ${{ inputs.opnames }}
+          RENDERS: ${{ inputs.renders }}
+        run: |
+          for r in "$OPNAMES" "$RENDERS"; do [[ "$r" =~ ^[0-9]{6,20}$ ]] || { echo "FOUT: geen runnummer"; exit 1; }; done
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /organisatie/codex/team/rollen-2112/x79-clip/
+            /commercie/filmpjes/apt-snel.sh
+            /.github/actions/apt-snel/
+      - name: Opname van de klik
+        uses: actions/download-artifact@v4
+        with: {name: ui-T3, path: /tmp/in/ui, run-id: "${{ inputs.opnames }}", github-token: "${{ github.token }}"}
+      - name: Render zwevende handen
+        uses: actions/download-artifact@v4
+        with: {name: render-beelden-hand, path: /tmp/in/render, run-id: "${{ inputs.renders }}", github-token: "${{ github.token }}"}
+      - name: Render handen in elkaar
+        uses: actions/download-artifact@v4
+        with: {name: render-draai-6, path: /tmp/in/render, run-id: "${{ inputs.renders }}", github-token: "${{ github.token }}"}
+      - uses: ./.github/actions/apt-snel
+        with:
+          pakketten: ffmpeg fonts-inter
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Clip maken
+        env:
+          KERNEN: "4"
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python3 -m pip install -q numpy pillow
+          mkdir -p /tmp/klaar; find /tmp/in -type f | sort > /tmp/klaar/bestanden.txt
+          set +e; python3 $MAP/clip.py /tmp/in /tmp/klaar 2>&1 | tee /tmp/klaar/clip-log.txt; C=${PIPESTATUS[0]}
+          for m in /tmp/klaar/*.mp4; do [ -s "$m" ] && ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate,duration -of csv "$m" | sed "s|^|$(basename "$m") |"; done | tee -a /tmp/klaar/clip-log.txt
+          exit "$C"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: clip, path: /tmp/klaar/, retention-days: 14, compression-level: 1}
+
+  kijk:
+    needs: maak
+    if: always() && needs.maak.result != 'cancelled' && needs.maak.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: clip, path: /tmp/klaar}
+      - name: Op de tak schermen zetten
+        env:
+          TOKEN: ${{ github.token }}
+          RUN: ${{ github.run_id }}
+        run: |
+          echo "run $RUN, $(date -u +%FT%TZ)" > /tmp/klaar/RUN.txt; ls -la /tmp/klaar
+          URL="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898233+github-actions[bot]@users.noreply.github.com"
+          for poging in 1 2 3 4 5; do
+            rm -rf /tmp/s; git clone -q --depth 1 --filter=blob:none --sparse --branch schermen "$URL" /tmp/s
+            git -C /tmp/s sparse-checkout set x79-clip
+            rm -rf /tmp/s/x79-clip; mkdir -p /tmp/s/x79-clip; cp /tmp/klaar/* /tmp/s/x79-clip/
+            cd /tmp/s; git add -A x79-clip; git commit -q -m "Clip X79, run $RUN" || exit 0
+            git push -q origin schermen && exit 0
+            cd /; sleep $((poging * 3))
+          done
+          exit 1
