@@ -1,6 +1,6 @@
 # Meting per bron en per knop (sinds 10 dec 2026)
 
-Gemeten 2026-12-25 22:22 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
+Gemeten 2026-12-25 23:11 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
 
 ## Hoe echt is dit bezoek?
 
@@ -104,6 +104,11 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | cgbox | CGbox, tip Click Together (28 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | modelinghappy | MODELING HAPPY, tip (dec) | 0 | 0 | 0.00 | 0 | 0 |
 | freesoft100 | Freesoft 100, inzending Click Together (dec) | 0 | 0 | 0.00 | 0 | 0 |
+| addonradar-touch | Addon Radar, Click Together (dec) | 0 | 0 | 0.00 | 0 | 0 |
+| vtubernook-touch | VTuber Nook, Click Together (jan) | 0 | 0 | 0.00 | 0 | 0 |
+| cgdive-touch | CGDive Add-on Directory, Click Together (jan) | 0 | 0 | 0.00 | 0 | 0 |
+| bn-touch | BlenderNation, Click Together (jan) | 0 | 0 | 0.00 | 0 | 0 |
+| cgpress-touch | CGPress, Click Together (jan) | 0 | 0 | 0.00 | 0 | 0 |
 | extensions-feedback | Blender Extensions beschrijving, regel naar de vraag (plaatsrij 14 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | itch | gedeeld: itch gratis Click Joints (docs #from-rig) en itch STL splitter (tools/split, Gumroad Split Pro) | 0 | 0 | 0.00 | 0 | 0 |
 | itch-docs-gids | itch Pro, link naar de docs (#first-figure) | 0 | 0 | 0.00 | 0 | 0 |
