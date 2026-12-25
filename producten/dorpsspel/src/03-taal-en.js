@@ -1,9 +1,15 @@
 // Engels: alles in beeld behalve de gesprekken (die staan in 39-werkdagen3-en.js). Links de Nederlandse zin uit de code, rechts het Engels. Uitleg staat in 02-taal.js.
 // De namen staan op deze ene regel (voorlopig, Thijs moet ze nog goedkeuren). De gesprekken gebruiken dezelfde.
-D.NAMEN_EN = { truus: 'Tilda', bol: 'Bun', kaat: 'Kate', mina: 'Mina', prul: 'Piffle', sjaan: 'Sal', gloop: 'Gloop', kip: 'Gerda' };
+D.NAMEN_EN = { truus: 'Tilda', bol: 'Bun', kaat: 'Kate', mina: 'Mina', prul: 'Piffle', sjaan: 'Sal', gloop: 'Gloop', kip: 'Gerda', teun: 'Ted', riek: 'Rita', joop: 'Joe', fenna: 'Fenna', wim: 'Wim', ada: 'Ada' };
 { const N = D.NAMEN_EN; D.TALEN.en = { naam: 'English', zinnen: {
   // namen
-  Truus: N.truus, Bol: N.bol, Kaat: N.kaat, Mina: N.mina, Prul: N.prul, Sjaan: N.sjaan, Gloop: N.gloop,
+  Truus: N.truus, Bol: N.bol, Kaat: N.kaat, Mina: N.mina, Prul: N.prul, Sjaan: N.sjaan, Gloop: N.gloop, Teun: N.teun, Riek: N.riek, Joop: N.joop, Fenna: N.fenna, Wim: N.wim, Ada: N.ada,
+  'Visser Joop': `${N.joop} the fisherman`, 'Veervrouw Fenna': `${N.fenna} the ferrywoman`, 'Dokter Wim': `Doctor ${N.wim}`, 'Juf Ada': `Miss ${N.ada}`, 'Oma Riek': `Grandma ${N.riek}`, 'Molenaar Teun': `${N.teun} the miller`,
+  'Morgen, Gloop. Ik hoorde het gras al.': 'Morning, Gloop. I heard the grass.', 'De halve boomgaard ligt op de grond. Dat scheelt klimmen.': 'Half the orchard\'s on the ground. Saves me climbing.',
+  'Morgen. Zachtjes, de vissen slapen nog.': 'Morning. Quiet, the fish are still asleep.', 'Nog niks gevangen. Ik klaag niet.': 'Nothing yet. Not complaining.',
+  'Morgen! Niet aan het hek leunen, het staat er maar net weer.': 'Morning! Don\'t lean on the gate, I only just got it standing.', 'De pont is heel. Nu de steiger nog.': 'The ferry\'s fine. The jetty isn\'t.',
+  'Morgen, Gloop. Geen school vandaag, het lekt op het bord.': 'Morning, Gloop. No school today. It\'s raining on the blackboard.', 'Drie taalfouten op één affiche. Prul had haast.': `Three spelling mistakes on one poster. ${N.prul} was in a hurry.`,
+  'Morgen, Gloop. Ik kan niet blijven staan, ik moet nog vijf deuren langs.': 'Morning, Gloop. Can\'t stop, I\'ve got five more doors to knock on.', 'Iedereen sliep slecht. Echt iedereen.': 'Nobody slept last night. Not one of them.',
   'Smid Truus': `${N.truus} the smith`, 'Bakker Bol': `${N.bol} the baker`, 'Boerin Kaat': `${N.kaat} the farmer`, 'Burgemeester Prul': `Mayor ${N.prul}`, 'Sjaan van de herberg': `${N.sjaan} from the inn`,
   // beginscherm en vensters
   'Spelen': 'Play', 'Verder spelen': 'Continue', 'Opnieuw beginnen': 'New game', 'Opnieuw beginnen?': 'Start a new game?', 'WASD of pijltjes M: geluid uit': 'WASD or arrow keys \u00a0\u00a0 M: mute', 'Wat er bewaard is, gaat dan weg.': 'Your saved game will be lost.', 'Nee, terug': 'No, go back', 'Ja, begin': 'Yes, start', 'Je bewaarde spel ging niet meer open. Sorry.': 'Your saved game could not be opened. Sorry.',

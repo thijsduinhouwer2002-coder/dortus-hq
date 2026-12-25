@@ -121,7 +121,7 @@ D.mens = u => {
   const PAS = { bol: st => ({ x: st, y: 0 }), truus: st => ({ y: st ? 1 : 0, x: 0 }), kaat: st => ({ y: st ? -1 : 0 }), mina: st => ({ y: st ? -3 : 0 }), sjaan: st => ({ x: -st, y: 0 }), schim: st => ({ y: st ? 1 : 0 }), teun: st => ({ x: st, y: 0 }) }[wie] || B.pas;
   const scheef = (c, n) => { const b = c.width, h = c.height, d = D.mk(b, h), g = d.getContext('2d'); for (let y = 0; y < h; y++) g.drawImage(c, 0, y, b, 1, -Math.round(Math.max(0, h - 6 - y) / 28 * n), y, b, 1); return d; };   // leunen: voeten blijven staan, de rest zakt opzij
   const seed = Object.keys(D.BOUW).indexOf(wie) * 2.63, mem = {}, beeld = (r, q) => mem[r + JSON.stringify(q)] ||= q.leun ? scheef(maak(r, q), q.leun) : maak(r, q);
-  let ik = null; const zelf = () => ik ||= D.S && (D.S.mensen?.find(m => m.beeld === C) || (D.spel?.wie.schim?.beeld === C ? D.spel.wie.schim : null));
+  let ik = null; const zelf = () => ik ||= D.S && (D.S.mensen?.find(m => m.beeld === C) || (D.spel?.wie.schim?.beeld === C ? D.spel.wie.schim : Object.values(D.buren?.lijst || {}).find(m => m.beeld === C) || null));
   const licht = () => wie === 'prul' && D.S.stap?.[0] === 'n' && D.S.fase === 'spel' ? { lamp: 1 } : {};
   const loopt = m => { if (m.loopt && D.praatNu?.() && D.S.stap !== 'herberg') m.loopt = false; return m.loopt; };   // wie aangesproken wordt, blijft niet halverwege een stap hangen
   // Prul loopt een beetje mank: op zijn linkerbeen zakt hij een pixel, en die pas is korter en sneller voorbij
