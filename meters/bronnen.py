@@ -102,6 +102,12 @@ BRONNEN = {
     "madewithvrm": ("Made with VRM, gewrichtencheck, project 158 (25 dec)", "dortus"),
     "steam-vroid": ("Steam-gids bij VRoid Studio, link onderaan (25 dec)", "dortus"),
     "vrchat-forum": ("VRChat-forum, Tools, gewrichtencheck (25 dec)", "dortus"),
+    "yt-vrm-stl-besch": ("YouTube, film VRM naar STL, besch (25 dec)", "dortus"),
+    "yt-vrm-stl-besch-ja": ("YouTube, film VRM naar STL, besch-ja (25 dec)", "dortus"),
+    "yt-vrm-stl-check": ("YouTube, film VRM naar STL, check (25 dec)", "dortus"),
+    "yt-vrm-stl-check-ja": ("YouTube, film VRM naar STL, check-ja (25 dec)", "dortus"),
+    "yt-vrm-stl-reactie": ("YouTube, film VRM naar STL, reactie (25 dec)", "dortus"),
+    "yt-vrm-stl-reactie-ja": ("YouTube, film VRM naar STL, reactie-ja (25 dec)", "dortus"),
     "extensions-feedback": ("Blender Extensions beschrijving, regel naar de vraag (plaatsrij 14 dec)", "dortus"),
     # live op itch en BOOTH (curl 21 dec 21:02-21:06 NL), stonden nog niet in de meter (v3-v4-2112.md)
     "itch": ("gedeeld: itch gratis Click Joints (docs #from-rig) en itch STL splitter (tools/split, Gumroad Split Pro)", "dortus"),

@@ -627,3 +627,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 25 dec 18:39 NL X51 klaar: gidsen live. X52 keurt sitepatch AI en pakket (19:20). Drie cloudruns lopen: film VRM 51822387509, beelden 51822389707, handenvideo 51822880663.
 - 25 dec 18:49 NL Film VRM run 5 (51822387509) compleet, Smooth goed in beeld, X53 keurt film en maakt uploadpakket (19:45). Gestart: X54 (kanalen die AI-modellen printen, 19:45). X52 loopt. T2 van handenvideo mislukt, log opgehaald.
 - 25 dec 18:59 NL X52 klaar, AI-teksten live. Lopen: X53 (film), X54 (kanalen). Cloud: beelden 51822389707, handenvideo wacht op nieuwe run. Open: BOOTH-zin 29 dec, mails x4302 en x4303.
+- 25 dec 19:02 NL X53: film nee 7,5, vier kleine punten, verwacht 8,5 na montage. Punten verwerkt, miniatuur B gemaakt (figuur op bureau), run 6 gestart (A2, A4, A8, vorige run 4). Uploadpakket staat in x27-lange-video/upload. X54 loopt.
