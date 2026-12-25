@@ -22,13 +22,13 @@ D.sprong = D.sprong || {};
 
   // ---- Bol, met de koek
   T.w4bol = { doel: () => S.w4?.f === 'wacht' ? D.LEEG : bord(DD.bol, hoofd(wie.bol)),
-    tik: dt => { const q = Q(); if (q.f === 'wacht') { if ((q.t -= dt) <= 0) ochtend(); return; } if (q.f === 'erna') return erna(); if (S.riep !== 'w4bol' && bij(wie.bol, 150)) { S.riep = 'w4bol'; klank.praat('bol'); roep(wie.bol, 'Gloop?', 3); kijk(wie.bol, ik.x - wie.bol.x, ik.y - wie.bol.y); } },
+    tik: dt => { const q = Q(); if (q.f === 'wacht') { if ((q.t -= dt) <= 0) ochtend(); return; } if (q.f === 'erna') return erna(); if (S.riep !== 'w4bol' && S.riep !== 'w4groet' && bij(wie.bol, 150)) { S.riep = 'w4bol'; klank.praat('bol'); roep(wie.bol, 'Gloop?', 3); kijk(wie.bol, ik.x - wie.bol.x, ik.y - wie.bol.y); } },
     voor: m => m.id === 'bol',
-    spreek: m => m.id === 'bol' && (praat(eerst(m, G.w4.bol).slice(G.w4.bol[0][0] === 'gloop' && m.dg4 ? 1 : 0), () => { krijg('koek'); naar('w4koek'); fase('loop'); naarhuis(); }), true) };
+    spreek: m => m.id === 'bol' && (m.dg = S.dag, praat(S.riep === 'w4groet' ? [['gloop', 'Heb je geslapen, Bol?'], ...G.w4.bol.slice(1)] : G.w4.bol, () => { krijg('koek'); naar('w4koek'); fase('loop'); naarhuis(); }), true) };
   // ging nacht 1 mis, dan eerst wat ze daarvan vinden. De drie staan al bij elkaar
   const zeg = () => S.w4mis === 'laat' ? G.ochtendLaat : S.w4mis === 'mis' ? G.ochtendMis : G.ochtendZorg;
   const ochtend = () => praat([['gloop', M.groet() + '.'], ...zeg()], erna);
-  const erna = () => { fase(''); S.w4mis = 0; D.zet('bol', ...BOL); D.zet('truus', ...VOOR); D.zet('sjaan', null); S.mensen.forEach(m => { m.wacht = 1; }); };
+  const erna = () => { fase(''); S.w4mis = 0; S.riep = 'w4groet'; D.zet('bol', ...BOL); D.zet('truus', ...VOOR); D.zet('sjaan', null); S.mensen.forEach(m => { m.wacht = 1; }); };
   const BOL = zoekVrij(404, 360);
   // Sjaan loopt langs bij Truus, om haar iets te vragen over vier glazen melk
   const naarhuis = () => { if (S.zei.nacht === 'goed') D.zet('sjaan', ...zoekVrij(716, 378), 'rechts', false, 60); };
@@ -39,7 +39,7 @@ D.sprong = D.sprong || {};
   T.w4koek = { doel: () => bord(DD.koek, hoofd(wie.truus)), voor: m => m.id === 'truus', tik: dt => { tikt(dt); if (S.w4?.f !== 'loop') naarhuis(), fase('loop'); }, spreek: m => m.id === 'truus' && (geef(), true) };
 
   // ---- de goot: ton weg, plank erheen, drie keer vasthouden, laten drogen
-  const HOUD = { houd1: 6, houd2: 7, houd3: 8 }, STUK = { ton: 1, plank: 2, zet: 2, houd1: 3, houd2: 3, houd3: 3 };
+  const HOUD = { houd1: 6, houd2: 7, houd3: 8 }, STUK = { ton: 1, water: 1, plank: 2, zet: 2, houd1: 3, houd2: 3, houd3: 3 };
   const vast = dt => { // één keer vasthouden. Los laten mag: dan zakt hij, en je bent maar een klein stukje kwijt
     const q = Q(), hier = bij(WERK, 30), aan = hier && houdt(), scheef = q.f === 'houd3' && Math.abs(q.s || 0) > .62;
     if (aan) { Object.assign(ik, { x: WERK.x, y: WERK.y, r: 'boven', links: false, loopt: false }); if (w.goot.stand !== 'vast') { w.zetGoot('vast'); klank.klop(); } q.los = 0; }
@@ -53,22 +53,22 @@ D.sprong = D.sprong || {};
     timmer(); stof(w.goot); fase('droog', 8); D.zet('truus', ...NAAST, 'rechts'); };
   T.w4goot = { voor: m => m.id === 'truus' && S.w4?.f === 'vraag',
     doel: () => { const q = Q(), n = STUK[q.f] && `${STUK[q.f]} van 3`, tip = (k, i = 1) => [DD.goot[0], D.DOEL[k][i]]; if (q.f === 'vraag') return bord(D.DOEL.gootvraag, hoofd(wie.truus)); if (!n) return D.LEEG;
-      if (q.f === 'ton') return bord(tip('ton'), [w.ton.plek.x, w.ton.plek.y - 26], n); if (q.f === 'plank') { const l = losplank(); return bord([DD.goot[0], 'Er ligt vast nog ergens een plank.'], l && [l.x, l.y - 18], n); }
+      if (q.f === 'ton' || q.f === 'water') return bord(tip('ton'), q.f === 'water' || bij(w.ton.plek, 28) ? null : [w.ton.plek.x, w.ton.plek.y - 26], n); if (q.f === 'plank') { const l = losplank(); return bord([DD.goot[0], 'Er ligt vast nog ergens een plank.'], l && [l.x, l.y - 18], n); }
       return bord(q.f === 'zet' ? DD.goot : q.f === 'houd3' ? [DD.goot[0], D.DOEL.w1.haak[1]] : [DD.goot[0], 'Vasthouden tot het droog is.'], bij(WERK, 30) ? null : [w.goot.x, w.goot.y - 26], n); },
     tik: dt => { const q = Q(); tikt(dt);
       if (q.f === 'eet') { if ((q.t -= dt) <= 0) fase('vraag'); return; }
       if (q.f === 'vraag') { if (q.riep) return; q.riep = 1; kijk(wie.truus, 1, 0); klank.praat('truus'); roep(wie.truus, 'Gloop.', 3); return; }
       if (q.f === 'ton') { const aan = bij(w.ton.plek, 28) && houdt(); if (!aan) return; ik.loopt = false; ik.r = 'boven'; q.p += dt / 4; if ((q.d = (q.d || 0) - dt) <= 0) { q.d = .5; ik.bol = 1; klank.slok(); S.fx.push({ slok: 'slijm', x: w.ton.plek.x, y: w.ton.plek.y - 18, t: .1 }); }
-        if (q.p < 1) return; klank.spuug(); w.zetTon(false); leg('ton', ...OPZIJ, { vl: .32, vx: w.ton.plek.x, vy: w.ton.plek.y - 10, kamer: null }); fase('water', 2.4); return; }
-      // wat hij gedronken heeft, moet er ook weer uit
-      if (q.f === 'water') { if (Math.floor(q.t / .5) !== Math.floor((q.t - dt) / .5)) { ik.bol = 1; klank.plons(); plons(ik.x + 16 + (q.t * 10 | 0) % 14, ik.y + 12); } if ((q.t -= dt) <= 0) { D.zet('truus', ...NAAST, 'rechts'); fase(hout() ? 'zet' : 'plank'); } return; }
+        if (q.p < 1) return; klank.spuug(); w.zetTon(false); Object.assign(leg('ton', ...OPZIJ, { kamer: null }), { rol: 1, vanx: w.ton.plek.x, vany: w.ton.plek.y }); fase('water', 2.4); return; }
+      // wat hij gedronken heeft, moet er ook weer uit. De ton is leeg, en rolt opzij
+      if (q.f === 'water') { const o = S.los.find(d => d.id === 'ton' && d.rol); if (o) { const u = Math.min(1, (2.4 - q.t) / 1.5), z = u * u * (3 - 2 * u); o.x = o.vanx + (OPZIJ[0] - o.vanx) * z; o.y = o.vany + (OPZIJ[1] - o.vany) * Math.min(1, z * 2); o.hoog = Math.abs(Math.sin(u * 14)) * 4 * (1 - u) | 0; if (u >= 1) { delete o.rol; delete o.hoog; klank.klop(); stof(o); } } if (Math.floor(q.t / .5) !== Math.floor((q.t - dt) / .5)) { ik.bol = 1; klank.plons(); plons(ik.x + 16 + (q.t * 10 | 0) % 14, ik.y + 12); } if ((q.t -= dt) <= 0) { D.zet('truus', ...NAAST, 'rechts'); fase(hout() ? 'zet' : 'plank'); } return; }
       if (q.f === 'plank') { zorgplank(); if (hout()) fase('zet'); return; }
       if (q.f === 'zet') { if (!hout()) fase('plank'); return; }
       if (HOUD[q.f]) return vast(dt);
       if (q.f === 'droog') { recht(); if (w.goot.stand !== 'vast') w.zetGoot('vast'); if ((q.t -= dt) > 0) return; if (q.t < -20 || bij(wie.truus, 90)) return praat(G.w4.gootklaar, () => { klank.hersteld(); hartje(wie.truus); S.gootvraag = 1; wie.truus.hoed = wie.truus.eigen; naar('w4ijzer'); fase('even', 8); }); if (!q.riep) { q.riep = 1; roep(wie.truus, 'Gloop.', 3); } return; }
       fase(w.goot.stand === 'vast' ? 'droog' : w.ton.weg ? 'plank' : 'vraag'); }, // iets onbekends na het laden
     spreek: m => m.id === 'truus' && S.w4?.f === 'vraag' && (praat(G.w4.goot, () => { S.gootvraag = 1; D.zet('truus', ...NAAST, 'rechts'); fase(w.ton.weg ? hout() ? 'zet' : 'plank' : 'ton'); }), true),
-    kansen: k => { const f = S.w4?.f; if (f === 'ton') k(w.ton.plek, 28, 'vasthouden', () => {}, 70, 'vasthouden: ton leegdrinken'); if (f === 'zet' && hout()) k(w.goot, 40, 'plakken', () => { eruit(hout()); Object.assign(ik, { x: WERK.x, y: WERK.y, r: 'boven' }); w.zetGoot('vast'); timmer(); stof(w.goot); fase('houd1'); }, 70, 'plank vastplakken'); if (HOUD[f]) k(WERK, 30, 'vasthouden', () => {}, 70, 'vasthouden'); } };
+    kansen: k => { const f = S.w4?.f; if (f === 'ton') k(w.ton.plek, 28, 'vasthouden', () => {}, 70, 'vasthouden: ton leegdrinken'); if (f === 'zet' && hout()) k(w.goot, 40, 'plakken', () => { eruit(hout()); Object.assign(ik, { x: WERK.x, y: WERK.y, r: 'boven' }); w.zetGoot('vast'); timmer(); stof(w.goot); fase('houd1'); }, 70, 'plank vastplakken'); if (HOUD[f]) k(WERK, 30, 'vasthouden', () => {}, 70, f === 'houd3' ? 'vasthouden, A of D: terugduwen' : 'vasthouden'); } };
 
   // ---- het ijzer dat achter de ton lag
   T.w4ijzer = { doel: () => S.w4?.f !== 'kijk' ? D.LEEG : bord(DD.ijzer, [w.hoepel.plek.x + 4, w.hoepel.plek.y - 24]),
@@ -112,7 +112,7 @@ D.sprong = D.sprong || {};
   alt.teken = (g, cx, cy) => { teken(g, cx, cy); const q = S.w4; if (!q || S.kamer || S.fase !== 'spel' || D.praatNu()) return;
     // de doek van Truus hangt nog nat naast de deur
     if (wie.truus.hoed === null && /^w4(bol|koek|goot)/.test(S.stap)) { const x = 731 - cx, y = 318 - cy, z = Math.round(Math.sin(S.t * 1.3)); g.fillStyle = '#1c0d22'; g.fillRect(x - 1, y - 1, 10, 3); g.fillRect(x + z - 1, y + 2, 10, 10); g.fillStyle = '#b03a3a'; g.fillRect(x, y, 8, 2); g.fillRect(x + z, y + 2, 8, 8); g.fillStyle = '#d8605a'; g.fillRect(x, y, 3, 2); g.fillRect(x + z, y + 2, 3, 8); g.fillStyle = '#f4d8c0'; g.fillRect(x + z + 5, y + 4, 1, 1); g.fillRect(x + z + 2, y + 7, 1, 1); const d = (S.t * .7) % 1; g.fillStyle = '#9fe0f0'; g.fillRect(x + z + 4, y + 12 + d * d * 14 | 0, 1, 2); }
-    if (S.stap === 'w4goot' && (q.f === 'ton' && q.p > 0 || HOUD[q.f] && bij(WERK, 60))) balk(g, ik.x - cx, ik.y - 44 - cy, q.p);
+    if (S.stap === 'w4goot' && (q.f === 'ton' && q.p > 0 || HOUD[q.f] && bij(WERK, 60))) balk(g, ik.x - cx, ik.y - 44 - cy, HOUD[q.f] ? (+q.f[4] - 1 + q.p) / 3 : q.p);
     if (S.stap === 'w4goot' && HOUD[q.f] && q.f !== 'houd2') { const x = 796 + (q.s || 0) * 5 - cx, y = 318 - cy; g.fillStyle = '#e0509c'; for (let i = 0; i < 3; i++) g.fillRect(x - 6 + i * 6 | 0, y + 4, 2, 3 + Math.round((Math.sin(S.t * 2 + i) + 1) * 1.5)); }
     // iets rechts van de deur blinkt
     if (S.stap === 'w4ijzer' && q.f === 'kijk' && Math.sin(S.t * 3) > .2) { const x = w.hoepel.plek.x + 6 - cx | 0, y = w.hoepel.plek.y - 16 - cy | 0; g.fillStyle = '#fff8dc'; g.fillRect(x, y - 2, 1, 5); g.fillRect(x - 2, y, 5, 1); } };

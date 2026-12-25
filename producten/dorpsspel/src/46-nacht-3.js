@@ -50,7 +50,7 @@ D.sprong = D.sprong || {};
     if (oord && h.n < DORPSTAPPEN) h.n = DORPSTAPPEN;
     // na het reizen, of als de stand van schijf komt: Kaat staat naast je
     const [x, y] = W3 && W3.oord === oord ? [m.x, m.y] : M.zoekVrij(ik.x + (oord ? -4 : 2), ik.y - 11); Object.assign(m, { x, y, kamer: oord || null, binnen: false, route: null, loopt: false });
-    const heel = WEG[oord || 'dorp'], r = vanaf(heel, x, y);
+    const heel = oord || !D.naad?.aan() ? WEG[oord || 'dorp'] : [...WEG.dorp, [-16, 618]], r = vanaf(heel, x, y); m.mee = 1; // samen over de streep, zonder zwart beeld
     W3 = { oord: oord || null, r, tot: lang(heel, ...heel[0]), van: oord ? DORPSTAPPEN : 0, naar: oord ? ALLES : DORPSTAPPEN, hx: -1, hy: 0, vast: true, x: ik.x, y: ik.y, knijp: 0, stil: 0, reik: 0, fout: 0, voet: 0, t: 0 }; };
   { const oud = D.reis.aan; D.reis.aan = (id, van) => { oud(id, van); if (S.stap === 'n3Loop' && st3().begonnen) { W3 = null; been(id); } }; }
   const boontjes = () => [0, .16, .27, .45, .6].forEach((t, i) => setTimeout(() => { if (S.stap === 'n3Loop') window.Geluid?.speel?.('kies', { volume: .35, toon: .7 + i * .05 }); }, t * 1000));
@@ -65,13 +65,13 @@ D.sprong = D.sprong || {};
     if (W.dt < 1) { const u = Math.min(1, dt * 5), X = m.x + 15, Y = m.y + 3; if (D.vrijNu(X, Y)) { ik.x += (X - ik.x) * u; ik.y += (Y - ik.y) * u; W.x = ik.x; W.y = ik.y; } }
     ik.r = W.dt < 5.4 ? 'onder' : ik.r; if (W.dt < 5.2) kijk(m, ik.x - m.x, 0);
     if (op(.9)) zeg(N.deur[0][1], 3.4); if (op(4.3)) { W.kus = 1; } W.buig = W.dt > 4 && W.dt < 5.2 ? Math.sin((W.dt - 4) / 1.2 * Math.PI) : 0; W.bx = W.bx ?? m.x; W.by = W.by ?? m.y; m.x = W.bx + W.buig * 5; m.y = W.by + W.buig * 3; if (op(4.7)) { S.fx.push({ hart: 1, x: ik.x, y: ik.y - 34, t: 0 }); klank.pak(); ik.bol = 1; }
-    if (op(5.6)) { W.vast = false; W.nat = 1; } if (W.dt > 5.6 && W.dt < 8.4) { m.r = 'onder'; m.links = false; } if (op(8.9)) { h.klaar = 1; W3 = null; S.sinds = 0; S.n3.weg = 1; m.route = null; naar('n3Bonen'); } };
+    if (op(5.6)) { W.vast = false; W.nat = 1; } if (W.dt > 5.6 && W.dt < 8.4) { m.r = 'onder'; m.links = false; } if (op(8.9)) { h.klaar = 1; m.mee = 0; W3 = null; S.sinds = 0; S.n3.weg = 1; m.route = null; naar('n3Bonen'); } };
   const loop = dt => { const h = st3(), m = wie.kaat; if (!W3 || W3.oord !== (S.oord || null)) been(S.oord); const W = W3; if (!W.r) return; m.binnen = false; m.kamer = S.oord || null; m.hoed = null; wie.mina.binnen = true; W.t += dt; W.knijp = Math.max(0, W.knijp - dt * 2.4);
     if (W.terug && (W.terug -= dt) <= 0) { W.terug = 0; W.haar = 1; } W.haar = Math.max(0, (W.haar || 0) - dt * 2.4);
     if (!h.begonnen) { if (!S.straks && !W.straks && W.t > 4) { h.begonnen = 1; h.zin = h.zin || 0; } ik.loopt = false; [ik.x, ik.y] = [W.x, W.y]; kijk(ik, m.x - ik.x, 0); return; } W.wacht = 0;
     if (W.dt !== undefined) return deurscene(h, W, dt);
     // aan de hand loop je zo snel als een hand je laat lopen
-    if (W.vast) { const dx = ik.x - W.x, dy = ik.y - W.y; if (Math.hypot(dx, dy) < 12) { ik.x = W.x + dx * .43; ik.y = W.y + dy * .43; ik.f -= ik.loopt ? dt * 3.2 : 0; }
+    if (W.vast) { const dx = ik.x - W.x, dy = ik.y - W.y; if (Math.hypot(dx, dy) < 12) { ik.x = W.x + dx * .56; ik.y = W.y + dy * .56; ik.f -= ik.loopt ? dt * 3.2 : 0; }
       // blijf je achter een paal haken, dan trekt haar hand je eromheen
       W.klem = ik.loopt && Math.hypot(ik.x - W.x, ik.y - W.y) < dt * 12 && ver(ik, m) > 17 ? (W.klem || 0) + dt : W.sleep ? W.klem : 0; if (W.klem > .2) W.sleep = 1; if (W.sleep) { const X = m.x - ik.x, Y = m.y + 7 - ik.y, l = Math.hypot(X, Y); if (l < 11) { W.sleep = 0; W.klem = 0; } else { ik.x = W.x + X / l * 62 * dt; ik.y = W.y + Y / l * 62 * dt; } } }
     if (!W.vast && W.sleep) { W.sleep = 0; [ik.x, ik.y] = M.zoekVrij(ik.x, ik.y); }
@@ -89,7 +89,7 @@ D.sprong = D.sprong || {};
     m.loopt = true; m.f += dt * v / 5; kijk(m, W.hx * 1.2, W.hy); const n = !W.r.length ? W.naar : Math.min(W.naar, Math.floor(W.van + (W.naar - W.van) * (1 - lang(W.r, m.x, m.y) / W.tot) + 1e-6)); if (n > h.n) { h.n = n; W.tel = 1; } W.tel = Math.max(0, (W.tel || 0) - dt * 1.3);
     const z = ZINNEN[h.zin || 0]; if (z && h.n >= z[0] && !W.na && !h.vraag) { h.zin = (h.zin || 0) + 1; zeg(z[1][1], z[1] === VRAAG ? 7 : 5.2); if (z[1] === VRAAG) h.vraag = .01; }
     W.x = ik.x; W.y = ik.y;
-    if (!W.r.length) { if (!S.oord) { W.vast = true; return D.reis.naar('akkers'); } if (h.vraag || W.na) { m.loopt = false; return; } h.n = ALLES; W.dt = 0; } };
+    if (!W.r.length) { if (!S.oord) { if (D.naad?.aan() && (W.streep = (W.streep || 0) + dt) < 7) { m.loopt = false; return; } W.vast = true; return D.reis.naar('akkers'); } if (h.vraag || W.na) { m.loopt = false; return; } h.n = ALLES; W.dt = 0; } };
   // van waar ze nu staat weer terug naar haar weg
   const weerhand = () => { const W = W3, m = wie.kaat; if (!W?.r) return; if (W.r.length) { const p = M.kiesHier().pad(m.x, m.y, ...W.r[0]); if (p?.length) W.r = [...p, ...W.r]; } m.route = null; W.vast = true; W.schrik = 0; W.los = 0; W.knijp = 1; klank.pak(); };
   T.n3Loop = { overal: true, doel: d => S.oord && S.oord !== 'akkers' ? d('n3Loop', [60, 600]) : d(W3?.vast === false && !W3.schrik ? 'n3Hand' : 'n3Loop', W3?.vast === false && !W3.schrik ? [wie.kaat.x, wie.kaat.y - 44, ...(S.oord ? [S.oord] : [])] : null), tik: loop,

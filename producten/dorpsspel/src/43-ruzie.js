@@ -1,7 +1,7 @@
 // De bewoners praten onder elkaar, in ballonnen, terwijl jij gewoon doorloopt. Tekst: D.RUZIE in 39-werkdagen.js.
 // D.hoor('iemand', klaar): speelt de regels één voor één. Wie praat, kijkt naar wie er het laatst iets zei. Begint er een echt gesprek, dan wacht het.
 (() => {
-  const { S, wie, kijk, roep } = D.motor, duur = t => 1.6 + t.length * .05;
+  const { S, wie, kijk, roep } = D.motor, duur = t => Math.max(2.1, 1.6 + t.length * .05);
   let nu = null;
   D.hoor = (id, klaar) => { nu = { regels: D.RUZIE[id], i: 0, t: .4, klaar, vorige: null, wie: [...new Set(D.RUZIE[id].map(r => r[0]))] }; };
   D.hoortNu = () => nu;

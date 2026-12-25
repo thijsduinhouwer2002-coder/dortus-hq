@@ -5,7 +5,7 @@
 // NIEUW IN BEELD (naast de lijst in N4.md): het bord van je kruk dat Sjaan op de vensterbank zet, een ruitje in de deur van Kaat, een speld op het vest van Teun.
 D.GESPREK.n4 = {
   // DAG 7. Onder de molen. Drie wieken met doek, een kaal. Teun zit eronder. Bij zijn laatste zin loopt er een golf door het graan.
-  zeil: [['teun', 'Met drie zeilen hangt hij scheef. Dan draait hij een halve slag en dan stopt hij. Net als...'], ['gloop', 'Net als jij?'], ['teun', 'Ik wou zeggen: net als een oude klok. Maar jij mag ook.'], ['gloop', 'Kun je geen nieuw zeil kopen?'], ['teun', 'Van het geld van het meel. Dat heb ik zodra hij draait. Daar zit ik nu al de hele ochtend over...'], ['gloop', 'Ik kan plat.'], ['teun', 'Zou je dat willen doen? Kijk dan wel naar het graan, daarginds. Als dat plat waait, komt er een vlaag aan.']],
+  zeil: [['teun', 'Met drie zeilen hangt hij scheef. Dan draait hij een halve slag en dan stopt hij. Net als...'], ['gloop', 'Net als jij?'], ['teun', 'Ik wou zeggen: net als een oude klok. Maar jij mag ook.'], ['gloop', 'Kun je geen nieuw zeil kopen?'], ['teun', 'Van het geld van het meel. Dat heb ik zodra hij draait. Daar zit ik nu al de hele ochtend over...'], ['gloop', 'Ik kan bol staan. Als een zeil.'], ['teun', 'Zou je dat willen doen? Kijk dan wel naar het graan, daarginds. Als dat plat waait, komt er een vlaag aan.']],
   // Drie zakken vol. Teun staat ernaast, rechtop, met meel in zijn haar.
   zakken: [['teun', 'Drie zakken! En ik heb ze alle drie vol zien worden. Van onder tot boven.'], ['teun', 'Dat moet jij straks maar vertellen. Mij geloven ze niet, als ik zeg dat ik wakker was.'], ['gloop', 'Mij geloven ze ook niet.'], ['teun', 'O ja. Dan vragen we het aan de zakken. Die waren er alle drie bij...'], ['teun', 'Je kunt daar niet elke dag blijven hangen. Er moet een beugel in, dan houdt nieuw doek ook.'], ['gloop', 'Maakt Truus die?'], ['teun', 'Morgen, zegt ze. En de volgende dag zegt ze het weer. Ik durf het haast niet meer te...']],
   // Boven, langs de trap, bij de kijker.
@@ -92,7 +92,7 @@ D.GESPREK.n4 = {
   luikdicht: [['gloop', 'Sjaan? Dank je wel voor de soep.'], ['sjaan', 'Eet hem maar buiten op. Wie weet wat ze anders weer opschrijven?']]
 };
 D.DOEL.n4 = {
-  zeil: ['Hang aan de kale wiek', 'Plat vangt wind, bol niet. Het graan weet eerder dan jij dat er een vlaag komt.'],
+  zeil: ['Hang aan de kale wiek', 'Houd spatie vast en je staat bol: dan vang je wind. Los is plat, dan draait hij rustiger. Buigt het graan, dan komt er een vlaag.'],
   kijker: ['Kijk door de kijker', 'Zes mensen. Blijf bij ieder even hangen.'],
   laken: ['Wie staat er achter het laken?', 'Kies een naam. Het laken waait zo weer weg.'],
   waak: ['Teun moet wakker blijven', 'Vannacht, in de molen. Hij heeft zelf niet veel vertrouwen in het plan.'],
@@ -112,7 +112,7 @@ D.DOEL.n4 = {
 D.BOEK.n4 = { rustig: '"Eén uur, rustig."  Het logboek, nacht van het feest', pand: 'Er brandde licht in het dichte pand.', deken: 'Bobbel had mijn deken.', briefje: '"Zes hoepels van ijzer, aan elkaar."  Een briefje, van Truus' };
 D.LOS.n4 = {
   // aan de wiek, allemaal Teun
-  vlaag: 'Het graan buigt, Gloop! Daar komt hij!', goed: 'Hoor je dat geratel? Heerlijk is dat...', snel: 'Hij piept! Doe eens wat minder plat!', staat: 'Hij staat stil. Zo zie ik er dus uit.', vijver: 'Ben je nat geworden? O. Dat was je al.', hooi: 'Daar lig ik ook weleens. Links zit een kuil.', trog: 'Blijf zitten. Ik klop je zo uit.',
+  vlaag: 'Het graan buigt, Gloop! Daar komt hij!', goed: 'Hoor je dat geratel? Heerlijk is dat...', snel: 'Hij piept! Doe eens wat minder bol!', staat: 'Hij staat stil. Zo zie ik er dus uit.', vijver: 'Ben je nat geworden? O. Dat was je al.', hooi: 'Daar lig ik ook weleens. Links zit een kuil.', trog: 'Blijf zitten. Ik klop je zo uit.',
   // Teun, als een schaduw in het boekje springt
   zagTruus: 'Zo klopt ze ook op mijn deur.', zagBol: 'Er ligt daar helemaal geen deeg. Dat is een hek.', zagPrul: 'Die hoed is hem te groot. Al zeven jaar...', zagSjaan: 'Wat ze daar veegt, was gisteren al schoon.', zagLicht: 'Daar staat een lampje op de grond. Wie zet dat daar nou...', zagWim: 'Zo zit ik ook vaak. Alleen dan met mijn ogen...', zagKaat: 'O. Dat is Kaat. Draai maar even door.',
   // Bol, begin van de avond, voor de bakkerij. De muts is terug, dus vannacht kan hij weer op

@@ -121,7 +121,7 @@ Object.assign(D.GESPREK, {
     // plaat 1. Jij haalt hem eruit, Bol wijst wanneer
     plaat1: [['bol', 'Niet tellen. Kijken. Hij zegt het zelf wel, als hij klaar is.'], ['bol', 'Goeie deur, hè? Van Truus. Eigenlijk nog steeds van Truus.']],
     // dan D.RUZIE.rij, terwijl plaat 2 klaarstaat. Bol doet het raam open, verkoopt brood, en doet het weer dicht
-    raam: [['bol', 'Goedemorgen allemaal! Het zijn gewoon koeken, hoor. Van mij.']],
+    raam: [['bol', 'Dag allemaal! Het zijn gewoon koeken, hoor. Van mij.']],
     // en dan D.RUZIE.zing. Daarna het raam dicht
     raamna: [['gloop', 'Je zei: van mij.'], ['bol', 'Ja. Dat hoorde ik zelf ook.']],
     // plaat 2 gaat erin. Bol gaat op een meelzak zitten. Jij ook. Even niets, de oven tikt
@@ -218,8 +218,12 @@ D.OPVANG = [
 D.LOS = D.LOS || {};
 Object.assign(D.LOS, {
   w1: { roet: ['truus', 'Nu zijn we allebei zwart.'], kraamzakt: ['truus', 'Nog eens.'], eend: 'kwaak' },
-  w2: { ernaast: ['kaat', 'In de ren, Gloop. Niet erlangs.'], stil: ['kaat', 'Sta eens stil. Dan komt ze.'], natgespoten: ['kaat', 'De kolen, Gloop. Niet ik.'] },
-  w3: { binnen: ['bol', 'Binnen!'], zwart: ['prul', 'Wij hebben hem bewaard. Voor de kachel.'] }
+  w2: { ernaast: ['kaat', 'In de ren, Gloop. Niet erlangs.'], stil: ['kaat', 'Sta eens stil. Dan komt ze.'], natgespoten: ['kaat', 'De kolen, Gloop. Niet ik.'],
+    // terugweg: je rent vooruit. Om en om, hooguit één keer per tien tellen. Daarna lopen ze naar je toe
+    vooruit: [['kaat', 'Wacht even, Gloop! Wij hebben korte benen.'], ['mina', 'Hij wacht wel, mama. Kijk maar.'], ['kaat', 'Samen uit, samen thuis!']] },
+  w3: { binnen: ['bol', 'Binnen!'], zwart: ['prul', 'Wij hebben hem bewaard. Voor de kachel.'],
+    // nacht 1, gedachten van Gloop. Bij het eerste en tweede foute antwoord, en buiten na het derde (in plaats van alleen "Buitengezet.")
+    fout1: ['gloop', 'Zo praat Truus niet.'], fout2: ['gloop', 'Truus zegt minder. Of niets.'], buiten: ['gloop', 'Nu weet ik nog niets. Morgen probeer ik het nog eens.'] }
 });
 
 // boven in beeld, en in het boekje voor wie het kwijt is
@@ -229,12 +233,15 @@ Object.assign(D.DOEL, {
   nTruus: ['Leen de doek en luister als Truus', 'Met haar doek om denken ze dat jij Truus bent. Ze slaapt om tien uur.'],
   w1: { dorp: ['Loop naar het dorp', 'Het pad gaat naar beneden, langs het water.'], plein: ['Vraag wat er gebeurd is', 'Iedereen staat op het plein.'], mee: ['Loop met Truus mee', 'Ze heeft werk.'], vuur: ['Blaas het vuur aan', 'Spatie vasthouden, en loslaten. Rustig, dan rookt het niet.'], haak: ['Houd de haak vast', 'Schuift hij opzij, duw hem dan terug.'], paal: ['Zet de lantaarn op zijn paal', 'Hij ligt op het pad. Truus wees ernaar.'], eend: ['Haal de lantaarn bij de eend', 'De eend gaat niet uit zichzelf weg. Lokken kan, met brood. Verplaatsen kan ook.'], naarkraam: ['Ga naar de blauwe kraam', 'Truus houdt hem omhoog.'], kraam: ['Zet de kraam recht', 'Twee planken, en iets dat plakt. Dat ben jij.'], avond: ['Ga bij Truus zitten', 'Ze zit op het bankje. De lantaarns gaan aan.'], hol: ['Ga slapen in je hol', 'Onder de herberg.'] },
   w2: { deken: ['Zoek je deken', 'Er loopt een spoor vanaf je deur.'], mee: ['Loop met Kaat mee', 'Naar de akkers.'], kippen: ['Breng drie kippen terug', 'De ren staat op het erf. Slikken met E, neerzetten met Q.'], kipklaar: ['Ga naar Kaat', 'Ze zitten er alle drie in.'], eieren: ['Ga naar Kaat bij de put', 'Ze is vast vooruit gelopen. Kijk gerust rond.'], kolen: ['Geef de kolen water', 'Drinken bij de put, spuiten bij een rij.'], mina: ['Ga naast Mina staan', 'Ze loopt over de rand van de put. Houd spatie vast.'], soep: ['Ga bij Kaat zitten', 'Er is soep, op het bankje.'], thuis: ['Loop met ze mee terug', 'Kaat loopt in het midden.'], sjaan: ['Klop aan bij Sjaan', 'De herberg, onder het plein. Daar zat je acht jaar elke avond.'], slaap: ['Ga slapen', 'Je hol ligt onder de herberg.'] },
-  w3: { borstel: ['Kijk wie er schrobt', 'Het komt van boven, van het plein.'], plassen: ['Ruim de vijf plassen op', 'Voor de deur van Bol.'], plek: ['Loop met Bol mee', 'Naar het midden van het plein.'], beslag: ['Maak beslag voor de koeken', 'Eieren, honing en meel. Dan schudden, met spatie.'], oven: ['Haal de koeken er goudbruin uit', 'Kijk naar de kleur.'], kaat: ['Breng koeken naar Kaat', 'Links van het plein, bij het groene dak.'], prul: ['Breng koeken naar Prul', 'Het raadhuis.'], truus: ['Breng koeken naar Truus', 'De smidse.'], bol: ['Ga terug naar Bol', 'Alle mandjes zijn weg.'], sjaan: ['Klop aan bij Sjaan', 'Het wordt pas avond als jij dat doet.'] },
+  w3: { borstel: ['Kijk wie er schrobt', 'Het komt van boven, van het plein.'], plassen: ['Ruim de vijf plassen op', 'Voor de deur van Bol.'], plek: ['Loop met Bol mee', 'Naar het midden van het plein.'], beslag: ['Maak beslag voor de koeken', 'Eieren, honing en meel. Dan schudden, met spatie.'], oven: ['Haal de koeken er goudbruin uit', 'Kijk naar de kleur.'], kaat: ['Breng koeken naar Kaat', 'Links van het plein, bij het groene dak.'], prul: ['Breng koeken naar Prul', 'Het raadhuis.'], truus: ['Breng koeken naar Truus', 'De smidse.'], bol: ['Ga terug naar Bol', 'Alle mandjes zijn weg.'], sjaan: ['Klop aan bij Sjaan', 'Het wordt pas nacht als jij dat doet.'] },
   w4: { bol: ['Ga langs bij Bol', 'Hij zei dat hij er is.'], koek: ['Breng de koek naar Truus', 'Van Bol en jou.'], goot: ['Maak de goot van Truus', 'Hij hangt rechts los. Een plank die plakt.'], ijzer: ['Kijk wat eronder ligt', 'Onder de goot, tegen de muur.'], schaduw: ['Loop nog even langs Truus', 'Er brandt licht in de smidse.'] }
 });
+Object.assign(D.DOEL, { rust: ['Kijk gerust rond', 'Er is even niets. Op het bankje kun je zitten.'] });
 D.DAGVRAAG = { 1: 'Wat hebben ze gezien?', 2: 'Van wie was die kaars?', 3: 'Wat zeggen ze als ik weg ben?', 4: 'Wat verbergt Truus?' };
 // in je hol. Dag 1 schrijft Gloop zelf, regel voor regel
 Object.assign(D.BOEK, { oud1: 'Dak van Kaat. Houdt.', oud2: 'Mina uit de vijver. Nat, verder heel.', oud3: 'Deur van Truus. Sorry gezegd.',
   een1: 'Ik woon hier acht jaar.', een2: 'Vannacht stond er iets op het plein. Het leek op mij. Ik sliep.', een3: 'Over dertig dagen stemmen ze of ik mag blijven.', een4: 'Ik ga uitzoeken wie het was.',
   lei: '"Bol: ovendeur, nog 4 munten."  De lei van Truus', spijkers: '"Dus koopt niemand spijkers. Elf, dit jaar."  Truus',
+  // elke avond één regel, in beeld als het boekje opengaat
+  avond2: 'De kaars in de grot. Misschien was die van Mina. Ik mag er niet naar vragen.',
   papier: 'NOG 30 DAGEN. Dan stemmen wij of Gloop mag blijven.', rug: '"Een rug. Groot."  Truus', kaarsjes: '"Mina speelt daar weleens. Met kaarsjes."  Kaat' });

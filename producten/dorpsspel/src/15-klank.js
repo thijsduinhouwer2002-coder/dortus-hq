@@ -142,6 +142,7 @@
     // op het titelscherm pas na de eerste toets, anders rekent die toets nog muziek uit die de intro meteen weer wegdrukt
     if (s.fase === 'titel' && (!gestart || (titelT += dt) < .5)) return;
     if (s.fase !== 'spel') return zet('dag', 'dag');
+    if (D.dictee?.aan) return zet(D.dictee.muziek, D.dictee.omgeving); // nacht 10 zegt zelf wat er klinkt, en wanneer het stil is
     const u = ((s.tijd / 60) % 24 + 24) % 24, nacht = u >= 20.5 || u < 5.5, g = s.ik, k = s.kamer, hoed = nacht && g.hoed ? 1 : 0;
     let span = 0; // 0 is rustig, 1 tot 3 is hoe erg het is
     if (nacht) {

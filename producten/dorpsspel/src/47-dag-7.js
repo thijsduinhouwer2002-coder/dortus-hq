@@ -18,10 +18,10 @@ D.sprong = D.sprong || {};
   A.tik = (dt, ...r) => { molen(); return tikA(dt, ...r); };
 
   // ---- Teun: buiten naast de kale wiek, of binnen bij de trap. Loopt elke tik na het gebied
-  const teun = dt => { const m = wie.teun, q = d7(); if (!m) return; if (!m.gebied) m.binnen = true; if (!q.in) { if (buiten() && m.gebied) { m.wacht = 1; m.plek = 0; if (Math.hypot(m.x - TEUN[0], m.y - TEUN[1]) > 40) [m.x, m.y] = TEUN; } return; }
+  const teun = dt => { const m = wie.teun, q = d7(); if (!m) return; if (!m.gebied) m.binnen = true; if (!q.in) { if (buiten() && m.gebied) { m.wacht = 1; m.plek = 0; if (m.wijk) { m.wijk = null; m.spook = 1.4; } if (Math.hypot(m.x - TEUN[0], m.y - TEUN[1]) > 2) { [m.x, m.y] = TEUN; m.loopt = false; m.route = null; } } return; } // hij blijft bij de kale wiek: opzij gestapt stond hij te ver van de pijl, en dan opende E de deur
     if (q.in < 1) { q.in = Math.min(1, q.in + dt * 1.1); m.x = TEUN[0]; m.y = TEUN[1] - 14 * q.in; m.wacht = 1; m.loopt = q.in < 1; m.f += dt * 9; m.r = 'boven'; if (q.in < 1 && buiten()) return; q.in = 1; klank.deurdoor?.(); }
     if (m.gebied && (binnen() || buiten())) Object.assign(m, { kamer: 'molen', x: NAAST[0], y: NAAST[1], binnen: false, loopt: false, wacht: 1, wakker: true }); };
-  const terug = () => { const m = wie.teun; if (m?.gebied) Object.assign(m, { kamer: 'akkers', x: TEUN[0], y: TEUN[1], plek: 0, wacht: 3, route: null }); };
+  const terug = () => { const m = wie.teun; if (m?.gebied) Object.assign(m, { kamer: 'akkers', x: 246, y: 352, plek: 0, wacht: 3, route: null }); }; // naast de deur, zodat de kale wiek vrij blijft
 
   // ---- 1. het vierde zeil
   T.d7 = { overal: true, tik: teun, doel: d => d('d7', [TEUN[0], TEUN[1] - 44, 'akkers']), voor: m => m.id === 'teun' && buiten(),

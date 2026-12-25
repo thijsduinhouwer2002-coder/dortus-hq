@@ -38,7 +38,7 @@ D.wereld = (() => {
   // silhouet van een tekening plat op de grond leggen
   const werp = (c, x, y, ox, oy, laag = .42) => { const s = D.mk(c.width, c.height), g = s.getContext('2d'); g.drawImage(c, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#000'; g.fillRect(0, 0, s.width, s.height); sg.save(); sg.transform(1, 0, -.62, laag, x, y); sg.drawImage(s, -ox, -oy); sg.restore(); };
   const zet = (c, x, y, o = {}) => { const ox = o.ox ?? c.width >> 1, oy = o.oy ?? c.height - 2; const ding = { c, x: x - ox, y: y - oy, voet: o.voet ?? y, wieg: o.wieg || 0 }; dingen.push(ding); if (o.schaduw !== false) werp(c, x, y - 1, ox, oy, o.laag); if (o.b) muurtje(x - o.b[0] / 2, y - o.b[1], o.b[0], o.b[1]); return ding; };
-  const daken = [], posters = [], posters0 = [[642, 338], [324, 422], [430, 624], [804, 424], [414, 392], [606, 770]];
+  const daken = [], posters = [], posters0 = [[636, 338], [324, 422], [430, 624], [804, 424], [414, 392], [606, 770]];
   // spullen die Gloop gesloopt heeft: beginnen als hoop, de smid maakt ze heel
   const kapot = [], sloop = (ding, naam, x, y, lamp) => { const heel = ding.c, stuk = lamp ? T.om(heel) : T.stuk(heel, kapot.length + 3), hx = ding.x, hy = ding.y; Object.assign(ding, lamp ? { c: stuk, x: x - 21, y: y - 13 } : { c: stuk, x: ding.x - 6 }); kapot.push({ naam, x, y, ding, heel, hx, hy, lamp, gemaakt: false }); };
   const huis = (x, y, o) => { const h = T.huis(o); dingen.push({ c: h.c, x: x - h.ox, y: y - h.oy, voet: y, huis: 1 });
@@ -71,7 +71,7 @@ D.wereld = (() => {
   // de regenton van Truus kan weg, dus zijn schaduw zit niet in de grond
   const ton = zet(T.ton(), 800, 344, { b: [12, 7], schaduw: false }), tonvak = bots[bots.length - 1];
   los(i => T.krat(i % 3), [[338, 357], [420, 430]], [14, 8]);
-  { const d = zet(T.bank(), 520, 366); muurtje(505, 358, 30, 3); void d; } sloop(zet(T.bank(), 600, 366, { b: [30, 8] }), 'het bankje', 600, 366);
+  { const d = zet(T.bank(), 520, 366); muurtje(505, 358, 30, 3); muurtje(590, 333, 23, 6); muurtje(510, 333, 23, 6); void d; } sloop(zet(T.bank(), 600, 366, { b: [30, 8] }), 'het bankje', 600, 366);
   // hek rondom, met een poortje onderaan. x, y, w, h is de binnenkant
   const RENHEK = { voor: T.ren, zij: T.renzij, paal: T.renpaal, tussen: T.renpaal, poort: T.renpoort }, AKKERHEK = { voor: T.hek, zij: T.hekzij2, paal: T.hekpaal, tussen: T.hekpaal, poort: T.poort };
   const omheining = (x, y, w, h, s = AKKERHEK, open) => { const n = Math.ceil(w / 16), b = n * 16, x0 = Math.round(x + w / 2 - b / 2), y1 = y + h, m = Math.floor(n / 2) * 16 + x0; for (let i = 0; i < n; i++) { const X = x0 + i * 16 + 8; zet(s.voor(), X, y, { b: [16, 5] }); if (X < m - 14 || X > m + 14) zet(s.voor(), X, y1, { b: [16, 5] }); }
@@ -92,7 +92,7 @@ D.wereld = (() => {
   // wat er bij de mensen hoort: [tekening, x, y, botsvlak]
   const erbij = [
     [T.meelzak(), 412, 346, [22, 7]], [T.broodmand(), 434, 352, [16, 6]], [T.brandhout(), 484, 342, [30, 8]],
-    [T.slijpsteen(), 666, 350, [20, 7]], [T.kolenbak(), 781, 348, [20, 7]], [T.ijzerrek(), 824, 349, [24, 6]], [T.wiel(), 208, 646, [16, 5]],
+    [T.slijpsteen(), 671, 348, [20, 7]], [T.kolenbak(), 781, 348, [20, 7]], [T.ijzerrek(), 824, 349, [24, 6]], [T.wiel(), 208, 646, [16, 5]],
     [T.bijenkorf(), 122, 410, [16, 6]], [T.bijenkorf(), 144, 414, [16, 6]], [T.melkbus(), 174, 442, [20, 6]], [T.kruiwagen(), 282, 522, [24, 6]], [T.hooivork(), 108, 594, [6, 5]],
     [T.buxus(), 538, 319, [10, 6]], [T.buxus(), 582, 319, [10, 6]], [T.stembus(), 608, 312, [18, 6]],
     [T.flessen(), 526, 664, [16, 6]], [T.krijtbord(), 542, 670, [12, 5]], [T.terras(), 612, 706, [48, 9]],
@@ -130,6 +130,8 @@ D.wereld = (() => {
   [[347, 278, 335], [588, 236, 301], [778, 284, 339], [905, 360, 413]].forEach(([x, y, v], i) => { const d = { c: T.gat(i + 2), x: x - 17, y: y - 14, voet: v, wieg: 0 }; dingen.push(d); daken.push(d); });
   posters0.forEach(([x, y]) => { posters.push(zet(T.poster(), x, y, { b: [8, 5] })); });
   const brug = zet(T.brug(false), 1164, 494, { schaduw: false, voet: 1 }); brug.heel = T.brug(true);
+  // het pad van de grot (23-pad.js): rots links en rechts van de deur en erachter, twee stukken hek, lantaarn, steen met stompjes, steenmannetje, bankje, kruk, wegwijzer. Na de bomen, zodat het bos blijft zoals het was
+  bots.push([966, 212, 148, 40], [966, 252, 54, 16], [1060, 252, 54, 16], [980, 361, 41, 5], [1053, 361, 56, 5], [900, 453, 12, 6], [948, 306, 28, 10], [1088, 315, 16, 7], [902, 562, 28, 8], [1084, 513, 22, 7], [1054, 510, 10, 6]);
   // dag 3 bij Truus en Bol. Pas na de bomen, zodat het bos blijft zoals het was. plek = waar Gloop staat
   const slag = c => { const s = D.mk(c.width + 26, 20), q = s.getContext('2d'); q.setTransform(1, 0, -.62, .42, 16, 18); q.drawImage(c, -(c.width >> 1), 2 - c.height); q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = 'rgba(27,42,99,.3)'; q.fillRect(0, 0, s.width, s.height); return s; };
   Object.assign(ton, { c: T.regenton(), x: 790, y: 321, plek: { x: 800, y: 352 } }); const tonslag = { c: slag(ton.c), x: 784, y: 325, voet: 2, wieg: 0 }; dingen.push(tonslag);

@@ -132,7 +132,7 @@
         if (d.los && d.t >= d.neer + .34) { d.k++; d.neer = 0; d.los = 0; d.t = 0; d.recht = 0; if (d.k > 2) { d.k = 2; ga(d, 'water'); d.ox0 = d.ox; } else { d.vx = DUW[h][d.k] * 6.2; klinkt('kraak', .4, 1.5); } } }
       else if (d.fase === 'water') { if (op(.8)) { klinkt('plons', .7, 1.2, -.2); klinkt('zucht', 1, 1.9, -.2); klinkt('zucht', 1, 2.4, -.2); z.sis = 1.4; d.om = 0; } if (d.t > .8) { d.warm = Math.max(0, d.warm - dt * 1.6); if (d.t < 2.2 && Math.random() < dt * 34) wolk('wit', 222 + (Math.random() - .5) * 40, 292, (Math.random() - .5) * 50, -60 - Math.random() * 60, 1.3 + Math.random() * .8, Math.random() * 4 | 0); } if (op(2.6)) klinkt('plons', .3, 1.5, -.2); if (op(3.3)) { klinkt('bevestig', .8, 1.1); d.klaar = d.haak; (S.haken ||= {})[d.haak] = d.krom[h] ? 'krom' : 'recht'; } if (d.t > 3.9) { if (d.haak === 1) { d.haak = 2; d.bocht = BEGIN[1].slice(); d.warm = .15; ga(d, 'invuur'); } else ga(d, 'armen'); } }
       else if (d.fase === 'invuur') { if (op(.5)) klinkt('oven', .8, .9, .5); if (d.t > 1.4) { d.warm = .3; ga(d, 'rust'); } }
-      else if (d.fase === 'rust') { d.warm = Math.min(1, d.warm + dt * .08); if (d.t > 10) { ga(d, 'kijkt'); tussen('vader'); } }
+      else if (d.fase === 'rust') { d.warm = Math.min(1, d.warm + dt * .08); if (d.t > 3) { ga(d, 'kijkt'); tussen('vader'); } }
       else if (d.fase === 'kijkt') { d.warm = 1; if (op(.2)) klinkt('kraak', .4, .9, .5); if (op(2)) klinkt('oven', .7, .9, .5); if (d.t > 2.7) { ga(d, 'stil'); tussen('waarom'); } }
       else if (d.fase === 'stil') { if (d.t > 3) { ga(d, 'halen'); tussen('waarom2'); } }
       else if (d.fase === 'armen') { if (op(.25)) klinkt('klop', .7, .8); if (d.t > 1.1) { ga(d, 'slot'); tussen('hamerweg'); } }
@@ -161,7 +161,7 @@
       
       g.drawImage(A.emmer, 186, 288); if (!zij) hamerarm();
       deeltjes();
-      if (!wacht && !praten && !S.zwart) { if (f === 'wikkel' && !d.om) toets('E', 'om de tang wikkelen', 58, 146, false); if (f === 'slag' && !d.neer && Math.abs(ox) > RUIM - 2 && d.t > .25) { const k = ox > 0 ? -1 : 1; pijltoets(k, k < 0 ? 206 : 236, 150 + (z.t * 5 & 1), k < 0 ? z.links : z.rechts); } }
+      if (!wacht && !praten && !S.zwart) { if (f === 'wikkel' && !d.om) toets('E', 'om de tang wikkelen', 58, 146, false); if (f === 'slag' && !d.neer && Math.abs(ox) > RUIM - 2 && d.t > .25) { const k = ox > 0 ? -1 : 1; const X = k < 0 ? 206 : 236, b = D.prent.breed('vasthouden') + 10; pijltoets(k, X, 150 + (z.t * 5 & 1), k < 0 ? z.links : z.rechts); v('rgba(28,13,34,.78)', k < 0 ? X - b - 3 : X + 29, 153, b, 20); D.prent.schrijf(g, 'vasthouden', k < 0 ? X - b + 2 : X + 34, 155, '#fff8ec'); } }
       g.restore(); } };
   // de tang loopt schuin omlaag naar Gloop. greep(q): punt op de steel, 0 bij de bek en 1 aan het eind
   const greep = (x, y, r, q) => { const l = 118 * q, a = r * .1 - .2, c = Math.cos(a), s = Math.sin(a); return [x + 6 - l * c, y + 2 - l * s]; };

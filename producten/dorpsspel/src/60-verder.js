@@ -20,7 +20,7 @@
     w2: ['Iets vernielde het dorp, en het leek op jou. Over negenentwintig dagen stemmen ze of je mag blijven.', 'Gisteren hielp je Truus in de smidse. Er hangen weer twee lantaarns, en de kraam staat.', 'Je hebt opgeschreven dat je gaat uitzoeken wie het was.'],
     w3: ['Je hielp Truus in de smidse, en daarna Kaat op de akkers.', 'Kaat zei dat Mina weleens met kaarsjes speelt.', 'Bij Sjaan mocht je gisteravond niet naar binnen.'],
     n1: ['Je hielp Truus, Kaat en Bol. Overdag praten ze met je, maar niet over die nacht.', 'In de herberg praten ze er wel over. Daar mag jij niet in.', 'Truus slaapt om tien uur, en haar hoofddoek hangt aan de haak.'],
-    w4: ['Overdag hielp je Truus, Kaat en Bol. Zo komt het dorp weer op orde.', '\'s Nachts leende je de hoofddoek van Truus. Als Truus mocht je de herberg wel in.', '"Hij zei geen goedenavond," zei Bol over die nacht. "Hij zegt het tegen iedereen."'],
+    w4: ['Na het feest stond er \'s nachts iemand op het plein. Iedereen denkt dat jij het was. Nu help je het dorp weer op orde.', '\'s Nachts leende je de hoofddoek van Truus. Als Truus mocht je de herberg wel in.', '"Hij zei geen goedenavond," zei Bol over die nacht. "Hij zegt het tegen iedereen."'],
     d4: ['Bol gaf je een koek mee voor Truus. Jij maakte haar goot.', 'Onder de goot lag gebogen ijzer. "Oud ijzer," zei ze. Het glimt nog.', '\'s Avonds hing ze het op, en ze keek er lang naar.'],
     d3: ['Het dorp werd vernield, en iedereen zag jou. Jij sliep in de grot.', 'Overdag maak je heel wat kapot is. Op het oogstfeest stemmen ze of je mag blijven.', '\'s Nachts leende je de hoofddoek van Truus. Als Truus mocht je de herberg wel in.'],
     d5: ['Bol sliep nooit door: om vier uur \'s nachts geeft hij brood door zijn luik.', 'Jij leende zijn muts en wanten, en deed het een nacht voor hem.', 'In zijn boek stond een klant met veertig potten. Bol praat er liever niet over.'],
@@ -35,14 +35,21 @@
     d12: ['In de droom van Riek stond een tent. Haar deken is er een stuk van.', 'Je had de slaapmuts van Kaat op, en Riek dacht dat jij haar dochter was.', 'Vanochtend staat Riek voor haar huis. Ze is al vroeg op.'],
     d13: ['Je gleed met zakken meel bij de molen naar beneden. In het wiel van een kar zat een klein mandje klem.', 'Op je krat bij de herberg ligt nu een kussen.', 'Het touw is van de slagboom. De haven is open, en de steiger mist planken.'],
     n7: ['De steiger ligt er weer, en je hebt een eigen kaartje voor de pont.', 'Op het vel staat: mistwacht, vijf uur. Fenna en Joop.', 'Joop is ziek, zegt hij. Hij slaapt met zijn pet op zijn gezicht.'],
-    d14: ['Je zat als Joop bij Fenna in de roeiboot en belde de boot door de mist naar binnen.', 'In de nacht van het feest voer er iemand naar de overkant. Zonder lamp.', 'Het is rustdag. De boot van kwart over zes ligt aan de steiger.'] };
+    d14: ['Je zat als Joop bij Fenna in de roeiboot en belde de boot door de mist naar binnen.', 'In de nacht van het feest voer er iemand naar de overkant. Zonder lamp.', 'Het is rustdag. De boot van kwart over zes ligt aan de steiger.'],
+    d15: ['Het was rustdag. Je liet met Joop stenen over het water ketsen.', 'Prul schilderde twee bordjes voor het oogstfeest: "blijft" en "gaat".', 'Vanochtend hangt er iets nieuws bij het raadhuis.'],
+    n8: ['Er is een zoekploeg. Ze zoeken iets nats dat \'s nachts binnenkomt en niets meeneemt.', 'Jij hing drie lantaarns op, dus de sporen zijn goed te zien.', 'Truus moet mee, maar haar hand trilt. Haar hoofddoek hangt te drogen.'],
+    d16: ['Vannacht liep je als Truus mee met de zoekploeg, op zoek naar jezelf.', 'Kaat vond een briefje in je kist. Ze vouwde het dicht en zei er verder niets over.', 'Truus weet al sinds de eerste keer dat jij haar hoofddoek leent.'],
+    d17: ['Samen met Truus legde je de trap naar de heuvel.', 'Kaat gaf je een haakje. \'s Avonds stond er melk voor je in het raam van de herberg.', 'Boven op de heuvel staat de school van juf Ada.'],
+    n9: ['De klas had hoofdpijn, en buiten was het over. Jij was een middag de schoorsteen.', 'Wim moet vanavond nog langs bij Riek, Teun en Fenna. Alle drie zijn ze duizelig.', 'Over vijf minuten mocht je hem wakker maken, zei hij. Dat is allang geweest.'],
+    d18: ['Vannacht deed je de ronde van Wim, met zijn hoed op.', 'In de feestnacht hoorde Fenna de dokter onder haar raam. "Niet op links gaan staan, man."', 'Wim slaapt nog. Het hele dorp laat hem liggen.'],
+    d19: ['Je liet met de klas een vlieger op, en iedereen fluisterde. Wim sliep tot de middag.', '\'s Avonds stond de tafel van Truus ineens tegen het raam van de herberg.', 'Wim voelde in zijn slaap aan je buik. "Er zit iets dwars. Papier, of een graat."'] };
   const dicht = () => { if (!D.vooraf.aan) return; D.vooraf.aan = false; $('vooraf').hidden = true; M.klank.kies?.(); S.sinds = 0; S.wijs = 14; };
   D.vooraf = { aan: false, dicht, open: k => { const l = D.VOORAF[k]; if (!l || S.fase !== 'spel') return; $('voorafregels').replaceChildren(...l.map(t => { const p = document.createElement('p'); p.textContent = t; return p; })); $('vooraf').hidden = false; D.vooraf.aan = true; } };
   $('voorafdicht').onclick = e => { e.target.blur(); dicht(); };
 
   // ---- de knoppen
   // Vanaf de dag met de manden is de speler een dag verder dan de namen in de bestanden (D.toondag in 43-rustig.js): d5 heet op het scherm dag 6. De nachten tellen gewoon
-  const NAAM = { w1: 'Dag 1', w2: 'Dag 2', w3: 'Dag 3', n1: 'Nacht 1', w4: 'Dag 4', d4: 'Dag 5', d5: 'Dag 6', n3: 'Nacht 3', d6: 'Dag 7', d7: 'Dag 8', n4: 'Nacht 4', d8: 'Dag 9', d9: 'Dag 10', n5: 'Nacht 5', d10: 'Dag 11', d11: 'Dag 12', n6: 'Nacht 6', d12: 'Dag 13', d13: 'Dag 14', n7: 'Nacht 7', d14: 'Dag 15' }, TUSSEN = ['w1smidse', 'w1avond'], nieuw = $('beginknop').onclick;
+  const NAAM = { w1: 'Dag 1', w2: 'Dag 2', w3: 'Dag 3', n1: 'Nacht 1', w4: 'Dag 4', d4: 'Dag 5', d5: 'Dag 6', n3: 'Nacht 3', d6: 'Dag 7', d7: 'Dag 8', n4: 'Nacht 4', d8: 'Dag 9', d9: 'Dag 10', n5: 'Nacht 5', d10: 'Dag 11', d11: 'Dag 12', n6: 'Nacht 6', d12: 'Dag 13', d13: 'Dag 14', n7: 'Nacht 7', d14: 'Dag 15', d15: 'Dag 16', n8: 'Nacht 8', d16: 'Dag 17', d17: 'Dag 18', n9: 'Nacht 9', d18: 'Dag 19', d19: 'Dag 20', n10: 'Nacht 10', d20: 'Dag 21' }, TUSSEN = ['w1smidse', 'w1avond'], nieuw = $('beginknop').onclick;
   const weg = () => { M.klank.start(); document.activeElement?.blur(); $('begin').hidden = true; };
   let ja = null; const klaar = () => { ja = null; $('zeker').hidden = true; $('beginblok').hidden = false; };
   // is er iets bewaard, dan eerst even vragen
@@ -59,8 +66,8 @@
     b.onclick = r ? () => { weg(); if (!D.bewaar.laad()) { $('begin').hidden = false; D.titel('niets'); } } : nieuw; $('opnieuwknop').onclick = () => vraag('Opnieuw beginnen?', nieuw);
     const rij = Object.keys(NAAM), l = Object.keys(D.sprong || {}).filter(k => !TUSSEN.includes(k)).sort((a, c) => (rij.indexOf(a) + 99) % 99 - (rij.indexOf(c) + 99) % 99); $('proef').replaceChildren(...l.map(k => { const q = document.createElement('button'); q.textContent = NAAM[k] || k; q.onclick = () => vraag(`Beginnen bij ${(NAAM[k] || k).toLowerCase()}?`, () => start(k)); return q; })); $('proef').hidden = !l.length; };
 
-  // het slot telt mee met het nieuwe begin: na dag veertien in de bestanden komt dag zestien
-  { const einde = M.einde; M.einde = () => { if (S.nieuwbegin) $('slottekst').textContent = $('slottekst').textContent.replace('dag vijftien', 'dag zestien'); einde(); }; }
+  // het slot telt mee met het nieuwe begin: na dag twintig in de bestanden komt dag tweeëntwintig
+  { const einde = M.einde; M.einde = () => { if (S.nieuwbegin) $('slottekst').textContent = $('slottekst').textContent.replace('dag eenentwintig', 'dag tweeëntwintig'); einde(); }; }
 
   // een nacht begint nooit vanzelf: 's avonds blijft het avond tot de speler zelf wacht (in het hol, bij Teun of bij Riek) of op een bankje gaat zitten
   { const stap = D.stap; D.stap = dt => { if (S.nieuwbegin && !S.zit && ['avond4', 'd7avond', 'd11avond'].includes(S.stap)) S.rustT = Math.max(S.rustT || 0, .5); return stap(dt); }; }

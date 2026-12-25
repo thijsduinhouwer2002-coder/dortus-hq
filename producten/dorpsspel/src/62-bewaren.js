@@ -14,7 +14,7 @@
   const M = D.motor, { S, ik, hond, wie, w } = M, V = 1, SLEUTEL = 'gloop-bewaring', HERLAAD = 'gloop-herlaad';
   // dit hoort bij het beeld van dit moment, niet bij het verhaal
   const NIET = new Set('fase pauze rook ballon fx spetter ik mensen hond zwart zwartF wachtOp straks cam camy nep mr hand zit vis drempel stilT zuinig stil snurk wakker kamer oord'.split(' '));
-  const NIETMENS = new Set('id beeld route bron hop op f her geleend gebied loopt'.split(' '));
+  const NIETMENS = new Set('id beeld route bron hop op f her geleend gebied loopt staat'.split(' '));
   const VAST = new Set([...M.STAPPEN.filter(q => !/^[dnw]\d/.test(q) || q.startsWith('n2')), 'rust6']), { mag: MAG, terug: TERUG, erbij: ERBIJ } = D.bewaar.lijst;
 
   // wat er al in S stond voor er gespeeld werd. Al het andere dat niet in een bewaring staat, hoort na het laden weg te zijn
