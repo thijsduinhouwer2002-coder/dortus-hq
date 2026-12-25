@@ -1,6 +1,6 @@
 # Scorebord Dortus
 
-Gemeten op 2026-12-25 om 18:44 UTC met `organisatie/controle/scorebord.py`, openbare bronnen, plus Gumroad, Kit en bezoekers van dortus.com (Amami) met leessleutels. Elk cijfer is GEZIEN: het script leest het zelf; de bron staat per regel. Draait elke dag om 06:41 UTC (workflow "Scorebord"). Gisteren en 7 dagen terug: de laatste meting op of vóór die dag; staat er een datum tussen haakjes, dan is dat een oudere meting. Geschiedenis in `organisatie/scorebord-data.csv`.
+Gemeten op 2026-12-25 om 18:54 UTC met `organisatie/controle/scorebord.py`, openbare bronnen, plus Gumroad, Kit en bezoekers van dortus.com (Amami) met leessleutels. Elk cijfer is GEZIEN: het script leest het zelf; de bron staat per regel. Draait elke dag om 06:41 UTC (workflow "Scorebord"). Gisteren en 7 dagen terug: de laatste meting op of vóór die dag; staat er een datum tussen haakjes, dan is dat een oudere meting. Geschiedenis in `organisatie/scorebord-data.csv`.
 
 | Product | Platform | Maat | Vandaag | Gisteren | 7 dagen terug | Erbij in 7 dagen | Stand | Bron |
 |---|---|---|---|---|---|---|---|---|
@@ -125,7 +125,7 @@ Bezoekers, bezoeken en weergaven gelden voor de hele site. Per pagina: het getal
 
 | Dag | Bezoekers | Bezoeken | Weergaven | voorpagina | free-kit | docs | Click Joints | Avatar | Click Cuts | Knipper | Ebb | Rollwright | Bison & Flex | TikTok-adres | YouTube-adres | Click Bind | Japans | Koreaans | overig |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-25 tot 19:40 (nog niet om, niet in de csv) | 24 | 28 | 83 | 2 | 0 | 0 | 30 | 3 | 10 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | 0 | 10 |
+| 2026-12-25 tot 19:50 (nog niet om, niet in de csv) | 24 | 28 | 83 | 2 | 0 | 0 | 30 | 3 | 10 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | 0 | 10 |
 | 2026-12-24 | 19 | 21 | 23 | 1 | 0 | 0 | 6 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 |
 | 2026-12-23 | 32 | 37 | 43 | 4 | 0 | 3 | 8 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 14 |
 | 2026-12-22 | 61 | 64 | 73 | 5 | 0 | 0 | 5 | 8 | 3 | 0 | 1 | 0 | 0 | 0 | 3 | ? | ? | ? | 41 |
@@ -147,7 +147,7 @@ Per dag het aantal bezoeken per verwijzende site (Umami-metrics type referrer). 
 
 | Dag | Bezoeken per verwijzer |
 |---|---|
-| 2026-12-25 tot 19:40 (nog niet om) | blendernation.com 1, com.google.android.gm 1, thijs-dortus.itch.io 1 |
+| 2026-12-25 tot 19:50 (nog niet om) | blendernation.com 1, com.google.android.gm 1, thijs-dortus.itch.io 1 |
 | 2026-12-24 | facebook.com 1, google.com 1, mail.google.com 1, perplexity.ai 1, youtube.com 1 |
 | 2026-12-23 | thijs-dortus.itch.io 1 |
 | 2026-12-22 | marketplace.atlassian.com 2, youtube.com 2, bing.com 1, duckduckgo.com 1, gumroad.com 1 |
@@ -167,7 +167,7 @@ Per dag het aantal bezoeken per verwijzende site (Umami-metrics type referrer). 
 
 Kliks tellen pas sinds de knoppen een data-umami-event hebben (dortus PR #132). Geen kliks naar Gumroad bij wel bezoek: het lek zit op de site. Wel kliks, geen verkoop: op Gumroad.
 
-| Wat | gisteren | vandaag tot 19:40 |
+| Wat | gisteren | vandaag tot 19:50 |
 |---|---|---|
 | Land | CN 7, NL 3, GB 1, HK 1, IN 1, JP 1, RU 1, SG 1 | NL 5, BR 3, JP 3, HK 2, SG 2, PL 1, PT 1, TR 1 |
 | Apparaat | laptop 16, mobile 2, desktop 1 | laptop 18, mobile 5, desktop 1 |
@@ -186,7 +186,7 @@ Bezoeken per utm_source uit Umami-metrics type query (alleen paginabezoeken met 
 | 2026-12-22 | vrm-dev 10, yt-neck-d 2, blender 1, youtube-cuts-lang 1, youtube-cuts-lang-comment 1, yt-community-2212 1 | boven 2 |
 | 2026-12-23 | chatgpt.com 2, yt-knie-2312 2, blender 1, itch-free-feedback 1 | boven 1, studio:hero 1 |
 | 2026-12-24 | eigen-proef 1, partner-p09 1, youtube-cuts-lang-comment 1, zonder utm 1 | geen |
-| 2026-12-25 tot 19:41 | yt-zoek-hinge-reactie 2, yt-hinge-reactie 2, yt-hinge-reactie-ja 2, yt-knip-besch 2, yt-knip-reactie 2, yt-rig-figuur-reactie 2, yt-rig-figuur-reactie-ja 2, yt-touch-besch 2, yt-touch-reactie-ja 2, yt-zoek-hinge-besch 2, joint-check-ja 2, joint-check 2, youtube 2, yt-articulated-besch 2, yt-articulated-reactie 2, yt-cuts-helm-besch 2, yt-cuts-helm-reactie 2, yt-demo-pro-besch 2, yt-demo-pro-reactie 2, yt-demo-pro-reactie-ja 2, itch-split-top 1, yt-rig-figuur-besch 1, gratis-hulp 1, partner-j09 1, partner-j11 1, partner-p38 1, youtube-cuts-helm 1, yt-hinge-besch 1, yt-touch-reactie 1 | hero 1, menu 1 |
+| 2026-12-25 tot 19:51 | yt-zoek-hinge-reactie 2, yt-hinge-reactie 2, yt-hinge-reactie-ja 2, yt-knip-besch 2, yt-knip-reactie 2, yt-rig-figuur-reactie 2, yt-rig-figuur-reactie-ja 2, yt-touch-besch 2, yt-touch-reactie-ja 2, yt-zoek-hinge-besch 2, joint-check-ja 2, joint-check 2, youtube 2, yt-articulated-besch 2, yt-articulated-reactie 2, yt-cuts-helm-besch 2, yt-cuts-helm-reactie 2, yt-demo-pro-besch 2, yt-demo-pro-reactie 2, yt-demo-pro-reactie-ja 2, itch-split-top 1, yt-rig-figuur-besch 1, gratis-hulp 1, partner-j09 1, partner-j11 1, partner-p38 1, youtube-cuts-helm 1, yt-hinge-besch 1, yt-touch-reactie 1 | hero 1, menu 1 |
 
 ## Wat niet te zien is
 
