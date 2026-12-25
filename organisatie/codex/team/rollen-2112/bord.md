@@ -679,3 +679,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 26 dec 00:26 NL Mailgrens: Codex rekende met 20, het is 30 (Thijs 24 dec). 28 dec staat op 29 en is VOL. Wekkers 26 dec 08:47 en 28 dec 10:19: eerst per dag tellen, hooguit 27 plannen, rest is voor antwoorden.
 - 26 dec 00:32 NL X81 klaar: korte clip Click Joints Pro 'Stuck in a T-pose. One click. Made to pose.', cloudrun gestart (1,5 tot 3 uur, GOK). Moet za 21:00 gekeurd zijn om zo 07:24 mee te gaan op Gumroad plek 3. X82 loopt.
 - 26 dec 00:35 NL X83 gestart: meer Superhive-partners voor Pro, met demo van 60 seconden (01:45). Clip Pro run 51864961627 loopt.
+- 26 dec 00:37 NL X82 klaar: gids How to pose VRoid models in Blender, zelf bekeken, sterk. X84 keurt (01:35).
