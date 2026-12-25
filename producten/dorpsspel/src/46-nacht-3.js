@@ -12,7 +12,7 @@ D.sprong = D.sprong || {};
   const keus = () => S.keus = S.keus || {}, st3 = () => S.n3 = S.n3 || {}, ver = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
   // ---- het schuurtje achter de herberg, met het luik en een ton. Staat er altijd.
-  const HOK = { x: 650, y: 588 }, TON = { x: 678, y: 590 }, LUIK = { x: 650, y: 594 };
+  const HOK = { x: 900, y: 808 }, TON = { x: 928, y: 810 }, LUIK = { x: 900, y: 814 };
   const hokbeeld = doe(34, 40, p => {
     p.rect(2, 12, 30, 27, '#3a2030').rect(3, 12, 28, 26, '#8a5a44');
     for (let x = 3; x < 31; x += 5) { p.rect(x, 12, 1, 26, '#6b4038').rect(x + 1, 12, 1, 26, '#a8724e'); }
@@ -40,9 +40,9 @@ D.sprong = D.sprong || {};
   T.n3Hoed = { doel: d => d('n3Hoed', [LUIK.x, LUIK.y - 44]), tik: () => { minaop(); bobbelwacht(); }, kansen: k => { k(LUIK, 34, 'door het luik', onderdoor, 40); k({ x: TON.x, y: TON.y + 4, beeld: 1 }, 34, 'praten', () => { klank.praat('mina'); roep(wie.mina, N.strik[5][1], 3); }, 4); } };
 
   // ---- 3. aan de hand
-  const DORPSTAPPEN = 44, ALLES = 112, VAART = 29, RAAM = { x: 418, y: 666, kamer: 'akkers' };
+  const DORPSTAPPEN = 44, ALLES = 112, VAART = 29, RAAM = { x: 538, y: 886, kamer: 'akkers' };
   // haar weg: over het pad, met ruimte voor jou ernaast. Nagelopen op 0, 8 en 14 pixels eronder.
-  const WEG = { dorp: [[652, 596], [690, 598], [698, 590], [698, 566], [640, 551], [560, 546], [500, 556], [462, 572], [380, 572], [300, 576], [176, 582], [136, 608], [62, 614]], akkers: [[1108, 350], [980, 350], [840, 346], [700, 348], [610, 352], [520, 362], [460, 380], [400, 408], [362, 452], [330, 500], [322, 580], [322, 656], [360, 668], [440, 664]] };
+  const WEG = { dorp: [[902, 816], [1070, 818], [1078, 810], [1078, 676], [890, 661], [810, 656], [750, 666], [712, 792], [500, 792], [300, 796], [176, 802], [136, 828], [62, 834]], akkers: [[1558, 350], [1430, 350], [1220, 346], [1080, 348], [860, 352], [770, 362], [710, 490], [520, 518], [482, 562], [450, 610], [442, 800], [442, 876], [480, 888], [560, 884]] };
   const vanaf = (r, x, y) => { let m = 1e9, b = 1; for (let i = 1; i < r.length; i++) { const [p, q] = r[i - 1], [s, t] = r[i], l = (s - p) ** 2 + (t - q) ** 2, u = Math.max(0, Math.min(1, ((x - p) * (s - p) + (y - q) * (t - q)) / l)), d = Math.hypot(p + (s - p) * u - x, q + (t - q) * u - y); if (d < m) { m = d; b = i; } } return r.slice(b); };
   const lang = (r, x, y) => { let l = 0; for (const q of r) { l += Math.hypot(q[0] - x, q[1] - y); [x, y] = q; } return l; };
   let W3 = null; // de wandeling zoals hij nu loopt; wat bewaard moet worden staat in S.n3
@@ -92,7 +92,7 @@ D.sprong = D.sprong || {};
     if (!W.r.length) { if (!S.oord) { if (D.naad?.aan() && (W.streep = (W.streep || 0) + dt) < 7) { m.loopt = false; return; } W.vast = true; return D.reis.naar('akkers'); } if (h.vraag || W.na) { m.loopt = false; return; } h.n = ALLES; W.dt = 0; } };
   // van waar ze nu staat weer terug naar haar weg
   const weerhand = () => { const W = W3, m = wie.kaat; if (!W?.r) return; if (W.r.length) { const p = M.kiesHier().pad(m.x, m.y, ...W.r[0]); if (p?.length) W.r = [...p, ...W.r]; } m.route = null; W.vast = true; W.schrik = 0; W.los = 0; W.knijp = 1; klank.pak(); };
-  T.n3Loop = { overal: true, doel: d => S.oord && S.oord !== 'akkers' ? d('n3Loop', [60, 600]) : d(W3?.vast === false && !W3.schrik ? 'n3Hand' : 'n3Loop', W3?.vast === false && !W3.schrik ? [wie.kaat.x, wie.kaat.y - 44, ...(S.oord ? [S.oord] : [])] : null), tik: loop,
+  T.n3Loop = { overal: true, doel: d => S.oord && S.oord !== 'akkers' ? d('n3Loop', [60, 820]) : d(W3?.vast === false && !W3.schrik ? 'n3Hand' : 'n3Loop', W3?.vast === false && !W3.schrik ? [wie.kaat.x, wie.kaat.y - 44, ...(S.oord ? [S.oord] : [])] : null), tik: loop,
     kansen: k => { const W = W3; if (!W?.r || S.kamer && S.kamer !== S.oord) return; if (W.schrik || W.dt !== undefined || !st3().begonnen) return k(hond, 1e5, null, () => {}, 1e4); if (W.vast) return k(hond, 1e5, (st3().knepen || 0) < 2 || st3().vraag ? 'knijpen' : null, knijp, 1e4); k(wie.kaat, 52, 'hand pakken', weerhand, 1e4); k(hond, 1e5, null, () => {}, 5e3); },
     spuug: () => W3?.vast ? { id: 'klont', t: null, f: () => {} } : null };
 
@@ -101,12 +101,12 @@ D.sprong = D.sprong || {};
     if (ziel.t > 1.6 && ziel.t < 2.6) { m.loopt = false; m.r = 'onder'; return; } // ze kijkt een keer om
     let over = 44 * dt; while (over > 0 && ziel.r.length) { const [X, Y] = ziel.r[0], dx = X - m.x, dy = Y - m.y, l = Math.hypot(dx, dy); if (l <= over) { m.x = X; m.y = Y; over -= l; ziel.r.shift(); continue; } m.x += dx / l * over; m.y += dy / l * over; kijk(m, dx, dy); over = 0; } m.loopt = true; m.f += dt * 9;
     if (!h.psst && ver(m, RAAM) > 150) { h.psst = 1; klank.praat('mina'); roep(raamplek, EIGEN.psst, 4.5); } if (!ziel.r.length || ver(m, ik) > 420) { h.weg = 0; m.binnen = true; m.kamer = null; m.loopt = false; ziel = null; } };
-  const raamplek = { x: 417, y: 629, kamer: 'akkers' };
+  const raamplek = { x: 537, y: 849, kamer: 'akkers' };
   const betaal = () => { klank.pak(); D.tafels.open({ deel: 'bank', onthoud: st3().bank = st3().bank || {}, klaar: u => { Object.assign(keus(), { bonen: u.zwart, bonen_per: u.bonen, kaat_boon: u.kaat_boon }); keus().bonen_mis = u.mis; noteer('n3stoel', 1); S.zwartF = () => { S.ballon = []; ik.hoed = null; S.handschoen = 0; wie.mina.hoed = wie.mina.eigen; naar('n3Slaap'); M.meld(D.MELD.boek, 2.5); }; S.zwart = .5; } }); };
   T.n3Bonen = { overal: true, doel: d => d('n3Bonen', st3().psst || !st3().weg ? [RAAM.x, RAAM.y - 40, 'akkers'] : null), tik: dt => { kaatweg(dt); wie.mina.binnen = true; if (S.oord === 'akkers' && !st3().weg && !st3().psst) st3().psst = 1; }, kansen: k => { if (S.kamer === 'akkers' && (st3().psst || !st3().weg)) k(RAAM, 34, 'bij het raam', betaal, 60); } };
 
   // ---- 5. alleen naar je hol
-  T.n3Slaap = { overal: true, doel: d => d('n3Slaap', [560, 716]), kansen: k => { if (!S.kamer) k(P.hol, 34, 'slapen', M.slapen, 60); } };
+  T.n3Slaap = { overal: true, doel: d => d('n3Slaap', [810, 936]), kansen: k => { if (!S.kamer) k(P.hol, 34, 'slapen', M.slapen, 60); } };
   M.NASLAAP.n3Slaap = M.NASLAAP.nacht3 = () => { wie.mina.hoed = wie.mina.eigen; wie.kaat.hoed = wie.kaat.eigen; Object.assign(wie.kaat, { kamer: null }); S.n3 = null; S.handschoen = 0; W3 = null; S.nacht = 0; if (D.sprong.d6) D.sprong.d6(); else M.overgang(M.einde); };
 
   // ---- tekenen: het getal dat ze telt, de armen, de handschoen. Kleuren zijn die van de nacht.
@@ -136,6 +136,6 @@ D.sprong = D.sprong || {};
     for (let n = 0; D.praatNu() && n < 200; n++) { const p = D.praatNu(); p.keus = null; p.klaar = null; p.n = 999; D.doeE(); }
     Object.assign(S, { zwart: 0, zwartF: null, straks: null, wachtOp: null, nacht: 3, betrapt: 0, argwaan: 0, fx: [], ballon: [], vis: null, zit: 0, fase: 'spel', schoon: true, n3: {}, handschoen: 0, dag: Math.max(5, S.dag), boos: 0 }); W3 = ziel = null;
     for (const q of ['hoed', 'bonen', 'bonen_per', 'kaat_boon', 'knijp', 'n3ogen', 'n3betrapt']) delete keus()[q]; delete S.boek.n3bonen; delete S.boek.n3stoel;
-    if (S.manden) D.manden.opruimen?.(); D.reis.ochtend(); D.reis.los(); M.naarBuiten(560, 690); ik.weg = false; Object.assign(ik, { hoed: null, r: 'boven', hop: 0 }); D.reis.open('akkers'); w.zetKar(false);
-    S.mensen.forEach(m => { if (!m.gebied) Object.assign(m, { binnen: true, kamer: null, route: null, loopt: false, hoed: m.eigen, boos: 0 }); }); Object.assign(hond, { x: 584, y: 694, route: null, haal: null, bek: 0, weg: false, wacht: 1 }); S.tijd = 1255; naar('n3Strik'); minaop(); };
+    if (S.manden) D.manden.opruimen?.(); D.reis.ochtend(); D.reis.los(); M.naarBuiten(810, 910); ik.weg = false; Object.assign(ik, { hoed: null, r: 'boven', hop: 0 }); D.reis.open('akkers'); w.zetKar(false);
+    S.mensen.forEach(m => { if (!m.gebied) Object.assign(m, { binnen: true, kamer: null, route: null, loopt: false, hoed: m.eigen, boos: 0 }); }); Object.assign(hond, { x: 834, y: 914, route: null, haal: null, bek: 0, weg: false, wacht: 1 }); S.tijd = 1255; naar('n3Strik'); minaop(); };
 })();

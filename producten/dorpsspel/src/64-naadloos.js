@@ -7,7 +7,7 @@
 //   D.naad.plek(x, y)    een plek op de akkers, in dorpsgetallen
 //   D.naad.aan()         kun je nu naadloos oversteken
 D.naad = (() => {
-  const M = D.motor, { S, ik, hond } = M, w = D.wereld, A = D.gebied.akkers, R = D.reis, W = D.W, H = D.H, OX = 1100, OY = 266, STREEP = 20, HOOG = 622;
+  const M = D.motor, { S, ik, hond } = M, w = D.wereld, A = D.gebied.akkers, R = D.reis, W = D.W, H = D.H, OX = 1100, OY = 486, STREEP = 20, HOOG = 842;
   const klem = (v, a, b) => Math.max(a, Math.min(b, v)), glad = t => (t = klem(t, 0, 1), t * t * (3 - 2 * t)), nacht = () => S.stap[0] === 'n';
   let zacht = 0; const zie = () => S.fase === 'spel' && !!A.af, aan = () => zie() && !!(S.open?.akkers || S.naad), inA = () => S.kamer === 'akkers' && S.oord === 'akkers', inD = () => !S.kamer, bij = () => zie() && (inA() || inD());
   // hoe ver het beeld over de rand mag: helemaal bij het pad, verder weg langzaam niets
@@ -17,10 +17,10 @@ D.naad = (() => {
 
   // ---- de grond ernaast. Wat bij geen van beide hoort, is bos
   let bos = null, band = null;
-  const STUK = [[-700, -20, 760, 300], [-20, 780, 720, 380]];                                  // in dorpsgetallen: boven de akkers, en onder het dorp
+  const STUK = [[-700, -20, 760, 520], [-20, 1000, 720, 380]];                                  // in dorpsgetallen: boven de akkers, en onder het dorp
   const maakBos = () => bos = STUK.map(([x0, y0, b, h], n) => { const c = D.mk(b, h), g = c.getContext('2d'), gr = ['#4b9552', '#58a453', '#68b256'], l = [], T = D.T, soort = [T.boom(1), T.boom(2), T.boom(3), T.den(0), T.den(1), T.boom(4)]; g.fillStyle = gr[0]; g.fillRect(0, 0, b, h);
     for (let y = 0; y < h; y += 2) for (let x = 0; x < b; x += 2) { const v = D.fbm((x + x0) / 40, (y + y0) / 40, 77); if (v > .42) { g.fillStyle = gr[v > .56 ? 2 : 1]; g.fillRect(x, y, 2, 2); } }
-    for (let i = 0; i < 900; i++) { const x = D.hash(i, 1, 640 + n) * b, y = 30 + D.hash(i, 2, 640 + n) * (h + 30); if (l.some(q => Math.hypot(q[0] - x, (q[1] - y) * 1.5) < 27)) continue; l.push([x, y, i]); }
+    for (let i = 0; i < 1500; i++) { const x = D.hash(i, 1, 640 + n) * b, y = 30 + D.hash(i, 2, 640 + n) * (h + 30); if (l.some(q => Math.hypot(q[0] - x, (q[1] - y) * 1.5) < 27)) continue; l.push([x, y, i]); }
     l.sort((p, q) => p[1] - q[1]).forEach(([x, y, i]) => { const t = soort[i % 6]; g.fillStyle = 'rgba(27,42,99,.28)'; g.beginPath(); g.ellipse(x - 8, y - 2, 20, 7, 0, 0, 7); g.fill(); g.drawImage(t, Math.round(x - t.width / 2), Math.round(y - t.height + 5)); }); return c; });
   // op de streep lopen de twee kleuren gras korrelig in elkaar over, veertig pixels breed
   const maakBand = () => { const h = w.H - OY, a = D.mk(40, h), q = a.getContext('2d'); q.drawImage(A.grond, OX, 0, 40, h, 0, 0, 40, h); const d = q.getImageData(0, 0, 40, h); for (let y = 0; y < h; y++) for (let x = 0; x < 40; x++) { const t = x / 40 + (D.fbm(x / 9, y / 9, 78) - .5) * .7 + (D.hash(x, y, 79) - .5) * .3; if (t > .5) d.data[(y * 40 + x) * 4 + 3] = 0; } q.putImageData(d, 0, 0); const c = D.mk(40, h), g = c.getContext('2d'); g.drawImage(S.schoon ? w.schoon : w.grond, 0, OY, 40, h, 0, 0, 40, h); g.drawImage(a, 0, 0); c.schoon = S.schoon; return band = c; };
@@ -52,7 +52,7 @@ D.naad = (() => {
   // 's nachts in de eerste dagen blijf je in het dorp, behalve als het verhaal je naar de akkers stuurt
   const mag = () => !nacht() || S.dag >= 5 || D.dagen?.[S.stap]?.overal;
   const rand = R.WEG.akkers, oudD = rand.dorp.rand, oudA = rand.daar.rand; let nee = 0; rand.dorp.rand = (x, y) => !aan() && mag() && oudD(x, y); rand.daar.rand = (x, y) => !aan() && oudA(x, y);
-  rand.dorp.uit = [24, 604]; rand.daar.uit = [1140, 338];
+  rand.dorp.uit = [24, 824]; rand.daar.uit = [1140, 338];
   // sta je in het dorp vlak bij de rand, dan leven de akkers alvast: dieren lopen, en deuren staan zoals ze straks ook staan
   const leef = dt => D.naad.alsof(() => A.tik?.(dt, S, M));
   // de boom over het pad (20-wereld.js) laat je door zolang S.naad aan staat. Daarna ligt hij weer dicht
@@ -63,13 +63,13 @@ D.naad = (() => {
   // een opgeslagen spel begint met de akkers af, zodat het beeld bij de rand meteen goed staat
   if (D.vanaf0) { const v0 = D.vanaf0; D.vanaf0 = (...q) => { const r = v0(...q); A.alvast(Infinity); return r; }; }
   // alleen bij het pad kun je oversteken. Tussen de bomen erboven en eronder houdt het gebied gewoon op
-  const opPad = y => y > 586 && y < 706;
+  const opPad = y => y > 806 && y < 926;
   const stap = R.stap; R.stap = dt => { nee -= dt; if (!S.zwart && aan() && inD() && ik.x < 420) leef(dt); if (!S.zwart && aan()) { if (inD() && ik.x <= 28.9) { if (!opPad(ik.y)) ik.x = 29; else if (mag() && !D.naad.dicht?.()) over('akkers'); else { ik.x = 29; if (nee <= 0) { nee = 6; M.denk(D.naad.dicht?.() || 'Niet nu. Het is nacht.'); } } } else if (inA() && ik.x >= OX + 35) { if (opPad(ik.y + OY)) over(null); else ik.x = OX + 34; } } return stap(dt); };
   const kansen = R.kansen; R.kansen = k => kansen(S.naad ? (o, ...a) => { if (o !== u) k(o, ...a); } : k);
   // de pijl: ligt het doel aan de andere kant van de streep, dan in getallen van dit gebied. via: waar je de streep over gaat
   let ruw = null; const wijs = R.wijs; R.wijs = d => { ruw = d?.[2] || null; return wijs(d); };
   const wijzer = p => { if (!aan() || !ruw) return p; const g = ruw[2] && ruw[2] !== 'dorp' ? ruw[2] : null; if (inA() && p[0] === rand.daar.uit[0] && p[1] === rand.daar.uit[1]) { const q = g && g !== 'akkers' ? R.WEG[g]?.dorp.uit : ruw; return q ? [q[0] + OX, q[1] - OY] : p; } return inD() && g === 'akkers' && p[0] === rand.dorp.uit[0] && p[1] === rand.dorp.uit[1] ? plek(ruw[0], ruw[1]) : p; };
-  const via = p => !aan() ? null : inA() && p[0] > OX + 36 ? [OX + 30, 357] : inD() && p[0] < 20 ? [30, 622] : null;
+  const via = p => !aan() ? null : inA() && p[0] > OX + 36 ? [OX + 30, 357] : inD() && p[0] < 20 ? [30, 842] : null;
   // iets laten doen alsof Gloop op de akkers staat, terwijl hij nog in het dorp is
   const alsof = f => { const x = ik.x, y = ik.y; S.kamer = S.oord = 'akkers'; ik.x = x + OX; ik.y = y - OY; try { return f(); } finally { S.kamer = S.oord = null; ik.x = x; ik.y = y; } };
   return { wijzer, via, aan, zie, beeldX, beeldY, dingen, lampen, mensen, stap: lopend, plek, over, alsof, opOver: f => { naOver = f; }, dicht: null, sx: 0, OX, OY };
@@ -80,7 +80,7 @@ D.naad = (() => {
 (() => {
   const M = D.motor, { S, ik, wie } = M, N = D.naad, A = D.gebied.akkers, E = D.w2erf, T = D.dagen, { OX, OY } = N; if (!E || !T.w2mee) return;
   // boven de houtstapel langs en onder de stam door. In dorpsgetallen
-  const HEEN = [[120, 606], [54, 608], [4, 620], [-26, 621]], TERUG = [[4, 620], [54, 608], [120, 606], [150, 590]];
+  const HEEN = [[120, 826], [54, 828], [4, 840], [-26, 841]], TERUG = [[4, 840], [54, 828], [120, 826], [150, 810]];
   const meelopen = (ids, l, dt) => { const q = S.w2, k = wie[ids[0]], ax = S.oord ? OX : 0, ay = S.oord ? -OY : 0, ver = Math.hypot(k.x - ik.x, k.y - ik.y) > 96; ids.forEach((id, i) => { const m = wie[id]; m.mee = 1; if (S.staat) delete S.staat[id]; if (ver) { m.loopt = false; m.wacht = .3; M.kijk(m, ik.x - m.x, ik.y - m.y); return; } const n = 'door' + (i || ''), p = l[Math.min(l.length, q[n] || 1) - 1]; if (N.stap(m, p[0] + ax + (i ? 20 : 0), p[1] + ay - (i ? 4 : 0), i ? 48 : 46, dt) && (q[n] || 1) < l.length) q[n] = (q[n] || 1) + 1; }); };
   const uit = () => { delete S.w2.door; delete S.w2.door1; wie.kaat.mee = wie.mina.mee = 0; };
   const { tik: heen } = T.w2mee, { tik: terug } = T.w2thuis;
@@ -90,7 +90,7 @@ D.naad = (() => {
     if (S.oord === 'akkers' && q.f === 'erf' && wie.kaat.kamer === 'akkers' && wie.kaat.x > 1100) { const k = wie.kaat; S.mee = null; if (S.staat) delete S.staat.kaat; const p = k.x > 1158 ? [1154, 342] : k.x > 1106 ? [1104, 354] : [1092, 354]; N.stap(k, p[0], p[1], 72, dt); if (k.x <= 1100) D.zet('kaat', k.x, k.y, 'rechts', true); return; }
     if (S.oord || !q.door) return heen(dt); S.naad = 1; q.t += dt; E.begin(); meelopen(['kaat'], HEEN, dt);
     // Mina speelt nog bij het huis van Kaat. Ze gaat naar binnen, zodat ze niet voor je ogen verdwijnt
-    const m = wie.mina, p = [200, 452]; if (!m.binnen && !m.kamer && m.x < 460) { if (Math.hypot(m.x - p[0], m.y - p[1]) < 8) { m.binnen = true; delete S.staat?.mina; } else if (S.staat?.mina?.[0] !== p[0]) D.zet('mina', p[0], p[1], 'boven', 0, 66); } };
+    const m = wie.mina, p = [200, 562]; if (!m.binnen && !m.kamer && m.x < 460) { if (Math.hypot(m.x - p[0], m.y - p[1]) < 8) { m.binnen = true; delete S.staat?.mina; } else if (S.staat?.mina?.[0] !== p[0]) D.zet('mina', p[0], p[1], 'boven', 0, 66); } };
   T.w2thuis.tik = dt => { const q = S.w2 ||= { f: 'start', t: 0 };
     if (S.oord && q.f === 'zwart') { q.f = 'loop'; q.t = 0; q.door = q.door1 = 1; }
     if (!S.oord || !q.door) return terug(dt); S.naad = 1; q.t += dt; meelopen(['kaat', 'mina'], TERUG, dt); };

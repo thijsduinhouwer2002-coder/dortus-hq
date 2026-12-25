@@ -7,10 +7,10 @@
 (() => {
   const w = D.wereld;
   const WEG = {
-    haven: { dorp: { aan: [1037, 772, 'boven'], rand: (x, y) => y > 782 && Math.abs(x - 1040) < 40, uit: [1037, 756] }, daar: { aan: [48, 138, 'rechts'], rand: (x, y) => x < 27 && Math.abs(y - 134) < 40, uit: [40, 118] } },
-    akkers: { dorp: { aan: [50, 623, 'rechts'], rand: (x, y) => x < 29 && Math.abs(y - 622) < 34, uit: [40, 604] }, daar: { aan: [1112, 357, 'links'], rand: (x, y) => x > 1133 && Math.abs(y - 356) < 40, uit: [1120, 338] } },
-    jaagpad: { dorp: { aan: [664, 772, 'boven'], rand: (x, y) => y > 782 && Math.abs(x - 664) < 34, uit: [664, 758] }, daar: { aan: [214, 48, 'onder'], rand: (x, y) => y < 27 && Math.abs(x - 214) < 40, uit: [214, 40] } },
-    heuvel: { dorp: { aan: [644, 70, 'onder'], rand: (x, y) => y < 52 && Math.abs(x - 644) < 30, uit: [644, 62] }, daar: { aan: [550, 716, 'boven'], rand: (x, y) => y > 740 && Math.abs(x - 550) < 40, uit: [550, 728] } } };
+    haven: { dorp: { aan: [1487, 992, 'boven'], rand: (x, y) => y > 1002 && Math.abs(x - 1490) < 40, uit: [1487, 976] }, daar: { aan: [48, 138, 'rechts'], rand: (x, y) => x < 27 && Math.abs(y - 134) < 40, uit: [40, 118] } },
+    akkers: { dorp: { aan: [50, 843, 'rechts'], rand: (x, y) => x < 29 && Math.abs(y - 842) < 34, uit: [40, 824] }, daar: { aan: [1112, 357, 'links'], rand: (x, y) => x > 1133 && Math.abs(y - 356) < 40, uit: [1120, 338] } },
+    jaagpad: { dorp: { aan: [914, 992, 'boven'], rand: (x, y) => y > 1002 && Math.abs(x - 914) < 34, uit: [914, 978] }, daar: { aan: [214, 48, 'onder'], rand: (x, y) => y < 27 && Math.abs(x - 214) < 40, uit: [214, 40] } },
+    heuvel: { dorp: { aan: [894, 70, 'onder'], rand: (x, y) => y < 52 && Math.abs(x - 894) < 30, uit: [894, 62] }, daar: { aan: [550, 716, 'boven'], rand: (x, y) => y > 740 && Math.abs(x - 550) < 40, uit: [550, 728] } } };
   const LATEN = ['steen', 'stok', 'brood', 'laars', 'vis', 'jam', 'deken', 'behang'];       // dit blijft liggen waar je het liet, de rest komt mee terug
   const TEKST = {
     dicht: { jaagpad: ['Een hekje. Daarachter hoor ik water.', 'Nat gras, en een pad dat weet waar het heen wil.'], get heuvel() { return [D.S.dag < 16 ? 'Er staat Later. Dat is niet nu.' : 'De trap ligt in stukken. Ik ben zacht, maar niet zo zacht.']; }, get akkers() { return [D.S.nieuwbegin && D.S.vdag > 1 ? 'Een hele boom, dwars over het karrenpad. Zonder Kaat ga ik daar niet onderdoor.' : 'Een hele boom, dwars over het karrenpad. Daar kom ik niet omheen.', 'Iemand is begonnen met zagen. En weer gestopt.']; }, haven: ['Met touw vastgebonden. De knoop ziet er boos uit.', 'Daarachter ruikt het naar vis en naar touw.'] },

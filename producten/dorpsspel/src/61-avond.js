@@ -15,14 +15,14 @@
   const laat = () => S.tijd > 1140 && S.stap[0] !== 'n' && !S.kamer, dag = () => /^w(?!4slaap)/.test(S.stap) ? 0 : M.vdag(), gedaan = () => S.avond ||= {};
   const RAAM = (dag0, als, raam, plek, wieken, regels, tip) => ({ id: 'raam' + dag0 + wieken, als: () => laat() && dag() === dag0 && als(), raam, plek: { x: plek[0], y: plek[1], hoog: plek[1] - raam[1] + 14 }, wieken, regels, tip });
   const RAMEN = [
-    RAAM(1, () => S.stap === 'avond1', [226, 414], [226, 452], 'mina', ['Slaapt hij nu onder de vloer van Sjaan?', 'Daar slaapt hij altijd, Mina.', 'Maar nu mag hij niet naar boven.', 'Ogen dicht.'], 'Bij Kaat staat een raam op een kier.'),
-    RAAM(3, () => true, [520, 278], [522, 324], 'prul', ['Geachte dorpsgenoten. Nee. Beste mensen.', 'Wij begrijpen dat u bang bent. Nee. Ik ook.', 'Streep dat maar weer door.'], 'In het raadhuis praat iemand hardop, en er is niemand anders.'),
-    RAAM(4, () => true, [416, 316], [420, 362], 'bol', ['Ei, honing, meel. Ei, honing...', 'Nog vijf uur. Als ik nu slaap. Nou ja. Vier.', 'Welterusten, oven.'], 'Bij de bakkerij zingt iemand zachtjes.')];
+    RAAM(1, () => S.stap === 'avond1', [226, 524], [226, 562], 'mina', ['Slaapt hij nu onder de vloer van Sjaan?', 'Daar slaapt hij altijd, Mina.', 'Maar nu mag hij niet naar boven.', 'Ogen dicht.'], 'Bij Kaat staat een raam op een kier.'),
+    RAAM(3, () => true, [770, 278], [772, 324], 'prul', ['Geachte dorpsgenoten. Nee. Beste mensen.', 'Wij begrijpen dat u bang bent. Nee. Ik ook.', 'Streep dat maar weer door.'], 'In het raadhuis praat iemand hardop, en er is niemand anders.'),
+    RAAM(4, () => true, [536, 316], [540, 362], 'bol', ['Ei, honing, meel. Ei, honing...', 'Nog vijf uur. Als ik nu slaap. Nou ja. Vier.', 'Welterusten, oven.'], 'Bij de bakkerij zingt iemand zachtjes.')];
   const nu = () => RAMEN.find(r => r.als() && !gedaan()[r.id]);
   let luister = null, mompel = 0;
   const luisteren = r => { gedaan()[r.id] = 1; luister = { r, i: 0, t: 0 }; ik.r = 'boven'; ik.links = false; };
   // Bobbel begraaft iets, op avond 3. Je mag kijken wat
-  const KUIL = (([x, y]) => ({ x, y }))([477, 500]), bobbel = () => laat() && dag() === 3 && !gedaan().kuil && !hond.weg;
+  const KUIL = (([x, y]) => ({ x, y }))([727, 610]), bobbel = () => laat() && dag() === 3 && !gedaan().kuil && !hond.weg;
   let zand = 0;
   const graven = dt => { if (!bobbel()) { hond.graaft = hond.kuil = 0; return; } if (!hond.kuil) { hond.kuil = 1; hond.route = null; } hond.wacht = .5; hond.haal = null; if (Math.hypot(hond.x - KUIL.x, hond.y - KUIL.y) > 5) { hond.graaft = 0; if (D.loop(hond, KUIL.x, KUIL.y, 90, dt)) hond.route = null; return; } hond.graaft = 1; hond.loopt = true; hond.f += dt * 12; if ((zand -= dt) <= 0) { zand = .55; S.fx.push({ stof: 1, x: KUIL.x - 6, y: KUIL.y + 4, t: .3 }); if (afst(KUIL, ik) < 200) klank.stap?.('gras'); } };
   const kuil = () => { gedaan().kuil = 1; hond.graaft = 0; hond.loopt = false; hond.wacht = 2; klank.woef(); denk(['Een laars. Een linker. Hij doet alsof hij mij niet ziet.']); M.krijg('laars'); };

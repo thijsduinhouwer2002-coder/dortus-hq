@@ -71,7 +71,7 @@
       const plekken = [[mx - b / 2, G0[1] - h - ver * 1.6], [mx - b / 2, G0[3] + ver * 2.4], [G0[2] + ver * 1.6, my - h / 2], [G0[0] - ver * 1.6 - b, my - h / 2], [mx - b / 2, H2 * .72]].map(([x, y]) => [Math.round(Math.max(m, Math.min(B - m - b, x))), Math.round(Math.max(m, Math.min(H2 - m - h, y)))]); if (e.soort === 'buik' && o.offsetWidth) plekken.unshift([o.offsetLeft, o.offsetTop - h - m]), e.plek = 0;
       const past = q => !bezet.some(v => raakt([q[0], q[1], q[0] + b, q[1] + h], v, m)); if (e.plek === null || e.plek === undefined || !past(plekken[e.plek])) { const n = plekken.findIndex(past); e.plek = n < 0 ? 0 : n; } const q = plekken[e.plek]; e.style.left = q[0] + 'px'; e.style.top = q[1] + 'px'; } }
     const lijst = [...document.querySelectorAll('.ballon')].filter(e => !e.hidden); if (!lijst.length) return;
-    const vast = [...D.hudvak, ...['tip', 'meld', 'praat', 'kaart'].map($).filter(e => e.offsetWidth).map(kader), ...(ikvak ? [ikvak] : [])]; if (film && !$('briefje').hidden) { const f = $('briefje'), x = B / 2, y = H2 * .44; vast.push([x - f.offsetWidth / 2, y - f.offsetHeight / 2, x + f.offsetWidth / 2, y + f.offsetHeight / 2]); }
+    const vast = [...D.hudvak, ...['tip', 'meld', 'praat', 'kaart'].map($).filter(e => e.offsetWidth).map(kader), ...(ikvak ? [ikvak] : [])]; 
     const boven = film ? 30 * p + m : 4 * u, onder = H2 - (film ? 44 * p + m : 4 * u);
     // de nieuwste ballon staat het dichtst bij wie hem zegt
     for (const e of lijst.reverse()) { const ax = parseFloat(e.style.left) / 100 * B, ay = parseFloat(e.style.top) / 100 * H2, b = e.offsetWidth, h = e.offsetHeight, schaal = B / D.zicht.w; e.style.visibility = ''; if (ax < 0 || ax > B || ay < -40 * schaal || ay > H2) { e.style.visibility = 'hidden'; continue; }

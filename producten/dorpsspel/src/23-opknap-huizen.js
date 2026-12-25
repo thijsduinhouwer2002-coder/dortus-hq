@@ -89,15 +89,15 @@
   const wit = h => { for (let y = 8; y < h.muur - 7; y++) for (let x = 4; x < h.w - 4; x++) { if (h.ramen.some(r => x > r - 4 && x < r + 17 && y < 30) || Math.abs(x - h.deur) < 10 || (!h.steen && x >= 30 && x < h.w - 24 && (x - 30) % 32 < 3) || (h.bord && x > h.deur + 11 && x < h.deur + 30 && y < 24)) continue; p.set(x, y, '#fff8e4', 120); } };
 
   const HUIS = {
-    bakker: { plek: 'bakker', x: 385, y: 334, w: 96, dak: 46, muur: 36, ramen: [9, 72], deur: 40, pijp: 14, seed: 5, bord: 1, kap: ['#7c2f3d', '#a8434a', '#cb5f4f', '#e58a5e'], gevel: ['#cdb08c', '#ead2a6', '#f8e7c0'] },
-    raadhuis: { plek: 'raadhuis', x: 560, y: 300, w: 118, dak: 54, muur: 40, top: 59, ramen: [12, 92], deur: 59, pijp: 88, seed: 3, kap: ['#3f2f62', '#5a4585', '#7a62a6', '#a48cc6'], gevel: ['#cbb9a4', '#ead9bd', '#fbeed2'] },
-    smid: { plek: 'smid', x: 745, y: 338, w: 102, dak: 44, muur: 36, steen: 1, ramen: [10, 78], deur: 46, pijp: 72, seed: 8, bord: 1, kap: ['#2f3f5c', '#43587a', '#5f7a98', '#88a4b8'], gevel: ['#8f8d9c', '#aaa8b0', '#cdcac8'] },
-    kaat: { plek: 'kaat', x: 200, y: 430, w: 82, dak: 44, muur: 34, ramen: [8, 60], deur: 41, pijp: 58, seed: 11, kap: ['#2c5a55', '#3d7a68', '#5a9b7c', '#8cc096'], gevel: ['#cdb08c', '#ead2a6', '#f8e7c0'] },
-    herberg: { plek: 'herberg', x: 560, y: 652, w: 128, dak: 50, muur: 38, ramen: [10, 34, 80, 104], deur: 64, pijp: 16, seed: 17, bord: 1, kap: ['#6d3563', '#96477a', '#bd648f', '#e08fa8'], gevel: ['#cdb08c', '#ead2a6', '#f8e7c0'] },
-    altijd: { plek: 'altijd', x: 930, y: 412, w: 92, dak: 46, muur: 36, top: 46, ramen: [6, 72], deur: 46, seed: 14, kap: ['#8a4a2c', '#b86a34', '#dc9244', '#f4bd68'], gevel: ['#cdb08c', '#ead2a6', '#f8e7c0'], verf: '#4c6f9a' },
+    bakker: { plek: 'bakker', x: 505, y: 334, w: 96, dak: 46, muur: 36, ramen: [9, 72], deur: 40, pijp: 14, seed: 5, bord: 1, kap: ['#7c2f3d', '#a8434a', '#cb5f4f', '#e58a5e'], gevel: ['#cdb08c', '#ead2a6', '#f8e7c0'] },
+    raadhuis: { plek: 'raadhuis', x: 810, y: 300, w: 118, dak: 54, muur: 40, top: 59, ramen: [12, 92], deur: 59, pijp: 88, seed: 3, kap: ['#3f2f62', '#5a4585', '#7a62a6', '#a48cc6'], gevel: ['#cbb9a4', '#ead9bd', '#fbeed2'] },
+    smid: { plek: 'smid', x: 1125, y: 338, w: 102, dak: 44, muur: 36, steen: 1, ramen: [10, 78], deur: 46, pijp: 72, seed: 8, bord: 1, kap: ['#2f3f5c', '#43587a', '#5f7a98', '#88a4b8'], gevel: ['#8f8d9c', '#aaa8b0', '#cdcac8'] },
+    kaat: { plek: 'kaat', x: 200, y: 540, w: 82, dak: 44, muur: 34, ramen: [8, 60], deur: 41, pijp: 58, seed: 11, kap: ['#2c5a55', '#3d7a68', '#5a9b7c', '#8cc096'], gevel: ['#cdb08c', '#ead2a6', '#f8e7c0'] },
+    herberg: { plek: 'herberg', x: 810, y: 872, w: 128, dak: 50, muur: 38, ramen: [10, 34, 80, 104], deur: 64, pijp: 16, seed: 17, bord: 1, kap: ['#6d3563', '#96477a', '#bd648f', '#e08fa8'], gevel: ['#cdb08c', '#ead2a6', '#f8e7c0'] },
+    altijd: { plek: 'altijd', x: 1310, y: 522, w: 92, dak: 46, muur: 36, top: 46, ramen: [6, 72], deur: 46, seed: 14, kap: ['#8a4a2c', '#b86a34', '#dc9244', '#f4bd68'], gevel: ['#cdb08c', '#ead2a6', '#f8e7c0'], verf: '#4c6f9a' },
     omstandig: { plek: 'omstandig', x: 262, y: 276, w: 78, dak: 42, muur: 35, ramen: [8, 56], deur: 39, pijp: 56, seed: 23, kap: ['#4a4860', '#66657e', '#83829a', '#a5a4b6'], gevel: ['#a89f98', '#c6bcae', '#ddd4c2'], verf: '#5d6a62' },
-    maandag: { plek: 'maandag', x: 896, y: 258, w: 76, dak: 40, muur: 35, ramen: [7, 55], deur: 38, seed: 26, kap: ['#4d3338', '#6d4c48', '#8c685a', '#ab8872'], gevel: ['#b3a083', '#cdbb98', '#e2d3b0'], verf: '#6a5570' },
-    hol: { plek: 'hol', x: 560, y: 752, w: 56, dak: 0, muur: 42, seed: 31, kap: ['#454a68', '#5d6480', '#7e869b', '#a3abb5'] } };
+    maandag: { plek: 'maandag', x: 1276, y: 258, w: 76, dak: 40, muur: 35, ramen: [7, 55], deur: 38, seed: 26, kap: ['#4d3338', '#6d4c48', '#8c685a', '#ab8872'], gevel: ['#b3a083', '#cdbb98', '#e2d3b0'], verf: '#6a5570' },
+    hol: { plek: 'hol', x: 810, y: 972, w: 56, dak: 0, muur: 42, seed: 31, kap: ['#454a68', '#5d6480', '#7e869b', '#a3abb5'] } };
   const plat = { plat: 1, kaal: 1 };
 
   // ---- bakker Bol: rood met wit, en overal brood

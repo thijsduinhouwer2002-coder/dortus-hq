@@ -41,12 +41,12 @@ D.duwen = (() => {
   const open = (o = {}) => {
     opties = o; const h = o.onthoud = o.onthoud || {}; wereld = P.maak();
     // Teun komt op dag 4 in het dorp. Is hij er nog niet, dan zetten we hem klaar maar uit beeld
-    if (!M().wie.teun) { const t = M().wie.teun = M().mens('teun', 'Molenaar Teun', { ...D.TEUN }, [1085, 468], [[1082, 470]], 0); t.binnen = true; M().S.mensen.push(t); }
+    if (!M().wie.teun) { const t = M().wie.teun = M().mens('teun', 'Molenaar Teun', { ...D.TEUN }, [1535, 578], [[1532, 580]], 0); t.binnen = true; M().S.mensen.push(t); }
     spoor = D.mk(WW, WH); sg = spoor.getContext('2d'); const b = punt(752, 6);
     s = { t: 0, tijd: h.tijd || 0, omver: h.omgevallen || 0, meel: h.meel || 0, wek: 0, fase: 'film', nr: 0, lijf: [], stof: [], z: [], praat: [], rij: {}, wacht: [], schud: 0, hint: {}, blad: [], zakken: [], kolen: KOLEN.map(q => ({ ...q, plat: 0 })), aantal: 48,
       ik: { x: b.x + 14, y: b.y - 46, vx: 0, vy: 0, r: 'onder', links: false, f: 0, q: 0, qv: 0, plat: 0, vast: 0, bol: 0, om: 0, heel: 0, wit: 0, druk: 0, r0: 8, stap: 0 },
       kar: { s: PLEK.kar, v: 0, rol: 0, mode: 'staat', schok: 0, steun: true, wiebel: 0, traag: 0, wek: 0 }, kip: { s: C.rit.kip, t: 2, staat: 'staat', z: 0, f: 0 },
-      teun: { ...punt(PLEK.kar, 0), hop: 0, recht: 0 }, kaat: { x: 184, y: 474, r: 'boven', links: false, f: 0, loopt: false, hop: 0 }, hond: { x: b.x + 34, y: b.y - 50, f: 0, links: true },
+      teun: { ...punt(PLEK.kar, 0), hop: 0, recht: 0 }, kaat: { x: 184, y: 584, r: 'boven', links: false, f: 0, loopt: false, hop: 0 }, hond: { x: b.x + 34, y: b.y - 50, f: 0, links: true },
       cam: { x: 260, y: 0, sx: 0, sy: 0 } };
     if (h.kolen === 42) plet(-1);
     C.stammen.forEach(([a, t, h2], i) => { const l = h.stammen?.[i]; if (l) { const q = nieuweStam(l[0], l[1], l[2], { staat: l[3], klaar: 1, t: 9, d: .1, zink: l[3] === 'modder' ? 1 : .5 }); s.lijf.push(q); return; } const q = punt(a, t); s.lijf.push(nieuweStam(q.x, q.y, h2)); });

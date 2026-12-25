@@ -31,6 +31,7 @@ Object.assign(D.GESPREK.w1, {
     ['bol', 'Something big and pink, right in the middle of the square. We all saw it. I mean, who else could it be?'],
     ['gloop', 'Then I don\'t get it. Can I help clean up?'],
     ['prul', 'Please do. And after that, we need to talk about you.']],
+  grot: [['gloop', 'The candle burned out. I wonder whose it was.']],
   rond: {
     bol: [
       ['bol', 'Sorry, could you stay over there for now? I\'m still a bit jumpy after last night.'],
@@ -41,7 +42,7 @@ Object.assign(D.GESPREK.w1, {
         ['The cider made me sleepy.', 1, 'Yeah, it\'s strong. I probably should have mentioned there was alcohol in it.', 'bol.cider'],
         ['Are you afraid of me?', 1, 'Yes. One minute we were having a drink together, and an hour later I was running away from you.', 'bol.bang1']]]],
     bolklaar: [['bol', 'Thanks. I couldn\'t have done that on my own.']],
-    kaat: [['kaat', 'There were fourteen pumpkins on this cart. Now there are eleven.'], ['gloop', 'Should I look for the other three?'], ['kaat', 'Please. You can swallow them, as long as you don\'t eat them.']],
+    kaat: [['kaat', 'There were fourteen pumpkins on this cart. Now there are eleven.'], ['gloop', 'Should I look for the other three?'], ['kaat', 'Please. They rolled off down the path, just follow the bits. You can swallow them, as long as you don\'t eat them.']],
     kaatklaar: [
       ['kaat', 'Yep, that\'s all fourteen. A bit wet, though.'],
       ['kaat', 'You fixed my roof and never asked for a thing. So this isn\'t easy for me.', [
@@ -55,7 +56,7 @@ Object.assign(D.GESPREK.w1, {
         ['No. I was asleep.', 1, 'That\'s what I said. But I\'m a kid, so it doesn\'t count.', 'mina.nee'],
         ['What do you think?', 1, 'I don\'t think you did. But if I say that, it\'s suddenly my bedtime.', 'mina.denk'],
         ['Are you asking your lantern?', 1, 'No, I\'m asking you now. Just don\'t tell anyone.', 'mina.lampion']]]],
-    sjaan: [['sjaan', 'Remember this stool?'], ['gloop', 'That\'s mine. I always sit on it, at your inn.'], ['sjaan', 'Not today, hon. The leg came off. Can you stick it back on?']],
+    sjaan: [['sjaan', 'Remember this stool?'], ['gloop', 'That\'s mine. I always sit on it, at your inn.'], ['sjaan', 'Not today, hon. The leg came off last night, and it\'s still lying in the square somewhere. Can you find it and stick it back on?']],
     sjaanklaar: [
       ['sjaan', 'A little crooked. But who sits up straight at my inn after ten?'],
       ['sjaan', 'And how about you? Are you all right?', [

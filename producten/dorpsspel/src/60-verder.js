@@ -11,7 +11,7 @@
     S.lamp = 2; S.slijm = 5; S.schoon = true; S.gezakt = 1; S.kraam = ['plakplank', 'plakplank']; S.dekenweg = 1; S.dag = 3; S.ballon = []; S.fx = []; S.gemaakt = { plakplank: 1 };
     S.los = S.los.filter(d => d.id !== 'lantaarn'); S.los.filter(d => d.id === 'kip').forEach((d, i) => Object.assign(d, { x: w.hok[0] + w.hok[2] / 2 - 14 + i * 8, y: w.hok[1] + w.hok[3] / 2 - 6 + i % 2 * 12, dak: 0, bij: null, soort: null }));
     ['brief', 'weet', 'deken', 'spijkers', 'tien', 'avond'].forEach(k => { S.boek[k] = 1; }); Object.assign(wie.truus, { hart: 2 }); Object.assign(wie.kaat, { hart: 2 }); Object.assign(wie.mina, { hart: 2 }); Object.assign(wie.sjaan, { hart: 1 });
-    M.wakker([['truus', 560, 440], ['bol', 528, 446], ['sjaan', 598, 446]], 560, 500); M.naar('bol3'); S.tijd = 520;
+    M.wakker([['truus', 810, 550], ['bol', 778, 556], ['sjaan', 848, 556]], 560, 500); M.naar('bol3'); S.tijd = 520;
   };
 
   // ---- wat vooraf ging: drie regels, dan het spel. Alleen feiten die je gezien of gehoord zou hebben

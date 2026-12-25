@@ -3,28 +3,27 @@
 // Dicht tot en met dag 15: heel, met een hekje ervoor. Daarna: in stukken, met een touw ervoor. Open: zes treden, S.trap_krom[0] is de onderste.
 (() => {
   let vers = true;                            // waar tot de loopkaart is bijgewerkt
-  const w = D.wereld, K = D.kleur, R = D.hash, n = D.fbm, S = () => D.S || {}, X = 644, open = () => !vers && !!w.uitgang.heuvel.open;               // X is het midden van de trap
-  const PAD = [[628, 368], [629, 338], [636, 300], [641, 250], [646, 190], [X, 130], [X, -12]];
+  const w = D.wereld, K = D.kleur, R = D.hash, n = D.fbm, S = () => D.S || {}, X = 894, open = () => !vers && !!w.uitgang.heuvel.open;               // X is het midden van de trap
+  const PAD = [[866, 486], [872, 430], [884, 360], [889, 290], [896, 190], [X, 130], [X, -12]];
 
   // ---- bomen die in de weg staan. De roze naast het raadhuis schuift een stukje op, zodat het paar blijft
   const isBoom = (d, x, y) => d.voet === y && d.x + (d.c.width >> 1) === x && d.c.height > 60, boom = (x, y) => w.dingen.find(d => isBoom(d, x, y));
   const vakVan = (x, y) => w.bots.findIndex(b => b[0] === x - 6 && b[1] === y - 8 && b[2] === 12 && b[3] === 8);
   const oud = [], kap = (x, y) => { const d = boom(x, y), i = vakVan(x, y); if (!d) return null; oud.push([d.c, x, y]); w.dingen.splice(w.dingen.indexOf(d), 1); if (i >= 0) w.bots.splice(i, 1); return d; };
-  [[603, 97], [619, 52], [659, 62], [654, 91], [634, 106], [665, 182]].forEach(q => kap(...q));
-  const roos = kap(659, 322); if (roos) { roos.x += 19; w.dingen.push(roos); w.bots.push([672, 314, 12, 8]); }
+  const roos = kap(909, 322); if (roos) { roos.x += 19; w.dingen.push(roos); w.bots.push([922, 314, 12, 8]); }
 
   // ---- grond: het pad, en gras zonder de schaduw van bomen die er niet meer staan. Zelfde regels als in 20-wereld.js
-  const GX = 596, GB = 136, GH = 376, tussen = (px, py, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / (dx * dx + dy * dy))); return Math.hypot(px - a[0] - t * dx, py - a[1] - t * dy); };
-  const padAf = (x, y) => { let m = 1e9; for (let i = 1; i < PAD.length; i++) m = Math.min(m, tussen(x, y, PAD[i - 1], PAD[i])); return m; }, plein = (x, y) => Math.hypot((x - 560) / 96, (y - 402) / 56);
+  const GX = 832, GB = 150, GH = 496, tussen = (px, py, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / (dx * dx + dy * dy))); return Math.hypot(px - a[0] - t * dx, py - a[1] - t * dy); };
+  const padAf = (x, y) => { let m = 1e9; for (let i = 1; i < PAD.length; i++) m = Math.min(m, tussen(x, y, PAD[i - 1], PAD[i])); return m; }, plein = (x, y) => Math.hypot((x - 810) / 114, (y - 512) / 62);
   const slagen = lijst => { const c = D.mk(GB, GH), g = c.getContext('2d', { willReadFrequently: true }); for (const [b, x, y] of lijst) { const s = D.mk(b.width, b.height), q = s.getContext('2d'); q.drawImage(b, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillRect(0, 0, s.width, s.height); g.setTransform(1, 0, -.62, .4, x - GX, y - 1); g.drawImage(s, -(b.width >> 1), 5 - b.height); }
-    g.setTransform(1, 0, 0, 1, -GX, 0); g.beginPath(); g.moveTo(615, 300); g.lineTo(649, 288); g.lineTo(653, 241.7); g.lineTo(619, 234.2); g.fill(); return g.getImageData(0, 0, GB, GH).data; };
-  { const weg = slagen(oud), bos = slagen(w.dingen.filter(d => d.wieg && d.c.height > 60 && d.voet < 330 && d.x > 520 && d.x < 740).map(d => [d.c, d.x + (d.c.width >> 1), d.voet]));
+    g.setTransform(1, 0, 0, 1, -GX, 0); g.beginPath(); g.moveTo(865, 300); g.lineTo(899, 288); g.lineTo(903, 241.7); g.lineTo(869, 234.2); g.fill(); return g.getImageData(0, 0, GB, GH).data; };
+  { const weg = slagen(oud), bos = slagen(w.dingen.filter(d => d.wieg && d.c.height > 60 && d.voet < 520 && d.x > 750 && d.x < 1000).map(d => [d.c, d.x + (d.c.width >> 1), d.voet]));
     const gr = ['#4b9552', '#58a453', '#68b256', '#7dc05c'].map(K), zd = ['#b98a5c', '#cfa06a', '#dfb67c', '#eecb94'].map(K), blauw = K('#1b2a63'), nu = w.schoon.getContext('2d').getImageData(GX, 0, GB, GH).data;
     // plukken en bloemen, eerst zonder en dan met het nieuwe pad (los = alleen waar ze blijven staan)
-    const plukken = metPad => { const u = new Array(GB * GH), zet = (x, y, k) => { x -= GX; if (x >= 0 && y >= 0 && x < GB && y < GH) u[y * GB + x] = k; }, buiten = (x, y) => x < GX - 5 || x > GX + GB + 2 || y > GH + 2 || y < 3 || plein(x, y) <= 1.1 || Math.min(Math.abs(x - 560), 99) <= 17 || (metPad && padAf(x, y) <= 17);
-      for (let i = 0; i < 8800; i++) { const x = R(i, 1, 70) * w.W | 0; if (x < GX - 5 || x > GX + GB + 2) continue; const y = R(i, 2, 70) * w.H | 0; if (buiten(x, y)) continue; const d = R(i, 3, 70) > .5; for (const [a, b] of [[0, 0], [1, 1], [2, 0], [3, 1], [1, 2], [2, 2]]) zet(x + a, y + b, d ? '#3f8650' : '#94d066'); if (!d) zet(x + 1, y + 3, '#4b9552'); }
+    const plukken = metPad => { const u = new Array(GB * GH), zet = (x, y, k) => { x -= GX; if (x >= 0 && y >= 0 && x < GB && y < GH) u[y * GB + x] = k; }, buiten = (x, y) => x < GX - 5 || x > GX + GB + 2 || y > GH + 2 || y < 3 || plein(x, y) <= 1.1 || Math.min(Math.abs(x - 810), 99) <= 17 || (metPad && padAf(x, y) <= 17);
+      for (let i = 0; i < 15000; i++) { const x = R(i, 1, 70) * w.W | 0; if (x < GX - 5 || x > GX + GB + 2) continue; const y = R(i, 2, 70) * w.H | 0; if (buiten(x, y)) continue; const d = R(i, 3, 70) > .5; for (const [a, b] of [[0, 0], [1, 1], [2, 0], [3, 1], [1, 2], [2, 2]]) zet(x + a, y + b, d ? '#3f8650' : '#94d066'); if (!d) zet(x + 1, y + 3, '#4b9552'); }
       const bk = [['#fff4d8', '#f4b63c'], ['#f7a0b0', '#fff0c8'], ['#a9a4f0', '#fff0c8'], ['#ffd95e', '#d98a30'], ['#f4695c', '#ffe08a']];
-      for (let i = 0; i < 3600; i++) { const x = R(i, 1, 71) * w.W | 0; if (x < GX - 5 || x > GX + GB + 2) continue; const y = R(i, 2, 71) * w.H | 0; if (buiten(x, y) || n(x / 50, y / 50, 72) < .56) continue; const f = bk[Math.floor(n(x / 90, y / 90, 73) * 5 + R(i, 4, 71) * 1.4) % 5]; zet(x, y + 2, '#3f8650'); zet(x, y + 3, '#3f8650'); for (const [a, b] of [[0, -1], [-1, 0], [1, 0], [0, 1]]) zet(x + a, y + b, f[0]); zet(x, y, f[1]); } return u; };
+      for (let i = 0; i < 6200; i++) { const x = R(i, 1, 71) * w.W | 0; if (x < GX - 5 || x > GX + GB + 2) continue; const y = R(i, 2, 71) * w.H | 0; if (buiten(x, y) || n(x / 50, y / 50, 72) < .56) continue; const f = bk[Math.floor(n(x / 90, y / 90, 73) * 5 + R(i, 4, 71) * 1.4) % 5]; zet(x, y + 2, '#3f8650'); zet(x, y + 3, '#3f8650'); for (const [a, b] of [[0, -1], [-1, 0], [1, 0], [0, 1]]) zet(x + a, y + b, f[0]); zet(x, y, f[1]); } return u; };
     const was = plukken(false), wordt = plukken(true), p = new D.Doek(GB, GH);
     for (let j = 0; j < GH; j++) for (let i = 0; i < GB; i++) { const q = j * GB + i, x = GX + i, y = j, a0 = weg[q * 4 + 3], a1 = bos[q * 4 + 3], af = padAf(x, y); if (af > 22 && !a0 && !a1) continue; const pl = (plein(x, y) - 1) * 60; if (pl < 6) continue;
       const v = n(x / 46, y / 46, 1) + (R(x >> 1, y, 2) - .5) * .07; let b = gr[v > .62 ? 3 : v > .5 ? 2 : v > .36 ? 1 : 0]; if (R(x, y, 3) > .985) b = gr[0]; else if (R(x, y, 4) > .99) b = K('#9ad568');
@@ -34,7 +33,7 @@
       p.set(i, j, D.mix(c, blauw, s * .3)); }
     const c = p.klaar(); w.schoon.getContext('2d').drawImage(c, GX, 0); const g = w.grond.getContext('2d'); g.drawImage(c, GX, 0);
     // het begin van het pad heeft ook een beetje slijm gekregen, net als de andere paden bij het plein
-    g.globalAlpha = .55; for (const [x, y, l] of [[627, 361, 8], [632, 347, 6], [627, 334, 10], [634, 309, 6]]) { g.fillStyle = '#e0509c'; g.fillRect(x - (l >> 1), y, l, 3); g.fillRect(x - (l >> 1) + 1, y - 1, l - 2, 5); g.fillStyle = '#ffbcd0'; g.fillRect(x - (l >> 1) + 2, y, 2, 1); } g.globalAlpha = 1; }
+    g.globalAlpha = .55; for (const [x, y, l] of [[872, 440, 8], [874, 418, 6], [879, 380, 10], [885, 330, 6]]) { g.fillStyle = '#e0509c'; g.fillRect(x - (l >> 1), y, l, 3); g.fillRect(x - (l >> 1) + 1, y - 1, l - 2, 5); g.fillStyle = '#ffbcd0'; g.fillRect(x - (l >> 1) + 2, y, 2, 1); } g.globalAlpha = 1; }
 
   // ---- de trap: zes treden tussen twee wallen van keien. Ligt plat, dus Gloop loopt eroverheen
   const TB = 72, TH = 88, TX = X - 36, TY = 32, KEI = ['#454a68', '#5d6480', '#7e869b', '#a3abb5', '#c9d0cc'].map(K);
@@ -65,7 +64,7 @@
   w.uitgang.heuvel = { x: X, y: 136, open: true, wat: [{ d: {}, s: {}, vak: [TX + 2, 40, 68, 74], open: false }] };
 // De loopkaart opnieuw uitrekenen kost ruim 100 ms. Dat gebeurt een keer, op het titelscherm, of eerder als iemand hem in deze strook nodig heeft.
   { const eigen = {}; const reken = () => { if (!vers) return; vers = false; Object.assign(w, eigen); w.zetUit('heuvel', false); };
-    const strook = (x, y) => x > 590 && x < 700 && y < 330;      // daarbuiten is de oude kaart precies gelijk, dus die mag zolang antwoorden
+    const strook = (x, y) => x > 840 && x < 950 && y < 440;      // daarbuiten is de oude kaart precies gelijk, dus die mag zolang antwoorden
     for (const k of ['vast', 'pad', 'zetUit']) eigen[k] = w[k];
     w.zetUit = (...a) => { reken(); return eigen.zetUit(...a); }; w.vast = (x, y) => { if (strook(x, y)) reken(); return eigen.vast(x, y); };
     w.pad = (...a) => { const r = eigen.pad(...a); if (!vers || r && !strook(a[0], a[1]) && !strook(a[2], a[3]) && !r.some(q => strook(...q))) return r; reken(); return eigen.pad(...a); };
@@ -76,12 +75,12 @@
   const horizon = (c, x, y, voet, extra = {}) => w.dingen.push({ c, x, y, voet, wieg: 0, huis: 1, naam: 'horizon', ...extra });
   horizon(ver(doe(34, 74, p => { // de oude toren: spits met een hap eruit, twee galmgaten
     for (let y = 0; y < 22; y++) { const b = 1 + y * .62; for (let x = Math.ceil(-b); x <= b; x++) { if (x > 3 && y > 9 && y < 16 && x + y > 15) continue; p.set(17 + x, 4 + y, y % 5 === 4 ? '#3f3f5c' : x < -b * .3 ? '#8886a6' : x > b * .45 ? '#4d4a6c' : '#66648a'); } }
-    p.rect(16, 1, 2, 4, '#5a5870'); for (let y = 26; y < 58; y++) for (let x = 6; x < 28; x++) p.set(x, y, y % 6 === 5 || (x + (y / 6 | 0) * 4) % 8 === 0 ? '#7a7488' : x < 11 ? '#d6cfc4' : x > 22 ? '#8e8798' : '#b3aab0'); p.rect(4, 26, 26, 2, '#d6cfc4').rect(4, 28, 26, 1, '#6c6580'); for (const x of [11, 19]) p.rect(x, 33, 5, 9, '#3a3654').rect(x + 1, 32, 3, 1, '#3a3654'); })), 734, 1, 78);
+    p.rect(16, 1, 2, 4, '#5a5870'); for (let y = 26; y < 58; y++) for (let x = 6; x < 28; x++) p.set(x, y, y % 6 === 5 || (x + (y / 6 | 0) * 4) % 8 === 0 ? '#7a7488' : x < 11 ? '#d6cfc4' : x > 22 ? '#8e8798' : '#b3aab0'); p.rect(4, 26, 26, 2, '#d6cfc4').rect(4, 28, 26, 1, '#6c6580'); for (const x of [11, 19]) p.rect(x, 33, 5, 9, '#3a3654').rect(x + 1, 32, 3, 1, '#3a3654'); })), 984, 1, 78);
   { const wiek = 12, blad = [...Array(wiek)].map((_, k) => ver(doe(52, 74, p => { // de molen: kap en romp staan stil, de wieken draaien een kwart in twaalf beelden
       for (let y = 26; y < 72; y++) { const b = 8 + (y - 26) * .12; for (let x = Math.ceil(-b); x <= b; x++) p.set(26 + x, y, y % 7 === 6 ? '#8f7c78' : x < -b * .35 ? '#efe3cc' : x > b * .45 ? '#a8968e' : '#d2c2b0'); } p.schaduwbol(26, 23, 10, 7, ['#4d3338', '#6d4c48', '#8c685a', '#ab8872'].map(K), 3, 0);
       for (let q = 0; q < 4; q++) { const h = (q + k / wiek) * Math.PI / 2, c = Math.cos(h), s = Math.sin(h); for (let r = 2; r < 23; r += .5) { if (r > 6) for (let z = 1; z < 6; z += .5) p.set(26 + c * r - s * z, 25 + s * r + c * z, (r | 0) % 4 === 0 || z > 5 ? '#a8724e' : '#f6ecd6'); p.set(26 + c * r, 25 + s * r, '#6b4038'); } } p.rect(25, 24, 3, 3, '#54313a'); }), .34));
     const m = { x: 8, y: 262, voet: 350, wieg: 0, huis: 1, naam: 'horizon' }; levend(m, { c: () => blad[Math.floor((S().t || 0) * 1.6) % wiek] }); }
   { const DEN = ['#16383f', '#1d4b47', '#27614c', '#3a7a50', '#559550'].map(K), hoog = [0, 1].map(s => ver(doe(56, 112, p => { for (let l = 5; l >= 0; l--) { const br = 9 + l * 3.1; for (let y = 0; y < 27; y++) { const b = br * y / 27 + 1 + (y % 4 === 3 ? 1.5 : 0); for (let x = Math.ceil(-b); x <= b; x++) p.set(28 + x, 2 + l * 16 + y, DEN[Math.max(0, Math.min(4, Math.floor((.75 - x / br * .5 - y / 27 * .5 + (R(x, y >> 1, s * 7 + l + 320) - .5) * .4 - (y > 23 ? .2 : 0)) * 5)))]); } } }), .3));
-    [[1262, 112], [1287, 143], [1258, 186], [1284, 247], [1262, 277], [1286, 340], [1262, 397], [1287, 588], [1262, 626], [1284, 663], [1258, 704]].forEach(([x, y], i) => horizon(hoog[i & 1], x - 28, y - 104, y)); }
+    [[1712, 112], [1737, 143], [1708, 186], [1734, 247], [1712, 277], [1736, 340], [1712, 397], [1737, 698], [1712, 736], [1734, 773], [1708, 814], [1736, 860], [1712, 905], [1735, 950]].forEach(([x, y], i) => horizon(hoog[i & 1], x - 28, y - 104, y)); }
   w.dingen.sort((a, b) => a.voet - b.voet);
 })();
