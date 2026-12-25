@@ -4,9 +4,12 @@ Gemaakt door `meters/echt.py`. De aantallen komen van Amami (GEZIEN); de verdeli
 
 | Dag | Bezoekers | Waarschijnlijk echt | Waarschijnlijk wij | Automaat | Niet te zeggen | Methode |
 |---|---|---|---|---|---|---|
-| 2026-12-22 | 61 | 5 tot 24 | 3 | 34 | 19 | land |
-| 2026-12-21 | 44 | 3 tot 5 | 1 | 38 | 2 | land |
-| 2026-12-20 | 21 | 3 tot 6 | 0 | 15 | 3 | land |
+| 2026-12-25 | 29 | 13 tot 16 | 5 | 8 | 3 | sessie |
+| 2026-12-24 | 19 | 6 tot 7 | 3 | 9 | 1 | sessie |
+| 2026-12-23 | 32 | 10 tot 12 | 4 | 16 | 2 | sessie |
+| 2026-12-22 | 61 | 7 tot 21 | 3 | 37 | 14 | sessie |
+| 2026-12-21 | 44 | 3 tot 5 | 1 | 38 | 2 | sessie |
+| 2026-12-20 | 21 | 3 tot 7 | 0 | 14 | 4 | sessie |
 | 2026-12-19 | 34 | 7 tot 18 | 2 | 14 | 11 | sessie |
 | 2026-12-18 | 21 | 5 tot 14 | 1 | 6 | 9 | sessie |
 | 2026-12-17 | 24 | 5 tot 14 | 2 | 8 | 9 | land |
@@ -53,46 +56,89 @@ Bezoek met een verwijzer tilt de onderkant op, behalve van: bing.com, gumroad.co
 
 | Soort | Naam | Bezoekers | Uit gewone landen | VS | Nederland | China, Hongkong, Singapore |
 |---|---|---|---|---|---|---|
-| bron | blender | 1 | 1 | 0 | 0 | 0 |
+| bron | blender | 3 | 2 | 1 | 0 | 0 |
+| bron | thangs | 2 | 0 | 0 | 0 | 2 |
+| bron | youtube-cuts-lang-comment | 2 | 1 | 0 | 1 | 0 |
 | bron | digitalproduction.com | 1 | 1 | 0 | 0 | 0 |
 | bron | itch-split-top | 1 | 0 | 1 | 0 | 0 |
-| bron | thangs | 1 | 0 | 0 | 0 | 1 |
 | bron | youtube-cuts-lang | 1 | 1 | 0 | 0 | 0 |
-| bron | youtube-cuts-lang-comment | 1 | 1 | 0 | 0 | 0 |
-| pagina | / | 9 | 1 | 2 | 3 | 3 |
-| pagina | /click-joints | 8 | 5 | 1 | 0 | 2 |
+| pagina | / | 16 | 4 | 5 | 3 | 4 |
+| pagina | /click-joints | 12 | 8 | 2 | 0 | 2 |
+| pagina | /click-joints/docs | 6 | 2 | 0 | 0 | 4 |
 | pagina | /mailview-confluence.html | 6 | 0 | 0 | 0 | 6 |
-| pagina | /click-joints/docs | 4 | 0 | 0 | 0 | 4 |
-| pagina | /avatar | 3 | 0 | 2 | 0 | 1 |
+| pagina | /avatar | 5 | 1 | 2 | 0 | 2 |
+| pagina | /avatar/free-kit | 3 | 0 | 0 | 0 | 3 |
+| pagina | /avatar/gids/vroid-vrm-to-3d-print | 3 | 1 | 1 | 0 | 1 |
+| pagina | /click-cuts | 3 | 2 | 0 | 1 | 0 |
+| pagina | /tools/split | 3 | 0 | 1 | 1 | 1 |
 | pagina | /archive/sitemap_index.xml | 2 | 0 | 1 | 0 | 1 |
-| pagina | /avatar/gids/vroid-vrm-to-3d-print | 2 | 0 | 1 | 0 | 1 |
-| pagina | /click-cuts | 2 | 2 | 0 | 0 | 0 |
+| pagina | /avatar/gids/vrchat-avatar-3d-print | 2 | 0 | 0 | 0 | 2 |
+| pagina | /avatar/vroid-figure | 2 | 0 | 0 | 0 | 2 |
+| pagina | /click-joints/gids/mixamo-character-3d-print | 2 | 1 | 0 | 0 | 1 |
+| pagina | /ja/avatar | 2 | 0 | 0 | 0 | 2 |
+| pagina | /ja/avatar/gids/vroid-figure-3d-print | 2 | 0 | 0 | 0 | 2 |
+| pagina | /ko/avatar | 2 | 0 | 0 | 0 | 2 |
+| pagina | /migrate-questions-for-confluence-to-cloud.html | 2 | 1 | 0 | 0 | 1 |
+| pagina | /support.html | 2 | 1 | 1 | 0 | 0 |
 | pagina | /yt | 2 | 2 | 0 | 0 | 0 |
+| pagina | /zh-hant/avatar | 2 | 0 | 0 | 0 | 2 |
+| pagina | (anders) | 1 | 0 | 0 | 0 | 1 |
+| pagina | /305 | 1 | 0 | 0 | 0 | 1 |
+| pagina | /308 | 1 | 0 | 0 | 0 | 1 |
+| pagina | /333 | 1 | 0 | 0 | 0 | 1 |
+| pagina | /334 | 1 | 0 | 0 | 0 | 1 |
+| pagina | /339 | 1 | 0 | 0 | 0 | 1 |
+| pagina | /340 | 1 | 0 | 0 | 0 | 1 |
+| pagina | /447 | 1 | 0 | 0 | 0 | 1 |
+| pagina | /450 | 1 | 0 | 0 | 0 | 1 |
+| pagina | /61 | 1 | 0 | 0 | 0 | 1 |
+| pagina | /62 | 1 | 0 | 0 | 0 | 1 |
+| pagina | /64 | 1 | 0 | 0 | 0 | 1 |
+| pagina | /67 | 1 | 0 | 0 | 0 | 1 |
 | pagina | /atlassian.html | 1 | 1 | 0 | 0 | 0 |
-| pagina | /avatar/free-kit | 1 | 0 | 0 | 0 | 1 |
-| pagina | /avatar/gids/vrchat-avatar-3d-print | 1 | 0 | 0 | 0 | 1 |
+| pagina | /avatar/gids/vrchat-avatar-figure | 1 | 0 | 0 | 0 | 1 |
 | pagina | /avatar/gids/vrm-to-stl | 1 | 0 | 0 | 0 | 1 |
-| pagina | /avatar/vroid-figure | 1 | 0 | 0 | 0 | 1 |
+| pagina | /bison-flex | 1 | 0 | 0 | 0 | 1 |
+| pagina | /click-bind | 1 | 0 | 0 | 0 | 1 |
+| pagina | /click-joints/gids/articulated-figure-3d-print-blender | 1 | 0 | 0 | 0 | 1 |
+| pagina | /click-joints/gids/ball-joint-3d-print-blender | 1 | 1 | 0 | 0 | 0 |
+| pagina | /click-joints/gids/print-in-place-joints | 1 | 0 | 0 | 0 | 1 |
 | pagina | /click-joints/merch | 1 | 0 | 0 | 0 | 1 |
+| pagina | /click-joints/press | 1 | 1 | 0 | 0 | 0 |
 | pagina | /click-joints/prints | 1 | 0 | 0 | 0 | 1 |
+| pagina | /confluence-cloud-storage-full.html | 1 | 0 | 0 | 0 | 1 |
+| pagina | /countdown.html | 1 | 0 | 0 | 0 | 1 |
+| pagina | /de/email-anhaenge-nach-jira-migration.html | 1 | 0 | 0 | 0 | 1 |
+| pagina | /de/phishing-meldungen-jira-service-management.html | 1 | 0 | 0 | 0 | 1 |
+| pagina | /de/winmail-dat-jira-service-management.html | 1 | 0 | 0 | 0 | 1 |
 | pagina | /ebb/privacy.html | 1 | 0 | 1 | 0 | 0 |
+| pagina | /email-to-confluence-cloud.html | 1 | 0 | 0 | 0 | 1 |
+| pagina | /forum-discussion-board-confluence-cloud.html | 1 | 0 | 0 | 0 | 1 |
 | pagina | /fr/sitemap.xml | 1 | 0 | 1 | 0 | 0 |
 | pagina | /hc/sitemap.xml | 1 | 0 | 1 | 0 | 0 |
-| pagina | /ja/avatar | 1 | 0 | 0 | 0 | 1 |
+| pagina | /ja/avatar/gids/vroid-figure-after-pixivfactory | 1 | 0 | 0 | 0 | 1 |
+| pagina | /ja/click-cuts | 1 | 0 | 0 | 0 | 1 |
 | pagina | /ja/click-joints/vroid | 1 | 0 | 0 | 0 | 1 |
-| pagina | /ko/avatar | 1 | 0 | 0 | 0 | 1 |
+| pagina | /location | 1 | 0 | 0 | 0 | 1 |
 | pagina | /math.html | 1 | 0 | 0 | 0 | 1 |
+| pagina | /media | 1 | 0 | 0 | 0 | 1 |
+| pagina | /mermaid-examples-confluence.html | 1 | 0 | 0 | 0 | 1 |
 | pagina | /mermaid.html | 1 | 0 | 0 | 0 | 1 |
-| pagina | /migrate-questions-for-confluence-to-cloud.html | 1 | 1 | 0 | 0 | 0 |
+| pagina | /original-email-jira-service-management.html | 1 | 0 | 0 | 0 | 1 |
 | pagina | /partners.html | 1 | 0 | 0 | 0 | 1 |
+| pagina | /pie-chart-confluence-cloud.html | 1 | 0 | 0 | 0 | 1 |
+| pagina | /plantuml-confluence-cloud.html | 1 | 0 | 0 | 0 | 1 |
 | pagina | /sitemap/sitemap.xml | 1 | 0 | 0 | 0 | 1 |
-| pagina | /support.html | 1 | 1 | 0 | 0 | 0 |
 | pagina | /support/sitemap.xml | 1 | 0 | 0 | 0 | 1 |
-| pagina | /tools/split | 1 | 0 | 1 | 0 | 0 |
-| verwijzer | youtube.com | 4 | 4 | 0 | 0 | 0 |
+| pagina | /terms.html | 1 | 0 | 0 | 0 | 1 |
+| pagina | /tools/scale | 1 | 0 | 0 | 0 | 1 |
+| pagina | /tools/split/bambu-lab-p1s | 1 | 0 | 0 | 0 | 1 |
+| pagina | /tools/weight | 1 | 0 | 0 | 0 | 1 |
+| pagina | /zh-hans/avatar | 1 | 0 | 0 | 0 | 1 |
+| verwijzer | youtube.com | 5 | 4 | 0 | 1 | 0 |
+| verwijzer | thijs-dortus.itch.io | 2 | 1 | 1 | 0 | 0 |
 | verwijzer | blendernation.com | 1 | 1 | 0 | 0 | 0 |
 | verwijzer | com.google.android.googlequicksearchbox | 1 | 1 | 0 | 0 | 0 |
 | verwijzer | digitalproduction.com | 1 | 1 | 0 | 0 | 0 |
 | verwijzer | duckduckgo.com | 1 | 0 | 1 | 0 | 0 |
 | verwijzer | qpqint.atlassian.net | 1 | 1 | 0 | 0 | 0 |
-| verwijzer | thijs-dortus.itch.io | 1 | 0 | 1 | 0 | 0 |
