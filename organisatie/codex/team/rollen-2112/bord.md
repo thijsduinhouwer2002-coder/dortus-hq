@@ -657,3 +657,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 25 dec 22:11 NL Gestart: X69 (waarom Gumroad-bezoekers Pro niet kopen, 23:00), X70 (keurt Japanse inzendingen en maakt 3D人-tekst, 22:50), X71 (Short 1 opnieuw en Short over handen, 23:15). Vrij geheugen 2,0 GB, daarom drie.
 - 25 dec 22:23 NL X69 klaar: Gumroad Pro lekt niet aantoonbaar (5 op 401 tegen Superhive 4 op 393); nieuwe opening klaar voor zo 27 dec 07:00 na aflezen van 22 t/m 26 dec. X72 keurt (23:20). X70 en X71 lopen.
 - 25 dec 22:24 NL X70 klaar: vier Japanse plekken ja (8, 7, 6,5, 8). Wekkers: 28 dec 02:04 (CGbox, Freesoft100, MODELING HAPPY als er geen puzzel is), 6 jan 02:04 (3D人, Click Together vervangt Click Bind), 2 jan 10:17 (demofilm meten). X71 en X72 lopen.
+- 25 dec 22:33 NL X72 klaar: nieuwe opening Gumroad Pro ja 8. Wekkers zo 27 dec 06:48 (cijfers 22 t/m 26 dec) en 07:24 (plakken, na korting uit). Demofilm in galerij geschrapt. X71 loopt.

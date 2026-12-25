@@ -1,5 +1,5 @@
-# X69 · Gumroad Pro: eerste schermvulling · vr 25 dec 2026 · CONCEPT, niet gekeurd, niets geplaatst
-**Advies:** zet zo 27 dec om 07:00, in dezelfde beurt als het weghalen van de kerstkorting, drie voordelen boven de vouw, het poserende VRoid-figuur op beeldplek 2 en alle uitleg over "past het bij mij" op één plek. Op een telefoon klapt Gumroad onze tekst na ongeveer 400 pixels dicht, en daar staan nu belasting en het verschil met gratis in plaats van wat je krijgt. Verwacht er geen wonder van: dat de pagina lekt is niet bewezen, want 0 verkopen uit 12 kliks is bij ons gewone tempo de normale uitkomst (kans 86%).
+# X69 · Gumroad Pro: eerste schermvulling · vr 25 dec 2026 · GEKEURD door X72 (ja, 8; zie keuring-x72.md), niets geplaatst
+**Advies:** zet zo 27 dec om 07:00, in dezelfde beurt als het weghalen van de kerstkorting, twee voordelen en een eerlijke uitnodiging boven de vouw, het poserende VRoid-figuur op beeldplek 2 en alle uitleg over "past het bij mij" op één plek. Op een telefoon klapt Gumroad onze tekst na ongeveer 400 pixels dicht, en daar staan nu belasting en het verschil met gratis in plaats van wat je krijgt. Verwacht er geen wonder van: dat de pagina lekt is niet bewezen, want 0 verkopen uit 12 kliks is bij ons gewone tempo de normale uitkomst (kans 86%).
 
 Bron: gewone curl, 25 dec 22:12 tot 22:20 NL, dus GEZIEN, tenzij er iets anders staat. Beelden en demofilm zelf bekeken als losse beeldjes. Geen echte telefoon, geen kassa geopend.
 
@@ -31,39 +31,55 @@ Bron: gewone curl, 25 dec 22:12 tot 22:20 NL, dus GEZIEN, tenzij er iets anders 
 **Los daarvan, het grootste gemeten verlies zit in de kassa:** 82 keer geopend, 10 afgerond (nulmeting 22 dec, eigen controles tellen misschien mee). Een kapotte kortingscode ging op 21 dec uit; of het nu beter is, is nog niet gemeten.
 **Tegenwicht:** Gumroad Pro verkocht 5 op 401 weergaven (1,2%), Superhive 4 op 393 (1,0%). Onze Gumroad-pagina doet het dus niet slechter.
 
-## 4. Klaar om te plakken na keuring
-**A. Beeldvolgorde, niets weghalen** (oude plek tussen haakjes): 1 "Your character, made to pose." (1, blijft) · 2 "A new pose every day." (6) · 3 "One button: Figure from rig" (4) · 4 de lus (2) · 5 "Elbows and knees that bend." (3) · 6 "One robot. Ten STL parts." (5). Het hoofdbeeld verandert niet, dus geen blinde test nodig.
-**Op 2 jan erbij, plek 3:** de demofilm https://youtu.be/Yte--ysR1ZI. Niet eerder, zie deel 5.
+## 4. Klaar om te plakken (herzien door X72)
+**Bestanden:** `x69-gumroad-pro-nieuw.html` is de hele nieuwe beschrijving. `x69-gumroad-pro-terug.html` is de tekst van 25 dec 22:23, alvast zonder kerstzin, zodat terugdraaien de korting niet terugzet.
 
-**B. Begin van de tekst.** Kop en eerste zin blijven letterlijk staan, dus het linkvoorbeeld ook.
-| Oud, onder de eerste zin | Nieuw, onder de eerste zin |
-|---|---|
-| Prices exclude tax. VAT or sales tax is added at checkout where it applies, for example 21% in the Netherlands. | • **One click.** Pro reads the rig and cuts your character into parts with up to nine joints. |
-| **Already use the free version?** There you place one joint [...] Results vary by model. | • **Elbows and knees bend, then stop.** You see how far before you print. |
-| **30% off Personal and Studio through December 26.** [...] | • **Results vary by model.** [Email us yours first](mailto:thijs@dortus.com?subject=Pro%20demo) and see it with joints, free. |
+**A. Beeldvolgorde, niets weghalen** (oude plek tussen haakjes): 1 "Your character, made to pose." (1, blijft) · 2 "A new pose every day." (6) · 3 de lus (2) · 4 "One button: Figure from rig" (4) · 5 "Elbows and knees that bend." (3) · 6 "One robot. Ten STL parts." (5). De lus is het enige dat vanzelf beweegt en blijft daarom vooraan. Geen demofilm op 2 jan: op 14 dec kon er geen YouTube-film in de galerij (geplaatst.md), en een film start daar niet vanzelf.
 
-- Direct daaronder: de lus met bijschrift, "Try it free · Beginner guide", dan "Read about it in Digital Production [...]", dan "Already use the free version? [...]". Die teksten blijven woord voor woord gelijk.
-- **Oud:** `Not sure it works on your character? Email us your model first and see it with joints, free. And you have 14 days to get your money back.` **Nieuw:** `You have 14 days to get your money back.`
-- **De belasting komt dichter bij de prijs.** Product > Additional details, nieuwe regel, naam `Tax`, waarde `Not included. Added at checkout where it applies, for example 21% in the Netherlands.` De oude zin verhuist ongewijzigd naar "Pick yours.", achter "One payment."
-- De kortingsregel vervalt op 27 dec (d102, 1.13). Eerder plakken? Zet hem dan onder de drie punten.
-- Zegt Thijs nee tegen de gratis proef (d102, variant B), dan wordt punt 3: `**Results vary by model.** Try the free version on yours first.`
+**B. Begin.** Kop en eerste zin blijven. Daaronder:
+> - **One click, up to nine joints.** Pro reads your character's rig and makes the cuts.
+> - **Elbows and knees bend, then stop.** You see how far before you print.
+> - **Not every character gets all nine.** [Email us yours first](mailto:thijs@dortus.com?subject=Pro%20demo) and see its joints, free.
 
-**C. "Past het bij mij" op één plek.** Haal onder "Your character, in parts that move." twee alinea's weg: "Made it in VRoid? [...]" en "Our tests at 30 cm [...]". Zet ze onder "Is it right for your character?", boven "Yes:". De testcijfers blijven woord voor woord gelijk; de eerste alinea noemt nu 1.2.31:
-- **Oud:** `Made it in VRoid? Check the outfit first. A short skirt or a dress above the knee, with a clear gap between the legs, works best. A long coat, or trousers whose legs touch, turns both legs into one piece, and then Pro usually skips the knees and hips.`
-- **Nieuw:** `Made it in VRoid? Check the outfit first. A short skirt or a dress above the knee, with a clear gap between the legs, works best. If trousers or shoes join the legs, Figure from rig no longer cuts one joint through both. Pro shows how to open the legs first. If they stay joined, or under a long coat, Pro usually skips the knees and hips.`
+- Dan: de lus met bijschrift, Digital Production, "Already use the free version?", "Try it free · Beginner guide", `You have 14 days to get your money back.`, de gratis proefkit. Behalve die ene zin ongewijzigd.
+- Zegt Thijs alsnog nee tegen de gratis proef, dan wordt punt 3: `**Not every character gets all nine.** Try the free version on yours first.` Doe dan ook d102 1.14 en 1.16.
 
-**D. Onderaan, twee kleine dingen.**
-- De losse zin "If trousers or shoes join the legs of your rigged model, [...]" staat zonder kop onder de vragen en leest als een waarschuwing. Zet er vet `New in 1.2.31:` voor.
-- Weg: vraag `No rig?` met `Place joints yourself with the body-part buttons.` Hoger staat eerlijker dat dit met de hand gaat en dat heupen meestal mislukken.
+**C. Belasting.** Eerst bij Product > Additional details een regel erbij. Naam `VAT or sales tax`, waarde `Not included. Added at checkout where it applies, for example 21% in the Netherlands.` Die staat op telefoon en computer vlak onder de koopknop. De hele zin staat ook bij "Pick yours." **Lukt die regel niet, laat de belastingzin dan in de tekst staan, direct onder de drie punten.**
 
-**Blijft staan:** titel, prijzen, versies, Summary, Personal-tekst, alle beperkingen, 14 dagen. Terugdraaien: eerst de volledige oude tekst en de beeldvolgorde bewaren.
+**D. "Past het bij mij" op een plek.** "Made it in VRoid?" en "Our tests at 30 cm" staan nu onder "Is it right for your character?". De testcijfers zijn woord voor woord gelijk. Achter "... usually skips the knees and hips." komt:
+> If trousers or shoes join the legs, Pro now shows how to open them a little first. [On one VRoid character in trousers](https://dortus.com/click-joints/vroid/?utm_source=gumroad-benen&utm_medium=winkel&utm_campaign=pro#legs), that took it from 3 to 7 of 9 joints. Don't expect much from it with a long coat.
+
+**E. Onderaan.** `New in 1.2.31:` vet voor de losse zin over broeken en schoenen. De vraag "No rig?" weg: hoger staat eerlijker dat het dan met de hand gaat.
+
+**Blijft staan:** titel, prijzen, versies, Summary, alle beperkingen, 14 dagen.
+
+### Stappenplan zo 27 dec (past in d68 deel 3)
+**Za 26 dec 21:00:** werkt Chrome, ingelogd bij Gumroad? Schrijf de beeldvolgorde op.
+1. **06:50, cijfers eerst.** Gumroad Analytics, Pro, 22 t/m 26 dec (het dashboard telt dagen in UTC, die zijn dan af): weergaven, kassa geopend, afgerond, betaald. Noteer ze in `meters/`.
+2. **06:55, oude tekst.** Draai de controle hieronder met `terug`. Staat er alleen de kerstzin, dan klopt het terugbestand. Staat er meer, dan heeft iemand de pagina gewijzigd: niet de hele tekst plakken, maar B tot en met E met de hand.
+3. **07:00, korting weg.** d68 stap 0 starten. Bij Pro: Pricing > "Automatically apply discount code" uit, de kerstzin weg, Save. Prijs moet $19 en $49 zijn. Dan meteen d68 stap 2 (gratis pagina) en 3 (Superhive). Tekst en beelden wachten daarop.
+4. **Rond 07:20, belastingregel** (C), Save, en kijken of hij onder de knop staat.
+5. **Tekst plakken** uit `x69-gumroad-pro-nieuw.html`. Voor Save kijken of vier beelden en de YouTube-film er nog staan. Mist er een, niet opslaan: pagina herladen en B tot en met E met de hand doen.
+6. **Beelden** in de volgorde van A, Save.
+7. **Nakijken** met de controle hieronder (`nieuw`, moet GELIJK zeggen) en d68 "Controle 1 en 2" (0 keer kerst). `controle.py 01` meldt daarna bij 1.1 en 1.15 iets anders dan GOED; dat hoort zo.
+8. **Terugdraaien:** `x69-gumroad-pro-terug.html` plakken, beelden in de oude volgorde. De korting blijft uit en de belastingregel mag blijven.
+
+```
+cd C:/Users/thijs/Projects/dortus-hq/organisatie/codex/team/rollen-2112
+curl -sL https://duinhouwer8.gumroad.com/l/click-joints-pro | python -X utf8 -c "
+import sys,re,json,html,difflib
+f=lambda h:[' '.join(html.unescape(re.sub('<[^>]+>','',x)).split()) for x in re.split('</(?:p|li|h2|h3)>',h)]
+g=lambda h:[x for x in f(h) if x]
+p=json.loads(html.unescape(re.search('data-page=\"([^\"]+)',sys.stdin.buffer.read().decode('utf8'))[1]))['props']['product']
+d=p['description_html'];o=open('x69-gumroad-pro-'+sys.argv[1]+'.html',encoding='utf8').read()
+v=[x for x in difflib.ndiff(g(o),g(d)) if x[0] in '+-']
+print('beelden',d.count('<img'),'film',d.count('<iframe'),'prijs',p['price_cents'],[a['name'] for a in p['attributes']]);print('\n'.join(v) or 'GELIJK')
+" terug
+```
 
 ## 5. Meten
-- **Nulstand:** 401 weergaven, 82 keer kassa open (20 per 100), 5 betaald (22 nov t/m 22 dec, meest bij $19).
-- **Vanaf 27 dec 07:00 tot 250 weergaven, uiterlijk zo 17 jan.** Kassa geopend: **65 of meer is houden, 38 tot 64 is houden zonder conclusie, 37 of minder is deel B terugdraaien.** Verwacht zonder effect: 51. Minder dan 250 weergaven? Reken dan met 26 en 15 per 100.
+- **Nulstand:** 401 weergaven, 82 keer kassa open (20 per 100), 5 betaald (22 nov t/m 22 dec, meest bij $19). **Die 82 is niet zuiver:** van 14 t/m 16 dec openden links op onze site de kassa meteen, en eigen controles telden mee (v1-kassa-2212). Zet daarom de stand van 22 t/m 26 dec ernaast.
+- **Vanaf het plakken tot 250 weergaven, uiterlijk zo 17 jan.** Kassa geopend: 65 of meer is houden, 38 tot 64 is houden zonder conclusie. **37 of minder is alleen terugdraaien als het ook duidelijk lager is dan 22 t/m 26 dec.** Lag het echte tempo al op 15 per 100, dan komt 37 of minder ook zonder effect in de helft van de gevallen voor (berekend).
+- **De prijs gaat dezelfde ochtend omhoog.** Een daling kan dus ook door de prijs komen; schrijf hem niet toe aan de tekst.
 - **Verkopen bewijzen dit niet:** zonder effect verwachten we er 3, en 6 of meer gebeurt ook dan nog in 1 op de 10 gevallen. Kijk zelf alleen met curl, anders tellen wij mee.
-- **Gaat er een proef stuk?**
-  - **Ja, de Gumroad-vergelijking van 29 dec.** Die is al vertroebeld door teksten op 23, 24 en 25 dec en de prijs op 27 dec. Lees hem daarom **zo 27 dec 07:00 af, over 22 t/m 26 dec, vóór het plakken.**
-  - **De demofilmproef tot 2 jan** (42 nieuwe weergaven) zou stuk gaan als de film nu in de galerij komt: kijkers op Gumroad tellen mee op YouTube. Daarom pas daarna.
-  - **Nee:** de koopknop op /click-joints/ (8 jan) telt kliks vóór Gumroad. Superhive staat er los van.
-- **Hoofdchat:** B, C en D laten keuren vóór zo 27 dec 07:00, dan stand aflezen, d102 1.13 doen, plakken en met curl nakijken.
+- **Andere proeven:** de Gumroad-vergelijking van 29 dec wordt op 27 dec 06:50 afgelezen, want tekst en prijs veranderen daarna. De demofilmproef tot 2 jan blijft heel, want de film komt niet in de galerij. De koopknop op /click-joints/ (8 jan) en Superhive staan er los van.
