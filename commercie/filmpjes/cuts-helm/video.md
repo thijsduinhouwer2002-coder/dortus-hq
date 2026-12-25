@@ -1,6 +1,6 @@
 # Helmvideo Click Cuts: titel, beschrijving en script
 
-STATUS: live op YouTube sinds 25 dec 2026 (NL tijd), na ja van Thijs op de keuzekaart: https://youtu.be/J8pO7x3YKdE. Miniatuur.jpg staat erop sinds 25 dec (blinde test: plek 1, Gemini). De tijdsduur valt over "12 PARTS"; miniatuur-2.jpg lost dat op en wacht op de test en een ja van Thijs. BlenderNation nog niet verstuurd.
+STATUS: live op YouTube sinds 25 dec 2026 (NL tijd), na ja van Thijs op de keuzekaart: https://youtu.be/J8pO7x3YKdE. Miniatuur-2.jpg staat erop sinds 25 dec (blinde test: plek 1, Gemini; ja van Thijs op de keuzekaart). BlenderNation: gepland op 20 jan 2027, het nieuws over Click Joints 0.1.15 gaat voor.
 
 Versie: de schermbeelden zijn opgenomen met 1.1.21. Dezelfde helm opnieuw geknipt met de winkelzip van 1.1.22 (24 dec): alle delen en pennen gelijk tot op 0,0001 mm (GEZIEN). In 1.1.22 is alleen de zelf getekende snede veranderd, en die zit niet in de film.
 
