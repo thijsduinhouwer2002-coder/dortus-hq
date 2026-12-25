@@ -646,3 +646,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 25 dec 20:51 NL X62 klaar (3 Japanse plekken, insturen ma 28 dec 02:00 na keuring), X64 en X65 klaar. Blinde test Gumroad-omslag gestart. Ontdekt: trage bezoekteller houdt alle 252 koopknoppen tegen; herstel wordt getest.
 - 25 dec 20:55 NL Koopknoppen wachten niet meer op een trage teller (teller-wacht.js, live). REGEL: nieuwe sitepagina met de teller krijgt eerst <script defer src="/teller-wacht.js"></script>. Oud git-slot van 20:43 opzijgezet (geen proces actief).
 - 25 dec 21:01 NL BOOTH-winkeltekst live. Handenvideo run 3 in montage. Blinde test Gumroad-omslag loopt. X66 (Shorts) loopt.
+- 25 dec 21:20 NL Click Together live op Gumroad. itch wacht op Thijs (AI-vraag). Handenvideo run 3 geslaagd, wordt opgehaald.
