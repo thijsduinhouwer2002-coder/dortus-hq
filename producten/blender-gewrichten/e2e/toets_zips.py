@@ -124,10 +124,6 @@ for n in namen:
 # gewricht.py, maat.py, paneel.py en vormen.py naar die stand. Keuring keuring/2026-12-14-kraag-naad.md (merge akkoord ja).
 # Uitgave 15 dec (gratis 0.1.14, Pro 1.2.29): alleen de versie in blender_manifest.toml naar 0.1.14, na groene e2e op main
 # aaeff872 (merge van de kraag-naad). Nergens de betaalde versie.
-# Opnieuw 16 dec (watertight-schil, Codex zag gaten in haar en kraag van de gratis VRoid-kit): gesloten.py geeft elke open
-# mesh voor de remesh een schil van 2 voxels. Keuring keuring/2026-12-16-watertight-schil.md (nakeuring nee op de
-# STL-controle en de ontbrekende vroid-toets); daarna op verzoek van de hoofdchat afgewerkt: 0 open randen in de kit-STL's,
-# toetsen_vroid_haar 9 van 9 (proef/2026-12-16-watertight/). Gratis uitgave pas na besluit van de hoofdchat.
 GEKEURD = {
     "__init__.py": "2948cf491efbd565f52a490a56de2a270e3fc01497c62c695885cc3e6151d699",
     "cursor_lid.py": "9c5586fab2b0a0753eaec33d5b9903904ad6c584ae1f2794b6df756dcf0f25cd",
@@ -136,7 +132,7 @@ GEKEURD = {
     "drie_mf.py": "2cf1603e681bb5c4d1fb9a3f6fb46d73b7c264800ee6adf566a65d0f73f4f1f3",
     "eigenschappen.py": "21f4025730aa40ce5037e892961bab76f0784716661625674541e049c3bdb89b",
     "exporteer.py": "54784f75634f87f3ccada9dfda4dcbd3aecc20ea7b3517dc748c0672479b0433",
-    "gesloten.py": "675baa5fcfd1a1119e4d4bd5a0d5d77e21ad9bf7132a349babe9eaa679d5681c",
+    "gesloten.py": "dac2e31acf1fe361634882f2bed4377171f34de2b7221b468477bc10935056c0",
     "een_lid.py": "c22cd99e23a8e1de933132bbb5c965ec579cb131684573740f4c56c877f9c91c",
     "gewricht.py": "55770fe6cdc5d78290e972c032468a0fbd8c79301968da9f6ad8cc3c4de2a36c",
     "gradenboog.py": "159a503b3621da1073c8c29ee026454c9146a9b46a90d0028fec97096612e251",

@@ -1206,7 +1206,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 schuin_vanaf = len(kandidaten)
             if soort != "HINGE" or sleutel != "ELBOW":
                 eigen_n = len(kandidaten)
-            from . import afstand, een_lid_diep
+            from . import afstand, benen_vast, een_lid_diep
             eerste_kand = None  # 1.2.4: kernmelding van de eerste plek (op het bot), zie reden_eerste
             # #953 (VRoid AvatarSample_F, 300 mm): de schouderkogel strandde op "keep 34 mm apart" met 30,7 mm tot
             # de elleboog (reik elleboog 26,9 + bolnaad 6,4, GEZIEN). Een kleinere kogel heeft een kleinere bolnaad.
@@ -1307,7 +1307,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                             # overlappen; de mesh is dan onveranderd, dus ook dan de volgende plek.
                             # 1.2.8 (issue 14): het scharnier weigert nu zelf een snede met een los stuk; net als vroeger de volgende plek.
                             verder = ("too close" in laag or "no watertight parts" in laag or "overlap before they move" in laag
-                                      or "loose piece" in laag
+                                      or "loose piece" in laag or melding == benen_vast.MELD
                                       or (soort == "HINGE" and ("too thin" in laag or "tight" in laag)))
                             if not ok and not verder and precies_vanaf is not None and i < precies_vanaf:
                                 # #1153 (VRChat-FBX, elk bot omhoog): de nek strandde op de eerste plek op "too thin
@@ -1358,7 +1358,10 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 melding = kogel_reden(sleutel, melding)
             if not ok and geblokkeerd and not melding:
                 melding = "no room for a ball joint that can move here (it would be blocked)"
-            if not ok and sleutel == "HIP" and uit_voeten:
+            vast = benen_vast.schenen_vast(context, arm, doel) if not ok and sleutel == "HIP" else ""
+            if vast:
+                melding = vast  # ook geen scharnier of lijmnaad: het onderbeen zit nog aan het andere vast
+            elif not ok and sleutel == "HIP" and uit_voeten:
                 # 1.2.15 (#881, VRoid): op alle drie geteste VRoid-avatars past aan de heup geen kogel die beweegt
                 # ("only a tiny ball", "blocked"): de dijen staan dicht tegen elkaar en tegen het bekken. Dan een
                 # scharnier dat de dij naar voren laat zwaaien (zitten en lopen), iets het been in waar de dij vrij is.
@@ -1377,6 +1380,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                          arm.matrix_world @ pb.tail, sleutel, naam, bot_punten(arm, pb, m.to_translation()))
             else:
                 from .redenen import leesbaar  # 1.2.3: wat de koper kan doen als de snede zelf misging
+                if melding in (benen_vast.MELD, benen_vast.MELD_VOETEN) and any(melding in o for o in overgeslagen):
+                    melding = benen_vast.KORT  # de uitleg staat al bij het eerste gewricht
                 overgeslagen.append(f"{naam} ({leesbaar(melding) or 'not placed'})")
         cursor.matrix = oud_cursor
         alle = figuur.figuur_gewrichten(context.scene.objects, fig)
