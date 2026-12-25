@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-X3-20261225T090816",
+   "namespace": "dortus",
+   "value": "Makerspaces mailen: agenda- en gidspagina's (libcal, libguides) geven bewijs en een functieadres; voetteradressen zijn vaak technische hulp, dus context van elk adres lezen. Pro Personal is voor een persoon, klassenlicentie staat nergens op dortus.com",
+   "tags": [
+    "X3"
+   ],
+   "createdAt": 1798189696995,
+   "updatedAt": 1798189696995
+  }
+ ]
+}
