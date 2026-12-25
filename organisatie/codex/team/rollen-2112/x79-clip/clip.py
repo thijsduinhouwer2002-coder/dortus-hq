@@ -8,8 +8,8 @@ import glob, json, os, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 IN, UIT = sys.argv[1:3]; os.makedirs(UIT, exist_ok=True); FPS = 30
-ZINNEN = ["Two characters.", "One click.", "Hands that really meet."]
-TIJD = dict(zweef=42, druk=30, balk=36, raakt=42, eind=78)              # beelden per stuk, samen 7,6 s
+ZINNEN = ["Hands that almost meet.", "One click.", "Hands that really meet."]
+TIJD = dict(zweef=48, druk=30, balk=36, raakt=42, eind=72)              # beelden per stuk, samen 7,6 s
 LUS, OVER = 14, 5                                                         # overvloeien: eind naar begin, en tussen de stukken
 # vp = plek van de figuren in beeld, pn = plek van het paneel; van/naar/pc = uitsnede (x, y, breed) uit de opname van 1920x1080
 MATEN = {
