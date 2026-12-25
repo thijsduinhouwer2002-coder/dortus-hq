@@ -1,161 +1,161 @@
-00:01.032  blend            | Writing user preferences: "/tmp/opname-user.rsx3/config/userpref.blend" 
+00:01.529  blend            | Writing user preferences: "/tmp/opname-user.4G3S/config/userpref.blend" 
 Info: Preferences saved
 Info: Saved as "avatar.blend"
 Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
 
 Blender quit
 ATTENTION: default value of option vblank_mode overridden by environment.
-00:01.395  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
+00:01.651  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
 [opname] indeling PROPERTIES x 1400 doel 1400
 [opname] indeling PROPERTIES y 470 doel 470
 [opname]   0 opname     film 0.00-0.00 echt 0.5
-[opname]   1 python     film 0.00-0.00 echt 0.38
+[opname]   1 python     film 0.00-0.00 echt 0.4
 [opname] tabs {'TOOL': (1421.5, 531), 'OUTPUT': (1421.5, 619), 'SCENE': (1421.5, 652), 'VIEW_LAYER': (1421.5, 696), 'COMPOSITOR': (1421.5, 740), 'WORLD': (1421.5, 773), 'COLLECTION': (1421.5, 828), 'OBJECT': (1421.5, 872), 'MODIFIER': (1421.5, 916), 'PARTICLES': (1421.5, 949), 'PHYSICS': (1421.5, 993), 'CONSTRAINT': (1421.5, 1026)}
-[opname]   2 leer_tabs  film 0.00-0.00 echt 27.66
-[opname]   3 opname     film 0.00-0.00 echt 0.51
+[opname]   2 leer_tabs  film 0.00-0.00 echt 45.47
+[opname]   3 opname     film 0.00-0.00 echt 0.5
 [opname]   4 merk       film 0.00-0.00 echt 0.0
-[opname]   5 wacht      film 0.00-0.50 echt 0.53
-[opname]   6 beeld      film 0.50-5.10 echt 37.95
-[opname]   7 beeld      film 5.10-5.70 echt 4.96
+[opname]   5 wacht      film 0.00-0.50 echt 0.64
+[opname]   6 beeld      film 0.50-5.10 echt 49.4
+[opname]   7 beeld      film 5.10-5.70 echt 6.48
 [opname]   8 opname     film 5.70-5.70 echt 0.51
-[opname]   9 beeld      film 5.70-5.70 echt 1.21
+[opname]   9 beeld      film 5.70-5.70 echt 1.54
 [opname]  10 opname     film 5.70-5.70 echt 0.5
 [opname]  11 merk       film 5.70-5.70 echt 0.0
-[opname]  12 wacht      film 5.70-6.00 echt 0.27
-[opname]  13 rij        film 6.00-7.00 echt 1.58
-[opname]  14 python     film 7.00-7.00 echt 0.3
-[opname]  15 muis       film 7.00-7.40 echt 0.34
-[opname]  16 toets      film 7.40-8.00 echt 1.83
+[opname]  12 wacht      film 5.70-6.00 echt 0.29
+[opname] rijen {'Body': (1542, 171.0), 'Face': (1542, 199.0), 'Hair001': (1542, 227.0), 'Hairs': (1542, 255.0), 'secondary': (1542, 283.0)}
+[opname]  13 rij        film 6.00-7.00 echt 23.05
+[opname]  14 python     film 7.00-7.00 echt 0.31
+[opname]  15 muis       film 7.00-7.40 echt 0.41
+[opname]  16 toets      film 7.40-8.00 echt 2.81
 [opname]  17 eis        film 8.00-8.00 echt 0.0
-[opname]  18 toets      film 8.00-8.60 echt 0.91
-[opname]  19 muis       film 8.60-9.20 echt 0.39
-[opname]  20 toets      film 9.20-10.00 echt 1.2
-[opname]  21 muis       film 10.00-10.50 echt 0.3
-[opname]  22 toets      film 10.50-11.10 echt 0.92
-[opname]  23 muis       film 11.10-11.60 echt 0.3
-[opname]  24 toets      film 11.60-12.20 echt 0.93
-[opname]  25 eis        film 12.20-12.20 echt 0.0
-[opname]  26 merk       film 12.20-12.20 echt 0.0
-[opname]  27 wacht      film 12.20-12.47 echt 0.24
-[opname]  28 toets      film 12.47-13.27 echt 1.12
+[opname]  18 toets      film 8.00-8.90 echt 1.3
+[opname]  19 merk       film 8.90-8.90 echt 0.0
+[opname]  20 wacht      film 8.90-9.00 echt 0.09
+[opname]  21 muis       film 9.00-9.80 echt 0.51
+[opname]  22 toets      film 9.80-10.80 echt 1.64
+[opname]  23 merk       film 10.80-10.80 echt 0.0
+[opname]  24 wacht      film 10.80-10.90 echt 0.09
+[opname]  25 muis       film 10.90-11.60 echt 0.44
+[opname]  26 wacht      film 11.60-11.80 echt 0.18
+[opname]  27 toets      film 11.80-12.60 echt 1.19
 ...
-[opname]  12 wacht      film 5.70-6.00 echt 0.27
-[opname]  13 rij        film 6.00-7.00 echt 1.58
-[opname]  14 python     film 7.00-7.00 echt 0.3
-[opname]  15 muis       film 7.00-7.40 echt 0.34
-[opname]  16 toets      film 7.40-8.00 echt 1.83
 [opname]  17 eis        film 8.00-8.00 echt 0.0
-[opname]  18 toets      film 8.00-8.60 echt 0.91
-[opname]  19 muis       film 8.60-9.20 echt 0.39
-[opname]  20 toets      film 9.20-10.00 echt 1.2
-[opname]  21 muis       film 10.00-10.50 echt 0.3
-[opname]  22 toets      film 10.50-11.10 echt 0.92
-[opname]  23 muis       film 11.10-11.60 echt 0.3
-[opname]  24 toets      film 11.60-12.20 echt 0.93
-[opname]  25 eis        film 12.20-12.20 echt 0.0
-[opname]  26 merk       film 12.20-12.20 echt 0.0
-[opname]  27 wacht      film 12.20-12.47 echt 0.24
-[opname]  28 toets      film 12.47-13.27 echt 1.12
-[opname]  29 eis        film 13.27-13.27 echt 0.0
-[opname]  30 toets      film 13.27-13.97 echt 0.69
-[opname]  31 klik      Vertices film 13.97-15.60 echt 2.75
-[opname] NOOD wimpers weg
-[opname]  32 eis        film 15.60-15.60 echt 3.47
-[opname]  33 toets      film 15.60-16.20 echt 1.2
-[opname]  34 eis        film 16.20-16.20 echt 0.0
-[opname]  35 wacht      film 16.20-17.00 echt 0.75
-[opname]  36 opname     film 17.00-17.00 echt 0.51
-[opname]  37 beeld      film 17.00-17.00 echt 0.67
-[opname]  38 opname     film 17.00-17.00 echt 0.5
-[opname]  39 merk       film 17.00-17.00 echt 0.0
-[opname]  40 wacht      film 17.00-17.27 echt 0.23
-[opname]  41 rij        film 17.27-18.27 echt 1.59
-[opname]  42 muis       film 18.27-18.67 echt 0.35
-[opname]  43 toets      film 18.67-19.27 echt 0.89
-[opname]  44 eis        film 19.27-19.27 echt 0.0
-[opname]  45 toets      film 19.27-19.87 echt 0.83
-[opname]  46 toets      film 19.87-20.67 echt 0.71
-[opname]  47 klik      By Material film 20.67-22.30 echt 2.05
-[opname]  48 eis        film 22.30-22.30 echt 0.0
-[opname]  49 toets      film 22.30-22.90 echt 0.85
-[opname]  50 eis        film 22.90-22.90 echt 0.0
-[opname]  51 merk       film 22.90-22.90 echt 0.0
-[opname]  52 wacht      film 22.90-23.10 echt 0.17
-[opname] klik gemist niet gevonden: {'tekst': 'Body.002', 'vak': 'outliner'}; gelezen: ['Q', 'i Scene Collection', '“ |B Collection', '2°o0', '- oO', 'iV) ose', 'oo', '© ©', 'V Face', 'V Hair0o1', '© oO', 'J Hairs', '© ©', 'J- secondary', '© oO', 'V R', '.001', '© oO', 'V R', '.002', '© oO', 'V R', '© oO']
-[opname]  53 rij        film 23.10-23.10 echt 9.03
-[opname]  54 wacht      film 23.10-23.70 echt 0.54
-[opname]  55 merk       film 23.70-23.70 echt 0.0
-[opname]  56 wacht      film 23.70-23.80 echt 0.09
-[opname]  57 klik      Modifiers film 23.80-25.03 echt 1.03
-[opname]  58 eis        film 25.03-25.03 echt 0.0
-[opname]  59 klik      Add Modifier film 25.03-26.47 echt 1.59
-[opname]  60 klik      Generate film 26.47-27.80 echt 1.76
-[opname]  61 klik      Solidify film 27.80-29.33 echt 2.89
-[opname]  62 eis        film 29.33-29.33 echt 0.0
-[opname]  63 eis        film 29.33-29.33 echt 0.0
-[opname]  64 klik      Thickness film 29.33-30.53 echt 1.65
-[opname]  65 toets      film 30.53-30.67 echt 0.15
-[opname]  66 typ        film 30.67-31.37 echt 0.74
-[opname]  67 wacht      film 31.37-31.57 echt 0.18
-[opname]  68 toets      film 31.57-32.07 echt 0.83
-[opname]  69 eis        film 32.07-32.07 echt 0.0
-[opname]  70 merk       film 32.07-32.07 echt 0.0
-[opname]  71 wacht      film 32.07-32.10 echt 0.03
-[opname]  72 beeld      film 32.10-34.10 echt 20.18
-[opname]  73 wacht      film 34.10-35.30 echt 1.09
-[opname]  74 opname     film 35.30-35.30 echt 0.51
-[opname]  75 beeld      film 35.30-35.30 echt 0.62
-[opname]  76 opname     film 35.30-35.30 echt 0.5
-[opname]  77 merk       film 35.30-35.30 echt 0.0
-[opname]  78 wacht      film 35.30-35.57 echt 0.26
-[opname]  79 rij        film 35.57-36.57 echt 3.79
-[opname]  80 wacht      film 36.57-36.77 echt 0.17
-[opname]  81 klik      Modifiers film 36.77-38.00 echt 1.57
-[opname]  82 eis        film 38.00-38.00 echt 0.0
-[opname]  83 klik      Add Modifier film 38.00-39.43 echt 1.54
-[opname]  84 klik      Generate film 39.43-40.77 echt 1.63
-[opname]  85 klik      Solidify film 40.77-42.30 echt 3.11
-[opname]  86 eis        film 42.30-42.30 echt 0.0
-[opname]  87 eis        film 42.30-42.30 echt 0.0
-[opname]  88 klik      Thickness film 42.30-43.50 echt 1.68
-[opname]  89 toets      film 43.50-43.63 echt 0.16
-[opname]  90 typ        film 43.63-43.87 echt 0.23
-[opname]  91 wacht      film 43.87-44.07 echt 0.16
-[opname]  92 toets      film 44.07-44.57 echt 0.94
-[opname]  93 eis        film 44.57-44.57 echt 0.0
-[opname]  94 klik      Offset film 44.57-45.77 echt 1.46
-[opname]  95 toets      film 45.77-45.90 echt 0.16
-[opname]  96 typ        film 45.90-46.13 echt 0.24
-[opname]  97 wacht      film 46.13-46.33 echt 0.19
-[opname]  98 toets      film 46.33-46.83 echt 0.95
-[opname]  99 eis        film 46.83-46.83 echt 0.0
-[opname] 100 merk       film 46.83-46.83 echt 0.0
-[opname] 101 wacht      film 46.83-46.87 echt 0.03
-[opname] 102 beeld      film 46.87-49.47 echt 25.34
-[opname] 103 wacht      film 49.47-50.07 echt 0.54
-[opname] 104 merk       film 50.07-50.07 echt 0.0
-[opname] 105 wacht      film 50.07-50.33 echt 0.25
-[opname] 106 rij        film 50.33-51.33 echt 1.89
-[opname] 107 wacht      film 51.33-51.63 echt 0.29
-[opname] 108 klik      Modifiers film 51.63-52.87 echt 1.48
-[opname] 109 eis        film 52.87-52.87 echt 0.0
-[opname] 110 klik      Add Modifier film 52.87-54.30 echt 1.54
-[opname] 111 klik      Generate film 54.30-55.63 echt 1.7
-[opname] 112 klik      Solidify film 55.63-57.17 echt 3.0
-[opname] 113 eis        film 57.17-57.17 echt 0.0
-[opname] 114 eis        film 57.17-57.17 echt 0.0
-[opname] 115 klik      Thickness film 57.17-58.37 echt 1.71
-[opname] 116 toets      film 58.37-58.50 echt 0.15
-[opname] 117 typ        film 58.50-58.73 echt 0.23
-[opname] 118 wacht      film 58.73-58.93 echt 0.17
-[opname] 119 toets      film 58.93-59.43 echt 0.9
-[opname] 120 eis        film 59.43-59.43 echt 0.0
-[opname] 121 klik      Offset film 59.43-60.63 echt 1.46
-[opname] 122 toets      film 60.63-60.77 echt 0.15
-[opname] 123 typ        film 60.77-61.00 echt 0.26
-[opname] 124 wacht      film 61.00-61.20 echt 0.18
-[opname] 125 toets      film 61.20-61.70 echt 0.9
-[opname] 126 eis        film 61.70-61.70 echt 0.0
-[opname] 127 beeld      film 61.70-63.30 echt 15.14
-[opname] 128 merk       film 63.30-63.30 echt 0.0
-[opname] KLAAR  1899 beelden 9.81 per sec, vangnet: [{'t': 15.6, 'wat': "eis 'wimpers weg' niet gehaald met de muis, zelf gedaan"}, {'t': 23.1, 'wat': "klik gemist: niet gevonden: {'tekst': 'Body.002', 'vak': 'outliner'}; gelezen: ['Q', 'i Scene Collection', '“ |B Collection', '2°o0', '- oO', 'iV) ose', 'oo', '© ©', 'V Face', 'V Hair0o1', '© oO', 'J Hairs', '© ©', 'J- secondary', '© oO', 'V R', '.001', '© oO', 'V R', '.002', '© oO', 'V R', '© oO']"}, {'t': 23.1, 'wat': "regel Body.002 niet geraakt (gekozen: ['Body', 'Body.001', 'Body.002', 'Body.003']), zelf gekozen"}]
+[opname]  18 toets      film 8.00-8.90 echt 1.3
+[opname]  19 merk       film 8.90-8.90 echt 0.0
+[opname]  20 wacht      film 8.90-9.00 echt 0.09
+[opname]  21 muis       film 9.00-9.80 echt 0.51
+[opname]  22 toets      film 9.80-10.80 echt 1.64
+[opname]  23 merk       film 10.80-10.80 echt 0.0
+[opname]  24 wacht      film 10.80-10.90 echt 0.09
+[opname]  25 muis       film 10.90-11.60 echt 0.44
+[opname]  26 wacht      film 11.60-11.80 echt 0.18
+[opname]  27 toets      film 11.80-12.60 echt 1.19
+[opname]  28 muis       film 12.60-13.30 echt 0.45
+[opname]  29 wacht      film 13.30-13.50 echt 0.18
+[opname]  30 toets      film 13.50-14.30 echt 1.19
+[opname]  31 eis        film 14.30-14.30 echt 0.0
+[opname]  32 merk       film 14.30-14.30 echt 0.0
+[opname]  33 wacht      film 14.30-14.57 echt 0.25
+[opname]  34 toets      film 14.57-15.37 echt 1.22
+[opname]  35 eis        film 15.37-15.37 echt 0.0
+[opname]  36 toets      film 15.37-16.07 echt 0.68
+[opname]  37 klik      Vertices film 16.07-17.70 echt 2.76
+[opname]  38 eis        film 17.70-17.70 echt 0.0
+[opname]  39 toets      film 17.70-18.30 echt 1.44
+[opname]  40 eis        film 18.30-18.30 echt 0.0
+[opname]  41 wacht      film 18.30-19.10 echt 0.74
+[opname]  42 opname     film 19.10-19.10 echt 0.51
+[opname]  43 beeld      film 19.10-19.10 echt 0.86
+[opname]  44 opname     film 19.10-19.10 echt 0.5
+[opname]  45 merk       film 19.10-19.10 echt 0.0
+[opname]  46 wacht      film 19.10-19.37 echt 0.25
+[opname]  47 rij        film 19.37-20.37 echt 1.3
+[opname]  48 muis       film 20.37-20.77 echt 0.42
+[opname]  49 toets      film 20.77-21.37 echt 1.0
+[opname]  50 eis        film 21.37-21.37 echt 0.0
+[opname]  51 toets      film 21.37-21.97 echt 0.87
+[opname]  52 toets      film 21.97-22.77 echt 0.76
+[opname]  53 klik      By Material film 22.77-24.40 echt 2.22
+[opname]  54 eis        film 24.40-24.40 echt 0.0
+[opname]  55 toets      film 24.40-25.00 echt 0.93
+[opname]  56 eis        film 25.00-25.00 echt 0.0
+[opname]  57 merk       film 25.00-25.00 echt 0.0
+[opname]  58 wacht      film 25.00-25.20 echt 0.18
+[opname] rijen {'Body': (1542, 171.0), 'Face': (1542, 199.0), 'Hair001': (1542, 227.0), 'Hairs': (1542, 255.0), 'secondary': (1542, 283.0), 'Body.001': (1542, 311.0), 'Body.002': (1542, 339.0), 'Body.003': (1542, 367.0)}
+[opname]  59 rij        film 25.20-26.20 echt 22.27
+[opname]  60 wacht      film 26.20-26.80 echt 0.55
+[opname]  61 merk       film 26.80-26.80 echt 0.0
+[opname]  62 wacht      film 26.80-26.90 echt 0.09
+[opname]  63 klik      Modifiers film 26.90-28.13 echt 1.59
+[opname]  64 eis        film 28.13-28.13 echt 0.0
+[opname]  65 klik      Add Modifier film 28.13-29.57 echt 1.64
+[opname]  66 klik      Generate film 29.57-30.90 echt 1.88
+[opname]  67 klik      Solidify film 30.90-32.43 echt 3.31
+[opname]  68 eis        film 32.43-32.43 echt 0.0
+[opname]  69 eis        film 32.43-32.43 echt 0.0
+[opname]  70 klik      Thickness film 32.43-33.63 echt 1.86
+[opname]  71 toets      film 33.63-33.77 echt 0.17
+[opname]  72 typ        film 33.77-34.47 echt 0.75
+[opname]  73 wacht      film 34.47-34.67 echt 0.19
+[opname]  74 toets      film 34.67-35.17 echt 0.9
+[opname]  75 eis        film 35.17-35.17 echt 0.0
+[opname]  76 merk       film 35.17-35.17 echt 0.0
+[opname]  77 wacht      film 35.17-35.20 echt 0.03
+[opname]  78 beeld      film 35.20-37.20 echt 26.17
+[opname]  79 wacht      film 37.20-38.40 echt 1.08
+[opname]  80 opname     film 38.40-38.40 echt 0.5
+[opname]  81 beeld      film 38.40-38.40 echt 0.81
+[opname]  82 opname     film 38.40-38.40 echt 0.51
+[opname]  83 merk       film 38.40-38.40 echt 0.0
+[opname]  84 wacht      film 38.40-38.67 echt 0.25
+[opname]  85 rij        film 38.67-39.67 echt 1.67
+[opname]  86 wacht      film 39.67-39.87 echt 0.18
+[opname]  87 klik      Modifiers film 39.87-41.10 echt 1.83
+[opname]  88 eis        film 41.10-41.10 echt 0.0
+[opname]  89 klik      Add Modifier film 41.10-42.53 echt 1.74
+[opname]  90 klik      Generate film 42.53-43.87 echt 1.82
+[opname]  91 klik      Solidify film 43.87-45.40 echt 3.85
+[opname]  92 eis        film 45.40-45.40 echt 0.0
+[opname]  93 eis        film 45.40-45.40 echt 0.0
+[opname]  94 klik      Thickness film 45.40-46.60 echt 1.98
+[opname]  95 toets      film 46.60-46.73 echt 0.16
+[opname]  96 typ        film 46.73-46.97 echt 0.26
+[opname]  97 wacht      film 46.97-47.17 echt 0.19
+[opname]  98 toets      film 47.17-47.67 echt 1.05
+[opname]  99 eis        film 47.67-47.67 echt 0.0
+[opname] 100 klik      Offset film 47.67-48.87 echt 1.78
+[opname] 101 toets      film 48.87-49.00 echt 0.18
+[opname] 102 typ        film 49.00-49.23 echt 0.27
+[opname] 103 wacht      film 49.23-49.43 echt 0.2
+[opname] 104 toets      film 49.43-49.93 echt 1.09
+[opname] 105 eis        film 49.93-49.93 echt 0.0
+[opname] 106 merk       film 49.93-49.93 echt 0.0
+[opname] 107 wacht      film 49.93-49.97 echt 0.03
+[opname] 108 beeld      film 49.97-52.57 echt 32.18
+[opname] 109 wacht      film 52.57-53.17 echt 0.56
+[opname] 110 merk       film 53.17-53.17 echt 0.0
+[opname] 111 wacht      film 53.17-53.43 echt 0.24
+[opname] 112 rij        film 53.43-54.43 echt 1.83
+[opname] 113 wacht      film 54.43-54.73 echt 0.28
+[opname] 114 klik      Modifiers film 54.73-55.97 echt 1.81
+[opname] 115 eis        film 55.97-55.97 echt 0.0
+[opname] 116 klik      Add Modifier film 55.97-57.40 echt 1.68
+[opname] 117 klik      Generate film 57.40-58.73 echt 1.84
+[opname] 118 klik      Solidify film 58.73-60.27 echt 3.43
+[opname] 119 eis        film 60.27-60.27 echt 0.0
+[opname] 120 eis        film 60.27-60.27 echt 0.0
+[opname] 121 klik      Thickness film 60.27-61.47 echt 1.96
+[opname] 122 toets      film 61.47-61.60 echt 0.17
+[opname] 123 typ        film 61.60-61.83 echt 0.26
+[opname] 124 wacht      film 61.83-62.03 echt 0.2
+[opname] 125 toets      film 62.03-62.53 echt 0.99
+[opname] 126 eis        film 62.53-62.53 echt 0.0
+[opname] 127 klik      Offset film 62.53-63.73 echt 1.65
+[opname] 128 toets      film 63.73-63.87 echt 0.16
+[opname] 129 typ        film 63.87-64.10 echt 0.25
+[opname] 130 wacht      film 64.10-64.30 echt 0.19
+[opname] 131 toets      film 64.30-64.80 echt 1.0
+[opname] 132 eis        film 64.80-64.80 echt 0.0
+[opname] 133 beeld      film 64.80-66.40 echt 19.48
+[opname] 134 merk       film 66.40-66.40 echt 0.0
+[opname] KLAAR  1992 beelden 7.57 per sec, vangnet: []

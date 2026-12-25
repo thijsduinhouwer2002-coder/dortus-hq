@@ -1,125 +1,125 @@
-00:01.070  blend            | Writing user preferences: "/tmp/opname-user.Gj66/config/userpref.blend" 
+00:01.483  blend            | Writing user preferences: "/tmp/opname-user.gZwj/config/userpref.blend" 
 Info: Preferences saved
 Info: Saved as "avatar.blend"
 Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
 
 Blender quit
 ATTENTION: default value of option vblank_mode overridden by environment.
-00:00.548  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
+00:00.729  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
 [opname] indeling PROPERTIES x 1400 doel 1400
 [opname] indeling PROPERTIES y 470 doel 470
-[opname]   0 opname     film 0.00-0.00 echt 0.6
-[opname]   1 python     film 0.00-0.00 echt 0.35
+[opname]   0 opname     film 0.00-0.00 echt 0.64
+[opname]   1 python     film 0.00-0.00 echt 0.36
 [opname] tabs {'TOOL': (1421.5, 531), 'OUTPUT': (1421.5, 619), 'SCENE': (1421.5, 652), 'VIEW_LAYER': (1421.5, 696), 'COMPOSITOR': (1421.5, 740), 'WORLD': (1421.5, 773), 'COLLECTION': (1421.5, 828), 'OBJECT': (1421.5, 872), 'MODIFIER': (1421.5, 916), 'PARTICLES': (1421.5, 949), 'PHYSICS': (1421.5, 993), 'CONSTRAINT': (1421.5, 1026)}
-[opname]   2 leer_tabs  film 0.00-0.00 echt 28.3
+[opname]   2 leer_tabs  film 0.00-0.00 echt 44.97
 [opname]   3 python     film 0.00-0.00 echt 0.3
 [opname]   4 opname     film 0.00-0.00 echt 0.51
 [opname]   5 merk       film 0.00-0.00 echt 0.0
-[opname]   6 wacht      film 0.00-0.80 echt 0.88
+[opname]   6 wacht      film 0.00-0.80 echt 0.81
 [opname]   7 merk       film 0.80-0.80 echt 0.0
-[opname]   8 wacht      film 0.80-1.07 echt 0.27
-[opname]   9 klik      Scene film 1.07-2.30 echt 1.17
+[opname]   8 wacht      film 0.80-1.07 echt 0.25
+[opname]   9 klik      Scene film 1.07-2.30 echt 1.13
 [opname]  10 eis        film 2.30-2.30 echt 0.0
-[opname]  11 klik      Units film 2.30-3.73 echt 1.99
-[opname]  12 klik      Unit Scale film 3.73-4.93 echt 1.53
-[opname]  13 toets      film 4.93-5.07 echt 0.21
-[opname]  14 typ        film 5.07-6.23 echt 1.3
-[opname]  15 wacht      film 6.23-6.43 echt 0.21
-[opname]  16 toets      film 6.43-6.93 echt 0.78
+[opname]  11 klik      Units film 2.30-3.73 echt 2.17
+[opname]  12 klik      Unit Scale film 3.73-4.93 echt 1.67
+[opname]  13 toets      film 4.93-5.07 echt 0.3
+[opname]  14 typ        film 5.07-6.23 echt 1.29
+[opname]  15 wacht      film 6.23-6.43 echt 0.18
+[opname]  16 toets      film 6.43-6.93 echt 0.79
 [opname]  17 eis        film 6.93-6.93 echt 0.0
-[opname]  18 klik      Length film 6.93-8.37 echt 1.83
-[opname]  19 klik      Millimeters film 8.37-9.80 echt 1.92
+[opname]  18 klik      Length film 6.93-8.37 echt 1.91
+[opname]  19 klik      Millimeters film 8.37-9.80 echt 2.0
 [opname]  20 eis        film 9.80-9.80 echt 0.0
 [opname]  21 merk       film 9.80-9.80 echt 0.0
-[opname]  22 wacht      film 9.80-10.07 echt 0.27
-[opname] klik gemist niet gevonden: {'tekst': 'Body', 'vak': 'outliner'}; gelezen: ['Q', 'i Scene Collection', '“ |B Collection', '2°o0', '- oO', 'V R', '© oO', '—', '© oO', 'v', 'oo', 'J Hairs', '© ©', 'J- secondary', '© oO']
-[opname]  23 rij        film 10.07-10.07 echt 8.81
-[opname]  24 rij        film 10.07-11.07 echt 1.8
-[opname]  25 rij        film 11.07-12.07 echt 3.86
-[opname]  26 muis       film 12.07-12.47 echt 0.4
-[opname]  27 toets      film 12.47-12.97 echt 1.21
+[opname]  22 wacht      film 9.80-10.07 echt 0.25
+[opname] rijen {'Body': (1542, 171.0), 'Face': (1542, 199.0), 'Hair001': (1542, 227.0), 'Hairs': (1542, 255.0), 'secondary': (1542, 283.0)}
+[opname]  23 rij        film 10.07-11.07 echt 17.87
+[opname]  24 rij        film 11.07-12.07 echt 1.69
+[opname]  25 rij        film 12.07-13.07 echt 1.68
+[opname]  26 muis       film 13.07-13.47 echt 0.42
+[opname]  27 toets      film 13.47-13.97 echt 1.88
 ...
-00:01.070  blend            | Writing user preferences: "/tmp/opname-user.Gj66/config/userpref.blend" 
+00:01.483  blend            | Writing user preferences: "/tmp/opname-user.gZwj/config/userpref.blend" 
 Info: Preferences saved
 Info: Saved as "avatar.blend"
 Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
 
 Blender quit
 ATTENTION: default value of option vblank_mode overridden by environment.
-00:00.548  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
+00:00.729  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
 [opname] indeling PROPERTIES x 1400 doel 1400
 [opname] indeling PROPERTIES y 470 doel 470
-[opname]   0 opname     film 0.00-0.00 echt 0.6
-[opname]   1 python     film 0.00-0.00 echt 0.35
+[opname]   0 opname     film 0.00-0.00 echt 0.64
+[opname]   1 python     film 0.00-0.00 echt 0.36
 [opname] tabs {'TOOL': (1421.5, 531), 'OUTPUT': (1421.5, 619), 'SCENE': (1421.5, 652), 'VIEW_LAYER': (1421.5, 696), 'COMPOSITOR': (1421.5, 740), 'WORLD': (1421.5, 773), 'COLLECTION': (1421.5, 828), 'OBJECT': (1421.5, 872), 'MODIFIER': (1421.5, 916), 'PARTICLES': (1421.5, 949), 'PHYSICS': (1421.5, 993), 'CONSTRAINT': (1421.5, 1026)}
-[opname]   2 leer_tabs  film 0.00-0.00 echt 28.3
+[opname]   2 leer_tabs  film 0.00-0.00 echt 44.97
 [opname]   3 python     film 0.00-0.00 echt 0.3
 [opname]   4 opname     film 0.00-0.00 echt 0.51
 [opname]   5 merk       film 0.00-0.00 echt 0.0
-[opname]   6 wacht      film 0.00-0.80 echt 0.88
+[opname]   6 wacht      film 0.00-0.80 echt 0.81
 [opname]   7 merk       film 0.80-0.80 echt 0.0
-[opname]   8 wacht      film 0.80-1.07 echt 0.27
-[opname]   9 klik      Scene film 1.07-2.30 echt 1.17
+[opname]   8 wacht      film 0.80-1.07 echt 0.25
+[opname]   9 klik      Scene film 1.07-2.30 echt 1.13
 [opname]  10 eis        film 2.30-2.30 echt 0.0
-[opname]  11 klik      Units film 2.30-3.73 echt 1.99
-[opname]  12 klik      Unit Scale film 3.73-4.93 echt 1.53
-[opname]  13 toets      film 4.93-5.07 echt 0.21
-[opname]  14 typ        film 5.07-6.23 echt 1.3
-[opname]  15 wacht      film 6.23-6.43 echt 0.21
-[opname]  16 toets      film 6.43-6.93 echt 0.78
+[opname]  11 klik      Units film 2.30-3.73 echt 2.17
+[opname]  12 klik      Unit Scale film 3.73-4.93 echt 1.67
+[opname]  13 toets      film 4.93-5.07 echt 0.3
+[opname]  14 typ        film 5.07-6.23 echt 1.29
+[opname]  15 wacht      film 6.23-6.43 echt 0.18
+[opname]  16 toets      film 6.43-6.93 echt 0.79
 [opname]  17 eis        film 6.93-6.93 echt 0.0
-[opname]  18 klik      Length film 6.93-8.37 echt 1.83
-[opname]  19 klik      Millimeters film 8.37-9.80 echt 1.92
+[opname]  18 klik      Length film 6.93-8.37 echt 1.91
+[opname]  19 klik      Millimeters film 8.37-9.80 echt 2.0
 [opname]  20 eis        film 9.80-9.80 echt 0.0
 [opname]  21 merk       film 9.80-9.80 echt 0.0
-[opname]  22 wacht      film 9.80-10.07 echt 0.27
-[opname] klik gemist niet gevonden: {'tekst': 'Body', 'vak': 'outliner'}; gelezen: ['Q', 'i Scene Collection', '“ |B Collection', '2°o0', '- oO', 'V R', '© oO', '—', '© oO', 'v', 'oo', 'J Hairs', '© ©', 'J- secondary', '© oO']
-[opname]  23 rij        film 10.07-10.07 echt 8.81
-[opname]  24 rij        film 10.07-11.07 echt 1.8
-[opname]  25 rij        film 11.07-12.07 echt 3.86
-[opname]  26 muis       film 12.07-12.47 echt 0.4
-[opname]  27 toets      film 12.47-12.97 echt 1.21
-[opname]  28 toets      film 12.97-13.37 echt 0.79
-[opname]  29 toets      film 13.37-14.17 echt 1.14
-[opname]  30 eis        film 14.17-14.17 echt 0.0
-[opname]  31 python     film 14.17-14.17 echt 0.31
-[opname]  32 merk       film 14.17-14.17 echt 0.0
-[opname]  33 wacht      film 14.17-14.43 echt 0.25
-[opname]  34 toets      film 14.43-15.13 echt 1.01
-[opname]  35 muis       film 15.13-15.83 echt 0.9
+[opname]  22 wacht      film 9.80-10.07 echt 0.25
+[opname] rijen {'Body': (1542, 171.0), 'Face': (1542, 199.0), 'Hair001': (1542, 227.0), 'Hairs': (1542, 255.0), 'secondary': (1542, 283.0)}
+[opname]  23 rij        film 10.07-11.07 echt 17.87
+[opname]  24 rij        film 11.07-12.07 echt 1.69
+[opname]  25 rij        film 12.07-13.07 echt 1.68
+[opname]  26 muis       film 13.07-13.47 echt 0.42
+[opname]  27 toets      film 13.47-13.97 echt 1.88
+[opname]  28 toets      film 13.97-14.37 echt 0.82
+[opname]  29 toets      film 14.37-15.17 echt 1.2
+[opname]  30 eis        film 15.17-15.17 echt 0.0
+[opname]  31 python     film 15.17-15.17 echt 0.35
+[opname]  32 merk       film 15.17-15.17 echt 0.0
+[opname]  33 wacht      film 15.17-15.43 echt 0.25
+[opname]  34 toets      film 15.43-16.13 echt 1.05
+[opname]  35 muis       film 16.13-16.83 echt 0.96
 [opname] meting hoogte 1.737
-[opname]  36 meet       film 15.83-15.83 echt 0.0
-[opname]  37 wacht      film 15.83-17.43 echt 1.63
-[opname]  38 merk       film 17.43-17.43 echt 0.0
-[opname]  39 wacht      film 17.43-17.70 echt 0.27
-[opname]  40 muis       film 17.70-18.10 echt 0.3
-01:19.265  operator         | Deleted 1 object(s)
-[opname]  41 toets      film 18.10-18.70 echt 1.07
-[opname]  42 eis        film 18.70-18.70 echt 0.0
-[opname]  43 toets      film 18.70-19.10 echt 0.61
-[opname]  44 merk       film 19.10-19.10 echt 0.0
-[opname]  45 wacht      film 19.10-19.37 echt 0.24
-[opname]  46 rij        film 19.37-20.37 echt 1.43
-[opname]  47 rij        film 20.37-21.37 echt 1.78
-[opname]  48 rij        film 21.37-22.37 echt 3.71
-[opname]  49 muis       film 22.37-22.77 echt 0.39
-[opname]  50 toets      film 22.77-23.17 echt 0.77
-[opname]  51 typ        film 23.17-23.87 echt 7.78
-[opname]  52 wacht      film 23.87-24.17 echt 0.29
-[opname]  53 toets      film 24.17-24.67 echt 6.2
-[opname]  54 eis        film 24.67-24.67 echt 0.0
-[opname]  55 python     film 24.67-24.67 echt 0.59
-[opname]  56 klik      View film 24.67-26.00 echt 1.55
-[opname]  57 klik      Frame Selected film 26.00-27.63 echt 2.79
-[opname]  58 eis        film 27.63-27.63 echt 0.0
-[opname]  59 merk       film 27.63-27.63 echt 0.0
-[opname]  60 wacht      film 27.63-27.90 echt 0.24
-[opname]  61 muis       film 27.90-28.30 echt 0.25
-[opname]  62 toets      film 28.30-29.10 echt 0.94
-[opname]  63 klik      Scale film 29.10-30.73 echt 2.45
-[opname]  64 eis        film 30.73-30.73 echt 0.0
+[opname]  36 meet       film 16.83-16.83 echt 0.0
+[opname]  37 wacht      film 16.83-18.43 echt 1.43
+[opname]  38 merk       film 18.43-18.43 echt 0.0
+[opname]  39 wacht      film 18.43-18.70 echt 0.24
+[opname]  40 muis       film 18.70-19.10 echt 0.34
+01:47.640  operator         | Deleted 1 object(s)
+[opname]  41 toets      film 19.10-19.70 echt 1.24
+[opname]  42 eis        film 19.70-19.70 echt 0.0
+[opname]  43 toets      film 19.70-20.10 echt 0.63
+[opname]  44 merk       film 20.10-20.10 echt 0.0
+[opname]  45 wacht      film 20.10-20.37 echt 0.23
+[opname]  46 rij        film 20.37-21.37 echt 1.35
+[opname]  47 rij        film 21.37-22.37 echt 1.64
+[opname]  48 rij        film 22.37-23.37 echt 1.69
+[opname]  49 muis       film 23.37-23.77 echt 0.41
+[opname]  50 toets      film 23.77-24.17 echt 0.85
+[opname]  51 typ        film 24.17-24.87 echt 8.81
+[opname]  52 wacht      film 24.87-25.17 echt 0.27
+[opname]  53 toets      film 25.17-25.67 echt 7.0
+[opname]  54 eis        film 25.67-25.67 echt 0.0
+[opname]  55 python     film 25.67-25.67 echt 0.74
+[opname]  56 klik      View film 25.67-27.00 echt 1.58
+[opname]  57 klik      Frame Selected film 27.00-28.63 echt 2.99
+[opname]  58 eis        film 28.63-28.63 echt 0.0
+[opname]  59 merk       film 28.63-28.63 echt 0.0
+[opname]  60 wacht      film 28.63-28.90 echt 0.25
+[opname]  61 muis       film 28.90-29.30 echt 0.25
+[opname]  62 toets      film 29.30-30.10 echt 0.85
+[opname]  63 klik      Scale film 30.10-31.73 echt 2.58
+[opname]  64 eis        film 31.73-31.73 echt 0.0
 [opname] meting hoogte_mm 300.5
-[opname]  65 meet       film 30.73-30.73 echt 0.0
-[opname]  66 wacht      film 30.73-31.73 echt 0.93
-[opname]  67 merk       film 31.73-31.73 echt 0.0
-[opname] KLAAR  952 beelden 13.8 per sec, vangnet: [{'t': 10.067, 'wat': "klik gemist: niet gevonden: {'tekst': 'Body', 'vak': 'outliner'}; gelezen: ['Q', 'i Scene Collection', '“ |B Collection', '2°o0', '- oO', 'V R', '© oO', '—', '© oO', 'v', 'oo', 'J Hairs', '© ©', 'J- secondary', '© oO']"}, {'t': 10.067, 'wat': "regel Body niet geraakt (gekozen: ['Body', 'Face', 'Hair001']), zelf gekozen"}]
+[opname]  65 meet       film 31.73-31.73 echt 0.0
+[opname]  66 wacht      film 31.73-32.73 echt 0.93
+[opname]  67 merk       film 32.73-32.73 echt 0.0
+[opname] KLAAR  982 beelden 12.72 per sec, vangnet: []

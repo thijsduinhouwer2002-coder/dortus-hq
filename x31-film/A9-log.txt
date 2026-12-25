@@ -1,99 +1,107 @@
-00:01.419  blend            | Writing user preferences: "/tmp/opname-user.JwhN/config/userpref.blend" 
+00:01.192  blend            | Writing user preferences: "/tmp/opname-user.ioYv/config/userpref.blend" 
 Info: Preferences saved
 Info: Saved as "avatar.blend"
 Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
 
 Blender quit
 ATTENTION: default value of option vblank_mode overridden by environment.
-00:01.160  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
+00:00.644  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
 [opname] indeling PROPERTIES x 1400 doel 1400
 [opname] indeling PROPERTIES y 470 doel 470
-[opname]   0 opname     film 0.00-0.00 echt 0.56
-[opname]   1 python     film 0.00-0.00 echt 0.56
+[opname]   0 opname     film 0.00-0.00 echt 0.51
+[opname]   1 python     film 0.00-0.00 echt 0.43
 [opname]   2 muis       film 0.00-0.00 echt 0.02
-[opname]   3 python     film 0.00-0.00 echt 2.71
-[opname]   4 opname     film 0.00-0.00 echt 1.5
-[opname]   5 merk       film 0.00-0.00 echt 0.0
-[opname]   6 wacht      film 0.00-0.40 echt 0.51
-[opname]   7 toets      film 0.40-1.20 echt 2.42
-[opname]   8 eis        film 1.20-1.20 echt 0.0
-[opname]   9 merk       film 1.20-1.20 echt 0.0
-[opname]  10 wacht      film 1.20-1.47 echt 0.21
-[opname]  11 toets      film 1.47-2.27 echt 2.28
-[opname]  12 eis        film 2.27-2.27 echt 0.0
-[opname]  13 merk       film 2.27-2.27 echt 0.0
-[opname]  14 wacht      film 2.27-2.53 echt 0.22
-[opname]  15 klik      Select film 2.53-3.87 echt 1.59
-[opname]  16 klik      Select All by Trait film 3.87-5.20 echt 2.41
-[opname]  17 klik      Non Manifold film 5.20-7.03 echt 3.14
-[opname]  18 eis        film 7.03-7.03 echt 0.0
+[opname]   3 beeld      film 0.00-0.00 echt 1.05
+[opname]   4 python     film 0.00-0.00 echt 1.46
+[opname]   5 opname     film 0.00-0.00 echt 0.5
+[opname]   6 merk       film 0.00-0.00 echt 0.0
+[opname]   7 wacht      film 0.00-0.60 echt 0.59
+[opname]   8 toets      film 0.60-1.60 echt 4.27
+[opname]   9 eis        film 1.60-1.60 echt 0.0
+[opname]  10 toets      film 1.60-2.40 echt 3.19
+[opname]  11 eis        film 2.40-2.40 echt 0.0
+[opname]  12 merk       film 2.40-2.40 echt 0.0
+[opname]  13 wacht      film 2.40-2.67 echt 0.25
+[opname]  14 toets      film 2.67-3.47 echt 2.97
+[opname]  15 eis        film 3.47-3.47 echt 0.0
+[opname]  16 merk       film 3.47-3.47 echt 0.0
+[opname]  17 wacht      film 3.47-3.73 echt 0.24
+[opname]  18 klik      Select film 3.73-5.07 echt 1.7
+[opname]  19 klik      Select All by Trait film 5.07-6.40 echt 2.23
+[opname]  20 klik      Non Manifold film 6.40-8.23 echt 3.15
+[opname]  21 eis        film 8.23-8.23 echt 0.0
 [opname] meting niet_manifold 0
-[opname]  19 meet       film 7.03-7.03 echt 0.0
-[opname]  20 merk       film 7.03-7.03 echt 0.0
-[opname]  21 wacht      film 7.03-8.63 echt 1.3
-[opname]  22 merk       film 8.63-8.63 echt 0.0
-[opname]  23 wacht      film 8.63-8.90 echt 0.23
-[opname]  24 toets      film 8.90-9.40 echt 1.42
-[opname]  25 eis        film 9.40-9.40 echt 0.0
-[opname]  26 klik      File film 9.40-10.73 echt 1.56
-[opname]  27 klik      Export film 10.73-12.07 echt 2.29
-[opname]  28 muis       film 12.07-12.37 echt 0.2
+[opname]  22 meet       film 8.23-8.23 echt 0.0
+[opname]  23 merk       film 8.23-8.23 echt 0.0
+[opname]  24 wacht      film 8.23-8.73 echt 0.46
+[opname]  25 beeld      film 8.73-10.73 echt 119.62
+[opname]  26 wacht      film 10.73-11.13 echt 0.35
+[opname]  27 merk       film 11.13-11.13 echt 0.0
+[opname]  28 wacht      film 11.13-11.40 echt 0.23
 ...
-00:01.419  blend            | Writing user preferences: "/tmp/opname-user.JwhN/config/userpref.blend" 
+00:01.192  blend            | Writing user preferences: "/tmp/opname-user.ioYv/config/userpref.blend" 
 Info: Preferences saved
 Info: Saved as "avatar.blend"
 Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
 
 Blender quit
 ATTENTION: default value of option vblank_mode overridden by environment.
-00:01.160  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
+00:00.644  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
 [opname] indeling PROPERTIES x 1400 doel 1400
 [opname] indeling PROPERTIES y 470 doel 470
-[opname]   0 opname     film 0.00-0.00 echt 0.56
-[opname]   1 python     film 0.00-0.00 echt 0.56
+[opname]   0 opname     film 0.00-0.00 echt 0.51
+[opname]   1 python     film 0.00-0.00 echt 0.43
 [opname]   2 muis       film 0.00-0.00 echt 0.02
-[opname]   3 python     film 0.00-0.00 echt 2.71
-[opname]   4 opname     film 0.00-0.00 echt 1.5
-[opname]   5 merk       film 0.00-0.00 echt 0.0
-[opname]   6 wacht      film 0.00-0.40 echt 0.51
-[opname]   7 toets      film 0.40-1.20 echt 2.42
-[opname]   8 eis        film 1.20-1.20 echt 0.0
-[opname]   9 merk       film 1.20-1.20 echt 0.0
-[opname]  10 wacht      film 1.20-1.47 echt 0.21
-[opname]  11 toets      film 1.47-2.27 echt 2.28
-[opname]  12 eis        film 2.27-2.27 echt 0.0
-[opname]  13 merk       film 2.27-2.27 echt 0.0
-[opname]  14 wacht      film 2.27-2.53 echt 0.22
-[opname]  15 klik      Select film 2.53-3.87 echt 1.59
-[opname]  16 klik      Select All by Trait film 3.87-5.20 echt 2.41
-[opname]  17 klik      Non Manifold film 5.20-7.03 echt 3.14
-[opname]  18 eis        film 7.03-7.03 echt 0.0
+[opname]   3 beeld      film 0.00-0.00 echt 1.05
+[opname]   4 python     film 0.00-0.00 echt 1.46
+[opname]   5 opname     film 0.00-0.00 echt 0.5
+[opname]   6 merk       film 0.00-0.00 echt 0.0
+[opname]   7 wacht      film 0.00-0.60 echt 0.59
+[opname]   8 toets      film 0.60-1.60 echt 4.27
+[opname]   9 eis        film 1.60-1.60 echt 0.0
+[opname]  10 toets      film 1.60-2.40 echt 3.19
+[opname]  11 eis        film 2.40-2.40 echt 0.0
+[opname]  12 merk       film 2.40-2.40 echt 0.0
+[opname]  13 wacht      film 2.40-2.67 echt 0.25
+[opname]  14 toets      film 2.67-3.47 echt 2.97
+[opname]  15 eis        film 3.47-3.47 echt 0.0
+[opname]  16 merk       film 3.47-3.47 echt 0.0
+[opname]  17 wacht      film 3.47-3.73 echt 0.24
+[opname]  18 klik      Select film 3.73-5.07 echt 1.7
+[opname]  19 klik      Select All by Trait film 5.07-6.40 echt 2.23
+[opname]  20 klik      Non Manifold film 6.40-8.23 echt 3.15
+[opname]  21 eis        film 8.23-8.23 echt 0.0
 [opname] meting niet_manifold 0
-[opname]  19 meet       film 7.03-7.03 echt 0.0
-[opname]  20 merk       film 7.03-7.03 echt 0.0
-[opname]  21 wacht      film 7.03-8.63 echt 1.3
-[opname]  22 merk       film 8.63-8.63 echt 0.0
-[opname]  23 wacht      film 8.63-8.90 echt 0.23
-[opname]  24 toets      film 8.90-9.40 echt 1.42
-[opname]  25 eis        film 9.40-9.40 echt 0.0
-[opname]  26 klik      File film 9.40-10.73 echt 1.56
-[opname]  27 klik      Export film 10.73-12.07 echt 2.29
-[opname]  28 muis       film 12.07-12.37 echt 0.2
-[opname]  29 klik      STL film 12.37-14.20 echt 3.13
-[opname]  30 eis        film 14.20-14.20 echt 0.0
-[opname]  31 merk       film 14.20-14.20 echt 0.0
-[opname]  32 wacht      film 14.20-14.47 echt 0.21
-[opname]  33 klik      Selection Only film 14.47-15.90 echt 2.09
-[opname]  34 eis        film 15.90-15.90 echt 0.0
-[opname]  35 muis       film 15.90-16.50 echt 1.4
-[opname]  36 eis        film 16.50-16.50 echt 0.0
-[opname]  37 wacht      film 16.50-17.30 echt 0.65
-[opname]  38 merk       film 17.30-17.30 echt 0.0
-[opname]  39 wacht      film 17.30-17.57 echt 0.23
-[opname]  40 klik      Export STL film 17.57-19.00 echt 3.22
-[opname]  41 eis        film 19.00-19.00 echt 0.0
+[opname]  22 meet       film 8.23-8.23 echt 0.0
+[opname]  23 merk       film 8.23-8.23 echt 0.0
+[opname]  24 wacht      film 8.23-8.73 echt 0.46
+[opname]  25 beeld      film 8.73-10.73 echt 119.62
+[opname]  26 wacht      film 10.73-11.13 echt 0.35
+[opname]  27 merk       film 11.13-11.13 echt 0.0
+[opname]  28 wacht      film 11.13-11.40 echt 0.23
+[opname]  29 toets      film 11.40-11.90 echt 1.77
+[opname]  30 eis        film 11.90-11.90 echt 0.0
+[opname]  31 opname     film 11.90-11.90 echt 0.51
+[opname]  32 beeld      film 11.90-11.90 echt 0.87
+[opname]  33 opname     film 11.90-11.90 echt 0.51
+[opname]  34 klik      File film 11.90-13.23 echt 1.53
+[opname]  35 klik      Export film 13.23-14.57 echt 2.18
+[opname]  36 muis       film 14.57-14.87 echt 0.23
+[opname]  37 klik      STL film 14.87-16.70 echt 3.05
+[opname]  38 eis        film 16.70-16.70 echt 0.0
+[opname]  39 merk       film 16.70-16.70 echt 0.0
+[opname]  40 wacht      film 16.70-16.97 echt 0.25
+[opname]  41 klik      Selection Only film 16.97-18.40 echt 2.11
+[opname]  42 eis        film 18.40-18.40 echt 0.0
+[opname]  43 muis       film 18.40-19.00 echt 1.29
+[opname]  44 eis        film 19.00-19.00 echt 0.0
+[opname]  45 wacht      film 19.00-19.80 echt 0.68
+[opname]  46 merk       film 19.80-19.80 echt 0.0
+[opname]  47 wacht      film 19.80-20.07 echt 0.25
+[opname]  48 klik      Export STL film 20.07-21.50 echt 2.98
+[opname]  49 eis        film 21.50-21.50 echt 0.0
 [opname] meting stl_mb 61
-[opname]  42 meet       film 19.00-19.00 echt 0.0
-[opname]  43 wacht      film 19.00-20.20 echt 0.89
-[opname]  44 merk       film 20.20-20.20 echt 0.0
-[opname] KLAAR  606 beelden 19.18 per sec, vangnet: []
+[opname]  50 meet       film 21.50-21.50 echt 0.0
+[opname]  51 wacht      film 21.50-22.70 echt 0.92
+[opname]  52 merk       film 22.70-22.70 echt 0.0
+[opname] KLAAR  681 beelden 4.3 per sec, vangnet: []

@@ -1,69 +1,82 @@
-00:01.187  blend            | Writing user preferences: "/tmp/opname-user.Ma1e/config/userpref.blend" 
+00:02.108  blend            | Writing user preferences: "/tmp/opname-user.8LbF/config/userpref.blend" 
 Info: Preferences saved
 Info: Saved as "avatar.blend"
 Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
 
 Blender quit
 ATTENTION: default value of option vblank_mode overridden by environment.
-00:01.254  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
+00:03.981  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
 [opname] indeling PROPERTIES x 1400 doel 1400
 [opname] indeling PROPERTIES y 470 doel 470
-[opname]   0 opname     film 0.00-0.00 echt 0.61
-[opname]   1 python     film 0.00-0.00 echt 0.36
-[opname]   2 muis       film 0.00-0.00 echt 0.69
-[opname]   3 opname     film 0.00-0.00 echt 0.56
+[opname]   0 opname     film 0.00-0.00 echt 0.64
+[opname]   1 python     film 0.00-0.00 echt 0.31
+[opname]   2 muis       film 0.00-0.00 echt 0.94
+[opname]   3 opname     film 0.00-0.00 echt 0.55
 [opname]   4 merk       film 0.00-0.00 echt 0.0
-[opname]   5 wacht      film 0.00-0.40 echt 18.15
-[opname]   6 beeld      film 0.40-4.00 echt 32.95
+[opname]   5 wacht      film 0.00-0.40 echt 21.5
+[opname]   6 beeld      film 0.40-4.00 echt 43.32
 [opname]   7 merk       film 4.00-4.00 echt 0.0
 [opname]   8 wacht      film 4.00-4.03 echt 0.03
-[opname]   9 beeld      film 4.03-7.43 echt 34.47
-[opname]  10 beeld      film 7.43-9.23 echt 19.21
+[opname]   9 beeld      film 4.03-7.43 echt 45.61
+[opname]  10 beeld      film 7.43-9.23 echt 25.31
 [opname]  11 merk       film 9.23-9.23 echt 0.0
 [opname]  12 wacht      film 9.23-9.27 echt 0.03
-[opname]  13 beeld      film 9.27-11.87 echt 33.02
-[opname]  14 beeld      film 11.87-13.47 echt 23.66
+[opname]  13 beeld      film 9.27-11.87 echt 43.65
+[opname]  14 beeld      film 11.87-13.47 echt 31.51
 [opname]  15 merk       film 13.47-13.47 echt 0.0
 [opname]  16 wacht      film 13.47-13.50 echt 0.03
-[opname]  17 beeld      film 13.50-14.90 echt 16.1
-[opname]  18 schuif     film 14.90-16.30 echt 15.57
-[opname]  19 wacht      film 16.30-17.90 echt 1.37
-[opname]  20 schuif     film 17.90-19.10 echt 13.43
-[opname]  21 wacht      film 19.10-19.40 echt 0.26
-[opname]  22 merk       film 19.40-19.40 echt 0.0
-[opname] KLAAR  582 beelden 2.8 per sec, vangnet: []
+[opname]  17 beeld      film 13.50-14.90 echt 21.26
+[opname]  18 schuif     film 14.90-16.30 echt 21.18
+[opname]  19 wacht      film 16.30-17.90 echt 1.57
+[opname]  20 schuif     film 17.90-19.10 echt 18.01
+[opname]  21 wacht      film 19.10-19.40 echt 0.29
+[opname]  22 opname     film 19.40-19.40 echt 0.51
+[opname]  23 python     film 19.40-19.40 echt 0.31
+[opname]  24 beeld      film 19.40-19.40 echt 0.92
+[opname]  25 opname     film 19.40-19.40 echt 0.51
+[opname]  26 merk       film 19.40-19.40 echt 0.0
+[opname]  27 wacht      film 19.40-19.43 echt 0.03
+[opname]  28 beeld      film 19.43-25.43 echt 70.45
+[opname]  29 merk       film 25.43-25.43 echt 0.0
 ...
-00:01.187  blend            | Writing user preferences: "/tmp/opname-user.Ma1e/config/userpref.blend" 
+00:02.108  blend            | Writing user preferences: "/tmp/opname-user.8LbF/config/userpref.blend" 
 Info: Preferences saved
 Info: Saved as "avatar.blend"
 Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
 
 Blender quit
 ATTENTION: default value of option vblank_mode overridden by environment.
-00:01.254  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
+00:03.981  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
 [opname] indeling PROPERTIES x 1400 doel 1400
 [opname] indeling PROPERTIES y 470 doel 470
-[opname]   0 opname     film 0.00-0.00 echt 0.61
-[opname]   1 python     film 0.00-0.00 echt 0.36
-[opname]   2 muis       film 0.00-0.00 echt 0.69
-[opname]   3 opname     film 0.00-0.00 echt 0.56
+[opname]   0 opname     film 0.00-0.00 echt 0.64
+[opname]   1 python     film 0.00-0.00 echt 0.31
+[opname]   2 muis       film 0.00-0.00 echt 0.94
+[opname]   3 opname     film 0.00-0.00 echt 0.55
 [opname]   4 merk       film 0.00-0.00 echt 0.0
-[opname]   5 wacht      film 0.00-0.40 echt 18.15
-[opname]   6 beeld      film 0.40-4.00 echt 32.95
+[opname]   5 wacht      film 0.00-0.40 echt 21.5
+[opname]   6 beeld      film 0.40-4.00 echt 43.32
 [opname]   7 merk       film 4.00-4.00 echt 0.0
 [opname]   8 wacht      film 4.00-4.03 echt 0.03
-[opname]   9 beeld      film 4.03-7.43 echt 34.47
-[opname]  10 beeld      film 7.43-9.23 echt 19.21
+[opname]   9 beeld      film 4.03-7.43 echt 45.61
+[opname]  10 beeld      film 7.43-9.23 echt 25.31
 [opname]  11 merk       film 9.23-9.23 echt 0.0
 [opname]  12 wacht      film 9.23-9.27 echt 0.03
-[opname]  13 beeld      film 9.27-11.87 echt 33.02
-[opname]  14 beeld      film 11.87-13.47 echt 23.66
+[opname]  13 beeld      film 9.27-11.87 echt 43.65
+[opname]  14 beeld      film 11.87-13.47 echt 31.51
 [opname]  15 merk       film 13.47-13.47 echt 0.0
 [opname]  16 wacht      film 13.47-13.50 echt 0.03
-[opname]  17 beeld      film 13.50-14.90 echt 16.1
-[opname]  18 schuif     film 14.90-16.30 echt 15.57
-[opname]  19 wacht      film 16.30-17.90 echt 1.37
-[opname]  20 schuif     film 17.90-19.10 echt 13.43
-[opname]  21 wacht      film 19.10-19.40 echt 0.26
-[opname]  22 merk       film 19.40-19.40 echt 0.0
-[opname] KLAAR  582 beelden 2.8 per sec, vangnet: []
+[opname]  17 beeld      film 13.50-14.90 echt 21.26
+[opname]  18 schuif     film 14.90-16.30 echt 21.18
+[opname]  19 wacht      film 16.30-17.90 echt 1.57
+[opname]  20 schuif     film 17.90-19.10 echt 18.01
+[opname]  21 wacht      film 19.10-19.40 echt 0.29
+[opname]  22 opname     film 19.40-19.40 echt 0.51
+[opname]  23 python     film 19.40-19.40 echt 0.31
+[opname]  24 beeld      film 19.40-19.40 echt 0.92
+[opname]  25 opname     film 19.40-19.40 echt 0.51
+[opname]  26 merk       film 19.40-19.40 echt 0.0
+[opname]  27 wacht      film 19.40-19.43 echt 0.03
+[opname]  28 beeld      film 19.43-25.43 echt 70.45
+[opname]  29 merk       film 25.43-25.43 echt 0.0
+[opname] KLAAR  763 beelden 2.21 per sec, vangnet: []
