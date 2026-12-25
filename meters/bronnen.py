@@ -100,6 +100,8 @@ BRONNEN = {
     "yt-cuts-helm-besch": ("YouTube J8pO7x3YKdE, beschrijving, naar /click-cuts/ (25 dec)", "dortus"),
     "yt-cuts-helm-reactie": ("YouTube J8pO7x3YKdE, vaste reactie, naar /click-cuts/gids/cosplay-prop-3d-print-blender/ (25 dec)", "dortus"),
     "madewithvrm": ("Made with VRM, gewrichtencheck, project 158 (25 dec)", "dortus"),
+    "steam-vroid": ("Steam-gids bij VRoid Studio, link onderaan (25 dec)", "dortus"),
+    "vrchat-forum": ("VRChat-forum, Tools, gewrichtencheck (25 dec)", "dortus"),
     "extensions-feedback": ("Blender Extensions beschrijving, regel naar de vraag (plaatsrij 14 dec)", "dortus"),
     # live op itch en BOOTH (curl 21 dec 21:02-21:06 NL), stonden nog niet in de meter (v3-v4-2112.md)
     "itch": ("gedeeld: itch gratis Click Joints (docs #from-rig) en itch STL splitter (tools/split, Gumroad Split Pro)", "dortus"),
