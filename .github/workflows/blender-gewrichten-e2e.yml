@@ -21,6 +21,7 @@ permissions:
 
 jobs:
   e2e:
+    if: false  # tijdelijk: deze commit draait alleen de figuren
     runs-on: ubuntu-latest
     # 4.2.23 met Pro 1.2.3: stap Figuurpresets duurt ±28 min (was 9), hele job ±60 min. Run 45294823279 brak af op 40 (Bram 24 nov).
     # 15 dec: 5.3.0 duurde 72 van de 80; met de toets op vaste benen erbij (Pro 1.2.31) 95.
@@ -682,3 +683,53 @@ jobs:
         run: |
           mkdir -p /tmp/bv
           bash organisatie/controle/beelden.sh meld blender-gewrichten bram /tmp/bv main
+  koper:  # alleen op de proeftak: figuren zoals een koper, verkochte 1.2.30 naast de nieuwe versie
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include:
+          - {n: Michelle, u: "https://raw.githubusercontent.com/mrdoob/three.js/0fe7e6bb91025073059da5e532e569a2e0f377a0/examples/models/gltf/Michelle.glb", x: "rust"}
+          - {n: Xbot, u: "https://raw.githubusercontent.com/mrdoob/three.js/0fe7e6bb91025073059da5e532e569a2e0f377a0/examples/models/gltf/Xbot.glb", x: "rust"}
+          - {n: Soldier, u: "https://raw.githubusercontent.com/mrdoob/three.js/0fe7e6bb91025073059da5e532e569a2e0f377a0/examples/models/gltf/Soldier.glb", x: "rust"}
+          - {n: rpm, u: "https://raw.githubusercontent.com/mrdoob/three.js/0fe7e6bb91025073059da5e532e569a2e0f377a0/examples/models/gltf/readyplayer.me.glb", x: "rust"}
+          - {n: Samba, u: "https://raw.githubusercontent.com/mrdoob/three.js/0fe7e6bb91025073059da5e532e569a2e0f377a0/examples/models/fbx/Samba%20Dancing.fbx", x: "rust"}
+          - {n: mixamo, u: "https://raw.githubusercontent.com/mrdoob/three.js/0fe7e6bb91025073059da5e532e569a2e0f377a0/examples/models/fbx/mixamo.fbx", x: "rust"}
+          - {n: RobotExpr, u: "https://raw.githubusercontent.com/mrdoob/three.js/0fe7e6bb91025073059da5e532e569a2e0f377a0/examples/models/gltf/RobotExpressive/RobotExpressive.glb", x: "rust"}
+          - {n: RiggedFig, u: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/RiggedFigure/glTF-Binary/RiggedFigure.glb", x: "rust"}
+          - {n: BrainStem, u: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/BrainStem/glTF-Binary/BrainStem.glb", x: "rust"}
+          - {n: fem, u: "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/fem_vroid.vrm", x: ""}
+          - {n: masc, u: "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/masc_vroid.vrm", x: ""}
+          - {n: Shino, u: "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/beta/Sendagaya_Shino.vrm", x: ""}
+          - {n: Victoria, u: "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/beta/Victoria_Rubin.vrm", x: ""}
+          - {n: Fumiriya, u: "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/beta/Sakurada_Fumiriya.vrm", x: ""}
+          - {n: Vita, u: "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/beta/Vita.vrm", x: ""}
+          - {n: Vivi, u: "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/beta/Vivi.vrm", x: ""}
+          - {n: Shibu, u: "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/beta/Darkness_Shibu.vrm", x: ""}
+          - {n: SampleA, u: "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/stable/AvatarSample_A.vrm", x: ""}
+          - {n: SampleB, u: "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/stable/AvatarSample_B.vrm", x: ""}
+          - {n: SampleC, u: "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/stable/AvatarSample_C.vrm", x: ""}
+          - {n: HairF, u: "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/beta/HairSample_Female.vrm", x: ""}
+          - {n: HairM, u: "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/beta/HairSample_Male.vrm", x: ""}
+          - {n: Orion, u: "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/Avatar_Orion.vrm", x: ""}
+          - {n: Seed, u: "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/Seed-san/vrm/Seed-san.vrm", x: ""}
+          - {n: crypto, u: "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/cryptovoxels.vrm", x: ""}
+          - {n: meebit, u: "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/meebits/meebit_09842.vrm", x: ""}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -q; sudo apt-get install -y -q libgl1 libegl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 zip
+          sudo pip install -q --break-system-packages numpy scipy manifold3d
+          V=5.3.1; B="release/Blender5.3/blender-$V-linux-x64.tar.xz"
+          for u in "https://download.blender.org/$B" "https://ftp.nluug.nl/pub/graphics/blender/$B" "https://mirrors.ocf.berkeley.edu/blender/$B"; do curl -fsSL --retry 3 -o /tmp/b.tar.xz "$u" && break; done
+          mkdir -p /tmp/blender && tar -xf /tmp/b.tar.xz -C /tmp/blender --strip-components=1
+          mkdir -p /tmp/cj/m; cp producten/blender-gewrichten/e2e/koper/* /tmp/cj/
+          (cd producten/blender-gewrichten && PRO_VERSIE=1.2.31 bash e2e/maak_zip.sh betaald && cp /tmp/click_joints_betaald.zip /tmp/cj/pro-nieuw.zip)
+          git fetch -q --depth 1 origin bacb2b21eb6867116096315697ab6ace0c25ced9; mkdir /tmp/o; git archive FETCH_HEAD producten/blender-gewrichten/click_joints producten/blender-gewrichten/kern producten/blender-gewrichten/e2e | tar x -C /tmp/o
+          (cd /tmp/o/producten/blender-gewrichten && PRO_VERSIE=1.2.30 bash e2e/maak_zip.sh betaald && cp /tmp/click_joints_betaald.zip /tmp/cj/pro-oud.zip)
+      - run: |
+          U="${{ matrix.u }}"; E=glb; case "$U" in *.fbx) E=fbx;; esac
+          curl -fsSL --retry 3 -o "/tmp/cj/m/${{ matrix.n }}.$E" "$U"
+          bash /tmp/cj/alles.sh "${{ matrix.n }}" "m/${{ matrix.n }}.$E" 0.3 "${{ matrix.x }}"
