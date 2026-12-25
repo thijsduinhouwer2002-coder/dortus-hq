@@ -1165,3 +1165,4 @@ Ronde 18 mail 6 (Joey Carlino, affiliate) VERSTUURD do 17 dec 17:00 NL (Gmail Ve
 - 25 dec 15:09 NL · Made with VRM: gratis gewrichtencheck geplaatst na ja van Thijs (25 dec, in de chat), ingelogd met Google thijs@dortus.com: https://madewithvrm.vrm-consortium.org/product/detail?id=158, melding van de site 'inzending geplaatst' en pagina GEZIEN. utm madewithvrm, meten 8 en 25 jan. Vraagt de organisatie iets: binnen 30 dagen antwoorden.
 - 25 dec 16:02 NL · dortus.com: VRM-gids EN en JA, opslaan staat nu voor het omzetten (punt X41). Live met curl nagekeken: EN 1, JA 1.
 - 25 dec 16:28 NL · dortus.com: VRM-gids EN en JA, waarschuwing om het oogwit te laten staan (X38: anders valt het gezicht weg). Live met curl: EN 1, JA 1.
+- 25 dec 18:39 NL · dortus.com: VRM-gids EN en JA en MMD-gids bijgewerkt: schoner gezicht en haar, op drie VRoid-modellen nagespeeld in Blender 5.3.0 (X44, gekeurd X51 8/8/8). Live met curl: EN 1, JA 1.

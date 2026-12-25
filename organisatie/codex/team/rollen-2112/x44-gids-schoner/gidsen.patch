@@ -1,0 +1,143 @@
+diff --git a/avatar/gids/mmd-model-3d-print/index.html b/avatar/gids/mmd-model-3d-print/index.html
+index 9f2f3e3..e97c6d3 100644
+--- a/avatar/gids/mmd-model-3d-print/index.html
++++ b/avatar/gids/mmd-model-3d-print/index.html
+@@ -111,7 +111,7 @@
+           <ul>
+             <li><strong>Hair, skirts and ribbons are thin sheets.</strong> They have no thickness, so a printer cannot print them. Click Joints Pro 1.2.25 gives thin clothing such as a skirt a little thickness (about 0.75 mm at 300 mm tall), so it stays in your parts (Thin clothing: Add thickness). For hair, or for a sturdier print, add a Solidify modifier by hand (1 to 2 mm at 300 mm tall). Leave Mode on Simple for hair: Complex can give long spikes.</li>
+             <li><strong>Hidden body parts.</strong> Some models have skin under the clothes. In a print it pokes through or adds weight. Delete what sits fully under the clothes.</li>
+-            <li><strong>Small floating parts.</strong> Eye highlights, eyelashes and face lines are often separate planes just in front of the face. Delete them; you paint the face after printing.</li>
++            <li><strong>Small floating parts.</strong> Eye highlights, eyelashes and face lines are often separate planes just in front of the face. Delete them; you paint the face after printing. Keep the eyes themselves: on a VRoid model, the face fell out in the fusing step after we deleted every eye part.</li>
+             <li><strong>Accessories and extra bones.</strong> Weapons, wings or a second outfit are often separate meshes. Delete or hide what you do not want in the print. Hair and skirts often have extra physics bones; that is fine.</li>
+             <li><strong>One closed mesh.</strong> Apply the Solidify modifiers first, then join body, hair and clothes (Ctrl J) and fuse them, for example with a Voxel Remesh. Thin cloth without thickness can disappear in that step: check the result.</li>
+             <li><strong>Check for open edges</strong> with the free 3D Print Toolbox before you export.</li>
+diff --git a/avatar/gids/vrm-to-stl/index.html b/avatar/gids/vrm-to-stl/index.html
+index c573d41..2ae6a9f 100644
+--- a/avatar/gids/vrm-to-stl/index.html
++++ b/avatar/gids/vrm-to-stl/index.html
+@@ -40,8 +40,8 @@
+       { "@type": "HowToStep", "name": "Import the .vrm", "text": "Install the VRM add-on from Blender Extensions and import the file, or rename a copy to .glb and use the glTF importer. Delete the start cube first." },
+       { "@type": "HowToStep", "name": "Pose it and keep the pose", "text": "Pose the model in Pose Mode, apply the shape keys you want, then apply the Armature modifier." },
+       { "@type": "HowToStep", "name": "Merge, then scale to millimetres", "text": "Merge split corners with M, By Distance. Set Unit Scale to 0.001 and Length to Millimeters, measure the height of the whole model, scale the meshes and the skeleton together by the height you want divided by that number, and apply the scale." },
+-      { "@type": "HowToStep", "name": "Give it thickness", "text": "Add a Solidify modifier to hair, skirts and sleeves, about 1.5 mm at 300 mm tall. Set Mode to Complex for a separate skirt, and leave it on Simple for hair and for a dress in one piece with its sleeves." },
+-      { "@type": "HowToStep", "name": "Fuse and check", "text": "Convert the modifiers to mesh, join the meshes, fuse them into one closed mesh with a Voxel Remesh of 0.5 mm, delete loose crumbs, and check for open edges with the 3D Print Toolbox." },
++      { "@type": "HowToStep", "name": "Give it thickness", "text": "Add a Solidify modifier to hair, skirts and sleeves, at 300 mm tall about 1.5 mm for clothes and 1 mm with Offset 1 for hair. Leave Mode on Simple for hair and for dresses and tops with sleeves, and start with Complex for a separate skirt. Delete the eyelashes and eyebrows, but keep the eyes." },
++      { "@type": "HowToStep", "name": "Fuse and check", "text": "Save under a new name, convert the modifiers to mesh and join the meshes. Fuse them into one closed mesh with a Voxel Remesh of 0.5 mm with Volume off under Preserve. Delete loose crumbs, add a Smooth modifier with Repeat 10, and check for open edges with the 3D Print Toolbox." },
+       { "@type": "HowToStep", "name": "Export STL", "text": "File, Export, STL, with Selection Only on, Scale at 1 and Scene Unit off." }
+     ],
+     "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+@@ -120,26 +120,38 @@
+ 
+           <h3 id="thickness">Step 4: give the thin parts thickness</h3>
+           <p>Is the skirt part of the body mesh? Split it off first: select the body, press Tab, A, P and choose <em>By Material</em>, then Tab again. On VRoid models a piece of the back hair can be in the body mesh too. It needs thickness like the rest of the hair.</p>
+-          <p>Then add a <em>Solidify</em> modifier to each thin part. For <em>Thickness</em>, use about 1 mm at 150 mm tall and 1 to 2 mm at 300 mm; we used 1.5 mm. The right <em>Mode</em> depends on the part:</p>
++          <p>Then add a <em>Solidify</em> modifier to each thin part: Modifier tab (the wrench), Add Modifier, Generate. For <em>Thickness</em>, use about 1 mm at 150 mm tall and 1 to 2 mm at 300 mm. We used 1.5 mm for clothes and 1 mm for hair. The other settings depend on the part:</p>
+           <ul>
+-            <li><strong>Hair: leave Mode on Simple.</strong> <em>Complex</em> gave long spikes on five of the six VRoid models we tried. <em>Simple</em> gave none.</li>
+-            <li><strong>Dress in one piece with its sleeves: leave Mode on Simple.</strong> On our sample avatar <em>Complex</em> gave two spikes of about 7 mm at the armpits, and <em>Simple</em> gave none.</li>
+-            <li><strong>Separate skirt: set Mode to Complex.</strong> Do you see spikes? Go back to <em>Simple</em>.</li>
+-            <li><strong>Sleeves, coat tails and ribbons:</strong> start with <em>Complex</em>. Do you see spikes? Go back to <em>Simple</em>.</li>
++            <li><strong>Hair: leave Mode on Simple and set Offset to 1,</strong> so the hair grows outward. Hair is so thin that thickness on the inside pokes out on the other side. <em>Complex</em> gave long spikes on five of the six VRoid models we tried. <em>Simple</em> gave none.</li>
++            <li><strong>Dresses and tops with sleeves: leave Mode on Simple.</strong> <em>Complex</em> gave spikes on all three we tried, such as two of about 7 mm at the armpits of a dress.</li>
++            <li><strong>Separate skirts, trousers, coat tails and ribbons: start with Complex.</strong> Do you see spikes? Go back to <em>Simple</em>.</li>
+           </ul>
+-          <p>Delete eyelashes and eyebrows if they are separate pieces: they are too small to print. Keep the white of the eyes. When we deleted every eye part, the whole face fell out in step 5.</p>
++          <p><strong>Clean up the face.</strong> Eyelashes and eyebrows are loose sheets, too small to print. This removes them:</p>
++          <ol>
++            <li>Select the face mesh and press / to see only the face (or choose View, Local View, Toggle Local View).</li>
++            <li>Press Tab, then Alt A. Point at the nose and press L. Point at each eye and press L too.</li>
++            <li>Press Ctrl I, then X and <em>Vertices</em>. Press Tab and / to go back.</li>
++          </ol>
++          <p>Do not skip the eyes: when we deleted every eye part, the face fell out in step 5.</p>
+ 
+           <h3 id="fuse">Step 5: fuse it into one closed mesh</h3>
+           <ol>
+-            <li>Delete skin that sits fully under clothes.</li>
+-            <li>Save your file first, so you can come back and make a part thicker later. Then select all meshes and choose Object, Convert, Mesh. This makes the thickness from step 4 real. If you join first, Blender keeps the modifiers of only one object.</li>
++            <li>Does skin poke through the clothes? Delete the skin that sits fully under them.</li>
++            <li>Choose File, Save As and give the file a new name, so you can come back and make a part thicker later.</li>
++            <li>Select all meshes and choose Object, Convert, Mesh. This makes the thickness from step 4 real. If you join first, Blender keeps the modifiers of only one object.</li>
+             <li>Join all meshes into one (Ctrl J).</li>
+-            <li>Open the <em>Data</em> tab (green triangle) and its <em>Remesh</em> panel. Choose <em>Voxel</em>, set <em>Voxel Size</em> to 0.5 mm and click <em>Voxel Remesh</em>. This makes one closed, solid shape. Smaller, such as 0.3 mm, is sharper but slower. Change the number before you click: it starts at 0.1 mm, and that can use up your memory.</li>
+-            <li>Look closely at the hair, fingers and skirt. Thin parts can disappear in this step: press Ctrl Z to go back, make them thicker and try again.</li>
+-            <li>Remove loose crumbs: in Edit Mode, press Alt A to deselect, hover over the figure and press L, then Ctrl I to invert, then X and <em>Vertices</em>.</li>
++            <li>Open the <em>Data</em> tab (green triangle) and its <em>Remesh</em> panel. Choose <em>Voxel</em> and set <em>Voxel Size</em> to 0.5 mm. Do this before you click anything else: it starts at 0.1 mm, and that can use up your memory. Turn off <em>Volume</em> under Preserve, then click <em>Voxel Remesh</em>. This makes one closed, solid shape.</li>
++            <li>Look closely at the hair, fingers and skirt. Thin parts can disappear in this step. If so, go back to the file you saved, make them thicker and try again.</li>
++            <li>Remove loose crumbs: press Tab, then Alt A. Point at the figure and press L, then Ctrl I, then X and <em>Vertices</em>. Press Tab again.</li>
++            <li>Smooth out the small steps: in the Modifier tab, choose Add Modifier, Deform, <em>Smooth</em> and set <em>Repeat</em> to 10. The STL export includes it.</li>
+             <li>Check the mesh with the free <strong>3D Print Toolbox</strong> (on Blender Extensions): no open edges, no intersecting faces.</li>
+           </ol>
+-          <p>With these settings and 0.5 mm voxels, a VRoid sample avatar came out 299.9 mm tall with 0 open edges in Blender 5.3.0: one large piece and about 20 crumbs to delete. We measured this in Blender, not on a print.</p>
++          <p><strong>What to expect.</strong> We tried this on three VRoid models in Blender 5.3.0, not on a print. After deleting 13 to 19 crumbs, each was one piece with 0 open edges, 300.6 to 301.1 mm tall. It does not look good on every model:</p>
++          <ul>
++            <li><strong>Hair:</strong> no spikes, but you still see small steps.</li>
++            <li><strong>Eyes:</strong> almost flat and ready to paint on two models, hollow and rough on the third.</li>
++            <li><strong>Clothes:</strong> a dress came out clean. A pleated skirt and wide trousers came out blocky.</li>
++          </ul>
+ 
+           <h3 id="export">Step 6: export STL</h3>
+           <p>Select the mesh and use File, Export, STL (.stl), with <em>Selection Only</em> on. Leave <em>Scale</em> at 1 and <em>Scene Unit</em> off. Open it in your slicer and check the height: it should match the millimetres from step 3. Is it 1000 times too small, such as 0.3 instead of 300 mm? Then <em>Scene Unit</em> was on. Want colours or several parts in one file? 3MF can do that, but Blender needs an extra add-on to export it.</p>
+diff --git a/ja/avatar/gids/vrm-to-stl/index.html b/ja/avatar/gids/vrm-to-stl/index.html
+index c3ed341..7bf31f6 100644
+--- a/ja/avatar/gids/vrm-to-stl/index.html
++++ b/ja/avatar/gids/vrm-to-stl/index.html
+@@ -150,10 +150,11 @@
+           <p>ここがいちばん大事なところです。スカートが体のメッシュに含まれているときは、先に切り離します。体を選んで Tab キー、A キー、P キー、マテリアルで（By Material）の順に選び、もう一度 Tab キーを押すと、服が別のオブジェクトになります。VRoidのモデルでは、後ろ髪の一部も体のメッシュに入っていることがあります。切り離した後ろ髪にも、忘れずに厚みをつけてください。</p>
+           <ol>
+             <li>スカートを選び、モディファイアー（Modifiers）タブで、モディファイアーを追加 &gt; 生成 &gt; ソリッド化（Add Modifier &gt; Generate &gt; Solidify）を選びます。</li>
+-            <li>モード（Mode）を複雑（Complex）にします。そでまで一体のワンピースなら、シンプル（Simple）のままにします。サンプルアバターでは、複雑にすると脇の下に約7 mmのトゲが2本出ました。</li>
++            <li>モード（Mode）を複雑（Complex）にします。トゲが出たら、シンプル（Simple）に戻します。</li>
+             <li><strong>「幅」を 1.5 mm にします。</strong>日本語表示のBlenderでは、厚みを決める Thickness が「幅」と表示されます。「厚み」という項目を探しても見つからないので、注意してください。</li>
+-            <li><strong>髪は、モードをシンプル（Simple）のままにします。</strong>「幅」は同じ 1.5 mm です。複雑にすると、髪から長いトゲが飛び出すことがあります。</li>
+-            <li>そでやリボンは、スカートと同じ設定から始めます。トゲが出たら、モードをシンプルに戻します。</li>
++            <li>リボンやズボンも、スカートと同じ設定から始めます。</li>
++            <li><strong>そでのある服は、モードをシンプル（Simple）のままにします。</strong>試した3着では、複雑にするとどれもトゲが出ました。たとえばワンピースでは、脇の下に約7 mmのトゲが2本出ました。</li>
++            <li><strong>髪も、モードはシンプル（Simple）のままにします。</strong>「幅」は 1 mm、オフセット（Offset）は 1 にして、外側に厚みをつけます。髪はとても薄いので、内側に厚みをつけると反対側に突き抜けてしまいます。複雑にすると、髪から長いトゲが飛び出すことがあります。</li>
+             <li>厚みの目安は、高さ300 mmなら1〜2 mm、150 mmなら約1 mmです。</li>
+             <li>細いひだの中で面がぶつかるときは、オフセット（Offset）を -1 から 1 に変えて、広いほうへ厚みをつけます。</li>
+           </ol>
+@@ -166,14 +167,20 @@
+ 
+           <h3 id="remesh">6. 全体を、1つの閉じた形にする</h3>
+           <ol>
+-            <li>まつげや眉など、細かすぎるパーツや、服の下に完全に隠れた肌があれば、先に削除します。白目は残してください。目のパーツをすべて消すと、この手順で顔全体が消えました。</li>
+-            <li>先に、ファイルを別名で保存します。あとで厚みを直したくなったら、ここに戻れます。次に、メッシュをすべて選び、もう一度、オブジェクト &gt; 変換 &gt; メッシュ（Object &gt; Convert &gt; Mesh）を選びます。つけた厚みが形になります。</li>
++            <li>まつげと眉を消します。細かすぎて、プリントできないからです。顔のメッシュを選び、/ キーを押すと、顔だけが表示されます。</li>
++            <li>Tab キー、Alt + A キーの順に押します。鼻にマウスを重ねて L キー、左右の目にもマウスを重ねて L キーを押します。Ctrl + I キーで選択を反転し、X キーから頂点（Vertices）を選びます。Tab キー、/ キーの順に押すと、元の表示に戻ります。</li>
++            <li>目は残してください。目のパーツをすべて消すと、このあとのリメッシュで顔が抜け落ちました。</li>
++            <li>肌が服を突き抜けているときは、服の下に完全に隠れる肌を削除します。</li>
++            <li>ファイルを別名で保存します。あとで厚みを直したくなったら、ここに戻れます。</li>
++            <li>メッシュをすべて選び、もう一度、オブジェクト &gt; 変換 &gt; メッシュ（Object &gt; Convert &gt; Mesh）を選びます。つけた厚みが形になります。</li>
+             <li>Ctrl + J キーで1つに統合します。</li>
+-            <li>データ（Data）タブのリメッシュ（Remesh）でボクセル（Voxel）を選び、ボクセルサイズ（Voxel Size）を 0.5 mm にして、ボクセルリメッシュ（Voxel Remesh）を押します。値を小さくするほど細かくなりますが、とても重くなります。</li>
+-            <li>小さな破片が残っていたら消します。編集モードで Alt + A キーを押して選択を外し、フィギュア本体にマウスを重ねて L キー、Ctrl + I キーで選択を反転し、X キーから頂点（Vertices）を選びます。</li>
+-            <li>髪、指、スカートをよく見ます。消えたところがあれば、Ctrl + Z で戻り、厚みを増やしてやり直します。</li>
++            <li>データ（Data）タブのリメッシュ（Remesh）でボクセル（Voxel）を選び、ボクセルサイズ（Voxel Size）を 0.5 mm にします。最初は 0.1 mm になっていて、そのまま実行するとメモリが足りなくなることがあります。</li>
++            <li>保護（Preserve）のボリューム（Volume）をオフにしてから、ボクセルリメッシュ（Voxel Remesh）を押します。</li>
++            <li>髪、指、スカートをよく見ます。消えたところがあれば、先ほど別名で保存したファイルに戻り、厚みを増やしてやり直します。</li>
++            <li>小さな破片を消します。Tab キー、Alt + A キーの順に押し、フィギュア本体にマウスを重ねて L キーを押します。Ctrl + I キーで選択を反転し、X キーから頂点（Vertices）を選び、Tab キーで戻ります。</li>
++            <li>最後に、表面の細かい段差をならします。モディファイアー（Modifiers）タブで、モディファイアーを追加 &gt; 変形 &gt; スムーズ（Add Modifier &gt; Deform &gt; Smooth）を選び、リピート（Repeat）を 10 にします。この結果は、STLにもそのまま反映されます。</li>
+           </ol>
+-          <p>穴が残っていないかは、編集モードで 2 キーを押し、Alt + A で選択を外してから、選択 &gt; 特徴で全選択 &gt; 非多様体（Select &gt; Select All by Trait &gt; Non Manifold）で確認できます。何も選ばれなければ、閉じています。</p>
++          <p>穴が残っていないかは、編集モードで 2 キーを押し、Alt + A で選択を外してから、選択 &gt; 特徴で全選択 &gt; 非多様体（Select &gt; Select All by Trait &gt; Non Manifold）で確認できます。何も選ばれなければ、閉じています。確認が終わったら、Tab キーでオブジェクトモードに戻ります。</p>
+ 
+           <h3 id="export">7. STLで書き出す</h3>
+           <p>ファイル &gt; エクスポート &gt; STL（File &gt; Export &gt; STL）で、選択物のみ（Selection Only）をオンにします。大きさは手順4で決めたので、<strong>今度はスケールを 1 のまま</strong>にし、シーンの単位（Scene Unit）はオフのままにします。スライサーで開いて、高さが300 mmになっているか、レイヤーごとのプレビューでスカートやそで、髪の先が消えていないかを確認してください。</p>
+@@ -202,7 +209,16 @@
+           <p>私たちのBlenderアドオン <a href="/ja/avatar/">Click Joints Pro</a> は、VRMに入っているボーンを読み取り、ワンクリックで関節をまとめて入れます。結果はモデルによって違い、入らない関節もあります。その場合は、手順2の「ポーズの固定」をせず、ボーンを残しておきます。インポートの画面では、Bone Dir を「Temperance」にしてください。ボーンが正しい向きになります。VRoidの .vrm なら、買う前に、どこに関節が入りそうかをブラウザで無料チェックできます。ファイルはアップロードされません。</p>
+ 
+           <h2 id="tested">このページで確認したこと</h2>
+-          <p>スカートの比較、1.5 mmの厚み、ボクセル0.5 mm、ポーズの固定は、CC0の騎士のモデルを使い、Blender 5.3.1 で試した結果です（<a href="/click-joints/gids/make-manifold-deletes-object/">英語の詳しい記録</a>）。VRoidのモデル1体でも、Blender 5.3.0 で読み込みからSTLまで試し、高さ300 mmの閉じたメッシュになりました（小さな破片は残りました）。このモデルの髪は、厚みをつける前は、約7割が0.8 mmより薄い状態でした。髪は厚みをつけなくても形が残りましたが、スカートとそでは切れ切れになりました。髪の「シンプル」の設定は、VRoidのモデル6体で確認しています。いずれもBlenderの中での結果で、プリントはしていません。日本語のメニュー名は、Blenderの公開ソースコードの翻訳ファイルで確認しました。</p>
++          <p>スカートの比較、スカートの1.5 mmの厚み、ボクセル0.5 mm、ポーズの固定は、CC0の騎士のモデルを使い、Blender 5.3.1 で試した結果です（<a href="/click-joints/gids/make-manifold-deletes-object/">英語の詳しい記録</a>）。</p>
++          <p>VRoidのモデルは、3体を Blender 5.3.0 で、読み込みからSTLまで試しました。どのモデルでもきれいに仕上がるわけではありません。</p>
++          <ul>
++            <li><strong>形と大きさ：</strong>小さな破片（13〜19個）を消すと、3体とも穴のない1つの形になりました。高さは300.6〜301.1 mmです。</li>
++            <li><strong>髪：</strong>トゲは出ませんでしたが、細かい段差が残りました。</li>
++            <li><strong>目：</strong>2体ではほとんど平らで、そのまま塗れそうな状態でした。1体では、くぼんで表面が荒れました。</li>
++            <li><strong>服：</strong>ワンピースはきれいに仕上がりました。プリーツスカートと幅の広いズボンは、表面がブロックを並べたように粗くなりました。</li>
++          </ul>
++          <p>3体のうち1体では、厚みをつけない場合も試しました。髪は約7割が0.8 mmより薄いものの、形は残りました。スカートとそでは切れ切れになりました。髪の「シンプル」の設定は、VRoidのモデル6体で確認しています。</p>
++          <p>いずれもBlenderの中での結果で、プリントはしていません。日本語のメニュー名は、Blenderの公開ソースコードの翻訳ファイルで確認しました。</p>
+           <p>VRoid Studioでの書き出しから始めたい方は、<a href="/ja/avatar/gids/vroid-figure-3d-print/">VRoidアバターをフィギュアにする方法</a>へどうぞ。</p>
+         </div>
+ 
