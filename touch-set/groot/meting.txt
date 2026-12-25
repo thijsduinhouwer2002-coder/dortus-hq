@@ -1,0 +1,15 @@
+highfive     boven 250: 0.15% in een kleur, 0.00% helemaal wit
+hf-vierkant  boven 250: 0.10% in een kleur, 0.00% helemaal wit
+hf-breed     boven 250: 0.14% in een kleur, 0.00% helemaal wit
+held         boven 250: 0.18% in een kleur, 0.00% helemaal wit
+mini         boven 250: 0.14% in een kleur, 0.00% helemaal wit
+raken        boven 250: 0.37% in een kleur, 0.00% helemaal wit
+resultaat    boven 250: 0.09% in een kleur, 0.00% helemaal wit
+start        boven 250: 0.05% in een kleur, 0.00% helemaal wit
+vak-handhold boven 250: 0.09% in een kleur, 0.00% helemaal wit
+vak-handshake boven 250: 0.08% in een kleur, 0.00% helemaal wit
+vak-highfive boven 250: 0.06% in een kleur, 0.00% helemaal wit
+vak-punch    boven 250: 0.12% in een kleur, 0.00% helemaal wit
+vak-hug      boven 250: 0.69% in een kleur, 0.00% helemaal wit
+vak-shoulder boven 250: 0.00% in een kleur, 0.00% helemaal wit
+zweven       boven 250: 0.47% in een kleur, 0.00% helemaal wit
