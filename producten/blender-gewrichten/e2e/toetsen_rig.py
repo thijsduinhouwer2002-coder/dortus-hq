@@ -247,6 +247,8 @@ def main():
         r3 = bpy.ops.click_joints.figuur_uit_rig()
     except RuntimeError as e:
         r3 = f"fout {e}"
+    nu = bpy.context.view_layer.objects.active  # 25 dec: zonder gewrichten bleef er soms niets gekozen, alle knoppen grijs
+    check(nu is not None and nu.type == "MESH" and nu.visible_get(), f"9 mm: het model is nog gekozen ({nu})")
     t3 = rigm.met_maat("No joints placed", klein, bpy.context.scene)
     log(f"figuur van 9 mm: {r3}; melding '{t3}'")
     check(r3 == {"CANCELLED"} and t3.startswith("No joints placed. The whole mesh is only")

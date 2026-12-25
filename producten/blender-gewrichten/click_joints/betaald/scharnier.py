@@ -218,7 +218,7 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
         return self.execute(context)
 
     def execute(self, context):
-        with in_echt(context, self.in_beeld):
+        with in_echt(context, getattr(self, "in_beeld", False)):
             return CLICK_JOINTS_OT_plaats_scharnier._plaats(self, context)  # self kan een verlies._Stil zijn
 
     def _plaats(self, context):
