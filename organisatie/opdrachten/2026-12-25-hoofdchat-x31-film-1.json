@@ -1,1 +1,11 @@
-{"workflow": "x31-film.yml", "invoer": {}, "van": "hoofdchat", "waarom": "film VRM naar STL opnemen"}
+{
+  "workflow": "x31-film.yml",
+  "invoer": {},
+  "van": "hoofdchat",
+  "waarom": "film VRM naar STL opnemen",
+  "uitslag": {
+    "run_id": 51791449428,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51791449428",
+    "gestart": "2026-12-25T13:20:31Z"
+  }
+}
