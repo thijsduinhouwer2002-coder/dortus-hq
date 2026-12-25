@@ -1,4 +1,4 @@
-STATUS: nog niet geplaatst. Keuring: eerst nee, nakeuring ja (8,5). Wacht op groene e2e op 7ec70b11 (run 51796445739).
+STATUS: LIVE 25 dec op Gumroad, Superhive, itch en BOOTH (ja Thijs op de kaart, 21:23 NL). BlendKit: geüpload, wacht op hun veiligheidscontrole; daarna daar de versieregel naar 1.2.31. e2e groen op 7ec70b11 (run 51796445739), nakeuring ja (8,5).
 
 # Plakkaart Click Joints Pro 1.2.31 (benen die aan elkaar vastzitten, vr 25 dec 2026)
 Prijzen en andere teksten niet aanraken. Alleen Pro; gratis heeft een eigen draaiboek voor 29 dec.
