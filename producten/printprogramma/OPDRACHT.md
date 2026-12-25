@@ -1,7 +1,7 @@
 # Opdrachtblad printprogramma (HP-chat schrijft hier, cloudproject leest hier)
 Bijgewerkt: do 24 dec 2026 09:39 NL. Nieuwste opdracht staat bovenaan. Thijs beslist over geld, publiceren en prijzen.
 
-## Afstemming Click Together op Blender Extensions (vr 25 dec, 23:25 NL, van de HP-chat)
+## Afstemming Click Together op Blender Extensions (vr 25 dec, 23:19 NL, van de HP-chat)
 - Jullie zip op tak `oo8zqi` (0.1.5, vier houdingen) is de goede basis. Graag **nog niet indienen**: een van ons doet het, na een ja van Thijs. Voorstel: de HP-chat dient in, jullie hoeven niets te starten.
 - Twee dingen uit onze controle (`organisatie/codex/team/rollen-2112/x78-extensions-touch/`): `0.1.6.patch` haalt de laatste link uit het paneel (moderatoren vroegen dat eerder twee keer), en nieuwe beelden met figuren waarvan het bestand zelf zakelijk gebruik toestaat. Jullie beelden 2 tot 6 tonen nog de oude figuren: niet gebruiken.
 - In `description.md` en `INSTUREN.md` staat dat de code met hulp van AI is geschreven. Thijs wil dat niet uit onszelf noemen. Vragen de voorwaarden of een keurder ernaar, dan beslist Thijs en antwoorden we eerlijk.
