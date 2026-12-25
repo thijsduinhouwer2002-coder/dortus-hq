@@ -1,0 +1,438 @@
+# gemaakt: 2026-12-25T15:10:16Z
+# workflow: Blender gewrichten e2e (Click Joints, echte Blender) (.github/workflows/blender-gewrichten-e2e.yml)
+# run: 51797047066 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51797047066
+# commit: 51b93ee3 tak click-joints-pro-koperscontrole-proef gestart door workflow_dispatch
+# mislukte stappen: e2e (5.2.3): Betaalde build (twee zips uit één bron, weigering naast de gratis); e2e (5.2.3): Uitslag proeftak; e2e (4.2.23): Betaalde build (twee zips uit één bron, weigering naast de gratis); e2e (4.2.23): Uitslag proeftak; e2e (5.3.0): Betaalde build (twee zips uit één bron, weigering naast de gratis); e2e (5.3.0): Uitslag proeftak
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (5.2.3) / Betaalde build (twee zips uit één bron, weigering naast de gratis) (laatste 200 van 860 regels) =====
+[cj-betaald] OK elbow met de cursor op de as van een laagpoly been (-22.4, 0.0, -100.0): Hinge placed {'FINISHED'}  delen ['been_A', 'been_B']
+Info: Hinge placed. Bends 0° to 90°. 0.143 s.
+Info: Ankle: hinge, 0–90°.
+[cj-betaald] OK ankle met de cursor op de as van een laagpoly been (-22.4, 0.0, -100.0): Hinge placed {'FINISHED'}  delen ['been_A', 'been_B']
+Warning: Put the 3D cursor inside the mesh to place a hinge.
+Error: Put the 3D cursor inside the mesh to place a hinge
+[cj-betaald] OK knie met de cursor buiten het been: geen gewricht {'CANCELLED'} Error: Put the 3D cursor inside the mesh to place a hinge
+Info: Hinge placed. Bends 0° to 135°. 0.437 s.
+Info: Knee: hinge, 0–135°.
+[cj-betaald] OK knie cursor-Z naar het lijf: scharnier geplaatst {'FINISHED'}
+[cj-betaald] OK knie cursor-Z naar het lijf: deel B is het eind van het lid A (188, 90, 90) midden x -56, B (65, 30, 30) midden x 57, as (1.0, -0.0, 0.0)
+[cj-betaald] OK knie cursor-Z naar het lijf: melding zegt niet dat de snede ver van het gewricht iets veranderde 'Hinge placed. Bends 0° to 135°.', None
+Info: Hinge placed. Bends 0° to 135°. 0.434 s.
+Info: Knee: hinge, 0–135°.
+[cj-betaald] OK knie cursor-Z naar het eind: scharnier geplaatst {'FINISHED'}
+[cj-betaald] OK knie cursor-Z naar het eind: deel B is het eind van het lid A (188, 90, 90) midden x -56, B (65, 30, 30) midden x 57, as (1.0, 0.0, -0.0)
+[cj-betaald] OK knie cursor-Z naar het eind: melding zegt niet dat de snede ver van het gewricht iets veranderde 'Hinge placed. Bends 0° to 135°.', None
+[cj-betaald] OK knie: buigkant gelijk bij cursor-Z naar het lijf en naar het eind (-0.0, -0.0, 1.0) en (0.0, -0.0, 1.0)
+Info: Hinge placed. Bends 0° to 135°. Cursor on the surface: limb axis from the mesh and centred in the limb. 0.464 s.
+Info: Knee: hinge, 0–135°.
+[cj-betaald] OK knie na Shift-klik op de huid: scharnier geplaatst {'FINISHED'}
+[cj-betaald] OK knie na Shift-klik op de huid: deel B is het eind van het lid A (188, 90, 90) midden x -56, B (65, 30, 30) midden x 57, as (1.0, -0.0, 0.0)
+[cj-betaald] OK knie na Shift-klik op de huid: melding zegt niet dat de snede ver van het gewricht iets veranderde 'Hinge placed. Bends 0° to 135°.', None
+Info: Hinge placed. Bends 0° to 115°. 0.323 s.
+[cj-betaald] OK knie Place hinge (geen preset), cursor-Z naar het lijf: scharnier geplaatst {'FINISHED'}
+[cj-betaald] OK knie Place hinge (geen preset), cursor-Z naar het lijf: deel B langs de cursor-Z (het lijf), zoals de kern A (68, 30, 30) midden x 56, B (185, 90, 90) midden x -57, as (-1.0, 0.0, -0.0)
+[cj-betaald] OK knie Place hinge (geen preset), cursor-Z naar het lijf: melding zegt niet dat de snede ver van het gewricht iets veranderde 'Hinge placed. Bends 0° to 115°.', None
+Info: Hinge placed. Bends 0° to 115°. 0.217 s.
+[cj-betaald] OK in beeld, knop SCHARNIER, Bend 0: deel B staat in beeld echt verschoven 20.4 mm
+Info: Hinge placed. Bends 0° to 115°. 0.223 s.
+[cj-betaald] OK in beeld, knop SCHARNIER, Bend 0: tweede gewricht op de plek van de cursor {'FINISHED'}, z 40.00, bedoeld 40.0
+[cj-betaald] OK in beeld, knop SCHARNIER, Bend 0: de 3D-cursor staat nog waar hij stond
+Info: Hinge placed. Bends 0° to 115°. 0.22 s.
+[cj-betaald] OK in beeld, knop SCHARNIER, Bend 60: deel B staat in beeld echt verschoven 81.0 mm
+Info: Hinge placed. Bends 0° to 115°. 0.22 s.
+[cj-betaald] OK in beeld, knop SCHARNIER, Bend 60: tweede gewricht op de plek van de cursor {'FINISHED'}, z 40.00, bedoeld 40.0
+[cj-betaald] OK in beeld, knop SCHARNIER, Bend 60: de 3D-cursor staat nog waar hij stond
+Info: Hinge placed. Bends 0° to 115°. 0.22 s.
+[cj-betaald] OK in beeld, knop ELBOW, Bend 0: deel B staat in beeld echt verschoven 20.4 mm
+Info: Hinge placed. Bends 0° to 135°. 0.24 s.
+Info: Elbow: hinge, 0–135°.
+[cj-betaald] OK in beeld, knop ELBOW, Bend 0: tweede gewricht op de plek van de cursor {'FINISHED'}, z 40.00, bedoeld 40.0
+[cj-betaald] OK in beeld, knop ELBOW, Bend 0: de 3D-cursor staat nog waar hij stond
+Info: Hinge placed. Bends 0° to 115°. 0.22 s.
+[cj-betaald] OK in beeld, knop SHOULDER, Bend 0: deel B staat in beeld echt verschoven 20.4 mm
+Info: Joint placed. Good fit. 0.229 s. Ball centre 10 mm past the cursor, along the axis.
+Info: Shoulder: ball, ±20°.
+[cj-betaald] OK in beeld, knop SHOULDER, Bend 0: tweede gewricht op de plek van de cursor {'FINISHED'}, z 40.01, bedoeld 40.0
+[cj-betaald] OK in beeld, knop SHOULDER, Bend 0: de 3D-cursor staat nog waar hij stond
+Info: Hinge placed. Bends 0° to 115°. 0.245 s.
+[cj-betaald] OK in beeld, knop PLAATS, Bend 60: deel B staat in beeld echt verschoven 81.0 mm
+Info: Joint placed. Good fit. 0.236 s. Ball centre 10 mm past the cursor, along the axis.
+[cj-betaald] OK in beeld, knop PLAATS, Bend 60: tweede gewricht op de plek van de cursor {'FINISHED'}, z 40.01, bedoeld 40.0
+[cj-betaald] OK in beeld, knop PLAATS, Bend 60: de 3D-cursor staat nog waar hij stond
+Info: Hinge placed. Bends 0° to 115°. 0.22 s.
+Info: Hinge placed. Bends 0° to 115°. 0.226 s.
+[cj-betaald] OK script zonder in_beeld: de cursor is de echte plek {'FINISHED'}
+Info: Hinge placed. Bends 0° to 135°. 0.159 s.
+Info: Elbow: hinge, 0–135°.
+[cj-betaald] OK elleboog Knight, arm buigt omhoog (as-bron 3D cursor): niets ver van het gewricht kwijt (hoogte 250.0 mm blijft) na 250.0 mm, {'FINISHED'}, delen {'figure_A': (213, 62, 250), 'figure_B': (97, 33, 22)}
+[cj-betaald] OK elleboog Knight, arm buigt omhoog (as-bron 3D cursor): scharnier geplaatst {'FINISHED'}, delen {'figure_A': (213, 62, 250), 'figure_B': (97, 33, 22)}
+[cj-betaald] OK elleboog Knight, arm buigt omhoog (as-bron 3D cursor): geen waarschuwing over verlies in de melding (keuring Daan #506) 'Hinge placed. Bends 0° to 135°.'
+Info: Hinge placed. Bends 0° to 135°. 0.139 s.
+Info: Elbow: hinge, 0–135°.
+[cj-betaald] OK elleboog Knight, arm buigt naar voren zoals in de Short: niets ver van het gewricht kwijt (hoogte 250.0 mm blijft) na 250.0 mm, {'FINISHED'}, delen {'figure_A': (212, 62, 250), 'figure_B': (96, 33, 22)}
+[cj-betaald] OK elleboog Knight, arm buigt naar voren zoals in de Short: scharnier geplaatst {'FINISHED'}, delen {'figure_A': (212, 62, 250), 'figure_B': (96, 33, 22)}
+[cj-betaald] OK elleboog Knight, arm buigt naar voren zoals in de Short: geen waarschuwing over verlies in de melding (keuring Daan #506) 'Hinge placed. Bends 0° to 135°.'
+[cj-betaald] OK (1) los_stukken: een stuk geeft 0
+[cj-betaald] OK (1) los_stukken: los lid van 40% geeft 1
+[cj-betaald] OK (1) los_stukken: snipper van 10% geeft 0
+[cj-betaald] OK (2) paneel: kogelmidden voorbij de cursor in mm Ball centre 7 mm past cursor
+[cj-betaald] OK (2) paneel: Auto noemt de verhouding
+[cj-betaald] OK (5) voortgang genest: alleen de buitenste telt [('begin', 0, 100), ('update', 5), ('update', 50), ('end',)]
+[cj-betaald] OK (5) voortgang sluit af na een fout
+[cj-betaald] OK maat 238000.0 mm leest als '238,000' (zonder e+), gekregen '238,000'
+[cj-betaald] OK maat 80000.0 mm leest als '80,000' (zonder e+), gekregen '80,000'
+[cj-betaald] OK maat 2500.0 mm leest als '2,500' (zonder e+), gekregen '2,500'
+[cj-betaald] OK maat 238.0 mm leest als '238' (zonder e+), gekregen '238'
+[cj-betaald] OK maat 12.5 mm leest als '12.5' (zonder e+), gekregen '12.5'
+[cj-betaald] OK maat 0.08 mm leest als '0.08' (zonder e+), gekregen '0.08'
+[cj-betaald] OK maat 2e-05 mm leest als 'less than 0.0001' (zonder e+), gekregen 'less than 0.0001'
+[cj-betaald] OK Pro omhult schaal.maat_mm zolang hij aan staat
+[cj-betaald] OK paneel zegt de maat zonder e+: 'Mesh is 238,000 mm in size' Mesh is 238,000 mm in size
+[cj-betaald] OK waarschuwing en knop Convert to mm staan er nog
+Info: Unit scale 0.001: the mesh now measures 238.0 mm (was 238,000 mm)
+[cj-betaald] OK Convert to mm werkt en zegt 'was 238,000 mm': {'FINISHED'} [238000.0, 238.0000113043934] '238,000' the mesh now measures 238.0 mm (was 238,000 mm)
+[cj-betaald] OK Pro omhult schaal.beste_keuze zolang hij aan staat
+Info: Unit scale 0.01: the mesh now measures 174.8 mm (was 17,480 mm)
+[cj-e2e] SCHAALRIG figuur 17,48 m, rig als ouder: {'FINISHED'} eenheidschaal=0.009999999776482582 na=174.8 mm
+[cj-betaald] OK Convert to mm, figuur 17,48 m, rig als ouder: 174.8 mm (gekregen 174.8)
+[cj-betaald] OK Convert to mm, figuur 17,48 m, rig als ouder: figuur zelf niet veranderd
+Info: Unit scale 0.01: the mesh now measures 174.8 mm (was 17,480 mm)
+[cj-e2e] SCHAALRIG figuur 17,48 m, Armature-modifier: {'FINISHED'} eenheidschaal=0.009999999776482582 na=174.8 mm
+[cj-betaald] OK Convert to mm, figuur 17,48 m, Armature-modifier: 174.8 mm (gekregen 174.8)
+[cj-betaald] OK Convert to mm, figuur 17,48 m, Armature-modifier: figuur zelf niet veranderd
+Info: Unit scale 0.1: the mesh now measures 165.0 mm (was 1,650 mm)
+[cj-e2e] SCHAALRIG mens 1,65 m aan rig: {'FINISHED'} eenheidschaal=0.10000000149011612 na=165 mm
+[cj-betaald] OK Convert to mm, mens 1,65 m aan rig: 165.0 mm (gekregen 165)
+[cj-betaald] OK Convert to mm, mens 1,65 m aan rig: figuur zelf niet veranderd
+Info: Unit scale 0.001: the mesh now measures 32.0 mm (was 32,000 mm)
+[cj-e2e] SCHAALRIG STL 32 mm zonder rig: {'FINISHED'} eenheidschaal=0.0010000000474974513 na=32 mm
+[cj-betaald] OK Convert to mm, STL 32 mm zonder rig: 32.0 mm (gekregen 32)
+[cj-betaald] OK Convert to mm, STL 32 mm zonder rig: figuur zelf niet veranderd
+Info: Unit scale 0.001: the mesh now measures 16.5 mm (was 16,500 mm)
+[cj-e2e] SCHAALRIG cm-model 16,5 zonder rig: {'FINISHED'} eenheidschaal=0.0010000000474974513 na=16.5 mm
+[cj-betaald] OK Convert to mm, cm-model 16,5 zonder rig: 16.5 mm (gekregen 16.5)
+[cj-betaald] OK Convert to mm, cm-model 16,5 zonder rig: figuur zelf niet veranderd
+Info: Joint placed. Good fit. 0.185 s. Ball centre 15 mm past the cursor, along the axis.
+Info: Hip: ball, ±20°. Ball moved 12.0 mm to the middle of the limb.
+[cj-betaald] OK HIP met de cursor 12 mm uit het midden: geplaatst, snijpunt in het midden (< 0.5 mm) {'FINISHED'} snijpunt (20.01, 0.0, 0.0) uitleg 'Ball moved 12.0 mm to the middle of the limb'
+[cj-betaald] OK HIP: uitleg noemt het verschuiven, zonder 'Cursor on the surface' Ball moved 12.0 mm to the middle of the limb
+Info: Joint placed. Good fit. 0.182 s. Ball centre 15 mm past the cursor, along the axis.
+Info: Shoulder: ball, ±20°. Ball moved 12.0 mm to the middle of the limb.
+[cj-betaald] OK SHOULDER met de cursor 12 mm uit het midden: geplaatst, snijpunt in het midden (< 0.5 mm) {'FINISHED'} snijpunt (20.01, 0.0, 0.0) uitleg 'Ball moved 12.0 mm to the middle of the limb'
+[cj-betaald] OK SHOULDER: uitleg noemt het verschuiven, zonder 'Cursor on the surface' Ball moved 12.0 mm to the middle of the limb
+[cj-betaald] OK na de knop staat het midden-vlag weer uit
+Info: Joint placed. Good fit. 0.337 s. Ball centre 4 mm past the cursor, along the axis.
+[cj-betaald] OK Place joint (geen preset): punt blijft bij de cursor {'FINISHED'} snijpunt (20.01, -12.0, 0.0)
+Info: Hinge placed. Bends 0° to 115°. 0.226 s.
+[cj-betaald] VERSCHOVEN Place hinge staaf, oorsprong: passing ['groen', 'groen'] R 1.7500 wig 57.026 stop 114.96
+[cj-betaald] OK Place hinge staaf, oorsprong: geplaatst, twee gesloten delen, Good fit ['groen', 'groen']
+Info: Hinge placed. Bends 0° to 115°. 0.333 s.
+[cj-betaald] VERSCHOVEN Place hinge staaf, object: passing ['groen', 'groen'] R 1.7500 wig 57.026 stop 114.96
+[cj-betaald] OK Place hinge staaf, object: geplaatst, twee gesloten delen, Good fit ['groen', 'groen']
+[cj-betaald] OK Place hinge staaf, object: maten gelijk aan de oorsprong oorsprong {'r': 1.75, 'wig': 57.026, 'stop': 114.96} hier {'r': 1.74999783039093, 'wig': 57.026, 'stop': 114.96}
+Info: Hinge placed. Bends 0° to 115°. 0.336 s.
+[cj-betaald] VERSCHOVEN Place hinge staaf, meshdata: passing ['groen', 'groen'] R 1.7500 wig 57.026 stop 114.96
+[cj-betaald] OK Place hinge staaf, meshdata: geplaatst, twee gesloten delen, Good fit ['groen', 'groen']
+[cj-betaald] OK Place hinge staaf, meshdata: maten gelijk aan de oorsprong oorsprong {'r': 1.75, 'wig': 57.026, 'stop': 114.96} hier {'r': 1.7499998331069946, 'wig': 57.026, 'stop': 114.96}
+Info: Hinge placed. Bends 0° to 115°. 0.166 s.
+[cj-betaald] VERSCHOVEN Place hinge cilinder, oorsprong: passing ['groen', 'groen'] R 2.1000 wig 57.105 stop 114.96
+[cj-betaald] OK Place hinge cilinder, oorsprong: geplaatst, twee gesloten delen, Good fit ['groen', 'groen']
+Info: Hinge placed. Bends 0° to 115°. 0.213 s.
+[cj-betaald] VERSCHOVEN Place hinge cilinder, object: passing ['groen', 'groen'] R 2.1000 wig 57.105 stop 114.96
+[cj-betaald] OK Place hinge cilinder, object: geplaatst, twee gesloten delen, Good fit ['groen', 'groen']
+[cj-betaald] OK Place hinge cilinder, object: maten gelijk aan de oorsprong oorsprong {'r': 2.0999998331069945, 'wig': 57.105, 'stop': 114.96} hier {'r': 2.0999998331069945, 'wig': 57.105, 'stop': 114.96}
+Info: Hinge placed. Bends 0° to 115°. 0.211 s.
+[cj-betaald] VERSCHOVEN Place hinge cilinder, meshdata: passing ['groen', 'groen'] R 2.1000 wig 57.105 stop 114.96
+[cj-betaald] OK Place hinge cilinder, meshdata: geplaatst, twee gesloten delen, Good fit ['groen', 'groen']
+[cj-betaald] OK Place hinge cilinder, meshdata: maten gelijk aan de oorsprong oorsprong {'r': 2.0999998331069945, 'wig': 57.105, 'stop': 114.96} hier {'r': 2.0999993324279784, 'wig': 57.105, 'stop': 114.96}
+cj-maat Left hip: kogel 8.50 mm, breedte 14.10 mm, verhouding 0.60, auto goed, passing groen, wand 1.77 mm, stand 30, nek 3.69 mm, pogingen 30/0.98:o0.93/n5.59 30/0.85:g1.77/n3.69 30/0.94:o1.21/n4.93 30/0.90:o1.47/n4.35, geplaatst
+cj-maat Right hip: kogel 8.50 mm, breedte 14.10 mm, verhouding 0.60, auto goed, passing groen, wand 1.77 mm, stand 30, nek 3.69 mm, pogingen 30/0.98:o0.93/n5.59 30/0.85:g1.77/n3.69 30/0.94:o1.21/n4.93 30/0.90:o1.47/n4.35, geplaatst
+Info: 4 joints · 1 rig · 1 mirror · 2 preset.
+[cj-betaald] VERSCHOVEN Figure from rig oorsprong: {'FINISHED'} {'Left knee': ('HINGE', 'from rig', 120.0), 'Right knee': ('HINGE', 'mirrored', 120.0), 'Left hip': ('BALL', 'preset', 9.0), 'Right hip': ('BALL', 'preset', 30.0)} overgeslagen ''
+[cj-betaald] OK Figure from rig op de oorsprong: knieën geplaatst {'Left knee': ('HINGE', 'from rig', 120.0), 'Right knee': ('HINGE', 'mirrored', 120.0), 'Left hip': ('BALL', 'preset', 9.0), 'Right hip': ('BALL', 'preset', 30.0)}
+cj-maat Left hip: kogel 8.50 mm, breedte 14.10 mm, verhouding 0.60, auto goed, passing groen, wand 1.77 mm, stand 30, nek 3.69 mm, pogingen 30/0.98:o0.93/n5.59 30/0.85:g1.77/n3.69 30/0.94:o1.21/n4.93 30/0.90:o1.47/n4.35, geplaatst
+cj-maat Right hip: kogel 8.50 mm, breedte 14.10 mm, verhouding 0.60, auto goed, passing groen, wand 1.77 mm, stand 30, nek 3.69 mm, pogingen 30/0.98:o0.93/n5.59 30/0.85:g1.77/n3.69 30/0.94:o1.21/n4.93 30/0.90:o1.47/n4.35, geplaatst
+Info: 4 joints · 1 rig · 1 mirror · 2 preset.
+[cj-betaald] VERSCHOVEN Figure from rig verplaatst: {'FINISHED'} {'Left knee': ('HINGE', 'from rig', 120.0), 'Right knee': ('HINGE', 'mirrored', 120.0), 'Left hip': ('BALL', 'preset', 9.0), 'Right hip': ('BALL', 'preset', 30.0)} overgeslagen ''
+[cj-betaald] OK Figure from rig verplaatst: zelfde gewrichten en eindstop als op de oorsprong oorsprong {'Left knee': ('HINGE', 'from rig', 120.0), 'Right knee': ('HINGE', 'mirrored', 120.0), 'Left hip': ('BALL', 'preset', 9.0), 'Right hip': ('BALL', 'preset', 30.0)} hier {'Left knee': ('HINGE', 'from rig', 120.0), 'Right knee': ('HINGE', 'mirrored', 120.0), 'Left hip': ('BALL', 'preset', 9.0), 'Right hip': ('BALL', 'preset', 30.0)}
+cj-maat Left hip: kogel 8.50 mm, breedte 14.10 mm, verhouding 0.60, auto goed, passing groen, wand 1.78 mm, stand 30, nek 3.69 mm, pogingen 30/0.98:o0.94/n5.59 30/0.85:g1.78/n3.69 30/0.94:o1.22/n4.93 30/0.90:o1.48/n4.35, geplaatst
+cj-maat Right hip: kogel 8.50 mm, breedte 14.10 mm, verhouding 0.60, auto goed, passing groen, wand 1.78 mm, stand 30, nek 3.69 mm, pogingen 30/0.98:o0.94/n5.59 30/0.85:g1.78/n3.69 30/0.94:o1.22/n4.93 30/0.90:o1.48/n4.35, geplaatst
+Info: 4 joints · 1 rig · 1 mirror · 2 preset.
+[cj-betaald] VERSCHOVEN Figure from rig verplaatst en gedraaid: {'FINISHED'} {'Left knee': ('HINGE', 'from rig', 120.0), 'Right knee': ('HINGE', 'mirrored', 120.0), 'Left hip': ('BALL', 'preset', 10.0), 'Right hip': ('BALL', 'preset', 30.0)} overgeslagen ''
+Timer 'STL Import' took 0.43 ms
+Timer 'STL Import' took 0.32 ms
+[cj-betaald] OK Figure from rig verplaatst en gedraaid: zelfde gewrichten en eindstop als op de oorsprong oorsprong {'Left knee': ('HINGE', 'from rig', 120.0), 'Right knee': ('HINGE', 'mirrored', 120.0), 'Left hip': ('BALL', 'preset', 9.0), 'Right hip': ('BALL', 'preset', 30.0)} hier {'Left knee': ('HINGE', 'from rig', 120.0), 'Right knee': ('HINGE', 'mirrored', 120.0), 'Left hip': ('BALL', 'preset', 10.0), 'Right hip': ('BALL', 'preset', 30.0)}
+[cj-betaald] OK betaalde omhult gewricht.te_dicht en gewricht.markeer zolang hij aan staat
+[cj-betaald] OK betaalde omhult gewricht.as_en_punt zolang hij aan staat (issue 410)
+[cj-betaald] OK andere_versies ziet gratis naast betaald
+[cj-betaald] OK andere_versies negeert zichzelf en andere add-ons
+[cj-betaald] OK betaalde omhult addon_utils.enable zolang hij aan staat
+[cj-betaald] OK uitzetten zet addon_utils.enable terug
+[cj-betaald] OK uitzetten zet gewricht.te_dicht en gewricht.markeer terug
+[cj-betaald] OK uitzetten zet gewricht.as_en_punt terug
+Info: Added User Repository "cj_gratis"
+STATUS Installed "click_joints"
+[cj-betaald] OK gratis staat aan in eigen repository ['bl_ext.cj_gratis.click_joints']
+Click Joints: Free Click Joints was turned off; Pro includes everything in it.
+[cj-betaald] OK (a) gratis aan, dan Pro aan: Pro staat aan, gratis uit ['bl_ext.user_default.click_joints']
+[cj-betaald] OK (a) geen foutmelding bij aanzetten
+[cj-betaald] OK (a) melding: gratis uitgezet Free Click Joints was turned off; Pro includes everything in it.
+[cj-betaald] OK (a) gratis ook uit de voorkeuren (blijft uit na herstart)
+[cj-betaald] OK (a) gratis is niet verwijderd (zit nog in zijn repository)
+[cj-betaald] OK (a) Pro werkt (scharnier, paneel, scene.click_joints, omhulsel)
+[cj-betaald] OK (a) regel in het paneel bovenaan ['bl_ext.cj_gratis.click_joints']
+[cj-betaald] OK (a) winkellinks van Pro (Superhive en Gumroad)
+[cj-betaald] OK (a) paneel toont de regel als eerste [('label', 'Free Click Joints was turned off; Pro includes everything in it.'), ('label', 'Or keep this pose as one statue:'), ('op', 'click_joints.maak_beeldje')]
+Click Joints: Click Joints Pro was turned off. Disable the free Click Joints first, then enable Pro again.
+[cj-betaald] OK (b) betaald aan, dan gratis: betaalde is uit ['bl_ext.cj_gratis.click_joints']
+[cj-betaald] OK (b) gratis staat aan ['bl_ext.cj_gratis.click_joints']
+[cj-betaald] OK (b) weigermelding gegeven Click Joints Pro was turned off. Disable the free Click Joints first, then enable Pro again.
+[cj-betaald] OK (b) gratis werkt (operators, paneel, scene.click_joints)
+[cj-betaald] OK (b) gratis vraagt alleen een beoordeling op Blender Extensions (0.1.11)
+[cj-betaald] OK (b) betaald uit: zijn winkellinks zijn teruggezet
+[cj-betaald] OK (b) omhulsel opgeruimd
+[cj-betaald] OK (b) betaald uit: regel van de overname weg (GRATIS_UIT leeg) []
+[cj-betaald] OK (b) gratis instelling leesbaar
+[cj-betaald] OK (b) gratis weer uit, dan kan betaald weer aan ['bl_ext.user_default.click_joints']
+[cj-betaald] OK (b) betaald werkt weer
+[cj-betaald] OK (b) betaald weer aan: Superhive en Gumroad
+[cj-betaald] klaar: 1 FOUT
+##[error][cj-zips] FOUT gratis zip gelijk aan de gekeurde stand, zie GEKEURD (sha256 per bestand) los_stuk.py; drie_mf.py; een_lid.py; exporteer.py; gesloten.py; gewricht.py; paneel.py; schaal.py
+##[error][cj-zips] klaar: 1 FOUT
+##[error][cj-namen] klaar: 114 namen, 0 FOUT
+##[error][cj-betaald] FOUT Herstart na overlap met verlies._Stil als self: volgende kandidaat geplaatst fout AttributeError: '_Stil' object has no attribute 'in_beeld' beweegproeven 0 []
+##[error]Error: Put the 3D cursor inside the mesh to place a hinge
+##[error][cj-betaald] OK knie met de cursor buiten het been: geen gewricht {'CANCELLED'} Error: Put the 3D cursor inside the mesh to place a hinge
+##[error][cj-betaald] klaar: 1 FOUT
+##[error]Process completed with exit code 1.
+
+===== e2e (5.2.3) / Uitslag proeftak (laatste 10 van 10 regels) =====
+##[group]Run [ -s /tmp/mis.txt ] || exit 0
+[ -s /tmp/mis.txt ] || exit 0
+sed 's/^/::error title=Uitslag proeftak::/' /tmp/mis.txt; exit 1
+shell: /usr/bin/bash -e {0}
+env:
+  PRO_VERSIE: 1.2.31
+  B: organisatie/controle/beelden.sh
+##[endgroup]
+##[error]FOUT: knie met de as in het midden op de Rigify-metarig
+##[error]Process completed with exit code 1.
+
+===== e2e (4.2.23) / Betaalde build (twee zips uit één bron, weigering naast de gratis) (laatste 200 van 863 regels) =====
+[cj-betaald] OK ankle met de cursor op de as van een laagpoly been (-22.4, 0.0, -100.0): Hinge placed {'FINISHED'}  delen ['been_A', 'been_B']
+Warning: Put the 3D cursor inside the mesh to place a hinge.
+Error: Put the 3D cursor inside the mesh to place a hinge
+[cj-betaald] OK knie met de cursor buiten het been: geen gewricht {'CANCELLED'} Error: Put the 3D cursor inside the mesh to place a hinge
+Info: Hinge placed. Bends 0° to 135°. 0.395 s.
+Info: Knee: hinge, 0–135°.
+[cj-betaald] OK knie cursor-Z naar het lijf: scharnier geplaatst {'FINISHED'}
+[cj-betaald] OK knie cursor-Z naar het lijf: deel B is het eind van het lid A (188, 90, 90) midden x -56, B (65, 30, 30) midden x 57, as (1.0, -0.0, 0.0)
+[cj-betaald] OK knie cursor-Z naar het lijf: melding zegt niet dat de snede ver van het gewricht iets veranderde 'Hinge placed. Bends 0° to 135°.', None
+Info: Hinge placed. Bends 0° to 135°. 0.426 s.
+Info: Knee: hinge, 0–135°.
+[cj-betaald] OK knie cursor-Z naar het eind: scharnier geplaatst {'FINISHED'}
+[cj-betaald] OK knie cursor-Z naar het eind: deel B is het eind van het lid A (188, 90, 90) midden x -56, B (65, 30, 30) midden x 57, as (1.0, 0.0, -0.0)
+[cj-betaald] OK knie cursor-Z naar het eind: melding zegt niet dat de snede ver van het gewricht iets veranderde 'Hinge placed. Bends 0° to 135°.', None
+[cj-betaald] OK knie: buigkant gelijk bij cursor-Z naar het lijf en naar het eind (-0.0, -0.0, 1.0) en (0.0, -0.0, 1.0)
+Info: Hinge placed. Bends 0° to 135°. Cursor on the surface: limb axis from the mesh and centred in the limb. 0.384 s.
+Info: Knee: hinge, 0–135°.
+[cj-betaald] OK knie na Shift-klik op de huid: scharnier geplaatst {'FINISHED'}
+[cj-betaald] OK knie na Shift-klik op de huid: deel B is het eind van het lid A (188, 90, 90) midden x -56, B (65, 30, 30) midden x 57, as (1.0, -0.0, 0.0)
+[cj-betaald] OK knie na Shift-klik op de huid: melding zegt niet dat de snede ver van het gewricht iets veranderde 'Hinge placed. Bends 0° to 135°.', None
+Info: Hinge placed. Bends 0° to 115°. 0.3 s.
+[cj-betaald] OK knie Place hinge (geen preset), cursor-Z naar het lijf: scharnier geplaatst {'FINISHED'}
+[cj-betaald] OK knie Place hinge (geen preset), cursor-Z naar het lijf: deel B langs de cursor-Z (het lijf), zoals de kern A (68, 30, 30) midden x 56, B (185, 90, 90) midden x -57, as (-1.0, 0.0, -0.0)
+[cj-betaald] OK knie Place hinge (geen preset), cursor-Z naar het lijf: melding zegt niet dat de snede ver van het gewricht iets veranderde 'Hinge placed. Bends 0° to 115°.', None
+Info: Hinge placed. Bends 0° to 115°. 0.317 s.
+[cj-betaald] OK in beeld, knop SCHARNIER, Bend 0: deel B staat in beeld echt verschoven 20.4 mm
+Info: Hinge placed. Bends 0° to 115°. 0.371 s.
+[cj-betaald] OK in beeld, knop SCHARNIER, Bend 0: tweede gewricht op de plek van de cursor {'FINISHED'}, z 40.00, bedoeld 40.0
+[cj-betaald] OK in beeld, knop SCHARNIER, Bend 0: de 3D-cursor staat nog waar hij stond
+Info: Hinge placed. Bends 0° to 115°. 0.31 s.
+[cj-betaald] OK in beeld, knop SCHARNIER, Bend 60: deel B staat in beeld echt verschoven 81.0 mm
+Info: Hinge placed. Bends 0° to 115°. 0.393 s.
+[cj-betaald] OK in beeld, knop SCHARNIER, Bend 60: tweede gewricht op de plek van de cursor {'FINISHED'}, z 40.00, bedoeld 40.0
+[cj-betaald] OK in beeld, knop SCHARNIER, Bend 60: de 3D-cursor staat nog waar hij stond
+Info: Hinge placed. Bends 0° to 115°. 0.316 s.
+[cj-betaald] OK in beeld, knop ELBOW, Bend 0: deel B staat in beeld echt verschoven 20.4 mm
+Info: Hinge placed. Bends 0° to 135°. 0.384 s.
+Info: Elbow: hinge, 0–135°.
+[cj-betaald] OK in beeld, knop ELBOW, Bend 0: tweede gewricht op de plek van de cursor {'FINISHED'}, z 40.00, bedoeld 40.0
+[cj-betaald] OK in beeld, knop ELBOW, Bend 0: de 3D-cursor staat nog waar hij stond
+Info: Hinge placed. Bends 0° to 115°. 0.315 s.
+[cj-betaald] OK in beeld, knop SHOULDER, Bend 0: deel B staat in beeld echt verschoven 20.4 mm
+Info: Joint placed. Good fit. 0.332 s. Ball centre 10 mm past the cursor, along the axis.
+Info: Shoulder: ball, ±20°.
+[cj-betaald] OK in beeld, knop SHOULDER, Bend 0: tweede gewricht op de plek van de cursor {'FINISHED'}, z 40.01, bedoeld 40.0
+[cj-betaald] OK in beeld, knop SHOULDER, Bend 0: de 3D-cursor staat nog waar hij stond
+Info: Hinge placed. Bends 0° to 115°. 0.323 s.
+[cj-betaald] OK in beeld, knop PLAATS, Bend 60: deel B staat in beeld echt verschoven 81.0 mm
+Info: Joint placed. Good fit. 0.329 s. Ball centre 10 mm past the cursor, along the axis.
+[cj-betaald] OK in beeld, knop PLAATS, Bend 60: tweede gewricht op de plek van de cursor {'FINISHED'}, z 40.01, bedoeld 40.0
+[cj-betaald] OK in beeld, knop PLAATS, Bend 60: de 3D-cursor staat nog waar hij stond
+Info: Hinge placed. Bends 0° to 115°. 0.32 s.
+Info: Hinge placed. Bends 0° to 115°. 0.363 s.
+[cj-betaald] OK script zonder in_beeld: de cursor is de echte plek {'FINISHED'}
+[cj-betaald] OK elleboog Knight: overgeslagen met alleen de Exact-solver (geen verlies-controle, Knight.blend is 5.x)
+[cj-betaald] OK (1) los_stukken: een stuk geeft 0
+[cj-betaald] OK (1) los_stukken: los lid van 40% geeft 1
+[cj-betaald] OK (1) los_stukken: snipper van 10% geeft 0
+[cj-betaald] OK (2) paneel: kogelmidden voorbij de cursor in mm Ball centre 7 mm past cursor
+[cj-betaald] OK (2) paneel: Auto noemt de verhouding
+[cj-betaald] OK (5) voortgang genest: alleen de buitenste telt [('begin', 0, 100), ('update', 5), ('update', 50), ('end',)]
+[cj-betaald] OK (5) voortgang sluit af na een fout
+[cj-betaald] OK maat 238000.0 mm leest als '238,000' (zonder e+), gekregen '238,000'
+[cj-betaald] OK maat 80000.0 mm leest als '80,000' (zonder e+), gekregen '80,000'
+[cj-betaald] OK maat 2500.0 mm leest als '2,500' (zonder e+), gekregen '2,500'
+[cj-betaald] OK maat 238.0 mm leest als '238' (zonder e+), gekregen '238'
+[cj-betaald] OK maat 12.5 mm leest als '12.5' (zonder e+), gekregen '12.5'
+[cj-betaald] OK maat 0.08 mm leest als '0.08' (zonder e+), gekregen '0.08'
+[cj-betaald] OK maat 2e-05 mm leest als 'less than 0.0001' (zonder e+), gekregen 'less than 0.0001'
+[cj-betaald] OK Pro omhult schaal.maat_mm zolang hij aan staat
+[cj-betaald] OK paneel zegt de maat zonder e+: 'Mesh is 238,000 mm in size' Mesh is 238,000 mm in size
+[cj-betaald] OK waarschuwing en knop Convert to mm staan er nog
+Info: Unit scale 0.001: the mesh now measures 238.0 mm (was 238,000 mm)
+[cj-betaald] OK Convert to mm werkt en zegt 'was 238,000 mm': {'FINISHED'} [238000.0, 238.0000113043934] '238,000' the mesh now measures 238.0 mm (was 238,000 mm)
+[cj-betaald] OK Pro omhult schaal.beste_keuze zolang hij aan staat
+Info: Unit scale 0.01: the mesh now measures 174.8 mm (was 17,480 mm)
+[cj-e2e] SCHAALRIG figuur 17,48 m, rig als ouder: {'FINISHED'} eenheidschaal=0.009999999776482582 na=174.8 mm
+[cj-betaald] OK Convert to mm, figuur 17,48 m, rig als ouder: 174.8 mm (gekregen 174.8)
+[cj-betaald] OK Convert to mm, figuur 17,48 m, rig als ouder: figuur zelf niet veranderd
+Info: Unit scale 0.01: the mesh now measures 174.8 mm (was 17,480 mm)
+[cj-e2e] SCHAALRIG figuur 17,48 m, Armature-modifier: {'FINISHED'} eenheidschaal=0.009999999776482582 na=174.8 mm
+[cj-betaald] OK Convert to mm, figuur 17,48 m, Armature-modifier: 174.8 mm (gekregen 174.8)
+[cj-betaald] OK Convert to mm, figuur 17,48 m, Armature-modifier: figuur zelf niet veranderd
+Info: Unit scale 0.1: the mesh now measures 165.0 mm (was 1,650 mm)
+[cj-e2e] SCHAALRIG mens 1,65 m aan rig: {'FINISHED'} eenheidschaal=0.10000000149011612 na=165 mm
+[cj-betaald] OK Convert to mm, mens 1,65 m aan rig: 165.0 mm (gekregen 165)
+[cj-betaald] OK Convert to mm, mens 1,65 m aan rig: figuur zelf niet veranderd
+Info: Unit scale 0.001: the mesh now measures 32.0 mm (was 32,000 mm)
+[cj-e2e] SCHAALRIG STL 32 mm zonder rig: {'FINISHED'} eenheidschaal=0.0010000000474974513 na=32 mm
+[cj-betaald] OK Convert to mm, STL 32 mm zonder rig: 32.0 mm (gekregen 32)
+[cj-betaald] OK Convert to mm, STL 32 mm zonder rig: figuur zelf niet veranderd
+Info: Unit scale 0.001: the mesh now measures 16.5 mm (was 16,500 mm)
+[cj-e2e] SCHAALRIG cm-model 16,5 zonder rig: {'FINISHED'} eenheidschaal=0.0010000000474974513 na=16.5 mm
+[cj-betaald] OK Convert to mm, cm-model 16,5 zonder rig: 16.5 mm (gekregen 16.5)
+[cj-betaald] OK Convert to mm, cm-model 16,5 zonder rig: figuur zelf niet veranderd
+Info: Joint placed. Good fit. 0.319 s. Ball centre 15 mm past the cursor, along the axis.
+Info: Hip: ball, ±20°. Ball moved 12.0 mm to the middle of the limb.
+[cj-betaald] OK HIP met de cursor 12 mm uit het midden: geplaatst, snijpunt in het midden (< 0.5 mm) {'FINISHED'} snijpunt (20.01, 0.0, 0.0) uitleg 'Ball moved 12.0 mm to the middle of the limb'
+[cj-betaald] OK HIP: uitleg noemt het verschuiven, zonder 'Cursor on the surface' Ball moved 12.0 mm to the middle of the limb
+Info: Joint placed. Good fit. 0.307 s. Ball centre 15 mm past the cursor, along the axis.
+Info: Shoulder: ball, ±20°. Ball moved 12.0 mm to the middle of the limb.
+[cj-betaald] OK SHOULDER met de cursor 12 mm uit het midden: geplaatst, snijpunt in het midden (< 0.5 mm) {'FINISHED'} snijpunt (20.01, 0.0, 0.0) uitleg 'Ball moved 12.0 mm to the middle of the limb'
+[cj-betaald] OK SHOULDER: uitleg noemt het verschuiven, zonder 'Cursor on the surface' Ball moved 12.0 mm to the middle of the limb
+[cj-betaald] OK na de knop staat het midden-vlag weer uit
+Info: Joint placed. Good fit. 0.459 s. Ball centre 4 mm past the cursor, along the axis.
+[cj-betaald] OK Place joint (geen preset): punt blijft bij de cursor {'FINISHED'} snijpunt (20.01, -12.0, 0.0)
+Info: Hinge placed. Bends 0° to 115°. 0.35 s.
+[cj-betaald] VERSCHOVEN Place hinge staaf, oorsprong: passing ['groen', 'groen'] R 1.7500 wig 57.026 stop 114.96
+[cj-betaald] OK Place hinge staaf, oorsprong: geplaatst, twee gesloten delen, Good fit ['groen', 'groen']
+Info: Hinge placed. Bends 0° to 115°. 0.991 s.
+[cj-betaald] VERSCHOVEN Place hinge staaf, object: passing ['groen', 'groen'] R 1.7500 wig 57.026 stop 114.96
+[cj-betaald] OK Place hinge staaf, object: geplaatst, twee gesloten delen, Good fit ['groen', 'groen']
+[cj-betaald] OK Place hinge staaf, object: maten gelijk aan de oorsprong oorsprong {'r': 1.75, 'wig': 57.026, 'stop': 114.96} hier {'r': 1.74999783039093, 'wig': 57.026, 'stop': 114.96}
+Info: Hinge placed. Bends 0° to 115°. 0.406 s.
+[cj-betaald] VERSCHOVEN Place hinge staaf, meshdata: passing ['groen', 'groen'] R 1.7500 wig 57.026 stop 114.96
+[cj-betaald] OK Place hinge staaf, meshdata: geplaatst, twee gesloten delen, Good fit ['groen', 'groen']
+[cj-betaald] OK Place hinge staaf, meshdata: maten gelijk aan de oorsprong oorsprong {'r': 1.75, 'wig': 57.026, 'stop': 114.96} hier {'r': 1.7499998331069946, 'wig': 57.026, 'stop': 114.96}
+Info: Hinge placed. Bends 0° to 115°. 0.296 s.
+[cj-betaald] VERSCHOVEN Place hinge cilinder, oorsprong: passing ['groen', 'groen'] R 2.1000 wig 57.105 stop 114.96
+[cj-betaald] OK Place hinge cilinder, oorsprong: geplaatst, twee gesloten delen, Good fit ['groen', 'groen']
+Info: Hinge placed. Bends 0° to 115°. 0.298 s.
+[cj-betaald] VERSCHOVEN Place hinge cilinder, object: passing ['groen', 'groen'] R 2.1000 wig 57.105 stop 114.96
+[cj-betaald] OK Place hinge cilinder, object: geplaatst, twee gesloten delen, Good fit ['groen', 'groen']
+[cj-betaald] OK Place hinge cilinder, object: maten gelijk aan de oorsprong oorsprong {'r': 2.0999998331069945, 'wig': 57.105, 'stop': 114.96} hier {'r': 2.0999998331069945, 'wig': 57.105, 'stop': 114.96}
+Info: Hinge placed. Bends 0° to 115°. 0.654 s.
+[cj-betaald] VERSCHOVEN Place hinge cilinder, meshdata: passing ['groen', 'groen'] R 2.1000 wig 57.105 stop 114.96
+[cj-betaald] OK Place hinge cilinder, meshdata: geplaatst, twee gesloten delen, Good fit ['groen', 'groen']
+[cj-betaald] OK Place hinge cilinder, meshdata: maten gelijk aan de oorsprong oorsprong {'r': 2.0999998331069945, 'wig': 57.105, 'stop': 114.96} hier {'r': 2.0999993324279784, 'wig': 57.105, 'stop': 114.96}
+Info: Hinge placed. Bends 0° to 115°. 0.359 s.
+[cj-betaald] VERSCHOVEN Place hinge staaf, oorsprong: passing ['groen', 'groen'] R 1.7500 wig 57.026 stop 114.96
+[cj-betaald] OK Place hinge staaf, oorsprong: geplaatst, twee gesloten delen, Good fit ['groen', 'groen']
+Info: Hinge placed. Bends 0° to 115°. 0.36 s.
+[cj-betaald] VERSCHOVEN Place hinge staaf, oorsprong: passing ['groen', 'groen'] R 1.7500 wig 57.026 stop 114.96
+[cj-betaald] OK Place hinge staaf, oorsprong: geplaatst, twee gesloten delen, Good fit ['groen', 'groen']
+[cj-betaald] OK Place hinge staaf, oorsprong, pas poging 2: draaipunt 0,013 mm verder en zelfde eindstop snedes 2 punt <Vector (-0.0000, -0.0000, -1.5000)> -> <Vector (0.0130, -0.0000, -1.5000)> stop 114.96 -> 114.96
+Info: Hinge placed. Bends 0° to 115°. 0.987 s.
+[cj-betaald] VERSCHOVEN Place hinge staaf, object: passing ['groen', 'groen'] R 1.7500 wig 57.026 stop 114.96
+[cj-betaald] OK Place hinge staaf, object: geplaatst, twee gesloten delen, Good fit ['groen', 'groen']
+Info: Hinge placed. Bends 0° to 115°. 0.415 s.
+[cj-betaald] VERSCHOVEN Place hinge staaf, object: passing ['groen', 'groen'] R 1.7500 wig 57.026 stop 114.96
+[cj-betaald] OK Place hinge staaf, object: geplaatst, twee gesloten delen, Good fit ['groen', 'groen']
+[cj-betaald] OK Place hinge staaf, object, pas poging 2: draaipunt 0,013 mm verder en zelfde eindstop snedes 2 punt <Vector (37.0764, -24.5633, 13.6119)> -> <Vector (37.0874, -24.5566, 13.6098)> stop 114.96 -> 114.96
+cj-maat Left hip: kogel 8.50 mm, breedte 14.10 mm, verhouding 0.60, auto goed, passing groen, wand 1.77 mm, stand 30, nek 3.69 mm, pogingen 30/0.98:o0.93/n5.59 30/0.85:g1.77/n3.69 30/0.94:o1.21/n4.93 30/0.90:o1.47/n4.35, geplaatst
+cj-maat Right hip: kogel 8.50 mm, breedte 14.10 mm, verhouding 0.60, auto goed, passing groen, wand 1.77 mm, stand 30, nek 3.69 mm, pogingen 30/0.98:o0.93/n5.59 30/0.85:g1.77/n3.69 30/0.94:o1.21/n4.93 30/0.90:o1.47/n4.35, geplaatst
+Info: 4 joints · 1 rig · 1 mirror · 2 preset.
+[cj-betaald] VERSCHOVEN Figure from rig oorsprong: {'FINISHED'} {'Left knee': ('HINGE', 'from rig', 120.0), 'Right knee': ('HINGE', 'mirrored', 120.0), 'Left hip': ('BALL', 'preset', 9.0), 'Right hip': ('BALL', 'preset', 30.0)} overgeslagen ''
+[cj-betaald] OK Figure from rig op de oorsprong: knieën geplaatst {'Left knee': ('HINGE', 'from rig', 120.0), 'Right knee': ('HINGE', 'mirrored', 120.0), 'Left hip': ('BALL', 'preset', 9.0), 'Right hip': ('BALL', 'preset', 30.0)}
+cj-maat Left hip: kogel 8.50 mm, breedte 14.10 mm, verhouding 0.60, auto goed, passing groen, wand 1.77 mm, stand 30, nek 3.69 mm, pogingen 30/0.98:o0.93/n5.59 30/0.85:g1.77/n3.69 30/0.94:o1.21/n4.93 30/0.90:o1.47/n4.35, geplaatst
+cj-maat Right hip: kogel 8.50 mm, breedte 14.10 mm, verhouding 0.60, auto goed, passing groen, wand 1.77 mm, stand 30, nek 3.69 mm, pogingen 30/0.98:o0.93/n5.59 30/0.85:g1.77/n3.69 30/0.94:o1.21/n4.93 30/0.90:o1.47/n4.35, geplaatst
+Info: 4 joints · 1 rig · 1 mirror · 2 preset.
+[cj-betaald] VERSCHOVEN Figure from rig verplaatst: {'FINISHED'} {'Left knee': ('HINGE', 'from rig', 120.0), 'Right knee': ('HINGE', 'mirrored', 120.0), 'Left hip': ('BALL', 'preset', 9.0), 'Right hip': ('BALL', 'preset', 30.0)} overgeslagen ''
+[cj-betaald] OK Figure from rig verplaatst: zelfde gewrichten en eindstop als op de oorsprong oorsprong {'Left knee': ('HINGE', 'from rig', 120.0), 'Right knee': ('HINGE', 'mirrored', 120.0), 'Left hip': ('BALL', 'preset', 9.0), 'Right hip': ('BALL', 'preset', 30.0)} hier {'Left knee': ('HINGE', 'from rig', 120.0), 'Right knee': ('HINGE', 'mirrored', 120.0), 'Left hip': ('BALL', 'preset', 9.0), 'Right hip': ('BALL', 'preset', 30.0)}
+cj-maat Left hip: kogel 8.50 mm, breedte 14.10 mm, verhouding 0.60, auto goed, passing groen, wand 1.78 mm, stand 30, nek 3.69 mm, pogingen 30/0.98:o0.94/n5.59 30/0.85:g1.78/n3.69 30/0.94:o1.22/n4.93 30/0.90:o1.48/n4.35, geplaatst
+cj-maat Right hip: kogel 8.50 mm, breedte 14.10 mm, verhouding 0.60, auto goed, passing groen, wand 1.78 mm, stand 30, nek 3.69 mm, pogingen 30/0.98:o0.94/n5.59 30/0.85:g1.78/n3.69 30/0.94:o1.22/n4.93 30/0.90:o1.48/n4.35, geplaatst
+Info: 4 joints · 1 rig · 1 mirror · 2 preset.
+[cj-betaald] VERSCHOVEN Figure from rig verplaatst en gedraaid: {'FINISHED'} {'Left knee': ('HINGE', 'from rig', 120.0), 'Right knee': ('HINGE', 'mirrored', 120.0), 'Left hip': ('BALL', 'preset', 10.0), 'Right hip': ('BALL', 'preset', 30.0)} overgeslagen ''
+[cj-betaald] OK Figure from rig verplaatst en gedraaid: zelfde gewrichten en eindstop als op de oorsprong oorsprong {'Left knee': ('HINGE', 'from rig', 120.0), 'Right knee': ('HINGE', 'mirrored', 120.0), 'Left hip': ('BALL', 'preset', 9.0), 'Right hip': ('BALL', 'preset', 30.0)} hier {'Left knee': ('HINGE', 'from rig', 120.0), 'Right knee': ('HINGE', 'mirrored', 120.0), 'Left hip': ('BALL', 'preset', 10.0), 'Right hip': ('BALL', 'preset', 30.0)}
+[cj-betaald] OK betaalde omhult gewricht.te_dicht en gewricht.markeer zolang hij aan staat
+[cj-betaald] OK betaalde omhult gewricht.as_en_punt zolang hij aan staat (issue 410)
+[cj-betaald] OK andere_versies ziet gratis naast betaald
+[cj-betaald] OK andere_versies negeert zichzelf en andere add-ons
+[cj-betaald] OK betaalde omhult addon_utils.enable zolang hij aan staat
+[cj-betaald] OK uitzetten zet addon_utils.enable terug
+[cj-betaald] OK uitzetten zet gewricht.te_dicht en gewricht.markeer terug
+[cj-betaald] OK uitzetten zet gewricht.as_en_punt terug
+Info: Added User Repository "cj_gratis"
+STATUS Installed "click_joints"
+[cj-betaald] OK gratis staat aan in eigen repository ['bl_ext.cj_gratis.click_joints']
+Click Joints: Free Click Joints was turned off; Pro includes everything in it.
+[cj-betaald] OK (a) gratis aan, dan Pro aan: Pro staat aan, gratis uit ['bl_ext.user_default.click_joints']
+[cj-betaald] OK (a) geen foutmelding bij aanzetten
+[cj-betaald] OK (a) melding: gratis uitgezet Free Click Joints was turned off; Pro includes everything in it.
+[cj-betaald] OK (a) gratis ook uit de voorkeuren (blijft uit na herstart)
+[cj-betaald] OK (a) gratis is niet verwijderd (zit nog in zijn repository)
+[cj-betaald] OK (a) Pro werkt (scharnier, paneel, scene.click_joints, omhulsel)
+[cj-betaald] OK (a) regel in het paneel bovenaan ['bl_ext.cj_gratis.click_joints']
+[cj-betaald] OK (a) winkellinks van Pro (Superhive en Gumroad)
+[cj-betaald] OK (a) paneel toont de regel als eerste [('label', 'Free Click Joints was turned off; Pro includes everything in it.'), ('label', 'Or keep this pose as one statue:'), ('op', 'click_joints.maak_beeldje')]
+Click Joints: Click Joints Pro was turned off. Disable the free Click Joints first, then enable Pro again.
+[cj-betaald] OK (b) betaald aan, dan gratis: betaalde is uit ['bl_ext.cj_gratis.click_joints']
+[cj-betaald] OK (b) gratis staat aan ['bl_ext.cj_gratis.click_joints']
+[cj-betaald] OK (b) weigermelding gegeven Click Joints Pro was turned off. Disable the free Click Joints first, then enable Pro again.
+[cj-betaald] OK (b) gratis werkt (operators, paneel, scene.click_joints)
+[cj-betaald] OK (b) gratis vraagt alleen een beoordeling op Blender Extensions (0.1.11)
+[cj-betaald] OK (b) betaald uit: zijn winkellinks zijn teruggezet
+[cj-betaald] OK (b) omhulsel opgeruimd
+[cj-betaald] OK (b) betaald uit: regel van de overname weg (GRATIS_UIT leeg) []
+[cj-betaald] OK (b) gratis instelling leesbaar
+[cj-betaald] OK (b) gratis weer uit, dan kan betaald weer aan ['bl_ext.user_default.click_joints']
+[cj-betaald] OK (b) betaald werkt weer
+[cj-betaald] OK (b) betaald weer aan: Superhive en Gumroad
+[cj-betaald] klaar: 1 FOUT
+##[error][cj-zips] FOUT gratis zip gelijk aan de gekeurde stand, zie GEKEURD (sha256 per bestand) los_stuk.py; drie_mf.py; een_lid.py; exporteer.py; gesloten.py; gewricht.py; paneel.py; schaal.py
+##[error][cj-zips] klaar: 1 FOUT
+##[error][cj-namen] klaar: 114 namen, 0 FOUT
+##[error][cj-betaald] FOUT Herstart na overlap met verlies._Stil als self: volgende kandidaat geplaatst fout AttributeError: '_Stil' object has no attribute 'in_beeld' beweegproeven 0 []
+##[error]Error: Put the 3D cursor inside the mesh to place a hinge
+##[error][cj-betaald] OK knie met de cursor buiten het been: geen gewricht {'CANCELLED'} Error: Put the 3D cursor inside the mesh to place a hinge
+##[error][cj-betaald] klaar: 1 FOUT
+##[error]Process completed with exit code 1.
+
+===== e2e (4.2.23) / Uitslag proeftak (laatste 13 van 13 regels) =====
+##[group]Run [ -s /tmp/mis.txt ] || exit 0
+[ -s /tmp/mis.txt ] || exit 0
+sed 's/^/::error title=Uitslag proeftak::/' /tmp/mis.txt; exit 1
+shell: /usr/bin/bash -e {0}
+env:
+  PRO_VERSIE: 1.2.31
+  B: organisatie/controle/beelden.sh
+##[endgroup]
+##[error]FOUT: tenen (click_joints)
+##[error]FOUT: tenen (click_joints_betaald)
+##[error]FOUT: zwaairuimte van de elleboog
+##[error]FOUT: knie met de as in het midden op de Rigify-metarig
+##[error]Process completed with exit code 1.
