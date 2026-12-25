@@ -98,8 +98,8 @@ D.GESPREK.vrij3 = {
 
   // ---- KLUSSEN
   // bij de smederij, het scheve bord
-  truusbord: [['gloop', 'Your sign is crooked. I can stick it back for you.'], ['truus', 'No. That\'s the whole problem.'], ['truus', 'You stick everything back together. So nobody needs a blacksmith.'], ['truus', 'I sold eleven nails this year.', TILDA], ['truus', 'Now hold up that sign. I\'m tying it with rope.']],
-  truusbordweet: [['gloop', 'Is it true that you only sold eleven nails this year?'], ['truus', 'Yes. People go to you now.', TILDA], ['truus', 'Now hold up that sign. I\'m tying it with rope.']],
+  truusbord: [['gloop', 'Your sign is crooked. I can stick it back for you.'], ['truus', 'No. That\'s the whole problem.'], ['truus', 'You stick everything back together. So nobody needs a blacksmith.'], ['truus', 'I sold eleven nails this year.', TILDA], ['truus', 'There\'s a link gone from the chain. Someone left cheese on the hook.'], ['truus', 'So hold up that sign. I\'m tying it with rope.']],
+  truusbordweet: [['gloop', 'Is it true that you only sold eleven nails this year?'], ['truus', 'Yes. People go to you now.', TILDA], ['truus', 'There\'s a link gone from the chain. Someone left cheese on the hook.'], ['truus', 'So hold up that sign. I\'m tying it with rope.']],
   truusbordklaar: [['truus', 'Good. That\'ll hold, and there\'s no slime on it.']],
   // Dot, wegen
   dotwerk: [['dot', 'I need to weigh this sack of sugar, and I\'m short one weight. How heavy are you?'], ['gloop', 'That depends on what I swallow.'], ['dot', 'Perfect. There are stones by the well and by the statue. Swallow some until the scale is level.']],
