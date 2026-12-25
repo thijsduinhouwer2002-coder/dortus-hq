@@ -615,3 +615,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 25 dec 17:20 NL Film run 3 (51809406012): alle negen opnames gelukt, zelf bekeken: goed, zes punten naar X31 (18:15). X46 klaar: beeldset Click Together, D.glb uit eigen repo in plaats van OpenGameArt, proef gestart. X45 tussenstand: Tripo-figuur 5 van 9 op 30 cm. X44 wacht op Blender, X47 keurt mails.
 - 25 dec 17:25 NL Gestart: X48 (handenvideo opnieuw met AvatarSample_G en D, 18:45). Lopen: X31, X44, X45, X47. Proefbeelden Click Together run 51813765535: 4 van 6 houdingen klaar. Vrij geheugen 3,0 GB.
 - 25 dec 17:34 NL Proefbeelden Click Together bekeken: high five (teal, dicht) wordt hoofdbeeld, belichting te fel, terug naar X46 (18:10). X47: 6 van 12 partnermails ja, wacht op uitslag X45. X31, X44, X45, X48 lopen.
+- 25 dec 17:41 NL Gestart: X49 (rekensom betaalde samenwerking, prive, 18:30). X47 klaar: 6 van 12 ja. Lopen: X31, X44, X45, X46, X48. Vrij geheugen 2,3 GB, dus niet meer.
