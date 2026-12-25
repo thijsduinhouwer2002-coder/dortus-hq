@@ -1,5 +1,14 @@
 --- a/gewricht.py
 +++ b/gewricht.py
+@@ -16,7 +16,7 @@
+ 
+ from . import beweeg, cursor_lid, een_lid, kleur as kleuren, passing, schaal, uit_elkaar, vormen
+ from .eigenschappen import eenheid_per_mm, zet_auto_diameter
+-from .gesloten import gespiegeld, is_gesloten
++from .gesloten import gespiegeld, is_gesloten, rig_van
+ 
+ from .maat import STEEL_KEGEL, TE_DUN, beste_maat, kies_auto, kraag_profielen, kraag_reik, steel, te_dicht  # maten: maat.py
+ 
 @@ -51,6 +51,11 @@
      return "EXACT"
  
@@ -12,7 +21,41 @@
  def kijk_regio(context):
      """RegionView3D van de 3D-weergave waaruit de operator komt, of None.
  
-@@ -469,7 +474,8 @@
+@@ -278,6 +283,21 @@
+        "The red wire ball only marks this spot.")
+ 
+ 
++# Benen die in een broek of jas aan elkaar zitten: de spreiding werkte op VRoid HairSample_Male (0 naar 2 knieën bij 10 graden).
++BENEN_VAST = ("Nothing was cut: here the limb is joined to another part of your model, so one joint would cut both. Pick a "
++              "spot where the limb is free. Do the legs touch, as in trousers? Open them first. 1: Delete this copy and press "
++              "Alt + H. If the start cube comes back, delete it. 2: Click the skeleton, choose Pose Mode and press Numpad 1 for "
++              "the front view. 3: Click a thigh bone, press R, type 10, press Enter. If the foot moves inward, undo and type "
++              "-10. Do the other leg too. 4: Go back to Object Mode, click the body, then click Make watertight or Join parts "
++              "into one. A long coat can still join the legs.")
++
++
++def kopie_met_skelet(ob):
++    """Een kopie van Make watertight waarvan het origineel een skelet heeft. Alleen dan klopt "delete this copy"; bij een eigen
++    dicht model zou de gebruiker zijn origineel wissen."""
++    return bool(ob.get("cj_bron")) and not ob.get("cj_deel") and rig_van(ob) is not None
++
++
+ STIL = [False]  # aan tijdens een knop die veel plekken na elkaar probeert
+ 
+ 
+@@ -306,7 +326,10 @@
+         if werkblad is not None:
+             werkblad.status_text_set("Click Joints is working. Blender does not respond until it is done.")
+             try:
+-                bpy.ops.wm.redraw_timer(type="DRAW_WIN_SWAP", iterations=1)
++                # redraw_timer wist het 3D-beeld uit de context. Zonder terugzetten kent Place joint de kijkrichting niet
++                # meer en wordt elke plek op de huid geweigerd met "too thin".
++                with context.temp_override(window=context.window, area=context.area, region=context.region):
++                    bpy.ops.wm.redraw_timer(type="DRAW_WIN_SWAP", iterations=1)
+             except (AttributeError, RuntimeError, TypeError):
+                 pass  # dan alleen zonder deze melding
+         yield
+@@ -469,7 +492,8 @@
          with voortgang(context.window_manager, 4) as stap:
              return self._plaats(context, stap)
  
@@ -22,7 +65,7 @@
          t0 = time.perf_counter()
          bron = context.active_object
          inst = context.scene.click_joints
-@@ -485,7 +491,12 @@
+@@ -485,7 +509,12 @@
                                     "2 faces). Click Make watertight first.")
              return {"CANCELLED"}
          u = eenheid_per_mm(context.scene)
@@ -36,7 +79,7 @@
          terugval = inst.as_bron == "KIJK" and as_bron != "KIJK"
          if terugval:
              meld(self, {"WARNING"}, "No 3D viewport found for the view direction; the axis now follows the "
-@@ -515,7 +526,8 @@
+@@ -515,7 +544,8 @@
              meld(self, {"WARNING"}, "Nothing was cut: the 3D cursor is not on your model. Shift + right-click the spot "
                                       "where you want the joint, then click Place joint.")
              return {"CANCELLED"}
@@ -46,7 +89,16 @@
          op_huid = f" Cursor was on the surface: {bijgesteld}." if bijgesteld else ""
          frame = vormen.frame_voor(punt, richting)
          breedte = passing.smalste_breedte(bvh, frame)
-@@ -611,6 +623,8 @@
+@@ -601,6 +631,8 @@
+             ok_lid, melding, heel_vlak = True, None, True
+         if not ok_lid:
+             ruim_op(hulp)
++            if EERSTE_HULP[0] and self.in_beeld and melding in (een_lid.MELD_VAST, een_lid.MELD_DICHT) and kopie_met_skelet(bron):
++                melding = BENEN_VAST
+             meld(self, {"WARNING"}, melding)
+             return {"CANCELLED"}
+         try:
+@@ -611,6 +643,8 @@
          uitslag = [is_gesloten(d.data) for d in (deel_a, deel_b)]
          if not all(ok for ok, _ in uitslag):
              ruim_op(hulp)
