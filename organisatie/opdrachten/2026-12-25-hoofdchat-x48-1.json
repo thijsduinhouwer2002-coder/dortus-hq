@@ -1,1 +1,13 @@
-{"workflow": "x48-film.yml", "invoer": {"proef": true}, "van": "hoofdchat", "waarom": "proefrun handenvideo"}
+{
+  "workflow": "x48-film.yml",
+  "invoer": {
+    "proef": true
+  },
+  "van": "hoofdchat",
+  "waarom": "proefrun handenvideo",
+  "uitslag": {
+    "run_id": 51818803987,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51818803987",
+    "gestart": "2026-12-25T17:02:53Z"
+  }
+}
