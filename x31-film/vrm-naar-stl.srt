@@ -4,12 +4,12 @@ Your VRoid avatar, as a
 real figure on your desk.
 
 2
-00:00:04,570 --> 00:00:08,150
+00:00:04,580 --> 00:00:08,160
 But skip one step, and
 the dress falls to pieces.
 
 3
-00:00:08,530 --> 00:00:11,740
+00:00:08,540 --> 00:00:11,750
 Here's how to keep it
 whole, for free, in Blender.
 
@@ -83,20 +83,20 @@ Turn the view, so you look at
 it straight from the front.
 
 19
-00:01:10,090 --> 00:01:14,200
+00:01:10,090 --> 00:01:14,190
 Click an upper arm bone, press
 R, bring the arm down, and click.
 
 20
-00:01:14,560 --> 00:01:16,060
+00:01:14,550 --> 00:01:16,050
 Do the other side too.
 
 21
-00:01:16,400 --> 00:01:18,440
+00:01:16,390 --> 00:01:18,430
 Then bend an elbow, if you like.
 
 22
-00:01:18,780 --> 00:01:21,640
+00:01:18,770 --> 00:01:21,630
 Whatever you pick here is
 how your figure will stand.
 
@@ -105,7 +105,7 @@ how your figure will stand.
 Now lock that pose in.
 
 24
-00:01:24,143 --> 00:01:25,843
+00:01:24,143 --> 00:01:25,853
 Go back to Object Mode.
 
 25
@@ -137,7 +137,7 @@ Press Tab, then A, then
 M, and pick By Distance.
 
 31
-00:01:44,663 --> 00:01:47,663
+00:01:44,653 --> 00:01:47,663
 That closes the tiny seams
 between the textures.
 
@@ -154,17 +154,17 @@ Next, the size.
 Printers think in millimeters.
 
 35
-00:01:54,237 --> 00:02:00,447
+00:01:54,237 --> 00:02:00,437
 In the Scene tab, set Unit Scale to
 0.001, and Length to Millimeters.
 
 36
-00:02:00,757 --> 00:02:03,457
+00:02:00,757 --> 00:02:03,467
 To measure the whole
 avatar, select all three,
 
 37
-00:02:03,477 --> 00:02:06,817
+00:02:03,487 --> 00:02:06,817
 then press Shift D, Escape, and Control J.
 
 38
@@ -188,7 +188,7 @@ Then delete the copy.
 I want three hundred millimeters.
 
 43
-00:02:19,307 --> 00:02:24,457
+00:02:19,307 --> 00:02:24,467
 Three hundred divided
 by 1.737 is about 173.
 
@@ -340,7 +340,7 @@ Choose Voxel, set the voxel
 size to half a millimeter,
 
 77
-00:04:10,763 --> 00:04:13,933
+00:04:10,893 --> 00:04:13,943
 turn off Volume, and click Voxel Remesh.
 
 78
@@ -348,135 +348,135 @@ turn off Volume, and click Voxel Remesh.
 Here is the difference, seen from below.
 
 79
-00:04:20,450 --> 00:04:24,330
+00:04:20,450 --> 00:04:24,340
 Without thickness, the model broke
 into more than two thousand pieces.
 
 80
-00:04:24,640 --> 00:04:27,980
+00:04:24,640 --> 00:04:28,000
 With thickness, the dress is
 whole, and still open underneath.
 
 81
-00:04:28,320 --> 00:04:30,420
+00:04:28,330 --> 00:04:30,430
 Only some tiny crumbs are left.
 
 82
-00:04:30,890 --> 00:04:33,400
+00:04:30,900 --> 00:04:33,420
 To remove them, press Tab, then Alt A.
 
 83
-00:04:33,710 --> 00:04:35,600
+00:04:33,730 --> 00:04:35,620
 Point at the figure, and press L.
 
 84
-00:04:35,920 --> 00:04:38,560
+00:04:35,940 --> 00:04:38,580
 Then Control I, X, and Vertices.
 
 85
-00:04:38,860 --> 00:04:43,550
+00:04:38,880 --> 00:04:43,570
 Go back to Object Mode, add a Smooth
 modifier, and set Repeat to ten.
 
 86
-00:04:43,910 --> 00:04:45,930
+00:04:43,930 --> 00:04:45,950
 That takes the roughness off the hair.
 
 87
-00:04:47,317 --> 00:04:48,387
+00:04:47,350 --> 00:04:48,420
 One last check.
 
 88
-00:04:48,817 --> 00:04:51,657
+00:04:48,850 --> 00:04:51,690
 Press Tab for Edit Mode,
 press 2, then Alt A.
 
 89
-00:04:51,997 --> 00:04:55,237
+00:04:52,030 --> 00:04:55,270
 Choose Select, Select All
 by Trait, Non Manifold.
 
 90
-00:04:55,537 --> 00:04:58,087
+00:04:55,570 --> 00:04:58,120
 If nothing lights up,
 your model is closed.
 
 91
-00:04:58,397 --> 00:05:02,017
+00:04:58,430 --> 00:05:02,050
 Press Tab, and go to File, Export, STL.
 
 92
-00:05:02,317 --> 00:05:05,257
+00:05:02,350 --> 00:05:05,290
 Turn on Selection Only,
 and leave Scene Unit off.
 
 93
-00:05:05,607 --> 00:05:08,457
+00:05:05,640 --> 00:05:08,490
 Then open it in your slicer,
 and look through the layers.
 
 94
-00:05:08,767 --> 00:05:11,477
+00:05:08,800 --> 00:05:11,510
 Is a hair tip or the edge
 of the dress missing?
 
 95
-00:05:11,827 --> 00:05:15,237
+00:05:11,860 --> 00:05:15,270
 Open the file you saved, and
 make that part a bit thicker.
 
 96
-00:05:15,883 --> 00:05:19,143
+00:05:15,917 --> 00:05:19,177
 Good to know: an STL has no color.
 
 97
-00:05:19,533 --> 00:05:23,993
+00:05:19,567 --> 00:05:24,027
 The face comes out plain, so you
 paint the eyes, or use a decal.
 
 98
-00:05:24,493 --> 00:05:29,793
+00:05:24,527 --> 00:05:29,827
 The figures in this video are 3D renders
 from Blender, not photos of a print.
 
 99
-00:05:30,263 --> 00:05:34,433
+00:05:30,297 --> 00:05:34,467
 And if you didn't make the avatar
 yourself, check its license first.
 
 100
-00:05:35,083 --> 00:05:36,593
+00:05:35,117 --> 00:05:36,627
 This gives you a statue.
 
 101
-00:05:36,893 --> 00:05:40,103
+00:05:36,927 --> 00:05:40,137
 If you want to move the arms
 and legs, you need joints.
 
 102
-00:05:40,573 --> 00:05:44,123
+00:05:40,607 --> 00:05:44,157
 We make a paid add-on for
 that, Click Joints Pro.
 
 103
-00:05:44,453 --> 00:05:48,443
+00:05:44,487 --> 00:05:48,487
 On our test avatars it placed
 anywhere from nine joints to none.
 
 104
-00:05:48,753 --> 00:05:50,323
+00:05:48,787 --> 00:05:50,357
 So check yours first.
 
 105
-00:05:50,633 --> 00:05:51,633
+00:05:50,667 --> 00:05:51,667
 That's free.
 
 106
-00:05:51,950 --> 00:05:55,170
+00:05:51,983 --> 00:05:55,203
 The link below the video
 has all the steps in text.
 
 107
-00:05:55,470 --> 00:05:58,610
+00:05:55,503 --> 00:05:58,643
 So, which avatar would
 you put on your desk?
