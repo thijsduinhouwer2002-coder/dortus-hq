@@ -1,246 +1,246 @@
 1
-00:00:00,600 --> 00:00:04,170
+00:00:00,600 --> 00:00:04,230
 These two hold hands, and
 nobody posed a single finger.
 
 2
-00:00:04,580 --> 00:00:07,760
+00:00:04,630 --> 00:00:07,820
 Here's how to do that in
 Blender, with a free add-on.
 
 3
-00:00:08,417 --> 00:00:10,677
+00:00:08,483 --> 00:00:10,743
 Because normally, the hands float.
 
 4
-00:00:10,937 --> 00:00:13,707
+00:00:11,003 --> 00:00:13,773
 Or the fingers go straight
 through each other.
 
 5
-00:00:14,350 --> 00:00:17,470
+00:00:14,417 --> 00:00:17,537
 Say you rotate both arms,
 until the hands meet.
 
 6
-00:00:17,940 --> 00:00:19,750
+00:00:18,007 --> 00:00:19,817
 From the front, it looks fine.
 
 7
-00:00:20,040 --> 00:00:21,340
+00:00:20,107 --> 00:00:21,407
 Now turn the view.
 
 8
-00:00:21,590 --> 00:00:22,590
+00:00:21,657 --> 00:00:22,657
 There's a gap.
 
 9
-00:00:22,740 --> 00:00:25,440
+00:00:22,807 --> 00:00:25,507
 Move the hand closer, and
 the fingers go through.
 
 10
-00:00:25,910 --> 00:00:29,920
+00:00:25,977 --> 00:00:29,987
 You can fix that with IK, but it
 takes a while, for every pose.
 
 11
-00:00:30,583 --> 00:00:32,613
+00:00:30,650 --> 00:00:32,670
 So let an add-on do the searching.
 
 12
-00:00:32,863 --> 00:00:34,283
+00:00:32,930 --> 00:00:34,350
 It's called Click Together.
 
 13
-00:00:34,603 --> 00:00:37,493
+00:00:34,670 --> 00:00:37,560
 Get the zip from the link
 below, no account needed.
 
 14
-00:00:37,963 --> 00:00:40,523
+00:00:38,030 --> 00:00:40,590
 In Preferences, open Get Extensions.
 
 15
-00:00:40,993 --> 00:00:45,383
+00:00:41,060 --> 00:00:45,450
 Click the small arrow at the top
 right, and choose Install from Disk.
 
 16
-00:00:45,653 --> 00:00:46,903
+00:00:45,720 --> 00:00:46,970
 Then pick the zip.
 
 17
-00:00:48,717 --> 00:00:50,517
+00:00:48,783 --> 00:00:50,583
 Now bring in two characters.
 
 18
-00:00:50,847 --> 00:00:55,927
+00:00:50,913 --> 00:00:55,993
 VRoid files end in VRM, and
 Blender can't open those by itself.
 
 19
-00:00:56,397 --> 00:01:00,347
+00:00:56,463 --> 00:01:00,413
 So make a copy, and change VRM to GLB.
 
 20
-00:01:00,787 --> 00:01:05,207
+00:01:00,853 --> 00:01:05,273
 Then go to File, Import,
 glTF, and pick both.
 
 21
-00:01:05,607 --> 00:01:08,857
+00:01:05,673 --> 00:01:08,883
 They land on the same
 spot, so move one aside.
 
 22
-00:01:09,950 --> 00:01:12,600
+00:01:09,983 --> 00:01:12,633
 Click one, then hold
 Shift, and click the other.
 
 23
-00:01:13,070 --> 00:01:15,830
+00:01:13,103 --> 00:01:15,863
 Press N, and open the Click Together tab.
 
 24
-00:01:16,130 --> 00:01:17,380
+00:01:16,163 --> 00:01:17,413
 Click Use Selected.
 
 25
-00:01:17,630 --> 00:01:19,120
+00:01:17,663 --> 00:01:19,153
 Choose Holding Hands.
 
 26
-00:01:19,370 --> 00:01:20,930
+00:01:19,403 --> 00:01:20,963
 And click Make Them Touch.
 
 27
-00:01:21,583 --> 00:01:25,123
+00:01:21,617 --> 00:01:25,157
 Now it tries a lot of positions,
 and keeps the best one.
 
 28
-00:01:25,593 --> 00:01:27,593
+00:01:25,627 --> 00:01:27,627
 That took ten seconds here.
 
 29
-00:01:27,863 --> 00:01:29,983
+00:01:27,897 --> 00:01:30,017
 A slower computer can need a minute.
 
 30
-00:01:30,243 --> 00:01:32,253
+00:01:30,277 --> 00:01:32,287
 It replaces the pose you had.
 
 31
-00:01:32,503 --> 00:01:34,383
+00:01:32,537 --> 00:01:34,417
 So save your file first.
 
 32
-00:01:35,583 --> 00:01:37,823
+00:01:35,617 --> 00:01:37,857
 Always check from more than one side.
 
 33
-00:01:38,123 --> 00:01:40,613
+00:01:38,157 --> 00:01:40,647
 The hands touch, and the
 fingers hook together.
 
 34
-00:01:40,943 --> 00:01:43,933
+00:01:40,977 --> 00:01:43,967
 Very close up, a few edges still cross.
 
 35
-00:01:45,050 --> 00:01:46,630
+00:01:45,083 --> 00:01:46,663
 Want it a little different?
 
 36
-00:01:46,940 --> 00:01:49,740
+00:01:46,973 --> 00:01:49,773
 Change the Variation, and
 click the button again.
 
 37
-00:01:50,060 --> 00:01:53,050
+00:01:50,093 --> 00:01:53,083
 Do the same when the
 panel says: Not quite.
 
 38
-00:01:54,150 --> 00:01:57,610
+00:01:54,183 --> 00:01:57,643
 What you get is a normal
 pose, on the normal bones.
 
 39
-00:01:58,080 --> 00:02:00,040
+00:01:57,943 --> 00:01:59,903
 So you can still turn their heads.
 
 40
-00:02:00,380 --> 00:02:03,910
+00:02:00,243 --> 00:02:03,773
 But if you move a body or an
 arm, check the hands again.
 
 41
-00:02:04,550 --> 00:02:06,560
+00:02:04,417 --> 00:02:06,427
 And it does more than holding hands.
 
 42
-00:02:06,840 --> 00:02:08,610
+00:02:06,707 --> 00:02:08,477
 A handshake, for example.
 
 43
-00:02:08,860 --> 00:02:10,160
+00:02:08,727 --> 00:02:10,017
 Or a high five.
 
 44
-00:02:10,410 --> 00:02:12,320
+00:02:10,277 --> 00:02:12,187
 And a punch, caught in the hand.
 
 45
-00:02:13,617 --> 00:02:15,557
+00:02:13,483 --> 00:02:15,423
 Now, what still goes wrong.
 
 46
-00:02:15,897 --> 00:02:17,367
+00:02:15,763 --> 00:02:16,823
 This hug worked.
 
 47
-00:02:17,627 --> 00:02:20,927
+00:02:17,073 --> 00:02:20,783
 But hugs take longer, five
 minutes on our laptop,
 
 48
-00:02:20,947 --> 00:02:23,137
+00:02:20,803 --> 00:02:22,993
 and they fail about half of the time.
 
 49
-00:02:23,407 --> 00:02:26,737
+00:02:23,263 --> 00:02:26,593
 An arm around the shoulder
 failed on these two.
 
 50
-00:02:27,067 --> 00:02:29,137
+00:02:26,923 --> 00:02:28,993
 The arm still cuts into the body.
 
 51
-00:02:30,150 --> 00:02:34,120
+00:02:29,983 --> 00:02:33,953
 Big heads, long loose hair,
 and wide clothes are hard too.
 
 52
-00:02:34,590 --> 00:02:37,670
+00:02:34,333 --> 00:02:37,423
 Control rigs, like Rigify, don't work yet.
 
 53
-00:02:38,140 --> 00:02:41,080
+00:02:37,893 --> 00:02:40,833
 And you get one still
 pose, not an animation.
 
 54
-00:02:41,717 --> 00:02:43,877
+00:02:41,483 --> 00:02:43,643
 Click Together is a free test version.
 
 55
-00:02:44,347 --> 00:02:48,267
+00:02:44,113 --> 00:02:48,033
 Try it on your own two characters,
 and tell us which pose breaks.
 
 56
-00:02:48,547 --> 00:02:49,927
+00:02:48,313 --> 00:02:49,693
 The link is below.
