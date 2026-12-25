@@ -1,0 +1,334 @@
+# gemaakt: 2026-12-25T19:02:48Z
+# workflow: Film Click Together met G en D (X48) (.github/workflows/x48-film.yml)
+# run: 51822880663 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51822880663
+# commit: dc1f8375 tak main gestart door workflow_dispatch
+# mislukte stappen: opname (T2): Opnemen; montage: Film
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== opname (T2) / Opnemen (laatste 200 van 381 regels) =====
+echo "script=$script" >> "$GITHUB_OUTPUT"
+echo "apt-snel sleutel: ${ImageOS:-onbekend}-${ImageVersion:-onbekend} lijst $lijst script $script"
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  MAP: organisatie/codex/team/rollen-2112/x48-touch-film
+  G_GLB: organisatie/codex/team/rollen-2112/x31-film/bron/avatar.glb
+  D_GLB: [weggehaald: lange base64-reeks].glb
+  HOU: organisatie/codex/team/rollen-2112/x46-touch-set/houdingen
+  ZIP_SHA: [weggehaald: lange hex-reeks]
+  G_SHA: [weggehaald: lange hex-reeks]
+  D_SHA: [weggehaald: lange hex-reeks]
+  KOKORO_URL: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1
+  KOKORO_ONNX_SHA: [weggehaald: lange hex-reeks]
+  KOKORO_VOICES_SHA: [weggehaald: lange hex-reeks]
+  PAKKETTEN: xvfb libgl1 libegl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 ffmpeg tesseract-ocr x11-xserver-utils dmz-cursor-theme
+  SCRIPT: /home/runner/work/dortus-hq/dortus-hq/./.github/actions/apt-snel/../../../commercie/filmpjes/apt-snel.sh
+##[endgroup]
+apt-snel sleutel: ubuntu26-20261214.36.1 lijst f4b0a3e6203c script 1f5add4727ef
+##[end-action id=__self.sleutel;outcome=success;conclusion=success;duration_ms=43]
+##[start-action display=Run actions/cache@v4;id=__self.__actions_cache]
+##[group]Run actions/cache@v4
+with:
+  path: ~/apt-debs
+  key: apt-debs-v2-ubuntu26-20261214.36.1-f4b0a3e6203c-1f5add4727ef
+  restore-keys: apt-debs-v2-ubuntu26-20261214.36.1-
+apt-debs-v2-
+
+  enableCrossOsArchive: false
+  fail-on-cache-miss: false
+  lookup-only: false
+  save-always: false
+env:
+  MAP: organisatie/codex/team/rollen-2112/x48-touch-film
+  G_GLB: organisatie/codex/team/rollen-2112/x31-film/bron/avatar.glb
+  D_GLB: [weggehaald: lange base64-reeks].glb
+  HOU: organisatie/codex/team/rollen-2112/x46-touch-set/houdingen
+  ZIP_SHA: [weggehaald: lange hex-reeks]
+  G_SHA: [weggehaald: lange hex-reeks]
+  D_SHA: [weggehaald: lange hex-reeks]
+  KOKORO_URL: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1
+  KOKORO_ONNX_SHA: [weggehaald: lange hex-reeks]
+  KOKORO_VOICES_SHA: [weggehaald: lange hex-reeks]
+##[endgroup]
+(node:2420) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Cache hit for: apt-debs-v2-ubuntu26-20261214.36.1-f4b0a3e6203c-1f5add4727ef
+(node:2420) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Received 112076554 of 112076554 (100.0%), 201.3 MBs/sec
+Cache Size: ~107 MB (112076554 B)
+[command]/usr/bin/tar -xf /home/runner/work/_temp/a5b8f11e-20a3-4a00-b25f-7873f3f79b6f/cache.tzst -P -C /home/runner/work/dortus-hq/dortus-hq --use-compress-program unzstd
+Cache restored successfully
+Cache restored from key: apt-debs-v2-ubuntu26-20261214.36.1-f4b0a3e6203c-1f5add4727ef
+##[end-action id=__self.__actions_cache;outcome=success;conclusion=success;duration_ms=1071]
+##[start-action display=Run start=$(date +%25s);id=__self.__run]
+##[group]Run start=$(date +%s)
+start=$(date +%s)
+bash "$SCRIPT" $PAKKETTEN
+echo "TIJD apt-snel: $(( $(date +%s) - start )) s"
+mb=$(du -sm "$APT_DEBS" | cut -f1)
+if [ "$mb" -gt 500 ]; then
+  echo "apt-snel: map $mb MB, autoclean"
+  sudo apt-get autoclean -q -o "Dir::Cache::Archives=$APT_DEBS" -o APT::Sandbox::User=root >/dev/null || true
+  sudo chown -R "$(id -u):$(id -g)" "$APT_DEBS"; sudo rm -f "$APT_DEBS/lock"
+  echo "apt-snel: na autoclean $(du -sm "$APT_DEBS" | cut -f1) MB"
+fi
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  MAP: organisatie/codex/team/rollen-2112/x48-touch-film
+  G_GLB: organisatie/codex/team/rollen-2112/x31-film/bron/avatar.glb
+  D_GLB: [weggehaald: lange base64-reeks].glb
+  HOU: organisatie/codex/team/rollen-2112/x46-touch-set/houdingen
+  ZIP_SHA: [weggehaald: lange hex-reeks]
+  G_SHA: [weggehaald: lange hex-reeks]
+  D_SHA: [weggehaald: lange hex-reeks]
+  KOKORO_URL: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1
+  KOKORO_ONNX_SHA: [weggehaald: lange hex-reeks]
+  KOKORO_VOICES_SHA: [weggehaald: lange hex-reeks]
+  PAKKETTEN: xvfb libgl1 libegl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 ffmpeg tesseract-ocr x11-xserver-utils dmz-cursor-theme
+  APT_DEBS: /home/runner/apt-debs
+  SCRIPT: /home/runner/work/dortus-hq/dortus-hq/./.github/actions/apt-snel/../../../commercie/filmpjes/apt-snel.sh
+##[endgroup]
+apt-snel: 140 bewaarde .deb-bestanden in /home/runner/apt-debs
+apt-snel: geïnstalleerd zonder update
+apt-snel: van de spiegel gehaald: 0
+TIJD apt-snel: 10 s
+##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=9816]
+##[group]Run bash $MAP/klaarzetten.sh
+bash $MAP/klaarzetten.sh
+python3 -m pip install -q --target /tmp/pylib mss==9.0.2 python-xlib
+PYTHONPATH=/tmp/pylib python3 -c "import mss, Xlib; assert hasattr(mss, 'MSS') or hasattr(mss, 'mss'); print('mss', mss.__version__)"
+sudo mkdir -p /home/maker/Documents/Duo /home/maker/Downloads && sudo chown -R "$(id -u):$(id -g)" /home/maker
+cp $G_GLB /home/maker/Documents/Duo/CharacterA.glb; cp $D_GLB /home/maker/Documents/Duo/CharacterB.glb
+Z=$MAP/bron/click-together-0.1.4.zip; cp $Z /home/maker/Downloads/
+export FIGUREN=/home/maker/Documents/Duo
+case $CODE in T1) FIGUREN=/home/maker/Downloads; Z="";; T2|T7) Z="";; esac
+python3 $MAP/maak_stappen.py /tmp/stappen
+C=0; bash $MAP/neem_op.sh "/tmp/stappen/$CODE.json" "/tmp/opname/$CODE" $Z || C=$?
+mkdir -p "/tmp/ui/$CODE"; cp "/tmp/opname/$CODE"/{log.txt,fout.png,nood-*.png} "/tmp/ui/$CODE/" 2>/dev/null || true
+grep -E "UITSLAG|GEWOON|VENSTER|RUST|PROEFDRAAI|OPNIEUW" "/tmp/opname/$CODE/log.txt" | head -20 || true
+[ "$C" = 0 ] || { echo "== laatste 40 regels van het log"; tail -40 "/tmp/opname/$CODE/log.txt"; }
+[ -s "/tmp/opname/$CODE/film.json" ] || { echo "FOUT: geen film.json, code $C"; exit 1; }
+python3 $MAP/knip.py "/tmp/opname/$CODE" "/tmp/ui/$CODE"
+exit $C
+shell: /usr/bin/bash -e {0}
+env:
+  MAP: organisatie/codex/team/rollen-2112/x48-touch-film
+  G_GLB: organisatie/codex/team/rollen-2112/x31-film/bron/avatar.glb
+  D_GLB: [weggehaald: lange base64-reeks].glb
+  HOU: organisatie/codex/team/rollen-2112/x46-touch-set/houdingen
+  ZIP_SHA: [weggehaald: lange hex-reeks]
+  G_SHA: [weggehaald: lange hex-reeks]
+  D_SHA: [weggehaald: lange hex-reeks]
+  KOKORO_URL: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1
+  KOKORO_ONNX_SHA: [weggehaald: lange hex-reeks]
+  KOKORO_VOICES_SHA: [weggehaald: lange hex-reeks]
+  CODE: T2
+  KERNEN: 0,1,2,3
+  MAXTIJD: 6000
+  REGELS: 120
+  vblank_mode: 0
+##[endgroup]
+Blender 5.3.0
+mss 9.0.2
+T1 20 stappen
+T2 28 stappen
+T3 37 stappen
+T4 20 stappen
+T5 29 stappen
+T6 52 stappen
+T7 28 stappen
+[opname]   0 opname     film 0.00-0.00 echt 0.67
+[opname]   1 beeld      film 0.00-0.00 echt 1.25
+[opname]   2 python     film 0.00-0.00 echt 0.34
+[opname]   3 opname     film 0.00-0.00 echt 0.53
+[opname]   4 merk       film 0.00-0.00 echt 0.0
+[opname]   5 wacht      film 0.00-0.20 echt 6.13
+[opname] klik op {'tekst': 'File', 'vak': 'boven', 'welke': 0, 'dx': 0} [56, 18] [45, 12, 23, 12]
+[opname]   6 klik       film 0.20-1.07 echt 1.46
+[opname] klik op {'tekst': 'Import', 'vak': 'nieuw', 'welke': 0, 'dx': 0} [108, 456] [86, 449, 44, 14]
+[opname]   7 klik       film 1.07-1.93 echt 1.87
+[opname]   8 muis       film 1.93-2.20 echt 0.23
+[opname] klik op {'tekst': 'glTF 2.0', 'vak': 'scherm', 'welke': 0, 'dx': 0} [402, 792] [372, 783, 60, 17]
+[opname]   9 klik       film 2.20-3.30 echt 3.2
+[opname]  10 eis        film 3.30-3.30 echt 0.0
+[opname]  11 merk       film 3.30-3.30 echt 0.0
+[opname]  12 wacht      film 3.30-3.40 echt 0.1
+[opname] klik op {'tekst': 'CharacterA.glb', 'vak': 'scherm', 'welke': 0, 'dx': 0} [94, 144] [39, 136, 111, 15]
+[opname]  13 klik       film 3.40-4.40 echt 2.06
+[opname] klik op {'tekst': 'CharacterB.glb', 'vak': 'scherm', 'welke': 0, 'dx': 0} [78, 1024] [23, 1016, 111, 15]
+[opname]  14 klik       film 4.40-5.40 echt 2.2
+[opname] NOOD beide bestanden gekozen
+[opname] FOUT RuntimeError('geen 3D-venster in beeld') 162 beelden 8.66 per sec, vangnet: [{'t': 5.4, 'wat': "eis 'beide bestanden gekozen' niet gehaald met de muis, zelf gedaan"}]
+== laatste 40 regels van het log
+
+Blender quit
+ATTENTION: default value of option vblank_mode overridden by environment.
+00:00.724  blend            | Read blend: "/home/maker/Documents/Duo/start.blend"
+[opname]   0 opname     film 0.00-0.00 echt 0.67
+[opname]   1 beeld      film 0.00-0.00 echt 1.25
+[opname]   2 python     film 0.00-0.00 echt 0.34
+[opname]   3 opname     film 0.00-0.00 echt 0.53
+[opname]   4 merk       film 0.00-0.00 echt 0.0
+[opname]   5 wacht      film 0.00-0.20 echt 6.13
+[opname] klik op {'tekst': 'File', 'vak': 'boven', 'welke': 0, 'dx': 0} [56, 18] [45, 12, 23, 12]
+[opname]   6 klik       film 0.20-1.07 echt 1.46
+[opname] klik op {'tekst': 'Import', 'vak': 'nieuw', 'welke': 0, 'dx': 0} [108, 456] [86, 449, 44, 14]
+[opname]   7 klik       film 1.07-1.93 echt 1.87
+[opname]   8 muis       film 1.93-2.20 echt 0.23
+[opname] klik op {'tekst': 'glTF 2.0', 'vak': 'scherm', 'welke': 0, 'dx': 0} [402, 792] [372, 783, 60, 17]
+[opname]   9 klik       film 2.20-3.30 echt 3.2
+[opname]  10 eis        film 3.30-3.30 echt 0.0
+[opname]  11 merk       film 3.30-3.30 echt 0.0
+[opname]  12 wacht      film 3.30-3.40 echt 0.1
+[opname] klik op {'tekst': 'CharacterA.glb', 'vak': 'scherm', 'welke': 0, 'dx': 0} [94, 144] [39, 136, 111, 15]
+[opname]  13 klik       film 3.40-4.40 echt 2.06
+[opname] klik op {'tekst': 'CharacterB.glb', 'vak': 'scherm', 'welke': 0, 'dx': 0} [78, 1024] [23, 1016, 111, 15]
+[opname]  14 klik       film 4.40-5.40 echt 2.2
+[opname] NOOD beide bestanden gekozen
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/codex/team/rollen-2112/x48-touch-film/opname.py", line 1017, in tik
+    d = next(G)
+  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/codex/team/rollen-2112/x48-touch-film/opname.py", line 971, in gang
+    yield from globals()["s_" + s["doe"]](s)
+  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/codex/team/rollen-2112/x48-touch-film/opname.py", line 710, in s_eis
+    hertekenen()
+    ~~~~~~~~~~^^
+  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/codex/team/rollen-2112/x48-touch-film/opname.py", line 366, in hertekenen
+    for a in v3d()[0].screen.areas:
+             ~~~^^
+  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/codex/team/rollen-2112/x48-touch-film/opname.py", line 177, in v3d
+    raise RuntimeError("geen 3D-venster in beeld")
+RuntimeError: geen 3D-venster in beeld
+[opname] FOUT RuntimeError('geen 3D-venster in beeld') 162 beelden 8.66 per sec, vangnet: [{'t': 5.4, 'wat': "eis 'beide bestanden gekozen' niet gehaald met de muis, zelf gedaan"}]
+onaf, overgeslagen: kies
+shots: menu 3.3 s
+vangnet: [{"t": 5.4, "wat": "eis 'beide bestanden gekozen' niet gehaald met de muis, zelf gedaan"}]
+metingen: {} fout: RuntimeError('geen 3D-venster in beeld')
+##[error]Process completed with exit code 1.
+##[group]Run actions/upload-artifact@v4
+with:
+
+===== montage / Film (laatste 123 van 123 regels) =====
+##[group]Run # alles wat hier gezegd wordt staat ook in film-log.txt in het artefact, ook als er iets omvalt
+# alles wat hier gezegd wordt staat ook in film-log.txt in het artefact, ook als er iets omvalt
+film() (
+  set +e; ok=0; N=make-two-characters-hold-hands; C=""; K=/tmp/klaar
+  [ "$PROEF" = true ] && C=--concept   # kleine renders: nooit onder de echte naam
+  if [ -z "$C" ]; then
+    python3 $MAP/maak_film.py /tmp/beelden $HOU /tmp/film.json && python3 $MAP/montage.py /tmp/film.json $K/contactblad.png --proef alles --werk /tmp/werk || { echo "FOUT: iets ontbreekt of klopt niet, kijkversie"; ok=1; C=--concept; }
+  fi
+  if [ -n "$C" ]; then   # toch een kijkversie maken, met een duidelijke naam
+    N=CONCEPT-niet-plaatsen; python3 $MAP/maak_film.py /tmp/beelden $HOU /tmp/film.json --concept || { echo "FOUT: maak_film.py"; ok=1; }
+    python3 $MAP/montage.py /tmp/film.json $K/contactblad.png --proef alles --werk /tmp/werk --concept || { echo "FOUT: contactblad"; ok=1; }
+  fi
+  cp /tmp/film.json /tmp/beelden/render/*.jpg $K/
+  python3 $MAP/montage.py /tmp/film.json $K/$N.mp4 --werk /tmp/werk $C || { echo "FOUT: montage.py"; ok=1; }
+  python3 $MAP/ja_srt.py $MAP/tekst/ja-ondertitels.txt $K/$N.srt $K/$N.ja.srt --film /tmp/film.json || { echo "FOUT: ja_srt.py"; ok=1; }
+  python3 $MAP/beschrijving.py $K/$N-hoofdstukken.txt /tmp/film.json $K || { echo "FOUT: beschrijving.py"; ok=1; }
+  python3 $MAP/nakijken.py /tmp/beelden $K/$N.mp4 "$PROEF" > $K/nakijken.txt 2>&1 || echo "FOUT: nakijken.py" >> $K/nakijken.txt
+  python3 organisatie/controle/geluid_check.py $K/$N.mp4 >> $K/nakijken.txt 2>&1 || ok=1
+  cat $K/nakijken.txt; grep -q "^FOUT" $K/nakijken.txt && ok=1
+  echo "klaar, uitkomst $ok"; exit $ok
+)
+mkdir -p /tmp/klaar; set +e; film 2>&1 | tee /tmp/klaar/film-log.txt; exit ${PIPESTATUS[0]}
+shell: /usr/bin/bash -e {0}
+env:
+  MAP: organisatie/codex/team/rollen-2112/x48-touch-film
+  G_GLB: organisatie/codex/team/rollen-2112/x31-film/bron/avatar.glb
+  D_GLB: [weggehaald: lange base64-reeks].glb
+  HOU: organisatie/codex/team/rollen-2112/x46-touch-set/houdingen
+  ZIP_SHA: [weggehaald: lange hex-reeks]
+  G_SHA: [weggehaald: lange hex-reeks]
+  D_SHA: [weggehaald: lange hex-reeks]
+  KOKORO_URL: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1
+  KOKORO_ONNX_SHA: [weggehaald: lange hex-reeks]
+  KOKORO_VOICES_SHA: [weggehaald: lange hex-reeks]
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+  KERNEN: 4
+  PROEF: false
+  PYTHONUNBUFFERED: 1
+##[endgroup]
+14 scenes, 420 woorden; handen vasthouden 10 s, knuffel 5 min
+2026-12-25 18:49:27.309758595 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+
+  stem haak: 7.01 s, langste stilte 0.56 s, piek 0.53, klanken op hun plek 94%
+  stem mis: 5.14 s, langste stilte 0.41 s, piek 0.49, klanken op hun plek 100%
+  stem gewoon: 15.41 s, langste stilte 0.62 s, piek 0.64, klanken op hun plek 97%
+  stem installeren: 16.17 s, langste stilte 0.62 s, piek 0.53, klanken op hun plek 99%
+  stem figuren: 19.95 s, langste stilte 0.62 s, piek 0.63, klanken op hun plek 98%
+  stem knop: 10.89 s, langste stilte 0.62 s, piek 0.61, klanken op hun plek 99%
+  stem zoeken: 12.65 s, langste stilte 0.62 s, piek 0.61, klanken op hun plek 95%
+  stem controleren: 8.20 s, langste stilte 0.48 s, piek 0.59, klanken op hun plek 98%
+  stem variatie: 7.85 s, langste stilte 0.47 s, piek 0.56, klanken op hun plek 96%
+  stem aanpassen: 9.60 s, langste stilte 0.62 s, piek 0.53, klanken op hun plek 95%
+  stem meer: 7.62 s, langste stilte 0.43 s, piek 0.54, klanken op hun plek 92%
+  stem eerlijk: 15.35 s, langste stilte 0.49 s, piek 0.65, klanken op hun plek 99%
+  stem grenzen: 10.79 s, langste stilte 0.62 s, piek 0.72, klanken op hun plek 99%
+  stem eind: 8.06 s, langste stilte 0.62 s, piek 0.59, klanken op hun plek 96%
+FOUT: scene figuren, shot 4: beeld ontbreekt: /tmp/beelden/ui/T2/kies.mp4 (gebruik --concept voor een kaartje)
+FOUT: iets ontbreekt of klopt niet, kijkversie
+14 scenes, 420 woorden; handen vasthouden 10 s, knuffel 5 min
+let op: scene figuren, shot 4: beeld ontbreekt, kaartje geplaatst: ui/T2/kies.mp4
+let op: scene figuren, shot 5: beeld ontbreekt, kaartje geplaatst: ui/T2/opzij.mp4
+14 scenes, 174.27 s
+contactblad: /tmp/klaar/contactblad.png
+let op: scene figuren, shot 4: beeld ontbreekt, kaartje geplaatst: ui/T2/kies.mp4
+let op: scene figuren, shot 5: beeld ontbreekt, kaartje geplaatst: ui/T2/opzij.mp4
+14 scenes, 174.27 s
+geluid: -15.1 LUFS, piek -2.0 dBTP (5 s)
+  300/5228 beelden (27 s)
+  600/5228 beelden (29 s)
+  900/5228 beelden (34 s)
+  1200/5228 beelden (41 s)
+  1500/5228 beelden (46 s)
+  1800/5228 beelden (49 s)
+  2100/5228 beelden (54 s)
+  2400/5228 beelden (55 s)
+  2700/5228 beelden (61 s)
+  3000/5228 beelden (71 s)
+  3300/5228 beelden (73 s)
+  3600/5228 beelden (73 s)
+  3900/5228 beelden (86 s)
+  4200/5228 beelden (105 s)
+  4500/5228 beelden (108 s)
+  4800/5228 beelden (109 s)
+  4928/5228 beelden (112 s)
+  5228/5228 beelden (113 s)
+klaar in 116 s: /tmp/klaar/CONCEPT-niet-plaatsen.mp4
+  beeld 174.27 s, 5228 beelden (waarvan 4414 getekend), geluid 174.27 s
+  -15.1 LUFS, piek -1.9 dBTP, 56 ondertitels, 9 hoofdstukken
+55 Japanse ondertitels: CONCEPT-niet-plaatsen.ja.srt
+LET OP te snel om te lezen: 8 (7.2 per s), 11 (7.1 per s), 12 (7.6 per s), 22 (8.0 per s), 24 (7.5 per s), 36 (7.6 per s), 41 (7.1 per s), 46 (8.7 per s), 52 (7.6 per s)
+beschrijving en 2075 bytes
+beschrijving ja 3163 bytes
+T1: metingen {}
+FOUT T2: opname gestopt: RuntimeError('geen 3D-venster in beeld')
+LET OP T2 op 5.4 s: eis 'beide bestanden gekozen' niet gehaald met de muis, zelf gedaan
+T2: metingen {}
+T3: metingen {'seconden': 10, 'melding': 'They touch (10 s)'}
+T4: metingen {'seconden': 8, 'melding': 'They touch (8 s)'}
+T5: metingen {'seconden': 8, 'melding': 'They touch (8 s)'}
+T6: metingen {'seconden': 13, 'melding': 'They touch (13 s)', 'proefdraai': -32.4}
+T7: metingen {}
+goed renders op volle grootte
+goed draai 108 beelden (108 verwacht)
+goed duur 2:54.3 (tussen 1:40 en 3:20)
+  0:00 Two characters holding hands
+  0:14 Why it goes wrong by hand
+  0:30 Install the free add-on
+  0:48 Bring in two characters
+  1:09 Make them hold hands
+  1:35 Check the hands
+  1:53 Change it, or pick another pose
+  2:13 What still goes wrong
+  2:41 Try it on your own two
+goed 9 hoofdstukken (9 verwacht)
+goed resultaat in stem en beeld op 0.6 s (binnen 5)
+Zelf bekijken: contactblad.png, elke LET OP hierboven, de vingers in T4 dichtbij, en de film een keer met geluid.
+GOED: /tmp/klaar/CONCEPT-niet-plaatsen.mp4: gemiddeld -17.2 dB, piek -1.9 dB
+klaar, uitkomst 1
+##[error]Process completed with exit code 1.
