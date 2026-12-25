@@ -67,7 +67,7 @@
 
   // ---- wat op elke dag vanaf dag 3 geldt
   T.altijd = {
-    kansen: k => { if (S.dag < 3 || S.kamer || S.stap[0] === 'n' || RUST[S.stap]?.[0] === 'n2In') return; if (w.vis) k(w.vis, 24, 'vissen', () => { ik.r = 'rechts'; ik.links = false; S.vis = { t: 2 + Math.random() * 4 }; klank.spuug(); }, 2); if (w.ton.weg && !w.hoepel.weg) k(w.hoepel.plek, 24, 'oppakken', () => { if (!ruimte('hoepel')) { klank.fout(); return meld(D.MELD.vol); } w.hoepel.weg = true; w.zak.c = w.zak.half; klank.slok(); erin('hoepel'); }, 8); if (!w.broodje.weg) k(w.broodje.plek, 22, 'oppakken', () => { w.broodje.weg = true; klank.slok(); krijg('brood'); }, 4); },
+    kansen: k => { if (S.dag < 3 || S.kamer || S.stap[0] === 'n' || RUST[S.stap]?.[0] === 'n2In') return; if (w.vis && S.stap[0] !== 'v') k(w.vis, 24, 'vissen', () => { ik.r = 'rechts'; ik.links = false; S.vis = { t: 2 + Math.random() * 4 }; klank.spuug(); }, 2); if (w.ton.weg && !w.hoepel.weg) k(w.hoepel.plek, 24, 'oppakken', () => { if (!ruimte('hoepel')) { klank.fout(); return meld(D.MELD.vol); } w.hoepel.weg = true; w.zak.c = w.zak.half; klank.slok(); erin('hoepel'); }, 8); if (!w.broodje.weg) k(w.broodje.plek, 22, 'oppakken', () => { w.broodje.weg = true; klank.slok(); krijg('brood'); }, 4); },
     toon: (m, id) => { if (id === 'hoepel' && m.id === 'truus') { hoepelpraat(m); return true; } if (id === 'hoepel' && m.id === 'mina') S.hoepel = 'mina'; if (S.stap === 'beslag' && m.id === 'bol' && (id === 'ei' || id === 'honing' || id === 'behang')) { klank.praat('bol'); if (id === 'behang') eruit('behang'); roep(m, id === 'behang' ? L.behang : L.ei, 4); return true; } },
     tik: dt => { vissen(dt); D.manden.tik(dt); if (S.hand) S.hand.t += dt;
       // laat je de hoepel liggen, dan verdwijnt hij onder een zak

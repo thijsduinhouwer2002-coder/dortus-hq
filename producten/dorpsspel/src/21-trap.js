@@ -66,6 +66,7 @@
   { const eigen = {}; const reken = () => { if (!vers) return; vers = false; Object.assign(w, eigen); w.zetUit('heuvel', false); };
     const strook = (x, y) => x > 840 && x < 950 && y < 440;      // daarbuiten is de oude kaart precies gelijk, dus die mag zolang antwoorden
     for (const k of ['vast', 'pad', 'zetUit']) eigen[k] = w[k];
+    { const kern = eigen.vast; w.extra = []; /* wat er maar op sommige dagen staat: w.extra.push((x, y) => dicht) */ eigen.vast = (x, y) => kern(x, y) || w.extra.some(f => f(x, y)); }
     w.zetUit = (...a) => { reken(); return eigen.zetUit(...a); }; w.vast = (x, y) => { if (strook(x, y)) reken(); return eigen.vast(x, y); };
     w.pad = (...a) => { const r = eigen.pad(...a); if (!vers || r && !strook(a[0], a[1]) && !strook(a[2], a[3]) && !r.some(q => strook(...q))) return r; reken(); return eigen.pad(...a); };
     setTimeout(reken, 200); }

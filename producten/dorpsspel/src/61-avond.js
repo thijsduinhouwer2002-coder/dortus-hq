@@ -12,7 +12,7 @@
   const SLAAPZIN = ['Elf spijkers. Nee. Twaalf...', 'Scheef, Bol. Alles scheef...', 'Laat maar staan. Het houdt...'];
 
   // ---- per avond een ding. als: wanneer, plek: waar je staat, tip: wat er in het boekje staat zolang je het niet gedaan hebt
-  const laat = () => S.tijd > 1140 && S.stap[0] !== 'n' && !S.kamer, dag = () => /^w(?!4slaap)/.test(S.stap) ? 0 : M.vdag(), gedaan = () => S.avond ||= {};
+  const laat = () => S.tijd > 1140 && S.stap[0] !== 'n' && !S.kamer, dag = () => /^(w(?!4slaap)|v\d)/.test(S.stap) ? 0 : M.vdag(), gedaan = () => S.avond ||= {};
   const RAAM = (dag0, als, raam, plek, wieken, regels, tip) => ({ id: 'raam' + dag0 + wieken, als: () => laat() && dag() === dag0 && als(), raam, plek: { x: plek[0], y: plek[1], hoog: plek[1] - raam[1] + 14 }, wieken, regels, tip });
   const RAMEN = [
     RAAM(1, () => S.stap === 'avond1', [226, 524], [226, 562], 'mina', ['Slaapt hij nu onder de vloer van Sjaan?', 'Daar slaapt hij altijd, Mina.', 'Maar nu mag hij niet naar boven.', 'Ogen dicht.'], 'Bij Kaat staat een raam op een kier.'),

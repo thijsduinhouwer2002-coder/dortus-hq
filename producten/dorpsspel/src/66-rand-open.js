@@ -10,7 +10,7 @@
   const daar = () => RANDEN.includes(S.oord) && !!S.randopen?.[S.oord] && vroeg();
 
   // ---- mag Gloop nu weg? Niet in de nacht, niet in de avond, en niet als er iets loopt waar hij bij hoort
-  const AVOND = /^(w1(vavond|avond|hol)|w2(sjaan|slaap)|w3(raam|wachten)|w4(rust|schaduw|avond|slaap)|v2avond)$/, SAMEN = /^(w1(grot|dorp|plein|kring|mee|vuur|haak)|w2(mee|kippen|eieren|kolen|mina|soep|thuis)|w3plek|v2ochtend)$/;
+  const AVOND = /^(w1(vavond|avond|hol)|w2(sjaan|slaap)|w3(raam|wachten)|w4(rust|schaduw|avond|slaap)|v[23]avond)$/, SAMEN = /^(w1(grot|dorp|plein|kring|mee|vuur|haak)|w2(mee|kippen|eieren|kolen|mina|soep|thuis)|w3plek|v[23]ochtend)$/;
   const bezig = () => SAMEN.test(S.stap) || !!S.mee || S.rustig > 0 || !!S.film || !!S.zit || !!D.hoortNu?.() || !!D.werk?.nu?.() || !!D.w1rond?.bezig?.() || !!D.w1hulp?.isfilm?.() || D.doel()?.[4] === 'leeg';
   const waarom = () => S.stap[0] === 'n' ? 'Niet nu. Het is nacht.' : AVOND.test(S.stap) ? 'Morgen weer. Het wordt donker.' : bezig() ? 'Straks. Eerst dit.' : null;
   // net voor de rand blijven staan
