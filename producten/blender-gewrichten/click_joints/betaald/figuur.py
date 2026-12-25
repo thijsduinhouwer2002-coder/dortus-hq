@@ -284,7 +284,7 @@ def teken_boven(layout, context):
     ob = context.active_object
     if ob is None or ob.type != "MESH":
         return
-    from . import rig
+    from . import rig, snede_vooraf
     arm = rig.zoek_armature(ob)
     if arm is None:
         return
@@ -294,6 +294,10 @@ def teken_boven(layout, context):
     kol.scale_y = 1.6
     kol.operator(rig.CLICK_JOINTS_OT_figuur_uit_rig.bl_idname, icon="ARMATURE_DATA").meer = False
     vak.operator(rig.CLICK_JOINTS_OT_figuur_uit_rig.bl_idname, text="More bones (ankles too)").meer = True
+    rij = vak.row(align=True)
+    rij.operator(snede_vooraf.CLICK_JOINTS_OT_snede_vooraf.bl_idname, icon="HIDE_OFF")
+    if any("cj_vooraf" in o for o in context.scene.objects):
+        rij.operator(snede_vooraf.CLICK_JOINTS_OT_snede_vooraf_weg.bl_idname, text="", icon="X")
 
 
 class CLICK_JOINTS_PT_figuur(bpy.types.Panel):
@@ -344,9 +348,9 @@ class CLICK_JOINTS_PT_figuur(bpy.types.Panel):
 
 
 def register():
-    from . import rig
+    from . import rig, snede_vooraf
     bpy.utils.register_class(CLICK_JOINTS_OT_plaats_preset)
-    for k in rig.KLASSEN:
+    for k in rig.KLASSEN + snede_vooraf.KLASSEN:
         bpy.utils.register_class(k)
     try:
         import os
@@ -370,8 +374,8 @@ def unregister():
         from bpy.utils import previews
         previews.remove(_iconen[0])
         _iconen[0] = None
-    from . import rig
-    for k in reversed(rig.KLASSEN):
+    from . import rig, snede_vooraf
+    for k in reversed(rig.KLASSEN + snede_vooraf.KLASSEN):
         bpy.utils.unregister_class(k)
     bpy.utils.unregister_class(CLICK_JOINTS_OT_plaats_preset)
 

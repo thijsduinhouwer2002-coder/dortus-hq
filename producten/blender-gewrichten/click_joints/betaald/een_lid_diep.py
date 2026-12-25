@@ -7,6 +7,7 @@ Gevonden op de MakeHuman-mens: beide schouders "blocked" in rechte stand; daarna
 naar ±25.
 """
 import heapq
+import math
 
 import bmesh
 from mathutils import Vector
@@ -20,6 +21,25 @@ from .. import een_lid as _l
 # voren buigt, sneed de wig zo de hele voorkant van romp en hoofd weg (Quaternius Yeti 150 mm: 18 tot 21% van de
 # punten kwijt, y van -38 tot 10 mm, GEZIEN). rig.py zet dit alleen aan voor de gedraaide plekken.
 ALTIJD_H = [False]
+# Proef 23 dec (kogel_schuin.py): (punt, richting) in wereldmaat, of None. Het omhulsel blijft dan aan de kant waar
+# richting heen wijst. Twee schuine heupen liggen vlak naast elkaar; zonder deze grens sneed de tweede heup de steel van
+# de eerste door (GEZIEN, MakeHuman-man 200 mm).
+HELFT = [None]
+# Proef 24 dec (kogel_schuin.py): (straal, reik) van de spleet, of None. Het omhulsel bevat dan ook de hele spleet aan de
+# rompkant: een schijf met die straal en die hoogte, of een halve bol als reik None is. Zonder dit hield het omhulsel
+# eerder op dan de spleet en bleven er scherpe punten in de romp staan (GEZIEN, MakeHuman 200 mm en Mixamo X Bot).
+BOL = [None]
+
+
+def _spleet_punten(straal, reik, kant):
+    """Punten om 0 aan de kant kant (1 of -1) van het vlak z = 0: een schijf van hoogte reik, of een halve bol."""
+    if reik is not None:
+        ringen = [(straal, 0.0), (straal, reik)]
+    else:
+        ringen = [(straal * math.cos(0.5 * math.pi * i / 8), straal * math.sin(0.5 * math.pi * i / 8)) for i in range(8)]
+        ringen.append((0.0, straal))
+    return [Vector((r * math.cos(2 * math.pi * j / 48), r * math.sin(2 * math.pi * j / 48), kant * z))
+            for r, z in ringen for j in range(48 if r else 1)]
 
 
 def bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp):
@@ -153,6 +173,8 @@ def bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp):
     m = max(marge, 0.04 * rl)
     hb = bmesh.new()
     nieuw = [hb.verts.new(bm.verts[i].co) for i in punten]
+    if BOL[0] is not None:
+        nieuw += [hb.verts.new(midden + p) for p in _spleet_punten(*BOL[0], -1 if andere_kant == "A" else 1)]
     h_uit = bmesh.ops.convex_hull(hb, input=nieuw)
     weg = [v for v in h_uit["geom_interior"] + h_uit["geom_unused"] if isinstance(v, bmesh.types.BMVert)]
     bmesh.ops.delete(hb, geom=list(set(weg)), context="VERTS")
@@ -161,6 +183,17 @@ def bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp):
     for v in hb.verts:
         v.co += v.normal * m
     hb.normal_update()
+    if HELFT[0] is not None:
+        punt, richting = HELFT[0]
+        inv = frame.inverted()
+        randen = bmesh.ops.bisect_plane(hb, geom=hb.verts[:] + hb.edges[:] + hb.faces[:], plane_co=inv @ punt,
+                                        plane_no=inv.to_3x3() @ richting, clear_inner=True)["geom_cut"]
+        randen = [e for e in randen if isinstance(e, bmesh.types.BMEdge)]
+        if randen:
+            bmesh.ops.holes_fill(hb, edges=randen, sides=0)
+            bmesh.ops.triangulate(hb, faces=[f for f in hb.faces if len(f.verts) > 3])
+            bmesh.ops.recalc_face_normals(hb, faces=hb.faces[:])
+        hb.normal_update()
     # Het lid zelf: zijn vlakken, het gat bij het snijvlak dicht, `m` naar buiten.
     lb = bmesh.new()
     kaart = {}
