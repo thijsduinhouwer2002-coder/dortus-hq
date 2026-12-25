@@ -13,7 +13,7 @@ import json
 import math
 
 import bpy
-from bpy.props import EnumProperty
+from bpy.props import BoolProperty, EnumProperty
 
 
 # (sleutel, naam in het paneel, soort, stand van het scharnier of None); icoon: iconen/<sleutel>.png
@@ -268,12 +268,24 @@ class CLICK_JOINTS_OT_plaats_preset(bpy.types.Operator):
     bl_options = {"REGISTER", "UNDO"}
 
     deel: EnumProperty(name="Body part", items=KEUZES, default="KNEE")
+    # 25 dec: via de knop (invoke) staat de cursor op het deel zoals het in beeld staat (Exploded view, Bend); scripts en
+    # Figure from rig geven de echte plek. Voor 1.2.31 kwam een tweede scharnier ruim 20 mm naast de cursor, met Good fit.
+    in_beeld: BoolProperty(default=False, options={"HIDDEN", "SKIP_SAVE"})
 
     @classmethod
     def poll(cls, context):
         return context.active_object is not None and context.active_object.type == "MESH"
 
+    def invoke(self, context, _event):
+        self.in_beeld = True
+        return self.execute(context)
+
     def execute(self, context):
+        from ..gewricht import in_echt
+        with in_echt(context, self.in_beeld):
+            return self._plaats(context)
+
+    def _plaats(self, context):
         from .. import los_stuk as nakijken
         from . import benen_vast, kogel_huid
         bron = context.active_object

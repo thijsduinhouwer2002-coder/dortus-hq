@@ -38,6 +38,19 @@ def naar_echt(context, ob):
     return uit_elkaar.echte_matrix(ob) @ ob.matrix_world.inverted_safe()
 
 
+@contextlib.contextmanager
+def in_echt(context, aan):
+    """Zolang dit loopt rekenen cursor en kijkrichting terug van beeld naar echte plek (alleen als aan). Genest, zoals een
+    figuurknop die Place joint aanroept: de buitenste telt."""
+    oud = NAAR_ECHT[0]
+    if aan and oud is None:
+        NAAR_ECHT[0] = naar_echt(context, context.active_object)
+    try:
+        yield
+    finally:
+        NAAR_ECHT[0] = oud
+
+
 def recht(richting):
     """Richting uit het beeld, meegedraaid naar de echte stand."""
     return richting if NAAR_ECHT[0] is None else (NAAR_ECHT[0].to_3x3() @ richting).normalized()
@@ -397,11 +410,8 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
         return self.execute(context)
 
     def execute(self, context):
-        NAAR_ECHT[0] = naar_echt(context, context.active_object) if self.in_beeld else None
-        try:
+        with in_echt(context, self.in_beeld):
             return self._met_voortgang(context)
-        finally:
-            NAAR_ECHT[0] = None
 
     def _met_voortgang(self, context):
         # Mixamo-proef 10 dec (punt 5): op 234.000 vlakken duurt Place joint minuten. Blender toont de voortgang als
