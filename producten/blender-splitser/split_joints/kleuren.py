@@ -6,7 +6,7 @@ CHECK: green, orange or red from the check (controle.py), pins in green.
 The color sits on a material of the piece mesh and on the object color, so it shows in Solid view with
 Material and with Object color. The status (sj_status) and the export do not change.
 The pure logic (verdeel, lineair) does not need bpy, so test_logica.py can test it."""
-
+import json
 # Brand colors of Click Cuts first (merk/LEESMIJ.md: coral, cobalt, lilac), then bright colors that differ
 # clearly from each other and from the gold of the pins: every pair at least 29 apart in CIELAB (keuring
 # 23 nov K1: the old red, green and purple were 14 to 17 from coral, teal and lilac). sRGB hex.
@@ -93,6 +93,10 @@ def zet(scene):
         for j in range(i):
             if tuple(stukken[j].get("sj_cel", ())) == cellen[i] and "sj_cel" in o:
                 extra.add((i, j))
+    # a part that goes on past a cut has neighbors outside its own cell (brokken.py): the pairs of the split
+    for a, b in json.loads(scene.get("sj_buren", "[]")):
+        if a in nr and b in nr:
+            extra.add((nr[a], nr[b]))
     for o, k in zip(stukken, verdeel(cellen, extra=extra)):
         kleur = lineair(PALET[k])
         _geef(o, _materiaal(NAAM.format(int(o["sj_stuk"])), kleur), kleur)

@@ -90,8 +90,31 @@ class Plaatser:
             self.gaten.setdefault(ijk, []).append((punt - n * diepte, punt + n * diepte, r_gat))
 
 
-def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan):
-    """cellen: ijk -> (mn, mx) mm. nummers: ijk -> piece number (only cells with a piece).
+def _per_paar(us, vs, binnen, kl, van, ijk_p, ijk_q, as_, c, punt3):
+    """(key p, key q, labels, islands) per pair of parts on this face. Without van: the two cells."""
+    lab, n_eil = doorsnede.eilanden(binnen)
+    if van is None:
+        return [(ijk_p, ijk_q, lab, n_eil)]
+    paren = {}
+    for e in range(1, n_eil + 1):
+        i, j = np.unravel_index(int(np.argmax(np.where(lab == e, kl, -1.0))), lab.shape)
+        punt = punt3(float(us[j]), float(vs[i]))
+        sl_p, sl_q = van(ijk_p, as_, c, punt), van(ijk_q, as_, c, punt)
+        if sl_p is not None and sl_q is not None and sl_p != sl_q:
+            paren.setdefault((sl_p, sl_q), []).append(e)
+    uit = []
+    for (sl_p, sl_q), eil in sorted(paren.items()):
+        nieuw = np.zeros_like(lab)
+        for k, e in enumerate(eil):
+            nieuw[lab == e] = k + 1
+        uit.append((sl_p, sl_q, nieuw, len(eil)))
+    return uit
+
+
+def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan, van=None):
+    """cellen: ijk -> (mn, mx) mm. nummers: key -> piece number; the key is the cell ijk, unless van is given:
+    van(ijk, axis, position, point) -> key of the part that has this point on its cut face (brokken.py). Then one
+    face between two cells can belong to several pairs of parts, and to no pair where a part goes on past the cut.
     Returns (gaten per ijk, labels per ijk, pennen [(d, vorm, count)] with vorm "rond" or "D", meldingen)."""
     pl = Plaatser(punten, driehoeken, opties)
     gaten, labels, meldingen, pennen = {}, {}, [], {}
@@ -106,11 +129,11 @@ def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan):
             if len(segs) == 0:
                 continue
             smin, smax = segs.reshape(-1, 2).min(axis=0), segs.reshape(-1, 2).max(axis=0)
-            for ijk_p in sorted(nummers):
+            for ijk_p in sorted(cellen):
                 if ijk_p[as_] != t - 1:
                     continue
                 ijk_q = tuple(t if i == as_ else ijk_p[i] for i in range(3))
-                if ijk_q not in nummers:
+                if ijk_q not in cellen:
                     continue
                 mn_p, mx_p = cellen[ijk_p]
                 mn_q, mx_q = cellen[ijk_q]
@@ -123,9 +146,6 @@ def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan):
                     continue
                 # the cell edges inside the plane are cut faces too: keep the pins away from them
                 kl = doorsnede.klaring(us, vs, binnen)
-                lab, n_eil = doorsnede.eilanden(binnen)
-                np_, nq = nummers[ijk_p], nummers[ijk_q]
-                naam = vt("Cut {}-{}", np_, nq)
                 dik = min(c - mn_p[as_], mx_q[as_] - c)
 
                 def punt3(u_, v_):
@@ -133,59 +153,64 @@ def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan):
                     p[as_], p[ua], p[va] = c, u_, v_
                     return Vector(p)
 
-                def toets(u_, v_, r_gat):
-                    if dik < diepte + opties["wand"]:
-                        return False
-                    return pl.toets(punt3(u_, v_), as_, r_gat, diepte, (ijk_p, ijk_q))
+                for sl_p, sl_q, lab, n_eil in _per_paar(us, vs, binnen, kl, van, ijk_p, ijk_q, as_, c, punt3):
+                    np_, nq = nummers[sl_p], nummers[sl_q]
+                    naam = vt("Cut {}-{}", np_, nq)
 
-                tekst_p, tekst_q = verbinders.label_tekst(np_, nq), verbinders.label_tekst(nq, np_)
-                uitslag = verbinders.plan_vlak(us, vs, binnen, kl, lab, n_eil, opties, toets, tekst_p)
-                if opties.get("naven") and soort == "pen":  # thin wall: pins in inner bosses (binnenblok.py), not magnets or rods
-                    from . import binnenblok  # here, not on top: Pin Cut shares this file and has no binnenblok.py
-                    binnenblok.vul_aan(pl, uitslag, us, vs, lab, kl, punt3, as_, rect, dik, diepte, opties,
-                                       (ijk_p, ijk_q), naam)
-                for eil in uitslag:
-                    naaf_van = {(round(q[ua], 6), round(q[va], 6)): (rb, lb) for q, rb, lb in eil.get("naven", ())}
-                    for (u_, v_, d) in eil["pennen"]:
-                        r_gat = d / 2.0 + opties["speling"]
-                        p3 = punt3(u_, v_)
-                        naaf = naaf_van.get((round(u_, 6), round(v_, 6)))
-                        if naaf is None:  # a boss is in pl already, with its own radius
-                            pl.voeg_toe(p3, as_, r_gat, diepte, (ijk_p, ijk_q))
-                        gat = {"p": list(p3), "as": as_, "r_gat": r_gat, "diepte": diepte, "pen_d": d,
-                               "snede": c}
-                        if naaf is not None:
-                            gat["naaf"] = [naaf[0], naaf[1]]
-                        if soort in ("magneet", "staaf"):
-                            gat["soort"], gat[soort] = soort, opties[soort]
-                        vorm = "D" if eil.get("d_pen") else "rond"
-                        if vorm == "D":  # one hole shape through both pieces: the flat lines up by itself
-                            gat["vorm"], gat["vlak_as"] = "D", ua
-                            gat["vlak"] = verbinders.d_vlak_gat(d, opties["speling"])
-                        gaten.setdefault(ijk_p, []).append(dict(gat, teken=1, buur=nq))
-                        gaten.setdefault(ijk_q, []).append(dict(gat, teken=-1, buur=np_))
-                        if soort == "pen":  # magnets and rods are bought, not printed: no pin plate
-                            pennen[(d, vorm)] = pennen.get((d, vorm), 0) + 1
-                    if eil["melding"]:
-                        if eil.get("naven"):
-                            meldingen.append(eil["melding"])
-                        elif dik < diepte + opties["wand"]:
-                            wat = vt({"magneet": "a magnet", "staaf": "a rod"}.get(soort, "a pin"))
-                            meldingen.append(vt("{}: piece only {:.1f} mm thick here, {} needs {:.1f} mm. Glue this joint", naam, dik, wat, diepte + opties['wand']))
-                        else:
-                            meldingen.append(vt("{}: {}", naam, eil['melding']))
-                    if label_aan and eil["label"]:
-                        u_, v_, hh, d2 = eil["label"]
-                        p3 = list(punt3(u_, v_))
-                        richting = None
-                        if d2 is not None:
-                            r3 = [0.0, 0.0, 0.0]
-                            r3[ua], r3[va] = d2
-                            richting = r3
-                        breed = verbinders.label_maat(max(tekst_p, tekst_q, key=len), hh)[0]
-                        for ijk, tk, tt in ((ijk_p, 1, tekst_p), (ijk_q, -1, tekst_q)):
-                            labels.setdefault(ijk, []).append({"tekst": tt, "p": p3, "as": as_, "teken": tk, "h": hh,
-                                                               "richting": richting, "breed": breed})
-                    elif label_aan and eil["oppervlak"] > 4.0:
-                        meldingen.append(vt("{}: no room for the number on a part of this face", naam))
+                    def toets(u_, v_, r_gat):
+                        if dik < diepte + opties["wand"]:
+                            return False
+                        return pl.toets(punt3(u_, v_), as_, r_gat, diepte, (ijk_p, ijk_q))
+
+                    tekst_p, tekst_q = verbinders.label_tekst(np_, nq), verbinders.label_tekst(nq, np_)
+                    uitslag = verbinders.plan_vlak(us, vs, lab > 0, kl, lab, n_eil, opties, toets, tekst_p)
+                    # thin wall: pins in inner bosses (binnenblok.py), not magnets or rods
+                    if opties.get("naven") and soort == "pen":
+                        from . import binnenblok  # here, not on top: Pin Cut shares this file and has no binnenblok.py
+                        binnenblok.vul_aan(pl, uitslag, us, vs, lab, kl, punt3, as_, rect, dik, diepte, opties,
+                                           (ijk_p, ijk_q), naam)
+                    for eil in uitslag:
+                        naaf_van = {(round(q[ua], 6), round(q[va], 6)): (rb, lb) for q, rb, lb in eil.get("naven", ())}
+                        for (u_, v_, d) in eil["pennen"]:
+                            r_gat = d / 2.0 + opties["speling"]
+                            p3 = punt3(u_, v_)
+                            naaf = naaf_van.get((round(u_, 6), round(v_, 6)))
+                            if naaf is None:  # a boss is in pl already, with its own radius
+                                pl.voeg_toe(p3, as_, r_gat, diepte, (ijk_p, ijk_q))
+                            gat = {"p": list(p3), "as": as_, "r_gat": r_gat, "diepte": diepte, "pen_d": d,
+                                   "snede": c}
+                            if naaf is not None:
+                                gat["naaf"] = [naaf[0], naaf[1]]
+                            if soort in ("magneet", "staaf"):
+                                gat["soort"], gat[soort] = soort, opties[soort]
+                            vorm = "D" if eil.get("d_pen") else "rond"
+                            if vorm == "D":  # one hole shape through both pieces: the flat lines up by itself
+                                gat["vorm"], gat["vlak_as"] = "D", ua
+                                gat["vlak"] = verbinders.d_vlak_gat(d, opties["speling"])
+                            gaten.setdefault(sl_p, []).append(dict(gat, teken=1, buur=nq))
+                            gaten.setdefault(sl_q, []).append(dict(gat, teken=-1, buur=np_))
+                            if soort == "pen":  # magnets and rods are bought, not printed: no pin plate
+                                pennen[(d, vorm)] = pennen.get((d, vorm), 0) + 1
+                        if eil["melding"]:
+                            if eil.get("naven"):
+                                meldingen.append(eil["melding"])
+                            elif dik < diepte + opties["wand"]:
+                                wat = vt({"magneet": "a magnet", "staaf": "a rod"}.get(soort, "a pin"))
+                                meldingen.append(vt("{}: piece only {:.1f} mm thick here, {} needs {:.1f} mm. Glue this joint", naam, dik, wat, diepte + opties['wand']))
+                            else:
+                                meldingen.append(vt("{}: {}", naam, eil['melding']))
+                        if label_aan and eil["label"]:
+                            u_, v_, hh, d2 = eil["label"]
+                            p3 = list(punt3(u_, v_))
+                            richting = None
+                            if d2 is not None:
+                                r3 = [0.0, 0.0, 0.0]
+                                r3[ua], r3[va] = d2
+                                richting = r3
+                            breed = verbinders.label_maat(max(tekst_p, tekst_q, key=len), hh)[0]
+                            for sl, tk, tt in ((sl_p, 1, tekst_p), (sl_q, -1, tekst_q)):
+                                labels.setdefault(sl, []).append({"tekst": tt, "p": p3, "as": as_, "teken": tk, "h": hh,
+                                                                   "richting": richting, "breed": breed})
+                        elif label_aan and eil["oppervlak"] > 4.0:
+                            meldingen.append(vt("{}: no room for the number on a part of this face", naam))
     return gaten, labels, [(d, vorm, n) for (d, vorm), n in sorted(pennen.items())], meldingen

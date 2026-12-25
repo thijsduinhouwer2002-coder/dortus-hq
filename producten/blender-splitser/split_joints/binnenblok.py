@@ -246,11 +246,45 @@ def met_naven(ob, naven, u, hulp, solver):
     return uit, 0
 
 
+def plak_erbij(ruw, delen, gaten, u, hulp, solver):
+    """Bosses on parts that are not one whole cell (brokken.py; delen: their keys): add this part's own half of
+    each boss, up to the cut plane, to the raw part. Returns the number of bad edges (0: all good)."""
+    import bmesh
+    import bpy
+    from . import vormen
+    from .gesloten import foute_randen
+    from .splitsen import verschil, weg
+    for sleutel in delen:
+        bm = bmesh.new()
+        for g in gaten.get(sleutel, ()):
+            if g.get("naaf"):
+                rb, lb = g["naaf"]
+                p = [x - g["teken"] * lb / 2.0 * (a == g["as"]) for a, x in enumerate(g["p"])]
+                vormen.gat_bmesh(bm, p, g["as"], rb, lb / 2.0, u)
+        if not bm.verts:
+            bm.free()
+            continue
+        me = bpy.data.meshes.new("sj_naven")
+        bm.to_mesh(me)
+        bm.free()
+        naaf = bpy.data.objects.new("sj_naven", me)
+        hulp.objects.link(naaf)
+        uit, _telling = verschil(ruw[sleutel], naaf, solver, "sj_ruw", hulp, u, actie="UNION")
+        weg(naaf)
+        fout = foute_randen(uit.data)
+        if fout:
+            return fout
+        uit["sj_fout"] = [0, 0]
+        weg(ruw[sleutel])
+        ruw[sleutel] = uit
+    return 0
+
+
 def snij_opnieuw(model, ruw, cellen, gaten, n_ijk, u, hulp, solver):
     """Cut the cells that hold a boss again, now from the model with its bosses (same cell box as before)."""
     from .gesloten import foute_randen
     from .splitsen import bak, boolean, cel_doos, herstel, weg
-    for ijk in [k for k in ruw if any(g.get("naaf") for g in gaten.get(k, ()))]:
+    for ijk in [k for k in cellen if k in ruw and any(g.get("naaf") for g in gaten.get(k, ()))]:
         doos, kopie = cel_doos(ijk, cellen[ijk], n_ijk, u, hulp), bak(model, "sj_kopie", hulp)
         boolean(kopie, doos, "INTERSECT", solver)
         weg(ruw[ijk])

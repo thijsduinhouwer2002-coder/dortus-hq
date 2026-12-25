@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modellen  # noqa: E402
 import toetsen_bedden  # noqa: E402
 import toetsen_beoordeel  # noqa: E402
+import toetsen_brokken  # noqa: E402
 import toetsen_clip  # noqa: E402
 import toetsen_dpen  # noqa: E402
 import toetsen_extra  # noqa: E402
@@ -29,8 +30,8 @@ import toetsen_staaf  # noqa: E402
 import toetsen_web  # noqa: E402
 import toetsen_passing  # noqa: E402
 import toetsen_vrij  # noqa: E402
-from hulp import (SCHAAL, bestaat, dicht, fouten, gat_maten, gat_vlak, gaten, label_punten, labels, lees_3mf,  # noqa: E402
-                  lees_stl, log, maat, past, pen_objecten, pen_vormen, pennen, raakvlak, stap, stukken)
+from hulp import (SCHAAL, bestaat, buren_gemeten, dicht, fouten, gat_maten, gat_vlak, gaten, label_punten, labels, lees_3mf,  # noqa: E402
+                  lees_stl, log, losse_brokken, maat, past, pen_objecten, pen_vormen, pennen, stap, stukken)
 
 args = sys.argv[sys.argv.index("--") + 1:]
 zip_pad, vaas_pad, schedel_pad, uitmap = args[0], args[1], args[2], args[3]
@@ -107,10 +108,15 @@ def toets_stukken(naam, verwacht_pennen=True):
     # numbers: one on every cut face the piece shares with a neighbor (keuring M3), each really engraved
     for ob in lijst:
         lbs = labels(ob)
-        buren = verwachte_buren(ob, lijst)
+        buren = buren_gemeten(ob, lijst)
         kreeg = {int(lb["tekst"].rstrip(".").split("-")[1]) for lb in lbs}
-        stap(f"{naam} stuk {ob['sj_stuk']}: een nummer op elk snijvlak met een buur", kreeg == buren and len(buren) > 0,
-             f"buren {sorted(buren)}, nummers {[lb['tekst'] for lb in lbs]}")
+        # a seam too slim for a number (2 mm wide at the teeth of the skull) must be in the notes instead
+        nr = int(ob["sj_stuk"])
+        gemeld = {b for b in buren - kreeg if any(f"Cut {min(nr, b)}-{max(nr, b)}: no room for the number" in m or
+                                                  f"Cut {max(nr, b)}-{min(nr, b)}: no room for the number" in m
+                                                  for m in meldingen.split("\n"))}
+        stap(f"{naam} stuk {ob['sj_stuk']}: een nummer op elk snijvlak met een buur, of een melding", kreeg | gemeld == buren
+             and len(kreeg) > 0, f"buren {sorted(buren)}, nummers {[lb['tekst'] for lb in lbs]}, gemeld {sorted(gemeld)}")
         for lb in lbs:
             stap(f"{naam} stuk {ob['sj_stuk']}: nummer {lb['tekst']} begint met het eigen nummer",
                  lb["tekst"].split("-")[0] == str(ob["sj_stuk"]))
@@ -120,28 +126,10 @@ def toets_stukken(naam, verwacht_pennen=True):
     for ob in lijst:
         nr = int(ob["sj_stuk"])
         if nr >= 2:
-            buren = verwachte_buren(ob, lijst)
+            buren = buren_gemeten(ob, lijst)
             stap(f"{naam} stuk {nr}: past op een deel met een lager nummer (bouwvolgorde)", any(b < nr for b in buren),
                  f"buren {sorted(buren)}")
     return lijst
-
-
-def verwachte_buren(ob, lijst):
-    """Numbers of the pieces next to ob (cell one step away along one axis) that really touch it: both
-    have faces in the shared plane. Measured on the meshes, not from the add-on's labels."""
-    uit = set()
-    cel = list(ob["sj_cel"])
-    for o in lijst:
-        c2 = list(o["sj_cel"])
-        verschil = [c2[i] - cel[i] for i in range(3)]
-        if sorted(abs(d) for d in verschil) != [0, 0, 1]:
-            continue
-        a = next(i for i in range(3) if verschil[i])
-        laag = ob if verschil[a] > 0 else o
-        c = max(v.co[a] for v in laag.data.vertices) * SCHAAL[0]
-        if raakvlak(ob, a, c) and raakvlak(o, a, c):
-            uit.add(int(o["sj_stuk"]))
-    return uit
 
 
 def stl_driehoeken(pad):
@@ -286,7 +274,15 @@ def model(naam, ob):
     log(f"{naam}: split {r} in {bpy.context.scene.get('sj_duur_s')} s, solver "
         f"{stukken()[0].get('sj_solver') if stukken() else '-'}")
     lijst = toets_stukken(naam)
-    stap(f"{naam}: aantal stukken gelijk aan het plan", len(lijst) == plan.get("stukken"), f"{len(lijst)} / {plan.get('stukken')}")
+    # 25 dec 2026: a number is one solid part (brokken.py), no longer always one cell of the plan. So measure that,
+    # and that the parts together still are the whole model (holes and numbers take a little).
+    stap(f"{naam}: er kwam een plan", plan.get("stukken", 0) > 1, f"{len(lijst)} stukken, plan {plan.get('stukken')}")
+    in_model = len(losse_brokken(ob))
+    for st in lijst:
+        los = losse_brokken(st)
+        stap(f"{naam} stuk {st['sj_stuk']}: een heel deel, geen losse brokken", len(los) <= in_model, f"{[round(v) for v in los]}")
+    heel, samen = dicht(ob)[2], sum(dicht(st)[2] for st in lijst)
+    stap(f"{naam}: de stukken samen zijn het hele model", 0.97 * heel < samen <= 1.0005 * heel, f"{samen / heel:.4f}")
     toets_export(naam, lijst)
     toetsen_kleur.toets(naam)
     return lijst
@@ -316,7 +312,8 @@ def main():
                     ("klik", lambda: toetsen_klik.alles(uitmap)), ("hulp", lambda: toetsen_hulp.alles(uitmap)), ("video", lambda: toetsen_hulp.video(uitmap)), ("magneet", lambda: toetsen_magneet.alles(uitmap)), ("staaf", lambda: toetsen_staaf.alles(uitmap)), ("dpen", lambda: toetsen_dpen.alles(uitmap)),
                     ("menu", lambda: toetsen_menu.alles(uitmap)), ("beoordeel", lambda: toetsen_beoordeel.alles(uitmap)),
                     ("clip", lambda: toetsen_clip.alles(uitmap)), ("bedden", lambda: toetsen_bedden.alles(uitmap)),
-                    ("web", lambda: toetsen_web.alles(uitmap)), ("naven", lambda: toetsen_naven.alles(uitmap))):
+                    ("web", lambda: toetsen_web.alles(uitmap)), ("naven", lambda: toetsen_naven.alles(uitmap)),
+                    ("brokken", lambda: toetsen_brokken.alles(uitmap))):
         try:
             f()
         except Exception:

@@ -131,6 +131,13 @@ JA = {
     "Disc magnet {:g} mm across, {:g} mm thick": "円形マグネット 直径 {:g} mm、厚さ {:g} mm",
     "Pin diameter (mm)": "ピンの直径（mm）",
     "Diameter of the pins. Holes get the clearance on top": "ピンの直径。穴にはクリアランスが加わります",
+    "Clean cuts": "きれいな切断位置",
+    "Move the planned cuts to a better spot where the bed leaves room: narrow places, short seams and as few loose chunks as possible. Off: cuts at equal distances":
+        "ベッドに余裕があるとき、切断をよりよい位置へ動かします：細い所、短い継ぎ目、離れたかけらをできるだけ少なく。オフ：等間隔で切断",
+    "One solid part per number": "番号ごとに一つのパーツ",
+    "A cut can leave loose chunks, like the tip of an ear. On: such a chunk stays on its neighbor when they fit the bed together, or becomes a part with its own number and pins. Off: loose chunks in one cell share one number":
+        "切断すると、耳の先のような離れたかけらが残ることがあります。オン：隣のパーツと一緒にベッドに収まるならつないだまま、収まらないなら番号とピン付きの別パーツにします。オフ：同じ区画のかけらは同じ番号になります",
+    "Piece {}: has a bit that touches nothing, it was already loose in your model": "パーツ {}：どこにも触れていないかけらがあります。元のモデルで最初から離れていました",
     "Smaller pins on small faces": "小さい面には細いピン",
     "Use a smaller pin (down to 3 mm) where the default does not fit": "標準のピンが入らない所では細いピン（3 mm まで）を使います",
     "Pin length (mm)": "ピンの長さ（mm）",

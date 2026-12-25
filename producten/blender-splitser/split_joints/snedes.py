@@ -77,6 +77,11 @@ def verschoven(scene):
     return oud != json.dumps(handtekening(scene))
 
 
+def eigen_plan(scene):
+    """True when the cuts still are the ones Plan cuts placed: none moved, added or removed by hand."""
+    return scene.get("sj_plan_snedes") == json.dumps(handtekening(scene))
+
+
 def maak_snede(scene, as_, pos_mm, lo, hi):
     """Adds one cut plane, a bit larger than the model."""
     u = eenheid_per_mm(scene)
@@ -186,7 +191,7 @@ class SPLIT_JOINTS_OT_plan(bpy.types.Operator):
         andere = [o for o in context.selected_objects if o is not ob and o.type == "MESH"]
         punten, tri = mesh_mm(ob, scene)
         b = bed(scene)
-        uit = plan.maak(punten, b, tri)
+        uit = plan.maak(punten, b, tri, scene.split_joints.schone_snedes)
         if uit is None:
             self.report({"ERROR"}, "No plan found: the model has no points")
             return {"CANCELLED"}
@@ -201,6 +206,7 @@ class SPLIT_JOINTS_OT_plan(bpy.types.Operator):
         for as_, pos in uit["snedes"]:
             maak_snede(scene, as_, pos, lo, hi)
         scene.split_joints.bron = ob.name
+        scene["sj_plan_snedes"] = json.dumps(handtekening(scene))
         scene["sj_plan"] = {"stukken": uit["stukken"], "n": list(uit["n"]), "cel": list(uit["cel"])}
         for o in context.view_layer.objects:
             if o is not None:

@@ -192,6 +192,73 @@ def raakvlak(ob, as_, c):
     return bool(np.any(alle & (opp * k * k > 0.01)))
 
 
+def vlak_driehoeken(ob, as_, c, kant):
+    """(k, 3, 3) triangles in mm of ob that lie in the plane coordinate[as_] == c and look along kant (+1, -1)."""
+    import numpy as np
+    me = ob.data
+    me.calc_loop_triangles()
+    co = np.empty(len(me.vertices) * 3)
+    me.vertices.foreach_get("co", co)
+    t = np.empty(len(me.loop_triangles) * 3, dtype=np.int64)
+    me.loop_triangles.foreach_get("vertices", t)
+    d = co.reshape(-1, 3)[t.reshape(-1, 3)] * SCHAAL[0]
+    n = np.cross(d[:, 1] - d[:, 0], d[:, 2] - d[:, 0])[:, as_]
+    return d[(np.abs(d[:, :, as_] - c) < 0.003).all(axis=1) & (n * kant > 0.0)]
+
+
+def raak_mm2(a, b, as_, c):
+    """Area (mm2) where piece a (below the plane) and piece b (above it) lie against each other in the plane
+    coordinate[as_] == c. Measured on both meshes: middles of the faces of one that lie in a face of the other."""
+    import numpy as np
+    onder, boven = vlak_driehoeken(a, as_, c, 1.0), vlak_driehoeken(b, as_, c, -1.0)
+    if not len(onder) or not len(boven):
+        return 0.0
+    uit = 0.0
+    for een, ander in ((onder, boven), (boven, onder)):
+        b_ = BVHTree.FromPolygons(ander.reshape(-1, 3).tolist(), np.arange(len(ander) * 3).reshape(-1, 3).tolist())
+        opp = np.linalg.norm(np.cross(een[:, 1] - een[:, 0], een[:, 2] - een[:, 0]), axis=1) / 2.0
+        uit = max(uit, sum(o for m, o in zip(een.mean(axis=1), opp) if b_.find_nearest(Vector(m), 0.02)[0] is not None))
+    return float(uit)
+
+
+def snijvlakken():
+    """(axis, position mm) of the planes the pieces were cut on, from the cut plane objects in the scene."""
+    col = bpy.data.collections.get("Click Cuts cut planes")
+    return [(int(o["sj_as"]), o.location[int(o["sj_as"])] * SCHAAL[0] + 0.0137) for o in (col.objects if col else [])
+            if "sj_as" in o]
+
+
+def buren_gemeten(ob, lijst):
+    """Numbers of the pieces that really lie against ob on a cut plane (over 4 mm2), measured on the meshes. Not
+    from the grid: a part can go on past a cut, and one cell can hold several parts (brokken.py)."""
+    return {int(o["sj_stuk"]) for o in lijst if o is not ob for as_, c in snijvlakken()
+            if raak_mm2(ob, o, as_, c) > 4.0 or raak_mm2(o, ob, as_, c) > 4.0}
+
+
+def losse_brokken(ob, minstens=50.0):
+    """Volumes (mm3) of the separate closed shells of a piece, only those of at least this size."""
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    gezien, uit = set(), []
+    for f0 in bm.faces:
+        if f0 in gezien:
+            continue
+        gezien.add(f0)
+        rij, vol = [f0], 0.0
+        while rij:
+            f = rij.pop()
+            ps = [l.vert.co for l in f.loops]
+            vol += sum(ps[0].dot(ps[i].cross(ps[i + 1])) for i in range(1, len(ps) - 1)) / 6.0
+            for v in f.verts:
+                for g in v.link_faces:
+                    if g not in gezien:
+                        gezien.add(g)
+                        rij.append(g)
+        uit.append(abs(vol) * SCHAAL[0] ** 3)
+    bm.free()
+    return sorted((v for v in uit if v >= minstens), reverse=True)
+
+
 def lees_stl(pad):
     with open(pad, "rb") as f:
         data = f.read()

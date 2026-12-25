@@ -111,12 +111,14 @@ def meter_fout(model):
 
 
 def meter_echt(model):
+    modellen.mm_scene()
+    mm = len(model("mm-suzanne", modellen.suzanne()))
     modellen.meter_scene()
     ob = modellen.suzanne(0.33)
     SCHAAL[0] = 1000.0
     try:
         lijst = model("meter-suzanne", ob)
-        stap("meter echt: 8 stukken zoals in de mm-scene", len(lijst) == 8, str(len(lijst)))
+        stap("meter echt: evenveel stukken als in de mm-scene", len(lijst) == mm > 1, f"{len(lijst)} / {mm}")
     finally:
         SCHAAL[0] = 1.0
 

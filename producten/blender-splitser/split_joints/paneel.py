@@ -136,6 +136,8 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
                 let.operator("split_joints.zet_om_mm", icon="SETTINGS")
             stap.operator("split_joints.maak_gesloten", icon="MOD_REMESH")
             stap.prop(inst, "voxel_mm")
+        stap.prop(inst, "schone_snedes")
+        stap.prop(inst, "hele_delen")
         grote_knop(stap, "split_joints.plan", "Plan cuts", "GRID")
         lijst = snedes.snede_objecten(scene)
         if lijst:
