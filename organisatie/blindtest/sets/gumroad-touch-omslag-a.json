@@ -1,0 +1,24 @@
+{
+ "titel": "Gumroad Click Together, omslag, set a",
+ "rol": "You make characters in Blender (VRoid, Mixamo, anime style) as a hobby. You are browsing free Blender add-ons on Gumroad. The images are small, as in the store. All four are free: 'buy' here means that you download it.",
+ "ons": [
+  {
+   "naam": "omslag high five",
+   "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/organisatie/codex/team/rollen-2112/x61-touch-winkels/beelden/gumroad-omslag-1280x720.jpg"
+  }
+ ],
+ "concurrenten": [
+  {
+   "naam": "Game Rig Tools (Gumroad game_rig_tools)",
+   "url": "https://public-files.gumroad.com/eulyw75y8jd9cyiz9uo08pl4nad9"
+  },
+  {
+   "naam": "Hair Wrangler (Gumroad hairwrangler)",
+   "url": "https://public-files.gumroad.com/tyv3hlsc2xifozyc62seji3ytxh2"
+  },
+  {
+   "naam": "Auto Smear V3 (Gumroad rzrts)",
+   "url": "https://public-files.gumroad.com/44bokekp37ouo38x4ts20gy3kkjl"
+  }
+ ]
+}
