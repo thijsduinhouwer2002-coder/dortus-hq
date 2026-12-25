@@ -13,6 +13,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 from .. import een_lid as _l
+from .benen_vast import bewaak
 
 
 # Pro 1.1 (22 nov, keuring Daan elleboog gedraaid): ook met één lus een omhulsel H, zodat de snede binnen het lid
@@ -205,23 +206,24 @@ def bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp):
 
 
 _oud = [None]
+_bewaakt = bewaak(bereid_diep)  # nooit door beide benen (benen_vast.py)
 
 
 def origineel():
     """De gratis `een_lid.bereid` (zonder dieper omhulsel). Run 28: in Blender 4.2 (alleen de Exact-solver) liet het
     diepe omhulsel bij een scharnier het andere onderbeen kwijtraken (CI run 44066480759, toetsen_een_lid en plaatje 16);
     daar houdt het scharnier de oude vorm, zoals in de groene run 26."""
-    return _oud[0] if _oud[0] is not None else _l.bereid
+    return bewaak(_oud[0]) if _oud[0] is not None else _l.bereid
 
 
 def register():
     if _oud[0] is None:
         _oud[0] = _l.bereid
-        _l.bereid = bereid_diep
+        _l.bereid = _bewaakt
 
 
 def unregister():
     if _oud[0] is not None:
-        if _l.bereid is bereid_diep:
+        if _l.bereid is _bewaakt:
             _l.bereid = _oud[0]
         _oud[0] = None
