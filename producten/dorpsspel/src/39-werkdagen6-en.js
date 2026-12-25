@@ -42,7 +42,7 @@ D.RAAR = {
     na: {
       prul: [['gloop', `${SJ} says you were standing behind her.`], ['prul', 'We were in front.'], ['gloop', 'In front of what?'], ['prul', 'Of the wall.']],
       sjaan: [['gloop', `${PR} says he was in front.`], ['sjaan', 'In front of whom, hon? Do you want to see what he did to my apron?']] } },
-  klop: { dag: 2, a: 'Someone folded my blanket very neatly.', b: 'But they didn\'t knock.', vraag: 'Why not just knock?',
+  klop: { dag: 2, dicht: 'deken.opgelost', a: 'Someone folded my blanket very neatly.', b: 'But they didn\'t knock.', vraag: 'Why not just knock?',
     na: { // Teun hoort hier niet bij: zijn verspreking krijgt geen melding
       sjaan: [['gloop', 'Someone brought my blanket back, but they didn\'t knock.'], ['sjaan', 'Who still knocks around here, hon? Everyone\'s scared of who might open.']],
       kaat: [['gloop', 'Someone brought my blanket back, but they didn\'t knock.'], ['kaat', 'So somebody was at your door, and you didn\'t notice? Do you ever lock it?']] } },

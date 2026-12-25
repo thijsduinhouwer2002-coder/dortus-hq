@@ -16,7 +16,8 @@
   const open1 = () => Object.keys(GEHOORD).find(id => { const g = GEHOORD[id](); return !nu().raar[id] && g.a && g.b && !(id === 'kip' && weet().verteld); });
 
   // ---- praten: eerst waar iemand stond, later vragen naar iets vreemds
-  const naover = id => Object.keys(nu().raar).find(k => R[k]?.na?.[id] && !nu().na[k + '_' + id] && !(k === 'kip' && weet().verteld)), stond = id => !!D.WAAR1[id] && !nu().waar[id];
+  /* weet Gloop het antwoord al ('deken.opgelost'), dan vraagt hij er niet meer naar */ const alweet = q => { if (!q) return false; const [v, k] = q.split('.'); return ['twee', 'drie'].some(d => S.vrij[d]?.weet?.[v]?.[k]); };
+  const naover = id => Object.keys(nu().raar).find(k => R[k]?.na?.[id] && !nu().na[k + '_' + id] && !alweet(R[k].dicht) && !(k === 'kip' && weet().verteld)), stond = id => !!D.WAAR1[id] && !nu().waar[id];
   const spreek = m => { const n = nu(), id = m.id; if (stond(id)) { praat(D.WAAR1[id], () => { n.waar[id] = ++n.t; klank.schrijf?.(); M.meld(D.MELD.boek, 2.5); }); return true; } return false; };
   const spreekna = m => { const k = naover(m.id); if (!k) return false; praat(R[k].na[m.id], () => { nu().na[k + '_' + m.id] = 1; }); return true; };
   const knop = m => !nu() ? '' : stond(m.id) ? 'vragen waar je stond' : naover(m.id) ? D.RAAR_KNOP : '';

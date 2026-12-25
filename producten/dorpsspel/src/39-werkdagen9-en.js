@@ -62,7 +62,7 @@ D.GESPREK.vrij3 = {
   vraagtruus: [HINGE, ['truus', 'No. I have a whole box of hinges.']],
   vraagbol: [HINGE, ['bol', 'No! Is your door okay? Well, no. Of course it isn\'t.']],
   vraagkaat: [HINGE, ['kaat', 'No. My henhouse padlock is gone too. Did you lock your door last night? Does it even lock?']],
-  vraagmina: [HINGE, ['mina', 'No. I would have traded you something for it. Something better than cheese.']],
+  vraagmina: [HINGE, ['mina', 'No. I would have traded you something for it. A frog, probably.']],
   vraagprul: [HINGE, ['prul', `Certainly not. We have people for hinges. Well, we have ${TR}.`]],
   vraagsjaan: [HINGE, ['sjaan', 'Do I look like I take doors apart, hon? With these nails?']],
   vraagteun: [HINGE, ['teun', 'A hinge? No. Did you look on your door?']],
@@ -85,7 +85,7 @@ D.GESPREK.vrij3 = {
   schuur: [['gloop', 'There\'s something behind these crates.']],
   schuurkijk: [['gloop', 'It\'s made of iron. Is it a boot?'], ['gloop', 'Five of these pieces don\'t look like the rest.']],
   // dan D.AANWIJZEN.vaan hieronder. Bij drie goede stukken: bekent, spijkers, scharnier, keuze
-  ivobekent: [['ivo', 'Okay, stop. I took your hinge. And the other four pieces.'], ['ivo', 'I left my breakfast every time, so it wasn\'t stealing. My mom makes the cheese.'], ['gloop', 'Were you going to put it all back?'], ['ivo', `Yes, after ${TR} saw my rooster. It's done now. I just haven't had time to show her.`]],
+  ivobekent: [['ivo', 'Okay, stop. I took your hinge. And the other four pieces.'], ['ivo', 'I left my breakfast every time, so it wasn\'t stealing. My mom makes the cheese.'], ['gloop', 'Were you going to put it all back?'], ['ivo', `Yes. But I want to work for ${TR}, and she says there's no work.`], ['ivo', 'So I made her a rooster, to show her what I can do. I just haven\'t had time to give it to her.']],
   ivospijkers: [['gloop', `Why does ${TR} say there's no work?`], ['ivo', 'Because there isn\'t. She sold eleven nails. That\'s the whole year.'], ['ivo', 'When something breaks, nobody goes to her anymore. They ask you, and you do it for free.'], ['gloop', 'She never told me that.']],
   ivospijkersweet: [['gloop', `Did you know ${TR} only sold eleven nails this year?`], ['ivo', 'Everyone knows. When something breaks, they ask you, and you do it for free.']],
   ivokeuze: [['ivo', 'Here\'s your hinge.'], // de haan zakt scheef
@@ -94,7 +94,7 @@ D.GESPREK.vrij3 = {
       ['Take it all back first.', 1, 'All of it? That\'s four different places. Fine.', 'vaan.terug'],
       ['I won\'t tell anyone.', 1, 'Really? Thanks. I\'ll put everything back soon. I mean, probably.', 'vaan.zwijg']]]],
   truusvaan: [['truus', 'That\'s the chain link from my sign.'], ['ivo', 'I can explain. I mean, probably.'], ['truus', 'It\'s crooked.'], ['ivo', 'It\'s a rooster.'], ['truus', 'It\'s a crooked rooster.'], // ze kijkt lang
-    ['truus', 'Take everything back where you found it. Then come sweep my front step tomorrow. Bring your own lunch.'], ['ivo', 'Is that a yes?'], ['truus', 'It\'s a broom.']],
+    ['truus', 'Put everything back first. Then come sweep my front step tomorrow. Bring your own lunch.'], ['ivo', 'Is that a yes?'], ['truus', 'It\'s a broom.']],
 
   // ---- KLUSSEN
   // bij de smederij, het scheve bord
@@ -119,7 +119,7 @@ D.GESPREK.vrij3 = {
 // Knoppen: `van.deur`, elke plek die je gezien hebt, altijd prul en sjaan, en `weetniet`. Goed: Gloop zegt `zeg`, Ivo `goed`, en daarna `tel` (1 of 2). Bij drie: ivobekent.
 D.AANWIJZEN = {
   vaan: {
-    begin: [['ivo', 'Hey! Don\'t touch that, it\'s not finished!'], ['gloop', 'What is it?'], ['ivo', 'A weather vane. It\'s a rooster, obviously. I made it myself, out of scrap.']],
+    begin: [['ivo', 'Hey! Don\'t touch that!'], ['gloop', 'What is it?'], ['ivo', 'A weather vane. It\'s a rooster, obviously. I made it myself, out of scrap.']],
     vraag: ['gloop', 'This piece isn\'t scrap. It belongs to...'],
     van: { deur: 'Me.', dot: `${DO}.`, hek: 'The graveyard.', bord: `${TR}.`, hok: `${KA}.`, prul: `${PR}.`, sjaan: `${SJ}.` },
     weetniet: ['I don\'t know yet.', 'See? It\'s scrap.'],
