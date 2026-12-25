@@ -1,4 +1,4 @@
-00:01.704  blend            | Writing user preferences: "/tmp/opname-user.YrU8/config/userpref.blend" 
+00:01.871  blend            | Writing user preferences: "/tmp/opname-user.qPob/config/userpref.blend" 
 STATUS Installed "click_together"
 Info: Preferences saved
 Info: Saved as "start.blend"
@@ -6,40 +6,40 @@ Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
 
 Blender quit
 ATTENTION: default value of option vblank_mode overridden by environment.
-00:01.998  blend            | Read blend: "/home/maker/Documents/Duo/start.blend"
-[opname]   0 opname     film 0.00-0.00 echt 0.63
-17:04:25 | INFO: Data are loaded, start creating Blender stuff
-17:04:25 | INFO: Blender create Mesh node Face.baked
-17:04:25 | INFO: Blender create Mesh node Body.baked
-17:04:25 | INFO: Blender create Mesh node Hair001.baked
-17:04:25 | INFO: glTF import finished in 0.26s
-17:04:25 | INFO: Data are loaded, start creating Blender stuff
-17:04:25 | INFO: Blender create Mesh node Face.baked
-17:04:25 | INFO: Blender create Mesh node Body.baked
-17:04:25 | INFO: Blender create Mesh node Hair001.baked
-17:04:26 | INFO: glTF import finished in 0.21s
-[opname]   1 python     film 0.00-0.00 echt 1.2
-Info: They touch (9 s)
-UITSLAG They touch (9 s)
-[opname]   2 python     film 0.00-0.00 echt 18.74
+00:01.417  blend            | Read blend: "/home/maker/Documents/Duo/start.blend"
+[opname]   0 opname     film 0.00-0.00 echt 0.72
+17:37:02 | INFO: Data are loaded, start creating Blender stuff
+17:37:02 | INFO: Blender create Mesh node Face.baked
+17:37:02 | INFO: Blender create Mesh node Body.baked
+17:37:02 | INFO: Blender create Mesh node Hair001.baked
+17:37:02 | INFO: glTF import finished in 0.32s
+17:37:02 | INFO: Data are loaded, start creating Blender stuff
+17:37:02 | INFO: Blender create Mesh node Face.baked
+17:37:02 | INFO: Blender create Mesh node Body.baked
+17:37:02 | INFO: Blender create Mesh node Hair001.baked
+17:37:02 | INFO: glTF import finished in 0.35s
+[opname]   1 python     film 0.00-0.00 echt 1.43
+Info: They touch (13 s)
+UITSLAG They touch (13 s)
+[opname]   2 python     film 0.00-0.00 echt 29.59
 [opname]   3 eis        film 0.00-0.00 echt 0.0
-[opname] meting seconden 9
+[opname] meting seconden 13
 [opname]   4 meet       film 0.00-0.00 echt 0.0
-[opname] meting melding They touch (9 s)
+[opname] meting melding They touch (13 s)
 [opname]   5 meet       film 0.00-0.00 echt 0.0
-[opname]   6 python     film 0.00-0.00 echt 8.03
-[opname]   7 beeld      film 0.00-0.00 echt 1.71
+RUST 0.1 -0.0
+[opname]   6 python     film 0.00-0.00 echt 12.22
+[opname]   7 beeld      film 0.00-0.00 echt 1.74
 [opname]   8 opname     film 0.00-0.00 echt 0.51
 [opname]   9 merk       film 0.00-0.00 echt 0.0
-[opname]  10 wacht      film 0.00-0.20 echt 0.26
-[opname]  11 klik       film 0.20-1.17 echt 2.21
-[opname]  12 klik       film 1.17-2.17 echt 1.41
+[opname]  10 wacht      film 0.00-0.20 echt 0.43
+[opname] klik op {'bot': 'CharacterA/J_Bip_C_Chest'} [708, 518] None
+[opname]  11 klik       film 0.20-1.17 echt 2.39
+[opname] klik op {'bot': 'CharacterB/J_Bip_C_Chest'} [1041, 583] None
+[opname]  12 klik       film 1.17-2.17 echt 1.4
 [opname]  13 toets      film 2.17-2.67 echt 1.07
-[opname]  14 eis        film 2.67-2.67 echt 0.0
-[opname]  15 merk       film 2.67-2.67 echt 0.0
-[opname]  16 wacht      film 2.67-2.77 echt 0.09
 ...
-00:01.704  blend            | Writing user preferences: "/tmp/opname-user.YrU8/config/userpref.blend" 
+00:01.871  blend            | Writing user preferences: "/tmp/opname-user.qPob/config/userpref.blend" 
 STATUS Installed "click_together"
 Info: Preferences saved
 Info: Saved as "start.blend"
@@ -47,64 +47,81 @@ Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
 
 Blender quit
 ATTENTION: default value of option vblank_mode overridden by environment.
-00:01.998  blend            | Read blend: "/home/maker/Documents/Duo/start.blend"
-[opname]   0 opname     film 0.00-0.00 echt 0.63
-17:04:25 | INFO: Data are loaded, start creating Blender stuff
-17:04:25 | INFO: Blender create Mesh node Face.baked
-17:04:25 | INFO: Blender create Mesh node Body.baked
-17:04:25 | INFO: Blender create Mesh node Hair001.baked
-17:04:25 | INFO: glTF import finished in 0.26s
-17:04:25 | INFO: Data are loaded, start creating Blender stuff
-17:04:25 | INFO: Blender create Mesh node Face.baked
-17:04:25 | INFO: Blender create Mesh node Body.baked
-17:04:25 | INFO: Blender create Mesh node Hair001.baked
-17:04:26 | INFO: glTF import finished in 0.21s
-[opname]   1 python     film 0.00-0.00 echt 1.2
-Info: They touch (9 s)
-UITSLAG They touch (9 s)
-[opname]   2 python     film 0.00-0.00 echt 18.74
+00:01.417  blend            | Read blend: "/home/maker/Documents/Duo/start.blend"
+[opname]   0 opname     film 0.00-0.00 echt 0.72
+17:37:02 | INFO: Data are loaded, start creating Blender stuff
+17:37:02 | INFO: Blender create Mesh node Face.baked
+17:37:02 | INFO: Blender create Mesh node Body.baked
+17:37:02 | INFO: Blender create Mesh node Hair001.baked
+17:37:02 | INFO: glTF import finished in 0.32s
+17:37:02 | INFO: Data are loaded, start creating Blender stuff
+17:37:02 | INFO: Blender create Mesh node Face.baked
+17:37:02 | INFO: Blender create Mesh node Body.baked
+17:37:02 | INFO: Blender create Mesh node Hair001.baked
+17:37:02 | INFO: glTF import finished in 0.35s
+[opname]   1 python     film 0.00-0.00 echt 1.43
+Info: They touch (13 s)
+UITSLAG They touch (13 s)
+[opname]   2 python     film 0.00-0.00 echt 29.59
 [opname]   3 eis        film 0.00-0.00 echt 0.0
-[opname] meting seconden 9
+[opname] meting seconden 13
 [opname]   4 meet       film 0.00-0.00 echt 0.0
-[opname] meting melding They touch (9 s)
+[opname] meting melding They touch (13 s)
 [opname]   5 meet       film 0.00-0.00 echt 0.0
-[opname]   6 python     film 0.00-0.00 echt 8.03
-[opname]   7 beeld      film 0.00-0.00 echt 1.71
+RUST 0.1 -0.0
+[opname]   6 python     film 0.00-0.00 echt 12.22
+[opname]   7 beeld      film 0.00-0.00 echt 1.74
 [opname]   8 opname     film 0.00-0.00 echt 0.51
 [opname]   9 merk       film 0.00-0.00 echt 0.0
-[opname]  10 wacht      film 0.00-0.20 echt 0.26
-[opname]  11 klik       film 0.20-1.17 echt 2.21
-[opname]  12 klik       film 1.17-2.17 echt 1.41
+[opname]  10 wacht      film 0.00-0.20 echt 0.43
+[opname] klik op {'bot': 'CharacterA/J_Bip_C_Chest'} [708, 518] None
+[opname]  11 klik       film 0.20-1.17 echt 2.39
+[opname] klik op {'bot': 'CharacterB/J_Bip_C_Chest'} [1041, 583] None
+[opname]  12 klik       film 1.17-2.17 echt 1.4
 [opname]  13 toets      film 2.17-2.67 echt 1.07
 [opname]  14 eis        film 2.67-2.67 echt 0.0
-[opname]  15 merk       film 2.67-2.67 echt 0.0
-[opname]  16 wacht      film 2.67-2.77 echt 0.09
-[opname]  17 klik       film 2.77-3.57 echt 1.21
-[opname]  18 eis        film 3.57-3.57 echt 0.0
-[opname]  19 muis       film 3.57-3.83 echt 0.18
-[opname]  20 toets      film 3.83-3.93 echt 1.02
-[opname]  21 toets      film 3.93-4.03 echt 0.88
-[opname]  22 muis       film 4.03-4.93 echt 20.77
-[opname]  23 klik       film 4.93-5.37 echt 1.19
-[opname] NOOD hoofd B naar de ander
-[opname]  24 eis        film 5.37-5.37 echt 3.66
-[opname]  25 merk       film 5.37-5.37 echt 0.0
-[opname]  26 wacht      film 5.37-5.47 echt 0.11
-[opname]  27 klik       film 5.47-6.27 echt 1.18
-[opname]  28 eis        film 6.27-6.27 echt 0.0
-[opname]  29 muis       film 6.27-6.53 echt 0.19
-[opname]  30 toets      film 6.53-6.63 echt 0.85
-[opname]  31 toets      film 6.63-6.73 echt 0.86
-[opname]  32 muis       film 6.73-7.63 echt 20.82
-[opname]  33 klik       film 7.63-8.07 echt 1.2
-[opname] NOOD hoofd A naar de ander
-[opname]  34 eis        film 8.07-8.07 echt 3.64
-[opname]  35 opname     film 8.07-8.07 echt 0.5
-[opname]  36 python     film 8.07-8.07 echt 0.3
-[opname]  37 opname     film 8.07-8.07 echt 0.51
-[opname]  38 merk       film 8.07-8.07 echt 0.0
-[opname]  39 wacht      film 8.07-8.27 echt 0.19
-[opname]  40 beeld      film 8.27-10.67 echt 46.63
-[opname]  41 wacht      film 10.67-11.67 echt 0.93
-[opname]  42 merk       film 11.67-11.67 echt 0.0
-[opname] KLAAR  350 beelden 3.13 per sec, vangnet: [{'t': 5.367, 'wat': "eis 'hoofd B naar de ander' niet gehaald met de muis, zelf gedaan"}, {'t': 8.067, 'wat': "eis 'hoofd A naar de ander' niet gehaald met de muis, zelf gedaan"}]
+[opname]  15 opname     film 2.67-2.67 echt 0.5
+[opname] klik op {'bot': 'CharacterB/J_Bip_C_Head'} [1052, 392] None
+[opname]  16 klik       film 2.67-2.67 echt 0.88
+[opname]  17 muis       film 2.67-2.67 echt 0.06
+[opname]  18 toets      film 2.67-2.67 echt 1.01
+[opname]  19 toets      film 2.67-2.67 echt 0.94
+[opname]  20 muis       film 2.67-2.67 echt 11.34
+[opname]  21 wacht      film 2.67-2.67 echt 0.12
+PROEFDRAAI 0.1 -32.4
+[opname]  22 python     film 2.67-2.67 echt 0.31
+[opname]  23 toets      film 2.67-2.67 echt 0.98
+[opname]  24 opname     film 2.67-2.67 echt 0.51
+[opname]  25 merk       film 2.67-2.67 echt 0.0
+[opname]  26 wacht      film 2.67-2.77 echt 0.1
+[opname] klik op {'bot': 'CharacterB/J_Bip_C_Head'} [1052, 392] None
+[opname]  27 klik       film 2.77-3.57 echt 1.17
+[opname]  28 eis        film 3.57-3.57 echt 0.0
+[opname]  29 muis       film 3.57-3.83 echt 0.17
+[opname]  30 toets      film 3.83-3.93 echt 0.86
+[opname]  31 toets      film 3.93-4.03 echt 0.99
+[opname]  32 muis       film 4.03-4.93 echt 20.98
+[opname] klik op {'rel': [1, 0]} [970, 300] None
+[opname]  33 klik       film 4.93-5.37 echt 1.22
+[opname]  34 eis        film 5.37-5.37 echt 0.0
+[opname]  35 merk       film 5.37-5.37 echt 0.0
+[opname]  36 wacht      film 5.37-5.47 echt 0.09
+[opname] klik op {'bot': 'CharacterA/J_Bip_C_Head'} [710, 330] None
+[opname]  37 klik       film 5.47-6.27 echt 1.18
+[opname]  38 eis        film 6.27-6.27 echt 0.0
+[opname]  39 muis       film 6.27-6.53 echt 0.17
+[opname]  40 toets      film 6.53-6.63 echt 0.85
+[opname]  41 toets      film 6.63-6.73 echt 0.86
+[opname]  42 muis       film 6.73-7.63 echt 20.8
+[opname] klik op {'rel': [1, 0]} [791, 237] None
+[opname]  43 klik       film 7.63-8.07 echt 1.21
+[opname]  44 eis        film 8.07-8.07 echt 0.0
+[opname]  45 opname     film 8.07-8.07 echt 0.5
+[opname]  46 python     film 8.07-8.07 echt 0.3
+[opname]  47 opname     film 8.07-8.07 echt 0.51
+[opname]  48 merk       film 8.07-8.07 echt 0.0
+[opname]  49 wacht      film 8.07-8.27 echt 0.19
+[opname]  50 beeld      film 8.27-10.67 echt 47.48
+[opname]  51 wacht      film 10.67-11.67 echt 0.94
+[opname]  52 merk       film 11.67-11.67 echt 0.0
+[opname] KLAAR  350 beelden 2.85 per sec, vangnet: []

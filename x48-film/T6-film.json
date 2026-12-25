@@ -1,0 +1,117 @@
+{
+ "merken": {
+  "pose": 0.0,
+  "hoofd1": 2.667,
+  "hoofd2": 5.367,
+  "samen": 8.067,
+  "einde": 11.667
+ },
+ "vangnet": [],
+ "metingen": {
+  "seconden": 13,
+  "melding": "They touch (13 s)",
+  "proefdraai": -32.4
+ },
+ "fout": null,
+ "kliks": [
+  {
+   "t": 0.8,
+   "beeld": 24,
+   "x": 708,
+   "y": 518,
+   "knop": 1,
+   "label": null,
+   "vak": null
+  },
+  {
+   "t": 1.767,
+   "beeld": 53,
+   "x": 1041,
+   "y": 583,
+   "knop": 1,
+   "label": null,
+   "vak": null
+  },
+  {
+   "t": 2.667,
+   "beeld": 80,
+   "x": 1052,
+   "y": 392,
+   "knop": 1,
+   "label": null,
+   "vak": null
+  },
+  {
+   "t": 3.367,
+   "beeld": 101,
+   "x": 1052,
+   "y": 392,
+   "knop": 1,
+   "label": null,
+   "vak": null
+  },
+  {
+   "t": 5.067,
+   "beeld": 152,
+   "x": 969,
+   "y": 300,
+   "knop": 1,
+   "label": null,
+   "vak": null
+  },
+  {
+   "t": 6.067,
+   "beeld": 182,
+   "x": 710,
+   "y": 330,
+   "knop": 1,
+   "label": null,
+   "vak": null
+  },
+  {
+   "t": 7.767,
+   "beeld": 233,
+   "x": 790,
+   "y": 237,
+   "knop": 1,
+   "label": null,
+   "vak": null
+  }
+ ],
+ "toetsen": [
+  {
+   "t": 2.167,
+   "toets": "ctrl+Tab"
+  },
+  {
+   "t": 2.667,
+   "toets": "r"
+  },
+  {
+   "t": 2.667,
+   "toets": "z"
+  },
+  {
+   "t": 2.667,
+   "toets": "Escape"
+  },
+  {
+   "t": 3.833,
+   "toets": "r"
+  },
+  {
+   "t": 3.933,
+   "toets": "z"
+  },
+  {
+   "t": 6.533,
+   "toets": "r"
+  },
+  {
+   "t": 6.633,
+   "toets": "z"
+  }
+ ],
+ "duur": 11.667,
+ "echte_sec": 122.6
+}

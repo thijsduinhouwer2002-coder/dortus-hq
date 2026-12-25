@@ -1,0 +1,89 @@
+{
+ "merken": {
+  "menu": 0.0,
+  "kies": 3.3
+ },
+ "vangnet": [
+  {
+   "t": 5.4,
+   "wat": "eis 'beide bestanden gekozen' niet gehaald met de muis, zelf gedaan"
+  }
+ ],
+ "metingen": {},
+ "fout": "RuntimeError('geen 3D-venster in beeld')",
+ "kliks": [
+  {
+   "t": 0.7,
+   "beeld": 21,
+   "x": 56,
+   "y": 18,
+   "knop": 1,
+   "label": "File",
+   "vak": [
+    45,
+    12,
+    23,
+    12
+   ]
+  },
+  {
+   "t": 1.567,
+   "beeld": 47,
+   "x": 108,
+   "y": 456,
+   "knop": 1,
+   "label": "Import",
+   "vak": [
+    86,
+    449,
+    44,
+    14
+   ]
+  },
+  {
+   "t": 2.7,
+   "beeld": 81,
+   "x": 402,
+   "y": 792,
+   "knop": 1,
+   "label": "glTF 2.0",
+   "vak": [
+    372,
+    783,
+    60,
+    17
+   ]
+  },
+  {
+   "t": 4.0,
+   "beeld": 120,
+   "x": 94,
+   "y": 144,
+   "knop": 1,
+   "label": "CharacterA.glb",
+   "vak": [
+    39,
+    136,
+    111,
+    15
+   ]
+  },
+  {
+   "t": 4.9,
+   "beeld": 147,
+   "x": 78,
+   "y": 1024,
+   "knop": 1,
+   "label": "CharacterB.glb",
+   "vak": [
+    23,
+    1016,
+    111,
+    15
+   ]
+  }
+ ],
+ "toetsen": [],
+ "duur": 5.4,
+ "echte_sec": 18.7
+}

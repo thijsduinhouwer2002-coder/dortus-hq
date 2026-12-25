@@ -1,89 +1,85 @@
-00:01.576  blend            | Writing user preferences: "/tmp/opname-user.RdcK/config/userpref.blend" 
+00:01.410  blend            | Writing user preferences: "/tmp/opname-user.IMzs/config/userpref.blend" 
 Info: Preferences saved
 Info: Saved as "start.blend"
 Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
 
 Blender quit
 ATTENTION: default value of option vblank_mode overridden by environment.
-00:02.017  blend            | Read blend: "/home/maker/Documents/Duo/start.blend"
-[opname]   0 opname     film 0.00-0.00 echt 0.51
-[opname]   1 beeld      film 0.00-0.00 echt 1.07
+00:00.724  blend            | Read blend: "/home/maker/Documents/Duo/start.blend"
+[opname]   0 opname     film 0.00-0.00 echt 0.67
+[opname]   1 beeld      film 0.00-0.00 echt 1.25
 [opname]   2 python     film 0.00-0.00 echt 0.34
-[opname]   3 opname     film 0.00-0.00 echt 0.52
+[opname]   3 opname     film 0.00-0.00 echt 0.53
 [opname]   4 merk       film 0.00-0.00 echt 0.0
-[opname]   5 wacht      film 0.00-0.20 echt 10.93
-[opname]   6 klik       film 0.20-1.07 echt 1.44
-[opname]   7 klik       film 1.07-1.93 echt 1.89
-[opname]   8 muis       film 1.93-2.20 echt 0.22
-[opname]   9 klik       film 2.20-3.30 echt 3.23
+[opname]   5 wacht      film 0.00-0.20 echt 6.13
+[opname] klik op {'tekst': 'File', 'vak': 'boven', 'welke': 0, 'dx': 0} [56, 18] [45, 12, 23, 12]
+[opname]   6 klik       film 0.20-1.07 echt 1.46
+[opname] klik op {'tekst': 'Import', 'vak': 'nieuw', 'welke': 0, 'dx': 0} [108, 456] [86, 449, 44, 14]
+[opname]   7 klik       film 1.07-1.93 echt 1.87
+[opname]   8 muis       film 1.93-2.20 echt 0.23
+[opname] klik op {'tekst': 'glTF 2.0', 'vak': 'scherm', 'welke': 0, 'dx': 0} [402, 792] [372, 783, 60, 17]
+[opname]   9 klik       film 2.20-3.30 echt 3.2
 [opname]  10 eis        film 3.30-3.30 echt 0.0
 [opname]  11 merk       film 3.30-3.30 echt 0.0
-[opname]  12 wacht      film 3.30-3.40 echt 0.09
-[opname]  13 klik       film 3.40-4.30 echt 2.03
-[opname]  14 klik       film 4.30-5.17 echt 1.97
-[opname]  15 klik       film 5.17-5.93 echt 1.7
-[opname] NOOD twee figuren binnen
-17:05:12 | INFO: Data are loaded, start creating Blender stuff
-17:05:12 | INFO: Blender create Mesh node Face.baked
-17:05:12 | INFO: Blender create Mesh node Body.baked
-17:05:12 | INFO: Blender create Mesh node Hair001.baked
-17:05:12 | INFO: glTF import finished in 0.22s
-17:05:12 | INFO: Data are loaded, start creating Blender stuff
-17:05:12 | INFO: Blender create Mesh node Face.baked
-17:05:12 | INFO: Blender create Mesh node Body.baked
-17:05:13 | INFO: Blender create Mesh node Hair001.baked
-17:05:13 | INFO: glTF import finished in 0.25s
-[opname]  16 eis        film 5.93-5.93 echt 27.88
-[opname]  17 python     film 5.93-5.93 echt 0.66
-[opname]  18 merk       film 5.93-5.93 echt 0.0
-[opname]  19 wacht      film 5.93-6.23 echt 13.94
-[opname]  20 muis       film 6.23-6.53 echt 0.28
+[opname]  12 wacht      film 3.30-3.40 echt 0.1
+[opname] klik op {'tekst': 'CharacterA.glb', 'vak': 'scherm', 'welke': 0, 'dx': 0} [94, 144] [39, 136, 111, 15]
+[opname]  13 klik       film 3.40-4.40 echt 2.06
+[opname] klik op {'tekst': 'CharacterB.glb', 'vak': 'scherm', 'welke': 0, 'dx': 0} [78, 1024] [23, 1016, 111, 15]
+[opname]  14 klik       film 4.40-5.40 echt 2.2
+[opname] NOOD beide bestanden gekozen
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/codex/team/rollen-2112/x48-touch-film/opname.py", line 1017, in tik
+    d = next(G)
+  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/codex/team/rollen-2112/x48-touch-film/opname.py", line 971, in gang
+    yield from globals()["s_" + s["doe"]](s)
+  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/codex/team/rollen-2112/x48-touch-film/opname.py", line 710, in s_eis
+    hertekenen()
+    ~~~~~~~~~~^^
+  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/codex/team/rollen-2112/x48-touch-film/opname.py", line 366, in hertekenen
+    for a in v3d()[0].screen.areas:
+             ~~~^^
 ...
-00:01.576  blend            | Writing user preferences: "/tmp/opname-user.RdcK/config/userpref.blend" 
+00:01.410  blend            | Writing user preferences: "/tmp/opname-user.IMzs/config/userpref.blend" 
 Info: Preferences saved
 Info: Saved as "start.blend"
 Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
 
 Blender quit
 ATTENTION: default value of option vblank_mode overridden by environment.
-00:02.017  blend            | Read blend: "/home/maker/Documents/Duo/start.blend"
-[opname]   0 opname     film 0.00-0.00 echt 0.51
-[opname]   1 beeld      film 0.00-0.00 echt 1.07
+00:00.724  blend            | Read blend: "/home/maker/Documents/Duo/start.blend"
+[opname]   0 opname     film 0.00-0.00 echt 0.67
+[opname]   1 beeld      film 0.00-0.00 echt 1.25
 [opname]   2 python     film 0.00-0.00 echt 0.34
-[opname]   3 opname     film 0.00-0.00 echt 0.52
+[opname]   3 opname     film 0.00-0.00 echt 0.53
 [opname]   4 merk       film 0.00-0.00 echt 0.0
-[opname]   5 wacht      film 0.00-0.20 echt 10.93
-[opname]   6 klik       film 0.20-1.07 echt 1.44
-[opname]   7 klik       film 1.07-1.93 echt 1.89
-[opname]   8 muis       film 1.93-2.20 echt 0.22
-[opname]   9 klik       film 2.20-3.30 echt 3.23
+[opname]   5 wacht      film 0.00-0.20 echt 6.13
+[opname] klik op {'tekst': 'File', 'vak': 'boven', 'welke': 0, 'dx': 0} [56, 18] [45, 12, 23, 12]
+[opname]   6 klik       film 0.20-1.07 echt 1.46
+[opname] klik op {'tekst': 'Import', 'vak': 'nieuw', 'welke': 0, 'dx': 0} [108, 456] [86, 449, 44, 14]
+[opname]   7 klik       film 1.07-1.93 echt 1.87
+[opname]   8 muis       film 1.93-2.20 echt 0.23
+[opname] klik op {'tekst': 'glTF 2.0', 'vak': 'scherm', 'welke': 0, 'dx': 0} [402, 792] [372, 783, 60, 17]
+[opname]   9 klik       film 2.20-3.30 echt 3.2
 [opname]  10 eis        film 3.30-3.30 echt 0.0
 [opname]  11 merk       film 3.30-3.30 echt 0.0
-[opname]  12 wacht      film 3.30-3.40 echt 0.09
-[opname]  13 klik       film 3.40-4.30 echt 2.03
-[opname]  14 klik       film 4.30-5.17 echt 1.97
-[opname]  15 klik       film 5.17-5.93 echt 1.7
-[opname] NOOD twee figuren binnen
-17:05:12 | INFO: Data are loaded, start creating Blender stuff
-17:05:12 | INFO: Blender create Mesh node Face.baked
-17:05:12 | INFO: Blender create Mesh node Body.baked
-17:05:12 | INFO: Blender create Mesh node Hair001.baked
-17:05:12 | INFO: glTF import finished in 0.22s
-17:05:12 | INFO: Data are loaded, start creating Blender stuff
-17:05:12 | INFO: Blender create Mesh node Face.baked
-17:05:12 | INFO: Blender create Mesh node Body.baked
-17:05:13 | INFO: Blender create Mesh node Hair001.baked
-17:05:13 | INFO: glTF import finished in 0.25s
-[opname]  16 eis        film 5.93-5.93 echt 27.88
-[opname]  17 python     film 5.93-5.93 echt 0.66
-[opname]  18 merk       film 5.93-5.93 echt 0.0
-[opname]  19 wacht      film 5.93-6.23 echt 13.94
-[opname]  20 muis       film 6.23-6.53 echt 0.28
-[opname]  21 toets      film 6.53-6.63 echt 0.76
-[opname]  22 toets      film 6.63-6.73 echt 0.83
-[opname]  23 muis       film 6.73-7.53 echt 17.23
-[opname]  24 klik       film 7.53-8.27 echt 1.44
-[opname]  25 eis        film 8.27-8.27 echt 0.0
-[opname]  26 wacht      film 8.27-9.07 echt 0.77
-[opname]  27 merk       film 9.07-9.07 echt 0.0
-[opname] KLAAR  272 beelden 3.14 per sec, vangnet: [{'t': 5.933, 'wat': "eis 'twee figuren binnen' niet gehaald met de muis, zelf gedaan"}]
+[opname]  12 wacht      film 3.30-3.40 echt 0.1
+[opname] klik op {'tekst': 'CharacterA.glb', 'vak': 'scherm', 'welke': 0, 'dx': 0} [94, 144] [39, 136, 111, 15]
+[opname]  13 klik       film 3.40-4.40 echt 2.06
+[opname] klik op {'tekst': 'CharacterB.glb', 'vak': 'scherm', 'welke': 0, 'dx': 0} [78, 1024] [23, 1016, 111, 15]
+[opname]  14 klik       film 4.40-5.40 echt 2.2
+[opname] NOOD beide bestanden gekozen
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/codex/team/rollen-2112/x48-touch-film/opname.py", line 1017, in tik
+    d = next(G)
+  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/codex/team/rollen-2112/x48-touch-film/opname.py", line 971, in gang
+    yield from globals()["s_" + s["doe"]](s)
+  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/codex/team/rollen-2112/x48-touch-film/opname.py", line 710, in s_eis
+    hertekenen()
+    ~~~~~~~~~~^^
+  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/codex/team/rollen-2112/x48-touch-film/opname.py", line 366, in hertekenen
+    for a in v3d()[0].screen.areas:
+             ~~~^^
+  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/codex/team/rollen-2112/x48-touch-film/opname.py", line 177, in v3d
+    raise RuntimeError("geen 3D-venster in beeld")
+RuntimeError: geen 3D-venster in beeld
+[opname] FOUT RuntimeError('geen 3D-venster in beeld') 162 beelden 8.66 per sec, vangnet: [{'t': 5.4, 'wat': "eis 'beide bestanden gekozen' niet gehaald met de muis, zelf gedaan"}]
