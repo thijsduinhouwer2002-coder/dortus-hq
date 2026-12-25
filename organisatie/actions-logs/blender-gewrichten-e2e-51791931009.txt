@@ -1,0 +1,9 @@
+# gemaakt: 2026-12-25T13:24:59Z
+# workflow: .github/workflows/blender-gewrichten-e2e.yml (.github/workflows/blender-gewrichten-e2e.yml)
+# run: 51791931009 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51791931009
+# commit: df7a6123 tak click-joints-pro-koperscontrole-proef gestart door push
+# mislukte stappen: geen stap gemarkeerd (zie de run)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+(geen log gevonden; misschien faalde de run voor er een stap draaide, bijvoorbeeld een fout in de yml)

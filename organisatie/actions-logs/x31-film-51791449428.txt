@@ -1,0 +1,46 @@
+# gemaakt: 2026-12-25T13:25:01Z
+# workflow: Film VRM naar STL (X31) (.github/workflows/x31-film.yml)
+# run: 51791449428 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51791449428
+# commit: 5b3ecbf1 tak main gestart door workflow_dispatch
+# mislukte stappen: standen: Tussenstanden en getallen
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== standen / Tussenstanden en getallen (laatste 37 van 37 regels) =====
+##[group]Run mkdir -p /tmp/standen
+mkdir -p /tmp/standen
+/tmp/blender/blender -b --factory-startup --python-exit-code 1 --python $MAP/standen.py -- $MAP/bron/avatar.glb /tmp/standen 2>&1 | tee /tmp/standen/log.txt | grep -E "\[standen\]|Traceback|Error"
+[ -s /tmp/standen/getallen.json ] || { echo "FOUT: geen getallen"; exit 1; }
+python3 $MAP/maak_stappen.py /tmp/standen/getallen.json /tmp/standen/stappen
+shell: /usr/bin/bash -e {0}
+env:
+  MAP: organisatie/codex/team/rollen-2112/x31-film
+  KOKORO_URL: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1
+  KOKORO_ONNX_SHA: [weggehaald: lange hex-reeks]
+  KOKORO_VOICES_SHA: [weggehaald: lange hex-reeks]
+  AVATAR_SHA: [weggehaald: lange hex-reeks]
+##[endgroup]
+[standen]     0 s goed: 3 meshes na de import: ['Body', 'Face', 'Hair001']
+[standen]     0 s hoogte 1.737 factor 173
+[standen]     0 s goed: de avatar is in meters geïmporteerd
+[standen]     0 s bewaard s1-import
+[standen]     0 s goed: hoogte na de pose nog 1.7371
+[standen]     0 s bewaard s2-pose
+[standen]     0 s goed: geen modifiers meer na Convert
+[standen]     1 s goed: open randen haar 8242 naar 148
+[standen]     1 s bewaard s3-dicht
+[standen]     1 s goed: hoogte 300.5 mm, schaal 1
+[standen]     1 s bewaard s4-mm
+[standen]     1 s goed: kleding gevonden: [('Face', 'F00_000_00_FaceMouth_00_FACE'), ('Body', 'F00_000_HairBack_00_HAIR'), ('Hair001', 'F00_000_Hair_00_HAIR_01'), ('Body.001', 'F00_002_02_Body_00_SKIN'), ('Body.002', 'F00_002_01_Onepice_01_CLOTH'), ('Body.003', 'F00_002_01_Shoes_01_CLOTH')]
+[standen]     1 s haar 72 % dunner dan 1 mm, midden 0.55 mm
+[standen]     1 s bewaard bron
+[standen]     1 s goed: geen pieken in het haar
+[standen]     1 s bewaard s5-dikte
+[standen]    10 s goed: 0 open randen na remesh (631316 vlakken, 24 stukken)
+[standen]    11 s FOUT: jurk van onderen open, eerste vlak -0.9 mm boven de zoom
+Traceback (most recent call last):
+    if not goed: raise RuntimeError("stand klopt niet: " + zin)
+RuntimeError: stand klopt niet: jurk van onderen open, eerste vlak -0.9 mm boven de zoom
+Error: script failed, file: 'organisatie/codex/team/rollen-2112/x31-film/standen.py', exiting.
+FOUT: geen getallen
+##[error]Process completed with exit code 1.
