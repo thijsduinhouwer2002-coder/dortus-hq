@@ -1,111 +1,111 @@
-00:01.411  blend            | Writing user preferences: "/tmp/opname-user.TM9j/config/userpref.blend" 
+00:01.116  blend            | Writing user preferences: "/tmp/opname-user.y90Q/config/userpref.blend" 
 Info: Preferences saved
 Info: Saved as "avatar.blend"
 Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
 
 Blender quit
 ATTENTION: default value of option vblank_mode overridden by environment.
-00:00.646  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
+00:01.411  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
 [opname] indeling PROPERTIES x 1400 doel 1400
 [opname] indeling PROPERTIES y 470 doel 470
-[opname]   0 opname     film 0.00-0.00 echt 0.56
-[opname]   1 python     film 0.00-0.00 echt 0.57
+[opname]   0 opname     film 0.00-0.00 echt 0.5
+[opname]   1 python     film 0.00-0.00 echt 0.43
 [opname] tabs {'TOOL': (1421.5, 531), 'OUTPUT': (1421.5, 619), 'SCENE': (1421.5, 652), 'VIEW_LAYER': (1421.5, 696), 'COMPOSITOR': (1421.5, 740), 'WORLD': (1421.5, 773), 'COLLECTION': (1421.5, 828), 'OBJECT': (1421.5, 872), 'MODIFIER': (1421.5, 916), 'PARTICLES': (1421.5, 949), 'PHYSICS': (1421.5, 993), 'CONSTRAINT': (1421.5, 1026)}
-[opname]   2 leer_tabs  film 0.00-0.00 echt 13.98
-[opname]   3 beeld      film 0.00-0.00 echt 1.38
-[opname]   4 opname     film 0.00-0.00 echt 0.63
+[opname]   2 leer_tabs  film 0.00-0.00 echt 13.41
+[opname]   3 beeld      film 0.00-0.00 echt 0.96
+[opname]   4 opname     film 0.00-0.00 echt 0.5
 [opname]   5 merk       film 0.00-0.00 echt 0.0
-[opname]   6 wacht      film 0.00-0.30 echt 0.47
-[opname]   7 muis       film 0.30-0.80 echt 0.35
-[opname]   8 toets      film 0.80-1.80 echt 4.67
+[opname]   6 wacht      film 0.00-0.30 echt 0.4
+[opname]   7 muis       film 0.30-0.80 echt 0.37
+[opname]   8 toets      film 0.80-1.80 echt 4.14
 [opname]   9 eis        film 1.80-1.80 echt 0.0
-[opname]  10 toets      film 1.80-2.60 echt 3.35
+[opname]  10 toets      film 1.80-2.60 echt 2.85
 [opname]  11 eis        film 2.60-2.60 echt 0.0
 [opname]  12 merk       film 2.60-2.60 echt 0.0
 [opname]  13 wacht      film 2.60-2.87 echt 0.22
-[opname]  14 muis       film 2.87-3.47 echt 0.42
-[opname]  15 toets      film 3.47-4.47 echt 4.34
+[opname]  14 muis       film 2.87-3.47 echt 0.4
+[opname]  15 toets      film 3.47-4.47 echt 3.77
 [opname]  16 eis        film 4.47-4.47 echt 0.0
 [opname]  17 merk       film 4.47-4.47 echt 0.0
-[opname]  18 wacht      film 4.47-4.73 echt 0.22
-[opname]  19 toets      film 4.73-5.73 echt 3.55
+[opname]  18 wacht      film 4.47-4.73 echt 0.24
+[opname]  19 toets      film 4.73-5.73 echt 3.15
 [opname]  20 eis        film 5.73-5.73 echt 0.0
 [opname] meting kruimelpunten 80
 [opname]  21 meet       film 5.73-5.73 echt 0.0
-[opname]  22 opname     film 5.73-5.73 echt 2.41
-[opname]  23 python     film 5.73-5.73 echt 3.13
-[opname]  24 beeld      film 5.73-5.73 echt 2.76
-[opname]  25 opname     film 5.73-5.73 echt 1.15
+[opname]  22 opname     film 5.73-5.73 echt 1.87
+[opname]  23 python     film 5.73-5.73 echt 2.46
+[opname]  24 beeld      film 5.73-5.73 echt 1.68
+[opname]  25 opname     film 5.73-5.73 echt 0.72
 [opname]  26 merk       film 5.73-5.73 echt 0.0
-[opname]  27 wacht      film 5.73-6.63 echt 0.76
+[opname]  27 wacht      film 5.73-6.63 echt 0.83
 ...
-00:01.411  blend            | Writing user preferences: "/tmp/opname-user.TM9j/config/userpref.blend" 
+00:01.116  blend            | Writing user preferences: "/tmp/opname-user.y90Q/config/userpref.blend" 
 Info: Preferences saved
 Info: Saved as "avatar.blend"
 Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
 
 Blender quit
 ATTENTION: default value of option vblank_mode overridden by environment.
-00:00.646  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
+00:01.411  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
 [opname] indeling PROPERTIES x 1400 doel 1400
 [opname] indeling PROPERTIES y 470 doel 470
-[opname]   0 opname     film 0.00-0.00 echt 0.56
-[opname]   1 python     film 0.00-0.00 echt 0.57
+[opname]   0 opname     film 0.00-0.00 echt 0.5
+[opname]   1 python     film 0.00-0.00 echt 0.43
 [opname] tabs {'TOOL': (1421.5, 531), 'OUTPUT': (1421.5, 619), 'SCENE': (1421.5, 652), 'VIEW_LAYER': (1421.5, 696), 'COMPOSITOR': (1421.5, 740), 'WORLD': (1421.5, 773), 'COLLECTION': (1421.5, 828), 'OBJECT': (1421.5, 872), 'MODIFIER': (1421.5, 916), 'PARTICLES': (1421.5, 949), 'PHYSICS': (1421.5, 993), 'CONSTRAINT': (1421.5, 1026)}
-[opname]   2 leer_tabs  film 0.00-0.00 echt 13.98
-[opname]   3 beeld      film 0.00-0.00 echt 1.38
-[opname]   4 opname     film 0.00-0.00 echt 0.63
+[opname]   2 leer_tabs  film 0.00-0.00 echt 13.41
+[opname]   3 beeld      film 0.00-0.00 echt 0.96
+[opname]   4 opname     film 0.00-0.00 echt 0.5
 [opname]   5 merk       film 0.00-0.00 echt 0.0
-[opname]   6 wacht      film 0.00-0.30 echt 0.47
-[opname]   7 muis       film 0.30-0.80 echt 0.35
-[opname]   8 toets      film 0.80-1.80 echt 4.67
+[opname]   6 wacht      film 0.00-0.30 echt 0.4
+[opname]   7 muis       film 0.30-0.80 echt 0.37
+[opname]   8 toets      film 0.80-1.80 echt 4.14
 [opname]   9 eis        film 1.80-1.80 echt 0.0
-[opname]  10 toets      film 1.80-2.60 echt 3.35
+[opname]  10 toets      film 1.80-2.60 echt 2.85
 [opname]  11 eis        film 2.60-2.60 echt 0.0
 [opname]  12 merk       film 2.60-2.60 echt 0.0
 [opname]  13 wacht      film 2.60-2.87 echt 0.22
-[opname]  14 muis       film 2.87-3.47 echt 0.42
-[opname]  15 toets      film 3.47-4.47 echt 4.34
+[opname]  14 muis       film 2.87-3.47 echt 0.4
+[opname]  15 toets      film 3.47-4.47 echt 3.77
 [opname]  16 eis        film 4.47-4.47 echt 0.0
 [opname]  17 merk       film 4.47-4.47 echt 0.0
-[opname]  18 wacht      film 4.47-4.73 echt 0.22
-[opname]  19 toets      film 4.73-5.73 echt 3.55
+[opname]  18 wacht      film 4.47-4.73 echt 0.24
+[opname]  19 toets      film 4.73-5.73 echt 3.15
 [opname]  20 eis        film 5.73-5.73 echt 0.0
 [opname] meting kruimelpunten 80
 [opname]  21 meet       film 5.73-5.73 echt 0.0
-[opname]  22 opname     film 5.73-5.73 echt 2.41
-[opname]  23 python     film 5.73-5.73 echt 3.13
-[opname]  24 beeld      film 5.73-5.73 echt 2.76
-[opname]  25 opname     film 5.73-5.73 echt 1.15
+[opname]  22 opname     film 5.73-5.73 echt 1.87
+[opname]  23 python     film 5.73-5.73 echt 2.46
+[opname]  24 beeld      film 5.73-5.73 echt 1.68
+[opname]  25 opname     film 5.73-5.73 echt 0.72
 [opname]  26 merk       film 5.73-5.73 echt 0.0
-[opname]  27 wacht      film 5.73-6.63 echt 0.76
-[opname]  28 toets      film 6.63-7.43 echt 0.7
-[opname]  29 klik      Vertices film 7.43-9.27 echt 4.53
+[opname]  27 wacht      film 5.73-6.63 echt 0.83
+[opname]  28 toets      film 6.63-7.43 echt 0.76
+[opname]  29 klik      Vertices film 7.43-9.27 echt 4.05
 [opname]  30 eis        film 9.27-9.27 echt 0.0
-[opname]  31 opname     film 9.27-9.27 echt 1.17
-[opname]  32 python     film 9.27-9.27 echt 1.0
-[opname]  33 beeld      film 9.27-9.27 echt 3.78
-[opname]  34 opname     film 9.27-9.27 echt 2.4
+[opname]  31 opname     film 9.27-9.27 echt 0.65
+[opname]  32 python     film 9.27-9.27 echt 0.57
+[opname]  33 beeld      film 9.27-9.27 echt 2.87
+[opname]  34 opname     film 9.27-9.27 echt 1.88
 [opname]  35 merk       film 9.27-9.27 echt 0.0
-[opname]  36 wacht      film 9.27-9.57 echt 0.24
-[opname]  37 toets      film 9.57-10.37 echt 1.62
+[opname]  36 wacht      film 9.27-9.57 echt 0.26
+[opname]  37 toets      film 9.57-10.37 echt 1.44
 [opname]  38 eis        film 10.37-10.37 echt 0.0
 [opname] meting punten_over 611912
 [opname]  39 meet       film 10.37-10.37 echt 0.0
-[opname]  40 klik      Modifiers film 10.37-11.60 echt 1.06
+[opname]  40 klik      Modifiers film 10.37-11.60 echt 1.08
 [opname]  41 eis        film 11.60-11.60 echt 0.0
-[opname]  42 klik      Add Modifier film 11.60-13.03 echt 1.53
-[opname]  43 klik      Deform film 13.03-14.37 echt 1.92
+[opname]  42 klik      Add Modifier film 11.60-13.03 echt 1.58
+[opname]  43 klik      Deform film 13.03-14.37 echt 1.76
 [opname] klik gemist niet gevonden: {'tekst': 'Smooth', 'vak': 'nieuw', 'precies': True, 'boven': ['Smooth Corrective', 'Smooth Laplacian']}; gelezen: ['A File', 'Edit', 'Render', 'Window Help', 'Layout Modeling', 'sculpting', 'UV Editing', 'Texture Paint', 'Shading', 'Animation', 'Rendering', 'Compositing', 'Geometry N
-[opname]  44 klik      Smooth film 14.37-14.37 echt 16.92
+[opname]  44 klik      Smooth film 14.37-14.37 echt 14.74
 [opname] NOOD Smooth erop
-[opname]  45 eis        film 14.37-14.37 echt 3.58
-[opname]  46 klik      Repeat film 14.37-15.57 echt 1.53
-[opname]  47 toets      film 15.57-15.70 echt 0.14
-[opname]  48 typ        film 15.70-16.17 echt 0.44
-[opname]  49 wacht      film 16.17-16.37 echt 0.16
-[opname]  50 toets      film 16.37-16.87 echt 1.29
+[opname]  45 eis        film 14.37-14.37 echt 3.36
+[opname]  46 klik      Repeat film 14.37-15.57 echt 1.46
+[opname]  47 toets      film 15.57-15.70 echt 0.13
+[opname]  48 typ        film 15.70-16.17 echt 0.46
+[opname]  49 wacht      film 16.17-16.37 echt 0.18
+[opname]  50 toets      film 16.37-16.87 echt 1.07
 [opname]  51 eis        film 16.87-16.87 echt 0.0
-[opname]  52 wacht      film 16.87-18.07 echt 0.96
+[opname]  52 wacht      film 16.87-18.07 echt 1.04
 [opname]  53 merk       film 18.07-18.07 echt 0.0
-[opname] KLAAR  542 beelden 7.45 per sec, vangnet: [{'t': 14.367, 'wat': "klik gemist: niet gevonden: {'tekst': 'Smooth', 'vak': 'nieuw', 'precies': True, 'boven': ['Smooth Corrective', 'Smooth Laplacian']}; gelezen: ['A File', 'Edit', 'Render', 'Window Help', 'Layout Modeling', 'sculpting', 'UV Editing', 'Texture Paint', 'Shading', 'Animation', 'Rendering', 'Compositing', 'Geometry N"}, {'t': 14.367, 'wat': "eis 'Smooth erop' niet gehaald met de muis, zelf gedaan"}]
+[opname] KLAAR  542 beelden 8.67 per sec, vangnet: [{'t': 14.367, 'wat': "klik gemist: niet gevonden: {'tekst': 'Smooth', 'vak': 'nieuw', 'precies': True, 'boven': ['Smooth Corrective', 'Smooth Laplacian']}; gelezen: ['A File', 'Edit', 'Render', 'Window Help', 'Layout Modeling', 'sculpting', 'UV Editing', 'Texture Paint', 'Shading', 'Animation', 'Rendering', 'Compositing', 'Geometry N"}, {'t': 14.367, 'wat': "eis 'Smooth erop' niet gehaald met de muis, zelf gedaan"}]

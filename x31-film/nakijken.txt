@@ -1,0 +1,30 @@
+A1: metingen {}
+A2: metingen {}
+A3: metingen {'hoogte_na_pose': 1.737}
+A4: metingen {'punten_weg': 5822}
+A5: metingen {'hoogte': 1.737, 'hoogte_mm': 300.5}
+A6: metingen {}
+A7: metingen {'vlakken': 612018}
+LET OP A8 op 14.4 s: klik gemist: niet gevonden: {'tekst': 'Smooth', 'vak': 'nieuw', 'precies': True, 'boven': ['Smooth Corrective', 'Smooth Laplacian']}; gelezen: ['A File', 'Edit', 'Render', 'Window Help', 'Layout Modeling', 'sculpting', '
+LET OP A8 op 14.4 s: eis 'Smooth erop' niet gehaald met de muis, zelf gedaan
+A8: metingen {'kruimelpunten': 80, 'punten_over': 611912}
+A9: metingen {'niet_manifold': 0, 'stl_mb': 61}
+duur 6:05.5
+  0:00 Your avatar on your desk
+  0:12 Why a quick conversion fails
+  0:33 Open your VRM in Blender
+  0:57 Pick a pose
+  1:21 Lock the pose and close the seams
+  1:50 Set the size in millimeters
+  2:39 Clean up the face
+  2:59 Give the clothes and hair thickness
+  3:50 Turn it into one solid piece
+  4:17 The difference, seen from below
+  4:47 Check it and export the STL
+  5:15 Good to know before you print
+  5:34 Want to pose it afterwards?
+goed 13 hoofdstukken (13 verwacht)
+goed product 16.8 s (hooguit 20)
+goed kapotte jurk op 4.6 s (binnen 10)
+Zelf bekijken: contactblad.png, R1 naast een echte figuurfoto, elke LET OP hierboven, en de stem een keer beluisteren.
+GOED: /tmp/klaar/vrm-naar-stl.mp4: gemiddeld -17.0 dB, piek -1.6 dB
