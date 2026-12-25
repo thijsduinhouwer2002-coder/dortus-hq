@@ -1,0 +1,206 @@
+--- a/gewricht.py
++++ b/gewricht.py
+@@ -16,7 +16,7 @@
+ 
+ from . import beweeg, cursor_lid, een_lid, kleur as kleuren, passing, schaal, uit_elkaar, vormen
+ from .eigenschappen import eenheid_per_mm, zet_auto_diameter
+-from .gesloten import gespiegeld, is_gesloten
++from .gesloten import gespiegeld, is_gesloten, rig_van
+ 
+ from .maat import STEEL_KEGEL, TE_DUN, beste_maat, kies_auto, kraag_profielen, kraag_reik, steel, te_dicht  # maten: maat.py
+ 
+@@ -51,6 +51,11 @@
+     return "EXACT"
+ 
+ 
++# Blender 4.2 snijdt op sommige plekken mis terwijl het vlak ernaast goed gaat. Dan nog twee keer: 0,4 mm hoger, 0,4 mm lager.
++HERKANS_MM = {0.0: 0.4, 0.4: -0.4}
++HERKANS_S = 15.0  # duurde de poging langer, dan niet nog eens: op een zwaar model zijn dat minuten
++
++
+ def kijk_regio(context):
+     """RegionView3D van de 3D-weergave waaruit de operator komt, of None.
+ 
+@@ -278,6 +283,21 @@
+        "The red wire ball only marks this spot.")
+ 
+ 
++# Benen die in een broek of jas aan elkaar zitten: de spreiding werkte op VRoid HairSample_Male (0 naar 2 knieën bij 10 graden).
++BENEN_VAST = ("Nothing was cut: here the limb is joined to another part of your model, so one joint would cut both. Pick a "
++              "spot where the limb is free. Do the legs touch, as in trousers? Open them first. 1: Delete this copy and press "
++              "Alt + H. If the start cube comes back, delete it. 2: Click the skeleton, choose Pose Mode and press Numpad 1 for "
++              "the front view. 3: Click a thigh bone, press R, type 10, press Enter. If the foot moves inward, undo and type "
++              "-10. Do the other leg too. 4: Go back to Object Mode, click the body, then click Make watertight or Join parts "
++              "into one. A long coat can still join the legs.")
++
++
++def kopie_met_skelet(ob):
++    """Een kopie van Make watertight waarvan het origineel een skelet heeft. Alleen dan klopt "delete this copy"; bij een eigen
++    dicht model zou de gebruiker zijn origineel wissen."""
++    return bool(ob.get("cj_bron")) and not ob.get("cj_deel") and rig_van(ob) is not None
++
++
+ STIL = [False]  # aan tijdens een knop die veel plekken na elkaar probeert
+ 
+ 
+@@ -306,7 +326,10 @@
+         if werkblad is not None:
+             werkblad.status_text_set("Click Joints is working. Blender does not respond until it is done.")
+             try:
+-                bpy.ops.wm.redraw_timer(type="DRAW_WIN_SWAP", iterations=1)
++                # redraw_timer wist het 3D-beeld uit de context. Zonder terugzetten kent Place joint de kijkrichting niet
++                # meer en wordt elke plek op de huid geweigerd met "too thin".
++                with context.temp_override(window=context.window, area=context.area, region=context.region):
++                    bpy.ops.wm.redraw_timer(type="DRAW_WIN_SWAP", iterations=1)
+             except (AttributeError, RuntimeError, TypeError):
+                 pass  # dan alleen zonder deze melding
+         yield
+@@ -469,7 +492,8 @@
+         with voortgang(context.window_manager, 4) as stap:
+             return self._plaats(context, stap)
+ 
+-    def _plaats(self, context, stap):
++    def _plaats(self, context, stap, schuif=0.0):
++        """schuif: zoveel mm langs het lid naast de cursor, alleen voor een tweede of derde poging (zie HERKANS_MM)."""
+         t0 = time.perf_counter()
+         bron = context.active_object
+         inst = context.scene.click_joints
+@@ -485,7 +509,12 @@
+                                    "2 faces). Click Make watertight first.")
+             return {"CANCELLED"}
+         u = eenheid_per_mm(context.scene)
+-        punt, richting, as_bron = as_en_punt(context, inst, self.kijk_richting)
++        kijk = self.kijk_richting
++        if EERSTE_HULP[0] and self.in_beeld and bron.get("cj_voorbeeld"):
++            from . import voorbeeld  # hier, want voorbeeld.py leest dit bestand in
++            if voorbeeld.cursor_op_knie(context.scene, bron):
++                kijk = voorbeeld.kijk_van_voren(bron)  # de knie is van voren aangewezen: ook goed als het beeld gedraaid is
++        punt, richting, as_bron = as_en_punt(context, inst, kijk)
+         terugval = inst.as_bron == "KIJK" and as_bron != "KIJK"
+         if terugval:
+             meld(self, {"WARNING"}, "No 3D viewport found for the view direction; the axis now follows the "
+@@ -515,7 +544,8 @@
+             meld(self, {"WARNING"}, "Nothing was cut: the 3D cursor is not on your model. Shift + right-click the spot "
+                                      "where you want the joint, then click Place joint.")
+             return {"CANCELLED"}
+-        punt, richting, bijgesteld = cursor_naar_lid(context, bvh, punt, richting, u, self.kijk_richting)
++        punt, richting, bijgesteld = cursor_naar_lid(context, bvh, punt, richting, u, kijk)
++        punt = punt + richting * (schuif * u)
+         op_huid = f" Cursor was on the surface: {bijgesteld}." if bijgesteld else ""
+         frame = vormen.frame_voor(punt, richting)
+         breedte = passing.smalste_breedte(bvh, frame)
+@@ -601,6 +631,8 @@
+             ok_lid, melding, heel_vlak = True, None, True
+         if not ok_lid:
+             ruim_op(hulp)
++            if EERSTE_HULP[0] and self.in_beeld and melding in (een_lid.MELD_VAST, een_lid.MELD_DICHT) and kopie_met_skelet(bron):
++                melding = BENEN_VAST
+             meld(self, {"WARNING"}, melding)
+             return {"CANCELLED"}
+         try:
+@@ -611,6 +643,8 @@
+         uitslag = [is_gesloten(d.data) for d in (deel_a, deel_b)]
+         if not all(ok for ok, _ in uitslag):
+             ruim_op(hulp)
++            if EERSTE_HULP[0] and self.in_beeld and schuif in HERKANS_MM and time.perf_counter() - t0 < HERKANS_S:
++                return self._plaats(context, stap, HERKANS_MM[schuif])
+             meld(self, {"ERROR"}, "The cut did not work here. Your model is unchanged. Set the 3D cursor a little farther "
+                                    "along the limb and click Place joint again."
+                                    if EERSTE_HULP[0] else "The cut gave no watertight parts (bad edges: part A "
+--- a/paneel.py
++++ b/paneel.py
+@@ -5,7 +5,7 @@
+ 
+ import bpy
+ 
+-from . import exporteer, gesloten, gewricht, passing, schaal
++from . import exporteer, gesloten, gewricht, passing, schaal, voorbeeld
+ 
+ 
+ # Plekken voor uitbreidingen: elke functie krijgt (layout, context) en tekent op die plek in het paneel.
+@@ -84,7 +84,7 @@
+ 2. Choose File > Save As and save the file in a new folder. Your STL files will go into a folder click_joints next to it.
+ 3. With the mouse over the 3D view, press N if the sidebar is hidden. Open the Click Joints tab and click Load sample character.
+ 4. In the menu above the 3D view, choose View > Frame Selected, then View > Viewpoint > Front.
+-5. Hold Shift and right click on a knee, about a quarter of the way up the figure. Scroll down to Place joint and click it.
++5. The 3D cursor is already on a knee. Scroll down to Place joint and click it.
+ 6. The body floats up to show the ball. The STL files do not change. Exploded view turns this off.
+ 7. The lower leg is still the chosen part. Left-click the chest to choose the body instead.
+ 8. Shift + right click on the other knee, where you see it now. Scroll down and click Place joint.
+@@ -197,8 +197,12 @@
+             tip.label(text="Then set the 3D cursor.")   # ook na een weigering: de cursor van voor Exploded view of Bend telt niet meer
+         elif ob is not None and ob.get("cj_voorbeeld") and not any(o.get("cj_bron") == ob.name for o in context.scene.objects):
+             tip = layout.box()
+-            tip.label(text="Shift + right-click a knee,")
+-            tip.label(text="then click Place joint.")
++            if gewricht.EERSTE_HULP[0] and voorbeeld.cursor_op_knie(context.scene, ob):
++                tip.label(text="The 3D cursor is on a knee.")
++                tip.label(text="Scroll down, click Place joint.")
++            else:
++                tip.label(text="Shift + right-click a knee,")
++                tip.label(text="then click Place joint.")
+             tip.label(text="Can't see the sample?")
+             tip.label(text="Select the object in front,")
+             tip.label(text="press H, then select the sample.")
+--- a/voorbeeld.py
++++ b/voorbeeld.py
+@@ -37,6 +37,33 @@
+ )
+ 
+ 
++KNIE_MM = (11, -20, 30)  # vlak voor de knie; de cursor komt op het dichtstbijzijnde punt van de huid. Op 26 mislukt de snede in Blender 4.2
++
++VORIGE = [None, None]  # (cursor op de knie, cursor daarvoor) van de laatste keer laden; blijft staan na Ctrl + Z
++
++
++def knie(scene, ob):
++    """Plek op de voorkant van een knie van het voorbeeldfiguur, in de scene."""
++    if ob.mode != "OBJECT" or not ob.visible_get():
++        return None
++    try:
++        gevonden, plek, _, _ = ob.closest_point_on_mesh(Vector(KNIE_MM) * eenheid_per_mm(scene))
++    except RuntimeError:  # het net is nu niet te lezen, bijvoorbeeld in een uitgesloten collectie
++        return None
++    return ob.matrix_world @ plek if gevonden else None
++
++
++def kijk_van_voren(ob):
++    """Kijkrichting recht op de voorkant van het figuur, ook als het gedraaid is."""
++    return (ob.matrix_world.to_3x3() @ Vector((0, 1, 0))).normalized()
++
++
++def cursor_op_knie(scene, ob):
++    """Staat de 3D-cursor nog op de knie waar Load sample character hem zette?"""
++    plek = knie(scene, ob)
++    return plek is not None and (plek - scene.cursor.location).length < 0.5 * eenheid_per_mm(scene)
++
++
+ def _bouw_ruw(bm):
+     """Alle vormen los in één bmesh (overlappend, nog niet gesloten als geheel)."""
+     for c, (rx, ry, rz) in BOLLEN:
+@@ -114,10 +141,21 @@
+         return context.mode == "OBJECT"
+ 
+     def invoke(self, context, event):  # alleen via de knop, niet vanuit een script
+-        uit = self.execute(context)
+-        if gewricht.EERSTE_HULP[0]:
+-            breng_in_beeld(context)
+-        return uit
++        if not gewricht.EERSTE_HULP[0]:
++            return self.execute(context)
++        scene = context.scene
++        op_knie, begin = VORIGE
++        if op_knie is not None and (scene.cursor.location - op_knie).length < 0.01 * eenheid_per_mm(scene):
++            scene.cursor.location = begin  # nog een keer laden: op de oude plek, niet op de knie van het vorige figuur
++        begin = scene.cursor.location.copy()
++        ob = maak_figuur(context)
++        plek = knie(scene, ob)
++        if plek is not None:
++            scene.cursor.location = plek  # dan lukt de eerste klik op Place joint zonder eerst de cursor te zetten
++            VORIGE[:] = scene.cursor.location.copy(), begin
++        breng_in_beeld(context)
++        self.report({"INFO"}, f"{ob.name} added, with the 3D cursor on a knee: click Place joint")
++        return {"FINISHED"}
+ 
+     def execute(self, context):
+         ob = maak_figuur(context)
