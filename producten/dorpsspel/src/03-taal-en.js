@@ -7,7 +7,7 @@ D.NAMEN_EN = { truus: 'Tilda', bol: 'Bun', kaat: 'Kate', mina: 'Mina', prul: 'Pi
   'Smid Truus': `${N.truus} the smith`, 'Bakker Bol': `${N.bol} the baker`, 'Boerin Kaat': `${N.kaat} the farmer`, 'Burgemeester Prul': `Mayor ${N.prul}`, 'Sjaan van de herberg': `${N.sjaan} from the inn`,
   // beginscherm en vensters
   'Spelen': 'Play', 'Verder spelen': 'Continue', 'Opnieuw beginnen': 'New game', 'Opnieuw beginnen?': 'Start a new game?', 'WASD of pijltjes M: geluid uit': 'WASD or arrow keys \u00a0\u00a0 M: mute', 'Wat er bewaard is, gaat dan weg.': 'Your saved game will be lost.', 'Nee, terug': 'No, go back', 'Ja, begin': 'Yes, start', 'Je bewaarde spel ging niet meer open. Sorry.': 'Your saved game could not be opened. Sorry.',
-  'Verder bij dag 3': 'Continue from day 3', 'Wat vooraf ging': 'Previously', 'E vasthouden': 'Hold E', 'de vijver leegdrinken': 'drink the pond', 'E: verder': 'E: next', 'Spatie: overslaan': 'Space: skip',
+  'Verder bij dag 3': 'Continue from day 3', 'Wat vooraf ging': 'Previously', 'E vasthouden': 'Hold E', 'de vijver leegdrinken': 'drink the pond', 'E: verder': 'E: next', 'W en S: kiezen.  E: zeggen.': 'W and S: choose.  E: say it.', 'Spatie: overslaan': 'Space: skip',
   'Goedenacht': 'Good night', 'Tot hier is het gemaakt.': 'This is as far as the game goes for now.', 'De deur van de herberg bleef open. Morgen is het dag eenentwintig, en over het licht aan de overkant heeft niemand het.': 'The inn door stayed open. Tomorrow is day twenty-one, and nobody talks about the light on the other side.',
   'Geluid uit': 'Sound off', 'Geluid aan': 'Sound on',
   // waar je bewaard hebt

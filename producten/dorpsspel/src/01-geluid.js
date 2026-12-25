@@ -385,6 +385,95 @@ G.slag = (patroon, o) => { const uit = []; [...patroon.replace(/[\s|]/g, '')].fo
     ]
   };
 })();
+// Muziek bij de nieuwe intro, per scène een los stukje. De intro wacht soms op de speler, daarom hebben scène 1 en 3 een vervolg (b, c)
+// dat het spel start op een vast moment na het wachten. Tempo 60: een tel is hier precies een seconde.
+// De rode draad: in scène 1 valt bij elke deur een instrument weg, in scène 4 komt er bij elke deur weer een bij, met dezelfde wijs.
+(() => {
+  // Geluid.muziek begint 0,15 s na de aanroep. at() rekent dat terug, zodat een klap op het beeld valt.
+  const at = s => Math.max(0, s - .15);
+  // Rij noten vanaf seconde s, q is de lengte van een tel in seconden
+  const rij = (i, s, q, tekst, v, p = 0, meer = {}) => G.rij(tekst, { i, v, p, ...meer }).map(e => ({ ...e, t: at(s) + e.t * q, d: e.d * q }));
+  const klap = (i, s, v, p = 0, n = 60) => [{ t: at(s), i, n, d: .4, v, p, laag: 'basis' }];
+  const patroon = (i, s, stap, tekst, v, p) => G.slag(tekst, { i, stap, d: .2, v, p }).map((e, k) => ({ ...e, t: at(s) + e.t, n: 60 + k % 3 }));
+  const glijd = (l, van) => l.map(e => ({ ...e, o: { glij: van } }));
+  const HARD = { intro1: 1.6, intro1b: 1, intro2: 1.6, intro6: 1.5 };
+  const stuk = (naam, titel, uitleg, sec, delen, meer = {}) => { G.stukken[naam] = { titel, uitleg, tempo: 60, maat: 1, lengte: sec, galm: .16, ruimte: 'dorp', speling: .004, v: HARD[naam] || 1.3, over: .4, noten: delen.flat(), ...meer }; };
+  const Q = .55; // een sprongetje van Gloop in scène 1 duurt 0,55 s
+
+  // 1. Goedemorgen: bij elk sprongetje landt een toon van zijn wijs. Dan een vraag die blijft hangen zolang het spel wacht.
+  stuk('intro1', 'Goedemorgen', 'Scène 1, tot hij goedemorgen zegt.', 7, [
+    rij('bas', .15, Q, 'd2:2 -:2 c2:1.6 -:.4 | bb1:1.4 -:.1 a1:3~', .46),
+    rij('gitaar', Q, Q, 'd4:1 f4:1 e4:1 a4:1 ab4:.5 g4:1.1', .56, -.15),
+    rij('gitaar', 3.6, 1, 'g3+c#4:3~', .42, -.15), rij('basklarinet', 3.6, 1, 'e3:1.8~', .36, .25)
+  ]);
+  // Iedereen rent weg. Drie deuren, en bij elke deur valt er een speler weg. Daarna is hij alleen.
+  const A = .1375; // 8 van deze tellen tot elke volgende deur
+  stuk('intro1b', 'Drie deuren', 'Scène 1, vanaf het moment dat iedereen wegrent (u = 5).', 7.8, [
+    rij('klarinet', .15, A, 'd5:1 c5:1 d5:1 eb5:1 d5:1 c5:1 a4:1 ab4:.6', .5, .3, { kort: .75 }),
+    rij('gitaar', .15, A, '-:1 a3+f4:1 -:1 a3+f4:1 -:1 a3+f4:1 -:1 a3+f4:1 | -:1 g3+e4:1 -:1 g3+e4:1 -:1 f3+d4:1 f3+d4:1 f3+d4:.6', .44, -.3, { kort: .7 }),
+    rij('bas', .15, A, 'd2:1 a2:1 d2:1 a2:1 d2:1 a2:1 d2:1 a2:1 | c2:1 g2:1 c2:1 g2:1 bb1:1 f2:1 bb1:1 f2:1 | a1:1 e2:1 a1:1 e2:1 a1:1 g1:1 a1:1 -:1', .54, 0, { kort: .8 }),
+    patroon('veeg', .15, A, 'xoxoxoxo xoxoxoxo', .46, .4), klap('stamp', 1.1, .5), klap('stamp', 2.2, .5), klap('stamp', 3.3, .55),
+    rij('piano', 4.7, 1, 'd4:.8 f4:.8 e4:1.4~', .44, 0, { kort: 1 })
+  ]);
+
+  // 2. Het dak. Drie sprongen, dan zit hij op het gat en houdt de regen op: een lage toon die blijft. Om 5,8 schijnt de zon.
+  stuk('intro2', 'Het dak', 'Scène 2, in een keer door. Regen tot 5,5 s, zon vanaf 5,8 s.', 11.2, [
+    rij('piano', .5, 1, 'a3:.7~', .4, .1), rij('pizz', 1.42, .55, 'd3:1 f3:1.15 e3:1', .5, -.2),
+    rij('cello', 2.8, 1, 'a2:2.5~', .44, -.1, { kort: 1 }), rij('basklarinet', 3.3, 1, 'd3:1 e3:.8~', .38, .25), rij('piano', 4.2, 1, 'f4:.6 e4:.7~', .36, .1),
+    rij('gitaar', 5.8, Q / 2, 'a3:1 c4:1 f4:1 c4:1 | g3:1 c4:1 e4:1 c4:1 | bb3:1 d4:1 f4:1 d4:1 | g3:1 c4:1 e4:1 c4:1 | a3+c4+f4:4~', .4, -.3, { kort: 1.6 }),
+    rij('bas', 5.8, Q, 'f2:1.8 -:.2 e2:1.8 -:.2 d2:1.8 -:.2 c2:1.8 -:.2 f1:2~', .46), rij('accordeon', 5.8, Q, 'a3+c4:2 g3+c4:2 bb3+d4:2 g3+c4:2 a3+c4:1.8~', .3, -.45),
+    rij('klarinet', 5.8, Q, 'a4:1.5 g4:.5 e4:1 g4:1 f4:1.5 a4:.5 g4:2 a4:1.8~', .46, .2)
+  ]);
+
+  // 3. De vijver. Een seconde zomer, dan de plons. De bas blijft kloppen zolang het spel wacht, hoogstens tot 17 s.
+  const pols = []; for (let s = 1.5, k = 0; s < 16.5; s += .32, k++) { pols.push(...rij('bas', s, .32, 'd2:.7', k % 4 ? .38 : .5)); if (k % 4 === 2) pols.push(...klap('tik', s, .3, .3)); }
+  const druk = []; for (let s = 1.5; s < 16; s += 2.56) druk.push(...rij('cello', s, 1, 'ab2:1.28 a2:1.2', .4, -.25, { kort: 1 }));
+  stuk('intro3', 'De vijver', 'Scène 3, tot het drinken. Plons op 1,1 s.', 17, [
+    rij('gitaar', .15, .2, 'f3:1 a3:1 c4:1 f4:1', .44, -.3, { kort: 1 }), rij('klarinet', .35, .2, 'a4:1 c5:2', .42, .2), klap('bom', 1.1, .6),
+    pols, druk, rij('pizz', 3.2, .115, 'd3:1 f3:1 e3:1 a3:1 ab3:1 d4:1', .56, .2, { kort: .8 })
+  ]);
+  // Drinken: het zakt niet, het stijgt. Hoe voller hij wordt, hoe hoger en hoe dichter op elkaar.
+  const slok = []; { const l = ['d2', 'eb2', 'e2', 'f2', 'g2', 'ab2', 'a2', 'bb2', 'b2', 'c3', 'c#3', 'd3', 'eb3', 'e3', 'f3']; let s = .15; l.forEach((n, k) => { const d = .26 - k * .0105; slok.push(...glijd(rij('basklarinet', s, d, n + ':1', .4 + k * .016, .1, { kort: .85 }), -1)); if (k % 2 === 0) slok.push(...rij('bas', s, d, (k < 8 ? 'd2' : 'a1') + ':1', .46)); s += d; }); }
+  stuk('intro3b', 'Leegdrinken', 'Scène 3, begint als de speler begint te drinken. Duurt 2,8 s, daarna is het stil.', 3.4, [slok]);
+  stuk('intro3c', 'De deken', 'Scène 3, vanaf u = 10.', 5, [
+    rij('cello', .15, .5, 'd3:1 f3:1 e3:1 a3:1 bb3:1 g3:1 f3:2.6~', .54, .05, { kort: 1 }), rij('accordeon', .15, .5, 'bb3+d4:2 a3+c4:2 bb3+d4:1 bb3+e4:1 a3+c4:2.4~', .3, -.45),
+    rij('gitaar', .15, .25, 'bb3:1 d4:1 f4:1 d4:1 | a3:1 c4:1 e4:1 c4:1 | bb3:1 d4:1 e4:1 bb3:1 | a3:1 c4:1 f4:2~', .38, -.3, { kort: 1.6 }), rij('bas', .15, .5, 'bb1:1.8 -:.2 a1:1.8 -:.2 g1:.9 c2:.9 -:.2 f1:2.2~', .46)
+  ]);
+
+  // 4. Acht jaar later. Dezelfde wijs. Bij elke deur die opengaat (0, 1,1 en 2,2 s) komt er een speler bij. Lus van 17,6 s, dus wachten mag.
+  const K = { dm: ['a3+d4+f4', 'd2'], am: ['a3+c4+e4', 'a1'], bb7: ['ab3+d4+f4', 'bb1'], bb: ['bb3+d4+f4', 'bb1'], f: ['a3+c4+f4', 'f2'], c: ['g3+c4+e4', 'c2'], gm: ['bb3+d4+g4', 'g1'], c4: ['bb3+c4+e4', 'c2'] };
+  const loop4 = 'dm dm dm am bb7 bb f f c c bb am gm c4 f f'.split(' '), H = 2 * Q;
+  stuk('intro4', 'Acht jaar later', 'Scène 4, blijft doorlopen tot het feest.', 16 * H, [
+    loop4.flatMap((a, k) => rij('bas', .15 + k * H, Q, `${K[a][1]}:.9 -:.6 ${K[a][1]}:.45`, .54)),
+    loop4.flatMap((a, k) => k ? rij('gitaar', .15 + k * H, Q, `-:.5 ${K[a][0]}:.4 -:.6 ${K[a][0]}:.4`, .33, -.3) : []),
+    rij('accordeon', .15 + 2 * H, Q, 'd4:1 f4:1 e4:1 a4:1 | ab4:.5 g4:1.5 f4:1 g4:1 | a4:1.5 c5:.5 a4:1 f4:1 | g4:1 e4:1 c4:2 | d4:1 f4:1 e4:1 a4:1 | bb4:1.5 a4:.5 g4:1 e4:1 | f4:2.6 -:1.4', .5, -.2),
+    rij('klarinet', .15 + 4 * H, Q, '-:2 d5:1 bb4:1 | c5:3 -:1 | -:2 e5:1 g4:1 | f4:1 a4:1 c5:2 | d5:1.5 c5:.5 bb4:2 | a4:2.6 -:1.4', .42, .3),
+    patroon('veeg', .15 + 2 * H, Q / 2, 'xoxooxxo'.repeat(7), .38, .4), patroon('tik', .15 + 2 * H, Q, '-x-x'.repeat(7), .26, .2), patroon('stamp', .15 + 2 * H, H, 'x-'.repeat(7), .42, 0)
+  ], { lus: true, v: 1.2 });
+
+  // 5. Het feest: de dans uit de eerste intro. Na elk glas (4,9 5,9 6,9 s) loopt hij iets verder uit de maat. Valt stil op 8 s,
+  // en als Gloop vanaf 11,4 s wegloopt hoor je de dans nog achter hem.
+  const dans = G.stukken.intro.noten.filter(e => e.t < 17.5).map(e => ({ ...e, t: e.t / 2, d: e.d / 2 })), r = G.rng(5);
+  const tot = (l, eind) => l.filter(e => e.t < eind - .02).map(e => ({ ...e, d: Math.min(e.d, Math.max(.06, eind - e.t)) }));
+  const scheef = l => l.map(e => { const g = e.t > 6.8 ? 3 : e.t > 5.8 ? 2 : e.t > 4.8 ? 1 : 0, w = e.i === 'accordeon' || e.i === 'klarinet'; return g && w ? { ...e, t: e.t + g * .022 * r(), o: e.i === 'accordeon' && g > 1 && e.d > .3 ? { glij: -.4 * g } : e.o } : e; });
+  stuk('intro5', 'Het feest', 'Scène 5, in een keer door. Stil van 8 tot 11,4 s, daarna klinkt het feest in de verte.', 14.6, [
+    tot(scheef(dans), at(8)), tot(dans.filter(e => e.t >= 3.5 && e.t < 7), 7).map(e => ({ ...e, t: e.t - 3.5 + at(11.4), v: e.v * .42, p: e.p * .3 - .45 })).filter(e => e.t < 14.2)
+  ], { v: .75, galm: .22 });
+
+  // 6. De kaars. Zijn wijs komt niet verder dan de derde toon. Eronder, heel laag, het thema van wie de kaars neerzette. Stil als hij slaapt (5,3 s).
+  stuk('intro6', 'De kaars', 'Scène 6. Stil vanaf 5,5 s.', 7, [
+    rij('cello', .3, 1, 'a2:1.4 e2:.5 g2:1.4 d2:1.5~', .38, .15, { kort: 1, o: { glij: 1 } }), rij('piano', 1, 1, 'd4:.9 f4:1 e4:1.4~', .42, -.15, { kort: 1 })
+  ], { galm: .2, over: 1 });
+
+  // 7. Het plein. De dans zakt weg met de lampjes en houdt op 1,5 s op. Dan alleen het weer. Op 11,2 s de titel: zijn wijs, laag en niet van plan te vrolijk te worden.
+  const T = 12;
+  stuk('intro7', 'Het plein', 'Scène 7, in een keer door. Stil van 1,5 tot 11,2 s, dan de titel.', 16, [
+    tot(dans, at(1.5)).map(e => e.t > .6 && ['accordeon', 'klarinet', 'bas'].includes(e.i) ? { ...e, v: e.v * (1.3 - e.t * .5), o: { glij: .8 } } : { ...e, v: e.v * (1.15 - e.t * .4) }),
+    klap('bom', T, .8), rij('bas', T, 1, 'd2:1.5 bb1:.9 g1:1.8~', .6, 0, { kort: 1 }), rij('piano', T, 1, 'd2+a2:1.5~', .5, .05), rij('cello', T, 1, 'd3:1.5 d3:.9 d3:1.8~', .42, -.2, { kort: 1 }),
+    glijd(rij('basklarinet', T, .4, 'd3:1 f3:1 e3:1 a3:3', .62, .1), 0), glijd(rij('basklarinet', T + 2.4, .4, 'ab3:1', .6, .1), 1), glijd(rij('basklarinet', T + 2.8, .4, 'g3:3~', .6, .1, { kort: 1 }), 1),
+    rij('gitaar', T + 2.4, .05, '-:1 f4:1 -:1 bb3:1', .36, -.3, { kort: 20 })
+  ], { v: .95, galm: .22, over: .3 });
+})();
 // Nacht: buiten in het donker, met een geleende hoed op zak. Vier zinnen van acht maten.
 // 1-8 rondkijken (bas zakt d b bes a), 9-16 Gloop in d en een kwart hoger, 17-24 bijna niets en Moes op de zaag, 25-32 Gloop in de tenor boven een zakkende bas. Eindigt als vraag.
 (() => {

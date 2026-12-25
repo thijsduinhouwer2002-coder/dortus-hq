@@ -50,13 +50,14 @@
   const plaats = eens(n => G.omgeving[n] ? [{ k: 'b' + n, s: 'b', a: [n] }, ...fxen((G.omgeving[n].los || []).map(l => l.fx))] : []);
   const heeft = q => q.s === 'n' ? voorraad.has(q.k) : q.s === 'f' ? !!(G.fx[q.a[0]]._b || [])[q.a[1]] : q.s === 'b' ? !!G.omgeving[q.a[0]]._b || !bedden[q.a[0]] : !!galm[q.a[0]] || !draad && !draden;
 
+  const INTROSTUKKEN = ['intro1', 'intro1b', 'intro2', 'intro3', 'intro3b', 'intro3c', 'intro4', 'intro5', 'intro6', 'intro7'].filter(n => G.stukken[n]);
   let loopt = false, muziekNu = null, omgevingNu = null, wachtM = null, wachtO = null;
   // Wat er nodig is, het dringendste eerst.
   const nodig = () => { const s = D.S || {}, u = ((s.tijd / 60) % 24 + 24) % 24, spel = s.fase === 'spel' || s.fase === 'einde', laat = u >= 16.5 || u < 5.5, nacht = u >= 20.5 || u < 5.5, l = [];
     if (wachtM) l.push(...stuk(wachtM.naam, begin(wachtM.naam, wachtM.o), BEGIN)); if (wachtO) l.push(...plaats(wachtO.naam));
     let ver = []; if (muziekNu) { const p = loopt ? Math.max(0, (A.info(muziekNu).positie || 0) * duur(muziekNu)) : begin(muziekNu); l.push(...stuk(muziekNu, p, DICHTBIJ)); ver = stuk(muziekNu, p + DICHTBIJ, VER - DICHTBIJ); }
     if (!spel) l.push(...stuk('intro', 0, BEGIN)); l.push(...GALM);
-    if (omgevingNu) l.push(...plaats(omgevingNu)); if (!spel) l.push(...plaats('dag'), ...partij('intro'), ...fxen(FILMFX), ...plaats('hol')); l.push(...fxen(FX));
+    if (omgevingNu) l.push(...plaats(omgevingNu)); if (!spel) l.push(...plaats('dag'), ...partij('intro'), ...INTROSTUKKEN.flatMap(n => partij(n)), ...fxen(FILMFX), ...plaats('hol')); l.push(...fxen(FX));
     for (const n of !spel ? ['dag'] : nacht ? ['spanning', 'herberg', 'nacht'] : laat ? ['dag', 'nacht', 'spanning', 'herberg'] : ['dag']) if (n !== muziekNu) l.push(...stuk(n, begin(n), BEGIN));
     TUNES.forEach(n => { if (laat || !spel || n === 'hersteld' || n === 'bewijs') l.push(...partij(n)); }); if (spel) for (const n of nacht ? ['nacht', 'binnen', 'herberg'] : laat ? ['dag', 'rivier', 'nacht', 'binnen'] : ['dag', 'rivier', 'hol']) l.push(...plaats(n)); if (laat) l.push(...fxen(NACHTFX)); return [l, ver]; };
 

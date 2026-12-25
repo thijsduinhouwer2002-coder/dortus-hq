@@ -25,14 +25,14 @@ D.wereld = (() => {
   const paden = [
     [[810, 510], [810, 304]], [[810, 510], [720, 482], [498, 340]], [[810, 510], [905, 488], [1120, 344]],
     [[505, 356], [300, 512], [205, 556]], [[1125, 356], [1220, 512], [1310, 538]], [[810, 530], [822, 610], [795, 790], [810, 888]],
-    [[810, 664], [744, 667], [708, 807], [300, 795], [205, 562]], [[820, 630], [900, 615], [1080, 622]], [[1310, 540], [1460, 580], [1562, 582]], [[1460, 580], [1484, 490], [1490, 292]], [[1666, 582], [1320, 455], [1420, 400], [1500, 330], [1640, 290], [1745, 210]], [[1400, 415], [1470, 520], [1600, 600]], [[1470, 520], [1350, 620]], [[716, 804], [722, 870], [730, 918], [798, 964]], [[810, 880], [805, 908], [778, 923], [732, 920]],
+    [[810, 664], [744, 667], [708, 807], [300, 795], [205, 562]], [[820, 630], [900, 615], [1080, 622]], [[1310, 540], [1460, 580], [1562, 582]], [[1460, 580], [1484, 490], [1490, 292]], [[1666, 582], [1770, 565], [1870, 510]], [[716, 804], [722, 870], [730, 918], [798, 964]], [[810, 880], [805, 908], [778, 923], [732, 920]],
     [[262, 286], [270, 340], [289, 516]], [[1276, 268], [1248, 306], [1236, 350], [1230, 514]], [[494, 802], [494, 660]]];
   const segd = (px, py, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / (dx * dx + dy * dy))); return Math.hypot(px - a[0] - t * dx, py - a[1] - t * dy); };
   // Per tegel van 32 alleen de stukken pad die dichterbij dan 60 kunnen zijn. Verder weg telt overal als ver, dus dan is 1e9 goed.
   const stukken = paden.flatMap(p => p.slice(1).map((q, i) => [p[i], q])), tegels = new Map(), tegel = (i, j) => { const k = i * 4096 + j; let l = tegels.get(k); if (!l) tegels.set(k, l = stukken.filter(([a, b]) => segd(i * 32 + 16, j * 32 + 16, a, b) < 84)); return l; };
   const padAf = (x, y) => { let m = 1e9; const l = tegel(Math.floor(x / 32), Math.floor(y / 32)); for (let i = 0; i < l.length; i++) { const d = segd(x, y, l[i][0], l[i][1]); if (d < m) m = d; } return m; };
   // de twee paden het dorp uit. Apart van de andere paden, zodat het bos en het slijm blijven zoals ze waren
-  const UIT = [[[300, 797], [232, 800], [168, 797], [124, 809], [98, 829], [54, 840], [-20, 622]], [[1460, 578], [1482, 630], [1488, 810], [1476, 890], [1486, 960], [1490, 1040]], [[806, 912], [846, 937], [890, 940], [912, 960], [914, 992], [914, 1040]]];
+  const UIT = [[[300, 797], [232, 800], [168, 797], [124, 809], [98, 829], [54, 840], [-20, 842]], [[1460, 578], [1482, 630], [1488, 810], [1476, 890], [1486, 960], [1490, 1040]], [[806, 912], [846, 937], [890, 940], [912, 960], [914, 992], [914, 1040]]];
   const uitAf = (x, y) => { const l = x < 330 && y > 760 && y < 880 ? UIT[0] : x > 1410 && x < 1540 && y > 550 ? UIT[1] : x > 770 && x < 1060 && y > 880 ? UIT[2] : null; let m = 1e9; if (l) for (let i = 1; i < l.length; i++) m = Math.min(m, segd(x, y, l[i - 1], l[i])); return m; };
   const opUit = (x, y) => { if (y !== 322 && (y < 215 && x > 838 && x < 950 || y < 545 && x > 846 && x < 916)) return true; if (x > 1412 && x < 1560 && y > 908 && y < 1032) return true; for (let a = -22; a <= 22; a += 11) for (let b = 0; b <= 66; b += 11) if (uitAf(x + a, y - b) < 15) return true; return false; };
   const plein = (x, y) => Math.hypot((x - 810) / 114, (y - 512) / 62);
@@ -184,7 +184,7 @@ D.wereld = (() => {
   const lelie = doe(18, 12, q => { q.schaduwbol(8, 6, 7, 4, ['#2f7a58', '#4fa35c', '#8ace6a'].map(K), 1, 0); q.rect(8, 5, 5, 1, '#3b7fa8').rect(5, 3, 3, 3, '#f7a0b0').rect(6, 3, 1, 1, '#fff'); });
   [[1180, 630], [1218, 658], [1156, 670], [1230, 632]].forEach(([x, y]) => zet(lelie, x, y, { voet: 400, schaduw: false }));
   const riet = doe(20, 28, q => { [3, 6, 9, 13, 16].forEach((x, i) => { const t = 4 + (i * 7) % 9; q.rect(x, t, 1, 26 - t, i & 1 ? '#3a7f50' : '#7dbb52'); if (i % 2 === 0) q.rect(x - 1, t - 2, 2, 5, '#845440'); }); });
-  [[1102, 795], [1118, 802], [1242, 670], [1228, 792], [1208, 606]].forEach(([x, y]) => zet(riet, x, y, { schaduw: false, wieg: 1 }));
+  [[1102, 685], [1118, 692], [1242, 670], [1228, 682], [1208, 606]].forEach(([x, y]) => zet(riet, x, y, { schaduw: false, wieg: 1 }));
   let brugHeel = false; const opBrug = (x, y) => x > 1550 && x < 1678 && y > 562 && y < 596;
   const inBots = (x, y) => { for (let i = 0; i < bots.length; i++) { const b = bots[i]; if (x > b[0] && x < b[0] + b[2] && y > b[1] && y < b[1] + b[3]) return true; } return false; };
   const los1 = (x, y) => x < 14 || y < 40 || x > W - 14 || y > H - 8 || x > 1562 || (vijver(x, y) < 1.04 && !(brugHeel && opBrug(x, y)) && !(x > 1098 && x < 1132 && y < 650)), los0 = (x, y) => los1(x, y) || inBots(x, y);

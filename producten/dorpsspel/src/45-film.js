@@ -60,6 +60,7 @@ D.INTRO = { thuis: 'Acht jaar woont hij hier nu.', leuk: 'Ze zijn aan hem gewend
 
   // ---- scènes
   let u = 0, sc = null, nr = -1, vraag = null, houdt = false, water = 0;
+  const LEEGC = D.mk(1, 1);
   const doeblok = $('filmdoe'), hint = v => { doeblok.hidden = !v; if (v) { doeblok.children[0].textContent = v.houd ? D.v('E vasthouden') : 'E'; doeblok.children[1].textContent = D.v(v.tekst); } };
   const zin = k => D.INTRO_80[k][D.TAAL === 'en' ? 0 : 1], feestaan = () => { feest = true; w.lampen.push(...feestlicht); snip = Array.from({ length: 46 }, (_, i) => ({ x: 630 + D.hash(i, 1, 300) * 370, y: 400 + D.hash(i, 2, 300) * 190, v: 9 + D.hash(i, 3, 300) * 12, i })); };
   const leeg = () => { lopers = []; plein = grot = null; blad = schok = water = 0; vraag = null; houdt = false; hint(null); S.ballon = []; S.fx.length = 0; S.nep = null; zonderFeest(); tekst(''); S.mensen.forEach(m => Object.assign(m, { binnen: true, loopt: false, hop: 0, route: null, rent: false, hoed: m.eigen, beeld: m.beeld0 || m.beeld })); Object.assign(hond, { weg: true, hop: 0, loopt: false, route: null }); Object.assign(ik, { weg: true, hop: 0, bol: 0, oog: null, hoed: null, route: null, loopt: false }); };
@@ -69,14 +70,15 @@ D.INTRO = { thuis: 'Acht jaar woont hij hier nu.', leuk: 'Ze zijn aan hem gewend
     bij: k => { S.ballon = []; tekst(k ? zin(k) : ''); }, zeg: (o, k, tijd = 2.2) => { tekst(''); S.ballon = [{ o, tekst: zin(k), tijd, op: S.t, ver: false }]; },
     vraag: (label, o = {}) => { vraag = { tekst: label, houd: 0, ...o, t: 0, n: 0 }; hint(vraag); }, doof: v => { doof = v; }, schok: v => { schok = v; },
     // iets wat alleen in deze scène bestaat. voet: waar het op de grond staat, dus wie ervoor en wie erachter is
-    ding: o => { const d = Object.assign(o, { film: 1 }), k = w.dingen.findIndex(q => q.voet > d.voet); w.dingen.splice(k < 0 ? w.dingen.length : k, 0, d); return d; },
+    // een ding zonder tekening is even onzichtbaar, anders valt het eerste beeld om
+    ding: o => { const d = Object.assign(o, { film: 1, c: o.c || LEEGC }), k = w.dingen.findIndex(q => q.voet > d.voet); w.dingen.splice(k < 0 ? w.dingen.length : k, 0, d); return d; },
     op: (d, voet) => { d.voet = voet; const i = w.dingen.indexOf(d); if (i < 0) return; if ((w.dingen[i - 1]?.voet ?? 0) <= voet && (w.dingen[i + 1]?.voet ?? 1e9) >= voet) return; w.dingen.splice(i, 1); const k = w.dingen.findIndex(q => q.voet > voet); w.dingen.splice(k < 0 ? w.dingen.length : k, 0, d); },
     lamp: l => { l.film = 1; w.lampen.push(l); return l; }, feest: () => feestaan(), tafel: i => zetTafel(i), dakgat: { c: gaten[0][1], x: w.daken[0].x, y: w.daken[0].y }, dorp, WARM,
     get u() { return u; }, get grot() { return grot; }, set grot(v) { grot = v; }, get plein() { return plein; }, set plein(v) { plein = v; }, set regen(v) { water = v; }, set donker(v) { donker = v; }, set blad(v) { blad = v; }, get LAMPEN() { return LAMPEN; }, get KAARSLICHT() { return KAARSLICHT; }, get ZWAM() { return ZWAM; } };
   // drukt de speler op E?
   const druk = aan => { if (aan && vraag && !vraag.houd) vraag.n = 1; houdt = aan; };
   const start = (klaar, van = 0) => { na = klaar; t = 0; Object.assign(S, { fase: 'film', nep: null, ballon: [], rook: [], tijd: 600 }); dorp(false); dakfilm(1); w.lampen.forEach(l => { l.uit = false; }); S.mensen.forEach(m => { m.beeld0 ||= m.beeld; });
-    $('film').hidden = false; G('start'); naarscene(van); };
+    $('film').hidden = false; G('start'); naarscene(van); donker = 1; if (!doof) doof = -1; };
 
   // het shot op het plein: de lantaarns van buiten naar binnen, en wie waar in de kring staat
   const LAMPEN = [[1218, 528], [300, 530], [750, 651], [755, 350], [866, 350], [752, 578], [856, 580]].map(([x, y]) => w.lampen.find(l => !l.raam && l.x === x && l.y === y - 32)).filter(Boolean);
@@ -84,7 +86,7 @@ D.INTRO = { thuis: 'Acht jaar woont hij hier nu.', leuk: 'Ze zijn aan hem gewend
   // het lichtje bij de grot: de paddenstoelen eromheen zijn uit, dan zie je alleen dat
   const KAARSLICHT = { x: 1490, y: 258, r: 30, flik: 1 }, ZWAM = w.lampen.filter(l => l.koel && l.x > 1410 && l.y < 360);
   const stap = dt => { t += dt; ik.f += dt * (ik.loopt ? 9 : 3); hond.f += dt * 2; ik.bol = Math.max(0, ik.bol - dt * 3); 
-    if (vraag) { const q = vraag; q.t += dt; if (q.houd) { if (houdt) q.zelf = 1; if (houdt || q.t > 2.5 && !q.zelf || q.auto) { if (!houdt) q.auto = 1; q.n = Math.min(1, q.n + dt / q.houd); q.stap?.(q.n); } } else if (q.t > 2.5) q.n = 1; if (q.n >= 1) { vraag = null; hint(null); q.klaar?.(); } }
+    if (vraag) { const q = vraag; q.t += dt; if (q.houd) { if (houdt) q.zelf = 1; if (houdt || q.t > 2 && !q.zelf || q.auto) { if (!houdt) q.auto = 1; q.n = Math.min(1, q.n + dt / q.houd); q.stap?.(q.n); } } else if (q.t > 2) q.n = 1; if (q.n >= 1) { vraag = null; hint(null); q.klaar?.(); } }
     else { u += dt; const nu = nr; while (stappen.length && u >= stappen[0][0] && nu === nr && !vraag) stappen.shift()[1](); if (!sc) return; if (!vraag && u >= sc.duur - .4 && doof <= 0 && !sc.hard) doof = 1; if (!vraag && u >= sc.duur) { naarscene(nr + 1); if (!sc || S.fase !== 'film') return; } }
     sc.stap?.(dt, u);
     if (cam) { cam[5] = Math.min(1, cam[5] + dt / cam[4]); const u = cam[5], q = u * u * (3 - 2 * u); zoom = cam[6] + (cam[7] - cam[6]) * q; const b = schok * schok * 5; schok = Math.max(0, schok - dt * 2.2); S.cam = [cam[0] + (cam[2] - cam[0]) * q + Math.sin(t * 71) * b, cam[1] + (cam[3] - cam[1]) * q + Math.sin(t * 93) * b]; }
@@ -164,7 +166,7 @@ D.INTRO = { thuis: 'Acht jaar woont hij hier nu.', leuk: 'Ze zijn aan hem gewend
     const kl = p.zwart ? D.mix(p.val === null && !p.na ? ZWART : DONKER, LICHT, k) : D.mix([255, 255, 255], [96, 100, 170], p.vaag);
     // bliksem haalt de kleur uit het gras, maar niet uit het roze
     if (p.zwart) { g.globalAlpha = .26; g.fillStyle = '#4a5090'; g.fillRect(0, 0, W, H); g.globalAlpha = k * .75; if (S.nep && p.schuif === undefined) nep(g, cx, cy); g.globalAlpha = 1; }
-    g.globalCompositeOperation = 'multiply'; g.fillStyle = `rgb(${kl[0] | 0},${kl[1] | 0},${kl[2] | 0})`; g.fillRect(0, 0, W, H); if (p.zwart) { g.imageSmoothingEnabled = true; g.drawImage(VIGNET, 0, 0, W, H); g.imageSmoothingEnabled = false; }
+    g.globalCompositeOperation = 'multiply'; g.fillStyle = `rgb(${kl[0] | 0},${kl[1] | 0},${kl[2] | 0})`; g.fillRect(0, 0, W, H); if (p.zwart) { g.imageSmoothingEnabled = true; g.globalAlpha = 1 - .7 * k; g.drawImage(VIGNET, 0, 0, W, H); g.globalAlpha = 1; g.imageSmoothingEnabled = false; }
     g.globalCompositeOperation = 'lighter'; if (k > .9 && p.flits > .86) { g.fillStyle = 'rgba(150,160,220,.35)'; g.fillRect(0, 0, W, H); }
     if (!p.zwart) LAMPEN.forEach((l, i) => { if (l.uit) return; const nat = l.y < 510 && Math.abs(l.x - 810) < 90, x = l.x - cx, y = l.y - cy; if (nat) g.drawImage(GLANS[(t * 9 + i | 0) & 3], x - 15, y + 33); g.globalAlpha = .75; g.drawImage(KEGEL[(t * 26 + i * 2 | 0) % 6], x - 40, y - 24); g.globalAlpha = 1; });
     // de feestlampjes, zolang ze branden

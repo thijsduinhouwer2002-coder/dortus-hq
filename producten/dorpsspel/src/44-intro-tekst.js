@@ -8,7 +8,7 @@ D.INTRO_80 = {
   dakbol: ['Good morning.', 'Goedemorgen.'],
   mina: ['Mina!', 'Mina!'], // Kaat
   vijver: [`When ${K}'s daughter fell in the pond, Gloop drank the whole pond.`, 'Toen de dochter van Kaat in de vijver viel, dronk Gloop de hele vijver leeg.'],
-  later: ['Eight years later, nobody locked their doors anymore.', 'Acht jaar later deed niemand zijn deur nog op slot.'],
+  later: ['These days, nobody locks their doors anymore.', 'Nu doet niemand zijn deur nog op slot.'],
   laterbol: ['Morning, Gloop!', 'Morgen, Gloop!'], latertruus: ['Morning.', 'Morgen.'], latermina: ['Gloop!', 'Gloop!'],
   kruk: ['Here. Your stool.', 'Hier. Jouw kruk.'], // Sjaan
   cider: ['At the village party, they poured him a cider. Or three.', 'Op het dorpsfeest schonken ze hem een cider in. Of drie.'],
