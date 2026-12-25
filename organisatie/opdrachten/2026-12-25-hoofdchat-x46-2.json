@@ -1,1 +1,13 @@
-{"workflow": "x46-touch-set.yml", "invoer": {"soort": "proef2"}, "van": "hoofdchat", "waarom": "tweede proef, twee belichtingen"}
+{
+  "workflow": "x46-touch-set.yml",
+  "invoer": {
+    "soort": "proef2"
+  },
+  "van": "hoofdchat",
+  "waarom": "tweede proef, twee belichtingen",
+  "uitslag": {
+    "run_id": 51818315982,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51818315982",
+    "gestart": "2026-12-25T16:59:04Z"
+  }
+}
