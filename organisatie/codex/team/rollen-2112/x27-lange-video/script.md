@@ -1,6 +1,6 @@
-# X27 · Script: VRM naar STL · vr 25 dec 2026 · CONCEPT, nog keuren
+# X27 · Script: VRM naar STL · vr 25 dec 2026 · gekeurd door X35, zinnen gelijk aan `maak_film.py` met `maak_film-x35.patch`
 
-Lengte 5:35 (GOK: 770 gesproken woorden, tempo 2.48 per seconde gemeten aan de Click Together-film, plus rust per scène). De echte tijden komen uit de stem; `montage.py` schuift de beelden mee.
+Lengte rond 6:00 (GOK: 819 gesproken woorden, tempo 2.48 per seconde gemeten aan de Click Together-film, plus rust per scène). De echte tijden komen uit de stem; `montage.py` schuift de beelden mee.
 Liggend 1920x1080, 30 beelden per seconde. Codes A, R, P en B staan in `opnamelijst.md`. Stem: rustig, zoals je een vriend helpt. `>` staat alleen in beeld, nooit in de beschrijving.
 
 ## 1. Your avatar on your desk · 0:00 tot 0:13 · `haak`
@@ -29,40 +29,40 @@ Liggend 1920x1080, 30 beelden per seconde. Codes A, R, P en B staan in `opnameli
 
 **Schermtekst:** **2 Pose Mode** · toets **R** groot · klein: *Expression: face mesh > Data > Shape Keys*
 
-**Stem:** Your avatar comes in with its arms straight out. That looks stiff, and it's hard to print. So click the armature, and switch to Pose Mode. Click an upper arm bone, press R, and bring the arm down. Do the other side too. Then bend an elbow, if you like. Whatever you pick here is how your figure will stand.
+**Stem:** Your avatar comes in with its arms straight out. That looks stiff, and it's hard to print. So click the armature, and switch to Pose Mode. Turn the view, so you look at it straight from the front. Click an upper arm bone, press R, bring the arm down, and click. Do the other side too. Then bend an elbow, if you like. Whatever you pick here is how your figure will stand.
 
 ## 5. Lock the pose and close the seams · 1:28 tot 1:52 · `vast`
 **Beeld:** A4: Object Mode, lijf, gezicht en haar kiezen in de Outliner (Ctrl-klik), Object > Convert > Mesh, rig verbergen met H. Tab, A, M, By Distance, Tab; de melding met het aantal punten vergroot tonen.
 
 **Schermtekst:** **3 Object > Convert > Mesh** · **Tab, A, M > By Distance** · *Do this before you scale*
 
-**Stem:** Now lock that pose in. Go back to Object Mode, and select the body, the face and the hair. Choose Object, Convert, Mesh. Then hide the armature. Select the three meshes again. Press Tab, then A, then M, and pick By Distance. That closes the tiny seams between the textures. Press Tab to go back.
+**Stem:** Now lock that pose in. Go back to Object Mode. In the list at the top right, hold Control, and click the body, the face and the hair. Choose Object, Convert, Mesh. Then click the armature, and press H to hide it. Select the three meshes again, and keep the mouse over the 3D view. Press Tab, then A, then M, and pick By Distance. That closes the tiny seams between the textures. Press Tab to go back.
 
 ## 6. Set the size in millimeters · 1:52 tot 2:37 · `maat`
 **Beeld:** A5: Scene-tab, Units: Unit Scale 0.001, Length Millimeters. Shift+D, Esc, Ctrl+J, N, Dimensions Z = 1.737 vergroot, kopie weg. Drie meshes, S, 173, Enter, View > Frame Selected, Ctrl+A > Scale.
 
-**Schermtekst:** **4 Unit Scale 0.001 · Millimeters** · som groot in beeld: **300 ÷ 1.737 ≈ 173** · **S 173 Enter** · **Ctrl+A > Scale** · klein: *Use the height of your own avatar*
+**Schermtekst:** **4 Unit Scale 0.001 · Millimeters** · som groot in beeld: **300 ÷ 1.737 ≈ 173** · **S 173 Enter** · **Ctrl+A > Scale** · klein: *Use your own avatar's height, and a size that fits your printer*
 
-**Stem:** Next, the size. Printers think in millimeters. In the Scene tab, set Unit Scale to 0.001, and Length to Millimeters. To measure the whole avatar, press Shift D, Escape, and Control J. That gives you a joined copy. Press N, and read the Z dimension. Then delete the copy. This one is 1.737. I want three hundred millimeters. Three hundred divided by 1.737 is about one hundred seventy-three. So select the meshes, press S, type 173, and press Enter. Then press Control A, and pick Scale. Without that, the next step goes wrong.
+**Stem:** Next, the size. Printers think in millimeters. In the Scene tab, set Unit Scale to 0.001, and Length to Millimeters. To measure the whole avatar, select all three, then press Shift D, Escape, and Control J. That gives you a joined copy. Press N, and read the Z dimension. Then delete the copy. This one is 1.737. I want three hundred millimeters. Three hundred divided by 1.737 is about one hundred seventy-three. So select the meshes, press S, type 173, and press Enter. Is the figure out of view? Choose View, Frame Selected. Then press Control A, and pick Scale. Without that, the next step goes wrong.
 
 ## 7. Give the clothes and hair thickness · 2:37 tot 3:21 · `dikte`
 **Beeld:** A6: lijf kiezen, Tab, A, P > By Material, Tab; de Outliner toont nieuwe delen. Jurk aanklikken, Modifiers, Add Modifier > Generate > Solidify, Mode Simple (staat al zo), Thickness 1.5 mm; van onderen zie je een rand komen. Haar: zelfde. Deel met achterhaar aanklikken: zelfde.
 
-**Schermtekst:** **5 The step that saves the dress** · **Clothes: Simple, 1.5 mm** · **Hair: Simple, 1.5 mm** · klein: *About 1 mm for a 150 mm figure*
+**Schermtekst:** **5 The step that saves the dress** · **Dress with sleeves: Simple, 1.5 mm** · **Hair: Simple, 1.5 mm** · klein: *About 1 mm for a 150 mm figure*
 
-**Stem:** Now the step that saves the dress. In this model, the clothes are part of the body. Select the body, press Tab, A, and P, and choose By Material. Press Tab again. Now the dress is its own object. Click it, and add a Solidify modifier. Keep the mode on Simple, and set the thickness to one and a half millimeters. Do the same for the hair. The other mode, Complex, gave the hair long spikes on five of the six VRoid models we tried. And check for back hair. Here, it was hiding in the body too.
+**Stem:** Now the step that saves the dress. In this model, the clothes are part of the body. Select the body, press Tab, A, and P, and choose By Material. Press Tab again. Now the dress is its own object. Click it, open the tab with the wrench, and add a Solidify modifier. This dress is one piece with its sleeves, so keep the mode on Simple, and set the thickness to one and a half millimeters. Do the same for the hair: Solidify, Simple, one and a half millimeters. The other mode, Complex, gave the hair long spikes on five of the six VRoid models we tried. And check for back hair. Here it was hiding in the body, and it needs the same thickness.
 
 ## 8. Turn it into one solid piece · 3:21 tot 3:44 · `dicht`
-**Beeld:** A7: alle meshes kiezen, Object > Convert > Mesh, Ctrl+J, Ctrl+S. Data-tab, Remesh, Voxel, 0.5 mm, klik Voxel Remesh, rekentijd weggeknipt, dicht figuur.
+**Beeld:** kaart "Save your file first". A7: alle meshes kiezen, Object > Convert > Mesh, Ctrl+J. Data-tab, Remesh, Voxel, 0.5 mm, klik Voxel Remesh, rekentijd weggeknipt, dicht figuur.
 
-**Schermtekst:** **6 Convert > Mesh · Ctrl+J · Save** · **Voxel Size 0.5 mm** · label *Waiting time cut*
+**Schermtekst:** **6 Ctrl+S · Convert > Mesh · Ctrl+J** · **Voxel Size 0.5 mm** · label *Waiting time cut*
 
-**Stem:** Now make it one solid piece. Select all the meshes, and choose Object, Convert, Mesh once more. Press Control J to join them. And save your file, because the next step is heavy. In the Data tab, open Remesh. Choose Voxel, set the voxel size to half a millimeter, and click Voxel Remesh.
+**Stem:** Now make it one solid piece. Save your file first, so you can come back to this point. Then select all the meshes, and choose Object, Convert, Mesh once more. Press Control J to join them. In the Data tab, open Remesh. Choose Voxel, set the voxel size to half a millimeter, and click Voxel Remesh.
 
 ## 9. The difference, seen from below · 3:44 tot 4:08 · `verschil`
 **Beeld:** R3: twee renders naast elkaar van schuin onder, links zonder dikte, rechts met. Links eerst alleen, rechts schuift erin. Daarna A8: Tab, Alt+A, muis op figuur, L, Ctrl+I, X > Vertices.
 
-**Schermtekst:** Links **No thickness: 2,202 pieces** · rechts **1.5 mm: one figure + 23 crumbs** · `3D render` · **Alt+A, L, Ctrl+I, X > Vertices**
+**Schermtekst:** Links **No thickness: 2,204 pieces** · rechts **1.5 mm: one figure + 30 crumbs** (X31; de run vult zijn eigen getallen in) · `3D render` · **Alt+A, L, Ctrl+I, X > Vertices**
 
 **Stem:** Here is the difference, seen from below. Without thickness, the model broke into more than two thousand pieces. With thickness, the dress is whole, and still open underneath. Only some tiny crumbs are left. To remove them, press Tab, then Alt A. Point at the figure, and press L. Then Control I, X, and Vertices.
 
@@ -71,19 +71,19 @@ Liggend 1920x1080, 30 beelden per seconde. Codes A, R, P en B staan in `opnameli
 
 **Schermtekst:** **7 Nothing lights up = closed** · **File > Export > STL** · **Selection Only: on · Scene Unit: off** · klein: *About 300 mm tall, 62 MB*
 
-**Stem:** One last check, still in Edit Mode. Press 2, then Alt A. Choose Select, Select All by Trait, Non Manifold. If nothing lights up, your model is closed. Press Tab, and go to File, Export, STL. Turn on Selection Only, and leave Scene Unit off. Then open it in your slicer, and look through the layers. Is a hair tip or the edge of the dress missing? Go back, and make it a bit thicker.
+**Stem:** One last check, still in Edit Mode. Press 2, then Alt A. Choose Select, Select All by Trait, Non Manifold. If nothing lights up, your model is closed. Press Tab, and go to File, Export, STL. Turn on Selection Only, and leave Scene Unit off. Then open it in your slicer, and look through the layers. Is a hair tip or the edge of the dress missing? Open the file you saved, and make that part a bit thicker.
 
 ## 11. Good to know before you print · 4:41 tot 5:02 · `eerlijk`
 **Beeld:** R1 en R2 om en om: het figuur in één kleur, daarna geverfd. Dan dichtbij het gladde gezicht.
 
 **Schermtekst:** `3D render` · **An STL has no color** · **Not your avatar? Check the license**
 
-**Stem:** Good to know: an STL has no color. The face comes out plain, with rough eyelashes, so you paint the eyes, or use a decal. Everything you see here comes from Blender. These are not photos of a print. And if you didn't make the avatar yourself, check its license first.
+**Stem:** Good to know: an STL has no color. The face comes out plain, with rough eyelashes, so you paint the eyes, or use a decal. The figures in this video are 3D renders from Blender, not photos of a print. And if you didn't make the avatar yourself, check its license first.
 
 ## 12. Want to pose it afterwards? · 5:02 tot 5:21 · `product`
 **Beeld:** Bestaande lus `renders/lus-vroid-d`: hetzelfde figuur gaat open in delen en weer dicht. Daarna B1: de gratis check op dortus.com met groene en witte punten.
 
-**Schermtekst:** **Our add-on: Click Joints Pro (paid)** · **From 9 of 9 joints down to 0** · **Free check: dortus.com/click-joints/joint-check**
+**Schermtekst:** **Our add-on: Click Joints Pro (paid)** · **From 9 of 9 joints down to 0** · **Free check, an estimate: dortus.com/click-joints/joint-check**
 
 **Stem:** This gives you a statue. If you want to move the arms and legs, you need joints. We make a paid add-on for that, Click Joints Pro. On our test avatars it placed anywhere from nine joints to none. So check yours first. That's free.
 
@@ -92,7 +92,7 @@ Liggend 1920x1080, 30 beelden per seconde. Codes A, R, P en B staan in `opnameli
 
 **Schermtekst:** **Which avatar would you put on your desk?**
 
-**Stem:** All the steps are written out below the video. So, which avatar would you put on your desk?
+**Stem:** The link below the video has all the steps in text. So, which avatar would you put on your desk?
 
 ## Bron per bewering
 | Zin | Bron |
