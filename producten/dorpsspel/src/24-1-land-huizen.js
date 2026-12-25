@@ -6,7 +6,7 @@
   L.pad([bij('otis', 0, 2), bij('otis', -4, 24), [992, 616]]);
   L.pad([bij('nell', 0, 2), bij('nell', 10, 14), [740, 198], [896, 194]]);
   L.pad([[896, 940], [960, 918], bij('cora', -20, 16), bij('cora', 0, 4)]); L.pad([bij('cora', 0, 10), [1150, 850], [1196, 776], [1340, 748], [1484, 760]]);
-  L.pad([bij('schuur', 0, 2), bij('schuur', -4, 30), [1400, 415]]);
+  L.pad([bij('schuur', 0, 2), bij('schuur', -4, 30), [1404, 420], [1440, 458], [1486, 484]]);
   // ---- de huizen
   const pD = { r: '#a8434a', w: '#fff0c8', b: '#6b4038', g: '#5a9e50' }, doos = { p: pD, t: ['..rr.rr....', '...rrr.....', '.bbbrbbbb..', '.wwwrwwww..', '.wwwrwwww..', '.wwwrwwww..', '.bbbrbbbb..'] };
   L.huis('dot', { w: 86, dak: 42, muur: 36, ramen: [7, 58], deurX: 42, seed: 31, bord: doos, kap: ['#28566a', '#357f8e', '#4fa8ac', '#90d2c4'], gevel: ['#dcb9a0', '#f2d3b4', '#fdeacb'], deur: '#d08a34' });

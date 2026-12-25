@@ -11,6 +11,8 @@
     // zegt iemand iets tegen jou, dan houden de anderen hun mond. Was er een zin afgekapt, dan komt die daarna opnieuw
     if (S.ballon.some(b => b.o.beeld && !b.hoor && /[a-z]/i.test(b.tekst) && Math.hypot(b.o.x - S.ik.x, b.o.y - S.ik.y) < 260)) { if (nu.i > 0 && nu.t > .5 && !S.ballon.some(b => b.hoor)) nu.i--; nu.t = .4; return; }
     if ((nu.t -= dt) > 0) return;
+    // staat de spreker buiten beeld, dan zegt niemand meer iets: een ballon zonder gezicht eronder snapt niemand
+    { const m = nu.regels[nu.i] && wie[nu.regels[nu.i][0]]; if (S.nieuwbegin && /^w1/.test(S.stap) && m && (Math.abs(m.x - S.ik.x) > D.W / 2 - 24 || Math.abs(m.y - S.ik.y) > D.H / 2 - 30)) { const k = nu.klaar; nu = null; return k?.(); } }
     const r = nu.regels[nu.i++];
     if (!r) { const k = nu.klaar; nu = null; return k?.(); }
     const m = wie[r[0]], naar = nu.vorige && nu.vorige !== m ? nu.vorige : wie[nu.wie.find(k => wie[k] !== m)];

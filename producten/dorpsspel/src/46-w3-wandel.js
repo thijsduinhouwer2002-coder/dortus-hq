@@ -32,4 +32,8 @@
   for (const st of ['w1rond', 'w1vrij', 'v2vrij'].filter(st => D.dagen[st])) { const T = D.dagen[st], oud = T.kansen; T.kansen = k => { oud(k); if (hier() && !D.w1rond.bezig() && !S.zwart) kansen(k); }; }
   { const oud = D.stap; D.stap = dt => { const uit = oud(dt); if (hier()) tik(dt); return uit; }; }
   D.buren = { nu, lijst };
+  // loopt er net iemand door Gloop heen als het gesprek begint, dan schuift Gloop opzij. Anders zie je hem niet meer
+  { const oud = D.stap; let was = false; D.stap = dt => { oud(dt); const nu = !!D.praatNu(); if (nu && !was && S.nieuwbegin && S.fase === 'spel' && !S.kamer && /^(w1(rond|vrij)|v2vrij)$/.test(S.stap) && !D.w1rond.bezig()) { const m = S.mensen.find(q => !q.binnen && !q.kamer && Math.abs(q.x - ik.x) < 17 && Math.abs(q.y - ik.y) < 15); if (m) { const k = ik.x < m.x ? -1 : 1; [ik.x, ik.y] = M.zoekVrij(m.x + k * 24, m.y + 6); M.kijk(ik, m.x - ik.x, m.y - ik.y); } } was = nu; }; }
+  // in de smidse staat het bord onderaan: bovenin hangt het precies over het vuur waar je naar moet kijken
+  { const oud = D.stap; D.stap = dt => { oud(dt); document.getElementById('linksboven').classList.toggle('laag', S.kamer === 'smidse'); }; }
 })();

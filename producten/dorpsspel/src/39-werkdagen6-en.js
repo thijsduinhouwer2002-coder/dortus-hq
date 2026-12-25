@@ -18,8 +18,8 @@ D.WAAR1 = {
 D.VERDACHT = {
   kop: 'Who was in the square?',
   vraag: ['Where were you?', 'Who saw you there?', 'Why would they want me gone?'],
-  ik: 'Me', redenzelf: 'None. I think.', eigen: 'Me: asleep, by the cave.', leeg: '?', niemand: 'Nobody, so far.', odd: 'Odd',
-  zelf: { gloop: 'Asleep, by the cave.', truus: 'At the edge of the square.', bol: `Behind ${KA}.`, kaat: `In front of ${BO}, holding ${MI}'s hand.`, prul: 'In front, of course.', sjaan: 'Next to her barrel.' },
+  ik: 'Me', redenzelf: 'None. I think.', eigen: 'Me: asleep, in the cave.', leeg: '?', niemand: 'Nobody, so far.', odd: 'Odd',
+  zelf: { gloop: 'Asleep, in the cave.', truus: 'At the edge of the square.', bol: `Behind ${KA}.`, kaat: `In front of ${BO}, holding ${MI}'s hand.`, prul: 'In front, of course.', sjaan: 'Next to her barrel.' },
   gezien: { gloop: 'Nobody, so far.', truus: 'Nobody, so far.', bol: `${KA}: "He was shaking so hard that I could feel it."`, kaat: `${BO}: "I was holding on to ${KA}'s sleeve."`, prul: `But ${SJ}: "He was behind me."`, sjaan: `${PR}: "She was next to her barrel."` },
   reden: { kaat: `She doesn't want me near ${MI}.`, sjaan: '"Someone has to pay for all this."', truus: 'Nobody buys her nails anymore. They use my slime.' }, // truus pas vanaf dag 3,
   // 's avonds op het bankje, vanaf dag 2

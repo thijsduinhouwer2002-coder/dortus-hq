@@ -25,9 +25,9 @@ D.land = (() => {
   const pad = l => { paden.push(l); for (let i = 1; i < l.length; i++) { const [a, b] = [l[i - 1], l[i]], N = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 14); for (let k = 0; k <= N; k++) { const x = a[0] + (b[0] - a[0]) * k / N, y = a[1] + (b[1] - a[1]) * k / N; ruim(x - 15, y - 22, 30, 32); } } };
   const zet = (naam, c, o = {}) => { const [x, y] = plek(naam, o), h = typeof c === 'function' ? c() : c, ox = o.ox ?? h.width >> 1, oy = o.oy ?? h.height - 2, d = { naam: 'land-' + naam, x: x - ox, y: y - oy, voet: o.plat ? o.voet ?? 2.5 : o.voet ?? y, wieg: o.wieg || 0 };
     if (typeof c === 'function') Object.defineProperty(d, 'c', { get: c, enumerable: true }); else d.c = c;
-    if (o.als) Object.defineProperty(d, 'weg', { get: () => !o.als(S()), set: () => { }, enumerable: true });
+    Object.defineProperty(d, 'weg', { get: () => !!o.als && !o.als(S()), set: () => { }, enumerable: true });
     w.dingen.push(d); if (o.b) { const v = [x - o.b[0] / 2, y - o.b[1], o.b[0], o.b[1]]; w.bots.push(v); vakken.push(v); } if (!o.plat && o.schaduw !== false) nieuw.push([h, x, y, ox, oy]); return d; };
-  const huizen = [], huis = (naam, o) => { const [x, y] = plek(naam), h = T.huis(o), d = { c: h.c, x: x - h.ox, y: y - h.oy, voet: y, huis: 1, wieg: 0, naam: 'land-' + naam }, diep = o.dak + o.muur; ruim(x - o.w / 2 - 14, y - diep - 16, o.w + 28, diep + 34); w.dingen.push(d); w.bots.push([x - o.w / 2, y - diep + 8, o.w, diep - 6]);
+  const huizen = [], huis = (naam, o) => { const [x, y] = plek(naam), h = T.huis(o), d = { c: h.c, x: x - h.ox, y: y - h.oy, voet: y, huis: 1, wieg: 0, naam: 'land-' + naam, get weg() { return false; } }, diep = o.dak + o.muur; ruim(x - o.w / 2 - 14, y - diep - 16, o.w + 28, diep + 34); w.dingen.push(d); w.bots.push([x - o.w / 2, y - diep + 8, o.w, diep - 6]);
     h.lichten.forEach(l => { if (!o.leeg) w.lampen.push({ x: x + l[0], y: y + l[1], r: 34, raam: 1 }); }); if (h.rook && !o.leeg) D.rook.push([x + h.rook[0], y + h.rook[1]]); huizen.push([x, y, o.w, diep]); return d; };
   const doe = (naam, o) => { const [x, y] = plek(naam, o); const q = { ...o, x, y, id: 'land-' + naam }; doen.push(q); return q; };
 
@@ -59,7 +59,9 @@ D.land = (() => {
     g.globalCompositeOperation = 'source-in'; g.fillStyle = '#1b2a63'; g.fillRect(0, 0, w.W, w.H); for (const d of [w.schoon, w.grond]) { const q = d.getContext('2d'); q.globalAlpha = .3; q.drawImage(c, 0, 0); q.globalAlpha = 1; } };
   let af = false; const klaar = () => { if (af) return; af = true; grond(); schaduwen(); w.dingen.sort((a, b) => a.voet - b.voet); };
   // ---- E en de klok. 25-reizen.js en 40-spel.js roepen dit aan via D.reis.kansen en D.reis.stap (zie 25-z-land-haak.js)
-  const kansen = k => { const s = S(); if (s.kamer) return; for (const q of doen) if (!q.als || q.als(s, D.motor)) k(q, q.r || 24, typeof q.t === 'function' ? q.t(s, D.motor) : q.t, () => q.f(s, D.motor), q.voor || 0); };
+  // loopt er iemand met je mee, dan is er niets om in te springen: anders blijft diegene staan wachten
+  const SAMEN = /^(w1(grot|dorp|plein|kring|mee|vuur|haak)|w2(mee|thuis)|w3plek)$/;
+  const kansen = k => { const s = S(); if (s.kamer || s.nieuwbegin && SAMEN.test(s.stap)) return; for (const q of doen) if (!q.als || q.als(s, D.motor)) k(q, q.r || 24, typeof q.t === 'function' ? q.t(s, D.motor) : q.t, () => q.f(s, D.motor), q.voor || 0); };
   const stap = dt => { const s = S(); if (s.kamer || s.zwart || s.fase !== 'spel') return; for (const f of tikken) f(dt, s, D.motor); };
   // wat het landschap onthoudt, komt vanzelf in het bewaarde spel
   const geheugen = () => { const s = S(); s.gebied = s.gebied || {}; return s.gebied.land = s.gebied.land || {}; };

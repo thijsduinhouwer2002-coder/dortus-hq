@@ -58,15 +58,11 @@ D.GESPREK.vrij2 = {
   minaput: [['mina', 'I can walk all the way around the edge. Don\'t tell Mom.']],
   minaputklaar: [['mina', 'I did that on purpose.']], // nadat Gloop haar opving
   kaatvijver: [
-    ['kaat', 'What were you doing by the well?', [
-      [`${MI} was walking on the edge.`, 1, 'And you stood there to catch her.', 'put.rand'],
-      ['Making sure nobody got hurt.', 1, 'Nobody. You mean my daughter.', 'put.mis'],
-      [`You should ask ${MI}.`, 1, 'So she was up on the edge again.', 'put.vraag']]],
-    ['kaat', `Once was enough. That day ${MI} fell in the pond, I had my back to the water. You heard her. I didn't.`],
+    ['kaat', `You know, the day ${MI} fell in the pond, I had my back to the water. You heard her. I didn't.`],
     ['kaat', 'You saved her life. And then I see you smash up the square. How can that be the same Gloop?']],
   kaatklaar: [['kaat', 'Every single cabbage is wet. That\'s the best news I\'ve had all week.']],
   // Bol, bakkerij. Alleen als je op dag 1 al bij hem bakte. Anders speelt `bol` van dag 1
-  bolwerk: [['bol', 'Yesterday\'s cookies are all gone. Could you help me with another batch?'], ['gloop', 'Swallow everything, and shake?'], ['bol', 'Yes. And I\'ll stand by the window, in case someone looks in.']],
+  bolwerk: [['bol', 'I haven\'t baked a thing since the party. Could you help me with a batch of cookies?'], ['gloop', 'Swallow everything, and shake?'], ['bol', 'Yes. And I\'ll stand by the window, in case someone looks in.']],
   bolwerkklaar: [['bol', `I'm going to the inn tonight. I hope ${TR} is there, because I need to talk to someone.`], ['gloop', 'You can talk to me.'], ['bol', 'Not about this. It\'s about you.']],
   // Riek, boomgaard
   riekappels: [['riek', 'Could you give that tree a push? I can smell the apples, but I can\'t see where they land.']],

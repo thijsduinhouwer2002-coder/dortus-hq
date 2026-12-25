@@ -25,12 +25,12 @@ Object.assign(D.RUZIE, {
 
 Object.assign(D.GESPREK.w1, {
   plein: [
-    ['gloop', 'Good morning, everyone! What happened here?'],
-    ['kaat', 'You tell us. You smashed up the whole square last night.'],
-    ['gloop', 'Me? I was asleep by the cave.'],
+    ['gloop', 'Good morning, everyone! Did the storm do all this?'],
+    ['kaat', 'No, you did. You smashed up the whole square last night.'],
+    ['gloop', 'Me? I was asleep in the cave.'],
     ['bol', 'Something big and pink, right in the middle of the square. We all saw it. I mean, who else could it be?'],
     ['gloop', 'Then I don\'t get it. Can I help clean up?'],
-    ['prul', 'Please do. And after that, we need to talk about you.']],
+    ['prul', 'Please do. After that, the whole village is meeting here to talk about you.']],
   grot: [['gloop', 'The candle burned out. I wonder whose it was.']],
   rond: {
     bol: [
@@ -51,7 +51,7 @@ Object.assign(D.GESPREK.w1, {
         ['What can I do?', 1, `Just stay away from ${MI} for a bit, until I know what to make of you.`, 'kaat.doen']]]],
     mina: [['mina', 'I\'m not allowed to talk to you. So I\'m talking to my lantern.'], ['gloop', 'Where is it?'], ['mina', 'It blew across the pond, into the reeds. It says it can\'t swim, and that you should come get it.']],
     minaklaar: [
-      ['mina', 'Got it!'],
+      ['mina', 'You got it! It\'s only a little wet.'],
       ['mina', 'Did you smash up the square last night? Be honest.', [
         ['No. I was asleep.', 1, 'That\'s what I said. But I\'m a kid, so it doesn\'t count.', 'mina.nee'],
         ['What do you think?', 1, 'I don\'t think you did. But if I say that, it\'s suddenly my bedtime.', 'mina.denk'],
@@ -89,13 +89,13 @@ Object.assign(D.GESPREK.w1, {
     ['kaat', `That's easy for you to say, ${TR}. You don't have a child at home.`],
     ['truus', 'Come by the forge later, Gloop. There\'s plenty of work.']]
 });
-Object.assign(D.DOEL.w1, { plein: ['Ask what happened', 'Everyone is in the square.'], rond: ['See who you can help', 'Everyone has something that needs fixing. You choose where to start.'], kring: ['Join the circle', `${PR} wants to say something.`] });
+Object.assign(D.DOEL.w1, { plein: ['Ask what happened', 'Everyone is in the square.'], rond: ['See who you can help', 'Everyone has something that needs fixing. You choose where to start.'], kring: ['Go to the village meeting', 'It\'s in the square, and it\'s about you.'] });
 
 D.GESPREK.vrij = {
   truus: [['truus', 'All the lamps came down. I\'m making new hooks. Can you hold them while I hammer?'], ['gloop', 'I don\'t have hands.'], ['truus', 'You\'re sticky. Even better.']],
   truusvuur: [['truus', 'My bellows are broken. Could you blow on the fire for me?']],
   truusvuurklaar: [['gloop', 'Everyone takes a step back when they see me. You don\'t.'], ['truus', 'Let\'s finish this hook first. Then I\'ll tell you why.']],
-  truushaak1: [['truus', 'Good. One more.']],
+  truushaak1: [['truus', 'We need two hooks. This is the first one.']],
   truusvader: [['truus', 'You wondered why I don\'t back away from you like the others.'], ['truus', 'This forge was my father\'s. When he died, I didn\'t leave the house for three weeks.'], ['truus', 'Everyone came by once. But you were at my door every single morning, just to say good morning.']],
   truuswaarom: [['gloop', 'I never knew if you could hear me through the door.'], ['truus', 'Every single "good morning." The first week, it drove me up the wall.'], ['gloop', 'And after that?'], ['truus', 'After that, I started waiting for it.']],
   truuswaarom2: [['truus', 'So no, I\'m not afraid of you. That\'s why you can work here.']],
@@ -106,7 +106,7 @@ D.GESPREK.vrij = {
       ['Make sure I can stay.', 1, 'Then fix something. People forgive a lot when their roof doesn\'t leak.', 'smidse.blijf']]],
     ['truus', 'And don\'t knock after ten. I\'ll be asleep, and nothing wakes me up.']],
   truuskipweet: [['gloop', `${KA} was late for the party, wasn't she?`], ['truus', 'Yes. She still had the padlock from her henhouse in her hand.']],
-  truuskip: [['gloop', 'Were you on time for the party last night?'], ['truus', `Yes. ${KA} got there last. She still had the padlock from her henhouse in her hand.`], ['gloop', 'Shouldn\'t that be on the henhouse door?'], ['truus', 'Yep. That\'s what I made it for.']],
+  truuskip: [['gloop', 'Were you on time for the party last night?'], ['truus', `Yes. ${KA} got there last. She still had the padlock from her henhouse in her hand.`]],
 
   kaat: [
     ['kaat', 'I counted my chickens again, and there are still three missing. Where did you put them?', [
@@ -130,6 +130,11 @@ D.GESPREK.vrij = {
       ['I\'ll ask you again later.', 1, 'I thought so. That gives me time to come up with something.', 'bol.later']]]],
   bolkipweet: [['gloop', 'Did you see a chicken at the party too?'], ['bol', 'Yes, under the cake table. The square was still in one piece then. So was my cake.']],
   bolkip: [['gloop', 'Tell me about the party. The part before it all went wrong.'], ['bol', 'There was a chicken under the cake table. The square was still in one piece then. So was my cake.'], ['gloop', `One of ${KA}'s chickens?`], ['bol', 'She\'s the only one who has any. I gave her some crumbs. The chicken, I mean.']],
+
+  // heeft de speler al twee mensen over de kip gehoord, dan zegt de derde alleen dit
+  bolkipgenoeg: [['bol', 'The chicken? Yes, I saw her too. She liked my cake more than anyone.']],
+  minakipgenoeg: [['mina', `Everyone saw ${KI} at the party. She got more petting than I did.`]],
+  prulkipgenoeg: [['prul', 'We would rather not talk about that chicken.']],
 
   minaweet: [['gloop', 'Did you see a chicken at the party too?'], ['mina', `That was ${KI}. She sat on my lap while everyone was still dancing.`]],
   mina: [['mina', 'Mom isn\'t looking. Ask me something, quick.'], ['gloop', 'Did you dance last night?'], ['mina', `No, our chicken ${KI} was sitting on my lap. She wanted my cake.`], ['gloop', 'Was the square already broken by then?'], ['mina', 'Nope, everyone was still dancing. Really badly, by the way.'],

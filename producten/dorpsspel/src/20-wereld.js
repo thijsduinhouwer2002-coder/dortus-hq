@@ -138,7 +138,7 @@ D.wereld = (() => {
   const struiken = []; for (let i = 0; i < 1600; i++) { const x = R(i, 1, 42) * V | 0, y = R(i, 2, 42) * H | 0; if (!vrij(x, y, 2) || bomen.some(b => Math.hypot(b[0] - x, b[1] - y) < 20) || R(i, 3, 42) > .2 || !laagVrij(x, y) || struiken.some(b => Math.hypot(b[0] - x, b[1] - y) < 34)) continue; struiken.push([x, y]); if (uitAf(x, y - 6) < 26) continue; const q = R(i, 4, 42); if (q > .72) zet(T.steen(i), x, y, { b: [14, 7] }); else zet(T.struik(i, D.GROEN, q > .5 ? '#e2553f' : q > .35 ? '#6a7fd0' : null), x, y, { b: [20, 8], wieg: 1 }); }
 
   // sporen van de rampnacht: gaten in daken en posters
-  [[467, 278, 335], [838, 236, 301], [1158, 284, 339], [1285, 360, 413]].forEach(([x, y, v], i) => { const d = { c: T.gat(i + 2), x: x - 17, y: y - 14, voet: v, wieg: 0 }; dingen.push(d); daken.push(d); });
+  [[467, 278, 335], [838, 236, 301], [1158, 284, 339], [1285, 470, 523]].forEach(([x, y, v], i) => { const d = { c: T.gat(i + 2), x: x - 17, y: y - 14, voet: v, wieg: 0 }; dingen.push(d); daken.push(d); });
   posters0.forEach(([x, y], i) => { x += [20, 9][i] || 0; y -= i ? 0 : 8; posters.push(zet(T.poster(), x, y, { b: [8, 5] })); });
   // hier bleef je haken: tussen lantaarn, bankje en muurtje, en achter de slijpsteen
   bots.push([835, 333, 38, 33], [902, 322, 42, 34]);
@@ -184,7 +184,7 @@ D.wereld = (() => {
   const lelie = doe(18, 12, q => { q.schaduwbol(8, 6, 7, 4, ['#2f7a58', '#4fa35c', '#8ace6a'].map(K), 1, 0); q.rect(8, 5, 5, 1, '#3b7fa8').rect(5, 3, 3, 3, '#f7a0b0').rect(6, 3, 1, 1, '#fff'); });
   [[1180, 630], [1218, 658], [1156, 670], [1230, 632]].forEach(([x, y]) => zet(lelie, x, y, { voet: 400, schaduw: false }));
   const riet = doe(20, 28, q => { [3, 6, 9, 13, 16].forEach((x, i) => { const t = 4 + (i * 7) % 9; q.rect(x, t, 1, 26 - t, i & 1 ? '#3a7f50' : '#7dbb52'); if (i % 2 === 0) q.rect(x - 1, t - 2, 2, 5, '#845440'); }); });
-  [[1102, 685], [1118, 692], [1242, 670], [1228, 682], [1208, 606]].forEach(([x, y]) => zet(riet, x, y, { schaduw: false, wieg: 1 }));
+  [[1102, 685], [1118, 692], [1242, 670], [1228, 682], [1208, 606], [1284, 654], [1316, 652]].forEach(([x, y]) => zet(riet, x, y, { schaduw: false, wieg: 1 }));
   let brugHeel = false; const opBrug = (x, y) => x > 1550 && x < 1678 && y > 562 && y < 596;
   const inBots = (x, y) => { for (let i = 0; i < bots.length; i++) { const b = bots[i]; if (x > b[0] && x < b[0] + b[2] && y > b[1] && y < b[1] + b[3]) return true; } return false; };
   const los1 = (x, y) => x < 14 || y < 40 || x > W - 14 || y > H - 8 || x > 1562 || (vijver(x, y) < 1.04 && !(brugHeel && opBrug(x, y)) && !(x > 1098 && x < 1132 && y < 650)), los0 = (x, y) => los1(x, y) || inBots(x, y);

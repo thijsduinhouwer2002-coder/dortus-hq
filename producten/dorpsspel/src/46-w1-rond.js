@@ -11,8 +11,8 @@
 
   // ---- wat er staat. PLEK: waar iemand bij zijn eigen ding staat, DING: het ding zelf (de voet)
   // Iedereen staat bij zijn eigen huis, zodat er hooguit twee uitroeptekens tegelijk in beeld zijn. Wat Kaat en Sjaan kwijt zijn, ligt een eind verderop
-  const PLEK = { bol: [552, 372, 'rechts', 0], kaat: [262, 592, 'rechts', 0], mina: [1150, 584, 'onder', 0], sjaan: [912, 888, 'rechts', 0], prul: [784, 559, 'onder', 0] };
-  const DING = { bol: { x: 584, y: 372, hoog: 34 }, kaat: { x: 296, y: 590, hoog: 36 }, mina: { x: 1236, y: 704, hoog: 20 }, sjaan: { x: 940, y: 890, hoog: 24 }, prul: { x: 784, y: 574, hoog: 46 } }, POMP = [[384, 822], [640, 420], [1010, 736]], POOT = { x: 846, y: 562, hoog: 12 }, KRINGPLEK = { x: 822, y: 576, hoog: 26 };
+  const PLEK = { bol: [552, 372, 'rechts', 0], kaat: [262, 592, 'rechts', 0], mina: [1052, 618, 'rechts', 0], sjaan: [912, 888, 'rechts', 0], prul: [784, 559, 'onder', 0] };
+  const DING = { bol: { x: 584, y: 372, hoog: 34 }, kaat: { x: 296, y: 590, hoog: 36 }, mina: { x: 1298, y: 656, hoog: 20 }, sjaan: { x: 940, y: 890, hoog: 24 }, prul: { x: 784, y: 574, hoog: 46 } }, POMP = [[384, 822], [640, 420], [1010, 736]], POOT = { x: 846, y: 562, hoog: 12 }, KRINGPLEK = { x: 822, y: 576, hoog: 26 };
   const pompoen = (p, x, y) => p.rect(x + 1, y + 2, 9, 6, '#e07a34').rect(x, y + 3, 11, 4, '#e07a34').rect(x + 2, y + 1, 7, 8, '#e07a34').rect(x + 2, y + 2, 2, 2, '#ffb468').rect(x + 1, y + 3, 1, 3, '#ffb468').rect(x + 4, y + 1, 1, 8, '#b8562c').rect(x + 7, y + 1, 1, 8, '#b8562c').rect(x + 2, y + 8, 7, 1, '#a8462a').rect(x + 5, y - 1, 1, 2, '#569c4e').rect(x + 6, y - 1, 2, 1, '#7dbb52');
   const POMPOEN = doe(13, 12, p => pompoen(p, 1, 2)); D.SPUL.pompoen ||= { naam: 'Pompoen', een: 'een pompoen', c: POMPOEN };
   const kar = n => doe(54, 38, p => { // houten bak op twee wielen, de pompoenen steken erboven uit
@@ -62,7 +62,7 @@
   const kansen = k => { if (!hier() || doet || H.isfilm() || S.zwart) return; const q = r();
     for (const id of WIE) { if (id === 'kaat') continue; if (q[id] === 1) WERK[id](k); else if (q[id] === 0 && id !== 'prul' && id !== 'mina') k(DING[id], 34, 'bekijken', () => vraag(id), 0, { bol: 'tafel bekijken', sjaan: 'kruk bekijken' }[id]); }
     if (!q.lamp && q.mina < 2) k(DING.mina, 36, 'oppakken', () => { if (!M.ruimte('lampion')) return roep(ik, 'Ik zit vol.', 1.8); q.lamp = 1; klank.slok(); M.erin('lampion'); if (!q.mina) roep(ik, 'Een lampion. Die is van iemand die kleiner is dan ik.', 3.5); }, 45, 'lampion oppakken');
-    if (!q.poot && q.sjaan < 2) k(POOT, 32, 'oppakken', () => { if (!M.ruimte('poot')) return roep(ik, 'Ik zit vol.', 1.8); q.poot = 1; klank.slok(); M.erin('poot'); if (!q.sjaan) roep(ik, 'Een poot. Van een kruk, denk ik.', 3); }, 45, 'poot oppakken');
+    if (!q.poot && q.sjaan === 1) k(POOT, 32, 'oppakken', () => { if (!M.ruimte('poot')) return roep(ik, 'Ik zit vol.', 1.8); q.poot = 1; klank.slok(); M.erin('poot'); if (!q.sjaan) roep(ik, 'Een poot. Van een kruk, denk ik.', 3); }, 45, 'poot oppakken');
     if (q.kaat === 0) k(DING.kaat, 36, 'bekijken', () => vraag('kaat'), 0, 'kar bekijken');
     if (q.kaat === 1) { POMP.forEach(([x, y], i) => { if (!q.weg[i]) k({ x, y, hoog: 16 }, 30, 'oppakken', () => { if (!M.ruimte('pompoen')) return roep(ik, 'Ik zit vol.', 1.8); q.weg[i] = 1; klank.slok(); M.erin('pompoen'); }, 45, 'pompoen inslikken'); });
       const n = M.tel('pompoen'); if (n) k(DING.kaat, 44, 'neerzetten', () => { M.eruit('pompoen'); q.kar++; klank.spuug(); ik.bol = 1; beeld(); if (q.kar >= 3) slot('kaat'); }, 50, 'pompoen in de kar leggen'); }

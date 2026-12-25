@@ -1,0 +1,31 @@
+// De haven en de heuvel in het Engels: alles wat je er op dag 1 tot en met 4 kunt lezen of indrukken (66-rand-open.js zet ze open).
+Object.assign(D.TALEN.en.zinnen, {
+  // haven
+  'een schelp': 'a shell', 'een zeester': 'a starfish', 'Rond glas': 'Sea glass', 'een rond stuk glas': 'a smooth bit of glass', 'een stuk wrakhout': 'a piece of driftwood', 'een veer': 'a feather',
+  'Hm. Mooi.': 'Hm. Nice.', 'Dat mag mee naar de overkant.': 'That can go across.', 'Niets.': 'Nothing.', 'Dat is veel.': "That's a lot.", 'Hm. Netjes.': 'Hm. Tidy.', 'Bijna.': 'Almost.', 'Weg.': 'Gone.', 'Hij is eraf.': "It's off.",
+  'Te licht.': 'Too light.', 'Te zwaar.': 'Too heavy.', 'Geen haal te veel. Kom je bij mij werken?': 'Not one pull too many. Want a job?', 'Niet trekken als hij zakt. Als hij rijst.': "Don't pull when it sinks. Pull when it rises.",
+  'slijm uithangen': 'dangle some slime', 'ophalen': 'pull up', 'trekken': 'pull', 'Klik.': 'Click.', 'pont halen': 'call the ferry', 'hek openen': 'open the gate', 'Nog niet. Hij blijft vandaag aan wal.': "Not yet. She's staying ashore today.", 'Dicht.': 'Closed.',
+  'De wind draait.': 'Wind is turning.', 'Rustig water vandaag.': 'Calm water today.', 'Zachtjes lopen. Vis slaapt.': 'Walk softly. Fish are asleep.', 'Krabben zijn koppig.': 'Crabs are stubborn.',
+  'Heen is een munt. Terug ook, anders had ik geen beroep.': "One coin there. One coin back, or I'd have no job.", 'De overkant? Zelfde gras, andere kant.': 'The other side? Same grass, other side.', 'Heen gaat vlot. Terug kijken ze allemaal nog een keer om.': 'Going is quick. Coming back, they all look over their shoulder.', 'Ik ben vandaag al zes keer weg geweest.': "I've left six times today already.",
+  'Daar is het bos. Dat is voor een andere keer.': "That's the forest over there. Some other time.",
+  // heuvel: de kinderen
+  'Dan ben ik hem weer.': "Then I'm it again.", 'Nu mag ik weer.': 'My turn again.', 'Jij bent hem!': "You're it!", 'Tik!': 'Tag!', 'Bah. Nat!': 'Ew. Wet!', 'Dat plakt.': "That's sticky.", 'Hij telt!': 'It counts!',
+  'Ik ben niet hem. Zeg dat maar.': "I'm not it. Tell them that.", 'Rennen is hier niet verboden. Nog niet.': "Running isn't against the rules here. Not yet.", 'Ik kan achteruit tellen. Tot nul.': 'I can count backwards. All the way to zero.', 'Ada maakt mijn zinnen af. Dat scheelt.': 'Ada finishes my sentences. Saves time.',
+  'Wij hebben buiten les gevraagd. Ze dacht na.': 'We asked for lessons outside. She thought about it.', 'Zij draait te hard. Dat vind ik zelf.': 'She turns the rope too fast. I think so too.', 'Als je mis springt, ben jij de draaier.': 'If you miss, you turn the rope.', 'Ik draai al sinds dinsdag.': "I've been turning since Tuesday.", 'Mijn arm slaapt. De rest niet.': "My arm's asleep. The rest of me isn't.",
+  'Ik kan alles. Alleen niet lang.': 'I can do anything. Just not for long.', 'Ik moest net. Nu niet meer. Of toch.': "I had to go just now. Not anymore. Or maybe I do.", 'Juf, ik zit.': "Miss, I'm sitting.", 'Hier zit je dus stil.': 'So this is where you sit still.',
+  // heuvel: wat je er kunt doen
+  'kloppen': 'knock', 'Nog steeds bezet.': 'Still taken.', 'Ik tel tot honderd.': "I'm counting to a hundred.", 'Achtennegentig. Nee. Opnieuw.': 'Ninety-eight. No. Start over.', 'Is er iemand?': 'Is somebody there?', 'Je staat er nog.': "You're still there.", 'Honderd!': 'A hundred!', 'Klaar.': 'Done.',
+  'hinkelen': 'hopscotch', 'springen': 'jump', 'Plak.': 'Squish.', 'Eerst lang worden. Dan springen.': 'Stretch first. Then jump.', 'Zonder plakken!': 'Without sticking!',
+  'aan het touw trekken': 'pull the string', 'Hij komt alleen mee als het waait.': 'It only comes when the wind blows.', 'Hij komt mee.': "It's coming along.", 'blazen': 'blow', 'Ha...': 'Ah...', 'Tsjoe!': 'Choo!', 'Je hebt een stoel aan.': "You're wearing a chair.",
+  'een zwieper geven': 'give it a spin', 'Nu weet de wind het ook niet.': "Now the wind doesn't know either.", 'naar beneden rollen': 'roll down', 'erop zitten': 'sit on it', 'Krap.': 'Tight.', 'tekenen': 'draw', 'krijt wegleggen': 'put the chalk down',
+  // de put, met een echo en een kikker
+  'erin roepen': 'shout into it', 'Hallo!': 'Hello!', 'Hallo.': 'Hello.', 'Allo.': 'Ello.', 'Lo.': 'Lo.', 'Is daar iemand?': 'Is anyone there?', 'Iemand.': 'One there.', 'Mand.': 'There.', 'Ik ben Gloop!': "I'm Gloop!", 'Gloop.': 'Gloop.', 'Loop.': 'Loop.', 'Oop.': 'Oop.', 'Wie zegt dat?': 'Who said that?',
+  'Kwallo.': 'Croak-lo.', 'Alles goed?': 'How are you?', 'Kwoed.': 'Croak-ay.', 'Mooi weer!': 'Nice weather!', 'Kweer.': 'Wet-ter.', 'Kwag.': 'Croak-bye.',
+  // de kijker
+  'erdoor kijken': 'look through it', 'genoeg gezien': 'seen enough', 'Het plein is vol.': 'The square is full.', 'Op.': 'All gone.', 'Een deur. Met niemand erachter.': 'A door. With nobody behind it.', 'Een worm. Een lange.': 'A worm. A long one.', 'Een schoorsteen. Een rechte.': 'A chimney. A straight one.', 'Dat is iedereen tegelijk.': "That's everyone at once.",
+  'Een ei. Of ben jij dat?': 'An egg. Or is that you?', 'Een koe. Van heel dichtbij.': 'A cow. From very close up.', 'Boom.': 'Tree.', 'Tot hier.': 'This far.', 'Verder.': 'Further.', 'Beslagen. Van binnen, daar kan ik niet bij.': "Fogged up. On the inside, so I can't reach it.",
+  // de dokter en de juf
+  'De volgende. O, buiten is geen volgende.': "Next. Oh, there's no next out here.", 'Knieen. In de pauze is het altijd knieen.': "Knees. At recess it's always knees.", 'Frisse lucht. Dat schrijf ik ook voor.': 'Fresh air. I prescribe that too.', 'Ik zit niet. Ik wacht op iemand die gaat zitten.': "I'm not sitting. I'm waiting for someone to sit.",
+  'Op het pad, alsjeblieft. Ook als het plakt.': "Stay on the path, please. Even if it's sticky.", 'Niemand valt hier zonder te vragen.': 'Nobody falls here without asking first.', 'Het is stil in de klas. Dat hoor je tot hier.': "It's quiet in class. You can hear it from here.", 'Zes kinderen. Ik tel er steeds vijf.': 'Six children. I keep counting five.',
+  'Is het los? Dan is het niets voor mij.': "Is it loose? Then it's not one for me.", 'Mooi. Hoe schrijf je dat?': 'Lovely. How do you spell that?', 'De haven': 'The harbor', 'De heuvel': 'The hill'
+});
