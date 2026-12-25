@@ -9,6 +9,7 @@ Click Bind for Blender. The newest version is on top.
 - A small loose piece, such as a lock of hair over the shoulder, follows bones that are joined in the rig.
 - One sword or prop bone on one side no longer shifts the middle of the character. Before, it could erase good weights on the other leg.
 - The first bone of a tentacle, a snake or a lying character is bound again. Before, it was left out as a floor bone.
+- Rigs with more than one bone on the floor, such as Root, Global and Position in VRoid characters: Click Bind leaves out all of them. Before, only the first was left out and the shoes tore when a knee bent.
 - A floor, a table or a second character that is selected by accident is left alone, and the panel names it. If the character and the rig are not in the same place, Click Bind stops and says so.
 - One vertex far away from the character no longer spoils the whole bind.
 - Characters with thousands of loose pieces bind in seconds. Before, Blender could hang for minutes.

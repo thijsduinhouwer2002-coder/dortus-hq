@@ -115,6 +115,19 @@ def tentakel():
     assert gewicht(o, "Bone.0")[punten(o)[:, 2] < .2].min() > .9
 
 
+def vloerbotten():
+    """Een rijtje botten op de vloer boven de heup, zoals bij VRoid: geen enkel punt hangt eraan."""
+    rij = {"Root": ((0, 0, 0), (0, 1, 0), None, None), "Global": ((0, 0, 0), (0, 1, 0), "Root", None),
+           "Position": ((0, 0, 0), (0, 0, .9), "Global", None)}
+    for n in (1, 2, 3):
+        leeg()
+        namen = list(rij)[:n]
+        h, t, _, r = BOT["hips"]
+        o, a = figuur({**{k: rij[k] for k in namen}, **BOT, "hips": (h, t, namen[-1], r)})
+        bind(a, o)
+        assert gewicht(o, *namen).max() == 0, (namen, gewicht(o, *namen).max())
+
+
 def verdwaald_punt():
     """Een los punt op 200 m: het lijf bindt gewoon."""
     o, a = figuur()
@@ -267,7 +280,7 @@ def open_shirt():
         assert g[P[:, 2] < 1.2].max() < .3, (z, g[P[:, 2] < 1.2].max())
 
 
-for f in (zwaard, tentakel, verdwaald_punt, vloer_en_buur, pop, modifier_uit, veel_stukjes,
+for f in (zwaard, tentakel, vloerbotten, verdwaald_punt, vloer_en_buur, pop, modifier_uit, veel_stukjes,
           blokfiguur, groot_hoofd, open_shirt):
     leeg()
     f()
