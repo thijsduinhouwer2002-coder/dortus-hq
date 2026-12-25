@@ -85,9 +85,10 @@ jobs:
       - run: bash $MAP/klaarzetten.sh
       - name: Tussenstanden en getallen
         run: |
-          mkdir -p /tmp/standen
-          /tmp/blender/blender -b --factory-startup --python-exit-code 1 --python $MAP/standen.py -- $MAP/bron/avatar.glb /tmp/standen 2>&1 | tee /tmp/standen/log.txt | grep -E "\[standen\]|Traceback|Error"
-          [ -s /tmp/standen/getallen.json ] || { echo "FOUT: geen getallen"; exit 1; }
+          mkdir -p /tmp/standen; C=0
+          /tmp/blender/blender -b --factory-startup --python-exit-code 1 --python $MAP/standen.py -- $MAP/bron/avatar.glb /tmp/standen > /tmp/standen/log.txt 2>&1 || C=$?
+          grep "\[standen\]" /tmp/standen/log.txt || true
+          [ "$C" = 0 ] && [ -s /tmp/standen/getallen.json ] || { echo "== laatste 40 regels van het log"; tail -40 /tmp/standen/log.txt; echo "FOUT: standen.py stopte met code $C"; exit 1; }
           python3 $MAP/maak_stappen.py /tmp/standen/getallen.json /tmp/standen/stappen
       - uses: actions/upload-artifact@v4
         if: always()
@@ -142,6 +143,8 @@ jobs:
           STAND=$(python3 -c "import json,os; s=json.load(open('/tmp/standen/stappen/stand.json'))[os.environ['CODE']]; print(s and f'/tmp/standen/{s}.blend')")
           C=0; bash $MAP/neem_op.sh "/tmp/standen/stappen/$CODE.json" "/tmp/opname/$CODE" $STAND || C=$?
           mkdir -p "/tmp/ui/$CODE"; cp "/tmp/opname/$CODE"/{log.txt,fout.png,nood-*.png} "/tmp/ui/$CODE/" 2>/dev/null || true
+          [ "$C" = 0 ] || { echo "== laatste 40 regels van het log"; tail -40 "/tmp/opname/$CODE/log.txt"; }
+          [ -s "/tmp/opname/$CODE/film.json" ] || { echo "FOUT: geen film.json, code $C"; exit 1; }
           python3 $MAP/knip.py "/tmp/opname/$CODE" "/tmp/ui/$CODE"
           exit $C
       - uses: actions/upload-artifact@v4
@@ -187,11 +190,12 @@ jobs:
           CODE: ${{ matrix.code }}
           GROOTTE: ${{ inputs.proef && '0.375 32' || '1 160' }}
         run: |
-          bash $MAP/klaarzetten.sh; mkdir -p /tmp/render /tmp/assets
+          bash $MAP/klaarzetten.sh; mkdir -p /tmp/render /tmp/assets; C=0
           case $CODE in R3-*) ;; *) python3 $MAP/haal_assets.py /tmp/assets;; esac
           S=s7-schoon; [ "$CODE" = R3-zonder ] && S=s6-zonder
-          /tmp/blender/blender -b /tmp/standen/$S.blend --python-exit-code 1 --python $MAP/renders.py -- "$CODE" /tmp/standen /tmp/assets "/tmp/render/$CODE.jpg" $GROOTTE 2>&1 | grep -E "\[render\]|Traceback|Error|line [0-9]" || true
-          [ -s "/tmp/render/$CODE.jpg" ] || { echo "FOUT: geen render"; exit 1; }
+          /tmp/blender/blender -b /tmp/standen/$S.blend --python-exit-code 1 --python $MAP/renders.py -- "$CODE" /tmp/standen /tmp/assets "/tmp/render/$CODE.jpg" $GROOTTE > "/tmp/render/$CODE-log.txt" 2>&1 || C=$?
+          grep "\[render\]" "/tmp/render/$CODE-log.txt" || true
+          [ "$C" = 0 ] && [ -s "/tmp/render/$CODE.jpg" ] || { echo "== laatste 40 regels van het log"; tail -40 "/tmp/render/$CODE-log.txt"; echo "FOUT: geen render, code $C"; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always() && matrix.code != 'geen'
         with: {name: "render-${{ matrix.code }}", path: /tmp/render/, retention-days: 14}

@@ -27,9 +27,9 @@ A quick conversion copies the avatar as it is: clothes with no thickness, very t
 
 The numbers in this video
 Height: 300 mm. Divide the height you want by the height Blender shows. Use your own avatar's height.
-Clothes: Solidify, Complex, 1.5 mm. Hair: Solidify, Simple, 1.5 mm.
+Clothes and hair: Solidify, Simple, 1.5 mm.
 Voxel Size: 0.5 mm. A smaller number is sharper, but much heavier.
-Spikes on a sleeve or a ribbon? Set that part to Simple too.
+Complex can give spikes: on the hair of five of six VRoid models we tried, and at the armpits of this dress.
 
 Want to move the arms and legs afterwards?
 That needs joints. We make a paid Blender add-on for it, Click Joints Pro. Results vary a lot: on our VRoid test avatars it placed anywhere from 9 of 9 joints to none. Check your own avatar first, for free. Your file stays on your computer: https://dortus.com/click-joints/joint-check/?utm_source=yt-lang-vrm&utm_medium=video&utm_campaign=check
@@ -75,10 +75,10 @@ VRMをそのまま変換すると、服には厚みがなく、髪は細すぎ�
 
 動画で使った数字
 高さ：300 mm。「作りたい高さ ÷ Blenderに表示された高さ」で計算します。数字はアバターごとに違います。
-服：ソリッド化、「複雑」、1.5 mm。髪：ソリッド化、「シンプル」、1.5 mm。
+服と髪：ソリッド化、「シンプル」、1.5 mm。
 日本語版のBlenderでは、厚み（Thickness）の欄は「幅」と表示されます。
 ボクセルサイズ：0.5 mm。小さくすると細かくなりますが、とても重くなります。
-そでやリボンからトゲが出たら、そのパーツも「シンプル」にします。
+「複雑」にすると、トゲが出ることがあります（試したVRoidモデル6体のうち5体の髪と、このワンピースの脇の下）。
 
 プリントしたあとも、腕や脚を動かしたい方へ
 それには関節が必要です。私たちは、そのための有料Blenderアドオン「Click Joints Pro」を作っています。結果はアバターによって大きく違い、テストしたVRoidアバターでは、9か所すべてに入ったものから、1か所も入らなかったものまでありました。先に、ご自分のアバターを無料で確認できます。ファイルはアップロードされません：https://dortus.com/ja/click-joints/joint-check/?utm_source=yt-lang-vrm-ja&utm_medium=video&utm_campaign=check
@@ -191,12 +191,12 @@ Elke regel hoort bij dezelfde Engelse zin in `script.md`; tijden uit `uit.srt`. 
   *Now the dress is its own object.*
 - 服をクリックして、「ソリッド化」モディファイアーを追加します。  
   *Click it, and add a Solidify modifier.*
-- モードは「複雑」、厚みは1.5 mmにします。日本語版では、厚みの欄は「幅」と表示されます。  
-  *Set the mode to Complex, and the thickness to one and a half millimeters.*
-- 髪も同じですが、モードは「シンプル」のままにします。  
-  *Do the same for the hair, but keep the mode on Simple.*
-- 試したVRoidモデル6体のうち5体で、「複雑」にすると髪から長いトゲが出ました。  
-  *On five of the six VRoid models we tried, Complex gave the hair long spikes.*
+- モードは「シンプル」のまま、厚みを1.5 mmにします。日本語版では、厚みの欄は「幅」と表示されます。  
+  *Keep the mode on Simple, and set the thickness to one and a half millimeters.*
+- 髪も同じようにします。  
+  *Do the same for the hair.*
+- もう1つのモード「複雑」では、試したVRoidモデル6体のうち5体で、髪から長いトゲが出ました。  
+  *The other mode, Complex, gave the hair long spikes on five of the six VRoid models we tried.*
 - 後ろ髪も確認してください。このモデルでは、体のメッシュに隠れていました。  
   *And check for back hair. Here, it was hiding in the body too.*
 
@@ -219,8 +219,8 @@ Elke regel hoort bij dezelfde Engelse zin in `script.md`; tijden uit `uit.srt`. 
   *Without thickness, the model broke into more than two thousand pieces.*
 - 厚みをつけると、服はつながったままで、下もちゃんと開いています。  
   *With thickness, the dress is whole, and still open underneath.*
-- 小さな破片が少し残るだけです。  
-  *Only a few crumbs are left.*
+- とても小さな破片がいくつか残るだけです。  
+  *Only some tiny crumbs are left.*
 - 消すには、Tab、Alt+Aの順に押し、フィギュアにマウスを重ねてLを押します。  
   *To remove them, press Tab, then Alt A. Point at the figure, and press L.*
 - 続けてCtrl+I、X、「頂点」です。  
@@ -245,8 +245,8 @@ Elke regel hoort bij dezelfde Engelse zin in `script.md`; tijden uit `uit.srt`. 
 **11. `eerlijk`**
 - 知っておきたいのは、STLには色がないことです。  
   *Good to know: an STL has no color.*
-- 顔はのっぺりするので、目は塗るか、シールを貼ります。  
-  *The face comes out smooth, so you paint the eyes, or use a decal.*
+- 顔はのっぺりして、まつげも粗くなるので、目は塗るか、シールを貼ります。  
+  *The face comes out plain, with rough eyelashes, so you paint the eyes, or use a decal.*
 - この動画の映像はすべてBlenderのもので、プリントした写真ではありません。  
   *Everything you see here comes from Blender. These are not photos of a print.*
 - 自分で作ったアバターでなければ、先に利用規約を確認してください。  

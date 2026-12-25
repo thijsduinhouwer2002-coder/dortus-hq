@@ -46,11 +46,11 @@ Liggend 1920x1080, 30 beelden per seconde. Codes A, R, P en B staan in `opnameli
 **Stem:** Next, the size. Printers think in millimeters. In the Scene tab, set Unit Scale to 0.001, and Length to Millimeters. To measure the whole avatar, press Shift D, Escape, and Control J. That gives you a joined copy. Press N, and read the Z dimension. Then delete the copy. This one is 1.737. I want three hundred millimeters. Three hundred divided by 1.737 is about one hundred seventy-three. So select the meshes, press S, type 173, and press Enter. Then press Control A, and pick Scale. Without that, the next step goes wrong.
 
 ## 7. Give the clothes and hair thickness · 2:37 tot 3:21 · `dikte`
-**Beeld:** A6: lijf kiezen, Tab, A, P > By Material, Tab; de Outliner toont nieuwe delen. Jurk aanklikken, Modifiers, Add Modifier > Generate > Solidify, Mode Complex, Thickness 1.5 mm; van onderen zie je een rand komen. Haar: zelfde, Mode Simple. Deel met achterhaar aanklikken: zelfde.
+**Beeld:** A6: lijf kiezen, Tab, A, P > By Material, Tab; de Outliner toont nieuwe delen. Jurk aanklikken, Modifiers, Add Modifier > Generate > Solidify, Mode Simple (staat al zo), Thickness 1.5 mm; van onderen zie je een rand komen. Haar: zelfde. Deel met achterhaar aanklikken: zelfde.
 
-**Schermtekst:** **5 The step that saves the dress** · **Clothes: Complex, 1.5 mm** · **Hair: Simple, 1.5 mm** · klein: *About 1 mm for a 150 mm figure*
+**Schermtekst:** **5 The step that saves the dress** · **Clothes: Simple, 1.5 mm** · **Hair: Simple, 1.5 mm** · klein: *About 1 mm for a 150 mm figure*
 
-**Stem:** Now the step that saves the dress. In this model, the clothes are part of the body. Select the body, press Tab, A, and P, and choose By Material. Press Tab again. Now the dress is its own object. Click it, and add a Solidify modifier. Set the mode to Complex, and the thickness to one and a half millimeters. Do the same for the hair, but keep the mode on Simple. On five of the six VRoid models we tried, Complex gave the hair long spikes. And check for back hair. Here, it was hiding in the body too.
+**Stem:** Now the step that saves the dress. In this model, the clothes are part of the body. Select the body, press Tab, A, and P, and choose By Material. Press Tab again. Now the dress is its own object. Click it, and add a Solidify modifier. Keep the mode on Simple, and set the thickness to one and a half millimeters. Do the same for the hair. The other mode, Complex, gave the hair long spikes on five of the six VRoid models we tried. And check for back hair. Here, it was hiding in the body too.
 
 ## 8. Turn it into one solid piece · 3:21 tot 3:44 · `dicht`
 **Beeld:** A7: alle meshes kiezen, Object > Convert > Mesh, Ctrl+J, Ctrl+S. Data-tab, Remesh, Voxel, 0.5 mm, klik Voxel Remesh, rekentijd weggeknipt, dicht figuur.
@@ -64,7 +64,7 @@ Liggend 1920x1080, 30 beelden per seconde. Codes A, R, P en B staan in `opnameli
 
 **Schermtekst:** Links **No thickness: 2,202 pieces** · rechts **1.5 mm: one figure + 23 crumbs** · `3D render` · **Alt+A, L, Ctrl+I, X > Vertices**
 
-**Stem:** Here is the difference, seen from below. Without thickness, the model broke into more than two thousand pieces. With thickness, the dress is whole, and still open underneath. Only a few crumbs are left. To remove them, press Tab, then Alt A. Point at the figure, and press L. Then Control I, X, and Vertices.
+**Stem:** Here is the difference, seen from below. Without thickness, the model broke into more than two thousand pieces. With thickness, the dress is whole, and still open underneath. Only some tiny crumbs are left. To remove them, press Tab, then Alt A. Point at the figure, and press L. Then Control I, X, and Vertices.
 
 ## 10. Check it and export the STL · 4:08 tot 4:41 · `export`
 **Beeld:** A9: toets 2, Alt+A, Select > Select All by Trait > Non Manifold, niets licht op. Tab, File > Export > STL, Selection Only aan, Scene Unit uit, opslaan.
@@ -78,7 +78,7 @@ Liggend 1920x1080, 30 beelden per seconde. Codes A, R, P en B staan in `opnameli
 
 **Schermtekst:** `3D render` · **An STL has no color** · **Not your avatar? Check the license**
 
-**Stem:** Good to know: an STL has no color. The face comes out smooth, so you paint the eyes, or use a decal. Everything you see here comes from Blender. These are not photos of a print. And if you didn't make the avatar yourself, check its license first.
+**Stem:** Good to know: an STL has no color. The face comes out plain, with rough eyelashes, so you paint the eyes, or use a decal. Everything you see here comes from Blender. These are not photos of a print. And if you didn't make the avatar yourself, check its license first.
 
 ## 12. Want to pose it afterwards? · 5:02 tot 5:21 · `product`
 **Beeld:** Bestaande lus `renders/lus-vroid-d`: hetzelfde figuur gaat open in delen en weer dicht. Daarna B1: de gratis check op dortus.com met groene en witte punten.
@@ -101,6 +101,7 @@ Liggend 1920x1080, 30 beelden per seconde. Codes A, R, P en B staan in `opnameli
 | 1.737 hoog, 173, 0,0001 m, 0.5 mm, 62 MB | X23, AvatarSample_G in Blender 5.3.0 (GEZIEN). Met 173 in plaats van 172,7 wordt het 300,5 mm |
 | Meer dan 2.000 stukken zonder dikte, 24 met dikte (1 figuur, 23 kruimels), 0 open randen | X23, zelfde model, armen 60 graden omlaag (GEZIEN). **Andere pose, andere telling:** neem het getal uit de eigen opname over in scène 9, en pas de stem aan als het onder 2.000 komt |
 | Complex gaf pieken in het haar bij 5 van 6 modellen, Simple bij geen | X23 (GEZIEN) |
+| Jurk ook op Simple: Complex gaf 2 pieken bij de oksels (6,3 mm van de avatar), Simple geen (hooguit 1,5 mm); beide 0 open randen | X30 en X31, AvatarSample_G in Blender 5.3.0 (GEZIEN 25 dec) |
 | Click Joints Pro: van 9 van 9 tot 0 | onze gids en `/click-joints/joint-check/` (GEZIEN 25 dec) |
 | 1 mm bij 150 mm | onze live gids; geen meting bij deze film (niet als bewezen brengen) |
 

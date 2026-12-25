@@ -65,7 +65,8 @@ def bureau():
     blok("blad", (2.2, .9, .03), (.1, .22, -.015), m)
     bpy.ops.mesh.primitive_plane_add(size=6, location=(0, 1.35, 1), rotation=(math.radians(90), 0, 0)); bpy.context.object.data.materials.append(stof("muur", (.50, .47, .43), .9))
     # achteraan, onscherp: boeken, een beker met potloden
-    for i, (h, d, kl) in enumerate(((.235, .030, (.05, .11, .17)), (.215, .024, (.55, .16, .08)), (.245, .036, (.62, .56, .44)), (.205, .022, (.10, .22, .17)), (.228, .028, (.33, .30, .34)))): blok(f"boek{i}", (d, .16, h), (-.46 + i * .037, .47, h / 2), stof(f"boek{i}", kl, .7), 0, .0015)
+    links = -.47
+    for i, (h, d, kl) in enumerate(((.235, .030, (.05, .11, .17)), (.215, .024, (.55, .16, .08)), (.245, .036, (.62, .56, .44)), (.205, .022, (.10, .22, .17)), (.228, .028, (.33, .30, .34)))): blok(f"boek{i}", (d, .16, h), (links + d / 2, .47, h / 2), stof(f"boek{i}", kl, .7), 0, .0015); links += d + .001
     kl = stof("beker", (.70, .69, .66), .3)
     bpy.ops.mesh.primitive_cylinder_add(radius=.041, depth=.095, location=(.34, .30, .0476), vertices=96, end_fill_type="NOTHING"); o = bpy.context.object; o.data.materials.append(kl); s = o.modifiers.new("dik", "SOLIDIFY"); s.thickness = .004; o.data.shade_smooth()
     bpy.ops.mesh.primitive_circle_add(radius=.040, location=(.34, .30, .004), vertices=96, fill_type="NGON"); bpy.context.object.data.materials.append(kl)
@@ -80,7 +81,7 @@ def bureau():
 
 
 if WAT in ("R1", "R2"): bureau(); kijk((.10, -1.30, .245), (.025, 0, HOOG * .50), 62, 4., (0, -.03, HOOG * .6))
-elif WAT == "R4": bureau(); kijk((.05, -.62, HOOG * .92), (0, 0, HOOG * .865), 85, 5.6, (0, -.03, HOOG * .87))
+elif WAT == "R4": bureau(); kijk((.05, -.62, HOOG * .90), (0, 0, HOOG * .875), 150, 8, (0, -.03, HOOG * .87))
 else:                                       # van schuin onder, zelfde camera en licht voor met en zonder dikte
     z = G["punten"]["zoom_mm"]; m = een.matrix_world @ Vector((z[0], z[1], z[2])); m.z += .012; el, d = math.radians(-34), .50; plek = m + Vector((0, -math.cos(el), math.sin(el))) * d; kijk(plek, m, 50)
     wereld(.55, None, (.10, .13, .20)); lamp("sleutel", plek + Vector((-.45, -.05, .30)), m, (.5, .5), 9, (1, .96, .9)); lamp("vul", plek + Vector((.55, .1, -.05)), m, (.5, .5), 3.2, (.72, .84, 1)); lamp("rand", m + Vector((.25, .55, .35)), m, (.4, .4), 8, (1, .9, .8))
@@ -88,4 +89,6 @@ r = sc.render; r.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples 
 r.resolution_x, r.resolution_y, r.resolution_percentage = 2560, 1440, round(100 * SCHAAL); r.film_transparent = False; r.use_persistent_data = False; sc.view_settings.view_transform = "AgX"
 try: sc.view_settings.look = "AgX - Medium High Contrast"
 except TypeError as e: print("[render] look:", e)
+if os.environ.get("KIJKJE"):               # alleen om de opstelling te controleren: snelle Workbench-weergave, geen Cycles
+    r.engine = "BLENDER_WORKBENCH"; r.resolution_percentage = 25; sc.display.shading.color_type = "TEXTURE"; sc.display.shading.light = "STUDIO"; sc.view_settings.view_transform = "Standard"; sc.view_settings.look = "None"
 r.image_settings.file_format = "JPEG"; r.image_settings.quality = 96; r.filepath = os.path.abspath(UIT); bpy.ops.render.render(write_still=True); print("[render] KLAAR", UIT, flush=True)

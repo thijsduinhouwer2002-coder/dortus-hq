@@ -1,4 +1,4 @@
-# X31 · Film VRM naar STL: klaar om in de cloud te maken · vr 25 dec 2026 · niets gestart, geen Blender gedraaid
+# X31 · Film VRM naar STL: klaar om in de cloud te maken · vr 25 dec 2026
 **Hoe touch-lang gemaakt is (GEZIEN):** in een Claude-cloudsessie, niet met een workflow. Bewijs: PR 1280 komt van tak `claude/project-thread-r55f50` met "Requested by thijs, project thread"; `opnamehulp/gen.py` schrijft naar `/home/user/dortus-hq` en `/tmp/film`; geen workflow noemt touch-lang. De film (76 MB) kwam niet in de repo. Hoe hij bij Thijs kwam, staat nergens: niet gevonden.
 **Daarom een eigen workflow:** `x31-film.yml` (concept, hier). Geen geheimen, geen release, geen push; alleen lezen en artefacten (14 dagen).
 
@@ -17,7 +17,8 @@ Openbare repo: 0 euro. GOK: 1 tot 2 uur wachten, samen 5 tot 9 uur rekentijd ove
 `standen.py` (s1 tot s7 plus `getallen.json`, stopt als een stand niet klopt) · `maak_stappen.py` (A1 tot A9) · `opname.py`, `neem_op.sh`, `knip.py` · `renders.py` (R1 tot R4) · `joint_check.py` (B1, telt niet mee in de meter) · `maak_film.py` (tekst en bordjes, getallen uit de run) · `stem.py`, `montage.py`, `miniatuur.py`, `nakijken.py` · `bron/lus.mp4` (bestaande lus; twee grijze beelden eruit, heen en terug).
 
 ## Wat mis kan gaan
-- **De opnames zijn nooit gedraaid.** Mist de muis een knop, dan doet python die stap en staat er `LET OP` in `nakijken.txt` met `nood-*.png` in artefact `ui-A..`. Die shots zelf bekijken: de klik kan ontbreken. Reken op een tweede run.
+- Run 51791449428 stopte op een eigen controle (jurk onderkant fout gemeten; de jurk is wel open). Hersteld en op de HP nagespeeld in Blender 5.3.0 zonder scherm: alle standen, alle eis- en noodstappen van A1 tot A9 (0 mis) en de opstelling van R1, R3 en R4. Jurk en haar staan nu allebei op Simple: 31 stukken (30 kruimels), zonder dikte 2.204.
+- **De muisklikken zelf zijn nog nooit gedraaid.** Mist de muis een knop, dan doet python die stap en staat er `LET OP` in `nakijken.txt` met `nood-*.png` in artefact `ui-A..`. Die shots zelf bekijken: de klik kan ontbreken. Reken op een tweede run.
 - Ontbreekt een deel of klopt een zin niet met de meting, dan heet de film `CONCEPT-niet-plaatsen.mp4` en is de run rood.
 - A8 en A9 (rond 600.000 vlakken zonder videokaart) zijn het traagst; bij de tijdgrens blijven alleen de shots die af zijn.
 - R1 bepaalt de film: naast een echte figuurfoto leggen. Eerst goedkoop kijken kan met `"proef": true`.

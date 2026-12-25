@@ -75,8 +75,8 @@ a = L().film(False).py(RUSTIG + "; stokjes(); kies(%r)\nwith hier(): bpy.ops.obj
 a.merk("terug", .5).klik("Pose Mode", "boven", na=.5).klik("Object Mode", "nieuw", na=.5).eis("Object Mode", "bpy.context.mode=='OBJECT'", "with hier(): bpy.ops.object.mode_set(mode='OBJECT')").merk("kies").drie()
 a.merk("omzetten").menu("Object", "Convert", "Mesh", na=.8).eis("omgezet naar mesh", "not any(o.modifiers for o in meshes())", "kies(*%r)\n%s" % (MESH3, NOODCONV))
 a.merk("rig").rij(N["rig"]).muis(RUST3D, .5).toets("h", .6).eis("rig verborgen", "bpy.data.objects[%r].hide_get()" % N["rig"], "bpy.data.objects[%r].hide_set(True)" % N["rig"]).merk("weer").drie().muis(RUST3D, .5)
-a.py("punten0=sum(len(o.data.vertices) for o in meshes())").merk("samen").tab("EDIT_MESH").toets("a", .6).toets("m", .8).klik("By Distance", "nieuw", na=.4)
-a.eis("By Distance", "any('REMOVE_DOUBLES' in o.bl_idname.upper() for o in bpy.context.window_manager.operators)", "with hier():\n    bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.remove_doubles()")
+a.py("import bmesh\npunten0=sum(len(o.data.vertices) for o in meshes())\ndef tel(): return sum(len(bmesh.from_edit_mesh(o.data).verts) for o in meshes())").merk("samen").tab("EDIT_MESH").toets("a", .6).toets("m", .8).klik("By Distance", "nieuw", na=.4)
+a.eis("By Distance", "tel()<punten0-10", "with hier():\n    bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.remove_doubles()")
 a.merk("melding", 1.8).merk("tab").tab("OBJECT").meet("punten_weg", "punten0-sum(len(o.data.vertices) for o in meshes())")
 a.eis("naden dicht", "film['metingen']['punten_weg']>10", "kies(*%r)\nwith hier():\n    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.remove_doubles(); bpy.ops.object.mode_set(mode='OBJECT')\nfilm['metingen']['punten_weg']=punten0-sum(len(o.data.vertices) for o in meshes())" % MESH3).wacht(.5).uit("A4")
 
@@ -110,7 +110,7 @@ def dikte(a, naam, modus):
 JURK = "=met_stof('CLOTH')"
 a = L().film(False).py(RUSTIG + "; kies(%r)" % N["lijf"]).d("leer_tabs", begin="OBJECT").film(True).merk("rust", .5).beeld(4.6, kijk=[158, 4], zoom=1.1).beeld(.6, kijk=[172, 4]).merk("los").rij(N["lijf"]).muis(RUST3D, .4).tab("EDIT_MESH").toets("a", .6).toets("p", .8).klik("By Material", "nieuw", na=.8)
 a.eis("losse delen", "len(meshes())>3", "with hier():\n    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.separate(type='MATERIAL')").tab("OBJECT").merk("jurk", .2).rij(JURK).wacht(.6).merk("dikte", .1)
-dikte(a, "de jurk", "Complex")
+dikte(a, "de jurk", "Simple")
 a.merk("onder", 0).beeld(2.0, kijk=[160, -24], midden=[P["zoom_mm"]], afstand=HMM * .55).wacht(1.2).film(False).beeld(.05, kijk=[166, 4], midden=[0, 0, HMM * .72], afstand=HMM * 1.3).film(True).merk("haar").rij(N["haar"]).wacht(.2)
 dikte(a, "het haar", "Simple"); a.merk("haarkijk", 0).beeld(2.6, kijk=[128, 6]).wacht(.6)
 if N["achterhaar"]:
@@ -135,15 +135,15 @@ a = L().film(False).py(RUSTIG + "; ov.show_stats=True; me=bpy.context.object.dat
 a.eis("niets gekozen", SEL + "==0", "with hier(): bpy.ops.mesh.select_all(action='DESELECT')").merk("kies").muis({"punt3d": [0, 0, HMM * .62]}, .6).toets("l", 1.0)
 a.eis("figuur gekozen", f"{SEL}>totaal*.8", GROOT + "z=[v for v in bm.verts if v.is_valid]\nbest=[]\nzien=set()\nfor v in z:\n    if v in zien: continue\n    st=[v]; zien.add(v); g=[]\n    while st:\n        q=st.pop(); g.append(q)\n        for e in q.link_edges:\n            w=e.other_vert(q)\n            if w not in zien: zien.add(w); st.append(w)\n    if len(g)>len(best): best=g\nfor v in best: v.select=True\nbm.select_flush(True); bmesh.update_edit_mesh(bpy.context.object.data)", geduld=20)
 if G["kruimels"]: a.merk("omkeer").toets("ctrl+i", 1.0).eis("alleen kruimels gekozen", f"0<{SEL}<totaal*.2", "with hier(): bpy.ops.mesh.select_all(action='INVERT')", geduld=20).meet("kruimelpunten", SEL)
-if G["kruimels"]: a.film(False).beeld(.05, midden=KR, afstand=HMM * .3).film(True).merk("weg", .9).toets("x", .8).klik("Vertices", "nieuw", na=1.0).eis("kruimels weg", f"len(bpy.context.object.data.vertices)>0 and {SEL}==0", "with hier(): bpy.ops.mesh.delete(type='VERT')", geduld=20)
-a.film(False).beeld(.05, midden=[0, 0, HMM * .5], afstand=HMM * 2.25).film(True).tab("OBJECT", .8).meet("punten_over", "len(bpy.context.object.data.vertices)").wacht(.6).uit("A8", licht="SOLID", lussen=2, **MM)
+if G["kruimels"]: a.film(False).py("" if G.get("kruimel_te_zien") else "v3d()[1].spaces.active.shading.show_xray=True").beeld(.05, midden=KR, afstand=HMM * .08).film(True).merk("weg", .9).toets("x", .8).klik("Vertices", "nieuw", na=1.0).eis("kruimels weg", f"len(bpy.context.object.data.vertices)>0 and {SEL}==0", "with hier(): bpy.ops.mesh.delete(type='VERT')", geduld=20)
+a.film(False).py("v3d()[1].spaces.active.shading.show_xray=False").beeld(.05, midden=[0, 0, HMM * .5], afstand=HMM * 2.25).film(True).tab("OBJECT", .8).meet("punten_over", "len(bpy.context.object.data.vertices)").wacht(.6).uit("A8", licht="SOLID", lussen=2, **MM)
 
 # ---------- A9: controle en STL ----------
 STL = "os.path.join(os.path.dirname(bpy.data.filepath),'avatar.stl')"
 a = L().film(False).py(RUSTIG + "; ov.show_stats=True").muis([430, 640], .05).py("with hier(): bpy.ops.object.mode_set(mode='EDIT')").film(True)
-a.merk("kant", .4).toets("2", .8).eis("randen kiezen", "tuple(bpy.context.tool_settings.mesh_select_mode)==(False,True,False)", "with hier(): bpy.ops.mesh.select_mode(type='EDGE')").merk("leeg").toets("alt+a", .8)
+a.merk("kant", .4).toets("2", .8).eis("randen kiezen", "tuple(bpy.context.tool_settings.mesh_select_mode)==(False,True,False)", "with hier(): bpy.ops.mesh.select_mode(type='EDGE')").merk("leeg").toets("alt+a", .8).eis("niets gekozen", "bpy.context.object.data.total_edge_sel==0", "with hier(): bpy.ops.mesh.select_all(action='DESELECT')")
 a.merk("trait").klik("Select", "boven", kies="rechts", na=.5).klik("Select All by Trait", "nieuw", na=.5).klik("Non Manifold", "nieuw", na=1.0)
-a.eis("Non Manifold gezocht", "any('NON_MANIFOLD' in o.bl_idname.upper() for o in bpy.context.window_manager.operators)", "with hier(): bpy.ops.mesh.select_non_manifold()", geduld=30).meet("niet_manifold", "bpy.context.object.data.total_edge_sel").merk("niets", 1.6)
+a.eis("Non Manifold gezocht", "any('NON_MANIFOLD' in o.bl_idname.upper() for o in bpy.context.window_manager.operators) or film.get('nm')", "with hier(): bpy.ops.mesh.select_non_manifold()\nfilm['nm']=True", geduld=30).meet("niet_manifold", "bpy.context.object.data.total_edge_sel").merk("niets", 1.6)
 a.merk("export").tab("OBJECT", .5).klik("File", "boven", na=.5).klik("Export", "nieuw", na=.5).muis({"rel": [190, 0]}, .3).klik("STL", "nieuw", na=1.0).eis("exportvenster open", "bestand_op() is not None", "with hier(): bpy.ops.wm.stl_export('INVOKE_DEFAULT')")
 a.merk("opties").klik("Selection Only", na=.6).eis("Selection Only aan", "bestand_op().export_selected_objects", "bestand_op().export_selected_objects=True", esc=False).muis(dict(tekst="Scene Unit"), .6).eis("Scene Unit uit", "not bestand_op().use_scene_unit", "bestand_op().use_scene_unit=False", esc=False).wacht(.8)
 a.merk("opslaan").klik("Export STL", welke=-1, na=.6).eis("STL bewaard", f"os.path.exists({STL}) and os.path.getsize({STL})>1e6", f"with hier(): bpy.ops.wm.stl_export(filepath={STL}, export_selected_objects=True)", geduld=80)

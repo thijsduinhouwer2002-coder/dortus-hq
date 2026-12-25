@@ -599,3 +599,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 25 dec 14:14 NL X29 en X30 klaar: tien gidsen hersteld en live. X31 loopt (14:50). Gestart: X33 (Engelse beschrijvingen en vaste reacties lange video's, 14:50).
 - 25 dec 14:19 NL X31 klaar: filmstraat voor de cloud, workflow x31-film.yml zelf nagelezen (alleen lezen, artefacten 14 dagen, 0 euro) en gestart. X33 loopt (14:50).
 - 25 dec 14:24 NL Film VRM naar STL draait: run 51791449428. X33 klaar (beschrijvingen en vaste reacties, 8 video's), X34 keurt tot 14:50. Live beschrijvingen van _jYr, Yte en 4-3l in Studio gelezen: vervangzinnen passen.
+- 25 dec 14:43 NL X33 en X34 klaar en geplaatst. Film: fout in eigen controle hersteld (X31), nagespeeld op de HP, tweede run gestart. Engels en Japans van script nog opnieuw keuren (jurk op Simple).

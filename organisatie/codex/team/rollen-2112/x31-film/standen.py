@@ -131,7 +131,7 @@ alles = meshes(); mat = lambda o: o.data.materials[0].name if o.data.materials a
 achter = [o for o in alles if "HairBack" in mat(o) and o is not haar]; kleed = [o for o in alles if "CLOTH" in mat(o) and "Shoes" not in mat(o)]
 eis(kleed, f"kleding gevonden: {[(o.name, mat(o)) for o in alles]}"); jurk = max(kleed, key=lambda o: len(o.data.polygons))
 G["namen"].update(jurk=jurk.name, kleding=[o.name for o in kleed], achterhaar=[o.name for o in achter], delen=[o.name for o in alles])
-z = punten(jurk); zoom = z[z[:, 2] < z[:, 2].min() + 3]; G["punten"]["zoom_mm"] = [round(float(v), 2) for v in zoom.mean(0)]; G["punten"]["zoom_straal_mm"] = round(float(np.linalg.norm((zoom - zoom.mean(0))[:, :2], axis=1).max()), 1)
+z = punten(jurk); rand = z[z[:, 2] < z[:, 2].min() + 15]; G["punten"]["zoom_mm"] = [round(float(v), 2) for v in (rand.min(0) + rand.max(0)) / 2]   # de zoom golft: midden van de doos, niet het gemiddelde van de laagste punten
 G["punten"]["zoom"] = [round(v / G["factor"], 4) for v in G["punten"]["zoom_mm"]]
 # hoe dik is het haar? Van het oppervlak recht naar binnen tot de overkant
 me = haar.data; me.calc_loop_triangles(); T = BVHTree.FromPolygons([v.co[:] for v in me.vertices], [t.vertices[:] for t in me.loop_triangles]); random.seed(1); tr = list(me.loop_triangles); d = []
@@ -139,20 +139,27 @@ for t in random.choices(tr, [t.area for t in tr], k=6000):
     n = t.normal; c = Vector(t.center); r = T.ray_cast(c - n * .01, -n, 60)
     if r[0]: d.append(r[3] + .01)
 d = np.array(d); G["haar_dunner_1mm_pct"] = round(100 * float((d < 1).mean())); G["haar_midden_mm"] = round(float(np.median(d)), 2); p("haar", G["haar_dunner_1mm_pct"], "% dunner dan 1 mm, midden", G["haar_midden_mm"], "mm")
-bewaar("bron")
+V, vl = [], []                              # de avatar zelf, om pieken te herkennen
+for o in alles: vl += [[i + len(V) for i in q.vertices] for q in o.data.polygons]; V += punten(o).tolist()
+BRONVORM = BVHTree.FromPolygons(V, vl); bewaar("bron")
 for o in kleed + [haar] + achter:
-    kies([o]); O.modifier_add(type="SOLIDIFY"); m = o.modifiers[-1]; m.solidify_mode = "NON_MANIFOLD" if o in kleed else "EXTRUDE"; m.thickness = 1.5
+    kies([o]); O.modifier_add(type="SOLIDIFY"); m = o.modifiers[-1]; m.solidify_mode = "EXTRUDE"; m.thickness = 1.5   # Simple: Complex geeft hier pieken bij de oksels (X30, nagemeten 25 dec)
 lo2, hi2 = doos([haar]); lo1, hi1 = np.array(punten(haar)).min(0), np.array(punten(haar)).max(0); eis(float(max(hi2 - hi1)) < 5 and float(max(lo1 - lo2)) < 5, "geen pieken in het haar"); kies([lijf]); bewaar("s5-dikte")
 
 # ---------- s6: een dicht stuk ----------
-een = remesh(meshes()); l = groepen(een); n = np.unique(l, return_counts=True); G["stukken_goed"] = len(n[0]); G["kruimels"] = len(n[0]) - 1; f, open_r, nm = randen(een); G["vlakken"] = f
+een = remesh(meshes()); G["namen"]["een"] = een.name; kies([een]); bewaar("s6-goed"); l = groepen(een); n = np.unique(l, return_counts=True); G["stukken_goed"] = len(n[0]); G["kruimels"] = len(n[0]) - 1; f, open_r, nm = randen(een); G["vlakken"] = f
 eis(open_r == 0, f"0 open randen na remesh ({f} vlakken, {G['stukken_goed']} stukken)")
 T = BVHTree.FromPolygons([v.co[:] for v in een.data.vertices], [q.vertices[:] for q in een.data.polygons]); mid = Vector(G["punten"]["zoom_mm"]); h = []
-for w in zoom: x = mid.lerp(Vector(w), .75); r = T.ray_cast(Vector((x.x, x.y, mid.z - 6)), Vector((0, 0, 1))); h.append(r[0].z - mid.z if r[0] else 999)
+for w in rand:                              # onder de jurk recht omhoog, op 60% van het midden naar de rand: het eerste vlak moet een stuk hoger liggen
+    x = mid.lerp(Vector(w), .6); r = T.ray_cast(Vector((x.x, x.y, z[:, 2].min() - 5)), Vector((0, 0, 1))); h.append(r[0].z - z[:, 2].min() if r[0] else 999)
 G["jurk_onder_open_mm"] = round(float(np.median(h)), 1); eis(G["jurk_onder_open_mm"] > 8, f"jurk van onderen open, eerste vlak {G['jurk_onder_open_mm']} mm boven de zoom")
-G["namen"]["een"] = een.name; klein = [i for i, k in zip(*n) if k != n[1].max()]
-if klein: q = min(klein, key=lambda i: -(l == i).sum()); G["punten"]["kruimel_mm"] = [round(float(v), 2) for v in punten(een)[l == q].mean(0)]
-kies([een]); bewaar("s6-goed")
+c = punten(een)[::3]; ver = max(BRONVORM.find_nearest(Vector(q))[3] for q in c); G["verste_van_bron_mm"] = round(ver, 1); eis(ver < 2.5, f"geen pieken: verste punt {ver:.1f} mm van de avatar")
+klein = [i for i, k in zip(*n) if k != n[1].max()]
+if klein:                                   # liefst een kruimel die je van voren echt ziet; veel kruimels zitten binnenin
+    pt = punten(een); hoek = [een.data.polygons[i].vertices[0] for i in range(len(een.data.polygons))]; zie = []; info = []
+    for i in klein:
+        m = Vector(pt[l == i].mean(0)); r = T.ray_cast(m + Vector((0, 400, 0)), Vector((0, -1, 0))); k = int((l == i).sum()); info.append([k, [round(v, 1) for v in m]]); r[0] and l[hoek[r[2]]] == i and zie.append((k, m))
+    k, m = max(zie or [(q[0], Vector(q[1])) for q in info], key=lambda q: q[0]); G["kruimel_te_zien"] = len(zie); G["punten"]["kruimel_mm"] = [round(v, 2) for v in m]; p("kruimels van voren te zien:", len(zie), "van", len(klein), info)
 bm = bmesh.new(); bm.from_mesh(een.data); bm.verts.ensure_lookup_table(); groot = n[0][n[1].argmax()]; bmesh.ops.delete(bm, geom=[bm.verts[i] for i in np.flatnonzero(l != groot)], context="VERTS"); bm.to_mesh(een.data); bm.free()
 G["niet_manifold_eind"] = randen(een)[2]; p("niet manifold na opschonen", G["niet_manifold_eind"]); kies([een]); bewaar("s7-schoon")
 f = f"{UIT}/avatar.stl"; bpy.ops.wm.stl_export(filepath=f, export_selected_objects=True); q = np.fromfile(f, dtype=np.uint8, offset=84).reshape(-1, 50)[:, 12:48].copy().view("<f4").reshape(-1, 3)
@@ -161,4 +168,4 @@ G["stl_mb"] = round(os.path.getsize(f) / 1e6); G["stl_hoogte_mm"] = round(float(
 # ---------- s6 zonder dikte ----------
 open_("bron"); een = remesh(meshes()); G["stukken_zonder"] = len(np.unique(groepen(een))); p("zonder dikte", G["stukken_zonder"], "stukken"); eis(G["stukken_zonder"] > 20 * G["stukken_goed"], "zonder dikte valt het duidelijk uit elkaar")
 kies([een]); bewaar("s6-zonder")
-json.dump(G, open(f"{UIT}/getallen.json", "w"), indent=1); p("KLAAR", json.dumps(G))
+json.dump(G, open(f"{UIT}/getallen.json", "w", encoding="utf-8"), indent=1); p("KLAAR", json.dumps(G))
