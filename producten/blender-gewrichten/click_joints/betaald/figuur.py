@@ -148,7 +148,9 @@ def plaats_gewricht(context, sleutel, naam=None, graden_vrij=0, herkomst="preset
     from . import scharnier_vorm
     knie = sleutel == "KNEE" and soort == "HINGE" and not soort_over  # de schuine knie (#1073) houdt de oude as
     scharnier_vorm.TERUG[0] = False
+    from . import benen_vast
     from .. import een_lid
+    benen_vast.LICHAAMSDEEL[0] = sleutel
     een_lid.HEEL_VLAK[0] = sleutel == "NECK"  # 1.2.24 (R2): de nek mag door het haar dat tegen de rug hangt
     if knie:
         scharnier_vorm.ACHTER_NU[0] = scharnier_vorm.ACHTER_KNIE  # 1.2.21: as midden in de knie (scharnier_vorm)
@@ -173,6 +175,7 @@ def plaats_gewricht(context, sleutel, naam=None, graden_vrij=0, herkomst="preset
         scharnier_vorm.ACHTER_NU[0] = None
         scharnier_vorm.TERUG[0] = False
         een_lid.HEEL_VLAK[0] = False
+        benen_vast.LICHAAMSDEEL[0] = None
     if isinstance(uitslag, RuntimeError):
         return False, str(uitslag).replace("Error: ", "").strip(), []
     if "FINISHED" not in uitslag:
@@ -272,9 +275,10 @@ class CLICK_JOINTS_OT_plaats_preset(bpy.types.Operator):
 
     def execute(self, context):
         from .. import los_stuk as nakijken
-        from . import kogel_huid
+        from . import benen_vast, kogel_huid
         bron = context.active_object
         voor = {o.name for o in bpy.data.objects}
+        benen_vast.HIP_KNOP[0] = self.deel == "HIP"
         kogel_huid.PRESET[0] = True  # 1.2.11, issue 419: alleen de knop, niet Figure from rig of Place joint
         kogel_huid.MIDDEN[0] = self.deel in ("HIP", "SHOULDER")  # 1.2.28 (R13): kogel naar het midden van het lid
         nakijken.LATER[0] = True  # hieronder: eerst kogel_te_klein_tight, dan los_stuk
@@ -282,6 +286,7 @@ class CLICK_JOINTS_OT_plaats_preset(bpy.types.Operator):
             ok, melding, _delen = plaats_gewricht(context, self.deel)
         finally:
             nakijken.LATER[0] = False
+            benen_vast.HIP_KNOP[0] = False
             kogel_huid.PRESET[0] = False
             kogel_huid.MIDDEN[0] = False
         if ok:

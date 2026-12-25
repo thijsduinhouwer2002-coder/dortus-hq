@@ -638,6 +638,21 @@ def gedraaid(m, voor=Vector((0, -1, 0))):
     return uit
 
 
+def schuin_voor(m, voor):
+    """25 dec: dezelfde plek met het scharnier een achtste slag om de lidas, naar beide kanten; wat het meest naar voor
+    buigt eerst, en alleen standen die echt naar voren buigen (minstens 0,5 op voor). Rechtshandig zoals gedraaid."""
+    h, buig = m.col[0].to_3d().normalized(), m.col[1].to_3d().normalized()
+    uit = []
+    for t in (1.0, -1.0):
+        k = m.copy()
+        k.col[0][:3] = (h - buig * t).normalized()
+        k.col[1][:3] = (buig + h * t).normalized()
+        if k.col[1].to_3d().dot(voor) >= 0.5:
+            uit.append(k)
+    uit.sort(key=lambda k: -k.col[1].to_3d().dot(voor))
+    return uit
+
+
 def _binnen_bvh(bvh, punt):
     richtingen = (Vector((0.5774, 0.5774, 0.5774)), Vector((-0.7071, 0.1, -0.7)).normalized(),
                   Vector((0.13, -0.98, 0.17)).normalized())
@@ -1229,6 +1244,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             stop, herkomst = per_naam[naam]
             m = cursor_matrix(arm, pb, stop[1] if stop else 1, omgekeerd=soort != "HINGE")
             naar_voren = sleutel == "ELBOW" and stop is None and is_scheef(arm, pb)
+            op_voeten = False  # elleboog al naar voren gezet met de voorkant uit de voeten
             if naar_voren:
                 m = buig_naar(m, voorkant)
             elif stop is None and uit_voeten and sleutel in ("KNEE", "ELBOW"):
@@ -1238,6 +1254,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 # Zonder grens uit de rig buigt een knie nu naar de achterkant van de figuur en een elleboog naar
                 # de voorkant (voorkant uit de voeten). Bij een rig die al goed stond verandert er niets.
                 m = buig_naar(m, -voorkant if sleutel == "KNEE" else voorkant)
+                op_voeten = sleutel == "ELBOW"
             op_voetbot = False
             if stop is None and voetbot is not None and sleutel in ("KNEE", "ELBOW") and not naar_voren:
                 # Alleen als de rol van het bot echt de verkeerde kant op wijst (meer dan 60 graden ernaast); anders
@@ -1307,6 +1324,12 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                     eigen_n = len(kandidaten)
                     if op_voetbot:  # buigt al naar voren: dezelfde plekken, nu met H
                         kandidaten = kandidaten + kandidaten
+                    elif op_voeten:
+                        # 25 dec (koperscontrole, readyplayer.me met de armen omlaag): m wijst hier al naar voren. Een
+                        # kwartslag verder boog de elleboog opzij, de buik in: 0 tot 135 beloofd, geraakt voor 67 graden
+                        # (GEZIEN). Zelfde reden als #859. Dus eerst dezelfde plekken met H, dan een achtste slag.
+                        kandidaten = (kandidaten + kandidaten
+                                      + [(q, mm) for k, mm in kandidaten for q in schuin_voor(k, voorkant)])
                     elif not naar_voren:
                         kandidaten = kandidaten + [(gedraaid(k)[0], mm) for k, mm in kandidaten]
             geblokkeerd, vangnet = False, None
@@ -1314,7 +1337,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 schuin_vanaf = len(kandidaten)
             if soort != "HINGE" or sleutel != "ELBOW":
                 eigen_n = len(kandidaten)
-            from . import afstand, een_lid_diep
+            from . import afstand, benen_vast, een_lid_diep
             eerste_kand = None  # 1.2.4: kernmelding van de eerste plek (op het bot), zie reden_eerste
             # #953 (VRoid AvatarSample_F, 300 mm): de schouderkogel strandde op "keep 34 mm apart" met 30,7 mm tot
             # de elleboog (reik elleboog 26,9 + bolnaad 6,4, GEZIEN). Een kleinere kogel heeft een kleinere bolnaad.
@@ -1421,6 +1444,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                       # of een verdwenen stuk ("..., so nothing was cut"). Vroeger zag kogel_vast of
                                       # verloren_stuk dat achteraf en ging de lus door; dat blijft zo.
                                       or "so nothing was cut" in laag
+                                      or melding == benen_vast.MELD
                                       or (soort == "HINGE" and ("too thin" in laag or "tight" in laag)))
                             if not ok and not verder and precies_vanaf is not None and i < precies_vanaf:
                                 # #1153 (VRChat-FBX, elk bot omhoog): de nek strandde op de eerste plek op "too thin
@@ -1471,7 +1495,10 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 melding = kogel_reden(sleutel, melding)
             if not ok and geblokkeerd and not melding:
                 melding = "no room for a ball joint that can move here (it would be blocked)"
-            if not ok and sleutel == "HIP" and uit_voeten:
+            vast = benen_vast.schenen_vast(context, arm, doel) if not ok and sleutel == "HIP" else ""
+            if vast:
+                melding = vast  # ook geen scharnier of lijmnaad: het onderbeen zit nog aan het andere vast
+            elif not ok and sleutel == "HIP" and uit_voeten:
                 # 1.2.15 (#881, VRoid): op alle drie geteste VRoid-avatars past aan de heup geen kogel die beweegt
                 # ("only a tiny ball", "blocked"): de dijen staan dicht tegen elkaar en tegen het bekken. Dan een
                 # scharnier dat de dij naar voren laat zwaaien (zitten en lopen), iets het been in waar de dij vrij is.
@@ -1490,6 +1517,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                          bot_staart(arm, pb), sleutel, naam, bot_punten(arm, pb, m.to_translation()))
             else:
                 from .redenen import leesbaar  # 1.2.3: wat de koper kan doen als de snede zelf misging
+                if melding in (benen_vast.MELD, benen_vast.MELD_VOETEN) and any(melding in o for o in overgeslagen):
+                    melding = benen_vast.KORT  # de uitleg staat al bij het eerste gewricht
                 overgeslagen.append(f"{naam} ({leesbaar(melding) or 'not placed'})")
         cursor.matrix = oud_cursor
         alle = figuur.figuur_gewrichten(context.scene.objects, fig)
