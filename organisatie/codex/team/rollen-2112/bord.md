@@ -659,3 +659,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 25 dec 22:24 NL X70 klaar: vier Japanse plekken ja (8, 7, 6,5, 8). Wekkers: 28 dec 02:04 (CGbox, Freesoft100, MODELING HAPPY als er geen puzzel is), 6 jan 02:04 (3D人, Click Together vervangt Click Bind), 2 jan 10:17 (demofilm meten). X71 en X72 lopen.
 - 25 dec 22:33 NL X72 klaar: nieuwe opening Gumroad Pro ja 8. Wekkers zo 27 dec 06:48 (cijfers 22 t/m 26 dec) en 07:24 (plakken, na korting uit). Demofilm in galerij geschrapt. X71 loopt.
 - 25 dec 22:34 NL X71 klaar: short-1-v2 en short-4 zelf bekeken, goed; X73 keurt en maakt plaatsvolgorde (23:15).
+- 25 dec 22:41 NL Gestart: X74 (zoekgids twee karakters samen poseren), X75 (Engelse plekken voor Click Together), beide 23:40. X73 loopt. Vrij geheugen 2,2 GB.
