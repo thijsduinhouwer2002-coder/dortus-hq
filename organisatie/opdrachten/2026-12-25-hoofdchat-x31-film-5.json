@@ -1,1 +1,15 @@
-{"workflow": "x31-film.yml", "invoer": {"alleen": "A2,A4,A8", "vorige": "51817126423", "proef": false}, "van": "hoofdchat", "waarom": "film VRM naar STL, klik op Smooth"}
+{
+  "workflow": "x31-film.yml",
+  "invoer": {
+    "alleen": "A2,A4,A8",
+    "vorige": "51817126423",
+    "proef": false
+  },
+  "van": "hoofdchat",
+  "waarom": "film VRM naar STL, klik op Smooth",
+  "uitslag": {
+    "run_id": 51822387509,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51822387509",
+    "gestart": "2026-12-25T17:31:55Z"
+  }
+}
