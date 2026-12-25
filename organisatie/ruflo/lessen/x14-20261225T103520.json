@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-x14-20261225T103520",
+   "namespace": "dortus",
+   "value": "Sponsormail keuren: kijk ook op de pagina met vorige sponsors en in het programma-PDF; daar staan het echte sponsoradres en een beter haakje dan op de hoofdpagina",
+   "tags": [
+    "x14"
+   ],
+   "createdAt": 1798194920387,
+   "updatedAt": 1798194920387
+  }
+ ]
+}

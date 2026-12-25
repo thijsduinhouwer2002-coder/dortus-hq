@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-X13-20261225T102840",
+   "namespace": "dortus",
+   "value": "Wedstrijden zoeken prijzen: studentenjams, makeathons en hackathons zetten open op hun site dat ze prijzen of sponsors zoeken, met adres; animeconventies werken met betaalde pakketten of formulieren en kunstwedstrijden daar weigeren vaak AI; webzoeken gaf voor jan t/m mrt 2027 bijna niets, rechtstreeks de sites met curl wel",
+   "tags": [
+    "X13"
+   ],
+   "createdAt": 1798194520895,
+   "updatedAt": 1798194520895
+  }
+ ]
+}
