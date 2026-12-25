@@ -676,3 +676,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 26 dec 00:03 NL Gestart: X81 (korte clip Click Joints Pro, 01:15), X82 (gids VRoid-model een houding geven, met naspelen, 01:20). Vrij geheugen 2,9 GB.
 - 26 dec 00:06 NL Codex-sparren weer aan, ronde 48 (spar-uur-0006.md): gratis bereik is nog geen betaalde vraag; proef met partner die Pro toont gaat voor (3DPZ, wacht op Thijs). Geen nieuwe gratis producten of filmvoorraad deze week.
 - 26 dec 00:11 NL Bron van de 13 betaalde orders uitgezocht: 3 via een partnerlink op Superhive (grootste bekende bron), 0 Pro-orders via dortus.com. Partners krijgen voorrang. Vrij geheugen 0,8 GB: geen nieuwe agents.
+- 26 dec 00:26 NL Mailgrens: Codex rekende met 20, het is 30 (Thijs 24 dec). 28 dec staat op 29 en is VOL. Wekkers 26 dec 08:47 en 28 dec 10:19: eerst per dag tellen, hooguit 27 plannen, rest is voor antwoorden.
