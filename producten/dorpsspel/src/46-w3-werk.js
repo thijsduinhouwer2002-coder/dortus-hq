@@ -5,7 +5,7 @@
   // het gereedschap van 49-nacht-5.js wordt later geladen, dus pas opzoeken bij gebruik
   const [klem, tinten, tint, bol, staaf, gloed] = ['klem', 'tinten', 'tint', 'bol', 'staaf', 'gloed'].map(n => (...a) => D.schilder[n](...a));
   const M = D.motor, { S, klank } = M, K = D.kleur, N = D.noise, H0 = D.hash, mix = D.mix, W = 640, H = 360;
-  const schrijf = (g, t, x, y, kl) => D.duwen.schrijf(g, t, Math.round(x), Math.round(y), kl), breed = t => D.duwen.breed(t);
+  const schrijf = (g, t, x, y, kl) => D.duwen.schrijf(g, D.v(t), Math.round(x), Math.round(y), kl), breed = t => D.duwen.breed(D.v(t));
   const fx = (n, volume = 1, o = {}) => { try { window.Geluid?.speel?.(n, { volume, ruimte: 'kamer', ...o }); } catch (e) { /* geluid mag ontbreken */ } };
   const vlak = (g, k, x, y, b, h) => { g.fillStyle = k; g.fillRect(Math.round(x), Math.round(y), Math.round(b), Math.round(h)); };
   const letsop = {}; const los = new Set(['e', ' ', 'enter']);

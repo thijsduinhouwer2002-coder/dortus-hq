@@ -179,3 +179,7 @@ Object.assign(D.PRAAT, {
   riek: ['Say something, dear. I don\'t want to wave at a bush again.', 'I know everyone by their shoes. You don\'t have any.', `${KA} says I should rest. She should try it herself.`, 'I sewed half the clothes in this village. I just can\'t see them now.'],
 });
 }
+
+// de klusjes van dag 2: water geven, beslag maken en bakken
+Object.assign(D.TALEN.en.zinnen, { drinken: 'drink', 'Vol.': 'Full.', Appel: 'Apple', Beslag: 'Dough', spatie: 'space', loslaten: 'let go', nu: 'now', 'eruit halen': 'take them out', 'te lang, laat eerder los': 'too long, let go sooner', 'vasthouden tot hij bol staat': 'hold until he puffs up', 'nog eens: vasthouden en loslaten': 'again: hold, then let go', 'vasthouden, en loslaten als hij bol staat': 'hold, and let go when he puffs up',
+  'Spatie vasthouden, en op tijd loslaten': 'Hold space, and let go in time', 'Eruit als hij goudbruin is': "Take them out when they're golden", 'Goudbruin.': 'Golden brown.', 'Nog bleek. Terug ermee.': 'Still pale. Back they go.', 'Te donker. Er is nog deeg.': 'Too dark. There is more dough.', 'Zwart. Er is nog deeg.': 'Burnt. There is more dough.' });

@@ -10,7 +10,7 @@ D.opknap = (() => {
   const HOOGST = { altijd: 2, omstandig: 2, maandag: 2 };                                  // de drie dichte panden blijven dicht
   const wijk = id => !!(D.wijken && D.wijken.open(S(), id));
   const reken = p => { const s = S(), max = HOOGST[p] ?? 3; if (D.opknap.vast != null) return Math.min(max, D.opknap.vast);
-    if (film()) return dak(0) ? max : 0;                                                     // in de intro is het dorp eerst heel en bewoond, daarna kapot
+    if (film()) { const q = s.sloop; if (q) return q[p] ? 0 : max; return dak(0) ? max : 0; }                                                     // in de intro is het dorp eerst heel en bewoond, daarna kapot
     if (!s.schoon && !KLAAR[p]()) return 0; if (!KLAAR[p]()) return 1; const d = geheugen().dag[p]; return Math.min(max, d !== undefined && s.dag > d ? 3 : 2); };
   const stand = p => P[p] ?? (P[p] = reken(p));
   // o: plek, van en tot (standen waarin het er staat, tot en met), of als: () => ja of nee, c (plaatje, of functie van de tijd), x, y (voet, midden onder), voet, plat, wieg, schaduw

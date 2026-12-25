@@ -465,9 +465,10 @@ G.slag = (patroon, o) => { const uit = []; [...patroon.replace(/[\s|]/g, '')].fo
     rij('cello', .3, 1, 'a2:1.4 e2:.5 g2:1.4 d2:1.5~', .38, .15, { kort: 1, o: { glij: 1 } }), rij('piano', 1, 1, 'd4:.9 f4:1 e4:1.4~', .42, -.15, { kort: 1 })
   ], { galm: .2, over: 1 });
 
-  // 7. Het plein. De dans zakt weg met de lampjes en houdt op 1,5 s op. Dan alleen het weer. Op 11,2 s de titel: zijn wijs, laag en niet van plan te vrolijk te worden.
-  const T = 12;
-  stuk('intro7', 'Het plein', 'Scène 7, in een keer door. Stil van 1,5 tot 11,2 s, dan de titel.', 16, [
+  // 7. Het plein. De dans zakt weg met de lampjes en houdt op 1,5 s op. Dan alleen het weer. Op 18,4 s de titel: zijn wijs, laag en niet van plan te vrolijk te worden.
+  const T = 18.4;
+  stuk('intro7', 'Het plein', 'Scène 7, in een keer door. Stil van 1,5 tot 8,5 s, dan vier klappen onder het slopen, en op 18,4 s de titel.', 22.4, [
+    klap('bom', 8.55, .9), klap('bom', 10.5, .7), klap('bom', 12.4, .9), klap('bom', 14.2, 1),
     tot(dans, at(1.5)).map(e => e.t > .6 && ['accordeon', 'klarinet', 'bas'].includes(e.i) ? { ...e, v: e.v * (1.3 - e.t * .5), o: { glij: .8 } } : { ...e, v: e.v * (1.15 - e.t * .4) }),
     klap('bom', T, .8), rij('bas', T, 1, 'd2:1.5 bb1:.9 g1:1.8~', .6, 0, { kort: 1 }), rij('piano', T, 1, 'd2+a2:1.5~', .5, .05), rij('cello', T, 1, 'd3:1.5 d3:.9 d3:1.8~', .42, -.2, { kort: 1 }),
     glijd(rij('basklarinet', T, .4, 'd3:1 f3:1 e3:1 a3:3', .62, .1), 0), glijd(rij('basklarinet', T + 2.4, .4, 'ab3:1', .6, .1), 1), glijd(rij('basklarinet', T + 2.8, .4, 'g3:3~', .6, .1, { kort: 1 }), 1),

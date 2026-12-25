@@ -37,7 +37,7 @@
   // ---- wie daar woont, zegt alleen gedag. In het dorp bestaan ze nog niet: hun verhaal begint later
   const WONEN = RANDEN.flatMap(n => D.gebied[n].bewoners.map(b => b.id));
   const weg = behalve => { for (const id of WONEN) { const m = wie[id]; if (!m || !m.gebied || m.geleend || m.gebied === behalve) continue; const i = S.mensen.indexOf(m); if (i >= 0) S.mensen.splice(i, 1); delete wie[id]; } };
-  const aan = R.aan; R.aan = (id, van) => { const r = van === undefined ? aan(id) : aan(id, van); if (S.randopen && vroeg()) { weg(id); /* wie deze dagen in het dorp staat, staat niet ook hier */ for (let i = S.mensen.length; i--;) if (S.mensen[i].gebied === id && D.BUREN?.[S.mensen[i].id]) S.mensen.splice(i, 1); } return r; };
+  const aan = R.aan; R.aan = (id, van) => { const r = van === undefined ? aan(id) : aan(id, van); if (S.randopen && vroeg()) { weg(id); /* wie deze dagen in het dorp staat, staat niet ook hier */ if (RANDEN.includes(id)) for (let i = S.mensen.length; i--;) if (S.mensen[i].gebied === id && D.BUREN?.[S.mensen[i].id]) S.mensen.splice(i, 1); } return r; };
   const groet = m => { M.kijk(m, ik.x - m.x, ik.y - m.y); m.wacht = 2.5; m.route = null; M.klank.praat(m.id); M.roep(m, m.gegroet === S.dag ? 'Dag.' : M.groet() + '.', 2.4); m.gegroet = S.dag; return true; };
   // en wat er in het dorp aan de gang is, staat zolang stil en luistert niet naar E
   for (const n of Object.keys(T)) { if (!/^[wv][1-4]/.test(n) || !T[n] || typeof T[n] !== 'object') continue; const o = T[n], oud = { ...o };

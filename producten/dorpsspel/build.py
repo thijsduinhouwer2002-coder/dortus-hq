@@ -5,7 +5,7 @@ code = "\n".join(p.read_text(encoding="utf-8") for p in sorted((hier / "src").gl
 # Jersey 10 en 15, vrij te gebruiken (lettertype/OFL.txt)
 letters = "".join("@font-face{font-family:J%d;src:url(data:font/woff2;base64,%s)}" % (n, base64.b64encode((hier / f"lettertype/Jersey{n}-Regular.woff2").read_bytes()).decode()) for n in (10, 15))
 html = (hier / "src/index.html").read_text(encoding="utf-8").replace("/*LETTERS*/", letters).replace("/*CODE*/", code)
-if "intro" in sys.argv: html = html.replace("D.SCENES = {};", "D.ALLEENINTRO = 1; D.SCENES = {};", 1); sys.argv.remove("intro")   # alleen de intro, daarna weer het beginscherm
+for a in [a for a in sys.argv if a.startswith("intro")]: html = html.replace("D.SCENES = {};", f"D.ALLEENINTRO = 1; D.INTROVAN = {a[6:] or 0}; D.SCENES = {{}};", 1); sys.argv.remove(a)   # alleen de intro, daarna weer het beginscherm. intro=5: begin bij scene 5 (tellen vanaf 0)
 if len(sys.argv) > 2: html = html.replace("|| bewaard || 'en'", f"|| bewaard || '{sys.argv[2]}'")
 pathlib.Path(sys.argv[1]).write_text(html, encoding="utf-8")
 print("klaar", len(html))
