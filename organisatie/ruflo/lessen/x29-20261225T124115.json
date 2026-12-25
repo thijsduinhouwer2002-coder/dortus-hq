@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-x29-20261225T124115",
+   "namespace": "dortus",
+   "value": "Sitepatch maken: kopie klonen met core.autocrlf=false en eerst git diff --stat bekijken, anders herschrijft de patch elk regeleinde",
+   "tags": [
+    "x29"
+   ],
+   "createdAt": 1798202475493,
+   "updatedAt": 1798202475493
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+VRCHAT-FORUM, CATEGORIE TOOLS · https://ask.vrchat.com/c/guides/tools/52 · klaar om te plakken (gekeurd en herschreven door X41, 25 dec 2026)
+Alles boven en onder de ===== regels niet meeplakken.
+Title:  Free browser page: where could a printed figure of your VRoid avatar bend?
+Tags:   avatar, vroid, blender (alleen kiezen als ze al bestaan)
+Image:  organisatie/codex/team/rollen-2112/x19-madewithvrm-800.jpg, boven de tekst
+
+===== TEKST =====
+Did you build your VRChat avatar in VRoid Studio, and would you like it on your desk as a figure you can pose? I made a small web page that shows where it could bend.
+
+You drop in the .vrm and it marks the likely joints: neck, shoulders, elbows, hips and knees. If a joint probably won't fit, it tells you why. Most of the time it's the outfit. A long coat turns both legs into one piece, while a short skirt works much better.
+
+https://dortus.com/click-joints/joint-check/?utm_source=vrchat-forum&utm_medium=forum&utm_campaign=joint-check
+
+It runs in your browser and your file is not uploaded.
+
+What it can't do:
+
+- It only reads .vrm and .glb, so no Unity project and no FBX. Export the VRM from VRoid Studio, in the T-pose and in the clothes you want to print.
+- It's an estimate. On ten VRoid characters at 30 cm it was right for 79 of 90 joints. Hips and knees were right on all ten, shoulders only 13 out of 20.
+- I only compared it with VRoid characters. For other avatars, take it as a rough guess.
+
+The page is free. It predicts what our paid Blender add-on would do with your avatar, so I'm not neutral here. The picture above is a 3D render of a free VRoid sample avatar.
+
+If the result looks wrong for your avatar, tell me what it's wearing and which joint is off. That helps me most.
+===== EINDE =====

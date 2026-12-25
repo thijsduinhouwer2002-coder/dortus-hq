@@ -1,0 +1,11 @@
+{
+  "workflow": "x31-film.yml",
+  "invoer": {},
+  "van": "hoofdchat",
+  "waarom": "film VRM naar STL, tweede poging na herstel",
+  "uitslag": {
+    "run_id": 51794348248,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51794348248",
+    "gestart": "2026-12-25T13:44:23Z"
+  }
+}

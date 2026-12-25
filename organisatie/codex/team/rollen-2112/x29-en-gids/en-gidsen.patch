@@ -1,0 +1,366 @@
+diff --git a/avatar/gids/mmd-model-3d-print/index.html b/avatar/gids/mmd-model-3d-print/index.html
+index 3ddddd1..9f2f3e3 100644
+--- a/avatar/gids/mmd-model-3d-print/index.html
++++ b/avatar/gids/mmd-model-3d-print/index.html
+@@ -104,16 +104,16 @@
+           </ul>
+ 
+           <h3 id="scale">Step 3: scale it to millimetres</h3>
+-          <p>Set the scene unit to millimetres (Scene properties, Units: Unit Scale 0.001, Length Millimeters). Select the model, press N and look at <em>Dimensions</em>. Scale it to the height you want, for example 300 mm, and apply the scale (Ctrl A, Scale).</p>
++          <p>Set the scene unit to millimetres (Scene properties, Units: Unit Scale 0.001, Length Millimeters). Select the model, press N and look at <em>Dimensions</em>. Select the mesh and the armature together, scale them to the height you want, for example 300 mm, and apply the scale (Ctrl A, Scale). Scale only the mesh and the bones no longer match the body.</p>
+ 
+           <h3 id="fix">Step 4: make it printable</h3>
+           <p>An MMD model is built to look good on screen while it dances. Before you print:</p>
+           <ul>
+-            <li><strong>Hair, skirts and ribbons are thin sheets.</strong> They have no thickness, so a printer cannot print them. Click Joints Pro 1.2.25 gives thin clothing such as a skirt a little thickness (about 0.75 mm at 300 mm tall), so it stays in your parts (Thin clothing: Add thickness). For hair, or for a sturdier print, add a Solidify modifier by hand (1 to 2 mm at 300 mm tall).</li>
++            <li><strong>Hair, skirts and ribbons are thin sheets.</strong> They have no thickness, so a printer cannot print them. Click Joints Pro 1.2.25 gives thin clothing such as a skirt a little thickness (about 0.75 mm at 300 mm tall), so it stays in your parts (Thin clothing: Add thickness). For hair, or for a sturdier print, add a Solidify modifier by hand (1 to 2 mm at 300 mm tall). Leave Mode on Simple for hair: Complex can give long spikes.</li>
+             <li><strong>Hidden body parts.</strong> Some models have skin under the clothes. In a print it pokes through or adds weight. Delete what sits fully under the clothes.</li>
+             <li><strong>Small floating parts.</strong> Eye highlights, eyelashes and face lines are often separate planes just in front of the face. Delete them; you paint the face after printing.</li>
+             <li><strong>Accessories and extra bones.</strong> Weapons, wings or a second outfit are often separate meshes. Delete or hide what you do not want in the print. Hair and skirts often have extra physics bones; that is fine.</li>
+-            <li><strong>One closed mesh.</strong> Join body, hair and clothes (Ctrl J) and fuse them, for example with a Voxel Remesh. Thin cloth without thickness can disappear in that step: check the result.</li>
++            <li><strong>One closed mesh.</strong> Apply the Solidify modifiers first, then join body, hair and clothes (Ctrl J) and fuse them, for example with a Voxel Remesh. Thin cloth without thickness can disappear in that step: check the result.</li>
+             <li><strong>Check for open edges</strong> with the free 3D Print Toolbox before you export.</li>
+           </ul>
+ 
+diff --git a/avatar/gids/vrchat-avatar-3d-print/index.html b/avatar/gids/vrchat-avatar-3d-print/index.html
+index b0c52cc..f4d5d7a 100644
+--- a/avatar/gids/vrchat-avatar-3d-print/index.html
++++ b/avatar/gids/vrchat-avatar-3d-print/index.html
+@@ -99,7 +99,7 @@
+ 
+           <h3 id="import">Step 2: open it in Blender</h3>
+           <p>Blender 4.2 or newer. A .blend from the creator opens directly. For an .fbx: File, Import, FBX. In the import window, tick <em>Automatic Bone Orientation</em> under Armature, so the bones point along the arms and legs. This matters if you want joints later.</p>
+-          <p>Then check the size. Select the avatar, press N and look at <em>Dimensions</em>. Files made for Unity can come in 100 times too big or too small. Set the scene unit to millimetres (Scene tab, Units: <em>Unit Scale</em> 0.001, <em>Length</em> Millimeters), scale the avatar to the height you want, for example 300 mm, and apply the scale (Ctrl A, Scale).</p>
++          <p>Then check the size. Select the avatar, press N and look at <em>Dimensions</em>. It shows only one object at a time: <a href="/avatar/gids/vrm-to-stl/#scale">how to measure the whole avatar</a>. Files made for Unity can come in 100 times too big or too small. Set the scene unit to millimetres (Scene tab, Units: <em>Unit Scale</em> 0.001, <em>Length</em> Millimeters), scale all meshes and the skeleton together to the height you want, for example 300 mm, and apply the scale (Ctrl A, Scale).</p>
+ 
+           <h3 id="clean">Step 3: clean it up</h3>
+           <p>A VRChat avatar is built to look good in a game, with a lot you cannot see. Before you print:</p>
+@@ -107,8 +107,8 @@
+             <li><strong>Shape keys.</strong> The face expressions, mouth shapes and body sliders are shape keys (in Unity: blend shapes). Pick the face and body you want in the Object Data tab, then keep that shape: click the small arrow menu next to the shape key list and choose <em>Apply All</em> (in Blender 4.2: <em>Apply All Shape Keys</em>). That keeps the current mix and removes the shape keys, so the armature can be applied later. A print keeps one face.</li>
+             <li><strong>Hidden body parts.</strong> Many avatars have skin under the clothes, or a shape key that shrinks it. On screen you never see it; in a print it pokes through or adds weight. Delete what sits fully under the clothes.</li>
+             <li><strong>Extra outfits and props.</strong> Toggles in VRChat are often separate meshes in the file. Delete or hide what you do not want in the print.</li>
+-            <li><strong>Hair and skirts are thin sheets.</strong> They have no thickness, so a printer cannot print them. Click Joints Pro 1.2.25 gives thin clothing such as a skirt a little thickness (about 0.75 mm at 300 mm tall), so it stays in your parts (Thin clothing: Add thickness). For hair, or for a sturdier print, add a Solidify modifier by hand (1 to 2 mm at 300 mm tall).</li>
+-            <li><strong>Many separate meshes.</strong> Join body, hair and clothes (Ctrl J) and fuse them into one closed mesh, for example with a Voxel Remesh. Thin cloth without thickness can disappear in that step: check the result.</li>
++            <li><strong>Hair and skirts are thin sheets.</strong> They have no thickness, so a printer cannot print them. Click Joints Pro 1.2.25 gives thin clothing such as a skirt a little thickness (about 0.75 mm at 300 mm tall), so it stays in your parts (Thin clothing: Add thickness). For hair, or for a sturdier print, add a Solidify modifier by hand (1 to 2 mm at 300 mm tall). Leave Mode on Simple for hair: Complex can give long spikes.</li>
++            <li><strong>Many separate meshes.</strong> Apply the Solidify modifiers first, then join body, hair and clothes (Ctrl J) and fuse them into one closed mesh, for example with a Voxel Remesh. Thin cloth without thickness can disappear in that step: check the result.</li>
+             <li><strong>Eyes and face are texture.</strong> The print has no colour unless your printer prints colour. Paint the face after printing.</li>
+             <li><strong>Check for open edges</strong> with the free 3D Print Toolbox before you export.</li>
+           </ul>
+diff --git a/avatar/gids/vrm-to-stl/index.html b/avatar/gids/vrm-to-stl/index.html
+index 764c387..0a9e65f 100644
+--- a/avatar/gids/vrm-to-stl/index.html
++++ b/avatar/gids/vrm-to-stl/index.html
+@@ -30,19 +30,19 @@
+     "@context": "https://schema.org",
+     "@type": "HowTo",
+     "name": "How to convert a VRM file to STL for 3D printing",
+-    "description": "Open a .vrm in Blender, pose it, scale it to millimetres, give thin hair and clothes thickness, fuse the parts into one closed mesh, check it and export STL, so the file actually prints.",
++    "description": "Open a .vrm in Blender, pose it, merge split corners, scale it to millimetres, give thin hair and clothes thickness, fuse the parts into one closed mesh, check it and export STL, so the file actually prints.",
+     "tool": [
+       { "@type": "HowToTool", "name": "A .vrm file" },
+       { "@type": "HowToTool", "name": "Blender 4.2 or newer (free), with the free VRM add-on" },
+       { "@type": "HowToTool", "name": "The free 3D Print Toolbox, to check the mesh" }
+     ],
+     "step": [
+-      { "@type": "HowToStep", "name": "Import the .vrm", "text": "Install the VRM add-on from Blender Extensions and import the file, or rename it to .glb and use the glTF importer." },
++      { "@type": "HowToStep", "name": "Import the .vrm", "text": "Install the VRM add-on from Blender Extensions and import the file, or rename a copy to .glb and use the glTF importer. Delete the start cube first." },
+       { "@type": "HowToStep", "name": "Pose it and keep the pose", "text": "Pose the model in Pose Mode, apply the shape keys you want, then apply the Armature modifier." },
+-      { "@type": "HowToStep", "name": "Scale to millimetres", "text": "Set Unit Scale to 0.001 and Length to millimetres, scale the model to the height you want and apply the scale." },
+-      { "@type": "HowToStep", "name": "Give it thickness", "text": "Add a Solidify modifier to hair, skirts and other thin sheets." },
+-      { "@type": "HowToStep", "name": "Fuse and check", "text": "Join the meshes, fuse them into one closed mesh with a Voxel Remesh, and check for open edges with the 3D Print Toolbox." },
+-      { "@type": "HowToStep", "name": "Export STL", "text": "File, Export, STL, with Selection Only on." }
++      { "@type": "HowToStep", "name": "Merge, then scale to millimetres", "text": "Merge split corners with M, By Distance. Set Unit Scale to 0.001 and Length to Millimeters, measure the height of the whole model, scale the meshes and the skeleton together by the height you want divided by that number, and apply the scale." },
++      { "@type": "HowToStep", "name": "Give it thickness", "text": "Add a Solidify modifier to hair, skirts and sleeves, about 1.5 mm at 300 mm tall. Set Mode to Complex for the skirt and leave it on Simple for hair." },
++      { "@type": "HowToStep", "name": "Fuse and check", "text": "Convert the modifiers to mesh, join the meshes, fuse them into one closed mesh with a Voxel Remesh of 0.5 mm, delete loose crumbs, and check for open edges with the 3D Print Toolbox." },
++      { "@type": "HowToStep", "name": "Export STL", "text": "File, Export, STL, with Selection Only on, Scale at 1 and Scene Unit off." }
+     ],
+     "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+     "inLanguage": "en"
+@@ -89,7 +89,7 @@
+           <h3 id="why">Why a plain conversion is not enough</h3>
+           <p>A .vrm is a game avatar: a glTF file with a mesh, a skeleton, textures, expressions and settings for swaying hair. An .stl is much simpler: only the outside surface of a shape, with no colour, no bones and no unit. A converter copies the mesh as it is. It does not know what a printer needs. The usual results:</p>
+           <ul>
+-            <li><strong>Hair, skirts, sleeves and eyelashes are single sheets</strong> with no thickness. A slicer shows them as empty or prints a few loose strings.</li>
++            <li><strong>Skirts and sleeves fall apart, and hair is too thin.</strong> Skirts and sleeves are often single sheets with no thickness. When we fused a VRoid sample avatar in Blender without adding any, they ended up in shreds. The hair kept its shape, but at 300 mm tall about 70% of it was thinner than 0.8 mm.</li>
+             <li><strong>The model is many separate pieces</strong> that overlap: body, face, eyes, hair, clothes. Some slicers handle that, but hidden skin under clothes and the insides of the eyes print too.</li>
+             <li><strong>The size is wrong.</strong> A VRM is in metres, at life size. An .stl has no unit and slicers read it as millimetres, so a 1.6 metre avatar arrives as a tiny 1.6 mm speck, or at full size if the converter scaled it.</li>
+             <li><strong>It stands in a T-pose</strong> with the arms straight out, which is a hard shape to print and probably not the pose you want.</li>
+@@ -98,7 +98,7 @@
+           <p>So the real work is not the file format. It is turning a screen model into a solid one. Here is how.</p>
+ 
+           <h3 id="import">Step 1: open the .vrm in Blender</h3>
+-          <p>Use Blender 4.2 or newer. Install the free <strong>VRM add-on for Blender</strong> from Blender Extensions, then File, Import, VRM. No add-on? A .vrm is a glTF file inside: rename <em>avatar.vrm</em> to <em>avatar.glb</em> and use File, Import, glTF 2.0, with <em>Bone Dir</em> set to <em>Temperance</em>.</p>
++          <p>Use Blender 4.2 or newer. Delete the cube that Blender starts with (click it, press Delete), or it ends up in your print. Install the free <strong>VRM add-on for Blender</strong> from Blender Extensions, then File, Import, VRM. No add-on? A .vrm is a glTF file inside: make a copy, rename it from <em>avatar.vrm</em> to <em>avatar.glb</em> and use File, Import, glTF 2.0, with <em>Bone Dir</em> set to <em>Temperance</em>.</p>
+ 
+           <h3 id="pose">Step 2: pose it and keep the pose</h3>
+           <ul>
+@@ -108,28 +108,45 @@
+           </ul>
+           <p>Want a figure you can pose after printing instead? Skip this step and see <a href="#poseable">the poseable route</a> below.</p>
+ 
+-          <h3 id="scale">Step 3: scale it to millimetres</h3>
+-          <p>In the Scene tab, under Units, set <em>Unit Scale</em> to 0.001 and <em>Length</em> to Millimeters. Now one Blender unit is one millimetre, which is what the STL file and your slicer will use. Select all meshes, press N and scale until <em>Dimensions</em> shows the height you want, for example 150 or 300 mm. Apply the scale (Ctrl A, Scale). At 150 mm, anime fingers and wrists are very thin. Want joints too? Start at about 25 to 30 cm: in a Blender test with our VRoid sample avatar, Pro placed only four of the nine joints at 17 cm.</p>
++          <h3 id="scale">Step 3: merge split corners, then scale to millimetres</h3>
++          <ol>
++            <li><strong>Merge first.</strong> An imported model is often split along the texture seams, and thickness would leave gaps there. Select all meshes: in the list at the top right, open the skeleton with the small triangle and Ctrl click the body, face and hair. With the mouse over the 3D view, press Tab, then A, then M and choose <em>By Distance</em>. Keep <em>Merge Distance</em> at 0.0001 m and press Tab again. Do this before you scale.</li>
++            <li><strong>Set the units.</strong> In the Scene tab, under Units, set <em>Unit Scale</em> to 0.001 and <em>Length</em> to Millimeters. Now one Blender unit is one millimetre, which is what the STL file and your slicer will use. A 1.7 m avatar now reads 1.7 mm. That is fine.</li>
++            <li><strong>Measure the height.</strong> <em>Dimensions</em> shows only one object at a time, so measure a joined copy: select all meshes, press Shift D, Esc, then Ctrl J. Press N, write down the Z number under <em>Dimensions</em> and delete the copy.</li>
++            <li><strong>Scale.</strong> Select all meshes again and Ctrl click the skeleton too, so the bones grow along. Press S, type the height you want divided by the height you measured, and press Enter. For 300 mm from 1.737 that is 300 &divide; 1.737 = 172.7. Use your own number: six VRoid models we measured were 1.61 to 1.92 m tall. Is the model out of view? Choose View, Frame Selected.</li>
++            <li><strong>Apply the scale</strong> (Ctrl A, Scale). Without this, the thickness in step 4 comes out wrong.</li>
++          </ol>
++          <p>At 150 mm, anime fingers and wrists are very thin. Want joints too? Start at about 25 to 30 cm: in a Blender test with our VRoid sample avatar, Pro placed only four of the nine joints at 17 cm.</p>
+ 
+           <h3 id="thickness">Step 4: give the thin parts thickness</h3>
+-          <p>Select the hair and add a Solidify modifier, about 1 mm at 150 mm tall and 1 to 2 mm at 300 mm. Do the same for skirts, sleeves, coat tails and ribbons. Delete eyelashes and the inside of the eyes and mouth if they are separate pieces: they are too small to print and can leave holes.</p>
++          <p>Is the skirt part of the body mesh? Split it off first: select the body, press Tab, A, P and choose <em>By Material</em>, then Tab again. On VRoid models a piece of the back hair can be in the body mesh too. It needs thickness like the rest of the hair.</p>
++          <p>Then add a <em>Solidify</em> modifier to each thin part. For <em>Thickness</em>, use about 1 mm at 150 mm tall and 1 to 2 mm at 300 mm; we used 1.5 mm. The right <em>Mode</em> depends on the part:</p>
++          <ul>
++            <li><strong>Hair: leave Mode on Simple.</strong> <em>Complex</em> gave long spikes on five of the six VRoid models we tried. <em>Simple</em> gave none.</li>
++            <li><strong>Skirt: set Mode to Complex.</strong> Is it a dress in one piece with the sleeves? Then look at the armpits. On our sample avatar <em>Complex</em> gave two spikes of about 7 mm there, and <em>Simple</em> gave none.</li>
++            <li><strong>Sleeves, coat tails and ribbons:</strong> start with <em>Complex</em>. Do you see spikes? Go back to <em>Simple</em>.</li>
++          </ul>
++          <p>Delete eyelashes and the inside of the eyes and mouth if they are separate pieces: they are too small to print and can leave holes.</p>
+ 
+           <h3 id="fuse">Step 5: fuse it into one closed mesh</h3>
+           <ol>
+             <li>Delete skin that sits fully under clothes.</li>
++            <li>Select all meshes and choose Object, Convert, Mesh. This makes the thickness from step 4 real. If you join first, Blender keeps the modifiers of only one object.</li>
+             <li>Join all meshes into one (Ctrl J).</li>
+-            <li>Add a Remesh modifier set to <em>Voxel</em>. A voxel size of 0.3 to 0.5 mm is a good start at 300 mm tall; smaller is sharper but slower. This makes one closed, solid shape.</li>
+-            <li>Look closely at the hair, fingers and skirt. Thin parts can disappear in this step: make them thicker in step 4 and try again.</li>
+-            <li>Apply the modifiers and check the mesh with the free <strong>3D Print Toolbox</strong> (on Blender Extensions): no open edges, no intersecting faces.</li>
++            <li>Save your file. Open the <em>Data</em> tab (green triangle) and its <em>Remesh</em> panel. Choose <em>Voxel</em>, set <em>Voxel Size</em> to 0.5 mm and click <em>Voxel Remesh</em>. This makes one closed, solid shape. Smaller, such as 0.3 mm, is sharper but slower. Change the number before you click: it starts at 0.1 mm, and that can use up your memory.</li>
++            <li>Look closely at the hair, fingers and skirt. Thin parts can disappear in this step: press Ctrl Z to go back, make them thicker and try again.</li>
++            <li>Remove loose crumbs: in Edit Mode, press Alt A to deselect, hover over the figure and press L, then Ctrl I to invert, then X and <em>Vertices</em>.</li>
++            <li>Check the mesh with the free <strong>3D Print Toolbox</strong> (on Blender Extensions): no open edges, no intersecting faces.</li>
+           </ol>
++          <p>With these settings and 0.5 mm voxels, a VRoid sample avatar came out 299.9 mm tall with 0 open edges in Blender 5.3.0: one large piece and about 20 crumbs to delete. We measured this in Blender, not on a print.</p>
+ 
+           <h3 id="export">Step 6: export STL</h3>
+-          <p>Select the mesh and use File, Export, STL (.stl), with <em>Selection Only</em> on. Open it in your slicer and check the height: it should match the millimetres from step 3. Is it 1000 times too small or too big? Then the Unit Scale from step 3 was not set before you scaled. Want colours or several parts in one file? 3MF can do that, but Blender needs an extra add-on to export it.</p>
++          <p>Select the mesh and use File, Export, STL (.stl), with <em>Selection Only</em> on. Leave <em>Scale</em> at 1 and <em>Scene Unit</em> off. Open it in your slicer and check the height: it should match the millimetres from step 3. Is it 1000 times too small, such as 0.3 instead of 300 mm? Then <em>Scene Unit</em> was on. Want colours or several parts in one file? 3MF can do that, but Blender needs an extra add-on to export it.</p>
+ 
+           <h3 id="poseable">Or: convert it to a poseable figure</h3>
+           <p>A single .stl gives you a statue in one pose. Your .vrm already has a full humanoid skeleton, so it can also become a figure with working joints. By hand, you cut the mesh at each joint and model a hinge or a ball and socket for every one, with the right gap. That takes a day, and you find out after the print whether a knee bends the wrong way.</p>
+           <p>We make <a href="/click-joints/">Click Joints Pro</a>, a Blender add-on that does this from the rig. Press <em>Figure from rig</em> and it puts hinges at the elbows and knees with an end stop (from your rig, or 135&deg; if the rig has none), a ball joint at the shoulders and neck, and at the hips a ball joint, or a hinge that swings the leg forward when no ball fits, with the clearance you set in millimetres. Clothes, hair and other meshes on the same rig are cut along with the body. You see how far each joint bends, in degrees, before you print. Results vary by model: some joints may be skipped, so check every joint, even if you see no warning. We recommend Blender 4.5 or newer: in 4.2 Pro can skip many joints. Then you export every part as STL or 3MF.</p>
+-          <p>For this route, keep the skeleton: do steps 1, 3 and 4, and do not apply the Armature modifier. We tested it on a VRoid sample avatar, not on every VRM. If a bone name is not recognised, Pro may skip that joint without a warning, so check every joint. You can try a missing one by hand: put the 3D cursor on the knee or elbow and click a preset.</p>
++          <p>For this route, keep the skeleton: do steps 1, 3 and 4, and do not apply the Armature modifier. In step 3, do scale the skeleton along with the meshes: if you scale only the meshes, the bones stay tiny and no longer match the body. We tested it on a VRoid sample avatar, not on every VRM. If a bone name is not recognised, Pro may skip that joint without a warning, so check every joint. You can try a missing one by hand: put the 3D cursor on the knee or elbow and click a preset.</p>
+         </div>
+ 
+         <figure class="frame avatar-fig">
+diff --git a/avatar/gids/vroid-vrm-to-3d-print/index.html b/avatar/gids/vroid-vrm-to-3d-print/index.html
+index 49ad050..71922d3 100644
+--- a/avatar/gids/vroid-vrm-to-3d-print/index.html
++++ b/avatar/gids/vroid-vrm-to-3d-print/index.html
+@@ -107,13 +107,13 @@
+           <p>Only need an .stl? See <a href="/avatar/gids/vrm-to-stl/">VRM to STL: how to convert it so it prints</a>.</p>
+ 
+           <h3 id="scale">Step 3: scale it to millimetres</h3>
+-          <p>VRoid avatars come in metres, at life size. In the Scene tab, under Units, set <em>Unit Scale</em> to 0.001 and <em>Length</em> to Millimeters, so one Blender unit is one millimetre in the STL. Then scale the avatar until <em>Dimensions</em> (press N) shows the height you want, for example 300 mm. Then apply the scale (Ctrl A, Scale). Anime proportions mean thin arms and wrists: at 300 mm an arm is only a few millimetres thick, so smaller than that gets fragile, and a joint needs even more room.</p>
++          <p>VRoid avatars come in metres, at life size. In the Scene tab, under Units, set <em>Unit Scale</em> to 0.001 and <em>Length</em> to Millimeters, so one Blender unit is one millimetre in the STL. Then select all meshes and the skeleton together, scale them to the height you want, for example 300 mm, and apply the scale (Ctrl A, Scale). Scale only the meshes and the bones no longer match the body. <em>Dimensions</em> (press N) shows only one object at a time: <a href="/avatar/gids/vrm-to-stl/#scale">how to measure the whole avatar</a>. Anime proportions mean thin arms and wrists: at 300 mm an arm is only a few millimetres thick, so smaller than that gets fragile, and a joint needs even more room.</p>
+ 
+           <h3 id="fix">Step 4: make it printable</h3>
+           <p>A game avatar is made to look right on screen, not to be solid. These are the usual problems:</p>
+           <ul>
+-            <li><strong>Hair and skirts are thin sheets.</strong> They have no thickness, so a printer cannot print them. Click Joints Pro 1.2.25 gives thin clothing such as a skirt a little thickness (about 0.75 mm at 300 mm tall), so it stays in your parts (Thin clothing: Add thickness). For hair, or for a sturdier print, add a Solidify modifier by hand (1 to 2 mm at 300 mm tall).</li>
+-            <li><strong>Many separate meshes.</strong> Body, hair, clothes and eyes are separate objects. Join them (Ctrl J) and fuse them into one closed mesh, for example with a Voxel Remesh. Thin cloth without thickness can disappear in that step: check the result.</li>
++            <li><strong>Skirts have no thickness, and hair is too thin.</strong> A skirt is a single sheet, so a printer cannot print it. Hair strands do have a shape, but most of them are too thin to print well. Click Joints Pro 1.2.25 gives thin clothing such as a skirt a little thickness (about 0.75 mm at 300 mm tall), so it stays in your parts (Thin clothing: Add thickness). For hair, or for a sturdier print, add a Solidify modifier by hand (1 to 2 mm at 300 mm tall). Leave Mode on Simple for hair: Complex can give long spikes.</li>
++            <li><strong>Many separate meshes.</strong> Body, hair, clothes and eyes are separate objects. Apply the Solidify modifiers first, then join them (Ctrl J) and fuse them into one closed mesh, for example with a Voxel Remesh. Thin cloth without thickness can disappear in that step: check the result.</li>
+             <li><strong>Eyes and face are texture.</strong> A print has no colour unless your printer prints colour. The face will be a smooth surface; paint it after printing, or sculpt the eyes a little deeper.</li>
+             <li><strong>Check for open edges</strong> with the free 3D Print Toolbox before you export.</li>
+           </ul>
+diff --git a/avatar/gids/vtuber-model-3d-print/index.html b/avatar/gids/vtuber-model-3d-print/index.html
+index b8f3bc7..3286da9 100644
+--- a/avatar/gids/vtuber-model-3d-print/index.html
++++ b/avatar/gids/vtuber-model-3d-print/index.html
+@@ -113,13 +113,13 @@
+             <li><strong>The face.</strong> Smiles, blinks and mouth shapes are shape keys on the face mesh (Object Data tab). Set the expression you want, then keep it: in the small arrow menu next to the list, choose <em>Apply All</em> (in Blender 4.2: <em>Apply All Shape Keys</em>). Pick a clear expression, because small eyes and a closed mouth are just texture in a print.</li>
+             <li><strong>Extra outfits and toggles.</strong> Alternate outfits, a second hairstyle or a hidden prop are often separate meshes in the file. Delete what you do not want in the print.</li>
+             <li><strong>Hidden body parts.</strong> Skin under the clothes is invisible on stream but pokes through a print. Delete what sits fully under the clothes.</li>
+-            <li><strong>Hair, ears, tails and headphones</strong> are often thin sheets with no thickness. Add a Solidify modifier (1 to 2 mm at 300 mm tall), or make them a bit thicker by hand. Very thin hair strands and antennas break first; make them shorter or thicker.</li>
+-            <li><strong>Join and close.</strong> Join body, hair and clothes (Ctrl J) and fuse them into one closed mesh, for example with a Voxel Remesh. Thin cloth without thickness can disappear in that step: check the result, and check for open edges with the free 3D Print Toolbox.</li>
++            <li><strong>Hair, ears, tails and headphones</strong> are often thin sheets with no thickness. Bring the model to print size first, because the thickness is in millimetres: <a href="/avatar/gids/vrm-to-stl/#scale">how to set the units and scale</a>. Then add a Solidify modifier (1 to 2 mm at 300 mm tall), or make them a bit thicker by hand. Leave Mode on Simple for hair: Complex can give long spikes. Very thin hair strands and antennas break first; make them shorter or thicker.</li>
++            <li><strong>Join and close.</strong> For a statue, pose the model first (step 4a). Apply the Solidify modifiers, then join body, hair and clothes (Ctrl J) and fuse them into one closed mesh, for example with a Voxel Remesh. Thin cloth without thickness can disappear in that step: check the result, and check for open edges with the free 3D Print Toolbox.</li>
+             <li><strong>Colour is texture.</strong> Your model's colours and eye shine are images on the mesh. The print has no colour unless your printer prints colour: plan to paint it.</li>
+           </ul>
+ 
+           <h3 id="statue">Step 4a: print it as a statue</h3>
+-          <p>Pose the model with its rig first (Pose Mode), in your signature pose or wave, then apply the Armature modifier. Set the units first: in the Scene tab, under Units, set <em>Unit Scale</em> to 0.001 and <em>Length</em> to Millimeters, so one Blender unit is one millimetre in the STL. Then scale it until <em>Dimensions</em> (press N) shows the height you want, apply the scale (Ctrl A, Scale) and export the whole mesh as STL or 3MF. A statue is the simplest print, but it stays in that one pose.</p>
++          <p>Pose the model with its rig first (Pose Mode), in your signature pose or wave, then apply the Armature modifier. Not at print size yet? In the Scene tab, under Units, set <em>Unit Scale</em> to 0.001 and <em>Length</em> to Millimeters, so one Blender unit is one millimetre in the STL. Scale the model to the height you want and apply the scale (Ctrl A, Scale). <em>Dimensions</em> (press N) shows only one object at a time: <a href="/avatar/gids/vrm-to-stl/#scale">how to measure the whole model</a>. Join and close it as in step 3, then export the whole mesh as STL or 3MF. A statue is the simplest print, but it stays in that one pose.</p>
+ 
+           <h3 id="poseable">Step 4b: print it as a poseable figure</h3>
+           <p>A figure that moves fits a VTuber better: wave, sit on the edge of your monitor, strike the pose from your last clip. Your model already has the skeleton for this, because tracking needs it: every elbow, knee, shoulder, hip and the neck has a bone. By hand, you cut the mesh at each joint and model a hinge or a ball and socket for every one, with the right gap. That takes a day, and you find out after the print whether a knee bends the wrong way.</p>
+diff --git a/click-joints/gids/ball-joint-3d-print-blender/index.html b/click-joints/gids/ball-joint-3d-print-blender/index.html
+index d7848b5..ff058f2 100644
+--- a/click-joints/gids/ball-joint-3d-print-blender/index.html
++++ b/click-joints/gids/ball-joint-3d-print-blender/index.html
+@@ -92,6 +92,11 @@
+             <li><strong>The wall is too thin.</strong> The hollow eats into the part. Next to the socket only a thin skin is left, and it cracks when you push the ball in.</li>
+             <li><strong>It does not bend far.</strong> The neck of the ball hits the rim of the socket after a few degrees. You find out when the figure can not lift its arm.</li>
+           </ul>
++          <p>Two more traps are in Blender itself:</p>
++          <ul>
++            <li><strong>Points that line up exactly.</strong> If you practise on a plain cylinder with spheres on the same axis, the Boolean can fail. We built a joint with a round cut, made with a larger sphere around the ball, in limbs of 10, 12, 16 and 20 mm: three of the four came out broken. Turn the limb cylinder 1&deg; first (R, Z, 1, Enter), before you copy it or add a Boolean. Then all four came out closed.</li>
++            <li><strong>A bend test that never hits.</strong> While the Boolean modifiers are still live, the hollow does not turn along with the part, so you see no collision at any angle. Duplicate both parts (Shift D, Esc), choose Object, Convert, Mesh, and hide the originals. Put the 3D cursor in the centre of the ball, set the pivot point to 3D Cursor and rotate one part of the copy.</li>
++          </ul>
+           <p>The steps below use Click Joints, a free Blender add-on made by us at Dortus. It does the cut and shows those three numbers on the model. If you prefer to work by hand, the numbers in the section <a href="#numbers">What gap and wall to use</a> still apply. Want the joint to come off the printer already assembled? See <a href="/click-joints/gids/print-in-place-joints/">print-in-place joints for figures</a>.</p>
+ 
+           <h3 id="steps">Step by step</h3>
+diff --git a/click-joints/gids/make-manifold-deletes-object/index.html b/click-joints/gids/make-manifold-deletes-object/index.html
+index a5e8798..6202943 100644
+--- a/click-joints/gids/make-manifold-deletes-object/index.html
++++ b/click-joints/gids/make-manifold-deletes-object/index.html
+@@ -37,7 +37,7 @@
+   "headline": "Blender Make Manifold deletes my object? Do this first",
+   "description": "Press Ctrl+Z, merge the split corners with M, By Distance, then run Make Manifold again. Tested in Blender 5.3.1, with fixes for skirts, capes and hair.",
+   "datePublished": "2026-12-24",
+-  "dateModified": "2026-12-24",
++  "dateModified": "2026-12-25",
+   "inLanguage": "en",
+   "url": "https://dortus.com/click-joints/gids/make-manifold-deletes-object/",
+   "mainEntityOfPage": "https://dortus.com/click-joints/gids/make-manifold-deletes-object/",
+@@ -163,10 +163,10 @@
+           <ol>
+             <li>Scale the figure to print size, in millimetres: <a href="/avatar/gids/vrm-to-stl/#scale">how to do that</a>. Then press Ctrl+A and choose <em>Scale</em>. Skip this and the thickness is scaled along: our 1.5 mm became 194 mm.</li>
+             <li>In Edit Mode, hover over the skirt and press L. Press P and choose <em>Selection</em>. It is now its own object.</li>
+-            <li>Select that object and add a <em>Solidify</em> modifier. Set <em>Mode</em> to <em>Complex</em> and <em>Thickness</em> to 1.5 mm. That is what we used at 300 mm tall. Apply the modifier.</li>
++            <li>Select that object and add a <em>Solidify</em> modifier. Set <em>Mode</em> to <em>Complex</em> and <em>Thickness</em> to 1.5 mm. That is what we used at 300 mm tall. For hair, leave <em>Mode</em> on <em>Simple</em>. Apply the modifier.</li>
+             <li>Make sure the sheet sinks a little into the body where it should be attached. A cape that only comes close stays a loose part.</li>
+           </ol>
+-          <p>Why <em>Complex</em>? Where three sheets met at one edge, <em>Simple</em> left 4 edges with more than two faces. <em>Complex</em> left none.</p>
++          <p>Why <em>Complex</em>? Where three sheets met at one edge, <em>Simple</em> left 4 edges with more than two faces. <em>Complex</em> left none. Hair is the exception: on five of six VRoid models, <em>Complex</em> gave the hair long spikes, and <em>Simple</em> gave none.</p>
+ 
+           <h3 id="tight">Solidify still gives a mess in tight bends?</h3>
+           <p>If the thickness is larger than the room inside a bend, the new faces run through each other. Non Manifold does not show this: our test bend had 0 open edges and 160 pairs of crossing faces. Two things fixed it:</p>
+@@ -183,7 +183,7 @@
+           <ol>
+             <li>Apply your modifiers. Select all parts, press Shift+D and Enter, then Ctrl+J to join the copies. Hide the originals.</li>
+             <li>In the Properties editor open the <em>Data</em> tab and its <em>Remesh</em> panel. Choose <em>Voxel</em>, set <em>Voxel Size</em> to 0.5 mm and click <em>Voxel Remesh</em>. Stay well below your thinnest wall.</li>
+-            <li>Remove crumbs: in Edit Mode hover over the figure and press L, then Ctrl+I to invert. Does it select only tiny bits? Press X and choose <em>Vertices</em>. Is the cape selected? Then it does not touch the body.</li>
++            <li>Remove crumbs: in Edit Mode press Alt+A to deselect, hover over the figure and press L, then Ctrl+I to invert. Does it select only tiny bits? Press X and choose <em>Vertices</em>. Is the cape selected? Then it does not touch the body.</li>
+           </ol>
+           <p>On the 300 mm knight this took seconds and gave one closed mesh with 0 open edges. The price: about 1.2 million faces, a 118 MB STL, and no UV map on the copy. A much smaller voxel can use up your memory, so save first.</p>
+ 
+diff --git a/click-joints/gids/make-model-poseable-3d-print/index.html b/click-joints/gids/make-model-poseable-3d-print/index.html
+index 2cfc883..d6cc255 100644
+--- a/click-joints/gids/make-model-poseable-3d-print/index.html
++++ b/click-joints/gids/make-model-poseable-3d-print/index.html
+@@ -36,7 +36,7 @@
+       { "@type": "HowToStep", "name": "Pick a joint per body part", "text": "Hinges for elbows, knees and ankles, which bend one way. Ball joints for shoulders, hips and neck, which turn in all directions." },
+       { "@type": "HowToStep", "name": "Check the model", "text": "Millimetres, watertight, and arms and legs that do not touch the body where the joint goes." },
+       { "@type": "HowToStep", "name": "Cut and model the joint", "text": "Cut the limb at the joint and model a ball and socket or a hinge pin, with a clearance of about 0.20 mm." },
+-      { "@type": "HowToStep", "name": "Check the range", "text": "Rotate the part to see how far it bends before it hits, and add an end stop on a hinge." },
++      { "@type": "HowToStep", "name": "Check the range", "text": "Apply the Booleans on a copy, rotate the part to see how far it bends before it hits, and add an end stop on a hinge." },
+       { "@type": "HowToStep", "name": "Print a test", "text": "Print a small test with several clearances before the full figure, then export every part as STL or 3MF." }
+     ],
+     "publisher": { "@type": "Organization", "@id": "https://dortus.com/#org", "name": "Dortus", "url": "https://dortus.com/" },
+@@ -102,10 +102,12 @@
+           <h3 id="ball">A ball joint by hand</h3>
+           <ol>
+             <li>Put the 3D cursor in the middle of the limb, where it should turn (Shift right click on the surface, then move it inward).</li>
+-            <li>Cut the limb there: Bisect with Fill, keeping both sides as separate objects.</li>
++            <li>Practising on a plain cylinder? Turn it 1&deg; around its own axis first. If its points line up exactly with those of a sphere, a Boolean can fail.</li>
++            <li>Duplicate the limb, so you have one object for each side. On both, use Bisect with Fill and clear the half you do not need. Do not cut through the centre of the ball: let the socket part reach past it, or the ball falls out. On a 16 mm limb with an 8 mm ball, 2 mm past the centre gave an opening of 7.4 mm.</li>
++            <li>Leave a gap between the two cut faces, or a flat cut can not turn. In that same limb the faces hit at 1.5&deg; with a 0.2 mm gap and at 15&deg; with 2 mm. A round cut, made with a larger sphere around the centre of the ball, hit at 26&deg; with a 0.2 mm gap. We measured that in Blender.</li>
+             <li>Add a UV sphere for the ball, with a short neck (a cylinder) into one part, and join them with a Boolean Union.</li>
+             <li>On the other part, a Boolean Difference with a copy of the ball that is a little bigger: the socket. The difference in radius is your clearance.</li>
+-            <li>Rotate the part and watch where the neck hits the socket edge. That is how far it turns.</li>
++            <li>Check the bend on a copy: duplicate both parts, choose Object, Convert, Mesh, and hide the originals. With live Booleans the hollow does not turn along, so you never see a collision. Put the 3D cursor in the middle of the ball, set the pivot point to 3D Cursor, rotate one part and watch where the neck or the cut faces hit. That is how far it turns.</li>
+           </ol>
+           <p>Full walk-through with numbers: <a href="/click-joints/gids/ball-joint-3d-print-blender/">ball joint for 3D printing in Blender</a>.</p>
+ 
+@@ -114,7 +116,7 @@
+             <li>Cut the limb at the knee or elbow.</li>
+             <li>Model a tongue on one part and a fork on the other, with a hole across both for a pin.</li>
+             <li>Make the pin thinner than the hole, with your clearance on every side. 0.2 mm all round means the hole is 0.4 mm wider than the pin: a 5 mm hole gets a 4.6 mm pin.</li>
+-            <li>Add a block behind the joint so it stops before it bends backwards. Rotate it in Blender to check where it stops.</li>
++            <li>Add a block behind the joint so it stops before it bends backwards. Apply the Booleans on a copy, then rotate it in Blender to check where it stops.</li>
+           </ol>
+           <p>Full walk-through: <a href="/click-joints/gids/hinge-joint-3d-print-blender/">hinge joint with an end stop</a>.</p>
+ 
+diff --git a/ja/avatar/gids/vrm-to-stl/index.html b/ja/avatar/gids/vrm-to-stl/index.html
+index afbc2fd..2f08397 100644
+--- a/ja/avatar/gids/vrm-to-stl/index.html
++++ b/ja/avatar/gids/vrm-to-stl/index.html
+@@ -170,7 +170,7 @@
+             <li>メッシュをすべて選び、もう一度、オブジェクト &gt; 変換 &gt; メッシュ（Object &gt; Convert &gt; Mesh）を選びます。つけた厚みが形になります。</li>
+             <li>Ctrl + J キーで1つに統合し、ファイルを別名で保存します。</li>
+             <li>データ（Data）タブのリメッシュ（Remesh）でボクセル（Voxel）を選び、ボクセルサイズ（Voxel Size）を 0.5 mm にして、ボクセルリメッシュ（Voxel Remesh）を押します。値を小さくするほど細かくなりますが、とても重くなります。</li>
+-            <li>小さな破片が残っていたら消します。編集モードでフィギュア本体にマウスを重ねて L キー、Ctrl + I キーで選択を反転し、X キーから頂点（Vertices）を選びます。</li>
++            <li>小さな破片が残っていたら消します。編集モードで Alt + A キーを押して選択を外し、フィギュア本体にマウスを重ねて L キー、Ctrl + I キーで選択を反転し、X キーから頂点（Vertices）を選びます。</li>
+             <li>髪、指、スカートをよく見ます。消えたところがあれば、Ctrl + Z で戻り、厚みを増やしてやり直します。</li>
+           </ol>
+           <p>穴が残っていないかは、編集モードで 2 キーを押し、Alt + A で選択を外してから、選択 &gt; 特徴で全選択 &gt; 非多様体（Select &gt; Select All by Trait &gt; Non Manifold）で確認できます。何も選ばれなければ、閉じています。</p>
+diff --git a/ja/avatar/gids/vroid-figure-3d-print/index.html b/ja/avatar/gids/vroid-figure-3d-print/index.html
+index 244d479..a42cfa2 100644
+--- a/ja/avatar/gids/vroid-figure-3d-print/index.html
++++ b/ja/avatar/gids/vroid-figure-3d-print/index.html
+@@ -106,13 +106,13 @@
+ 
+           <h3 id="scale">手順3：mm単位で大きさを決める</h3>
+           <p>VRoidのアバターはメートル単位、実物大で読み込まれます。Sceneタブの Units で、<em>Unit Scale</em> を 0.001、<em>Length</em> を Millimeters にします。これで Blender の1単位が1 mmになり、STLファイルやスライサーと同じ単位になります。</p>
+-          <p>次に、N キーで <em>Dimensions</em> を見ながら、高さを約300 mmにします。最後に Ctrl A、Scale で大きさを確定します。アニメ調のアバターは腕や手首が細いので、小さくすると折れやすくなります。</p>
++          <p>次に、高さを約300 mmにして、最後に Ctrl A、Scale で大きさを確定します。拡大するときは、メッシュだけでなく <em>Armature</em> も一緒に選びます。メッシュだけを拡大すると、ボーンの位置が体と合わなくなります。N キーで出る <em>Dimensions</em> には、オブジェクト1つ分の大きさしか表示されません。全体の高さの測り方は、<a href="/ja/avatar/gids/vrm-to-stl/#scale">VRMをSTLに変換する方法の手順4</a>にあります。アニメ調のアバターは腕や手首が細いので、小さくすると折れやすくなります。</p>
+ 
+           <h3 id="fix">手順4：プリントできる形にする</h3>
+           <p>ゲーム用のアバターは、画面できれいに見えるように作られていて、中身の詰まった形ではありません。よくある問題と直し方です。</p>
+           <ul>
+-            <li><strong>髪とスカートは厚みのない1枚の面です。</strong>このままではプリントできません。Solidify モディファイアーで厚みをつけます（高さ300 mmなら1〜2 mm）。</li>
+-            <li><strong>パーツがたくさんに分かれています。</strong>体、髪、服、目は別々のオブジェクトです。Ctrl J で結合し、Voxel Remesh などで1つの閉じたメッシュにします。厚みのない布はこのときに消えることがあるので、結果を確認してください。</li>
++            <li><strong>スカートは厚みのない1枚の面で、髪は薄すぎます。</strong>このままではうまくプリントできません。Solidify モディファイアーで厚みをつけます（高さ300 mmなら1〜2 mm）。髪は、Mode を Simple のままにします。Complex にすると、長いトゲが出ることがあります。</li>
++            <li><strong>パーツがたくさんに分かれています。</strong>体、髪、服、目は別々のオブジェクトです。先に Solidify モディファイアーを適用してから、Ctrl J で結合し、Voxel Remesh などで1つの閉じたメッシュにします。厚みのない布はこのときに消えることがあるので、結果を確認してください。</li>
+             <li><strong>服の下の肌</strong>は画面では見えませんが、プリントでは服から飛び出すことがあります。服の下に完全に隠れている部分は削除します。</li>
+             <li><strong>目や顔はテクスチャです。</strong>カラープリンターでなければ色は出ません。目の部分には何も出ず、髪にはすき間やギザギザが出ることがあります。目はプリントのあとで塗装します。</li>
+             <li><strong>穴がないか</strong>、書き出す前に無料の 3D Print Toolbox で確認します。スカートやそでが消えるとき、髪が薄すぎるときは、<a href="/ja/avatar/gids/vrm-to-stl/#thickness">VRMをSTLに変換する方法</a>にくわしい手順があります。</li>
+diff --git a/sitemap.xml b/sitemap.xml
+index efbcede..1ebada1 100644
+--- a/sitemap.xml
++++ b/sitemap.xml
+@@ -15,17 +15,17 @@
+   <url><loc>https://dortus.com/click-joints/joint-check/</loc><lastmod>2026-12-24</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/docs/</loc><lastmod>2026-12-24</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/press/</loc><lastmod>2026-12-24</lastmod></url>
+-  <url><loc>https://dortus.com/click-joints/gids/ball-joint-3d-print-blender/</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://dortus.com/click-joints/gids/ball-joint-3d-print-blender/</loc><lastmod>2026-12-25</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/gids/hinge-joint-3d-print-blender/</loc><lastmod>2026-12-08</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/gids/articulated-figure-3d-print-blender/</loc><lastmod>2026-12-23</lastmod></url>
+   <url><loc>https://dortus.com/click-cuts/gids/split-model-3d-print-blender/</loc><lastmod>2026-12-24</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/gids/export-posed-character-stl/</loc><lastmod>2026-12-24</lastmod></url>
+-  <url><loc>https://dortus.com/click-joints/gids/make-manifold-deletes-object/</loc><lastmod>2026-12-24</lastmod></url>
++  <url><loc>https://dortus.com/click-joints/gids/make-manifold-deletes-object/</loc><lastmod>2026-12-25</lastmod></url>
+   <url><loc>https://dortus.com/click-cuts/gids/cut-mesh-in-half-blender/</loc><lastmod>2026-12-24</lastmod></url>
+   <url><loc>https://dortus.com/click-cuts/gids/model-parts-missing-in-slicer/</loc><lastmod>2026-12-24</lastmod></url>
+   <url><loc>https://dortus.com/click-cuts/gids/model-too-big-for-3d-printer/</loc><lastmod>2026-12-24</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/gids/action-figure-joints-3d-print/</loc><lastmod>2026-12-25</lastmod></url>
+-  <url><loc>https://dortus.com/click-joints/gids/make-model-poseable-3d-print/</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://dortus.com/click-joints/gids/make-model-poseable-3d-print/</loc><lastmod>2026-12-25</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/vroid/</loc><lastmod>2026-12-24</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/merch/</loc><lastmod>2026-12-15</lastmod></url>
+   <url><loc>https://dortus.com/ja/click-joints/merch/</loc><lastmod>2026-12-15</lastmod></url>
+@@ -39,7 +39,7 @@
+   <url><loc>https://dortus.com/ja/avatar/</loc><lastmod>2026-12-24</lastmod></url>
+   <url><loc>https://dortus.com/avatar/free-kit/</loc><lastmod>2026-12-08</lastmod></url>
+   <url><loc>https://dortus.com/ja/avatar/free-kit/</loc><lastmod>2026-12-08</lastmod></url>
+-  <url><loc>https://dortus.com/ja/avatar/gids/vroid-figure-3d-print/</loc><lastmod>2026-12-24</lastmod></url>
++  <url><loc>https://dortus.com/ja/avatar/gids/vroid-figure-3d-print/</loc><lastmod>2026-12-25</lastmod></url>
+   <url><loc>https://dortus.com/ja/avatar/gids/vrm-to-stl/</loc><lastmod>2026-12-25</lastmod></url>
+   <url><loc>https://dortus.com/ja/avatar/gids/avatar-figure-cost/</loc><lastmod>2026-12-25</lastmod></url>
+   <url><loc>https://dortus.com/ja/click-joints/gids/ball-joint-3d-print-blender/</loc><lastmod>2026-12-25</lastmod></url>
+@@ -47,12 +47,12 @@
+   <url><loc>https://dortus.com/avatar/vroid-figure/</loc><lastmod>2026-12-15</lastmod></url>
+   <url><loc>https://dortus.com/ja/click-cuts/</loc><lastmod>2026-12-24</lastmod></url>
+   <url><loc>https://dortus.com/ja/click-cuts/gids/cosplay-prop-3d-print/</loc><lastmod>2026-12-24</lastmod></url>
+-  <url><loc>https://dortus.com/avatar/gids/vroid-vrm-to-3d-print/</loc><lastmod>2026-12-23</lastmod></url>
+-  <url><loc>https://dortus.com/avatar/gids/vrchat-avatar-3d-print/</loc><lastmod>2026-12-08</lastmod></url>
++  <url><loc>https://dortus.com/avatar/gids/vroid-vrm-to-3d-print/</loc><lastmod>2026-12-25</lastmod></url>
++  <url><loc>https://dortus.com/avatar/gids/vrchat-avatar-3d-print/</loc><lastmod>2026-12-25</lastmod></url>
+   <url><loc>https://dortus.com/avatar/gids/vrchat-avatar-figure/</loc><lastmod>2026-12-14</lastmod></url>
+-  <url><loc>https://dortus.com/avatar/gids/mmd-model-3d-print/</loc><lastmod>2026-12-08</lastmod></url>
+-  <url><loc>https://dortus.com/avatar/gids/vrm-to-stl/</loc><lastmod>2026-12-24</lastmod></url>
+-  <url><loc>https://dortus.com/avatar/gids/vtuber-model-3d-print/</loc><lastmod>2026-12-08</lastmod></url>
++  <url><loc>https://dortus.com/avatar/gids/mmd-model-3d-print/</loc><lastmod>2026-12-25</lastmod></url>
++  <url><loc>https://dortus.com/avatar/gids/vrm-to-stl/</loc><lastmod>2026-12-25</lastmod></url>
++  <url><loc>https://dortus.com/avatar/gids/vtuber-model-3d-print/</loc><lastmod>2026-12-25</lastmod></url>
+   <url><loc>https://dortus.com/click-cuts/gids/3d-print-connectors-blender/</loc><lastmod>2026-12-24</lastmod></url>
+   <url><loc>https://dortus.com/click-cuts/gids/cosplay-prop-3d-print-blender/</loc><lastmod>2026-12-24</lastmod></url>
+   <url><loc>https://dortus.com/tools/</loc><lastmod>2026-12-24</lastmod></url>

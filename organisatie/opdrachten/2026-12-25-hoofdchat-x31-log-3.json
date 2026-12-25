@@ -1,0 +1,13 @@
+{
+  "workflow": "actions-log.yml",
+  "invoer": {
+    "run": "51794348248"
+  },
+  "van": "hoofdchat",
+  "waarom": "log van de film na afloop",
+  "uitslag": {
+    "run_id": 51808201550,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51808201550",
+    "gestart": "2026-12-25T15:36:42Z"
+  }
+}

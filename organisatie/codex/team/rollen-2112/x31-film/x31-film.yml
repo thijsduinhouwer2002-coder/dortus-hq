@@ -1,0 +1,277 @@
+name: "Film VRM naar STL (X31)"
+
+# CONCEPT van X31, 25 dec 2026. De hoofdchat zet dit bestand in .github/workflows/ en de naam op de lijst in opdracht.py.
+# Maakt de hele film: tussenstanden, negen schermopnames, vijf renders, stem, montage. Geen geheimen, niets naar buiten:
+# geen release, geen push, alleen artefacten bij de run (14 dagen). Uitleg: organisatie/codex/team/rollen-2112/x31-film/LEESMIJ.md
+on:
+  workflow_dispatch:
+    inputs:
+      alleen:
+        description: "alles, of een lijst zoals A5,A7,R1 (de rest komt dan uit de run bij vorige); montage = alleen monteren"
+        type: string
+        default: "alles"
+      vorige:
+        description: "runnummer van een eerdere run, voor wat nu niet opnieuw gemaakt wordt"
+        type: string
+        default: ""
+      proef:
+        description: "renders klein en snel, om eerst te kijken"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: x31-film
+  cancel-in-progress: false
+
+env:
+  MAP: organisatie/codex/team/rollen-2112/x31-film
+  KOKORO_URL: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1
+  KOKORO_ONNX_SHA: beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a
+  KOKORO_VOICES_SHA: bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d
+  AVATAR_SHA: ad5750ce944b708155abb7ac6807e19d7f5e73a939f0ee32daf0539acfca57c0
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      opnames: ${{ steps.kies.outputs.opnames }}
+      renders: ${{ steps.kies.outputs.renders }}
+    steps:
+      - id: kies
+        env:
+          ALLEEN: ${{ inputs.alleen }}
+          VORIGE: ${{ inputs.vorige }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, sys
+          alles = os.environ["ALLEEN"].replace(" ", "") or "alles"; w = alles.split(",")
+          A = [f"A{i}" for i in range(1, 10)]; R = ["R1", "R2", "R3-goed", "R3-zonder", "R4"]
+          fout = [x for x in w if x not in A + R + ["alles", "R3", "montage"]]
+          if fout: sys.exit(f"onbekend: {fout}")
+          if "alles" not in w and not os.environ["VORIGE"].isdigit(): sys.exit("geef bij een deel ook het runnummer in vorige")
+          kies = lambda L: [x for x in L if "alles" in w or x in w or x.split("-")[0] in w]
+          # een lege matrix is een fout in GitHub; "geen" wordt per job overgeslagen
+          print("opnames=" + json.dumps(kies(A) or ["geen"])); print("renders=" + json.dumps(kies(R) or ["geen"]))
+          PY
+
+  standen:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /organisatie/codex/team/rollen-2112/x31-film/
+            /organisatie/controle/geluid_check.py
+            /ontwerp/winkelset/kleur_vroid.py
+            /commercie/filmpjes/apt-snel.sh
+            /.github/actions/apt-snel/
+      - name: Is het figuur er, en is het het goede?
+        run: echo "$AVATAR_SHA  $MAP/bron/avatar.glb" | sha256sum -c
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/blender-cache
+          key: blender-5.3.0-linux-x64
+      - uses: ./.github/actions/apt-snel
+        with:
+          pakketten: libgl1 libegl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6
+      - run: bash $MAP/klaarzetten.sh
+      - name: Tussenstanden en getallen
+        run: |
+          mkdir -p /tmp/standen; C=0
+          /tmp/blender/blender -b --factory-startup --python-exit-code 1 --python $MAP/standen.py -- $MAP/bron/avatar.glb /tmp/standen > /tmp/standen/log.txt 2>&1 || C=$?
+          grep "\[standen\]" /tmp/standen/log.txt || true
+          [ "$C" = 0 ] && [ -s /tmp/standen/getallen.json ] || { echo "== laatste 40 regels van het log"; tail -40 /tmp/standen/log.txt; echo "FOUT: standen.py stopte met code $C"; exit 1; }
+          python3 $MAP/maak_stappen.py /tmp/standen/getallen.json /tmp/standen/stappen
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: standen, path: /tmp/standen/, retention-days: 14, compression-level: 1}
+
+  opname:
+    needs: [plan, standen]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        code: ${{ fromJSON(needs.plan.outputs.opnames) }}
+    steps:
+      - if: matrix.code == 'geen'
+        run: echo "geen opnames in deze run"
+      - uses: actions/checkout@v4
+        if: matrix.code != 'geen'
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /organisatie/codex/team/rollen-2112/x31-film/
+            /organisatie/controle/geluid_check.py
+            /ontwerp/winkelset/kleur_vroid.py
+            /commercie/filmpjes/apt-snel.sh
+            /.github/actions/apt-snel/
+      - uses: actions/download-artifact@v4
+        if: matrix.code != 'geen'
+        with: {name: standen, path: /tmp/standen}
+      - uses: actions/cache@v4
+        if: matrix.code != 'geen'
+        with:
+          path: /tmp/blender-cache
+          key: blender-5.3.0-linux-x64
+      - uses: ./.github/actions/apt-snel
+        if: matrix.code != 'geen'
+        with:
+          pakketten: xvfb libgl1 libegl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 ffmpeg tesseract-ocr x11-xserver-utils dmz-cursor-theme
+      - name: Opnemen
+        if: matrix.code != 'geen'
+        env:
+          CODE: ${{ matrix.code }}
+          KERNEN: 0,1,2,3
+          MAXTIJD: "6000"
+          REGELS: "120"
+          vblank_mode: "0"
+        run: |
+          bash $MAP/klaarzetten.sh
+          python3 -m pip install -q --target /tmp/pylib mss==9.0.2 python-xlib
+          PYTHONPATH=/tmp/pylib python3 -c "import mss, Xlib; assert hasattr(mss, 'MSS') or hasattr(mss, 'mss'); print('mss', mss.__version__)"
+          sudo mkdir -p /home/maker/Documents/Characters && sudo chown -R "$(id -u):$(id -g)" /home/maker
+          cp $MAP/bron/avatar.glb /home/maker/Documents/Characters/
+          STAND=$(python3 -c "import json,os; s=json.load(open('/tmp/standen/stappen/stand.json'))[os.environ['CODE']]; print(s and f'/tmp/standen/{s}.blend')")
+          C=0; bash $MAP/neem_op.sh "/tmp/standen/stappen/$CODE.json" "/tmp/opname/$CODE" $STAND || C=$?
+          mkdir -p "/tmp/ui/$CODE"; cp "/tmp/opname/$CODE"/{log.txt,fout.png,nood-*.png} "/tmp/ui/$CODE/" 2>/dev/null || true
+          [ "$C" = 0 ] || { echo "== laatste 40 regels van het log"; tail -40 "/tmp/opname/$CODE/log.txt"; }
+          [ -s "/tmp/opname/$CODE/film.json" ] || { echo "FOUT: geen film.json, code $C"; exit 1; }
+          python3 $MAP/knip.py "/tmp/opname/$CODE" "/tmp/ui/$CODE"
+          exit $C
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.code != 'geen'
+        with: {name: "ui-${{ matrix.code }}", path: /tmp/ui/, retention-days: 14, compression-level: 1}
+
+  render:
+    needs: [plan, standen]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        code: ${{ fromJSON(needs.plan.outputs.renders) }}
+    steps:
+      - if: matrix.code == 'geen'
+        run: echo "geen renders in deze run"
+      - uses: actions/checkout@v4
+        if: matrix.code != 'geen'
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /organisatie/codex/team/rollen-2112/x31-film/
+            /organisatie/controle/geluid_check.py
+            /ontwerp/winkelset/kleur_vroid.py
+            /commercie/filmpjes/apt-snel.sh
+            /.github/actions/apt-snel/
+      - uses: actions/download-artifact@v4
+        if: matrix.code != 'geen'
+        with: {name: standen, path: /tmp/standen}
+      - uses: actions/cache@v4
+        if: matrix.code != 'geen'
+        with:
+          path: /tmp/blender-cache
+          key: blender-5.3.0-linux-x64
+      - uses: ./.github/actions/apt-snel
+        if: matrix.code != 'geen'
+        with:
+          pakketten: libgl1 libegl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6
+      - name: Renderen
+        if: matrix.code != 'geen'
+        env:
+          CODE: ${{ matrix.code }}
+          GROOTTE: ${{ inputs.proef && '0.375 32' || '1 160' }}
+        run: |
+          bash $MAP/klaarzetten.sh; mkdir -p /tmp/render /tmp/assets; C=0
+          case $CODE in R3-*) ;; *) python3 $MAP/haal_assets.py /tmp/assets;; esac
+          S=s7-schoon; [ "$CODE" = R3-zonder ] && S=s6-zonder
+          /tmp/blender/blender -b /tmp/standen/$S.blend --python-exit-code 1 --python $MAP/renders.py -- "$CODE" /tmp/standen /tmp/assets "/tmp/render/$CODE.jpg" $GROOTTE > "/tmp/render/$CODE-log.txt" 2>&1 || C=$?
+          grep "\[render\]" "/tmp/render/$CODE-log.txt" || true
+          [ "$C" = 0 ] && [ -s "/tmp/render/$CODE.jpg" ] || { echo "== laatste 40 regels van het log"; tail -40 "/tmp/render/$CODE-log.txt"; echo "FOUT: geen render, code $C"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.code != 'geen'
+        with: {name: "render-${{ matrix.code }}", path: /tmp/render/, retention-days: 14}
+
+  montage:
+    needs: [plan, standen, opname, render]
+    if: always() && needs.standen.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /organisatie/codex/team/rollen-2112/x31-film/
+            /organisatie/controle/geluid_check.py
+            /ontwerp/winkelset/kleur_vroid.py
+            /commercie/filmpjes/apt-snel.sh
+            /.github/actions/apt-snel/
+      - name: Delen uit de vorige run
+        if: inputs.vorige != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: "ui-*", path: /tmp/vorige/ui, merge-multiple: true, run-id: "${{ inputs.vorige }}", github-token: "${{ github.token }}"}
+      - name: Renders uit de vorige run
+        if: inputs.vorige != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: "render-*", path: /tmp/vorige/render, merge-multiple: true, run-id: "${{ inputs.vorige }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {pattern: "ui-*", path: /tmp/nieuw/ui, merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {pattern: "render-*", path: /tmp/nieuw/render, merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        with: {name: standen, path: /tmp/standen}
+      - uses: ./.github/actions/apt-snel
+        with:
+          pakketten: ffmpeg fonts-inter
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Stem en controlepagina klaarzetten
+        run: |
+          python3 -m pip install -q kokoro-onnx==0.6.1 numpy pillow soundfile playwright
+          mkdir -p /tmp/kokoro /tmp/beelden/ui /tmp/beelden/render /tmp/klaar
+          for f in kokoro-v1.0.onnx voices-v1.0.bin; do curl -fsSL --retry 3 -o /tmp/kokoro/$f "$KOKORO_URL/$f"; done
+          echo "$KOKORO_ONNX_SHA  /tmp/kokoro/kokoro-v1.0.onnx" | sha256sum -c
+          echo "$KOKORO_VOICES_SHA  /tmp/kokoro/voices-v1.0.bin" | sha256sum -c
+          # eerst de vorige run; een opname die nu opnieuw is gemaakt vervangt de oude helemaal
+          for d in vorige nieuw; do
+            for c in /tmp/$d/ui/*/; do [ -d "$c" ] && { rm -rf "/tmp/beelden/ui/$(basename "$c")"; cp -r "$c" /tmp/beelden/ui/; }; done
+            cp /tmp/$d/render/*.jpg /tmp/beelden/render/ 2>/dev/null || true
+          done
+          cp /tmp/standen/getallen.json $MAP/bron/lus.mp4 /tmp/beelden/
+          python3 -m playwright install --with-deps chromium >/tmp/playwright.log 2>&1 || tail -5 /tmp/playwright.log
+          python3 $MAP/joint_check.py $MAP/bron/avatar.glb /tmp/beelden/joint-check.png || echo "LET OP: joint-check.png mislukt"
+          find /tmp/beelden -type f | sort
+      - name: Film
+        env:
+          KERNEN: "4"
+        run: |
+          set -o pipefail
+          ok=0; N=vrm-naar-stl; C=""
+          python3 $MAP/maak_film.py /tmp/beelden /tmp/film.json || { ok=1; C=--concept; }
+          [ -n "$C" ] || python3 $MAP/montage.py /tmp/film.json /tmp/klaar/contactblad.png --proef alles --werk /tmp/werk || { ok=1; C=--concept; }
+          if [ -n "$C" ]; then   # iets ontbreekt of klopt niet: toch een kijkversie maken, met een duidelijke naam
+            N=CONCEPT-niet-plaatsen; python3 $MAP/maak_film.py /tmp/beelden /tmp/film.json --concept
+            python3 $MAP/montage.py /tmp/film.json /tmp/klaar/contactblad.png --proef alles --werk /tmp/werk --concept
+          fi
+          python3 $MAP/montage.py /tmp/film.json /tmp/klaar/$N.mp4 --werk /tmp/werk $C || ok=1
+          python3 $MAP/miniatuur.py /tmp/beelden/render /tmp/klaar/miniatuur.jpg || ok=1
+          cp /tmp/film.json /tmp/beelden/getallen.json /tmp/beelden/joint-check.png /tmp/beelden/render/*.jpg /tmp/klaar/ 2>/dev/null || true
+          python3 $MAP/nakijken.py /tmp/beelden /tmp/klaar/$N.mp4 | tee /tmp/klaar/nakijken.txt || true
+          grep -q "^FOUT" /tmp/klaar/nakijken.txt && ok=1
+          python3 organisatie/controle/geluid_check.py /tmp/klaar/$N.mp4 | tee -a /tmp/klaar/nakijken.txt || ok=1
+          exit $ok
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: film, path: /tmp/klaar/, retention-days: 14, compression-level: 1}

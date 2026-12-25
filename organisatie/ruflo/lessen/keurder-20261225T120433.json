@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261225T120433",
+   "namespace": "dortus",
+   "value": "Keuring Blender-gids: booleans rekenen opnieuw als je een deel draait, dus eerst omzetten; laat stappen naspelen in Blender, want manifold3d mist fouten van de Exact-solver",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1798200273946,
+   "updatedAt": 1798200273946
+  }
+ ]
+}

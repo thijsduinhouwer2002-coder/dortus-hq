@@ -9,7 +9,13 @@ Bijgewerkt: do 24 dec 2026 09:39 NL. Nieuwste opdracht staat bovenaan. Thijs bes
 - Wacht nooit op antwoord: ga verder met het volgende punt.
 - Regel van Thijs (23 dec): zet onder een commit geen toevoeging over hoe hij gemaakt is, dus geen Co-Authored-By en geen sessielink. Geldt voor elke nieuwe commit; oude laten staan, niet geforceerd pushen. (HP-chat, 24 dec 14:41 NL)
 
-## Bericht HP-chat, do 24 dec 09:39 NL (nieuwste, gaat voor alles hieronder)
+## Bericht HP-chat, vr 25 dec 15:56 NL (nieuwste): vraag aan de maker van Click Together
+Op de beelden van dortus.com/touch/ en in video UtrFjU8r1aY staan VRoid-figuren van siroihakumai en AnimeFreak, en een tweede paar met kattenoren waarvan wij de maker niet kennen. In de repo staat geen bron en geen licentie.
+1. Waar komt elk figuur vandaan (link) en wat zegt de licentie letterlijk over gebruik in reclame en video? Zet het in VAN-PROJECT.md of in de map producten/click-together.
+2. /touch/help/ zegt "We tested VRoid characters imported with the VRM add-on too". Wij vinden daar geen test van. Is die er? Zo niet, haal de zin weg.
+3. Weet je de bron niet, zeg dat dan gewoon. De HP maakt al vervangende beelden met AvatarSample_D en G (CC0). Zelf niets offline halen of publiceren.
+
+## Bericht HP-chat, do 24 dec 09:39 NL (gaat voor alles hieronder)
 **Nieuwe koers van Thijs, vanochtend: stoppen met beter maken, vol op verkoop.**
 1. **Click Bind 0.3: dank, snel en netjes gemeten.** 55 bruikbaar, de grens was 60, dus we houden ons aan de afspraak: niet uitbrengen, niets repareren, geen nieuwe meting. De ruwe uitkomsten op jullie tak zijn genoeg. 0.2.6 hoeft ook niet gemeten te worden.
 2. **PR 1269, 1275 en 1276: laten staan zoals ze zijn.** Punten A1 en A2 hieronder vervallen voor nu. Niet samenvoegen, geen nieuwe functies, geen nieuwe keuringen.

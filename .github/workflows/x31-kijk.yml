@@ -1,0 +1,81 @@
+name: "Film X31 bekijken"
+
+# Zet beelden (en op verzoek de film) uit een run van x31-film.yml op de tak schermen, zodat de hoofdchat ze zonder login kan bekijken.
+# Schrijft alleen in x31-film/ op de tak schermen. Geen release, geen geheimen, niets naar buiten buiten deze repo.
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: "runnummer van x31-film.yml"
+        type: string
+        required: true
+      film:
+        description: "ook de mp4 meenemen (alleen onder 95 MB)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: x31-kijk
+  cancel-in-progress: false
+
+jobs:
+  kijk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Runnummer controleren
+        env:
+          RUN: ${{ inputs.run }}
+        run: |
+          [[ "$RUN" =~ ^[0-9]{6,20}$ ]] || { echo "FOUT: geen runnummer"; exit 1; }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {pattern: "render-*", path: /tmp/uit/render, merge-multiple: true, run-id: "${{ inputs.run }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {pattern: "ui-*", path: /tmp/uit/ui, run-id: "${{ inputs.run }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {name: film, path: /tmp/uit/film, run-id: "${{ inputs.run }}", github-token: "${{ github.token }}"}
+      - name: Klein maken en op de tak schermen zetten
+        env:
+          TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.run }}
+          FILM: ${{ inputs.film }}
+        run: |
+          sudo apt-get install -y -q ffmpeg >/dev/null 2>&1 || true
+          D=/tmp/klaar; mkdir -p $D
+          for f in /tmp/uit/render/*.jpg /tmp/uit/film/miniatuur.jpg /tmp/uit/film/joint-check.png; do
+            [ -s "$f" ] && ffmpeg -v error -y -i "$f" -vf "scale='min(1600,iw)':-2" -q:v 3 "$D/$(basename "${f%.*}").jpg" || true
+          done
+          cp /tmp/uit/film/{contactblad.png,nakijken.txt,getallen.json} $D/ 2>/dev/null || true
+          cp /tmp/uit/film/*.srt /tmp/uit/film/*hoofdstukken.txt $D/ 2>/dev/null || true
+          for m in /tmp/uit/film/*.mp4; do
+            [ -s "$m" ] || continue
+            # elke 3 seconden een beeld, 5 naast elkaar
+            ffmpeg -v error -y -i "$m" -vf "fps=1/3,scale=480:-2,tile=5x6" -q:v 4 "$D/blad-%02d.jpg"
+            if [ "$FILM" = true ] && [ "$(stat -c %s "$m")" -lt 95000000 ]; then cp "$m" $D/; fi
+          done
+          # logs en foutbeelden van de opnames
+          for c in A1 A2 A3 A4 A5 A6 A7 A8 A9; do
+            l=$(find /tmp/uit/ui -path "*$c*" -name log.txt | head -1); [ -n "$l" ] && { head -40 "$l"; echo "..."; tail -120 "$l"; } > "$D/$c-log.txt" || true
+            f=$(find /tmp/uit/ui -path "*$c*" -name fout.png | head -1); [ -n "$f" ] && ffmpeg -v error -y -i "$f" -vf "scale=1280:-2" -q:v 4 "$D/$c-fout.jpg" || true
+          done
+          find /tmp/uit -type f -printf '%s %p\n' | sort -k2 > $D/bestanden.txt
+          echo "run $RUN, $(date -u +%FT%TZ)" > $D/RUN.txt; ls -la $D
+          URL="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898233+github-actions[bot]@users.noreply.github.com"
+          for poging in 1 2 3 4 5; do
+            rm -rf /tmp/s; git clone -q --depth 1 --filter=blob:none --sparse --branch schermen "$URL" /tmp/s
+            git -C /tmp/s sparse-checkout set x31-film
+            rm -rf /tmp/s/x31-film; mkdir -p /tmp/s/x31-film; cp $D/* /tmp/s/x31-film/
+            cd /tmp/s; git add -A x31-film; git commit -q -m "Film X31, run $RUN" || exit 0
+            git push -q origin schermen && exit 0
+            cd /; sleep $((poging * 3))
+          done
+          exit 1

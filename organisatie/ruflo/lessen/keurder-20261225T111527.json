@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261225T111527",
+   "namespace": "dortus",
+   "value": "Keuring vergelijkingspagina: draai het kerst-weg-script op een proefkopie met de nieuwe pagina erin, en zet bij elke concurrent de prijs en datum van de eigen pagina; loose joints leest als slap",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1798197327623,
+   "updatedAt": 1798197327623
+  }
+ ]
+}
