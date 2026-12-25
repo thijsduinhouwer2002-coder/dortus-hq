@@ -673,3 +673,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 25 dec 23:41 NL Geen nieuwe agents: 1,45 GB vrij (grens 1,5). X80 loopt. VOLGENDE, zodra er ruimte is: X81 zelfde korte clip voor Click Joints Pro (VRoid-figuur, een klik, delen los en gewrichten bewegen, 7 tot 9 s, zelfde recept als x79-clip) voor Gumroad, Superhive en BOOTH na 29 dec; X82 gids 'how to pose vroid models in blender' (naspelen verplicht).
 - 25 dec 23:51 NL X80 klaar: clip ja 8, eerste zin wordt 'Hands that almost meet.', run 2 gestart. Site: clip onder de high five (site.patch). Gumroad: als tweede beeld.
 - 26 dec 00:02 NL Clip run 2 (51860294170) bekeken en geplaatst: site EN en JA, Gumroad plek 2. Posts voor X klaar, wacht op account van Thijs. Codex-sparren mag vanaf vandaag weer (ronde 48).
+- 26 dec 00:03 NL Gestart: X81 (korte clip Click Joints Pro, 01:15), X82 (gids VRoid-model een houding geven, met naspelen, 01:20). Vrij geheugen 2,9 GB.
