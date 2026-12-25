@@ -7,13 +7,13 @@ on:
   workflow_dispatch:
     inputs:
       soort:
-        description: "proef (klein, drie achtergronden en twee uitsneden als contactblad) of groot (de echte beelden)"
+        description: "proef (klein, alles, drie achtergronden en twee uitsneden), proef2 (alleen de sfeerbeelden, twee belichtingen) of groot (de echte beelden)"
         type: string
-        default: "proef"
+        default: "proef2"
       keus:
-        description: "alleen bij groot: achtergrond en uitsnede, per beeld aan te passen, bv. teal,wijd,held-dicht"
+        description: "leeg = het besluit in plan.py; anders achtergrond, licht en uitsnede per beeld, bv. teal,rustig,held-wijd"
         type: string
-        default: "teal,wijd"
+        default: ""
 
 permissions:
   contents: read
@@ -32,6 +32,8 @@ jobs:
   figuren:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      houdingen: ${{ steps.kies.outputs.houdingen }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,12 +42,14 @@ jobs:
             /organisatie/codex/team/rollen-2112/x46-touch-set/
             /organisatie/codex/team/rollen-2112/x31-film/bron/avatar.glb
       - name: Invoer nakijken voor er iets duurs draait
+        id: kies
         env:
           SOORT: ${{ inputs.soort }}
           KEUS: ${{ inputs.keus }}
         run: |
-          case "$SOORT" in proef|groot) ;; *) echo "FOUT: soort moet proef of groot zijn"; exit 1;; esac
+          case "$SOORT" in proef|proef2|groot) ;; *) echo "FOUT: soort moet proef, proef2 of groot zijn"; exit 1;; esac
           cd "$MAP"; python3 -c "import os, plan; print(plan.keus(os.environ['KEUS']))"
+          python3 -c "import json, os, plan; print('houdingen=' + json.dumps(plan.HOUDINGEN[os.environ['SOORT']]))" >> "$GITHUB_OUTPUT"
       - name: Figuren klaarzetten (allebei uit deze repo, verspreiden mag volgens het bestand zelf)
         run: |
           mkdir -p /tmp/figuren
@@ -62,7 +66,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        houding: [handhold, handshake, highfive, punch, hug, shoulder]
+        houding: ${{ fromJSON(needs.figuren.outputs.houdingen) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -119,11 +123,12 @@ jobs:
       - name: Beelden samenstellen
         env:
           SOORT: ${{ inputs.soort }}
+          KEUS: ${{ inputs.keus }}
         run: |
-          python3 -m pip install -q pillow
+          python3 -m pip install -q pillow numpy
           export INTER="$(fc-list | grep -iE 'Inter-Bold\.(otf|ttf)' | head -1 | cut -d: -f1)" CJK="$(fc-list | grep -E 'NotoSansCJK-Bold' | head -1 | cut -d: -f1)"
           [ -s "$INTER" ] && [ -s "$CJK" ] || { echo "FOUT: lettertype niet gevonden: '$INTER' '$CJK'"; fc-list | grep -iE "inter|cjk" | head; exit 1; }
-          python3 "$MAP/samenstellen.py" "$SOORT" /tmp/render /tmp/klaar
+          python3 "$MAP/samenstellen.py" "$SOORT" /tmp/render /tmp/klaar "$KEUS"
           echo "$SOORT" > /tmp/klaar/soort.txt
       - uses: actions/upload-artifact@v4
         with: {name: touch-set, path: /tmp/klaar/, retention-days: 14, compression-level: 1}

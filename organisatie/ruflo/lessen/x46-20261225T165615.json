@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-x46-20261225T165615",
+   "namespace": "dortus",
+   "value": "Belichting en gezicht van VRoid-renders vooraf na te rekenen zonder Blender: voorkijk.py in x46-touch-set (textuur, lampen, gezichtsstanden). Oud licht gaf 65% tegen 50% gemeten in de proef, dus bruikbaar. ALL_Fun is bijna onzichtbaar, MTH_Fun plus BRW_Fun op 1 geeft een echte glimlach.",
+   "tags": [
+    "x46"
+   ],
+   "createdAt": 1798217776056,
+   "updatedAt": 1798217776056
+  }
+ ]
+}

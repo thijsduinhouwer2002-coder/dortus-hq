@@ -25,7 +25,7 @@ index acd2643..80ac173 100644
              <li><strong>Does not work:</strong> control rigs, such as a generated Rigify rig or a rig with IK, and two characters where one is more than twice as tall as the other.</li>
            </ul>
 diff --git a/touch/index.html b/touch/index.html
-index 9018262..d204906 100644
+index 9018262..cd07c40 100644
 --- a/touch/index.html
 +++ b/touch/index.html
 @@ -17,10 +17,10 @@
@@ -33,11 +33,11 @@ index 9018262..d204906 100644
    <meta property="og:url" content="https://dortus.com/touch/" />
    <meta property="og:site_name" content="Dortus" />
 -  <meta property="og:image" content="https://dortus.com/touch/og.jpg" />
-+  <meta property="og:image" content="https://dortus.com/touch/holding-hands.jpg" />
++  <meta property="og:image" content="https://dortus.com/touch/high-five.jpg" />
    <meta property="og:image:width" content="1200" />
    <meta property="og:image:height" content="630" />
 -  <meta property="og:image:alt" content="Two anime characters shaking hands, giving a high five and hugging." />
-+  <meta property="og:image:alt" content="Two anime characters holding hands, with a close-up of their fingers touching." />
++  <meta property="og:image:alt" content="Two smiling anime characters giving each other a high five, palm against palm." />
    <meta name="twitter:card" content="summary_large_image" />
    <link rel="stylesheet" href="/styles.css" />
    <link rel="stylesheet" href="touch.css" />
@@ -54,25 +54,30 @@ index 9018262..d204906 100644
          <div class="prose">
  
 +          <figure>
-+            <a href="holding-hands.jpg"><img src="holding-hands.jpg" width="1200" height="630" fetchpriority="high" alt="Two anime characters holding hands and turning their heads towards each other, with a round close-up of their fingers touching." /></a>
-+            <figcaption>3D render. Click Together brought the hands together. We added the smiles, the turned heads, the light and the background.</figcaption>
++            <a href="high-five.jpg"><img src="high-five.jpg" width="1200" height="630" fetchpriority="high" alt="Two smiling anime characters giving each other a high five, palm against palm." /></a>
++            <figcaption>3D render. The high five is the result of the add-on. We added the smiles, turned the heads and eyes a little, and set up the light and background.</figcaption>
 +          </figure>
 +
            <div class="wil">
              <h2>Try it for free</h2>
              <p><a class="btn btn-primary" id="download" href="click-together-0.1.4.zip" download data-umami-event="proef-download" data-umami-event-pagina="touch" data-umami-event-versie="0.1.4">Download Click Together (zip)</a></p>
-@@ -59,8 +65,8 @@
+@@ -59,8 +65,13 @@
            </div>
  
            <figure>
 -            <a href="panel-before-after.jpg"><img src="panel-before-after.jpg" width="1748" height="600" alt="Two screenshots of Blender. Left: two anime characters with their arms out, next to the Click Together panel. Right: after one press of the button they shake hands, and the panel says They touch." /></a>
 -            <figcaption>One press of the button, in Blender 5.3. Left before, right after.</figcaption>
++            <a href="holding-hands.jpg"><img src="holding-hands.jpg" width="1200" height="630" loading="lazy" alt="Two smiling anime characters holding hands and looking at each other, with a round close-up of their fingers touching." /></a>
++            <figcaption>Holding hands. 3D render. The hands are the result of the add-on. We added the smiles, the turned heads, the light and the background.</figcaption>
++          </figure>
++
++          <figure>
 +            <a href="floating-and-touching.jpg"><img src="floating-and-touching.jpg" width="1600" height="896" loading="lazy" alt="Two close-ups of the same hands. Left: a gap between the fingers, labelled Floating, recreated. Right: the fingers touch." /></a>
 +            <figcaption>Right is the result of the add-on. Left is recreated: we slid one character 7.5 cm to the side to show the gap you know from posing by hand. 3D render.</figcaption>
            </figure>
  
            <h2>How to use it</h2>
-@@ -72,6 +78,11 @@
+@@ -72,6 +83,11 @@
            </ol>
            <p>It starts from the rest pose and replaces the pose your characters have now. In Caught Punch, the first character throws the punch.</p>
  
@@ -84,7 +89,7 @@ index 9018262..d204906 100644
            <div class="wil">
              <h2>Should we build the full version?</h2>
              <p>More poses, better hugs, and support for control rigs such as Rigify. That would be a paid add-on, and we only build it if enough people want it.</p>
-@@ -93,22 +104,29 @@
+@@ -93,22 +109,24 @@
            </div>
  
            <figure>
@@ -105,11 +110,6 @@ index 9018262..d204906 100644
            </ul>
 -          <p>We tested it on VRoid, Mixamo and Unreal-style characters, among others. Blender does not open a .vrm file by itself. You can copy the file, change .vrm to .glb and import it as glTF. That is how we tested it. If you then see grey balls on the bones, turn off <strong>Bones</strong> in the viewport overlays menu. We have not tried it with the VRM add-on yet.</p>
 +          <p>We tested it on VRoid, Mixamo and Unreal-style characters, among others. Blender does not open a .vrm file by itself. You can copy the file, change .vrm to .glb and import it as glTF. That is how we tested it. If you then see grey balls on the bones, turn off <strong>Bones</strong> in the viewport overlays menu. Click Together can also read the bones of characters imported with the VRM add-on. If that does not work, use the .glb route.</p>
-+          <figure>
-+            <a href="high-five.jpg"><img src="high-five.jpg" width="1200" height="800" loading="lazy" alt="Two smiling anime characters giving each other a high five, palm against palm." /></a>
-+            <figcaption>High five, one press of the button. 3D render. We added the smiles, the light and the background.</figcaption>
-+          </figure>
-+
            <p>This is an early version, and we built it with help from AI. Save your file before you try it.</p>
  
            <p>How do you do this now? Tell us through <a href="/support.html">our support page</a>. We read everything.</p>

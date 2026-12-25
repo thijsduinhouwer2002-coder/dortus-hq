@@ -13,7 +13,7 @@ index 6702d7a..c758d6e 100644
        </p>
 diff --git a/ja/touch/index.html b/ja/touch/index.html
 new file mode 100644
-index 0000000..2add102
+index 0000000..b7ce832
 --- /dev/null
 +++ b/ja/touch/index.html
 @@ -0,0 +1,236 @@
@@ -40,10 +40,10 @@ index 0000000..2add102
 +  <meta property="og:locale" content="ja_JP" />
 +  <meta property="og:url" content="https://dortus.com/ja/touch/" />
 +  <meta property="og:site_name" content="Dortus" />
-+  <meta property="og:image" content="https://dortus.com/touch/holding-hands.jpg" />
++  <meta property="og:image" content="https://dortus.com/touch/high-five.jpg" />
 +  <meta property="og:image:width" content="1200" />
 +  <meta property="og:image:height" content="630" />
-+  <meta property="og:image:alt" content="手をつないでいるアニメ調のキャラクター2人と、触れている指のアップ。" />
++  <meta property="og:image:alt" content="笑顔でハイタッチをする、アニメ調のキャラクター2人。" />
 +  <meta name="twitter:card" content="summary_large_image" />
 +  <link rel="stylesheet" href="/styles.css" />
 +  <link rel="stylesheet" href="/touch/touch.css" />
@@ -74,7 +74,7 @@ index 0000000..2add102
 +  "softwareVersion": "0.1.4",
 +  "inLanguage": "en",
 +  "description": "2人のキャラクターを、手がちゃんと触れるポーズにするBlenderの無料アドオン。手をつなぐ、握手、ハイタッチ、パンチを受け止める、ハグ、肩に腕を回すポーズ。",
-+  "image": "https://dortus.com/touch/holding-hands.jpg",
++  "image": "https://dortus.com/touch/high-five.jpg",
 +  "url": "https://dortus.com/ja/touch/",
 +  "downloadUrl": "https://dortus.com/touch/click-together-0.1.4.zip",
 +  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
@@ -121,9 +121,9 @@ index 0000000..2add102
 +        </div>
 +        <figure class="frame hero-figure">
 +          <span class="frame-media">
-+            <img src="/touch/holding-hands.jpg" fetchpriority="high" width="1200" height="630" style="display:block; width:100%; height:auto" alt="手をつないで顔を向け合うアニメ調のキャラクター2人と、触れている指の丸いアップ。" />
++            <img src="/touch/high-five.jpg" fetchpriority="high" width="1200" height="630" style="display:block; width:100%; height:auto" alt="笑顔で手のひらを合わせ、ハイタッチをするアニメ調のキャラクター2人。" />
 +          </span>
-+          <figcaption class="small" style="margin-top:0.5rem">3Dレンダー。手をつなぐポーズは Click Together の結果です。笑顔、顔の向き、ライト、背景はあとから加えました。</figcaption>
++          <figcaption class="small" style="margin-top:0.5rem">3Dレンダー。ハイタッチのポーズは Click Together の結果です。笑顔、顔と目の向き、ライト、背景はあとから加えました。</figcaption>
 +        </figure>
 +      </div>
 +    </section>
@@ -131,6 +131,11 @@ index 0000000..2add102
 +    <section class="band">
 +      <div class="wrap">
 +        <div class="prose">
++
++          <figure>
++            <a href="/touch/holding-hands.jpg"><img src="/touch/holding-hands.jpg" width="1200" height="630" alt="笑顔で手をつなぎ、顔を見合わせるアニメ調のキャラクター2人と、触れている指の丸いアップ。" /></a>
++            <figcaption>手をつなぐポーズ。3Dレンダーです。手はアドオンの結果で、笑顔、顔の向き、ライト、背景はあとから加えました。</figcaption>
++          </figure>
 +
 +          <figure>
 +            <a href="/touch/floating-and-touching-ja.jpg"><img src="/touch/floating-and-touching-ja.jpg" width="1600" height="896" loading="lazy" alt="同じ手のアップ2枚。左は指のあいだにすき間があり「浮いている手（再現）」、右は指が触れています。" /></a>
@@ -227,11 +232,6 @@ index 0000000..2add102
 +            <p class="small">数えるのはクリックだけで、お名前は記録しません。うまくいかなかったときや、ご連絡がほしい方は<a href="mailto:support@dortus.com?subject=Click%20Together" data-umami-event="wil-mail" data-umami-event-pagina="ja-touch">メール</a>をどうぞ（英語で対応します）。</p>
 +          </div>
 +
-+          <figure>
-+            <a href="/touch/high-five.jpg"><img src="/touch/high-five.jpg" width="1200" height="800" loading="lazy" alt="笑顔でハイタッチをする、アニメ調のキャラクター2人。" /></a>
-+            <figcaption>ハイタッチ。ボタンを1回押した結果です。3Dレンダー。笑顔、ライト、背景はあとから加えました。</figcaption>
-+          </figure>
-+
 +          <h2>次は、うちの子を机の上に</h2>
 +          <p>VRoidのキャラクターを、3Dプリントできる可動フィギュアにする方法もあります。有料アドオン Click Joints Pro がリグを読み取り、ひじ、ひざ、肩などに関節を入れます。結果はモデルによって違います。画像とテスト結果を、先にご覧ください。</p>
 +          <p><a class="btn btn-primary" href="/ja/avatar/" data-umami-event="naar-avatar" data-umami-event-pagina="ja-touch" data-umami-event-plek="onder">アバターを可動フィギュアにする <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
@@ -266,7 +266,7 @@ index 1ebada1..16c2cc3 100644
    <url><loc>https://dortus.com/click-bind/gids/automatic-weights-alternatives/</loc><lastmod>2026-12-24</lastmod></url>
    <url><loc>https://dortus.com/click-joints/</loc><lastmod>2026-12-24</lastmod></url>
 diff --git a/touch/index.html b/touch/index.html
-index d204906..3e9df39 100644
+index cd07c40..98a926e 100644
 --- a/touch/index.html
 +++ b/touch/index.html
 @@ -12,6 +12,9 @@

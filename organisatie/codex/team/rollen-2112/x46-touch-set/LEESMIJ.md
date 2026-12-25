@@ -1,16 +1,16 @@
-# X46 · Nieuwe beelden voor Click Together: zo start je het
-Rendert G en D in de cloud (0 euro, openbare repo). **`touchset.py` heeft nog nooit in Blender gedraaid** (mocht niet op de HP). Houding, uitsnede en samenstellen zijn wel nagespeeld: `kladblad.jpg`.
+# X46 · Beelden Click Together, ronde 2: zo start je het
+Proef 51813765535 is gelukt. Nieuw sindsdien: licht, glimlach, hoofden, high five als hoofdbeeld. **De nieuwe code is nog niet in Blender gedraaid**, wel nagespeeld met `voorkijk.py` (`kladblad.jpg`).
 
-1. Kopieer `x46-touch-set.yml` en `x46-kijk.yml` naar `.github/workflows/`. Zet beide namen in TOEGESTAAN van `organisatie/controle/opdracht.py`:
-   `"x46-touch-set.yml",  # beeldset Click Together, alleen lezen, alleen artefacten` en `"x46-kijk.yml",  # beelden naar de tak schermen, map touch-set`
-2. Zet deze map en de workflows op main. Daarna pas de opdracht pushen in `organisatie/opdrachten/`:
-   `{"workflow": "x46-touch-set.yml", "invoer": {"soort": "proef"}, "van": "hoofdchat", "waarom": "contactbladen Click Together"}`
-3. Klaar? `{"workflow": "x46-kijk.yml", "invoer": {"run": "<runnummer>"}, "van": "hoofdchat", "waarom": "beelden bekijken"}`. Beelden: tak `schermen`, map `touch-set/proef/` (acht bladen `blad-*.jpg`).
-4. Kies achtergrond en uitsnede, per beeld aan te passen, en start de grote: `"invoer": {"soort": "groot", "keus": "teal,wijd,highfive-dicht"}`. Dan weer stap 3; nu in `touch-set/groot/` met `site/`, `booth/`, `youtube/` en `keuze/` (zonder rondje of tekst).
-5. Zelf kijken, blinde test en keuring van hoofdbeeld, Engelse en Japanse tekst.
-6. Site, op 7454b65 getoetst: eerst `site/touch/*` kopieren, dan `git apply 1-touch-en.patch` (kan alleen), dan `2-touch-ja.patch` (hele Japanse pagina, vervangt `x36-touch-ja/links.patch`, die niet ook toepassen). Oude `touch/og.jpg`, `panel-before-after.jpg`, `two-characters-touching.jpg` en `help/og.jpg` daarna weghalen, anders blijven ze op hun oude adres staan.
+1. Kopieer `x46-touch-set.yml` en `x46-kijk.yml` opnieuw naar `.github/workflows/` (allebei gewijzigd) en zet deze map op main. De namen staan al op de lijst in `opdracht.py`; controleer dat.
+2. **Kleine tweede proef** (alleen highfive in drie maten, held en mini; teal; twee belichtingen). Precieze opdracht in `organisatie/opdrachten/`:
+   `{"workflow": "x46-touch-set.yml", "invoer": {"soort": "proef2"}, "van": "hoofdchat", "waarom": "tweede proef Click Together, twee belichtingen"}`
+3. Kijken: `{"workflow": "x46-kijk.yml", "invoer": {"run": "<runnummer>"}, "van": "hoofdchat", "waarom": "tweede proef bekijken"}`. Tak `schermen`, map `touch-set/proef2/`: vijf bladen (links helder, rechts rustig) en `meting.txt` (boven 1% staat er TE LICHT).
+4. **Groot:** `"invoer": {"soort": "groot"}`. Leeg laten van `keus` = het besluit (teal, helder, high five, held, mini, raken en zweven dicht, de rest wijd). Donkerder licht: `"keus": "rustig"`. Andere uitsnede: `"keus": "rustig,held-wijd"`. Daarna stap 3; map `touch-set/groot/` met `site/`, `booth/`, `youtube/`, `keuze/` en `meting.txt`.
+5. Zelf kijken, blinde test, keuring van hoofdbeeld en van de Engelse en Japanse tekst.
+6. Site, getoetst op 7454b65: eerst `site/touch/*` kopieren, dan `git apply 1-touch-en.patch` (kan alleen), dan `2-touch-ja.patch` (hele Japanse pagina; vervangt `x36-touch-ja/links.patch`, die niet ook toepassen). Daarna oude `touch/og.jpg`, `panel-before-after.jpg`, `two-characters-touching.jpg` en `help/og.jpg` weghalen, anders blijven ze op hun oude adres staan.
 7. BOOTH: `booth-wijziging.md`. Miniatuur in YouTube Studio vervangen.
 
-**D.glb:** lokaal `C:/Users/thijs/dortus-lokaal/pro-schouder/a/d/AvatarSample_D.vrm`, 16.851.352 bytes (16,1 MiB), sha256 `9adf1b44...`. Verspreiden mag volgens het bestand zelf: `redistribution=allow`, `modification=allow`, `corporate_commercial_use=allow`, `credit=unnecessary` (X40; ik ben geen jurist). Staat in `bron/D.glb` (hoofdchat, 25 dec): OpenGameArt weert AI-agents, dus de workflow haalt daar niets op.
-**Tijd (GOK):** proef 15 tot 25 minuten, groot 20 tot 50. Grens per render 75 minuten.
-**Nog open:** de film UtrFjU8r1aY toont zelf nog de oude figuren; de makersnamen in die beschrijving laten staan tot de film nieuw is. Winkelbeelden op tak `pt/oo8zqi` ook nog oud. /touch/ en /touch/help/ zeggen zelf "built with help from AI"; niet aangeraakt, het besluit van 23 dec gaat daarover.
+**Figuren:** D staat in `bron/D.glb`, G in `x31-film/bron/avatar.glb`; verspreiden mag volgens de bestanden zelf (`redistribution=allow`, X40). De workflow haalt niets van buiten behalve Blender en pakketten.
+**Tijd (GOK):** proef2 10 tot 15 minuten, groot 20 tot 50.
+**Zelf een uitsnede proberen zonder Blender:** `python voorkijk.py G.glb D.glb houdingen <uitmap> .5 highfive-dicht-helder` (ongeveer een minuut per beeld).
+**Nog open:** de film UtrFjU8r1aY toont zelf nog de oude figuren; makersnamen in die beschrijving laten staan tot de film nieuw is. Winkelbeelden op tak `pt/oo8zqi` ook nog oud. /touch/ en /touch/help/ zeggen zelf "built with help from AI"; niet aangeraakt, het besluit van 23 dec gaat daarover.
