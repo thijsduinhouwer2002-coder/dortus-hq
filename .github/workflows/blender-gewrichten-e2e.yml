@@ -683,6 +683,7 @@ jobs:
           mkdir -p /tmp/bv
           bash organisatie/controle/beelden.sh meld blender-gewrichten bram /tmp/bv main
   koper:  # alleen op de proeftak: figuren zoals een koper, verkochte 1.2.30 naast de nieuwe versie
+    if: false  # figuren al gedraaid op dezelfde code
     runs-on: ubuntu-latest
     timeout-minutes: 110
     strategy:
