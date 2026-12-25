@@ -30,7 +30,7 @@ The panel says "Not quite"? Change the Variation number and click Make Them Touc
 The add-on stops? Use a fresh import: it does not work while IK is still on the arms.
 Want to turn a head? Turn Bones on again, select the skeleton and switch to Pose Mode first.
 
-Rather do it by hand, with IK? With VRoid files, set Bone Dir to Temperance in the glTF import settings. Add an empty for each wrist. Give each forearm bone an Inverse Kinematics constraint, chain length 2, with the empty as the target. Move the empties together, then turn the palms and curl the fingers.
+Rather do it by hand, with IK? In the VRoid files we used, the forearm bone stops about 15 cm before the wrist, so move its tip to the wrist first. All steps, with pictures: https://dortus.com/touch/gids/holding-hands-blender/?utm_source=yt-touch-gids
 For the add-on the normal import settings are fine.
 
 Good to know
