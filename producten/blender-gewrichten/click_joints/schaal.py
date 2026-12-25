@@ -11,6 +11,7 @@ koos cm: 16,5 mm, en dan gaf elk gewricht, ook de nek, "Too thin here". Nu ook 0
 dan blijft het mm (keuring 9 dec: anders werd een STL van 32 mm 320 mm); anders wint de grootste maat binnen 5 tot 500 mm: een mens van 1,65 m wordt 165 mm, waar nek, knie en elleboog Good fit geven
 (GEZIEN 5.3.0, e2e/toetsen_schaal.py). De keuzes liggen een factor 10 uit elkaar, dus de grootste is minstens 50 mm."""
 import bpy
+import numpy as np
 
 from .eigenschappen import eenheid_per_mm
 
@@ -21,16 +22,48 @@ KLEIN_MM = 50.0  # kleiner: bij "Too thin" ook de maat noemen, want dan is meest
 KEUZES = ((0.001, "MILLIMETERS"), (0.01, "CENTIMETERS"), (0.1, "MILLIMETERS"), (1.0, "METERS"))
 
 
+def grootste(ob):
+    """Grootste afmeting in Blender-eenheden, zonder losse punten. Eén verdwaald punt (rommel uit een ander programma)
+    telt mee in ob.dimensions: een figuur van 150 mm werd zo "3354 mm" en Convert to mm maakte hem 10 keer te klein."""
+    from .gesloten import maten
+    me = ob.data
+    zonder = maten(me)
+    if zonder is None:
+        return max(ob.dimensions)
+    co = np.empty(len(me.vertices) * 3, dtype=np.float64)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    alles = co.max(axis=0) - co.min(axis=0)
+    return max(d * (z / a if a > 0 else 1.0) for d, z, a in zip(ob.dimensions, zonder, alles))
+
+
+def buiten(maat):
+    return maat > 0 and (maat < MIN_MM or maat > MAX_MM)
+
+
+_LAATST = {}  # sleutel van het laatste figuur met een vreemde maat: grootste(ob)
+
+
 def maat_mm(ob, scene):
     """Grootste afmeting van het object in millimeter (volgens de eenheidschaal van de scene)."""
-    return max(ob.dimensions) / eenheid_per_mm(scene)
+    u = eenheid_per_mm(scene)
+    maat = max(ob.dimensions) / u
+    if not buiten(maat) or ob.type != "MESH":
+        return maat
+    # Het paneel vraagt dit bij elke tekening. De punten nalopen duurt op een groot figuur merkbaar lang, dus alleen
+    # opnieuw als het figuur veranderd is.
+    me = ob.data
+    sleutel = (ob.name, me.name, len(me.vertices), len(me.edges), len(me.polygons), tuple(ob.dimensions))
+    if sleutel not in _LAATST:
+        _LAATST.clear()
+        _LAATST[sleutel] = grootste(ob)
+    return _LAATST[sleutel] / u
 
 
 def buiten_bereik(ob, scene):
     if ob is None or ob.type != "MESH":
         return False
-    maat = maat_mm(ob, scene)
-    return maat > 0 and (maat < MIN_MM or maat > MAX_MM)
+    return buiten(maat_mm(ob, scene))
 
 
 def met_rig(ob):
@@ -52,7 +85,7 @@ def beste_keuze(ob):
     wordt 165 mm). Keuring 9 dec, moet 1: zonder die voorrang werd een STL van 32 mm cm, dus 320 mm.
     0.1.10 (R12, MakeHuman-FBX van een koper, 12 dec): die staat in Blender 17,48 m hoog (rig schaal 0,1); mm maakte er
     17,5 mm van en elk gewricht werd "Too thin". Een mesh aan een rig is een figuur: dan wint de grootste maat (174,8 mm)."""
-    eenheden = max(ob.dimensions)
+    eenheden = grootste(ob)
     goed = [(eenheden * schaal * 1000.0, schaal, eenheid) for schaal, eenheid in KEUZES
             if MIN_MM <= eenheden * schaal * 1000.0 <= MAX_MM]
     if not goed:

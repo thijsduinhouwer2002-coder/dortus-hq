@@ -39,6 +39,8 @@ def bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp):
     lussen = _l._groepen(vlak)
     _l.LAATSTE["lussen"] = len(lussen)
     if len(lussen) < 1 or (len(lussen) == 1 and not ALTIJD_H[0]):
+        if lussen:
+            _l._kraag_om_lus(lussen[0], diepte, marge)
         bm.free()
         return True, None
     rond = [l for l in lussen if _l._binnen(l)]
@@ -46,6 +48,7 @@ def bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp):
         bm.free()
         return True, None
     lus0 = min(rond, key=_l._maat)
+    diepte = _l._kraag_om_lus(lus0, diepte, marge)  # 24 dec: zelfde herstel als een_lid.bereid (KOM en KRAAG)
     eigen = set(lus0)
     ander = set(vlak) - eigen
     # Aan beide kanten tegelijk zoeken vanaf de lus; de kant die het eerst klaar is, is de kleinste.
@@ -140,6 +143,7 @@ def bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp):
         if afstand[i] <= 1.2 * diepte and max(abs(v.co.z - vlak_z) for v in f.verts) <= diepte:
             punten.update(v.index for v in f.verts if bij(v))
     bm.verts.ensure_lookup_table()
+    bm.normal_update()  # transform draait de punten, niet de normalen (passing.binnen kijkt ernaar)
     # 0.1.1 ronde 2 (Meshy man_backpack): niet het omhulsel van het hele lid, want een schuin onderbeen met voet
     # gaf een omhulsel dat het andere been raakte. H = (omhulsel van alleen het stuk rond het vlak, tot `diepte`
     # aan beide kanten) samen met (het lid zelf, dichtgemaakt). Beide een fractie groter.
@@ -153,6 +157,9 @@ def bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp):
     m = max(marge, 0.04 * rl)
     hb = bmesh.new()
     nieuw = [hb.verts.new(bm.verts[i].co) for i in punten]
+    bvh_w = BVHTree.FromBMesh(bm)
+    nieuw += [hb.verts.new(p) for p in _l._kom_punten(bvh_w)]
+    nieuw += [hb.verts.new(p) for p in _l._huid_punten(bvh_w, vlak_z, diepte, rl, 1.0 if andere_kant == "B" else -1.0, eigen_kant)]
     h_uit = bmesh.ops.convex_hull(hb, input=nieuw)
     weg = [v for v in h_uit["geom_interior"] + h_uit["geom_unused"] if isinstance(v, bmesh.types.BMVert)]
     bmesh.ops.delete(hb, geom=list(set(weg)), context="VERTS")
@@ -185,8 +192,8 @@ def bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp):
     _l.LAATSTE["lid_open"] = lid_open
     # Raakt H een ander deel van het figuur?
     mag = stukken[lid] | dicht
-    bvh_w = BVHTree.FromBMesh(bm)
-    vreemde = sorted({j for b in (hb, lb) for _, j in BVHTree.FromBMesh(b).overlap(bvh_w) if j not in mag})
+    vreemde = sorted({j for b in (hb, lb) for _, j in BVHTree.FromBMesh(b).overlap(bvh_w) if j not in mag
+                      and not _l._eigen_huid(bvh_w, bm.faces[j], vlak_z, diepte)})
     vreemd = len(vreemde)
     if vreemde:
         _l.LAATSTE["vreemd_voorbeeld"] = [tuple(round(c, 1) for c in bm.faces[j].calc_center_median()) for j in vreemde[:4]]
