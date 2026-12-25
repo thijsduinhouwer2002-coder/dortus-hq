@@ -35,5 +35,5 @@ Niet geprobeerd: 35 cm, Make watertight overslaan, kleinere buiging van elleboog
 > We ran two AI characters with their own skeletons through Click Joints Pro in Blender at 30 cm: the Meshy one got 4 of 9 joints and the Tripo one got 5, with both knees working in the software each time but no neck joint, and we haven't printed either.
 
 - **Grens van deze proef:** twee figuren van openbare projecten, geen verse export uit Meshy of Tripo. `pakket.md` en `vragen.md` van X42 (vraag 2) zeggen nog dat we dit nooit deden: aanpassen.
-- **Opdracht C (voorbeeldfiguur tot het eind):** C_REGEL
+- **Opdracht C (voorbeeldfiguur tot het eind):** niet gehaald. Import en schaal goed (296,7 mm), daarna was Pro na 800 s met Voxel 0,5 nog bezig; bij de start was er weinig vrij geheugen (vlak ervoor 2,1 GB). Eerder kostte dit figuur 264 s. Schrijf in het pakket dus niet "about 5 minutes" zonder erbij: op een pc met weinig vrij geheugen meer dan 13 minuten. Opnieuw draaien met 4,5 GB vrij.
 - Beelden en logs staan alleen lokaal, in de kladmap `x45/` (A1, A2, B0, B1). Niets in de repo.

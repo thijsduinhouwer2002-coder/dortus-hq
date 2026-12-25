@@ -649,3 +649,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 25 dec 21:20 NL Click Together live op Gumroad. itch wacht op Thijs (AI-vraag). Handenvideo run 3 geslaagd, wordt opgehaald.
 - 25 dec 21:25 NL Handenvideo run 3 (2:54) klaar en bekeken: goed. X67 keurt en maakt uploadpakket (22:05). Projectchat gelezen (21:22): Blame the Slime dag 3 klaar, bouwen wacht op Thijs' speelbeurt, eens mee. Vrij geheugen 1,9 GB, daarom geen extra agents. Dagrapport gegeven.
 - 25 dec 21:27 NL X66 klaar: Short 2 en 3 naar keurder X68 (22:15), Short 1 afgewezen (beeld van onder een jurk). X67 keurt handenvideo (22:05). Video's bewaard in C:/Users/thijs/dortus-lokaal/films-2512.
+- 25 dec 21:38 NL X67: handenvideo nee 7 (opening zoomt op geknakte elleboog, drie bordjes), patch toegepast, run 4 alleen montage gestart. Uploadpakket staat in x48-touch-film/upload. X68 (Shorts) loopt.

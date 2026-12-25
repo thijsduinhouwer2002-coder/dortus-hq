@@ -205,6 +205,10 @@ jobs:
             /organisatie/controle/geluid_check.py
             /commercie/filmpjes/apt-snel.sh
             /.github/actions/apt-snel/
+      - name: Opnames uit de allereerste run (T1, T3, T4, T5, T7)
+        if: inputs.vorige != '' && inputs.vorige != '51818803987'
+        uses: actions/download-artifact@v4
+        with: {pattern: "ui-*", path: /tmp/eerst/ui, merge-multiple: true, run-id: "51818803987", github-token: "${{ github.token }}"}
       - name: Opnames uit de vorige run
         if: inputs.vorige != ''
         uses: actions/download-artifact@v4
@@ -232,7 +236,7 @@ jobs:
           echo "$KOKORO_ONNX_SHA  /tmp/kokoro/kokoro-v1.0.onnx" | sha256sum -c
           echo "$KOKORO_VOICES_SHA  /tmp/kokoro/voices-v1.0.bin" | sha256sum -c
           # eerst de vorige run; een opname die nu opnieuw is gemaakt vervangt de oude helemaal
-          for d in vorige nieuw; do
+          for d in eerst vorige nieuw; do
             for c in /tmp/$d/ui/*/; do [ -d "$c" ] && { rm -rf "/tmp/beelden/ui/$(basename "$c")"; cp -r "$c" /tmp/beelden/ui/; }; done
             [ -d /tmp/$d/render ] && cp -r /tmp/$d/render/. /tmp/beelden/render/
           done
