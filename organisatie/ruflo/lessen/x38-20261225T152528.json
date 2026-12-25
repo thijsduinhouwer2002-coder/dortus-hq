@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-x38-20261225T152528",
+   "namespace": "dortus",
+   "value": "VRoid-haar bij 300 mm is 0,55 mm dik: Solidify 1,5 mm naar binnen steekt erdoorheen en maakt de voxel remesh ruw. Haar 1 mm met Offset 1, Preserve Volume uit en Smooth Repeat 10 brengt ruwe randen van 14,4 naar 2,2 procent. Oogwit nooit verwijderen, dan valt het gezicht weg.",
+   "tags": [
+    "x38"
+   ],
+   "createdAt": 1798212329575,
+   "updatedAt": 1798212329575
+  }
+ ]
+}

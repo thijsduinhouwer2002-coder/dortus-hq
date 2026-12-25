@@ -1,0 +1,138 @@
+diff --git a/organisatie/codex/team/rollen-2112/x31-film/standen.py b/organisatie/codex/team/rollen-2112/x31-film/standen.py
+--- a/organisatie/codex/team/rollen-2112/x31-film/standen.py
++++ b/organisatie/codex/team/rollen-2112/x31-film/standen.py
+@@ -72,7 +72,18 @@
+ 
+ 
+-def remesh(alles):
++def ruim_gezicht(o):
++    """Wat de kijker doet: L op de neus en op beide ogen, dan Ctrl+I, X > Vertices. Wimpers, wenkbrauwen, ooglijnen en losse monddelen weg. De ogen blijven: zonder oogwit valt het gezicht weg, zonder iris verdwijnt de kleur in R1."""
++    me = o.data; l = groepen(o); n = np.unique(l, return_counts=True); pt = punten(o); huid = pt[l == n[0][n[1].argmax()]]; neus = huid[huid[:, 1].argmax()]
++    T = BVHTree.FromPolygons([v.co[:] for v in me.vertices], [q.vertices[:] for q in me.polygons]); oog = {i for i, m in enumerate(me.materials) if "EyeIris" in m.name}; hoek = [neus]; houd = {int(n[0][n[1].argmax()])}
++    iv = pt[sorted({v for q in me.polygons if q.material_index in oog for v in q.vertices})]; eis(len(iv) > 0, "iris gevonden")
++    for k in (-1, 1):                       # recht van voren op het midden van de iris: wat de muis raakt
++        c = iv[iv[:, 0] * k > 0]; c = (c.min(0) + c.max(0)) / 2; r = T.ray_cast(Vector((c[0], c[1] + 200, c[2])), Vector((0, -1, 0))); hoek.append(r[0]); houd.add(int(l[me.polygons[r[2]].vertices[0]])); p("oog", k, me.materials[me.polygons[r[2]].material_index].name)
++    G["punten"]["neus_mm"], *G["punten"]["ogen_mm"] = [[round(float(v), 2) for v in q] for q in hoek]
++    bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table(); bmesh.ops.delete(bm, geom=[bm.verts[i] for i in np.flatnonzero(~np.isin(l, list(houd)))], context="VERTS"); bm.to_mesh(me); bm.free(); eis(len(houd) == 3, "gezicht en twee ogen blijven"); return len(n[0]) - 3
++
++
++def remesh(alles, volume=False):
+     kies(alles); O.convert(target="MESH"); kies(alles); O.join(); een = bpy.context.object
+-    een.data.remesh_mode = "VOXEL"; een.data.remesh_voxel_size = VOX; O.voxel_remesh(); return een
++    een.data.remesh_mode = "VOXEL"; een.data.remesh_voxel_size = VOX; een.data.use_remesh_preserve_volume = volume; O.voxel_remesh(); return een
+ 
+ 
+@@ -142,7 +153,9 @@
+ V, vl = [], []                              # de avatar zelf, om pieken te herkennen
+ for o in alles: vl += [[i + len(V) for i in q.vertices] for q in o.data.polygons]; V += punten(o).tolist()
+-BRONVORM = BVHTree.FromPolygons(V, vl); bewaar("bron")
++BRONVORM = BVHTree.FromPolygons(V, vl); bewaar("bron")   # bron houdt de wimpers en ogen: renders.py haalt er de kleur uit
++G["gezicht_los"] = ruim_gezicht(gezicht); eis(G["gezicht_los"] > 5, f"{G['gezicht_los']} losse gezichtsdelen weg")
+ for o in kleed + [haar] + achter:
+-    kies([o]); O.modifier_add(type="SOLIDIFY"); m = o.modifiers[-1]; m.solidify_mode = "EXTRUDE"; m.thickness = 1.5   # Simple: Complex geeft hier pieken bij de oksels (X30, nagemeten 25 dec)
++    kies([o]); O.modifier_add(type="SOLIDIFY"); m = o.modifiers[-1]; m.solidify_mode = "EXTRUDE"; m.thickness, m.offset = (1.5, -1) if o in kleed else (1., 1)   # haar naar buiten: naar binnen steekt 1,5 mm dwars door de lok (X38)
++    #   # Simple: Complex geeft hier pieken bij de oksels (X30, nagemeten 25 dec)
+ lo2, hi2 = doos([haar]); lo1, hi1 = np.array(punten(haar)).min(0), np.array(punten(haar)).max(0); eis(float(max(hi2 - hi1)) < 5 and float(max(lo1 - lo2)) < 5, "geen pieken in het haar"); kies([lijf]); bewaar("s5-dikte")
+ 
+@@ -162,10 +175,10 @@
+     k, m = max(zie or [(q[0], Vector(q[1])) for q in info], key=lambda q: q[0]); G["kruimel_te_zien"] = len(zie); G["punten"]["kruimel_mm"] = [round(v, 2) for v in m]; p("kruimels van voren te zien:", len(zie), "van", len(klein), info)
+ bm = bmesh.new(); bm.from_mesh(een.data); bm.verts.ensure_lookup_table(); groot = n[0][n[1].argmax()]; bmesh.ops.delete(bm, geom=[bm.verts[i] for i in np.flatnonzero(l != groot)], context="VERTS"); bm.to_mesh(een.data); bm.free()
+-G["niet_manifold_eind"] = randen(een)[2]; p("niet manifold na opschonen", G["niet_manifold_eind"]); kies([een]); bewaar("s7-schoon")
++m = een.modifiers.new("Smooth", "SMOOTH"); m.iterations = 10; G["niet_manifold_eind"] = randen(een)[2]; p("niet manifold na opschonen", G["niet_manifold_eind"]); kies([een]); bewaar("s7-schoon")
+ f = f"{UIT}/avatar.stl"; bpy.ops.wm.stl_export(filepath=f, export_selected_objects=True); q = np.fromfile(f, dtype=np.uint8, offset=84).reshape(-1, 50)[:, 12:48].copy().view("<f4").reshape(-1, 3)
+ G["stl_mb"] = round(os.path.getsize(f) / 1e6); G["stl_hoogte_mm"] = round(float(q[:, 2].max() - q[:, 2].min()), 1); eis(abs(G["stl_hoogte_mm"] - DOEL) < 4, f"STL {G['stl_hoogte_mm']} mm hoog, {G['stl_mb']} MB"); os.remove(f)
+ 
+ # ---------- s6 zonder dikte ----------
+-open_("bron"); een = remesh(meshes()); G["stukken_zonder"] = len(np.unique(groepen(een))); p("zonder dikte", G["stukken_zonder"], "stukken"); eis(G["stukken_zonder"] > 20 * G["stukken_goed"], "zonder dikte valt het duidelijk uit elkaar")
++open_("bron"); een = remesh(meshes(), True); G["stukken_zonder"] = len(np.unique(groepen(een))); p("zonder dikte", G["stukken_zonder"], "stukken"); eis(G["stukken_zonder"] > 20 * G["stukken_goed"], "zonder dikte valt het duidelijk uit elkaar")
+ kies([een]); bewaar("s6-zonder")
+ json.dump(G, open(f"{UIT}/getallen.json", "w", encoding="utf-8"), indent=1); p("KLAAR", json.dumps(G))
+diff --git a/organisatie/codex/team/rollen-2112/x31-film/maak_stappen.py b/organisatie/codex/team/rollen-2112/x31-film/maak_stappen.py
+--- a/organisatie/codex/team/rollen-2112/x31-film/maak_stappen.py
++++ b/organisatie/codex/team/rollen-2112/x31-film/maak_stappen.py
+@@ -98,5 +98,5 @@
+ 
+ # ---------- A6: dikte ----------
+-def dikte(a, naam, modus):
++def dikte(a, naam, modus, mm="1.5", offset=None):
+     """Solidify op het actieve deel, zoals de kijker het doet."""
+     M = "next((m for m in bpy.context.object.modifiers if m.type=='SOLIDIFY'),None)"
+@@ -105,15 +105,22 @@
+     if modus == "Complex": a.klik("Simple", "eigenschappen", na=.5).klik("Complex", "nieuw", na=.6)
+     wil = "NON_MANIFOLD" if modus == "Complex" else "EXTRUDE"; a.eis(modus + " bij " + naam, f"{M}.solidify_mode=={wil!r}", f"{M}.solidify_mode={wil!r}")
+-    return a.veld("Thickness", "1.5", "1.5 mm bij " + naam, f"abs({M}.thickness-1.5)<1e-3", f"{M}.thickness=1.5", welke=1 if modus == "Complex" else 0)
++    a.veld("Thickness", mm, mm + " mm bij " + naam, f"abs({M}.thickness-{mm})<1e-3", f"{M}.thickness={mm}", welke=1 if modus == "Complex" else 0)
++    return a.veld("Offset", offset, "Offset bij " + naam, f"abs({M}.offset-{offset})<1e-3", f"{M}.offset={offset}") if offset else a
+ 
+ 
+ JURK = "=met_stof('CLOTH')"
+-a = L().film(False).py(RUSTIG + "; kies(%r)" % N["lijf"]).d("leer_tabs", begin="OBJECT").film(True).merk("rust", .5).beeld(4.6, kijk=[158, 4], zoom=1.1).beeld(.6, kijk=[172, 4]).merk("los").rij(N["lijf"]).muis(RUST3D, .4).tab("EDIT_MESH").toets("a", .6).toets("p", .8).klik("By Material", "nieuw", na=.8)
++a = L().film(False).py(RUSTIG + "; kies(%r)" % N["lijf"]).d("leer_tabs", begin="OBJECT").film(True).merk("rust", .5).beeld(4.6, kijk=[158, 4], zoom=1.1).beeld(.6, kijk=[172, 4])
++VSEL, NEUS, OGEN = "bpy.context.object.data.total_vert_sel", P["neus_mm"], P["ogen_mm"]
++a.film(False).beeld(.05, kijk=[180, 3], midden=NEUS, afstand=HMM * .42).film(True).merk("gezicht", .3).rij(N["gezicht"]).py("g0=len(bpy.context.object.data.vertices)").muis(RUST3D, .4).tab("EDIT_MESH").toets("alt+a", .6).muis({"punt3d": NEUS}, .6).toets("l", .8)
++for o in OGEN: a.muis({"punt3d": o}, .5).toets("l", .6)
++a.eis("gezicht gekozen", f"g0*.4<{VSEL}<g0", "import bmesh\nbm=bmesh.from_edit_mesh(bpy.context.object.data)\nz=[min(bm.verts,key=lambda v:(v.co-Vector(q)).length) for q in %r]\nzien=set(z)\nwhile z:\n    for e in z.pop().link_edges:\n        for w in e.verts:\n            if w not in zien: zien.add(w); z.append(w)\nfor v in zien: v.select=True\nbm.select_flush(True); bmesh.update_edit_mesh(bpy.context.object.data)" % [NEUS, *OGEN])
++a.merk("wimpers").toets("ctrl+i", .8).eis("losse gezichtsdelen gekozen", f"0<{VSEL}<g0*.6", "with hier(): bpy.ops.mesh.select_all(action='INVERT')").toets("x", .7).klik("Vertices", "nieuw", na=.8).eis("wimpers weg", f"len(bpy.context.object.data.vertices)>0 and {VSEL}==0", "with hier(): bpy.ops.mesh.delete(type='VERT')").tab("OBJECT").wacht(.8)
++a.film(False).beeld(.05, kijk=[172, 4], midden=[0, 0, HMM * .5], afstand=HMM * 2.0).film(True).merk("los").rij(N["lijf"]).muis(RUST3D, .4).tab("EDIT_MESH").toets("a", .6).toets("p", .8).klik("By Material", "nieuw", na=.8)
+ a.eis("losse delen", "len(meshes())>3", "with hier():\n    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.separate(type='MATERIAL')").tab("OBJECT").merk("jurk", .2).rij(JURK).wacht(.6).merk("dikte", .1)
+ dikte(a, "de jurk", "Simple")
+ a.merk("onder", 0).beeld(2.0, kijk=[160, -24], midden=[P["zoom_mm"]], afstand=HMM * .55).wacht(1.2).film(False).beeld(.05, kijk=[166, 4], midden=[0, 0, HMM * .72], afstand=HMM * 1.3).film(True).merk("haar").rij(N["haar"]).wacht(.2)
+-dikte(a, "het haar", "Simple"); a.merk("haarkijk", 0).beeld(2.6, kijk=[128, 6]).wacht(.6)
++dikte(a, "het haar", "Simple", "1", "1"); a.merk("haarkijk", 0).beeld(2.6, kijk=[128, 6]).wacht(.6)
+ if N["achterhaar"]:
+-    a.merk("achterhaar").rij("=met_stof('HairBack')").wacht(.3); dikte(a, "het achterhaar", "Simple"); a.beeld(1.6, kijk=[60, 6])
++    a.merk("achterhaar").rij("=met_stof('HairBack')").wacht(.3); dikte(a, "het achterhaar", "Simple", "1", "1"); a.beeld(1.6, kijk=[60, 6])
+ a.uit("A6", **MM)
+ 
+@@ -124,5 +131,5 @@
+ R = "bpy.context.object.data.remesh_voxel_size"
+ a.merk("remesh").eig("DATA", "Data").klik("Remesh", "eigenschappen", na=.7).eis("Voxel", "bpy.context.object.data.remesh_mode=='VOXEL'", "bpy.context.object.data.remesh_mode='VOXEL'")
+-a.veld("Voxel Size", str(G["voxel"]), "Voxel Size", f"abs({R}-{G['voxel']})<1e-4", f"{R}={G['voxel']}").py("vlak0=len(bpy.context.object.data.polygons)")
++a.veld("Voxel Size", str(G["voxel"]), "Voxel Size", f"abs({R}-{G['voxel']})<1e-4", f"{R}={G['voxel']}").klik("Volume", "eigenschappen", na=.4).eis("Preserve Volume uit", "not bpy.context.object.data.use_remesh_preserve_volume", "bpy.context.object.data.use_remesh_preserve_volume=False").py("vlak0=len(bpy.context.object.data.polygons)")
+ a.merk("knop").klik("Voxel Remesh", "eigenschappen", na=.1).d("wacht_tot", waar="len(bpy.context.object.data.polygons)!=vlak0", max=20, film=.6, mag=True)
+ a.eis("remesh klaar", "len(bpy.context.object.data.polygons)>3*vlak0", "with hier(): bpy.ops.object.voxel_remesh()", geduld=2)
+@@ -137,5 +144,8 @@
+ if G["kruimels"]: a.merk("omkeer").toets("ctrl+i", 1.0).eis("alleen kruimels gekozen", f"0<{SEL}<totaal*.2", "with hier(): bpy.ops.mesh.select_all(action='INVERT')", geduld=20).meet("kruimelpunten", SEL)
+ if G["kruimels"]: a.film(False).py("" if G.get("kruimel_te_zien") else "v3d()[1].spaces.active.shading.show_xray=True").beeld(.05, midden=KR, afstand=HMM * .08).film(True).merk("weg", .9).toets("x", .8).klik("Vertices", "nieuw", na=1.0).eis("kruimels weg", f"len(bpy.context.object.data.vertices)>0 and {SEL}==0", "with hier(): bpy.ops.mesh.delete(type='VERT')", geduld=20)
+-a.film(False).py("v3d()[1].spaces.active.shading.show_xray=False").beeld(.05, midden=[0, 0, HMM * .5], afstand=HMM * 2.25).film(True).tab("OBJECT", .8).meet("punten_over", "len(bpy.context.object.data.vertices)").wacht(.6).uit("A8", licht="SOLID", lussen=2, **MM)
++a.film(False).py("v3d()[1].spaces.active.shading.show_xray=False").beeld(.05, midden=[0, 0, HMM * .5], afstand=HMM * 2.25).film(True).tab("OBJECT", .8).meet("punten_over", "len(bpy.context.object.data.vertices)").wacht(.6)
++GL = "next((m for m in bpy.context.object.modifiers if m.type=='SMOOTH'),None)"
++a.d("leer_tabs", begin="OBJECT").film(False).beeld(.05, kijk=[172, 4], midden=[0, 0, HMM * .87], afstand=HMM * .6).film(True).merk("glad").eig("MODIFIER", "Modifiers").klik("Add Modifier", "eigenschappen", na=.6).klik("Deform", "nieuw", na=.5).klik("Smooth", "nieuw", na=.8)
++a.eis("Smooth erop", GL + " is not None", "bpy.context.object.modifiers.new('Smooth','SMOOTH')").veld("Repeat", "10", "Repeat 10", f"{GL}.iterations==10", f"{GL}.iterations=10").wacht(1.2).uit("A8", licht="SOLID", lussen=2, **MM)
+ 
+ # ---------- A9: controle en STL ----------
+diff --git a/organisatie/codex/team/rollen-2112/x31-film/maak_film.py b/organisatie/codex/team/rollen-2112/x31-film/maak_film.py
+--- a/organisatie/codex/team/rollen-2112/x31-film/maak_film.py
++++ b/organisatie/codex/team/rollen-2112/x31-film/maak_film.py
+@@ -60,18 +60,21 @@
+       toets=[t("Shift + D", "Shift D"), t("Esc", "Escape"), t("Ctrl + J", "Control J"), t("N", "Press N"), t("S", "press S"), t(F, f"type {F}"), t("Enter", "press Enter"), t("Ctrl + A", "Control A")],
+       bordje=[b("Unit Scale 0.001", "Length: Millimeters", nr="4", start="In the Scene", eind="To measure-0.3"), b("Measure the whole avatar", "Item > Dimensions > Z", nr="4", start="To measure", eind="This one is-0.3"), b(f"Scale by {F}", f"{DOEL} divided by {H}", nr="4", start="So select", eind="Is the figure-0.3"), b("View > Frame Selected", "Brings the figure back in view", nr="4", start="Is the figure", eind="Then press Control-0.3"), b("Apply > Scale", "Or the next step goes wrong", nr="4", start="Then press Control")]),
+- dict(id="dikte", hoofdstuk="Give the clothes and hair thickness", tekst="Now the step that saves the dress. In this model, the clothes are part of the body. Select the body, press Tab, A, and P, and choose By Material. Press Tab again. Now the dress is its own object. Click it, open the tab with the wrench, and add a Solidify modifier. This dress is one piece with its sleeves, so keep the mode on Simple, and set the thickness to one and a half millimeters. Do the same for the hair: Solidify, Simple, one and a half millimeters. The other mode, Complex, gave the hair long spikes on five of the six VRoid models we tried." + (" And check for back hair. Here it was hiding in the body, and it needs the same thickness." if ACHTER else ""), na=1.2,
+-      shots=[ui("A6", "rust"), ui("A6", "los", "Select the body-0.1"), ui("A6", "jurk", "Now the dress-0.1", kaders=[["Now the dress", *HEEL], ["Now the dress+0.7", 1000, 0, 920]]), ui("A6", "dikte", "Click it-0.1", kaders=[["Click it-0.1", *HEEL], ["Click it+0.8", *PROP]]), ui("A6", "onder", "and a half millimeters"), ui("A6", "haar", "Do the same-0.1", kaders=[["Do the same", *HEEL], ["Do the same+0.9", *PROP]]), ui("A6", "haarkijk", "The other mode-0.1")] + ([ui("A6", "achterhaar", "And check-0.1")] if ACHTER else []),
+-      toets=[t("Tab", "press Tab"), t("A", "Tab, A+0.25"), t("P", "and P"), t("Tab", "Press Tab again")], bordje=[b("The step that saves the dress", nr="5", start=.3, eind="Select the body-0.3"), b("P > By Material", "The dress becomes its own object", nr="5", start="Select the body", eind="Click it-0.3"), b("Add Modifier > Generate > Solidify", nr="5", start="Click it", eind="This dress-0.3"), b("Dress with sleeves: Simple, 1.5 mm", "About 1 mm for a 150 mm figure", nr="5", start="This dress", eind="Do the same-0.3"), b("Hair: Simple, 1.5 mm", "Complex can give long spikes", nr="5", start="Do the same")]),
+- dict(id="dicht", hoofdstuk="Turn it into one solid piece", tekst="Now make it one solid piece. Save your file first, so you can come back to this point. Then select all the meshes, and choose Object, Convert, Mesh once more. Press Control J to join them. In the Data tab, open Remesh. Choose Voxel, set the voxel size to half a millimeter, and click Voxel Remesh.", na=3.6,
++ dict(id="gezicht", hoofdstuk="Clean up the face", tekst="Now clean up the face. The eyelashes are too thin to print, and they leave ragged edges. Click the face, press Tab, then Alt A. Point at the nose, and press L. Do that on both eyes too, so they stay. Then press Control I, X, and pick Vertices. Press Tab again.",
++      shots=[ui("A6", "gezicht"), ui("A6", "wimpers", "Then press-0.1")], toets=[t("Tab", "press Tab"), t("Alt + A", "Alt A"), t("L", "press L"), t("Ctrl + I", "Control I"), t("X", "X, and"), t("Tab", "Press Tab again")],
++      bordje=[b("L on the nose and on both eyes", "Then Ctrl + I, X > Vertices", nr="5", start="Point at")]),
++ dict(id="dikte", hoofdstuk="Give the clothes and hair thickness", tekst="Now the step that saves the dress. In this model, the clothes are part of the body. Select the body, press Tab, A, and P, and choose By Material. Press Tab again. Now the dress is its own object. Click it, open the tab with the wrench, and add a Solidify modifier. This dress is one piece with its sleeves, so keep the mode on Simple, and set the thickness to one and a half millimeters. For the hair, add Solidify too, on Simple. Set the thickness to one millimeter, and the offset to one. Now it grows outward, and that keeps the hair cleaner. The other mode, Complex, gave the hair long spikes on five of the six VRoid models we tried." + (" And check for back hair. Here it was hiding in the body, and it needs the same settings." if ACHTER else ""), na=1.2,
++      shots=[ui("A6", "rust"), ui("A6", "los", "Select the body-0.1"), ui("A6", "jurk", "Now the dress-0.1", kaders=[["Now the dress", *HEEL], ["Now the dress+0.7", 1000, 0, 920]]), ui("A6", "dikte", "Click it-0.1", kaders=[["Click it-0.1", *HEEL], ["Click it+0.8", *PROP]]), ui("A6", "onder", "and a half millimeters"), ui("A6", "haar", "For the hair-0.1", kaders=[["For the hair", *HEEL], ["For the hair+0.9", *PROP]]), ui("A6", "haarkijk", "The other mode-0.1")] + ([ui("A6", "achterhaar", "And check-0.1")] if ACHTER else []),
++      toets=[t("Tab", "press Tab"), t("A", "Tab, A+0.25"), t("P", "and P"), t("Tab", "Press Tab again")], bordje=[b("The step that saves the dress", nr="5", start=.3, eind="Select the body-0.3"), b("P > By Material", "The dress becomes its own object", nr="5", start="Select the body", eind="Click it-0.3"), b("Add Modifier > Generate > Solidify", nr="5", start="Click it", eind="This dress-0.3"), b("Dress with sleeves: Simple, 1.5 mm", "About 1 mm for a 150 mm figure", nr="5", start="This dress", eind="For the hair-0.3"), b("Hair: Simple, 1 mm, Offset 1", "Complex can give long spikes", nr="5", start="For the hair")]),
++ dict(id="dicht", hoofdstuk="Turn it into one solid piece", tekst="Now make it one solid piece. Save your file first, so you can come back to this point. Then select all the meshes, and choose Object, Convert, Mesh once more. Press Control J to join them. In the Data tab, open Remesh. Choose Voxel, set the voxel size to half a millimeter, turn off Volume, and click Voxel Remesh.", na=3.6,
+       shots=[dict(bron={"kaart": "Save your file first", "regels": ["Something too thin later? Then you can come back to this point"]}), ui("A7", "kies", "Then select-0.1"), ui("A7", "omzetten", "and choose Object-0.1"), ui("A7", "samen", "Press Control-0.1"), ui("A7", "remesh", "In the Data-0.1", kaders=[["In the Data-0.1", *HEEL], ["In the Data+0.8", *EIG]]), ui("A7", "knop", "and click Voxel-0.1", van=EIG, naar=EIG), ui("A7", "klaar", "@stem+0.4", overgang=.4)],
+-      toets=[t("Ctrl + S", "Save your file"), t("Ctrl + J", "Control J")], label=dict(tekst="Waiting time cut", start="@stem+0.4", plek=BOVEN), bordje=[b("Convert > Mesh, then Ctrl + J", nr="6", start="and choose Object", eind="In the Data-0.3"), b(f"Voxel Size {G['voxel']:g} mm", "Data tab (green triangle) > Remesh. Set it before you click", nr="6", start="In the Data")]),
+- dict(id="verschil", hoofdstuk="The difference, seen from below", tekst=f"Here is the difference, seen from below. Without thickness, the model broke into {VEEL}. With thickness, the dress is whole, and still open underneath. {KRUIM} Point at the figure, and press L. Then Control I, X, and Vertices.", na=2.4,
+-      shots=[still("R3-zonder", (60, 30, 1800), (260, 140, 1400)), dict(splitsing=[dict(bron="render/R3-zonder.jpg", van=[480, 0, 960], label=f"No thickness: {Z:,} pieces"), dict(bron="render/R3-goed.jpg", van=[480, 0, 960], label="1.5 mm: one figure" + (f" + {K} crumb{'s' * (K > 1)}" if K else ""))], start="With thickness-0.2", overgang=.5), ui("A8", "tab", "press Tab-0.1"), ui("A8", "kies", "Point at-0.1")] + ([ui("A8", "omkeer", "Then Control-0.1"), ui("A8", "weg", "and Vertices-0.3")] if K else []),
+-      toets=[t("Tab", "press Tab"), t("Alt + A", "Alt A"), t("L", "press L"), t("Ctrl + I", "Control I"), t("X", "X")], label=[dict(tekst=R3D, start=.2, eind="With thickness-0.3")], bordje=[b("Point at the figure, press L", "Then Ctrl + I, X > Vertices", start="Point at")]),
++      toets=[t("Ctrl + S", "Save your file"), t("Ctrl + J", "Control J")], label=dict(tekst="Waiting time cut", start="@stem+0.4", plek=BOVEN), bordje=[b("Convert > Mesh, then Ctrl + J", nr="6", start="and choose Object", eind="In the Data-0.3"), b(f"Voxel Size {G['voxel']:g} mm", "Data tab (green triangle) > Remesh. Preserve Volume: off", nr="6", start="In the Data")]),
++ dict(id="verschil", hoofdstuk="The difference, seen from below", tekst=f"Here is the difference, seen from below. Without thickness, the model broke into {VEEL}. With thickness, the dress is whole, and still open underneath. {KRUIM} Point at the figure, and press L. Then Control I, X, and Vertices. Go back to Object Mode, add a Smooth modifier, and set Repeat to ten. That takes the roughness off the hair.", na=1.2,
++      shots=[still("R3-zonder", (60, 30, 1800), (260, 140, 1400)), dict(splitsing=[dict(bron="render/R3-zonder.jpg", van=[480, 0, 960], label=f"No thickness: {Z:,} pieces"), dict(bron="render/R3-goed.jpg", van=[480, 0, 960], label="With thickness: one figure" + (f" + {K} crumb{'s' * (K > 1)}" if K else ""))], start="With thickness-0.2", overgang=.5), ui("A8", "tab", "press Tab-0.1"), ui("A8", "kies", "Point at-0.1")] + ([ui("A8", "omkeer", "Then Control-0.1"), ui("A8", "weg", "and Vertices-0.3")] if K else []) + [ui("A8", "glad", "Go back to-0.1", kaders=[["Go back to", *HEEL], ["Go back to+0.9", *PROP]])],
++      toets=[t("Tab", "press Tab"), t("Alt + A", "Alt A"), t("L", "press L"), t("Ctrl + I", "Control I"), t("X", "X")], label=[dict(tekst=R3D, start=.2, eind="With thickness-0.3")], bordje=[b("Point at the figure, press L", "Then Ctrl + I, X > Vertices", start="Point at", eind="Go back to-0.3"), b("Add Modifier > Deform > Smooth", "Repeat: 10", start="Go back to")]),
+  dict(id="export", hoofdstuk="Check it and export the STL", tekst="One last check, still in Edit Mode. Press 2, then Alt A. Choose Select, Select All by Trait, Non Manifold. If nothing lights up, your model is closed. Press Tab, and go to File, Export, STL. Turn on Selection Only, and leave Scene Unit off. Then open it in your slicer, and look through the layers. Is a hair tip or the edge of the dress missing? Open the file you saved, and make that part a bit thicker.",
+       shots=[ui("A9", "kant"), ui("A9", "leeg", "then Alt-0.1"), ui("A9", "trait", "Choose Select-0.1"), ui("A9", "niets", "If nothing-0.1"), ui("A9", "export", "Press Tab-0.1"), ui("A9", "opties", "Turn on-0.1", kaders=[["Turn on-0.1", *HEEL], ["Turn on+0.8", 860, 40, 1060]]), ui("A9", "opslaan", "Then open-0.1"), still("R3-goed", (260, 140, 1400), (420, 260, 1080), start="Is a hair-0.1", overgang=.35)],
+       toets=[t("2", "Press 2"), t("Alt + A", "Alt A"), t("Tab", "Press Tab")], label=dict(tekst=R3D, start="Is a hair"), bordje=[b("Nothing lights up = closed", "Select > Select All by Trait > Non Manifold", nr="7", start="Choose Select", eind="Press Tab-0.3"), b("Selection Only: on", "Scene Unit: off", nr="7", start="Turn on", eind="Then open-0.3"), b(f"About {DOEL} mm tall, {MB} MB", "Check the layers in your slicer", nr="7", start="Then open", eind="Is a hair-0.3"), b("Something missing?", "Open your saved file, set Solidify a bit thicker", nr="7", start="Is a hair")]),
+- dict(id="eerlijk", hoofdstuk="Good to know before you print", tekst="Good to know: an STL has no color. The face comes out plain, with rough eyelashes, so you paint the eyes, or use a decal. The figures in this video are 3D renders from Blender, not photos of a print. And if you didn't make the avatar yourself, check its license first.",
+-      shots=[still("R2", (240, 60, 1440), (330, 100, 1300)), still("R4", (120, 60, 1680), (330, 180, 1260), start="The face-0.1"), still("R1", (330, 100, 1300), (180, 60, 1560), start="The figures-0.1"), still("R2", (180, 60, 1560), (120, 40, 1680), start="And if you-0.1")],
++ dict(id="eerlijk", hoofdstuk="Good to know before you print", tekst="Good to know: an STL has no color. The face comes out plain, so you paint the eyes, or use a decal. The figures in this video are 3D renders from Blender, not photos of a print. And if you didn't make the avatar yourself, check its license first.",
++      shots=[still("R2", (240, 60, 1440), (330, 100, 1300)), still("R1", (330, 100, 1300), (180, 60, 1560), start="The figures-0.1"), still("R2", (180, 60, 1560), (120, 40, 1680), start="And if you-0.1")],
+       label=dict(tekst=R3D), bordje=[b("An STL has no color", "You paint it yourself", start=.4, eind="The figures-0.3"), b("Not your avatar?", "Check the license first", start="And if you")]),
+  dict(id="product", snelheid_stem=1.0, na=.2, hoofdstuk="Want to pose it afterwards?", tekst="This gives you a statue. If you want to move the arms and legs, you need joints. We make a paid add-on for that, Click Joints Pro. On our test avatars it placed anywhere from nine joints to none. So check yours first. That's free.",

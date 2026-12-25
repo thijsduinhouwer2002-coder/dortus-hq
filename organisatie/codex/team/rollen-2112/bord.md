@@ -608,3 +608,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 25 dec 15:44 NL X39 klaar: 8 plekken, beste is een Steam-gids bij VRoid Studio (printknop daar weg sinds v2.2.0). X41 keurt gids en VRChat-forumtekst (16:30). Steam-account nog nakijken op 'limited'. X38 en X40 lopen, film neemt nog op.
 - 25 dec 16:02 NL X41 klaar: Steam-gids ja 8,5 (plaatsen vanaf 27 dec, eerst accountcheck en ja van Thijs: risico voor het Steam-account), VRChat-forumtekst ja 8 (vraagt nieuw account). X38 en X40 lopen.
 - 25 dec 16:11 NL Gestart: X42 (videopakket voor grote 3D-printkanalen, 17:10), X43 (12 nieuwe kanalen en mails vanaf 4 jan, 17:15). X38 en X40 delen Blender, film neemt nog op. Vrij geheugen 2,8 GB.
+- 25 dec 16:28 NL X38 klaar: haar en gezicht schoner (14,4% naar 2,2% ruwe randen), x38-film.patch wacht op de lopende filmrun. Gestart: X44 (route van X38 naspelen en in de gidsen zetten, 17:30).
