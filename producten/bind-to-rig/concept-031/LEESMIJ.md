@@ -16,6 +16,7 @@ Kopie van 0.2.5 (live) met de fouten eruit die een kritische koper vond, en de s
 | Vloer, tafel of tweede figuur mee geselecteerd | hele binding slecht | overgeslagen en genoemd |
 | Een verdwaald punt ver weg | hele binding slecht | goed |
 | Armature-modifier stond uit | "Bound", maar niets beweegt | weer aangezet |
+| Meer botten op de vloer (Root, Global, Position bij VRoid) | schoen scheurt bij een gebogen knie | goed |
 | Rig in Rest Position of in een pose | geen woord | melding |
 | Arm omhoog in de posecontrole | testte het schouderbot | test de bovenarm |
 
@@ -45,15 +46,18 @@ Alle uitslagen per figuur: `proef/examen-61.json`. De modellen staan niet in de 
 
 ## Getest
 
-- `proef/koper.py`: tien gevallen op zelfgemaakte figuren, goed in Blender 4.5.18 en 5.3.1. Versie 0.2.5 zakt op minstens acht van de tien.
+- `proef/koper.py`: elf gevallen op zelfgemaakte figuren, goed in Blender 4.5.18 en 5.3.1. Versie 0.2.5 zakt op minstens acht van die gevallen.
   `blender -b --factory-startup --python-exit-code 1 -P proef/koper.py -- <map met daarin click_bind>`
 - 50 lastige gevallen, waaronder een volledige Rigify-rig (7 s) en een huid van 310.000 punten (7 s), in 4.5 en 5.3: geen crash.
 - De bestaande proeven (p1 tot p5, f1 tot f8, g1, g2, fouten, paneel, hulplijst): 18 van 18 in beide versies.
 - `proef/codex.py` geeft 10 van 13. Twee van de drie toetsen de binnenkant van de oude methode en slagen met Method: Classic. De derde verwacht de oude tekst "Hands: not found": die is bewust korter en geen waarschuwing meer.
-- Niet getest: Blender 4.2, Windows, macOS.
+- Windows, Blender 4.2.23, 4.5.18 en 5.3.1: installeren en 17 proeven goed, via `.github/workflows/windows-click-bind.yml` (gratis, op de achtergrond).
+- Voorbeeldfiguren AvatarSample_D, E en F met gebogen knie: schoen scheurt met 0.2.5 op alle drie, met 0.3.1 niet. Bekeken op render.
+- Niet getest: macOS, 4.2 op Linux.
 
 ## Bekend, niet opgelost
 
+- Ver gekromde vingers met Fast: de huid van de vingertop blijft iets achter, dus de nagel steekt een klein stukje uit. Classic heeft dat niet.
 - Een model en skelet die 100 keer in schaal verschillen: Click Bind bindt slecht, met waarschuwing.
 - Elke keer zelf schilderen en opnieuw binden bewaart een extra kopie van de mesh.
 - `concept-026` ("Try three ways") is niet meegenomen.
