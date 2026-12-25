@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-x59-20261225T185717",
+   "namespace": "dortus",
+   "value": "Winkelbeeld keuren: vergelijk elk bijschrift in beeld met de bijschriften in de tekst; 'zoals ingeladen' klopte niet omdat een figuur verschoven was. Licentie altijd in het glb-bestand zelf lezen.",
+   "tags": [
+    "x59"
+   ],
+   "createdAt": 1798225037400,
+   "updatedAt": 1798225037400
+  }
+ ]
+}
