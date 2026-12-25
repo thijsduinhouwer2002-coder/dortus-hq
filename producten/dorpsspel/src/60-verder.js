@@ -18,7 +18,7 @@
   D.VOORAF = {
     w1: ['Je heet Gloop. Je woont al acht jaar onder de herberg.', 'Op het feest dronk je drie glazen. Toen ging je even liggen, in de grot.'],
     w2: ['Iets vernielde het dorp, en het leek op jou. Over negenentwintig dagen stemmen ze of je mag blijven.', 'Gisteren hielp je Truus in de smidse. Er hangen weer twee lantaarns, en de kraam staat.', 'Je hebt opgeschreven dat je gaat uitzoeken wie het was.'],
-    w3: ['Je hielp Truus in de smidse, en daarna Kaat op de akkers.', 'Kaat zei dat Mina weleens met kaarsjes speelt.', 'Bij Sjaan mocht je gisteravond niet naar binnen.'],
+    w3: ['Je hielp Truus in de smederij, en daarna Kaat op de akkers.', 'Kaat zei dat Mina weleens met kaarsjes speelt.', 'Bij Sjaan mocht je gisteravond niet naar binnen.'],
     n1: ['Je hielp Truus, Kaat en Bol. Overdag praten ze met je, maar niet over die nacht.', 'In de herberg praten ze er wel over. Daar mag jij niet in.', 'Truus slaapt om tien uur, en haar hoofddoek hangt aan de haak.'],
     w4: ['Na het feest stond er \'s nachts iemand op het plein. Iedereen denkt dat jij het was. Nu help je het dorp weer op orde.', '\'s Nachts leende je de hoofddoek van Truus. Als Truus mocht je de herberg wel in.', '"Hij zei geen goedenavond," zei Bol over die nacht. "Hij zegt het tegen iedereen."'],
     d4: ['Bol gaf je een koek mee voor Truus. Jij maakte haar goot.', 'Onder de goot lag gebogen ijzer. "Oud ijzer," zei ze. Het glimt nog.', '\'s Avonds hing ze het op, en ze keek er lang naar.'],
@@ -49,7 +49,7 @@
 
   // ---- de knoppen
   // Vanaf de dag met de manden is de speler een dag verder dan de namen in de bestanden (D.toondag in 43-rustig.js): d5 heet op het scherm dag 6. De nachten tellen gewoon
-  const NAAM = { w1: 'Dag 1', w2: 'Dag 2', w3: 'Dag 3', n1: 'Nacht 1', w4: 'Dag 4', d4: 'Dag 5', d5: 'Dag 6', n3: 'Nacht 3', d6: 'Dag 7', d7: 'Dag 8', n4: 'Nacht 4', d8: 'Dag 9', d9: 'Dag 10', n5: 'Nacht 5', d10: 'Dag 11', d11: 'Dag 12', n6: 'Nacht 6', d12: 'Dag 13', d13: 'Dag 14', n7: 'Nacht 7', d14: 'Dag 15', d15: 'Dag 16', n8: 'Nacht 8', d16: 'Dag 17', d17: 'Dag 18', n9: 'Nacht 9', d18: 'Dag 19', d19: 'Dag 20', n10: 'Nacht 10', d20: 'Dag 21' }, TUSSEN = ['w1smidse', 'w1avond'], nieuw = $('beginknop').onclick;
+  const NAAM = { w1: 'Dag 1', w2: 'Dag 2', w3: 'Dag 3', n1: 'Nacht 1', w4: 'Dag 4', d4: 'Dag 5', d5: 'Dag 6', n3: 'Nacht 3', d6: 'Dag 7', d7: 'Dag 8', n4: 'Nacht 4', d8: 'Dag 9', d9: 'Dag 10', n5: 'Nacht 5', d10: 'Dag 11', d11: 'Dag 12', n6: 'Nacht 6', d12: 'Dag 13', d13: 'Dag 14', n7: 'Nacht 7', d14: 'Dag 15', d15: 'Dag 16', n8: 'Nacht 8', d16: 'Dag 17', d17: 'Dag 18', n9: 'Nacht 9', d18: 'Dag 19', d19: 'Dag 20', n10: 'Nacht 10', d20: 'Dag 21' }, TUSSEN = ['w1rond', 'w1vrij', 'w1smidse', 'w1avond'], nieuw = $('beginknop').onclick;
   const weg = () => { M.klank.start(); document.activeElement?.blur(); $('begin').hidden = true; };
   let ja = null; const klaar = () => { ja = null; $('zeker').hidden = true; $('beginblok').hidden = false; };
   // is er iets bewaard, dan eerst even vragen

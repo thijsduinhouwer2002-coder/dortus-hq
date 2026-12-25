@@ -20,14 +20,14 @@
   let loopt = null; const ZIN = { vuur: () => G.vuur, roet: () => [D.LOS.w1.roet], vuurklaar: () => G.vuurklaar, haak1: () => G.haak1, vader: () => G.vader, waarom: () => G.waarom, waarom2: () => G.waarom2, hamerweg: () => G.hamerweg, onder: () => [['truus', 'Onder ook.']], zakt: () => [['truus', 'Hij moet plakken.']], valt: () => [D.LOS.w1.kraamzakt] };
   const tussen = stuk => praat(ZIN[stuk](), () => D.werk.verder()), KLAAR = {
     blazen: () => zwartheen(() => { ga('rust'); D.meteen('truus', ...op(150, 56), 'boven', false, 'smidse'); D.zet('truus', ...op(180, 44), 'boven'); const p = VUUR(); Object.assign(ik, { x: p.x, y: p.y + 8, r: 'boven' }); }),
-    houden: () => zwartheen(() => { ga('mee'); naar('w1paal'); M.naarBuiten(740, 368); D.meteen('truus', 716, 384, 'rechts', true, null); }),
+    houden: () => zwartheen(() => { if (S.vrij) return D.vrij.smidseklaar(); ga('mee'); naar('w1paal'); M.naarBuiten(740, 368); D.meteen('truus', 716, 384, 'rechts', true, null); }),
     plakken: () => zwartheen(() => { const s = W(); s.pl = (s.pl || 0) + 1; kraambeeld(); stof(KRAAM.x, KRAAM.y); [ik.x, ik.y] = zoekVrij(628, 462); ik.r = 'boven'; if (s.pl < 2) { klank.hersteld(); ga('haal'); } else { K0.gemaakt = true; kraambeeld(); klank.hersteld(); ga('staat'); } }) };
   const werk = (naam, o = {}) => zwartheen(() => { D.smidsewerk.meld(); S.ballon = []; D.werk.start('smidse', naam, { ...o, klaar: KLAAR[naam], tussen }); loopt = S.werk.nu; });
   const verlies = () => { const n = S.werk?.nu; if (!n || n === loopt || n.plek !== 'smidse' || S.fase !== 'spel') return; if (!STAP.includes(S.stap)) { S.werk.nu = null; return; } D.smidsewerk.meld(); loopt = n; D.werk.hervat({ klaar: KLAAR[n.naam], tussen }); if (n.wacht && !D.praatNu()) tussen(n.wacht); };
   const werkt = () => D.werk?.nu()?.d;
 
   // ---- binnen
-  const binnen = () => { if (S.kamer === 'smidse') return true; if (!S.zwart) { S.kamer = S.oord = null; M.kamerIn('smidse'); D.meteen('truus', ...op(150, 56), 'onder', false, 'smidse'); } return false; };
+  const binnen = () => { if (S.kamer === 'smidse') return true; if (!S.zwart && S.vrij) { D.vrij.uitsmidse(); return false; } if (!S.zwart) { S.kamer = S.oord = null; M.kamerIn('smidse'); D.meteen('truus', ...op(150, 56), 'onder', false, 'smidse'); } return false; };
   // wie bezig is kijkt even op; de rest van het dorp praat gewoon
   let opT = 0; const druk = m => { if (D.hoortNu()?.wie?.includes(m.id)) return true; if (m.id !== 'truus' && m.id !== 'prul') return false; if (!(S.t < opT && opT - S.t < 4)) { opT = S.t + 3; roep(m, '...', 1.3); } return true; };
   const zetplek = (k, p, t, l, f) => k(p, 48, t, f, 40, l);
