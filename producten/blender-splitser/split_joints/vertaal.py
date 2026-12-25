@@ -138,7 +138,8 @@ JA = {
     "A cut can leave loose chunks, like the tip of an ear. On: such a chunk stays on its neighbor when they fit the bed together, or becomes a part with its own number and pins. Off: loose chunks in one cell share one number":
         "切断すると、耳の先のような離れたかけらが残ることがあります。オン：隣のパーツと一緒にベッドに収まるならつないだまま、収まらないなら番号とピン付きの別パーツにします。オフ：同じ区画のかけらは同じ番号になります",
     "Piece {}: has a bit that touches nothing, it was already loose in your model": "パーツ {}：どこにも触れていないかけらがあります。元のモデルで最初から離れていました",
-    "Piece {}: {} of its numbers could not be engraved without damage and were left out": "パーツ {}：形を壊さずに彫れない番号が{}個あり、省きました",
+    "Piece {}: left out {}, engraving it would damage the part": "パーツ {}：{} は形を壊さずに彫れないため省きました",
+    "Your moved cuts did not fit any more, so the cuts were planned again": "動かした切断面が合わなくなったため、切断面を計画し直しました",
     "Piece {}: a part of the model got lost while cutting. Use Make watertight, then Split again": "パーツ {}：切断中にモデルの一部が失われました。「閉じたコピーを作る」のあと、もう一度「分割」してください",
     "Smaller pins on small faces": "小さい面には細いピン",
     "Use a smaller pin (down to 3 mm) where the default does not fit": "標準のピンが入らない所では細いピン（3 mm まで）を使います",

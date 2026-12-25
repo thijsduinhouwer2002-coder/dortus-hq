@@ -17,6 +17,7 @@ import modellen  # noqa: E402
 import toetsen_bedden  # noqa: E402
 import toetsen_beoordeel  # noqa: E402
 import toetsen_brokken  # noqa: E402
+import toetsen_eigen  # noqa: E402
 import toetsen_clip  # noqa: E402
 import toetsen_dpen  # noqa: E402
 import toetsen_extra  # noqa: E402
@@ -313,7 +314,8 @@ def main():
                     ("menu", lambda: toetsen_menu.alles(uitmap)), ("beoordeel", lambda: toetsen_beoordeel.alles(uitmap)),
                     ("clip", lambda: toetsen_clip.alles(uitmap)), ("bedden", lambda: toetsen_bedden.alles(uitmap)),
                     ("web", lambda: toetsen_web.alles(uitmap)), ("naven", lambda: toetsen_naven.alles(uitmap)),
-                    ("brokken", lambda: toetsen_brokken.alles(uitmap))):
+                    ("brokken", lambda: toetsen_brokken.alles(uitmap)),
+                    ("eigen sneden", lambda: toetsen_eigen.alles(uitmap))):
         try:
             f()
         except Exception:

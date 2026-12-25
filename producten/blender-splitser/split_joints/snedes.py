@@ -82,44 +82,6 @@ def eigen_plan(scene):
     return scene.get("sj_plan_snedes") == json.dumps(handtekening(scene))
 
 
-def eigen_naam(naam):
-    """Name of the own model: a watertight copy counts as the model it was made from."""
-    ob = bpy.data.objects.get(naam)
-    return (ob.get("sj_bron") or naam) if ob is not None else naam
-
-
-def zelfde_plek(oud, nu):
-    """True when two boxes (min x, y, z, max x, y, z in mm) are the same model at the same size and place. A voxel copy
-    can be a bit larger or smaller than the own model, hence 1%."""
-    ruimte = max(0.1, 0.01 * max(nu[a + 3] - nu[a] for a in range(3)))
-    return len(oud) == 6 and all(abs(x - y) <= ruimte for x, y in zip(oud, nu))
-
-
-def verschoven_van(scene, ob):
-    """True when cuts moved, added or removed after the last Split belong to this model or its watertight copy, and the
-    model still has the same size and place."""
-    if not verschoven(scene) or eigen_naam(scene.get("sj_gesneden_model", "")) != eigen_naam(ob.name):
-        return False
-    oud = scene.get("sj_kader_bij_split")
-    if oud:
-        return zelfde_plek(json.loads(oud), kader_lijst(ob, scene))
-    from .in_een_klik import maat_anders  # split in an older version: only the size was saved
-    return not maat_anders(scene, ob)
-
-
-def plan_verschoven(scene, ob):
-    """True when cuts from Plan cuts on this model were moved, added or removed before the first Split."""
-    if not snede_objecten(scene) or "sj_plan_snedes" not in scene or "sj_plan_model" not in scene or eigen_plan(scene):
-        return False
-    naam, kader = json.loads(scene["sj_plan_model"])
-    return eigen_naam(naam) == eigen_naam(ob.name) and zelfde_plek(kader, kader_lijst(ob, scene))
-
-
-def kader_lijst(ob, scene):
-    lo, hi = wereld_kader_mm(ob, scene)
-    return list(lo) + list(hi)
-
-
 def maak_snede(scene, as_, pos_mm, lo, hi):
     """Adds one cut plane, a bit larger than the model."""
     u = eenheid_per_mm(scene)
@@ -220,6 +182,7 @@ class SPLIT_JOINTS_OT_plan(bpy.types.Operator):
             and not ob.get("sj_pennen") and not ob.get("sj_passing") and not ob.get("sj_vrij")
 
     def execute(self, context):
+        from . import eigen_snedes
         ob = context.active_object
         scene = context.scene
         melding = te_groot_tekst(ob, scene)
@@ -244,7 +207,7 @@ class SPLIT_JOINTS_OT_plan(bpy.types.Operator):
         for as_, pos in uit["snedes"]:
             maak_snede(scene, as_, pos, lo, hi)
         scene.split_joints.bron = ob.name
-        scene["sj_plan_model"] = json.dumps([ob.name, [round(x, 1) for x in kader_lijst(ob, scene)]])
+        eigen_snedes.onthoud(ob, scene)
         scene["sj_plan_snedes"] = json.dumps(handtekening(scene))
         scene["sj_plan"] = {"stukken": uit["stukken"], "n": list(uit["n"]), "cel": list(uit["cel"])}
         for o in context.view_layer.objects:
@@ -271,12 +234,15 @@ class SPLIT_JOINTS_OT_snede_erbij(bpy.types.Operator):
     as_: bpy.props.IntProperty(default=2, min=0, max=2)
 
     def execute(self, context):
+        from . import eigen_snedes
         ob = model(context)
         if ob is None:
             self.report({"WARNING"}, "Select the model first")
             return {"CANCELLED"}
         lo, hi = wereld_kader_mm(ob, context.scene)
         context.scene.split_joints.bron = ob.name
+        if not snede_objecten(context.scene):  # the first cut, without Plan cuts
+            eigen_snedes.onthoud(ob, context.scene, met_bed=False)
         maak_snede(context.scene, self.as_, (lo[self.as_] + hi[self.as_]) / 2.0, lo, hi)
         return {"FINISHED"}
 

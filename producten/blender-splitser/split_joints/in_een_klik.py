@@ -5,7 +5,7 @@ import math
 
 import bpy
 
-from . import gesloten, snedes
+from . import eigen_snedes, gesloten, snedes
 from .eigenschappen import magneten, maat_mm, staven
 from .vertaal import t
 
@@ -48,6 +48,7 @@ def model_tekst(naam, n):
     return t("{}: {:,} faces", naam, n)
 
 
+OPNIEUW = "Your moved cuts did not fit any more, so the cuts were planned again"
 GEEN_MODEL = "Click your model in the viewport"
 
 # #529 kopersreis deel 3: a text, curve, surface or metaball is not a mesh, so Split to fit stayed grey and the
@@ -211,7 +212,7 @@ class SPLIT_JOINTS_OT_split_to_fit(bpy.types.Operator):
         # keuring K5 (oranje-k5-k6): cuts moved by hand on this same model are kept, not planned again
         # #692: after a new Print size the old cuts no longer fit the model, so they are planned again
         # Decided on the own model, before an open model gets its watertight copy (nakeuring 25 dec 2026)
-        eigen_snedes = snedes.verschoven_van(scene, ob) or snedes.plan_verschoven(scene, ob)
+        oordeel = eigen_snedes.oordeel(scene, ob)
         ok, _fout = gesloten.is_gesloten(ob)
         if not ok:
             if _doe(bpy.ops.split_joints.maak_gesloten) is not True:
@@ -220,10 +221,12 @@ class SPLIT_JOINTS_OT_split_to_fit(bpy.types.Operator):
                 return {"CANCELLED"}
             stappen.append(scene.get("sj_dicht_weg") or "closed copy made (voxel)")  # #569: which way it went
             ob = context.active_object
-        if eigen_snedes:
+        if oordeel == "houd":
             inst.bron = ob.name  # the kept cuts belong to what is split now (the own model or its closed copy)
             stappen.append("kept your moved cuts")
         else:
+            if oordeel == "opnieuw":
+                stappen.append(OPNIEUW)
             scene.pop("sj_te_veel", None)
             gelukt = _doe(bpy.ops.split_joints.plan)
             if gelukt is not True:
@@ -265,7 +268,9 @@ class SPLIT_JOINTS_OT_split_to_fit(bpy.types.Operator):
         scene["sj_klik_stappen"] = ", ".join(stappen)
         overlap = [s for s in stappen if s.startswith("parts of the model overlapped")]
         dicht = [s for s in stappen if s.endswith(("keeps its detail", "(voxel)"))]  # #569: which way it went
-        gezegd = (overlap or dicht)
+        gezegd = [OPNIEUW] if OPNIEUW in stappen else overlap or dicht
+        if OPNIEUW in stappen:  # also in the notes, the report line is gone after a moment
+            inst.meldingen = "\n".join(r for r in (t(OPNIEUW), inst.meldingen) if r)
         voor = t("{}. ", stap_tekst(gezegd[0][0].upper() + gezegd[0][1:])) if gezegd else ""  # MoldForge: say what you changed
         self.report({"INFO"} if goed else {"WARNING"}, t("{}{}. {}", voor, hoofd, detail))
         return {"FINISHED"}

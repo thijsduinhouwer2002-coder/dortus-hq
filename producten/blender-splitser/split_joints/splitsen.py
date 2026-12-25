@@ -12,7 +12,7 @@ import bpy
 import numpy as np
 from mathutils import Vector
 
-from . import binnenblok, brokken, controle, kleuren, plan, snedes, uit_elkaar, verbind_3d, verbinders, vormen
+from . import binnenblok, brokken, controle, eigen_snedes, kleuren, plan, snedes, uit_elkaar, verbind_3d, verbinders, vormen
 from . import volgorde as volgorde_mod
 from .eigenschappen import bed, eenheid_per_mm, maat_mm, verbind_opties
 from .gesloten import foute_randen, is_gesloten
@@ -575,7 +575,8 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
                     werk, mist = nummers_los(stuk, labels[ijk], inst.label_diepte_mm, solver, u, hulp)
                     f2 = [0]
                     if mist:  # a part without a number beats a broken or lost part
-                        meldingen.append(t("Piece {}: {} of its numbers could not be engraved without damage and were left out", nr, mist))
+                        meldingen.append(t("Piece {}: left out {}, engraving it would damage the part", nr,
+                                           ", ".join(lb["tekst"] for lb in labels[ijk] if lb.get("weg"))))
                 kwijt = min(f2) >= KWIJT
                 fout += f1 + f2
             else:
@@ -629,7 +630,7 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
             x += breed + 10.0
         ob.hide_set(True)
         scene["sj_gesneden_model"] = ob.name
-        scene["sj_kader_bij_split"] = json.dumps([round(x, 2) for x in snedes.kader_lijst(ob, scene)])
+        eigen_snedes.onthoud(ob, scene)
         scene["sj_snedes_bij_split"] = json.dumps(snedes.handtekening(scene))
         scene["sj_speling_bij_split"] = round(inst.speling_mm, 3)  # result box names what was cut (#227)
         scene["sj_maat_bij_split"] = round(maat_mm(ob), 3)  # #692: size changed after
