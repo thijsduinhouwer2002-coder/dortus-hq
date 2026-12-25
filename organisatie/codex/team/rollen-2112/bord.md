@@ -632,3 +632,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 25 dec 19:26 NL X55 klaar, Click Together-pagina's live. Film run 6: bordje over toets Ctrl + J, verplaatst, run 7 gestart. Nog: opname aanvragen in Search Console voor /ja/touch/, BOOTH-vermelding, holding-hands.jpg niet gebruiken (elleboog).
 - 25 dec 19:29 NL Gestart: X56 (BOOTH-vermelding Click Together, 20:30), X57 (dagcijfers voor het dagrapport, 20:45). X54 loopt. Cloud: film VRM 51829175724, handenvideo 51822880663 en daarna 51825460938. Vrij geheugen 2,6 GB.
 - 25 dec 19:33 NL X54 klaar: 1 mail voor keuring (8 jan), 2 kanshebbers zonder adres. Meer dan 100 kanalen bekeken, groep is klein.
+- 25 dec 19:34 NL BOOTH-tekst voor 29 dec heeft nu de gemeten Meshy- en Tripo-uitslag (vijf bestanden, nog niet geplaatst). Mails x4302 en x4303 ook bijgewerkt (prive).
