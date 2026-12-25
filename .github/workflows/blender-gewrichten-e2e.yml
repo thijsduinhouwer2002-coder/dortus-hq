@@ -21,7 +21,6 @@ permissions:
 
 jobs:
   e2e:
-    if: false  # tijdelijk: deze commit draait alleen de figuren
     runs-on: ubuntu-latest
     # 4.2.23 met Pro 1.2.3: stap Figuurpresets duurt ±28 min (was 9), hele job ±60 min. Run 45294823279 brak af op 40 (Bram 24 nov).
     # 15 dec: 5.3.0 duurde 72 van de 80; met de toets op vaste benen erbij (Pro 1.2.31) 95.
