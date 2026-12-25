@@ -1,0 +1,187 @@
+# gemaakt: 2026-12-25T16:13:59Z
+# workflow: Film VRM naar STL (X31) (.github/workflows/x31-film.yml)
+# run: 51809406012 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51809406012
+# commit: f0fc3de2 tak main gestart door workflow_dispatch
+# mislukte stappen: montage: Film
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== montage / Film (laatste 178 van 178 regels) =====
+##[group]Run set -o pipefail
+set -o pipefail
+ok=0; N=vrm-naar-stl; C=""
+python3 $MAP/maak_film.py /tmp/beelden /tmp/film.json || { ok=1; C=--concept; }
+[ -n "$C" ] || python3 $MAP/montage.py /tmp/film.json /tmp/klaar/contactblad.png --proef alles --werk /tmp/werk || { ok=1; C=--concept; }
+if [ -n "$C" ]; then   # iets ontbreekt of klopt niet: toch een kijkversie maken, met een duidelijke naam
+  N=CONCEPT-niet-plaatsen; python3 $MAP/maak_film.py /tmp/beelden /tmp/film.json --concept
+  python3 $MAP/montage.py /tmp/film.json /tmp/klaar/contactblad.png --proef alles --werk /tmp/werk --concept
+fi
+python3 $MAP/montage.py /tmp/film.json /tmp/klaar/$N.mp4 --werk /tmp/werk $C || ok=1
+python3 $MAP/miniatuur.py /tmp/beelden/render /tmp/klaar/miniatuur.jpg || ok=1
+cp /tmp/film.json /tmp/beelden/getallen.json /tmp/beelden/joint-check.png /tmp/beelden/render/*.jpg /tmp/klaar/ 2>/dev/null || true
+python3 $MAP/nakijken.py /tmp/beelden /tmp/klaar/$N.mp4 | tee /tmp/klaar/nakijken.txt || true
+grep -q "^FOUT" /tmp/klaar/nakijken.txt && ok=1
+python3 organisatie/controle/geluid_check.py /tmp/klaar/$N.mp4 | tee -a /tmp/klaar/nakijken.txt || ok=1
+exit $ok
+shell: /usr/bin/bash -e {0}
+env:
+  MAP: organisatie/codex/team/rollen-2112/x31-film
+  KOKORO_URL: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1
+  KOKORO_ONNX_SHA: [weggehaald: lange hex-reeks]
+  KOKORO_VOICES_SHA: [weggehaald: lange hex-reeks]
+  AVATAR_SHA: [weggehaald: lange hex-reeks]
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+  KERNEN: 4
+##[endgroup]
+14 scenes; 1.737 173 2204 10 61
+2026-12-25 15:54:08.860467440 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+
+  stem haak: 11.00 s, langste stilte 0.53 s, piek 0.60, klanken op hun plek 96%
+  stem waarom: 20.26 s, langste stilte 0.62 s, piek 0.59, klanken op hun plek 92%
+  stem import: 21.74 s, langste stilte 0.63 s, piek 0.73, klanken op hun plek 95%
+  stem pose: 23.73 s, langste stilte 0.51 s, piek 0.59, klanken op hun plek 97%
+  stem vast: 26.96 s, langste stilte 0.53 s, piek 0.69, klanken op hun plek 99%
+  stem maat: 48.48 s, langste stilte 0.69 s, piek 0.68, klanken op hun plek 99%
+  stem gezicht: 19.39 s, langste stilte 0.48 s, piek 0.59, klanken op hun plek 99%
+  stem dikte: 49.35 s, langste stilte 0.60 s, piek 0.79, klanken op hun plek 98%
+  stem dicht: 22.81 s, langste stilte 0.62 s, piek 0.73, klanken op hun plek 98%
+  stem verschil: 28.03 s, langste stilte 0.62 s, piek 0.70, klanken op hun plek 98%
+  stem export: 27.38 s, langste stilte 0.52 s, piek 0.81, klanken op hun plek 98%
+  stem eerlijk: 18.40 s, langste stilte 0.65 s, piek 0.72, klanken op hun plek 94%
+  stem product: 16.45 s, langste stilte 0.62 s, piek 0.49, klanken op hun plek 96%
+  stem slot: 6.51 s, langste stilte 0.45 s, piek 0.65, klanken op hun plek 99%
+let op: scene haak, shot 1: uitsnede [330, 150, 1300] wordt 2.9x vergroot en dus zacht; neem groter op
+let op: scene haak, shot 2: uitsnede [120, 60, 1680] wordt 2.3x vergroot en dus zacht; neem groter op
+let op: scene haak, shot 2: uitsnede [380, 210, 1160] wordt 3.3x vergroot en dus zacht; neem groter op
+let op: scene haak, shot 3: uitsnede [380, 210, 1160] wordt 3.3x vergroot en dus zacht; neem groter op
+let op: scene haak, shot 3: uitsnede [260, 140, 1400] wordt 2.7x vergroot en dus zacht; neem groter op
+let op: scene verschil, shot 1: uitsnede [260, 140, 1400] wordt 2.7x vergroot en dus zacht; neem groter op
+let op: scene export, shot 8: uitsnede [260, 140, 1400] wordt 2.7x vergroot en dus zacht; neem groter op
+let op: scene export, shot 8: uitsnede [420, 260, 1080] wordt 3.5x vergroot en dus zacht; neem groter op
+let op: scene eerlijk, shot 1: uitsnede [240, 60, 1440] wordt 2.6x vergroot en dus zacht; neem groter op
+let op: scene eerlijk, shot 1: uitsnede [330, 100, 1300] wordt 2.9x vergroot en dus zacht; neem groter op
+let op: scene eerlijk, shot 2: uitsnede [330, 100, 1300] wordt 2.9x vergroot en dus zacht; neem groter op
+let op: scene eerlijk, shot 2: uitsnede [180, 60, 1560] wordt 2.4x vergroot en dus zacht; neem groter op
+let op: scene eerlijk, shot 3: uitsnede [180, 60, 1560] wordt 2.4x vergroot en dus zacht; neem groter op
+let op: scene eerlijk, shot 3: uitsnede [120, 40, 1680] wordt 2.3x vergroot en dus zacht; neem groter op
+FOUT: scene product, shot 2: beeld ontbreekt: /tmp/beelden/joint-check.png (gebruik --concept voor een kaartje)
+14 scenes; 1.737 173 2204 10 61
+let op: scene haak, shot 1: uitsnede [330, 150, 1300] wordt 2.9x vergroot en dus zacht; neem groter op
+let op: scene haak, shot 2: uitsnede [120, 60, 1680] wordt 2.3x vergroot en dus zacht; neem groter op
+let op: scene haak, shot 2: uitsnede [380, 210, 1160] wordt 3.3x vergroot en dus zacht; neem groter op
+let op: scene haak, shot 3: uitsnede [380, 210, 1160] wordt 3.3x vergroot en dus zacht; neem groter op
+let op: scene haak, shot 3: uitsnede [260, 140, 1400] wordt 2.7x vergroot en dus zacht; neem groter op
+let op: scene verschil, shot 1: uitsnede [260, 140, 1400] wordt 2.7x vergroot en dus zacht; neem groter op
+let op: scene export, shot 8: uitsnede [260, 140, 1400] wordt 2.7x vergroot en dus zacht; neem groter op
+let op: scene export, shot 8: uitsnede [420, 260, 1080] wordt 3.5x vergroot en dus zacht; neem groter op
+let op: scene eerlijk, shot 1: uitsnede [240, 60, 1440] wordt 2.6x vergroot en dus zacht; neem groter op
+let op: scene eerlijk, shot 1: uitsnede [330, 100, 1300] wordt 2.9x vergroot en dus zacht; neem groter op
+let op: scene eerlijk, shot 2: uitsnede [330, 100, 1300] wordt 2.9x vergroot en dus zacht; neem groter op
+let op: scene eerlijk, shot 2: uitsnede [180, 60, 1560] wordt 2.4x vergroot en dus zacht; neem groter op
+let op: scene eerlijk, shot 3: uitsnede [180, 60, 1560] wordt 2.4x vergroot en dus zacht; neem groter op
+let op: scene eerlijk, shot 3: uitsnede [120, 40, 1680] wordt 2.3x vergroot en dus zacht; neem groter op
+let op: scene product, shot 2: beeld ontbreekt, kaartje geplaatst: joint-check.png
+let op: scene slot, shot 1: uitsnede [180, 60, 1560] wordt 2.4x vergroot en dus zacht; neem groter op
+14 scenes, 369.60 s
+contactblad: /tmp/klaar/contactblad.png
+let op: scene haak, shot 1: uitsnede [330, 150, 1300] wordt 2.9x vergroot en dus zacht; neem groter op
+let op: scene haak, shot 2: uitsnede [120, 60, 1680] wordt 2.3x vergroot en dus zacht; neem groter op
+let op: scene haak, shot 2: uitsnede [380, 210, 1160] wordt 3.3x vergroot en dus zacht; neem groter op
+let op: scene haak, shot 3: uitsnede [380, 210, 1160] wordt 3.3x vergroot en dus zacht; neem groter op
+let op: scene haak, shot 3: uitsnede [260, 140, 1400] wordt 2.7x vergroot en dus zacht; neem groter op
+let op: scene verschil, shot 1: uitsnede [260, 140, 1400] wordt 2.7x vergroot en dus zacht; neem groter op
+let op: scene export, shot 8: uitsnede [260, 140, 1400] wordt 2.7x vergroot en dus zacht; neem groter op
+let op: scene export, shot 8: uitsnede [420, 260, 1080] wordt 3.5x vergroot en dus zacht; neem groter op
+let op: scene eerlijk, shot 1: uitsnede [240, 60, 1440] wordt 2.6x vergroot en dus zacht; neem groter op
+let op: scene eerlijk, shot 1: uitsnede [330, 100, 1300] wordt 2.9x vergroot en dus zacht; neem groter op
+let op: scene eerlijk, shot 2: uitsnede [330, 100, 1300] wordt 2.9x vergroot en dus zacht; neem groter op
+let op: scene eerlijk, shot 2: uitsnede [180, 60, 1560] wordt 2.4x vergroot en dus zacht; neem groter op
+let op: scene eerlijk, shot 3: uitsnede [180, 60, 1560] wordt 2.4x vergroot en dus zacht; neem groter op
+let op: scene eerlijk, shot 3: uitsnede [120, 40, 1680] wordt 2.3x vergroot en dus zacht; neem groter op
+let op: scene product, shot 2: beeld ontbreekt, kaartje geplaatst: joint-check.png
+let op: scene slot, shot 1: uitsnede [180, 60, 1560] wordt 2.4x vergroot en dus zacht; neem groter op
+14 scenes, 369.60 s
+geluid: -15.0 LUFS, piek -2.0 dBTP (15 s)
+  300/11088 beelden (32 s)
+  600/11088 beelden (39 s)
+  900/11088 beelden (45 s)
+  1200/11088 beelden (49 s)
+  1500/11088 beelden (56 s)
+  1800/11088 beelden (61 s)
+  2100/11088 beelden (61 s)
+  2400/11088 beelden (62 s)
+  2700/11088 beelden (73 s)
+  3000/11088 beelden (80 s)
+  3300/11088 beelden (80 s)
+  3600/11088 beelden (80 s)
+  3900/11088 beelden (94 s)
+  4200/11088 beelden (95 s)
+  4500/11088 beelden (98 s)
+  4800/11088 beelden (99 s)
+  5100/11088 beelden (107 s)
+  5400/11088 beelden (108 s)
+  5700/11088 beelden (113 s)
+  6000/11088 beelden (121 s)
+  6300/11088 beelden (128 s)
+  6600/11088 beelden (135 s)
+  6900/11088 beelden (137 s)
+  7200/11088 beelden (138 s)
+  7500/11088 beelden (144 s)
+  7800/11088 beelden (151 s)
+  8100/11088 beelden (159 s)
+  8400/11088 beelden (166 s)
+  8700/11088 beelden (171 s)
+  9000/11088 beelden (173 s)
+  9300/11088 beelden (181 s)
+  9600/11088 beelden (199 s)
+  9900/11088 beelden (207 s)
+  10200/11088 beelden (207 s)
+  10500/11088 beelden (212 s)
+  10800/11088 beelden (224 s)
+  11088/11088 beelden (225 s)
+klaar in 234 s: /tmp/klaar/CONCEPT-niet-plaatsen.mp4
+  beeld 369.60 s, 11088 beelden (waarvan 8555 getekend), geluid 369.60 s
+  -15.0 LUFS, piek -1.6 dBTP, 108 ondertitels, 13 hoofdstukken
+A1: metingen {}
+A2: metingen {}
+A3: metingen {'hoogte_na_pose': 1.737}
+A4: metingen {'punten_weg': 5822}
+LET OP A5 op 10.1 s: klik gemist: niet gevonden: {'tekst': 'Body', 'vak': 'outliner'}; gelezen: ['Q', 'i Scene Collection', '“ |B Collection', '2°o0', '- oO', 'V R', '© oO', '-', '© oO', 'v', 'oo', 'J Hairs', '© ©', 'J- secondary', '© oO']
+LET OP A5 op 10.1 s: regel Body niet geraakt (gekozen: ['Body', 'Face', 'Hair001']), zelf gekozen
+A5: metingen {'hoogte': 1.737, 'hoogte_mm': 300.5}
+LET OP A6 op 15.6 s: eis 'wimpers weg' niet gehaald met de muis, zelf gedaan
+LET OP A6 op 23.1 s: klik gemist: niet gevonden: {'tekst': 'Body.002', 'vak': 'outliner'}; gelezen: ['Q', 'i Scene Collection', '“ |B Collection', '2°o0', '- oO', 'iV) ose', 'oo', '© ©', 'V Face', 'V Hair0o1', '© oO', 'J Hairs', '© ©', 'J- s
+LET OP A6 op 23.1 s: regel Body.002 niet geraakt (gekozen: ['Body', 'Body.001', 'Body.002', 'Body.003']), zelf gekozen
+A6: metingen {}
+LET OP A7 op 8.8 s: klik gemist: pictogram DATA niet geleerd: {'TOOL': (1421.5, 531), 'OUTPUT': (1421.5, 619), 'SCENE': (1421.5, 652), 'VIEW_LAYER': (1421.5, 696), 'COMPOSITOR': (1421.5, 740), 'WORLD': (1421.5, 773), 'COLLECTION': (1421.5, 
+LET OP A7 op 8.8 s: eis 'Data-tabblad' niet gehaald met de muis, zelf gedaan
+LET OP A7 op 14.6 s: klik gemist: niet gevonden: {'tekst': 'Voxel Remesh', 'vak': 'eigenschappen'}; gelezen: ['a”', 'Q', 's¥', '| Body > *V/ Body.baked', 'x', 'VW» Body.baked', '» Vertex Groups', '» Shape Keys', '(a', '» UV Maps', '> Color A
+LET OP A7 op 15.2 s: eis 'remesh klaar' niet gehaald met de muis, zelf gedaan
+A7: metingen {'vlakken': 612018}
+LET OP A8 op 9.3 s: eis 'kruimels weg' niet gehaald met de muis, zelf gedaan
+A8: metingen {'kruimelpunten': 80, 'punten_over': 611912}
+A9: metingen {'niet_manifold': 0, 'stl_mb': 61}
+duur 6:09.6
+  0:00 Your avatar on your desk
+  0:12 Why a quick conversion fails
+  0:33 Open your VRM in Blender
+  1:01 Pick a pose
+  1:26 Lock the pose and close the seams
+  1:54 Set the size in millimeters
+  2:43 Clean up the face
+  3:04 Give the clothes and hair thickness
+  3:55 Turn it into one solid piece
+  4:21 The difference, seen from below
+  4:51 Check it and export the STL
+  5:19 Good to know before you print
+  5:38 Want to pose it afterwards?
+FOUT 13 hoofdstukken (12 verwacht)
+FOUT product -339.1 s (hooguit 20)
+goed kapotte jurk op 4.6 s (binnen 10)
+Zelf bekijken: contactblad.png, R1 naast een echte figuurfoto, elke LET OP hierboven, en de stem een keer beluisteren.
+GOED: /tmp/klaar/CONCEPT-niet-plaatsen.mp4: gemiddeld -17.0 dB, piek -1.6 dB
+##[error]Process completed with exit code 1.
