@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-X7-20261225T093121",
+   "namespace": "dortus",
+   "value": "Partnermails keuren: kijk of het adres zichtbaar op de pagina staat en niet alleen in JSON-LD; Nieuw-Zeeland en onze regels eisen een zichtbaar gepubliceerd adres. Noem dat Studio tot 5 mensen geldt",
+   "tags": [
+    "X7"
+   ],
+   "createdAt": 1798191081666,
+   "updatedAt": 1798191081666
+  }
+ ]
+}
