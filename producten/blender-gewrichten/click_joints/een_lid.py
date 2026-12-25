@@ -240,7 +240,8 @@ def bereid(werk, frame, vlak_z, diepte, marge, solver, hulp):
     nieuw = [hb.verts.new(bm.verts[i].co) for i in punten]
     bvh_w = BVHTree.FromBMesh(bm)
     nieuw += [hb.verts.new(p) for p in _kom_punten(bvh_w)]
-    nieuw += [hb.verts.new(p) for p in _huid_punten(bvh_w, vlak_z, diepte, rl, 1.0 if andere_kant == "B" else -1.0, eigen_kant)]
+    nieuw += [hb.verts.new(p) for p in _huid_punten(bvh_w, vlak_z, diepte, rl, 1.0 if andere_kant == "B" else -1.0, eigen_kant,
+                                                      [bm.verts[i].co.z for i in punten])]
     h_uit = bmesh.ops.convex_hull(hb, input=nieuw)
     weg = [v for v in h_uit["geom_interior"] + h_uit["geom_unused"] if isinstance(v, bmesh.types.BMVert)]
     bmesh.ops.delete(hb, geom=list(set(weg)), context="VERTS")
@@ -316,13 +317,18 @@ def _kom_punten(bvh, n=200):
     return uit
 
 
-def _huid_punten(bvh, vlak_z, diepte, rl, teken, eigen_kant, lagen=8, n=48):
+def _huid_punten(bvh, vlak_z, diepte, rl, teken, eigen_kant, hoogten, lagen=8, n=48):
     """Punten voor H aan de andere kant van het vlak, los van de hoekpunten van de mesh. Alleen hoekpunten binnen
     `diepte` was te weinig: een gladde staaf heeft er boven het vlak geen, en een lid dat snel breder wordt heeft ze
     net buiten de bol. H was dan een plaatje van 0,7 mm, de kom werd niet uitgesneden en de kogel zat in deel B.
     Nu per hoogte langs de as in elke richting de huid, maar niet verder dan 1,1 x rl (de straal van het lid in het
-    vlak): kom en naad reiken niet verder."""
+    vlak): kom en naad reiken niet verder.
+    Een scharnier heeft geen kom (KOM): daar alleen als het figuur zelf (`hoogten` van zijn punten) in de verste helft
+    van `diepte` geen punt heeft. Anders houdt het zijn oude omhulsel: met deze punten erbij botste de elleboog van
+    MakeHuman op 56 graden in plaats van 86, en kreeg Blender 4.2 de zwaairuimte er niet meer uit (25 dec)."""
     uit = []
+    if KOM[0] is None and any(teken * (z - vlak_z) > 0.5 * diepte for z in hoogten):
+        return uit
     for i in range(1, lagen + 1):
         z = teken * diepte * i / lagen
         o = Vector((0.0, 0.0, vlak_z + z))

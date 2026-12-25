@@ -95,18 +95,20 @@ def ruim(werk, deel_a, deel_b, u):
     # Een kruimel uit het model zelf die in de snede verdween, is geen doorgesneden lichaam (24 dec: Seed-san hield
     # daardoor een los brok van 13 mm3 met Good fit).
     lijven = sum(1 for b in over if b[1] > KRUIMEL_MM3 * u ** 3)
-    te_veel = len(nieuw) - 2 * max(lijven, 1)
-    if te_veel <= 0:
-        return 0, []
     nieuw.sort(key=lambda x: x[0][1])
-    weg, groot = {}, []
-    for s, deel in nieuw[:te_veel]:
+    weg, heel = {}, []
+    for s, deel in nieuw:
+        # Kruimels altijd weg, niet pas boven het toegestane aantal: Exact (4.2) smelt de ogen soms met het hoofd samen,
+        # dan leken die ogen doorgesneden en bleven vier snippers aan de tenen liggen (25 dec).
         if s[1] <= KRUIMEL_MM3 * u ** 3 or (s[2] > 0 and s[1] / s[2] < DUN_MM * u and s[1] <= 10 * KRUIMEL_MM3 * u ** 3):
             weg.setdefault(deel.name, (deel, []))[1].append(s[0])
         else:
-            groot.append(round(s[1] / u ** 3, 1))
-    if groot:
-        return 0, groot
+            heel.append(round(s[1] / u ** 3, 1))
+    te_veel = len(heel) - 2 * max(lijven, 1)
+    if te_veel > 0:
+        return 0, heel[:te_veel]
+    if len(heel) < 2:  # het gewricht zelf is kruimelklein: niets weggooien
+        return 0, []
     for deel, lijst in weg.values():
         bm = bmesh.new()
         bm.from_mesh(deel.data)
@@ -114,7 +116,7 @@ def ruim(werk, deel_a, deel_b, u):
         bmesh.ops.delete(bm, geom=[v for v, m in zip(bm.verts, masker) if m], context="VERTS")
         bm.to_mesh(deel.data)
         bm.free()
-    return te_veel, []
+    return sum(len(lijst) for _, lijst in weg.values()), []
 
 
 def pen_in_b(bvh_b, frame, maat, vlak_z, u):
