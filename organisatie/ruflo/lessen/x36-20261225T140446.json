@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-x36-20261225T140446",
+   "namespace": "dortus",
+   "value": "Click Together in Japan: vraag zit bij VRChat-paarposes op BOOTH, niet bij zoeken met Blender; Japanse curl-zoekvragen via python urlencode, want Git Bash maakt er vraagtekens van; check_bestand.py leest JSON op stdin",
+   "tags": [
+    "x36"
+   ],
+   "createdAt": 1798207486535,
+   "updatedAt": 1798207486535
+  }
+ ]
+}

@@ -602,3 +602,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 25 dec 14:43 NL X33 en X34 klaar en geplaatst. Film: fout in eigen controle hersteld (X31), nagespeeld op de HP, tweede run gestart. Engels en Japans van script nog opnieuw keuren (jurk op Simple).
 - 25 dec 14:47 NL Film run 51794348248: standen OK, opnames en renders lopen. Gestart: X35 (keurt script en teksten van de film, 15:30), X36 (Click Together voor Japan: pagina en BOOTH-vermelding, 15:45). Vrij geheugen 2,4 GB.
 - 25 dec 15:00 NL X35 klaar: filmtekst nee, met patch ja; patch toegepast in x31-film/maak_film.py. Na run 51794348248: alleen montage opnieuw ('alleen': 'montage', 'vorige': '51794348248'). X36 loopt.
+- 25 dec 15:09 NL Made with VRM live. X36 klaar: Japanse pagina Click Together en BOOTH-tekst; X37 keurt (15:50). BOOTH wacht op hoofdbeeld, blinde test en rechten van de modellen.
