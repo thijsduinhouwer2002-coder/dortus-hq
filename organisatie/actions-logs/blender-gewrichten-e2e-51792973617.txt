@@ -1,0 +1,209 @@
+# gemaakt: 2026-12-25T14:08:26Z
+# workflow: Blender gewrichten e2e (Click Joints, echte Blender) (.github/workflows/blender-gewrichten-e2e.yml)
+# run: 51792973617 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51792973617
+# commit: 73dd1d5b tak click-joints-pro-koperscontrole-proef gestart door workflow_dispatch
+# mislukte stappen: koper (SampleA, https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c996...: Run U="https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/stable/AvatarSample_A.vrm"; E=glb; case "$U" in *.fbx) E=fbx;; esac
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== koper (SampleA, https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c996... / Run U="https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/stable/AvatarSample_A.vrm"; E=glb; case "$U" in *.fbx) E=fbx;; esac (laatste 200 van 322 regels) =====
+Updating files:  38% (4971/13079)
+Updating files:  39% (5101/13079)
+Updating files:  40% (5232/13079)
+Updating files:  41% (5363/13079)
+Updating files:  41% (5378/13079)
+Updating files:  42% (5494/13079)
+Updating files:  43% (5624/13079)
+Updating files:  44% (5755/13079)
+Updating files:  45% (5886/13079)
+Updating files:  46% (6017/13079)
+Updating files:  47% (6148/13079)
+Updating files:  48% (6278/13079)
+Updating files:  49% (6409/13079)
+Updating files:  50% (6540/13079)
+Updating files:  51% (6671/13079)
+Updating files:  52% (6802/13079)
+Updating files:  53% (6932/13079)
+Updating files:  54% (7063/13079)
+Updating files:  55% (7194/13079)
+Updating files:  56% (7325/13079)
+Updating files:  57% (7456/13079)
+Updating files:  58% (7586/13079)
+Updating files:  59% (7717/13079)
+Updating files:  60% (7848/13079)
+Updating files:  61% (7979/13079)
+Updating files:  62% (8109/13079)
+Updating files:  63% (8240/13079)
+Updating files:  64% (8371/13079)
+Updating files:  65% (8502/13079)
+Updating files:  66% (8633/13079)
+Updating files:  67% (8763/13079)
+Updating files:  68% (8894/13079)
+Updating files:  69% (9025/13079)
+Updating files:  70% (9156/13079)
+Updating files:  71% (9287/13079)
+Updating files:  72% (9417/13079)
+Updating files:  73% (9548/13079)
+Updating files:  74% (9679/13079)
+Updating files:  75% (9810/13079)
+Updating files:  76% (9941/13079)
+Updating files:  77% (10071/13079)
+Updating files:  78% (10202/13079)
+Updating files:  79% (10333/13079)
+Updating files:  80% (10464/13079)
+Updating files:  81% (10594/13079)
+Updating files:  81% (10611/13079)
+Updating files:  82% (10725/13079)
+Updating files:  83% (10856/13079)
+Updating files:  84% (10987/13079)
+Updating files:  85% (11118/13079)
+Updating files:  86% (11248/13079)
+Updating files:  87% (11379/13079)
+Updating files:  88% (11510/13079)
+Updating files:  89% (11641/13079)
+Updating files:  90% (11772/13079)
+Updating files:  91% (11902/13079)
+Updating files:  92% (12033/13079)
+Updating files:  93% (12164/13079)
+Updating files:  94% (12295/13079)
+Updating files:  95% (12426/13079)
+Updating files:  96% (12556/13079)
+Updating files:  97% (12687/13079)
+Updating files:  98% (12818/13079)
+Updating files:  98% (12821/13079)
+Updating files:  99% (12949/13079)
+Updating files: 100% (13079/13079)
+Updating files: 100% (13079/13079), done.
+Switched to a new branch 'click-joints-pro-koperscontrole-proef'
+branch 'click-joints-pro-koperscontrole-proef' set up to track 'origin/click-joints-pro-koperscontrole-proef'.
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+[weggehaald: lange hex-reeks]
+##[group]Run sudo apt-get update -q; sudo apt-get install -y -q libgl1 libegl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 zip
+sudo apt-get update -q; sudo apt-get install -y -q libgl1 libegl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 zip
+sudo pip install -q --break-system-packages numpy scipy manifold3d
+V=5.3.1; B="release/Blender5.3/blender-$V-linux-x64.tar.xz"
+for u in "https://download.blender.org/$B" "https://ftp.nluug.nl/pub/graphics/blender/$B" "https://mirrors.ocf.berkeley.edu/blender/$B"; do curl -fsSL --retry 3 -o /tmp/b.tar.xz "$u" && break; done
+mkdir -p /tmp/blender && tar -xf /tmp/b.tar.xz -C /tmp/blender --strip-components=1
+mkdir -p /tmp/cj/m; cp producten/blender-gewrichten/e2e/koper/* /tmp/cj/
+(cd producten/blender-gewrichten && PRO_VERSIE=1.2.31 bash e2e/maak_zip.sh betaald && cp /tmp/click_joints_betaald.zip /tmp/cj/pro-nieuw.zip)
+git fetch -q --depth 1 origin [weggehaald: lange hex-reeks]; mkdir /tmp/o; git archive FETCH_HEAD producten/blender-gewrichten/click_joints producten/blender-gewrichten/kern producten/blender-gewrichten/e2e | tar x -C /tmp/o
+(cd /tmp/o/producten/blender-gewrichten && PRO_VERSIE=1.2.30 bash e2e/maak_zip.sh betaald && cp /tmp/click_joints_betaald.zip /tmp/cj/pro-oud.zip)
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+Hit:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute InRelease
+Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [233 kB]
+Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [1091 kB]
+Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [238 kB]
+Get:24 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [247 kB]
+Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [818 kB]
+Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [186 kB]
+Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [790 kB]
+Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [167 kB]
+Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [34.5 kB]
+Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [6780 B]
+Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [873 kB]
+Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [192 kB]
+Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [628 kB]
+Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [127 kB]
+Get:20 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [692 kB]
+Get:21 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [148 kB]
+Get:22 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [44.6 kB]
+Get:23 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [8320 B]
+Fetched 6939 kB in 1s (11.3 MB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+libgl1 is already the newest version (1.7.0-3).
+libgl1 set to manually installed.
+libxi6 is already the newest version (2:1.8.2-2ubuntu0.26.04.2).
+libxi6 set to manually installed.
+libxxf86vm1 is already the newest version (1:1.1.4-2).
+libxxf86vm1 set to manually installed.
+libxfixes3 is already the newest version (1:6.0.0-2build2).
+libxfixes3 set to manually installed.
+libxrender1 is already the newest version (1:0.9.12-1ubuntu0.26.04.1).
+libxrender1 set to manually installed.
+libxkbcommon0 is already the newest version (1.13.1-1).
+libxkbcommon0 set to manually installed.
+libsm6 is already the newest version (2:1.2.6-1build1).
+libsm6 set to manually installed.
+libice6 is already the newest version (2:1.1.1-1build1).
+libice6 set to manually installed.
+zip is already the newest version (3.0-15ubuntu3.1).
+Solving dependencies...
+The following additional packages will be installed:
+  libegl-mesa0
+The following NEW packages will be installed:
+  libegl-mesa0 libegl1
+0 upgraded, 2 newly installed, 0 to remove and 98 not upgraded.
+Need to get 165 kB of archives.
+After this operation, 584 kB of additional disk space will be used.
+Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libegl-mesa0 amd64 26.2.4-1ubuntu1~26.04.1 [135 kB]
+Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libegl1 amd64 1.7.0-3 [29.8 kB]
+Fetched 165 kB in 0s (4998 kB/s)
+Selecting previously unselected package libegl-mesa0:amd64.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 214573 files and directories currently installed.)
+Preparing to unpack .../libegl-mesa0_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+Unpacking libegl-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+Selecting previously unselected package libegl1:amd64.
+Preparing to unpack .../libegl1_1.7.0-3_amd64v3.deb ...
+Unpacking libegl1:amd64 (1.7.0-3) ...
+Setting up libegl-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+Setting up libegl1:amd64 (1.7.0-3) ...
+Processing triggers for libc-bin (2.43-2ubuntu2.8) ...
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+curl: (22) The requested URL returned error: 403
+/tmp/click_joints_betaald.zip
+/tmp/click_joints_betaald.zip
+##[group]Run U="https://raw.githubusercontent.com/madjin/vrm-samples/[weggehaald: lange hex-reeks]/vroid/stable/AvatarSample_A.vrm"; E=glb; case "$U" in *.fbx) E=fbx;; esac
+U="https://raw.githubusercontent.com/madjin/vrm-samples/[weggehaald: lange hex-reeks]/vroid/stable/AvatarSample_A.vrm"; E=glb; case "$U" in *.fbx) E=fbx;; esac
+curl -fsSL --retry 3 -o "/tmp/cj/m/SampleA.$E" "$U"
+bash /tmp/cj/alles.sh "SampleA" "m/SampleA.$E" 0.3 ""
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled.
+##[error]Process completed with exit code 143.
+Cleaning up orphan processes
+Terminate orphan process: pid (2659) (timeout)
