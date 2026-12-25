@@ -17,6 +17,8 @@ from mathutils.bvhtree import BVHTree
 
 MET_H = [False]     # True tijdens de tweede poging met omhulsel H (opnieuw)
 ZONDER = [False]    # True: geen controle, de snede zoals voor 1.2.12 (laatste terugval van opnieuw)
+STRENG = [False]    # True tijdens Figure from rig: nooit terug naar de oude snede, die knop heeft nog andere plekken
+MELD_STRENG = "the cut lost part of the model here, place it by hand"
 LAATST = [(0, 0)]   # (weg, nagekeken) van de eerste snede, voor de melding en cj_verlies na de terugval
 # Keuring Daan #506: de terugval op de oude snede is nooit stil. WARNING, geen ERROR (dan geeft bpy.ops een RuntimeError).
 MELD_TERUG = ("But the cut also changed the mesh away from the joint. Check the figure, or Undo and turn the 3D "
@@ -77,6 +79,11 @@ def opnieuw(op, context):
             for soort, tekst in stil.berichten:
                 op.report(soort, tekst)
             return uit
+    if STRENG[0]:
+        op_ob = context.active_object
+        if op_ob is not None:
+            op_ob["cj_weigering"] = MELD_STRENG
+        return {"CANCELLED"}
     ZONDER[0] = True
     try:
         return op.execute(context)

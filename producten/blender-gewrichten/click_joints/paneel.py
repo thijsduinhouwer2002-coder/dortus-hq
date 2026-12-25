@@ -100,7 +100,7 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
         stap.label(text="1  Place", icon="PIVOT_CURSOR")
         if ob is not None and ob.type != "MESH":
             # 25 dec (koperscontrole): na het schalen is de armature nog gekozen; dan zijn alle knoppen grijs zonder uitleg.
-            stap.label(text=f"{ob.name} is not a mesh: click your model", icon="INFO")
+            stap.label(text="Not a mesh: click your model", icon="INFO")
         else:
             stap.label(text=f"Mesh: {ob.name if ob else 'select a mesh'}")
         if ob is not None and ob.type == "MESH" and not ob.get("cj_deel"):

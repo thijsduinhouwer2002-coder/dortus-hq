@@ -119,6 +119,23 @@ def ruim(werk, deel_a, deel_b, u):
     return sum(len(lijst) for _, lijst in weg.values()), []
 
 
+def nieuwe_brokken(me_bron, mes, u, grens_mm3=5.0):
+    """Hoeveel losse brokken boven grens_mm3 er meer zijn dan de snede mag maken: twee per doorgesneden stuk. Telt niet
+    alleen, maar vergelijkt de stukken (25 dec, keuring): verdween een los stukje van het model in de snede, dan bleef
+    een even groot aantal losgesneden brokken ongemerkt zitten. Alle meshes in dezelfde coordinaten."""
+    over, nieuw = _stukken(me_bron)[0], 0
+    laag, hoog = np.min([b[3][0] for b in over], axis=0), np.max([b[3][1] for b in over], axis=0)
+    tol = 1e-4 * float((hoog - laag).max())
+    for me in mes:
+        for s in _stukken(me)[0]:
+            gelijk = next((b for b in over if _zelfde(s, b, tol)), None)
+            if gelijk is not None:
+                over.remove(gelijk)
+            elif s[1] > grens_mm3 * u ** 3:
+                nieuw += 1
+    return max(0, nieuw - 2 * max(1, sum(1 for b in over if b[1] > KRUIMEL_MM3 * u ** 3)))
+
+
 def pen_in_b(bvh_b, frame, maat, vlak_z, u):
     """True als een punt van de pen boven het snijvlak in deel B ligt: het gat is daar niet uitgesneden."""
     for i in range(1, 6):
@@ -147,6 +164,10 @@ def kogel_in_b(bvh_b, centrum, r, as_, u):
 
 MELD_KWIJT = ("Part of the model would disappear with a cut here, so nothing was cut. Try a spot a little further along "
               "the limb.")
+# Zo ver mag een punt van de huid buiten beide delen liggen. 25 dec (keuring): op een gladde staaf van 300 mm legt de
+# boolean lange smalle vlakken 0,10 tot 0,3 mm naast de oude huid; met een grens van 0,1 mm werd dat "verdwenen".
+HUID_MM, HUID_DEEL = 0.2, 7e-4  # mm, of dit deel van de grootste maat als dat meer is
+ONDIEP_MM, ONDIEP_DEEL = 0.5, 0.01  # tot zo diep weg is het pas een gat als het om dit deel van de hele huid gaat
 KWIJT_MM2 = 15.0  # zoveel oppervlak mag er ongemerkt weg
 SNIPPER_MM = (0.5, 2.0)  # een snipper op de rand van de snede is geen verlies: tot 0,5 mm diep, binnen 2 mm van een snijvorm
 
@@ -190,15 +211,21 @@ def kwijt(hulp, werk, deel_a, deel_b, u, n=4000):
     van_a = [_bvh(vormen[x]) for x in ("cj_boven", "cj_naad_a") if x in vormen]
     van_b = [_bvh(vormen[x]) for x in ("cj_snij_b" if "cj_snij_b" in vormen else "cj_onder", "cj_snijvorm", "cj_gat")
              if x in vormen]
-    weg = 0
+    huid = max(HUID_MM * u, HUID_DEEL * max(werk.dimensions))
+    weg = ondiep = 0
     for co in punten:
         co = Vector(co)
-        if any(_in_vorm(b, co, 0.1 * u) for b in delen):
+        if any(_in_vorm(b, co, huid) for b in delen):
             continue
         if any(_in_vorm(b, co, 0.1 * u) for b in van_a) and any(_in_vorm(b, co, 0.1 * u) for b in van_b):
             continue  # de spleet en de kom horen weg
         if (any(_in_vorm(b, co, SNIPPER_MM[0] * u) for b in delen)
                 and any((b.find_nearest(co, SNIPPER_MM[1] * u) or (None,))[0] is not None for b in van_a + van_b)):
             continue
-        weg += 1
+        if any(_in_vorm(b, co, ONDIEP_MM * u) for b in delen):
+            ondiep += 1
+        else:
+            weg += 1
+    if ondiep > ONDIEP_DEEL * n:
+        weg += ondiep
     return weg / n * totaal / u ** 2 if weg >= 3 else 0.0

@@ -15,14 +15,18 @@ from mathutils.bvhtree import BVHTree
 
 from .. import een_lid
 
-STAPPEN = ("1: Show your original model again (eye icon in the Outliner) and hide this copy. 2: Select the rig and, in Pose "
-           "Mode, turn each thigh bone 10 to 15 degrees outward and each foot back. 3: Return to Object Mode, select the "
-           "model, click Make watertight and try again.")
-MELD = ("The legs are joined here or lower down (trousers, coat or skirt), so this joint would cut both. Open them first. "
-        f"{STAPPEN} A long coat or skirt can still join the legs. To cut both on purpose, put the 3D cursor midway between "
-        "the legs and click Place joint")
-MELD_VOETEN = ("The legs are joined near the feet, so this joint would hold both. Are both feet on one base? Split the base "
-               f"from the model first. Do the shoes or trouser legs touch? Open the legs. {STAPPEN}")
+WAAR = "Steps to open them: top of the Click Joints panel"
+MELD = f"The legs are joined here or lower down (trousers, coat or skirt), so this joint would cut both. {WAAR}"
+MELD_VOETEN = f"The legs are joined near the feet, so this joint would hold both. {WAAR}"
+MELDINGEN = {MELD: "BEEN", MELD_VOETEN: "VOET"}
+# De stappen staan in het paneel, op regels die in de zijbalk passen. 25 dec (keuring): als een lange melding liepen ze
+# van het scherm, en in de statusbalk stond alleen een stuk uit het midden.
+UITLEG = {"BEEN": ("Trousers, coat or skirt join the legs,", "so a joint here would cut both."),
+          "VOET": ("Feet, shoes or trouser legs touch.", "Both feet on one base? Split the base", "off the model first. Otherwise:")}
+STAPPEN = ("1. Show your original model (eye icon", "    in the Outliner), hide the copies.",
+           "2. Select the rig, go to Pose Mode.", "3. Turn each thigh 10-15\u00b0 outward and", "    each foot back.",
+           "4. Object Mode, select the model,", "    Make watertight and try again.")
+SLOT = ("To cut both on purpose: put the 3D", "cursor midway between the legs and", "click Place joint.")
 KORT = "the legs are joined here too"
 MELD_HEUP = ("This joint would take both legs. Put the 3D cursor lower on one thigh, where that leg is free, and click "
              "Hip again")
@@ -30,6 +34,27 @@ DIJ, SCHEEN = 0.3, 0.75  # deel van heup naar knie, en van knie naar enkel
 MIDDEN = 0.35  # cursor dichter bij het midden tussen de benen dan dit deel van de halve afstand: bewust door allebei
 LICHAAMSDEEL = [None]  # het preset tijdens plaats_gewricht (figuur.py); None bij Place joint en Place hinge
 HIP_KNOP = [False]  # alleen de knop Hip: Figure from rig zoekt zelf lager op de dij verder (rig._beide_dijen)
+
+
+def teken(layout, ob):
+    """Bovenaan het paneel: hoe je vaste benen losmaakt, zolang het gekozen model daarom een gewricht weigerde."""
+    soort = ob.get("cj_benen_vast")
+    if soort not in UITLEG:
+        return
+    vak = layout.box()
+    vak.label(text="The legs are joined", icon="ERROR")
+    kol = vak.column(align=True)
+    kol.scale_y = 0.8
+    for regel in UITLEG[soort] + STAPPEN + (SLOT if soort == "BEEN" else ()):
+        kol.label(text=regel)
+
+
+def onthoud(ob, soort):
+    """Zet of wist de uitleg in het paneel voor dit model."""
+    if soort:
+        ob["cj_benen_vast"] = soort
+    else:
+        ob.pop("cj_benen_vast", None)
 
 
 def arm_van(ob):
@@ -198,6 +223,8 @@ def bewaak(bereid):
         if een_lid.HEEL_VLAK[0] or EIGEN_FRAME[0]:
             return ok, melding
         ob = bpy.context.view_layer.objects.active
+        if ob is not None:
+            onthoud(ob, None)
         arm = arm_van(ob) if ob is not None else None
         benen = been_punten(arm) if arm is not None else None
         if benen is None or (LICHAAMSDEEL[0] is None and _bewust(_cursor(), frame, vlak_z, benen)):
@@ -212,6 +239,7 @@ def bewaak(bereid):
         else:
             return ok, melding
         een_lid.reset()
+        onthoud(ob, MELDINGEN.get(melding))
         ob["cj_weigering"] = melding  # ook bij een kogel: figuur.py leest hier de reden
         return False, melding
     return met_controle

@@ -588,7 +588,7 @@ def heup_scharnier(context, arm, pb, mesh, fig, lengte, voorkant, naam, herkomst
             from .heup_lijm import beide_dijen
             kapot = beide_dijen(context, arm, [d for d in nieuw or [] if d.get("cj_deel") in ("A", "B")]) is not None
         verlies = verloren_stuk(context, doel, nieuw, mk.to_translation(), max(0.6 * lengte, 15 * u))
-        if kapot or verlies > VERLOREN_MAX:
+        if kapot or verlies > VERLOREN_MAX or ver_weg(doel, nieuw, u):
             draai_terug(context, doel, voor)
             return None, voor, None
         return nieuw, voor, heup_bereik(nieuw)
@@ -808,8 +808,57 @@ def los_door_snede(delen, bron):
     """Liet de snede een stuk los achter? Losse onderdelen die al in `bron` zaten (een haarpunt, een oog) tellen niet mee:
     een schone snede maakt er precies een stuk bij. Voor 25 dec telde elk los stuk, en kreeg een figuur met drie losse
     haarpunten (Avatar_Orion.vrm) na twintig minuten geen enkel gewricht. Zelfde regel als scharnier.los_stuk."""
-    aantal = [stukken(d) for d in delen or [] if d.get("cj_deel") in ("A", "B") and d.type == "MESH"]
-    return max(aantal, default=1) > 1 and sum(aantal) > stukken(bron) + 1
+    twee = [d for d in delen or [] if d.get("cj_deel") in ("A", "B") and d.type == "MESH"]
+    aantal = [stukken(d) for d in twee]
+    if max(aantal, default=1) <= 1:
+        return False
+    if sum(aantal) > stukken(bron) + 1:
+        return True
+    from .. import los_stuk
+    from ..eigenschappen import eenheid_per_mm
+    mes = [_echte_mesh(d) for d in [bron, *twee]]
+    try:
+        return los_stuk.nieuwe_brokken(mes[0], mes[1:], eenheid_per_mm(bpy.context.scene)) > 0
+    finally:
+        for me in mes:
+            bpy.data.meshes.remove(me)
+
+
+def _echte_mesh(ob):
+    """Kopie van de mesh zoals hij in beeld gevormd is (Armature-modifier), op zijn echte plek in de wereld."""
+    from ..uit_elkaar import echte_matrix
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    me.transform(echte_matrix(ob))
+    return me
+
+
+RAND_MM = 1.0  # zoveel mag de buitenmaat van het figuur in een richting krimpen
+RICHTINGEN = [Vector(r).normalized() for r in ((1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 0), (1, -1, 0), (1, 0, 1), (1, 0, -1),
+                                               (0, 1, 1), (0, 1, -1), (1, 1, 1), (1, 1, -1), (1, -1, 1), (1, -1, -1))]
+
+
+def ver_weg(bron, nieuw, u):
+    """Haalde het scharnier ver van het gewricht iets weg? 25 dec (keuring, Soldier.glb van 300 mm): de wangen van een
+    elleboog liepen langs de scharnieras door het hoofd, de kruin was eraf en het scharnier zei "Hinge placed" met een
+    waarschuwing die Figure from rig niet liet zien. verloren_stuk (6%) zag het niet. Twee tekens: die waarschuwing
+    (verlies.py, alleen met Manifold), en in elke versie: de delen samen zijn in een van 13 richtingen kleiner."""
+    twee = [d for d in nieuw or [] if d.get("cj_deel") in ("A", "B") and d.type == "MESH"]
+    if any(d.get("cj_verlies") for d in twee):
+        return True
+    import numpy as np
+    r = np.array([list(v) for v in RICHTINGEN])
+    maten = []
+    for ob in [bron, *twee]:
+        me = _echte_mesh(ob)
+        co = np.empty(len(me.vertices) * 3, dtype=np.float32)
+        me.vertices.foreach_get("co", co)
+        bpy.data.meshes.remove(me)
+        if not len(co):
+            return False
+        ver = co.reshape(-1, 3) @ r.T
+        maten.append((ver.min(0), ver.max(0)))
+    laag, hoog = np.min([m[0] for m in maten[1:]], axis=0), np.max([m[1] for m in maten[1:]], axis=0)
+    return bool(max((laag - maten[0][0]).max(), (maten[0][1] - hoog).max()) > RAND_MM * u)
 
 
 LOS_DEEL = 0.15  # een los stuk telt als het minstens zo'n deel van de lengte van zijn deel is (kleiner: snipper)
@@ -1166,11 +1215,14 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 from .. import gewricht
                 self._uitslag = None
                 from .. import maat
+                from . import verlies
+                verlies.STRENG[0] = True  # 25 dec (Soldier.glb): een snede die een stuk weghaalt telt hier als mislukt
                 gewricht.STIL[0] = True  # 1.2.24 (R1): geen tussenmeldingen van elke poging, alleen het eindbericht
                 maat.NEK_EERST[0] = True  # 15 dec: steel van 3 mm gaat voor de grootste stand (maat.NEK_EERST)
                 try:
                     uit = met_dichte_kopie(self, context)
                 finally:
+                    verlies.STRENG[0] = False
                     gewricht.STIL[0] = False
                     maat.NEK_EERST[0] = False
                 if self._uitslag is not None:
@@ -1233,7 +1285,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         mesh["cj_figuur"] = fig
         cursor = context.scene.cursor
         oud_cursor = cursor.matrix.copy()
-        gelukt, overgeslagen = [], []
+        gelukt, overgeslagen, vaste_benen = [], [], None
         # Opruimen na afloop: alleen meshes die tijdens deze knop zijn ontstaan en door niets meer gebruikt
         # worden (17 nov run 25: 172 lege tussenmeshes bleven in het bestand). Oude data van de koper blijft.
         al_er = set(bpy.data.meshes[:])
@@ -1419,6 +1471,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 # 1.2.3 (keuring Betrouwbaarheid A, M1): ook bij een kogel, want die krijgt nu soms het voxel-
                                 # omhulsel (omhulsel.py); verliest de snede meer dan 6% van het model, dan de volgende plek.
                                 fout = "the cut lost part of the model here, place it by hand"
+                            elif ok and soort == "HINGE" and ver_weg(doel, nieuw, eenheid_per_mm(context.scene)):
+                                fout = "the cut lost part of the model here, place it by hand"
                             elif ok and sleutel == "HIP" and _beide_dijen(context, arm, nieuw):
                                 fout = "the cut would take both legs (they touch here), place it by hand"
                             elif ok and soort != "HINGE" and kogel_te_klein(
@@ -1445,7 +1499,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                             # overlappen; de mesh is dan onveranderd, dus ook dan de volgende plek.
                             # 1.2.8 (issue 14): het scharnier weigert nu zelf een snede met een los stuk; net als vroeger de volgende plek.
                             verder = ("too close" in laag or "no watertight parts" in laag or "overlap before they move" in laag
-                                      or "loose piece" in laag
+                                      or "loose piece" in laag or "lost part of the model" in laag
                                       # 25 dec: gewricht.py weigert nu zelf een snede met een los stuk, een vaste kogel
                                       # of een verdwenen stuk ("..., so nothing was cut"). Vroeger zag kogel_vast of
                                       # verloren_stuk dat achteraf en ging de lus door; dat blijft zo.
@@ -1523,12 +1577,16 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                          bot_staart(arm, pb), sleutel, naam, bot_punten(arm, pb, m.to_translation()))
             else:
                 from .redenen import leesbaar  # 1.2.3: wat de koper kan doen als de snede zelf misging
-                if melding in (benen_vast.MELD, benen_vast.MELD_VOETEN) and any(melding in o for o in overgeslagen):
-                    melding = benen_vast.KORT  # de uitleg staat al bij het eerste gewricht
+                if melding in benen_vast.MELDINGEN:
+                    al = vaste_benen is not None
+                    vaste_benen = vaste_benen or benen_vast.MELDINGEN[melding]
+                    melding = benen_vast.KORT if al else melding  # de uitleg staat al bij het eerste gewricht
                 overgeslagen.append(f"{naam} ({leesbaar(melding) or 'not placed'})")
         cursor.matrix = oud_cursor
         alle = figuur.figuur_gewrichten(context.scene.objects, fig)
         tekst = figuur.samenvatting(alle) if alle else "No joints placed"
+        if vaste_benen:  # vooraan: de statusbalk laat van een lange melding het midden weg
+            tekst += " (legs are joined: steps at the top of the panel)"
         noem_delen(list(context.scene.objects), fig)  # #858: "Dog body" in plaats van "Dog_A_A_A_A"
         for o in context.scene.objects:  # Mixamo-proef 10 dec (punt 1): een los lid in een deel nooit meer stil
             if o.get("cj_figuur") == fig and o.get("cj_deel") and o.visible_get() and los_stukken(o):
@@ -1542,6 +1600,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         for o in context.scene.objects:
             if o.get("cj_figuur") == fig and (o.get("cj_deel") or o.type == "MESH"):
                 o["cj_rig_overgeslagen"] = "; ".join(overgeslagen)
+                benen_vast.onthoud(o, vaste_benen)
         if mesh_of_deel is not None:
             context.view_layer.objects.active = mesh_of_deel
         else:
