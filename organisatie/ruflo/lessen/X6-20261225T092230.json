@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-X6-20261225T092230",
+   "namespace": "dortus",
+   "value": "Keuring makerspace-mails: lees op de bronpagina ook printermaat, printlimiet en prijs per gram, kijk of het zichtbare mailadres gelijk is aan de mailto erachter, en lees robots.txt zelf na",
+   "tags": [
+    "X6"
+   ],
+   "createdAt": 1798190550617,
+   "updatedAt": 1798190550617
+  }
+ ]
+}
