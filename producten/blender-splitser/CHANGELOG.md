@@ -6,7 +6,7 @@
 - Fixed: in Blender 4.2 to 4.4, a model with parts that pass through each other (like eyes in a head) could lose some of them without a word. Click Cuts now measures the volume after cutting, joins the overlapping parts first when something is missing, and refuses with a reason when that does not work.
 - Clean cuts prefers places where your pins, magnets or rods fit, and never leaves more cut faces without one than the equal distances would. A part can still need glue; a note says so.
 - In Blender 4.5 and later, a model made of separate shapes pushed into each other (a head in a body, eyes in a head) is joined into one skin first, so pins now also fit where the shapes overlap.
-- Good to know: a model with a hollow inside is cut as in 1.1.21, at equal distances and with one number per cell. So is a model of separate shapes that cannot be joined. In Blender 4.2 to 4.4 a model of separate shapes always gets equal distances.
+- Good to know: a model with a hollow inside is cut as in 1.1.21: at equal distances, with one number per cell, and the same pins and numbers. So is a model of separate shapes that cannot be joined. In Blender 4.2 to 4.4 a model of separate shapes always gets equal distances.
 - Fixed: two legs or arms less than a millimeter apart on a cut each get their own pin. One of them got none, without a note.
 - A part that touches no other part (it was already loose in your model) now gets a note.
 - Fixed: a number is no longer engraved where the part is too thin for it and it would come out on the other side. You get a note instead.

@@ -179,6 +179,8 @@ def verschil(doel, gereedschap, solver, naam, collectie, u, voxel_mm=None, actie
     tool as a fine voxel copy (voxel_mm, only for the numbers), target in triangles, Self Intersection on,
     Hole Tolerant on, and the tool shifted 0.002 mm. minstens: the volume (mm3) that must be left; Exact sometimes
     gives a clean but (nearly) empty mesh (skull scan in 4.2, 25 dec 2026), which counts as KWIJT bad edges.
+    Only for Exact: Manifold does not lose parts, and it joins shells that overlap, so the volume (which counts an
+    overlap twice) drops without any loss (review of 25 dec 2026: hollow models came out red or filled).
     Returns (new object, bad edges per try); the first try without bad edges wins."""
     telling, beste = [], None
     pogingen = POGINGEN if solver == "EXACT" else POGINGEN[:1]
@@ -212,7 +214,7 @@ def verschil(doel, gereedschap, solver, naam, collectie, u, voxel_mm=None, actie
             gereedschap.modifiers.remove(remesh)
         weg(werk)
         fout = herstel(uit, u)
-        if minstens is not None and controle.volume_mm3(uit, u) < minstens:
+        if solver == "EXACT" and minstens is not None and controle.volume_mm3(uit, u) < minstens:
             fout += KWIJT
         telling.append(fout)
         if beste is None or fout < beste[0]:
@@ -505,7 +507,7 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
                 gewoon = "" if gewoon == "los" else gewoon  # one skin after all
                 punten, tri = mesh_mm_kaal(vorm, u)
                 ruw, cellen = snij_cellen(vorm, lijst, n_ijk, u, hulp, solver)
-        if not ruw or overlap or verloren(vorm, punten, tri, ruw, cellen, lijst, u):
+        if not ruw or overlap or solver == "EXACT" and verloren(vorm, punten, tri, ruw, cellen, lijst, u):
             # #426: a closed model with parts that pass through each other (eyes in a head) gives nothing with
             # Exact (4.2 to 4.4). Say why and what to do, never "0 pieces, all fit"; Split to fit retries itself.
             # Or (25 dec 2026) only some cells came out: a part of the model would be gone without a word.
@@ -519,6 +521,7 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
         # #511: numbers as build order, every next piece shares a cut face with one you already have
         opties = dict(verbind_opties(inst), label_diepte=inst.label_diepte_mm)
         b = bed(scene)
+        opties["als_1121"] = bool(gewoon)  # a hollow model: pins and numbers too as in 1.1.21
         delen = None
         if inst.hele_delen and not gewoon:
             delen = brokken.regel(ruw, grenzen, b, u, hulp, solver, snedes.eigen_plan(scene))

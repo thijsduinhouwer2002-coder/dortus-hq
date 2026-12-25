@@ -215,6 +215,32 @@ def alles(uitmap=None):
                 stap(f"holle bol, wand {wand:g}, hoofd {kant}: blijft hol",
                      len(stukken()) > 1 and schaal * 0.9 < samen < schaal + hoofd * 1.05, f"{samen / 1000:.0f} cm3, schaal {schaal / 1000:.0f}")
 
+        # last review of 25 dec: a hollow box with a slanted solid tube through its wall turned red and lost material, and
+        # with a thick block through the wall it became a filled voxel copy. hol: what the box holds without its hollow
+        for naam, aanzet in (("buis", None), ("blok", (70.0, 60.0, 90.0))):
+            s = modellen.mm_scene()
+            s.split_joints.printer = "A1MINI"
+            bm = bmesh.new()
+            for m, om in (((180, 170, 240), False), ((164, 154, 224), True)):
+                g = bmesh.ops.create_cube(bm, size=1.0, matrix=Matrix.Diagonal((*m, 1.0)))["verts"]
+                if om:
+                    bmesh.ops.reverse_faces(bm, faces=list({f for v in g for f in v.link_faces}))
+            plek = Matrix.Translation((90, 10, 20)) @ Matrix.Rotation(1.1, 4, "Y")
+            if aanzet:
+                bmesh.ops.create_cube(bm, size=1.0, matrix=plek @ Matrix.Diagonal((*aanzet, 1.0)))
+                bij = aanzet[0] * aanzet[1] * aanzet[2]
+            else:
+                bmesh.ops.create_cone(bm, cap_ends=True, segments=24, radius1=20.0, radius2=20.0, depth=120.0, matrix=plek)
+                bij = math.pi * 20.0 ** 2 * 120.0
+            ob = modellen._object("Hollow box", bm)
+            modellen.actief(ob)
+            bpy.ops.split_joints.split_to_fit()
+            wand = 180.0 * 170.0 * 240.0 - 164.0 * 154.0 * 224.0
+            samen = sum(dicht(o)[2] for o in stukken())
+            stap(f"holle doos met {naam} door de wand: hol, compleet en groen", len(stukken()) > 1
+                 and 0.97 * wand < samen < 1.02 * (wand + bij) and all(o["sj_status"] == "groen" for o in stukken()),
+                 f"{samen / 1000:.0f} cm3, wand {wand / 1000:.0f}, {[(o['sj_stuk'], o['sj_status']) for o in stukken()]}")
+
         # keuring 25 dec: figures from many loose shapes took minutes with Exact (4.2) and lost their detail
         for zaad in (11, 12, 15):
             s = modellen.mm_scene()

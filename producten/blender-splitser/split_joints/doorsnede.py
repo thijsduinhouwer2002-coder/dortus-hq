@@ -89,6 +89,35 @@ def klaring(us, vs, binnen):
     return uit
 
 
+def klaring_1121(us, vs, binnen):
+    """The same distances, worked out point by point as in 1.1.21 (slower). The last digits differ, and those decide
+    between two equally good spots for a number. For models that must come out exactly as in 1.1.21 (huid.py)."""
+    nv, nu = binnen.shape
+    hu = (us[1] - us[0]) if nu > 1 else 1.0
+    hv = (vs[1] - vs[0]) if nv > 1 else 1.0
+    pad = np.zeros((nv + 2, nu + 2), dtype=bool)
+    pad[1:-1, 1:-1] = binnen
+    buur = np.zeros_like(pad)
+    buur[1:, :] |= pad[:-1, :]
+    buur[:-1, :] |= pad[1:, :]
+    buur[:, 1:] |= pad[:, :-1]
+    buur[:, :-1] |= pad[:, 1:]
+    ri, rj = np.nonzero(buur & ~pad)  # outside points next to an inside point
+    uit = np.zeros((nv, nu))
+    bi, bj = np.nonzero(binnen)
+    if len(bi) == 0 or len(ri) == 0:
+        return uit
+    ru, rv = us[0] + (rj - 1) * hu, vs[0] + (ri - 1) * hv
+    pu, pv = us[bj], vs[bi]
+    beste = np.empty(len(bi))
+    for s in range(0, len(bi), 4096):
+        du = pu[s:s + 4096, None] - ru[None, :]
+        dv = pv[s:s + 4096, None] - rv[None, :]
+        beste[s:s + 4096] = np.sqrt((du * du + dv * dv).min(axis=1))
+    uit[bi, bj] = np.maximum(beste - 0.5 * max(hu, hv), 0.0)
+    return uit
+
+
 def samen(n, a, b):
     """Component label per node (the lowest node number in it) for the links a-b."""
     lab = np.arange(n)

@@ -171,7 +171,7 @@ def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan, 
                 if not binnen.any():
                     continue
                 # the cell edges inside the plane are cut faces too: keep the pins away from them
-                kl_vlak = doorsnede.klaring(us, vs, binnen)
+                kl_vlak = (doorsnede.klaring_1121 if opties.get("als_1121") else doorsnede.klaring)(us, vs, binnen)
                 dik = min(c - mn_p[as_], mx_q[as_] - c)
 
                 def punt3(u_, v_):
@@ -227,7 +227,7 @@ def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan, 
                                 meldingen.append(vt("{}: piece only {:.1f} mm thick here, {} needs {:.1f} mm. Glue this joint", naam, dik, wat, diepte + opties['wand']))
                             else:
                                 meldingen.append(vt("{}: {}", naam, eil['melding']))
-                        if label_aan and eil["label"]:
+                        if label_aan and eil["label"] and not opties.get("als_1121"):
                             lu, lv, lh, ld = eil["label"]
                             r3 = [0.0, 0.0, 0.0]
                             r3[ua], r3[va] = ld or (1.0, 0.0)

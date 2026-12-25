@@ -5,6 +5,7 @@ from . import plan, verbind_3d
 
 W_LEEG = 1.0      # a cut face between two cells without any connector, as bad as one loose chunk
 W_ENKEL = 0.15    # one connector where the face is big enough for two or more
+MAX_VLAKKEN = 800  # cut faces to try in one plan; a model with 40 parts asked for 4,700 and took minutes
 KLEIN_MM2 = 20.0  # a face this small never holds a connector, and hardly holds glue
 
 
@@ -14,6 +15,7 @@ class Verbindt:
         self.lo, self.hi = tuple(punten.min(axis=0)), tuple(punten.max(axis=0))
         self.pl = verbind_3d.Plaatser(punten, tri, opties)
         self.bekend = {}
+        self.geteld = 0  # cut faces tried so far
 
     def vlak(self, grenzen, as_, t):
         """[(area in mm2, connectors)] per face on cut t (1..) of this axis."""
@@ -27,11 +29,15 @@ class Verbindt:
             verbind_3d.plan_alles(self.punten, self.tri, cellen, {k: i + 1 for i, k in enumerate(cellen)}, vol, self.opties,
                                   False, alleen=(as_, t), pl=self.pl, telling=telling)
             self.bekend[s] = telling
+            self.geteld += len(telling)
         return self.bekend[s]
 
     def prijs(self, grenzen, genoeg=float("inf")):
         """What the cuts cost in connectors that do not fit. grenzen: per axis the sorted cut positions. Stops as
-        soon as the price reaches genoeg: then this choice has lost already."""
+        soon as the price reaches genoeg: then this choice has lost already. After MAX_VLAKKEN faces every new choice
+        loses, so the cuts stay at the best places found so far."""
+        if genoeg < float("inf") and self.geteld > MAX_VLAKKEN:
+            return genoeg
         som = 0.0
         for as_ in range(3):
             for t in range(1, len(grenzen[as_]) + 1):
