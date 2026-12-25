@@ -171,6 +171,13 @@ def schenen_vast(context, arm, ob):
         bpy.data.meshes.remove(me)
 
 
+def _cursor():
+    """De 3D-cursor op de echte plek, ook als het deel in beeld verschoven staat (gewricht.NAAR_ECHT)."""
+    from .. import gewricht
+    plek = bpy.context.scene.cursor.location
+    return plek if gewricht.NAAR_ECHT[0] is None else gewricht.NAAR_ECHT[0] @ plek
+
+
 def _bewust(cursor, frame, vlak_z, benen):
     """True als de 3D-cursor midden tussen de benen staat: dan wil de gebruiker door allebei (een jurk). Gemeten waar de
     benen door het snijvlak gaan: in looppas ligt een dij anders dicht bij het midden van de onderbenen."""
@@ -193,7 +200,7 @@ def bewaak(bereid):
         ob = bpy.context.view_layer.objects.active
         arm = arm_van(ob) if ob is not None else None
         benen = been_punten(arm) if arm is not None else None
-        if benen is None or (LICHAAMSDEEL[0] is None and _bewust(bpy.context.scene.cursor.location, frame, vlak_z, benen)):
+        if benen is None or (LICHAAMSDEEL[0] is None and _bewust(_cursor(), frame, vlak_z, benen)):
             return ok, melding
         vast = samen(werk.data, frame, vlak_z, benen)
         if vast == "BEEN":

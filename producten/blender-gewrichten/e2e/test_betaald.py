@@ -22,6 +22,7 @@ import toetsen_maat_leesbaar  # noqa: E402
 import toetsen_schaal_rig  # noqa: E402
 import toetsen_kogel_midden  # noqa: E402
 import toetsen_knie_eind  # noqa: E402
+import toetsen_pro_in_beeld  # noqa: E402
 import toetsen_elleboog_lijf  # noqa: E402
 import toetsen_mixamo_stap2  # noqa: E402
 import toetsen_pro_verschoven  # noqa: E402
@@ -87,6 +88,11 @@ def main():
     except Exception:
         traceback.print_exc()
         stap("toetsen knie deel B het eind liepen zonder fout", False)
+    try:
+        toetsen_pro_in_beeld.toets(stap, eigen)  # 1.2.31: tweede gewricht op een deel dat in beeld verschoven staat
+    except Exception:
+        traceback.print_exc()
+        stap("toetsen tweede gewricht in beeld liepen zonder fout", False)
     try:
         toetsen_elleboog_lijf.toets(stap, eigen)  # 1.2.12 (Beeldmaker 29 nov): Elbow haalt niets ver weg (hoofd Knight)
     except Exception:
