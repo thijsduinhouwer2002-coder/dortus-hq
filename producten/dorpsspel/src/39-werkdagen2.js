@@ -211,9 +211,53 @@ D.BOEK.vrij = {
   weet: {
     plein: { bol: 'Bol: iets groots en rozes.', truus: 'Truus: een grote rug. Meer zag ze niet.', bolzwijgt: 'Bol zag nog iets. Dat vertelt hij alleen aan Truus.' },
     kippen: { kaat: 'Kaat denkt dat ik het was.', bol: 'Bol: er liep een kip onder de taarttafel.', mina: 'Mina: kip Gerda zat bij haar op schoot, op het feest.', prul: 'Prul: er liep een kip over het podium.', truus: 'Truus: Kaat had de grendel van het hok bij zich.', sjaan: 'Sjaan: Kaat kwam te laat, met stro op haar jurk.', hok: 'Het mandje van Kaat staat nog vol eieren in het hok.',
-    opgelost: 'Het hok stond al open voor het misging. Kaat was er als laatste.', verteld: 'Kaat liet het hok zelf open. Ze gaf het toe.' },
+    opgelost: 'Volgens mij kan ik Kaat nu uitleggen hoe het zat.', verteld: 'Kaat liet het hok zelf open. Ze gaf het toe.' },
     kaars: { kaat: 'Kaat: misschien van Mina. Ik mag er niet over beginnen.' }
   },
   hulp: { truus: 'Truus maakt haken. In de smederij.', kaat: 'Kaat mist drie kippen. Bij haar huis, links van het plein.', bol: 'Bol bakt koeken. In de bakkerij.' }
 };
 D.DOEL.vrij = { groot: ['Zoek uit wie er op het plein stond.', 'Nog {n} dagen.'] };
+// DE ONTKNOPING VAN HET KIPPENRAADSEL, 25 december. Vervangt D.GESPREK.vrij.kaathok. Laden na vrij.js. Ook het voorbeeld voor latere raadsels.
+// Thijs speelde v16: het werd voorgezegd, en je hoorde niet waar Gloop het op baseerde. Nu zegt de speler het zelf, met wat hij gehoord heeft.
+//
+// ZO WERKT HET
+// 1. Kaat stelt een vraag. In beeld komen de aanwijzingen die je al hebt, als knoppen: `knop`. Hooguit vier, en minstens één die klopt. Laat ze steeds op een andere plek staan.
+// 2. Kies je er een, dan zegt Gloop `zeg`. Dus altijd eerst wie het zag en wat.
+// 3. Klopt hij bij deze vraag (`past`), dan antwoordt Kaat met `goed`. Daarna komt `dus`, de conclusie in één gewone zin, en de volgende vraag.
+// 4. Klopt hij niet, dan antwoordt Kaat met `fout`. Die knop verdwijnt en de vraag blijft staan. Geen straf, geen teller.
+// 5. `later` staat er altijd bij. Dan stopt het gesprek en kun je terugkomen, je houdt wat je al bewezen hebt.
+// Start als je minstens één aanwijzing 'wanneer' en één 'wie' hebt. Elke combinatie klopt, en je hoeft er maar één van elk te kennen.
+D.ONTKNOPING = {
+  kippen: {
+    begin: [['kaat', 'Heb je mijn hok nou opengezet of niet?'], ['gloop', 'Nee. En ik denk dat ik dat kan bewijzen.']],
+    vragen: [
+      { id: 'wanneer', vraag: ['kaat', 'Vannacht ging het plein kapot, en vanochtend stond mijn hok open. Dan was jij het toch?'],
+        dus: [['gloop', 'Dus je kippen liepen al los toen het plein nog heel was.'], ['kaat', 'En toen zat jij nog aan de taart. Goed, dan was jij het niet.']] },
+      { id: 'wie', vraag: ['kaat', 'Maar iemand heeft dat hok open laten staan. Wie dan?'],
+        dus: [['gloop', 'Jij was als laatste bij het hok. Je had haast, en toen ben je vergeten het dicht te doen.']] } // lang stil. Ze kijkt naar het hok, en dan naar jou
+    ],
+    aanwijzing: {
+      // wanneer
+      bol: { past: 'wanneer', knop: 'Bol zag een kip bij de taart', zeg: 'Bol zag op het feest een kip onder de taarttafel. Het plein was toen nog heel.', goed: 'Op het feest? Toen al?' },
+      mina: { past: 'wanneer', knop: 'Mina had Gerda op schoot', zeg: 'Gerda zat op het feest bij Mina op schoot. Iedereen danste nog.', goed: 'Je hebt dus met Mina gepraat. Daar hebben we het nog over.' },
+      prul: { past: 'wanneer', knop: 'Prul had een kip op het podium', zeg: 'Er liep een kip over het podium, toen Prul zijn toespraak hield.', goed: 'O, daarom moest iedereen zo lachen. Ik dacht om Prul.' },
+      // wie
+      sjaan: { past: 'wie', knop: 'Sjaan zag stro op je jurk', zeg: 'Sjaan zag dat je te laat op het feest kwam, met stro op je jurk.', goed: 'Dat was van het kippenhok. Ik had nog snel de eieren gehaald.' },
+      truus: { past: 'wie', knop: 'Truus zag de grendel in je hand', zeg: 'Truus zag dat je op het feest de grendel van het hok in je hand had.', goed: 'De grendel? Die ligt bij mij op de keukentafel. O.' },
+      hok: { past: 'wie', knop: 'Je mandje staat nog in het hok', zeg: 'Je mandje staat nog in het hok. Er zitten eieren in.', goed: 'Dat mandje zocht ik al de hele ochtend.' },
+      // hoort bij het andere raadsel. Mag ertussen staan als je hem al hebt
+      rug: { knop: 'Truus zag een grote rug', zeg: 'Truus zag vannacht een grote rug op het plein.', fout: 'Ik heb het over mijn kippen, Gloop. Die hebben kleine ruggen.' },
+      kaars: { knop: 'Er stond een kaars bij de grot', zeg: 'Er stond een kaars bij de grot.', fout: 'Dat weet ik. Maar mijn kippen steken geen kaarsen aan.' }
+    },
+    // een goede aanwijzing bij de verkeerde vraag
+    fout: { wanneer: 'Dat kan wel. Maar dan weet ik nog niet wanneer dat hok openging.', wie: 'Dat geloof ik nu wel. Maar een kip doet zelf geen deur open.' },
+    later: ['Ik kom nog terug.', 'gloop', 'Ik kom straks nog terug.', 'Doe dat. Ik ga nergens heen, ik mis nog kippen.', 'Doe dat. Ik ga nergens heen.'], // knop, wie, zin, Kaat als de kippen nog weg zijn, Kaat als ze terug zijn
+    slot: [
+      ['kaat', 'Ja. Ik heb het zelf open laten staan.'],
+      ['kaat', 'En toen gaf ik jou de schuld, want dat was makkelijker.', [
+        ['Dat kan iedereen gebeuren.', 1, 'Mij gebeurt dat nooit. Ik doe altijd alles op slot.', 'hok.iedereen'],
+        ['Dat was niet eerlijk.', 1, 'Nee, dat was het ook niet. Sorry.', 'hok.eerlijk'],
+        ['Dank je dat je het zegt.', 1, 'Vertel het maar aan niemand. Dat doe ik zelf wel.', 'hok.dank']]],
+      ['kaat', 'Over de kippen had ik het mis. Maar op het plein heb ik je echt gezien, Gloop.']]
+  }
+};
