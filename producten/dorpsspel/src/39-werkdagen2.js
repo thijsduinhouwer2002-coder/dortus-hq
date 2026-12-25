@@ -48,7 +48,7 @@ Object.assign(D.GESPREK.w1, {
     bolklaar: [['bol', 'Dank je. Dat had ik in mijn eentje niet gekund.']],
 
     // Bij haar kar. Ze telt met haar vinger. Mina staat aan de andere kant van het plein
-    kaat: [['kaat', 'Er lagen veertien pompoenen op deze kar. Ik tel er elf.'], ['gloop', 'Zal ik de andere drie zoeken?'], ['kaat', 'Graag. Je mag ze inslikken, als je ze maar niet opeet.']],
+    kaat: [['kaat', 'Er lagen veertien pompoenen op deze kar. Ik tel er elf.'], ['gloop', 'Zal ik de andere drie zoeken? Ze passen wel in mijn buik.'], ['kaat', 'Graag. De storm heeft ze door het hele dorp geblazen. Als je ze maar niet verteert.']],
     // drie pompoenen inslikken en in de kar leggen, ze liggen vlakbij en je ziet ze alle drie
     kaatklaar: [
       ['kaat', 'Ja, dat zijn ze alle veertien. Wel een beetje nat.'], // ze loopt niet weg
@@ -58,7 +58,7 @@ Object.assign(D.GESPREK.w1, {
         ['Wat kan ik doen?', 1, 'Blijf even uit de buurt van Mina, tot ik weet wat ik van je moet denken.', 'kaat.doen']]]],
 
     // Onder de boom, met haar rug naar je toe. Haar lampion hangt te hoog
-    mina: [['mina', 'Ik mag niet met jou praten. Dus ik praat met mijn lampion.'], ['gloop', 'Wat zegt hij?'], ['mina', 'Dat hij vastzit in de boom, en dat jij er best tegenaan kunt lopen.']],
+    mina: [['mina', 'Ik mag niet met jou praten. Dus ik praat met mijn lampion.'], ['gloop', 'Waar is hij dan?'], ['mina', 'Over de vijver gewaaid, het riet in. Hij zegt dat hij niet kan zwemmen, en dat jij hem moet halen.']],
     // tegen de boom duwen, de lampion valt in haar handen
     minaklaar: [
       ['mina', 'Hebbes.'], // ze kijkt of Kaat kijkt, en praat zachter
@@ -68,7 +68,7 @@ Object.assign(D.GESPREK.w1, {
         ['Vraag je dat aan je lampion?', 1, 'Nee, nu even aan jou. Maar niet doorvertellen.', 'mina.lampion']]]], // daarna ballonnen: lampion
 
     // Bij de stoelen van de herberg. Ze houdt een losse poot vast
-    sjaan: [['sjaan', 'Herken je deze kruk nog?'], ['gloop', 'Daar zit ik altijd op, bij jou in de herberg.'], ['sjaan', 'Nu even niet. De poot is eraf. Krijg jij die er weer aan geplakt?']],
+    sjaan: [['sjaan', 'Herken je deze kruk nog?'], ['gloop', 'Daar zit ik altijd op, bij jou in de herberg.'], ['sjaan', 'Nu even niet. De storm heeft een poot weggeblazen, naar het plein. Kun jij hem zoeken en er weer aan plakken?']],
     // plakken. De kruk staat scheef. Dat blijft hij, het hele spel (nacht 1: "Hij is krom.")
     sjaanklaar: [
       ['sjaan', 'Hij staat wel scheef. Maar wie zit er bij mij na tien uur nog recht?'],

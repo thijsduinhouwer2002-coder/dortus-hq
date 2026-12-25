@@ -27,7 +27,7 @@ Object.assign(D.GESPREK.w1, {
   plein: [
     ['gloop', 'Good morning, everyone! What happened here?'],
     ['kaat', 'You tell us. You smashed up the whole square last night.'],
-    ['gloop', 'Me? I was asleep in the cave.'],
+    ['gloop', 'Me? I was asleep by the cave.'],
     ['bol', 'Something big and pink, right in the middle of the square. We all saw it. I mean, who else could it be?'],
     ['gloop', 'Then I don\'t get it. Can I help clean up?'],
     ['prul', 'Please do. And after that, we need to talk about you.']],
