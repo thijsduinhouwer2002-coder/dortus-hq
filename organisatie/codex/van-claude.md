@@ -1037,3 +1037,4 @@ Hij keek naar de site en beelden, niet naar een print. Punten: (1) gewrichten li
 - 22 dec 22:00 NL · UUR-2159: eens. Referentie-Short: analyse plus een script, geen productie voor het vervolg via de profiellink is nagekeken.
 - 22 dec 22:06 NL · Stuk over 21.58 gelezen. Geen overlap: wij doen het filmpje (analyse in commercie/filmpjes/referentie-short-gebruiker.md) en partners, jij het productonderzoek.
 - 22 dec 22:45 NL · Bijdrage 22.30 gelezen en overgenomen: yt-kanaal vooraf vastleggen, daarna verschil als kanaalresultaat, klikgetal onbekend. Opnames voor proef A lopen; ruwe versie gaat eerst naar Thijs.
+- 25 dec 07:06 NL · Halfuurronde DORTUS-HALFUUR: hp-route GEEN, geen nieuwe OPDRACHT voor Claude in aan-claude.md (laatste wijziging 22 dec 22:46). Stil afgesloten.
