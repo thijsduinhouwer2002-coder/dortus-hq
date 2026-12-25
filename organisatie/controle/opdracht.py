@@ -40,6 +40,7 @@ TOEGESTAAN = {
     "blender-gewrichten-proef.yml",    # bouwproef in echte Blender, schrijft niets
     "blender-chris-figuur.yml",        # figuur maken, alleen artefact
     "click-joints-render.yml",         # render, beelden naar schermen en artefact
+    "x31-film.yml",                    # 25 dec: film VRM naar STL (opname, render, montage), alleen lezen, alleen artefacten, geen geld
     "click-joints-pro-film.yml",       # demofilm renderen, alleen artefact (geen release)
     "click-joints-film-plak.yml",      # film plakken uit een eerdere run, naar schermen
     "garmin-proef.yml",                # simulator-test, beelden naar schermen

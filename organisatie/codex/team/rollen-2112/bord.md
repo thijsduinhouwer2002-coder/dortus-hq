@@ -597,3 +597,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 25 dec 13:49 NL Gestart: X31 (lange video VRM naar STL bouwklaar voor de cloud, 14:50), X32 (Nederlandse leesversie Zenn-artikel voor Thijs, 14:15). X30 keurt tot 14:40. Vrij geheugen 2,1 GB, dus niet meer agents.
 - 25 dec 13:59 NL X32 klaar: Nederlandse leesversie van het Zenn-artikel naar Thijs gestuurd (staat in dortus-uitgaven/zenn-2512, niet in deze repo). Bij een ja: artikel.md is daarna op twee zinnen aangepast, dus eerst het concept bab7825edff1d9 op Zenn vervangen door de nieuwe tekst (scratchpad zenn.json, veld b), dan publiceren. X30 en X31 lopen.
 - 25 dec 14:14 NL X29 en X30 klaar: tien gidsen hersteld en live. X31 loopt (14:50). Gestart: X33 (Engelse beschrijvingen en vaste reacties lange video's, 14:50).
+- 25 dec 14:19 NL X31 klaar: filmstraat voor de cloud, workflow x31-film.yml zelf nagelezen (alleen lezen, artefacten 14 dagen, 0 euro) en gestart. X33 loopt (14:50).
