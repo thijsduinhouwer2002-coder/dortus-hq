@@ -101,21 +101,21 @@ D.INTRO = { thuis: 'Acht jaar woont hij hier nu.', leuk: 'Ze zijn aan hem gewend
     ...LAMPEN.map((l, i) => [23.4 + i * .19 + (i === LAMPEN.length - 1 ? .12 : 0), () => { plein.uit = [l, 0]; fx('lampuit', .7, (l.x - 560) / 400); }]),
     [24.72, () => { plein.zwart = 1; S.tijd = 720; S.nep = { x: 560, y: 452 }; KRING.forEach(q => zet(...q)); }],
     // de eerste bliksem: iets groots, op de rug, en zes mensen die niets doen
-    [25, () => { plein.flits = 1; plein.duur = 1.15; schok = .7; fx('donder', 1); beeld(1.9, 560, 428, 564, 427, 1.4, 2); }],
+    [25, () => { plein.flits = 1; plein.duur = 2.7; schok = .7; fx('donder', 1); beeld(1.9, 560, 428, 564, 427, 2.9, 2.05); }],
     // op datzelfde moment, in de grot: de bliksem valt door de ingang, en hij slaapt erdoorheen
-    [26.2, () => { ik.oog = 1; grot = { x: 342, y: 218, r: 'onder', links: false, zak: 1, zit: 1, kaars: .5, slaapt: 1.1, flits: 1 }; beeld(2.1, 326, 246, 328, 236, 1.3); fx('donder', .4, -.3); fx('filmsnurk', 1.1); }],
+    [27.8, () => { ik.oog = 1; grot = { x: 342, y: 218, r: 'onder', links: false, zak: 1, zit: 1, kaars: .5, slaapt: 1.1, flits: 1 }; beeld(2.1, 326, 246, 328, 236, 1.3); fx('donder', .4, -.3); fx('filmsnurk', 1.1); }],
     // terug op het plein. In het donker schuift het naar de kraam
-    [27.5, () => { grot = null; ik.oog = null; plein.flits = .4; plein.schuif = 0; beeld(2, 564, 427, 596, 428, .9); }],
-    [27.8, () => { plein.val = 0; fx('plankleg', 1, .3); }],
-    [28.28, () => { schok = .55; fx('puin', 1, .3); }],
+    [29.1, () => { grot = null; ik.oog = null; plein.flits = .4; plein.schuif = 0; beeld(2, 564, 427, 596, 428, .9); }],
+    [29.4, () => { plein.val = 0; fx('plankleg', 1, .3); }],
+    [29.88, () => { schok = .55; fx('puin', 1, .3); }],
     // de tweede bliksem: kapot, en niemand meer
-    [28.65, () => { S.nep = null; KRING.forEach(q => { wie[q[0]].binnen = true; }); dorp(true); plein.leeg = 1; plein.flits = 1; plein.duur = .5; schok = .4; fx('donder', .6, -.2); beeld(2, 590, 426, 584, 425, .5); }],
-    [29.05, () => { doof = 4; }],
+    [30.25, () => { S.nep = null; KRING.forEach(q => { wie[q[0]].binnen = true; }); dorp(true); plein.leeg = 1; plein.flits = 1; plein.duur = .5; schok = .4; fx('donder', .6, -.2); beeld(2, 590, 426, 584, 425, .5); }],
+    [30.65, () => { doof = 4; }],
     // en Gloop? Zelfde plek, zelfde kaars, bijna op. Hier stopt de film, en hier wordt de speler wakker
-    [29.2, () => { plein = null; S.tijd = 1400; donker = 1; doof = -2.4; ik.oog = 1; grot = { x: 342, y: 218, r: 'onder', links: false, zak: 1, zit: 1, kaars: .13, slaapt: 0 }; beeld(3, 333, 205, 326, 200, 3.4); G('omgeving', 'hol'); }], [29.5, () => fx('filmsnurk', 1.1)], [31, () => fx('filmsnurk', 1)],
-    [31.7, () => { grot.uit = .001; }],
-    [32.7, () => { doof = 1.1; G('omgeving', null); }],
-    [33.4, () => klaar()]];
+    [30.8, () => { plein = null; S.tijd = 1400; donker = 1; doof = -2.4; ik.oog = 1; grot = { x: 342, y: 218, r: 'onder', links: false, zak: 1, zit: 1, kaars: .13, slaapt: 0 }; beeld(3, 333, 205, 326, 200, 3.4); G('omgeving', 'hol'); }], [31.1, () => fx('filmsnurk', 1.1)], [32.6, () => fx('filmsnurk', 1)],
+    [33.3, () => { grot.uit = .001; }],
+    [34.3, () => { doof = 1.1; G('omgeving', null); }],
+    [35, () => klaar()]];
 
   const stap = dt => { t += dt; ik.f += dt * (ik.loopt ? 9 : 3); hond.f += dt * 2; ik.bol = Math.max(0, ik.bol - dt * 3); while (stappen.length && t >= stappen[0][0]) { stappen.shift()[1](); if (S.fase !== 'film') return; }
     if (cam) { cam[5] = Math.min(1, cam[5] + dt / cam[4]); const u = cam[5], q = u * u * (3 - 2 * u); zoom = cam[6] + (cam[7] - cam[6]) * q; const b = schok * schok * 5; schok = Math.max(0, schok - dt * 2.2); S.cam = [cam[0] + (cam[2] - cam[0]) * q + Math.sin(t * 71) * b, cam[1] + (cam[3] - cam[1]) * q + Math.sin(t * 93) * b]; }

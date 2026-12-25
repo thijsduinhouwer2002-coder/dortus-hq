@@ -104,7 +104,7 @@
       if (q.kaat) { if (natkaat <= 0) { natkaat = 5; W2().natspuit = (W2().natspuit || 0) + 1; wie.kaat.wacht = 3; M.kijk(wie.kaat, ik.x - wie.kaat.x, ik.y - wie.kaat.y); klank.praat('kaat'); roep(wie.kaat, D.LOS.w2.natgespoten[1], 3.4); } spat(2, () => ({ x: q.x + rnd(-5, 5), y: q.y, vx: rnd(-50, 50), vy: rnd(-80, -20), g: 240, l: .5 })); return; }
       if (q.i !== undefined) giet(q.i, dt * 3.2); } }; let klater = 0;
   const giet = (i, n) => { const w = W2(), was = w.nat[i]; w.nat[i] = Math.min(1, was + n); if (was < 1 && w.nat[i] >= 1) { klank.kies?.(); dg.kool[i].veer = .5; const x = KX(i % 8), y = RIJ[i >> 3]; spat(6, () => ({ x: x + rnd(-6, 6), y: y - 8, vx: rnd(-30, 30), vy: rnd(-60, -30), g: 220, l: .5, k: '#ffffff', s: 1 })); } }; E.giet = giet;
-  E.spuit = b => W2().water > 0 && S.oord === 'akkers' ? { id: 'w2water', t: 'spuiten', l: 'spuiten', f: () => { straal = .32; ik.bol = Math.max(ik.bol, .4); klater = 0; } } : null;
+  E.spuit = b => W2().water > 0 && S.oord === 'akkers' ? { id: 'w2water', t: 'spuiten', l: 'vasthouden: spuiten', f: () => { straal = .32; ik.bol = Math.max(ik.bol, .4); klater = 0; } } : null;
   E.drinkkans = k => { if (S.stap === 'w2kolen' && /^(start|voor)$/.test(W2().f)) return; if (W2().water < VOL - .5) k({ x: PUT[0], y: PUT[1], kamer: 'akkers', hoog: 46 }, 62, 'drinken', drink, 46); };
   E.kooldoel = () => { const w = W2(), r = E.rij(); if (r < 0) return null; if (w.water < .3) return [PUT[0], PUT[1] - 52, 'akkers']; let b = null; for (let i = r * 8; i < r * 8 + 8; i++) if (w.nat[i] < 1 && (!b || ver(KX(i % 8), RIJ[r], ik.x, ik.y) < ver(b[0], b[1], ik.x, ik.y))) b = [KX(i % 8), RIJ[r]]; return [b[0], b[1] + 1, 'akkers']; };
 

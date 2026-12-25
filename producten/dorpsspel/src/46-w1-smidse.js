@@ -17,7 +17,7 @@
   const klinkt = (n, volume = 1, toon = 1) => { try { window.Geluid?.speel?.(n, { volume, toon, ruimte: S.kamer ? 'kamer' : 'dorp' }); } catch (e) { /* geluid mag ontbreken */ } };
 
   // ---- de grote beelden starten, en opnieuw oppakken na het laden
-  let loopt = null; const ZIN = { vuur: () => G.vuur, roet: () => [D.LOS.w1.roet], vuurklaar: () => G.vuurklaar, haak1: () => G.haak1, vader: () => G.vader, waarom: () => G.waarom, waarom2: () => G.waarom2, hamerweg: () => G.hamerweg, zakt: () => [['truus', 'Hij moet plakken.']], valt: () => [D.LOS.w1.kraamzakt] };
+  let loopt = null; const ZIN = { vuur: () => G.vuur, roet: () => [D.LOS.w1.roet], vuurklaar: () => G.vuurklaar, haak1: () => G.haak1, vader: () => G.vader, waarom: () => G.waarom, waarom2: () => G.waarom2, hamerweg: () => G.hamerweg, onder: () => [['truus', 'Onder ook.']], zakt: () => [['truus', 'Hij moet plakken.']], valt: () => [D.LOS.w1.kraamzakt] };
   const tussen = stuk => praat(ZIN[stuk](), () => D.werk.verder()), KLAAR = {
     blazen: () => zwartheen(() => { ga('rust'); D.meteen('truus', ...op(150, 56), 'boven', false, 'smidse'); D.zet('truus', ...op(180, 44), 'boven'); const p = VUUR(); Object.assign(ik, { x: p.x, y: p.y + 8, r: 'boven' }); }),
     houden: () => zwartheen(() => { ga('mee'); naar('w1paal'); M.naarBuiten(740, 368); D.meteen('truus', 716, 384, 'rechts', true, null); }),
@@ -30,7 +30,7 @@
   const binnen = () => { if (S.kamer === 'smidse') return true; if (!S.zwart) { S.kamer = S.oord = null; M.kamerIn('smidse'); D.meteen('truus', ...op(150, 56), 'onder', false, 'smidse'); } return false; };
   // wie bezig is kijkt even op; de rest van het dorp praat gewoon
   let opT = 0; const druk = m => { if (D.hoortNu()?.wie?.includes(m.id)) return true; if (m.id !== 'truus' && m.id !== 'prul') return false; if (!(S.t < opT && opT - S.t < 4)) { opT = S.t + 3; roep(m, '...', 1.3); } return true; };
-  const zetplek = (k, p, t, l, f) => k(p, 34, t, f, 40, l);
+  const zetplek = (k, p, t, l, f) => k(p, 48, t, f, 40, l);
   // eend: je mag hem wel goedemorgen zeggen, maar oppakken gaat alleen bij de lantaarn
   const alleen = (...wat) => d => !wat.includes(d.id) && !(d.id === 'eend' && d.dg !== S.dag);
   T.w1vuur = { nietpakken: true, doel: d => { const f = W().f; if (f === 'in' || f === 'rust') return D.LEEG; if (werkt()) { const q = werkt(); return ['doe', 'in', 'uit', 'na', 'roet'].includes(q.fase) && q.n < 3 ? d('w1vuur', null, `${q.n} van 3`) : D.LEEG; } const p = VUUR(); return d('w1vuur', [p.x, p.y - 62]); },
@@ -49,8 +49,8 @@
   // ze hangt de haak op: even reiken, tik, en dan zit hij
   const ophang = (nr, dan) => { const s = W(), t = s.t; if (t > .5 && !s['h' + nr]) { s['h' + nr] = 1; klinkt('klop', .6, 1.6); klinkt('smidslag', .3, 1.7); stof(PALEN[nr - 1].x, PALEN[nr - 1].y - 26); } if (t > 1.5) dan(); };
   const naast = p => zoekVrij(p.x + 24, p.y + 8);
-  const kaarten = () => { if (tel('lantaarn')) D.kaart('neerzetten', 'Q', 'neerzetten wat in je buik zit', () => !tel('lantaarn')); };
-  T.w1paal = { nietpakken: alleen('lantaarn'), doel: d => { const f = W().f; if (f === 'mee' || f === 'in') return [...D.DOEL.w1.mee, boven(wie.truus, 44), undefined, 'w1mee']; if (f !== 'haal') return D.LEEG; const n = '1 van 2'; if (tel('lantaarn')) return d('w1paal', [PALEN[0].x, PALEN[0].y - 48], n); const l = vrijlamp() || lampen()[0]; return d('w1paal', l && [l.x, l.y - 26], n); },
+  const kaarten = () => { if (tel('lantaarn') && !bijpaal()) D.kaart('neerzetten', 'Q', 'neerzetten wat in je buik zit', () => !tel('lantaarn') || !!bijpaal()); };
+  T.w1paal = { nietpakken: alleen('lantaarn'), doel: d => { const f = W().f; if (f === 'mee' || f === 'in') return [D.DOEL.w1.mee[0], 'Ze gaat de haken ophangen.', boven(wie.truus, 44), undefined, 'w1mee']; if (f !== 'haal') return D.LEEG; const n = '1 van 2'; if (tel('lantaarn')) return d('w1paal', [PALEN[0].x, PALEN[0].y - 48], n); const l = vrijlamp() || lampen()[0]; return d('w1paal', l && [l.x, l.y - 26], n); },
     spreek: druk, kansen: lampkans, spuug: lampspuug,
     tik: dt => { const s = W(); s.t += dt; zorg(); if (s.f === 'in') ga('mee'); if (s.f === 'mee') { if (!D.meeloopt()) D.loopmee('truus', [[688, 398, 'rechts', 1], [...naast(PALEN[0]), 'rechts', 1]], () => ga('hangt')); }
       else if (s.f === 'hangt') ophang(1, () => { const l = vrijlamp(); if (l) { S.blik = { x: l.x, y: l.y, t: 0 }; Object.assign(wie.truus, { wijst: 5, wx: l.x, wy: l.y }); kijk(wie.truus, l.x - wie.truus.x, l.y - wie.truus.y); } praat(G.paal, () => { ga('haal'); D.kaart('slikken', 'E', 'slikken: het gaat mee in je buik', () => tel('lantaarn') > 0); }); })

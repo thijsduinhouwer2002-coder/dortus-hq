@@ -54,7 +54,7 @@ D.sprong = D.sprong || {};
   T.w4goot = { voor: m => m.id === 'truus' && S.w4?.f === 'vraag',
     doel: () => { const q = Q(), n = STUK[q.f] && `${STUK[q.f]} van 3`, tip = (k, i = 1) => [DD.goot[0], D.DOEL[k][i]]; if (q.f === 'vraag') return bord(D.DOEL.gootvraag, hoofd(wie.truus)); if (!n) return D.LEEG;
       if (q.f === 'ton' || q.f === 'water') return bord(tip('ton'), q.f === 'water' || bij(w.ton.plek, 28) ? null : [w.ton.plek.x, w.ton.plek.y - 26], n); if (q.f === 'plank') { const l = losplank(); return bord([DD.goot[0], 'Er ligt vast nog ergens een plank.'], l && [l.x, l.y - 18], n); }
-      return bord(q.f === 'zet' ? DD.goot : q.f === 'houd3' ? [DD.goot[0], D.DOEL.w1.haak[1]] : [DD.goot[0], 'Vasthouden tot het droog is.'], bij(WERK, 30) ? null : [w.goot.x, w.goot.y - 26], n); },
+      return bord(q.f === 'zet' ? DD.goot : q.f === 'houd3' ? [DD.goot[0], 'Schuift hij opzij? A of D duwt hem terug.'] : [DD.goot[0], 'Vasthouden tot het droog is.'], bij(WERK, 30) ? null : [w.goot.x, w.goot.y - 26], n); },
     tik: dt => { const q = Q(); tikt(dt);
       if (q.f === 'eet') { if ((q.t -= dt) <= 0) fase('vraag'); return; }
       if (q.f === 'vraag') { if (q.riep) return; q.riep = 1; kijk(wie.truus, 1, 0); klank.praat('truus'); roep(wie.truus, 'Gloop.', 3); return; }

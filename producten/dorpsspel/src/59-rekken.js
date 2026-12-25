@@ -234,7 +234,7 @@
   const GR = 520, MAX = 112, KRACHT = 5.5, MIN = 26, STRAAL = 17;
   const PLEK = {
     smederij: { haak: [540, 160], van: 1, vloer: VL + 2, x0: 16, x1: 626, dak: 40, wie: [360, VL + 8], tint: [208, 184, 196], doel: ['Laat jezelf los', 'Rek naar links en laat los.'] },
-    bakkerij: { haak: [499, 132], van: 1, vloer: VL + 2, x0: 12, x1: 628, dak: 40, wie: [300, VL + 4], tint: [198, 180, 200], doel: ['Hang de lantaarn aan de haak', 'Rek naar achteren en laat los.'] },
+    bakkerij: { haak: [499, 132], van: 1, vloer: VL + 2, x0: 12, x1: 628, dak: 40, wie: [300, VL + 4], tint: [198, 180, 200], doel: ['Hang de lantaarn aan de haak', 'Rek schuin, naar links en omlaag. Laat dan los.'] },
     hok: { haak: [392, 124], van: 1, vloer: VL + 4, x0: 14, x1: 626, dak: 78, wie: [250, VL + 8], tint: [168, 150, 178], doel: ['Hang de lantaarn aan de haak', 'De haan zit op de haak. Hij schrikt pas als er iets langs vliegt.'] },
     steiger: { haak: [221, 82], van: -1, vloer: DEK - 4, x0: -60, x1: 700, dak: -400, wie: [556, 306], tint: [220, 192, 204], doel: ['Hang de lantaarn aan de haak', 'Let op de wind. Hij waait nooit lang even hard.'] } };
   let s = null, o = {}, blijft = false; const neer = {}, muis = { x: 0, y: 0, d: 0 };
@@ -275,7 +275,7 @@
     if (s.plek === 'hok' && s.vy > 0 && s.x > 492 && s.y > 262) { neerkomen(262, 1); s.hooi = 1; for (let i = 0; i < 26; i++) s.st.push({ x: s.x + (R(i, 5, 9) - .5) * 40, y: 262, vx: (R(i, 1, 29) - .5) * 220, vy: -40 - R(i, 2, 29) * 170, t: 0, d: 1.3, kl: 'hooi', g: 3 }); speel('hark', .7); if (!s.raak) { s.kiphoofd = 1; speel('kipschrik', .7); eens('hooi', LOS().hooi); } return; }
     if (s.y > q.vloer && s.vy > 0) neerkomen(q.vloer); };
   const plons = () => { s.fase = 'plons'; s.ft = 0; s.schok = 3; druppels(s.x, 324, 40, 1.4, 'water', 0, -80); speel('plons', 1, { pan: pan(s.x) }); s.ring = { x: s.x, t: 0 }; if (!s.raak) eens('plons', LOS().plons, 'joop'); s.pose = 'schrik'; s.poset = .8; };
-  const terug = (x, y) => { if (s.raak) { s.fase = 'klaar'; return; } if (s.fase !== 'terug') gemist(); s.fase = 'terug'; s.ft = 0; s.van = [x, y]; s.hooi = 0; s.inboot = 0; speel('plop', .4, { toon: 1.1 }); };
+  const terug = (x, y) => { if (s.raak) { s.fase = 'klaar'; return; } if (s.fase !== 'terug') gemist(); s.fase = 'terug'; s.ft = 0; s.hop = 0; s.van = [x, y]; s.hooi = 0; s.inboot = 0; speel('plop', .4, { toon: 1.1 }); };
 
   const stap = dt => { if (!s) return; s.t += dt; if (s.hap > 0) { s.hap -= dt; return; } s.ft += dt; s.poset -= dt; if (s.poset <= 0) s.pose = 'lamp'; if (s.ballon && (s.ballon.d -= dt) <= 0) s.ballon = null; s.schok *= Math.pow(.004, dt); s.wind = windnu(s.t);
     for (const p of s.st) { p.t += dt; const licht_ = p.kl === 'veer' || p.kl === 'hooi' || p.kl === 'wit'; p.vy += (licht_ ? 130 : 420) * dt; if (licht_) { p.vx *= Math.pow(.2, dt); p.vy = Math.min(p.vy, 38); } p.x += (p.vx + (p.kl === 'veer' ? Math.sin(p.t * 7) * 20 : 0)) * dt; p.y += p.vy * dt; } s.st = s.st.filter(p => p.t < p.d);
@@ -304,7 +304,7 @@
 
   // ================= tekenen
   let licht = null, lg = null;
-  const keten = (g, l, kl) => { const B_ = A.bal[kl]; for (let i = 0; i < 4; i++) for (const [x, y, r] of l) { const q = i === 0 ? r + 1.6 : i === 1 ? r : i === 2 ? r * .86 : r * .4; if (q < 1) continue; const [c, n] = B_[i][klem(Math.round(q), 1, 30)], d = i < 2 ? 0 : i === 2 ? r * .13 : r * .36; g.drawImage(c, Math.round(x - d * .8) - n, Math.round(y - d) - n); } };
+  const keten = (g, l, kl) => { const B_ = A.bal[kl]; for (let i = 0; i < 4; i++) for (const [x, y, r] of l) { const q = i === 0 ? r + 1.6 : i === 1 ? r : i === 2 ? r * .86 : r * .4; if (!(q >= 1)) continue; const [c, n] = B_[i][klem(Math.round(q), 1, 30)], d = i < 2 ? 0 : i === 2 ? r * .13 : r * .36; g.drawImage(c, Math.round(x - d * .8) - n, Math.round(y - d) - n); } };
   const ogen = (g, x, y, soort, kx = 0, ky = 0, uit = 7) => { x = Math.round(x); y = Math.round(y); for (const z of [-1, 1]) { const X = x + z * uit, c = soort === 'toe' ? A.toe : soort === 'kruis' ? A.kruis : soort === 'groot' ? A.groot : A.wit; g.drawImage(c, X - (c.width >> 1), y - (c.height >> 1)); if (soort === 'groot' || soort === 'open') { const p = soort === 'groot' ? A.pupklein : A.pup; g.drawImage(p, Math.round(X + kx * 2.4) - (p.width >> 1), Math.round(y + ky * 3) - (p.height >> 1)); } } };
   const mondje = (g, x, y, b, h) => { g.fillStyle = '#4c1048'; g.fillRect(Math.round(x - b / 2), Math.round(y), b, h); };
   // de lantaarn hangt aan een draadje slijm onder hem, en komt altijd net iets later aan
@@ -358,7 +358,7 @@
     if (!blijft) { hud(g, v); if (s.t - (muis.t ?? -9) < 3) { const x = muis.x | 0, y = muis.y | 0; for (let i = 0; i < 11; i++) { v('#1c0d22', x - 1, y - 1 + i, Math.min(i + 2, 12 - i / 2) , 2); } for (let i = 0; i < 8; i++) v('#fff8ec', x, y + i + 1, Math.min(i, 8), 1); } } g.restore(); };
   const KN = { x: 578, y: 8, b: 54, h: 20 };
   const hud = (g, v) => { const q = Q(), f = s.fase; if (s.ballon) { const [x, y] = s.ballon.wie === 'gloop' ? [s.x, s.y - 24] : s.plek === 'steiger' ? [566, 204] : [q.wie[0], q.wie[1] - 104]; PR.ballon(g, s.ballon.t, x, y); }
-    if (s.raak || f === 'tangen') return; const dt_ = q.doel, rek = f === 'rek'; { const t2 = s.plek === 'hok' && s.haan?.op !== 'haak' ? 'De haak is vrij. Rek naar achteren en laat los.' : dt_[1], t1 = s.riem ? 'Gooi de riem weg' : dt_[0], u2 = s.riem ? 'Hij ligt voor je, op het aambeeld.' : t2, b = Math.max(PR.breed(t1), PR.breed(u2)) + 16, X = s.plek === 'steiger' ? 262 : 6; v('rgba(28,13,34,.78)', X, 6, b, 36); PR.schrijf(g, t1, X + 8, 9, '#ffd772'); PR.schrijf(g, u2, X + 8, 24, '#fff8ec'); }
+    if (s.raak || f === 'tangen') return; const dt_ = q.doel, rek = f === 'rek'; { const t2 = s.plek === 'hok' && s.haan?.op !== 'haak' ? 'De haak is vrij. Rek naar links en omlaag, en laat los.' : dt_[1], t1 = s.riem ? 'Gooi de riem weg' : dt_[0], u2 = s.riem ? 'Hij ligt voor je, op het aambeeld.' : t2, b = Math.max(PR.breed(t1), PR.breed(u2)) + 16, X = s.plek === 'steiger' ? 262 : 6; v('rgba(28,13,34,.78)', X, 6, b, 36); PR.schrijf(g, t1, X + 8, 9, '#ffd772'); PR.schrijf(g, u2, X + 8, 24, '#fff8ec'); }
     if (s.plek !== 'smederij') { v('rgba(28,13,34,.78)', KN.x, KN.y, KN.b, KN.h); PR.schrijf(g, 'Straks', KN.x + 8, KN.y + 4, s.opknop ? '#ffd772' : '#fff8ec'); }
     if (s.riem) { PR.toets(g, 'E', 'riem opslokken', 260, 326); return; } if (f === 'slok') return;
     if (rek) { const klaar_ = s.span * MAX >= MIN; PR.toets(g, 'W A S D', 'rekken', klaar_ ? 130 : 240, 326, true); if (klaar_) PR.toets(g, s.muisrek ? 'Muis' : 'Shift', 'loslaten en je schiet weg', 300, 326, (s.t * 3 | 0) & 1); // hoe strak

@@ -12,8 +12,8 @@ D.naad = (() => {
   let zacht = 0; const zie = () => S.fase === 'spel' && !!A.af, aan = () => zie() && !!(S.open?.akkers || S.naad), inA = () => S.kamer === 'akkers' && S.oord === 'akkers', inD = () => !S.kamer, bij = () => zie() && (inA() || inD());
   // hoe ver het beeld over de rand mag: helemaal bij het pad, verder weg langzaam niets
   const ruimte = y => (W / 2 + 24) * glad(zacht) * glad((250 - Math.abs(y - (inA() ? HOOG - OY : HOOG))) / 130);
-  const beeldX = (kx, b = W) => { D.naad.sx = S.oord === 'akkers' ? OX : 0; const g = bij() ? ruimte(ik.y) : 0, h = inA() ? A : w; return Math.max(inD() ? -g : 0, Math.min(h.W - b + (inA() ? g : 0), kx - b / 2)); };
-  const beeldY = (ky, b = H) => { const h = inA() ? A : w, g = bij() ? glad((420 - Math.abs(ik.x - (inA() ? OX + STREEP : STREEP))) / 300) * glad(zacht) : 0; const y = Math.max(0, Math.min(h.H - b + (inD() ? 40 * g : 0), ky - b / 2)); if (b === H) boven = y; return y; }; let boven = 0;
+  const beeldX = (kx, b = W) => { D.naad.sx = S.oord === 'akkers' ? OX : 0; const g = bij() ? ruimte(ik.y) : 0, h = S.oord ? D.gebied[S.oord] : w; return Math.max(inD() ? -g : 0, Math.min(h.W - b + (inA() ? g : 0), kx - b / 2)); };
+  const beeldY = (ky, b = H) => { const h = S.oord ? D.gebied[S.oord] : w, g = bij() ? glad((420 - Math.abs(ik.x - (inA() ? OX + STREEP : STREEP))) / 300) * glad(zacht) : 0; const y = Math.max(0, Math.min(h.H - b + (inD() ? 40 * g : 0), ky - b / 2)); if (b === H) boven = y; return y; }; let boven = 0;
 
   // ---- de grond ernaast. Wat bij geen van beide hoort, is bos
   let bos = null, band = null;
@@ -52,6 +52,7 @@ D.naad = (() => {
   // 's nachts in de eerste dagen blijf je in het dorp, behalve als het verhaal je naar de akkers stuurt
   const mag = () => !nacht() || S.dag >= 5 || D.dagen?.[S.stap]?.overal;
   const rand = R.WEG.akkers, oudD = rand.dorp.rand, oudA = rand.daar.rand; let nee = 0; rand.dorp.rand = (x, y) => !aan() && mag() && oudD(x, y); rand.daar.rand = (x, y) => !aan() && oudA(x, y);
+  rand.dorp.uit = [24, 604]; rand.daar.uit = [1140, 338];
   // sta je in het dorp vlak bij de rand, dan leven de akkers alvast: dieren lopen, en deuren staan zoals ze straks ook staan
   const leef = dt => D.naad.alsof(() => A.tik?.(dt, S, M));
   // de boom over het pad (20-wereld.js) laat je door zolang S.naad aan staat. Daarna ligt hij weer dicht
@@ -65,9 +66,13 @@ D.naad = (() => {
   const opPad = y => y > 586 && y < 706;
   const stap = R.stap; R.stap = dt => { nee -= dt; if (!S.zwart && aan() && inD() && ik.x < 420) leef(dt); if (!S.zwart && aan()) { if (inD() && ik.x <= 28.9) { if (!opPad(ik.y)) ik.x = 29; else if (mag() && !D.naad.dicht?.()) over('akkers'); else { ik.x = 29; if (nee <= 0) { nee = 6; M.denk(D.naad.dicht?.() || 'Niet nu. Het is nacht.'); } } } else if (inA() && ik.x >= OX + 35) { if (opPad(ik.y + OY)) over(null); else ik.x = OX + 34; } } return stap(dt); };
   const kansen = R.kansen; R.kansen = k => kansen(S.naad ? (o, ...a) => { if (o !== u) k(o, ...a); } : k);
+  // de pijl: ligt het doel aan de andere kant van de streep, dan in getallen van dit gebied. via: waar je de streep over gaat
+  let ruw = null; const wijs = R.wijs; R.wijs = d => { ruw = d?.[2] || null; return wijs(d); };
+  const wijzer = p => { if (!aan() || !ruw) return p; const g = ruw[2] && ruw[2] !== 'dorp' ? ruw[2] : null; if (inA() && p[0] === rand.daar.uit[0] && p[1] === rand.daar.uit[1]) { const q = g && g !== 'akkers' ? R.WEG[g]?.dorp.uit : ruw; return q ? [q[0] + OX, q[1] - OY] : p; } return inD() && g === 'akkers' && p[0] === rand.dorp.uit[0] && p[1] === rand.dorp.uit[1] ? plek(ruw[0], ruw[1]) : p; };
+  const via = p => !aan() ? null : inA() && p[0] > OX + 36 ? [OX + 30, 357] : inD() && p[0] < 20 ? [30, 622] : null;
   // iets laten doen alsof Gloop op de akkers staat, terwijl hij nog in het dorp is
   const alsof = f => { const x = ik.x, y = ik.y; S.kamer = S.oord = 'akkers'; ik.x = x + OX; ik.y = y - OY; try { return f(); } finally { S.kamer = S.oord = null; ik.x = x; ik.y = y; } };
-  return { aan, zie, beeldX, beeldY, dingen, lampen, mensen, stap: lopend, plek, over, alsof, opOver: f => { naOver = f; }, dicht: null, sx: 0, OX, OY };
+  return { wijzer, via, aan, zie, beeldX, beeldY, dingen, lampen, mensen, stap: lopend, plek, over, alsof, opOver: f => { naOver = f; }, dicht: null, sx: 0, OX, OY };
 })();
 
 // Dag 2: met Kaat onder de boom door naar haar erf, en 's avonds met Kaat en Mina weer terug. 46-w2.js deed dat met een zwart beeld (S.w2.f 'zwart').

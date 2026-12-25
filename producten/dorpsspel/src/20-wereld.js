@@ -93,7 +93,7 @@ D.wereld = (() => {
   const erbij = [
     [T.meelzak(), 412, 346, [22, 7]], [T.broodmand(), 434, 352, [16, 6]], [T.brandhout(), 484, 342, [30, 8]],
     [T.slijpsteen(), 671, 348, [20, 7]], [T.kolenbak(), 781, 348, [20, 7]], [T.ijzerrek(), 824, 349, [24, 6]], [T.wiel(), 208, 646, [16, 5]],
-    [T.bijenkorf(), 122, 410, [16, 6]], [T.bijenkorf(), 144, 414, [16, 6]], [T.melkbus(), 174, 442, [20, 6]], [T.kruiwagen(), 282, 522, [24, 6]], [T.hooivork(), 108, 594, [6, 5]],
+    [T.bijenkorf(), 122, 410, [16, 6]], [T.bijenkorf(), 144, 414, [16, 6]], [T.melkbus(), 174, 442, [20, 6]], [T.kruiwagen(), 262, 522, [24, 6]], [T.hooivork(), 108, 594, [6, 5]],
     [T.buxus(), 538, 319, [10, 6]], [T.buxus(), 582, 319, [10, 6]], [T.stembus(), 608, 312, [18, 6]],
     [T.flessen(), 526, 664, [16, 6]], [T.krijtbord(), 542, 670, [12, 5]], [T.terras(), 612, 706, [48, 9]],
     [T.dorpot(), 897, 421, [10, 5]], [T.dorpot(), 910, 423, [10, 5]], [T.dorpot(), 918, 265, [10, 5]],
@@ -128,7 +128,9 @@ D.wereld = (() => {
 
   // sporen van de rampnacht: gaten in daken en posters
   [[347, 278, 335], [588, 236, 301], [778, 284, 339], [905, 360, 413]].forEach(([x, y, v], i) => { const d = { c: T.gat(i + 2), x: x - 17, y: y - 14, voet: v, wieg: 0 }; dingen.push(d); daken.push(d); });
-  posters0.forEach(([x, y]) => { posters.push(zet(T.poster(), x, y, { b: [8, 5] })); });
+  posters0.forEach(([x, y], i) => { x += [20, 9][i] || 0; y -= i ? 0 : 8; posters.push(zet(T.poster(), x, y, { b: [8, 5] })); });
+  // hier bleef je haken: tussen lantaarn, bankje en muurtje, en achter de slijpsteen
+  bots.push([585, 333, 38, 33], [652, 322, 42, 34]);
   const brug = zet(T.brug(false), 1164, 494, { schaduw: false, voet: 1 }); brug.heel = T.brug(true);
   // het pad van de grot (23-pad.js): rots links en rechts van de deur en erachter, twee stukken hek, lantaarn, steen met stompjes, steenmannetje, bankje, kruk, wegwijzer. Na de bomen, zodat het bos blijft zoals het was
   bots.push([966, 212, 148, 40], [966, 252, 54, 16], [1060, 252, 54, 16], [980, 361, 41, 5], [1053, 361, 56, 5], [900, 453, 12, 6], [948, 306, 28, 10], [1088, 315, 16, 7], [902, 562, 28, 8], [1084, 513, 22, 7], [1054, 510, 10, 6]);

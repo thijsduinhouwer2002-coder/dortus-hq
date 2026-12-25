@@ -10,6 +10,7 @@ const speler = () => { const S = D.S, ik = S.ik, E = D.w2erf, wie = id => S.mens
   window.speel = (max, ram, tot) => { const van = S.stap; const E1 = () => { if (Math.abs(n - eT) > (ram ? 9 : 24)) { eT = n; tik('e'); } };
     for (let i = 0; i < max && S.fase === 'spel' && /^w2/.test(S.stap); i++, n++) { const w = S.w2 || {}; ga.na = null; if (tot?.(w)) break; const pr = D.praatNu();
       if (pr) { los(); q(0); spatie(0); { const t = pr.tekst; if (window.laatst !== t) { window.laatst = t; uitslag.woorden += t.split(' ').length; uitslag.lees += ram ? .3 : 1 + t.split(' ').length / 3; uitslag.zinnen.push(t); } } if (ram || pr.n >= pr.tekst.length) { if (pr.keus && pr.n >= pr.tekst.length) tik('1'); else tik('e'); } st(); if (!ram) n--; continue; }
+      if (D.dagregel?.aan) { los(); E1(); st(); continue; }
       if (S.zwart) { los(); st(); continue; }
       if (ram) { if (n % 7 === 0) tik('e'); if (n % 53 === 0 && S.stap !== 'w2kolen') tik('q'); }
       const k = wie('kaat'), m = wie('mina'), volg = () => ver(k.x, k.y) > 50 ? ga(k.x + (ik.x > k.x ? 30 : -30), k.y + 4, 8) : los();
@@ -22,7 +23,7 @@ const speler = () => { const S = D.S, ik = S.ik, E = D.w2erf, wie = id => S.mens
       else if (S.stap === 'w2soep') { q(0); if (w.f === 'start') { if (ga(888, 336, 10)) E1(); } else { los(); if (/^(zit|na)/.test(w.f) && w.t > 1.5) E1(); } }
       else if (S.stap === 'w2thuis') { if (w.f === 'gedag') { if (ver(m.x, m.y) < 60 || ga(m.x + 24, m.y + 24, 10)) { los(); if (w.t > 1) E1(); } } else if (/^(op|loop|dorp|bijdeur)/.test(w.f)) volg(); else los(); }
       else if (S.stap === 'w2sjaan') { if (w.f === 'start') { if (ga(562, 676, 10)) E1(); } else los(); }
-      else if (S.stap === 'w2slaap') { if (w.f === 'start') { if (ga(D.wereld ? D.motor.P.hol.x : 560, D.motor.P.hol.y + 14, 14)) E1(); } else los(); }
+      else if (S.stap === 'w2slaap') { if (S.kamer === 'hol') { if (ga(D.hol.BED.x - 20, D.hol.BED.y + 12, 20)) E1(); } else if (w.f === 'start') { if (ga(D.wereld ? D.motor.P.hol.x : 560, D.motor.P.hol.y + 14, 14)) E1(); } else los(); }
       const s0 = S.stap; st(); ga.na?.(); uitslag.tel[s0] = (uitslag.tel[s0] || 0) + 1; const bord = document.getElementById('doeltekst').textContent; if (bord && bord !== uitslag.bord) uitslag.borden.push(uitslag.bord = bord); if (S.stap !== s0) { los(); q(0); spatie(0); } if (S.stap !== van) break; }
     return { stap: S.stap, f: S.w2?.f, x: ik.x | 0, y: ik.y | 0, sec: n / 60 }; };
   window.uitslag = { woorden: 0, lees: 0, zinnen: [], tel: {}, borden: [] }; };
