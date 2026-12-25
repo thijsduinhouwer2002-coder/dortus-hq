@@ -11,8 +11,11 @@ Measured on the meshes (hulp.py), not on what the add-on says:
 - te_monteren: a ring of four parts with pins in two directions can be built, three parts that hold
   each other in three directions not."""
 import importlib
+import math
 import os
+import random
 import sys
+import time
 
 import bmesh
 import bpy
@@ -55,6 +58,34 @@ def nieuw(naam, *dozen, schone=True, hele=True):
     ob = blokken(naam, *dozen)
     modellen.actief(ob)
     return s, ob
+
+
+def losse_vormen(zaad):
+    """A beam with boxes, cones, balls and a ring pushed through it at every angle, 400 mm, as loose shells."""
+    r = random.Random(f"mech{zaad}")
+    u = r.uniform
+    bm = bmesh.new()
+
+    def draai(a, b, c):
+        return Matrix.Rotation(a, 4, "X") @ Matrix.Rotation(b, 4, "Y") @ Matrix.Rotation(c, 4, "Z")
+
+    def doos(c, m, d):
+        g = bmesh.ops.create_cube(bm, size=1.0)["verts"]
+        bmesh.ops.transform(bm, verts=g, matrix=Matrix.Translation(c) @ draai(*d) @ Matrix.Diagonal((*m, 1.0)))
+
+    doos((0, 0, 0), (u(140, 220), 30, 30), (0, u(-0.2, 0.2), 0))
+    for _ in range(r.randint(8, 18)):
+        c, soort = (u(-90, 90), u(-18, 18), u(-20, 20)), r.random()
+        if soort < 0.4:
+            doos(c, (u(20, 60), u(20, 60), u(20, 90)), (u(0, 1), u(0, 1), u(0, 1)))
+        elif soort < 0.7:
+            bmesh.ops.create_cone(bm, cap_ends=True, segments=24, radius1=u(8, 22), radius2=u(8, 22), depth=u(50, 130),
+                                  matrix=Matrix.Translation(c) @ draai(u(0, 3), u(0, 3), 0))
+        else:
+            bmesh.ops.create_icosphere(bm, subdivisions=2, radius=u(12, 32), matrix=Matrix.Translation(c))
+    ob = modellen._object("Machine", bm)
+    ob.data.transform(Matrix.Scale(400.0 / max(maat(ob)), 4))
+    return ob
 
 
 RAAM = (((0, 0, 0), (120, 40, 40)), ((40, 0, 0), (80, 40, 240)), ((40, 0, 200), (200, 40, 240)))
@@ -158,6 +189,58 @@ def alles(uitmap=None):
                 stap(f"losse vormen {naam} ({soort}): elk deel een verbinding", len(stukken()) > 1 and not zonder
                      and all(o["sj_status"] == "groen" for o in stukken()), f"{len(stukken())} delen, zonder {zonder}")
                 s.split_joints.verbinder = "PIN"
+        # keuring 25 dec: a hollow ball with a head pushed through its wall came out solid now and then: only the first
+        # point of the hollow was looked at, and it could lie in the head. So also a head right on that point
+        for wand in (3.0, 20.0):
+            for kant in ("eerste punt", "overkant", "schuin"):
+                s = modellen.mm_scene()
+                s.split_joints.printer = "A1MINI"
+                bm = bmesh.new()
+                bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=16, radius=120.0)
+                g = bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=16, radius=120.0 - wand)["verts"]
+                binnen = [f for f in bm.faces if f.verts[0] in set(g)]
+                bmesh.ops.reverse_faces(bm, faces=binnen)
+                punt = binnen[0].verts[0].co.normalized()
+                richting = {"eerste punt": punt, "overkant": -punt, "schuin": Vector((0.6, 0.5, 0.62)).normalized()}[kant]
+                bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=12, radius=55.0,
+                                          matrix=Matrix.Translation(richting * 150.0))
+                ob = modellen._object("Hollow", bm)
+                modellen.actief(ob)
+                bpy.ops.split_joints.split_to_fit()
+                # the hollow is at least this much air; a filled one would hold the whole ball
+                bol = 4.0 / 3.0 * math.pi * 120.0 ** 3
+                hoofd = 4.0 / 3.0 * math.pi * 55.0 ** 3
+                schaal = bol - 4.0 / 3.0 * math.pi * (120.0 - wand) ** 3
+                samen = sum(dicht(o)[2] for o in stukken())
+                stap(f"holle bol, wand {wand:g}, hoofd {kant}: blijft hol",
+                     len(stukken()) > 1 and schaal * 0.9 < samen < schaal + hoofd * 1.05, f"{samen / 1000:.0f} cm3, schaal {schaal / 1000:.0f}")
+
+        # keuring 25 dec: figures from many loose shapes took minutes with Exact (4.2) and lost their detail
+        for zaad in (11, 12, 15):
+            s = modellen.mm_scene()
+            s.split_joints.printer = "A1MINI"
+            ob = losse_vormen(zaad)
+            modellen.actief(ob)
+            t0 = time.time()
+            bpy.ops.split_joints.split_to_fit()
+            duur = time.time() - t0
+            vlakken = sum(len(o.data.polygons) for o in stukken())
+            stap(f"machine uit losse vormen {zaad}: binnen een minuut, zonder voxelkopie", len(stukken()) > 1 and duur < 60.0
+                 and vlakken < 100_000 and all(dicht(o)[0] for o in stukken()), f"{duur:.1f} s, {vlakken} vlakken, {len(stukken())} delen")
+
+        # two blocks with a gap on the cut: nothing joins them, so say it
+        s = modellen.mm_scene()
+        s.split_joints.printer = "A1MINI"
+        bm = bmesh.new()
+        for z in (75.0, 229.0):
+            g = bmesh.ops.create_cube(bm, size=1.0)["verts"]
+            bmesh.ops.transform(bm, verts=g, matrix=Matrix.Translation((0, 0, z)) @ Matrix.Diagonal((80.0, 80.0, 150.0, 1.0)))
+        ob = modellen._object("Blocks", bm)
+        modellen.actief(ob)
+        bpy.ops.split_joints.split_to_fit()
+        stap("twee losse blokken: melding dat ze niets raken", len(stukken()) == 2
+             and s.split_joints.meldingen.count("touches no other piece") == 2, s.split_joints.meldingen)
+
         # two legs 0.6 mm apart under one body: each leg its own pin
         s = modellen.mm_scene()
         s.split_joints.printer = "A1MINI"

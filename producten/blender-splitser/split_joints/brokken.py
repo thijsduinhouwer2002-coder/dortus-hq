@@ -156,11 +156,13 @@ def schil_kwijt(v, f, v2, f2):
     huid = BVHTree.FromPolygons(v2.tolist(), f2.tolist())
     bomen = [BVHTree.FromPolygons(v[d].reshape(-1, 3).tolist(), np.arange(len(d) * 3).reshape(-1, 3).tolist())
              for d in (f[nr == k] for k in range(n))]
+    kader = [(v[d].min(axis=(0, 1)), v[d].max(axis=(0, 1))) for d in (f[nr == k] for k in range(n))]
     for k in range(n):
         idx = np.unique(f[nr == k])
         buiten = weg = 0
         for p in v[idx[np.linspace(0, len(idx) - 1, min(100, len(idx))).astype(np.int64)]]:
-            if any(j != k and _binnen(bomen[j], p) for j in range(n)):
+            if any(j != k and np.all(p >= kader[j][0]) and np.all(p <= kader[j][1]) and _binnen(bomen[j], p)
+                   for j in range(n)):
                 continue
             buiten += 1
             weg += huid.find_nearest(Vector(p), 0.05)[0] is None

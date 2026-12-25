@@ -225,7 +225,9 @@ def verschuif(punten, driehoeken, uit, bed, verbindt=None):
         rand = [lo[as_]] + nu[as_] + [hi[as_]]
         if max(b - a for a, b in zip(rand, rand[1:])) > max(lang[as_], cel[as_]) + 1e-6:
             return None
-    if verbindt is not None and verbindt.aantal(nu) == 0 < verbindt.aantal(even):
-        return None
+    if verbindt is not None and nu != even:  # never fewer joined faces than with the even cuts
+        (n_nu, leeg_nu), (n_even, leeg_even) = verbindt.aantal(nu), verbindt.aantal(even)
+        if leeg_nu > leeg_even or n_nu == 0 < n_even:
+            return None
     grootste = [max(b - a for a, b in zip(r, r[1:])) for r in ([lo[a]] + nu[a] + [hi[a]] for a in range(3))]
     return nu if past(grootste, bed) else None

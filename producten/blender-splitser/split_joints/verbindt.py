@@ -43,5 +43,6 @@ class Verbindt:
         return som
 
     def aantal(self, grenzen):
-        """Connectors on all cuts together."""
-        return sum(n for a in range(3) for t in range(1, len(grenzen[a]) + 1) for _opp, n in self.vlak(grenzen, a, t))
+        """(connectors on all cuts together, cut faces without any)."""
+        alle = [x for a in range(3) for t in range(1, len(grenzen[a]) + 1) for x in self.vlak(grenzen, a, t)]
+        return sum(n for _opp, n in alle), sum(1 for opp, n in alle if n == 0 and opp >= KLEIN_MM2)

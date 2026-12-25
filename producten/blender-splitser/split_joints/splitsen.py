@@ -484,22 +484,25 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
         meldingen = []
         n_ijk = [len(g) - 1 for g in grenzen]
         vorm = ob  # the mesh that is cut: the model, or a copy with its overlaps joined
-        een = huid.een_huid(ob, punten, tri, u, solver)
+        een, gewoon = huid.bekijk(punten, tri, u, solver)
         if een is not None:
             punten, tri = een
             vorm = huid.als_object(punten, tri, u, hulp)
         ruw, cellen = snij_cellen(vorm, lijst, n_ijk, u, hulp, solver)
-        # Exact (4.2 to 4.4) drops shells that pass through each other, so without one skin it must not go on
-        overlap = een is None and solver == "EXACT" and brokken.door_elkaar(punten, tri)
-        if een is None and solver == "EXACT" and not overlap and verloren(vorm, punten, tri, ruw, cellen, lijst, u):
+        # Exact (4.2 to 4.4) drops shells that pass through each other, so it must not go on without one skin
+        overlap = solver == "EXACT" and brokken.door_elkaar(punten, tri)
+        if solver == "EXACT" and (overlap or verloren(vorm, punten, tri, ruw, cellen, lijst, u)):
             schoon = zonder_overlap(ob, lo, hi, u, hulp)
-            if schoon is not None and brokken.schil_kwijt(punten, tri, *mesh_mm_kaal(schoon, u)):
-                weg(schoon)
-                schoon = None
+            if schoon is not None:
+                net = mesh_mm_kaal(schoon, u)
+                if brokken.schil_kwijt(punten, tri, *net) or gewoon == "hol" and not huid.volume_klopt(punten, tri, *net):
+                    weg(schoon)
+                    schoon = None
             if schoon is not None:
                 for o in ruw.values():
                     weg(o)
-                vorm = schoon
+                vorm, overlap = schoon, False
+                gewoon = "" if gewoon == "los" else gewoon  # one skin after all
                 punten, tri = mesh_mm_kaal(vorm, u)
                 ruw, cellen = snij_cellen(vorm, lijst, n_ijk, u, hulp, solver)
         if not ruw or overlap or verloren(vorm, punten, tri, ruw, cellen, lijst, u):
@@ -517,7 +520,7 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
         opties = dict(verbind_opties(inst), label_diepte=inst.label_diepte_mm)
         b = bed(scene)
         delen = None
-        if inst.hele_delen:
+        if inst.hele_delen and not gewoon:
             delen = brokken.regel(ruw, grenzen, b, u, hulp, solver, snedes.eigen_plan(scene))
         if delen is None:  # every cell is one solid part
             paren = volgorde_mod.buren(punten, tri, cellen, grenzen)
@@ -532,7 +535,8 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
         meldingen += m2
         for sl in delen.los if delen else ():
             meldingen.append(t("Piece {}: has a bit that touches nothing, it was already loose in your model", nummers[sl]))
-        for sl in delen.alleen if delen else ():
+        alleen = delen.alleen if delen else [k for k in ruw if len(ruw) > 1 and not any(k in p for p in paren)]
+        for sl in alleen:
             meldingen.append(t("Piece {}: touches no other piece, it was already loose in your model", nummers[sl]))
         bron_ob, naven = vorm, binnenblok.naven_uit(gaten)
         if naven:  # thin walls: the model with its inner bosses, and the cells with a boss cut again
