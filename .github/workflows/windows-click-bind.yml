@@ -1,0 +1,110 @@
+name: Click Bind op Windows (echte Blender 4.2, 4.5 en 5.3)
+
+# Zelfde opzet als windows-click-together.yml: officiele Blender voor Windows, leeg profiel, zip installeren, proeven op de
+# achtergrond. Draait alleen op deze tak. Zet niets naar buiten; de logs staan 14 dagen als artifact.
+on:
+  push:
+    branches: ["claude/click-bind-koperkeuring"]
+    paths:
+      - "producten/bind-to-rig/concept-031/**"
+      - ".github/workflows/windows-click-bind.yml"
+
+concurrency:
+  group: windows-click-bind-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  C: producten/bind-to-rig/concept-031
+  PYTHONUTF8: "1"
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - blender: "4.2.23"
+            sha256: 82e791475779a7342424a480bdde9a20b43710da9264c60346125aa16cd910cb
+          - blender: "4.5.18"
+            sha256: a30713554b8fe83e92114d7792a75cbc5204333b6edd886852c82195572a6c34
+          - blender: "5.3.1"
+            sha256: 7545c1e6e505297e8ba63d2cd6939daeba6c90c91946a8f6b7ef741e334b8005
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            producten/bind-to-rig/concept-031
+            producten/bind-to-rig/concept-025/proef
+            producten/bind-to-rig/proef
+            organisatie/codex/team/rollen-2112/e34-proeven
+      - name: Blender ${{ matrix.blender }} ophalen
+        timeout-minutes: 15
+        run: |
+          V="${{ matrix.blender }}"; T="$(cygpath -m "$RUNNER_TEMP")"
+          B="release/Blender${V%.*}/blender-${V}-windows-x64.zip"
+          for u in "https://download.blender.org/$B" "https://ftp.nluug.nl/pub/graphics/blender/$B" "https://mirrors.ocf.berkeley.edu/blender/$B"; do
+            if curl -fsSL --retry 3 --retry-delay 10 -o "$T/blender.zip" "$u" && echo "${{ matrix.sha256 }}  $T/blender.zip" | sha256sum -c -; then echo "bron: $u"; break; fi
+            echo "niet gelukt: $u"; rm -f "$T/blender.zip"
+          done
+          [ -s "$T/blender.zip" ] || { echo "::error::Blender $V niet te downloaden"; exit 1; }
+          7z x -y -bso0 -bsp0 -o"$T/blender" "$T/blender.zip"; rm "$T/blender.zip"
+          mkdir -p "$T/uit" "$T/profiel" "$T/uitgepakt/click_bind"
+          7z x -y -bso0 -bsp0 -o"$T/uitgepakt/click_bind" "$C/dist/click_bind-0.3.1.zip"
+          { echo "BL=$T/blender/blender-${V}-windows-x64/blender.exe"; echo "UIT=$T/uit"; echo "MAP=$T/uitgepakt"
+            echo "ZIP=$C/dist/click_bind-0.3.1.zip"; echo "BLENDER_USER_RESOURCES=$T/profiel"; } >> "$GITHUB_ENV"
+      - name: Zip installeren in een leeg profiel, zoals een koper
+        timeout-minutes: 5
+        run: |
+          "$BL" --version | head -1; sha256sum "$ZIP"
+          "$BL" --command extension validate "$ZIP"
+          "$BL" --command extension install-file -r user_default -e "$ZIP" 2>&1 | tee "$UIT/installeren.log"
+          if grep -qE "^ERROR|^Error|Traceback" "$UIT/installeren.log"; then exit 1; fi
+          # nieuwe start: staat hij aan, en doet de knop het op een simpel figuur
+          cat > "$UIT/knop.py" <<'P'
+          import bpy
+          assert "bl_ext.user_default.click_bind" in bpy.context.preferences.addons, "staat niet aan"
+          for o in list(bpy.data.objects):
+              bpy.data.objects.remove(o)
+          bpy.ops.mesh.primitive_cylinder_add(radius=.1, depth=2, location=(0, 0, 1))
+          m = bpy.context.object
+          bpy.ops.object.armature_add(location=(0, 0, 0))
+          a = bpy.context.object
+          m.select_set(True)
+          assert bpy.ops.object.click_bind() == {"FINISHED"} and all(v.groups for v in m.data.vertices)
+          print("KNOP GOED", bpy.context.window_manager["click_bind_last"])
+          P
+          "$BL" -b --python-exit-code 1 --python "$UIT/knop.py" 2>&1 | tee "$UIT/knop.log"
+          grep -q "^KNOP GOED" "$UIT/knop.log"
+      - name: Proeven
+        timeout-minutes: 18
+        run: |
+          fout=0
+          draai() { # naam, goed-teken, script, argumenten
+            n="$1"; teken="$2"; s="$3"; shift 3; rc=0
+            timeout -k 20 240 "$BL" -b --factory-startup --python-exit-code 1 --python "$s" -- "$@" > "$UIT/$n.log" 2>&1 || rc=$?
+            if [ "$rc" = 0 ] && grep -qE "$teken" "$UIT/$n.log"; then echo "GOED $n"; else
+              echo "FOUT $n (code $rc)"; tail -15 "$UIT/$n.log"; fout=$((fout+1))
+              echo "::error title=Blender ${{ matrix.blender }} $n::$(grep -aE 'Error|FOUT|Traceback' "$UIT/$n.log" | tail -1)"; fi; }
+          draai koper "CB_KOPER_OK" "$C/proef/koper.py" "$MAP"
+          for p in p1_oude_gewichten p2_tweede_rig p3_gelinkt p4_verkeerde_rig p5_slang; do
+            draai $p " OK: " "organisatie/codex/team/rollen-2112/e34-proeven/$p.py" "$MAP"; done
+          for f in f1 f2 f3 f4 f5 f6 f7 f8 g1 g2; do
+            draai $f " OK: " producten/bind-to-rig/concept-025/proef/f_proeven.py "$MAP" $f; done
+          draai paneel "CB_PANEEL_OK" producten/bind-to-rig/proef/paneel.py "$ZIP"
+          echo "KLAAR $fout FOUT"; [ "$fout" = 0 ]
+      - name: Logs bewaren
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-click-bind-${{ matrix.blender }}
+          path: ${{ runner.temp }}/uit
+          if-no-files-found: warn
+          retention-days: 14
