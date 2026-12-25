@@ -13,7 +13,7 @@ import modellen  # noqa: E402
 from hulp import stap, stukken  # noqa: E402
 
 VLAKKEN = "Click Cuts cut planes"
-MELDING = "Your moved cuts did not fit any more"
+MELDINGEN = ("The size of the model changed", "With your cuts the parts would not fit")
 
 
 def model(soort, draai=0.0, naam="Own"):
@@ -49,12 +49,16 @@ def schuif(mm):
     return snede().sj_plek_mm
 
 
+def gemeld():
+    return any(m in bpy.context.scene.split_joints.meldingen for m in MELDINGEN)
+
+
 def blijft(naam, plek):
     r = bpy.ops.split_joints.split_to_fit()
     s = bpy.context.scene
     er = [o.sj_plek_mm for o in bpy.data.collections[VLAKKEN].objects]
     stap(f"eigen snede: {naam}", r == {"FINISHED"} and any(abs(x - plek) < 0.05 for x in er)
-         and "kept your moved cuts" in s.get("sj_klik_stappen", "") and MELDING not in s.split_joints.meldingen,
+         and "kept your moved cuts" in s.get("sj_klik_stappen", "") and not gemeld(),
          f"verwacht {plek:.1f}, er {[round(x, 1) for x in er]}, stappen {s.get('sj_klik_stappen')}")
 
 
@@ -62,7 +66,7 @@ def opnieuw(naam, melding=True):
     r = bpy.ops.split_joints.split_to_fit()
     s = bpy.context.scene
     niet = [o["sj_stuk"] for o in stukken() if o["sj_status"] != "groen"]
-    stap(f"opnieuw gepland: {naam}", r == {"FINISHED"} and not niet and (MELDING in s.split_joints.meldingen) == melding
+    stap(f"opnieuw gepland: {naam}", r == {"FINISHED"} and not niet and gemeld() == melding
          and "kept your moved cuts" not in s.get("sj_klik_stappen", ""),
          f"niet groen {niet}, stappen {s.get('sj_klik_stappen')}, meldingen {s.split_joints.meldingen[:90]!r}")
 
@@ -92,14 +96,29 @@ def bewaren():
     plek = schuif(5.0)
     bpy.ops.split_joints.maak_gesloten()
     blijft("Make watertight op een kopie", plek)
-    # model and cuts moved together
+    for soort in ("dicht", "naden"):
+        for draai in (0.0, 30.0):
+            wat = f"{soort}, {draai:g} graden"
+            # model (or its copy) and cuts moved together
+            s, ob = model(soort, draai)
+            bpy.ops.split_joints.split_to_fit()
+            schuif(12.0)
+            wie = bpy.data.objects[s["sj_gesneden_model"]]
+            wie.location.x += 100.0
+            plek = schuif(100.0)
+            klik(wie)
+            blijft(f"model en sneden samen verplaatst ({wat})", plek)
+            # a larger printer
+            s.split_joints.printer = "H2D"
+            blijft(f"grotere printer ({wat})", plek)
+    # a small change of the model: flat bottom, a bit higher
     s, ob = model("dicht")
     bpy.ops.split_joints.split_to_fit()
-    schuif(12.0)
-    ob.location.x += 100.0
-    plek = schuif(100.0)
+    plek = schuif(12.0)
+    for v in ob.data.vertices:
+        v.co.z = max(v.co.z, -58.0) + 0.1
     klik(ob)
-    blijft("model en sneden samen verplaatst", plek)
+    blijft("onderkant 2 mm plat gemaakt", plek)
     # a cut added without Plan cuts
     s, ob = model("dicht")
     bpy.ops.split_joints.snede_erbij(as_=0)
@@ -135,6 +154,16 @@ def opnieuw_plannen():
     bmesh.ops.create_cube(bm, size=1.0, matrix=Matrix.Diagonal((400.0, 120.0, 120.0, 1.0)))
     klik(modellen._object("Second model", bm))
     opnieuw("ander model op dezelfde plek", melding=False)
+    # Shift D: the duplicate is another model, its own first plan, no note about moved cuts
+    s, ob = model("dicht")
+    bpy.ops.split_joints.split_to_fit()
+    schuif(12.0)
+    dubbel = ob.copy()
+    dubbel.data = ob.data.copy()
+    s.collection.objects.link(dubbel)
+    dubbel.location.y += 300.0
+    klik(dubbel)
+    opnieuw("Shift D kopie ernaast", melding=False)
     s, ob = model("dicht")
     bpy.ops.split_joints.snede_erbij(as_=1)
     klik(ob)

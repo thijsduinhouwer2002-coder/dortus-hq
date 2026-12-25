@@ -48,7 +48,8 @@ def model_tekst(naam, n):
     return t("{}: {:,} faces", naam, n)
 
 
-OPNIEUW = "Your moved cuts did not fit any more, so the cuts were planned again"
+OPNIEUW = {"maat": "The size of the model changed, so your cuts were planned again",
+           "bed": "With your cuts the parts would not fit the printer, so the cuts were planned again"}
 GEEN_MODEL = "Click your model in the viewport"
 
 # #529 kopersreis deel 3: a text, curve, surface or metaball is not a mesh, so Split to fit stayed grey and the
@@ -225,8 +226,8 @@ class SPLIT_JOINTS_OT_split_to_fit(bpy.types.Operator):
             inst.bron = ob.name  # the kept cuts belong to what is split now (the own model or its closed copy)
             stappen.append("kept your moved cuts")
         else:
-            if oordeel == "opnieuw":
-                stappen.append(OPNIEUW)
+            if oordeel:
+                stappen.append(OPNIEUW[oordeel])
             scene.pop("sj_te_veel", None)
             gelukt = _doe(bpy.ops.split_joints.plan)
             if gelukt is not True:
@@ -268,9 +269,10 @@ class SPLIT_JOINTS_OT_split_to_fit(bpy.types.Operator):
         scene["sj_klik_stappen"] = ", ".join(stappen)
         overlap = [s for s in stappen if s.startswith("parts of the model overlapped")]
         dicht = [s for s in stappen if s.endswith(("keeps its detail", "(voxel)"))]  # #569: which way it went
-        gezegd = [OPNIEUW] if OPNIEUW in stappen else overlap or dicht
-        if OPNIEUW in stappen:  # also in the notes, the report line is gone after a moment
-            inst.meldingen = "\n".join(r for r in (t(OPNIEUW), inst.meldingen) if r)
+        opnieuw = OPNIEUW.get(oordeel)
+        gezegd = [opnieuw] if opnieuw else overlap or dicht
+        if opnieuw:  # also in the notes, the report line is gone after a moment
+            inst.meldingen = "\n".join(r for r in (t(opnieuw), inst.meldingen) if r)
         voor = t("{}. ", stap_tekst(gezegd[0][0].upper() + gezegd[0][1:])) if gezegd else ""  # MoldForge: say what you changed
         self.report({"INFO"} if goed else {"WARNING"}, t("{}{}. {}", voor, hoofd, detail))
         return {"FINISHED"}
