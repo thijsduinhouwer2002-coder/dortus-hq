@@ -175,7 +175,7 @@ Object.assign(D.land.PLEK, {
   Object.assign(D.TALEN.en.zinnen, {
     'pompen': 'pump', 'optillen': 'lift', 'erin springen': 'jump in', 'erop klimmen': 'climb up', 'eraf': 'get down',
     'Een druppel olie en hij piept niet meer.': 'One drop of oil would fix that squeak.', 'Koud water. Mijn voeten zijn nu ook schoon.': 'Cold water. Now I have clean feet too.',
-    'O, bezet. Neem je tijd.': 'Oh, taken. No rush.', 'Sorry. Ik wist niet dat je thuis was.': 'Sorry. I did not know you were home.', 'Leeg. Dan zit hij in het andere.': 'Empty. He must be in the other one.',
+    'O, bezet. Neem je tijd.': 'Oh, a hedgehog. Don\'t get up for me.', 'Sorry. Ik wist niet dat je thuis was.': 'Sorry. I did not know you were home.', 'Leeg. Dan zit hij in het andere.': 'Empty. He must be in the other one.',
     'Eentje maar. Waar is de andere?': 'Just the one. Where is the other?', 'Hij is nog nat.': 'It is still wet.',
     'Het prikt. Verder prima.': 'Itchy. Otherwise fine.', 'Er zat al iemand. Een muis.': 'Someone was already in there. A mouse.', 'Nog een keer kan ook.': 'I could do that again.',
     'Die ene blijft gewoon zitten.': 'That one is not going anywhere.', 'Hij kijkt alsof ik in zijn huis sta.': 'He looks at me like I am standing in his house.',
