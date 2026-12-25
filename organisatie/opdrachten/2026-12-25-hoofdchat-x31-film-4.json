@@ -1,1 +1,15 @@
-{"workflow": "x31-film.yml", "invoer": {"alleen": "A1,A3,A5,A6,A7,A8,A9,R1,R2,R3", "vorige": "51809406012", "proef": false}, "van": "hoofdchat", "waarom": "film VRM naar STL, vierde run met grote renders"}
+{
+  "workflow": "x31-film.yml",
+  "invoer": {
+    "alleen": "A1,A3,A5,A6,A7,A8,A9,R1,R2,R3",
+    "vorige": "51809406012",
+    "proef": false
+  },
+  "van": "hoofdchat",
+  "waarom": "film VRM naar STL, vierde run met grote renders",
+  "uitslag": {
+    "run_id": 51817126423,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51817126423",
+    "gestart": "2026-12-25T16:48:59Z"
+  }
+}
