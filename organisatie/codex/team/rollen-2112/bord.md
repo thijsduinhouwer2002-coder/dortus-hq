@@ -640,3 +640,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 25 dec 20:09 NL Proef 1 en 2 van X57 gedaan (zes Shorts, zie geplaatst.md). Handenvideo run 2 mislukt zoals verwacht (T2), run 3 (51825460938) loopt nu. Blinde test BOOTH loopt.
 - 25 dec 20:16 NL BOOTH Click Together live (9516902). Gezien: onze BOOTH-winkel heeft geen winkelplaatje (NO IMAGE), goed klusje voor na 29 dec of eerder als het los van Pro kan. Handenvideo run 3 loopt.
 - 25 dec 20:19 NL Gestart, klaar 21:15: X60 (gratis Pro-demo na de gratis download, proef 3 van X57), X61 (Click Together voor Gumroad en itch), X62 (Japanse plekken voor Click Together), X63 (BOOTH-winkel: plaatje, kop, tekst). Vrij geheugen 3,8 GB.
+- 25 dec 20:32 NL X60 klaar: blokje na de gratis download op 9 pagina's, bekeken en goed. X64 keurt (21:05). X61, X62, X63 lopen.
