@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-x47-20261225T163549",
+   "namespace": "dortus",
+   "value": "Keur partnermails op vier dingen: de videolijst van vidIQ laat zien of een genoemde video nog recent is, de Over-pagina geeft de letterlijke adreszin, oude titels verraden een onzeker land, en beloftes over poses toets je aan de gemeten graden.",
+   "tags": [
+    "x47"
+   ],
+   "createdAt": 1798216549894,
+   "updatedAt": 1798216549894
+  }
+ ]
+}

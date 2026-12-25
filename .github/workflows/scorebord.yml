@@ -63,6 +63,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898233+github-actions[bot]@users.noreply.github.com"
+          # 25 dec: niet meer opnieuw meten bij elke push van een ander (dan kwam hij nooit klaar, meting stil sinds 24 dec 18:02).
+          # Een keer meten, daarna alleen opslaan herhalen. Alleen opnieuw meten als iemand anders dezelfde meetbestanden wijzigde.
           for poging in 1 2 3 4 5; do
             git fetch -q origin main
             git reset -q --hard origin/main
@@ -76,7 +78,13 @@ jobs:
             if git diff --cached --quiet; then echo "niets nieuw"; exit 0; fi
             git commit -q -m "Scorebord $(date -u +%F) (workflow Scorebord, run ${GITHUB_RUN_ID})"
             python3 organisatie/controle/check.py HEAD~1 HEAD
-            if git push -q origin HEAD:main; then echo "gepusht"; exit 0; fi
-            sleep $((poging * 5))
+            METING=$(git rev-parse HEAD); BASIS=$(git rev-parse HEAD~1); PADEN=$(git diff --name-only "$BASIS" "$METING"); TEKST=$(git log -1 --format=%s)
+            for keer in $(seq 1 12); do
+              if git push -q origin HEAD:main; then echo "gepusht"; exit 0; fi
+              sleep $((RANDOM % 6 + 2)); git fetch -q origin main
+              if ! git diff --quiet "$BASIS" origin/main -- $PADEN; then echo "meetbestanden intussen gewijzigd, opnieuw meten"; break; fi
+              git reset -q --hard origin/main; git checkout -q "$METING" -- $PADEN; git commit -q -m "$TEKST"
+              python3 organisatie/controle/check.py HEAD~1 HEAD
+            done
           done
           echo "push niet gelukt"; exit 1

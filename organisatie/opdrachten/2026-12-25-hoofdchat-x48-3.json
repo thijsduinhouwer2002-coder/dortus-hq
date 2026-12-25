@@ -1,0 +1,14 @@
+{
+  "workflow": "x48-film.yml",
+  "invoer": {
+    "alleen": "T2,T6,beelden,draai",
+    "vorige": "51818803987"
+  },
+  "van": "hoofdchat",
+  "waarom": "handenvideo, T2 hersteld",
+  "uitslag": {
+    "run_id": 51825460938,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51825460938",
+    "gestart": "2026-12-25T17:57:21Z"
+  }
+}

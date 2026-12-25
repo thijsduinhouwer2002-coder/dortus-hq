@@ -243,8 +243,9 @@ class Film:
                 t0 = tt[i]; t1 = min(t0 + y.get("duur", 1.8), tt[i + 1] - .2 if i + 1 < len(tt) else 1e9); x0, y0 = y.get("plek", (B - RAND - g[2], H - RAND - g[3]))
                 s.laag("toets", T + t0 - .15, T + min(t1, d), g, x0, y0, 0, 16); s.tikken.append((T + t0, "toets"))
             for y in lijst(sc.get("bordje")):
-                g = bordje(y.get("nr", ""), y.get("kop", ""), y.get("regel", ""), B - 2 * RAND - (max(q[2] for q in tg) + 40 if tg else 0))
-                s.laag("bordje", *(T + q for q in s.van_tot(sc, y, .3)), g, RAND, H - RAND - g[3], -44, 0, json.dumps([y.get(q) for q in ("nr", "kop", "regel")]))
+                g = bordje(y.get("nr", ""), y.get("kop", ""), y.get("regel", ""), min(y.get("breed", B), B - 2 * RAND - (max(q[2] for q in tg) + 40 if tg else 0)))
+                bx, by = y.get("plek", (RAND, H - RAND - g[3]))      # X31: "breed" houdt hem naast de velden, "plek" zet hem ergens anders
+                s.laag("bordje", *(T + q for q in s.van_tot(sc, y, .3)), g, bx, by, -44, 0, json.dumps([y.get(q) for q in ("nr", "kop", "regel")]))
             T += d
         s.duur = T; s.starts = [x["T"] for x in s.shots]
         # zelfde bordje of label in de volgende scene: gewoon laten staan

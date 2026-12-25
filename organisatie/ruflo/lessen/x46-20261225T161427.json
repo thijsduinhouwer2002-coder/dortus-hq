@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-x46-20261225T161427",
+   "namespace": "dortus",
+   "value": "Houding en uitsnede van VRoid-paren zijn zonder Blender te keuren: voorkijk.py (numpy) in x46-touch-set zet de GLB in de houding-json; hoogte kwam exact gelijk uit. Houding-json van X40 hergebruiken, niet opnieuw oplossen.",
+   "tags": [
+    "x46"
+   ],
+   "createdAt": 1798215268396,
+   "updatedAt": 1798215268396
+  }
+ ]
+}

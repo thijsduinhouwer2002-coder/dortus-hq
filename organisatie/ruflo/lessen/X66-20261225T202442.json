@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-X66-20261225T202442",
+   "namespace": "dortus",
+   "value": "Shorts uit een lange film: ondertitel per zin en beeld per zin uit losse uitsneden (shots.py), overlay met plaatjes verdwijnt na concat van ongelijke stukken tenzij -reinit_filter 0; ondertitelwissel meten met faster-whisper op cpu met halve seconde stilte ervoor",
+   "tags": [
+    "X66"
+   ],
+   "createdAt": 1798230283271,
+   "updatedAt": 1798230283271
+  }
+ ]
+}

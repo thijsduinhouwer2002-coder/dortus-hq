@@ -1,0 +1,13 @@
+{
+  "workflow": "x46-kijk.yml",
+  "invoer": {
+    "run": "51813765535"
+  },
+  "van": "hoofdchat",
+  "waarom": "proefbeelden Click Together bekijken",
+  "uitslag": {
+    "run_id": 51814650893,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51814650893",
+    "gestart": "2026-12-25T16:28:55Z"
+  }
+}

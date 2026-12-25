@@ -1,0 +1,66 @@
+--- shots.py
++++ shots.py
+@@ -23,8 +23,9 @@
+          ["So make a copy,", "and change .vrm|to .glb"],
+          ["Then go to File,|Import, glTF,", "and pick the copy."],
+          ["And there's|your avatar,", "with its textures|and its bones."], ["No add-on needed."]],
+-  shots=[dict(vanaf=0, vak=[(47.5, 48.3, [0, 100, 620, 769], 0, V)]),
+-         dict(vanaf=.45, vak=[(48.4, 49.2, [300, 340, 440, 546], 0, V)]),
++  shots=[dict(vanaf=0, hernoem='stil'),
++         dict(vanaf=.62, vak=[(47.5, 48.3, [0, 100, 620, 769], 0, V)]),
++         dict(vanaf=1, vak=[(48.4, 49.2, [300, 340, 440, 546], 0, V)]),
+          dict(vanaf=2, vak=[(33.9, 38.0, [740, 170, 560, 695], 0, V)]),
+          dict(vanaf=3, hernoem=1),
+          dict(vanaf=4, vak=[(48.4, 49.25, [300, 340, 440, 546], 0, V)]),
+@@ -42,9 +43,11 @@
+          dict(vanaf=1, vak=[(58.4, 62.4, [500, 330, 480, 596], 0, V)]),
+          dict(vanaf=2, vak=[(63.4, 64.7, [1390, 50, 430, 534], 0, V)]),
+          dict(vanaf=2.52, vak=[(65.2, 66.7, [30, 38, 430, 534], 0, V)]),
+-         dict(vanaf=3, vak=[(70.4, 73.6, [408, 0, 692, 858], 0, V)]),
+-         dict(vanaf=4, vak=[(73.6, 79.2, [408, 0, 692, 858], 0, V)]),
++         dict(vanaf=3, vak=[(70.1, 70.9, [408, 0, 692, 858], 0, V)]),
++         dict(vanaf=3.37, vak=[(70.9, 71.6, [408, 0, 692, 858], 0, V)]),
++         dict(vanaf=3.63, vak=[(71.7, 73.6, [408, 0, 692, 858], 0, V)]),
++         dict(vanaf=4, vak=[(73.6, 78.6, [408, 0, 692, 858], 0, V)]),
+          dict(vanaf=5, vak=[(88.0, 90.7, [840, 20, 690, 856], 0, V)]),
+-         dict(vanaf=5.52, vak=[(91.9, 93.0, [410, 350, 446, 553], 0, V)]),
++         dict(vanaf=5.52, vak=[(92.32, 93.0, [432, 600, 350, 434], 0, V)]),
+          dict(vanaf=6, vak=[(.4, 2.9, [480, 0, 870, 1080], 0, V)])],
+-  extra=[(6, 99, dict(label="3D render, color painted on", ly=1255)), (3.72, 4, dict(toets=("R", 60, 1180)))], na=.9, knip={1: [.52], 2: [.52], 6: [.42]})}
++  extra=[(6, 99, dict(label="3D render, color painted on", ly=1255)), (3.63, 4, dict(toets=("R", 60, 1180)))], na=.9, knip={1: [.52], 2: [.52], 6: [.42]})}
+--- maak.py
++++ maak.py
+@@ -32,14 +32,14 @@
+     im.save(pad)
+ 
+ 
+-def hernoem(pad, dur):
++def hernoem(pad, dur, stil=False):
+     """Tekening: de bestandsnaam waarvan het einde verandert."""
+     n = round(dur * FPS); fr = f"{W}/t/her"; os.makedirs(fr, exist_ok=True)
+     [os.remove(f"{fr}/{x}") for x in os.listdir(fr)]
+     ff("-ss", 36, "-i", FILM, "-frames:v", 1, "-vf", "crop=544:670:750:185", f"{W}/t/duim.png"); du = Image.open(f"{W}/t/duim.png").convert("RGB").resize((520, 640), Image.LANCZOS)
+     f = ImageFont.truetype(LET, 104)
+     for i in range(n):
+-        p = i / n; im = Image.new("RGB", (1080, 1920), BG); d = ImageDraw.Draw(im)
++        p = .31 if stil else i / n; im = Image.new("RGB", (1080, 1920), BG); d = ImageDraw.Draw(im)
+         d.rounded_rectangle((250, 170, 830, 870), 20, fill=(232, 232, 236)); im.paste(du, (280, 200))
+         eind = "vrm"
+         if p > .50: eind = "vrm"[:max(0, 3 - int((p - .50) / .045))]
+@@ -49,6 +49,7 @@
+         if .32 < p <= .50: d.rectangle((x + bt - 4, 972, x + tot + 4, 1088), fill=(60, 100, 170))
+         d.text((x, 1030), t, font=f, fill="white", anchor="lm"); d.text((x + bt, 1030), eind, font=f, fill=(255, 208, 90) if nieuw else "white", anchor="lm")
+         if p > .50 and (i // 10) % 2 == 0: xx = x + bt + f.getlength(eind) + 6; d.rectangle((xx, 980, xx + 5, 1080), fill="white")
++        if stil: z = 1 + .10 * i / n; im = im.transform((1080, 1920), Image.AFFINE, (1 / z, 0, 540 - 540 / z, 0, 1 / z, 640 - 640 / z), Image.BICUBIC)
+         im.save(f"{fr}/{i:04d}.png", compress_level=1)
+     ff("-framerate", FPS, "-i", f"{fr}/%04d.png", "-c:v", "libx264", "-preset", "veryfast", "-crf", 10, "-pix_fmt", "yuv420p", pad)
+ 
+@@ -62,7 +63,7 @@
+         a = 0 if j == 0 else round(zin(s["vanaf"]) * FPS) / FPS
+         b = eind if j == len(S["shots"]) - 1 else round(zin(S["shots"][j + 1]["vanaf"]) * FPS) / FPS
+         D, pad = b - a, f"{W}/t/{n}-{j}.mp4"; stuk.append(pad); print(n, j, round(a, 2), round(D, 2))
+-        if s.get("hernoem"): hernoem(pad, D); continue
++        if s.get("hernoem"): hernoem(pad, D, s['hernoem'] == 'stil'); continue
+         inn, fl = [], [f"color=c=0x{'%02x%02x%02x' % BG}:s=1080x1920:r={FPS}:d={D:.3f}[v0]"]
+         for q, (t0, t1, (x, y, bb, hh), yy, h) in enumerate(s["vak"]):
+             inn += ["-ss", t0, "-t", round(t1 - t0, 3), "-i", FILM]; bw = round(bb * h / hh / 2) * 2

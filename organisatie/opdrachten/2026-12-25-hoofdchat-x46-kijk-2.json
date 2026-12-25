@@ -1,0 +1,13 @@
+{
+  "workflow": "x46-kijk.yml",
+  "invoer": {
+    "run": "51822389707"
+  },
+  "van": "hoofdchat",
+  "waarom": "echte beelden bekijken",
+  "uitslag": {
+    "run_id": 51827282479,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51827282479",
+    "gestart": "2026-12-25T18:12:17Z"
+  }
+}

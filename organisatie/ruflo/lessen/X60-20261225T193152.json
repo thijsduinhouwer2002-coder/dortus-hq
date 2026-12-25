@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-X60-20261225T193152",
+   "namespace": "dortus",
+   "value": "Blokje na download: umami houdt de klik op een link tegen en navigeert zelf, dus test met het echte meetscript via CDP Fetch op dortus.com-kopie; Japanse pagina's hebben geen gratis-zip knop maar BOOTH",
+   "tags": [
+    "X60"
+   ],
+   "createdAt": 1798227113081,
+   "updatedAt": 1798227113081
+  }
+ ]
+}

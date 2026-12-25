@@ -1,0 +1,14 @@
+{
+  "workflow": "x31-kijk.yml",
+  "invoer": {
+    "run": "51829175724",
+    "film": true
+  },
+  "van": "hoofdchat",
+  "waarom": "film run 7 bekijken",
+  "uitslag": {
+    "run_id": 51832093713,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51832093713",
+    "gestart": "2026-12-25T18:51:42Z"
+  }
+}

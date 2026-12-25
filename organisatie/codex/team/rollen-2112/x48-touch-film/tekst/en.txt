@@ -1,0 +1,20 @@
+Two characters in Blender that hold hands, without floating hands or fingers poking through.
+Free add-on, no account, for Blender 4.2 and newer: https://dortus.com/touch/?utm_source=yt-touch-besch
+
+Pose two characters by hand and the hands float, or the fingers go through each other. This video shows why, and how Click Together, our free add-on, searches for a pose where both hands touch.
+
+{HOOFDSTUKKEN}
+
+What still goes wrong: on these two characters the hug worked, but hugs take longer (five minutes on our laptop) and fail about half of the time. An arm around the shoulder failed. Big heads, long loose hair and wide clothes are hard. Zoom in very close and a few finger edges can still cross. You get one still pose, not an animation, and control rigs such as Rigify do not work yet. Save your file first: it replaces the current pose.
+
+How long it takes: 10 seconds to about a minute, depending on your computer. The pose in this video took {SEC}.
+
+Rather do it by hand, with IK? With VRoid files, set Bone Dir to Temperance in the glTF import settings. Add an empty for each wrist. Give each forearm bone an Inverse Kinematics constraint, chain length 2, with the empty as the target. Move the empties together, then turn the palms and curl the fingers.
+
+For the add-on the normal import settings are fine. Use a fresh import: it stops when IK is still on the arms. Grey balls on the bones after the import? Turn off Bones in the viewport overlays menu.
+
+Recorded in Blender 5.3 with Click Together 0.1.4. Waiting time is cut. The floating and crossing hands near the start are recreated. In the 3D renders we added the light and the background, and in some of them a smile and turned heads. The voice is computer generated.
+
+Which pose breaks on your characters? Tell us in the comments.
+
+#blender #vroid #b3d

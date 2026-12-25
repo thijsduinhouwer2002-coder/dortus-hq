@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-x68-20261225T203903",
+   "namespace": "dortus",
+   "value": "Shorts uit een lange film: bekijk elke knip op 3 of 4 beelden per seconde naast whisper-woordtijden; dan zie je klikken voor het woord, afgesneden menu's en losse sprongbeelden",
+   "tags": [
+    "x68"
+   ],
+   "createdAt": 1798231143532,
+   "updatedAt": 1798231143532
+  }
+ ]
+}

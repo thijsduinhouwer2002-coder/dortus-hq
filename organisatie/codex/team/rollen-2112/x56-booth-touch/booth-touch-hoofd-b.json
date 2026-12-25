@@ -1,0 +1,24 @@
+{
+ "titel": "BOOTH Click Together, hoofdbeeld, set b",
+ "rol": "You live in Japan and make anime-style characters with VRoid and Blender as a hobby. You are browsing free Blender tools on BOOTH on your phone. The images are small, as in the store. All four are free: 'buy' here means that you download it.",
+ "ons": [
+  {
+   "naam": "beeld 1 high five",
+   "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/organisatie/codex/team/rollen-2112/x56-booth-touch/1-hoofdbeeld.jpg"
+  }
+ ],
+ "concurrenten": [
+  {
+   "naam": "Delete Vertex Group (BOOTH 4564907)",
+   "url": "https://booth.pximg.net/20a7ed34-8c7c-42f2-9e2c-b3a5b3569bf5/i/4564907/18586cde-59fe-49bf-b7b5-677ebe0900ac_base_resized.jpg"
+  },
+  {
+   "naam": "Blender x Unity (BOOTH 8548446)",
+   "url": "https://booth.pximg.net/843d9510-5324-47de-a3f4-86eea6fdef85/i/8548446/d40dcd5c-6e6c-407e-ba25-8bb47577b8c9_base_resized.jpg"
+  },
+  {
+   "naam": "Shapekey Tools (BOOTH 6481219)",
+   "url": "https://booth.pximg.net/7c4a9f37-bb5c-4bd5-847e-c7104a66c6db/i/6481219/53bfd454-4896-4e4d-8d5a-82531cecf0a6_base_resized.jpg"
+  }
+ ]
+}

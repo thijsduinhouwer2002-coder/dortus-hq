@@ -183,7 +183,7 @@ Q. サブスクリプションですか？
 A. いいえ、買い切りです。Pro 1.x のアップデートはすべて含まれます。
 
 Q. VRoid以外のキャラクターでも使えますか？
-A. リグ（アーマチュア）があれば使えます。Mixamo、Rigify、Auto-Rig Pro、Unreal、Character Creator、Biped、Daz と、VRChat の CATS・Unity Humanoid のボーン名を読み取ります。Meshyで作ったモデル（Mixamo形式のボーン名のリグ）では、股関節とひざでテストしました。Tripoのモデルはまだテストしていません。リグがないときは、部位別ボタンで1か所ずつ置けます。
+A. リグ（アーマチュア）があれば使えます。Mixamo、Rigify、Auto-Rig Pro、Unreal、Character Creator、Biped、Daz と、VRChat の CATS・Unity Humanoid のボーン名を読み取ります。Blender 5.3・高さ30 cmのテストでは、Meshyで作ったキャラクター1体に9か所中4か所、Tripoの1体に5か所の関節が入りました。両ひざは2体とも入り、首は2体とも入りませんでした。リュックや上着、肩当てのない、すっきりした服装のキャラクターがおすすめです。リグがないときは、部位別ボタンで1か所ずつ置けます。
 
 Q. 無料版から Pro にすると、何か失いますか？
 A. いいえ。Pro には無料版の機能がすべて入っています。Pro を有効にすると無料版は自動でオフになり、関節と設定は .blend ファイルに残ります。

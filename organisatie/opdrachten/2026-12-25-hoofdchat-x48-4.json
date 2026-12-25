@@ -1,0 +1,14 @@
+{
+  "workflow": "x48-film.yml",
+  "invoer": {
+    "alleen": "montage",
+    "vorige": "51825460938"
+  },
+  "van": "hoofdchat",
+  "waarom": "handenvideo opnieuw monteren",
+  "uitslag": {
+    "run_id": 51844913403,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51844913403",
+    "gestart": "2026-12-25T20:39:43Z"
+  }
+}

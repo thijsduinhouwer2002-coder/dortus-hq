@@ -1,0 +1,24 @@
+{
+ "titel": "Gumroad Click Together, omslag, set b",
+ "rol": "You make characters in Blender (VRoid, Mixamo, anime style) as a hobby. You are browsing free Blender add-ons on Gumroad. The images are small, as in the store. All four are free: 'buy' here means that you download it.",
+ "ons": [
+  {
+   "naam": "omslag high five",
+   "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/organisatie/codex/team/rollen-2112/x61-touch-winkels/beelden/gumroad-omslag-1280x720.jpg"
+  }
+ ],
+ "concurrenten": [
+  {
+   "naam": "Blosm (Gumroad blender-osm)",
+   "url": "https://public-files.gumroad.com/gjix8ccvwqpkzkkbv7gpifwj7x3o"
+  },
+  {
+   "naam": "CAD Sketcher (Gumroad CADsketcher)",
+   "url": "https://public-files.gumroad.com/zvtjepmoohkj73z7ai2otkzipffz"
+  },
+  {
+   "naam": "QRemeshify (Gumroad QRemeshify)",
+   "url": "https://public-files.gumroad.com/n8o6b7orbla0x5i3ez1ytcg9q9pc"
+  }
+ ]
+}

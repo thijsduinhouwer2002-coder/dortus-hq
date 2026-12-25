@@ -1,0 +1,42 @@
+Your VRoid avatar as a figure for your desk: turn the VRM into an STL in Blender, with a dress that stays in one piece. Free, step by step.
+All steps in text: https://dortus.com/avatar/gids/vrm-to-stl/?utm_source=yt-vrm-stl-besch
+
+A quick conversion copies the avatar as it is: clothes with no thickness, very thin hair, loose pieces. In this video you pose the avatar, set the size in millimeters, clean up the face, give the clothes and hair thickness, and turn it all into one closed model.
+
+0:00 Your avatar on your desk
+0:12 Why a quick conversion fails
+0:33 Open your VRM in Blender
+0:57 Pick a pose
+1:21 Lock the pose and close the seams
+1:50 Set the size in millimeters
+2:39 Clean up the face
+2:59 Give the clothes and hair thickness
+3:50 Turn it into one solid piece
+4:17 The difference, seen from below
+4:47 Check it and export the STL
+5:15 Good to know before you print
+5:34 Want to pose it afterwards?
+
+The numbers in this video
+Height: 300 mm. That is too tall for many printers, so pick your own height and divide it by the height Blender shows for your avatar. Blender may round that number: here it shows 1.74 for 1.737.
+Dress with sleeves: Solidify, Simple, 1.5 mm.
+Hair: Solidify, Simple, 1 mm, Offset 1. For a figure of 150 mm, about 1 mm is a good start for clothes and hair.
+A separate skirt instead of a dress? Try Complex first, and go back to Simple if you see spikes. In our tests Complex gave spikes on the hair of five of six VRoid models, and on all three dresses and tops with sleeves.
+Voxel Size: 0.5 mm. Set it before you click Voxel Remesh. A smaller number is sharper, but much heavier.
+
+Stuck?
+Importing the .glb? Set Bone Dir to Temperance, so the arm bones are easy to click.
+A key does nothing? Keep the mouse over the 3D view.
+Windows hides .vrm at the end of the name? Turn on File name extensions in Explorer, under View.
+Before the last Convert, save under a new name (File, Save As), so you can always go back and make a part thicker.
+
+Want to move the arms and legs afterwards?
+That needs joints. We make a paid Blender add-on for it, Click Joints Pro. Results vary a lot: on our VRoid test avatars it placed anywhere from 9 of 9 joints to none. This free check gives you an estimate for your own avatar, and your file stays on your computer: https://dortus.com/click-joints/joint-check/?utm_source=yt-vrm-stl-check
+For that route, keep the bones: don't convert the avatar to a mesh yourself.
+
+Good to know
+Use Blender 4.2 or newer; this was recorded in 5.3, with the waiting time cut. The images of the figure are 3D renders, not photos of a print. An STL has no color: the colors in the renders come from the avatar's own textures.
+Avatar: AvatarSample_G (CC0), from "VRoid Studio CC0 models" on OpenGameArt. Printing an avatar someone else made? Check its license first.
+VRoid is a trademark of pixiv. We're not affiliated with pixiv or the Blender Foundation.
+
+#vroid #3dprinting #blender

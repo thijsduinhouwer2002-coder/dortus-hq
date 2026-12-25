@@ -251,7 +251,8 @@ jobs:
           done
           cp /tmp/standen/getallen.json $MAP/bron/lus.mp4 /tmp/beelden/
           python3 -m playwright install --with-deps chromium >/tmp/playwright.log 2>&1 || tail -5 /tmp/playwright.log
-          python3 $MAP/joint_check.py $MAP/bron/avatar.glb /tmp/beelden/joint-check.png || echo "LET OP: joint-check.png mislukt"
+          python3 $MAP/joint_check.py $MAP/bron/avatar.glb /tmp/beelden/joint-check.png || echo "LET OP: joint-check.png mislukt, reden in nakijken.txt"
+          (cd $MAP && python3 kaarten.py /tmp/beelden)
           find /tmp/beelden -type f | sort
       - name: Film
         env:
@@ -268,7 +269,7 @@ jobs:
           python3 $MAP/montage.py /tmp/film.json /tmp/klaar/$N.mp4 --werk /tmp/werk $C || ok=1
           python3 $MAP/miniatuur.py /tmp/beelden/render /tmp/klaar/miniatuur.jpg || ok=1
           cp /tmp/film.json /tmp/beelden/getallen.json /tmp/beelden/joint-check.png /tmp/beelden/render/*.jpg /tmp/klaar/ 2>/dev/null || true
-          python3 $MAP/nakijken.py /tmp/beelden /tmp/klaar/$N.mp4 | tee /tmp/klaar/nakijken.txt || true
+          python3 $MAP/nakijken.py /tmp/beelden /tmp/klaar/$N.mp4 /tmp/film.json | tee /tmp/klaar/nakijken.txt || true
           grep -q "^FOUT" /tmp/klaar/nakijken.txt && ok=1
           python3 organisatie/controle/geluid_check.py /tmp/klaar/$N.mp4 | tee -a /tmp/klaar/nakijken.txt || ok=1
           exit $ok
