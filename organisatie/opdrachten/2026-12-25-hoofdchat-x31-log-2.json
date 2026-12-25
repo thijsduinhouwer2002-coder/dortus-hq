@@ -1,1 +1,13 @@
-{"workflow": "actions-log.yml", "invoer": {"run": "51794348248"}, "van": "hoofdchat", "waarom": "log van de mislukte opnames"}
+{
+  "workflow": "actions-log.yml",
+  "invoer": {
+    "run": "51794348248"
+  },
+  "van": "hoofdchat",
+  "waarom": "log van de mislukte opnames",
+  "uitslag": {
+    "run_id": 51807546313,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51807546313",
+    "gestart": "2026-12-25T15:31:28Z"
+  }
+}
