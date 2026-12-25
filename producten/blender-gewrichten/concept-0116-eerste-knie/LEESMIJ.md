@@ -9,7 +9,9 @@ Een nieuwe gebruiker klikt "Load sample character" en dan "Place joint". Nu gebe
 ```
 cp -r ../concept-0116-gratis/volgende/bron /tmp/knie && patch -d /tmp/knie -p1 < eerste-knie.patch
 ```
-## Wat er verandert (alleen in de gratis versie, achter `EERSTE_HULP`)
+**Met de patch slaagt `toets_echte_muis.py`: `[muis] GOED` in 5.3.0 en in 4.2.23 (GEZIEN 25 dec).**
+
+## Wat er verandert (alleen in de gratis versie; punt 1 tot 4 en 6 achter `EERSTE_HULP`, punt 5 altijd)
 1. `voorbeeld.py`: de knop zet na het laden de cursor op een knie. Nog een keer laden zet het figuur weer op de oude plek, ook na Ctrl + Z.
 2. `gewricht.py`: staat de cursor daar nog, dan rekent Place joint alsof je van voren kijkt. Zo maakt het niet uit hoe het beeld staat.
 3. `gewricht.py`: mislukt een snede, dan probeert hij het nog twee keer, 0,4 mm hoger en 0,4 mm lager, voor de foutmelding komt. Dit geldt ook voor eigen modellen, behalve als een poging langer dan 15 seconden duurde.
