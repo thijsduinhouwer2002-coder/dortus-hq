@@ -674,3 +674,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 25 dec 23:51 NL X80 klaar: clip ja 8, eerste zin wordt 'Hands that almost meet.', run 2 gestart. Site: clip onder de high five (site.patch). Gumroad: als tweede beeld.
 - 26 dec 00:02 NL Clip run 2 (51860294170) bekeken en geplaatst: site EN en JA, Gumroad plek 2. Posts voor X klaar, wacht op account van Thijs. Codex-sparren mag vanaf vandaag weer (ronde 48).
 - 26 dec 00:03 NL Gestart: X81 (korte clip Click Joints Pro, 01:15), X82 (gids VRoid-model een houding geven, met naspelen, 01:20). Vrij geheugen 2,9 GB.
+- 26 dec 00:06 NL Codex-sparren weer aan, ronde 48 (spar-uur-0006.md): gratis bereik is nog geen betaalde vraag; proef met partner die Pro toont gaat voor (3DPZ, wacht op Thijs). Geen nieuwe gratis producten of filmvoorraad deze week.
