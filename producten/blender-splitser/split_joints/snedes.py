@@ -192,7 +192,8 @@ class SPLIT_JOINTS_OT_plan(bpy.types.Operator):
         andere = [o for o in context.selected_objects if o is not ob and o.type == "MESH"]
         punten, tri = mesh_mm(ob, scene)
         b = bed(scene)
-        uit = plan.maak(punten, b, tri, scene.split_joints.schone_snedes)
+        schone = scene.split_joints.schone_snedes
+        uit = plan.maak(punten, b, tri, schone, self._verbindt(ob, punten, tri, scene) if schone else None)
         if uit is None:
             self.report({"ERROR"}, "No plan found: the model has no points")
             return {"CANCELLED"}
@@ -224,6 +225,18 @@ class SPLIT_JOINTS_OT_plan(bpy.types.Operator):
             scene["sj_andere_gekozen"] = 0
             self.report({"INFO"}, tekst)
         return {"FINISHED"}
+
+
+    def _verbindt(self, ob, punten, tri, scene):
+        """The check that the chosen connector fits on a cut, or None when the model fits the bed in one piece."""
+        from . import huid, verbindt
+        from .eigenschappen import verbind_opties
+        from .printers import past
+        from .splitsen import solver_naam
+        if not len(tri) or past(tuple(punten.max(axis=0) - punten.min(axis=0)), bed(scene)):
+            return None
+        een = huid.een_huid(ob, punten, tri, eenheid_per_mm(scene), solver_naam())
+        return verbindt.Verbindt(*(een or (punten, tri)), verbind_opties(scene.split_joints))
 
 
 class SPLIT_JOINTS_OT_snede_erbij(bpy.types.Operator):

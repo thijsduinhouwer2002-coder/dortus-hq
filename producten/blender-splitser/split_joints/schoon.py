@@ -9,6 +9,7 @@ import itertools
 
 import numpy as np
 
+from .doorsnede import samen
 from .printers import past
 
 VOXELS = 112        # along the longest side
@@ -81,24 +82,6 @@ def _paren(nr, as_):
     return x[m], y[m]
 
 
-def _samen(n, a, b):
-    """Component label per node (the lowest node number in it) for the links a-b."""
-    lab = np.arange(n)
-    while len(a):
-        la, lb = lab[a], lab[b]
-        anders = la != lb
-        if not anders.any():
-            break
-        a, b, la, lb = a[anders], b[anders], la[anders], lb[anders]
-        np.minimum.at(lab, np.maximum(la, lb), np.minimum(la, lb))
-        while True:
-            nieuw = lab[lab]
-            if np.array_equal(nieuw, lab):
-                break
-            lab = nieuw
-    return lab
-
-
 class Model:
     """The voxel model with, per axis (0, 1, 2 = x, y, z) and per layer, area, seam length and separate faces."""
 
@@ -117,7 +100,7 @@ class Model:
             u, w = (self.paren[b] for b in range(3) if b != a)
             binnen = np.bincount(self.plek[a][np.concatenate([u[0], w[0]])], minlength=lagen)
             self.naad.append((4 * np.bincount(self.plek[a], minlength=lagen) - 2 * binnen) * self.h)
-            lab = _samen(self.n, np.concatenate([u[0], w[0]]), np.concatenate([u[1], w[1]]))
+            lab = samen(self.n, np.concatenate([u[0], w[0]]), np.concatenate([u[1], w[1]]))
             self.eiland.append(np.bincount(self.plek[a][np.unique(lab)], minlength=lagen) if self.n
                                else np.zeros(lagen, dtype=np.int64))
 
@@ -137,7 +120,7 @@ class Model:
                 x, y = x[heel], y[heel]
             a.append(x)
             b.append(y)
-        lab = _samen(self.n, np.concatenate(a), np.concatenate(b))
+        lab = samen(self.n, np.concatenate(a), np.concatenate(b))
         groot = np.bincount(lab, minlength=1)
         groot = groot[groot > 0] * self.h ** 3
         return len(groot), int(np.count_nonzero(groot < SCHERF_MM3))
@@ -172,9 +155,9 @@ def ruimte(cel, n, bed):
     return beste[1] if beste else tuple(cel)
 
 
-def verschuif(punten, driehoeken, uit, bed):
+def verschuif(punten, driehoeken, uit, bed, verbindt=None):
     """Better positions for the cuts of a plan.maak result. Returns per axis the sorted positions (mm), or None
-    when there is nothing to choose."""
+    when there is nothing to choose. verbindt (verbindt.Verbindt) adds the price of cuts without room for a pin."""
     n, cel = uit["n"], uit["cel"]
     lo, hi = uit["lo"], uit["hi"]
     if max(n) < 2:
@@ -201,7 +184,10 @@ def verschuif(punten, driehoeken, uit, bed):
     def prijs(grenzen):
         return W_BROK * sum(m.brokken(grenzen)) + sum(los(a, p, e) for a in range(3) for p, e in zip(grenzen[a], even[a]))
 
-    beste = prijs(nu)
+    def leeg(grenzen, genoeg=float("inf")):
+        return verbindt.prijs(grenzen, genoeg) if verbindt is not None else 0.0
+
+    beste = prijs(nu) + leeg(nu)
     for _ronde in range(2):
         voor = beste
         for as_ in range(3):
@@ -228,6 +214,8 @@ def verschuif(punten, driehoeken, uit, bed):
                     proef[as_][j] = float(plek[x])
                     p = prijs(proef)
                     if p < beste - MIN_WINST and (stap is None or p < stap[0]):
+                        p += leeg(proef, min(beste - MIN_WINST, stap[0] if stap else beste) - p)  # slower, so only for a cut that is worth it
+                    if p < beste - MIN_WINST and (stap is None or p < stap[0]):
                         stap = (p, proef)
                 if stap is not None:
                     beste, nu = stap
@@ -237,5 +225,7 @@ def verschuif(punten, driehoeken, uit, bed):
         rand = [lo[as_]] + nu[as_] + [hi[as_]]
         if max(b - a for a, b in zip(rand, rand[1:])) > max(lang[as_], cel[as_]) + 1e-6:
             return None
+    if verbindt is not None and verbindt.aantal(nu) == 0 < verbindt.aantal(even):
+        return None
     grootste = [max(b - a for a, b in zip(r, r[1:])) for r in ([lo[a]] + nu[a] + [hi[a]] for a in range(3))]
     return nu if past(grootste, bed) else None

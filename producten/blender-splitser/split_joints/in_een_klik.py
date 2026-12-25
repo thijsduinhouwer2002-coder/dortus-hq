@@ -132,6 +132,9 @@ def maat_anders(scene, ob):
     return abs(nu - float(scene["sj_maat_bij_split"])) > max(0.01, nu * 1e-4)  # rounding to 0.001 mm is no change
 
 
+GEEN_VERBINDING = {"ROD": "No rod fits, try a shorter or thinner one", "MAGNET": "No magnet fits, try a smaller one"}
+
+
 def uitslag_tekst(scene):
     """(main line, detail line, ok) from the pieces in the scene, or None when there are none."""
     stukken = [o for o in scene.objects if o.get("sj_stuk")]
@@ -153,6 +156,8 @@ def uitslag_tekst(scene):
     elif mag:
         detail = t(", ").join(t("{} magnets {} mm", n, k) for k, n in sorted(mag.items()))
         detail += t(", {:.2f} mm clearance", speling_bij_split(scene))
+    elif inst.verbinder in GEEN_VERBINDING:  # rods or magnets chosen, and none of them fits
+        detail = t(GEEN_VERBINDING[inst.verbinder])
     else:
         detail = t("{} pins, {:.2f} mm clearance", pennen, speling_bij_split(scene))
         naven = int(scene.get("sj_naven", 0))

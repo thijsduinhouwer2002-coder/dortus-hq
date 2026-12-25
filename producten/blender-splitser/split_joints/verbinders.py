@@ -189,6 +189,13 @@ def kies_pennen(pu, pv, kl, nodig, n, toets):
         vrij[best] = False
         if toets(i):
             gekozen.append(i)
+    # nothing after 400 spots from the edge inward: one pin where the face has the most room, evenly spread tries
+    if not gekozen:
+        kandidaat = np.nonzero(kl >= nodig)[0]
+        volgorde = kandidaat[np.argsort(-kl[kandidaat])]
+        for i in volgorde[::max(1, len(volgorde) // 400)]:
+            if toets(int(i)):
+                return [int(i)]
     return gekozen
 
 

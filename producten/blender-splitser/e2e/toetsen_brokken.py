@@ -143,6 +143,38 @@ def alles(uitmap=None):
         stap("dun plaatje tussen twee sneden: geen nummer erdoor", len(stukken()) == 3
              and all(o["sj_labels"] == "[]" for o in stukken()), str([(len(stukken()), o["sj_labels"]) for o in stukken()]))
 
+        # laatste keuring 25 dec M1: a figure of loose shapes keeps its pins, also with Clean cuts on
+        for naam, bollen in (("Snowman", ((0, 60), (85, 45), (148, 32))), ("Doll", ((0, 90), (110, 60)))):
+            for soort in ("PIN", "MAGNET"):
+                s = modellen.mm_scene()
+                s.split_joints.printer, s.split_joints.verbinder = "A1MINI", soort
+                bm = bmesh.new()
+                for z, r in bollen:
+                    bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=24, radius=r, matrix=Matrix.Translation((0, 0, z)))
+                ob = modellen._object(naam, bm)
+                modellen.actief(ob)
+                bpy.ops.split_joints.split_to_fit()
+                zonder = [o["sj_stuk"] for o in stukken() if not gaten(o)]
+                stap(f"losse vormen {naam} ({soort}): elk deel een verbinding", len(stukken()) > 1 and not zonder
+                     and all(o["sj_status"] == "groen" for o in stukken()), f"{len(stukken())} delen, zonder {zonder}")
+                s.split_joints.verbinder = "PIN"
+        # two legs 0.6 mm apart under one body: each leg its own pin
+        s = modellen.mm_scene()
+        s.split_joints.printer = "A1MINI"
+        bm = bmesh.new()
+        for mn, mx in (((-60, 0, 170), (60, 50, 220)), ((-40, 5, 0), (-0.3, 45, 190)), ((0.3, 5, 0), (40, 45, 190))):
+            g = bmesh.ops.create_cube(bm, size=1.0)["verts"]
+            bmesh.ops.transform(bm, verts=g, matrix=Matrix.Translation([(a + b) / 2 for a, b in zip(mn, mx)])
+                                @ Matrix.Diagonal([b - a for a, b in zip(mn, mx)] + [1.0]))
+        ob = modellen._object("Legs", bm)
+        modellen.actief(ob)
+        bpy.ops.split_joints.snede_erbij(as_=2)
+        bpy.data.collections["Click Cuts cut planes"].objects[0].sj_plek_mm = 100.0
+        modellen.actief(ob)
+        bpy.ops.split_joints.split()
+        stap("twee benen vlak naast elkaar: elk been een pen", len(stukken()) == 3 and all(gaten(o) for o in stukken()),
+             str([(o["sj_stuk"], len(gaten(o))) for o in stukken()]))
+
         # keuring M2: small eyes pushed into a head, no voxel copy. Exact (4.2) dropped them without a word
         for r_oog in (6.0, 12.0, 24.0):
             s = modellen.mm_scene()

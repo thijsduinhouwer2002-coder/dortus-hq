@@ -18,7 +18,7 @@ from mathutils.bvhtree import BVHTree
 
 from .gesloten import foute_randen
 from .printers import past
-from .schoon import _samen as samenhang
+from .doorsnede import samen as samenhang
 
 VLAK_MM = 2e-3      # a point this close to a cut plane lies on it
 RAAK_MM = 0.02      # two cut faces this close are the same face
@@ -91,6 +91,10 @@ def _binnen(boom, punt):
         n += 1
         p = hit[0] + richting * 1e-4
     return n % 2 == 1
+
+
+def punt_binnen(v, f, punt):
+    return _binnen(BVHTree.FromPolygons(v[f].reshape(-1, 3).tolist(), np.arange(len(f) * 3).reshape(-1, 3).tolist()), punt)
 
 
 def _schillen_samen(v, f, nr):
@@ -321,7 +325,12 @@ class Delen:
 
     def __init__(self):
         self.ruw, self.cel, self.gewoon, self.paren, self.los = {}, {}, set(), set(), []
+        self.alleen = []  # parts that touch no other part
         self._raak, self._sleutel = None, {}
+
+    def in_cel(self, ijk):
+        """Keys of the parts with a chunk in this cell."""
+        return sorted({self._sleutel[self._raak.nr[id(b)]] for b in self._raak.brokken[ijk]})
 
     def van(self, ijk, as_, pos, punt):
         n = self._raak.brok_op(ijk, as_, pos, punt)
@@ -448,6 +457,10 @@ def regel(ruw, grenzen, bed, u, hulp, solver, automatisch):
         eerste = raak.nr[id(brokken[cel][0])]
         if len(groep[g]) == 1 and van[eerste] != g and (g not in contact or vol[g] < KRUIMEL_MM3):
             h = van[eerste]
+            lo, hi = np.minimum(kader[g][0], kader[h][0]), np.maximum(kader[g][1], kader[h][1])
+            if past(tuple(kader[h][1] - kader[h][0]), bed) and not past(tuple(hi - lo), bed):
+                continue  # together too large for the bed: this chunk keeps its own number
+            kader[h] = (lo, hi)
             ob[h] = _erbij(ob[h], ob[g], hulp)
             if g not in contact and vol[g] >= 1.0:
                 uit.los.append(h)
@@ -473,6 +486,7 @@ def regel(ruw, grenzen, bed, u, hulp, solver, automatisch):
     uit._sleutel = {i: namen[van[i]] for i in range(len(alle))}
     uit.paren = {tuple(sorted((uit._sleutel[i], uit._sleutel[j]))) for i, j in raak.paren
                  if uit._sleutel[i] != uit._sleutel[j]}
+    uit.alleen = [namen[g] for g in groep if not contact & set(groep[g])]
     uit.los = [namen[g] for g in uit.los if g in namen]
     return uit
 

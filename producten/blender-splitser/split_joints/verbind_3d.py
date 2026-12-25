@@ -69,15 +69,15 @@ class Plaatser:
         e1 = as_vec((as_ + 1) % 3)
         e2 = as_vec((as_ + 2) % 3)
         marge = wand + 0.03  # a little more than asked: the check per piece afterwards measures the same points
-        for z in np.concatenate([np.linspace(0.0, diepte, 6), -np.linspace(0.0, diepte, 6)[1:]]):
+        for teken in (1.0, -1.0):  # the bottom of each hole first: most spots that are wrong fail here
+            if not self.binnen_wand(punt + n * (teken * diepte), marge):
+                return False
+        for z in np.concatenate([np.linspace(diepte, 0.0, 6), np.linspace(-diepte, 0.0, 6)[:-1]]):
             for k in range(16):
                 hoek = 2 * math.pi * k / 16
                 q = punt + n * float(z) + (e1 * math.cos(hoek) + e2 * math.sin(hoek)) * r_gat
                 if not self.binnen_wand(q, marge):
                     return False
-        for teken in (1.0, -1.0):  # the bottom of each hole
-            if not self.binnen_wand(punt + n * (teken * diepte), marge):
-                return False
         a, b = punt - n * diepte, punt + n * diepte
         for ijk in cellen:
             for (p2, q2, r2) in self.gaten.get(ijk, ()):
@@ -109,33 +109,38 @@ class Plaatser:
             self.gaten.setdefault(ijk, []).append((punt - n * diepte, punt + n * diepte, r_gat))
 
 
-def _per_paar(us, vs, binnen, kl, van, ijk_p, ijk_q, as_, c, punt3):
-    """(key p, key q, labels, islands) per pair of parts on this face. Without van: the two cells."""
-    lab, n_eil = doorsnede.eilanden(binnen)
-    if van is None:
-        return [(ijk_p, ijk_q, lab, n_eil)]
+def _per_paar(us, vs, binnen, kl, delen, ijk_p, ijk_q, as_, c, punt3):
+    """(key p, key q, labels, islands, clearance) per pair of parts on this face. Without delen: the two cells."""
+    if delen is None:
+        return [(ijk_p, ijk_q, *doorsnede.eilanden(binnen), kl)]
+    if len(delen.in_cel(ijk_p)) == 1 == len(delen.in_cel(ijk_q)):
+        sl_p, sl_q = delen.in_cel(ijk_p)[0], delen.in_cel(ijk_q)[0]
+        return [(sl_p, sl_q, *doorsnede.eilanden(binnen), kl)] if sl_p != sl_q else []
+    # several parts in one cell: ask per grid point. Two legs less than a grid step apart look like one island, and
+    # then one of them got no pin and no note (review of 25 dec 2026)
     paren = {}
-    for e in range(1, n_eil + 1):
-        i, j = np.unravel_index(int(np.argmax(np.where(lab == e, kl, -1.0))), lab.shape)
+    for i, j in zip(*np.nonzero(binnen)):
         punt = punt3(float(us[j]), float(vs[i]))
-        sl_p, sl_q = van(ijk_p, as_, c, punt), van(ijk_q, as_, c, punt)
+        sl_p, sl_q = delen.van(ijk_p, as_, c, punt), delen.van(ijk_q, as_, c, punt)
         if sl_p is not None and sl_q is not None and sl_p != sl_q:
-            paren.setdefault((sl_p, sl_q), []).append(e)
+            paren.setdefault((sl_p, sl_q), []).append((i, j))
     uit = []
-    for (sl_p, sl_q), eil in sorted(paren.items()):
-        nieuw = np.zeros_like(lab)
-        for k, e in enumerate(eil):
-            nieuw[lab == e] = k + 1
-        uit.append((sl_p, sl_q, nieuw, len(eil)))
+    for (sl_p, sl_q), plek in sorted(paren.items()):
+        eigen = np.zeros_like(binnen)
+        eigen[tuple(np.array(plek).T)] = True
+        uit.append((sl_p, sl_q, *doorsnede.eilanden(eigen), doorsnede.klaring(us, vs, eigen)))
     return uit
 
 
-def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan, van=None):
-    """cellen: ijk -> (mn, mx) mm. nummers: key -> piece number; the key is the cell ijk, unless van is given:
-    van(ijk, axis, position, point) -> key of the part that has this point on its cut face (brokken.py). Then one
+def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan, delen=None, alleen=None, pl=None,
+               telling=None):
+    """cellen: ijk -> (mn, mx) mm. nummers: key -> piece number; the key is the cell ijk, unless delen
+    (brokken.Delen) is given: it knows which part has a point on its cut face. Then one
     face between two cells can belong to several pairs of parts, and to no pair where a part goes on past the cut.
+    alleen: only this (axis, cut number); pl: a Plaatser to use again; telling: list that gets (area, connectors) per
+    face (these three for verbindt.py).
     Returns (gaten per ijk, labels per ijk, pennen [(d, vorm, count)] with vorm "rond" or "D", meldingen)."""
-    pl = Plaatser(punten, driehoeken, opties)
+    pl = pl or Plaatser(punten, driehoeken, opties)
     gaten, labels, meldingen, pennen = {}, {}, [], {}
     # pins: half a pin plus a little per side; magnets: the magnet plus a little (opties["diepte"])
     diepte = opties.get("diepte", opties.get("pen_lengte", 0.0) / 2.0 + EXTRA_DIEPTE_MM)
@@ -143,6 +148,8 @@ def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan, 
     for as_ in range(3):
         ua, va = doorsnede.assen(as_)
         for t in range(1, len(grenzen[as_]) - 1):
+            if alleen is not None and alleen != (as_, t):
+                continue
             c = grenzen[as_][t]
             segs = doorsnede.snijlijnen(punten, driehoeken, as_, c)
             if len(segs) == 0:
@@ -164,7 +171,7 @@ def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan, 
                 if not binnen.any():
                     continue
                 # the cell edges inside the plane are cut faces too: keep the pins away from them
-                kl = doorsnede.klaring(us, vs, binnen)
+                kl_vlak = doorsnede.klaring(us, vs, binnen)
                 dik = min(c - mn_p[as_], mx_q[as_] - c)
 
                 def punt3(u_, v_):
@@ -172,7 +179,7 @@ def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan, 
                     p[as_], p[ua], p[va] = c, u_, v_
                     return Vector(p)
 
-                for sl_p, sl_q, lab, n_eil in _per_paar(us, vs, binnen, kl, van, ijk_p, ijk_q, as_, c, punt3):
+                for sl_p, sl_q, lab, n_eil, kl in _per_paar(us, vs, binnen, kl_vlak, delen, ijk_p, ijk_q, as_, c, punt3):
                     np_, nq = nummers[sl_p], nummers[sl_q]
                     naam = vt("Cut {}-{}", np_, nq)
 
@@ -188,6 +195,8 @@ def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan, 
                         from . import binnenblok  # here, not on top: Pin Cut shares this file and has no binnenblok.py
                         binnenblok.vul_aan(pl, uitslag, us, vs, lab, kl, punt3, as_, rect, dik, diepte, opties,
                                            (ijk_p, ijk_q), naam)
+                    if telling is not None:
+                        telling += [(eil["oppervlak"], len(eil["pennen"])) for eil in uitslag]
                     for eil in uitslag:
                         naaf_van = {(round(q[ua], 6), round(q[va], 6)): (rb, lb) for q, rb, lb in eil.get("naven", ())}
                         for (u_, v_, d) in eil["pennen"]:
