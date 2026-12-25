@@ -10,7 +10,7 @@ done
 wait
 kijk() { timeout 500 python3 -I keur.py "$1" 2>&1 | grep -v "Traceback" | cut -c1-420 | head -40; }
 for s in oud nieuw; do
-  { echo "FIGUUR $N $s"; kijk uit/$s/$N; grep -E "exit [^0]" log-r-$s log-h-$s
+  { echo "FIGUUR $N $s"; kijk uit/$s/$N; grep -hE "exit [^0]" log-r-$s log-h-$s; echo "nieuwe code: $(grep -ah ^VERSIE uit/$s/$N/log uit/$s/$N-beeldje/log hand/$s/$N/log | cut -d" " -f2 | tr '\n' ' ')"; grep -aE "Error" uit/$s/$N/log hand/$s/$N/log | cut -c1-250 | sort | uniq -c | head -8
     python3 -I - "$N" "$s" <<'P'
 import sys,json,os
 n,s=sys.argv[1:]; p=f"/tmp/cj/uit/{s}/{n}-beeldje/r.json"

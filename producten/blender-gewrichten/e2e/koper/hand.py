@@ -3,6 +3,7 @@ import bpy,sys,os,json,time,importlib,numpy as np
 from mathutils import Vector,Matrix
 a=sys.argv[sys.argv.index("--")+1:]; model,uit,h=a[0],a[1],float(a[2]); 
 bpy.ops.extensions.package_install_files(filepath=os.environ["ZIP"],repo="user_default",enable_on_install=True)
+import importlib as _il; print("VERSIE",_il.util.find_spec("bl_ext.user_default.click_joints.betaald.benen_vast") is not None)
 M=lambda n:importlib.import_module("bl_ext.user_default.click_joints."+n)
 for o in list(bpy.data.objects):bpy.data.objects.remove(o)
 if model.endswith(".fbx"): bpy.ops.import_scene.fbx(filepath=model)

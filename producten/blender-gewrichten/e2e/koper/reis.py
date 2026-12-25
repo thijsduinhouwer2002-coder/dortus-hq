@@ -4,6 +4,7 @@ from mathutils import Vector
 a=sys.argv[sys.argv.index("--")+1:]; model,uit,h=a[0],a[1],float(a[2]); extra=set(a[3].split(",")) if len(a)>3 else set()
 os.makedirs(uit,exist_ok=True); R={"model":os.path.basename(model),"h":h}
 zipf=os.environ["ZIP"]; bpy.ops.extensions.package_install_files(filepath=zipf,repo="user_default",enable_on_install=True)
+import importlib as _il; print("VERSIE",_il.util.find_spec("bl_ext.user_default.click_joints.betaald.benen_vast") is not None)
 def op(f,**k):
     t=time.time()
     try: r=str(f(**k))
