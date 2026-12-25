@@ -12,7 +12,7 @@ import numpy as np
 from .printers import past
 
 VOXELS = 112        # along the longest side
-VOXELS_FIJN = 192   # for thin models
+MAX_VOXELS = 6e6    # a thin model gets smaller voxels, as long as its box holds no more than this
 MIN_DIKTE = 2.5     # the average wall must be this many voxels, else the count of loose chunks is noise
 SPELING_MM = 0.05   # room for the small shift of splitsen.SCHUIF_MM
 MIN_PLAK_MM = 20.0  # never plan a slab thinner than this (or than a quarter of the even slab)
@@ -147,8 +147,10 @@ def fijnheid(punten, driehoeken):
     p = v[np.asarray(driehoeken, dtype=np.int64).reshape(-1, 3)] - v.mean(axis=0)
     kruis = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
     dikte = abs(float(np.einsum("ij,ij->", p[:, 0], kruis))) / 3.0 / max(float(np.linalg.norm(kruis, axis=1).sum()) / 2.0, 1e-9)
-    lang = float((v.max(axis=0) - v.min(axis=0)).max())
-    return next((n for n in (VOXELS, VOXELS_FIJN) if dikte * n >= MIN_DIKTE * lang), None)
+    maat = v.max(axis=0) - v.min(axis=0)
+    lang = float(maat.max())
+    n = max(float(VOXELS), MIN_DIKTE * lang / max(dikte, 1e-9))
+    return n if n == VOXELS or float(np.prod(np.ceil(maat * n / lang))) <= MAX_VOXELS else None
 
 
 def ruimte(cel, n, bed):
