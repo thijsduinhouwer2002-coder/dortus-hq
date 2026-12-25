@@ -1538,6 +1538,14 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 o["cj_rig_overgeslagen"] = "; ".join(overgeslagen)
         if mesh_of_deel is not None:
             context.view_layer.objects.active = mesh_of_deel
+        else:
+            # 25 dec (cryptovoxels.vrm): geen enkel gewricht, en na het terugdraaien was er geen actief object meer: alle
+            # knoppen grijs. Het hele model weer kiezen, dan kan de koper meteen met de hand verder.
+            heel = next((o for o in context.scene.objects if o.type == "MESH" and o.get("cj_figuur") == fig
+                         and o.visible_get()), None)
+            if heel is not None:
+                heel.select_set(True)
+                context.view_layer.objects.active = heel
         if gelukt:
             # Daan punt 1: na de knop de hele figuur met zijn bereiken in beeld (scharnierbogen en kogelwaaiers).
             context.scene.click_joints.toon_bereik = True

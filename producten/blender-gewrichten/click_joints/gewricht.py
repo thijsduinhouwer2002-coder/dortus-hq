@@ -410,7 +410,7 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
         return self.execute(context)
 
     def execute(self, context):
-        with in_echt(context, self.in_beeld):
+        with in_echt(context, getattr(self, "in_beeld", False)):
             return self._met_voortgang(context)
 
     def _met_voortgang(self, context):

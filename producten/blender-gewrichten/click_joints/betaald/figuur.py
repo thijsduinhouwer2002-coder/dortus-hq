@@ -282,7 +282,7 @@ class CLICK_JOINTS_OT_plaats_preset(bpy.types.Operator):
 
     def execute(self, context):
         from ..gewricht import in_echt
-        with in_echt(context, self.in_beeld):
+        with in_echt(context, getattr(self, "in_beeld", False)):
             return self._plaats(context)
 
     def _plaats(self, context):
