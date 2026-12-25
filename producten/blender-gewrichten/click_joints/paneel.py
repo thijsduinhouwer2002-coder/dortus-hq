@@ -117,7 +117,8 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
         stap.label(text="Shift + right click sets the 3D cursor")
         stap.row(align=True).prop(inst, "as_bron", expand=True)
         if ob is not None and "cj_gesloten" in ob and not ob["cj_gesloten"]:
-            stap.label(text="Mesh is not watertight", icon="ERROR")
+            n = ob.get("cj_in_elkaar", 0)
+            stap.label(text=f"{n} parts run through each other" if n else "Mesh is not watertight", icon="ERROR")
             stap.prop(inst, "voxel_mm")
             grote_knop(stap, "click_joints.maak_gesloten", "Make watertight", "MOD_REMESH")
         else:
