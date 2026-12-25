@@ -1,0 +1,73 @@
+# gemaakt: 2026-12-25T17:12:58Z
+# workflow: Film Click Together met G en D (X48) (.github/workflows/x48-film.yml)
+# run: 51818803987 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51818803987
+# commit: 5e7dc81c tak main gestart door workflow_dispatch
+# mislukte stappen: montage: Film
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== montage / Film (laatste 64 van 64 regels) =====
+##[group]Run set -o pipefail
+set -o pipefail
+ok=0; N=make-two-characters-hold-hands; C=""
+if [ "$PROEF" = true ]; then C=--concept; fi   # kleine renders: nooit onder de echte naam
+[ -n "$C" ] || python3 $MAP/maak_film.py /tmp/beelden $HOU /tmp/film.json || { ok=1; C=--concept; }
+[ -n "$C" ] || python3 $MAP/montage.py /tmp/film.json /tmp/klaar/contactblad.png --proef alles --werk /tmp/werk || { ok=1; C=--concept; }
+if [ -n "$C" ]; then   # iets ontbreekt of klopt niet: toch een kijkversie maken, met een duidelijke naam
+  N=CONCEPT-niet-plaatsen; python3 $MAP/maak_film.py /tmp/beelden $HOU /tmp/film.json --concept
+  python3 $MAP/montage.py /tmp/film.json /tmp/klaar/contactblad.png --proef alles --werk /tmp/werk --concept
+fi
+python3 $MAP/montage.py /tmp/film.json /tmp/klaar/$N.mp4 --werk /tmp/werk $C || ok=1
+python3 $MAP/ja_srt.py $MAP/tekst/ja-ondertitels.txt /tmp/klaar/$N.srt /tmp/klaar/$N.ja.srt --film /tmp/film.json || ok=1
+python3 $MAP/beschrijving.py /tmp/klaar/$N-hoofdstukken.txt /tmp/film.json /tmp/klaar || ok=1
+cp /tmp/film.json /tmp/beelden/render/*.jpg /tmp/klaar/ 2>/dev/null || true
+python3 $MAP/nakijken.py /tmp/beelden /tmp/klaar/$N.mp4 | tee /tmp/klaar/nakijken.txt || true
+grep -q "^FOUT" /tmp/klaar/nakijken.txt && ok=1
+python3 organisatie/controle/geluid_check.py /tmp/klaar/$N.mp4 | tee -a /tmp/klaar/nakijken.txt || ok=1
+exit $ok
+shell: /usr/bin/bash -e {0}
+env:
+  MAP: organisatie/codex/team/rollen-2112/x48-touch-film
+  G_GLB: organisatie/codex/team/rollen-2112/x31-film/bron/avatar.glb
+  D_GLB: [weggehaald: lange base64-reeks].glb
+  HOU: organisatie/codex/team/rollen-2112/x46-touch-set/houdingen
+  ZIP_SHA: [weggehaald: lange hex-reeks]
+  G_SHA: [weggehaald: lange hex-reeks]
+  D_SHA: [weggehaald: lange hex-reeks]
+  KOKORO_URL: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1
+  KOKORO_ONNX_SHA: [weggehaald: lange hex-reeks]
+  KOKORO_VOICES_SHA: [weggehaald: lange hex-reeks]
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+  KERNEN: 4
+  PROEF: true
+##[endgroup]
+14 scenes, 406 woorden; handen vasthouden 10 s, knuffel 5 min
+2026-12-25 17:09:24.455308529 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+
+  stem haak: 7.01 s, langste stilte 0.56 s, piek 0.52, klanken op hun plek 94%
+  stem mis: 5.14 s, langste stilte 0.41 s, piek 0.51, klanken op hun plek 100%
+  stem gewoon: 15.42 s, langste stilte 0.62 s, piek 0.65, klanken op hun plek 97%
+  stem installeren: 16.17 s, langste stilte 0.62 s, piek 0.54, klanken op hun plek 99%
+  stem figuren: 19.95 s, langste stilte 0.62 s, piek 0.63, klanken op hun plek 98%
+  stem knop: 10.89 s, langste stilte 0.62 s, piek 0.62, klanken op hun plek 99%
+  stem zoeken: 9.68 s, langste stilte 0.48 s, piek 0.64, klanken op hun plek 98%
+  stem controleren: 8.20 s, langste stilte 0.48 s, piek 0.59, klanken op hun plek 98%
+  stem variatie: 7.85 s, langste stilte 0.47 s, piek 0.56, klanken op hun plek 96%
+  stem aanpassen: 9.61 s, langste stilte 0.62 s, piek 0.52, klanken op hun plek 95%
+  stem meer: 6.47 s, langste stilte 0.42 s, piek 0.54, klanken op hun plek 91%
+  stem eerlijk: 13.04 s, langste stilte 0.50 s, piek 0.56, klanken op hun plek 98%
+  stem grenzen: 10.70 s, langste stilte 0.62 s, piek 0.71, klanken op hun plek 99%
+  stem eind: 8.06 s, langste stilte 0.62 s, piek 0.62, klanken op hun plek 96%
+let op: scene haak, shot 1: uitsnede (0, 0, 1920.0) wordt 2.6x vergroot en dus zacht; neem groter op
+let op: scene haak, shot 2: uitsnede [0, 0, 1920] wordt 2.6x vergroot en dus zacht; neem groter op
+let op: scene haak, shot 2: uitsnede [180, 60, 1640] wordt 3.1x vergroot en dus zacht; neem groter op
+let op: scene mis, shot 1: uitsnede [0, 0, 1920] wordt 2.6x vergroot en dus zacht; neem groter op
+let op: scene mis, shot 1: uitsnede [150, 80, 1620] wordt 3.1x vergroot en dus zacht; neem groter op
+let op: scene mis, shot 2: uitsnede [60, 30, 1800] wordt 2.8x vergroot en dus zacht; neem groter op
+let op: scene mis, shot 2: uitsnede [330, 180, 1260] wordt 4.0x vergroot en dus zacht; neem groter op
+FOUT: scene gewoon: bordje of label staat maar 1.0 s in beeld
+##[error]Process completed with exit code 1.
