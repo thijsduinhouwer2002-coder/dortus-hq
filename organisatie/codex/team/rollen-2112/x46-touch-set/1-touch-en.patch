@@ -1,0 +1,121 @@
+diff --git a/touch/help/index.html b/touch/help/index.html
+index acd2643..80ac173 100644
+--- a/touch/help/index.html
++++ b/touch/help/index.html
+@@ -17,10 +17,10 @@
+   <meta property="og:type" content="website" />
+   <meta property="og:url" content="https://dortus.com/touch/help/" />
+   <meta property="og:site_name" content="Dortus" />
+-  <meta property="og:image" content="https://dortus.com/touch/help/og.jpg" />
++  <meta property="og:image" content="https://dortus.com/touch/help/start-and-result-og.jpg" />
+   <meta property="og:image:width" content="1200" />
+   <meta property="og:image:height" content="630" />
+-  <meta property="og:image:alt" content="Two anime characters with their arms out, and the same two after one button press, shaking hands." />
++  <meta property="og:image:alt" content="Two anime characters with their arms out, and the same two after one button press, holding hands." />
+   <meta name="twitter:card" content="summary_large_image" />
+   <link rel="stylesheet" href="/styles.css" />
+   <link rel="stylesheet" href="/touch/touch.css" />
+@@ -63,7 +63,7 @@
+ 
+           <h2>Which characters work</h2>
+           <ul>
+-            <li><strong>Works:</strong> plain skeletons, such as VRoid, Mixamo and Unreal-style characters. We tested VRoid characters imported with the VRM add-on too.</li>
++            <li><strong>Works:</strong> plain skeletons, such as VRoid, Mixamo and Unreal-style characters.</li>
+             <li><strong>Often goes wrong:</strong> wide sleeves, thick clothes, long loose hair near the hands, and very big heads.</li>
+             <li><strong>Does not work:</strong> control rigs, such as a generated Rigify rig or a rig with IK, and two characters where one is more than twice as tall as the other.</li>
+           </ul>
+diff --git a/touch/index.html b/touch/index.html
+index 9018262..d204906 100644
+--- a/touch/index.html
++++ b/touch/index.html
+@@ -17,10 +17,10 @@
+   <meta property="og:type" content="website" />
+   <meta property="og:url" content="https://dortus.com/touch/" />
+   <meta property="og:site_name" content="Dortus" />
+-  <meta property="og:image" content="https://dortus.com/touch/og.jpg" />
++  <meta property="og:image" content="https://dortus.com/touch/holding-hands.jpg" />
+   <meta property="og:image:width" content="1200" />
+   <meta property="og:image:height" content="630" />
+-  <meta property="og:image:alt" content="Two anime characters shaking hands, giving a high five and hugging." />
++  <meta property="og:image:alt" content="Two anime characters holding hands, with a close-up of their fingers touching." />
+   <meta name="twitter:card" content="summary_large_image" />
+   <link rel="stylesheet" href="/styles.css" />
+   <link rel="stylesheet" href="touch.css" />
+@@ -44,6 +44,7 @@
+           <p class="eyebrow">Free early version &middot; Blender add-on</p>
+           <h1>How do you get two characters to actually touch?</h1>
+           <p class="lede">Posing two characters together in Blender is slow work. The hands float, or they go straight through each other. Click Together moves both characters until they really make contact. Pick two characters, pick a pose, press one button.</p>
++          <p style="margin-top: 1.2rem"><a class="btn btn-primary" href="click-together-0.1.4.zip" download data-umami-event="proef-download" data-umami-event-pagina="touch" data-umami-event-plek="hero" data-umami-event-versie="0.1.4">Download for free (zip)</a></p>
+         </div>
+       </div>
+     </section>
+@@ -52,6 +53,11 @@
+       <div class="wrap">
+         <div class="prose">
+ 
++          <figure>
++            <a href="holding-hands.jpg"><img src="holding-hands.jpg" width="1200" height="630" fetchpriority="high" alt="Two anime characters holding hands and turning their heads towards each other, with a round close-up of their fingers touching." /></a>
++            <figcaption>3D render. Click Together brought the hands together. We added the smiles, the turned heads, the light and the background.</figcaption>
++          </figure>
++
+           <div class="wil">
+             <h2>Try it for free</h2>
+             <p><a class="btn btn-primary" id="download" href="click-together-0.1.4.zip" download data-umami-event="proef-download" data-umami-event-pagina="touch" data-umami-event-versie="0.1.4">Download Click Together (zip)</a></p>
+@@ -59,8 +65,8 @@
+           </div>
+ 
+           <figure>
+-            <a href="panel-before-after.jpg"><img src="panel-before-after.jpg" width="1748" height="600" alt="Two screenshots of Blender. Left: two anime characters with their arms out, next to the Click Together panel. Right: after one press of the button they shake hands, and the panel says They touch." /></a>
+-            <figcaption>One press of the button, in Blender 5.3. Left before, right after.</figcaption>
++            <a href="floating-and-touching.jpg"><img src="floating-and-touching.jpg" width="1600" height="896" loading="lazy" alt="Two close-ups of the same hands. Left: a gap between the fingers, labelled Floating, recreated. Right: the fingers touch." /></a>
++            <figcaption>Right is the result of the add-on. Left is recreated: we slid one character 7.5 cm to the side to show the gap you know from posing by hand. 3D render.</figcaption>
+           </figure>
+ 
+           <h2>How to use it</h2>
+@@ -72,6 +78,11 @@
+           </ol>
+           <p>It starts from the rest pose and replaces the pose your characters have now. In Caught Punch, the first character throws the punch.</p>
+ 
++          <figure>
++            <a href="start-and-result.jpg"><img src="start-and-result.jpg" width="1600" height="840" alt="Left: two anime characters with their arms straight out, as imported. Right: the same two after one press of the button, standing side by side and holding hands." /></a>
++            <figcaption>Left as imported, right after one press of <strong>Make Them Touch</strong> (Holding Hands, Variation 0). 3D render, no bones fixed by hand.</figcaption>
++          </figure>
++
+           <div class="wil">
+             <h2>Should we build the full version?</h2>
+             <p>More poses, better hugs, and support for control rigs such as Rigify. That would be a paid add-on, and we only build it if enough people want it.</p>
+@@ -93,22 +104,29 @@
+           </div>
+ 
+           <figure>
+-            <a href="two-characters-touching.jpg"><img src="two-characters-touching.jpg" width="1800" height="1586" alt="Two pairs of anime characters shaking hands, giving a high five, holding hands, catching a punch and hugging, with close-ups of the hands. In the last two pictures an arm around the shoulder still cuts through the other character." /></a>
+-            <figcaption>From our prototype, no pose fixed by hand. The last two pictures show an arm around the shoulder that went wrong.</figcaption>
++            <a href="six-poses.jpg"><img src="six-poses.jpg" width="1800" height="1350" loading="lazy" alt="Six pictures of the same two anime characters: holding hands, handshake, high five, caught punch, hug, and, seen from behind, an arm on the shoulder that sinks into the other character." /></a>
++            <figcaption>All six poses on the same two characters. 3D render, no pose fixed by hand. The arm on the shoulder went wrong here: they still overlap.</figcaption>
+           </figure>
+ 
+           <h2>What works, and what doesn&rsquo;t yet</h2>
+           <ul>
+-            <li><strong>Works well:</strong> handshake, high five, holding hands and caught punch, on human and anime characters. In our tests about 10 to 20 seconds per pose. Slower computers take longer.</li>
+-            <li><strong>Hit and miss:</strong> hug and arm on shoulder. These can take a minute or more. The panel tells you when the bodies still overlap.</li>
++            <li><strong>Works well:</strong> handshake, high five, holding hands and caught punch, on human and anime characters. On our PC it takes about a minute per pose. Slower computers take longer.</li>
++            <li><strong>Hit and miss:</strong> hug and arm on shoulder. Hugs take longer: about five minutes in our last test. The panel tells you when the bodies still overlap.</li>
+             <li><strong>Often goes wrong:</strong> long loose hair, wide sleeves, thick clothes and very big heads.</li>
+             <li><strong>Does not work yet:</strong> control rigs, such as a generated Rigify rig or a rig with IK. You need a plain skeleton.</li>
+           </ul>
+-          <p>We tested it on VRoid, Mixamo and Unreal-style characters, among others. Blender does not open a .vrm file by itself. You can copy the file, change .vrm to .glb and import it as glTF. That is how we tested it. If you then see grey balls on the bones, turn off <strong>Bones</strong> in the viewport overlays menu. We have not tried it with the VRM add-on yet.</p>
++          <p>We tested it on VRoid, Mixamo and Unreal-style characters, among others. Blender does not open a .vrm file by itself. You can copy the file, change .vrm to .glb and import it as glTF. That is how we tested it. If you then see grey balls on the bones, turn off <strong>Bones</strong> in the viewport overlays menu. Click Together can also read the bones of characters imported with the VRM add-on. If that does not work, use the .glb route.</p>
++          <figure>
++            <a href="high-five.jpg"><img src="high-five.jpg" width="1200" height="800" loading="lazy" alt="Two smiling anime characters giving each other a high five, palm against palm." /></a>
++            <figcaption>High five, one press of the button. 3D render. We added the smiles, the light and the background.</figcaption>
++          </figure>
++
+           <p>This is an early version, and we built it with help from AI. Save your file before you try it.</p>
+ 
+           <p>How do you do this now? Tell us through <a href="/support.html">our support page</a>. We read everything.</p>
+ 
++          <p class="small">The characters in the images are two VRoid Project sample avatars from an early VRoid Studio alpha, listed as CC0 on <a href="https://opengameart.org/content/vroid-studio-cc0-models">OpenGameArt</a>.</p>
++
+         </div>
+       </div>
+     </section>

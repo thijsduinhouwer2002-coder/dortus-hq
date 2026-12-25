@@ -1,0 +1,52 @@
+name: "Beeldset Click Together bekijken (X46)"
+
+# CONCEPT van X46, 25 dec 2026. Zelfde weg als x31-kijk.yml: zet de beelden uit een run van x46-touch-set.yml op de tak schermen, map touch-set/.
+# Schrijft alleen daar. Geen geheimen, geen release, niets naar buiten buiten deze repo.
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: "runnummer van x46-touch-set.yml"
+        type: string
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: x46-kijk
+  cancel-in-progress: false
+
+jobs:
+  kijk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Runnummer controleren
+        env:
+          RUN: ${{ inputs.run }}
+        run: |
+          [[ "$RUN" =~ ^[0-9]{6,20}$ ]] || { echo "FOUT: geen runnummer"; exit 1; }
+      - uses: actions/download-artifact@v4
+        with: {name: touch-set, path: /tmp/klaar, run-id: "${{ inputs.run }}", github-token: "${{ github.token }}"}
+      - name: Op de tak schermen zetten
+        env:
+          TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.run }}
+        run: |
+          D=/tmp/klaar; [ -n "$(find $D -name '*.jpg' | head -1)" ] || { echo "FOUT: geen beelden in run $RUN"; exit 1; }
+          SOORT="$(tr -cd 'a-z' < $D/soort.txt)"; case "$SOORT" in proef|groot) ;; *) echo "FOUT: onbekende soort"; exit 1;; esac
+          echo "run $RUN, $(date -u +%FT%TZ)" > $D/RUN.txt; find $D -type f | sort
+          URL="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898233+github-actions[bot]@users.noreply.github.com"
+          for poging in 1 2 3 4 5; do
+            rm -rf /tmp/s; git clone -q --depth 1 --filter=blob:none --sparse --branch schermen "$URL" /tmp/s
+            git -C /tmp/s sparse-checkout set touch-set
+            rm -rf "/tmp/s/touch-set/$SOORT"; mkdir -p "/tmp/s/touch-set/$SOORT"; cp -r $D/. "/tmp/s/touch-set/$SOORT/"
+            cd /tmp/s; git add -A touch-set; git commit -q -m "Beeldset Click Together, $SOORT, run $RUN" || exit 0
+            git push -q origin schermen && exit 0
+            cd /; sleep $((poging * 3))
+          done
+          exit 1
