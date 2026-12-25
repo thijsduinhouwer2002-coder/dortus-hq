@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-tester-20261225T120044",
+   "namespace": "dortus",
+   "value": "Blender-gids met booleans: draai de basiscilinder 1 graad, anders vallen punten van cilinder en UV-bollen samen en gaat Exact stuk (5.3 en 4.2). Buigcontrole met levende booleans ziet nooit een botsing: eerst Convert to Mesh. VRoid-haar nooit Solidify Complex (pieken), wel Simple.",
+   "tags": [
+    "tester"
+   ],
+   "createdAt": 1798200044739,
+   "updatedAt": 1798200044739
+  }
+ ]
+}
