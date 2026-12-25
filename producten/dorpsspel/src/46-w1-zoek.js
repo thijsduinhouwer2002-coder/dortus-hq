@@ -8,7 +8,9 @@
   const nu = () => { const n = S.vrij; if (!n) return null; return n.speur ||= { t: 0, waar: {}, raar: {}, na: {} }; }, weet = () => S.vrij.weet.kippen;
 
   // ---- wat de speler echt gehoord heeft, met het moment erbij. Een kaartje bestaat pas als je het hoorde
-  const GEHOORD = { kip: () => { const q = weet(), wie1 = ['bol', 'mina', 'prul'].find(i => q[i]); return { a: q.kaat && 100 + q.kaat, b: wie1 && 100 + q[wie1], tekst: { a: R.kip.a, b: R.kip.b[wie1] } }; }, voor: () => { const q = nu().waar; return { a: q.prul, b: q.sjaan, tekst: { a: R.voor.a, b: R.voor.b } }; } };
+  const GEHOORD = { kip: () => { const q = weet(), wie1 = ['bol', 'mina', 'prul'].find(i => q[i]); return { a: q.kaat && 100 + q.kaat, b: wie1 && 100 + q[wie1], tekst: { a: R.kip.a, b: R.kip.b[wie1] } }; }, voor: () => { const q = nu().waar; return { a: q.prul, b: q.sjaan, tekst: { a: R.voor.a, b: R.voor.b } }; },
+    // dag 2. Allebei een stil moment: de kaartjes komen meteen, je hoeft niets te kiezen
+    klop: () => { const q = S.vrij.twee; return { a: q?.mee && S.stap === 'v2vrij' && S.sinds > 6, b: 1, tekst: { a: R.klop.a, b: R.klop.b } }; }, groet: () => ({ a: S.vrij.twee?.feest, b: 1, tekst: { a: R.groet.a, b: R.groet.b } }) }, STIL = ['klop', 'groet'];
   const open1 = () => Object.keys(GEHOORD).find(id => { const g = GEHOORD[id](); return !nu().raar[id] && g.a && g.b && !(id === 'kip' && weet().verteld); });
 
   // ---- praten: eerst waar iemand stond, later vragen naar iets vreemds
@@ -23,7 +25,7 @@
   // andere dingen die je hoorde, om uit te kiezen. Nooit iets wat over ditzelfde gaat
   const andere = id => { const l = []; if (id !== 'voor') for (const q of RIJ) if (nu().waar[q] && q !== 'prul' && q !== 'sjaan') l.push(`${N[q]}: ${V.zelf[q]}`); if (id === 'voor') for (const q of ['kaat', 'bol', 'truus']) if (nu().waar[q]) l.push(`${N[q]}: ${V.zelf[q]}`); if (id === 'voor') for (const q of ['bol', 'mina', 'prul', 'hok', 'truus']) if (weet()[q]) l.push(B.weet.kippen[q]); if (id === 'kip') for (const q of ['prul', 'sjaan']) if (nu().waar[q]) l.push(`${N[q]}: ${V.zelf[q]}`); l.push(V.eigen); return l.slice(0, 3); };
   const begin = id => { const g = GEHOORD[id](), laatst = g.a > g.b ? 'a' : 'b', vorig = laatst === 'a' ? 'b' : 'a', eerste = !Object.keys(nu().raar).length; raar = { id, t: 0, g, laatst, vorig, stand: 'toon', fout: 0, wijs: 0 }; for (const k of 'wasd') dispatchEvent(new KeyboardEvent('keyup', { key: k }));
-    if (!eerste) { const l = andere(id); l.splice(D.hash(id.length, l.length, 88) * (l.length + 1) | 0, 0, g.tekst[vorig]); raar.stand = 'kies'; raar.lijst = l; } nu().raar[id] = ++nu().t; klank.vreemd?.() || klank.feit?.(); S.ballon = []; ik.loopt = false; toon(); };
+    if (!eerste && !STIL.includes(id)) { const l = andere(id); l.splice(D.hash(id.length, l.length, 88) * (l.length + 1) | 0, 0, g.tekst[vorig]); raar.stand = 'kies'; raar.lijst = l; } nu().raar[id] = ++nu().t; klank.vreemd?.() || klank.feit?.(); S.ballon = []; ik.loopt = false; toon(); };
   const kaart = t => el('div', 'kaartje', t);
   const toon = () => { const q = raar, r = R[q.id]; vak.hidden = !q || q.t < .7; if (q.stand === 'toon') { const rij = el('div', 'rij'); rij.append(kaart(q.g.tekst.a), kaart(q.g.tekst.b)); vak.replaceChildren(el('h2', '', D.RAAR_KOP), rij, el('p', 'vraag', r.vraag), el('p', 'hint', 'E: verder')); return; }
     const l = el('div', 'lijst'); q.lijst.forEach((t, i) => { const b = el('div', 'keus' + (i === q.wijs ? ' nu' : ''), t); b.onclick = () => { q.wijs = i; kiezen(); }; l.append(b); }); vak.replaceChildren(el('h2', '', q.fout ? D.RAAR_KIES.fout : D.RAAR_KIES.vraag), kaart(q.g.tekst[q.laatst]), l, el('p', 'hint', 'W en S: kiezen.  E: dit past er niet bij.')); };
@@ -43,5 +45,5 @@
   const kopje = id => { const c = document.createElement('canvas'); c.width = c.height = 26; c.getContext('2d').drawImage(D.portret(id, null, 0, false), 0, 0); return c; };
   const blad = e => { const t = el('div', 'verdacht'); t.append(el('i'), el('i'), ...V.vraag.map(q => el('b', '', q))); for (const id of RIJ) { t.append(kopje(id), el('span', 'wie', id === 'gloop' ? V.ik : N[id])); for (let i = 0; i < 3; i++) { const x = cel(id, i); t.append(el('span', !x ? 'leeg' : /^But /.test(x) ? 'maar' : '', x || V.leeg)); } }
     const o = Object.keys(nu().raar).sort((a, b) => nu().raar[a] - nu().raar[b]).map(k => el('li', 'weet', R[k].vraag)); e.replaceChildren(el('h2', '', V.kop), t); if (o.length) { const u = el('ul', '', ''); u.append(...o); e.append(el('h2', '', V.odd), u); } e.append(el('p', '', 'A en D: omslaan.  B: dicht.')); };
-  D.speur = { nu, spreek, spreekna, knop, tik, blad, begin, stond, get raar() { return raar; }, dicht };
+  D.speur = { RIJ, kopje, nu, spreek, spreekna, knop, tik, blad, begin, stond, get raar() { return raar; }, dicht };
 })();

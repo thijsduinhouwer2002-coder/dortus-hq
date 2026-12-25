@@ -153,7 +153,7 @@
     R.stap = dt => { if (isw2()) { if (S.oord === 'akkers') { if (ik.x > 1118 && !S.w2.net && !S.w2.door) { ik.x = 1118; if (S.stap !== 'w2thuis' && !(S.w2.grens > S.t)) { S.w2.grens = S.t + 6; roep(ik, S.stap === 'w2soep' ? 'Eerst soep.' : Z.grens, 2.4); } } if (ik.y > 838) ik.y = 838; } } return stap(dt); };
     // op het erf doet E alleen wat bij vandaag hoort
     R.kansen = k => { if (!isw2() || S.oord !== 'akkers') return kansen(k); };
-    R.aan = (id, van) => { if (id !== 'akkers' || !(S.nieuwbegin && S.vdag === 2)) return aan(id, van); const b = A.bewoners; A.bewoners = []; try { return aan(id, van); } finally { A.bewoners = b; } };
+    R.aan = (id, van) => { if (id !== 'akkers' || !(S.nieuwbegin && S.vdag === 2) || /^v2/.test(S.stap)) return aan(id, van); const b = A.bewoners; A.bewoners = []; try { return aan(id, van); } finally { A.bewoners = b; } };
     R.onder = (g, cx, cy) => { onder(g, cx, cy); if (S.fase !== 'spel') return; E.onder(g, cx, cy); if (!S.kamer && (S.stap === 'w2deken' || S.stap === 'w2mee')) { spoor ||= maakspoor(); g.drawImage(spoor.c, spoor.x - cx, spoor.y - cy); if (!S.w2?.dekenweg) { const c = D.T.dekenplat(); dp ||= c; g.drawImage(dp, DEKEN[0] - (dp.width >> 1) - cx, DEKEN[1] - (dp.height >> 1) - cy); } } }; let dp = null;
     R.teken = (g, cx, cy) => { teken(g, cx, cy); if (S.fase === 'spel') E.teken(g, cx, cy); }; }
   // de knop bij Mina hou je ingedrukt: dat zegt de hint ook

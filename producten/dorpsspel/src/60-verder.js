@@ -49,7 +49,7 @@
 
   // ---- de knoppen
   // Vanaf de dag met de manden is de speler een dag verder dan de namen in de bestanden (D.toondag in 43-rustig.js): d5 heet op het scherm dag 6. De nachten tellen gewoon
-  const NAAM = { w1: 'Dag 1', w2: 'Dag 2', w3: 'Dag 3', n1: 'Nacht 1', w4: 'Dag 4', d4: 'Dag 5', d5: 'Dag 6', n3: 'Nacht 3', d6: 'Dag 7', d7: 'Dag 8', n4: 'Nacht 4', d8: 'Dag 9', d9: 'Dag 10', n5: 'Nacht 5', d10: 'Dag 11', d11: 'Dag 12', n6: 'Nacht 6', d12: 'Dag 13', d13: 'Dag 14', n7: 'Nacht 7', d14: 'Dag 15', d15: 'Dag 16', n8: 'Nacht 8', d16: 'Dag 17', d17: 'Dag 18', n9: 'Nacht 9', d18: 'Dag 19', d19: 'Dag 20', n10: 'Nacht 10', d20: 'Dag 21' }, TUSSEN = ['w1rond', 'w1vrij', 'w1smidse', 'w1avond'], nieuw = $('beginknop').onclick;
+  const NAAM = { w1: 'Dag 1', [D.sprong?.v2 ? 'v2' : 'w2']: 'Dag 2', w3: 'Dag 3', n1: 'Nacht 1', w4: 'Dag 4', d4: 'Dag 5', d5: 'Dag 6', n3: 'Nacht 3', d6: 'Dag 7', d7: 'Dag 8', n4: 'Nacht 4', d8: 'Dag 9', d9: 'Dag 10', n5: 'Nacht 5', d10: 'Dag 11', d11: 'Dag 12', n6: 'Nacht 6', d12: 'Dag 13', d13: 'Dag 14', n7: 'Nacht 7', d14: 'Dag 15', d15: 'Dag 16', n8: 'Nacht 8', d16: 'Dag 17', d17: 'Dag 18', n9: 'Nacht 9', d18: 'Dag 19', d19: 'Dag 20', n10: 'Nacht 10', d20: 'Dag 21' }, TUSSEN = ['w1rond', 'w1vrij', 'w1smidse', 'w1avond', D.sprong?.v2 ? 'w2' : 'v2'], nieuw = $('beginknop').onclick;
   const weg = () => { M.klank.start(); document.activeElement?.blur(); $('begin').hidden = true; };
   let ja = null; const klaar = () => { ja = null; $('zeker').hidden = true; $('beginblok').hidden = false; };
   // is er iets bewaard, dan eerst even vragen
