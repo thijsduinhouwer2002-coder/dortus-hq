@@ -208,6 +208,10 @@ class SPLIT_JOINTS_OT_split_to_fit(bpy.types.Operator):
             self.report({"ERROR"}, melding)
             return {"CANCELLED"}
         stappen = []
+        # keuring K5 (oranje-k5-k6): cuts moved by hand on this same model are kept, not planned again
+        # #692: after a new Print size the old cuts no longer fit the model, so they are planned again
+        # Decided on the own model, before an open model gets its watertight copy (nakeuring 25 dec 2026)
+        eigen_snedes = snedes.verschoven_van(scene, ob) or snedes.plan_verschoven(scene, ob)
         ok, _fout = gesloten.is_gesloten(ob)
         if not ok:
             if _doe(bpy.ops.split_joints.maak_gesloten) is not True:
@@ -216,10 +220,8 @@ class SPLIT_JOINTS_OT_split_to_fit(bpy.types.Operator):
                 return {"CANCELLED"}
             stappen.append(scene.get("sj_dicht_weg") or "closed copy made (voxel)")  # #569: which way it went
             ob = context.active_object
-        # keuring K5 (oranje-k5-k6): cuts moved by hand on this same model are kept, not planned again
-        # #692: after a new Print size the old cuts no longer fit the model, so they are planned again
-        eigen_snedes = snedes.verschoven(scene) and scene.get("sj_gesneden_model") == ob.name and not maat_anders(scene, ob)
-        if eigen_snedes or snedes.plan_verschoven(scene, ob):  # also when moved between Plan cuts and the first split
+        if eigen_snedes:
+            inst.bron = ob.name  # the kept cuts belong to what is split now (the own model or its closed copy)
             stappen.append("kept your moved cuts")
         else:
             scene.pop("sj_te_veel", None)

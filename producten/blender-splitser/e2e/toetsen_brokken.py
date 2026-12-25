@@ -110,6 +110,39 @@ def alles(uitmap=None):
         bpy.ops.split_joints.split_to_fit()
         stap("verschoven na Plan cuts: Split to fit houdt de snede", abs(snijvlakken()[0][1] - 110.0) < 0.1, str(snijvlakken()))
 
+        # nakeuring 25 dec: the same on a model with loose seams (every GLB) or an open bottom, also after a split
+        for soort in ("naden", "bodem"):
+            s, ob = nieuw("Seams", ((0, 0, 0), (400, 100, 60)))
+            bm = bmesh.new()
+            bm.from_mesh(ob.data)
+            if soort == "naden":
+                bmesh.ops.split_edges(bm, edges=bm.edges)
+            else:
+                bm.normal_update()
+                bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.normal.z < -0.5], context="FACES_ONLY")
+            bm.to_mesh(ob.data)
+            bm.free()
+            modellen.actief(ob)
+            bpy.ops.split_joints.plan()
+            for plek in (150.0, 170.0):  # first between Plan cuts and Split to fit, then after the split
+                bpy.data.collections["Click Cuts cut planes"].objects[0].sj_plek_mm = plek
+                ob.hide_set(False)
+                modellen.actief(ob)
+                bpy.ops.split_joints.split_to_fit()
+                stap(f"open model ({soort}): Split to fit houdt de snede op {plek:g}",
+                     len(stukken()) == 3 and abs(snijvlakken()[0][1] - plek) < 0.1, str(snijvlakken()))  # A1 mini: 2 cuts
+
+        # nakeuring: no number through a thin slab between two own cuts
+        s, ob = nieuw("Slab", ((0, 0, 0), (100, 80, 60)))
+        for plek in (30.0, 30.8):
+            bpy.ops.split_joints.snede_erbij(as_=2)
+            c = [o for o in bpy.data.collections["Click Cuts cut planes"].objects if o.sj_plek_mm not in (30.0,)]
+            c[-1].sj_plek_mm = plek
+        modellen.actief(ob)
+        bpy.ops.split_joints.split()
+        stap("dun plaatje tussen twee sneden: geen nummer erdoor", len(stukken()) == 3
+             and all(o["sj_labels"] == "[]" for o in stukken()), str([(len(stukken()), o["sj_labels"]) for o in stukken()]))
+
         # keuring M2: small eyes pushed into a head, no voxel copy. Exact (4.2) dropped them without a word
         for r_oog in (6.0, 12.0, 24.0):
             s = modellen.mm_scene()

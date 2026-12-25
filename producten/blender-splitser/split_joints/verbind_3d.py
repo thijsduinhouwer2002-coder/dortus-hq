@@ -85,9 +85,12 @@ class Plaatser:
                     return False
         return True
 
-    def nummer_past(self, punt, as_, breed, h, diepte, richting=None):
+    def nummer_past(self, punt, as_, breed, h, diepte, richting=None, buursnedes=()):
         """True when the model is deep enough on both sides of the cut under the whole number: an engraving through a
-        thin sliver would come out on the other side."""
+        thin sliver would come out on the other side. buursnedes: the other cuts on this axis (mm), a thin slab between
+        two cuts is just as thin."""
+        if any(0.001 < abs(s - punt[as_]) < diepte + NUMMER_BODEM_MM for s in buursnedes):
+            return False
         n = as_vec(as_)
         lang = Vector(richting) if richting else as_vec((as_ + 1) % 3)
         dwars = n.cross(lang)
@@ -220,7 +223,8 @@ def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan, 
                             r3 = [0.0, 0.0, 0.0]
                             r3[ua], r3[va] = ld or (1.0, 0.0)
                             lb = verbinders.label_maat(max(tekst_p, tekst_q, key=len), lh)[0]
-                            if not pl.nummer_past(punt3(lu, lv), as_, lb, lh, opties.get("label_diepte", 0.6), r3):
+                            if not pl.nummer_past(punt3(lu, lv), as_, lb, lh, opties.get("label_diepte", 0.6), r3,
+                                                   grenzen[as_]):
                                 eil["label"] = None
                         if label_aan and eil["label"]:
                             u_, v_, hh, d2 = eil["label"]

@@ -544,6 +544,7 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
             nr = nummers[ijk]
             stuk = ruw[ijk]
             fout = list(stuk["sj_fout"])
+            kwijt = False  # a step where every try lost a part of the model
             lbo = label_object("sj_labels", labels.get(ijk, []), inst.label_diepte_mm, u, hulp, meldingen) \
                 if labels.get(ijk) else None
             if lbo is not None:
@@ -574,7 +575,8 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
                     werk, mist = nummers_los(stuk, labels[ijk], inst.label_diepte_mm, solver, u, hulp)
                     f2 = [0]
                     if mist:  # a part without a number beats a broken or lost part
-                        meldingen.append(t("Piece {}: the numbers could not be engraved without damage and were left out", nr))
+                        meldingen.append(t("Piece {}: {} of its numbers could not be engraved without damage and were left out", nr, mist))
+                kwijt = min(f2) >= KWIJT
                 fout += f1 + f2
             else:
                 werk = bak(stuk, "sj_werk", hulp)
@@ -589,6 +591,7 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
                         weg(werk)
                         werk, f = los, f + [0]
                 weg(vorig)
+                kwijt = kwijt or min(f) >= KWIJT
                 fout += f
             af = bak(werk, f"Piece {nr:02d}", col)
             af["sj_fout_stappen"] = fout  # bad edges per step and per try (cut, holes, numbers)
@@ -604,7 +607,7 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
             af["sj_label_diepte_mm"] = inst.label_diepte_mm
             af["sj_solver"] = solver
             controle.keur(af, stuk, b, u, opties["wand"])
-            if min(fout[-len(POGINGEN):], default=0) >= KWIJT:  # every try lost a part: never call that green
+            if kwijt:  # never call that green
                 controle.kleur(af, "rood")
                 meldingen.append(t("Piece {}: a part of the model got lost while cutting. Use Make watertight, then Split again", nr))
             stukken.append(af)
@@ -626,6 +629,7 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
             x += breed + 10.0
         ob.hide_set(True)
         scene["sj_gesneden_model"] = ob.name
+        scene["sj_kader_bij_split"] = json.dumps([round(x, 2) for x in snedes.kader_lijst(ob, scene)])
         scene["sj_snedes_bij_split"] = json.dumps(snedes.handtekening(scene))
         scene["sj_speling_bij_split"] = round(inst.speling_mm, 3)  # result box names what was cut (#227)
         scene["sj_maat_bij_split"] = round(maat_mm(ob), 3)  # #692: size changed after
