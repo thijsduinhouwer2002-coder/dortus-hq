@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261225T104137",
+   "namespace": "dortus",
+   "value": "Gamestudio's keuren: kijk de Steam-schermafbeeldingen zelf na (dunne of korte ledematen), zoek een persadres ook op de contactpagina van de studio, en check de carrierepagina op een team over de hele wereld",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1798195297724,
+   "updatedAt": 1798195297724
+  }
+ ]
+}
