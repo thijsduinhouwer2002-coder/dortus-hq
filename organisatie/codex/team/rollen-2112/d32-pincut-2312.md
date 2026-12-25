@@ -39,3 +39,10 @@ Bewust niet: meer sneden tegelijk en bedmaat (dat is Click Cuts), exploded view 
 1. De hoofdchat: `toets.sh`, drie nieuwe schermbeelden (de oude tonen Tilt en Joint niet), aparte keuring van de teksten.
 2. **Website-veld:** wijst naar de verkooppagina van Click Cuts, en de keurder viel over reclame. Beter is eerst een hulppagina dortus.com/pin-cut/ (nu 404); het pad is dan ook de meting. Daarna het manifest aanpassen en `python maak_zip.py`, dat geeft een nieuwe sha256. De tekst voor de keurder noemt de huidige link eerlijk; pas die zin dan mee aan.
 3. **Status onduidelijk:** op 9 dec stond de inzending volgens een notitie op "Awaiting Review", maar `geplaatst.md` kent geen herinzending van 1.1.0. Thijs ziet dat als eerste.
+
+## 6. Vervolg vr 25 dec 2026: niet insturen, niet verder bouwen
+- **Punt 5.3 opgelost (GEZIEN):** de inzending staat op "Declined" met versie 1.0.1. Versie 1.1.0 is nooit ingestuurd.
+- **Waarom stoppen:** de enige toegestane weg naar Click Cuts is het veld Website. Diezelfde weg gaf bij de gratis Click Joints hooguit 1 aantoonbare verkoop op 1.317 downloads. Hier wordt dat 0 tot 1 verkoop per maand (GOK, som in deel 4).
+- **Pas weer bekijken als** Click Together is goedgekeurd en de gratis Click Joints aantoonbaar verkopen geeft. Versie 1.2.0 ligt dan klaar.
+- **Niet gemeten:** hoeveel kliks Pin Cut op itch naar Click Cuts gaf. Het itch-dashboard was niet te openen.
+- extensions.blender.org weert in robots.txt Claude en de wachtrijpagina's: daar niet met curl opvragen, maar Thijs laten kijken.

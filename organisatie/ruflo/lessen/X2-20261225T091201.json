@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-X2-20261225T091201",
+   "namespace": "dortus",
+   "value": "Mailadressen van figuurprinters: een kleine curl-crawler over contact- en FAQ-paginas levert meer dan WebSearch; beste haakje is hun eigen zin over vaste pose of schaal 25 cm en groter",
+   "tags": [
+    "X2"
+   ],
+   "createdAt": 1798189921430,
+   "updatedAt": 1798189921430
+  }
+ ]
+}

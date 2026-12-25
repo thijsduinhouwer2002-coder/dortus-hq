@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-X9-20261225T095735",
+   "namespace": "dortus",
+   "value": "Mailkeuring: open de bronpagina zelf en zoek de eerste zin buiten de eigen site als het verband met het product zwak is; land kan op een voorwaardenpagina staan",
+   "tags": [
+    "X9"
+   ],
+   "createdAt": 1798192655521,
+   "updatedAt": 1798192655521
+  }
+ ]
+}

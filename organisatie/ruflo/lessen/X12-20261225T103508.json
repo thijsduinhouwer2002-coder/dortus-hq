@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-X12-20261225T103508",
+   "namespace": "dortus",
+   "value": "Shopify-winkels blokkeren na tientallen snelle verzoeken alle Shopify-sites samen (429), na een paar minuten weer open: hooguit een verzoek per 12 seconden over ALLE winkels. Winkelblog lezen gaat het snelst via /blogs/news.atom, en een algemeen adres staat vaak op /policies/contact-information",
+   "tags": [
+    "X12"
+   ],
+   "createdAt": 1798194909113,
+   "updatedAt": 1798194909113
+  }
+ ]
+}

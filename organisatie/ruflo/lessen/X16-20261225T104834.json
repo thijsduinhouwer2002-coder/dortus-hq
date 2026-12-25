@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-X16-20261225T104834",
+   "namespace": "dortus",
+   "value": "Keuring gastartikel-mails: lees de contactpagina en robots.txt opnieuw (een bronpagina gaf 404, een andere was uitgesloten), en leg de belofte in de mail naast het artikel zelf (een alinea over de betaalde versie, ook via een gratis controle)",
+   "tags": [
+    "X16"
+   ],
+   "createdAt": 1798195714426,
+   "updatedAt": 1798195714426
+  }
+ ]
+}

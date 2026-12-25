@@ -6,7 +6,7 @@ plek 2 of beter. Sleutels komen uit GEMINI_API_KEY en OPENAI_API_KEY (GitHub-geh
 
 Gebruik: python3 blindtest.py sets/<naam>.json uitslag/<bestand>.md
 """
-import base64, hashlib, io, json, os, random, sys, time, urllib.request, urllib.error
+import base64, hashlib, io, json, os, random, re, sys, time, urllib.request, urllib.error
 
 RONDES = 2
 LETTERS = "ABCD"
@@ -71,6 +71,11 @@ def lees_antwoord(tekst):
         raise ValueError(f"ongeldige ranglijst: {data.get('ranking')}")
     data["ranking"] = rang
     return data
+
+
+def zonder_streepje(tekst):
+    """Vervangt gedachtestreepjes uit modelantwoorden: check.py houdt een push daarmee tegen."""
+    return re.sub("[ \t]*\u2014[ \t]*", ", ", tekst)
 
 
 def plek_van(rang, letter):
@@ -246,9 +251,9 @@ def main(setpad, uitpad):
         return 2
     regels += [f"LET OP: {n} deed niet mee: {f}" for n, f in kapot.items()]
     regels += ["Modellen: " + ", ".join(f"{n} = {m}" for n, m in gekozen.items()),
-               "Alles is GEZIEN: letterlijke antwoorden van de modellen, ingekort tot één zin per punt."]
+               "Alles is GEZIEN: letterlijke antwoorden van de modellen, ingekort tot één zin per punt, gedachtestreepjes vervangen door komma's."]
     os.makedirs(os.path.dirname(uitpad) or ".", exist_ok=True)
-    open(uitpad, "w").write("\n".join(regels) + "\n")
+    open(uitpad, "w").write(zonder_streepje("\n".join(regels)) + "\n")
     print("\n".join(regels))
     return 0 if alles_goed else 1
 

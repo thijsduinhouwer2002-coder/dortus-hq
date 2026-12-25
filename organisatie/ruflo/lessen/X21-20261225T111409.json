@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-X21-20261225T111409",
+   "namespace": "dortus",
+   "value": "Keuring lijsten: AvatarSample_G in ons beeld is het oude OpenGameArt-model (CC0), niet het huidige VRoid Studio-model met die naam; zet dat er in Japanse teksten bij. MadeWithVRM heeft geen vinkje maar registreren is akkoord met de voorwaarden",
+   "tags": [
+    "X21"
+   ],
+   "createdAt": 1798197249616,
+   "updatedAt": 1798197249616
+  }
+ ]
+}

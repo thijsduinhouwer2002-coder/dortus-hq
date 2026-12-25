@@ -1,0 +1,102 @@
+{
+ "instel": {},
+ "stappen": [
+  {
+   "doe": "opname",
+   "aan": false
+  },
+  {
+   "doe": "python",
+   "code": "\nfor n in 'AB': bpy.ops.import_scene.gltf(filepath='/home/maker/Documents/Duo/Character'+n+'.glb')\n"
+  },
+  {
+   "doe": "python",
+   "code": "\nrigs=sorted([o for o in bpy.data.objects if o.type=='ARMATURE'],key=lambda o:o.name)\nfor o,n in zip(rigs,('CharacterA','CharacterB')): o.name=n\nA,B=rigs\nbelicht()\nstokjes()\nfor o in bpy.context.selected_objects: o.select_set(False)\nbpy.context.view_layer.objects.active=None\nA.location.x,B.location.x=0,-1.4\nc=bpy.data.collections.get('glTF_not_exported')\nif c: bpy.context.view_layer.layer_collection.children[c.name].exclude=True\nov=v3d()[1].spaces.active.overlay; ov.show_bones=False; ov.show_extras=False; ov.show_object_origins=False\nSTAT=__import__('sys').modules['bl_ext.user_default.click_together'].STATUS\n"
+  },
+  {
+   "doe": "python",
+   "code": "s=bpy.context.scene.click_together; s.first,s.second=A,B; s.pose='handhold'; s.variation=0\nbpy.ops.click_together.touch()\nprint('UITSLAG',s.result,flush=True)\nfor o in bpy.context.selected_objects: o.select_set(False)\nbpy.context.view_layer.objects.active=None\n"
+  },
+  {
+   "doe": "beeld",
+   "duur": 0.1,
+   "kijk": [
+    180,
+    3
+   ],
+   "midden": [
+    -0.2,
+    0,
+    1.12
+   ],
+   "afstand": 1.75
+  },
+  {
+   "doe": "muis",
+   "naar": [
+    1180,
+    900
+   ],
+   "duur": 0.1
+  },
+  {
+   "doe": "opname",
+   "aan": true
+  },
+  {
+   "doe": "merk",
+   "naam": "controleren"
+  },
+  {
+   "doe": "beeld",
+   "duur": 2.1,
+   "midden": [
+    {
+     "bot": "CharacterA/J_Bip_L_Hand",
+     "deel": 0
+    },
+    {
+     "bot": "CharacterB/J_Bip_R_Hand",
+     "deel": 0
+    },
+    {
+     "bot": "CharacterA/J_Bip_L_Middle2",
+     "deel": 0
+    },
+    {
+     "bot": "CharacterB/J_Bip_R_Middle2",
+     "deel": 0
+    }
+   ],
+   "afstand": 0.26,
+   "kijk": [
+    180,
+    6
+   ]
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.4
+  },
+  {
+   "doe": "beeld",
+   "duur": 2.0,
+   "kijk": [
+    211,
+    18
+   ]
+  },
+  {
+   "doe": "beeld",
+   "duur": 2.5,
+   "kijk": [
+    182,
+    44
+   ]
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.4
+  }
+ ]
+}

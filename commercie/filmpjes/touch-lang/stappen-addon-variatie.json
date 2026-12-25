@@ -1,0 +1,141 @@
+{
+ "instel": {
+  "ui_scale": 1.7
+ },
+ "stappen": [
+  {
+   "doe": "opname",
+   "aan": false
+  },
+  {
+   "doe": "python",
+   "code": "\nfor n in 'AB': bpy.ops.import_scene.gltf(filepath='/home/maker/Documents/Duo2/Character'+n+'.glb')\n"
+  },
+  {
+   "doe": "python",
+   "code": "\nrigs=sorted([o for o in bpy.data.objects if o.type=='ARMATURE'],key=lambda o:o.name)\nfor o,n in zip(rigs,('CharacterA','CharacterB')): o.name=n\nA,B=rigs\nbelicht()\nstokjes()\nfor o in bpy.context.selected_objects: o.select_set(False)\nbpy.context.view_layer.objects.active=None\nA.location.x,B.location.x=0,-1.4\nc=bpy.data.collections.get('glTF_not_exported')\nif c: bpy.context.view_layer.layer_collection.children[c.name].exclude=True\nov=v3d()[1].spaces.active.overlay; ov.show_bones=False; ov.show_extras=False; ov.show_object_origins=False\nSTAT=__import__('sys').modules['bl_ext.user_default.click_together'].STATUS\n"
+  },
+  {
+   "doe": "python",
+   "code": "\nM=__import__('sys').modules['bl_ext.user_default.click_together']\ndef _paneel(context):\n    for r in v3d()[1].regions:\n        if r.type=='UI': r.tag_redraw()\nM.CLICKTOGETHER_OT_touch.redraw=staticmethod(_paneel)\n"
+  },
+  {
+   "doe": "python",
+   "code": "s=bpy.context.scene.click_together; s.first,s.second=A,B; s.pose='handhold'; s.variation=0\nbpy.ops.click_together.touch()\nprint('UITSLAG',s.result,flush=True)\nfor o in bpy.context.selected_objects: o.select_set(False)\nbpy.context.view_layer.objects.active=None\n"
+  },
+  {
+   "doe": "beeld",
+   "duur": 0.1,
+   "kijk": [
+    180,
+    3
+   ],
+   "midden": [
+    -0.2,
+    0,
+    1.15
+   ],
+   "afstand": 1.75
+  },
+  {
+   "doe": "toets",
+   "toets": "n",
+   "na": 0.1
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tab": "Click Together"
+   },
+   "duur": 0.5,
+   "rust": 0.1,
+   "na": 0.1
+  },
+  {
+   "doe": "muis",
+   "naar": [
+    700,
+    800
+   ],
+   "duur": 0.1
+  },
+  {
+   "doe": "opname",
+   "aan": true
+  },
+  {
+   "doe": "merk",
+   "naam": "variatie"
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.6
+  },
+  {
+   "doe": "muis",
+   "naar": {
+    "tekst": "Not quite",
+    "vak": "paneel",
+    "dx": 190,
+    "dy": 20
+   },
+   "duur": 0.8
+  },
+  {
+   "doe": "wacht",
+   "sec": 3.4
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "Variation",
+    "vak": "paneel",
+    "dx": 300
+   },
+   "duur": 0.8,
+   "rust": 0.1,
+   "na": 0.2
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.2
+  },
+  {
+   "doe": "typ",
+   "tekst": "1"
+  },
+  {
+   "doe": "wacht",
+   "sec": 0.2
+  },
+  {
+   "doe": "toets",
+   "toets": "Return",
+   "na": 0.1
+  },
+  {
+   "doe": "klik",
+   "op": {
+    "tekst": "Make Them Touch",
+    "vak": "paneel"
+   },
+   "duur": 0.6,
+   "rust": 0.1,
+   "na": 0
+  },
+  {
+   "doe": "wacht_tot",
+   "waar": "STAT['progress']<0",
+   "max": 200,
+   "film": 0.5
+  },
+  {
+   "doe": "python",
+   "code": "print('UITSLAG',bpy.context.scene.click_together.result,flush=True)"
+  },
+  {
+   "doe": "wacht",
+   "sec": 1.6
+  }
+ ]
+}
