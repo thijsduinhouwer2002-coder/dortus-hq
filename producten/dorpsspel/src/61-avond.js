@@ -5,14 +5,14 @@
   D.VONDST = ['hoepel']; // laten zien mag, neerleggen niet. Zet er gerust meer bij
   Object.assign(D.DENK, { vondst: ['Die hou ik bij me.', 'Nee. Dit laat ik niet slingeren.'], wekkerbuiten: ['Niet hier. Ik moet hem straks weer terugzetten.', 'Als hij hier afgaat, is het hele dorp wakker.'] });
   Object.assign(D.MELD, { schrok: 'Ze draait zich om. Dit gaat één keer goed.' });
-  Object.assign(D.DOEL, { rust: ['Vrije tijd', 'Praat met iemand, of ga op het bankje zitten. Er komt zo weer iets.'], rustlaat: ['Het is avond', 'In je hol onder de herberg gaat de tijd sneller.'], kringen: ['Vraag Bol naar zijn plank', 'Er stonden kringen in het stof. Heel veel.'], mandenweg: ['Er ligt nog een mand', 'Alle zes gehaald. Nu nog bij Bol krijgen.'] });
+  Object.assign(D.DOEL, { rust: ['Vrije tijd', 'Praat met iemand, of ga op het bankje zitten. Er komt zo weer iets.'], rustlaat: ['Het is avond', 'Klaar voor vandaag? Wacht dan in je hol, onder de herberg.'], kringen: ['Vraag Bol naar zijn plank', 'Er stonden kringen in het stof. Heel veel.'], mandenweg: ['Er ligt nog een mand', 'Alle zes gehaald. Nu nog bij Bol krijgen.'] });
   D.PRULWEER = ['Weer bij de rand van het plein.', 'Prul zegt niets meer. Hij wijst alleen.', 'Weer de rand van het plein. Er zit al een kuiltje waar je altijd staat.', 'Prul schrijft de tijd op. Zijn potlood is bijna op.', '"Wij worden hier ook moe van." Hij loopt een stukje met je mee.'];
   D.DEURPERHOED = { doek: D.DEURHOED, bakker: ['Bol? Is het al vier uur?', 'Nu geen brood, Bol. Morgen graag.', 'Kun je weer niet slapen, Bol?'], strik: ['Mina? Naar bed. Nu.', 'Mina, weet je moeder dat je buiten bent?'], pet: ['Teun? Als jij hier bent, wie waakt er dan?', 'Ga zitten, Teun. Niet liggen. Zitten.'], hoog: ['Burgemeester? Kan dit niet op een briefje?', 'Wij zijn dicht, burgemeester.'], stro: ['Kaat? Is er weer een kip weg?', 'Morgen tel je maar verder, Kaat.'] };
   for (const [k, b] of [['strik', 'mina'], ['pet', 'teun'], ['hoog', 'prul'], ['stro', 'kaat'], ['bakker', 'bol'], ['doek', 'truus']]) if (wie[b]?.eigen && wie[b].eigen !== k) D.DEURPERHOED[wie[b].eigen] = D.DEURPERHOED[k];
   const SLAAPZIN = ['Elf spijkers. Nee. Twaalf...', 'Scheef, Bol. Alles scheef...', 'Laat maar staan. Het houdt...'];
 
   // ---- per avond een ding. als: wanneer, plek: waar je staat, tip: wat er in het boekje staat zolang je het niet gedaan hebt
-  const laat = () => S.tijd > 1140 && S.stap[0] !== 'n' && !S.kamer, dag = () => M.vdag(), gedaan = () => S.avond ||= {};
+  const laat = () => S.tijd > 1140 && S.stap[0] !== 'n' && !S.kamer, dag = () => /^w(?!4slaap)/.test(S.stap) ? 0 : M.vdag(), gedaan = () => S.avond ||= {};
   const RAAM = (dag0, als, raam, plek, wieken, regels, tip) => ({ id: 'raam' + dag0 + wieken, als: () => laat() && dag() === dag0 && als(), raam, plek: { x: plek[0], y: plek[1], hoog: plek[1] - raam[1] + 14 }, wieken, regels, tip });
   const RAMEN = [
     RAAM(1, () => S.stap === 'avond1', [226, 414], [226, 452], 'mina', ['Slaapt hij nu onder de vloer van Sjaan?', 'Daar slaapt hij altijd, Mina.', 'Maar nu mag hij niet naar boven.', 'Ogen dicht.'], 'Bij Kaat staat een raam op een kier.'),

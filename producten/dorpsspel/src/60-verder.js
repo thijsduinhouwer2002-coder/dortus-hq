@@ -3,8 +3,8 @@
   const M = D.motor, { S, w, wie } = M, $ = id => document.getElementById(id);
   // het spel is begonnen en iedereen is uitgepraat, op de eerste ochtend
   D.vanaf0 = () => { const o = D.bewaar.instel, was = o?.aan; if (o) o.aan = false; try { nul(); } finally { if (o) o.aan = was; } }; // het doorspoelen zelf hoeft niet bewaard
-  const nul = () => { D.film.start(() => {}); D.film.klaar(); if (S.fase !== 'spel') D.begin(); for (let n = 0; D.praatNu() && n < 90; n++) { D.praatNu().n = 999; D.doeE(); D.stap(1 / 30); } };
-  // sla dag 1 en 2 over. Zet alles klaar zoals het is als je die gewoon gespeeld hebt, en meteen met een doel
+  const nul = () => { D.film.start(() => {}); D.film.klaar(); if (S.fase !== 'spel') (D.beginoud || D.begin)(); S.nieuwbegin = 0; for (let n = 0; D.praatNu() && n < 90; n++) { D.praatNu().n = 999; D.doeE(); D.stap(1 / 30); } };
+  // de oude dag 3: alleen nog voor oude bewaringen, tests, en als opstap voor een sprong. Zet alles klaar zoals het is als je die gewoon gespeeld hebt, en meteen met een doel
   D.verder = () => {
     D.vanaf0();
     w.kapot.slice(0, 3).forEach(k => { k.gemaakt = true; k.ding.weg = false; Object.assign(k.ding, { c: k.heel, x: k.hx, y: k.hy }); if (k.lamp) k.lamp.uit = false; });
@@ -16,6 +16,12 @@
 
   // ---- wat vooraf ging: drie regels, dan het spel. Alleen feiten die je gezien of gehoord zou hebben
   D.VOORAF = {
+    w1: ['Je heet Gloop. Je woont al acht jaar onder de herberg.', 'Op het feest dronk je drie glazen. Toen ging je even liggen, in de grot.'],
+    w2: ['Iets vernielde het dorp, en het leek op jou. Over negenentwintig dagen stemmen ze of je mag blijven.', 'Gisteren hielp je Truus in de smidse. Er hangen weer twee lantaarns, en de kraam staat.', 'Je hebt opgeschreven dat je gaat uitzoeken wie het was.'],
+    w3: ['Je hielp Truus in de smidse, en daarna Kaat op de akkers.', 'Kaat zei dat Mina weleens met kaarsjes speelt.', 'Bij Sjaan mocht je gisteravond niet naar binnen.'],
+    n1: ['Je hielp Truus, Kaat en Bol. Overdag praten ze met je, maar niet over die nacht.', 'In de herberg praten ze er wel over. Daar mag jij niet in.', 'Truus slaapt om tien uur, en haar hoofddoek hangt aan de haak.'],
+    w4: ['Overdag hielp je Truus, Kaat en Bol. Zo komt het dorp weer op orde.', '\'s Nachts leende je de hoofddoek van Truus. Als Truus mocht je de herberg wel in.', '"Hij zei geen goedenavond," zei Bol over die nacht. "Hij zegt het tegen iedereen."'],
+    d4: ['Bol gaf je een koek mee voor Truus. Jij maakte haar goot.', 'Onder de goot lag gebogen ijzer. "Oud ijzer," zei ze. Het glimt nog.', '\'s Avonds hing ze het op, en ze keek er lang naar.'],
     d3: ['Het dorp werd vernield, en iedereen zag jou. Jij sliep in de grot.', 'Overdag maak je heel wat kapot is. Op het oogstfeest stemmen ze of je mag blijven.', '\'s Nachts leende je de hoofddoek van Truus. Als Truus mocht je de herberg wel in.'],
     d5: ['Bol sliep nooit door: om vier uur \'s nachts geeft hij brood door zijn luik.', 'Jij leende zijn muts en wanten, en deed het een nacht voor hem.', 'In zijn boek stond een klant met veertig potten. Bol praat er liever niet over.'],
     n3: ['Het karrenpad is vrij, en je bent op de akkers geweest.', 'In de herberg is vanavond "geen vergadering". Kinderen mogen er niet bij.', 'Mina wil weten wat haar moeder daar zegt. Jij past overal onderdoor.'],
@@ -35,18 +41,29 @@
   $('voorafdicht').onclick = e => { e.target.blur(); dicht(); };
 
   // ---- de knoppen
-  const NAAM = { d5: 'Dag 5', n3: 'Nacht 3', d6: 'Dag 6', d7: 'Dag 7', n4: 'Nacht 4', d8: 'Dag 8', d9: 'Dag 9', n5: 'Nacht 5', d10: 'Dag 10', d11: 'Dag 11', n6: 'Nacht 6', d12: 'Dag 12', d13: 'Dag 13', n7: 'Nacht 7', d14: 'Dag 14' }, nieuw = $('beginknop').onclick;
+  // Vanaf de dag met de manden is de speler een dag verder dan de namen in de bestanden (D.toondag in 43-rustig.js): d5 heet op het scherm dag 6. De nachten tellen gewoon
+  const NAAM = { w1: 'Dag 1', w2: 'Dag 2', w3: 'Dag 3', n1: 'Nacht 1', w4: 'Dag 4', d4: 'Dag 5', d5: 'Dag 6', n3: 'Nacht 3', d6: 'Dag 7', d7: 'Dag 8', n4: 'Nacht 4', d8: 'Dag 9', d9: 'Dag 10', n5: 'Nacht 5', d10: 'Dag 11', d11: 'Dag 12', n6: 'Nacht 6', d12: 'Dag 13', d13: 'Dag 14', n7: 'Nacht 7', d14: 'Dag 15' }, TUSSEN = ['w1smidse', 'w1avond'], nieuw = $('beginknop').onclick;
   const weg = () => { M.klank.start(); document.activeElement?.blur(); $('begin').hidden = true; };
   let ja = null; const klaar = () => { ja = null; $('zeker').hidden = true; $('beginblok').hidden = false; };
   // is er iets bewaard, dan eerst even vragen
   const vraag = (kop, f) => { if (!D.bewaar.er()) return f(); ja = f; $('zekerkop').textContent = kop; $('beginblok').hidden = true; $('zeker').hidden = false; $('zekernee').focus(); };
   $('zekernee').onclick = () => { klaar(); $('beginknop').focus(); }; $('zekerja').onclick = () => { const f = ja; klaar(); D.bewaar.wis(); f?.(); };
-  const start = k => { weg(); D.verder(); if (k !== 'd3') D.sprong[k](); D.vooraf.open(k); };
-  $('verderknop').onclick = () => vraag('Beginnen bij dag 3?', () => start('d3'));
+  const start = k => { weg(); if (k === 'w1') D.vanaf0(); else D.verder(); if (k !== 'd3') { S.nieuwbegin = S.hoofd = 1; D.sprong[k](); } D.vooraf.open(k); };
+  // De oude dag 3 staat niet meer op het titelscherm. De knop bestaat nog voor de oude tests
+  $('verderknop').onclick = () => vraag('Beginnen bij dag 3?', () => start('d3')); $('verderknop').hidden = true;
+  // nacht 1 en de dag met de manden: alles klaarzetten zoals het na het nieuwe begin is
+  D.sprong = D.sprong || {}; D.sprong.d4 ||= () => { D.sprong.w4(); D.zetLos(); D.nadag4(); };
+  D.sprong.n1 ||= () => { D.sprong.w4(); D.zetLos(); S.w4 = null; S.boek.avond = 0; delete S.boek.avond; delete S.zei.nacht; delete S.zei.weg; S.dag = 3; S.poging = 1; S.mensen.forEach(m => { if (!m.gebied) Object.assign(m, { binnen: true, route: null, hoed: m.eigen }); }); M.naar('nTruus'); S.vdag = 3; S.tijd = 1320; };
   // fout: er was iets bewaard, maar het wilde niet meer open
   D.titel = fout => { const r = D.bewaar.er(), b = $('beginknop'); $('opnieuwknop').hidden = !r; $('beginwaar').hidden = !r && fout !== 'niets'; $('beginwaar').textContent = r ? r.waar.join(', ') : 'Je bewaarde spel ging niet meer open. Sorry.'; b.textContent = r ? 'Verder spelen' : 'Spelen';
     b.onclick = r ? () => { weg(); if (!D.bewaar.laad()) { $('begin').hidden = false; D.titel('niets'); } } : nieuw; $('opnieuwknop').onclick = () => vraag('Opnieuw beginnen?', nieuw);
-    const l = Object.keys(D.sprong || {}); l.sort((a, c) => (Object.keys(NAAM).indexOf(a) + 99) % 99 - (Object.keys(NAAM).indexOf(c) + 99) % 99); $('proef').replaceChildren(...l.map(k => { const q = document.createElement('button'); q.textContent = NAAM[k] || k; q.onclick = () => vraag(`Beginnen bij ${(NAAM[k] || k).toLowerCase()}?`, () => start(k)); return q; })); $('proef').hidden = !l.length; };
+    const rij = Object.keys(NAAM), l = Object.keys(D.sprong || {}).filter(k => !TUSSEN.includes(k)).sort((a, c) => (rij.indexOf(a) + 99) % 99 - (rij.indexOf(c) + 99) % 99); $('proef').replaceChildren(...l.map(k => { const q = document.createElement('button'); q.textContent = NAAM[k] || k; q.onclick = () => vraag(`Beginnen bij ${(NAAM[k] || k).toLowerCase()}?`, () => start(k)); return q; })); $('proef').hidden = !l.length; };
+
+  // het slot telt mee met het nieuwe begin: na dag veertien in de bestanden komt dag zestien
+  { const einde = M.einde; M.einde = () => { if (S.nieuwbegin) $('slottekst').textContent = $('slottekst').textContent.replace('dag vijftien', 'dag zestien'); einde(); }; }
+
+  // een nacht begint nooit vanzelf: 's avonds blijft het avond tot de speler zelf wacht (in het hol, bij Teun of bij Riek) of op een bankje gaat zitten
+  { const stap = D.stap; D.stap = dt => { if (S.nieuwbegin && !S.zit && ['avond4', 'd7avond', 'd11avond'].includes(S.stap)) S.rustT = Math.max(S.rustT || 0, .5); return stap(dt); }; }
 
   // deze vensters gaan voor alle andere toetsen
   addEventListener('keydown', e => { const k = e.key.toLowerCase(), ok = k === 'e' || k === ' ' || k === 'enter', stop = () => { e.preventDefault(); e.stopImmediatePropagation(); };

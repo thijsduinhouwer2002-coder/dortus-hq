@@ -25,7 +25,7 @@ D.GISTEREN = {
   3: {
     truus: ['Ik sliep vannacht. Niemand wil het geloven.', 'De kraam staat er nog. Ik ben vanochtend even gaan kijken.'],
     bol: ['Ik heb gisteravond te veel verteld, geloof ik. Aan Truus nog wel.', 'Truus was anders, gisteravond. Of lag dat nou aan mij?'],
-    kaat: ['Vijf kippen op stok. Ik ben er maar één keer voor opgestaan.', 'Gerda loopt nu achter iedereen aan die nat is.'],
+    kaat: ['Alle kippen op stok. Ik ben er maar één keer voor opgestaan.', 'Gerda loopt nu achter iedereen aan die nat is.'],
     mina: ['Truus zegt dat ze gisteravond in bed lag. Bol zegt van niet.', 'De kippen ruiken naar jou. Mama zegt van niet, maar ze snoof wel.'],
     prul: ['Er zit een eend op het bankje. Wij staan dus even.', 'De kraam staat weer. Wij willen hem graag nog een keer openen.'],
     sjaan: ['Wie laat er nou een natte vloer achter als het droog is?', 'Truus was hier gisteravond. Weet je wie dat niet gelooft? Truus.']
@@ -70,5 +70,22 @@ D.DENK.hol.push('Zes mensen zeggen dat ze mij zagen. Wat hebben ze dan gezien?')
 D.DENK.holLaat.push('Er stond iemand op het plein, en ze noemden hem Gloop.', 'Morgen vraag ik het gewoon nog een keer. Netjes.');
 D.DENK.grot.push('Ik ging even liggen. Dat werd wat langer.');
 // Wat iemand op een gewone dag zegt: eerst twee zinnen over gisteren (elk één keer), daarna de vaste lijst met wat er later bij kwam.
-D.gisteren = (m, dag) => { const l = D.PRAATNA[m.id]?.[{ 6: 'n3', 10: 'n5', 14: 'n7' }[dag]] || D.GISTEREN[dag]?.[m.id]; if (!l) return null; if (m.gdag !== dag) { m.gdag = dag; m.gn = 0; } return l[m.gn++] || null; };
+// Het nieuwe begin (w1 tot en met w3) heeft zijn eigen rijtjes: daar gebeurde een dag eerder iets anders. Vanaf dag 4 (w4) kloppen de nummers hierboven weer.
+D.GISTEREN.w1 = {};
+D.GISTEREN.w2 = {
+  truus: ['Twee lantaarns recht. Ik heb zitten wachten tot ze omvielen.', 'De kraam staat er nog. Ik ben vanochtend even gaan kijken.'],
+  bol: ['Het was stil zonder jou, gisteravond. Dat mag ik best zeggen.', 'De lantaarns branden weer. Ik zag van ver al waar ik woon.'],
+  kaat: ['Mina sliep weer bij mij. Dat bed is te smal voor ons allebei.'],
+  mina: ['Loop jij weleens in je slaap? Dat weet je dan zelf niet, hè.'],
+  prul: ['Er kwamen gisteren elf mensen klagen. Twee ervan over jou.', 'Het plein is weer verlicht. Daar waren wij erg voor.'],
+  sjaan: ['Weet je wie er gisteravond steeds naar de deur zat te kijken?', 'Heb je gisteren nog gegeten? Of ben je zo gaan liggen?']
+};
+D.GISTEREN.w3 = {
+  kaat: ['Alle kippen op stok. Ik ben er maar één keer voor opgestaan.', 'Gerda loopt nu achter iedereen aan die nat is.'],
+  mina: ['De kippen ruiken naar jou. Mama zegt van niet, maar ze snoof wel.'],
+  prul: ['Er zit een eend op het bankje. Wij staan dus even.', 'De kraam staat weer. Wij willen hem graag nog een keer openen.']
+};
+D.gisteren = (m, dag) => { const w = D.S?.nieuwbegin && /^w[123]/.exec(D.S.stap)?.[0]; if (w) dag = w; const l = D.PRAATNA[m.id]?.[{ 6: 'n3', 10: 'n5', 14: 'n7' }[dag]] || D.GISTEREN[dag]?.[m.id]; if (!l) return null; if (m.gdag !== dag) { m.gdag = dag; m.gn = 0; } return l[m.gn++] || null; };
 D.gewoon = m => { const id = m.id, warm = m.hart >= 2, l = [...(warm && D.PRAATWARM[id] || []), ...(warm && D.PRAATERBIJWARM[id] || []), ...(D.PRAAT[id] || []), ...(D.PRAATERBIJ[id] || [])]; return l.length ? l : ['...']; };
+// de koek van Bol, voor dag 4. Hoort bij het begin: 40-spel.js maakt van alle spullen een klein plaatje voor in de buik
+if (!D.SPUL.koek) D.SPUL.koek = { naam: 'Koek', een: 'een koek', c: doe(14, 10, p => p.rect(3, 1, 8, 8, '#d6923e').rect(2, 2, 10, 6, '#d6923e').rect(3, 1, 7, 2, '#f0bd6a').rect(2, 3, 2, 3, '#f0bd6a').rect(4, 8, 7, 1, '#a8642c').rect(5, 4, 1, 1, '#7d4636').rect(8, 3, 1, 1, '#7d4636').rect(9, 6, 1, 1, '#7d4636').rect(6, 7, 1, 1, '#7d4636')) };

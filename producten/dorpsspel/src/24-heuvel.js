@@ -28,7 +28,7 @@ D.G.lui('heuvel', { naam: 'De heuvel', W: 1100, H: 760, start: [550, 640], lip, 
   return yield* D.G.maak({ randen: D.gebied.heuvel.randen, naam: 'De heuvel', w: W, h: H, seed: 31, steen: plein, paden, padBreed: 9, start: [550, 640], gras: ['#5c7f62', '#6b8f6a', '#7d9f74', '#93b080'], pluk: ['#4a6c58', '#b4c794', '#5c7f62'],
     bloemen: [['#fff4d8', '#f4b63c'], ['#a9a4f0', '#fff0c8'], ['#d9b7e0', '#fff0c8']], bloemKans: .62, kaal: (x, y) => y > lip(x) - 8, dicht: (x, y) => y < 118 || y > lip(x) - 6 && !optrap(x), tint,
     vul: function* (k) {
-      const { zet, lamp, huis } = k, plat = { schaduw: false }, lantaarn = (x, y) => { zet(T.lantaarn(), x, y, { b: [6, 5], naam: 'lantaarn' }); lamp(x, y - 32); };
+      const { zet, lamp, huis } = k, plat = { schaduw: false }, lantaarn = (x, y) => { zet(T.lantaarn(), x, y, { b: [6, 20], naam: 'lantaarn' }); lamp(x, y - 32); };
       const film = (beelden, x, y, q) => { const d = zet(beelden[0], x, y, q); d.beelden = beelden; return d; }, rij = (a, f) => Array.from({ length: a }, (_, i) => f(i));
       { const q = yield* D.G.heuveldal(W, DAL, H - DAL, lip); dal = q.p; for (const [x, y] of q.lichten) lamp(x, y, { r: 10, naam: 'dal' }); }
       // de rots waar de heuvel tegenaan ligt

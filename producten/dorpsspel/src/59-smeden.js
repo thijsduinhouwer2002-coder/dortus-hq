@@ -140,6 +140,6 @@
     if (s.zwart > 0) { g.globalAlpha = s.zwart; v('#120a1c', -10, -10, W + 20, H + 20); } g.restore(); };
   const noot = (v, x, y, k) => { v('#3a1e34', x - 1, y - 1, 8, 13); v(k, x + 4, y, 2, 9); v(k, x, y + 7, 5, 4); v(k, x + 4, y, 4, 2); v(k, x + 6, y + 1, 2, 3); };
   // staat() is alleen voor de proef. tot: over hoeveel tellen de volgende tik komt
-  D.smeden = { aan: false, open, stap, teken, toets, muis, dicht, plaat: n => maak().beugel[{ recht: 0, bijna: 1, krom: 2 }[n] ?? 0], staat: () => s && { fase: s.fase, ronde: s.ronde, slag: s.slag, punten: s.punten, vast: s.vast, reeks: s.reeks.slice(), klok: s.klok, laatst: s.laatst, zin: s.zin, volgende: () => { if (s.ronde === 2) return s.vorige === null ? s.klok + .4 : s.vorige + s.maat; let n = Math.ceil((s.klok - .02) / TIK); while (inRust(n) || n === s.geraakt) n++; return Math.max(0, n) * TIK; } } };
+  D.smeden = { delen: { maak, stuk, ramp, HUID, HEMD, LEER, heet, tang }, aan: false, open, stap, teken, toets, muis, dicht, plaat: n => maak().beugel[{ recht: 0, bijna: 1, krom: 2 }[n] ?? 0], staat: () => s && { fase: s.fase, ronde: s.ronde, slag: s.slag, punten: s.punten, vast: s.vast, reeks: s.reeks.slice(), klok: s.klok, laatst: s.laatst, zin: s.zin, volgende: () => { if (s.ronde === 2) return s.vorige === null ? s.klok + .4 : s.vorige + s.maat; let n = Math.ceil((s.klok - .02) / TIK); while (inRust(n) || n === s.geraakt) n++; return Math.max(0, n) * TIK; } } };
   if (D.motor && !D.motor.SCHERMEN.includes('smeden')) D.motor.SCHERMEN.push('smeden');
 })();

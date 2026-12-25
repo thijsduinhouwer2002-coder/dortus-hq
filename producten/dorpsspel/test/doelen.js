@@ -1,0 +1,6 @@
+// loopt alle stappen van dag 4 tot en met 14 langs (nieuw begin) en laat het bord zien: titel, tip, pijl ja of nee. node test/doelen.js uit.html
+const { chromium } = require('playwright'); (async () => { const b = await chromium.launch(), p = await b.newPage(); p.on('pageerror', e => console.log('FOUT', e.message)); await p.goto('file://' + require('path').resolve(process.argv[2])); await p.waitForFunction(() => window.D && D.S && D.film && D.bewaar?.laad);
+  const l = await p.evaluate(() => { const uit = [], M = D.motor, S = D.S; document.getElementById('begin').hidden = true; S.pauze = true; D.verder(); S.nieuwbegin = S.hoofd = 1;
+    const st = n => { for (let i = 0; i < n * 20; i++) { if (D.praatNu()) { D.praatNu().n = 999; D.doeE?.(); } D.stap(1 / 20); } };
+    for (let dag = 5; dag <= 14; dag++) for (const q of M.STAPPEN.filter(s => new RegExp(`^d${dag}(?!\\d)`).test(s))) { try { for (const n of M.SCHERMEN) if (D[n]?.aan) { D[n].dicht?.(); D[n].aan = false; } S.keus = {}; S.fase = 'spel'; S.nieuwbegin = 1; D.sprong['d' + dag](); M.naar(q); st(3); const d = D.doel(); uit.push([D.toondag(), q, S.stap === q ? '' : '->' + S.stap, d?.[0], d?.[1], d?.[2] ? 'pijl' : 'GEEN PIJL', S.oord || 'dorp'].join(' | ')); } catch (e) { uit.push(q + ' FOUT ' + e.message); } } return uit; });
+  console.log(l.join('\n')); await b.close(); })();

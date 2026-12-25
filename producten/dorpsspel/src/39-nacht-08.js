@@ -33,6 +33,14 @@ D.GESPREK.n8 = {
   weer: [['kaat', 'Kijk nog eens goed. Wie?', [['Bol.', 1, '', 'bol'], ['Joop.', 1, '', 'joop'], ['De otter.', 1, '', 'otter'], ['Gloop.', 1, '', 'gloop']]]],
   // Twee keer mis. Prul schrijft.
   onduidelijk: { bakkerij: [['prul', 'Dan schrijven wij: onduidelijk.']], hok: [['prul', 'Onduidelijk. Met een d, denk ik.'], ['kaat', 'Met twee.']], steiger: [['prul', 'Onduidelijk.'], ['joop', 'Dat ben ik vaker.']] },
+  // Kaat schrijft "Gloop?" op de lijst. klodder: ze neemt je naam aan, maar er hangt nog iets roze. De rest: twee keer mis, na 'onduidelijk'.
+  vraagteken: { klodder: [['kaat', 'Alleen die roze klodder nog. Die past daar niet bij.'], ['kaat', 'Ik zet er "Gloop?" achter.']], bakkerij: [['kaat', 'Dan zet ik er "Gloop?" achter. Iemand moet het zijn.']], hok: [['kaat', 'En daarachter: "Gloop?". Voorlopig.']], steiger: [['kaat', 'Nou. "Gloop?" erachter. Met potlood.']],
+    // buiten, vlak voor de uitspraak, naar hoe vaak het er staat
+    een: [['prul', 'Hier staat nog "Gloop?".'], ['kaat', 'Dat is een vraag, Prul. Geen antwoord.']], twee: [['prul', 'Hier staat twee keer "Gloop?".'], ['kaat', 'Dat is een vraag, Prul. Geen antwoord.']], drie: [['prul', 'Hier staat drie keer "Gloop?".'], ['kaat', 'Dat is een vraag, Prul. Geen antwoord.']],
+    // bij Truus aan tafel, na 'wiewas'
+    melk: [['gloop', 'Er staat "Gloop?" op de lijst.'], ['truus', 'Met een vraagteken. Dan mag je nog antwoorden.']],
+    // DAG 16, ochtend, één keer, als n8_twijfel niet leeg is. Kaat, vóór 'haakje'. Ze zag hem die nacht zelf in bed liggen.
+    ochtend: [['kaat', 'Je staat op de lijst, Gloop. Met een vraagteken.'], ['gloop', 'Is dat beter dan zonder?'], ['kaat', 'Je lag in bed. Dat heb ik zelf gezien. Daarom staat het er.'], ['gloop', 'Dank je.'], ['kaat', 'Het is potlood. Meer kan ik er vandaag niet van maken.']] },
   // Heb je overdag misgeschoten: Kaat licht de afdrukken op de muur bij. Eén keer, op de eerste plek waar er een zit.
   afdruk: { een: [['kaat', 'En hier is hij tegen de muur gevlogen.'], ['teun', 'Dat heb ik ook weleens...']], twee: [['kaat', 'En hier is hij tegen de muur gevlogen. Twee keer.'], ['teun', 'Dan wilde hij wel graag...']], drie: [['kaat', 'En hier is hij tegen de muur gevlogen. Drie keer.'], ['teun', 'Drie keer. Zo vaak sta ik niet eens op...']], meer: [['kaat', 'En hier is hij tegen de muur gevlogen. Vaak. Ik tel het morgen na, bij daglicht.'], ['prul', 'Moet dat?']] },
 
@@ -103,8 +111,10 @@ D.GESPREK.n8 = {
   geplakt: [['truus', 'Dank je.']], nietgeplakt: [['truus', 'Zo klinkt dat. Elke avond.']],
   // Na de vraag kijkt ze in haar glas. Bij de otter een lange stilte tussen de twee zinnen van Truus.
   wiewas: { bol: [['truus', 'Wie heeft het gedaan, vannacht?'], ['gloop', 'Bol.'], ['truus', 'Die gelooft dat ook nog. Dat weet je toch?'], ['gloop', 'Ja.']], joop: [['truus', 'Wie heeft het gedaan, vannacht?'], ['gloop', 'Joop. Hij zei niets terug.'], ['truus', 'Nee. Dat doet hij nooit. Dus dat was makkelijk.']], otter: [['truus', 'Wie heeft het gedaan, vannacht?'], ['gloop', 'Een otter.'], ['truus', 'Een otter.'], ['truus', 'Daar heb je moeite voor gedaan.']], bel: [['truus', 'Wie heeft het gedaan, vannacht?'], ['gloop', 'Ik, denk ik. Ik krijg een bel.'], ['truus', 'Dan draai je er zelf voor op. Dat mag. Eerlijk is het niet.']] },
+  // wieook: na 'wiewas'. belna: een ander genoemd en toch de bel. joop: op de steiger noemde je hem niet.
+  wieook: { belna: [['truus', 'En wie krijgt de bel?'], ['gloop', 'Ik.'], ['truus', 'Een ander aanwijzen en zelf de bel. Dat is dubbel werk.']], joop: [['gloop', 'Hij weet het nog niet.'], ['truus', 'Morgen wel. En dan zegt hij niets terug.']] },
   // Ze zet haar glas neer.
-  krom: [['truus', 'Toen ze jou aanwezen, zei ik: laat hem opruimen. Dat was krom van me.', [['Kaat weet het, van je hand.', 1, 'Hoe lang al?', 'gezegd'], ['Ik mocht wel blijven.', 1, 'Met een bezem. Ja.', 'gezwegen'], ['(Niets zeggen.)', 1, '', 'gezwegen']]]],
+  krom: [['truus', 'Toen ze jou aanwezen, zei ik alleen dat ik werk had. Dat was krom van me.', [['Kaat weet het, van je hand.', 1, 'Hoe lang al?', 'gezegd'], ['Ik mocht wel mee.', 1, 'Als blaasbalg. Ja.', 'gezwegen'], ['(Niets zeggen.)', 1, '', 'gezwegen']]]],
   // Alleen na 'gezegd'.
   kaatweet: [['gloop', 'Dat zei ze niet. Ze zag dat je lamp stil hing. Goed zo, zei ze.'], ['truus', 'Dan is ze aardiger dan ik dacht.']],
   // Alleen als je in nacht 2 het kaarsje aanstak.
@@ -165,7 +175,9 @@ D.LOS.n8 = {
   // dag 15, bij het schieten. muur: Bol. hooi: Kaat, je hebt een kip op je hoofd. plons: Joop. vogel: Gloop, na vijf keer mis.
   muur: 'Doet dat pijn? Het klinkt alsof het pijn doet.', hooi: 'Die kip hoort in het hok. Jij niet.', plons: 'Water is die kant. Gevonden.', vogel: 'Dag, vogel. Blijf even zo zitten.',
   // Kaat noemt wat er ligt, in haar lamp. Alleen wat er echt ligt. niets: er ligt niets meer.
-  ziet: { spoor: 'Een spoor, door de kier.', plekken: 'Twee plekken, daarboven.', sleep: 'Een natte streep, het water in.', vis: 'Een vis.', touw: 'Een stuk touw.', meel: 'Meel.', schaal: 'Een leeg ei, met een gaatje.', joop: 'En Joop.', niets: 'Niets. Alleen vloer.' },
+  ziet: { spoor: 'Een spoor, door de kier.', plekken: 'Twee plekken, daarboven.', sleep: 'Een natte streep, het water in.', vis: 'Een vis.', touw: 'Een stuk touw.', meel: 'Meel.', schaal: 'Een leeg ei, met een gaatje.', joop: 'En Joop.', klodder: 'Een roze klodder, aan de muur.', niets: 'Niets. Alleen vloer.' },
+  // Truus vraagt wie het deed, Gloop noemt wie hij aanwees. A, b en c zijn de namen. bel: niemand twee keer. Speelt samen met G.n8.wiewas
+  wieook: { bel: { 1: 'A, zei ik. Eén keer.', 2: 'A of b. Het lag eraan waar je keek.', 3: 'A, b of c. Elke plek een ander.' }, eens: { bol: 'Eén keer Bol.', joop: 'Eén keer Joop.', otter: 'Eén keer een otter.', gloop: 'Eén keer mezelf.' }, twee: { bol: 'En twee keer Bol.', joop: 'En twee keer Joop.', otter: 'En twee keer een otter.' }, stil: 'Hij zei niets terug.' },
   // briefje aan de knijper
   knijper: '"Kaat praat. Jij niet."',
   // nacht. teun: zijn lamp schijnt op je nek van drie meter. tenen: Kaat, oogje. bleek: Kaat, drie oogjes. vis: Kaat, de kippen eten hem op. kaal: Prul, otter te lang boven.

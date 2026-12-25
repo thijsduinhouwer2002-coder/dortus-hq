@@ -130,6 +130,6 @@
   const tekenbeeld = g => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; SOORT[b.n].teken(g); if (b.t < .35 && !b.stil) { g.globalAlpha = 1 - b.t / .35; g.fillStyle = '#120a1c'; g.fillRect(0, 0, W, H); } g.restore(); };
   M.SCHERMEN.includes('d12beeld') || M.SCHERMEN.push('d12beeld');
   const cg = document.getElementById('s').getContext('2d'), oudteken = D.teken, oudstap = D.stap;
-  D.teken = () => { oudteken(); if (b && !X.aan && D.praatNu() && S.fase === 'spel') { tekenbeeld(cg); document.getElementById('tip').hidden = true; document.getElementById('hud').hidden = true; } };
+  D.teken = () => { oudteken(); if (b && !X.aan && D.praatNu() && S.fase === 'spel') { tekenbeeld(cg); document.getElementById('tip').hidden = true; document.getElementById('hud').hidden = true; D.heel = 1; } };
   D.stap = dt => { if (b && !X.aan) { b.t += dt; if (!D.praatNu()) { b = null; opklaar = null; } } return oudstap(dt); };
 })();

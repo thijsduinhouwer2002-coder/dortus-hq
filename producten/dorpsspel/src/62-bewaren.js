@@ -6,6 +6,8 @@
 // * Alles wat gewoon in S staat (getallen, teksten, lijstjes) gaat vanzelf mee. Net als mensen, losse spullen, en in het dorp: wat weg of verzet is.
 // * Heb je iets buiten S (een let in je eigen bestand), meld het dan: D.bewaar.erbij('naam', geef, zet).
 //   geef() geeft gewone gegevens terug, of false als het nu even niet kan. zet(o) krijgt ze na het laden terug, als al het andere al staat.
+// * Stappen van het nieuwe begin (w1 tot en met w4) worden bewaard waar je bent, maar nooit terwijl er een handeling, rust of wandeling loopt (midden()).
+//   Mag een stap helemaal niet los geladen worden: D.bewaar.terug('w1vuur'). Dan begint dat stuk na het laden bij zijn sprong.
 // * Stappen die met een n beginnen en in een stuk met D.sprong horen (n3kleed bij D.sprong.n3) gaan na het laden terug naar het begin van dat stuk.
 //   Kan jouw stap wel los geladen worden: D.bewaar.mag('n3kleed', ...). Kan een dagstap dat juist niet: D.bewaar.terug('d6grot', ...).
 (() => {
@@ -13,7 +15,14 @@
   // dit hoort bij het beeld van dit moment, niet bij het verhaal
   const NIET = new Set('fase pauze rook ballon fx spetter ik mensen hond zwart zwartF wachtOp straks cam camy nep mr hand zit vis drempel stilT zuinig stil snurk wakker kamer oord'.split(' '));
   const NIETMENS = new Set('id beeld route bron hop op f her geleend gebied loopt'.split(' '));
-  const VAST = new Set([...M.STAPPEN.filter(q => !/^[dn]\d/.test(q) || q.startsWith('n2')), 'rust6']), { mag: MAG, terug: TERUG, erbij: ERBIJ } = D.bewaar.lijst;
+  const VAST = new Set([...M.STAPPEN.filter(q => !/^[dnw]\d/.test(q) || q.startsWith('n2')), 'rust6']), { mag: MAG, terug: TERUG, erbij: ERBIJ } = D.bewaar.lijst;
+
+  // wat er al in S stond voor er gespeeld werd. Al het andere dat niet in een bewaring staat, hoort na het laden weg te zijn
+  const BASIS = new Set(Object.keys(S));
+  // De stukken van het nieuwe begin (w1 tot en met w4). Elk stuk heeft een sprong naar zijn eerste rustige punt
+  const wstuk = st => { const n = /^w[1-4]/.exec(st)?.[0]; if (!n) return null; const q = /^w1(vuur|haak|paal|eend|naarkraam|kraam)/.test(st) ? 'w1smidse' : /^w1(avond|hol)/.test(st) ? 'w1avond' : n; return D.sprong?.[q] ? q : D.sprong?.[n] ? n : null; };
+  // iets dat na het laden niet vanzelf verder kan: een handeling, een rust of een wandeling met een functie erachter, of mensen die onder elkaar praten
+  const midden = () => !!(D.rustloopt?.() || D.meeloopt?.() || D.hoortNu?.() || D.werk?.nu?.() || S.film);
 
   // ---- opslag: elke plek kan ontbreken of vol zijn
   const lees = k => { try { const r = JSON.parse(localStorage.getItem(`${SLEUTEL}-${k}`)); return geldig(r) ? r : null; } catch (e) { return null; } };
@@ -51,14 +60,14 @@
     const { thuis, gebied, leen, ...rest } = q; Object.assign(m, rest, { route: null, loopt: false }); if (thuis && !m.gebied) [m.x, m.y] = thuis; } };
 
   // ---- waar je bent, voor op het titelscherm
-  const PLEK = [[560, 420, 'op het plein'], [384, 366, 'bij de bakkerij'], [740, 372, 'bij de smederij'], [220, 470, 'bij Kaat'], [150, 560, 'bij het kippenhok'], [560, 690, 'bij de herberg'], [740, 540, 'bij de vijver'], [1040, 300, 'bij de grot'], [1080, 470, 'bij de brug'], [1035, 700, 'aan de rand van het dorp'], [70, 620, 'bij het karrenpad'], [905, 440, 'bij het dichte pand'], [400, 540, 'bij de moestuin']], BINNEN = { truus: 'bij Truus thuis', herberg: 'in de herberg', bakkerij: 'in de bakkerij', grot: 'in de grot', haven: 'in de haven', akkers: 'op de akkers', bos: 'in het bos' };
-  const dag = st => M.DAGVAN[st] || M.vdag(), waar = () => { const st = S.stap, n = st[0] === 'n' ? +(/^n(\d+)/.exec(st)?.[1] || (st === 'nSlaap' && S.nacht) || 1) : 0, a = BINNEN[S.oord || S.kamer] || PLEK.slice().sort((p, q) => Math.hypot(p[0] - ik.x, p[1] - ik.y) - Math.hypot(q[0] - ik.x, q[1] - ik.y))[0][2]; return [n ? `Nacht ${n}` : `Dag ${dag(st)}`, a]; };
+  const PLEK = [[560, 420, 'op het plein'], [384, 366, 'bij de bakkerij'], [740, 372, 'bij de smederij'], [220, 470, 'bij Kaat'], [150, 560, 'bij het kippenhok'], [560, 690, 'bij de herberg'], [740, 540, 'bij de vijver'], [1040, 300, 'bij de grot'], [1080, 470, 'bij de brug'], [1035, 700, 'aan de rand van het dorp'], [70, 620, 'bij het karrenpad'], [905, 440, 'bij het dichte pand'], [400, 540, 'bij de moestuin']], BINNEN = { truus: 'bij Truus thuis', herberg: 'in de herberg', bakkerij: 'in de bakkerij', grot: 'in de grot', hol: 'in je hol', smidse: 'in de smidse', haven: 'in de haven', akkers: 'op de akkers', bos: 'in het bos' };
+  const dag = st => M.DAGVAN[st] || M.vdag(), waar = () => { const st = S.stap, n = st[0] === 'n' ? +(/^n(\d+)/.exec(st)?.[1] || (st === 'nSlaap' && S.nacht) || 1) : 0, a = BINNEN[S.oord || S.kamer] || PLEK.slice().sort((p, q) => Math.hypot(p[0] - ik.x, p[1] - ik.y) - Math.hypot(q[0] - ik.x, q[1] - ik.y))[0][2]; return [n ? `Nacht ${n}` : `Dag ${D.toondag ? D.toondag() : dag(st)}`, a]; };
 
   // ---- bewaren
   // het stuk waar een stap bij hoort: d5kar bij d5, en in de oude stukken gewoon per dag en nacht
-  const sprongvan = st => { const n = /^([dn]\d+)/.exec(st)?.[1]; return n && !VAST.has(st) && D.sprong?.[n] ? n : null; }, stukvan = st => sprongvan(st) || (st[0] === 'n' ? 'nacht' : 'dag') + dag(st);
+  const sprongvan = st => { if (st[0] === 'w') return wstuk(st); const n = /^([dn]\d+)/.exec(st)?.[1]; return n && !VAST.has(st) && D.sprong?.[n] ? n : null; }, stukvan = st => sprongvan(st) || (st[0] === 'n' ? 'nacht' : 'dag') + dag(st);
   const los = st => VAST.has(st) || MAG.has(st) || !TERUG.has(st) && st[0] !== 'n';
-  const groot = () => M.SCHERMEN.some(n => D[n]?.aan), veilig = () => S.fase === 'spel' && !S.zwart && !S.wachtOp && !S.straks && !D.praatNu() && !D.mengNu() && !groot() && !S.vis && !S.hand && !S.zakt && !(S.gootlos > 0) && !S.wachtslot && !S.mensen.some(m => m.boos) && ik.hoed !== 'mandgloop';
+  const groot = () => M.SCHERMEN.some(n => D[n]?.aan), veilig = () => S.fase === 'spel' && !S.zwart && !S.wachtOp && !S.straks && !D.praatNu() && !D.mengNu() && !groot() && !S.vis && !S.hand && !S.zakt && !(S.gootlos > 0) && !S.wachtslot && !midden() && !S.mensen.some(m => m.boos) && ik.hoed !== 'mandgloop';
   const maak = sprong => { const extra = {}; for (const k in ERBIJ) { let q = null; try { q = ERBIJ[k].geef(); } catch (e) { console.warn('bewaren: ' + k, e); } if (q === false && !sprong) return null; q = gewoon(q); if (q !== WEG && q !== false) extra[k] = q; }
     const s = velden(S, NIET); s.los = S.los.map(d => Object.assign(velden(d), { vl: 0 })); if (hond.bek) s.los.push({ id: 'stok', x: hond.x, y: hond.y + 4, kamer: S.kamer, f: 0, wacht: 1, doelX: hond.x, doelY: hond.y + 4 });
     return { v: V, op: Date.now(), stap: S.stap, stuk: stukvan(S.stap), sprong, waar: waar(), kamer: S.kamer, oord: S.oord, s, ik: velden(ik, new Set(['route', 'oog', 'loopt', 'hop', 'weg', 'bol', 'aanloop'])), hond: { x: hond.x, y: hond.y, weg: !!hond.weg }, mensen: mensen(), w: wereld(), extra }; };
@@ -72,7 +81,7 @@
 
   // ---- laden
   const kopie = o => JSON.parse(JSON.stringify(o));
-  const herstel = r => { D.vanaf0(); wacht = {}; S.straks = S.zwartF = S.wachtOp = null; S.zwart = 0; Object.assign(S, kopie(r.s)); S.stap = '_'; S.kamer = S.oord = null; for (const n in w.uitgang) if (!!w.uitgang[n].open !== !!S.open?.[n]) w.zetUit(n, !!S.open?.[n]); zetmensen(kopie(r.mensen), 0); zetwereld(r.w);
+  const herstel = r => { D.vanaf0(); D.zetLos?.(); for (const k of Object.keys(S)) if (!(k in r.s) && !BASIS.has(k) && !NIET.has(k)) delete S[k]; wacht = {}; S.straks = S.zwartF = S.wachtOp = null; S.zwart = 0; Object.assign(S, kopie(r.s)); S.stap = '_'; S.kamer = S.oord = null; for (const n in w.uitgang) if (!!w.uitgang[n].open !== !!S.open?.[n]) w.zetUit(n, !!S.open?.[n]); zetmensen(kopie(r.mensen), 0); zetwereld(r.w);
     if (r.oord && D.gebied[r.oord]) { D.reis.aan(r.oord, null); if (r.kamer && r.kamer !== r.oord) { const d = D.gebied[r.oord].deuren.find(q => q.naar === r.kamer); if (d) Object.assign(ik, { x: d.x, y: d.y + 10 }); } else Object.assign(ik, { x: r.ik.x, y: r.ik.y }); }
     else if (r.kamer && D.kamers[r.kamer]) { M.kamerIn(r.kamer); Object.assign(ik, { x: r.ik.x, y: r.ik.y }); } else { M.naarBuiten(r.ik.x, r.ik.y); }
     { const { x, y, ...rest } = r.ik; Object.assign(ik, rest, { loopt: false, route: null, weg: false }); if (!D.vrijNu(ik.x, ik.y)) [ik.x, ik.y] = M.zoekVrij(ik.x, ik.y); }
@@ -94,4 +103,8 @@
   Object.assign(D.bewaar, { maak, nu: () => los(S.stap) && veilig() && bewaar(null), laad, lees, wis, veilig, instel: uit, er: () => lees('nu') || lees('begin') || lees('oud') });
   if (D.manden.terug) D.bewaar.erbij('manden', D.manden.bewaar, D.manden.terug);
   { let k = null; try { k = sessionStorage.getItem(HERLAAD); sessionStorage.removeItem(HERLAAD); } catch (e) { /* dan niet */ } D.titel?.(k); if (k && k !== 'niets') { addEventListener('keydown', () => M.klank.start(), { once: true }); addEventListener('pointerdown', () => M.klank.start(), { once: true }); if (!laad(k)) D.titel?.('niets'); } }
+
+  // vrije tijd: het bord zegt het even en is daarna leeg, zodat rust geen treuzelen lijkt. Na 61-avond.js, want een raam waar iets te horen is gaat voor
+  // binnen in het hol wijst 'ga slapen' naar het bed, niet naar de deur boven
+  { const doel = D.doel; D.doel = () => { const d = doel(), q = M.RUST[S.stap], h = M.P.hol; if (S.kamer === 'hol' && D.hol?.BED && d?.[2] && !d[2][2] && Math.hypot(d[2][0] - h.x, d[2][1] - h.y) < 60) return [d[0], d[1], [D.hol.BED.x, D.hol.BED.y - 46], d[3], d[4]]; return S.nieuwbegin && q && d?.[4] === 'rust' && d[1] === D.DOEL.rust[1] && q[1] - S.rustT > 12 ? D.LEEG : d; }; }
 })();

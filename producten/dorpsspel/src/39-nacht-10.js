@@ -49,7 +49,11 @@ D.GESPREK.n10 = {
   geefhier: [['kaat', 'Geef dat briefje eens hier, juf.']],
 
   // NA DE TWAALF TELLEN STILTE. Het briefje ligt in het midden, tien bladen eromheen. Na de zin van Bol vier tellen niets, dan pas Mina. Na "Waarmee?" lacht niemand en gaat Prul zitten.
-  niemand: [['kaat', 'Het is nat. Dan is het van Gloop.'], ['bol', 'Dus er was een briefje.'], ['mina', 'Daarom was hij in de grot.'], ['prul', 'Dan heeft hij het zelf geschreven.'], ['truus', 'Waarmee?'], ['teun', 'Dus het was niemand van ons.'], ['bol', 'Dat is eigenlijk goed nieuws.']],
+  niemand: [['kaat', 'Het is nat. Dan is het van Gloop.'], ['bol', 'Dus er was een briefje.'], ['mina', 'Dus iemand wilde hem in de grot hebben.'], ['prul', 'Dan heeft hij het zelf geschreven.'], ['truus', 'Waarmee?'], ['teun', 'Dus het was niemand van ons.'], ['bol', 'Dat is eigenlijk goed nieuws.']],
+  // Alleen als er bladen op 'misschien' bleven (n10_misschien), na 'niemand'. W zijn de namen. Staat Kaat er zelf bij, dan zegt ze achteraan "mij": "Bij Bol en mij".
+  open: [['kaat', 'Juf. Bij W staat nog een vraagteken.'], ['prul', 'Dan houden wij die nog even in de gaten.']],
+  // DAG 20, als n10_gezeten 1 of meer is. Mina op het plein, één keer.
+  gezeten: [['mina', 'De juf ging gisteren ineens zitten. Midden in de les.'], ['gloop', 'Misschien was ze moe.'], ['mina', 'Als wij moe zijn, moeten we juist gaan staan.']],
   // Stoelen schuiven, iemand schenkt in. Sjaan droogt bij het raam een pan af die al droog is.
   hamvraag: [['joop', 'En de ham?', [['Voor Joop. Geen enkele fout.', 1, 'Ham. Eindelijk geen vis.', 'joop'], ['Voor Mina.', 1, 'Goed. Die groeit nog.', 'mina'], ['Men deelt.', 1, 'Ik haal een mes.', 'gedeeld']]]],
   // HET LICHT: geen tekst. Bij de trap D.LOS.n10.overkant, bij het dichte pand D.LOS.n10.plek.
@@ -100,8 +104,10 @@ D.DOEL.n10 = {
 };
 D.BOEK.n10 = { propje: '"Kom naar de grot. Alleen."  Uit mijn buik', zeker: '"Ik weet het niet zeker."  Ada', niemand: '"Dus het was niemand van ons."  Teun' };
 D.LOS.n10 = {
+  // DAG 20, ballon, één keer: wie in n10_misschien staat. Prul kan er nooit bij staan. Wim zegt niets als hij na nacht 9 niet meer tegen Gloop praat.
+  vraagteken: { bol: 'Ik heb een vraagteken. Ik weet eigenlijk niet wat de vraag is.', kaat: 'Een vraagteken, bij mij. Ik heb het er zelf achter gezet.', sjaan: 'Een vraagteken? Bij mij? Vind je dat nou raar?', fenna: 'Een vraagteken. Op het water heb je daar geen last van.', wim: 'Een vraagteken. Dat schrijf ik ook op, als ik het niet weet.', truus: 'Een vraagteken. Krom ding.', joop: 'Vraagteken. Net een vishaak.', teun: 'Er staat iets achter mijn naam. Ik wilde nog vragen wat...', mina: 'Ik heb een vraagteken! Dat klinkt best gevaarlijk, hè?' },
   // op de omloop, dag 19. De speler ziet het briefje hier voor het eerst
-  propje: 'Kom naar de grot. Alleen.', daarom: 'Dus ik ging niet zomaar even liggen.',
+  propje: 'Kom naar de grot. Alleen.', daarom: 'Dus die kaars stond daar voor mij.',
   // de affiche, drie regels onder elkaar, in een net, rond handschrift. strook: wat Ada eroverheen wil
   affiche1: 'Het dorpsdictee.', affiche2: 'Vanavond, negen uur, in de herberg.', affiche3: 'Hoofdprijs: een ham.', strook: 'gaat niet door. Ada',
   // te weinig slagen, van onder de toren

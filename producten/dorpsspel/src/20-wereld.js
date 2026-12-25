@@ -65,7 +65,7 @@ D.wereld = (() => {
   dingen.push({ c: T.bordomstandig(), x: 252, y: 255, voet: 277 }, { c: T.bordmaandag(), x: 887, y: 235, voet: 259 }); zet(T.bordaltijd(), 971, 426, { b: [38, 5] });
   zet(T.put(), 560, 412, { oy: 50, b: [40, 20] });
   zet(T.kraam('#e2553f'), 462, 428, { b: [56, 16] }); sloop(zet(T.kraam('#4c8fb0'), 652, 432, { b: [56, 16] }), 'de kraam', 652, 432);
-  [[505, 350], [616, 350], [502, 468], [606, 470], [300, 420], [838, 418], [500, 541], [452, 682]].forEach(([x, y], i) => { const d = zet(T.lantaarn(), x, y, { b: [14, 9] }), l = { x, y: y - 32, r: 62 }; lampen.push(l); if (i === 1 || i === 2) { l.uit = true; sloop(d, 'de lantaarn', x, y, l); } });
+  [[505, 350], [616, 350], [502, 468], [606, 470], [300, 420], [838, 418], [500, 541], [452, 682]].forEach(([x, y], i) => { const d = zet(T.lantaarn(), x, y, { b: [14, 20] }), l = { x, y: y - 32, r: 62 }; lampen.push(l); if (i === 1 || i === 2) { l.uit = true; sloop(d, 'de lantaarn', x, y, l); } });
   const los = (f, l, b) => l.forEach(([x, y], i) => zet(f(i), x, y, { b }));
   los(() => T.ton(), [[328, 342], [343, 348], [330, 330], [1006, 420]], [12, 7]);
   // de regenton van Truus kan weg, dus zijn schaduw zit niet in de grond

@@ -138,6 +138,12 @@
     k.achter([vuur(B.smidse), muur(B.gereedschapswand()), B.ijzerrek(), raam('#43587a'), licht(), muur(hoedHaak(1)), B.kast2(0), raam('#43587a')]);
     k.zet(T.aambeeld(), 78, 84, { b: [20, 10] }); k.zet(B.kolenbak(), 28, 94, { b: [38, 14] }); k.zet(B.waterbak(), 28, 140, { b: [34, 14] }); k.zet(B.werkbank(), 146, 88, { b: [56, 16] });
     k.kleed(308, 128, 60, 40, '#43587a'); k.zet(B.bed('#a8434a'), 368, 106, { b: [44, 50] }); k.nachtkastje(332, 82); k.eet(218, 154, 64, 1, 'lr', 5); k.zet(B.takkenbos(), 64, 172, { b: [40, 10] }); } });
+  // de werkplaats van Truus, zoals je hem overdag ziet (dag 1). Slapen doet ze erachter. Op de deurposten zitten acht jaar slijmvlekken
+  { const post = om0 => doe(16, 58, p => { p.rect(3, 2, 10, 55, '#7d4c40').rect(3, 2, 2, 55, '#b37a55').rect(11, 2, 2, 55, '#4a2826').rect(1, 1, 14, 4, '#a86f4a').rect(1, 1, 14, 1, '#e0ac74').rect(2, 52, 12, 5, '#5a3530').rect(2, 52, 12, 1, '#a86f4a'); for (const [x, y, b, h] of om0) p.rect(x, y, b, h, '#ad2f86').rect(x, y, b, Math.max(1, h - 2), '#e0509c').rect(x + 1, y, Math.max(1, b - 3), 1, '#ff80b4').rect(x + (b >> 1), y + h, 1, 2, '#ad2f86'); });
+  kamer('smidse', { naam: 'Binnen: de smidse', w: 348, h: 166, seed: 3, muur: '#7f8a9c', vloer: 'steen', deur: 214, vul: k => {
+    k.achter([vuur(B.smidse), muur(B.gereedschapswand()), raam('#43587a'), B.ijzerrek(), licht(), B.kast2(0), raam('#43587a')]);
+    k.zet(B.kolenbak(), 30, 94, { b: [38, 14] }); k.zet(B.waterbak(), 30, 138, { b: [34, 14] }); k.zet(T.aambeeld(), 108, 100, { b: [20, 10], naam: 'aambeeld' }); k.zet(B.werkbank(), 292, 92, { b: [56, 16] }); k.zet(B.takkenbos(), 100, 156, { b: [40, 10] }); k.zet(T.krat(0), 322, 148, { b: [16, 10] }); k.zet(T.krat(1), 304, 154, { b: [16, 10] });
+    k.zet(post([[4, 44, 7, 4], [6, 37, 5, 3], [3, 31, 6, 4], [5, 24, 7, 4]]), 188, 164, { b: [8, 6] }); k.zet(post([[5, 46, 6, 3], [4, 40, 7, 4], [6, 29, 6, 4]]), 240, 164, { b: [8, 6] }); } }); }
   kamer('bol', { naam: 'Binnen: de bakkerij van Bol', w: 430, h: 190, seed: 5, vanSpel: 1, muur: '#d99a5c', vloer: 'tegel', deur: 170, vul: k => {
     k.achter([vuur(B.broodoven), B.broodrek(), raam('#fff0c8'), B.voorraadkast(2), licht(), B.broodrek(), raam('#fff0c8'), B.kast2(3)]);
     k.zet(B.deegtafel(), 56, 106, { b: [58, 18] }); k.zet(B.meelzakken(), 32, 172, { b: [44, 14] }); k.zet(B.meelbak(), 84, 174, { b: [40, 12] }); k.zet(toonbank(120, 'brood'), 176, 98, { b: [116, 18] }); k.kaars(222, 98, 5, 24);

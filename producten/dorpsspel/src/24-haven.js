@@ -13,7 +13,7 @@ D.G.lui('haven', { naam: 'De haven', W: 1040, H: 780, start: [470, 270], randen:
     tint: (x, y, c) => x > 900 ? D.mix(c, [40, 100, 104], Math.min(.42, (x - 900) / 160)) : c,
     open: (x, y) => x > 700 && x < STEIGER.x + STEIGER.l && y > STEIGER.y + 10 && y < STEIGER.y + 40 || (x > 685 && x < PONT[0] + 36 || x > PONT[0] + 128 && x < 968) && y > PONT[1] - 40 && y < PONT[1] - 14,
     vul: function* (k) {
-      const { zet, lamp, huis } = k, nat = { schaduw: false }, paal = doe(14, 40, p => p.rect(4, 4, 6, 34, '#855340').rect(4, 4, 2, 34, '#c08a58').rect(3, 3, 8, 3, '#e0ac74').rect(3, 9, 8, 4, '#f3cc92').rect(3, 11, 8, 1, '#a86f4a')), lantaarn = (x, y) => { zet(T.lantaarn(), x, y, { b: [6, 5], naam: 'lantaarn' }); lamp(x, y - 32); };
+      const { zet, lamp, huis } = k, nat = { schaduw: false }, paal = doe(14, 40, p => p.rect(4, 4, 6, 34, '#855340').rect(4, 4, 2, 34, '#c08a58').rect(3, 3, 8, 3, '#e0ac74').rect(3, 9, 8, 4, '#f3cc92').rect(3, 11, 8, 1, '#a86f4a')), lantaarn = (x, y) => { zet(T.lantaarn(), x, y, { b: [6, 20], naam: 'lantaarn' }); lamp(x, y - 32); };
       yield; huis(262, 196, T.vissershuis(), 80, 'joop'); yield; huis(372, 440, T.pakhuis(), 126, 'pakhuis'); yield; huis(560, 690, T.veerhuis(), 80, 'fenna');
       // op de kade
       yield; zet(T.hijskraan(), 540, 352, { ox: 20, b: [34, 14], schaduw: false, naam: 'hijskraan' });
