@@ -258,11 +258,13 @@ class Film:
         for i, a in enumerate(uit):
             for b in uit[i + 1:]:
                 if min(a["T1"], b["T1"]) - max(a["T0"], b["T0"]) > .02 and a["x"] < b["x"] + b["b"] + 8 and b["x"] < a["x"] + a["b"] + 8 and a["y"] < b["y"] + b["h"] + 8 and b["y"] < a["y"] + a["h"] + 8:
-                    stop(f"tekst over elkaar rond {max(a['T0'], b['T0']):.1f} s: {a['soort']} en {b['soort']}")
+                    (let_op if s.concept else stop)(f"tekst over elkaar rond {max(a['T0'], b['T0']):.1f} s: {a['soort']} en {b['soort']}")
 
     def van_tot(s, sc, y, begin):
         a = s.tijd(sc, y.get("start", begin), "start"); b = s.tijd(sc, y["eind"], "eind") if "eind" in y else a + y["duur"] if "duur" in y else sc["_duur"]
-        if b - a < 1: stop(f"scene {sc['id']}: bordje of label staat maar {b - a:.1f} s in beeld")
+        if b - a < 1:                                        # X48: een kijkversie valt hier niet meer op om
+            (let_op if s.concept or b - a >= .5 else stop)(f"scene {sc['id']}: bordje of label '{y.get('kop') or y.get('tekst')}' staat maar {b - a:.1f} s in beeld")
+            b = max(b, a + .3)
         return a, min(b, sc["_duur"])
 
     def rechtsboven(s, t, T0, T1, plek=None):

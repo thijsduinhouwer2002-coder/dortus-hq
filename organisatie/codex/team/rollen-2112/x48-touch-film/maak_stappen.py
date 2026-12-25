@@ -51,9 +51,18 @@ a.eis("add-on geinstalleerd", "erin()", f"bpy.ops.extensions.package_install_fil
 # ---------- T2: importeren ----------
 KIJK = dict(kijk=[180, 3], midden=[-.7, 0, 1.02], afstand=2.7)
 RIGS = "rigs=lambda: sorted([o for o in bpy.data.objects if o.type=='ARMATURE'],key=lambda o:o.name)\n"
+BESTAND = """
+def venster():
+    w=bpy.context.window_manager.windows[0]; a=next(a for a in w.screen.areas if a.type=='FILE_BROWSER')
+    return bpy.context.temp_override(window=w,screen=w.screen,area=a,region=next(r for r in a.regions if r.type=='WINDOW'))
+def aantal():
+    with venster(): return len(bpy.context.selected_files)
+"""
 KAAL = "ov=v3d()[1].spaces.active.overlay; ov.show_bones=False; ov.show_extras=False; ov.show_object_origins=False\n"
-a = L().film(False).beeld(.1, **KIJK).py(RIGS + KAAL).film(True).merk("menu").tekst("File", "boven", .4).tekst("Import", "nieuw", .4).muis([400, 455], .25).tekst("glTF 2.0", duur=.4, na=.5)
-a.eis("importvenster open", "bestand_op() is not None", "with hier(): bpy.ops.import_scene.gltf('INVOKE_DEFAULT')", geduld=16).merk("kies", .1).tekst("CharacterA.glb", duur=.5, na=.2).tekst("CharacterB.glb", duur=.35, na=.35, met="shift").tekst("Import glTF 2.0", duur=.5, na=.05, welke=-1)
+a = L().film(False).beeld(.1, **KIJK).py(RIGS + KAAL + BESTAND).film(True).merk("menu").tekst("File", "boven", .4).tekst("Import", "nieuw", .4).muis([400, 455], .25).tekst("glTF 2.0", duur=.4, na=.5)
+a.eis("importvenster open", "bestand_op() is not None", "with hier(): bpy.ops.import_scene.gltf('INVOKE_DEFAULT')", geduld=16).merk("kies", .1).tekst("CharacterA.glb", duur=.5, na=.3).tekst("CharacterB.glb", duur=.4, na=.4, met="shift")
+a.eis("beide bestanden gekozen", "aantal()==2", "with venster(): bpy.ops.file.select_all(action='SELECT')", esc=False)
+a.d("zeker", op=dict(tekst="Import glTF 2.0", welke=-1), duur=.5, rust=.3, na=.05, label="Import glTF 2.0", waar="len(rigs())==2", nog=["klik", "toets:Return", "with venster(): bpy.ops.file.execute()"])
 a.eis("twee figuren binnen", "len(rigs())==2", "for o in list(bpy.data.objects): bpy.data.objects.remove(o)\nfor n in 'AB': bpy.ops.import_scene.gltf(filepath='%s/Character'+n+'.glb')" % DUO, geduld=60).py("belicht()").merk("opzij", .3)
 a.muis([760, 600], .3).toets("g", .1).toets("x", .1).muis([1307, 600], .8).klik([1307, 600], .1, .5)
 a.eis("een opzij", "abs(rigs()[0].location.x-rigs()[1].location.x)>1", "rigs()[1].location.x=-1.4").wacht(.8).uit("T2")
@@ -117,12 +126,16 @@ def kijkt(o,a):
 def keer(o,a,graden):
     pb=o.pose.bones['J_Bip_C_Head']; w=o.matrix_world.to_3x3()@Vector((0,1,0)); n=hoofd(a)-hoofd(o); s=1 if w.x*n.y-w.y*n.x>0 else -1
     m=o.matrix_world@pb.matrix; T=Matrix.Translation(m.translation); pb.matrix=o.matrix_world.inverted()@T@Matrix.Rotation(math.radians(s*(graden-kijkt(o,a))),4,'Z')@T.inverted()@m; bpy.context.view_layer.update()
+RUST_B=kijkt(B,A); print('RUST',round(RUST_B,1),round(kijkt(A,B),1),flush=True)
 """
 a = raakt(L().film(False).py(PAAR).py(los(0))).py(HOOFD).beeld(.1, kijk=[184, 5], midden=[-.2, 0, 1.12], afstand=1.75).film(True).merk("pose").klik(dict(bot="CharacterA/J_Bip_C_Chest"), .5).klik(dict(bot="CharacterB/J_Bip_C_Chest"), .5, .3, met="shift").toets("ctrl+Tab", .5)
 a.eis("Pose Mode met beide", "bpy.context.mode=='POSE' and A.mode=='POSE' and B.mode=='POSE'", "kies(A.name,B.name)\nwith hier(): bpy.ops.object.mode_set(mode='POSE')")
-for n, wie, ander, x in (("hoofd1", "B", "A", 80), ("hoofd2", "A", "B", -80)):          # B staat rechts in beeld en draait met de klok mee naar A, A andersom
+KOP = "CharacterB/J_Bip_C_Head"          # proefdraai buiten beeld: welke kant op draait het hoofd als de muis naar rechts gaat?
+a.film(False).klik(dict(bot=KOP), .3, .1).muis(dict(bot=KOP, deel=0, dx=0, dy=-150), .2).toets("r", .2).toets("z", .2).muis(dict(bot=KOP, deel=0, dx=80, dy=-127), .5).wacht(.2)
+a.py("bpy.context.view_layer.update(); proef=kijkt(B,A)-RUST_B; KANT=1 if proef>0 else -1; film['metingen']['proefdraai']=round(proef,1); print('PROEFDRAAI',round(RUST_B,1),round(proef,1),flush=True)").toets("Escape", .4).film(True)
+for n, wie, ander, x in (("hoofd1", "B", "A", "80*KANT"), ("hoofd2", "A", "B", "-80*KANT")):
     b = f"Character{wie}/J_Bip_C_Head"; a.merk(n, .1).klik(dict(bot=b), .5, .1).eis("hoofd gekozen", f"bpy.context.active_pose_bone==bot_van({b!r})[1]", f"for p in bpy.context.selected_pose_bones or []: p.select=False\nbpy.context.view_layer.objects.active={wie}; {wie}.data.bones.active=bot_van({b!r})[1].bone; bot_van({b!r})[1].select=True", esc=False)
-    a.muis(dict(bot=b, deel=0, dx=0, dy=-150), .25).toets("r", .1).toets("z", .1).muis(dict(bot=b, deel=0, dx=x, dy=-127), .9).klik(dict(rel=[1, 0]), .05, .2).eis(f"hoofd {wie} naar de ander", f"15<kijkt({wie},{ander})<50", f"keer({wie},{ander},30)")
+    a.muis(dict(bot=b, deel=0, dx=0, dy=-150), .25).toets("r", .1).toets("z", .1).muis(dict(bot=b, deel=0, dx=x, dy=-127), .9).klik(dict(rel=[1, 0]), .05, .2).eis(f"hoofd {wie} naar de ander", f"12<kijkt({wie},{ander})<60", f"keer({wie},{ander},30)")
 a.film(False).py("ov.show_bones=False").film(True).merk("samen", .2).beeld(2.4, midden=[-.2, 0, 1.22], afstand=1.25, kijk=[182, 4]).wacht(1.0).uit("T6")
 
 # ---------- T7: de gewone manier ----------

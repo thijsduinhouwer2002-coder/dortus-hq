@@ -28,6 +28,7 @@ STAPPEN ("sec" en "duur" zijn seconden filmtijd):
   richt      bot, punt (3D-DOEL, bv. de hand), doel (3D-DOEL), deel 0-1, duur: arm draait tot de hand naar het doel wijst
   bot_echt   bot, graden (in beeld, plus = tegen de klok; getal of naam uit een python-stap): echte klik op het bot, R, muis in een boog, klik
   wacht_tot  waar "python-uitdrukking", max (sec echte tijd), film (sec die er hooguit van in beeld komen)
+  zeker      als klik, met waar en nog: kwam de klik niet aan, dan buiten beeld opnieuw
   reken      klaar "python-uitdrukking", om (sec), max, stil true: wachten op de add-on met af en toe een beeld
   python     code; valt buiten de film (geen beelden). Klaar: bpy, Vector, math, film, bot_van("Mia/J_.."), v3d(), stokjes()
              (alleen lijfbotten, dun) en belicht() (VRoid-materiaal met schaduw, nodig om vingers te zien)
@@ -328,7 +329,7 @@ def punt(d):
             return z[0] + z[2] * d["vakx"], v[1] + v[3] / 2, v
         return v[0] + v[2] / 2 + d.get("dx", 0), v[1] + v[3] / 2 + d.get("dy", 0), v
     x, y = op_scherm(plek3d(d))
-    return x + d.get("dx", 0), y + d.get("dy", 0), None
+    return x + getal(d.get("dx", 0)), y + d.get("dy", 0), None
 
 
 # ------------------------------------------------------------ bewegen
@@ -407,6 +408,7 @@ def s_klik(s):
             log("klik gemist", str(e)[:300])
             return
         yield glij(x, y, s.get("duur"))
+        log("klik op", s.get("label") or s["op"], [round(x), round(y)], v)
         yield s.get("rust", 0.15)
     k = s.get("knop", 1)
     mods = s.get("met", "").split("+") if s.get("met") else []
@@ -576,6 +578,43 @@ def s_wacht_tot(s):
             yield 1 / FPS
         else:
             yield Stil(0.05)
+
+
+def s_zeker(s):
+    """X48: klikken en nagaan of het aankwam. Zo niet, dan buiten beeld nog eens: "nog" is een lijst met "klik", "toets:Return" of python."""
+    def klopt():
+        try:
+            return bool(eval(s["waar"], RUIMTE))
+        except Exception as e:  # noqa: BLE001
+            log("zeker", repr(e)[:200])
+            return False
+    yield from s_klik(s)
+    for poging, middel in enumerate([None, *s["nog"]]):
+        if middel:
+            log("OPNIEUW", s.get("label"), poging, middel[:60])
+            if middel == "klik":
+                xzet(MUIS[0] - 60, MUIS[1] - 60)
+                yield Stil(0.4)
+                yield from s_klik({**s, "rust": 0.5, "duur": 0.4})
+            elif middel.startswith("toets:"):
+                xtoets(middel[6:])
+            else:
+                try:
+                    exec(middel, RUIMTE)
+                except Exception as e:  # noqa: BLE001
+                    log("zeker", repr(e)[:200])
+        for _ in range(s.get("geduld", 16)):
+            if klopt():
+                K["aan"] = film.pop("aan", K["aan"])
+                hertekenen()
+                yield Stil(0.4)
+                return
+            yield Stil(0.25)
+        if not middel:
+            film["vangnet"].append({"t": tijd(), "wat": f"klik '{s.get('label')}' op {MUIS} kwam niet aan, buiten beeld opnieuw"})
+            SCT.shot(output=f"{MAP}/nood-{len(film['vangnet']):02d}.png")
+            film["aan"], K["aan"] = K["aan"], False
+    K["aan"] = film.pop("aan", K["aan"])
 
 
 def s_reken(s):

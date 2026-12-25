@@ -26,6 +26,7 @@ Choose Holding Hands. | ポーズはHolding Hands
 And click Make Them Touch. | Make Them Touchをクリック
 Now it tries a lot of positions, and keeps the best one. | たくさんの位置を試して\nいちばんよいものを残します
 That took {sec} here. | この録画では{sec}でした
+A slower computer can need a minute. | 遅いPCでは1分ほど
 It replaces the pose you had. | 今のポーズは上書きされます
 So save your file first. | 先にファイルを保存してください
 Always check from more than one side. | いろいろな角度から確認します
@@ -38,11 +39,12 @@ What you get is a normal pose, on the normal bones. | 結果は、元のボー�
 So you can still turn their heads. | あとから頭の向きも変えられます
 But if you move a body or an arm, check the hands again. | 体や腕を動かしたときは\n手をもう一度確認してください
 And it does more than holding hands. | 手をつなぐ以外のポーズもあります
-A handshake. | 握手
-A high five. | ハイタッチ
+A handshake, for example. | たとえば握手
+Or a high five. | ハイタッチ
 And a punch, caught in the hand. | パンチを手で受け止めるポーズ
 Now, what still goes wrong. | まだうまくいかないこと
-This hug worked, but it took five minutes, and hugs fail about half of the time. | このハグは成功、ただし5分かかり\n半分くらいは失敗します
+This hug worked. | このハグは成功しました
+But hugs take longer, five minutes on our laptop, and they fail about half of the time. | ただしノートPCでは5分かかり\n半分くらいは失敗します
 An arm around the shoulder failed on these two. | 肩に腕を回すポーズは\nこの2人では失敗しました
 The arm still cuts into the body. | 腕が体に食い込んだままです
 Big heads, long loose hair, and wide clothes are hard too. | 大きい頭、長く下ろした髪\nゆったりした服も苦手です

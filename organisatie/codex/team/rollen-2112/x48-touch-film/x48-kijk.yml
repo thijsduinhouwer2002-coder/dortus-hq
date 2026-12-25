@@ -52,7 +52,7 @@ jobs:
           for f in /tmp/uit/render/*.jpg /tmp/uit/film/miniatuur.jpg /tmp/uit/render/draai/000000.jpg /tmp/uit/render/draai/000054.jpg /tmp/uit/render/draai/000107.jpg; do
             [ -s "$f" ] && ffmpeg -v error -y -i "$f" -vf "scale='min(1600,iw)':-2" -q:v 3 "$D/$(basename "${f%.*}").jpg" || true
           done
-          cp /tmp/uit/film/{contactblad.png,nakijken.txt,beschrijving-en.txt,beschrijving-ja.txt} $D/ 2>/dev/null || true
+          cp /tmp/uit/film/{contactblad.png,film-log.txt,nakijken.txt,beschrijving-en.txt,beschrijving-ja.txt} $D/ 2>/dev/null || true
           cp /tmp/uit/film/*.srt /tmp/uit/film/*hoofdstukken.txt $D/ 2>/dev/null || true
           for m in /tmp/uit/film/*.mp4; do
             [ -s "$m" ] || continue
@@ -63,6 +63,8 @@ jobs:
           # logs en foutbeelden van de opnames
           for c in T1 T2 T3 T4 T5 T6 T7; do
             l=$(find /tmp/uit/ui -path "*$c*" -name log.txt | head -1); [ -n "$l" ] && { head -40 "$l"; echo "..."; tail -120 "$l"; } > "$D/$c-log.txt" || true
+            cp "/tmp/uit/ui/ui-$c/$c/film.json" "$D/$c-film.json" 2>/dev/null || true
+            for p in /tmp/uit/ui/ui-$c/$c/nood-*.png; do [ -s "$p" ] && ffmpeg -v error -y -i "$p" -vf "scale=1280:-2" -q:v 4 "$D/$c-$(basename "${p%.png}").jpg" || true; done
             f=$(find /tmp/uit/ui -path "*$c*" -name fout.png | head -1); [ -n "$f" ] && ffmpeg -v error -y -i "$f" -vf "scale=1280:-2" -q:v 4 "$D/$c-fout.jpg" || true
           done
           find /tmp/uit -type f -printf '%s %p\n' | sort -k2 > $D/bestanden.txt

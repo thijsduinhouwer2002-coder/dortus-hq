@@ -5,9 +5,9 @@ Pose two characters by hand and the hands float, or the fingers go through each 
 
 {HOOFDSTUKKEN}
 
-What still goes wrong: on these two characters the hug worked, but it took five minutes, and hugs fail about half of the time. An arm around the shoulder failed. Big heads, long loose hair and wide clothes are hard. Zoom in very close and a few finger edges can still cross. You get one still pose, not an animation, and control rigs such as Rigify do not work yet. Save your file first: it replaces the current pose.
+What still goes wrong: on these two characters the hug worked, but hugs take longer (five minutes on our laptop) and fail about half of the time. An arm around the shoulder failed. Big heads, long loose hair and wide clothes are hard. Zoom in very close and a few finger edges can still cross. You get one still pose, not an animation, and control rigs such as Rigify do not work yet. Save your file first: it replaces the current pose.
 
-How long it takes: the pose in this video took {SEC}. On a laptop with an Intel i7-13620H, holding hands took 35 to 67 seconds in four tries.
+How long it takes: 10 seconds to about a minute, depending on your computer. The pose in this video took {SEC}.
 
 Rather do it by hand, with IK? With VRoid files, set Bone Dir to Temperance in the glTF import settings. Add an empty for each wrist. Give each forearm bone an Inverse Kinematics constraint, chain length 2, with the empty as the target. Move the empties together, then turn the palms and curl the fingers.
 
