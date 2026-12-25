@@ -1,0 +1,90 @@
+00:01.465  blend            | Writing user preferences: "/tmp/opname-user.bI90/config/userpref.blend" 
+Info: Preferences saved
+Info: Saved as "start.blend"
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
+ATTENTION: default value of option vblank_mode overridden by environment.
+00:00.738  blend            | Read blend: "/home/maker/Documents/Duo/start.blend"
+[opname]   0 opname     film 0.00-0.00 echt 0.53
+17:04:14 | INFO: Data are loaded, start creating Blender stuff
+17:04:14 | INFO: Blender create Mesh node Face.baked
+17:04:14 | INFO: Blender create Mesh node Body.baked
+17:04:14 | INFO: Blender create Mesh node Hair001.baked
+17:04:15 | INFO: glTF import finished in 0.21s
+17:04:15 | INFO: Data are loaded, start creating Blender stuff
+17:04:15 | INFO: Blender create Mesh node Face.baked
+17:04:15 | INFO: Blender create Mesh node Body.baked
+17:04:15 | INFO: Blender create Mesh node Hair001.baked
+17:04:15 | INFO: glTF import finished in 0.23s
+GEWOON 28 43.5 (-0.0422530472278595, -0.020400451496243477, 1.018160343170166) (-0.04225301742553711, 0.1095995381474495, 1.0180511474609375)
+[opname]   1 python     film 0.00-0.00 echt 0.99
+[opname]   2 beeld      film 0.00-0.00 echt 0.53
+[opname]   3 opname     film 0.00-0.00 echt 0.62
+[opname]   4 merk       film 0.00-0.00 echt 0.0
+[opname]   5 wacht      film 0.00-0.20 echt 31.8
+[opname]   6 klik       film 0.20-1.07 echt 2.33
+[opname]   7 klik       film 1.07-1.93 echt 1.48
+[opname]   8 toets      film 1.93-2.43 echt 1.07
+[opname]   9 eis        film 2.43-2.43 echt 0.0
+[opname]  10 bot_echt   film 2.43-5.67 echt 23.64
+[opname]  11 bot_echt   film 5.67-8.80 echt 23.12
+[opname]  12 eis        film 8.80-8.80 echt 0.0
+[opname]  13 merk       film 8.80-8.80 echt 0.0
+[opname]  14 beeld      film 8.80-10.60 echt 37.4
+[opname]  15 wacht      film 10.60-11.00 echt 0.35
+[opname]  16 opname     film 11.00-11.00 echt 0.5
+[opname]  17 beeld      film 11.00-11.00 echt 1.15
+[opname]  18 opname     film 11.00-11.00 echt 0.51
+[opname]  19 merk       film 11.00-11.00 echt 0.0
+[opname]  20 beeld      film 11.00-12.80 echt 35.79
+...
+00:01.465  blend            | Writing user preferences: "/tmp/opname-user.bI90/config/userpref.blend" 
+Info: Preferences saved
+Info: Saved as "start.blend"
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
+ATTENTION: default value of option vblank_mode overridden by environment.
+00:00.738  blend            | Read blend: "/home/maker/Documents/Duo/start.blend"
+[opname]   0 opname     film 0.00-0.00 echt 0.53
+17:04:14 | INFO: Data are loaded, start creating Blender stuff
+17:04:14 | INFO: Blender create Mesh node Face.baked
+17:04:14 | INFO: Blender create Mesh node Body.baked
+17:04:14 | INFO: Blender create Mesh node Hair001.baked
+17:04:15 | INFO: glTF import finished in 0.21s
+17:04:15 | INFO: Data are loaded, start creating Blender stuff
+17:04:15 | INFO: Blender create Mesh node Face.baked
+17:04:15 | INFO: Blender create Mesh node Body.baked
+17:04:15 | INFO: Blender create Mesh node Hair001.baked
+17:04:15 | INFO: glTF import finished in 0.23s
+GEWOON 28 43.5 (-0.0422530472278595, -0.020400451496243477, 1.018160343170166) (-0.04225301742553711, 0.1095995381474495, 1.0180511474609375)
+[opname]   1 python     film 0.00-0.00 echt 0.99
+[opname]   2 beeld      film 0.00-0.00 echt 0.53
+[opname]   3 opname     film 0.00-0.00 echt 0.62
+[opname]   4 merk       film 0.00-0.00 echt 0.0
+[opname]   5 wacht      film 0.00-0.20 echt 31.8
+[opname]   6 klik       film 0.20-1.07 echt 2.33
+[opname]   7 klik       film 1.07-1.93 echt 1.48
+[opname]   8 toets      film 1.93-2.43 echt 1.07
+[opname]   9 eis        film 2.43-2.43 echt 0.0
+[opname]  10 bot_echt   film 2.43-5.67 echt 23.64
+[opname]  11 bot_echt   film 5.67-8.80 echt 23.12
+[opname]  12 eis        film 8.80-8.80 echt 0.0
+[opname]  13 merk       film 8.80-8.80 echt 0.0
+[opname]  14 beeld      film 8.80-10.60 echt 37.4
+[opname]  15 wacht      film 10.60-11.00 echt 0.35
+[opname]  16 opname     film 11.00-11.00 echt 0.5
+[opname]  17 beeld      film 11.00-11.00 echt 1.15
+[opname]  18 opname     film 11.00-11.00 echt 0.51
+[opname]  19 merk       film 11.00-11.00 echt 0.0
+[opname]  20 beeld      film 11.00-12.80 echt 35.79
+[opname]  21 wacht      film 12.80-13.40 echt 0.52
+[opname]  22 merk       film 13.40-13.40 echt 0.0
+[opname]  23 beeld      film 13.40-14.30 echt 17.06
+[opname]  24 richt      film 14.30-15.60 echt 28.06
+[opname]  25 wacht      film 15.60-16.10 echt 0.47
+[opname]  26 beeld      film 16.10-19.30 echt 57.82
+[opname]  27 wacht      film 19.30-19.60 echt 0.28
+[opname]  28 merk       film 19.60-19.60 echt 0.0
+[opname] KLAAR  588 beelden 2.24 per sec, vangnet: []
