@@ -1056,6 +1056,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                     maat.NEK_EERST[0] = False
                 if self._uitslag is not None:
                     self.report(*self._uitslag)
+                    from . import benen_vast  # de statusbalk knipt de lijst af: de stappen in een venster
+                    benen_vast.toon_uitleg(next((m for m in benen_vast.UITLEG if m in self._uitslag[1]), ""))
                 return uit
         finally:
             if inst.as_bron != oud_as:

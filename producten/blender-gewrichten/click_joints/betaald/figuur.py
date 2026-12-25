@@ -275,7 +275,7 @@ class CLICK_JOINTS_OT_plaats_preset(bpy.types.Operator):
                 ok, melding = False, te_klein
         if not ok:
             if melding:
-                self.report({"ERROR"}, melding)
+                self.report({"ERROR"}, benen_vast.met_uitleg(melding))
             return {"CANCELLED"}  # anders gaf de onderliggende operator zijn eigen melding al
         self.report({"INFO"}, melding)
         return {"FINISHED"}

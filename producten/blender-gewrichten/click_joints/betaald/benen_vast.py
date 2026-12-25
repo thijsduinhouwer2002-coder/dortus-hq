@@ -15,14 +15,18 @@ from mathutils.bvhtree import BVHTree
 
 from .. import een_lid
 
-STAPPEN = ("1: Show your original model again (eye icon in the Outliner) and hide this copy. 2: Select the rig and, in Pose "
-           "Mode, turn each thigh bone 10 to 15 degrees outward and each foot back. 3: Return to Object Mode, select the "
-           "model, click Make watertight and try again.")
-MELD = ("The legs are joined here or lower down (trousers, coat or skirt), so this joint would cut both. Open them first. "
-        f"{STAPPEN} A long coat or skirt can still join the legs. To cut both on purpose, put the 3D cursor midway between "
-        "the legs and click Place joint")
-MELD_VOETEN = ("The legs are joined near the feet, so this joint would hold both. Are both feet on one base? Split the base "
-               f"from the model first. Do the shoes or trouser legs touch? Open the legs. {STAPPEN}")
+# Kort, want Blender knipt een lange regel in de statusbalk in het midden weg (keuring 25 dec: de stappen waren onleesbaar
+# en alleen het advies om bewust door allebei te snijden bleef over). De stappen staan in een venster, regel onder regel.
+MELD = "The legs are joined here or lower down, so this joint would cut both. Open the legs first"
+MELD_VOETEN = "The legs are joined near the feet, so this joint would hold both. Separate the feet first"
+STAPPEN = ("1. Using a watertight copy? Hide it and show your original model again (eye icon in the Outliner).",
+           "2. Select the rig. In Pose Mode, turn each thigh bone 10 to 15 degrees outward and each foot back.",
+           "3. Go back to Object Mode, select the model, click Make watertight and try again.")
+# De stappen als laatste: van een foutvenster toont de statusbalk alleen het begin en het eind.
+UITLEG = {MELD: ("A skirt that should move as one piece? Put the 3D cursor midway between the legs and click Place joint.",
+                 "Trousers that touch? Open the legs (a long coat can still join them):", *STAPPEN),
+          MELD_VOETEN: ("Both feet on one base? Split the base from the model first.",
+                        "Shoes or trouser legs that touch? Open the legs:", *STAPPEN)}
 KORT = "the legs are joined here too"
 MELD_HEUP = ("This joint would take both legs. Put the 3D cursor lower on one thigh, where that leg is free, and click "
              "Hip again")
@@ -30,6 +34,22 @@ DIJ, SCHEEN = 0.3, 0.75  # deel van heup naar knie, en van knie naar enkel
 MIDDEN = 0.35  # cursor dichter bij het midden tussen de benen dan dit deel van de halve afstand: bewust door allebei
 LICHAAMSDEEL = [None]  # het preset tijdens plaats_gewricht (figuur.py); None bij Place joint en Place hinge
 HIP_KNOP = [False]  # alleen de knop Hip: Figure from rig zoekt zelf lager op de dij verder (rig._beide_dijen)
+
+
+def met_uitleg(melding):
+    """De melding met de stappen eronder, voor een foutvenster (dat toont regeleinden)."""
+    return "\n".join([melding + ".", *UITLEG[melding]]) if melding in UITLEG else melding
+
+
+def toon_uitleg(melding):
+    """De stappen in een venster bij de muis, voor een knop die zelf alleen de statusbalk vult."""
+    if bpy.app.background or melding not in UITLEG:
+        return
+
+    def teken(venster, _context):
+        for regel in met_uitleg(melding).split("\n"):
+            venster.layout.label(text=regel)
+    bpy.context.window_manager.popup_menu(teken, title="Click Joints", icon="ERROR")
 
 
 def arm_van(ob):
@@ -206,5 +226,7 @@ def bewaak(bereid):
             return ok, melding
         een_lid.reset()
         ob["cj_weigering"] = melding  # ook bij een kogel: figuur.py leest hier de reden
+        if LICHAAMSDEEL[0] is None:
+            toon_uitleg(melding)
         return False, melding
     return met_controle
