@@ -10,7 +10,7 @@ const { truus: TR, bol: BO, kaat: KA, mina: MI, prul: PR, sjaan: SJ, teun: TE, r
 D.GESPREK.vrij2 = {
   // ---- DE OCHTEND. Gloop alleen
   wakker: [['gloop', 'It\'s cold. Where\'s my blanket?']],
-  deken: [['gloop', 'There it is. Someone folded it and tied a string around it.'], ['gloop', 'And then just left?']],
+  deken: [['gloop', 'There it is. It\'s folded, with a string around it.']],
   // van dichtbij, elk los aan te wijzen
   dekenmeel: [['gloop', 'There\'s white powder in the folds. It feels rough.']],
   dekenharen: [['gloop', 'Orange hairs. I don\'t have any hair.']],
@@ -27,20 +27,20 @@ D.GESPREK.vrij2 = {
   mina: [['gloop', 'Do you know whose orange hairs these are?'], ['mina', 'The orange cat\'s. There\'s only one.'], ['mina', 'It\'s too lazy to walk here. It only comes to the village when it can ride on a cart.'], ['gloop', 'Whose cart?'], ['mina', 'No idea. It gets here before I\'m awake.']],
   minaweet: [['gloop', 'Does that orange cat ever come to the village?'], ['mina', 'Only when it can ride on a cart. It\'s too lazy to walk.']],
   // Riek. riekhallo komt altijd eerst, één keer, wat je haar ook vraagt
-  riekhallo: [['riek', 'Watch out for the ladder. Who\'s there?'], ['gloop', 'It\'s me, Gloop.'], ['riek', 'So that\'s what I heard. My eyes are bad, but nobody else squelches like that.'], ['riek', `Does my daughter know you're here? ${KA} worries about everything.`]],
+  riekhallo: [['riek', 'Is somebody there?'], ['gloop', 'It\'s me, Gloop.'], ['riek', 'So that\'s what I heard. My eyes are bad, but nobody else squelches like that.'], ['riek', `Does my daughter know you're here? ${KA} worries about everything.`]],
   riek: [['gloop', 'Can you tell me anything about this knot?'], ['riek', 'Let me feel it. Three times around, and pulled very tight.'], ['riek', 'You tie it like that if you lift heavy sacks all day. That way they stay shut.'], ['gloop', 'Do you know who tied it?'], ['riek', 'Someone with strong hands. But my daughter has those too, so that doesn\'t help you much.']],
   riekweet: [['gloop', `${SJ} has a sack with this same knot.`], ['riek', 'Give me that string. Yes, you\'d tie it like that if you lifted heavy sacks all day.']],
   zak: [['gloop', 'This sack has the same knot as the string on my blanket.'], ['sjaan', 'Do you know how to open it, hon? I always end up cutting it.']],
   zakweet: [['gloop', `That's the knot ${RI} told me about. The one for heavy sacks.`], ['sjaan', 'Is that what it\'s for? And I\'ve been cutting it open all this time?']],
 
   // ---- TEUN. `teun` komt altijd eerst, ook als je alle sporen al hebt. Hij slaapt staand tegen zijn molen
-  teun: [['teun', 'Huh? What? I\'m awake!'], ['gloop', `${TE}, you were asleep. Standing up, against your own mill.`], ['teun', 'Oh, it\'s you, Gloop. Is your blanket dry yet?'], ['gloop', 'Almost. One corner is still wet.'], ['teun', 'Good. That\'s good.'], ['gloop', 'Do you know who brought it back?'], ['teun', 'Brought what back? Sorry, I\'m still half asleep...']],
+  teun: [['teun', 'Huh? What? I\'m awake!'], ['gloop', `${TE}, you were asleep. Standing up.`], ['teun', 'Oh, it\'s you, Gloop. Is your blanket dry yet?'], ['gloop', 'Almost. One corner is still wet.'], ['teun', 'Good. That\'s good.'], ['gloop', 'Do you know who brought it back?'], ['teun', 'Brought what back? Sorry, I\'m still half asleep...']],
   // nog geen twee sporen
   teunnog: [['gloop', 'Are you sure you don\'t know who brought my blanket back?'], ['teun', 'No, no. I mean, yes. I\'m sure.']],
 
   // ---- "WAS JIJ HET?" Gloop vraagt steeds hetzelfde. Eén antwoord per mens
-  vraagtruus: [['gloop', 'Did you bring my blanket back?'], ['truus', 'Nope. I was asleep.']],
-  vraagbol: [['gloop', 'Did you bring my blanket back?'], ['bol', 'Me? No. And I\'m not allowed to say who did.'], ['gloop', 'So you know who it was?'], ['bol', 'I have to go check on my bread.']],
+  vraagtruus: [['gloop', 'Did you bring my blanket back?'], ['truus', 'Nope. It was early. I was asleep.']],
+  vraagbol: [['gloop', 'Did you bring my blanket back?'], ['bol', 'Me? No. And I\'m not allowed to say who did.'], ['gloop', 'So you know who it was?'], ['bol', 'I have to go check on my oven.']],
   vraagkaat: [['gloop', 'Did you bring my blanket back?'], ['kaat', 'No. But if I\'d found it, I would have. I\'m not a monster.'], ['kaat', 'That came out wrong.']],
   vraagmina: [['gloop', 'Did you bring my blanket back?'], ['mina', 'No. I would have kept it. You could make a really good tent out of that.']],
   vraagprul: [['gloop', 'Did you bring my blanket back?'], ['prul', 'That depends. Will there be a thank-you speech?'], ['gloop', 'No.'], ['prul', 'Then it wasn\'t us.']],
@@ -58,11 +58,15 @@ D.GESPREK.vrij2 = {
   minaput: [['mina', 'I can walk all the way around the edge. Don\'t tell Mom.']],
   minaputklaar: [['mina', 'I did that on purpose.']], // nadat Gloop haar opving
   kaatvijver: [
-    ['kaat', `You know, the day ${MI} fell in the pond, I had my back to the water. You heard her. I didn't.`],
+    ['kaat', 'What were you doing by the well?', [
+      [`${MI} was walking on the edge.`, 1, 'And you stood there to catch her.', 'put.rand'],
+      ['Making sure nobody got hurt.', 1, 'Nobody. You mean my daughter.', 'put.mis'],
+      [`You should ask ${MI}.`, 1, 'So she was up on the edge again.', 'put.vraag']]],
+    ['kaat', `Once was enough. That day ${MI} fell in the pond, I had my back to the water. You heard her. I didn't.`],
     ['kaat', 'You saved her life. And then I see you smash up the square. How can that be the same Gloop?']],
   kaatklaar: [['kaat', 'Every single cabbage is wet. That\'s the best news I\'ve had all week.']],
   // Bol, bakkerij. Alleen als je op dag 1 al bij hem bakte. Anders speelt `bol` van dag 1
-  bolwerk: [['bol', 'I haven\'t baked a thing since the party. Could you help me with a batch of cookies?'], ['gloop', 'Swallow everything, and shake?'], ['bol', 'Yes. And I\'ll stand by the window, in case someone looks in.']],
+  bolwerk: [['bol', 'Yesterday\'s cookies are all gone. Could you help me with another batch?'], ['gloop', 'Swallow everything, and shake?'], ['bol', 'Yes. And I\'ll stand by the window, in case someone looks in.']],
   bolwerkklaar: [['bol', `I'm going to the inn tonight. I hope ${TR} is there, because I need to talk to someone.`], ['gloop', 'You can talk to me.'], ['bol', 'Not about this. It\'s about you.']],
   // Riek, boomgaard
   riekappels: [['riek', 'Could you give that tree a push? I can smell the apples, but I can\'t see where they land.']],
@@ -128,7 +132,8 @@ D.GESPREK.vrij2 = {
   nachtbuiten: [['bol', `You're not yourself tonight, ${TR}. Go home and get some sleep.`]],
   // GEDACHTEN van Gloop, niemand hoort ze. Toon ze anders dan gewone zinnen
   fout1: [['gloop', `Would ${TR} say that? I don't think so.`]], fout2: [['gloop', `Shorter. ${TR} always keeps it short.`]],
-  buiten: [['gloop', 'I still don\'t know where it was. I\'ll try again tomorrow.']],
+  buiten: [['gloop', 'I still don\'t know where it was. I could go back in, and say less this time.']],
+  buitenweet: [['gloop', `I was talking too much for ${TR}. I could go back in, and say less this time.`]],
   doekterug: [['gloop', 'Back on its hook. So it was borrowing.']],
   slapen: [['gloop', `Good night, ${BO}.`]] // zacht, vanuit zijn hol onder de herberg
 };
@@ -149,7 +154,7 @@ D.ONTKNOPING.deken = {
     bolmeel: { knop: 'There was coarse flour on it', zeg: `There was flour on my blanket. ${BO} says it's too coarse to be his.`, fout: 'It\'s coarse when it leaves my mill, yes. But after that, it goes all over the village...' },
     meelspoor: { knop: 'I found a trail of flour', zeg: `There's a trail of rough white powder from ${BO}'s back door to the fields.`, fout: 'There\'s a hole in one of my sacks. That doesn\'t mean I had your blanket...' },
     hoek: { knop: 'One corner is torn', zeg: 'One corner of my blanket is wet and torn.', fout: 'I don\'t know how that happened. Really...' },
-    droog: { past: 'wist', knop: 'You asked if it was dry yet', zeg: 'You asked me if my blanket was dry yet. I hadn\'t said anything about a blanket.', goed: 'Oh... I did ask that, didn\'t I?', fout: 'Did I? I say all kinds of things when I\'ve just woken up...' }
+    droog: { past: 'wist', knop: 'You asked if it was dry yet', zeg: 'You asked me if my blanket was dry yet. I hadn\'t said anything about a blanket.', goed: 'Oh... I did ask that, didn\'t I?', fout: 'Did I ask that? Let\'s come back to that in a minute. What else do you have?' }
   },
   fout: { wist: 'Yes, you said that. But maybe I never noticed your blanket...' },
   later: ['I\'ll come back later.', 'gloop', 'I\'ll come back later.', 'Good. I\'ll be here... Probably asleep.', 'Good. I\'ll be here... Probably asleep.'],
@@ -166,10 +171,10 @@ D.ONTKNOPING.deken = {
 D.BOEK.vrij2 = {
   vraag: { deken: 'Who brought my blanket back?', plek: 'Where was my blanket?' }, // plek komt als Teun het heeft toegegeven
   weet: {
-    deken: { meel: 'There was coarse flour in the folds.', haren: 'There were orange hairs on it.', knoop: 'The string had a strange knot in it.',
+    deken: { meel: 'There was white powder in the folds. It feels rough.', haren: 'There were orange hairs on it.', knoop: 'The string had a strange knot in it.',
       bolmeel: `${BO}: it's flour, but too coarse to be his.`, meelspoor: `A trail of the same powder, from ${BO}'s back door to the fields.`, kat: 'An orange cat sleeps on a cart by the fields. The hairs match.', mina: `${MI}: the orange cat only comes to the village on a cart.`, riek: `${RI}: the knot is from someone who lifts heavy sacks all day.`, zak: `${SJ} has a sack with the same knot.`,
       teun: `${TE} asked if my blanket was dry yet.`, bolweet: `${BO} knows who it was. He's not allowed to say.`, vragen: 'I could ask someone about this.', opgelost: `${TE} brought it back. He doesn't want people to know.` },
-    plek: { teun: `${TE} won't tell me. ${BO} knows.`, bol: `${BO} will only tell ${TR}.`, gevonden: 'It was in the middle of the square. But I was asleep.' },
+    plek: { teun: `${TE} won't tell me. ${BO} knows.`, bol: `${BO} will only tell ${TR}.`, gevonden: 'This morning it was in the middle of the square. But I was asleep.' },
     plein: { groet: `${BO}: he didn't say good evening.` } // bij de grote vraag van dag 1
   },
   hulp: { kaat: `${KA} is watering her cabbages. In the fields.`, bol: `${BO} is baking again. At the bakery.`, riek: `${RI} is picking apples. In the orchard.` }
@@ -181,5 +186,5 @@ Object.assign(D.PRAAT, {
 }
 
 // de klusjes van dag 2: water geven, beslag maken en bakken
-Object.assign(D.TALEN.en.zinnen, { drinken: 'drink', 'Vol.': 'Full.', Appel: 'Apple', Beslag: 'Dough', spatie: 'space', loslaten: 'let go', nu: 'now', 'eruit halen': 'take them out', 'te lang, laat eerder los': 'too long, let go sooner', 'vasthouden tot hij bol staat': 'hold until he puffs up', 'nog eens: vasthouden en loslaten': 'again: hold, then let go', 'vasthouden, en loslaten als hij bol staat': 'hold, and let go when he puffs up',
+Object.assign(D.TALEN.en.zinnen, { drinken: 'drink', appel: 'apple', Glad: 'Smooth', 'Vol.': 'Full.', Appel: 'Apple', Beslag: 'Dough', spatie: 'space', loslaten: 'let go', nu: 'now', 'eruit halen': 'take them out', 'te lang, laat eerder los': 'too long, let go sooner', 'vasthouden tot hij bol staat': 'hold until he puffs up', 'nog eens: vasthouden en loslaten': 'again: hold, then let go', 'vasthouden, en loslaten als hij bol staat': 'hold, and let go when he puffs up',
   'Spatie vasthouden, en op tijd loslaten': 'Hold space, and let go in time', 'Eruit als hij goudbruin is': "Take them out when they're golden", 'Goudbruin.': 'Golden brown.', 'Nog bleek. Terug ermee.': 'Still pale. Back they go.', 'Te donker. Er is nog deeg.': 'Too dark. There is more dough.', 'Zwart. Er is nog deeg.': 'Burnt. There is more dough.' });

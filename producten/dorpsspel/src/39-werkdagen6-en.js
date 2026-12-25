@@ -3,7 +3,7 @@ if (D.TAAL === 'en')
 // HET SPEURSPEL: teksten bij inhoud/bouwklaar/SPEURSPEL.md. Laden NA engels/dag-3-en.js. Nog niet gezien door Thijs.
 {
 const { truus: TR, bol: BO, kaat: KA, mina: MI, prul: PR, sjaan: SJ, kip: KI } = D.NAMEN_EN;
-const WAAR = ['gloop', 'Where were you standing last night?'];
+const WAAR = ['gloop', 'At the party, where were you when the square got smashed?'];
 
 // DAG 1, na de kring: één extra vraag aan elk van de vijf
 D.WAAR1 = {

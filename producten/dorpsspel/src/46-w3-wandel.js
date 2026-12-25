@@ -9,7 +9,7 @@
     joop: { x: 1536, y: 632, r: 'rechts', zegt: ['Zachtjes. De vissen slapen nog.', 'Nog niks gevangen. Ik klaag niet.', 'Eentje. Hij keek zo zielig dat ik hem teruggooide.'] },
     fenna: { x: 1420, y: 904, r: 'onder', zegt: ['Niet aan het hek leunen. Het staat er maar net weer.', 'De pont is heel. Nu de steiger nog.', 'Kom je helpen of kom je kijken? Kijken mag ook.'] },
     ada: { x: 588, y: 516, r: 'onder', zegt: ['Geen school vandaag. Het lekt op het bord.', 'Drie taalfouten op één affiche. Prul had haast.', 'Morgen weer school. Het bord is bijna droog.'] },
-    wim: { ronde: [[768, 928], [724, 806], [306, 800], [214, 568], [300, 522], [508, 350], [716, 480], [908, 494], [1112, 372], [1216, 524], [1064, 622], [828, 624]], zegt: ['Ik kan niet blijven staan. Ik moet nog vijf deuren langs.', 'Iedereen sliep slecht. Echt iedereen.', 'Goed geslapen? Mooi. Dan ben je de eerste.'] }
+    wim: { ronde: [[706, 936], [724, 806], [306, 800], [214, 568], [300, 522], [508, 350], [716, 480], [908, 494], [1112, 372], [1216, 524], [1064, 622], [828, 624]], zegt: ['Ik kan niet blijven staan. Ik moet nog vijf deuren langs.', 'Iedereen sliep slecht. Echt iedereen.', 'Goed geslapen? Mooi. Dan ben je de eerste.'] }
   };
   const lijst = {}, PAS = 30, RUST = 7;
   const maak = (id, b) => { const [x, y] = zoekVrij(...(b.ronde ? b.ronde[0] : [b.x, b.y])), m = M.mens(id, D.NAAM2[id], D.UIT[id](), [x, y], [[x, y]], 0); Object.assign(m, { x, y, r: b.r || 'onder', links: !!b.links, buur: b, bocht: 0, rust: 2 }); m.beeld.wie = m; return m; };
@@ -30,7 +30,7 @@
   // wie een eigen gesprek heeft (D.BUUR), voert dat een keer per dag. Daarna alleen nog een losse zin. Op dag 1 wenst niemand hem goedemorgen terug: daar begint Sjaan later over
   const dag = () => S.stap === 'v2vrij' ? 2 : 1, klets = m => { const id = m.id, g = S.w1b.klets ||= {}; if (g[id] !== dag()) { m.zegt = null; const was = wie[id]; wie[id] = m; M.kijk(m, ik.x - m.x, ik.y - m.y); M.praat(D.BUUR[id]['dag' + dag()], () => { g[id] = dag(); if (was) wie[id] = was; else delete wie[id]; }); return; }
     const l = dag() === 1 ? [D.GROET1[id]] : D.PRAAT[id]; m.vz = ((m.vz ?? -1) + 1) % l.length; klank.praat(id); roep(m, l[m.vz], 4); };
-  const kansen = k => { for (const m of nu()) if (D.BUUR?.[m.id]) k(m, 40, 'praten', () => klets(m), 0, 'praten'); else if ((gegroet()[m.id] || 0) <= deel() && !m.zegt) k(m, 40, 'groeten', () => groet(m), 0, 'goedemorgen zeggen'); };
+  const kansen = k => { for (const m of nu()) if (D.BUUR?.[m.id]) k(m, 40, 'praten', () => klets(m), 0, 'praten'); else if ((gegroet()[m.id] || 0) <= deel() && !m.zegt) k(m, 40, 'groeten', () => groet(m), 0, S.tijd < 720 ? 'goedemorgen zeggen' : 'groeten'); };
   const tik = dt => { for (const m of nu()) { if (D.praatNu() || S.zwart) { m.loopt = false; continue; } if (m.buur.ronde) wandel(m, dt); if (m.zegt && (m.zegt.t -= dt) <= 0) { klank.praat(m.id); S.ballon = S.ballon.filter(b => b.o !== ik); roep(m, m.zegt.tekst, 4); m.zegt = null; } } };
   for (const st of ['w1rond', 'w1vrij', 'v2vrij'].filter(st => D.dagen[st])) { const T = D.dagen[st], oud = T.kansen; T.kansen = k => { oud(k); if (hier() && !D.w1rond.bezig() && !S.zwart) kansen(k); }; }
   { const oud = D.stap; D.stap = dt => { const uit = oud(dt); if (hier()) tik(dt); return uit; }; }
