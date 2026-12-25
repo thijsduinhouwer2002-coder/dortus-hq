@@ -58,6 +58,10 @@
   const start = k => { weg(); if (k === 'w1') D.vanaf0(); else D.verder(); if (k !== 'd3') { S.nieuwbegin = S.hoofd = 1; D.sprong[k](); } D.vooraf.open(k); };
   // De oude dag 3 staat niet meer op het titelscherm. De knop bestaat nog voor de oude tests
   $('verderknop').onclick = () => vraag('Beginnen bij dag 3?', () => start('d3')); $('verderknop').hidden = true;
+  // alleen in de proefversie (python3 build.py uit.html dag2): meteen naar dag 2, voor wie dag 1 al speelde. Eerst de film helemaal uit, dan pas springen
+  if (D.PROEFDAG2 && D.sprong?.v2) { const q = document.createElement('button'); q.id = 'dag2knop'; q.textContent = 'Start at day 2'; $('beginrij').append(q);
+    const naar2 = () => { const o = D.bewaar.instel; if (o) o.aan = false; /* anders blijft de ochtend van dag 1 als bewaring staan */ weg(); D.film.start(() => D.begin()); D.film.klaar(); const wacht = () => { if (S.fase !== 'spel' || S.zwart) return requestAnimationFrame(wacht); D.sprong.v2(); Object.assign(S.vrij.weet.kippen, { kaat: 1, opgelost: 2, verteld: 3 }); if (o) o.aan = true; /* op dag 1 loste je de kippen op */ }; requestAnimationFrame(() => requestAnimationFrame(wacht)); };
+    q.onclick = () => vraag('Start at day 2?', naar2); }
   // nacht 1 en de dag met de manden: alles klaarzetten zoals het na het nieuwe begin is
   D.sprong = D.sprong || {}; D.sprong.d4 ||= () => { D.sprong.w4(); D.zetLos(); D.nadag4(); };
   D.sprong.n1 ||= () => { D.sprong.w4(); D.zetLos(); S.w4 = null; S.boek.avond = 0; delete S.boek.avond; delete S.zei.nacht; delete S.zei.weg; S.dag = 3; S.poging = 1; S.mensen.forEach(m => { if (!m.gebied) Object.assign(m, { binnen: true, route: null, hoed: m.eigen }); }); M.naar('nTruus'); S.vdag = 3; S.tijd = 1320; };
