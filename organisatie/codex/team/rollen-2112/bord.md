@@ -610,3 +610,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 25 dec 16:11 NL Gestart: X42 (videopakket voor grote 3D-printkanalen, 17:10), X43 (12 nieuwe kanalen en mails vanaf 4 jan, 17:15). X38 en X40 delen Blender, film neemt nog op. Vrij geheugen 2,8 GB.
 - 25 dec 16:28 NL X38 klaar: haar en gezicht schoner (14,4% naar 2,2% ruwe randen), x38-film.patch wacht op de lopende filmrun. Gestart: X44 (route van X38 naspelen en in de gidsen zetten, 17:30).
 - 25 dec 16:30 NL Film: alle negen opnames mislukt na 100 minuten (run 51794348248), log gevraagd. X42 klaar: pakket wacht op proef, Pro is nooit op een AI-figuur met eigen skelet gedraaid. Gestart met voorrang: X45 (die proef, 17:30). X40 en X44 wachten met Blender tot 17:15.
+- 25 dec 16:33 NL X40 klaar: handen vasthouden lukt met AvatarSample_G en D (4 van 4), licentie uit de bestanden staat zakelijk gebruik en verspreiden toe. Gestart: X46 (definitieve beeldset en patch, 17:30). X43, X44, X45 lopen.

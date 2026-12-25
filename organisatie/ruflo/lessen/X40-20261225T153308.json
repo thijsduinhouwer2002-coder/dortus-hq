@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-X40-20261225T153308",
+   "namespace": "dortus",
+   "value": "Click Together met AvatarSample_G en D: handen vasthouden lukt 4 van 4, 35 tot 67 s op de HP; licentie staat in extensions.VRM.meta van de glb; Blender-slot per run nemen en loslaten",
+   "tags": [
+    "X40"
+   ],
+   "createdAt": 1798212789060,
+   "updatedAt": 1798212789060
+  }
+ ]
+}
