@@ -47,6 +47,7 @@ TOEGESTAAN = {
     "x48-film.yml",                    # 25 dec: film handen vasthouden met vrije figuren, alleen lezen, alleen artefacten
     "x48-kijk.yml",                    # 25 dec: beelden van x48-film.yml naar de tak schermen
     "x79-clip.yml",                    # 25 dec: korte clip uit opnames van x48-film.yml, artefact en beelden naar de tak schermen (map x79-clip/)
+    "x81-clip.yml",                    # 26 dec: korte clip Click Joints Pro, alleen beelden als artefact en naar de tak schermen (map x81-clip/)
     "click-joints-pro-film.yml",       # demofilm renderen, alleen artefact (geen release)
     "click-joints-film-plak.yml",      # film plakken uit een eerdere run, naar schermen
     "garmin-proef.yml",                # simulator-test, beelden naar schermen

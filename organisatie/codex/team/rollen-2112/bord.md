@@ -677,3 +677,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 26 dec 00:06 NL Codex-sparren weer aan, ronde 48 (spar-uur-0006.md): gratis bereik is nog geen betaalde vraag; proef met partner die Pro toont gaat voor (3DPZ, wacht op Thijs). Geen nieuwe gratis producten of filmvoorraad deze week.
 - 26 dec 00:11 NL Bron van de 13 betaalde orders uitgezocht: 3 via een partnerlink op Superhive (grootste bekende bron), 0 Pro-orders via dortus.com. Partners krijgen voorrang. Vrij geheugen 0,8 GB: geen nieuwe agents.
 - 26 dec 00:26 NL Mailgrens: Codex rekende met 20, het is 30 (Thijs 24 dec). 28 dec staat op 29 en is VOL. Wekkers 26 dec 08:47 en 28 dec 10:19: eerst per dag tellen, hooguit 27 plannen, rest is voor antwoorden.
+- 26 dec 00:32 NL X81 klaar: korte clip Click Joints Pro 'Stuck in a T-pose. One click. Made to pose.', cloudrun gestart (1,5 tot 3 uur, GOK). Moet za 21:00 gekeurd zijn om zo 07:24 mee te gaan op Gumroad plek 3. X82 loopt.
