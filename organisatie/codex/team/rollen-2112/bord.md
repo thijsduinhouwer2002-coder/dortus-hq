@@ -618,3 +618,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 25 dec 17:41 NL Gestart: X49 (rekensom betaalde samenwerking, prive, 18:30). X47 klaar: 6 van 12 ja. Lopen: X31, X44, X45, X46, X48. Vrij geheugen 2,3 GB, dus niet meer.
 - 25 dec 17:45 NL X31: zes punten hersteld (kliks, zwart figuur, joint-check, bordjes, kaarten, nakijken). Run 4 gestart met grote renders, A2 en A4 uit run 3. Engels en ondertitels daarna opnieuw keuren.
 - 25 dec 17:57 NL X45 klaar: Meshy-figuur 4 van 9, Tripo-figuur 5 van 9 met eigen skelet. X49 klaar (prive). X46: belichting en hoofdbeeld herzien, tweede proef gestart. Film run 4 loopt. X44 en X48 lopen.
+- 25 dec 18:00 NL X48 klaar: handenvideo opnieuw met G en D, 2:50, workflow x48-film.yml zelf nagelezen, proefrun gestart. Na keuring nieuwe film plaatsen, dan pas de oude op niet-openbaar.

@@ -1,0 +1,53 @@
+These two hold hands, and nobody posed a single finger. | 手をつなぐ2人\n指は1本も手で動かしていません
+Here's how to do that in Blender, with a free add-on. | 無料アドオンを使った\nBlenderでのやり方を紹介します
+Because normally, the hands float. | 普通にやると、手が浮いたり
+Or the fingers go straight through each other. | 指が突き抜けたりします
+Say you rotate both arms, until the hands meet. | 手が合うまで\n2人の腕を回したとします
+From the front, it looks fine. | 正面からは大丈夫そうです
+Now turn the view. | でも視点を回すと
+There's a gap. | すき間があります
+Move the hand closer, and the fingers go through. | 手を近づけると\n今度は指が突き抜けます
+You can fix that with IK, but it takes a while, for every pose. | IKでも直せますが\nポーズのたびに時間がかかります
+So let an add-on do the searching. | そこでアドオンに探してもらいます
+It's called Click Together. | 名前は Click Together です
+Get the zip from the link below, no account needed. | zipは説明欄のリンクから\n登録は不要です
+In Preferences, open Get Extensions. | Preferencesで\nGet Extensionsを開きます
+Click the small arrow at the top right, and choose Install from Disk. | 右上の小さな矢印をクリックして\nInstall from Diskを選びます
+Then pick the zip. | zipを選びます
+Now bring in two characters. | 次に、2人を読み込みます
+VRoid files end in VRM, and Blender can't open those by itself. | VRoidのファイルは .vrm\nBlenderだけでは開けません
+So make a copy, and change VRM to GLB. | コピーを作って\n.vrm を .glb に変えます
+Then go to File, Import, glTF, and pick both. | File > Import > glTF で\n2人とも選びます
+They land on the same spot, so move one aside. | 2人は同じ場所に出てくるので\n片方を横にずらします
+Click one, then hold Shift, and click the other. | 1人をクリックし\nShiftを押しながらもう1人もクリック
+Press N, and open the Click Together tab. | Nキーで\nClick Togetherタブを開きます
+Click Use Selected. | Use Selectedをクリック
+Choose Holding Hands. | ポーズはHolding Hands
+And click Make Them Touch. | Make Them Touchをクリック
+Now it tries a lot of positions, and keeps the best one. | たくさんの位置を試して\nいちばんよいものを残します
+That took {sec} here. | この録画では{sec}でした
+It replaces the pose you had. | 今のポーズは上書きされます
+So save your file first. | 先にファイルを保存してください
+Always check from more than one side. | いろいろな角度から確認します
+The hands touch, and the fingers hook together. | 手が触れて\n指もからんでいます
+Very close up, a few edges still cross. | ごく近くで見ると\n少しだけ重なる部分が残ります
+Want it a little different? | 少し変えたいときは
+Change the Variation, and click the button again. | Variationの数字を変えて\nもう一度ボタンをクリック
+Do the same when the panel says: Not quite. | パネルに「Not quite」と出たときも\n同じようにします
+What you get is a normal pose, on the normal bones. | 結果は、元のボーンに付いた\n普通のポーズです
+So you can still turn their heads. | あとから頭の向きも変えられます
+But if you move a body or an arm, check the hands again. | 体や腕を動かしたときは\n手をもう一度確認してください
+And it does more than holding hands. | 手をつなぐ以外のポーズもあります
+A handshake. | 握手
+A high five. | ハイタッチ
+And a punch, caught in the hand. | パンチを手で受け止めるポーズ
+Now, what still goes wrong. | まだうまくいかないこと
+This hug worked, but it took five minutes, and hugs fail about half of the time. | このハグは成功、ただし5分かかり\n半分くらいは失敗します
+An arm around the shoulder failed on these two. | 肩に腕を回すポーズは\nこの2人では失敗しました
+The arm still cuts into the body. | 腕が体に食い込んだままです
+Big heads, long loose hair, and wide clothes are hard too. | 大きい頭、長く下ろした髪\nゆったりした服も苦手です
+Control rigs, like Rigify, don't work yet. | コントロールリグ（Rigifyなど）は\n未対応です
+And you get one still pose, not an animation. | できるのは静止ポーズだけで\nアニメーションではありません
+Click Together is a free test version. | Click Togetherは\n無料のテスト版です
+Try it on your own two characters, and tell us which pose breaks. | 自分のキャラ2人で試して\n崩れるポーズを教えてください
+The link is below. | リンクは説明欄にあります
