@@ -583,7 +583,7 @@ def heup_scharnier(context, arm, pb, mesh, fig, lengte, voorkant, naam, herkomst
                                                      soort_over=("HINGE", HEUP_STAND))
         if not ok:
             return None, voor, None
-        kapot = any(stukken(d) > 1 for d in nieuw or [] if d.get("cj_deel") in ("A", "B") and d.type == "MESH")
+        kapot = los_door_snede(nieuw, doel)
         if not kapot:  # #953 (Shino): de snede nam beide dijen mee (benen raken elkaar), dus geen eigen been
             from .heup_lijm import beide_dijen
             kapot = beide_dijen(context, arm, [d for d in nieuw or [] if d.get("cj_deel") in ("A", "B")]) is not None
@@ -804,6 +804,14 @@ def stukken(ob):
     return n
 
 
+def los_door_snede(delen, bron):
+    """Liet de snede een stuk los achter? Losse onderdelen die al in `bron` zaten (een haarpunt, een oog) tellen niet mee:
+    een schone snede maakt er precies een stuk bij. Voor 25 dec telde elk los stuk, en kreeg een figuur met drie losse
+    haarpunten (Avatar_Orion.vrm) na twintig minuten geen enkel gewricht. Zelfde regel als scharnier.los_stuk."""
+    aantal = [stukken(d) for d in delen or [] if d.get("cj_deel") in ("A", "B") and d.type == "MESH"]
+    return max(aantal, default=1) > 1 and sum(aantal) > stukken(bron) + 1
+
+
 LOS_DEEL = 0.15  # een los stuk telt als het minstens zo'n deel van de lengte van zijn deel is (kleiner: snipper)
 LOS_TEKST = "a loose piece with no joint stayed inside this part; check it before you print"
 
@@ -903,15 +911,14 @@ def driekwart(armature, pose_bot):
     return kop + 0.75 * (eind - kop)
 
 
-def kogel_fout(context, armature, naam, nieuw):
+def kogel_fout(context, armature, naam, nieuw, bron):
     """Pro 1.1 vangnet (run 14, echte Meshy-figuren): een kogel die meer dan zijn eigen lid meeneemt of een los stuk
     achterlaat is kapot, ook als de delen gesloten zijn. Gezien op knight_yellow: de heupkogel nam beide benen mee (de
     tuniek verbindt ze) en liet een blokje van 5 mm in het kruis achter. Geeft een melding, of None als het goed is.
     Meer dan zijn lid: deel B (het lid voorbij het gewricht) bevat de kop van een herkend bot van de andere kant."""
     delen = [d for d in nieuw or [] if d.get("cj_deel") in ("A", "B") and d.type == "MESH"]
-    for d in delen:
-        if stukken(d) > 1:
-            return "the cut left a loose piece here, place it by hand"
+    if los_door_snede(delen, bron):
+        return "the cut left a loose piece here, place it by hand"
     ander = ander_kant(naam)
     if not delen or ander is None:
         return None
@@ -1403,8 +1410,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 draai_terug(context, doel, voor)
                                 ok, melding, geblokkeerd = False, None, True
                                 continue
-                            if ok and soort == "HINGE" and any(stukken(d) > 1 for d in nieuw or []
-                                                               if d.get("cj_deel") in ("A", "B") and d.type == "MESH"):
+                            if ok and soort == "HINGE" and los_door_snede(nieuw, doel):
                                 # Run 17 (CI 4.2.23, knight_yellow): ook een scharnier kan losse stukken achterlaten; dan
                                 # terugdraaien met eerlijke reden in plaats van een deel uit vier stukken.
                                 fout = "the cut left a loose piece here, place it by hand"
@@ -1423,7 +1429,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                         "when printed, place it by hand")
                             else:
                                 # 23 dec (goblin): ook een scharnier; de knie nam beide benen en de handen mee ("left shin").
-                                fout = kogel_fout(context, arm, naam, nieuw) if ok else None
+                                fout = kogel_fout(context, arm, naam, nieuw, doel) if ok else None
                             if soort != "HINGE":
                                 _log_maat(naam, nieuw, eenheid_per_mm(context.scene), fout)
                             if fout:
