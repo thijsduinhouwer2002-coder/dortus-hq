@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-X37-20261225T143413",
+   "namespace": "dortus",
+   "value": "Keuring touch-ja: vergelijk getallen in de tekst met wat het beeld zelf toont (22 s tegen 10 tot 20 s) en zoek van elk figuur op een beeld maker en licentie voor het naar een winkel gaat",
+   "tags": [
+    "X37"
+   ],
+   "createdAt": 1798209254585,
+   "updatedAt": 1798209254585
+  }
+ ]
+}
