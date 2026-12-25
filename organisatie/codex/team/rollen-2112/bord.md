@@ -635,3 +635,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 25 dec 19:34 NL BOOTH-tekst voor 29 dec heeft nu de gemeten Meshy- en Tripo-uitslag (vijf bestanden, nog niet geplaatst). Mails x4302 en x4303 ook bijgewerkt (prive).
 - 25 dec 19:38 NL Bezoekmeting stil sinds 24 dec 18:02 (gevonden door X57): bij elke push van een ander begon het meten opnieuw, tot de tijdslimiet. Hersteld in bronnen.yml en scorebord.yml: een keer meten, alleen opslaan herhalen (nagespeeld in proefrepo). Run gestart.
 - 25 dec 19:44 NL X56 klaar (BOOTH-vermelding Click Together, vijf beelden bekeken: goed). X58 keurt mail x5401, X59 keurt BOOTH-vermelding (20:30). Meting loopt, X57 wacht erop.
+- 25 dec 19:49 NL X58 klaar: mail x5401 ja 7 (herschreven, vr 8 jan 16:27, nog inplannen zodra er plek is: Gmail zit op 100 geplande mails). Voorbeeldfiguur 9 van 9 nagekeken: 4.5.18, 5.2.3 en 5.3.0 met Pro 1.2.30, dus niet opnieuw draaien. X57 en X59 lopen.
