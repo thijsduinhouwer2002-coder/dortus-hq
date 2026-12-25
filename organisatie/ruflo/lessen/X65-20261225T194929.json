@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-X65-20261225T194929",
+   "namespace": "dortus",
+   "value": "Winkelkoppen bij figuren: 'touch' valt verkeerd in het Engels, gebruik 'hands that really meet'. Omslagbeelden van Gumroad staan als covers in de json van de productpagina.",
+   "tags": [
+    "X65"
+   ],
+   "createdAt": 1798228170601,
+   "updatedAt": 1798228170601
+  }
+ ]
+}
