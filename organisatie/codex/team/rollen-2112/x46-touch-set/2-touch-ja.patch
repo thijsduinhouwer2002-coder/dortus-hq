@@ -13,10 +13,10 @@ index 6702d7a..c758d6e 100644
        </p>
 diff --git a/ja/touch/index.html b/ja/touch/index.html
 new file mode 100644
-index 0000000..b7ce832
+index 0000000..6bc0d93
 --- /dev/null
 +++ b/ja/touch/index.html
-@@ -0,0 +1,236 @@
+@@ -0,0 +1,231 @@
 +<!DOCTYPE html>
 +<html lang="ja" class="no-js">
 +<head>
@@ -113,7 +113,7 @@ index 0000000..b7ce832
 +        <div class="hero-text">
 +          <p class="eyebrow">無料のテスト版 &middot; Blenderアドオン</p>
 +          <h1>うちの子2人の手が、ちゃんと触れる</h1>
-+          <p class="lede">Blenderで2人のキャラクターにポーズをつけると、手が浮いたり、突き抜けたりします。Click Together は、2人がちゃんと触れるところまで両方を動かします。2人を選んで、ポーズを選んで、ボタンを1回押すだけです。</p>
++          <p class="lede">手をつなぐ、握手、ハイタッチ。Click Together は、2人がちゃんと触れるところまで両方を動かします。浮いた手を、ボーンひとつずつ直す手間が減ります。2人を選んで、ポーズを選んで、ボタンを1回押すだけです。</p>
 +          <div class="btns">
 +            <a class="btn btn-light" id="download" href="/touch/click-together-0.1.4.zip" download data-umami-event="proef-download" data-umami-event-pagina="ja-touch" data-umami-event-plek="hero" data-umami-event-versie="0.1.4">無料でダウンロード（zip）</a>
 +          </div>
@@ -133,13 +133,8 @@ index 0000000..b7ce832
 +        <div class="prose">
 +
 +          <figure>
-+            <a href="/touch/holding-hands.jpg"><img src="/touch/holding-hands.jpg" width="1200" height="630" alt="笑顔で手をつなぎ、顔を見合わせるアニメ調のキャラクター2人と、触れている指の丸いアップ。" /></a>
-+            <figcaption>手をつなぐポーズ。3Dレンダーです。手はアドオンの結果で、笑顔、顔の向き、ライト、背景はあとから加えました。</figcaption>
-+          </figure>
-+
-+          <figure>
-+            <a href="/touch/floating-and-touching-ja.jpg"><img src="/touch/floating-and-touching-ja.jpg" width="1600" height="896" loading="lazy" alt="同じ手のアップ2枚。左は指のあいだにすき間があり「浮いている手（再現）」、右は指が触れています。" /></a>
-+            <figcaption>右はアドオンの結果です。左は再現で、1人を横に7.5cmずらして、すき間を見せています。3Dレンダー。</figcaption>
++            <a href="/touch/floating-and-touching-ja.jpg"><img src="/touch/floating-and-touching-ja.jpg" width="1600" height="896" alt="同じ手のアップ2枚。左は指のあいだにすき間があり「浮いている手（再現）」、右は指が触れています。" /></a>
++            <figcaption>手をつなぐポーズのアップです。右はアドオンの結果です。左は再現で、1人を横に7.5cmずらして、すき間を見せています。3Dレンダー。</figcaption>
 +          </figure>
 +
 +          <h2 id="how">インストールと使い方（5ステップ）</h2>
@@ -154,7 +149,7 @@ index 0000000..b7ce832
 +
 +          <figure>
 +            <a href="/touch/start-and-result-ja.jpg"><img src="/touch/start-and-result-ja.jpg" width="1600" height="840" loading="lazy" alt="左は腕を横に広げた2人のキャラクター。右はボタンを1回押したあとで、2人が並んで手をつないでいます。" /></a>
-+            <figcaption>左は読み込んだまま、右は <strong>Make Them Touch</strong> を1回押したあと（手をつなぐ、Variation 0）。3Dレンダーです。ボーンの手直しはしていません。</figcaption>
++            <figcaption>左は読み込んだまま（1人を横に動かしただけ）、右は <strong>Make Them Touch</strong> を1回押したあと（手をつなぐ、Variation 0）。3Dレンダーです。ボーンの手直しはしていません。</figcaption>
 +          </figure>
 +          <p>動画でも見られます（音声は英語、字幕は日本語）：<a href="https://youtu.be/UtrFjU8r1aY" data-umami-event="naar-video" data-umami-event-pagina="ja-touch">VRoidキャラ2人に手をつながせる方法</a></p>
 +
@@ -164,8 +159,8 @@ index 0000000..b7ce832
 +              <tr><th scope="col">ポーズ</th><th scope="col">テストの結果</th></tr>
 +            </thead>
 +            <tbody>
-+              <tr><th scope="row">手をつなぐ<br />握手<br />ハイタッチ<br />パンチを受け止める</th><td><strong>うまくいきます。</strong>リアル系とアニメ調のキャラクターで試しました。当方のパソコンで、1ポーズ<span class="nb">約1分</span>です。遅いパソコンでは、もっとかかります。</td></tr>
-+              <tr><th scope="row">ハグ<br />肩に腕を回す</th><td><strong>うまくいくときと、いかないときがあります。</strong>直近のテストでは、ハグは4組中2組で成功、肩に腕を回すポーズはVRoidの2組とも失敗し、腕が体を突き抜けました。ハグは時間も長く、直近のテストでは<span class="nb">約5分</span>かかりました。体が重なったままのときは、パネルに表示されます。</td></tr>
++              <tr><th scope="row">手をつなぐ<br />握手<br />ハイタッチ<br />パンチを受け止める</th><td><strong>うまくいきます。</strong>リアル系とアニメ調のキャラクターで試しました。1ポーズ<span class="nb">約10秒〜1分</span>です（パソコンの性能によって変わります）。手をつなぐポーズは、このページの2人で4回試して、4回とも成功しました。</td></tr>
++              <tr><th scope="row">ハグ<br />肩に腕を回す</th><td><strong>うまくいくときと、いかないときがあります。</strong>以前のテストでは、ハグは4組中2組で成功しました。肩に腕を回すポーズは、このページの2人を含め、試したVRoidのキャラクターでは失敗し、体が重なりました。ハグは時間も長く、当方のパソコンでは<span class="nb">約5分</span>かかりました。体が重なったままのときは、パネルに表示されます。</td></tr>
 +            </tbody>
 +          </table>
 +          <ul>
@@ -253,40 +248,6 @@ index 0000000..b7ce832
 +  <script src="/touch/touch.js" defer></script>
 +</body>
 +</html>
-diff --git a/sitemap.xml b/sitemap.xml
-index 1ebada1..16c2cc3 100644
---- a/sitemap.xml
-+++ b/sitemap.xml
-@@ -7,6 +7,7 @@
-   <url><loc>https://dortus.com/click-bind/bone-heat-check/</loc><lastmod>2026-12-24</lastmod></url>
-   <url><loc>https://dortus.com/touch/</loc><lastmod>2026-12-24</lastmod></url>
-   <url><loc>https://dortus.com/touch/help/</loc><lastmod>2026-12-24</lastmod></url>
-+  <url><loc>https://dortus.com/ja/touch/</loc><lastmod>2026-12-25</lastmod></url>
-   <url><loc>https://dortus.com/house-and-rooms/</loc><lastmod>2026-12-24</lastmod></url>
-   <url><loc>https://dortus.com/click-bind/gids/automatic-weights-alternatives/</loc><lastmod>2026-12-24</lastmod></url>
-   <url><loc>https://dortus.com/click-joints/</loc><lastmod>2026-12-24</lastmod></url>
-diff --git a/touch/index.html b/touch/index.html
-index cd07c40..98a926e 100644
---- a/touch/index.html
-+++ b/touch/index.html
-@@ -12,6 +12,9 @@
-   <link rel="alternate icon" href="/assets/app-icon.png" />
-   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-   <link rel="canonical" href="https://dortus.com/touch/" />
-+  <link rel="alternate" hreflang="en" href="https://dortus.com/touch/" />
-+  <link rel="alternate" hreflang="ja" href="https://dortus.com/ja/touch/" />
-+  <link rel="alternate" hreflang="x-default" href="https://dortus.com/touch/" />
-   <meta property="og:title" content="How do you get two characters to actually touch?" />
-   <meta property="og:description" content="A free Blender add-on for handshakes, high fives, holding hands and more." />
-   <meta property="og:type" content="website" />
-@@ -33,6 +36,7 @@
-   <header class="site-header">
-     <div class="wrap">
-       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
-+      <nav class="nav" aria-label="Language"><a href="/ja/touch/" hreflang="ja" lang="ja">日本語</a></nav>
-     </div>
-   </header>
- 
 diff --git a/touch/touch.js b/touch/touch.js
 index 3a6fc42..555b78b 100644
 --- a/touch/touch.js

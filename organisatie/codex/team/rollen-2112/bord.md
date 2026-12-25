@@ -629,3 +629,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 25 dec 18:59 NL X52 klaar, AI-teksten live. Lopen: X53 (film), X54 (kanalen). Cloud: beelden 51822389707, handenvideo wacht op nieuwe run. Open: BOOTH-zin 29 dec, mails x4302 en x4303.
 - 25 dec 19:02 NL X53: film nee 7,5, vier kleine punten, verwacht 8,5 na montage. Punten verwerkt, miniatuur B gemaakt (figuur op bureau), run 6 gestart (A2, A4, A8, vorige run 4). Uploadpakket staat in x27-lange-video/upload. X54 loopt.
 - 25 dec 19:13 NL Grote beelden Click Together (51822389707) binnen en bekeken: high five sterk. X55 keurt beelden en pagina's (20:00). Film run 6 in montage, handenvideo eerste run rendert nog. X54 loopt.
+- 25 dec 19:26 NL X55 klaar, Click Together-pagina's live. Film run 6: bordje over toets Ctrl + J, verplaatst, run 7 gestart. Nog: opname aanvragen in Search Console voor /ja/touch/, BOOTH-vermelding, holding-hands.jpg niet gebruiken (elleboog).
