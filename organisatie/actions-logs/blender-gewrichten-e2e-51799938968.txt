@@ -1,0 +1,44 @@
+# gemaakt: 2026-12-25T15:41:03Z
+# workflow: Blender gewrichten e2e (Click Joints, echte Blender) (.github/workflows/blender-gewrichten-e2e.yml)
+# run: 51799938968 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51799938968
+# commit: 338a90cf tak click-joints-pro-koperscontrole-proef gestart door workflow_dispatch
+# mislukte stappen: e2e (5.3.0): Uitslag proeftak; e2e (4.2.23): Uitslag proeftak; e2e (5.2.3): Uitslag proeftak
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (5.3.0) / Uitslag proeftak (laatste 10 van 10 regels) =====
+##[group]Run [ -s /tmp/mis.txt ] || exit 0
+[ -s /tmp/mis.txt ] || exit 0
+sed 's/^/::error title=Uitslag proeftak::/' /tmp/mis.txt; exit 1
+shell: /usr/bin/bash -e {0}
+env:
+  PRO_VERSIE: 1.2.31
+  B: organisatie/controle/beelden.sh
+##[endgroup]
+##[error]FOUT: knie met de as in het midden op de Rigify-metarig
+##[error]Process completed with exit code 1.
+
+===== e2e (4.2.23) / Uitslag proeftak (laatste 11 van 11 regels) =====
+##[group]Run [ -s /tmp/mis.txt ] || exit 0
+[ -s /tmp/mis.txt ] || exit 0
+sed 's/^/::error title=Uitslag proeftak::/' /tmp/mis.txt; exit 1
+shell: /usr/bin/bash -e {0}
+env:
+  PRO_VERSIE: 1.2.31
+  B: organisatie/controle/beelden.sh
+##[endgroup]
+##[error]FOUT: zwaairuimte van de elleboog
+##[error]FOUT: knie met de as in het midden op de Rigify-metarig
+##[error]Process completed with exit code 1.
+
+===== e2e (5.2.3) / Uitslag proeftak (laatste 10 van 10 regels) =====
+##[group]Run [ -s /tmp/mis.txt ] || exit 0
+[ -s /tmp/mis.txt ] || exit 0
+sed 's/^/::error title=Uitslag proeftak::/' /tmp/mis.txt; exit 1
+shell: /usr/bin/bash -e {0}
+env:
+  PRO_VERSIE: 1.2.31
+  B: organisatie/controle/beelden.sh
+##[endgroup]
+##[error]FOUT: knie met de as in het midden op de Rigify-metarig
+##[error]Process completed with exit code 1.
