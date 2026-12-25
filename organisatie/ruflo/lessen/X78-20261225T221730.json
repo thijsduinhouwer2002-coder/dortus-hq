@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-X78-20261225T221730",
+   "namespace": "dortus",
+   "value": "Click Together voor Blender Extensions: zip van dortus.com niet indienen (paneelknop en website wijzen naar betaalde versie, regel 6.1 en 6.3); tak pt/oo8zqi heeft een schone 0.1.5. Zoek eerst op andere takken voor je iets nieuw maakt. blender_ext.py van GitHub valideert een zip zonder Blender",
+   "tags": [
+    "X78"
+   ],
+   "createdAt": 1798237050570,
+   "updatedAt": 1798237050570
+  }
+ ]
+}
