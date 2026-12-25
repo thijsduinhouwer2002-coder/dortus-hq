@@ -1,1 +1,15 @@
-{"workflow": "x31-film.yml", "invoer": {"alleen": "A2,A4,A8", "vorige": "51817126423", "proef": false}, "van": "hoofdchat", "waarom": "film, bordje verplaatst"}
+{
+  "workflow": "x31-film.yml",
+  "invoer": {
+    "alleen": "A2,A4,A8",
+    "vorige": "51817126423",
+    "proef": false
+  },
+  "van": "hoofdchat",
+  "waarom": "film, bordje verplaatst",
+  "uitslag": {
+    "run_id": 51829175724,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51829175724",
+    "gestart": "2026-12-25T18:27:35Z"
+  }
+}
