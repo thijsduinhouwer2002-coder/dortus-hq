@@ -1,6 +1,6 @@
 # Meting per bron en per knop (sinds 10 dec 2026)
 
-Gemeten 2026-12-25 20:12 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
+Gemeten 2026-12-25 20:50 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
 
 ## Hoe echt is dit bezoek?
 
@@ -88,6 +88,15 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | yt-vrm-stl-reactie-ja | YouTube, film VRM naar STL, reactie-ja (25 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | booth-touch | BOOTH, gratis Click Together (25 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | booth-touch-avatar | BOOTH, gratis Click Together naar BOOTH Pro (25 dec) | 0 | 0 | 0.00 | 0 | 0 |
+| gumroad-touch | Gumroad, gratis Click Together (dec) | 0 | 0 | 0.00 | 0 | 0 |
+| gumroad-touch-help | Gumroad, gratis Click Together, hulppagina | 0 | 0 | 0.00 | 0 | 0 |
+| gumroad-touch-pro | Gumroad, gratis Click Together naar Pro | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
+| gumroad-touch-free | Gumroad, gratis Click Together naar Click Joints Free | niet meetbaar | niet meetbaar | niet meetbaar | niet meetbaar | niet meetbaar |
+| itch-touch | itch, gratis Click Together | 0 | 0 | 0.00 | 0 | 0 |
+| itch-touch-help | itch, gratis Click Together, hulppagina | 0 | 0 | 0.00 | 0 | 0 |
+| itch-touch-free | itch, gratis Click Together naar Click Joints Free | niet meetbaar | niet meetbaar | niet meetbaar | niet meetbaar | niet meetbaar |
+| itch-touch-pro | itch, gratis Click Together naar Pro | niet meetbaar | niet meetbaar | niet meetbaar | niet meetbaar | niet meetbaar |
+| booth-winkel | BOOTH, winkelpagina, veld website | 0 | 0 | 0.00 | 0 | 0 |
 | extensions-feedback | Blender Extensions beschrijving, regel naar de vraag (plaatsrij 14 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | itch | gedeeld: itch gratis Click Joints (docs #from-rig) en itch STL splitter (tools/split, Gumroad Split Pro) | 0 | 0 | 0.00 | 0 | 0 |
 | itch-docs-gids | itch Pro, link naar de docs (#first-figure) | 0 | 0 | 0.00 | 0 | 0 |
