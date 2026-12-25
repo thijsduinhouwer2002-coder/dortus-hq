@@ -16,7 +16,7 @@ import sys
 
 import bmesh
 import bpy
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modellen  # noqa: E402
@@ -90,6 +90,44 @@ def alles(uitmap=None):
             else:
                 stap("tafel: optie uit, 4 losse poten onder één nummer zoals voorheen",
                      sorted(len(losse_brokken(o)) for o in lijst) == [1, 4], str([len(losse_brokken(o)) for o in lijst]))
+
+        # keuring 25 dec M1: a cut placed by hand near an end is never undone, also not with long rods
+        for as_, plek, n, soort in ((2, 5.0, 2, "PIN"), (2, 6.0, 5, "PIN"), (0, 20.0, 2, "ROD")):
+            s, ob = nieuw("Edge", *(TAFEL if n == 5 else (((0, 0, 0), (170, 80, 60)),)))
+            s.split_joints.verbinder = soort
+            bpy.ops.split_joints.snede_erbij(as_=as_)
+            bpy.data.collections["Click Cuts cut planes"].objects[0].sj_plek_mm = plek
+            modellen.actief(ob)
+            bpy.ops.split_joints.split()
+            stap(f"rand: eigen snede op {plek:g} mm blijft ({soort})", len(stukken()) == n, f"{len(stukken())} delen, verwacht {n}")
+            s.split_joints.verbinder = "PIN"
+
+        # Plan cuts, move a cut, Split to fit: the moved cut stays
+        s, ob = nieuw("Moved", ((0, 0, 0), (250, 80, 60)))
+        bpy.ops.split_joints.plan()
+        bpy.data.collections["Click Cuts cut planes"].objects[0].sj_plek_mm = 110.0
+        modellen.actief(ob)
+        bpy.ops.split_joints.split_to_fit()
+        stap("verschoven na Plan cuts: Split to fit houdt de snede", abs(snijvlakken()[0][1] - 110.0) < 0.1, str(snijvlakken()))
+
+        # keuring M2: small eyes pushed into a head, no voxel copy. Exact (4.2) dropped them without a word
+        for r_oog in (6.0, 12.0, 24.0):
+            s = modellen.mm_scene()
+            s.split_joints.printer = "A1MINI"
+            bm = bmesh.new()
+            bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=32, radius=110.0)
+            for x in (-35.0, 35.0):
+                g = bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=16, radius=r_oog)["verts"]
+                bmesh.ops.translate(bm, verts=g, vec=(x, -101.0, 25.0))
+            ob = modellen._object("Head", bm)
+            modellen.actief(ob)
+            bpy.ops.split_joints.split_to_fit()
+            # each eye sticks out of the head to |its middle| + its radius from the middle of the head
+            ver = Vector((35.0, -101.0, 25.0)).length + r_oog
+            for kant in (-1.0, 1.0):
+                r = max((v.co.length for o in stukken() for v in o.data.vertices if v.co.x * kant > 0.0), default=0.0)
+                stap(f"oog van {r_oog:g} mm links of rechts ({kant:g}) zit nog in de delen", abs(r - ver) < 0.05 * r_oog,
+                     f"verste punt {r:.2f}, verwacht {ver:.2f}")
 
         s, ob = nieuw("Horns", *HOORNS)
         bpy.ops.split_joints.split_to_fit()

@@ -122,6 +122,49 @@ def _schillen_samen(v, f, nr):
     return nieuw.reshape(-1)[nr]
 
 
+def door_elkaar(v, f):
+    """True when separate shells of the model cut through each other (an eye pushed into a head)."""
+    nr = schil_per_driehoek(v, f)
+    n = int(nr.max()) + 1
+    if n < 2:
+        return False
+    delen = [f[nr == k] for k in range(n)]
+    kader = [(v[d].min(axis=(0, 1)), v[d].max(axis=(0, 1))) for d in delen]
+    bomen = {}
+    for i in range(n):
+        for j in range(i + 1, n):
+            if np.any(kader[i][0] > kader[j][1]) or np.any(kader[j][0] > kader[i][1]):
+                continue
+            for k in (i, j):
+                if k not in bomen:
+                    bomen[k] = BVHTree.FromPolygons(v[delen[k]].reshape(-1, 3).tolist(),
+                                                    np.arange(len(delen[k]) * 3).reshape(-1, 3).tolist())
+            if bomen[i].overlap(bomen[j]):
+                return True
+    return False
+
+
+def schil_kwijt(v, f, v2, f2):
+    """True when a shell of the model (v, f) is gone from its cleaned copy (v2, f2): points of that shell that lie
+    outside every other shell must still be on the skin of the copy."""
+    nr = schil_per_driehoek(v, f)
+    n = int(nr.max()) + 1
+    huid = BVHTree.FromPolygons(v2.tolist(), f2.tolist())
+    bomen = [BVHTree.FromPolygons(v[d].reshape(-1, 3).tolist(), np.arange(len(d) * 3).reshape(-1, 3).tolist())
+             for d in (f[nr == k] for k in range(n))]
+    for k in range(n):
+        idx = np.unique(f[nr == k])
+        buiten = weg = 0
+        for p in v[idx[np.linspace(0, len(idx) - 1, min(100, len(idx))).astype(np.int64)]]:
+            if any(j != k and _binnen(bomen[j], p) for j in range(n)):
+                continue
+            buiten += 1
+            weg += huid.find_nearest(Vector(p), 0.05)[0] is None
+        if weg > 0.1 * buiten:
+            return True
+    return False
+
+
 def _deel_object(ob, vlakken, naam, col):
     """Copy of ob with only these polygons."""
     bm = bmesh.new()
@@ -285,10 +328,10 @@ class Delen:
         return None if n is None else self._sleutel[n]
 
 
-def regel(ruw, grenzen, bed, u, hulp, solver, automatisch, dun_mm):
+def regel(ruw, grenzen, bed, u, hulp, solver, automatisch):
     """Turns the raw cells into solid parts. automatisch: the cuts are ours, so any two parts that fit the bed
-    together may stay one. False (cuts moved or added by hand): only chunks thinner than dun_mm along the cut,
-    where no pin fits, stay on their neighbor; every other cut is kept.
+    together may stay one. False (cuts moved or added by hand): every cut is kept, only a crumb (KRUIMEL_MM3) next to a
+    bigger part in the same cell stays on its neighbor.
     Returns Delen, or None when every cell already is one solid part and nothing can be joined."""
     brokken = zoek(ruw, u, hulp)
     raak = Raak(brokken, grenzen)
@@ -339,7 +382,8 @@ def regel(ruw, grenzen, bed, u, hulp, solver, automatisch, dun_mm):
         lo, hi = np.minimum(kader[g][0], kader[h][0]), np.maximum(kader[g][1], kader[h][1])
         if not past(tuple(hi - lo), bed):
             return False
-        if not automatisch and min(kader[x][1][as_] - kader[x][0][as_] for x in (g, h)) >= dun_mm:
+        if not automatisch and not any(vol[x] < KRUIMEL_MM3 and len(groep[x]) == 1
+                                       and brokken[alle[x].ijk][0] is not alle[x] for x in (g, h)):
             return False
         samen = set(groep[g]) | set(groep[h])
         nu = [x for x in (staat(set(groep[k]), *kader[k]) for k in (g, h)) if np.isfinite(x)]

@@ -12,6 +12,7 @@ from mathutils.bvhtree import BVHTree
 from . import doorsnede, verbinders
 from .vertaal import t as vt
 
+NUMMER_BODEM_MM = 0.6  # keep at least this much material under an engraved number
 EXTRA_DIEPTE_MM = 0.3  # each hole is half a pin plus this much, so the pin always goes all the way in
 
 
@@ -82,6 +83,21 @@ class Plaatser:
             for (p2, q2, r2) in self.gaten.get(ijk, ()):
                 if segment_afstand(a, b, p2, q2) < r_gat + r2 + wand:
                     return False
+        return True
+
+    def nummer_past(self, punt, as_, breed, h, diepte, richting=None):
+        """True when the model is deep enough on both sides of the cut under the whole number: an engraving through a
+        thin sliver would come out on the other side."""
+        n = as_vec(as_)
+        lang = Vector(richting) if richting else as_vec((as_ + 1) % 3)
+        dwars = n.cross(lang)
+        for a in np.linspace(-0.5, 0.5, 7):
+            for b in np.linspace(-0.5, 0.5, 4):
+                p = punt + lang * float(a * breed) + dwars * float(b * h)
+                for teken in (1.0, -1.0):
+                    hit = self.bvh.ray_cast(p, n * teken)
+                    if hit[0] is None or hit[3] < diepte + NUMMER_BODEM_MM:
+                        return False
         return True
 
     def voeg_toe(self, punt, as_, r_gat, diepte, cellen):
@@ -199,6 +215,13 @@ def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan, 
                                 meldingen.append(vt("{}: piece only {:.1f} mm thick here, {} needs {:.1f} mm. Glue this joint", naam, dik, wat, diepte + opties['wand']))
                             else:
                                 meldingen.append(vt("{}: {}", naam, eil['melding']))
+                        if label_aan and eil["label"]:
+                            lu, lv, lh, ld = eil["label"]
+                            r3 = [0.0, 0.0, 0.0]
+                            r3[ua], r3[va] = ld or (1.0, 0.0)
+                            lb = verbinders.label_maat(max(tekst_p, tekst_q, key=len), lh)[0]
+                            if not pl.nummer_past(punt3(lu, lv), as_, lb, lh, opties.get("label_diepte", 0.6), r3):
+                                eil["label"] = None
                         if label_aan and eil["label"]:
                             u_, v_, hh, d2 = eil["label"]
                             p3 = list(punt3(u_, v_))

@@ -139,18 +139,47 @@ def herstel(ob, u):
             fout = foute_randen(ob.data)
         bpy.data.meshes.remove(me)
     bm.free()
+    if fout:
+        fout = klepjes_weg(ob, fout)
     return fout
 
 
+def klepjes_weg(ob, fout):
+    """Two faces back to back on the same points enclose nothing, but give an edge with four faces (skull scan in 4.2,
+    25 dec 2026). Remove such pairs: the shape does not change. Only kept when it leaves fewer bad edges. Returns the
+    number of bad edges."""
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    groepen = {}
+    for f in bm.faces:
+        groepen.setdefault(frozenset(f.verts), []).append(f)
+    paar = [f for g in groepen.values() if len(g) == 2 and g[0].normal.dot(g[1].normal) < 0.0 for f in g]
+    if paar:
+        bmesh.ops.delete(bm, geom=paar, context="FACES")
+        me = bpy.data.meshes.new("sj_herstel")
+        bm.to_mesh(me)
+        nieuw = foute_randen(me)
+        bpy.data.meshes.remove(me)
+        if nieuw < fout:
+            ob.data.clear_geometry()
+            bm.to_mesh(ob.data)
+            ob.data.update()
+            fout = nieuw
+    bm.free()
+    return fout
+
+
+KWIJT = 1_000_000  # added to the bad edges when a Boolean lost a part
 POGINGEN = ("gewoon", "driehoeken", "zelf", "gaten", "schuif")
 
 
-def verschil(doel, gereedschap, solver, naam, collectie, u, voxel_mm=None, actie="DIFFERENCE"):
+def verschil(doel, gereedschap, solver, naam, collectie, u, voxel_mm=None, actie="DIFFERENCE", minstens=None):
     """Boolean (Difference unless told otherwise), baked. Exact (4.2) sometimes leaves a few open edges around small shapes such as
     the numbers (every "4" of the built-in font gave 4 open edges, run 45212458120); then we try again: the
     tool as a fine voxel copy (voxel_mm, only for the numbers), target in triangles, Self Intersection on,
-    Hole Tolerant on, and the tool shifted 0.002 mm. Returns (new object, bad edges per try); the first try
-    without bad edges wins."""
+    Hole Tolerant on, and the tool shifted 0.002 mm. minstens: the volume (mm3) that must be left; Exact sometimes
+    gives a clean but (nearly) empty mesh (skull scan in 4.2, 25 dec 2026), which counts as KWIJT bad edges.
+    Returns (new object, bad edges per try); the first try without bad edges wins."""
     telling, beste = [], None
     pogingen = POGINGEN if solver == "EXACT" else POGINGEN[:1]
     if solver == "EXACT" and voxel_mm:
@@ -183,6 +212,8 @@ def verschil(doel, gereedschap, solver, naam, collectie, u, voxel_mm=None, actie
             gereedschap.modifiers.remove(remesh)
         weg(werk)
         fout = herstel(uit, u)
+        if minstens is not None and controle.volume_mm3(uit, u) < minstens:
+            fout += KWIJT
         telling.append(fout)
         if beste is None or fout < beste[0]:
             if beste is not None:
@@ -193,6 +224,55 @@ def verschil(doel, gereedschap, solver, naam, collectie, u, voxel_mm=None, actie
         if fout == 0:
             break
     return beste[1], telling
+
+
+def gaten_los(stuk, gaten, solver, u, hulp):
+    """Drill the holes one by one. Exact (4.2) can choke on many holes at once in a scan; one at a time each hole gets
+    all tries. Returns the new piece, or None when a hole still fails."""
+    werk = bak(stuk, "sj_werk2", hulp)
+    for g in gaten:
+        gat = gat_object("sj_gat", [g], u, hulp)
+        minstens = controle.volume_mm3(werk, u) * (1.0 - VERLIES) - 1.01 * controle.volume_mm3(gat, u) - 1.0
+        nieuw, f = verschil(werk, gat, solver, "sj_werk2", hulp, u, minstens=minstens)
+        if min(f):  # the other way around, as with the numbers: the piece times a box that already has the hole
+            doos = kader_doos(werk, u, hulp)
+            lijf, f0 = verschil(doos, gat, solver, "sj_doos_gat", hulp, u)
+            ander, f2 = verschil(werk, lijf, solver, "sj_werk2", hulp, u, actie="INTERSECT", minstens=minstens)
+            weg(lijf)
+            if min(f2) < min(f) and not min(f0):
+                weg(nieuw)
+                nieuw, f = ander, f2
+            else:
+                weg(ander)
+        weg(werk)
+        weg(gat)
+        werk = nieuw
+        if min(f):
+            weg(werk)
+            return None
+    return werk
+
+
+def nummers_los(stuk, labels, diepte_mm, solver, u, hulp):
+    """Engrave the numbers one by one in the rough piece. A number that damages the piece is left out and marked
+    "weg". Returns (new piece, how many were left out)."""
+    werk, mist = bak(stuk, "sj_werk", hulp), 0
+    for lb in labels:
+        tekst = label_object("sj_label", [lb], diepte_mm, u, hulp, [])
+        if tekst is None:
+            continue
+        minstens = controle.volume_mm3(werk, u) * (1.0 - VERLIES) - 1.01 * controle.volume_mm3(tekst, u) - 1.0
+        nieuw, f = verschil(werk, tekst, solver, "sj_werk", hulp, u, voxel_mm=max(0.05, lb["h"] / 40.0),
+                            minstens=minstens)
+        weg(tekst)
+        if min(f):
+            weg(nieuw)
+            lb["weg"] = True
+            mist += 1
+        else:
+            weg(werk)
+            werk = nieuw
+    return werk, mist
 
 
 def weg(ob):
@@ -236,7 +316,7 @@ def snij_cellen(ob, lijst, n_ijk, u, hulp, solver):
     return ruw, cellen
 
 
-VERLIES = 0.01  # more than this part of the volume gone after cutting: something fell out
+VERLIES = 0.002  # more than this part of the volume gone after cutting: something fell out
 
 
 def mesh_mm_kaal(ob, u):
@@ -405,15 +485,19 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
         n_ijk = [len(g) - 1 for g in grenzen]
         vorm = ob  # the mesh that is cut: the model, or a copy with its overlaps joined
         ruw, cellen = snij_cellen(vorm, lijst, n_ijk, u, hulp, solver)
-        if solver == "EXACT" and verloren(vorm, punten, tri, ruw, cellen, lijst, u):
+        overlap = solver == "EXACT" and brokken.door_elkaar(punten, tri)
+        if solver == "EXACT" and (overlap or verloren(vorm, punten, tri, ruw, cellen, lijst, u)):
             schoon = zonder_overlap(ob, lo, hi, u, hulp)
+            if schoon is not None and brokken.schil_kwijt(punten, tri, *mesh_mm_kaal(schoon, u)):
+                weg(schoon)
+                schoon = None
             if schoon is not None:
                 for o in ruw.values():
                     weg(o)
-                vorm = schoon
+                vorm, overlap = schoon, False
                 punten, tri = mesh_mm_kaal(vorm, u)
                 ruw, cellen = snij_cellen(vorm, lijst, n_ijk, u, hulp, solver)
-        if not ruw or verloren(vorm, punten, tri, ruw, cellen, lijst, u):
+        if not ruw or overlap or verloren(vorm, punten, tri, ruw, cellen, lijst, u):
             # #426: a closed model with parts that pass through each other (eyes in a head) gives nothing with
             # Exact (4.2 to 4.4). Say why and what to do, never "0 pieces, all fit"; Split to fit retries itself.
             # Or (25 dec 2026) only some cells came out: a part of the model would be gone without a word.
@@ -425,12 +509,11 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
             self.report({"ERROR"}, t("No pieces came out of {}: parts of it overlap. Use Make watertight, then Split again", ob.name))
             return {"CANCELLED"}
         # #511: numbers as build order, every next piece shares a cut face with one you already have
-        opties = verbind_opties(inst)
+        opties = dict(verbind_opties(inst), label_diepte=inst.label_diepte_mm)
         b = bed(scene)
         delen = None
         if inst.hele_delen:
-            dun = opties.get("diepte", opties.get("pen_lengte", 0.0) / 2.0 + verbind_3d.EXTRA_DIEPTE_MM) + opties["wand"]
-            delen = brokken.regel(ruw, grenzen, b, u, hulp, solver, snedes.eigen_plan(scene), dun)
+            delen = brokken.regel(ruw, grenzen, b, u, hulp, solver, snedes.eigen_plan(scene))
         if delen is None:  # every cell is one solid part
             paren = volgorde_mod.buren(punten, tri, cellen, grenzen)
             volgorde = volgorde_mod.bouwvolgorde(cellen, paren)
@@ -474,13 +557,37 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
                 # Manifold (4.5+) handles the coplanar cut faces, so the rough piece is enough (speed test
                 # 24 nov: the whole model a second time per piece was a third of the time on 1M polygons).
                 bron = stuk if solver == "MANIFOLD" or not hele_cel else bron_ob
-                werk, f2 = verschil(bak(bron, "sj_kopie", hulp), gesneden, solver, "sj_werk", hulp, u, actie="INTERSECT")
+                ruw_mm3 = controle.volume_mm3(stuk, u)
+                minstens = ruw_mm3 * (1.0 - VERLIES) - 1.01 * controle.volume_mm3(lbo, u) - 1.0
+                werk, f2 = verschil(bak(bron, "sj_kopie", hulp), gesneden, solver, "sj_werk", hulp, u, actie="INTERSECT",
+                                    minstens=minstens)
+                if f2[-1] and bron is not stuk:  # Exact failed on the whole model: the rough piece in a wider box
+                    doos = kader_doos(stuk, u, hulp)
+                    gesneden, _f = verschil(doos, lbo, solver, "sj_doos_nummers", hulp, u,
+                                            voxel_mm=max(0.05, kleinste / 40.0))
+                    ander, f3 = verschil(bak(stuk, "sj_kopie", hulp), gesneden, solver, "sj_werk", hulp, u,
+                                         actie="INTERSECT", minstens=minstens)
+                    if min(f3) < min(f2):
+                        werk, f2 = ander, f3
+                if min(f2) and not foute_randen(stuk.data):  # all at once failed: one number at a time
+                    weg(werk)
+                    werk, mist = nummers_los(stuk, labels[ijk], inst.label_diepte_mm, solver, u, hulp)
+                    f2 = [0]
+                    if mist:  # a part without a number beats a broken or lost part
+                        meldingen.append(t("Piece {}: the numbers could not be engraved without damage and were left out", nr))
                 fout += f1 + f2
             else:
                 werk = bak(stuk, "sj_werk", hulp)
             if gaten.get(ijk):
                 vorig = werk
-                werk, f = verschil(werk, gat_object("sj_gaten", gaten[ijk], u, hulp), solver, "sj_werk2", hulp, u)
+                gat_ob = gat_object("sj_gaten", gaten[ijk], u, hulp)
+                minstens = controle.volume_mm3(werk, u) * (1.0 - VERLIES) - 1.01 * controle.volume_mm3(gat_ob, u) - 1.0
+                werk, f = verschil(werk, gat_ob, solver, "sj_werk2", hulp, u, minstens=minstens)
+                if min(f) and not foute_randen(vorig.data):  # all at once failed: one hole at a time
+                    los = gaten_los(vorig, gaten[ijk], solver, u, hulp)
+                    if los is not None:
+                        weg(werk)
+                        werk, f = los, f + [0]
                 weg(vorig)
                 fout += f
             af = bak(werk, f"Piece {nr:02d}", col)
@@ -497,6 +604,9 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
             af["sj_label_diepte_mm"] = inst.label_diepte_mm
             af["sj_solver"] = solver
             controle.keur(af, stuk, b, u, opties["wand"])
+            if min(fout[-len(POGINGEN):], default=0) >= KWIJT:  # every try lost a part: never call that green
+                controle.kleur(af, "rood")
+                meldingen.append(t("Piece {}: a part of the model got lost while cutting. Use Make watertight, then Split again", nr))
             stukken.append(af)
         ruw_vol = {nummers[ijk]: controle.volume_mm3(ruw[ijk], u) for ijk in volgorde}
         for af in stukken:

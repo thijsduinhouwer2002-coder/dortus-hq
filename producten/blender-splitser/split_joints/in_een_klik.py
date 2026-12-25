@@ -219,7 +219,7 @@ class SPLIT_JOINTS_OT_split_to_fit(bpy.types.Operator):
         # keuring K5 (oranje-k5-k6): cuts moved by hand on this same model are kept, not planned again
         # #692: after a new Print size the old cuts no longer fit the model, so they are planned again
         eigen_snedes = snedes.verschoven(scene) and scene.get("sj_gesneden_model") == ob.name and not maat_anders(scene, ob)
-        if eigen_snedes:
+        if eigen_snedes or snedes.plan_verschoven(scene, ob):  # also when moved between Plan cuts and the first split
             stappen.append("kept your moved cuts")
         else:
             scene.pop("sj_te_veel", None)

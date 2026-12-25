@@ -82,6 +82,17 @@ def eigen_plan(scene):
     return scene.get("sj_plan_snedes") == json.dumps(handtekening(scene))
 
 
+def plan_verschoven(scene, ob):
+    """True when cuts from Plan cuts on this model were moved, added or removed before the first Split."""
+    return (bool(snede_objecten(scene)) and "sj_plan_snedes" in scene and not eigen_plan(scene)
+            and scene.get("sj_plan_model") == json.dumps([ob.name, [round(x, 1) for x in _maat(ob, scene)]]))
+
+
+def _maat(ob, scene):
+    lo, hi = wereld_kader_mm(ob, scene)
+    return list(lo) + list(hi)
+
+
 def maak_snede(scene, as_, pos_mm, lo, hi):
     """Adds one cut plane, a bit larger than the model."""
     u = eenheid_per_mm(scene)
@@ -206,6 +217,7 @@ class SPLIT_JOINTS_OT_plan(bpy.types.Operator):
         for as_, pos in uit["snedes"]:
             maak_snede(scene, as_, pos, lo, hi)
         scene.split_joints.bron = ob.name
+        scene["sj_plan_model"] = json.dumps([ob.name, [round(x, 1) for x in _maat(ob, scene)]])
         scene["sj_plan_snedes"] = json.dumps(handtekening(scene))
         scene["sj_plan"] = {"stukken": uit["stukken"], "n": list(uit["n"]), "cel": list(uit["cel"])}
         for o in context.view_layer.objects:

@@ -19,6 +19,7 @@ MIN_PLAK_MM = 20.0  # never plan a slab thinner than this (or than a quarter of 
 KANDIDATEN = 7      # per cut: this many promising planes get the full count of loose chunks
 MIN_WINST = 0.05    # a cut only moves when the price drops by this much: a loose chunk costs 1.0, and the whole cut
 #                     area of the even plan 1.0. A dome cut a little beside its middle gains nothing worth it.
+SCHERF_MM3 = 2000.0  # a chunk this small counts double: no room for a pin, and easy to lose
 W_BROK, W_VLAK, W_NAAD, W_EILAND, W_AFSTAND = 1.0, 1.0, 0.5, 0.25, 0.15
 
 
@@ -125,7 +126,7 @@ class Model:
         return int(np.clip(round((pos - self.lo[as_]) / self.h - 0.5), 0, len(self.vlak[as_]) - 1))
 
     def brokken(self, grenzen):
-        """Number of loose chunks when the model is cut on these planes (per axis the sorted positions)."""
+        """(number of loose chunks, how many of them are slivers under SCHERF_MM3) when the model is cut on these planes (per axis the sorted positions)."""
         a, b = [], []
         for as_ in range(3):
             x, y = self.paren[as_]
@@ -137,7 +138,9 @@ class Model:
             a.append(x)
             b.append(y)
         lab = _samen(self.n, np.concatenate(a), np.concatenate(b))
-        return len(np.unique(lab))
+        groot = np.bincount(lab, minlength=1)
+        groot = groot[groot > 0] * self.h ** 3
+        return len(groot), int(np.count_nonzero(groot < SCHERF_MM3))
 
 
 def fijnheid(punten, driehoeken):
@@ -196,7 +199,7 @@ def verschuif(punten, driehoeken, uit, bed):
     even = [list(g) for g in nu]
 
     def prijs(grenzen):
-        return W_BROK * m.brokken(grenzen) + sum(los(a, p, e) for a in range(3) for p, e in zip(grenzen[a], even[a]))
+        return W_BROK * sum(m.brokken(grenzen)) + sum(los(a, p, e) for a in range(3) for p, e in zip(grenzen[a], even[a]))
 
     beste = prijs(nu)
     for _ronde in range(2):

@@ -753,10 +753,10 @@ vx, _lo, hh = schoon.voxels(*samen(doos((0, 0, 0), (60, 60, 40)), doos((40, 0, 0
 stap("schoon: dozen die door elkaar steken tellen als vol", abs(vx.sum() * hh ** 3 / 240000.0 - 1.0) < 0.05, str(vx.sum() * hh ** 3))
 halter = samen(doos((0, 0, 0), (160, 100, 100)), doos((150, 40, 40), (180, 60, 60)), doos((170, 0, 0), (250, 100, 100)))
 m = schoon.Model(*halter)
-stap("schoon: snede door de stang geeft 2 brokken", m.brokken([[165.0], [], []]) == 2, str(m.brokken([[165.0], [], []])))
+stap("schoon: snede door de stang geeft 2 brokken", m.brokken([[165.0], [], []])[0] == 2, str(m.brokken([[165.0], [], []])))
 tafel = samen(doos((0, 0, 100), (160, 160, 130)), *(doos((x, y, 0), (x + 30, y + 30, 110)) for x in (0, 130) for y in (0, 130)))
 m = schoon.Model(*tafel)
-stap("schoon: snede door 4 poten geeft 5 brokken en 4 eilanden", m.brokken([[], [], [50.0]]) == 5
+stap("schoon: snede door 4 poten geeft 5 brokken en 4 eilanden", m.brokken([[], [], [50.0]])[0] == 5
      and m.eiland[2][m.laag(2, 50.0)] == 4, f"{m.brokken([[], [], [50.0]])} {m.eiland[2][m.laag(2, 50.0)]}")
 bed_mini = (176.0, 176.0, 178.0)
 gelijk, beter = plan.maak(halter[0], bed_mini, halter[1]), plan.maak(halter[0], bed_mini, halter[1], True)
