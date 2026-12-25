@@ -1,0 +1,123 @@
+1
+00:00:00,300 --> 00:00:05,000
+Rig to printable figure in Blender
+
+2
+00:00:05,100 --> 00:00:10,400
+One button: hinges at elbows and knees,
+ball joints at shoulders, hips and neck
+
+3
+00:00:10,500 --> 00:00:13,900
+1. Start with a rigged figure
+
+4
+00:00:14,000 --> 00:00:21,400
+Start with your rigged figure:
+here 220 mm tall, 20 bones.
+
+5
+00:00:21,500 --> 00:00:24,400
+Scroll to Figure joints
+and press Figure from rig.
+
+6
+00:00:24,500 --> 00:00:27,900
+2. One button, every joint
+
+7
+00:00:28,000 --> 00:00:31,900
+9 joints: hinges at elbows and knees,
+ball joints at the rest.
+
+8
+00:00:32,000 --> 00:00:35,900
+The list shows each range
+and where it came from.
+
+9
+00:00:36,000 --> 00:00:39,900
+No rig? Put the 3D cursor on a joint
+and pick the body part.
+
+10
+00:00:40,000 --> 00:00:43,400
+3. Every range in degrees
+
+11
+00:00:43,500 --> 00:00:49,400
+Next to every joint:
+how far it bends, in degrees.
+
+12
+00:00:49,500 --> 00:00:55,900
+Left knee 120°, left elbow 140°:
+from Limit Rotation in the rig.
+
+13
+00:00:56,000 --> 00:00:59,400
+4. Bend to the stop
+
+14
+00:00:59,500 --> 00:01:07,100
+Drag Bend: the right knee stops at 120°
+(mirrored from the left).
+
+15
+00:01:07,200 --> 00:01:10,600
+5. Past the stop
+
+16
+00:01:10,700 --> 00:01:15,600
+Push past 120°: the arc turns red
+and shows how far you went.
+
+17
+00:01:17,700 --> 00:01:19,100
+Back inside the range, the red is gone.
+
+18
+00:01:19,200 --> 00:01:22,600
+6. Exploded view
+
+19
+00:01:22,700 --> 00:01:30,100
+Exploded view: see every joint
+before you print.
+
+20
+00:01:30,200 --> 00:01:37,600
+Clearance is 0.2 mm by default.
+You can change it.
+
+21
+00:01:37,700 --> 00:01:41,100
+7. Export STL or 3MF
+
+22
+00:01:41,200 --> 00:01:49,500
+Export every part as STL or 3MF.
+Here: 10 parts as 3MF.
+
+23
+00:01:49,600 --> 00:01:53,000
+8. Good to know
+
+24
+00:01:53,100 --> 00:01:56,500
+Best on figures with separate arms
+and legs, about 200 mm tall.
+
+25
+00:01:56,600 --> 00:01:59,500
+Measured in Blender.
+
+26
+00:01:59,600 --> 00:02:03,000
+Print a test joint first:
+every printer is different.
+
+27
+00:02:03,100 --> 00:02:19,000
+Click Joints Pro.
+Link in the description.

@@ -68,6 +68,17 @@ BRONNEN = {
     "kit-readme-feedback": ("README van de gratis printkit, regel naar de vraag (14 dec)", "dortus"),
     "gumroad-free-feedback": ("Gumroad gratis: Content-pagina, regel naar de vraag (plaatsrij 14 dec)", "dortus"),
     "itch-free-feedback": ("itch gratis: download-tekst, regel naar de vraag (plaatsrij 14 dec)", "dortus"),
+    # Japanse teksten bij lange video's en nieuwe plekken, 25 dec
+    "yt-demo-pro-ja": ("YouTube Yte--ysR1ZI, Japanse beschrijving (25 dec)", "dortus"),
+    "yt-touch-ja": ("YouTube UtrFjU8r1aY, Japanse beschrijving, naar /touch/ (25 dec)", "dortus"),
+    "yt-touch-ja-avatar": ("YouTube UtrFjU8r1aY, Japanse beschrijving, naar /ja/avatar/ (25 dec)", "dortus"),
+    "yt-rig-figuur-ja": ("YouTube 4-3l3MZZWPc, Japanse beschrijving (25 dec)", "dortus"),
+    "yt-cuts-helm-ja": ("YouTube J8pO7x3YKdE, Japanse beschrijving (25 dec)", "dortus"),
+    "yt-cuts-helm-ja-gids": ("YouTube J8pO7x3YKdE, Japanse beschrijving, naar de cosplaygids (25 dec)", "dortus"),
+    "yt-hinge-ja": ("YouTube m3sNvDOJYQ0, Japanse beschrijving (25 dec)", "dortus"),
+    "zenn-boolean": ("Zenn-artikel over Blender-booleans (25 dec)", "dortus"),
+    "vtuber-nook": ("VTuber Nook, gewrichtencheck (25 dec)", "dortus"),
+    "dortus-gids-compare": ("dortus.com vergelijkingsgids (25 dec)", "dortus"),
     "extensions-feedback": ("Blender Extensions beschrijving, regel naar de vraag (plaatsrij 14 dec)", "dortus"),
     # live op itch en BOOTH (curl 21 dec 21:02-21:06 NL), stonden nog niet in de meter (v3-v4-2112.md)
     "itch": ("gedeeld: itch gratis Click Joints (docs #from-rig) en itch STL splitter (tools/split, Gumroad Split Pro)", "dortus"),

@@ -1,0 +1,77 @@
+1
+00:00:00,200 --> 00:00:06,900
+A hinge for 3D prints that stops
+where you want: 90°, 115°, 135°
+
+2
+00:00:07,000 --> 00:00:10,400
+Click Joints Pro:
+a hinge with a real end stop.
+
+3
+00:00:10,500 --> 00:00:13,900
+1. Place a hinge
+
+4
+00:00:14,000 --> 00:00:22,900
+Start with one solid part, like this leg.
+
+5
+00:00:23,000 --> 00:00:29,900
+Pick the end stop: 90°, 115° or 135°.
+Click Place hinge.
+
+6
+00:00:30,000 --> 00:00:35,900
+One click: the part is cut in two,
+with a hinge between them.
+
+7
+00:00:36,000 --> 00:00:39,400
+2. Bend to the stop
+
+8
+00:00:39,500 --> 00:00:50,400
+Drag Bend. The arc shows the real range:
+it stops at 115°.
+
+9
+00:00:50,500 --> 00:00:53,900
+3. Past the stop
+
+10
+00:00:54,000 --> 00:01:02,400
+Push past the stop: the arc turns red
+and shows how far you went.
+
+11
+00:01:04,600 --> 00:01:08,400
+Back inside the range, the red is gone.
+
+12
+00:01:08,500 --> 00:01:11,900
+4. 90°, 115° or 135°
+
+13
+00:01:12,000 --> 00:01:24,900
+The same knee with 90°:
+the arc ends at 90°, red past it.
+
+14
+00:01:25,000 --> 00:01:37,900
+With 135° it bends to 135°,
+red past it.
+
+15
+00:01:38,000 --> 00:01:41,400
+5. Ball joints too
+
+16
+00:01:41,500 --> 00:01:48,400
+Ball joints with the green fit band
+are in Pro too.
+
+17
+00:01:48,500 --> 00:02:06,900
+Click Joints Pro: hinges with an end stop,
+ball joints, STL and 3MF.

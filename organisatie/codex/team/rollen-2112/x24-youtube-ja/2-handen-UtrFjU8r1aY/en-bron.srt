@@ -1,0 +1,319 @@
+1
+00:00:00,600 --> 00:00:02,650
+Two characters, holding hands.
+
+2
+00:00:02,960 --> 00:00:04,140
+It sounds easy.
+
+3
+00:00:04,610 --> 00:00:08,550
+But in Blender, the hands float, or
+the fingers go through each other.
+
+4
+00:00:09,217 --> 00:00:12,027
+Here is the same pair,
+with hands that touch.
+
+5
+00:00:12,367 --> 00:00:13,927
+Let me show you how to get there.
+
+6
+00:00:14,227 --> 00:00:16,907
+First by hand, then with a free add-on.
+
+7
+00:00:17,550 --> 00:00:20,970
+Select both characters,
+and go into Pose Mode.
+
+8
+00:00:21,340 --> 00:00:23,420
+Their arms are already down.
+
+9
+00:00:23,720 --> 00:00:25,610
+Now you can pose them together.
+
+10
+00:00:25,910 --> 00:00:27,590
+Rotate the first arm.
+
+11
+00:00:27,890 --> 00:00:29,940
+Then bring the second arm to meet it.
+
+12
+00:00:30,583 --> 00:00:32,303
+From the front, it looks fine.
+
+13
+00:00:32,613 --> 00:00:34,053
+Now orbit the view.
+
+14
+00:00:34,363 --> 00:00:35,363
+There is a gap.
+
+15
+00:00:35,653 --> 00:00:38,623
+And if you move the hand
+closer, the fingers go through.
+
+16
+00:00:39,283 --> 00:00:41,243
+There is a way to do this by hand.
+
+17
+00:00:41,583 --> 00:00:43,433
+Add an empty for each wrist.
+
+18
+00:00:43,833 --> 00:00:46,763
+Give each forearm bone an IK constraint.
+
+19
+00:00:47,093 --> 00:00:50,823
+Set the chain length to two,
+and use the empty as the target.
+
+20
+00:00:51,223 --> 00:00:55,793
+With VRoid files, set Bone Dir
+to Temperance when you import,
+
+21
+00:00:55,883 --> 00:00:57,763
+or this will not line up.
+
+22
+00:00:58,417 --> 00:01:01,717
+Then move the empties together,
+and parent one to the other.
+
+23
+00:01:02,167 --> 00:01:05,977
+Now both hands move together,
+as long as the arms can reach.
+
+24
+00:01:06,387 --> 00:01:11,577
+After that, turn the forearms and
+palms, and curl the fingers, one by one.
+
+25
+00:01:11,887 --> 00:01:12,887
+It works.
+
+26
+00:01:13,007 --> 00:01:15,907
+It just takes a while, for every new pose.
+
+27
+00:01:16,550 --> 00:01:19,000
+The free add-on does that search for you.
+
+28
+00:01:19,470 --> 00:01:21,120
+It is called Click Together.
+
+29
+00:01:21,430 --> 00:01:23,240
+Get the zip from the link below.
+
+30
+00:01:23,710 --> 00:01:26,350
+In Preferences, open Get Extensions.
+
+31
+00:01:26,820 --> 00:01:31,260
+Click the small arrow at the top
+right, and choose Install from Disk.
+
+32
+00:01:31,570 --> 00:01:32,900
+Then pick the zip.
+
+33
+00:01:33,550 --> 00:01:35,290
+Now bring in two characters.
+
+34
+00:01:35,600 --> 00:01:37,070
+Start with a fresh import,
+
+35
+00:01:37,090 --> 00:01:40,070
+because it does not work
+while IK is still on the arms.
+
+36
+00:01:40,450 --> 00:01:43,300
+VRoid files end in VRM.
+
+37
+00:01:43,650 --> 00:01:46,010
+Blender can't open those by itself.
+
+38
+00:01:46,320 --> 00:01:53,080
+So make a copy, change VRM to
+GLB, and import it as glTF.
+
+39
+00:01:53,520 --> 00:01:55,980
+The normal import settings are fine here.
+
+40
+00:01:56,330 --> 00:01:59,540
+They land on the same
+spot, so move one aside.
+
+41
+00:02:00,183 --> 00:02:01,833
+Select both characters.
+
+42
+00:02:02,303 --> 00:02:04,833
+Press N, and open the Click Together tab.
+
+43
+00:02:05,183 --> 00:02:06,463
+Click Use Selected.
+
+44
+00:02:06,933 --> 00:02:09,027
+Choose the pose, Holding Hands.
+
+45
+00:02:09,047 --> 00:02:10,513
+And click Make Them Touch.
+
+46
+00:02:11,150 --> 00:02:13,040
+It tries a lot of positions,
+
+47
+00:02:13,060 --> 00:02:16,380
+and keeps the one with the best
+contact and the least overlap.
+
+48
+00:02:16,820 --> 00:02:18,800
+This one took twelve seconds here.
+
+49
+00:02:19,110 --> 00:02:21,090
+It replaces the pose you had.
+
+50
+00:02:21,410 --> 00:02:25,650
+So save your file first,
+or undo with Control Z.
+
+51
+00:02:26,283 --> 00:02:28,223
+Now check it, just like before.
+
+52
+00:02:28,783 --> 00:02:29,833
+Orbit the view.
+
+53
+00:02:30,133 --> 00:02:32,783
+The hands touch, and the
+fingers hook together.
+
+54
+00:02:33,783 --> 00:02:35,773
+The panel tells you if it worked.
+
+55
+00:02:36,073 --> 00:02:38,133
+This other pair says: not quite.
+
+56
+00:02:38,603 --> 00:02:41,103
+Then change the variation,
+and click again.
+
+57
+00:02:41,423 --> 00:02:42,713
+Now they touch.
+
+58
+00:02:43,350 --> 00:02:46,800
+The result is a normal
+pose, on the normal bones.
+
+59
+00:02:47,110 --> 00:02:49,790
+So you can turn a head, or move a leg.
+
+60
+00:02:50,240 --> 00:02:53,770
+But if you move a body or an
+arm, check the hands again.
+
+61
+00:02:54,417 --> 00:02:56,647
+The same two characters can do more.
+
+62
+00:02:56,947 --> 00:02:57,947
+A handshake.
+
+63
+00:02:58,147 --> 00:02:59,387
+A high five.
+
+64
+00:02:59,687 --> 00:03:01,617
+And a punch, caught in the hand.
+
+65
+00:03:03,017 --> 00:03:04,957
+Now, what still goes wrong.
+
+66
+00:03:05,317 --> 00:03:09,647
+In our last test, hugs worked
+for two out of four pairs.
+
+67
+00:03:09,977 --> 00:03:13,957
+And an arm around the shoulder
+failed on both VRoid pairs.
+
+68
+00:03:14,307 --> 00:03:16,807
+The arm cuts through the body, like this.
+
+69
+00:03:18,017 --> 00:03:22,577
+Very big heads, long loose hair,
+and wide clothes are hard too.
+
+70
+00:03:23,007 --> 00:03:25,927
+Control rigs, like Rigify, don't work yet.
+
+71
+00:03:26,397 --> 00:03:29,437
+And you get one still
+pose, not an animation.
+
+72
+00:03:30,083 --> 00:03:32,233
+This is a free test version.
+
+73
+00:03:32,553 --> 00:03:35,983
+Try it on your own characters,
+and tell us which pose breaks.
+
+74
+00:03:36,283 --> 00:03:37,683
+The link is below.

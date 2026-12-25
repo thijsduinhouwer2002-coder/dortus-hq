@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261225T122206",
+   "namespace": "dortus",
+   "value": "Keuring Japanse ondertitels: reken met hooguit 7 tekens per seconde (half breed telt half) en voeg korte Engelse blokken samen; zelfde blokken als het Engels maakt de helft te snel",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1798201326315,
+   "updatedAt": 1798201326315
+  }
+ ]
+}

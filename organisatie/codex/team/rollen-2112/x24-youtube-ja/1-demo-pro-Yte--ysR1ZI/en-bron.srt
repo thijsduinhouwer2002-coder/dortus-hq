@@ -1,0 +1,20 @@
+1
+00:00:00,200 --> 00:00:03,500
+VRoid avatar in
+
+2
+00:00:03,700 --> 00:00:06,700
+One click: Figure from rig
+(processing time cut)
+
+3
+00:00:06,800 --> 00:00:09,400
+Exploded view
+
+4
+00:00:09,500 --> 00:00:20,100
+Knee stops at the hinge
+
+5
+00:00:20,300 --> 00:00:30,100
+Export STL, one file per part
