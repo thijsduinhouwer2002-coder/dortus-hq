@@ -1,19 +1,183 @@
-# gemaakt: 2026-12-25T15:32:07Z
+# gemaakt: 2026-12-25T15:37:18Z
 # workflow: Film VRM naar STL (X31) (.github/workflows/x31-film.yml)
 # run: 51794348248 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51794348248
 # commit: e432c086 tak main gestart door workflow_dispatch
-# mislukte stappen: opname (A1): Opnemen; opname (A6): Opnemen; opname (A2): Opnemen; opname (A3): Opnemen; opname (A4): Opnemen; opname (A5): Opnemen; opname (A8): Opnemen; opname (A7): Opnemen; opname (A9): Opnemen
+# mislukte stappen: opname (A1): Opnemen; opname (A6): Opnemen; opname (A2): Opnemen; opname (A3): Opnemen; opname (A4): Opnemen; opname (A5): Opnemen; opname (A8): Opnemen; opname (A7): Opnemen; opname (A9): Opnemen; montage: Film
 # per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
 # wordt na 7 dagen vanzelf opgeruimd.
 
-===== opname (A1) / Opnemen (laatste 1 van 1 regels) =====
-(log niet op te halen: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.)
+===== opname (A1) / Opnemen (laatste 42 van 42 regels) =====
+##[group]Run bash $MAP/klaarzetten.sh
+bash $MAP/klaarzetten.sh
+python3 -m pip install -q --target /tmp/pylib mss==9.0.2 python-xlib
+sudo mkdir -p /home/maker/Documents/Characters && sudo chown -R "$(id -u):$(id -g)" /home/maker
+cp $MAP/bron/avatar.glb /home/maker/Documents/Characters/
+STAND=$(python3 -c "import json,os; s=json.load(open('/tmp/standen/stappen/stand.json'))[os.environ['CODE']]; print(s and f'/tmp/standen/{s}.blend')")
+C=0; bash $MAP/neem_op.sh "/tmp/standen/stappen/$CODE.json" "/tmp/opname/$CODE" $STAND || C=$?
+mkdir -p "/tmp/ui/$CODE"; cp "/tmp/opname/$CODE"/{log.txt,fout.png,nood-*.png} "/tmp/ui/$CODE/" 2>/dev/null || true
+[ "$C" = 0 ] || { echo "== laatste 40 regels van het log"; tail -40 "/tmp/opname/$CODE/log.txt"; }
+[ -s "/tmp/opname/$CODE/film.json" ] || { echo "FOUT: geen film.json, code $C"; exit 1; }
+python3 $MAP/knip.py "/tmp/opname/$CODE" "/tmp/ui/$CODE"
+exit $C
+shell: /usr/bin/bash -e {0}
+env:
+  MAP: organisatie/codex/team/rollen-2112/x31-film
+  KOKORO_URL: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1
+  KOKORO_ONNX_SHA: [weggehaald: lange hex-reeks]
+  KOKORO_VOICES_SHA: [weggehaald: lange hex-reeks]
+  AVATAR_SHA: [weggehaald: lange hex-reeks]
+  CODE: A1
+  KERNEN: 0,1,2,3
+  MAXTIJD: 6000
+  REGELS: 120
+  vblank_mode: 0
+##[endgroup]
+Blender 5.3.0
+== laatste 40 regels van het log
+00:01.185  blend            | Writing user preferences: "/tmp/opname-user.6D69/config/userpref.blend" 
+Info: Preferences saved
+Info: Saved as "avatar.blend"
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
 
-===== opname (A6) / Opnemen (laatste 1 van 1 regels) =====
-(log niet op te halen: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.)
+Blender quit
+ATTENTION: default value of option vblank_mode overridden by environment.
+00:00.572  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/codex/team/rollen-2112/x31-film/opname.py", line 75, in <module>
+    SCT = mss.MSS()
+          ^^^^^^^
+AttributeError: module 'mss' has no attribute 'MSS'. Did you mean: 'mss'?
+FOUT: geen film.json, code 124
+##[error]Process completed with exit code 1.
 
-===== opname (A2) / Opnemen (laatste 1 van 1 regels) =====
-(log niet op te halen: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.)
+===== opname (A6) / Opnemen (laatste 42 van 42 regels) =====
+##[group]Run bash $MAP/klaarzetten.sh
+bash $MAP/klaarzetten.sh
+python3 -m pip install -q --target /tmp/pylib mss==9.0.2 python-xlib
+sudo mkdir -p /home/maker/Documents/Characters && sudo chown -R "$(id -u):$(id -g)" /home/maker
+cp $MAP/bron/avatar.glb /home/maker/Documents/Characters/
+STAND=$(python3 -c "import json,os; s=json.load(open('/tmp/standen/stappen/stand.json'))[os.environ['CODE']]; print(s and f'/tmp/standen/{s}.blend')")
+C=0; bash $MAP/neem_op.sh "/tmp/standen/stappen/$CODE.json" "/tmp/opname/$CODE" $STAND || C=$?
+mkdir -p "/tmp/ui/$CODE"; cp "/tmp/opname/$CODE"/{log.txt,fout.png,nood-*.png} "/tmp/ui/$CODE/" 2>/dev/null || true
+[ "$C" = 0 ] || { echo "== laatste 40 regels van het log"; tail -40 "/tmp/opname/$CODE/log.txt"; }
+[ -s "/tmp/opname/$CODE/film.json" ] || { echo "FOUT: geen film.json, code $C"; exit 1; }
+python3 $MAP/knip.py "/tmp/opname/$CODE" "/tmp/ui/$CODE"
+exit $C
+shell: /usr/bin/bash -e {0}
+env:
+  MAP: organisatie/codex/team/rollen-2112/x31-film
+  KOKORO_URL: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1
+  KOKORO_ONNX_SHA: [weggehaald: lange hex-reeks]
+  KOKORO_VOICES_SHA: [weggehaald: lange hex-reeks]
+  AVATAR_SHA: [weggehaald: lange hex-reeks]
+  CODE: A6
+  KERNEN: 0,1,2,3
+  MAXTIJD: 6000
+  REGELS: 120
+  vblank_mode: 0
+##[endgroup]
+Blender 5.3.0
+== laatste 40 regels van het log
+00:01.097  blend            | Writing user preferences: "/tmp/opname-user.PvLV/config/userpref.blend" 
+Info: Preferences saved
+Info: Saved as "avatar.blend"
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
 
-===== opname (A3) / Opnemen (laatste 1 van 1 regels) =====
-(log niet op te halen: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.)
+Blender quit
+ATTENTION: default value of option vblank_mode overridden by environment.
+00:01.547  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/codex/team/rollen-2112/x31-film/opname.py", line 75, in <module>
+    SCT = mss.MSS()
+          ^^^^^^^
+AttributeError: module 'mss' has no attribute 'MSS'. Did you mean: 'mss'?
+FOUT: geen film.json, code 124
+##[error]Process completed with exit code 1.
+
+===== opname (A2) / Opnemen (laatste 42 van 42 regels) =====
+##[group]Run bash $MAP/klaarzetten.sh
+bash $MAP/klaarzetten.sh
+python3 -m pip install -q --target /tmp/pylib mss==9.0.2 python-xlib
+sudo mkdir -p /home/maker/Documents/Characters && sudo chown -R "$(id -u):$(id -g)" /home/maker
+cp $MAP/bron/avatar.glb /home/maker/Documents/Characters/
+STAND=$(python3 -c "import json,os; s=json.load(open('/tmp/standen/stappen/stand.json'))[os.environ['CODE']]; print(s and f'/tmp/standen/{s}.blend')")
+C=0; bash $MAP/neem_op.sh "/tmp/standen/stappen/$CODE.json" "/tmp/opname/$CODE" $STAND || C=$?
+mkdir -p "/tmp/ui/$CODE"; cp "/tmp/opname/$CODE"/{log.txt,fout.png,nood-*.png} "/tmp/ui/$CODE/" 2>/dev/null || true
+[ "$C" = 0 ] || { echo "== laatste 40 regels van het log"; tail -40 "/tmp/opname/$CODE/log.txt"; }
+[ -s "/tmp/opname/$CODE/film.json" ] || { echo "FOUT: geen film.json, code $C"; exit 1; }
+python3 $MAP/knip.py "/tmp/opname/$CODE" "/tmp/ui/$CODE"
+exit $C
+shell: /usr/bin/bash -e {0}
+env:
+  MAP: organisatie/codex/team/rollen-2112/x31-film
+  KOKORO_URL: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1
+  KOKORO_ONNX_SHA: [weggehaald: lange hex-reeks]
+  KOKORO_VOICES_SHA: [weggehaald: lange hex-reeks]
+  AVATAR_SHA: [weggehaald: lange hex-reeks]
+  CODE: A2
+  KERNEN: 0,1,2,3
+  MAXTIJD: 6000
+  REGELS: 120
+  vblank_mode: 0
+##[endgroup]
+Blender 5.3.0
+== laatste 40 regels van het log
+00:01.035  blend            | Writing user preferences: "/tmp/opname-user.ngtT/config/userpref.blend" 
+Info: Preferences saved
+Info: Saved as "avatar.blend"
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
+ATTENTION: default value of option vblank_mode overridden by environment.
+00:01.676  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/codex/team/rollen-2112/x31-film/opname.py", line 75, in <module>
+    SCT = mss.MSS()
+          ^^^^^^^
+AttributeError: module 'mss' has no attribute 'MSS'. Did you mean: 'mss'?
+FOUT: geen film.json, code 124
+##[error]Process completed with exit code 1.
+
+===== opname (A3) / Opnemen (laatste 42 van 42 regels) =====
+##[group]Run bash $MAP/klaarzetten.sh
+bash $MAP/klaarzetten.sh
+python3 -m pip install -q --target /tmp/pylib mss==9.0.2 python-xlib
+sudo mkdir -p /home/maker/Documents/Characters && sudo chown -R "$(id -u):$(id -g)" /home/maker
+cp $MAP/bron/avatar.glb /home/maker/Documents/Characters/
+STAND=$(python3 -c "import json,os; s=json.load(open('/tmp/standen/stappen/stand.json'))[os.environ['CODE']]; print(s and f'/tmp/standen/{s}.blend')")
+C=0; bash $MAP/neem_op.sh "/tmp/standen/stappen/$CODE.json" "/tmp/opname/$CODE" $STAND || C=$?
+mkdir -p "/tmp/ui/$CODE"; cp "/tmp/opname/$CODE"/{log.txt,fout.png,nood-*.png} "/tmp/ui/$CODE/" 2>/dev/null || true
+[ "$C" = 0 ] || { echo "== laatste 40 regels van het log"; tail -40 "/tmp/opname/$CODE/log.txt"; }
+[ -s "/tmp/opname/$CODE/film.json" ] || { echo "FOUT: geen film.json, code $C"; exit 1; }
+python3 $MAP/knip.py "/tmp/opname/$CODE" "/tmp/ui/$CODE"
+exit $C
+shell: /usr/bin/bash -e {0}
+env:
+  MAP: organisatie/codex/team/rollen-2112/x31-film
+  KOKORO_URL: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1
+  KOKORO_ONNX_SHA: [weggehaald: lange hex-reeks]
+  KOKORO_VOICES_SHA: [weggehaald: lange hex-reeks]
+  AVATAR_SHA: [weggehaald: lange hex-reeks]
+  CODE: A3
+  KERNEN: 0,1,2,3
+  MAXTIJD: 6000
+  REGELS: 120
+  vblank_mode: 0
+##[endgroup]
+Blender 5.3.0
+== laatste 40 regels van het log
+00:01.471  blend            | Writing user preferences: "/tmp/opname-user.NVGt/config/userpref.blend" 
+Info: Preferences saved
+Info: Saved as "avatar.blend"
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
+ATTENTION: default value of option vblank_mode overridden by environment.
+00:01.634  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/codex/team/rollen-2112/x31-film/opname.py", line 75, in <module>
+    SCT = mss.MSS()
+          ^^^^^^^
+AttributeError: module 'mss' has no attribute 'MSS'. Did you mean: 'mss'?
+FOUT: geen film.json, code 124
+##[error]Process completed with exit code 1.
