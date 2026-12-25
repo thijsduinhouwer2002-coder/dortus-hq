@@ -21,7 +21,7 @@
   const legNoot = (k, l) => { if (voorraad.has(k)) return voorraad.get(k); const b = maakBuf(l), n = { b, mb: grootte(b) }; Object.defineProperty(b, 'length', { value: 3 * 1048576 }); voorraad.set(k, n); bezet += n.mb; return n; };
   const naamNoot = (i, n, d, v, o) => `${i}${n}|${d}|${v}|${JSON.stringify(o || {})}`, LEEG = new Float32Array(0), leeg = G.leeg, zaad = G.zaad;
   // Galm die al uitgerekend is: laat 01-geluid.js over niets rekenen en geef de klare buffer. Alleen zolang doe() loopt.
-  const metGalm = doe => { if (!RUIMTES.every(r => galm[r])) return doe(); G.leeg = () => LEEG; G.zaad = s => { if (galm[s]) aangereikt = galm[s]; return zaad(s); }; try { return doe(); } finally { G.leeg = leeg; G.zaad = zaad; } };
+  const metGalm = doe => { if (!RUIMTES.every(r => galm[r])) return doe(); G.leeg = (...a) => aangereikt ? LEEG : leeg(...a); G.zaad = s => { aangereikt = galm[s] || null; return zaad(s); }; /* een geluidje dat nog niet klaarlag, wordt hier gewoon alsnog gemaakt */ try { return doe(); } finally { G.leeg = leeg; G.zaad = zaad; } };
   const gewoon = doe => { const a = G.leeg, b = G.zaad; G.leeg = leeg; G.zaad = zaad; aangereikt = null; try { return doe(); } finally { G.leeg = a; G.zaad = b; } }, lijst = u => Array.isArray(u) ? u : [u];
   // Een galm van 2,4 s kost 15 MB. Muziek, effecten, omgeving en tunes delen er daarom een per ruimte, elk met een eigen kraan ervoor die hun volume volgt.
   let bus = 'sfeer', uitgang = null; const gedeeld = {}, kranen = [], kraan = b => echt.volume()[b === 'duik' ? 'muziek' : b] ** 1.6, naar = (b, doe) => { const was = bus; bus = b; try { return metGalm(doe); } finally { bus = was; } };
