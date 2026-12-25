@@ -11,22 +11,24 @@
   { const oud = D.hoofd; D.hoofd = () => S.vrij && S.fase === 'spel' ? `${D.DOEL.vrij.groot[0]} ${D.DOEL.vrij.groot[1].replace('{n}', 30)}` : oud(); }
 
   // ---- wie waar staat als je hem al geholpen hebt
-  const PLEK = { kaat: [...zoekVrij(HEK.x + 34, HEK.y + 12), 'rechts', 1], mina: [...zoekVrij(300, 548), 'onder', 0], bol: [...zoekVrij(420, 372), 'onder', 0], sjaan: [576, 538, 'rechts', 0], prul: [...zoekVrij(560, 344), 'onder', 0], truus: [...zoekVrij(690, 446), 'rechts', 1] };
+  const PLEK = { kaat: [...zoekVrij(HEK.x + 62, HEK.y + 10), 'rechts', 1], mina: [...zoekVrij(300, 548), 'onder', 0], bol: [...zoekVrij(420, 372), 'onder', 0], sjaan: [576, 538, 'rechts', 0], prul: [...zoekVrij(560, 344), 'onder', 0], truus: [...zoekVrij(690, 446), 'rechts', 1] };
   const opplek = (id, v = 52) => D.zet(id, ...(id === 'truus' || W.r()[id] === 3 ? PLEK : W.PLEK)[id], v), iedereen = (meteen, avond) => { for (const id of W.WIE) { const p = (avond || W.r()[id] === 3 ? PLEK : W.PLEK)[id]; if (meteen) D.meteen(id, ...p, null); else D.zet(id, ...p, 56); } if (nu().k.truus > 1 && !avond) meteen ? D.meteen('truus', ...PLEK.truus, null) : opplek('truus'); else { D.zet('truus', null); if (meteen) wie.truus.binnen = true; } };
 
   // ---- drie kippen zijn weg, twee zitten er nog
   const kippen = () => { let n = 0; for (const d of S.los) if (d.id === 'kip' && (d.dak || d.bij) && n < 2) { Object.assign(d, { dak: 0, bij: null, kamer: null, x: HOK[0] + 40 + n * 24, y: HOK[1] + 46 }); d.doelX = d.x; d.doelY = d.y; d.bx = d.x; d.by = d.y; n++; } }, inhok = () => S.los.filter(d => d.id === 'kip' && !d.vl && !d.kamer && d.x > HOK[0] && d.x < HOK[0] + HOK[2] && d.y > HOK[1] && d.y < HOK[1] + HOK[3]).length, terug = () => Math.max(0, Math.min(3, inhok() - 2)), weg = () => S.los.filter(d => d.id === 'kip' && !d.vl && !d.kamer && !(d.x > HOK[0] && d.x < HOK[0] + HOK[2] && d.y > HOK[1] && d.y < HOK[1] + HOK[3]));
   // het mandje van Kaat, in de opening van het hek
-  const MAND = doe(18, 15, p => { p.rect(4, 1, 9, 1, '#a86f4a').rect(3, 2, 1, 4, '#a86f4a').rect(13, 2, 1, 4, '#8f5a42').rect(2, 6, 13, 7, '#c98f5a').rect(2, 6, 13, 1, '#f3cc92').rect(3, 12, 11, 1, '#8f5a42'); for (let x = 3; x < 14; x += 3) p.rect(x, 8, 1, 4, '#a86f4a'); for (const [x, y] of [[4, 4], [8, 3], [11, 4]]) p.rect(x, y, 3, 3, '#fff4e4').rect(x + 2, y + 1, 1, 2, '#e4ccb8'); }), MANDP = { x: w.hok[0] + 46, y: w.hok[1] + 52, hoog: 18 };
+  const MAND = doe(18, 15, p => { p.rect(4, 1, 9, 1, '#a86f4a').rect(3, 2, 1, 4, '#a86f4a').rect(13, 2, 1, 4, '#8f5a42').rect(2, 6, 13, 7, '#c98f5a').rect(2, 6, 13, 1, '#f3cc92').rect(3, 12, 11, 1, '#8f5a42'); for (let x = 3; x < 14; x += 3) p.rect(x, 8, 1, 4, '#a86f4a'); for (const [x, y] of [[4, 4], [8, 3], [11, 4]]) p.rect(x, y, 3, 3, '#fff4e4').rect(x + 2, y + 1, 1, 2, '#e4ccb8'); }), MANDP = { x: w.hok[0] + 78, y: w.hok[1] + 47, hoog: 18 };
   const mand = extra(MAND, MANDP.x - 9, MANDP.y - 13, MANDP.y, () => !(S.nieuwbegin && S.fase === 'spel' && /^w1(rond|kring|vrij|vavond)$/.test(S.stap)) || nu()?.weet.kippen.verteld); void mand; w.dingen.sort((a, b) => a.voet - b.voet);
 
   // ---- onthouden
   const weet = (vraag, wat) => { const q = nu().weet[vraag]; if (q[wat]) return; q[wat] = Object.keys(q).length + 1; klank.schrijf?.(); M.meld(D.MELD.boek, 2.5); if (vraag === 'kippen' && S.zei.vroeg === 'ja' && S.zei.zelf === 'ja' && !q.opgelost) { q.opgelost = 99; M.straks(1.2, () => klank.feit?.()); } };
   const vlag = (n, wie1) => { S.zei[n] = 'ja'; weet('kippen', wie1); }, KIP = { bol: ['vroeg', 'bolkip'], mina: ['vroeg', 'mina'], prul: ['vroeg', 'prul'], sjaan: ['zelf', 'sjaan'], truus: ['zelf', 'truuskip'] };
   const opgelost = () => nu().weet.kippen.opgelost && !nu().weet.kippen.verteld;
-  const nieuws = id => { const n = nu(), r = W.r()[id]; if (r !== undefined && r < 3) return r !== 1; if (id !== 'kaat' && n.weet.kippen.verteld) return false; if (id === 'kaat') return opgelost() || n.k.kaat === 0 || n.k.kaat === 1 && terug() >= 3; if (id === 'truus') return n.k.truus > 1 && !n.zag.truus; return !n.zag[id]; };
+  // 's avonds geeft Kaat geen klus meer: de kippen kun je dan niet pakken. Bedanken voor drie kippen kan nog wel, de soep is voor overdag
+  const savonds = () => S.stap === 'w1vavond';
+  const nieuws = id => { const n = nu(), r = W.r()[id]; if (r !== undefined && r < 3) return r !== 1; if (id !== 'kaat' && n.weet.kippen.verteld) return false; if (id === 'kaat') return opgelost() || !savonds() && n.k.kaat === 0 || n.k.kaat === 1 && terug() >= 3; if (id === 'truus') return n.k.truus > 1 && !n.zag.truus; return !n.zag[id]; };
   const spreek = m => { const id = m.id, n = nu(); if (W.r()[id] !== undefined && W.r()[id] < 3) return W.spreek(m); if (S.mee) return true; kijk(m, ik.x - m.x, ik.y - m.y);
-    if (id === 'kaat') { if (opgelost()) return praat(V.kaathok, () => { weet('kippen', 'verteld'); M.hartje(m); }), true; if (!n.k.kaat) return praat(n.weet.kippen.verteld ? V.kaatna : V.kaat, () => { n.k.kaat = 1; if (!n.weet.kippen.verteld) weet('kippen', 'kaat'); }), true; if (n.k.kaat === 1 && terug() >= 3) return kipklaar(), true; if (n.k.kaat === 1) { klank.praat('kaat'); roep(m, `Nog ${3 - terug()}. Ze houden niet van rennen.`, 3); return true; } }
+    if (id === 'kaat') { if (opgelost()) return praat(V.kaathok, () => { weet('kippen', 'verteld'); M.hartje(m); }), true; if (!n.k.kaat && !savonds()) return praat(n.weet.kippen.verteld ? V.kaatna : V.kaat, () => { n.k.kaat = 1; if (!n.weet.kippen.verteld) weet('kippen', 'kaat'); }), true; if (n.k.kaat === 1 && terug() >= 3) return savonds() ? praat(V.kaatklaar.slice(0, 1), () => { n.k.kaat = 2; klank.hersteld(); M.hartje(m); }) : kipklaar(), true; if (n.k.kaat === 1 && !savonds()) { klank.praat('kaat'); roep(m, `Nog ${3 - terug()}. Ze houden niet van rennen.`, 3); return true; } }
     else if (KIP[id] && !n.zag[id] && !n.weet.kippen.verteld) { const [f, l] = KIP[id]; return praat(V[l + (S.zei[f] === 'ja' ? 'weet' : '')], () => { n.zag[id] = 1; vlag(f, id); }), true; }
     const l = D.PRAAT[id]; if (!l) return false; m.vz = ((m.vz ?? -1) + 1) % l.length; klank.praat(id); roep(m, l[m.vz], 4); m.wacht = 3; return true; };
   // soep, met zijn tweeën voor het hok
@@ -46,7 +48,7 @@
   for (const id of W.WIE) WIJS['r_' + id] = () => W.plekvan(id);
   const LEES = { kip: ['Breng de kippen terug', 'Inslikken, en loslaten in het hok bij Kaat.'] };
   const doel = t => { const n = nu(); if (!n || W.bezig()) return D.LEEG; const b = S.stap === 'w1vrij' && W.bezigmet(); if (b && afst(wie[b], ik) < 170) { const q = t(S.stap, W.plekvan(b)); [q[0], q[1]] = W.LEES[b]; if (b === 'kaat') q[3] = W.r().kar + '/3'; return q; }
-    if (n.k.kaat === 1 && terug() < 3 && (tel('kip') || n.wijs === 'kaat' || afst(HEK, ik) < 150)) { const q = t(S.stap, WIJS.kaat()); [q[0], q[1]] = LEES.kip; q[3] = terug() + '/3'; q[4] = 'w1vrij'; return q; }
+    if (!savonds() && n.k.kaat === 1 && terug() < 3 && (tel('kip') || n.wijs === 'kaat' || afst(HEK, ik) < 150)) { const q = t(S.stap, WIJS.kaat()); [q[0], q[1]] = LEES.kip; q[3] = terug() + '/3'; q[4] = 'w1vrij'; return q; }
     return n.wijs && WIJS[n.wijs] ? ['', '', WIJS[n.wijs](), '', 'w1vrij'] : ['', '', null, '', 'w1vrij']; };
   const hokkans = k => { if (!nu().weet.kippen.hok && !nu().weet.kippen.verteld) k(MANDP, 50, 'bekijken', () => praat(V.hok, () => vlag('zelf', 'hok')), 30, 'in het hok kijken'); };
   T.w1vrij = { ...W.basis, nietpakken: d => !(d.id === 'kip' && nu().k.kaat === 1), zwijgt: m => !!D.hoortNu?.()?.wie?.includes(m.id) && !nieuws(m.id), voor: m => nieuws(m.id), doel, spreek, vroeg: () => ['Het is nog licht. Op het bankje wordt het vanzelf avond.'],
@@ -54,7 +56,7 @@
     binnen: id => { if (id === 'truus' && nu().k.truus < 2) smidsein(); },
     tik: dt => { const n = nu(); if (!n) return begin(); W.tik(dt); if (S.kamer) return; truusweg(); if (n.soep === 1 && !S.zwart && !D.praatNu()) { n.soep = 2; praat(V.kaatklaar.slice(2), () => { n.soep = 3; weet('kaars', 'kaat'); }); }
       // het boekje gaat één keer vanzelf open, zodra het stil is
-      if (!X().open && !W.bezig() && !W.bezigmet() && !D.hoortNu() && !D.praatNu() && !S.zwart && S.sinds > 5) { X().open = 1; open(); }
+      if (!X().open && n.k.kaat !== 1 && !W.bezig() && !W.bezigmet() && !D.hoortNu() && !D.praatNu() && !S.zwart && S.sinds > 5) { X().open = 1; open(); }
       if (n.k.kaat === 1 && terug() >= 3 && !n.driemeld) { n.driemeld = 1; klank.feit?.(); roep(wie.kaat, 'Dat zijn ze.', 3); } } };
 
   // ---- de avond. Pas als jij gaat zitten
