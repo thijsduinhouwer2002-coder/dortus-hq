@@ -4,7 +4,7 @@ Object.assign(D.TALEN.en.zinnen, {
   'gedag zeggen': 'say hi', 'aan het touw trekken': 'pull the string', 'in het graan kijken': 'look in the wheat',
   'Dag. O.': 'Hi. Oh.', 'Hij is sneller dan ik.': 'He\'s faster than me.', 'We spelen, denk ik.': 'I think we\'re playing.', 'Oké, jij wint.': 'Okay, you win.',
   'Hij zit goed vast.': 'It\'s really stuck.', 'Bijna.': 'Almost.', 'Los! En nu is hij weg.': 'Got it! And now it\'s gone.',
-  'Er ritselt iets.': 'Something\'s rustling.', 'Een muis. Hij schrok meer dan ik.': 'A mouse. He got a bigger scare than I did.', 'Leeg. Hij is verhuisd.': 'Empty. He moved out.' });
+  'Er ritselt iets.': 'Something\'s rustling.', 'Een muis. Hij schrok meer dan ik.': 'A mouse. I think I scared him.', 'Leeg. Hij is verhuisd.': 'Empty. He moved out.' });
 (() => {
   const L = D.land, ALS = () => true, NIKS = D.mk(1, 1), dag = s => s.stap[0] !== 'n', klink = (n, o = {}) => { try { window.Geluid.speel(n, { ruimte: 'dorp', volume: .6, ...o }); } catch (e) { /* dan zonder */ } };
   const geheugen = () => { const g = L.geheugen(); return g.nw ||= { mol: 0, trek: 0, los: 0, muis: 0 }; };
