@@ -37,6 +37,9 @@ jobs:
         with: {pattern: "render-*", path: /tmp/uit/render, merge-multiple: true, run-id: "${{ inputs.run }}", github-token: "${{ github.token }}"}
       - uses: actions/download-artifact@v4
         continue-on-error: true
+        with: {pattern: "ui-*", path: /tmp/uit/ui, run-id: "${{ inputs.run }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
         with: {name: film, path: /tmp/uit/film, run-id: "${{ inputs.run }}", github-token: "${{ github.token }}"}
       - name: Klein maken en op de tak schermen zetten
         env:
@@ -57,6 +60,12 @@ jobs:
             ffmpeg -v error -y -i "$m" -vf "fps=1/3,scale=480:-2,tile=5x6" -q:v 4 "$D/blad-%02d.jpg"
             if [ "$FILM" = true ] && [ "$(stat -c %s "$m")" -lt 95000000 ]; then cp "$m" $D/; fi
           done
+          # logs en foutbeelden van de opnames
+          for c in A1 A2 A3 A4 A5 A6 A7 A8 A9; do
+            l=$(find /tmp/uit/ui -path "*$c*" -name log.txt | head -1); [ -n "$l" ] && { head -40 "$l"; echo "..."; tail -120 "$l"; } > "$D/$c-log.txt" || true
+            f=$(find /tmp/uit/ui -path "*$c*" -name fout.png | head -1); [ -n "$f" ] && ffmpeg -v error -y -i "$f" -vf "scale=1280:-2" -q:v 4 "$D/$c-fout.jpg" || true
+          done
+          find /tmp/uit -type f -printf '%s %p\n' | sort -k2 > $D/bestanden.txt
           echo "run $RUN, $(date -u +%FT%TZ)" > $D/RUN.txt; ls -la $D
           URL="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git config --global user.name "github-actions[bot]"
