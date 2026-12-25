@@ -160,7 +160,8 @@ def bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp):
     nieuw = [hb.verts.new(bm.verts[i].co) for i in punten]
     bvh_w = BVHTree.FromBMesh(bm)
     nieuw += [hb.verts.new(p) for p in _l._kom_punten(bvh_w)]
-    nieuw += [hb.verts.new(p) for p in _l._huid_punten(bvh_w, vlak_z, diepte, rl, 1.0 if andere_kant == "B" else -1.0, eigen_kant)]
+    nieuw += [hb.verts.new(p) for p in _l._huid_punten(bvh_w, vlak_z, diepte, rl, 1.0 if andere_kant == "B" else -1.0, eigen_kant,
+                                                      [bm.verts[i].co.z for i in punten])]
     h_uit = bmesh.ops.convex_hull(hb, input=nieuw)
     weg = [v for v in h_uit["geom_interior"] + h_uit["geom_unused"] if isinstance(v, bmesh.types.BMVert)]
     bmesh.ops.delete(hb, geom=list(set(weg)), context="VERTS")

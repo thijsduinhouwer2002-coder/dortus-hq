@@ -256,6 +256,23 @@ def main():
     bpy.context.scene.unit_settings.scale_length = 0.001
     check(rigm.met_maat("No joints placed", klein, bpy.context.scene) == "No joints placed",
           "gewone maat: melding ongewijzigd")
+    # 25 dec (Avatar_Orion.vrm): losse haarpunten die al in het model zaten, telden als "loose piece" van de snede
+    def blokken(naam, n, letter=None):
+        bm = bmesh.new()
+        for i in range(n):
+            bmesh.ops.create_cube(bm, size=1.0, matrix=Matrix.Translation((3.0 * i, 0.0, 0.0)))
+        me = bpy.data.meshes.new(naam)
+        bm.to_mesh(me)
+        bm.free()
+        ob = bpy.data.objects.new(naam, me)
+        if letter:
+            ob["cj_deel"] = letter
+        return ob
+    heel, los = blokken("heel", 1), blokken("los", 3)
+    een, drie, vier = blokken("een", 1, "B"), blokken("drie", 3, "A"), blokken("vier", 4, "A")
+    check(not rigm.los_door_snede([drie, een], los), "drie losse stukken in het model, snede schoon: geen los stuk")
+    check(rigm.los_door_snede([vier, een], los), "drie losse stukken in het model, snede maakt er een bij: los stuk")
+    check(rigm.los_door_snede([drie, een], heel), "model uit een stuk, deel A uit drie: los stuk")
     log(f"KLAAR {len(FOUT)} FOUT")
 
 
