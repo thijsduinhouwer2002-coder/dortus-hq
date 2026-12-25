@@ -1,54 +1,54 @@
-# From AI character to a figure you can pose: a plan for your video
+# Can you print a character that moves? A plan for your video
 
-**The question your video answers:** can a character from an AI tool become a figure with moving joints, and how well does it pose?
+**Picture the last shot:** a character that used to live on a screen stands on your desk, and you bend its knees. Your viewers watch you find out if it works, first with a character we know well, then with your own from an AI tool.
 
-**Please read this first.** We have only tested Click Joints Pro inside Blender. We don't own a printer, so we can't show you a print or tell you how firmly the joints hold. We also haven't yet run a character with an AI tool's own automatic skeleton through Pro. So start with the sample character that we know works, then try your own. Before you film, you can email us your rigged file: we run Pro on it, free, and send you pictures of what it placed and skipped.
+**We can't tell you the ending.** We tested Click Joints Pro in Blender only and don't own a printer. Whether the joints fit and hold is what your print will show. That's the story.
+
+- **Our sample character is the star.** It got all 9 joints in our Blender tests.
+- **Your AI character is the experiment.** The two we tried got 4 and 5 of 9 joints. Both knees worked in Blender each time; the neck never did.
+- **Send us your AI character before you film.** We run Pro on it, free, and send you pictures of every part, so you know what you'll get.
 
 ## The film in 6 scenes
-1. **The promise.** Your AI character on screen: "Can this become a real figure, with knees that bend?"
-2. **The safe run.** The sample character goes through Pro. In our tests it got 9 joints.
-3. **Your character.** Generate it, let the tool add the skeleton, and click the same button in Blender. Show what Pro places and what it skips.
-4. **The printer test.** Print the small test bars, pick the best gap, then print one knee.
-5. **The build.** Print all the parts, remove supports, put it together.
-6. **The pose test.** Bend every joint, try three poses, give your verdict.
+1. **The promise.** The sample on screen: "Can this become a figure with knees that bend?"
+2. **The safe run.** The sample goes through Pro: 9 joints.
+3. **The first knee.** Print the small test bars, pick the best gap, then print one knee. Does it bend?
+4. **The build.** Print all the parts, remove the supports, put it together.
+5. **The pose test.** Bend every joint, try three poses, give your verdict.
+6. **The experiment.** "Now one from an AI tool." Show what Pro places, what it skips and what it cuts badly.
 
 ## What you need
-- Blender 4.5 or newer (free; in 4.2 our sample got only 2 joints), Click Joints Pro and a printer.
-- An AI 3D tool that can add a skeleton ("rig") to a character.
-- Time. Pro took about 5 minutes on the sample on our PC; a detailed character can take 10 or more. PrusaSlicer estimated 7.5 hours and 134 g of PLA for our 30 cm sample kit (Prusa MK4, with supports, before a small update on 15 December).
+- Blender 5.3 (free), the version we got these numbers in. In 4.2 our sample got only 2 joints.
+- Click Joints Pro and a 3D printer.
+- For scene 6: an AI 3D tool that can add a skeleton ("rig").
+- Time for Pro: 4 to 15 minutes per character, longer if your PC is low on free memory. Close other programs first.
+- Time to print: PrusaSlicer estimated 7.5 hours and 134 g of PLA for an earlier version of our 30 cm sample kit (Prusa MK4, with supports).
 
 ## Scene 2: the safe run
 1. Download avatarsample_d.zip (free, CC0) from https://opengameart.org/content/vroid-studio-cc0-models. Unzip it and rename the .vrm file to .glb.
 2. Install Pro: Edit > Preferences > Get Extensions > arrow at the top right > Install from Disk. Pick the zip without unzipping it.
 3. Delete the cube. File > Import > glTF 2.0, set Bone Dir to Temperance and pick the file.
-4. With everything still selected and the mouse over the 3D view, press S, type 0.1857, press Enter. It is now about 30 cm tall. Choose View > Frame Selected to see it.
+4. With everything still selected and the mouse over the 3D view, press S, type 0.1857, press Enter. It is now about 30 cm tall.
 5. Click the body, press N and open the Click Joints tab. Click **Check mesh**, **Make watertight**, then **Figure from rig**. Blender looks frozen while it works. Let it run.
-6. Turn off **Exploded view**, click a lower leg and drag **Bend**. That is your first good shot.
+6. Turn off **Exploded view**, click a lower leg and drag **Bend**.
 
-Want a print before you touch Blender? The same character is a free STL kit: https://dortus.com/avatar/free-kit/?utm_source=partner-[NR]&utm_medium=email
+Want to print before you touch Blender? The same character is a free STL kit: https://dortus.com/avatar/free-kit/?utm_source=partner-[NR]&utm_medium=email
 
-## Scene 3: your own AI character
-**Pick one that gives the joints room:**
-- Arms away from the body, and a clear gap between the legs from the hips to the floor. This matters most.
-- Fairly thick arms, legs and neck. Shorts or fitted trousers, no long coat, cape or backpack.
-- A-pose or T-pose. Shoulders tilt only about 20° on our sample, so an A-pose should give more natural arms.
-
-**Meshy.** Its help pages say that typing "T-pose" in a text prompt is not reliable. Make a front view image first, use Image to 3D, and turn on the A-Pose or T-Pose switch (paid plans). Then use Auto Rigging, choose Humanoid, and export GLB without an animation. Its bone names follow Mixamo.
-
-**Tripo.** Its auto rigging page lists a Mixamo skeleton: choose that, and export GLB or FBX. We haven't checked its pose settings, so start from an image that already shows the pose.
-
-**An image prompt to start from** (ours, not tested yet):
-> Full-body front view of an original cartoon explorer in an A-pose, arms well away from the body, feet shoulder-width apart, clear empty gap between the legs, sturdy arms and legs, visible neck, short jacket ending at the waist, fitted trousers, simple boots, short hair, no cape, no bag, nothing in the hands, plain white background.
-
-**In Blender:** import it as in scene 2, but in step 4 type 0.3 divided by the character's height in meters (press N, Item tab, Dimensions Z). Stay between 25 and 30 cm: at 17 cm our sample dropped from 9 joints to 4. Then click the same three buttons.
-
-**Knees or hips skipped because the legs touch?** Undo, select the skeleton, go to Pose Mode, turn each thigh about 10° outward and each foot back by the same amount. Run the buttons again. On one VRoid character in trousers this took it from 3 joints to 7.
-
-## Scene 4: test bars first, then one joint
-- Do this in a new Blender file. In the Click Joints tab, click **Fit test: ball** and **Fit test: hinge**. Each makes five bars with a gap from 0.10 to 0.30 mm. Print them and note the bar that turns without wobble.
+## Scenes 3 and 4: test bars first, then one knee
+- In a new Blender file, click **Fit test: ball** and **Fit test: hinge** in the Click Joints tab. Each makes five bars with a gap from 0.10 to 0.30 mm. Print them and note the bar that turns without wobble.
 - **Fit test: ball opening** makes three more. Pick the one where the ball goes in by hand and stays in.
-- Set **Clearance** and **Opening** to your numbers before you click Figure from rig. Later changes don't alter joints that are already cut.
+- Now do scene 2 again from step 3, with **Clearance** and **Opening** set to your numbers before you click Figure from rig. They don't change joints that are already cut.
 - Save the file, choose STL and click **Export STL**. Print one thigh and shin before the rest.
+
+## Scene 6: your own AI character
+**Before you export it**
+- **Pick a plain character.** Arms away from the body, a clear gap between the legs, a visible neck, fitted clothes. No bag, backpack, jacket, coat or shoulder pads: in our tests, those got in the way. We haven't tested a plainer AI character yet.
+- **Make it in an A-pose or T-pose.** Then let the tool add the skeleton. Choose Mixamo bones if you can.
+- **Leave the animation out.** Export GLB or FBX without one, because Pro cuts the pose it sees. Already in Blender? Select the skeleton, open its Data tab and click **Rest Position** under Pose.
+
+**In Blender**
+- Import it as in scene 2. In step 4, type 0.3 divided by the character's height in meters (press N, Item tab, Dimensions Z). Go for 30 cm.
+- After Check mesh, set **Voxel** to 1 mm, then click Make watertight and Figure from rig. At 0.5 mm one character wasn't finished after 15 minutes, so we stopped it.
+- **Look at every part, front and back, before you print.** On the Tripo character, Pro sliced the front of the arms and shoulder pads flat, with a piece of the chest.
 
 ## What to expect, in numbers
 | Character (30 cm, Blender 5.3 unless noted) | Joints placed, out of 9 |
@@ -56,16 +56,17 @@ Want a print before you touch Blender? The same character is a free STL kit: htt
 | The sample from scene 2 | 9 |
 | Six other VRoid characters | 8, 6, 3, 3, 2 and 0 |
 | Our test figure with Mixamo bone names (Blender 5.2) | 7, both hips skipped |
-| Eight Meshy characters with a skeleton we added ourselves (November, older version, only 15 cm tall) | 3 at most; three in long clothes got none |
+| Meshy character with jacket and backpack | 4: both knees, one elbow, one shoulder |
+| Tripo character with shoulder pads | 5: both knees, both elbows, one hip |
 
 - On the sample, knees bend up to 135° and elbows to about 130°. Legs swing forward about 55°, not back or sideways. The head and shoulders tilt about 20°.
-- Fingers don't move. Faces lose detail, and STL has no colour, so plan to paint.
-- Some joints may be skipped without a warning. Check every joint before you print.
+- Fingers don't move, faces lose some detail, and STL has no colour, so plan to paint.
+- Pro can skip a joint without a warning. Check every joint before you print.
 
 All results: https://dortus.com/click-joints/docs/?utm_source=partner-[NR]&utm_medium=email#results
 
 ## What you can say
-Anything you find, good or bad. Show the skipped joints, the failed prints and the loose fits. You don't need our approval, and we don't need to see the video first. We ask three things:
+Anything you find, good or bad. You don't need our approval, and we don't need to see the video first. We ask three things:
 - Call our pictures renders, not prints.
 - If your copy of Pro was free, or you use a partner link, tell your viewers.
 - If a step goes wrong, send us a screenshot and your Blender version, so we can look at it.
