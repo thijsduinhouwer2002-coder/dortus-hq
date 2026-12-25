@@ -7,7 +7,7 @@ D.sprong = D.sprong || {};
   const EIGEN = { luik: ['Er zit een kattenluik in. Het is iets kleiner dan ik.'], psst: 'Psst. Hier. Bij het raam.', slaap: ['Naar je hol', 'Het is laat. En stil.'], hoed: 'De hoed, zoals ik hem het laatst zag' };
   const STAP = { n3Strik: 1258, n3Hoed: 1262, n3Loop: 1410, n3Bonen: 1425, n3Slaap: 1500 };
   for (const [st, u] of Object.entries(STAP)) { M.STAPPEN.push(st); M.UUR[st] = u; M.DAGVAN[st] = 5; M.NODIG[st] = 'kaat'; if (D.DOEL.n3[st]) D.DOEL[st] = D.DOEL.n3[st]; } M.NODIG.n3Strik = 'mina';
-  D.DOEL.n3Slaap = EIGEN.slaap; D.DOEL.n3Hand = ['Pak de hand van Kaat', 'Ze wacht op je. Blijf je staan, dan komt ze je halen.']; D.BOEK.n3bonen = D.BOEK.n3.bonen; // wie de helft van de bonen niet meer weet, krijgt de halve aanwijzing
+  D.DOEL.n3Slaap = EIGEN.slaap; D.DOEL.n3Hand = ['Pak de hand van Kaat', 'Ze wacht op je. Loop naar haar toe.']; D.BOEK.n3bonen = D.BOEK.n3.bonen; // wie de helft van de bonen niet meer weet, krijgt de halve aanwijzing
   const STOEL = mis => mis >= 3 ? '"Haar stoel was leeg."  Mina, over Truus' : D.BOEK.n3.stoel; Object.defineProperty(D.BOEK, 'n3stoel', { configurable: true, enumerable: true, get: () => STOEL(D.S.keus?.bonen_mis) });
   const keus = () => S.keus = S.keus || {}, st3 = () => S.n3 = S.n3 || {}, ver = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
