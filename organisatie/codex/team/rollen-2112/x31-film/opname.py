@@ -72,7 +72,7 @@ X_.xfixes_query_version()
 K = {"n": 0, "b": 0, "snel": 3, "over": 0, "lus": 0, "stil": 0.0, "haken": [], "aan": True, "voor": None, "ff": None, "t0": None}
 MUIS = [900, 600]
 film = {"fps": FPS, "maat": [BR, HO], "stappen": [], "kliks": [], "toetsen": [], "merken": {}, "vangnet": [], "muis": [], "metingen": {}}
-SCT = mss.MSS()
+SCT = getattr(mss, "MSS", None) or mss.mss; SCT = SCT()
 
 
 def log(*t):

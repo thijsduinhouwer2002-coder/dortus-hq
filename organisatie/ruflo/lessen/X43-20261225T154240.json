@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-X43-20261225T154240",
+   "namespace": "dortus",
+   "value": "Partnermails: kanalen die al AI-modellen printen antwoordden 3 van 7, alle anderen 0 van 12 (16-21 dec). Openbare kanaaltekst, volgers en laatste video staan op vidIQ (robots ok, rem na 19 kanalen). linktr.ee niet gebruiken: robots sluit onbekende agents uit.",
+   "tags": [
+    "X43"
+   ],
+   "createdAt": 1798213361193,
+   "updatedAt": 1798213361193
+  }
+ ]
+}

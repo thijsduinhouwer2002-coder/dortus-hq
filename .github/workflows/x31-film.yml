@@ -138,6 +138,7 @@ jobs:
         run: |
           bash $MAP/klaarzetten.sh
           python3 -m pip install -q --target /tmp/pylib mss==9.0.2 python-xlib
+          PYTHONPATH=/tmp/pylib python3 -c "import mss, Xlib; assert hasattr(mss, 'MSS') or hasattr(mss, 'mss'); print('mss', mss.__version__)"
           sudo mkdir -p /home/maker/Documents/Characters && sudo chown -R "$(id -u):$(id -g)" /home/maker
           cp $MAP/bron/avatar.glb /home/maker/Documents/Characters/
           STAND=$(python3 -c "import json,os; s=json.load(open('/tmp/standen/stappen/stand.json'))[os.environ['CODE']]; print(s and f'/tmp/standen/{s}.blend')")

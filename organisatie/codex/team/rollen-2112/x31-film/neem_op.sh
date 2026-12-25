@@ -25,7 +25,7 @@ bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='$START', compr
 [ -n "$STAND" ] && cp "$STAND" "$START"
 timeout "${MAXTIJD:-3000}" taskset -c "$KERNEN" xvfb-run -a --server-args="-screen 0 1920x1080x24 -noreset" \
   bash -c 'xsetroot -cursor_name left_ptr; exec "$@"' _ \
-  "$B" -t "$AANTAL" --gpu-backend opengl -p 0 0 1920 1080 "$START" --python "$HIER/opname.py" -- "$LIJST" "$UIT" >> "$UIT/log.txt" 2>&1
+  "$B" -t "$AANTAL" --python-exit-code 1 --gpu-backend opengl -p 0 0 1920 1080 "$START" --python "$HIER/opname.py" -- "$LIJST" "$UIT" >> "$UIT/log.txt" 2>&1
 C=$?
 grep "\[opname\]" "$UIT/log.txt" | tail -${REGELS:-3}
 exit $C

@@ -71,9 +71,20 @@ def belicht():
             m.node_tree.nodes.remove(em)
 
 
-def remesh(alles):
+def ruim_gezicht(o):
+    """Wat de kijker doet: L op de neus en op beide ogen, dan Ctrl+I, X > Vertices. Wimpers, wenkbrauwen, ooglijnen en losse monddelen weg. De ogen blijven: zonder oogwit valt het gezicht weg, zonder iris verdwijnt de kleur in R1."""
+    me = o.data; l = groepen(o); n = np.unique(l, return_counts=True); pt = punten(o); huid = pt[l == n[0][n[1].argmax()]]; neus = huid[huid[:, 1].argmax()]
+    T = BVHTree.FromPolygons([v.co[:] for v in me.vertices], [q.vertices[:] for q in me.polygons]); oog = {i for i, m in enumerate(me.materials) if "EyeIris" in m.name}; hoek = [neus]; houd = {int(n[0][n[1].argmax()])}
+    iv = pt[sorted({v for q in me.polygons if q.material_index in oog for v in q.vertices})]; eis(len(iv) > 0, "iris gevonden")
+    for k in (-1, 1):                       # recht van voren op het midden van de iris: wat de muis raakt
+        c = iv[iv[:, 0] * k > 0]; c = (c.min(0) + c.max(0)) / 2; r = T.ray_cast(Vector((c[0], c[1] + 200, c[2])), Vector((0, -1, 0))); hoek.append(r[0]); houd.add(int(l[me.polygons[r[2]].vertices[0]])); p("oog", k, me.materials[me.polygons[r[2]].material_index].name)
+    G["punten"]["neus_mm"], *G["punten"]["ogen_mm"] = [[round(float(v), 2) for v in q] for q in hoek]
+    bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table(); bmesh.ops.delete(bm, geom=[bm.verts[i] for i in np.flatnonzero(~np.isin(l, list(houd)))], context="VERTS"); bm.to_mesh(me); bm.free(); eis(len(houd) == 3, "gezicht en twee ogen blijven"); return len(n[0]) - 3
+
+
+def remesh(alles, volume=False):
     kies(alles); O.convert(target="MESH"); kies(alles); O.join(); een = bpy.context.object
-    een.data.remesh_mode = "VOXEL"; een.data.remesh_voxel_size = VOX; O.voxel_remesh(); return een
+    een.data.remesh_mode = "VOXEL"; een.data.remesh_voxel_size = VOX; een.data.use_remesh_preserve_volume = volume; O.voxel_remesh(); return een
 
 
 # ---------- s1: import ----------
@@ -141,9 +152,11 @@ for t in random.choices(tr, [t.area for t in tr], k=6000):
 d = np.array(d); G["haar_dunner_1mm_pct"] = round(100 * float((d < 1).mean())); G["haar_midden_mm"] = round(float(np.median(d)), 2); p("haar", G["haar_dunner_1mm_pct"], "% dunner dan 1 mm, midden", G["haar_midden_mm"], "mm")
 V, vl = [], []                              # de avatar zelf, om pieken te herkennen
 for o in alles: vl += [[i + len(V) for i in q.vertices] for q in o.data.polygons]; V += punten(o).tolist()
-BRONVORM = BVHTree.FromPolygons(V, vl); bewaar("bron")
+BRONVORM = BVHTree.FromPolygons(V, vl); bewaar("bron")   # bron houdt de wimpers en ogen: renders.py haalt er de kleur uit
+G["gezicht_los"] = ruim_gezicht(gezicht); eis(G["gezicht_los"] > 5, f"{G['gezicht_los']} losse gezichtsdelen weg")
 for o in kleed + [haar] + achter:
-    kies([o]); O.modifier_add(type="SOLIDIFY"); m = o.modifiers[-1]; m.solidify_mode = "EXTRUDE"; m.thickness = 1.5   # Simple: Complex geeft hier pieken bij de oksels (X30, nagemeten 25 dec)
+    kies([o]); O.modifier_add(type="SOLIDIFY"); m = o.modifiers[-1]; m.solidify_mode = "EXTRUDE"; m.thickness, m.offset = (1.5, -1) if o in kleed else (1., 1)   # haar naar buiten: naar binnen steekt 1,5 mm dwars door de lok (X38)
+    #   # Simple: Complex geeft hier pieken bij de oksels (X30, nagemeten 25 dec)
 lo2, hi2 = doos([haar]); lo1, hi1 = np.array(punten(haar)).min(0), np.array(punten(haar)).max(0); eis(float(max(hi2 - hi1)) < 5 and float(max(lo1 - lo2)) < 5, "geen pieken in het haar"); kies([lijf]); bewaar("s5-dikte")
 
 # ---------- s6: een dicht stuk ----------
@@ -161,11 +174,11 @@ if klein:                                   # liefst een kruimel die je van vore
         m = Vector(pt[l == i].mean(0)); r = T.ray_cast(m + Vector((0, 400, 0)), Vector((0, -1, 0))); k = int((l == i).sum()); info.append([k, [round(v, 1) for v in m]]); r[0] and l[hoek[r[2]]] == i and zie.append((k, m))
     k, m = max(zie or [(q[0], Vector(q[1])) for q in info], key=lambda q: q[0]); G["kruimel_te_zien"] = len(zie); G["punten"]["kruimel_mm"] = [round(v, 2) for v in m]; p("kruimels van voren te zien:", len(zie), "van", len(klein), info)
 bm = bmesh.new(); bm.from_mesh(een.data); bm.verts.ensure_lookup_table(); groot = n[0][n[1].argmax()]; bmesh.ops.delete(bm, geom=[bm.verts[i] for i in np.flatnonzero(l != groot)], context="VERTS"); bm.to_mesh(een.data); bm.free()
-G["niet_manifold_eind"] = randen(een)[2]; p("niet manifold na opschonen", G["niet_manifold_eind"]); kies([een]); bewaar("s7-schoon")
+m = een.modifiers.new("Smooth", "SMOOTH"); m.iterations = 10; G["niet_manifold_eind"] = randen(een)[2]; p("niet manifold na opschonen", G["niet_manifold_eind"]); kies([een]); bewaar("s7-schoon")
 f = f"{UIT}/avatar.stl"; bpy.ops.wm.stl_export(filepath=f, export_selected_objects=True); q = np.fromfile(f, dtype=np.uint8, offset=84).reshape(-1, 50)[:, 12:48].copy().view("<f4").reshape(-1, 3)
 G["stl_mb"] = round(os.path.getsize(f) / 1e6); G["stl_hoogte_mm"] = round(float(q[:, 2].max() - q[:, 2].min()), 1); eis(abs(G["stl_hoogte_mm"] - DOEL) < 4, f"STL {G['stl_hoogte_mm']} mm hoog, {G['stl_mb']} MB"); os.remove(f)
 
 # ---------- s6 zonder dikte ----------
-open_("bron"); een = remesh(meshes()); G["stukken_zonder"] = len(np.unique(groepen(een))); p("zonder dikte", G["stukken_zonder"], "stukken"); eis(G["stukken_zonder"] > 20 * G["stukken_goed"], "zonder dikte valt het duidelijk uit elkaar")
+open_("bron"); een = remesh(meshes(), True); G["stukken_zonder"] = len(np.unique(groepen(een))); p("zonder dikte", G["stukken_zonder"], "stukken"); eis(G["stukken_zonder"] > 20 * G["stukken_goed"], "zonder dikte valt het duidelijk uit elkaar")
 kies([een]); bewaar("s6-zonder")
 json.dump(G, open(f"{UIT}/getallen.json", "w", encoding="utf-8"), indent=1); p("KLAAR", json.dumps(G))

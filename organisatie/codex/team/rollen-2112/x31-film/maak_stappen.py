@@ -97,24 +97,31 @@ a.merk("apply").muis(RUST3D, .4).toets("ctrl+a", .8).klik("Scale", "nieuw", na=.
 a.meet("hoogte_mm", "round(maat()[2],1)").wacht(1.0).uit("A5", kijk=[180, 3, [0, 0, .88], 4.2])
 
 # ---------- A6: dikte ----------
-def dikte(a, naam, modus):
+def dikte(a, naam, modus, mm="1.5", offset=None):
     """Solidify op het actieve deel, zoals de kijker het doet."""
     M = "next((m for m in bpy.context.object.modifiers if m.type=='SOLIDIFY'),None)"
     a.eig("MODIFIER", "Modifiers").klik("Add Modifier", "eigenschappen", na=.6).klik("Generate", "nieuw", na=.5).klik("Solidify", "nieuw", na=.7)
     a.eis("Solidify op " + naam, M + " is not None", "bpy.context.object.modifiers.new('Solidify','SOLIDIFY')")
     if modus == "Complex": a.klik("Simple", "eigenschappen", na=.5).klik("Complex", "nieuw", na=.6)
     wil = "NON_MANIFOLD" if modus == "Complex" else "EXTRUDE"; a.eis(modus + " bij " + naam, f"{M}.solidify_mode=={wil!r}", f"{M}.solidify_mode={wil!r}")
-    return a.veld("Thickness", "1.5", "1.5 mm bij " + naam, f"abs({M}.thickness-1.5)<1e-3", f"{M}.thickness=1.5", welke=1 if modus == "Complex" else 0)
+    a.veld("Thickness", mm, mm + " mm bij " + naam, f"abs({M}.thickness-{mm})<1e-3", f"{M}.thickness={mm}", welke=1 if modus == "Complex" else 0)
+    return a.veld("Offset", offset, "Offset bij " + naam, f"abs({M}.offset-{offset})<1e-3", f"{M}.offset={offset}") if offset else a
 
 
 JURK = "=met_stof('CLOTH')"
-a = L().film(False).py(RUSTIG + "; kies(%r)" % N["lijf"]).d("leer_tabs", begin="OBJECT").film(True).merk("rust", .5).beeld(4.6, kijk=[158, 4], zoom=1.1).beeld(.6, kijk=[172, 4]).merk("los").rij(N["lijf"]).muis(RUST3D, .4).tab("EDIT_MESH").toets("a", .6).toets("p", .8).klik("By Material", "nieuw", na=.8)
+a = L().film(False).py(RUSTIG + "; kies(%r)" % N["lijf"]).d("leer_tabs", begin="OBJECT").film(True).merk("rust", .5).beeld(4.6, kijk=[158, 4], zoom=1.1).beeld(.6, kijk=[172, 4])
+VSEL, NEUS, OGEN = "bpy.context.object.data.total_vert_sel", P["neus_mm"], P["ogen_mm"]
+a.film(False).beeld(.05, kijk=[180, 3], midden=NEUS, afstand=HMM * .42).film(True).merk("gezicht", .3).rij(N["gezicht"]).py("g0=len(bpy.context.object.data.vertices)").muis(RUST3D, .4).tab("EDIT_MESH").toets("alt+a", .6).muis({"punt3d": NEUS}, .6).toets("l", .8)
+for o in OGEN: a.muis({"punt3d": o}, .5).toets("l", .6)
+a.eis("gezicht gekozen", f"g0*.4<{VSEL}<g0", "import bmesh\nbm=bmesh.from_edit_mesh(bpy.context.object.data)\nz=[min(bm.verts,key=lambda v:(v.co-Vector(q)).length) for q in %r]\nzien=set(z)\nwhile z:\n    for e in z.pop().link_edges:\n        for w in e.verts:\n            if w not in zien: zien.add(w); z.append(w)\nfor v in zien: v.select=True\nbm.select_flush(True); bmesh.update_edit_mesh(bpy.context.object.data)" % [NEUS, *OGEN])
+a.merk("wimpers").toets("ctrl+i", .8).eis("losse gezichtsdelen gekozen", f"0<{VSEL}<g0*.6", "with hier(): bpy.ops.mesh.select_all(action='INVERT')").toets("x", .7).klik("Vertices", "nieuw", na=.8).eis("wimpers weg", f"len(bpy.context.object.data.vertices)>0 and {VSEL}==0", "with hier(): bpy.ops.mesh.delete(type='VERT')").tab("OBJECT").wacht(.8)
+a.film(False).beeld(.05, kijk=[172, 4], midden=[0, 0, HMM * .5], afstand=HMM * 2.0).film(True).merk("los").rij(N["lijf"]).muis(RUST3D, .4).tab("EDIT_MESH").toets("a", .6).toets("p", .8).klik("By Material", "nieuw", na=.8)
 a.eis("losse delen", "len(meshes())>3", "with hier():\n    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.separate(type='MATERIAL')").tab("OBJECT").merk("jurk", .2).rij(JURK).wacht(.6).merk("dikte", .1)
 dikte(a, "de jurk", "Simple")
 a.merk("onder", 0).beeld(2.0, kijk=[160, -24], midden=[P["zoom_mm"]], afstand=HMM * .55).wacht(1.2).film(False).beeld(.05, kijk=[166, 4], midden=[0, 0, HMM * .72], afstand=HMM * 1.3).film(True).merk("haar").rij(N["haar"]).wacht(.2)
-dikte(a, "het haar", "Simple"); a.merk("haarkijk", 0).beeld(2.6, kijk=[128, 6]).wacht(.6)
+dikte(a, "het haar", "Simple", "1", "1"); a.merk("haarkijk", 0).beeld(2.6, kijk=[128, 6]).wacht(.6)
 if N["achterhaar"]:
-    a.merk("achterhaar").rij("=met_stof('HairBack')").wacht(.3); dikte(a, "het achterhaar", "Simple"); a.beeld(1.6, kijk=[60, 6])
+    a.merk("achterhaar").rij("=met_stof('HairBack')").wacht(.3); dikte(a, "het achterhaar", "Simple", "1", "1"); a.beeld(1.6, kijk=[60, 6])
 a.uit("A6", **MM)
 
 # ---------- A7: een dicht stuk ----------
@@ -123,7 +130,7 @@ a.py("bpy.context.view_layer.objects.active=bpy.data.objects[%r]" % N["lijf"]).m
 a.merk("samen").muis(RUST3D, .4).toets("ctrl+j", 1.0).eis("een object", "len(meshes())==1", "with hier(): bpy.ops.object.join()").merk("bewaar").toets("ctrl+s", 1.2)
 R = "bpy.context.object.data.remesh_voxel_size"
 a.merk("remesh").eig("DATA", "Data").klik("Remesh", "eigenschappen", na=.7).eis("Voxel", "bpy.context.object.data.remesh_mode=='VOXEL'", "bpy.context.object.data.remesh_mode='VOXEL'")
-a.veld("Voxel Size", str(G["voxel"]), "Voxel Size", f"abs({R}-{G['voxel']})<1e-4", f"{R}={G['voxel']}").py("vlak0=len(bpy.context.object.data.polygons)")
+a.veld("Voxel Size", str(G["voxel"]), "Voxel Size", f"abs({R}-{G['voxel']})<1e-4", f"{R}={G['voxel']}").klik("Volume", "eigenschappen", na=.4).eis("Preserve Volume uit", "not bpy.context.object.data.use_remesh_preserve_volume", "bpy.context.object.data.use_remesh_preserve_volume=False").py("vlak0=len(bpy.context.object.data.polygons)")
 a.merk("knop").klik("Voxel Remesh", "eigenschappen", na=.1).d("wacht_tot", waar="len(bpy.context.object.data.polygons)!=vlak0", max=20, film=.6, mag=True)
 a.eis("remesh klaar", "len(bpy.context.object.data.polygons)>3*vlak0", "with hier(): bpy.ops.object.voxel_remesh()", geduld=2)
 a.film(False).py("sp=v3d()[1].spaces.active; sp.shading.type='SOLID'").film(True).merk("klaar", .5).beeld(2.4, kijk=[150, 5]).wacht(.5).meet("vlakken", "len(bpy.context.object.data.polygons)").uit("A7", **MM)
@@ -136,7 +143,10 @@ a.eis("niets gekozen", SEL + "==0", "with hier(): bpy.ops.mesh.select_all(action
 a.eis("figuur gekozen", f"{SEL}>totaal*.8", GROOT + "z=[v for v in bm.verts if v.is_valid]\nbest=[]\nzien=set()\nfor v in z:\n    if v in zien: continue\n    st=[v]; zien.add(v); g=[]\n    while st:\n        q=st.pop(); g.append(q)\n        for e in q.link_edges:\n            w=e.other_vert(q)\n            if w not in zien: zien.add(w); st.append(w)\n    if len(g)>len(best): best=g\nfor v in best: v.select=True\nbm.select_flush(True); bmesh.update_edit_mesh(bpy.context.object.data)", geduld=20)
 if G["kruimels"]: a.merk("omkeer").toets("ctrl+i", 1.0).eis("alleen kruimels gekozen", f"0<{SEL}<totaal*.2", "with hier(): bpy.ops.mesh.select_all(action='INVERT')", geduld=20).meet("kruimelpunten", SEL)
 if G["kruimels"]: a.film(False).py("" if G.get("kruimel_te_zien") else "v3d()[1].spaces.active.shading.show_xray=True").beeld(.05, midden=KR, afstand=HMM * .08).film(True).merk("weg", .9).toets("x", .8).klik("Vertices", "nieuw", na=1.0).eis("kruimels weg", f"len(bpy.context.object.data.vertices)>0 and {SEL}==0", "with hier(): bpy.ops.mesh.delete(type='VERT')", geduld=20)
-a.film(False).py("v3d()[1].spaces.active.shading.show_xray=False").beeld(.05, midden=[0, 0, HMM * .5], afstand=HMM * 2.25).film(True).tab("OBJECT", .8).meet("punten_over", "len(bpy.context.object.data.vertices)").wacht(.6).uit("A8", licht="SOLID", lussen=2, **MM)
+a.film(False).py("v3d()[1].spaces.active.shading.show_xray=False").beeld(.05, midden=[0, 0, HMM * .5], afstand=HMM * 2.25).film(True).tab("OBJECT", .8).meet("punten_over", "len(bpy.context.object.data.vertices)").wacht(.6)
+GL = "next((m for m in bpy.context.object.modifiers if m.type=='SMOOTH'),None)"
+a.d("leer_tabs", begin="OBJECT").film(False).beeld(.05, kijk=[172, 4], midden=[0, 0, HMM * .87], afstand=HMM * .6).film(True).merk("glad").eig("MODIFIER", "Modifiers").klik("Add Modifier", "eigenschappen", na=.6).klik("Deform", "nieuw", na=.5).klik("Smooth", "nieuw", na=.8)
+a.eis("Smooth erop", GL + " is not None", "bpy.context.object.modifiers.new('Smooth','SMOOTH')").veld("Repeat", "10", "Repeat 10", f"{GL}.iterations==10", f"{GL}.iterations=10").wacht(1.2).uit("A8", licht="SOLID", lussen=2, **MM)
 
 # ---------- A9: controle en STL ----------
 STL = "os.path.join(os.path.dirname(bpy.data.filepath),'avatar.stl')"
