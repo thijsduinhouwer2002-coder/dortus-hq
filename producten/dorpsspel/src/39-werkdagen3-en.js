@@ -78,7 +78,7 @@ Object.assign(D.GESPREK.w1, {
     ['gloop', 'And if you vote no?'],
     ['prul', 'Then you have to leave.'],
     ['bol', `He's lived here for eight years, ${PR}. He fixed every roof in this village.`],
-    ['kaat', 'And last night he wrecked the whole square. My henhouse was open too, and I\'m missing three chickens.'],
+    ['kaat', 'And last night he wrecked the whole square. After that my henhouse was open, and I\'m missing three chickens.'],
     ['kaat', `I have a child, ${BO}. What if he does it again?`],
     { als: 'kaat.mina', dan: [['kaat', `He did ask me if ${MI} was okay. He wouldn't do that if he didn't care.`]] },
     ['sjaan', 'Does Gloop get to say something too, or is that a strange idea?', [

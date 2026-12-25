@@ -28,12 +28,12 @@ D.VERDACHT = {
 
 // "THAT'S ODD." a en b zijn de twee kaartjes. `na` is wie het zegt als je ernaar vraagt. b als tabel: neem de getuige die de speler gehoord heeft
 D.RAAR_KOP = 'That\'s odd.';
-D.RAAR_KIES = { vraag: 'That\'s odd. That doesn\'t fit.', fout: 'No. That fits.' }; // vanaf de tweede melding kiest de speler zelf de zin
+D.RAAR_KIES = { vraag: 'What did I hear that doesn\'t match this?', fout: 'No. Those two can both be true. What doesn\'t match?' }; // vanaf de tweede melding kiest de speler zelf de zin
 D.RAAR_KNOP = 'Ask about something odd';
 D.RAAR = {
-  kip: { dag: 1, a: `${KA}: "My henhouse was open too."`,
+  kip: { dag: 1, a: `${KA}: "After the square got wrecked, my henhouse was open."`,
     b: { bol: `${BO}: "There was a chicken under the cake table. The square was still in one piece then."`, mina: `${MI}: "${KI} was sitting on my lap. Everyone was still dancing."`, prul: `${PR}: "A chicken walked across the stage. People danced for another hour."` },
-    vraag: 'How did that chicken get there?',
+    vraag: 'How did a chicken get out before that?',
     na: { // bij Kate begint gewoon D.ONTKNOPING.kippen, zij krijgt hier geen eigen antwoord
       bol: [['gloop', 'How did that chicken get to the party?'], ['bol', `I don't know. She was already there when I put the cake down. Ask ${KA}, they're her chickens.`]],
       mina: [['gloop', `How did ${KI} get to the party?`], ['mina', 'She walked. She\'s a chicken, not a pumpkin.']],

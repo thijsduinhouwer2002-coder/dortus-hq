@@ -1,0 +1,37 @@
+// Dag 4, vrij: de tekeningen. Wat er wanneer staat, regelt 50-v4-dag.js.
+// D.v4beeld = { zak(open, kreukel), plat, lessenaar, tafel, wekker, kist(vol), bakje, kalender, trog(plat), slaper, bankje(n), stapel, kipkop, spat(f), blad }
+(() => {
+  if (!D.GESPREK.vrij4) return;
+  const INKT = '#2a1a34', H1 = '#c08a58', H2 = '#e0ac74', H3 = '#8f5a42', H4 = '#5a3530', Z = ['#7a5438', '#a87a4c', '#c99c64', '#e2bc84', '#f2d8a8'], B = {};
+  const eenmaal = f => { let c; return () => c ||= f(); };
+  // een papieren zak: rechte zijkanten, een gekartelde rand bovenaan, een vouw in het midden
+  const zak = (p, x, y, b, h, s = 0) => { p.rect(x, y + 2, b, h - 2, Z[2]).rect(x, y + 2, 2, h - 2, Z[3]).rect(x + b - 3, y + 2, 3, h - 2, Z[1]).rect(x + b - 1, y + 3, 1, h - 3, Z[0]); for (let i = 0; i < b; i++) p.rect(x + i, y + (i & 1), 1, 2, i < b / 2 ? Z[4] : Z[3]); p.rect(x + (b >> 1), y + 4, 1, h - 6, Z[1]).rect(x + 2, y + 5, b - 5, 1, Z[3]).rect(x, y + h - 1, b, 1, Z[0]); for (let i = 0; i < 5; i++) p.rect(x + 2 + D.hash(i, s, 71) * (b - 6) | 0, y + 6 + D.hash(i, s, 72) * (h - 9) | 0, 3, 1, i & 1 ? Z[1] : Z[4]); };
+  B.zak = doe(18, 23, p => { zak(p, 2, 2, 14, 19, 3); p.rect(5, 13, 2, 1, '#5a2e2c').rect(9, 16, 2, 1, '#5a2e2c').rect(7, 10, 1, 1, '#5a2e2c').rect(11, 12, 1, 1, '#5a2e2c'); });
+  B.zakklein = doe(15, 18, p => { zak(p, 2, 2, 11, 14, 5); for (const [x, y] of [[4, 9], [7, 12], [9, 8]]) p.rect(x, y, 2, 1, '#5a2e2c'); });
+  B.kruimels = doe(14, 5, p => { for (const [x, y] of [[1, 2], [4, 3], [6, 1], [9, 3], [11, 2]]) p.rect(x, y, 2, 1, '#7a4a3a'); }, false);
+
+  D.SPUL.broodje = { naam: 'Roll', een: 'a roll', c: doe(14, 11, p => p.schaduwbol(6.5, 5, 5.4, 3.8, ['#8f5a34', '#c07a3a', '#e2a23c', '#f6cf86'].map(D.kleur), 1, 0).rect(5, 2, 1, 4, '#fff0c0').rect(8, 2, 1, 4, '#fff0c0')) };
+  D.SPUL.bloemzak = { naam: 'Flour', een: 'a sack of flour', c: doe(20, 22, p => { p.schaduwbol(9.5, 13, 8, 7.4, ['#a08a78', '#cdb79a', '#ead9bd', '#fbf0d8'].map(D.kleur), 2, .08).rect(6, 2, 7, 5, '#ead9bd').rect(6, 2, 2, 5, '#fff8e8').rect(5, 6, 9, 2, '#c8505c').rect(7, 12, 5, 4, '#d8a05c').rect(9, 11, 1, 6, '#b8783c'); }) };
+  D.SPUL.papier = { naam: 'Paper bags', een: 'a stack of paper bags', c: doe(20, 16, p => { for (let i = 4; i >= 0; i--) p.rect(2 + (i & 1), 3 + i * 2, 15, 3, Z[2 + (i & 1)]).rect(2 + (i & 1), 3 + i * 2, 15, 1, Z[4]).rect(2 + (i & 1), 5 + i * 2, 15, 1, Z[1]); p.rect(9, 2, 2, 12, '#c8505c').rect(6, 1, 3, 2, '#c8505c').rect(11, 1, 3, 2, '#c8505c'); }) };
+
+  // de lessenaar van Prul: papieren, een platte zak met een korst erop, en een lint om niets
+  B.lessenaar = doe(40, 34, p => { p.rect(3, 15, 34, 4, H1).rect(3, 15, 34, 1, H2).rect(3, 19, 34, 9, H3).rect(3, 19, 34, 1, H4).rect(5, 28, 3, 4, H4).rect(32, 28, 3, 4, H4).rect(16, 22, 8, 3, H4).rect(19, 23, 2, 1, '#e8b84a'); for (let i = 0; i < 3; i++) p.rect(4 + i, 12 - i * 2, 11, 3, '#fffaf0').rect(4 + i, 14 - i * 2, 11, 1, '#d8c8a8'); p.rect(17, 11, 17, 5, Z[2]).rect(17, 11, 17, 1, Z[4]).rect(17, 15, 17, 1, Z[0]); for (let i = 0; i < 5; i++) p.rect(33, 11 + i, 1 + (i & 1), 1, Z[3]); p.schaduwbol(25, 9, 6.4, 3.6, ['#5c4030', '#8a6848', '#b08a5c', '#d8b884'].map(D.kleur), 4, .1).rect(22, 7, 2, 1, '#5c4030').rect(26, 8, 3, 1, '#5c4030'); });
+  // het tafeltje van Kaat: een kan, een kom, en een zak die ze zelf niet heeft neergezet
+  B.tafel = doe(42, 40, p => { p.rect(3, 20, 36, 4, H1).rect(3, 20, 36, 1, H2).rect(3, 24, 36, 2, H4).rect(5, 26, 3, 11, H3).rect(34, 26, 3, 11, H3).rect(8, 30, 26, 2, H4); p.rect(5, 11, 8, 10, '#5a8a9c').rect(5, 11, 2, 10, '#8ac0c8').rect(6, 9, 6, 2, '#8ac0c8').rect(13, 13, 2, 5, '#5a8a9c'); zak(p, 21, 2, 15, 19, 8); });
+  B.kipkop = doe(12, 11, p => p.rect(3, 3, 6, 7, '#fff4e0').rect(3, 3, 2, 7, '#fffaf0').rect(5, 1, 2, 2, '#e2553f').rect(7, 2, 2, 1, '#e2553f').rect(8, 6, 3, 2, '#f0a93c').rect(7, 4, 1, 2, '#2a1830'));
+  // achter de bakkerij: een kist met een bakje munten, en platgelopen aarde
+  B.kist = doe(28, 27, p => { p.rect(3, 12, 22, 12, H1).rect(3, 12, 22, 2, H2).rect(3, 17, 22, 1, H4).rect(3, 23, 22, 1, H4).rect(5, 12, 2, 12, H3).rect(21, 12, 2, 12, H3); p.rect(8, 7, 12, 5, '#a8b0c4').rect(8, 7, 12, 1, '#e4ecf4').rect(9, 11, 10, 1, '#5d6480').rect(10, 6, 4, 2, '#ffd860').rect(14, 5, 3, 3, '#ffd860').rect(11, 6, 2, 1, '#fff6c0'); });
+  B.steiger = [0, 1].map(vol => doe(30, 30, p => { p.rect(3, 16, 24, 11, H1).rect(3, 16, 24, 2, H2).rect(3, 20, 24, 1, H4).rect(3, 26, 24, 1, H4).rect(6, 16, 2, 11, H3).rect(22, 16, 2, 11, H3); if (vol) { for (let i = 3; i >= 0; i--) p.rect(6, 7 + i * 2, 18, 3, Z[2 + (i & 1)]).rect(6, 7 + i * 2, 18, 1, Z[4]); p.rect(4, 3, 22, 5, '#4c8fb0').rect(4, 3, 22, 1, '#9fd0e8').rect(4, 7, 3, 4, '#4c8fb0').rect(23, 7, 3, 4, '#33668a'); } }));
+  B.stapel = doe(30, 22, p => { for (const [x, y] of [[2, 8], [15, 8], [8, 1]]) { for (let i = 4; i >= 0; i--) p.rect(x, y + 1 + i * 2, 12, 3, Z[2 + (i & 1)]).rect(x, y + 1 + i * 2, 12, 1, Z[4]); p.rect(x + 5, y, 2, 12, '#c8505c'); } });
+  // de kalender van Truus. Er staat een rondje om vandaag, en verder niets
+  B.kalender = doe(20, 24, p => { p.rect(2, 4, 15, 17, '#fffaf0').rect(2, 4, 15, 4, '#c8505c').rect(5, 2, 2, 3, '#5d6480').rect(12, 2, 2, 3, '#5d6480').rect(2, 20, 15, 1, '#cdb890'); for (let j = 0; j < 3; j++) for (let i = 0; i < 4; i++) p.rect(4 + i * 3, 10 + j * 3, 1, 1, '#8a7a92'); for (const [x, y] of [[9, 12], [10, 12], [8, 13], [11, 13], [8, 14], [11, 14], [9, 15], [10, 15]]) p.rect(x, y, 1, 1, '#e2553f'); });
+  // de trog met deeg: van een bol tot een lap
+  const deeg = {}; B.trog = n => deeg[n] ||= doe(60, 30, p => { p.rect(5, 16, 50, 10, H3).rect(5, 16, 50, 2, H2).rect(5, 25, 50, 1, H4).rect(3, 14, 54, 3, H1).rect(3, 14, 54, 1, H2).rect(9, 26, 4, 3, H4).rect(47, 26, 4, 3, H4); const h = 11 - n, b = 13 + n * 1.6; for (let y = -h; y <= 0; y++) { const q = Math.round(b * Math.sqrt(1 - (y / h) ** 2)); p.rect(30 - q, 15 + y, q * 2, 1, y < -h * .6 ? '#fffaf0' : y < -2 ? '#f7ead0' : '#dcc4a0'); } });
+  // Bol, met zijn hoofd op tafel. Zonder muts: die hangt aan de haak
+  B.slaper = [0, 1].map(o => doe(40, 24, p => { p.rect(4, 13, 32, 8, '#fff4e4').rect(4, 13, 32, 2, '#fffaf0').rect(4, 19, 32, 2, '#d8c0b0').rect(3, 16, 5, 4, '#f0b890').rect(32, 16, 5, 4, '#f0b890'); const y = 3 - o; p.rect(11, y + 2, 18, 13, '#f2b98e').rect(11, y + 2, 3, 13, '#ffd2a8').rect(27, y + 3, 2, 12, '#cf8a68').rect(10, y, 20, 6, '#7a4a34').rect(12, y - 1, 16, 2, '#a06a48').rect(9, y + 4, 3, 6, '#7a4a34').rect(28, y + 4, 3, 6, '#5c3428'); p.rect(14, y + 9, 4, 1, '#4a2c38').rect(22, y + 9, 4, 1, '#4a2c38').rect(13, y + 11, 3, 2, '#ee8f80').rect(24, y + 11, 3, 2, '#ee8f80').rect(18, y + 12, 4, 1 + o, '#a8505c'); }));
+  // de plank met zeven zakken. Na de nacht staat er nog hooguit een
+  const rij = {}; B.plank = n => rij[n] ||= doe(108, 34, p => { p.rect(2, 24, 104, 4, H1).rect(2, 24, 104, 1, H2).rect(2, 28, 104, 1, H4).rect(8, 28, 4, 5, H3).rect(96, 28, 4, 5, H3); for (let i = 7 - n; i < 7; i++) { const x = 4 + i * 14.6 | 0, h = [15, 14, 12, 14, 19, 17, 13][i]; zak(p, x, 24 - h, 12, h, i + 3); p.rect(x + 3, 24 - h + 7, 6, 1, '#fffdf4').rect(x + 3, 24 - h + 9, 4, 1, '#fffdf4'); } });
+  // opspattend water, in vier stappen
+  B.spat = [0, 1, 2, 3].map(f => doe(40, 34, p => { const h = [8, 22, 26, 12][f]; for (let i = 0; i < 26; i++) { const a = D.hash(i, f, 31), r = D.hash(i, f, 32), x = 20 + (a - .5) * (14 + f * 7), y = 31 - r * h; p.rect(x | 0, y | 0, i % 3 ? 2 : 3, i % 4 ? 2 : 3, i % 3 ? '#9fd8ec' : '#f2ffff'); } if (f < 3) p.rect(12, 28, 16, 3, '#cfeaf4'); }, false));
+  D.v4beeld = B;
+})();

@@ -10,7 +10,7 @@
   const daar = () => RANDEN.includes(S.oord) && !!S.randopen?.[S.oord] && vroeg();
 
   // ---- mag Gloop nu weg? Niet in de nacht, niet in de avond, en niet als er iets loopt waar hij bij hoort
-  const AVOND = /^(w1(vavond|avond|hol)|w2(sjaan|slaap)|w3(raam|wachten)|w4(rust|schaduw|avond|slaap)|v[23]avond)$/, SAMEN = /^(w1(grot|dorp|plein|kring|mee|vuur|haak)|w2(mee|kippen|eieren|kolen|mina|soep|thuis)|w3plek|v[23]ochtend)$/;
+  const AVOND = /^(w1(vavond|avond|hol)|w2(sjaan|slaap)|w3(raam|wachten)|w4(rust|schaduw|avond|slaap)|v[2-9]avond)$/, SAMEN = /^(w1(grot|dorp|plein|kring|mee|vuur|haak)|w2(mee|kippen|eieren|kolen|mina|soep|thuis)|w3plek|v[2-9]ochtend)$/;
   const bezig = () => SAMEN.test(S.stap) || !!S.mee || S.rustig > 0 || !!S.film || !!S.zit || !!D.hoortNu?.() || !!D.werk?.nu?.() || !!D.w1rond?.bezig?.() || !!D.w1hulp?.isfilm?.() || D.doel()?.[4] === 'leeg';
   const waarom = () => S.stap[0] === 'n' ? 'Niet nu. Het is nacht.' : AVOND.test(S.stap) ? 'Morgen weer. Het wordt donker.' : bezig() ? 'Straks. Eerst dit.' : null;
   // net voor de rand blijven staan
@@ -40,9 +40,9 @@
   const aan = R.aan; R.aan = (id, van) => { const r = van === undefined ? aan(id) : aan(id, van); if (S.randopen && vroeg()) { weg(id); /* wie deze dagen in het dorp staat, staat niet ook hier */ if (RANDEN.includes(id)) for (let i = S.mensen.length; i--;) if (S.mensen[i].gebied === id && D.BUREN?.[S.mensen[i].id]) S.mensen.splice(i, 1); } return r; };
   const groet = m => { M.kijk(m, ik.x - m.x, ik.y - m.y); m.wacht = 2.5; m.route = null; M.klank.praat(m.id); M.roep(m, m.gegroet === S.dag ? 'Dag.' : M.groet() + '.', 2.4); m.gegroet = S.dag; return true; };
   // en wat er in het dorp aan de gang is, staat zolang stil en luistert niet naar E
-  for (const n of Object.keys(T)) { if (!/^[wv][1-4]/.test(n) || !T[n] || typeof T[n] !== 'object') continue; const o = T[n], oud = { ...o };
-    o.spreek = m => daar() ? groet(m) : oud.spreek?.(m); o.tik = (...a) => daar() ? undefined : oud.tik?.(...a); o.kansen = (...a) => daar() ? undefined : oud.kansen?.(...a);
-    for (const k of ['voor', 'knop', 'zwijgt']) if (oud[k]) o[k] = (...a) => daar() ? false : oud[k](...a); }
+  for (const n of Object.keys(T)) { if (!/^[wv][1-4]/.test(n) || !T[n] || typeof T[n] !== 'object') continue; const o = T[n], oud = { ...o }, ver = () => daar() && !(n[1] >= '4' && S.oord === 'haven'); // vanaf dag 4 is er ook in de haven werk
+    o.spreek = m => ver() ? groet(m) : oud.spreek?.(m); o.tik = (...a) => daar() ? undefined : oud.tik?.(...a); o.kansen = (...a) => ver() ? undefined : oud.kansen?.(...a);
+    for (const k of ['voor', 'knop', 'zwijgt']) if (oud[k]) o[k] = (...a) => ver() ? false : oud[k](...a); }
 
   // ---- de deuren: aankloppen kan, open gaan ze niet
   // (de namen staan hier los: wie .deuren opvraagt, laat het hele gebied meteen tekenen)
