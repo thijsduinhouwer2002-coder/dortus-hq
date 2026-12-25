@@ -664,3 +664,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 25 dec 22:55 NL X74 klaar: gids Holding hands in Blender (zoekvraag klein, uitleg bij de video). X76 speelt na in Blender en keurt (00:10). Volgende gids: how to pose vroid models in blender. X75 loopt.
 - 25 dec 23:01 NL X75 klaar: vijf Engelse plekken; echte sprong komt van een filmpje van 5 tot 10 s op X (80 Level pikt dat op). Gestart: X77 (keurt inzendingen, 23:45), X78 (Click Together klaar voor Blender Extensions, 23:55; indienen pas na ja van Thijs). X76 speelt gids na.
 - 25 dec 23:14 NL X77 klaar: vijf Engelse inzendingen ja (8, 8, 8, 8, 7,5), planning in prive nieuws.csv: Addon Radar 31 dec 11:00, VTuber Nook 4 jan 17:00, CGDive 7 jan 16:00 (wacht op Thijs), BlenderNation 12 jan 10:00, CGPress 14 jan 15:00 (captcha door Thijs).
+- 25 dec 23:15 NL X79 gestart: filmpje van 6 tot 9 s (zweven, klik, raken) uit de schone cloudopnames, 00:20. X76 en X78 lopen.
