@@ -11,7 +11,8 @@
 // * Stappen die met een n beginnen en in een stuk met D.sprong horen (n3kleed bij D.sprong.n3) gaan na het laden terug naar het begin van dat stuk.
 //   Kan jouw stap wel los geladen worden: D.bewaar.mag('n3kleed', ...). Kan een dagstap dat juist niet: D.bewaar.terug('d6grot', ...).
 (() => {
-  const M = D.motor, { S, ik, hond, wie, w } = M, V = 1, SLEUTEL = 'gloop-bewaring', HERLAAD = 'gloop-herlaad';
+  // bewaring2: de grotere kaart van 25 december. Oude bewaringen hebben plekken van de kleine kaart, die tellen niet meer mee
+  const M = D.motor, { S, ik, hond, wie, w } = M, V = 1, SLEUTEL = 'gloop-bewaring2', HERLAAD = 'gloop-herlaad';
   // dit hoort bij het beeld van dit moment, niet bij het verhaal
   const NIET = new Set('fase pauze rook ballon fx spetter ik mensen hond zwart zwartF wachtOp straks cam camy nep mr hand zit vis drempel stilT zuinig stil snurk wakker kamer oord'.split(' '));
   const NIETMENS = new Set('id beeld route bron hop op f her geleend gebied loopt staat'.split(' '));
