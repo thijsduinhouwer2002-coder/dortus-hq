@@ -363,6 +363,8 @@ def glij(x, y, duur=None):
 
 
 def hertekenen():
+    if not any(a.type == "VIEW_3D" for w in bpy.context.window_manager.windows for a in w.screen.areas):
+        return   # importvenster over het hele scherm: niets te hertekenen
     for a in v3d()[0].screen.areas:
         if a.type == "VIEW_3D":
             a.tag_redraw()

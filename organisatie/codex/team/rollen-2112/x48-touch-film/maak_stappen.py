@@ -60,7 +60,7 @@ def aantal():
 """
 KAAL = "ov=v3d()[1].spaces.active.overlay; ov.show_bones=False; ov.show_extras=False; ov.show_object_origins=False\n"
 a = L().film(False).beeld(.1, **KIJK).py(RIGS + KAAL + BESTAND).film(True).merk("menu").tekst("File", "boven", .4).tekst("Import", "nieuw", .4).muis([400, 455], .25).tekst("glTF 2.0", duur=.4, na=.5)
-a.eis("importvenster open", "bestand_op() is not None", "with hier(): bpy.ops.import_scene.gltf('INVOKE_DEFAULT')", geduld=16).merk("kies", .1).tekst("CharacterA.glb", duur=.5, na=.3).tekst("CharacterB.glb", duur=.4, na=.4, met="shift")
+a.eis("importvenster open", "bestand_op() is not None", "with hier(): bpy.ops.import_scene.gltf('INVOKE_DEFAULT')", geduld=16).merk("kies", .1).tekst("CharacterA.glb", duur=.5, na=.3).klik({"rel": [0, 29]}, .4, .4, met="shift")
 a.eis("beide bestanden gekozen", "aantal()==2", "with venster(): bpy.ops.file.select_all(action='SELECT')", esc=False)
 a.d("zeker", op=dict(tekst="Import glTF 2.0", welke=-1), duur=.5, rust=.3, na=.05, label="Import glTF 2.0", waar="len(rigs())==2", nog=["klik", "toets:Return", "with venster(): bpy.ops.file.execute()"])
 a.eis("twee figuren binnen", "len(rigs())==2", "for o in list(bpy.data.objects): bpy.data.objects.remove(o)\nfor n in 'AB': bpy.ops.import_scene.gltf(filepath='%s/Character'+n+'.glb')" % DUO, geduld=60).py("belicht()").merk("opzij", .3)
