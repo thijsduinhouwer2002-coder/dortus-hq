@@ -149,7 +149,7 @@ if G["kruimels"]: a.merk("omkeer").toets("ctrl+i", 1.0).eis("alleen kruimels gek
 if G["kruimels"]: a.film(False).py("" if G.get("kruimel_te_zien") else "v3d()[1].spaces.active.shading.show_xray=True").beeld(.05, midden=KR, afstand=HMM * .08).film(True).merk("weg", .9).toets("x", .8).klik("Vertices", "nieuw", na=1.0).eis("kruimels weg", f"len(bpy.context.object.data.vertices)>0 and {SEL}==0", "with hier(): bpy.ops.mesh.delete(type='VERT')", geduld=20)
 a.film(False).py("v3d()[1].spaces.active.shading.show_xray=False").beeld(.05, **HALF).film(True).merk("glad", .3).tab("OBJECT", .8).meet("punten_over", "len(bpy.context.object.data.vertices)")
 GL = "next((m for m in bpy.context.object.modifiers if m.type=='SMOOTH'),None)"
-a.eig("MODIFIER", "Modifiers").klik("Add Modifier", "eigenschappen", na=.6).klik("Deform", "nieuw", na=.5).klik("Smooth", "nieuw", na=.8)
+a.eig("MODIFIER", "Modifiers").klik("Add Modifier", "eigenschappen", na=.6).klik("Deform", "nieuw", na=.5).klik("Smooth", "nieuw", na=.8, precies=True, boven=["Smooth Corrective", "Smooth Laplacian"])
 a.eis("Smooth erop", GL + " is not None", "bpy.context.object.modifiers.new('Smooth','SMOOTH')").veld("Repeat", "10", "Repeat 10", f"{GL}.iterations==10", f"{GL}.iterations=10").wacht(1.2).uit("A8", licht="SOLID", lussen=2, **MM)
 
 # ---------- A9: controle en STL ----------

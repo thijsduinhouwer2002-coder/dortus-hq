@@ -2,7 +2,7 @@
   blender -b --factory-startup --python-exit-code 1 --python touchset.py -- <houding> <G.glb> <D.glb> <houdingenmap> <uitmap> <proef|proef2|groot> [keus] [schaal] [samples]
 houding: een naam uit plan.HOUDING. proef: elk beeld met drie achtergronden en twee uitsneden, klein. proef2: alleen de sfeerbeelden, met beide belichtingen. groot: een keer, in de keus uit plan.KEUS.
 De add-on koos de houding (houdingen/*.json, draai van X40). Van ons: licht, achtergrond, en op sfeerbeelden de glimlach, de draai van de hoofden en de blik. zweven = tweede figuur 7,5 cm opzij, nagemaakt."""
-import bpy, json, math, os, sys, time
+import bpy, json, math, os, struct, sys, time
 from mathutils import Matrix, Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import plan
 A = sys.argv[sys.argv.index("--") + 1:]; HOU, GG, DD, MAP, UIT, SOORT = A[:6]; KEUS = A[6] if len(A) > 6 else ""; GROOT = SOORT == "groot"
@@ -10,14 +10,27 @@ if SOORT not in plan.HOUDINGEN or HOU not in plan.HOUDING: sys.exit("onbekend: "
 SCHAAL = float(A[7]) if len(A) > 7 else {"groot": 1.5, "proef2": .75, "proef": .4}[SOORT]; SMP = int(A[8]) if len(A) > 8 else {"groot": 192, "proef2": 64, "proef": 24}[SOORT]; plan.keus(KEUS); T0 = time.time()
 os.makedirs(UIT, exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
 J = json.load(open(f"{MAP}/{plan.HOUDING[HOU]}.json")); VOLG = [n[0] for n in J["paar"].split("+")]; R, GEZICHT, GLANS = [], [], []
+
+
+def standen(pad):
+    """Namen van de gezichtsstanden uit het bestand. VRoid zet ze bij de primitive, Blender leest ze alleen bij de mesh en noemt ze target_0, target_1 en verder."""
+    with open(pad, "rb") as f: k = f.read(20); j = json.loads(f.read(struct.unpack("<I", k[12:16])[0]))
+    return next(p["extras"]["targetNames"] for m in j["meshes"] for p in m["primitives"] if p.get("targets"))
+
+
 for w in VOLG:
     oud = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=os.path.abspath({"G": GG, "D": DD}[w])); nieuw = [o for o in bpy.data.objects if o not in oud]
     r = next(o for o in nieuw if o.type == "ARMATURE"); r.name = w; R.append(r)
     for o in nieuw:
         if o.type == "MESH" and not o.find_armature(): bpy.data.objects.remove(o)                # botvormpjes van de invoer
-        elif o.type == "MESH" and o.data.shape_keys: GEZICHT += [q for q in o.data.shape_keys.key_blocks if "Fcl_" in q.name]
+        elif o.type == "MESH" and o.data.shape_keys:
+            N = standen({"G": GG, "D": DD}[w])
+            for q in o.data.shape_keys.key_blocks:
+                if q.name.startswith("target_"): q.name = N[int(q.name.split("_")[1].split(".")[0])]
+                if "Fcl_" in q.name: GEZICHT.append(q)
+            print("[set] gezicht", w, o.name, len(o.data.shape_keys.key_blocks) - 1, "standen", flush=True)
 for q in plan.LACH:
-    if sum(g.name.endswith("Fcl_" + q) for g in GEZICHT) < 2: sys.exit("FOUT: gezichtsstand " + q + " niet bij allebei gevonden")
+    if sum(g.name.endswith("Fcl_" + q) for g in GEZICHT) < 2: sys.exit("FOUT: gezichtsstand " + q + " niet bij allebei gevonden; wel: " + ", ".join(k.name for o in bpy.data.objects if o.type == "MESH" and o.data.shape_keys for k in o.data.shape_keys.key_blocks)[:1500])
 mat = lambda m: Matrix([m[i:i + 4] for i in range(0, 16, 4)]); P = lambda r, b: r.matrix_world @ r.pose.bones["J_Bip_" + b].head
 
 
@@ -77,7 +90,7 @@ cam = bpy.data.cameras.new("cam"); CAM = bpy.data.objects.new("cam", cam); sc.co
 r = sc.render; r.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = SMP; sc.cycles.use_adaptive_sampling = True; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 5; sc.cycles.transparent_max_bounces = 24
 sc.view_settings.view_transform = "Standard"; r.image_settings.file_format = "JPEG"; r.image_settings.quality = 97 if GROOT else 92; r.resolution_percentage = 100
 gedaan = 0
-for naam in plan.beelden(HOU):
+for naam in plan.beelden(HOU, SOORT):
     b = plan.BEELD[naam]; OP, hand, gez = zet(b); DECOR.matrix_world = OP; bpy.context.view_layer.update()
     for taak in plan.taken(naam, SOORT, KEUS):
         a, u, lk = taak; k, l, f = plan.ACHTER[a], plan.LICHT[lk], b[u]; DB.inputs["Base Color"].default_value = (*k["doek"], 1); GLOED.data.color = k["gloed"]; GLOED.data.energy = l["gloed"]; BG.inputs[0].default_value = (*k["vul"], 1); BG.inputs[1].default_value = l["wereld"]
@@ -87,5 +100,7 @@ for naam in plan.beelden(HOU):
         cam.dof.use_dof = True; cam.dof.aperture_fstop = 16 if f["hm"] < .5 else 5.6; cam.dof.focus_distance = (OP @ hand - plek).length
         r.resolution_x, r.resolution_y = (round(q * SCHAAL) for q in b["px"]); r.filepath = os.path.abspath(f"{UIT}/{plan.bestand(naam, SOORT, taak)}"); t = time.time(); bpy.ops.render.render(write_still=True)
         if not os.path.getsize(r.filepath): sys.exit("FOUT: leeg beeld " + r.filepath)
-        gedaan += 1; print("[set] KLAAR", os.path.basename(r.filepath), r.resolution_x, r.resolution_y, f"{time.time() - t:.0f} s", flush=True)
+        gedaan += 1; STOP = gedaan >= int(os.environ.get("MAXBEELD", 999)); print("[set] KLAAR", os.path.basename(r.filepath), r.resolution_x, r.resolution_y, f"{time.time() - t:.0f} s", flush=True)
+        if STOP: break                                                                              # MAXBEELD=1: alleen om te toetsen
+    if STOP: break
 print("[set] ALLES", HOU, gedaan, "beelden", f"{time.time() - T0:.0f} s", flush=True)

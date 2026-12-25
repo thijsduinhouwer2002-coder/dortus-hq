@@ -1,7 +1,7 @@
 name: "Beeldset Click Together bekijken (X46)"
 
 # CONCEPT van X46, 25 dec 2026. Zelfde weg als x31-kijk.yml: zet de beelden uit een run van x46-touch-set.yml op de tak schermen, map touch-set/.
-# Schrijft alleen daar. Geen geheimen, geen release, niets naar buiten buiten deze repo.
+# Is de render gestopt, dan komen de foutregels en logs in touch-set/fout/. Schrijft alleen daar. Geen geheimen, geen release, niets naar buiten buiten deze repo.
 on:
   workflow_dispatch:
     inputs:
@@ -29,14 +29,28 @@ jobs:
         run: |
           [[ "$RUN" =~ ^[0-9]{6,20}$ ]] || { echo "FOUT: geen runnummer"; exit 1; }
       - uses: actions/download-artifact@v4
+        id: set
+        continue-on-error: true
         with: {name: touch-set, path: /tmp/klaar, run-id: "${{ inputs.run }}", github-token: "${{ github.token }}"}
+      - name: Geen touch-set? Dan de renderlogs ophalen
+        if: steps.set.outcome != 'success'
+        uses: actions/download-artifact@v4
+        with: {pattern: "render-*", path: /tmp/render, merge-multiple: true, run-id: "${{ inputs.run }}", github-token: "${{ github.token }}"}
       - name: Op de tak schermen zetten
         env:
           TOKEN: ${{ github.token }}
           RUN: ${{ inputs.run }}
+          GELUKT: ${{ steps.set.outcome }}
         run: |
-          D=/tmp/klaar; [ -n "$(find $D -name '*.jpg' | head -1)" ] || { echo "FOUT: geen beelden in run $RUN"; exit 1; }
-          SOORT="$(tr -cd 'a-z0-9' < $D/soort.txt)"; case "$SOORT" in proef|proef2|groot) ;; *) echo "FOUT: onbekende soort"; exit 1;; esac
+          D=/tmp/klaar; mkdir -p $D
+          if [ "$GELUKT" = success ]; then
+            [ -n "$(find $D -name '*.jpg' | head -1)" ] || { echo "FOUT: geen beelden in run $RUN"; exit 1; }
+            SOORT="$(tr -cd 'a-z0-9' < $D/soort.txt)"; case "$SOORT" in proef|proef2|groot) ;; *) echo "FOUT: onbekende soort"; exit 1;; esac
+          else   # de render is gestopt: alleen de foutregels en de logs, in map touch-set/fout/
+            SOORT=fout; rm -rf $D; mkdir -p $D; cp /tmp/render/fout-*.txt /tmp/render/log-*.txt $D/ 2>/dev/null || true
+            [ -n "$(ls $D)" ] || { echo "FOUT: run $RUN heeft geen beelden en geen logs"; exit 1; }
+            head -c 6000 $D/fout-*.txt 2>/dev/null || true
+          fi
           echo "run $RUN, $(date -u +%FT%TZ)" > $D/RUN.txt; find $D -type f | sort
           URL="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git config --global user.name "github-actions[bot]"

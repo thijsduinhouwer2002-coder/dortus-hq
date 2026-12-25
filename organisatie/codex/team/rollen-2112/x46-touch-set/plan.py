@@ -8,10 +8,10 @@ ACHTER = {
     "lucht": dict(doek=(.150, .280, .400), gloed=(1., .93, .82), vul=(1., .93, .86)),
     "salie": dict(doek=(.130, .190, .140), gloed=(1., .92, .74), vul=(1., .92, .82)),
 }
-# Lampen in watt, zelfde plekken als eerst. De proef van 25 dec (125, 26, 95, wereld .42) gaf dichtgelopen wit; dit is ongeveer de helft. Nagerekend met voorkijk.py: niets van het figuur boven 250.
+# Lampen in watt, zelfde plekken als eerst. De proef van 25 dec (125, 26, 95, wereld .42) gaf dichtgelopen wit; dit is ongeveer de helft. Gemeten in Blender op klein formaat: hooguit 1% van het figuur boven 250.
 # eigen = zelflicht van stof en huid. gezicht = klein lampje aan de camerakant voor het gezicht rechts.
 LICHT = {
-    "helder": dict(zon=68, vul=17.5, rand=33, hand=.65, gezicht=1.8, wereld=.24, stof=.033, huid=.077, gloed=130),
+    "helder": dict(zon=73.5, vul=19, rand=35.5, hand=.7, gezicht=1.95, wereld=.26, stof=.036, huid=.083, gloed=135),
     "rustig": dict(zon=54, vul=14, rand=26, hand=.5, gezicht=1.4, wereld=.19, stof=.025, huid=.06, gloed=125),
 }
 UITSNEDE = ("wijd", "dicht")

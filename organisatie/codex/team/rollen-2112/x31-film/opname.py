@@ -226,7 +226,7 @@ def schoon(s):
     return re.sub(r"[^a-z0-9]", "", s.lower())
 
 
-def vind(regels, tekst, vooraan=True):
+def vind(regels, tekst, vooraan=True, precies=False):
     """vooraan: een regel die met de tekst begint gaat voor. "Vertices" is dan niet "Dissolve Vertices", ook niet als de eerste iets slechter leesbaar is."""
     from difflib import SequenceMatcher
     doel = [schoon(w) for w in tekst.split() if schoon(w)]
@@ -241,6 +241,12 @@ def vind(regels, tekst, vooraan=True):
                 x0, y0 = min(w[1] for w in ws), min(w[2] for w in ws)
                 x1, y1 = max(w[1] + w[3] for w in ws), max(w[2] + w[4] for w in ws)
                 extra = vooraan and any(len(re.sub("[^A-Za-z]", "", w[0])) > 2 for w in r[i + len(doel):])     # "Scale to Deltas" is niet "Scale"
+                if precies:   # alleen deze woorden: "Smooth" is niet "Smooth Laplacian". Een woord ver weg op dezelfde hoogte hoort bij een ander menu.
+                    dicht = lambda a, c: 0 <= c[1] - (a[1] + a[3]) < 1.6 * max(a[4], c[4])
+                    if (i and dicht(r[i - 1], r[i])) or (i + len(doel) < len(r) and dicht(ws[-1], r[i + len(doel)])):
+                        continue
+                    uit.append((round(sum(s) / len(s), 2), [x0, y0, x1 - x0, y1 - y0]))
+                    continue
                 uit.append((round(sum(s) / len(s) - (0.3 if vooraan and i else 0.25 if extra else 0), 2), [x0, y0, x1 - x0, y1 - y0]))
     if not uit:
         return []
@@ -262,7 +268,14 @@ def zoek_tekst(d):
         if staand:   # tekst loopt van boven naar onder: kwartslag linksom
             a = np.rot90(a, 1)
         regels = lees(a, *((2, 165), (2, None), (3, 150), (3, None))[poging % 4])
-        q = vind(regels, d.get("tab") or d["tekst"], d.get("kies") != "rechts")
+        q = vind(regels, d.get("tab") or d["tekst"], d.get("kies") != "rechts", d.get("precies", False))
+        if not q and d.get("boven") and poging >= 3:   # niet leesbaar: een regel boven een buur die wel te lezen is; de tweede buur geeft de regelhoogte
+            een, twee = (vind(regels, n, True, True) for n in d["boven"])
+            if een and twee:
+                (x, y, br, h), stap = een[0], twee[0][1] - een[0][1]
+                if 10 < stap < 80:
+                    log("plek", d["tekst"], "afgeleid uit", d["boven"])
+                    q = [[x, y - stap, max(20, br // 2), h]]
         if q:
             x, y, b, h = max(q, key=lambda r: r[0]) if d.get("kies") == "rechts" else q[min(d.get("welke", 0), len(q) - 1)]
             if staand:

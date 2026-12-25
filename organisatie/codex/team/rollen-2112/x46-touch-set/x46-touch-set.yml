@@ -95,7 +95,8 @@ jobs:
           mkdir -p /tmp/uit; C=0; LOG="/tmp/uit/log-$HOUDING.txt"
           timeout 4200 /tmp/blender/blender -b --factory-startup --python-exit-code 1 --python "$MAP/touchset.py" -- "$HOUDING" /tmp/figuren/G.glb /tmp/figuren/D.glb "$MAP/houdingen" /tmp/uit "$SOORT" "$KEUS" > "$LOG" 2>&1 || C=$?
           grep "\[set\]" "$LOG" || true
-          [ "$C" = 0 ] && grep -q "\[set\] ALLES" "$LOG" || { echo "== laatste 40 regels van het log"; tail -40 "$LOG"; echo "FOUT: render stopte met code $C"; exit 1; }
+          [ "$C" = 0 ] && grep -q "\[set\] ALLES" "$LOG" || {
+            { echo "FOUT: $HOUDING, $SOORT, render stopte met code $C"; echo "== laatste 40 regels van het log"; tail -40 "$LOG"; } | tee "/tmp/uit/fout-$HOUDING.txt"; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "render-${{ matrix.houding }}", path: /tmp/uit/, retention-days: 14, compression-level: 1}
