@@ -1,0 +1,62 @@
+# gemaakt: 2026-12-25T18:15:22Z
+# workflow: Film VRM naar STL (X31) (.github/workflows/x31-film.yml)
+# run: 51826308032 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51826308032
+# commit: adb892db tak main gestart door workflow_dispatch
+# mislukte stappen: montage: Film
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== montage / Film (laatste 53 van 53 regels) =====
+##[group]Run set -o pipefail
+set -o pipefail
+ok=0; N=vrm-naar-stl; C=""
+python3 $MAP/maak_film.py /tmp/beelden /tmp/film.json || { ok=1; C=--concept; }
+[ -n "$C" ] || python3 $MAP/montage.py /tmp/film.json /tmp/klaar/contactblad.png --proef alles --werk /tmp/werk || { ok=1; C=--concept; }
+if [ -n "$C" ]; then   # iets ontbreekt of klopt niet: toch een kijkversie maken, met een duidelijke naam
+  N=CONCEPT-niet-plaatsen; python3 $MAP/maak_film.py /tmp/beelden /tmp/film.json --concept
+  python3 $MAP/montage.py /tmp/film.json /tmp/klaar/contactblad.png --proef alles --werk /tmp/werk --concept
+fi
+python3 $MAP/montage.py /tmp/film.json /tmp/klaar/$N.mp4 --werk /tmp/werk $C || ok=1
+python3 $MAP/miniatuur.py /tmp/beelden/render /tmp/klaar/miniatuur.jpg || ok=1
+cp /tmp/film.json /tmp/beelden/getallen.json /tmp/beelden/joint-check.png /tmp/beelden/render/*.jpg /tmp/klaar/ 2>/dev/null || true
+python3 $MAP/nakijken.py /tmp/beelden /tmp/klaar/$N.mp4 /tmp/film.json | tee /tmp/klaar/nakijken.txt || true
+grep -q "^FOUT" /tmp/klaar/nakijken.txt && ok=1
+python3 organisatie/controle/geluid_check.py /tmp/klaar/$N.mp4 | tee -a /tmp/klaar/nakijken.txt || ok=1
+exit $ok
+shell: /usr/bin/bash -e {0}
+env:
+  MAP: organisatie/codex/team/rollen-2112/x31-film
+  KOKORO_URL: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1
+  KOKORO_ONNX_SHA: [weggehaald: lange hex-reeks]
+  KOKORO_VOICES_SHA: [weggehaald: lange hex-reeks]
+  AVATAR_SHA: [weggehaald: lange hex-reeks]
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+  KERNEN: 4
+##[endgroup]
+14 scenes; 1.737 173 2204 10 61
+2026-12-25 18:09:56.272745946 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+
+  stem haak: 10.99 s, langste stilte 0.53 s, piek 0.63, klanken op hun plek 96%
+  stem waarom: 20.26 s, langste stilte 0.62 s, piek 0.57, klanken op hun plek 92%
+  stem import: 17.22 s, langste stilte 0.62 s, piek 0.71, klanken op hun plek 96%
+  stem pose: 23.73 s, langste stilte 0.51 s, piek 0.60, klanken op hun plek 97%
+  stem vast: 26.97 s, langste stilte 0.53 s, piek 0.68, klanken op hun plek 99%
+  stem maat: 48.57 s, langste stilte 0.62 s, piek 0.71, klanken op hun plek 99%
+  stem gezicht: 19.38 s, langste stilte 0.48 s, piek 0.57, klanken op hun plek 99%
+  stem dikte: 49.35 s, langste stilte 0.60 s, piek 0.79, klanken op hun plek 98%
+  stem dicht: 22.81 s, langste stilte 0.62 s, piek 0.75, klanken op hun plek 98%
+  stem verschil: 28.05 s, langste stilte 0.62 s, piek 0.71, klanken op hun plek 98%
+  stem export: 27.77 s, langste stilte 0.58 s, piek 0.78, klanken op hun plek 98%
+  stem eerlijk: 18.40 s, langste stilte 0.65 s, piek 0.72, klanken op hun plek 94%
+  stem product: 16.30 s, langste stilte 0.62 s, piek 0.50, klanken op hun plek 96%
+  stem slot: 6.51 s, langste stilte 0.45 s, piek 0.62, klanken op hun plek 99%
+let op: scene maat, shot 4: uitsnede [880, 330, 760] wordt 2.5x vergroot en dus zacht; neem groter op
+FOUT: tekst over elkaar rond 241.9 s: bordje en toets
+14 scenes; 1.737 173 2204 10 61
+let op: scene maat, shot 4: uitsnede [880, 330, 760] wordt 2.5x vergroot en dus zacht; neem groter op
+FOUT: tekst over elkaar rond 241.9 s: bordje en toets
+##[error]Process completed with exit code 1.
