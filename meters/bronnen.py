@@ -108,6 +108,8 @@ BRONNEN = {
     "yt-vrm-stl-check-ja": ("YouTube, film VRM naar STL, check-ja (25 dec)", "dortus"),
     "yt-vrm-stl-reactie": ("YouTube, film VRM naar STL, reactie (25 dec)", "dortus"),
     "yt-vrm-stl-reactie-ja": ("YouTube, film VRM naar STL, reactie-ja (25 dec)", "dortus"),
+    "booth-touch": ("BOOTH, gratis Click Together (25 dec)", "dortus"),
+    "booth-touch-avatar": ("BOOTH, gratis Click Together naar avatar (25 dec)", "dortus"),
     "extensions-feedback": ("Blender Extensions beschrijving, regel naar de vraag (plaatsrij 14 dec)", "dortus"),
     # live op itch en BOOTH (curl 21 dec 21:02-21:06 NL), stonden nog niet in de meter (v3-v4-2112.md)
     "itch": ("gedeeld: itch gratis Click Joints (docs #from-rig) en itch STL splitter (tools/split, Gumroad Split Pro)", "dortus"),

@@ -634,3 +634,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 25 dec 19:33 NL X54 klaar: 1 mail voor keuring (8 jan), 2 kanshebbers zonder adres. Meer dan 100 kanalen bekeken, groep is klein.
 - 25 dec 19:34 NL BOOTH-tekst voor 29 dec heeft nu de gemeten Meshy- en Tripo-uitslag (vijf bestanden, nog niet geplaatst). Mails x4302 en x4303 ook bijgewerkt (prive).
 - 25 dec 19:38 NL Bezoekmeting stil sinds 24 dec 18:02 (gevonden door X57): bij elke push van een ander begon het meten opnieuw, tot de tijdslimiet. Hersteld in bronnen.yml en scorebord.yml: een keer meten, alleen opslaan herhalen (nagespeeld in proefrepo). Run gestart.
+- 25 dec 19:44 NL X56 klaar (BOOTH-vermelding Click Together, vijf beelden bekeken: goed). X58 keurt mail x5401, X59 keurt BOOTH-vermelding (20:30). Meting loopt, X57 wacht erop.
