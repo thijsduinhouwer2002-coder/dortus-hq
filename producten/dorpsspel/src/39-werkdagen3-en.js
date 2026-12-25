@@ -32,6 +32,7 @@ Object.assign(D.GESPREK.w1, {
     ['gloop', 'Then I don\'t get it. Can I help clean up?'],
     ['prul', 'Please do. After that, the whole village is meeting here to talk about you.']],
   grot: [['gloop', 'The candle burned out. I wonder whose it was.']],
+  hond: [['gloop', 'Good morning, Bobble.']],
   rond: {
     bol: [
       ['bol', 'Sorry, could you stay over there for now? I\'m still a bit jumpy after last night.'],
@@ -45,9 +46,9 @@ Object.assign(D.GESPREK.w1, {
     kaat: [['kaat', 'There were fourteen pumpkins on this cart. Now there are eleven.'], ['gloop', 'Should I look for the other three? I can carry them in my belly.'], ['kaat', 'Please. The storm blew them all over the village. Just don\'t digest them.']],
     kaatklaar: [
       ['kaat', 'Yep, that\'s all fourteen pumpkins. A bit wet, though.'],
-      ['kaat', 'You fixed my roof and never asked for a thing. That makes it hard to be mad at you.', [
+      ['kaat', 'Who fixed my roof last spring, for free? You did. So how am I supposed to be mad at you?', [
         [`Is ${MI} okay?`, 1, 'She says she\'s fine. But she slept in my bed last night, with her cold feet in my back.', 'kaat.mina'],
-        ['I didn\'t do it.', 1, 'I\'d love to believe you. But I saw you with my own eyes.', 'kaat.niet'],
+        ['I didn\'t do it.', 1, 'Do I want to believe you? Yes. But I saw you with my own eyes.', 'kaat.niet'],
         ['What can I do?', 1, `Just stay away from ${MI} for a bit, until I know what to make of you.`, 'kaat.doen']]]],
     mina: [['mina', 'I\'m not allowed to talk to you. So I\'m talking to my lantern.'], ['gloop', 'Where is it?'], ['mina', 'It blew across the pond, into the reeds. It says it can\'t swim, and that you should come get it.']],
     minaklaar: [
@@ -85,7 +86,7 @@ Object.assign(D.GESPREK.w1, {
       ['I get that you\'re scared.', 1, [['kaat', 'That doesn\'t help me. Who\'s going to pay for all this?']], 'kring.snap'],
       ['I\'m sorry about your things.', 1, [['bol', `You hear that, ${KA}? Does that sound like someone who just wrecked a square?`]], 'kring.erg']]],
     ['gloop', 'Then I have thirty days to find out who did.'],
-    ['truus', 'I\'m the blacksmith, and I need the help. He can work for me until then.'],
+    ['truus', 'He can work for me until then. I\'m the blacksmith. I need help.'],
     ['kaat', `That's easy for you to say, ${TR}. You don't have a child at home.`],
     ['truus', 'Come by the forge later, Gloop. There\'s plenty of work.']]
 });
@@ -101,10 +102,10 @@ D.GESPREK.vrij = {
   truuswaarom2: [['truus', 'So no, I\'m not afraid of you. That\'s why you can work here.']],
   truusklaar: [['gloop', 'What did you see last night, in the square?'], ['truus', 'The lamps went out. Then lightning. I saw a huge back.'], ['gloop', 'Nothing else?'], ['truus', 'Nope. Then it was dark again, and I ran.'],
     ['truus', 'They\'re going to vote on you. What are you going to do about it?', [
-      ['Find out who did it.', 1, 'Then ask people one at a time. When they\'re together, they just repeat each other.', 'smidse.wie'],
-      ['Keep saying good morning.', 1, 'Then start early. By nine, everyone\'s in a bad mood.', 'smidse.groet'],
-      ['Make sure I can stay.', 1, 'Then fix something. People forgive a lot when their roof doesn\'t leak.', 'smidse.blijf']]],
-    ['truus', 'And don\'t knock after ten. I\'ll be asleep, and nothing wakes me up.']],
+      ['Find out who did it.', 1, 'Ask them one by one. Not in a group.', 'smidse.wie'],
+      ['Keep saying good morning.', 1, 'Good. Start early.', 'smidse.groet'],
+      ['Make sure I can stay.', 1, 'Fix a roof. That helps.', 'smidse.blijf']]],
+    ['truus', 'Don\'t knock after ten. I\'m asleep, and nothing wakes me up.']],
   truuskipweet: [['gloop', `${KA} was late for the party, wasn't she?`], ['truus', 'Yes. She still had the padlock from her henhouse in her hand.']],
   truuskip: [['gloop', 'Were you on time for the party last night?'], ['truus', `Yes. ${KA} got there last. She still had the padlock from her henhouse in her hand.`]],
 
@@ -176,7 +177,7 @@ D.ONTKNOPING = {
     slot: [
       ['kaat', 'Yes. I left the henhouse open myself, and they walked right out.'],
       ['kaat', 'And then I blamed you, because that was easier.', [
-        ['It could happen to anyone.', 1, 'Not to me. I check that door three times a day.', 'hok.iedereen'],
+        ['It could happen to anyone.', 1, 'Who checks that door three times a day? I do. And who forgot it? Me.', 'hok.iedereen'],
         ['That wasn\'t fair.', 1, 'No, it wasn\'t. I\'m sorry.', 'hok.eerlijk'],
         ['Thank you for saying so.', 1, 'Don\'t tell anyone. That\'s five people, and I\'ll tell them myself.', 'hok.dank']]],
       ['kaat', 'I was wrong about the chickens. But I really did see you in the square, Gloop.']]
@@ -186,7 +187,7 @@ D.ONTKNOPING = {
 Object.assign(D.PRAAT, {
   truus: ['If you\'re going to stand there, you might as well hold something.', 'Nobody buys nails anymore. They all use your slime.', `${BO} sings when he makes dough. That's when I close my window.`, `${PR} wants a statue. I told him I'm out of iron.`],
   bol: ['I\'m not scared. I just like standing near a door.', 'I haven\'t slept well since the party. You can taste it in the bread.', 'I used to save the broken rolls for you. Now I eat them myself.', `${KA} laughed at my joke today. Or at my hat.`],
-  kaat: ['People keep asking if I\'m angry. I\'m tired. This is just my face.', 'Slugs in my cabbages again. What do I sell if they eat them all?', 'Up at five. Eggs, water, weeds, laundry. And then it\'s only nine.', `${MI} stays by the fence. I sleep badly enough as it is.`],
+  kaat: ['Am I angry? No, I\'m tired. This is just my face.', 'Slugs in my cabbages again. What do I sell if they eat them all?', 'Up at five. Eggs, water, weeds, laundry. And then it\'s only nine.', `${MI} stays by the fence. I sleep badly enough as it is.`],
   mina: ['I\'m not allowed to talk to you. So this isn\'t talking.', 'Our dog buried four bones. I\'ll tell you where for a cookie.', 'Mom checks every night if I\'m asleep. I\'m really good at faking it.', 'Grown-ups whisper so loudly that I can hear everything.'],
   prul: ['A man wants money for a dent in his cart. It\'s from last year.', 'Everyone wants to vote. Nobody wants to put out the chairs.', 'We have everything under control. Have you seen my glasses?', 'Seven years as mayor. I thought I\'d cut more ribbons.'],
   sjaan: ['Have you eaten yet, or do you live on other people\'s pumpkins?', 'Nobody dares to walk home in the dark. Good for business, isn\'t it?', 'You know what they say about you in here? Do you want to know, hon?', `Did you know ${BO} hasn't paid his tab since summer?`]
@@ -212,4 +213,5 @@ D.DOEL.vrij = { groot: ['Find out who was in the square.', '{n} days left.'] };
 // korte zinnen bij de vijf klusjes, zie stijlproef/kort.js
 D.KORT_EN = { bol: 'I can take it from here.', kaat: 'Hang on, I\'m counting the pumpkins again.', mina: 'Shh. I\'m not supposed to talk to you.', sjaan: 'Isn\'t there someone else who needs your help?', prul: 'Not now, I\'m memorizing my speech.' };
 D.NOG_EN = { bol: 'Can you lift that side? I\'ll stay over here.', kaat: n => n === 1 ? 'There\'s one pumpkin still missing.' : `There are ${n === 2 ? 'two' : 'three'} pumpkins still missing.`, mina: 'It\'s across the pond, in the reeds.', sjaan: () => D.w1rond.r().poot ? 'Can you stick that leg on, with your slime?' : 'That leg must still be in the square.', prul: 'Pull on my arm, Gloop.' };
+if (D.LOS?.w1) D.LOS.w1.roet = ['truus', 'Great. Now we\'re both covered in soot.'];
 }
