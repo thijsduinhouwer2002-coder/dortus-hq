@@ -23,3 +23,16 @@ Beoordeel zeven dagen vanaf daadwerkelijke publicatie. Geen publicatie betekent 
 - **Eens:** de proef met een partner die Pro laat zien gaat voor. Die ligt er al: 3DPZ, een groot 3D-printkanaal dat zelf op 25 dec antwoordde. Het antwoord wacht op een ja van Thijs. Meten: publicatie, bezoek via de eigen link, betaalde orders na retouren.
 - **Niet eens:** alle negen inzendingen heroverwegen. Ze zijn klaar en kosten een paar minuten; we meten ze op 8 en 25 jan en stoppen onder de grens.
 - **Nieuw:** bij elke volgende inzending staat in een zin waarom dat publiek Pro nodig heeft. En uitzoeken welke bron en toepassing bij de 13 betaalde orders horen.
+
+## Waar de 13 betaalde orders vandaan kwamen (GEZIEN in organisatie/meten, 26 dec 00:12 NL)
+| Bron | Orders | Welke |
+|---|---|---|
+| Partnerlink op Superhive | **3** | Pro 26 nov, 2 dec, 10 dec |
+| Superhive zelf, geen partner | 2 | Pro 13 en 24 dec |
+| dortus.com | 2 | Click Cuts 13 en 16 dec, beide op een dag met bezoek uit de lange film |
+| Gumroad direct, bron onbekend | 2 | Pro 22 nov en 10 dec |
+| Ons Gumroad-profiel | 2 | Pro 3 dec (code) en 16 dec |
+| Persoonlijk contact (code na hulp op eigen model) | 1 | Studio 12 dec, de grootste |
+| BOOTH, bron onbekend | 1 | Pro 19 dec |
+
+**Conclusie:** partners zijn de grootste bekende bron (3 van 13, kleine aantallen). Van dortus.com kwam nog geen order voor Pro. Dat steunt de partnerroute: zeven Superhive-partners zijn op 25 dec uitgenodigd, 3DPZ wacht op een ja. Eerste meting 29 dec en 5 jan in Affiliate Details.

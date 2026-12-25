@@ -675,3 +675,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 26 dec 00:02 NL Clip run 2 (51860294170) bekeken en geplaatst: site EN en JA, Gumroad plek 2. Posts voor X klaar, wacht op account van Thijs. Codex-sparren mag vanaf vandaag weer (ronde 48).
 - 26 dec 00:03 NL Gestart: X81 (korte clip Click Joints Pro, 01:15), X82 (gids VRoid-model een houding geven, met naspelen, 01:20). Vrij geheugen 2,9 GB.
 - 26 dec 00:06 NL Codex-sparren weer aan, ronde 48 (spar-uur-0006.md): gratis bereik is nog geen betaalde vraag; proef met partner die Pro toont gaat voor (3DPZ, wacht op Thijs). Geen nieuwe gratis producten of filmvoorraad deze week.
+- 26 dec 00:11 NL Bron van de 13 betaalde orders uitgezocht: 3 via een partnerlink op Superhive (grootste bekende bron), 0 Pro-orders via dortus.com. Partners krijgen voorrang. Vrij geheugen 0,8 GB: geen nieuwe agents.
