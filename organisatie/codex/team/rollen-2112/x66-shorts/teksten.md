@@ -1,14 +1,16 @@
-# X66 · Drie Shorts uit de film VRM naar STL · vr 25 dec 2026 · CONCEPT, niets geplaatst
+# X66 en X71 · Vier Shorts uit de films VRM naar STL en Hold Hands · vr 25 dec 2026 · CONCEPT, niets geplaatst
 
-Films: `C:/Users/thijs/dortus-lokaal/films-2512/`: `short-2-v2.mp4` en `short-3-v2.mp4` (goedgekeurd door X68); `short-1.mp4` is afgewezen en wacht op een nieuw begin en eind (1080x1920, geen muziek, geen merknaam). Contactbladen: `blad-1.jpg` tot `blad-3.jpg` in deze map (elke halve seconde). Opnieuw maken: `python stem.py <werkmap>` en `python maak.py <werkmap> <lange film>`.
+Films: `C:/Users/thijs/dortus-lokaal/films-2512/`: `short-2-v2.mp4` en `short-3-v2.mp4` (goedgekeurd door X68); `short-1-v2.mp4` en `short-4.mp4` (X71) moeten nog gekeurd worden; `short-1.mp4` is afgewezen (1080x1920, geen muziek, geen merknaam). Contactbladen: `blad-1.jpg` tot `blad-3.jpg` in deze map (elke halve seconde). Van X71: `blad-1-v2.jpg` en `blad-4.jpg`; opnieuw maken met `python x71.py stem <werkmap>` en `python x71.py maak <werkmap> 1 4`. Short 2 en 3 opnieuw maken: `python stem.py <werkmap>` en `python maak.py <werkmap> <lange film>`.
 
-**Bij alle drie:** gerelateerde video = de lange film "VRM to STL: Make Your VRoid Avatar 3D Printable in Blender (Free)" (nummer volgt, dus eerst de lange film openbaar). Niet voor kinderen. Links onder een Short zijn niet klikbaar; de gerelateerde video is de echte route. Gewijzigde inhoud: computerstem, antwoord aan de hoofdchat.
+**Bij 1, 2 en 3:** gerelateerde video = de lange film "VRM to STL: Make Your VRoid Avatar 3D Printable in Blender (Free)" (nummer volgt, dus eerst de lange film openbaar). Niet voor kinderen. Links onder een Short zijn niet klikbaar; de gerelateerde video is de echte route. Gewijzigde inhoud: computerstem, antwoord aan de hoofdchat.
 **Vóór plaatsen:** de drie bronnen staan in `meters/bronnen.py` (GEZIEN 25 dec, X68). Tekst van 2 en 3 gekeurd door X68, zie `keuring-x68.md`. Voorstel volgorde (GOK): 3, 2, 1, met een dag of twee ertussen.
 
-## Short 1 · jurk (26 s)
+## Short 1 · jurk · `short-1-v2.mp4` (28 s, X71)
 Titel: `Why does my avatar's dress fall apart? (3D print fix)`
 ```
 An avatar's dress is often a flat sheet with no thickness, so it breaks up when you turn the model into one solid mesh. Give it thickness first with the Solidify modifier.
+
+Select the body, press Tab, A, P and pick By Material. Press Tab again and click the dress in the list.
 
 The numbers here: Solidify on Simple, 1.5 mm, for a figure 30 cm tall. At 15 cm, about 1 mm is a good start. Set your scene to millimeters and apply the scale first. Then Object, Convert, Mesh, join with Ctrl+J, and Voxel Remesh at 0.5 mm with Volume off.
 The hair needs thickness too: Simple, 1 mm, Offset 1.
@@ -51,3 +53,21 @@ The figure on the desk is a 3D render, not a photo of a print. An STL has no col
 #vroid #3dprinting #blender
 ```
 Tags: `vroid 3d print, pose vroid in blender, 3d print avatar, t-pose, blender pose mode, vrm to stl, vtuber figure, 3d print character`
+
+## Short 4 · handen zweven · `short-4.mp4` (25 s, X71)
+Gerelateerde video = de lange film "How to Make Two Characters Hold Hands in Blender (VRoid, Free Add-on)" (nieuwe versie, eerst openbaar). Niet voor kinderen. Bron `yt-short-touch-1` staat in `meters/bronnen.py`.
+Titel: `Two characters holding hands in Blender? Check this`
+```
+Posing two characters together? From the front the hands can look fine, while they float or go straight through each other. Hold the middle mouse button and turn around them before you render.
+
+Quick way to get close: click a hand bone in Pose Mode and press the period key on the numpad. The view zooms in and turns around that hand.
+No middle mouse button? Drag the ball with the colored axes at the top right.
+
+The hands that meet at the end were posed by our free add-on, for Blender 4.2 and newer: https://dortus.com/touch/?utm_source=yt-short-touch-1&utm_medium=short&utm_campaign=touch
+
+It doesn't always work. Hugs are hit and miss, an arm around the shoulder failed on these two, a bare elbow can get a sharp fold, and very close up a few finger edges can still cross. It replaces the pose you have, so save your file first.
+
+The floating and crossing hands are recreated in Blender. Images with a colored background are 3D renders. Characters: AvatarSample_D and AvatarSample_G by VRoid Project, listed as CC0 on OpenGameArt.
+#blender #vroid #b3d
+```
+Tags: `blender pose two characters, characters holding hands blender, blender hands clipping, blender fingers clipping, vroid blender pose, blender couple pose, blender pose mode, blender addon free`

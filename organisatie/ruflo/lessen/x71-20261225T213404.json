@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-x71-20261225T213404",
+   "namespace": "dortus",
+   "value": "Short uit lange film: begin met het probleem van dichtbij, zelfde uitsnede voor en na, en leg klik en toets op de woordtijden van whisper; faster-whisper base.en via ffmpeg-pcm als numpy omdat av te oud is",
+   "tags": [
+    "x71"
+   ],
+   "createdAt": 1798234444188,
+   "updatedAt": 1798234444188
+  }
+ ]
+}
