@@ -54,9 +54,9 @@ jobs:
           r = [b for b in json.load(sys.stdin) if b['version'] == '$NUM' and b['release_cycle'] == '$CYC' and b['platform'] == 'linux'
                and b['architecture'] == 'x86_64' and b['file_extension'] == 'xz']
           print(r[0]['url'] if r else '')")
-            [ -n "$U" ] || { echo "FOUT: daily $V niet in de lijst van builder.blender.org"; echo "FOUT: daily $V niet in de lijst van builder.blender.org" >> /tmp/mis.txt; }
+            [ -n "$U" ] || mis "FOUT: daily $V niet in de lijst van builder.blender.org"
             echo "daily: $U"
-            curl -fsSL --retry 3 --retry-delay 10 -o /tmp/blender.tar.xz "$U" || { echo "FOUT: daily $V niet te downloaden"; echo "FOUT: daily $V niet te downloaden" >> /tmp/mis.txt; }
+            curl -fsSL --retry 3 --retry-delay 10 -o /tmp/blender.tar.xz "$U" || mis "FOUT: daily $V niet te downloaden"
             mkdir -p /tmp/blender && tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
             /tmp/blender/blender --version | head -1
             exit 0 ;;
@@ -68,9 +68,12 @@ jobs:
             curl -fsSL --retry 3 --retry-delay 10 -o /tmp/blender.tar.xz "$u" && break
             echo "niet gelukt: $u"; rm -f /tmp/blender.tar.xz
           done
-          [ -s /tmp/blender.tar.xz ] || { echo "FOUT: Blender $V niet te downloaden"; echo "FOUT: Blender $V niet te downloaden" >> /tmp/mis.txt; }
+          [ -s /tmp/blender.tar.xz ] || mis "FOUT: Blender $V niet te downloaden"
           mkdir -p /tmp/blender && tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
           /tmp/blender/blender --version | head -1
+      - name: Hulpje proeftak (fout onthouden, doorgaan)
+        run: |
+          printf '#!/bin/sh\necho "$1"\necho "$1" >> /tmp/mis.txt\n' | sudo tee /usr/local/bin/mis >/dev/null; sudo chmod +x /usr/local/bin/mis
       - name: Add-on inpakken
         run: bash e2e/maak_zip.sh
       - name: Extensie-zip valideren (zoals extensions.blender.org)
@@ -97,20 +100,20 @@ jobs:
             /tmp/blender/blender --gpu-backend opengl /tmp/start.blend --python e2e/schermen.py -- "$PWD/e2e/screenshots/${{ matrix.blender }}" /tmp/click_joints.zip 2>&1 | tee /tmp/schermen.log || true
           ls -la e2e/screenshots/${{ matrix.blender }} || true
           # Rood als het tabblad niet lukte of de plaatjes ontbreken, zodat Daan nooit verkeerde plaatjes krijgt.
-          grep -q "TABBLAD OK" /tmp/schermen.log || { echo "FOUT: tabblad Click Joints niet actief"; echo "FOUT: tabblad Click Joints niet actief" >> /tmp/mis.txt; }
+          grep -q "TABBLAD OK" /tmp/schermen.log || mis "FOUT: tabblad Click Joints niet actief"
           # As langs de kijkrichting vanuit de zijbalk: gewricht geplaatst, as gelijk aan de kijkrichting, delen gesloten.
-          grep -q "KIJK OK" /tmp/schermen.log || { echo "FOUT: as langs de kijkrichting niet goed"; echo "FOUT: as langs de kijkrichting niet goed" >> /tmp/mis.txt; }
+          grep -q "KIJK OK" /tmp/schermen.log || mis "FOUT: as langs de kijkrichting niet goed"
           # Plaatje 7 moet echt een gewricht op het platte lid tonen (controleur ronde l).
-          grep -q "PLAT plaats: .*, 2 delen" /tmp/schermen.log || { echo "FOUT: geen gewricht op het platte lid"; echo "FOUT: geen gewricht op het platte lid" >> /tmp/mis.txt; }
+          grep -q "PLAT plaats: .*, 2 delen" /tmp/schermen.log || mis "FOUT: geen gewricht op het platte lid"
           # Gradenboog (Daan, beoordeling 3): getal gelijk aan het paneel, streepjes, rood voorbij de grens.
-          grep -q "BOOG OK waaier" /tmp/schermen.log || { echo "FOUT: gradenboog binnen de grens niet goed"; echo "FOUT: gradenboog binnen de grens niet goed" >> /tmp/mis.txt; }
-          grep -q "BOOG OK rood" /tmp/schermen.log || { echo "FOUT: gradenboog voorbij de grens niet goed"; echo "FOUT: gradenboog voorbij de grens niet goed" >> /tmp/mis.txt; }
+          grep -q "BOOG OK waaier" /tmp/schermen.log || mis "FOUT: gradenboog binnen de grens niet goed"
+          grep -q "BOOG OK rood" /tmp/schermen.log || mis "FOUT: gradenboog voorbij de grens niet goed"
           # Winkelschermen (lanceerlijst Daan): gradenboog binnen en voorbij de grens, hele venster.
-          grep -q "BOOG OK winkel " /tmp/schermen.log || { echo "FOUT: winkelscherm 8 niet goed"; echo "FOUT: winkelscherm 8 niet goed" >> /tmp/mis.txt; }
-          grep -q "BOOG OK winkel-rood" /tmp/schermen.log || { echo "FOUT: winkelscherm 9 niet goed"; echo "FOUT: winkelscherm 9 niet goed" >> /tmp/mis.txt; }
-          grep -q "BOOG OK winkel-paneel" /tmp/schermen.log || { echo "FOUT: winkelscherm 10 boog niet goed"; echo "FOUT: winkelscherm 10 boog niet goed" >> /tmp/mis.txt; }
-          grep -q "PANEEL OK winkel" /tmp/schermen.log || { echo "FOUT: winkelscherm 10 paneel niet goed"; echo "FOUT: winkelscherm 10 paneel niet goed" >> /tmp/mis.txt; }
-          for f in 1-paneel-x.png 2-gewricht-x.png 5-waaier-x.png 6-rood-x.png 7-plat-x.png 8-winkel-x.png 9-winkel-rood-x.png 10-winkel-paneel-x.png; do [ -s "e2e/screenshots/${{ matrix.blender }}/$f" ] || { echo "FOUT: $f ontbreekt"; echo "FOUT: $f ontbreekt" >> /tmp/mis.txt; }; done
+          grep -q "BOOG OK winkel " /tmp/schermen.log || mis "FOUT: winkelscherm 8 niet goed"
+          grep -q "BOOG OK winkel-rood" /tmp/schermen.log || mis "FOUT: winkelscherm 9 niet goed"
+          grep -q "BOOG OK winkel-paneel" /tmp/schermen.log || mis "FOUT: winkelscherm 10 boog niet goed"
+          grep -q "PANEEL OK winkel" /tmp/schermen.log || mis "FOUT: winkelscherm 10 paneel niet goed"
+          for f in 1-paneel-x.png 2-gewricht-x.png 5-waaier-x.png 6-rood-x.png 7-plat-x.png 8-winkel-x.png 9-winkel-rood-x.png 10-winkel-paneel-x.png; do [ -s "e2e/screenshots/${{ matrix.blender }}/$f" ] || mis "FOUT: $f ontbreekt"; done
       - name: Betaalde build (twee zips uit één bron, weigering naast de gratis)
         # Ontwerp betaald v1.1: na de gratis toetsen, met eigen lege mappen zodat niets de gratis stappen raakt.
         env:
@@ -147,7 +150,7 @@ jobs:
           bash e2e/maak_zip.sh gratis
           bash e2e/maak_zip.sh direct
           python3 -I e2e/toets_direct_zip.py /tmp/click_joints.zip /tmp/click_joints_direct.zip
-          ! unzip -p /tmp/click_joints.zip '*.py' | grep -qiw "pro" || { echo "FOUT: Pro in de extensions-zip"; echo "FOUT: Pro in de extensions-zip" >> /tmp/mis.txt; }
+          ! unzip -p /tmp/click_joints.zip '*.py' | grep -qiw "pro" || mis "FOUT: Pro in de extensions-zip"
           /tmp/blender/blender --command extension validate /tmp/click_joints_direct.zip
           /tmp/blender/blender -b --factory-startup --python e2e/test_direct.py -- /tmp/click_joints_direct.zip
           rm -rf /tmp/cj_direct
@@ -156,7 +159,7 @@ jobs:
           timeout 240 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
             /tmp/blender/blender --gpu-backend opengl /tmp/start_d.blend --python e2e/scherm_direct.py -- "$PWD/e2e/screenshots/${{ matrix.blender }}" /tmp/click_joints_direct.zip 2>&1 | tee /tmp/direct.log || true
           grep "\[cj-scherm\] DIRECT" /tmp/direct.log || true
-          grep -q "DIRECT OK d1-slot" /tmp/direct.log || { echo "FOUT: scherm d1-slot niet goed"; echo "FOUT: scherm d1-slot niet goed" >> /tmp/mis.txt; }
+          grep -q "DIRECT OK d1-slot" /tmp/direct.log || mis "FOUT: scherm d1-slot niet goed"
           V=$(grep '^version' click_joints/blender_manifest.toml | cut -d'"' -f2)
           mkdir -p "/tmp/direct-zip/${{ matrix.blender }}"
           cp /tmp/click_joints_direct.zip "/tmp/direct-zip/${{ matrix.blender }}/click_joints-${V}-direct.zip"
@@ -187,7 +190,7 @@ jobs:
             d="/tmp/cj_lid_$z"
             BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
               /tmp/blender/blender -b --factory-startup --python e2e/toetsen_een_lid.py -- "/tmp/$z.zip" 2>&1 | tee "/tmp/lid_$z.log"
-            grep -q "KLAAR 0 FOUT" "/tmp/lid_$z.log" || { echo "FOUT: een lid ($z)"; echo "FOUT: een lid ($z)" >> /tmp/mis.txt; }
+            grep -q "KLAAR 0 FOUT" "/tmp/lid_$z.log" || mis "FOUT: een lid ($z)"
           done
       - name: Benen aan elkaar (Pro 1.2.31, broek, rok of voetstuk)
         if: always()
@@ -199,7 +202,7 @@ jobs:
           d=/tmp/cj_benen
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python-exit-code 3 --python e2e/toetsen_benen_vast.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/benen.log
-          grep -q "KLAAR 0 FOUT" /tmp/benen.log || { echo "FOUT: benen aan elkaar"; echo "FOUT: benen aan elkaar" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/benen.log || mis "FOUT: benen aan elkaar"
       - name: Tenen blijven bij het lid (0.1.3, issue 306, Human Base Meshes)
         if: always()
         # Knie van een figuur met dicht opeen staande tenen: deel A hield losse teenstukjes. Figuur CC0 van Blender Studio.
@@ -215,7 +218,7 @@ jobs:
               d="/tmp/cj_tenen_$z"
               BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
                 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_tenen.py -- "/tmp/$z.zip" "$b" 2>&1 | tee "/tmp/tenen_$z.log"
-              grep -q "KLAAR 0 FOUT" "/tmp/tenen_$z.log" || { echo "FOUT: tenen ($z)"; echo "FOUT: tenen ($z)" >> /tmp/mis.txt; }
+              grep -q "KLAAR 0 FOUT" "/tmp/tenen_$z.log" || mis "FOUT: tenen ($z)"
             done
           else
             echo "OVERGESLAGEN: Human Base Meshes niet te downloaden"
@@ -241,23 +244,23 @@ jobs:
           d=/tmp/cj_figuur
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_figuur.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/figuur.log
-          grep -q "KLAAR 0 FOUT" /tmp/figuur.log || { echo "FOUT: figuurpresets"; echo "FOUT: figuurpresets" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/figuur.log || mis "FOUT: figuurpresets"
           # Stap 2a: vrije eindstop 30 tot 150 graden (voor Rig to Figure), zelfde lege mappen.
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vrije_stop.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/vrij.log
-          grep -q "KLAAR 0 FOUT" /tmp/vrij.log || { echo "FOUT: vrije eindstop"; echo "FOUT: vrije eindstop" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/vrij.log || mis "FOUT: vrije eindstop"
           # Stap 2b: Figure from rig (knieën uit een kleine rig, eindstop uit Limit Rotation, ander been telt niet).
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/rig.log
-          grep -q "KLAAR 0 FOUT" /tmp/rig.log || { echo "FOUT: figure from rig"; echo "FOUT: figure from rig" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/rig.log || mis "FOUT: figure from rig"
           # #625: rig met de botnamen van MPFB (01-bot is het gewricht, 02 het draaistuk), IK-grens 150 op de knie.
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_mpfb.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/rig_mpfb.log
-          grep -q "KLAAR 0 FOUT" /tmp/rig_mpfb.log || { echo "FOUT: figure from rig MPFB"; echo "FOUT: figure from rig MPFB" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/rig_mpfb.log || mis "FOUT: figure from rig MPFB"
           # Issue 675: figuur van drie meshes op één rig (lichaam, haar, broek): Make watertight en Figure from rig nemen alles mee.
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_delen.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/delen.log
-          grep -q "KLAAR 0 FOUT" /tmp/delen.log || { echo "FOUT: figuur van meer meshes (675)"; echo "FOUT: figuur van meer meshes (675)" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/delen.log || mis "FOUT: figuur van meer meshes (675)"
           # Daan #745 moet 1: echte MPFB-mens (2.0.18, standaardrig) met pak male_casualsuit02 (CC0, e2e/mpfb/): beide
           # knieën op 150 mm, en op 1,7 m geen geheugen vol (voxels begrensd).
           M=/tmp/mpfb-2.0.18.zip
@@ -267,22 +270,22 @@ jobs:
             dm="$(mktemp -d)"
             BLENDER_USER_RESOURCES="$dm" BLENDER_USER_CONFIG="$dm/config" BLENDER_USER_EXTENSIONS="$dm/extensions" \
               /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip "$M" $h 2>&1 | tee /tmp/mpfb_kleren_$h.log
-            grep -q "KLAAR 0 FOUT" /tmp/mpfb_kleren_$h.log || { echo "FOUT: MPFB-mens met pak, $h mm (Daan #745)"; echo "FOUT: MPFB-mens met pak, $h mm (Daan #745)" >> /tmp/mis.txt; }
+            grep -q "KLAAR 0 FOUT" /tmp/mpfb_kleren_$h.log || mis "FOUT: MPFB-mens met pak, $h mm (Daan #745)"
           done
           # Hele figuur met armen: acht gewrichten, kogels uit de romp, kogel aan de komkant alleen de kom (16 nov run 5).
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_armen.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/armen.log
-          grep -q "KLAAR 0 FOUT" /tmp/armen.log || { echo "FOUT: figure from rig met armen"; echo "FOUT: figure from rig met armen" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/armen.log || mis "FOUT: figure from rig met armen"
           # Rig met elk bot omhoog (zoals VRoid na glTF-import, #859): lidas langs de arm, ellebogen naar voren, gesloten.
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_omhoog.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/omhoog.log
-          grep -q "KLAAR 0 FOUT" /tmp/omhoog.log || { echo "FOUT: figure from rig met botten omhoog (VRoid)"; echo "FOUT: figure from rig met botten omhoog (VRoid)" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/omhoog.log || mis "FOUT: figure from rig met botten omhoog (VRoid)"
           # Echte VRoid-avatar AvatarSample_D (CC0), 300 mm, Temperance, zonder haar: beide heupen als scharnier, 9 van 9 (#881).
           curl -fsSL --retry 3 -o /tmp/avatar_d.zip https://opengameart.org/sites/default/files/avatarsample_d_0.zip
           unzip -o -q /tmp/avatar_d.zip -d /tmp/avatar_d
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm 2>&1 | tee /tmp/vroid_heup.log
-          grep -q "KLAAR 0 FOUT" /tmp/vroid_heup.log || { echo "FOUT: heupen op VRoid AvatarSample_D (#881)"; echo "FOUT: heupen op VRoid AvatarSample_D (#881)" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/vroid_heup.log || mis "FOUT: heupen op VRoid AvatarSample_D (#881)"
           # Kopersreis (11 dec, Pro 1.2.24): VRoid zoals de gids het zegt (meters, armature met S, Body, Make watertight).
           # Nek geplaatst (R2) en geen tussenmeldingen "Too close"/"This limb is joined" tijdens Figure from rig (R1).
           # Sinds Pro 1.2.30 op drie maten (Body 300, hele figuur 300 = Body 296,6, Body 280 mm): 300,0 alleen was een gelukstreffer.
@@ -290,34 +293,34 @@ jobs:
           case "${{ matrix.blender }}" in 4.2.*) echo "reis VRoid: niet in 4.2" ;; *)
             BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
               /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm 2>&1 | tee /tmp/reis_vroid.log
-            grep -q "KLAAR 0 FOUT" /tmp/reis_vroid.log || { echo "FOUT: kopersreis VRoid (nek)"; echo "FOUT: kopersreis VRoid (nek)" >> /tmp/mis.txt; }
+            grep -q "KLAAR 0 FOUT" /tmp/reis_vroid.log || mis "FOUT: kopersreis VRoid (nek)"
             if sed -n '/RIG BEGIN/,/RIG EIND/p' /tmp/reis_vroid.log | grep -q "^Warning: \(Too close to another joint\|This limb is joined\)"; then echo "FOUT: tussenmeldingen tijdens Figure from rig"; exit 1; fi
           ;; esac
           # Zelfde avatar MET haar (#900): 9 van 9, geen geheugen vol (eerst gedood bij 5,8 GB in de Exact-UNION).
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             $( [ -x /usr/bin/time ] && echo /usr/bin/time -v ) /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm 2>&1 | tee /tmp/vroid_haar.log
           grep -E "Maximum resident|Elapsed" /tmp/vroid_haar.log || true
-          grep -q "KLAAR 0 FOUT" /tmp/vroid_haar.log || { echo "FOUT: VRoid AvatarSample_D met haar (#900)"; echo "FOUT: VRoid AvatarSample_D met haar (#900)" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/vroid_haar.log || mis "FOUT: VRoid AvatarSample_D met haar (#900)"
           # Beeldjes-modus: avatar met haar in pose wordt één dicht beeldje met voet en magneetgat (Make figurine).
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_beeldje.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm 2>&1 | tee /tmp/beeldje.log
-          grep -q "KLAAR 0 FOUT" /tmp/beeldje.log || { echo "FOUT: beeldjes-modus (Make figurine)"; echo "FOUT: beeldjes-modus (Make figurine)" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/beeldje.log || mis "FOUT: beeldjes-modus (Make figurine)"
           # Knie met de as midden in het lid (Pro 1.2.21, scharnier_vorm.ACHTER_KNIE): minder weg, zelfde bereik, wand >= 0,3 mm.
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_knie_achter.py -- /tmp/click_joints_betaald.zip vroid /tmp/avatar_d/AvatarSample_D.vrm 2>&1 | tee /tmp/knie_achter_vroid.log
-          grep -q "KLAAR 0 FOUT" /tmp/knie_achter_vroid.log || { echo "FOUT: knie met de as in het midden op VRoid AvatarSample_D"; echo "FOUT: knie met de as in het midden op VRoid AvatarSample_D" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/knie_achter_vroid.log || mis "FOUT: knie met de as in het midden op VRoid AvatarSample_D"
           # Jurk zonder dikte met vrije zoom krijgt dikte voor de remesh, halsranden en polsen niet (#1071).
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_zoom.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/zoom.log
-          grep -q "KLAAR 0 FOUT" /tmp/zoom.log || { echo "FOUT: jurkzoom (#1071)"; echo "FOUT: jurkzoom (#1071)" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/zoom.log || mis "FOUT: jurkzoom (#1071)"
           # Dunne kleding (rokpanelen) krijgt dikte in plaats van weg te vallen, zonder pieken; Leave it out haalt weg (R9).
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_dun.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/dun.log
-          grep -q "KLAAR 0 FOUT" /tmp/dun.log || { echo "FOUT: dunne kleding (R9)"; echo "FOUT: dunne kleding (R9)" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/dun.log || mis "FOUT: dunne kleding (R9)"
           # Fit test strip: vijf gewrichten 0.10 tot 0.30 mm met getal, kogel en scharnier, ook in meters.
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_testkaart.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/kaart.log
-          grep -q "KLAAR 0 FOUT" /tmp/kaart.log || { echo "FOUT: fit test strip"; echo "FOUT: fit test strip" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/kaart.log || mis "FOUT: fit test strip"
           # Rigify-metarig staat sinds 25 nov in een eigen stap ná deze (Daan #29 M1): in 4.2.23 stopte de wachter hier
           # en draaide army_man niet.
           # Echte Meshy-figuur army_man (Chris 16 nov 20:00): een knie laat de zool niet als los stuk in B achter.
@@ -325,76 +328,76 @@ jobs:
           mkdir -p /tmp/meshy && (cd /tmp/meshy && python3 -c "from remotezip import RemoteZip; RemoteZip('https://huggingface.co/datasets/tfnn/MESHY.AI_800_GLB_3D-Assets_Categorised_and_Labelled/resolve/main/MESHY_GLB.zip').extract('MESHY_GLB/people/army_man.glb', '.')")
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_meshy_voet.py -- /tmp/click_joints_betaald.zip /tmp/meshy/MESHY_GLB/people/army_man.glb 2>&1 | tee /tmp/voet.log
-          grep -q "KLAAR 0 FOUT" /tmp/voet.log || { echo "FOUT: knie in army_man laat de voet achter"; echo "FOUT: knie in army_man laat de voet achter" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/voet.log || mis "FOUT: knie in army_man laat de voet achter"
           # Echte Meshy-figuren met Mixamo-namen (16 nov run 16): knieën from rig en mirrored, elk deel één stuk,
           # heup die niet past met leesbare reden.
           (cd /tmp/meshy && python3 -c "from remotezip import RemoteZip; z=RemoteZip('https://huggingface.co/datasets/tfnn/MESHY.AI_800_GLB_3D-Assets_Categorised_and_Labelled/resolve/main/MESHY_GLB.zip'); [z.extract(f'MESHY_GLB/people/{n}.glb', '.') for n in ('man_backpack', 'knight_yellow')]")
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_meshy_rig.py -- /tmp/click_joints_betaald.zip /tmp/meshy/MESHY_GLB/people/man_backpack.glb /tmp/meshy/MESHY_GLB/people/knight_yellow.glb 2>&1 | tee /tmp/mrig.log
-          grep -q "KLAAR 0 FOUT" /tmp/mrig.log || { echo "FOUT: figure from rig op Meshy-figuren"; echo "FOUT: figure from rig op Meshy-figuren" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/mrig.log || mis "FOUT: figure from rig op Meshy-figuren"
           # Echte mensfiguur (17 nov run 20): MakeHuman base.obj (CC0 1.0) met Mixamo-rig op de eigen gewrichtspunten,
           # 220 mm: knieën en ellebogen from rig en mirrored met het gemeten bereik, niets kwijt, alle delen één stuk.
           curl -fsSL --retry 3 -o /tmp/mh_base.obj https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/3dobjs/base.obj
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj 2>&1 | tee /tmp/mens.log
-          grep -q "KLAAR 0 FOUT" /tmp/mens.log || { echo "FOUT: figure from rig op de MakeHuman-figuur"; echo "FOUT: figure from rig op de MakeHuman-figuur" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/mens.log || mis "FOUT: figure from rig op de MakeHuman-figuur"
           # Zelfde mens in T-pose (13 dec, R14, Pro-koper: "t-pose didnt detect the bones nearly as well"): rust A, pose T zoals
           # een Mixamo-FBX; schouders en heupen moeten in de T-houding lukken (5.x). Gemeten lokaal: 5.3.0 9, 5.2.5 9, 4.2.23 8.
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_t.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj 2>&1 | tee /tmp/mens_t.log
-          grep -q "KLAAR 0 FOUT" /tmp/mens_t.log || { echo "FOUT: figure from rig op de MakeHuman-figuur in T-pose"; echo "FOUT: figure from rig op de MakeHuman-figuur in T-pose" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/mens_t.log || mis "FOUT: figure from rig op de MakeHuman-figuur in T-pose"
           # MakeHuman-mens van een koper (11 dec, Pro 1.2.22): Check mesh zegt watertight, rust van de rig ligt plat, en een
           # snede die op de fijne mesh een stuk verliest: Figure from rig doet het dan zelf op een dichte kopie.
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions"             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj 2>&1 | tee /tmp/mens_rust.log
-          grep -q "KLAAR 0 FOUT" /tmp/mens_rust.log || { echo "FOUT: figure from rig op een gesloten MakeHuman-mens met platte rust"; echo "FOUT: figure from rig op een gesloten MakeHuman-mens met platte rust" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/mens_rust.log || mis "FOUT: figure from rig op een gesloten MakeHuman-mens met platte rust"
           # Knop Neck met de hand (11 dec, Pro 1.2.23, MakeHuman-koper): geen kogel van een paar mm met alleen Tight.
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_nek_klein.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj 2>&1 | tee /tmp/nek_klein.log
-          grep -q "KLAAR 0 FOUT" /tmp/nek_klein.log || { echo "FOUT: knop Neck plaatst een te kleine kogel met Tight"; echo "FOUT: knop Neck plaatst een te kleine kogel met Tight" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/nek_klein.log || mis "FOUT: knop Neck plaatst een te kleine kogel met Tight"
           # Gebogen elleboog (9 dec, scharnier_buig.py, Pro 1.2.20): Place hinge met View direction en een cursor zonder
           # rotatie op de linkerelleboog (47 graden gebogen in rust, 300 mm): lidas uit de vorm, geplaatst 0-135.
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_buig.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj 2>&1 | tee /tmp/mens_buig.log
-          grep -q "KLAAR 0 FOUT" /tmp/mens_buig.log || { echo "FOUT: Place hinge op de gebogen elleboog van de MakeHuman-figuur"; echo "FOUT: Place hinge op de gebogen elleboog van de MakeHuman-figuur" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/mens_buig.log || mis "FOUT: Place hinge op de gebogen elleboog van de MakeHuman-figuur"
           # Knie met de as midden in het lid (Pro 1.2.21) op de MakeHuman-figuur van 300 mm.
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_knie_achter.py -- /tmp/click_joints_betaald.zip mens /tmp/mh_base.obj 2>&1 | tee /tmp/knie_achter_mens.log
-          grep -q "KLAAR 0 FOUT" /tmp/knie_achter_mens.log || { echo "FOUT: knie met de as in het midden op de MakeHuman-figuur"; echo "FOUT: knie met de as in het midden op de MakeHuman-figuur" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/knie_achter_mens.log || mis "FOUT: knie met de as in het midden op de MakeHuman-figuur"
           # Herkansing (23 nov, Olaf): één snede met "no watertight parts" (in CI 1 slechte rand op de linkerschouder van
           # het studio-figuur, lokaal niet) mag een gewricht niet kosten: de knop neemt dan de volgende plek.
           CJ_HERKANS=1 BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj 2>&1 | tee /tmp/mens_herkans.log
-          grep -q "KLAAR 0 FOUT" /tmp/mens_herkans.log || { echo "FOUT: figure from rig stopt na een snede zonder gesloten delen"; echo "FOUT: figure from rig stopt na een snede zonder gesloten delen" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/mens_herkans.log || mis "FOUT: figure from rig stopt na een snede zonder gesloten delen"
           # Verlies bij kogels (24 nov, keuring Betrouwbaarheid A, M1): een kogelsnede die meer dan 6% van het model verliest
           # wordt teruggedraaid en de knop neemt de volgende plek.
           CJ_HERKANS=3 BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj 2>&1 | tee /tmp/mens_verlies.log
-          grep -q "KLAAR 0 FOUT" /tmp/mens_verlies.log || { echo "FOUT: kogelsnede met te veel verlies niet geweigerd"; echo "FOUT: kogelsnede met te veel verlies niet geweigerd" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/mens_verlies.log || mis "FOUT: kogelsnede met te veel verlies niet geweigerd"
           # More bones (1.2.5, Regisseur 24 nov: op robot en MakeHuman kwam nooit een enkel): beide enkels geplaatst en
           # de knieen houden 0-120 (snijvlakken knie en enkel lopen niet in elkaar).
           CJ_MEER=1 BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj 2>&1 | tee /tmp/mens_meer.log
-          grep -q "KLAAR 0 FOUT" /tmp/mens_meer.log || { echo "FOUT: More bones geeft op de MakeHuman-figuur geen enkels"; echo "FOUT: More bones geeft op de MakeHuman-figuur geen enkels" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/mens_meer.log || mis "FOUT: More bones geeft op de MakeHuman-figuur geen enkels"
           # More bones op de studio-robot (1.2.6, Olaf 24 nov): blokvoet, korte voetbotten; eerst "the cut lost part".
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_robot_meer.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/robot_meer.log
-          grep -q "KLAAR 0 FOUT" /tmp/robot_meer.log || { echo "FOUT: More bones geeft op de studio-robot geen enkels"; echo "FOUT: More bones geeft op de studio-robot geen enkels" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/robot_meer.log || mis "FOUT: More bones geeft op de studio-robot geen enkels"
           # Axis op View direction (1.2.13, #549 Regisseur 29 nov): in een venster sneed Figure from rig langs de kijkrichting.
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_kijk.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/rig_kijk.log
-          grep -q "KLAAR 0 FOUT" /tmp/rig_kijk.log || { echo "FOUT: Figure from rig met Axis View direction geeft geen kogels"; echo "FOUT: Figure from rig met Axis View direction geeft geen kogels" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/rig_kijk.log || mis "FOUT: Figure from rig met Axis View direction geeft geen kogels"
           # Knie precies op het midden (1.2.8, Regisseur 24 nov): de rand van de kniekap gaf Tight, 12 mm hoger niet.
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_knie_midden.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/knie_midden.log
-          grep -q "KLAAR 0 FOUT" /tmp/knie_midden.log || { echo "FOUT: geen scharnier op het midden van de robotknie"; echo "FOUT: geen scharnier op het midden van de robotknie" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/knie_midden.log || mis "FOUT: geen scharnier op het midden van de robotknie"
           # Auto-Rig Pro-namen (17 nov run 25, Lars verhaal 26): zelfde mens en rig, botten als forearm_stretch.l, neck.x.
           CJ_RIG_NAMEN=arp BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj 2>&1 | tee /tmp/mens_arp.log
-          grep -q "KLAAR 0 FOUT" /tmp/mens_arp.log || { echo "FOUT: figure from rig met Auto-Rig Pro-namen"; echo "FOUT: figure from rig met Auto-Rig Pro-namen" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/mens_arp.log || mis "FOUT: figure from rig met Auto-Rig Pro-namen"
           # Zwaairuimte (17 nov run 25): elleboog met rig-stop 115 en 90 haalt 115 en 90 (zonder uitsnede 82 en 55).
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_zwaai.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj 2>&1 | tee /tmp/zwaai.log
-          grep -q "KLAAR 0 FOUT" /tmp/zwaai.log || { echo "FOUT: zwaairuimte van de elleboog"; echo "FOUT: zwaairuimte van de elleboog" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/zwaai.log || mis "FOUT: zwaairuimte van de elleboog"
       - name: Rigify-metarig met geheugengrens (Figure from rig, issue 14)
         if: always()
         run: |
@@ -417,13 +420,13 @@ jobs:
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rigify.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/rigify.log
           sleep 2; piek=$(( $(cat /tmp/rigify_piek.txt 2>/dev/null || echo 0) / 1024 ))
           echo "[geheugen] piek blender bij Rigify: ${piek} MB"
-          grep -q "KLAAR 0 FOUT" /tmp/rigify.log || { echo "FOUT: figure from rig op de Rigify-metarig"; echo "FOUT: figure from rig op de Rigify-metarig" >> /tmp/mis.txt; }
-          [ "$piek" -le 6000 ] || { echo "FOUT: Figure from rig op de Rigify-metarig vraagt ${piek} MB (grens 6000)"; echo "FOUT: Figure from rig op de Rigify-metarig vraagt ${piek} MB (grens 6000)" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/rigify.log || mis "FOUT: figure from rig op de Rigify-metarig"
+          [ "$piek" -le 6000 ] || mis "FOUT: Figure from rig op de Rigify-metarig vraagt ${piek} MB (grens 6000)"
           # Knie met de as midden in het lid (Pro 1.2.21) op de Rigify-metarig: de zwaai-uitsparing ontstaat, delen heel,
           # ellebogen houden de oude as.
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_knie_achter.py -- /tmp/click_joints_betaald.zip rigify 2>&1 | tee /tmp/knie_achter_rigify.log
-          grep -q "KLAAR 0 FOUT" /tmp/knie_achter_rigify.log || { echo "FOUT: knie met de as in het midden op de Rigify-metarig"; echo "FOUT: knie met de as in het midden op de Rigify-metarig" >> /tmp/mis.txt; }
+          grep -q "KLAAR 0 FOUT" /tmp/knie_achter_rigify.log || mis "FOUT: knie met de as in het midden op de Rigify-metarig"
       - name: Schermafbeelding figuurpresets (Pro 1.1, plaatje 15 voor Daan)
         if: always()
         env:
@@ -436,8 +439,8 @@ jobs:
           /tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start_f.blend')"
           timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
             /tmp/blender/blender --gpu-backend opengl /tmp/start_f.blend --python e2e/scherm_figuur.py -- "$PWD/e2e/screenshots/${{ matrix.blender }}" /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/figuur_s.log || true
-          grep -q "FIGUUR OK" /tmp/figuur_s.log || { echo "FOUT: plaatje 15 figuurpresets"; echo "FOUT: plaatje 15 figuurpresets" >> /tmp/mis.txt; }
-          for f in 15-figuur-x.png 15-figuur-paneel.png; do [ -s "e2e/screenshots/${{ matrix.blender }}/$f" ] || { echo "FOUT: $f ontbreekt"; echo "FOUT: $f ontbreekt" >> /tmp/mis.txt; }; done
+          grep -q "FIGUUR OK" /tmp/figuur_s.log || mis "FOUT: plaatje 15 figuurpresets"
+          for f in 15-figuur-x.png 15-figuur-paneel.png; do [ -s "e2e/screenshots/${{ matrix.blender }}/$f" ] || mis "FOUT: $f ontbreekt"; done
       - name: Schermafbeelding Figure from rig (Pro 1.1, plaatje 16 voor Daan, bogen per gewricht en from rig)
         if: always()
         env:
@@ -451,9 +454,9 @@ jobs:
           /tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start_r.blend')"
           timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
             /tmp/blender/blender --gpu-backend opengl /tmp/start_r.blend --python e2e/scherm_rig.py -- "$PWD/e2e/screenshots/${{ matrix.blender }}" /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/rig_s.log || true
-          grep -q "RIG BEELD OK" /tmp/rig_s.log || { echo "FOUT: plaatje 16 Figure from rig"; echo "FOUT: plaatje 16 Figure from rig" >> /tmp/mis.txt; }
-          grep -q "RIG BOVEN OK" /tmp/rig_s.log || { echo "FOUT: plaatje 16a Rig found bovenaan (issue 70)"; echo "FOUT: plaatje 16a Rig found bovenaan (issue 70)" >> /tmp/mis.txt; }
-          for f in 16a-rig-boven-paneel.png 16-figuur-rig-x.png 16-figuur-rig-paneel.png; do [ -s "e2e/screenshots/${{ matrix.blender }}/$f" ] || { echo "FOUT: $f ontbreekt"; echo "FOUT: $f ontbreekt" >> /tmp/mis.txt; }; done
+          grep -q "RIG BEELD OK" /tmp/rig_s.log || mis "FOUT: plaatje 16 Figure from rig"
+          grep -q "RIG BOVEN OK" /tmp/rig_s.log || mis "FOUT: plaatje 16a Rig found bovenaan (issue 70)"
+          for f in 16a-rig-boven-paneel.png 16-figuur-rig-x.png 16-figuur-rig-paneel.png; do [ -s "e2e/screenshots/${{ matrix.blender }}/$f" ] || mis "FOUT: $f ontbreekt"; done
       - name: Schermafbeelding figuur van drie meshes (issue 675, plaatje 30, broek mee gesneden bij de knie)
         if: always()
         env:
@@ -467,8 +470,8 @@ jobs:
           /tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start_d.blend')"
           timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
             /tmp/blender/blender --gpu-backend opengl /tmp/start_d.blend --python e2e/scherm_delen.py -- "$PWD/e2e/screenshots/${{ matrix.blender }}" /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/delen_s.log || true
-          grep -q "DELEN BEELD OK" /tmp/delen_s.log || { echo "FOUT: plaatje 30 figuur van drie meshes"; echo "FOUT: plaatje 30 figuur van drie meshes" >> /tmp/mis.txt; }
-          for f in 30a-delen-voor-paneel.png 30-delen-na-x.png; do [ -s "e2e/screenshots/${{ matrix.blender }}/$f" ] || { echo "FOUT: $f ontbreekt"; echo "FOUT: $f ontbreekt" >> /tmp/mis.txt; }; done
+          grep -q "DELEN BEELD OK" /tmp/delen_s.log || mis "FOUT: plaatje 30 figuur van drie meshes"
+          for f in 30a-delen-voor-paneel.png 30-delen-na-x.png; do [ -s "e2e/screenshots/${{ matrix.blender }}/$f" ] || mis "FOUT: $f ontbreekt"; done
       - name: Schermafbeelding hele figuur (Pro 1.1, plaatje 17 voor Daan, acht gewrichten met bereik)
         if: always()
         env:
@@ -482,8 +485,8 @@ jobs:
           /tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start_a.blend')"
           timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
             /tmp/blender/blender --gpu-backend opengl /tmp/start_a.blend --python e2e/scherm_rig_armen.py -- "$PWD/e2e/screenshots/${{ matrix.blender }}" /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/armen_s.log || true
-          grep -q "ARMEN BEELD OK" /tmp/armen_s.log || { echo "FOUT: plaatje 17 hele figuur"; echo "FOUT: plaatje 17 hele figuur" >> /tmp/mis.txt; }
-          for f in 17-figuur-heel-x.png 17-figuur-heel-paneel.png; do [ -s "e2e/screenshots/${{ matrix.blender }}/$f" ] || { echo "FOUT: $f ontbreekt"; echo "FOUT: $f ontbreekt" >> /tmp/mis.txt; }; done
+          grep -q "ARMEN BEELD OK" /tmp/armen_s.log || mis "FOUT: plaatje 17 hele figuur"
+          for f in 17-figuur-heel-x.png 17-figuur-heel-paneel.png; do [ -s "e2e/screenshots/${{ matrix.blender }}/$f" ] || mis "FOUT: $f ontbreekt"; done
       - name: Schermafbeelding echte mensfiguur (Pro 1.1, plaatje 19, eindbeeld voor Daan)
         if: always()
         env:
@@ -498,8 +501,8 @@ jobs:
           /tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start_m.blend')"
           CJ_MENS_OBJ=/tmp/mh_base.obj timeout 400 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
             /tmp/blender/blender --gpu-backend opengl /tmp/start_m.blend --python e2e/scherm_mens.py -- "$PWD/e2e/screenshots/${{ matrix.blender }}" /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/mens_s.log || true
-          grep -q "MENS BEELD OK" /tmp/mens_s.log || { echo "FOUT: plaatje 19 mensfiguur"; echo "FOUT: plaatje 19 mensfiguur" >> /tmp/mis.txt; }
-          for f in 19-mens-x.png 19-mens-paneel.png; do [ -s "e2e/screenshots/${{ matrix.blender }}/$f" ] || { echo "FOUT: $f ontbreekt"; echo "FOUT: $f ontbreekt" >> /tmp/mis.txt; }; done
+          grep -q "MENS BEELD OK" /tmp/mens_s.log || mis "FOUT: plaatje 19 mensfiguur"
+          for f in 19-mens-x.png 19-mens-paneel.png; do [ -s "e2e/screenshots/${{ matrix.blender }}/$f" ] || mis "FOUT: $f ontbreekt"; done
       - name: Standaardbeeld Labels Selected (mooier overlay, moet 1 keuring 23 nov)
         # Het beeld dat elke koper als eerste ziet: 1 label met naam bij het gekozen gewricht, geen kopregel,
         # niets als niets gekozen is, het hele deel rood voorbij de stop. Beelden niet openbaar (eigen map in /tmp).
@@ -516,8 +519,8 @@ jobs:
           CJ_MENS_OBJ=/tmp/mh_base.obj timeout 500 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
             /tmp/blender/blender --gpu-backend opengl /tmp/start_mooi.blend --python e2e/scherm_mooi.py -- /tmp/mooi_s /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/mooi_s.log || true
           grep "MOOI\|Traceback" /tmp/mooi_s.log | cut -c1-600 || true
-          grep -q "MOOI OK" /tmp/mooi_s.log || { echo "FOUT: beelden Labels Selected"; echo "FOUT: beelden Labels Selected" >> /tmp/mis.txt; }
-          grep -q "MOOI SELECTED OK" /tmp/mooi_s.log || { echo "FOUT: standaardbeeld Labels Selected klopt niet"; echo "FOUT: standaardbeeld Labels Selected klopt niet" >> /tmp/mis.txt; }
+          grep -q "MOOI OK" /tmp/mooi_s.log || mis "FOUT: beelden Labels Selected"
+          grep -q "MOOI SELECTED OK" /tmp/mooi_s.log || mis "FOUT: standaardbeeld Labels Selected klopt niet"
       - name: Plaatje 20 Fit test strip (betaalde zip, Workbench-render, eindbeeld voor Daan)
         if: always()
         env:
@@ -530,8 +533,8 @@ jobs:
           mkdir -p "e2e/screenshots/${{ matrix.blender }}"
           timeout 400 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
             /tmp/blender/blender -b --factory-startup --python e2e/scherm_testkaart.py -- "$PWD/e2e/screenshots/${{ matrix.blender }}" /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/kaart_s.log || true
-          grep -q "KAART BEELD OK" /tmp/kaart_s.log || { echo "FOUT: plaatje 20 fit test strip"; echo "FOUT: plaatje 20 fit test strip" >> /tmp/mis.txt; }
-          for f in 20-testkaart.png 20d-testkaart-getal.png 20h-testkaart-scharnier.png; do [ -s "e2e/screenshots/${{ matrix.blender }}/$f" ] || { echo "FOUT: $f ontbreekt"; echo "FOUT: $f ontbreekt" >> /tmp/mis.txt; }; done
+          grep -q "KAART BEELD OK" /tmp/kaart_s.log || mis "FOUT: plaatje 20 fit test strip"
+          for f in 20-testkaart.png 20d-testkaart-getal.png 20h-testkaart-scharnier.png; do [ -s "e2e/screenshots/${{ matrix.blender }}/$f" ] || mis "FOUT: $f ontbreekt"; done
       - name: Schermafbeeldingen van het scharnier (betaalde zip, plaatjes 11 en 12)
         # Eis 8 van het scharnier: eigen stap en eigen lege mappen, zodat de gratis schermtest gelijk blijft.
         env:
@@ -544,9 +547,9 @@ jobs:
           /tmp/blender/blender -b --python-expr "import bpy; bpy.context.preferences.view.show_splash=False; bpy.ops.wm.save_userpref(); bpy.ops.wm.save_as_mainfile(filepath='/tmp/start_b.blend')"
           timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
             /tmp/blender/blender --gpu-backend opengl /tmp/start_b.blend --python e2e/scherm_scharnier.py -- "$PWD/e2e/screenshots/${{ matrix.blender }}" /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/scharnier.log || true
-          grep -q "SCHARNIER OK pose" /tmp/scharnier.log || { echo "FOUT: plaatje 11 niet goed"; echo "FOUT: plaatje 11 niet goed" >> /tmp/mis.txt; }
-          grep -q "SCHARNIER OK rood" /tmp/scharnier.log || { echo "FOUT: plaatje 12 niet goed"; echo "FOUT: plaatje 12 niet goed" >> /tmp/mis.txt; }
-          for f in 11-scharnier-x.png 12-scharnier-rood-x.png; do [ -s "e2e/screenshots/${{ matrix.blender }}/$f" ] || { echo "FOUT: $f ontbreekt"; echo "FOUT: $f ontbreekt" >> /tmp/mis.txt; }; done
+          grep -q "SCHARNIER OK pose" /tmp/scharnier.log || mis "FOUT: plaatje 11 niet goed"
+          grep -q "SCHARNIER OK rood" /tmp/scharnier.log || mis "FOUT: plaatje 12 niet goed"
+          for f in 11-scharnier-x.png 12-scharnier-rood-x.png; do [ -s "e2e/screenshots/${{ matrix.blender }}/$f" ] || mis "FOUT: $f ontbreekt"; done
       - name: Winkelplaatjes Pro (betaalde zip, houten knie, plaatjes 13 en 14)
         # Daan 10 nov 04:45: echt ding, groene band, eigen achtergrond, geen selectie, rood als vlak. Eigen stap en mappen.
         if: always()
@@ -561,11 +564,11 @@ jobs:
           timeout 300 xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
             /tmp/blender/blender --gpu-backend opengl /tmp/start_p.blend --python e2e/scherm_pro.py -- "$PWD/e2e/screenshots/${{ matrix.blender }}" /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/pro.log || true
           grep "\[cj-scherm\] PRO" /tmp/pro.log || true
-          grep -q "PRO OK schoon" /tmp/pro.log || { echo "FOUT: plaatje 13 schoon niet goed"; echo "FOUT: plaatje 13 schoon niet goed" >> /tmp/mis.txt; }
-          grep -q "PRO OK dicht" /tmp/pro.log || { echo "FOUT: plaatje 13d dichtbij niet goed"; echo "FOUT: plaatje 13d dichtbij niet goed" >> /tmp/mis.txt; }
-          grep -q "PRO OK pose" /tmp/pro.log || { echo "FOUT: plaatje 13 niet goed"; echo "FOUT: plaatje 13 niet goed" >> /tmp/mis.txt; }
-          grep -q "PRO OK rood" /tmp/pro.log || { echo "FOUT: plaatje 14 niet goed"; echo "FOUT: plaatje 14 niet goed" >> /tmp/mis.txt; }
-          for f in 13-pro-knie-schoon-x.png 13-pro-knie-x.png 14-pro-knie-rood-x.png pro-knie.json; do [ -s "e2e/screenshots/${{ matrix.blender }}/$f" ] || { echo "FOUT: $f ontbreekt"; echo "FOUT: $f ontbreekt" >> /tmp/mis.txt; }; done
+          grep -q "PRO OK schoon" /tmp/pro.log || mis "FOUT: plaatje 13 schoon niet goed"
+          grep -q "PRO OK dicht" /tmp/pro.log || mis "FOUT: plaatje 13d dichtbij niet goed"
+          grep -q "PRO OK pose" /tmp/pro.log || mis "FOUT: plaatje 13 niet goed"
+          grep -q "PRO OK rood" /tmp/pro.log || mis "FOUT: plaatje 14 niet goed"
+          for f in 13-pro-knie-schoon-x.png 13-pro-knie-x.png 14-pro-knie-rood-x.png pro-knie.json; do [ -s "e2e/screenshots/${{ matrix.blender }}/$f" ] || mis "FOUT: $f ontbreekt"; done
       # Beeldvergelijking (roestronde R4): elk plaatje naast dat van de vorige geslaagde run. Nooit rood.
       # Blender tekent zonder ruis (0 px verschil over 6 runs, zoeker E), dus een lage grens.
       - name: Beeldvergelijking met de vorige geslaagde run
