@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-X11-20261225T101343",
+   "namespace": "dortus",
+   "value": "Japanse partnermails keuren: kijk op de contactpagina naar 営業目的 (weigert verkoop), in wedstrijdregels naar 生成AI, en in recente artikelen of iemand zich stoort aan tekst zonder echte print; bij VRM-projecten kan iedereen zelf aanmelden",
+   "tags": [
+    "X11"
+   ],
+   "createdAt": 1798193624083,
+   "updatedAt": 1798193624083
+  }
+ ]
+}
