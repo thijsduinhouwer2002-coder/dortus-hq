@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-X8-20261225T092911",
+   "namespace": "dortus",
+   "value": "Tips aan redacties keuren: lees de hele contactpagina (Rocket News 24 heeft een apart persadres voor eigen nieuwe diensten), grep de uitgever ook op andere adressen (Tom's Hardware kreeg 28 nov al een tip), en toets het land aan de mailregels: VK blijft uit, ook als een redactie zelf om tips vraagt",
+   "tags": [
+    "X8"
+   ],
+   "createdAt": 1798190952316,
+   "updatedAt": 1798190952316
+  }
+ ]
+}
