@@ -126,6 +126,11 @@ BRONNEN = {
     "cgbox": ("CGbox, tip Click Together (28 dec)", "dortus"),
     "modelinghappy": ("MODELING HAPPY, tip (dec)", "dortus"),
     "freesoft100": ("Freesoft 100, inzending Click Together (dec)", "dortus"),
+    "addonradar-touch": ("Addon Radar, Click Together (dec)", "dortus"),
+    "vtubernook-touch": ("VTuber Nook, Click Together (jan)", "dortus"),
+    "cgdive-touch": ("CGDive Add-on Directory, Click Together (jan)", "dortus"),
+    "bn-touch": ("BlenderNation, Click Together (jan)", "dortus"),
+    "cgpress-touch": ("CGPress, Click Together (jan)", "dortus"),
     "extensions-feedback": ("Blender Extensions beschrijving, regel naar de vraag (plaatsrij 14 dec)", "dortus"),
     # live op itch en BOOTH (curl 21 dec 21:02-21:06 NL), stonden nog niet in de meter (v3-v4-2112.md)
     "itch": ("gedeeld: itch gratis Click Joints (docs #from-rig) en itch STL splitter (tools/split, Gumroad Split Pro)", "dortus"),
