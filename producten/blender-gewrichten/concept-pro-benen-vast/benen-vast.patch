@@ -1,0 +1,339 @@
+diff --git a/click_joints/betaald/benen_vast.py b/click_joints/betaald/benen_vast.py
+new file mode 100644
+index 0000000..db15180
+--- /dev/null
++++ b/click_joints/betaald/benen_vast.py
+@@ -0,0 +1,210 @@
++"""Zitten de benen hier aan elkaar vast (broek, jas, rok), dan geen gewricht dat door allebei gaat.
++
++Gezien in Pro 1.2.30 op VRoid-figuren van 200 mm (25 dec): op AvatarSample_A met een wijde broek gaven Place joint, de
++knop Knee, het scharnier van 90 graden en Figure from rig een gewricht dwars door beide broekspijpen, met Good fit. Op
++HairSample_Male kreeg de rechterheup een kogel waar beide onderbenen aan hingen. een_lid telt lussen: is de broek op
++de snede een lus, dan sneed hij door alles.
++
++De botten zeggen waar de benen zijn. Het stuk onder de snede waar de cursor bij hoort, mag niet beide onderbenen (of beide
++voeten) bevatten. Zitten ook beide dijen in dat stuk, dan is het een taille en mag de snede, behalve bij de knop Hip.
++Zonder rig met twee herkende benen is er geen oordeel en blijft alles zoals het was."""
++import bmesh
++import bpy
++from mathutils import Matrix, Vector
++from mathutils.bvhtree import BVHTree
++
++from .. import een_lid
++
++STAPPEN = ("1: Show your original model again (eye icon in the Outliner) and hide this copy. 2: Select the rig and, in Pose "
++           "Mode, turn each thigh bone 10 to 15 degrees outward and each foot back. 3: Return to Object Mode, select the "
++           "model, click Make watertight and try again.")
++MELD = ("The legs are joined here or lower down (trousers, coat or skirt), so this joint would cut both. Open them first. "
++        f"{STAPPEN} A long coat or skirt can still join the legs. To cut both on purpose, put the 3D cursor midway between "
++        "the legs and click Place joint")
++MELD_VOETEN = ("The legs are joined near the feet, so this joint would hold both. Are both feet on one base? Split the base "
++               f"from the model first. Do the shoes or trouser legs touch? Open the legs. {STAPPEN}")
++KORT = "the legs are joined here too"
++MELD_HEUP = ("This joint would take both legs. Put the 3D cursor lower on one thigh, where that leg is free, and click "
++             "Hip again")
++DIJ, SCHEEN = 0.3, 0.75  # deel van heup naar knie, en van knie naar enkel
++MIDDEN = 0.35  # cursor dichter bij het midden tussen de benen dan dit deel van de halve afstand: bewust door allebei
++LICHAAMSDEEL = [None]  # het preset tijdens plaats_gewricht (figuur.py); None bij Place joint en Place hinge
++HIP_KNOP = [False]  # alleen de knop Hip: Figure from rig zoekt zelf lager op de dij verder (rig._beide_dijen)
++
++
++def arm_van(ob):
++    """De rig van het figuur. Een gesneden deel heeft geen modifier meer: dan via cj_bron terug naar het model."""
++    from .rig import zoek_armature
++    gezien = set()
++    while ob is not None and ob.name not in gezien:
++        arm = zoek_armature(ob)
++        if arm is not None:
++            return arm
++        gezien.add(ob.name)
++        ob = bpy.data.objects.get(ob.get("cj_bron", ""))
++    return None
++
++
++def been_punten(arm):
++    """[{dij, knie, scheen, enkel, voet} links, {...} rechts] in de wereld, of None zonder twee herkende benen."""
++    from .rig import herken, knie_kanten
++    kanten = knie_kanten(pb.name for pb in arm.pose.bones)
++    mw, plek = arm.matrix_world, {}
++    for pb in arm.pose.bones:
++        h = herken(pb.name, kanten)
++        if h is not None and h[0] in ("HIP", "KNEE"):
++            plek.setdefault((h[1].split()[0], h[0]), pb)
++    uit = []
++    for kant in ("Left", "Right"):
++        dij, scheen = plek.get((kant, "HIP")), plek.get((kant, "KNEE"))
++        if dij is None or scheen is None:
++            return None
++        heup, knie = mw @ dij.head, mw @ scheen.head
++        bot = min(scheen.children, key=lambda c: (mw @ c.head).z, default=None)
++        enkel = mw @ (bot.head if bot is not None else scheen.tail)
++        voet = enkel.lerp(mw @ bot.tail, 0.5) if bot is not None else enkel
++        uit.append({"dij": heup.lerp(knie, DIJ), "knie": knie, "scheen": knie.lerp(enkel, SCHEEN), "enkel": enkel, "voet": voet})
++    return uit
++
++
++def _stuk(start, z, grens):
++    """Nummers van alle vlakken die aan `start` vastzitten zonder het vlak op hoogte z over te steken. grens(punt): True
++    waar het zoeken ook stopt."""
++    kant = een_lid._kant(start, z)
++    uit, rij = {start.index}, [start]
++    while rij:
++        for e in rij.pop().edges:
++            for f in e.link_faces:
++                if f.index not in uit and een_lid._kant(f, z) == kant and not grens(f.calc_center_median()):
++                    uit.add(f.index)
++                    rij.append(f)
++    return uit
++
++
++def samen(me, frame, vlak_z, benen, bij_cursor=True, taille_mag=True):
++    """Zitten beide benen vast in het stuk aan de kant van de voeten? "BEEN": al boven de enkel (broek, jas). "VOET":
++    alleen bij de voeten (voetstuk, hakken). "": nee, of ook beide dijen zitten erin en taille_mag. bij_cursor: alleen
++    als de lus rond de cursor aan dat stuk vastzit (een elleboog naast een dichte broek mag gewoon)."""
++    from .heup_lijm import _binnen
++    om = frame.inverted()
++    p = [{k: om @ v for k, v in b.items()} for b in benen]
++
++    def onder(k):
++        return {b[k].z < vlak_z for b in p}
++    dijen, raak = onder("dij"), [_kruising(b, vlak_z) for b in p]
++    # Een snede laag in de scheen of bij de enkel: dan zeggen de schenen niets en tellen de voeten.
++    soort = next((k for k in ("scheen", "voet") if len(onder(k)) == 1 and (dijen != onder(k) or not taille_mag)), None)
++    if soort is None and None in raak:
++        return ""
++    bm = bmesh.new()
++    try:
++        bm.from_mesh(me)
++        bm.transform(om)
++        grootte = max((v.co.length for v in bm.verts), default=1.0)
++        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-7 * grootte,
++                               plane_co=(0, 0, vlak_z), plane_no=(0, 0, 1))
++        bm.verts.index_update()
++        bm.faces.index_update()
++        bm.faces.ensure_lookup_table()
++        tol = 1e-6 * grootte
++        lussen = een_lid._groepen([e for e in bm.edges if all(abs(v.co.z - vlak_z) <= tol for v in e.verts)])
++        rond = [l for l in lussen if een_lid._binnen(l)]
++        gekozen = [min(rond, key=een_lid._maat)] if rond else lussen  # zonder lus om de cursor gaat de snede door alles
++        if None not in raak and any(all(_om(l, q) for q in raak) for l in gekozen):
++            return "BEEN"  # de snede loopt om beide benen heen, ook als ze er net onder los zijn (zoom van een rok)
++        if soort is None:
++            return ""
++        boom = BVHTree.FromBMesh(bm)
++        # Alleen een been dat echt in dit deel zit telt. Is het andere onderbeen al los (na de eerste knie), dan ligt het
++        # dichtstbijzijnde vlak op het verkeerde been (toetsen_rig: de tweede knie werd zo onterecht geweigerd).
++        if not all(_binnen(boom, b[soort]) for b in p):
++            return ""
++        links, rechts = (boom.find_nearest(b[soort])[2] for b in p)
++        stuk = _stuk(bm.faces[links], vlak_z, lambda _c: False)
++        if rechts not in stuk or (taille_mag and all(boom.find_nearest(b["dij"])[2] in stuk for b in p)):
++            return ""
++        if bij_cursor and not any(f.index in stuk for l in gekozen for e in l for f in e.link_faces):
++            return ""
++        if soort == "voet":
++            return "VOET"
++        # Zonder alles voorbij de enkel: hangen de schenen dan nog aan elkaar, dan is het de broek en niet een voetstuk.
++        knie, enkel = ((p[0][k] + p[1][k]) / 2 for k in ("knie", "enkel"))
++        as_ = (enkel - knie).normalized()
++        eind = max((b["enkel"] - knie).dot(as_) for b in p) - 0.1 * (enkel - knie).length
++        return "BEEN" if rechts in _stuk(bm.faces[links], vlak_z, lambda c: (c - knie).dot(as_) > eind) else "VOET"
++    finally:
++        bm.free()
++
++
++def _kruising(been, z):
++    """Waar dit been (van dij tot voet) door het vlak op hoogte z gaat, of None."""
++    lijn = [been[k] for k in ("dij", "knie", "scheen", "enkel", "voet")]
++    for a, b in zip(lijn, lijn[1:]):
++        if (a.z < z) != (b.z < z):
++            return a.lerp(b, (z - a.z) / (b.z - a.z))
++    return None
++
++
++def _om(lus, q):
++    """Ligt punt q binnen de lus? Zoals een_lid._binnen, maar voor een ander punt dan de cursor."""
++    tel = 0
++    for e in lus:
++        (x1, y1), (x2, y2) = e.verts[0].co.xy, e.verts[1].co.xy
++        if (y1 > q.y) != (y2 > q.y) and x1 + (q.y - y1) * (x2 - x1) / (y2 - y1) > q.x:
++            tel += 1
++    return tel % 2 == 1
++
++
++def schenen_vast(context, arm, ob):
++    """De melding als de benen onder de knie nog aan elkaar zitten, anders "". Dan heeft een los dijbeen geen zin: ook met
++    alleen de schoenen aan elkaar bleven de onderbenen als los blok over (HairSample_Male, 200 mm)."""
++    benen = been_punten(arm)
++    if benen is None:
++        return ""
++    me = bpy.data.meshes.new_from_object(ob.evaluated_get(context.evaluated_depsgraph_get()))
++    try:
++        me.transform(ob.matrix_world)
++        z = min(b["knie"].z - 0.1 * (b["enkel"] - b["knie"]).length for b in benen)
++        vast = samen(me, Matrix.Translation(Vector((0, 0, z))), 0.0, benen, bij_cursor=False)
++        return {"BEEN": MELD, "VOET": MELD_VOETEN}.get(vast, "")
++    finally:
++        bpy.data.meshes.remove(me)
++
++
++def _bewust(cursor, frame, vlak_z, benen):
++    """True als de 3D-cursor midden tussen de benen staat: dan wil de gebruiker door allebei (een jurk). Gemeten waar de
++    benen door het snijvlak gaan: in looppas ligt een dij anders dicht bij het midden van de onderbenen."""
++    om = frame.inverted()
++    a, b = (_kruising({k: om @ v for k, v in been.items()}, vlak_z) for been in benen)
++    if a is None or b is None:
++        return False
++    half = (b - a) / 2
++    return half.length > 1e-9 and abs((om @ cursor - a - half).dot(half.normalized())) < MIDDEN * half.length
++
++
++def bewaak(bereid):
++    """een_lid.bereid met deze controle erachter. Weigert bereid zelf al om een andere reden dan de benen, dan blijft zijn
++    melding staan."""
++    def met_controle(werk, frame, vlak_z, diepte, marge, solver, hulp):
++        from .scharnier import EIGEN_FRAME  # die redding rekent in een ander assenstelsel, na een plek die hier al mocht
++        ok, melding = bereid(werk, frame, vlak_z, diepte, marge, solver, hulp)
++        if een_lid.HEEL_VLAK[0] or EIGEN_FRAME[0]:
++            return ok, melding
++        ob = bpy.context.view_layer.objects.active
++        arm = arm_van(ob) if ob is not None else None
++        benen = been_punten(arm) if arm is not None else None
++        if benen is None or (LICHAAMSDEEL[0] is None and _bewust(bpy.context.scene.cursor.location, frame, vlak_z, benen)):
++            return ok, melding
++        vast = samen(werk.data, frame, vlak_z, benen)
++        if vast == "BEEN":
++            melding = MELD
++        elif vast == "VOET":
++            melding = MELD_VOETEN
++        elif ok and HIP_KNOP[0] and samen(werk.data, frame, vlak_z, benen, taille_mag=False):
++            melding = MELD_HEUP
++        else:
++            return ok, melding
++        een_lid.reset()
++        ob["cj_weigering"] = melding  # ook bij een kogel: figuur.py leest hier de reden
++        return False, melding
++    return met_controle
+diff --git a/click_joints/betaald/een_lid_diep.py b/click_joints/betaald/een_lid_diep.py
+index 1b624ee..9fd13b9 100644
+--- a/click_joints/betaald/een_lid_diep.py
++++ b/click_joints/betaald/een_lid_diep.py
+@@ -13,6 +13,7 @@ from mathutils import Vector
+ from mathutils.bvhtree import BVHTree
+ 
+ from .. import een_lid as _l
++from .benen_vast import bewaak
+ 
+ 
+ # Pro 1.1 (22 nov, keuring Daan elleboog gedraaid): ook met één lus een omhulsel H, zodat de snede binnen het lid
+@@ -205,23 +206,24 @@ def bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp):
+ 
+ 
+ _oud = [None]
++_bewaakt = bewaak(bereid_diep)  # nooit door beide benen (benen_vast.py)
+ 
+ 
+ def origineel():
+     """De gratis `een_lid.bereid` (zonder dieper omhulsel). Run 28: in Blender 4.2 (alleen de Exact-solver) liet het
+     diepe omhulsel bij een scharnier het andere onderbeen kwijtraken (CI run 44066480759, toetsen_een_lid en plaatje 16);
+     daar houdt het scharnier de oude vorm, zoals in de groene run 26."""
+-    return _oud[0] if _oud[0] is not None else _l.bereid
++    return bewaak(_oud[0]) if _oud[0] is not None else _l.bereid
+ 
+ 
+ def register():
+     if _oud[0] is None:
+         _oud[0] = _l.bereid
+-        _l.bereid = bereid_diep
++        _l.bereid = _bewaakt
+ 
+ 
+ def unregister():
+     if _oud[0] is not None:
+-        if _l.bereid is bereid_diep:
++        if _l.bereid is _bewaakt:
+             _l.bereid = _oud[0]
+         _oud[0] = None
+diff --git a/click_joints/betaald/figuur.py b/click_joints/betaald/figuur.py
+index 7795c33..339a5b6 100644
+--- a/click_joints/betaald/figuur.py
++++ b/click_joints/betaald/figuur.py
+@@ -148,7 +148,9 @@ def plaats_gewricht(context, sleutel, naam=None, graden_vrij=0, herkomst="preset
+     from . import scharnier_vorm
+     knie = sleutel == "KNEE" and soort == "HINGE" and not soort_over  # de schuine knie (#1073) houdt de oude as
+     scharnier_vorm.TERUG[0] = False
++    from . import benen_vast
+     from .. import een_lid
++    benen_vast.LICHAAMSDEEL[0] = sleutel
+     een_lid.HEEL_VLAK[0] = sleutel == "NECK"  # 1.2.24 (R2): de nek mag door het haar dat tegen de rug hangt
+     if knie:
+         scharnier_vorm.ACHTER_NU[0] = scharnier_vorm.ACHTER_KNIE  # 1.2.21: as midden in de knie (scharnier_vorm)
+@@ -173,6 +175,7 @@ def plaats_gewricht(context, sleutel, naam=None, graden_vrij=0, herkomst="preset
+         scharnier_vorm.ACHTER_NU[0] = None
+         scharnier_vorm.TERUG[0] = False
+         een_lid.HEEL_VLAK[0] = False
++        benen_vast.LICHAAMSDEEL[0] = None
+     if isinstance(uitslag, RuntimeError):
+         return False, str(uitslag).replace("Error: ", "").strip(), []
+     if "FINISHED" not in uitslag:
+@@ -248,14 +251,16 @@ class CLICK_JOINTS_OT_plaats_preset(bpy.types.Operator):
+         return context.active_object is not None and context.active_object.type == "MESH"
+ 
+     def execute(self, context):
+-        from . import kogel_huid
++        from . import benen_vast, kogel_huid
+         bron = context.active_object
+         voor = {o.name for o in bpy.data.objects}
++        benen_vast.HIP_KNOP[0] = self.deel == "HIP"
+         kogel_huid.PRESET[0] = True  # 1.2.11, issue 419: alleen de knop, niet Figure from rig of Place joint
+         kogel_huid.MIDDEN[0] = self.deel in ("HIP", "SHOULDER")  # 1.2.28 (R13): kogel naar het midden van het lid
+         try:
+             ok, melding, _delen = plaats_gewricht(context, self.deel)
+         finally:
++            benen_vast.HIP_KNOP[0] = False
+             kogel_huid.PRESET[0] = False
+             kogel_huid.MIDDEN[0] = False
+         if ok:
+diff --git a/click_joints/betaald/rig.py b/click_joints/betaald/rig.py
+index 2909303..c7b5f63 100644
+--- a/click_joints/betaald/rig.py
++++ b/click_joints/betaald/rig.py
+@@ -1206,7 +1206,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
+                 schuin_vanaf = len(kandidaten)
+             if soort != "HINGE" or sleutel != "ELBOW":
+                 eigen_n = len(kandidaten)
+-            from . import afstand, een_lid_diep
++            from . import afstand, benen_vast, een_lid_diep
+             eerste_kand = None  # 1.2.4: kernmelding van de eerste plek (op het bot), zie reden_eerste
+             # #953 (VRoid AvatarSample_F, 300 mm): de schouderkogel strandde op "keep 34 mm apart" met 30,7 mm tot
+             # de elleboog (reik elleboog 26,9 + bolnaad 6,4, GEZIEN). Een kleinere kogel heeft een kleinere bolnaad.
+@@ -1307,7 +1307,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
+                             # overlappen; de mesh is dan onveranderd, dus ook dan de volgende plek.
+                             # 1.2.8 (issue 14): het scharnier weigert nu zelf een snede met een los stuk; net als vroeger de volgende plek.
+                             verder = ("too close" in laag or "no watertight parts" in laag or "overlap before they move" in laag
+-                                      or "loose piece" in laag
++                                      or "loose piece" in laag or melding == benen_vast.MELD
+                                       or (soort == "HINGE" and ("too thin" in laag or "tight" in laag)))
+                             if not ok and not verder and precies_vanaf is not None and i < precies_vanaf:
+                                 # #1153 (VRChat-FBX, elk bot omhoog): de nek strandde op de eerste plek op "too thin
+@@ -1358,7 +1358,10 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
+                 melding = kogel_reden(sleutel, melding)
+             if not ok and geblokkeerd and not melding:
+                 melding = "no room for a ball joint that can move here (it would be blocked)"
+-            if not ok and sleutel == "HIP" and uit_voeten:
++            vast = benen_vast.schenen_vast(context, arm, doel) if not ok and sleutel == "HIP" else ""
++            if vast:
++                melding = vast  # ook geen scharnier of lijmnaad: het onderbeen zit nog aan het andere vast
++            elif not ok and sleutel == "HIP" and uit_voeten:
+                 # 1.2.15 (#881, VRoid): op alle drie geteste VRoid-avatars past aan de heup geen kogel die beweegt
+                 # ("only a tiny ball", "blocked"): de dijen staan dicht tegen elkaar en tegen het bekken. Dan een
+                 # scharnier dat de dij naar voren laat zwaaien (zitten en lopen), iets het been in waar de dij vrij is.
+@@ -1377,6 +1380,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
+                          arm.matrix_world @ pb.tail, sleutel, naam, bot_punten(arm, pb, m.to_translation()))
+             else:
+                 from .redenen import leesbaar  # 1.2.3: wat de koper kan doen als de snede zelf misging
++                if melding in (benen_vast.MELD, benen_vast.MELD_VOETEN) and any(melding in o for o in overgeslagen):
++                    melding = benen_vast.KORT  # de uitleg staat al bij het eerste gewricht
+                 overgeslagen.append(f"{naam} ({leesbaar(melding) or 'not placed'})")
+         cursor.matrix = oud_cursor
+         alle = figuur.figuur_gewrichten(context.scene.objects, fig)
