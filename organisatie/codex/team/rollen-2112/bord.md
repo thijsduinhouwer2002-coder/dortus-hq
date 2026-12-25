@@ -642,3 +642,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 25 dec 20:19 NL Gestart, klaar 21:15: X60 (gratis Pro-demo na de gratis download, proef 3 van X57), X61 (Click Together voor Gumroad en itch), X62 (Japanse plekken voor Click Together), X63 (BOOTH-winkel: plaatje, kop, tekst). Vrij geheugen 3,8 GB.
 - 25 dec 20:32 NL X60 klaar: blokje na de gratis download op 9 pagina's, bekeken en goed. X64 keurt (21:05). X61, X62, X63 lopen.
 - 25 dec 20:38 NL X61 (Click Together voor Gumroad en itch) en X63 (BOOTH-winkel) klaar, bekeken; X65 keurt, kop 'Make them touch' wordt 'Hands that really meet'. itch wacht op Thijs (AI-vraag). BOOTH-winkeltekst zegt mogelijk nog dat vragen in het Engels gaan: vanavond nakijken; plaatje, kop en volgorde na 29 dec.
+- 25 dec 20:42 NL X66 gestart: drie Shorts uit de lange film (21:45). X62, X64 en X65 lopen.
