@@ -91,7 +91,7 @@ D.wereld = (() => {
     for (const [X, Y] of [[x0 - 3, y + 1], [x0 + b + 3, y + 1], [x0 - 3, y1 + 1], [x0 + b + 3, y1 + 1]]) zet(s.paal(), X, Y, { b: [6, 6] }); if (s === AKKERHEK) for (const X of [m - 15, m + 15]) zet(T.hekpaal(), X, y1 + 1, { b: [5, 5] }); return [m, y1]; };
   const hok = [88, 594, 112, 70], hokpoort = omheining(...hok, RENHEK); zet(T.scharrel(108, 66), 144, 663, { voet: 510, schaduw: false }); zet(T.nachthok(), 118, 644, { b: [44, 14] }); zet(T.voerbak(), 180, 616, { schaduw: false }); zet(T.waterbak(), 186, 650, { schaduw: false });
   zet(T.hol(), 1490, 268, { b: [44, 16] }); [[1450, 278, 0], [1530, 282, 1], [1516, 344, 0], [1454, 356, 1]].forEach(([x, y, q]) => { zet(T.zwam(q), x, y, { b: [12, 6] }); lampen.push({ x, y: y - 28, r: 46, koel: q ? [230, 130, 230] : [110, 200, 230] }); });
-  zet(T.hol(), 810, 972, { b: [44, 16] }); zet(T.prikbord(), 770, 318, { b: [24, 6] }); zet(T.oven(), 572, 338, { b: [26, 10] }); muurtje(582, 330, 10, 13); // tussen de oven en de houtstapel paste Gloop net niet
+  zet(T.hol(true), 810, 972, { b: [44, 16] }); zet(T.prikbord(), 770, 318, { b: [24, 6] }); zet(T.oven(), 572, 338, { b: [26, 10] }); muurtje(582, 330, 10, 13); // tussen de oven en de houtstapel paste Gloop net niet
   zet(T.aambeeld(), 1070, 356, { b: [18, 8] });
   zet(T.was(), 128, 566, { b: [58, 4] }); zet(T.ton(), 756, 884, { b: [12, 7] }); zet(T.ton(), 882, 884, { b: [12, 7] }); zet(T.bank(), 854, 890, { b: [30, 8] }); los(() => T.brievenbus(), [[264, 558], [1246, 506], [740, 896]], [6, 4]);
   los(() => T.hooi(), [[62, 808], [84, 818]], [22, 10]); los(() => T.stronk(), [[1450, 670], [696, 936], [1258, 168], [1186, 176]], [16, 8]);
