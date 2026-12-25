@@ -9,7 +9,7 @@ D.BUUR = {
       ['Does he always pay later?', 1, 'He always says he will. Forget I said that.', 'dot.later'],
       ['Are you afraid of me?', 1, 'A little. Sorry. But you\'ve never owed me money, and I do notice that.', 'dot.bang']]]],
     dag2: [['dot', `${KA} was here this morning, and she paid for everything right away. I never know what to say to her.`], ['gloop', 'Thank you?'], ['dot', 'I said "Are you sure?"'], ['dot', `And ${HA} brought my crates. He's very punctual.`, [
-      [`Who is ${HA}?`, 1, 'We used to be married. Now he brings me teapots.', 'dot.hank'],
+      ['Do you two get along?', 1, 'We used to be married. Now he brings me teapots.', 'dot.hank'],
       [`Did you talk to ${HA}?`, 1, 'I said thank you. Then I moved a teapot a little to the left.', 'dot.praat']]]]
   },
   ivo: {

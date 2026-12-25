@@ -39,7 +39,7 @@ D.GESPREK.vrij2 = {
   teunnog: [['gloop', 'Are you sure you don\'t know who brought my blanket back?'], ['teun', 'No, no. I mean, yes. I\'m sure.']],
 
   // ---- "WAS JIJ HET?" Gloop vraagt steeds hetzelfde. Eén antwoord per mens
-  vraagtruus: [['gloop', 'Did you bring my blanket back?'], ['truus', 'Nope. It was early. I was asleep.']],
+  vraagtruus: [['gloop', 'Did you bring my blanket back?'], ['truus', 'Nope. Not me.']],
   vraagbol: [['gloop', 'Did you bring my blanket back?'], ['bol', 'Me? No. And I\'m not allowed to say who did.'], ['gloop', 'So you know who it was?'], ['bol', 'I have to go check on my oven.']],
   vraagkaat: [['gloop', 'Did you bring my blanket back?'], ['kaat', 'No. But if I\'d found it, I would have. I\'m not a monster.'], ['kaat', 'That came out wrong.']],
   vraagmina: [['gloop', 'Did you bring my blanket back?'], ['mina', 'No. I would have kept it. You could make a really good tent out of that.']],
@@ -112,7 +112,7 @@ D.GESPREK.vrij2 = {
     { als: 'bol.gebakken', dan: [['bol', 'He helped me in the bakery. For a while, it was just like before.']] },
     ['bol', 'I have to tell someone. It\'s about Gloop\'s blanket, and about the night of the party.']],
   // twee knoppen, in elke volgorde. Na de eerste staat alleen de andere er nog
-  nachtkeuze: { deken: 'Start with the blanket.', feest: 'Start with the party.', dekenna: 'And the blanket?', feestna: 'And the party?' },
+  nachtkeuze: { deken: 'Start with the blanket.', feest: 'Start with the party.', dekenna: 'What is it?', feestna: 'What is it?' },
   nachtdeken: [
     ['bol', `${TE} found Gloop's blanket this morning, when he was bringing me flour. It was in the middle of the square.`],
     ['bol', 'He took it to Gloop\'s door before anyone could see it.'],
@@ -132,8 +132,8 @@ D.GESPREK.vrij2 = {
   nachtbuiten: [['bol', `You're not yourself tonight, ${TR}. Go home and get some sleep.`]],
   // GEDACHTEN van Gloop, niemand hoort ze. Toon ze anders dan gewone zinnen
   fout1: [['gloop', `Would ${TR} say that? I don't think so.`]], fout2: [['gloop', `Shorter. ${TR} always keeps it short.`]],
-  buiten: [['gloop', 'I still don\'t know where it was. I could go back in, and say less this time.']],
-  buitenweet: [['gloop', `I was talking too much for ${TR}. I could go back in, and say less this time.`]],
+  buiten: [['gloop', 'I still don\'t know where it was.'], ['gloop', 'I could go back in, and say less this time.']],
+  buitenweet: [['gloop', `I was talking too much for ${TR}.`], ['gloop', 'I could go back in, and say less this time.']], // als je het van de deken al weet
   doekterug: [['gloop', 'Back on its hook. So it was borrowing.']],
   slapen: [['gloop', `Good night, ${BO}.`]] // zacht, vanuit zijn hol onder de herberg
 };
@@ -147,7 +147,7 @@ D.ONTKNOPING.deken = {
     { id: 'wist', vraag: ['teun', 'But anyone can borrow my string. Who says I knew anything about your blanket?'], dus: [] }
   ],
   aanwijzing: {
-    kat: { past: 'wie', knop: 'The orange cat sleeps on that cart', zeg: 'There were orange hairs on my blanket. And there\'s an orange cat asleep on that cart by the fields.', goed: 'That\'s my cart. And he does shed a lot...' },
+    kat: { past: 'wie', knop: 'The orange cat sleeps on a cart', zeg: 'There were orange hairs on my blanket. And there\'s an orange cat asleep on the cart by the fields.', goed: 'That\'s my cart. And he does shed a lot...' },
     mina: { past: 'wie', knop: `${MI} told me about the orange cat`, zeg: 'There were orange hairs on my blanket. The orange cat only comes to the village on a cart.', goed: 'On my cart, yes. He won\'t walk...' },
     riek: { past: 'wie', knop: `${RI} recognized the knot`, zeg: `${RI} felt the knot. It was tied by someone who lifts heavy sacks all day.`, goed: 'She could tell that from a piece of string? I should have used a bow...' },
     zak: { past: 'wie', knop: `${SJ} has a sack with this knot`, zeg: `There's a sack with the same knot behind the inn. ${SJ} always cuts it open.`, goed: 'She cuts it? But that\'s good string...' },
@@ -164,7 +164,7 @@ D.ONTKNOPING.deken = {
       ['Why didn\'t you knock?', 1, 'It was early. I\'d never wake anyone up for a blanket.', 'teun.klop'],
       ['Why didn\'t you just say so?', 1, 'Because then you\'d ask me where I found it...', 'teun.zeg']]],
     ['gloop', 'Where did you find it?'],
-    ['teun', 'I\'d rather not say. You\'d lose sleep over it, and I wouldn\'t wish that on anyone.'],
+    ['teun', 'No. You\'d lose sleep over it, and I wouldn\'t wish that on anyone.'],
     ['teun', `I told ${BO}, and even that was too much. Please don't tell anyone it was me.`]] // hij zakt weg en slaapt
 };
 

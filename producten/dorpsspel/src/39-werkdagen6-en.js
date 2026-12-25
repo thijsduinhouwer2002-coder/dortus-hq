@@ -44,8 +44,8 @@ D.RAAR = {
       sjaan: [['gloop', `${PR} says he was in front.`], ['sjaan', 'In front of whom, hon? Do you want to see what he did to my apron?']] } },
   klop: { dag: 2, a: 'Someone folded my blanket very neatly.', b: 'But they didn\'t knock.', vraag: 'Why not just knock?',
     na: { // Teun hoort hier niet bij: zijn verspreking krijgt geen melding
-      sjaan: [['gloop', 'Someone brought my blanket back, but they didn\'t knock.'], ['sjaan', 'Would you open your door at that hour, hon? After that party?']],
-      kaat: [['gloop', 'Someone brought my blanket back, but they didn\'t knock.'], ['kaat', 'So somebody was at your door in the dark? Do you lock it?']] } },
+      sjaan: [['gloop', 'Someone brought my blanket back, but they didn\'t knock.'], ['sjaan', 'Who still knocks around here, hon? Everyone\'s scared of who might open.']],
+      kaat: [['gloop', 'Someone brought my blanket back, but they didn\'t knock.'], ['kaat', 'So somebody was at your door, and you didn\'t notice? Do you ever lock it?']] } },
   groet: { dag: 2, a: `${BO}: "He didn't say good evening."`, b: 'I say it to everyone. Even to the ducks.', vraag: 'Then why didn\'t I?' }, // geen `na`: Gloop hoorde dit met de hoofddoek op. Laat hem even stil staan
   kaas: { dag: 3, a: 'Someone took a piece of iron.', b: 'They left cheese in its place.', vraag: 'Who pays for something they steal?',
     na: {
