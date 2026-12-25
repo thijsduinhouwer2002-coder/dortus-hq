@@ -23,3 +23,12 @@ Openbare repo: 0 euro. GOK: 1 tot 2 uur wachten, samen 5 tot 9 uur rekentijd ove
 - A8 en A9 (rond 600.000 vlakken zonder videokaart) zijn het traagst; bij de tijdgrens blijven alleen de shots die af zijn.
 - R1 bepaalt de film: naast een echte figuurfoto leggen. Eerst goedkoop kijken kan met `"proef": true`.
 - "Vijf van de zes modellen" en "negen tot geen" komen uit X23 en de gids, niet uit deze run. Hoofdstuktijden in `teksten.md` overnemen uit `vrm-naar-stl-hoofdstukken.txt`.
+
+## Na run 3 (51809406012), hersteld 25 dec 17:20 tot 17:45
+Opnieuw draaien (eerst `x31-film.yml` opnieuw naar `.github/workflows/` kopiëren en alles pushen):
+`{"workflow": "x31-film.yml", "invoer": {"alleen": "A1,A3,A5,A6,A7,A8,A9,R1,R2,R3", "vorige": "51809406012", "proef": false}, "van": "hoofdchat", "waarom": "film VRM naar STL, gemiste kliks en grote renders"}`
+A2 en A4 komen uit run 3. `proef: false` maakt R1, R2 en R3 groot (2560 breed); R4 zit niet meer in de film. Alleen kijken: laat R1,R2,R3 weg, dan blijven de kleine renders van run 3 staan.
+- joint-check: de pagina verbiedt losse scripttekst (CSP), daardoor stopte het wachten. Nu met locators; op de HP echt gelukt. Reden van een fout staat voortaan in `nakijken.txt`.
+- Kliks: Outliner-regels worden vooraf buiten beeld opgezocht; "Vertices" en "Scale" worden niet meer verward met "Dissolve Vertices" en "Rotation & Scale"; Properties staat in A7 hoger, zodat het Data-pictogram en Voxel Remesh in beeld passen.
+- Edit Mode na de remesh: lijnen lichtgrijs en camera dichterbij, met in beeld "Edge lines drawn lighter here".
+- De stem is op drie plekken veranderd (import, meten, laatste controle): Engelse en Japanse ondertitels opnieuw maken uit `vrm-naar-stl.srt`.

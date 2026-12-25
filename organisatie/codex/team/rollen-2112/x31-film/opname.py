@@ -226,7 +226,8 @@ def schoon(s):
     return re.sub(r"[^a-z0-9]", "", s.lower())
 
 
-def vind(regels, tekst):
+def vind(regels, tekst, vooraan=True):
+    """vooraan: een regel die met de tekst begint gaat voor. "Vertices" is dan niet "Dissolve Vertices", ook niet als de eerste iets slechter leesbaar is."""
     from difflib import SequenceMatcher
     doel = [schoon(w) for w in tekst.split() if schoon(w)]
     uit = []
@@ -239,7 +240,8 @@ def vind(regels, tekst):
                 ws = r[i:i + len(doel)]
                 x0, y0 = min(w[1] for w in ws), min(w[2] for w in ws)
                 x1, y1 = max(w[1] + w[3] for w in ws), max(w[2] + w[4] for w in ws)
-                uit.append((round(sum(s) / len(s), 2), [x0, y0, x1 - x0, y1 - y0]))
+                extra = vooraan and any(len(re.sub("[^A-Za-z]", "", w[0])) > 2 for w in r[i + len(doel):])     # "Scale to Deltas" is niet "Scale"
+                uit.append((round(sum(s) / len(s) - (0.3 if vooraan and i else 0.25 if extra else 0), 2), [x0, y0, x1 - x0, y1 - y0]))
     if not uit:
         return []
     best = max(u[0] for u in uit)
@@ -260,7 +262,7 @@ def zoek_tekst(d):
         if staand:   # tekst loopt van boven naar onder: kwartslag linksom
             a = np.rot90(a, 1)
         regels = lees(a, *((2, 165), (2, None), (3, 150), (3, None))[poging % 4])
-        q = vind(regels, d.get("tab") or d["tekst"])
+        q = vind(regels, d.get("tab") or d["tekst"], d.get("kies") != "rechts")
         if q:
             x, y, b, h = max(q, key=lambda r: r[0]) if d.get("kies") == "rechts" else q[min(d.get("welke", 0), len(q) - 1)]
             if staand:
@@ -656,10 +658,52 @@ def s_eis(s):
         raise RuntimeError(f"eis niet gehaald: {s['wat']}")
 
 
+def leer_rijen():
+    """Waar staat elk voorwerp in de Outliner? Buiten beeld regel voor regel klikken en kijken wat er gekozen is.
+    Nodig omdat OCR een gekozen regel (blauw vlak, oranje letters) niet leest. Alleen opnieuw als er voorwerpen bij of af zijn."""
+    lijst = tuple(sorted(o.name for o in bpy.context.view_layer.objects))
+    if K.get("rijen_van") == lijst:
+        return
+    vl, sp = bpy.context.view_layer, gebied("PROPERTIES").spaces.active
+    was, actief, ctx, terug = gekozen(), vl.objects.active, sp.context, list(MUIS)
+    x, y, b, h = rechthoek(next(r for r in gebied("OUTLINER").regions if r.type == "WINDOW"))
+    T, leeg = {}, 0
+    for yy in range(y + 8, y + h - 4, 14):
+        for o in vl.objects:
+            o.select_set(False)
+        xzet(x + 142, yy)
+        yield Stil(0.08)
+        xknop(1, True)
+        yield Stil(0.06)
+        xknop(1, False)
+        yield Stil(0.34)                  # rustig aan: twee snelle klikken op een regel is hernoemen
+        g = gekozen()
+        if len(g) == 1:
+            T.setdefault(g.pop(), []).append(yy)
+            leeg = 0
+        elif T:
+            leeg += 1
+            if leeg > 5:
+                break
+    K["rijen"], K["rijen_van"] = {n: (x + 142, sum(v) / len(v)) for n, v in T.items()}, lijst
+    log("rijen", K["rijen"])
+    for o in vl.objects:
+        o.select_set(o.name in was)
+    vl.objects.active = actief
+    try:
+        sp.context = ctx
+    except TypeError as e:
+        log("tabblad terug", e)
+    xzet(*terug)
+    hertekenen()
+    yield Stil(0.5)
+
+
 def s_rij(s):
+    yield from leer_rijen()
     naam = eval(s["naam"][1:], RUIMTE) if s["naam"].startswith("=") else s["naam"]
     wil = {naam} | (gekozen() if s.get("met") else set())
-    yield from s_klik({"op": {"tekst": naam, "vak": "outliner"}, "met": s.get("met", ""), "duur": s.get("duur"), "na": s.get("na", 0.2), "label": naam})
+    yield from s_klik({"op": list(K["rijen"][naam]) if naam in K["rijen"] else {"tekst": naam, "vak": "outliner"}, "met": s.get("met", ""), "duur": s.get("duur"), "na": s.get("na", 0.2), "label": naam})
     for _ in range(8):
         a = bpy.context.view_layer.objects.active
         if gekozen() == wil and a and a.name == naam:
