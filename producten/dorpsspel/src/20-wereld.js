@@ -1,7 +1,18 @@
-// Omgevallen boom, dwars over een pad: kluit boven, kruin naar je toe.
-D.T.valboom = () => doe(62, 118, p => { p.schaduwbol(30, 14, 12, 11, ['#4a2c38', '#6b4038', '#855340', '#a86f4a'].map(K), 5, .5); [[17, 6, -1], [20, 20, -1], [41, 5, 1], [42, 18, 1], [30, 3, 0]].forEach(([x, y, r]) => { for (let i = 0; i < 6; i++) p.rect(x + r * i, y + (i >> 1) * (r ? 1 : -1), 2, 2, '#6b4038'); });
-  for (let y = 14; y < 78; y++) { const b = 7 - (y - 14) * .035; for (let x = Math.ceil(-b); x <= b; x++) p.set(30 + x, y, x < -b * .45 ? '#b67e54' : x > b * .5 ? '#6b4038' : R(x + 9, y >> 2, 71) > .74 ? '#6b4038' : '#96644a'); } p.rect(37, 44, 8, 3, '#855340').rect(44, 41, 3, 4, '#855340').rect(16, 54, 8, 3, '#b67e54').rect(15, 50, 3, 5, '#b67e54');
-  p.schaduwbol(18, 82, 14, 14, GROEN, 3, .3).schaduwbol(43, 84, 14, 14, GROEN, 4, .3).schaduwbol(30, 94, 22, 18, GROEN, 6, .3); });
+// Omgevallen boom, schuin over een pad. De kluit ligt linksboven, de kruin rechtsonder. De stam rust op twee gevorkte stutten,
+// en zijn schaduw ligt een stuk lager: zo zie je dat je eronderdoor kunt. Voet van de kruin op (64, 112)
+D.T.valboom = () => doe(112, 118, p => { const L = [22, 30], E = [84, 78], lijn = (f, n = 90) => { for (let i = 0; i <= n; i++) f(i / n, L[0] + (E[0] - L[0]) * i / n, L[1] + (E[1] - L[1]) * i / n); };
+  // de schaduw op de grond, los van de stam
+  for (let y = 0; y < 118; y++) for (let x = 0; x < 112; x++) { const t = ((x - L[0]) * 62 + (y - 20 - L[1]) * 48) / (62 * 62 + 48 * 48); if (t < .12 || t > .86) continue; const d = Math.abs((x - L[0]) * 48 - (y - 20 - L[1]) * 62) / 78.4; if (d < 5.5 && (x + y) & 1) p.set(x, y, '#3a6a48'); }
+  // de kluit: een ronde plak aarde met wortels die alle kanten op steken
+  for (const [a, l] of [[-2.7, 21], [-2.1, 19], [-1.5, 20], [2.9, 20], [2.3, 19], [1.8, 17], [-.9, 15]]) for (let i = 8; i < l; i++) { const x = 18 + Math.cos(a + (i - 8) * .02) * i, y = 27 + Math.sin(a + (i - 8) * .02) * i; p.rect(x, y, i > l - 5 ? 1 : 3, i > l - 5 ? 1 : 3, i & 2 ? '#6b4038' : '#855340'); }
+  p.schaduwbol(18, 27, 12, 14, ['#3a2230', '#4a2c38', '#6b4038', '#855340'].map(K), 5, .5);
+  // de stutten
+  for (const [x, y, h] of [[42, 48, 25], [66, 66, 22]]) { p.rect(x, y, 4, h, '#a86f4a').rect(x, y, 1, h, '#e0ac74').rect(x + 3, y, 1, h, '#6b4038').rect(x - 3, y - 3, 3, 6, '#a86f4a').rect(x + 4, y - 3, 3, 6, '#855340'); }
+  // de stam, licht van boven
+  lijn((u, x, y) => { const b = 8 - u * 3; for (let j = -b; j <= b; j++) { const q = j / b; p.set(x, y + j, q < -.55 ? '#c08a58' : q < .1 ? (R(u * 40 | 0, j | 0, 71) > .8 ? '#855340' : '#a86f4a') : q < .6 ? (R(u * 34 | 0, j | 0, 72) > .75 ? '#6b4038' : '#96644a') : '#6b4038'); p.set(x + 1, y + j, q < -.55 ? '#c08a58' : q < .3 ? '#a86f4a' : '#6b4038'); } }, 130);
+  p.rect(48, 32, 3, 11, '#96644a').rect(46, 30, 3, 4, '#855340').rect(63, 45, 3, 9, '#96644a').rect(65, 43, 4, 3, '#855340');
+  // de kruin ligt plat op de grond, met losse blaadjes ervoor
+  p.schaduwbol(84, 76, 15, 13, GROEN, 3, .3).schaduwbol(98, 88, 13, 13, GROEN, 4, .3).schaduwbol(78, 94, 15, 12, GROEN, 6, .3).schaduwbol(91, 100, 15, 12, GROEN, 8, .3); for (let i = 0; i < 12; i++) p.rect(56 + R(i, 1, 73) * 50, 104 + R(i, 2, 73) * 11, 2, 1, i & 1 ? '#68b256' : '#4b9552'); });
 // Slagboom van hout, met touw vastgebonden. Open staat hij recht omhoog.
 D.T.slagboom = open => doe(92, open ? 86 : 44, p => { const v = open ? 42 : 0, paal = (x, h) => { p.rect(x, v + 42 - h, 7, h, '#855340').rect(x, v + 42 - h, 2, h, '#c08a58').rect(x + 6, v + 42 - h, 1, h, '#6b4038').rect(x - 1, v + 41 - h, 9, 3, '#e0ac74'); };
   paal(8, 28); paal(77, 24); if (open) { for (let y = 4; y < 70; y++) p.rect(16, y, 5, 1, ((y - 4) / 11 | 0) & 1 ? '#f3e6d4' : '#c8505c').rect(20, y, 1, 1, ((y - 4) / 11 | 0) & 1 ? '#cdb9a8' : '#96384e'); p.rect(14, 60, 9, 12, '#7e869b').rect(14, 60, 9, 2, '#b4bcc6').rect(20, 62, 3, 10, '#5d6480'); for (let i = 0; i < 9; i++) p.rect(76 + (i & 1), v + 24 + i, 2, 1, '#f3e6c8'); return; }

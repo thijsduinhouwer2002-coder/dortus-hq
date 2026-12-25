@@ -86,6 +86,8 @@ D.naad = (() => {
   const { tik: heen } = T.w2mee, { tik: terug } = T.w2thuis;
   T.w2mee.tik = dt => { const q = S.w2 ||= { f: 'start', t: 0 };
     if (!S.oord && q.f === 'buk' && q.t + dt > 3.35) { if (!A.af) { A.alvast(12); q.t = 3; return; } q.f = 'loop'; q.t = 0; q.door = 1; q.oud ||= JSON.stringify(S.gebied?.akkers || null); }
+    // was Gloop haar voor, dan staat Kaat nog in het dorp als hij al op het erf is. Ze loopt dan gewoon door tot ze er ook is, hoe ver hij ook weg is
+    if (S.oord === 'akkers' && q.f === 'erf' && wie.kaat.kamer === 'akkers' && wie.kaat.x > 1100) { const k = wie.kaat; S.mee = null; if (S.staat) delete S.staat.kaat; const p = k.x > 1158 ? [1154, 342] : k.x > 1106 ? [1104, 354] : [1092, 354]; N.stap(k, p[0], p[1], 72, dt); if (k.x <= 1100) D.zet('kaat', k.x, k.y, 'rechts', true); return; }
     if (S.oord || !q.door) return heen(dt); S.naad = 1; q.t += dt; E.begin(); meelopen(['kaat'], HEEN, dt);
     // Mina speelt nog bij het huis van Kaat. Ze gaat naar binnen, zodat ze niet voor je ogen verdwijnt
     const m = wie.mina, p = [200, 452]; if (!m.binnen && !m.kamer && m.x < 460) { if (Math.hypot(m.x - p[0], m.y - p[1]) < 8) { m.binnen = true; delete S.staat?.mina; } else if (S.staat?.mina?.[0] !== p[0]) D.zet('mina', p[0], p[1], 'boven', 0, 66); } };

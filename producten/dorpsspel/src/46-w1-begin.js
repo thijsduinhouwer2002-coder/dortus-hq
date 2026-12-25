@@ -72,7 +72,7 @@
       cam: (t, f) => { if (t < PT[0][0]) return gauw(f.van, PT[0].slice(1), t / PT[0][0]); if (t > 6.9) return gauw(PT[3].slice(1), [ik.x, ik.y - 10], (t - 6.9) / 1.4); for (let i = 1; i < 4; i++) if (t <= PT[i][0]) { const u = (t - PT[0][0]) / (5 - PT[0][0]); if (i < 3) { const v = glad(u); return v < .5 ? [1040 + (800 - 1040) * v * 2, 294 + 78 * v * 2] : [800 + (566 - 800) * (v * 2 - 1), 372 + 28 * (v * 2 - 1)]; } return [566 - 18 * (t - 5) / 1.9, 400 + 8 * (t - 5) / 1.9]; } return [548, 408]; },
       klaar: () => { hond.wacht = .2; klank.woef(); } }); };
   const eend = () => S.los.find(d => d.id === 'eend' && !d.vl);
-  T.w1dorp = { nietpakken: true, doel: d => { if (film) return D.LEEG; const e = eend(); return S.kamer ? d('w1dorp', [M.kiesHier().deur.x, M.kiesHier().deur.y - 14]) : d('w1dorp', e && !X().eend && ik.x > 690 ? [e.x, e.y - 22] : [560, 424]); },
+  T.w1dorp = { nietpakken: true, doel: d => { if (film) return D.LEEG; return S.kamer ? d('w1dorp', [M.kiesHier().deur.x, M.kiesHier().deur.y - 14]) : d(ik.y > 410 ? 'w1plein' : 'w1dorp', [560, 424]); },
     kansen: k => { if (S.kamer || film) return; const e = eend(); if (e && !X().eend) k(e, 44, 'groeten', () => { X().eend = 1; kijk(ik, e.x - ik.x, e.y - ik.y); praat(G.w1.eend, () => kwaakt(e)); }, 40, 'goedemorgen zeggen'); if (!S.drempel) k(P.grot, 34, 'naar binnen', () => { klank.slok(); M.overgang(() => M.kamerIn('grot')); }, 0); },
     tik: () => { if (S.kamer || film) return; if (!X().gezien) return uitzicht(); if (opplein()) { naar('w1plein'); hoor1(); } } };
   const opplein = () => Math.hypot(ik.x - 552, (ik.y - 440) * 1.25) < 122;

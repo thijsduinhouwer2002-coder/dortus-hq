@@ -66,6 +66,7 @@
   // ---- de kraam
   // hij hangt schuin zolang Truus hem tegenhoudt: 2 planken te gaan, dan 1, dan recht
   const hel = [], schuin = q => hel[q] ||= (() => { const c = D.mk(66, 56), g = c.getContext('2d'); for (let x = 0; x < 66; x++) g.drawImage(HEEL[0], x, 0, 1, 56 - Math.round((1 - x / 66) * q * 6), x, Math.round((1 - x / 66) * q * 6), 1, 56 - Math.round((1 - x / 66) * q * 6)); return c; })();
+  D.kraamschuin = q => Object.assign(K0.ding, { c: schuin(Math.max(0, Math.round(q * 4) / 4)), x: K0.hx, y: K0.hy });
   const kraambeeld = () => { if (K0.gemaakt) return Object.assign(K0.ding, { c: K0.heel, x: K0.hx, y: K0.hy }); if (W().op) Object.assign(K0.ding, { c: schuin(2 - (W().pl || 0)), x: K0.hx, y: K0.hy }); else Object.assign(K0.ding, PUIN[0]); };
   const PLANK = [[712, 492], [604, 486]], planken = () => S.los.filter(q => q.id === 'plank' && !q.kamer && !q.vl);
   T.w1naarkraam = { nietpakken: alleen(), doel: d => d('w1naarkraam', W().op ? boven(wie.truus, 44) : [KRAAM.x, KRAAM.y - 52]), spreek: m => { if (m.id === 'truus' && W().op) { praat(G.kraamvraag, () => { PLANK.forEach(([x, y]) => leg('plank', ...zoekVrij(x, y))); stap('w1kraam', 'haal'); }); return true; } return druk(m); }, voor: m => m.id === 'truus',

@@ -74,7 +74,7 @@
     for (const e of lijst.reverse()) { const ax = parseFloat(e.style.left) / 100 * B, ay = parseFloat(e.style.top) / 100 * H2, b = e.offsetWidth, h = e.offsetHeight, schaal = B / D.zicht.w; e.style.visibility = ''; if (ax < 0 || ax > B || ay < -40 * schaal || ay > H2) { e.style.visibility = 'hidden'; continue; }
       const kx = x => Math.round(Math.max(4 * u, Math.min(B - 4 * u - b, x))), ky = y => Math.round(Math.max(boven, Math.min(onder - h, y))), wx = kx(ax - b / 2), wy = ky(ay - h); let best = null, prijs = 1e9;
       for (const x of [wx, ...vast.flatMap(v => [kx(v[0] - m - b), kx(v[2] + m)])]) for (const y of [wy, ...vast.flatMap(v => [ky(v[1] - m - h), ky(v[3] + m)])]) { const q = Math.abs(x - wx) + Math.abs(y - wy) * (y > wy ? 1.5 : 1); if (q < prijs && !vast.some(v => raakt([x, y, x + b, y + h], v, m - 1))) { best = [x, y]; prijs = q; } }
-      if (!best) { e.style.visibility = 'hidden'; continue; } e.style.left = best[0] + 'px'; e.style.top = best[1] + 'px'; vast.push([best[0], best[1], best[0] + b, best[1] + h]); } };
+      if (!best) { e.style.visibility = 'hidden'; continue; } e.style.left = best[0] + 'px'; e.style.top = best[1] + 'px'; { const st = best[1] + h <= ay + 8 * u ? 'onder' : best[1] >= ay ? 'boven' : ''; if (e.dataset.staart !== st) e.dataset.staart = st; e.style.setProperty('--staart', Math.round(Math.max(10 * u, Math.min(b - 10 * u, ax - best[0]))) + 'px'); } vast.push([best[0], best[1], best[0] + b, best[1] + h]); } };
   // pas als het spel er staat: na elk getekend beeld alles schikken
   document.addEventListener('DOMContentLoaded', () => { const t = D.teken; D.teken = () => { t(); beeldje(); schik(); }; addEventListener('resize', maat); maat(); });
 })();
