@@ -1,9 +1,9 @@
 diff --git a/avatar/gids/pose-vroid-blender/index.html b/avatar/gids/pose-vroid-blender/index.html
 new file mode 100644
-index 0000000..c9971fb
+index 0000000..531f653
 --- /dev/null
 +++ b/avatar/gids/pose-vroid-blender/index.html
-@@ -0,0 +1,228 @@
+@@ -0,0 +1,230 @@
 +<!DOCTYPE html>
 +<html lang="en">
 +<head>
@@ -52,7 +52,7 @@ index 0000000..c9971fb
 +        "@type": "HowToStep",
 +        "name": "Import the VRoid model",
 +        "url": "https://dortus.com/avatar/gids/pose-vroid-blender/#import",
-+        "text": "Copy the .vrm file, change .vrm to .glb and import it with File, Import, glTF 2.0, with Bone Dir set to Temperance. Or use the free VRM add-on and import the .vrm directly."
++        "text": "Delete the start cube. Copy the .vrm file, change .vrm to .glb and import it with File, Import, glTF 2.0, with Bone Dir set to Temperance. Or use the free VRM add-on and import the .vrm directly."
 +      },
 +      {
 +        "@type": "HowToStep",
@@ -64,7 +64,7 @@ index 0000000..c9971fb
 +        "@type": "HowToStep",
 +        "name": "Bring the arms down",
 +        "url": "https://dortus.com/avatar/gids/pose-vroid-blender/#arms",
-+        "text": "Look at the face with Ctrl Numpad 1. Click J_Bip_L_UpperArm, press R, type 60 and press Enter. Use -60 for the right arm."
++        "text": "Look at the face with Ctrl Numpad 1 (or Numpad 1 if you see the back). Click J_Bip_L_UpperArm, press R, type 60 and press Enter. Use -60 for the right arm."
 +      },
 +      {
 +        "@type": "HowToStep",
@@ -121,7 +121,7 @@ index 0000000..c9971fb
 +        <div class="head">
 +          <p class="eyebrow">Guide &middot; Posing in Blender</p>
 +          <h1 style="margin-bottom: 0.9rem">How to pose VRoid models in Blender</h1>
-+          <p class="lede">Import the model, select its skeleton and press <strong>Ctrl Tab</strong> for Pose Mode. Click a bone, press <strong>R</strong>, type an angle and press Enter. The trick is to hide the hair and skirt bones first, because they sit in front of the bones you want.</p>
++          <p class="lede">To pose a VRoid model in Blender, import it, select its skeleton and press <strong>Ctrl Tab</strong> for Pose Mode. Click a bone, press <strong>R</strong>, type an angle and press Enter. The trick is to hide the hair and skirt bones first, because they sit in front of the bones you want.</p>
 +        </div>
 +      </div>
 +    </section>
@@ -132,14 +132,16 @@ index 0000000..c9971fb
 +
 +          <figure>
 +            <a href="vroid-pose-before-after.jpg"><img src="vroid-pose-before-after.jpg" width="1600" height="900" alt="The same VRoid character twice. Left: arms straight out, as imported. Right: one hand up in a wave, the other arm relaxed, head tilted." /></a>
-+            <figcaption>As imported, and posed with the steps below. 3D render.</figcaption>
++            <figcaption>As imported, and posed with the steps below (leg and fingers turned less). 3D render.</figcaption>
 +          </figure>
 +
 +          <p>We did these steps in Blender 5.3 on two VRoid sample models: one with a wide dress and long hair, one with a short skirt and short hair. The same angles worked on both. Left and right are the character&rsquo;s own.</p>
 +
 +          <h2 id="import">Step 1: import the model</h2>
-+          <p><strong>Without an add-on.</strong> A .vrm is a glTF file inside. Copy it, change <code>.vrm</code> to <code>.glb</code> and choose <strong>File &gt; Import &gt; glTF 2.0</strong>. Under <strong>Bones &amp; Skin</strong>, set <strong>Bone Dir</strong> to <strong>Temperance</strong>. With the default setting you see balls instead of bones, and the elbow angles in this guide bend the arm the wrong way.</p>
-+          <p><strong>With the free VRM add-on.</strong> Search for VRM under <strong>Edit &gt; Preferences &gt; Get Extensions</strong>, then <strong>File &gt; Import &gt; VRM (.vrm)</strong>. There is no Bone Dir to set. We used the first way: with the add-on a bone may turn the other way: then type the angle with the opposite sign.</p>
++          <p>Open Blender and delete the cube it starts with: click it and press <strong>Delete</strong>. Then import your model in one of two ways.</p>
++          <p><strong>Without an add-on.</strong> A .vrm is a glTF file inside. Copy it, change <code>.vrm</code> to <code>.glb</code> (in Windows, make file name extensions visible first) and choose <strong>File &gt; Import &gt; glTF 2.0</strong>. Under <strong>Bones &amp; Skin</strong>, set <strong>Bone Dir</strong> to <strong>Temperance</strong>. With the default setting you see balls instead of bones, and the elbow angles in this guide bend the arm the wrong way.</p>
++          <p><strong>With the free VRM add-on.</strong> Search for VRM under <strong>Edit &gt; Preferences &gt; Get Extensions</strong>, then <strong>File &gt; Import &gt; VRM (.vrm)</strong>. There is no Bone Dir to set. We worked out the angles in this guide with the first way. With the add-on, the model can face the other way and some bones can turn in the opposite direction. Steps 3 and 6 say what to do then.</p>
++          <p>Is the model grey? Press <strong>Z</strong> and choose <strong>Material Preview</strong> to see its colours.</p>
 +
 +          <h2 id="bones">Step 2: show only the bones you need</h2>
 +          <figure>
@@ -147,26 +149,26 @@ index 0000000..c9971fb
 +            <figcaption>The same model before and after Shift H.</figcaption>
 +          </figure>
 +          <ol>
-+            <li>Click the skeleton (<em>Armature</em>) in the list at the top right. In its <strong>Data</strong> tab, turn on <strong>Viewport Display &gt; In Front</strong>.</li>
++            <li>Click the skeleton (<em>Armature</em>) in the list at the top right. In the panel below the list, open the <strong>Data</strong> tab (the green figure) and turn on <strong>Viewport Display &gt; In Front</strong>.</li>
 +            <li>With the mouse over the 3D view, press <strong>Ctrl Tab</strong> for Pose Mode.</li>
-+            <li>Choose <strong>Select &gt; Select Pattern</strong>, turn off <strong>Extend</strong>, type <code>J_Bip*</code> and press Enter.</li>
-+            <li>Press <strong>Shift H</strong> to hide everything else.</li>
++            <li>Choose <strong>Select &gt; Select Pattern</strong>. Turn off <strong>Extend</strong>, type <code>J_Bip*</code> in the Pattern box and press Enter. Box still open? Move the mouse away from it.</li>
++            <li>With the mouse over the 3D view, press <strong>Shift H</strong> to hide everything else.</li>
 +          </ol>
 +          <p>Now you see only the body: <code>J_Bip_L_</code> is left, <code>J_Bip_R_</code> is right, <code>J_Bip_C_</code> is the middle. Hidden are hair (<code>HairJoint</code>), and skirt, sleeves and other extras (<code>J_Sec_</code>). The name of the bone you clicked is in the top left corner of the view.</p>
 +
 +          <h2 id="arms">Step 3: bring the arms down</h2>
 +          <ol>
-+            <li>Look at the face: press <strong>Ctrl Numpad 1</strong>, or <strong>View &gt; Viewpoint &gt; Back</strong>. On our models, the normal front view shows the back of the head.</li>
++            <li>Look at the face: press <strong>Ctrl Numpad 1</strong>, or <strong>View &gt; Viewpoint &gt; Back</strong>. On our models, the normal front view shows the back of the head. If you see the back now, press <strong>Numpad 1</strong> instead: that can happen with the add-on or a newer VRM 1.0 file.</li>
 +            <li>Click the left upper arm, <code>J_Bip_L_UpperArm</code>. Press <strong>R</strong>, type <strong>60</strong>, press Enter.</li>
 +            <li>Do the same for <code>J_Bip_R_UpperArm</code> with <strong>-60</strong>.</li>
 +          </ol>
 +          <p>With the wide dress, the hand went into the skirt from 65 degrees. With the short skirt, 75 was still fine.</p>
 +
 +          <h2 id="elbows">Step 4: bend the elbows</h2>
-+          <p>From here on, press the axis letter twice. The bone then turns around its own axis, whatever your view.</p>
++          <p>From here on, press the axis letter twice. The bone then turns around its own axis, whatever your view. If a bone goes the wrong way, press <strong>Ctrl Z</strong> and type the angle with the opposite sign.</p>
 +          <ul>
 +            <li><strong>Relaxed arm:</strong> click <code>J_Bip_L_LowerArm</code>, press <strong>R Z Z</strong>, type <strong>-25</strong>. For the right arm, type <strong>25</strong>.</li>
-+            <li><strong>Wave with the right hand:</strong> after step 3, turn <code>J_Bip_R_UpperArm</code> with <strong>R Y Y</strong> and <strong>80</strong>. Then bend <code>J_Bip_R_LowerArm</code> with <strong>R Z Z</strong> and <strong>120</strong>. For the left hand, use -80 and -120.</li>
++            <li><strong>Wave with the right hand:</strong> start from step 3, without the 25 above. Turn <code>J_Bip_R_UpperArm</code> with <strong>R Y Y</strong> and <strong>80</strong>. Then bend <code>J_Bip_R_LowerArm</code> with <strong>R Z Z</strong> and <strong>120</strong>. For the left hand, use -80 and -120.</li>
 +          </ul>
 +
 +          <figure>
@@ -177,24 +179,24 @@ index 0000000..c9971fb
 +          <h2 id="fingers">Step 5: fingers and head</h2>
 +          <ol>
 +            <li>Zoom in on the hand and look from the side. From the front you easily click the wrong bone.</li>
-+            <li>Set <strong>Transform Pivot Point</strong> to <strong>Individual Origins</strong>. Click the first finger bone, then <strong>Shift</strong> click the rest: three per finger.</li>
-+            <li>Press <strong>R X X</strong> and type <strong>-20</strong> for a relaxed hand, or <strong>-45</strong> for a half closed one. This is the same for both hands. The left thumb moves in with <strong>R Z Z</strong> and <strong>15</strong> on <code>J_Bip_L_Thumb1</code>.</li>
++            <li>In the bar above the 3D view, set <strong>Transform Pivot Point</strong> to <strong>Individual Origins</strong>. Click the first finger bone, then <strong>Shift</strong> click the rest: three per finger.</li>
++            <li>Press <strong>R X X</strong> and type <strong>-20</strong> for a relaxed hand, or <strong>-45</strong> for a half closed one. This is the same for both hands. For the thumb, use <strong>R Z Z</strong> on <code>J_Bip_L_Thumb1</code> with <strong>15</strong>, or on <code>J_Bip_R_Thumb1</code> with <strong>-15</strong>.</li>
 +            <li>Click <code>J_Bip_C_Head</code>. <strong>R Y Y</strong> turns the head, <strong>R Z Z</strong> tilts it, and <strong>R X X</strong> with <strong>-10</strong> makes it look down. We used 5 to 10 degrees.</li>
 +          </ol>
 +
 +          <h2 id="legs">Step 6: legs, skirt, sleeves and hair</h2>
-+          <p>Click <code>J_Bip_L_UpperLeg</code>, press <strong>R X X</strong> and type <strong>30</strong> to bring the leg forward. Bend the knee with <strong>R X X</strong> and <strong>-40</strong> on <code>J_Bip_L_LowerLeg</code>. The right leg uses the same numbers.</p>
++          <p>Click <code>J_Bip_L_UpperLeg</code>, press <strong>R X X</strong> and type <strong>30</strong> to bring the leg forward. Bend the knee with <strong>R X X</strong> and <strong>-40</strong> on <code>J_Bip_L_LowerLeg</code>. The right leg uses the same numbers. If the leg goes backwards, which can happen with the add-on or a VRM 1.0 file, use -30 and 40. Then the skirt bone below and the nod in step 5 need the opposite sign too.</p>
 +          <ul>
-+            <li><strong>The skirt lifts with the leg.</strong> Its front bones hang on the upper leg. Press <strong>Alt H</strong> to show all bones, click the one whose name starts with <code>J_Sec_L_SkirtFront</code> and turn it back with <strong>R X X</strong> and <strong>-20</strong>.</li>
++            <li><strong>The skirt lifts with the leg.</strong> Its front bones hang on the upper leg. Press <strong>Alt H</strong> to show all bones, click the upper bone whose name starts with <code>J_Sec_L_SkirtFront</code> and turn it back with <strong>R X X</strong> and <strong>-20</strong>.</li>
 +            <li><strong>Sitting is hard.</strong> Up to 45 degrees, the leg stayed inside the skirt on both models. At 90 degrees it came through on both.</li>
 +            <li><strong>Sleeves follow the arm.</strong> Check wide cuffs where they come close to the body.</li>
-+            <li><strong>Long hair does not move out of the way.</strong> When we turned the head 20 degrees, long hair went into the body. Short hair did not. Turn the head less, or move the <code>HairJoint</code> bones.</li>
++            <li><strong>Long hair does not move out of the way.</strong> When we turned the head 20 degrees, long hair went into the body. Short hair did not. Turn the head less, or press <strong>Alt H</strong> and turn the top bone of that lock of hair with <strong>R X X</strong>. Its name starts with <code>HairJoint</code>. On our model, 15 or -15 degrees on three of these bones was enough.</li>
 +          </ul>
 +
 +          <h2 id="save">Step 7: save the pose, or make it permanent</h2>
 +          <ul>
 +            <li><strong>Keep it editable:</strong> save the .blend file. The pose is still there when you open it again.</li>
-+            <li><strong>Make it permanent:</strong> save a copy first. Press <strong>Ctrl Tab</strong> for Object Mode, Ctrl click the body, face and hair in the list, and choose <strong>Object &gt; Convert &gt; Mesh</strong>. The pose and facial expression stay as they are, but the bones no longer move the model.</li>
++            <li><strong>Make it permanent:</strong> save a copy first. Press <strong>Ctrl Tab</strong> for Object Mode, click the small arrow next to <em>Armature</em> in the list, <strong>Ctrl</strong> click the body, face and hair, and choose <strong>Object &gt; Convert &gt; Mesh</strong>. The pose and facial expression stay as they are, but the bones no longer move the model.</li>
 +            <li><strong>Start over:</strong> in Pose Mode, press <strong>Alt H</strong>, then <strong>A</strong>, then <strong>Alt R</strong>. The model is back in its T-pose.</li>
 +          </ul>
 +

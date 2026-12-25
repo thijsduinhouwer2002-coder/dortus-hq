@@ -682,3 +682,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 26 dec 00:37 NL X82 klaar: gids How to pose VRoid models in Blender, zelf bekeken, sterk. X84 keurt (01:35).
 - 26 dec 00:43 NL CORRECTIE: de 3 'partnerverkopen' op Superhive waren hun eigen verwijzers (5%), niet onze partners; die staan nog op 0. Partnerroute is dus een proef, geen bewezen bron. X83 ingelicht.
 - 26 dec 00:46 NL Geen nieuwe agents: 1,4 GB vrij. X83 en X84 lopen. Clip Pro: opname van de klik geslaagd, renders lopen. Bezoekmeting draaide 00:46 vanzelf (herstel werkt).
+- 26 dec 00:49 NL X84 klaar, gids VRoid-houdingen live. X83 loopt. Clip Pro rendert.
