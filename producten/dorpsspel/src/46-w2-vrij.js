@@ -143,7 +143,7 @@
       if (!isTruus() && !n.klaar) k(HAAK, 40, 'lenen', () => { klank.pak(); ik.hoed = 'doek'; praat([...(n.zag.doek ? [] : V.doek), ...V.doekom], () => { n.zag.doek = 1; }); }, 40, 'put on the headscarf');
       if (isTruus()) k(HAAK, 40, 'terughangen', () => { ik.hoed = null; klank.pak(); if (n.klaar) praat(V.doekterug); }, 20, 'put the headscarf back');
       if (!isTruus() && !n.zag.minaraam && !n.klaar) k(RAAM, 44, 'praten', () => { ik.r = 'boven'; ik.links = false; zag('minaraam', V.minaraam); }, 30, `talk to ${N.mina}`);
-      if (!S.drempel) k(P.hol, 36, 'naar binnen', () => { if (isTruus()) return roep(ik, `Not with ${N.truus}'s headscarf on.`, 3); klank.slok(); D.hol.in(slaap); }, isTruus() ? -20 : 10, 'gaan slapen'); },
+      if (!S.drempel) k(P.hol, 36, 'naar binnen', () => { if (isTruus()) return roep(ik, `Not with ${N.truus}'s headscarf on.`, 3); klank.slok(); D.hol.in(slaap); }, isTruus() ? -20 : 10, 'naar binnen gaan'); },
     tik: dt => { const n = nu(); if (S.kamer === 'herberg' && wie.bol.kamer !== 'herberg') plaatsbinnen(); if (!S.kamer && wie.bol.kamer === 'herberg' && !S.zwart) weg('bol', 'sjaan', 'prul'); if (S.kamer) return; prulkomt(); prulnaarbinnen(); D.speur?.tik();
       // Mina roept vanuit haar raam als je langskomt
       if (!n.zag.minaraam && !isTruus() && afst(RAAM, ik) < 150 && !S.ballon.length && !D.praatNu() && !S.zwart && (n.psst = (n.psst ?? 0) - dt) <= 0) { n.psst = 5; klank.praat('mina'); roep({ x: RAAM.x, y: RAAM.y - 22 }, `${N.mina}: Psst!`, 2.2); } } };
