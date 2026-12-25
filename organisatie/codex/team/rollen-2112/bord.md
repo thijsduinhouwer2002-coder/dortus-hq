@@ -619,3 +619,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 25 dec 17:45 NL X31: zes punten hersteld (kliks, zwart figuur, joint-check, bordjes, kaarten, nakijken). Run 4 gestart met grote renders, A2 en A4 uit run 3. Engels en ondertitels daarna opnieuw keuren.
 - 25 dec 17:57 NL X45 klaar: Meshy-figuur 4 van 9, Tripo-figuur 5 van 9 met eigen skelet. X49 klaar (prive). X46: belichting en hoofdbeeld herzien, tweede proef gestart. Film run 4 loopt. X44 en X48 lopen.
 - 25 dec 18:00 NL X48 klaar: handenvideo opnieuw met G en D, 2:50, workflow x48-film.yml zelf nagelezen, proefrun gestart. Na keuring nieuwe film plaatsen, dan pas de oude op niet-openbaar.
+- 25 dec 18:04 NL Proef 2 Click Together mislukt in het renderscript, X46 draait na op de HP (19:00). Gestart: X50 (AI-belofte in pakket en op de site gelijk aan de meting, 19:00). X44 loopt.
