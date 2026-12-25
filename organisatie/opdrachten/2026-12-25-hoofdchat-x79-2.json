@@ -2,5 +2,10 @@
   "workflow": "x79-clip.yml",
   "invoer": {},
   "van": "hoofdchat",
-  "waarom": "korte clip handen vasthouden, nieuwe eerste zin"
+  "waarom": "korte clip handen vasthouden, nieuwe eerste zin",
+  "uitslag": {
+    "run_id": 51860294170,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51860294170",
+    "gestart": "2026-12-25T22:53:04Z"
+  }
 }
