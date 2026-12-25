@@ -651,3 +651,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 25 dec 21:27 NL X66 klaar: Short 2 en 3 naar keurder X68 (22:15), Short 1 afgewezen (beeld van onder een jurk). X67 keurt handenvideo (22:05). Video's bewaard in C:/Users/thijs/dortus-lokaal/films-2512.
 - 25 dec 21:38 NL X67: handenvideo nee 7 (opening zoomt op geknakte elleboog, drie bordjes), patch toegepast, run 4 alleen montage gestart. Uploadpakket staat in x48-touch-film/upload. X68 (Shorts) loopt.
 - 25 dec 21:41 NL X68: Short 2-v2 ja 8, Short 3-v2 ja 8,5 (zelf bekeken, goed). Short 1 krijgt nieuw begin en eind. Plaatsen na ja van Thijs op de lange film: eerst film, dan Short 3, daarna 2.
+- 25 dec 21:43 NL Geen nieuwe agents: 0,9 GB vrij geheugen (grens 1,5). Handenvideo run 4 (51844913403) in montage. Wacht op Thijs: 3DPZ, lange film en Shorts, itch-vraag, Blame the Slime.
