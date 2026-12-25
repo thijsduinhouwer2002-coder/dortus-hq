@@ -1,0 +1,71 @@
+# gemaakt: 2026-12-25T17:02:02Z
+# workflow: Beeldset Click Together (X46) (.github/workflows/x46-touch-set.yml)
+# run: 51818315982 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51818315982
+# commit: 7d95e052 tak main gestart door workflow_dispatch
+# mislukte stappen: render (highfive): Renderen; render (handhold): Renderen
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== render (highfive) / Renderen (laatste 30 van 30 regels) =====
+##[group]Run mkdir -p /tmp/uit; C=0; LOG="/tmp/uit/log-$HOUDING.txt"
+mkdir -p /tmp/uit; C=0; LOG="/tmp/uit/log-$HOUDING.txt"
+timeout 4200 /tmp/blender/blender -b --factory-startup --python-exit-code 1 --python "$MAP/touchset.py" -- "$HOUDING" /tmp/figuren/G.glb /tmp/figuren/D.glb "$MAP/houdingen" /tmp/uit "$SOORT" "$KEUS" > "$LOG" 2>&1 || C=$?
+grep "\[set\]" "$LOG" || true
+[ "$C" = 0 ] && grep -q "\[set\] ALLES" "$LOG" || { echo "== laatste 40 regels van het log"; tail -40 "$LOG"; echo "FOUT: render stopte met code $C"; exit 1; }
+shell: /usr/bin/bash -e {0}
+env:
+  MAP: organisatie/codex/team/rollen-2112/x46-touch-set
+  X31: organisatie/codex/team/rollen-2112/x31-film
+  G_SHA: [weggehaald: lange hex-reeks]
+  D_SHA: [weggehaald: lange hex-reeks]
+  HOUDING: highfive
+  SOORT: proef2
+  KEUS: 
+##[endgroup]
+== laatste 40 regels van het log
+17:00:02 | INFO: Data are loaded, start creating Blender stuff
+17:00:02 | INFO: Blender create Mesh node Face.baked
+17:00:02 | INFO: Blender create Mesh node Body.baked
+17:00:02 | INFO: Blender create Mesh node Hair001.baked
+17:00:02 | INFO: glTF import finished in 0.16s
+17:00:02 | INFO: Data are loaded, start creating Blender stuff
+17:00:02 | INFO: Blender create Mesh node Face.baked
+17:00:02 | INFO: Blender create Mesh node Body.baked
+17:00:02 | INFO: Blender create Mesh node Hair001.baked
+17:00:02 | INFO: glTF import finished in 0.17s
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+FOUT: gezichtsstand BRW_Fun niet bij allebei gevonden
+FOUT: render stopte met code 1
+##[error]Process completed with exit code 1.
+
+===== render (handhold) / Renderen (laatste 30 van 30 regels) =====
+##[group]Run mkdir -p /tmp/uit; C=0; LOG="/tmp/uit/log-$HOUDING.txt"
+mkdir -p /tmp/uit; C=0; LOG="/tmp/uit/log-$HOUDING.txt"
+timeout 4200 /tmp/blender/blender -b --factory-startup --python-exit-code 1 --python "$MAP/touchset.py" -- "$HOUDING" /tmp/figuren/G.glb /tmp/figuren/D.glb "$MAP/houdingen" /tmp/uit "$SOORT" "$KEUS" > "$LOG" 2>&1 || C=$?
+grep "\[set\]" "$LOG" || true
+[ "$C" = 0 ] && grep -q "\[set\] ALLES" "$LOG" || { echo "== laatste 40 regels van het log"; tail -40 "$LOG"; echo "FOUT: render stopte met code $C"; exit 1; }
+shell: /usr/bin/bash -e {0}
+env:
+  MAP: organisatie/codex/team/rollen-2112/x46-touch-set
+  X31: organisatie/codex/team/rollen-2112/x31-film
+  G_SHA: [weggehaald: lange hex-reeks]
+  D_SHA: [weggehaald: lange hex-reeks]
+  HOUDING: handhold
+  SOORT: proef2
+  KEUS: 
+##[endgroup]
+== laatste 40 regels van het log
+17:00:08 | INFO: Data are loaded, start creating Blender stuff
+17:00:08 | INFO: Blender create Mesh node Face.baked
+17:00:08 | INFO: Blender create Mesh node Body.baked
+17:00:08 | INFO: Blender create Mesh node Hair001.baked
+17:00:08 | INFO: glTF import finished in 0.16s
+17:00:08 | INFO: Data are loaded, start creating Blender stuff
+17:00:08 | INFO: Blender create Mesh node Face.baked
+17:00:08 | INFO: Blender create Mesh node Body.baked
+17:00:08 | INFO: Blender create Mesh node Hair001.baked
+17:00:08 | INFO: glTF import finished in 0.17s
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+FOUT: gezichtsstand BRW_Fun niet bij allebei gevonden
+FOUT: render stopte met code 1
+##[error]Process completed with exit code 1.
