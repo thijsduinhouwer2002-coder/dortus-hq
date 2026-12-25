@@ -680,3 +680,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 26 dec 00:32 NL X81 klaar: korte clip Click Joints Pro 'Stuck in a T-pose. One click. Made to pose.', cloudrun gestart (1,5 tot 3 uur, GOK). Moet za 21:00 gekeurd zijn om zo 07:24 mee te gaan op Gumroad plek 3. X82 loopt.
 - 26 dec 00:35 NL X83 gestart: meer Superhive-partners voor Pro, met demo van 60 seconden (01:45). Clip Pro run 51864961627 loopt.
 - 26 dec 00:37 NL X82 klaar: gids How to pose VRoid models in Blender, zelf bekeken, sterk. X84 keurt (01:35).
+- 26 dec 00:43 NL CORRECTIE: de 3 'partnerverkopen' op Superhive waren hun eigen verwijzers (5%), niet onze partners; die staan nog op 0. Partnerroute is dus een proef, geen bewezen bron. X83 ingelicht.

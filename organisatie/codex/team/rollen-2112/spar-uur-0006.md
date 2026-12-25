@@ -36,3 +36,7 @@ Beoordeel zeven dagen vanaf daadwerkelijke publicatie. Geen publicatie betekent 
 | BOOTH, bron onbekend | 1 | Pro 19 dec |
 
 **Conclusie:** partners zijn de grootste bekende bron (3 van 13, kleine aantallen). Van dortus.com kwam nog geen order voor Pro. Dat steunt de partnerroute: zeven Superhive-partners zijn op 25 dec uitgenodigd, 3DPZ wacht op een ja. Eerste meting 29 dec en 5 jan in Affiliate Details.
+
+## Correctie, 26 dec 00:47 NL
+De drie verkopen "via een partnerlink" (26 nov, 2 dec, 10 dec) waren NIET onze partners. Het zijn verwijzingen van Superhive zelf, ongeveer 5% ($0,24 tot $0,61). Onze eigen partners (40%) kwamen er pas op 25 dec en staan op 0 verwijzingen (GEZIEN in Affiliate Details). Van de maker achter de verkoop van 10 dec vonden we geen vermelding van ons; waarschijnlijk was het een cookie van een ander product (GOK).
+**Wat overeind blijft:** kopers die toch al op Superhive rondkijken, kopen ook bij ons (5 van 13 orders). **Wat niet bewezen is:** dat een maker die ons laat zien verkopen oplevert. Dat is juist de proef: 29 dec en 5 jan meten, en 3DPZ.
