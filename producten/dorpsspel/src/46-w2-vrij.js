@@ -103,7 +103,7 @@
   const wijzer = () => { const id = S.vrij.wijs; if (!id) return null; const ver = !S.oord, veld = [40, 812], uit = [1120, 330]; if (id === 'bank') return ver ? [BANK.x, BANK.y - 40] : uit; if (id === 'teun' || id === 'velden') return ver ? veld : [wie.teun?.x ?? 206, (wie.teun?.y ?? 338) - 44]; if (wie[id] && PLEK[id]) return ver ? [wie[id].x, wie[id].y - 44] : uit; return null; };
   T.v2vrij = { nietpakken: d => d.id !== 'appel', spuug: (b, x) => x === 'w2water' ? D.w2erf.spuit(b) : null, nietslapen: () => true, zwijgt: () => false, voor: m => nieuws(m.id), knop, spreek, vroeg: () => ['It\'s still light out. If I sit on the bench for a while, it\'ll be evening.'],
     doel: () => D.praatNu() ? D.LEEG : klusnu() ? klusnu() : !sporen() && !S.vrij.wijs ? bord('Find out who brought it back', 'Show your blanket to people, or look around.', null) : S.vrij.wijs ? ['', '', wijzer(), '', 'v2vrij'] : sporen() >= 2 && !klaar() ? bord('Someone knows more', 'The flour goes to the fields.', null) : D.LEEG,
-    kansen: k => { if (S.zwart) return; vondsten(k); klussen(k); if (!S.kamer) k(BANK, 32, 'zitten', bankje, 6, 'zitten tot het avond is'); },
+    kansen: k => { if (S.zwart) return; if (S.oord === 'akkers' && !S.w2?.nat) erfklaar(); /* de knoppen komen soms een tel eerder dan de tik */ vondsten(k); klussen(k); if (!S.kamer) k(BANK, 32, 'zitten', bankje, 6, 'zitten tot het avond is'); },
     tik: () => { zetkar(); zorgteun(); if (S.oord === 'akkers') erfklaar(); S.open.akkers = true; if (!S.kamer) D.speur?.tik(); if (S.vrij.wijs && !regels().some(q => q[0] === S.vrij.wijs)) S.vrij.wijs = null; } };
 
   // ---- het steentje: wie verdenk je vanavond? Niemand zegt of het klopt. Daarna is het avond
