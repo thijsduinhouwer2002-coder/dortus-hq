@@ -52,7 +52,7 @@ Alle uitslagen per figuur: `proef/examen-61.json`. De modellen staan niet in de 
 - De bestaande proeven (p1 tot p5, f1 tot f8, g1, g2, fouten, paneel, hulplijst): 18 van 18 in beide versies.
 - `proef/codex.py` geeft 10 van 13. Twee van de drie toetsen de binnenkant van de oude methode en slagen met Method: Classic. De derde verwacht de oude tekst "Hands: not found": die is bewust korter en geen waarschuwing meer.
 - Windows, Blender 4.2.23, 4.5.18 en 5.3.1: installeren en 17 proeven goed, via `.github/workflows/windows-click-bind.yml` (gratis, op de achtergrond).
-- Voorbeeldfiguren AvatarSample_D, E en F met gebogen knie: schoen scheurt met 0.2.5 op alle drie, met 0.3.1 niet. Bekeken op render.
+- Voorbeeldfiguren AvatarSample_D, E en F met gebogen knie: schoen scheurt met 0.2.5 op alle drie, met 0.3.1 niet. Bekeken op render, met Bone Dir op Temperance en op de standaardinstelling (dan ook geen waarschuwing).
 - Niet getest: macOS, 4.2 op Linux.
 
 ## Bekend, niet opgelost
