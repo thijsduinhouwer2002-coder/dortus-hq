@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-hoofdchat-20261225T202519",
+   "namespace": "dortus",
+   "value": "GELD (GEZIEN 25 dec): 24 bezoekers en 5 koopkliks, 0 verkopen; alle 252 koopknoppen wachtten op de bezoekteller en deden niets als die traag was. Test koopknoppen altijd met een hangende teller.",
+   "tags": [
+    "hoofdchat"
+   ],
+   "createdAt": 1798230320076,
+   "updatedAt": 1798230320076
+  }
+ ]
+}
