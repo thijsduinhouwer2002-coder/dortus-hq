@@ -264,7 +264,7 @@ class CLICK_JOINTS_OT_plaats_preset(bpy.types.Operator):
     bl_idname = "click_joints.plaats_preset"
     bl_label = "Place figure joint"
     bl_description = ("Place the right joint for this body part at the 3D cursor. Knee, elbow and ankle bend around your "
-                      "view direction: look at them from the side first")
+                      "view direction (look at them from the side first), or around the cursor if Axis is 3D cursor")
     bl_options = {"REGISTER", "UNDO"}
 
     deel: EnumProperty(name="Body part", items=KEUZES, default="KNEE")
@@ -327,7 +327,8 @@ def teken_boven(layout, context):
     ob = context.active_object
     if ob is None or ob.type != "MESH":
         return
-    from . import rig
+    from . import benen_vast, rig
+    benen_vast.teken(layout, ob)
     arm = rig.zoek_armature(ob)
     if arm is None:
         return

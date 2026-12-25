@@ -98,6 +98,12 @@ def gesloten(ob):
     return fout == 0
 
 
+def bron_eenheid(rigm):
+    """Blender-eenheden per mm in deze scene."""
+    from importlib import import_module
+    return import_module(rigm.__package__.rsplit(".", 1)[0] + ".eigenschappen").eenheid_per_mm(bpy.context.scene)
+
+
 def main():
     zip_pad = sys.argv[sys.argv.index("--") + 1]
     bpy.ops.extensions.package_install_files(filepath=zip_pad, repo="user_default", enable_on_install=True)
@@ -273,6 +279,30 @@ def main():
     check(not rigm.los_door_snede([drie, een], los), "drie losse stukken in het model, snede schoon: geen los stuk")
     check(rigm.los_door_snede([vier, een], los), "drie losse stukken in het model, snede maakt er een bij: los stuk")
     check(rigm.los_door_snede([drie, een], heel), "model uit een stuk, deel A uit drie: los stuk")
+    # Keuring 25 dec: verdween een kruimel van het model in de snede, dan bleef een losgesneden brok ongemerkt zitten.
+    def doos(naam, dozen, letter=None):
+        import bmesh
+        bm = bmesh.new()
+        for x, z, maat in dozen:
+            bmesh.ops.create_cube(bm, size=maat, matrix=Matrix.Translation((x, 0, z)))
+        me = bpy.data.meshes.new(naam)
+        bm.to_mesh(me)
+        bm.free()
+        ob = bpy.data.objects.new(naam, me)
+        bpy.context.scene.collection.objects.link(ob)
+        if letter:
+            ob["cj_deel"] = letter
+        return ob
+    u = bron_eenheid(rigm)
+    bron = doos("bron", [(0, 0, 40 * u), (60 * u, 0, 1 * u)])
+    a, b = doos("a", [(0, 0, 20 * u), (30 * u, 0, 4 * u)], "A"), doos("b", [(0, 0, 18 * u)], "B")
+    check(rigm.los_door_snede([a, b], bron), "kruimel van het model weg, brok van 64 mm3 los: los stuk")
+    # Soldier.glb: een elleboog haalde de kruin van het hoofd, 10 mm van de hoogte.
+    bron = doos("lang", [(0, 0, 40 * u), (0, 100 * u, 10 * u)])
+    a, b = doos("la", [(0, 0, 40 * u)], "A"), doos("lb", [(0, 100 * u, 10 * u)], "B")
+    check(not rigm.ver_weg(bron, [a, b], u), "niets weg: ver_weg zegt nee")
+    b.data.transform(Matrix.Translation((0, 0, -2 * u)))
+    check(rigm.ver_weg(bron, [a, b], u), "2 mm van de buitenmaat weg: ver_weg zegt ja")
     log(f"KLAAR {len(FOUT)} FOUT")
 
 

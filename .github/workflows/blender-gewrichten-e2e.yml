@@ -196,6 +196,12 @@ jobs:
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python-exit-code 3 --python e2e/toetsen_benen_vast.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/benen.log
           grep -q "KLAAR 0 FOUT" /tmp/benen.log || { echo "FOUT: benen aan elkaar"; exit 1; }
+          for t in toetsen_beeldje_schaal toetsen_lange_staaf; do
+            d="/tmp/cj_$t"
+            BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
+              /tmp/blender/blender -b --factory-startup --python-exit-code 3 --python "e2e/$t.py" -- /tmp/click_joints_betaald.zip 2>&1 | tee "/tmp/$t.log"
+            grep -q "KLAAR 0 FOUT" "/tmp/$t.log" || { echo "FOUT: $t"; exit 1; }
+          done
       - name: Tenen blijven bij het lid (0.1.3, issue 306, Human Base Meshes)
         # Knie van een figuur met dicht opeen staande tenen: deel A hield losse teenstukjes. Figuur CC0 van Blender Studio.
         # Lukt de download niet (download.blender.org geeft vanuit Actions soms 403), dan overgeslagen met een regel.
