@@ -1,0 +1,3138 @@
+[
+{
+"id": "kin-man",
+"groep": "nieuw",
+"soort": "gladde huid",
+"bron": "https://github.com/a2315758011/game-assets :: packs/kinemiq-free-game-animations-35/models/KinemIQ_Mannequin.glb",
+"licentie": "CC0 1.0 (manifest in de repo)",
+"automatisch": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 3.5,
+"rek_pct": 3.3,
+"tijd_s": 0.17
+},
+"splitsen": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 3.5,
+"rek_pct": 3.3,
+"tijd_s": 0.18
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 3.0,
+"rek_pct": 1.1,
+"tijd_s": 1.39
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 2.1,
+"rek_pct": 1.1,
+"tijd_s": 2.86
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.7,
+"rek_pct": 1.1,
+"tijd_s": 0.53
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.7,
+"rek_pct": 1.1,
+"tijd_s": 0.54
+}
+},
+{
+"id": "th-avatarsdk",
+"groep": "nieuw",
+"soort": "gladde huid",
+"bron": "https://github.com/met4citizen/TalkingHead :: avatars/avatarsdk.glb",
+"licentie": "niet-commercieel (AvatarSDK); alleen lokaal meten",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 42.36,
+"fout_pct": 28.7,
+"rek_pct": 4.9,
+"tijd_s": 0.72
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.28,
+"fout_pct": 27.9,
+"rek_pct": 30.1,
+"tijd_s": 1.16
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 6.8,
+"rek_pct": 0.9,
+"tijd_s": 2.01
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 7.8,
+"rek_pct": 1.8,
+"tijd_s": 9.69
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.9,
+"rek_pct": 1.0,
+"tijd_s": 1.39
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.9,
+"rek_pct": 1.0,
+"tijd_s": 2.23
+}
+},
+{
+"id": "th-brunette",
+"groep": "nieuw",
+"soort": "gladde huid",
+"bron": "https://github.com/met4citizen/TalkingHead :: avatars/brunette.glb",
+"licentie": "Ready Player Me, niet-commercieel (CC BY-NC 4.0); alleen lokaal meten",
+"automatisch": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 16.2,
+"rek_pct": 6.0,
+"tijd_s": 0.21
+},
+"splitsen": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 15.9,
+"rek_pct": 6.1,
+"tijd_s": 0.27
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 3.6,
+"rek_pct": 1.0,
+"tijd_s": 1.46
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 3.9,
+"rek_pct": 1.1,
+"tijd_s": 2.84
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.7,
+"rek_pct": 1.1,
+"tijd_s": 0.38
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.7,
+"rek_pct": 1.1,
+"tijd_s": 0.48
+}
+},
+{
+"id": "th-mpfb",
+"groep": "nieuw",
+"soort": "gladde huid",
+"bron": "https://github.com/met4citizen/TalkingHead :: avatars/mpfb.glb",
+"licentie": "CC0 (README van TalkingHead)",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 58.67,
+"fout_pct": 2.2,
+"rek_pct": 5.4,
+"tijd_s": 0.76
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 3.03,
+"fout_pct": 2.8,
+"rek_pct": 5.2,
+"tijd_s": 3.86
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 2.5,
+"rek_pct": 0.9,
+"tijd_s": 1.73
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 2.7,
+"rek_pct": 1.6,
+"tijd_s": 37.63
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.7,
+"rek_pct": 5.9,
+"tijd_s": 2.95
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.7,
+"rek_pct": 5.9,
+"tijd_s": 2.85
+}
+},
+{
+"id": "mj-1",
+"groep": "nieuw",
+"soort": "gladde huid",
+"bron": "https://github.com/MJMoonbow/VRMavatars :: skinnie1_5.vrm",
+"licentie": "CC0 volgens de repo, bestand zegt herverspreiding verboden; alleen lokaal meten",
+"automatisch": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 5.5,
+"rek_pct": 6.3,
+"tijd_s": 0.25
+},
+"splitsen": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 5.5,
+"rek_pct": 6.3,
+"tijd_s": 0.29
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 6.6,
+"rek_pct": 0.7,
+"tijd_s": 0.97
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 7.6,
+"rek_pct": 1.3,
+"tijd_s": 1.2
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 1.6,
+"rek_pct": 1.8,
+"tijd_s": 0.39
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 1.6,
+"rek_pct": 1.8,
+"tijd_s": 0.38
+}
+},
+{
+"id": "mj-3",
+"groep": "nieuw",
+"soort": "gladde huid",
+"bron": "https://github.com/MJMoonbow/VRMavatars :: skinnie3_1.vrm",
+"licentie": "CC0 volgens de repo, bestand zegt herverspreiding verboden; alleen lokaal meten",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 0.01,
+"fout_pct": 12.7,
+"rek_pct": 35.2,
+"tijd_s": 0.34
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 12.6,
+"rek_pct": 13.6,
+"tijd_s": 2.04
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 9.3,
+"rek_pct": 0.5,
+"tijd_s": 0.94
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 9.9,
+"rek_pct": 1.1,
+"tijd_s": 1.69
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.3,
+"rek_pct": 0.9,
+"tijd_s": 0.55
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.3,
+"rek_pct": 0.9,
+"tijd_s": 0.53
+}
+},
+{
+"id": "mj-4",
+"groep": "nieuw",
+"soort": "gladde huid",
+"bron": "https://github.com/MJMoonbow/VRMavatars :: skinnie4.vrm",
+"licentie": "CC0 volgens de repo, bestand zegt herverspreiding verboden; alleen lokaal meten",
+"automatisch": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 5.0,
+"rek_pct": 1.4,
+"tijd_s": 0.2
+},
+"splitsen": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 5.0,
+"rek_pct": 1.4,
+"tijd_s": 0.21
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 5.0,
+"rek_pct": 1.6,
+"tijd_s": 0.84
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 5.7,
+"rek_pct": 3.8,
+"tijd_s": 1.13
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 8.3,
+"rek_pct": 3.2,
+"tijd_s": 0.26
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 8.3,
+"rek_pct": 3.2,
+"tijd_s": 0.22
+}
+},
+{
+"id": "tw-param",
+"groep": "nieuw",
+"soort": "gladde huid",
+"bron": "https://github.com/nirholas/three.ws :: public/avatars/parametric-base.glb",
+"licentie": "CC0-brondata, repo Apache-2.0",
+"automatisch": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 1.6,
+"rek_pct": 2.9,
+"tijd_s": 0.34
+},
+"splitsen": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 1.6,
+"rek_pct": 2.9,
+"tijd_s": 0.34
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 1.7,
+"rek_pct": 0.9,
+"tijd_s": 1.13
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 1.7,
+"rek_pct": 1.1,
+"tijd_s": 3.14
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 1.3,
+"rek_pct": 2.2,
+"tijd_s": 0.7
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 1.3,
+"rek_pct": 2.2,
+"tijd_s": 0.78
+}
+},
+{
+"id": "tw-mhr",
+"groep": "nieuw",
+"soort": "gladde huid",
+"bron": "https://github.com/nirholas/three.ws :: workers/avatar-reconstruction/templates/mhr.glb",
+"licentie": "Apache-2.0 (volgens de repo)",
+"automatisch": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 2.9,
+"rek_pct": 4.7,
+"tijd_s": 0.66
+},
+"splitsen": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 2.9,
+"rek_pct": 4.7,
+"tijd_s": 0.66
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 2.5,
+"rek_pct": 1.1,
+"tijd_s": 1.46
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 2.9,
+"rek_pct": 1.8,
+"tijd_s": 4.24
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 1.2,
+"rek_pct": 2.3,
+"tijd_s": 1.04
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 1.2,
+"rek_pct": 2.3,
+"tijd_s": 0.92
+}
+},
+{
+"id": "tw-cz",
+"groep": "nieuw",
+"soort": "gladde huid",
+"bron": "https://github.com/nirholas/three.ws :: public/avatars/cz.glb",
+"licentie": "Apache-2.0 (repo three.ws)",
+"automatisch": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 1.6,
+"rek_pct": 4.1,
+"tijd_s": 0.25
+},
+"splitsen": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 2.2,
+"rek_pct": 4.1,
+"tijd_s": 0.26
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 3.1,
+"rek_pct": 5.1,
+"tijd_s": 2.12
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 11.6,
+"rek_pct": 0.7,
+"tijd_s": 1.87
+},
+"v031_blind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 48.3,
+"rek_pct": 0.0,
+"tijd_s": 0.36
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 3.6,
+"rek_pct": 1.6,
+"tijd_s": 0.35
+}
+},
+{
+"id": "mo-alex",
+"groep": "nieuw",
+"soort": "gladde huid",
+"bron": "https://github.com/Arxana04/Morphora :: review/alex-v2/Alex.glb",
+"licentie": "MIT (LICENSE in de repo)",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 84.03,
+"fout_pct": 94.3,
+"rek_pct": 1.8,
+"tijd_s": 0.11
+},
+"splitsen": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 7.3,
+"rek_pct": 1.8,
+"tijd_s": 0.42
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 7.6,
+"rek_pct": 1.6,
+"tijd_s": 1.16
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 14.2,
+"rek_pct": 2.2,
+"tijd_s": 10.34
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 6.5,
+"rek_pct": 7.7,
+"tijd_s": 0.58
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 6.5,
+"rek_pct": 7.7,
+"tijd_s": 0.57
+}
+},
+{
+"id": "mo-fbase",
+"groep": "nieuw",
+"soort": "gladde huid",
+"bron": "https://github.com/Arxana04/Morphora :: assets/bodies/female/female_base_v2.glb",
+"licentie": "MIT (LICENSE in de repo)",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 100.0,
+"fout_pct": 100.0,
+"rek_pct": 0.0,
+"tijd_s": 0.07
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 34.01,
+"fout_pct": 1.8,
+"rek_pct": 1.0,
+"tijd_s": 0.47
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 1.9,
+"rek_pct": 0.9,
+"tijd_s": 0.81
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 1.9,
+"rek_pct": 0.9,
+"tijd_s": 3.67
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.0,
+"rek_pct": 0.7,
+"tijd_s": 0.36
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.0,
+"rek_pct": 0.7,
+"tijd_s": 0.35
+}
+},
+{
+"id": "ozz-arnaud",
+"groep": "nieuw",
+"soort": "gladde huid",
+"bron": "https://github.com/guillaumeblanc/ozz-animation :: media/fbx/pab/arnaud.fbx",
+"licentie": "MIT met toestemming van de maker (README in media/fbx/pab)",
+"automatisch": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 4.0,
+"rek_pct": 3.8,
+"tijd_s": 0.09
+},
+"splitsen": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 4.0,
+"rek_pct": 3.8,
+"tijd_s": 0.11
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 4.0,
+"rek_pct": 1.4,
+"tijd_s": 1.35
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 4.1,
+"rek_pct": 1.5,
+"tijd_s": 1.96
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 3.7,
+"rek_pct": 1.5,
+"tijd_s": 0.17
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 3.7,
+"rek_pct": 1.5,
+"tijd_s": 0.24
+}
+},
+{
+"id": "rb-f12",
+"groep": "nieuw",
+"soort": "gladde huid",
+"bron": "https://github.com/microsoft/Microsoft-Rocketbox :: Assets/Avatars/Adults/Female_Adult_12/Export/Female_Adult_12.fbx",
+"licentie": "MIT",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 2.78,
+"fout_pct": 11.6,
+"rek_pct": 14.8,
+"tijd_s": 0.17
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 14.3,
+"rek_pct": 19.5,
+"tijd_s": 0.17
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 4.0,
+"rek_pct": 1.7,
+"tijd_s": 1.59
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 4.0,
+"rek_pct": 1.8,
+"tijd_s": 1.92
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 2.1,
+"rek_pct": 2.3,
+"tijd_s": 0.31
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 2.1,
+"rek_pct": 2.3,
+"tijd_s": 0.32
+}
+},
+{
+"id": "tw-rmale",
+"groep": "nieuw",
+"soort": "gladde huid",
+"bron": "https://github.com/nirholas/three.ws :: public/avatars/realistic-male.glb",
+"licentie": "waarschijnlijk Ready Player Me (67-bots skelet), licentie onbekend; alleen lokaal meten",
+"automatisch": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 5.7,
+"rek_pct": 3.9,
+"tijd_s": 0.14
+},
+"splitsen": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 5.7,
+"rek_pct": 3.9,
+"tijd_s": 0.2
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 2.3,
+"rek_pct": 1.1,
+"tijd_s": 1.49
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 2.3,
+"rek_pct": 1.2,
+"tijd_s": 2.95
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 9.2,
+"rek_pct": 1.1,
+"tijd_s": 0.37
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 9.2,
+"rek_pct": 1.1,
+"tijd_s": 0.36
+}
+},
+{
+"id": "aa-haru",
+"groep": "nieuw",
+"soort": "gladde huid",
+"bron": "https://github.com/aiarranger/character-maker-oss :: distribution/characters/generic-human-a/experiments/face-size-2026-09-15-v2/npc-compact.glb",
+"licentie": "CC BY 4.0",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 100.0,
+"fout_pct": 100.0,
+"rek_pct": 0.0,
+"tijd_s": 0.58
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 44.59,
+"fout_pct": 10.6,
+"rek_pct": 12.8,
+"tijd_s": 1.86
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.05,
+"fout_pct": 2.9,
+"rek_pct": 1.4,
+"tijd_s": 1.93
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 3.4,
+"rek_pct": 2.0,
+"tijd_s": 3.38
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 9.2,
+"rek_pct": 5.4,
+"tijd_s": 1.2
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 5.8,
+"rek_pct": 4.5,
+"tijd_s": 1.72
+}
+},
+{
+"id": "rpm-three",
+"groep": "nieuw",
+"soort": "kleding in lagen",
+"bron": "https://github.com/mrdoob/three.js :: examples/models/gltf/readyplayer.me.glb",
+"licentie": "Ready Player Me, niet-commercieel (CC BY-NC 4.0); alleen lokaal meten",
+"automatisch": {
+"bruikbaar": true,
+"leeg": 0.34,
+"fout_pct": 19.6,
+"rek_pct": 9.0,
+"tijd_s": 0.19
+},
+"splitsen": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 20.3,
+"rek_pct": 9.0,
+"tijd_s": 0.22
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 12.6,
+"rek_pct": 3.0,
+"tijd_s": 1.84
+},
+"v025": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 50.8,
+"rek_pct": 10.1,
+"tijd_s": 3.96
+},
+"v031_blind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 21.6,
+"rek_pct": 22.4,
+"tijd_s": 0.69
+},
+"v031_eind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 21.6,
+"rek_pct": 22.4,
+"tijd_s": 0.7
+}
+},
+{
+"id": "th-avaturn",
+"groep": "nieuw",
+"soort": "kleding in lagen",
+"bron": "https://github.com/met4citizen/TalkingHead :: avatars/avaturn.glb",
+"licentie": "niet-commercieel (Avaturn); alleen lokaal meten",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 24.87,
+"fout_pct": 66.1,
+"rek_pct": 19.8,
+"tijd_s": 0.37
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 17.1,
+"rek_pct": 19.0,
+"tijd_s": 0.68
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 3.3,
+"rek_pct": 1.1,
+"tijd_s": 1.47
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 3.4,
+"rek_pct": 1.9,
+"tijd_s": 3.92
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 1.0,
+"rek_pct": 1.2,
+"tijd_s": 0.85
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 1.0,
+"rek_pct": 1.2,
+"tijd_s": 0.71
+}
+},
+{
+"id": "mint-soldier",
+"groep": "nieuw",
+"soort": "kleding in lagen",
+"bron": "https://github.com/mintdotgg/free-animated-3d-characters :: characters/low-poly-soldier.glb",
+"licentie": "CC0 (LICENSE in de repo)",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 100.0,
+"fout_pct": 100.0,
+"rek_pct": 0.0,
+"tijd_s": 0.08
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 67.8,
+"rek_pct": 23.7,
+"tijd_s": 0.27
+},
+"voxelkopie": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 52.2,
+"rek_pct": 2.5,
+"tijd_s": 1.55
+},
+"v025": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 51.2,
+"rek_pct": 2.1,
+"tijd_s": 2.14
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 3.8,
+"rek_pct": 3.6,
+"tijd_s": 0.28
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 3.8,
+"rek_pct": 3.6,
+"tijd_s": 0.28
+}
+},
+{
+"id": "mint-samurai",
+"groep": "nieuw",
+"soort": "kleding in lagen",
+"bron": "https://github.com/mintdotgg/free-animated-3d-characters :: characters/samurai-warrior-character.glb",
+"licentie": "CC0 (LICENSE in de repo)",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 100.0,
+"fout_pct": 100.0,
+"rek_pct": 0.0,
+"tijd_s": 0.1
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 54.4,
+"rek_pct": 43.0,
+"tijd_s": 0.88
+},
+"voxelkopie": {
+"bruikbaar": false,
+"leeg": 100.0,
+"fout_pct": 100.0,
+"rek_pct": 0.0,
+"tijd_s": 0.64
+},
+"v025": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 31.8,
+"rek_pct": 3.4,
+"tijd_s": 2.47
+},
+"v031_blind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 15.7,
+"rek_pct": 15.9,
+"tijd_s": 0.4
+},
+"v031_eind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 15.7,
+"rek_pct": 15.9,
+"tijd_s": 0.4
+}
+},
+{
+"id": "mo-gaby",
+"groep": "nieuw",
+"soort": "kleding in lagen",
+"bron": "https://github.com/Arxana04/Morphora :: assets/gaby/gaby_v1.glb",
+"licentie": "MIT (LICENSE in de repo)",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 87.58,
+"fout_pct": 100.0,
+"rek_pct": 0.2,
+"tijd_s": 0.2
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 13.19,
+"fout_pct": 64.3,
+"rek_pct": 56.7,
+"tijd_s": 1.22
+},
+"voxelkopie": {
+"bruikbaar": false,
+"leeg": 0.09,
+"fout_pct": 73.3,
+"rek_pct": 10.5,
+"tijd_s": 7.06
+},
+"v025": {
+"bruikbaar": false,
+"leeg": 94.34,
+"fout_pct": 85.9,
+"rek_pct": 47.8,
+"tijd_s": 5.09
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 22.1,
+"rek_pct": 2.2,
+"tijd_s": 1.04
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 22.1,
+"rek_pct": 2.2,
+"tijd_s": 0.84
+}
+},
+{
+"id": "zev-mage",
+"groep": "nieuw",
+"soort": "kleding in lagen",
+"bron": "https://github.com/zeveck/meshgen :: examples/mage/assets/meshgen/mage/mage.glb",
+"licentie": "MIT (LICENSE in de repo)",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 100.0,
+"fout_pct": 100.0,
+"rek_pct": 0.0,
+"tijd_s": 0.15
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 26.8,
+"rek_pct": 29.2,
+"tijd_s": 3.97
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 4.1,
+"rek_pct": 1.6,
+"tijd_s": 1.56
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 2.2,
+"rek_pct": 4.9,
+"tijd_s": 2.49
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 16.5,
+"rek_pct": 6.7,
+"tijd_s": 0.72
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 16.5,
+"rek_pct": 6.7,
+"tijd_s": 0.73
+}
+},
+{
+"id": "paa-ct",
+"groep": "nieuw",
+"soort": "kleding in lagen",
+"bron": "https://github.com/paayton/game-assets :: ct_terrorist/hunyuan_rig/ct_hunyuan_rigged.glb",
+"licentie": "onbekend bij het model, alleen lokaal meten",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 100.0,
+"fout_pct": 100.0,
+"rek_pct": 0.0,
+"tijd_s": 0.02
+},
+"splitsen": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 12.2,
+"rek_pct": 3.0,
+"tijd_s": 0.08
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 14.7,
+"rek_pct": 2.7,
+"tijd_s": 1.39
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 15.0,
+"rek_pct": 2.8,
+"tijd_s": 1.39
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 1.5,
+"rek_pct": 2.5,
+"tijd_s": 0.12
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 1.5,
+"rek_pct": 2.5,
+"tijd_s": 0.11
+}
+},
+{
+"id": "paa-cop",
+"groep": "nieuw",
+"soort": "kleding in lagen",
+"bron": "https://github.com/paayton/game-assets :: cop/cop_animated.glb",
+"licentie": "onbekend bij het model, alleen lokaal meten",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 100.0,
+"fout_pct": 100.0,
+"rek_pct": 0.0,
+"tijd_s": 0.01
+},
+"splitsen": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 4.7,
+"rek_pct": 4.4,
+"tijd_s": 0.03
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 5.8,
+"rek_pct": 1.5,
+"tijd_s": 2.1
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 5.5,
+"rek_pct": 2.6,
+"tijd_s": 3.19
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 3.2,
+"rek_pct": 1.6,
+"tijd_s": 0.16
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 3.2,
+"rek_pct": 1.6,
+"tijd_s": 0.13
+}
+},
+{
+"id": "sal-ranger",
+"groep": "nieuw",
+"soort": "kleding in lagen",
+"bron": "https://github.com/salandered/Godot-Souls-like-Game-Template :: assets/GLB-char/player/pl-skeleton-ranger/pl-skeleton-ranger.glb",
+"licentie": "CC BY-NC 4.0 of eigen open licentie; alleen lokaal meten",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 86.2,
+"fout_pct": 100.9,
+"rek_pct": 16.4,
+"tijd_s": 0.2
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 20.7,
+"rek_pct": 31.3,
+"tijd_s": 48.03
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 3.3,
+"rek_pct": 1.3,
+"tijd_s": 1.96
+},
+"v025": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 34.1,
+"rek_pct": 18.4,
+"tijd_s": 4.26
+},
+"v031_blind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 10.0,
+"rek_pct": 10.3,
+"tijd_s": 0.77
+},
+"v031_eind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 10.0,
+"rek_pct": 10.3,
+"tijd_s": 0.74
+}
+},
+{
+"id": "rb-m05",
+"groep": "nieuw",
+"soort": "kleding in lagen",
+"bron": "https://github.com/microsoft/Microsoft-Rocketbox :: Assets/Avatars/Adults/Male_Adult_05/Export/Male_Adult_05.fbx",
+"licentie": "MIT",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 0.84,
+"fout_pct": 11.3,
+"rek_pct": 25.3,
+"tijd_s": 0.12
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 11.3,
+"rek_pct": 33.2,
+"tijd_s": 0.13
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 6.6,
+"rek_pct": 1.9,
+"tijd_s": 2.11
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.4,
+"fout_pct": 6.7,
+"rek_pct": 1.8,
+"tijd_s": 2.57
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 6.5,
+"rek_pct": 7.4,
+"tijd_s": 0.28
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 6.5,
+"rek_pct": 7.4,
+"tijd_s": 0.32
+}
+},
+{
+"id": "rb-fire07",
+"groep": "nieuw",
+"soort": "kleding in lagen",
+"bron": "https://github.com/microsoft/Microsoft-Rocketbox :: Assets/Avatars/Professions/Fire_Male_07/Export/Fire_Male_07.fbx",
+"licentie": "MIT",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 100.0,
+"fout_pct": 100.0,
+"rek_pct": 0.0,
+"tijd_s": 0.09
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 42.9,
+"rek_pct": 18.6,
+"tijd_s": 0.38
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 12.3,
+"rek_pct": 2.0,
+"tijd_s": 2.86
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.05,
+"fout_pct": 20.2,
+"rek_pct": 1.8,
+"tijd_s": 3.43
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 10.4,
+"rek_pct": 5.1,
+"tijd_s": 0.54
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 10.4,
+"rek_pct": 5.1,
+"tijd_s": 0.53
+}
+},
+{
+"id": "rb-mil01",
+"groep": "nieuw",
+"soort": "kleding in lagen",
+"bron": "https://github.com/microsoft/Microsoft-Rocketbox :: Assets/Avatars/Professions/Military_Male_01/Export/Military_Male_01.fbx",
+"licentie": "MIT",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 100.0,
+"fout_pct": 100.0,
+"rek_pct": 0.0,
+"tijd_s": 0.1
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 47.9,
+"rek_pct": 24.5,
+"tijd_s": 0.46
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.45,
+"fout_pct": 15.5,
+"rek_pct": 2.1,
+"tijd_s": 2.71
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.04,
+"fout_pct": 20.2,
+"rek_pct": 2.1,
+"tijd_s": 3.86
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 9.3,
+"rek_pct": 4.4,
+"tijd_s": 0.53
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 9.3,
+"rek_pct": 4.4,
+"tijd_s": 0.6
+}
+},
+{
+"id": "ozz-ruby",
+"groep": "nieuw",
+"soort": "kleding in lagen",
+"bron": "https://github.com/guillaumeblanc/ozz-animation :: media/fbx/sketchfab/ruby.fbx",
+"licentie": "CC BY 4.0",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 3.78,
+"fout_pct": 27.2,
+"rek_pct": 9.6,
+"tijd_s": 7.84
+},
+"splitsen": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 16.6,
+"rek_pct": 9.9,
+"tijd_s": 6.17
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 13.8,
+"rek_pct": 3.4,
+"tijd_s": 9.86
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 14.8,
+"rek_pct": 2.7,
+"tijd_s": 19.34
+},
+"v031_blind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 28.4,
+"rek_pct": 4.0,
+"tijd_s": 8.82
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 23.7,
+"rek_pct": 2.9,
+"tijd_s": 8.69
+}
+},
+{
+"id": "tw-rfemale",
+"groep": "nieuw",
+"soort": "kleding in lagen",
+"bron": "https://github.com/nirholas/three.ws :: public/avatars/realistic-female.glb",
+"licentie": "waarschijnlijk Ready Player Me (67-bots skelet), licentie onbekend; alleen lokaal meten",
+"automatisch": {
+"bruikbaar": true,
+"leeg": 0.48,
+"fout_pct": 5.8,
+"rek_pct": 6.7,
+"tijd_s": 0.14
+},
+"splitsen": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 7.2,
+"rek_pct": 3.8,
+"tijd_s": 0.15
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 7.9,
+"rek_pct": 1.6,
+"tijd_s": 1.53
+},
+"v025": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 25.5,
+"rek_pct": 1.6,
+"tijd_s": 2.75
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 21.9,
+"rek_pct": 4.7,
+"tijd_s": 0.38
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 21.9,
+"rek_pct": 4.7,
+"tijd_s": 0.43
+}
+},
+{
+"id": "mint-android",
+"groep": "nieuw",
+"soort": "robot",
+"bron": "https://github.com/mintdotgg/free-animated-3d-characters :: characters/glossy-white-android-robot.glb",
+"licentie": "CC0 (LICENSE in de repo)",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 100.0,
+"fout_pct": 100.0,
+"rek_pct": 0.0,
+"tijd_s": 0.07
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 26.9,
+"rek_pct": 34.1,
+"tijd_s": 0.26
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 20.1,
+"rek_pct": 1.1,
+"tijd_s": 1.23
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 19.8,
+"rek_pct": 1.8,
+"tijd_s": 1.7
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 3.1,
+"rek_pct": 0.8,
+"tijd_s": 0.31
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 3.1,
+"rek_pct": 0.8,
+"tijd_s": 0.38
+}
+},
+{
+"id": "mint-humanoid",
+"groep": "nieuw",
+"soort": "robot",
+"bron": "https://github.com/mintdotgg/free-animated-3d-characters :: characters/humanoid-robot.glb",
+"licentie": "CC0 (LICENSE in de repo)",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 1.04,
+"fout_pct": 27.1,
+"rek_pct": 38.0,
+"tijd_s": 0.11
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 29.0,
+"rek_pct": 22.5,
+"tijd_s": 0.21
+},
+"voxelkopie": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 26.5,
+"rek_pct": 7.7,
+"tijd_s": 1.58
+},
+"v025": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 25.9,
+"rek_pct": 7.3,
+"tijd_s": 1.83
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 4.9,
+"rek_pct": 3.2,
+"tijd_s": 0.25
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 4.9,
+"rek_pct": 3.2,
+"tijd_s": 0.32
+}
+},
+{
+"id": "aa-robot",
+"groep": "nieuw",
+"soort": "robot",
+"bron": "https://github.com/aiarranger/character-maker-oss :: distribution/characters/generic-robot/experiments/mouth-defaults-2026-09-29-v1/npc-compact.glb",
+"licentie": "CC BY 4.0",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 98.38,
+"fout_pct": 100.0,
+"rek_pct": 0.0,
+"tijd_s": 0.17
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 9.5,
+"rek_pct": 15.8,
+"tijd_s": 0.4
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.01,
+"fout_pct": 1.0,
+"rek_pct": 0.8,
+"tijd_s": 5.92
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.12,
+"fout_pct": 1.3,
+"rek_pct": 2.3,
+"tijd_s": 5.64
+},
+"v031_blind": {
+"bruikbaar": false,
+"leeg": 98.38,
+"fout_pct": 100.0,
+"rek_pct": 6.4,
+"tijd_s": 0.05
+},
+"v031_eind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 27.4,
+"rek_pct": 7.4,
+"tijd_s": 0.82
+}
+},
+{
+"id": "tps-player",
+"groep": "nieuw",
+"soort": "robot",
+"bron": "https://github.com/godotengine/tps-demo :: player/model/player.glb",
+"licentie": "CC BY 3.0 (LICENSE.md)",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 96.39,
+"fout_pct": 100.0,
+"rek_pct": 0.0,
+"tijd_s": 0.3
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 24.1,
+"rek_pct": 33.2,
+"tijd_s": 23.53
+},
+"voxelkopie": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 29.0,
+"rek_pct": 28.1,
+"tijd_s": 8.9
+},
+"v025": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 23.4,
+"rek_pct": 26.4,
+"tijd_s": 15.68
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 6.1,
+"rek_pct": 9.2,
+"tijd_s": 1.82
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 5.8,
+"rek_pct": 9.2,
+"tijd_s": 1.97
+}
+},
+{
+"id": "bh-warrior",
+"groep": "nieuw",
+"soort": "losse stijve delen",
+"bron": "https://github.com/a2315758011/game-assets :: packs/blender-heroes/models/warrior.glb",
+"licentie": "eigen materiaal van de repo-eigenaar; alleen lokaal meten",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 100.0,
+"fout_pct": 100.0,
+"rek_pct": 0.0,
+"tijd_s": 0.0
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 36.3,
+"rek_pct": 16.0,
+"tijd_s": 0.02
+},
+"voxelkopie": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 26.8,
+"rek_pct": 4.5,
+"tijd_s": 1.43
+},
+"v025": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 26.8,
+"rek_pct": 0.3,
+"tijd_s": 1.73
+},
+"v031_blind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 26.8,
+"rek_pct": 0.0,
+"tijd_s": 0.1
+},
+"v031_eind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 26.8,
+"rek_pct": 0.0,
+"tijd_s": 0.11
+}
+},
+{
+"id": "tw-mannequin",
+"groep": "nieuw",
+"soort": "losse stijve delen",
+"bron": "https://github.com/nirholas/three.ws :: integrations/grok/three-ws-video-to-motion/src/v2m/samples_data/sample_igbo_dance/character.glb",
+"licentie": "Apache-2.0 (repo three.ws)",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 100.0,
+"fout_pct": 100.0,
+"rek_pct": 0.0,
+"tijd_s": 0.02
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 46.2,
+"rek_pct": 10.6,
+"tijd_s": 0.05
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 15.8,
+"rek_pct": 1.3,
+"tijd_s": 1.1
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 18.4,
+"rek_pct": 1.3,
+"tijd_s": 1.08
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 8.0,
+"rek_pct": 0.8,
+"tijd_s": 0.14
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 8.0,
+"rek_pct": 0.8,
+"tijd_s": 0.14
+}
+},
+{
+"id": "sal-skel",
+"groep": "nieuw",
+"soort": "losse stijve delen",
+"bron": "https://github.com/salandered/Godot-Souls-like-Game-Template :: assets/GLB-char/skeleton-16-07/skeleton-16-07.glb",
+"licentie": "CC BY-NC 4.0 of eigen open licentie; alleen lokaal meten",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 100.0,
+"fout_pct": 100.0,
+"rek_pct": 0.0,
+"tijd_s": 0.1
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 23.8,
+"rek_pct": 17.4,
+"tijd_s": 8.77
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.04,
+"fout_pct": 1.2,
+"rek_pct": 1.7,
+"tijd_s": 0.91
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 1.3,
+"rek_pct": 1.7,
+"tijd_s": 6.19
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 13.8,
+"rek_pct": 0.0,
+"tijd_s": 0.65
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 13.8,
+"rek_pct": 0.0,
+"tijd_s": 0.56
+}
+},
+{
+"id": "sal-skel18",
+"groep": "nieuw",
+"soort": "losse stijve delen",
+"bron": "https://github.com/salandered/Godot-Souls-like-Game-Template :: assets/GLB-char/skeleton-18-01/skeleton1801.glb",
+"licentie": "CC BY-NC 4.0 of eigen open licentie; alleen lokaal meten",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 98.73,
+"fout_pct": 100.1,
+"rek_pct": 4.1,
+"tijd_s": 0.12
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 19.7,
+"rek_pct": 18.8,
+"tijd_s": 16.28
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.4,
+"rek_pct": 0.8,
+"tijd_s": 1.5
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.6,
+"rek_pct": 1.7,
+"tijd_s": 3.17
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 20.9,
+"rek_pct": 0.0,
+"tijd_s": 0.6
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 20.9,
+"rek_pct": 0.0,
+"tijd_s": 0.53
+}
+},
+{
+"id": "q-goldknight",
+"groep": "nieuw",
+"soort": "losse stijve delen",
+"bron": "https://github.com/a2315758011/game-assets :: packs/quaternius-ultimate-animated-characters/models/Knight_Golden_Female.glb",
+"licentie": "CC0 (Quaternius)",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 28.32,
+"fout_pct": 92.6,
+"rek_pct": 39.3,
+"tijd_s": 0.05
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 72.4,
+"rek_pct": 37.3,
+"tijd_s": 0.66
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.04,
+"fout_pct": 3.6,
+"rek_pct": 4.9,
+"tijd_s": 2.94
+},
+"v025": {
+"bruikbaar": false,
+"leeg": 3.11,
+"fout_pct": 54.1,
+"rek_pct": 22.1,
+"tijd_s": 1.34
+},
+"v031_blind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 30.2,
+"rek_pct": 3.3,
+"tijd_s": 0.26
+},
+"v031_eind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 30.2,
+"rek_pct": 3.3,
+"tijd_s": 0.2
+}
+},
+{
+"id": "pink",
+"groep": "nieuw",
+"soort": "vroid/anime",
+"bron": "https://github.com/H0541yomi/pink-vtuber :: out/pink_vtuber.vrm",
+"licentie": "CC0 (in het bestand)",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 74.07,
+"fout_pct": 8.4,
+"rek_pct": 37.1,
+"tijd_s": 3.87
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 1.24,
+"fout_pct": 6.0,
+"rek_pct": 2.6,
+"tijd_s": 23.79
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.01,
+"fout_pct": 6.7,
+"rek_pct": 5.3,
+"tijd_s": 22.05
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 6.8,
+"rek_pct": 8.6,
+"tijd_s": 37.29
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 5.0,
+"rek_pct": 1.9,
+"tijd_s": 16.34
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 5.0,
+"rek_pct": 2.4,
+"tijd_s": 16.26
+}
+},
+{
+"id": "sakura",
+"groep": "nieuw",
+"soort": "vroid/anime",
+"bron": "https://github.com/zeekk0/OpenSakura :: web/assets/avatar.vrm",
+"licentie": "VRM 1.0-licentie van MekaHime; alleen lokaal meten",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 67.74,
+"fout_pct": 17.7,
+"rek_pct": 37.9,
+"tijd_s": 0.58
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.31,
+"fout_pct": 15.5,
+"rek_pct": 13.7,
+"tijd_s": 1.31
+},
+"voxelkopie": {
+"bruikbaar": false,
+"leeg": 100.0,
+"fout_pct": 100.0,
+"rek_pct": 0.0,
+"tijd_s": 0.99
+},
+"v025": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 82.7,
+"rek_pct": 1.5,
+"tijd_s": 7.99
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 8.5,
+"rek_pct": 2.8,
+"tijd_s": 2.64
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 8.5,
+"rek_pct": 2.8,
+"tijd_s": 2.26
+}
+},
+{
+"id": "unagirl",
+"groep": "nieuw",
+"soort": "vroid/anime",
+"bron": "https://github.com/uezo/ChatdollKit :: Demo/Model/Unagirl/Unagirl.vrm",
+"licentie": "Apache-2.0 (repo)",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 57.98,
+"fout_pct": 17.9,
+"rek_pct": 38.6,
+"tijd_s": 0.83
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.24,
+"fout_pct": 10.9,
+"rek_pct": 14.8,
+"tijd_s": 1.91
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 8.8,
+"rek_pct": 6.6,
+"tijd_s": 8.77
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 10.5,
+"rek_pct": 9.0,
+"tijd_s": 13.51
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 9.2,
+"rek_pct": 9.0,
+"tijd_s": 2.92
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 9.2,
+"rek_pct": 9.0,
+"tijd_s": 2.83
+}
+},
+{
+"id": "vipe-arla",
+"groep": "nieuw",
+"soort": "vroid/anime",
+"bron": "https://github.com/PabloFMM/numinia-digital-goods-data :: content/avatars/avatar-arla-mncdhz3l.vrm",
+"licentie": "CC BY (in het bestand)",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 85.65,
+"fout_pct": 59.8,
+"rek_pct": 9.3,
+"tijd_s": 0.14
+},
+"splitsen": {
+"bruikbaar": true,
+"leeg": 0.02,
+"fout_pct": 6.5,
+"rek_pct": 5.7,
+"tijd_s": 1.25
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 9.4,
+"rek_pct": 5.7,
+"tijd_s": 1.5
+},
+"v025": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 3.2,
+"rek_pct": 17.7,
+"tijd_s": 3.17
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 1.9,
+"rek_pct": 3.7,
+"tijd_s": 0.72
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 1.9,
+"rek_pct": 3.7,
+"tijd_s": 0.71
+}
+},
+{
+"id": "vipe-procyon",
+"groep": "nieuw",
+"soort": "vroid/anime",
+"bron": "https://github.com/PabloFMM/numinia-digital-goods-data :: content/avatars/ndg-019d3ded-a1dd-7e0e-aeff-cb155bdff3d8.vrm",
+"licentie": "CC BY (in het bestand)",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 100.0,
+"fout_pct": 100.0,
+"rek_pct": 0.0,
+"tijd_s": 0.06
+},
+"splitsen": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 4.7,
+"rek_pct": 5.9,
+"tijd_s": 0.25
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 6.7,
+"rek_pct": 4.8,
+"tijd_s": 2.22
+},
+"v025": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 79.5,
+"rek_pct": 12.7,
+"tijd_s": 4.68
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.2,
+"rek_pct": 1.1,
+"tijd_s": 0.49
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.2,
+"rek_pct": 1.1,
+"tijd_s": 0.56
+}
+},
+{
+"id": "vroid-vivi",
+"groep": "nieuw",
+"soort": "vroid/anime",
+"bron": "https://github.com/virgilvox/crownfall :: assets/chars/x-avatarsample-e.vrm",
+"licentie": "VRoid-voorbeeldmodel, herverspreiding toegestaan (in het bestand)",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 62.17,
+"fout_pct": 20.2,
+"rek_pct": 32.2,
+"tijd_s": 0.45
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.02,
+"fout_pct": 17.9,
+"rek_pct": 10.3,
+"tijd_s": 1.01
+},
+"voxelkopie": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 28.6,
+"rek_pct": 4.5,
+"tijd_s": 5.47
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 12.1,
+"rek_pct": 8.6,
+"tijd_s": 8.12
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 9.5,
+"rek_pct": 3.6,
+"tijd_s": 1.95
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 7.5,
+"rek_pct": 3.6,
+"tijd_s": 2.06
+}
+},
+{
+"id": "th-vroid",
+"groep": "nieuw",
+"soort": "vroid/anime",
+"bron": "https://github.com/met4citizen/TalkingHead :: avatars/vroid.glb",
+"licentie": "onbekend bij het model, alleen lokaal meten",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 85.78,
+"fout_pct": 100.0,
+"rek_pct": 0.0,
+"tijd_s": 0.85
+},
+"splitsen": {
+"bruikbaar": true,
+"leeg": 0.31,
+"fout_pct": 10.2,
+"rek_pct": 8.5,
+"tijd_s": 3.22
+},
+"voxelkopie": {
+"bruikbaar": false,
+"leeg": 0.04,
+"fout_pct": 10.4,
+"rek_pct": 34.5,
+"tijd_s": 9.36
+},
+"v025": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 84.7,
+"rek_pct": 1.7,
+"tijd_s": 21.18
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 4.7,
+"rek_pct": 3.6,
+"tijd_s": 3.62
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 4.7,
+"rek_pct": 3.6,
+"tijd_s": 3.32
+}
+},
+{
+"id": "dd-mage",
+"groep": "nieuw",
+"soort": "vroid/anime",
+"bron": "https://github.com/a2315758011/game-assets :: packs/dawn-to-dusk-anime-rpg-2026/models/Anime_Female_Mage.glb",
+"licentie": "CC0 1.0 (manifest in de repo)",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 2.37,
+"fout_pct": 11.9,
+"rek_pct": 8.9,
+"tijd_s": 0.47
+},
+"splitsen": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 11.2,
+"rek_pct": 8.9,
+"tijd_s": 0.61
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.1,
+"fout_pct": 9.2,
+"rek_pct": 8.8,
+"tijd_s": 4.5
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 9.5,
+"rek_pct": 8.2,
+"tijd_s": 6.61
+},
+"v031_blind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 4.8,
+"rek_pct": 10.4,
+"tijd_s": 0.8
+},
+"v031_eind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 9.1,
+"rek_pct": 10.4,
+"tijd_s": 0.79
+}
+},
+{
+"id": "dd-adventurer",
+"groep": "nieuw",
+"soort": "vroid/anime",
+"bron": "https://github.com/a2315758011/game-assets :: packs/dawn-to-dusk-anime-rpg-2026/models/Anime_Female_Adventurer_Outfit_01.glb",
+"licentie": "CC0 1.0 (manifest in de repo)",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 91.45,
+"fout_pct": 100.0,
+"rek_pct": 0.0,
+"tijd_s": 0.16
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 7.1,
+"rek_pct": 29.3,
+"tijd_s": 0.52
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.03,
+"fout_pct": 0.3,
+"rek_pct": 2.4,
+"tijd_s": 1.21
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.3,
+"rek_pct": 1.2,
+"tijd_s": 4.33
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.3,
+"rek_pct": 0.8,
+"tijd_s": 1.13
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.4,
+"rek_pct": 0.8,
+"tijd_s": 1.09
+}
+},
+{
+"id": "dd-creature5",
+"groep": "nieuw",
+"soort": "wezen",
+"bron": "https://github.com/a2315758011/game-assets :: packs/dawn-to-dusk-anime-rpg-2026/models/Creature_05.glb",
+"licentie": "CC0 1.0 (manifest in de repo)",
+"automatisch": {
+"bruikbaar": true,
+"leeg": 0.68,
+"fout_pct": 1.2,
+"rek_pct": 4.6,
+"tijd_s": 0.1
+},
+"splitsen": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.0,
+"rek_pct": 2.5,
+"tijd_s": 0.16
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.0,
+"rek_pct": 0.2,
+"tijd_s": 1.65
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.0,
+"rek_pct": 0.2,
+"tijd_s": 2.99
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 5.0,
+"rek_pct": 1.6,
+"tijd_s": 0.22
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 5.0,
+"rek_pct": 1.6,
+"tijd_s": 0.28
+}
+},
+{
+"id": "num-cthulhu",
+"groep": "nieuw",
+"soort": "wezen",
+"bron": "https://github.com/PabloFMM/numinia-digital-goods-data :: content/avatars/ndg-019d3f89-3aca-7631-b541-054596bb1de6.vrm",
+"licentie": "bestand zegt herverspreiding verboden, repo zegt CC0; alleen lokaal meten",
+"automatisch": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 13.0,
+"rek_pct": 5.9,
+"tijd_s": 0.43
+},
+"splitsen": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 13.0,
+"rek_pct": 5.8,
+"tijd_s": 0.41
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 5.5,
+"rek_pct": 2.5,
+"tijd_s": 9.91
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 6.1,
+"rek_pct": 1.9,
+"tijd_s": 7.58
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 6.4,
+"rek_pct": 3.0,
+"tijd_s": 1.2
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 6.4,
+"rek_pct": 3.0,
+"tijd_s": 1.22
+}
+},
+{
+"id": "q-orc",
+"groep": "nieuw",
+"soort": "wezen",
+"bron": "https://github.com/a2315758011/game-assets :: packs/sunset-shrine/models/enemy-orc.glb",
+"licentie": "CC0 (Quaternius)",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 5.83,
+"fout_pct": 22.9,
+"rek_pct": 48.3,
+"tijd_s": 0.07
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 17.1,
+"rek_pct": 27.7,
+"tijd_s": 0.09
+},
+"voxelkopie": {
+"bruikbaar": false,
+"leeg": 0.09,
+"fout_pct": 11.5,
+"rek_pct": 58.5,
+"tijd_s": 4.01
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 11.4,
+"rek_pct": 4.2,
+"tijd_s": 2.1
+},
+"v031_blind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 27.0,
+"rek_pct": 3.7,
+"tijd_s": 0.25
+},
+"v031_eind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 27.0,
+"rek_pct": 3.7,
+"tijd_s": 0.26
+}
+},
+{
+"id": "q-demon",
+"groep": "nieuw",
+"soort": "wezen",
+"bron": "https://github.com/a2315758011/game-assets :: packs/quaternius-ultimate-monsters/models/Demon.glb",
+"licentie": "CC0 (Quaternius)",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 9.86,
+"fout_pct": 44.8,
+"rek_pct": 15.7,
+"tijd_s": 0.07
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 64.7,
+"rek_pct": 18.1,
+"tijd_s": 0.08
+},
+"voxelkopie": {
+"bruikbaar": false,
+"leeg": 2.69,
+"fout_pct": 53.2,
+"rek_pct": 5.2,
+"tijd_s": 4.7
+},
+"v025": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 53.9,
+"rek_pct": 5.1,
+"tijd_s": 1.83
+},
+"v031_blind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 28.1,
+"rek_pct": 1.2,
+"tijd_s": 0.27
+},
+"v031_eind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 28.1,
+"rek_pct": 1.2,
+"tijd_s": 0.22
+}
+},
+{
+"id": "aa-cat",
+"groep": "nieuw",
+"soort": "wezen",
+"bron": "https://github.com/aiarranger/character-maker-oss :: distribution/characters/generic-cat/experiments/character-maker-species-2026-10-03-v11/editable.glb",
+"licentie": "CC BY 4.0",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 99.9,
+"fout_pct": 100.0,
+"rek_pct": 0.0,
+"tijd_s": 0.44
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 21.6,
+"fout_pct": 1.3,
+"rek_pct": 1.4,
+"tijd_s": 1.7
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.4,
+"fout_pct": 4.4,
+"rek_pct": 4.8,
+"tijd_s": 4.07
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.11,
+"fout_pct": 7.7,
+"rek_pct": 8.4,
+"tijd_s": 4.82
+},
+"v031_blind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 51.6,
+"rek_pct": 15.6,
+"tijd_s": 1.14
+},
+"v031_eind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 47.8,
+"rek_pct": 17.9,
+"tijd_s": 0.94
+}
+},
+{
+"id": "tw-pill",
+"groep": "nieuw",
+"soort": "wezen",
+"bron": "https://github.com/nirholas/three.ws :: public/avatars/pumpfun-pill-cupsey.glb",
+"licentie": "Apache-2.0 (repo three.ws)",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 100.0,
+"fout_pct": 100.0,
+"rek_pct": 0.0,
+"tijd_s": 0.28
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 295.9,
+"rek_pct": 5.3,
+"tijd_s": 2.37
+},
+"voxelkopie": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 299.7,
+"rek_pct": 6.1,
+"tijd_s": 8.67
+},
+"v025": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 306.3,
+"rek_pct": 10.7,
+"tijd_s": 12.6
+},
+"v031_blind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 279.4,
+"rek_pct": 14.8,
+"tijd_s": 1.1
+},
+"v031_eind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 279.4,
+"rek_pct": 14.8,
+"tijd_s": 1.11
+}
+},
+{
+"id": "dou-wolf",
+"groep": "nieuw",
+"soort": "losse stijve delen",
+"bron": "https://github.com/Douglath/voxel-chibi-character :: skills/voxel-chibi-character/assets/silver-wolf-refined-dynamics/silver-wolf-rigged.glb",
+"licentie": "model valt buiten de Apache-licentie van de repo (LICENSING.md); alleen lokaal meten",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 0.68,
+"fout_pct": 81.6,
+"rek_pct": 28.6,
+"tijd_s": 0.04
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 81.3,
+"rek_pct": 28.6,
+"tijd_s": 0.74
+},
+"voxelkopie": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 54.9,
+"rek_pct": 4.1,
+"tijd_s": 4.85
+},
+"v025": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 87.3,
+"rek_pct": 18.3,
+"tijd_s": 4.65
+},
+"v031_blind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 36.6,
+"rek_pct": 6.1,
+"tijd_s": 0.31
+},
+"v031_eind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 40.1,
+"rek_pct": 9.2,
+"tijd_s": 0.39
+}
+},
+{
+"id": "kk-golem",
+"groep": "nieuw",
+"soort": "losse stijve delen",
+"bron": "https://github.com/a2315758011/game-assets :: packs/kaykit-skeletons/models/Skeleton_Golem.glb",
+"licentie": "CC0 (KayKit)",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 39.33,
+"fout_pct": 80.1,
+"rek_pct": 24.6,
+"tijd_s": 0.03
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 40.1,
+"rek_pct": 31.3,
+"tijd_s": 0.21
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 24.7,
+"rek_pct": 2.3,
+"tijd_s": 4.85
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 24.4,
+"rek_pct": 1.2,
+"tijd_s": 2.12
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 24.4,
+"rek_pct": 1.2,
+"tijd_s": 0.18
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 24.4,
+"rek_pct": 1.2,
+"tijd_s": 0.22
+}
+},
+{
+"id": "kk-necro",
+"groep": "nieuw",
+"soort": "kleding in lagen",
+"bron": "https://github.com/a2315758011/game-assets :: packs/kaykit-skeletons/models/Necromancer.glb",
+"licentie": "CC0 (KayKit)",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 42.77,
+"fout_pct": 33.1,
+"rek_pct": 34.1,
+"tijd_s": 0.04
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 51.5,
+"rek_pct": 58.1,
+"tijd_s": 0.22
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.06,
+"fout_pct": 18.0,
+"rek_pct": 2.6,
+"tijd_s": 4.61
+},
+"v025": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 17.8,
+"rek_pct": 0.3,
+"tijd_s": 4.84
+},
+"v031_blind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 32.3,
+"rek_pct": 8.8,
+"tijd_s": 0.29
+},
+"v031_eind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 32.3,
+"rek_pct": 8.8,
+"tijd_s": 0.27
+}
+},
+{
+"id": "br-assassin",
+"groep": "nieuw",
+"soort": "losse stijve delen",
+"bron": "https://github.com/LTroya/the-black-road-rpg :: client-godot/assets/models/characters/rig_assassin.glb",
+"licentie": "onbekend bij het model, alleen lokaal meten",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 44.54,
+"fout_pct": 81.8,
+"rek_pct": 47.8,
+"tijd_s": 0.03
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 41.0,
+"rek_pct": 47.8,
+"tijd_s": 0.17
+},
+"voxelkopie": {
+"bruikbaar": false,
+"leeg": 0.28,
+"fout_pct": 28.5,
+"rek_pct": 31.6,
+"tijd_s": 3.26
+},
+"v025": {
+"bruikbaar": false,
+"leeg": 8.37,
+"fout_pct": 10.1,
+"rek_pct": 0.2,
+"tijd_s": 1.29
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.8,
+"rek_pct": 9.0,
+"tijd_s": 0.23
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.8,
+"rek_pct": 9.0,
+"tijd_s": 0.23
+}
+},
+{
+"id": "br-cleric",
+"groep": "nieuw",
+"soort": "kleding in lagen",
+"bron": "https://github.com/LTroya/the-black-road-rpg :: client-godot/assets/models/characters/rig_cleric.glb",
+"licentie": "onbekend bij het model, alleen lokaal meten",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 63.38,
+"fout_pct": 34.3,
+"rek_pct": 30.5,
+"tijd_s": 0.03
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 129.5,
+"rek_pct": 61.1,
+"tijd_s": 0.47
+},
+"voxelkopie": {
+"bruikbaar": false,
+"leeg": 0.46,
+"fout_pct": 142.7,
+"rek_pct": 16.0,
+"tijd_s": 4.98
+},
+"v025": {
+"bruikbaar": false,
+"leeg": 36.46,
+"fout_pct": 45.3,
+"rek_pct": 0.1,
+"tijd_s": 1.16
+},
+"v031_blind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 86.4,
+"rek_pct": 0.0,
+"tijd_s": 0.24
+},
+"v031_eind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 80.2,
+"rek_pct": 0.0,
+"tijd_s": 0.25
+}
+},
+{
+"id": "br-spartan",
+"groep": "nieuw",
+"soort": "losse stijve delen",
+"bron": "https://github.com/LTroya/the-black-road-rpg :: client-godot/assets/models/characters/rig_spartan_warlord.glb",
+"licentie": "onbekend bij het model, alleen lokaal meten",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 66.9,
+"fout_pct": 80.9,
+"rek_pct": 62.6,
+"tijd_s": 0.03
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 44.0,
+"rek_pct": 64.7,
+"tijd_s": 0.21
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 21.6,
+"rek_pct": 4.0,
+"tijd_s": 4.78
+},
+"v025": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 38.1,
+"rek_pct": 1.7,
+"tijd_s": 4.11
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 13.0,
+"rek_pct": 0.0,
+"tijd_s": 0.25
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 13.0,
+"rek_pct": 0.0,
+"tijd_s": 0.24
+}
+},
+{
+"id": "br-warden",
+"groep": "nieuw",
+"soort": "losse stijve delen",
+"bron": "https://github.com/LTroya/the-black-road-rpg :: client-godot/assets/models/characters/rig_echo_warden.glb",
+"licentie": "onbekend bij het model, alleen lokaal meten",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 84.82,
+"fout_pct": 96.7,
+"rek_pct": 61.5,
+"tijd_s": 0.04
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 92.1,
+"rek_pct": 61.5,
+"tijd_s": 1.85
+},
+"voxelkopie": {
+"bruikbaar": false,
+"leeg": 2.07,
+"fout_pct": 118.5,
+"rek_pct": 43.3,
+"tijd_s": 7.85
+},
+"v025": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 96.6,
+"rek_pct": 30.0,
+"tijd_s": 4.53
+},
+"v031_blind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 50.2,
+"rek_pct": 0.0,
+"tijd_s": 0.4
+},
+"v031_eind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 45.5,
+"rek_pct": 0.0,
+"tijd_s": 0.41
+}
+},
+{
+"id": "db-mannequin",
+"groep": "extra",
+"soort": "losse stijve delen",
+"bron": "https://github.com/shlomorsh/desk-break :: library/exercises.glb",
+"licentie": "MIT",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 4.91,
+"fout_pct": 17.2,
+"rek_pct": 0.4,
+"tijd_s": 0.15
+},
+"splitsen": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 10.4,
+"rek_pct": 0.8,
+"tijd_s": 0.16
+},
+"voxelkopie": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 11.7,
+"rek_pct": 2.1,
+"tijd_s": 0.62
+},
+"v025": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 35.8,
+"rek_pct": 0.5,
+"tijd_s": 1.63
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.0,
+"rek_pct": 0.0,
+"tijd_s": 0.38
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.0,
+"rek_pct": 0.0,
+"tijd_s": 0.39
+}
+},
+{
+"id": "vu-pirate",
+"groep": "extra",
+"soort": "losse stijve delen",
+"bron": "https://github.com/Vuena/free-low-poly-characters-cc0 :: GLB/blocky_06_pirate.glb",
+"licentie": "CC0 1.0",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 100.0,
+"fout_pct": 100.0,
+"rek_pct": 0.0,
+"tijd_s": 0.02
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 66.9,
+"rek_pct": 62.2,
+"tijd_s": 0.1
+},
+"voxelkopie": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 167.2,
+"rek_pct": 4.9,
+"tijd_s": 4.97
+},
+"v025": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 169.3,
+"rek_pct": 5.1,
+"tijd_s": 5.5
+},
+"v031_blind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.0,
+"rek_pct": 0.0,
+"tijd_s": 0.46
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.0,
+"rek_pct": 0.0,
+"tijd_s": 0.46
+}
+},
+{
+"id": "vu-astro",
+"groep": "extra",
+"soort": "losse stijve delen",
+"bron": "https://github.com/Vuena/free-low-poly-characters-cc0 :: GLB/blocky_07_astronaut.glb",
+"licentie": "CC0 1.0",
+"automatisch": {
+"bruikbaar": false,
+"leeg": 100.0,
+"fout_pct": 100.0,
+"rek_pct": 0.0,
+"tijd_s": 0.02
+},
+"splitsen": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 80.9,
+"rek_pct": 38.7,
+"tijd_s": 0.11
+},
+"voxelkopie": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 129.5,
+"rek_pct": 4.1,
+"tijd_s": 4.31
+},
+"v025": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 129.2,
+"rek_pct": 5.1,
+"tijd_s": 5.37
+},
+"v031_blind": {
+"bruikbaar": false,
+"leeg": 0.0,
+"fout_pct": 31.9,
+"rek_pct": 3.0,
+"tijd_s": 0.43
+},
+"v031_eind": {
+"bruikbaar": true,
+"leeg": 0.0,
+"fout_pct": 0.0,
+"rek_pct": 0.0,
+"tijd_s": 0.37
+}
+}
+]
