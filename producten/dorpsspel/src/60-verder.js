@@ -44,7 +44,7 @@
     d18: ['Vannacht deed je de ronde van Wim, met zijn hoed op.', 'In de feestnacht hoorde Fenna de dokter onder haar raam. "Niet op links gaan staan, man."', 'Wim slaapt nog. Het hele dorp laat hem liggen.'],
     d19: ['Je liet met de klas een vlieger op, en iedereen fluisterde. Wim sliep tot de middag.', '\'s Avonds stond de tafel van Truus ineens tegen het raam van de herberg.', 'Wim voelde in zijn slaap aan je buik. "Er zit iets dwars. Papier, of een graat."'] };
   const dicht = () => { if (!D.vooraf.aan) return; D.vooraf.aan = false; $('vooraf').hidden = true; M.klank.kies?.(); S.sinds = 0; S.wijs = 14; };
-  D.vooraf = { aan: false, dicht, open: k => { const l = D.VOORAF[k]; if (!l || S.fase !== 'spel') return; $('voorafregels').replaceChildren(...l.map(t => { const p = document.createElement('p'); p.textContent = t; return p; })); $('vooraf').hidden = false; D.vooraf.aan = true; } };
+  D.vooraf = { aan: false, dicht, open: k => { const l = D.VOORAF[k]; if (!l || S.fase !== 'spel') return; $('voorafregels').replaceChildren(...l.map(t => { const p = document.createElement('p'); p.textContent = D.v(t); return p; })); $('vooraf').hidden = false; D.vooraf.aan = true; } };
   $('voorafdicht').onclick = e => { e.target.blur(); dicht(); };
 
   // ---- de knoppen
@@ -53,7 +53,7 @@
   const weg = () => { M.klank.start(); document.activeElement?.blur(); $('begin').hidden = true; };
   let ja = null; const klaar = () => { ja = null; $('zeker').hidden = true; $('beginblok').hidden = false; };
   // is er iets bewaard, dan eerst even vragen
-  const vraag = (kop, f) => { if (!D.bewaar.er()) return f(); ja = f; $('zekerkop').textContent = kop; $('beginblok').hidden = true; $('zeker').hidden = false; $('zekernee').focus(); };
+  const vraag = (kop, f) => { if (!D.bewaar.er()) return f(); ja = f; $('zekerkop').textContent = D.v(kop); $('beginblok').hidden = true; $('zeker').hidden = false; $('zekernee').focus(); };
   $('zekernee').onclick = () => { klaar(); $('beginknop').focus(); }; $('zekerja').onclick = () => { const f = ja; klaar(); D.bewaar.wis(); f?.(); };
   const start = k => { weg(); if (k === 'w1') D.vanaf0(); else D.verder(); if (k !== 'd3') { S.nieuwbegin = S.hoofd = 1; D.sprong[k](); } D.vooraf.open(k); };
   // De oude dag 3 staat niet meer op het titelscherm. De knop bestaat nog voor de oude tests
@@ -62,9 +62,9 @@
   D.sprong = D.sprong || {}; D.sprong.d4 ||= () => { D.sprong.w4(); D.zetLos(); D.nadag4(); };
   D.sprong.n1 ||= () => { D.sprong.w4(); D.zetLos(); S.w4 = null; S.boek.avond = 0; delete S.boek.avond; delete S.zei.nacht; delete S.zei.weg; S.dag = 3; S.poging = 1; S.mensen.forEach(m => { if (!m.gebied) Object.assign(m, { binnen: true, route: null, hoed: m.eigen }); }); M.naar('nTruus'); S.vdag = 3; S.tijd = 1320; };
   // fout: er was iets bewaard, maar het wilde niet meer open
-  D.titel = fout => { const r = D.bewaar.er(), b = $('beginknop'); $('opnieuwknop').hidden = !r; $('beginwaar').hidden = !r && fout !== 'niets'; $('beginwaar').textContent = r ? r.waar.join(', ') : 'Je bewaarde spel ging niet meer open. Sorry.'; b.textContent = r ? 'Verder spelen' : 'Spelen';
+  D.titel = fout => { const r = D.bewaar.er(), b = $('beginknop'); $('opnieuwknop').hidden = !r; $('beginwaar').hidden = !r && fout !== 'niets'; $('beginwaar').textContent = r ? r.waar.map(D.v).join(', ') : D.v('Je bewaarde spel ging niet meer open. Sorry.'); b.textContent = D.v(r ? 'Verder spelen' : 'Spelen');
     b.onclick = r ? () => { weg(); if (!D.bewaar.laad()) { $('begin').hidden = false; D.titel('niets'); } } : nieuw; $('opnieuwknop').onclick = () => vraag('Opnieuw beginnen?', nieuw);
-    const rij = Object.keys(NAAM), l = Object.keys(D.sprong || {}).filter(k => !TUSSEN.includes(k)).sort((a, c) => (rij.indexOf(a) + 99) % 99 - (rij.indexOf(c) + 99) % 99); $('proef').replaceChildren(...l.map(k => { const q = document.createElement('button'); q.textContent = NAAM[k] || k; q.onclick = () => vraag(`Beginnen bij ${(NAAM[k] || k).toLowerCase()}?`, () => start(k)); return q; })); $('proef').hidden = !l.length; };
+    const rij = Object.keys(NAAM), l = Object.keys(D.sprong || {}).filter(k => !TUSSEN.includes(k)).sort((a, c) => (rij.indexOf(a) + 99) % 99 - (rij.indexOf(c) + 99) % 99); $('proef').replaceChildren(...l.map(k => { const q = document.createElement('button'); q.textContent = NAAM[k] || k; q.onclick = () => vraag(`Beginnen bij ${(NAAM[k] || k).toLowerCase()}?`, () => start(k)); return q; })); $('proef').hidden = !l.length || D.TAAL !== 'nl'; /* de latere dagen zijn alleen in het Nederlands */ };
 
   // het slot telt mee met het nieuwe begin: na dag twintig in de bestanden komt dag tweeëntwintig
   { const einde = M.einde; M.einde = () => { if (S.nieuwbegin) $('slottekst').textContent = $('slottekst').textContent.replace('dag eenentwintig', 'dag tweeëntwintig'); einde(); }; }

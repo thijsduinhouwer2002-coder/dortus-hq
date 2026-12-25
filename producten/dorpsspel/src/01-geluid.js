@@ -202,7 +202,76 @@ G.slag = (patroon, o) => { const uit = []; [...patroon.replace(/[\s|]/g, '')].fo
   // Voet op een houten vloer: doffe planken, hak met een beetje hout.
   I.stamp = (m, duur, v, rnd) => { const b = G.leeg(.4), k = los(rnd, 1, .06); tril(b, [[74 * k, 1, 19], [118 * k, .8, 26], [187 * k, .5, 36], [305 * k, .3 + .15 * v, 55], [520 * k, .12 + .14 * v, 85]]); stoot(b, rnd, 330, .6, 85, .5 + .3 * v); stoot(b, rnd, 1000, .8, 300, .2 * v, S * .004 | 0); return dicht(hard(b, v, .12), .3, .003, .1); };
 })();
-// Muziek voor overdag. Vorm: opmaat 4, A 8, A' 8, B 8, leegte 4, A'' 8, C 8, A''' 8. Samen 56 maten.
+// Dagmuziek, door Thijs gekozen op 25 december. Tempo 116 (de rustige versie, dagrustig, had 84), en de brushes zitten nu in de basis: in het begin van het spel staat laag heel dicht.
+// Het tempo komt van de begeleiding (gitaar in groepjes van 3 3 2, lopende bas), de melodie blijft lang en laag. Zo wordt het vlot zonder te huppelen.
+// Vorm in maten: opmaat 4, A 8 (basklarinet), A' 8 (cello), B 8 (klarinet), adem 4, C 8 (basklarinet), A'' 8 (klarinet), B' 8, slot 4. Samen 60.
+(() => {
+  const N = [], zet = l => N.push(...l), HEEL = { laag: 'heel' };
+  // Akkoord: drie gitaarstemmen, grondtoon en de tweede bastoon
+  const K = {
+    dm: ['a3 d4 f4', 'd2', 'a2'], dmc: ['a3 d4 f4', 'c2', 'a2'], bb7: ['ab3 d4 f4', 'bb1', 'f2'], bb: ['bb3 d4 f4', 'bb1', 'f2'], g: ['b3 d4 g4', 'g1', 'd2'], gb: ['b3 d4 g4', 'b1', 'd2'],
+    f: ['a3 c4 f4', 'f2', 'c2'], fa: ['a3 c4 f4', 'a1', 'c2'], c: ['g3 c4 e4', 'c2', 'g2'], gm: ['bb3 d4 g4', 'g1', 'd2'], eb: ['bb3 eb4 g4', 'eb2', 'bb1'], a: ['a3 c#4 e4', 'a1', 'e2'], a4: ['a3 d4 e4', 'a1', 'e2']
+  };
+  // Volgorde van de stemmen per achtste; het accent valt op 1, 2-en en 4. Afgewisseld, zodat het geen machine wordt.
+  const GREEP = [[0, 1, 2, 0, 1, 2, 0, 1], [0, 2, 1, 0, 2, 1, 2, 1], [0, 1, 2, 1, 0, 2, 1, -1]], ACC = [1, .62, .7, .95, .62, .7, .9, .6];
+  const gitaar = (maat, akk, v = .36) => akk.forEach((a, k) => { const s = K[a][0].split(' '); GREEP[(maat + k) % 4 === 3 ? 2 : (maat + k) % 2].forEach((g, j) => { if (g >= 0) N.push({ t: (maat + k - 1) * 4 + j * .5, i: 'gitaar', n: G.midi(s[g]), d: .8, v: v * ACC[j], p: -.28, laag: 'basis' }); }); });
+  // Bas: grondtoon, tweede toon op 2-en, en op tel 4 een stap naar het volgende akkoord toe
+  const bas = (maat, akk, v = .5) => akk.forEach((a, k) => { const t = (maat + k - 1) * 4, w = G.midi(K[a][1]), d = G.midi(K[a][2]), n = G.midi(K[akk[k + 1] || 'dm'][1]), stap = n === w ? d : a[0] === 'a' && n % 12 === 2 ? n - 1 : n > w ? n - 2 : n + 2; [[0, w, 1.35, 1], [1.5, d, 1.35, .8], [3, stap, .85, .75]].forEach(([q, m, l, f]) => N.push({ t: t + q, i: 'bas', n: m, d: l, v: v * f, p: -.05, laag: 'basis' })); });
+  const wijs = (i, maat, tekst, v, p, meer = {}) => zet(G.rij(tekst, { i, t: (maat - 1) * 4, v, p, kort: .96, ...meer }));
+  const slag = (i, maat, aantal, patroon, v, p, meer = {}) => { for (let k = 0; k < aantal; k++) zet(G.slag(patroon, { i, t: (maat + k - 1) * 4, stap: .5, d: .3, n: 60 + k % 3, v, p, ...meer })); };
+  const ritme = (maat, aantal, v = 1) => { slag('veeg', maat, aantal, 'xoxooxxo', .4 * v, .4); slag('tik', maat, aantal, '--x---x-', .26 * v, .3); slag('bom', maat, aantal, 'x--o----', .34 * v, 0); };
+
+  const A = ['dm', 'dmc', 'bb7', 'g', 'dm', 'fa', 'gm', 'a'], B = ['bb', 'f', 'c', 'dm', 'bb', 'fa', 'gm', 'a'], C = ['gm', 'gm', 'dm', 'dm', 'eb', 'eb', 'a4', 'a'];
+  const thema = o => ['d f e', 'a', 'ab g', 'f d', 'd f e', 'c', 'bb a g', 'a'].map((x, k) => { const n = x.split(' ').map(q => q + (q === 'c' ? o + 1 : o)); return n.length === 3 ? `${n[0]}:1.5 ${n[1]}:1.5 ${n[2]}:1` : k === 1 || k === 5 ? `${n[0]}:3 -:1` : k === 2 ? `${n[0]}:1.5 ${n[1]}:2.5` : k === 3 ? `${n[0]}:1 ${n[1]}:1.5 -:1.5` : `${n[0]}:2 -:2`; });
+  // de as glijdt naar de g
+  const glijd = van => { for (let k = van; k < N.length; k++) if (N[k].n % 12 === 7 && N[k - 1]?.n - N[k].n === 1 && N[k - 1].i === N[k].i) N[k].o = { glij: 1 }; };
+  const zing = (i, maat, o, v, p) => { const k = N.length; wijs(i, maat, thema(o).join(' | '), v, p); glijd(k + 1); };
+
+  // Opmaat: gitaar alleen, dan bas, dan de brushes
+  gitaar(1, ['dm', 'dm', 'dmc', 'a4'], .34); bas(3, ['dmc', 'a4'], .46); slag('veeg', 3, 2, 'xoxooxxo', .28, .4);
+  // A
+  gitaar(5, A); bas(5, A); ritme(5, 8, .85); zing('basklarinet', 5, 3, .56, .22);
+  // A': cello neemt over, de basklarinet vult alleen de gaten
+  gitaar(13, A); bas(13, A, .52); ritme(13, 7); slag('veeg', 20, 1, 'x---o---', .4, .4); zing('cello', 13, 3, .56, .12);
+  wijs('basklarinet', 13, '-:4 | -:3 f3:.5 e3:.5 | -:4 | -:2.5 b2:.5 d3:1 | -:4 | -:3 a3:.5 g3:.5 | -:4 | -:2 e3:.5 c#3:.5 a2:1', .42, .4);
+  // B: open, de klarinet boven alles uit
+  gitaar(21, B); bas(21, B, .54); ritme(21, 8);
+  wijs('klarinet', 21, 'd5:3 c5:.5 d5:.5 | c5:1.5 a4:2.5 | g4:1.5 c5:1.5 e5:1 | d5:3 -:1 | d5:1.5 f5:2.5 | c5:1.5 a4:2.5 | bb4:1.5 a4:1.5 g4:1 | e4:2 -:2', .46, .15);
+  // Adem: alleen een ostinate bas en de brushes, en een droge aantekening van de gitaar
+  wijs('bas', 29, 'd2:1.5 d2:1.5 c2:1 | d2:1.5 d2:1.5 f2:1 | d2:1.5 d2:1.5 c2:1 | a1:1.5 a1:1.5 -:1', .5, -.05); slag('veeg', 29, 4, 'xo-xo-x-', .3, .4);
+  wijs('gitaar', 30, '-:2 a4:.5 ab4:.5 g4:1 | -:4 | -:2 e4:.5 c#4:.5 a3:1', .44, -.28);
+  // C: lager en ernstiger. In maat 35 en 36 loopt het thema van Moes voorbij (a e g d)
+  gitaar(33, C, .34); bas(33, C); ritme(33, 8, .8);
+  wijs('basklarinet', 33, 'bb3:1.5 a3:1.5 g3:1 | d3:3 -:1 | a3:1.5 e3:1.5 g3:1 | d3:3 -:1 | g3:1.5 bb3:1.5 d4:1 | eb4:1.5 d4:1.5 bb3:1 | a3:2 g3:2 | e3:3 -:1', .54, .22);
+  wijs('cello', 34, '-:2 g2:2 | -:4 | -:2 a2:2 | bb2:4 | g2:4 | a2:4', .4, .05);
+  // A'': thema hoog, cello eronder als lange lijn
+  gitaar(41, A, .38); bas(41, A, .54); ritme(41, 8); zing('klarinet', 41, 4, .48, .15);
+  wijs('cello', 41, 'a3:4 | f3:4 | f3:4 | d3:3 -:1 | a3:4 | a3:3 f3:1 | d3:3 e3:1 | e3:3 -:1', .4, .05);
+  // B': met de cello als tweede stem
+  gitaar(49, B, .38); bas(49, B, .56); ritme(49, 7); slag('veeg', 56, 1, 'x---o---', .4, .4);
+  wijs('klarinet', 49, 'd5:3 c5:.5 d5:.5 | c5:1.5 a4:2.5 | g4:1.5 c5:1.5 e5:1 | d5:3 -:1 | f5:1.5 d5:2.5 | c5:1.5 a4:2.5 | bb4:1.5 a4:1.5 g4:1 | a4:2 -:2', .5, .15);
+  wijs('cello', 49, 'f3:4 | a3:4 | e3:4 | f3:3 -:1 | bb3:4 | f3:4 | d3:3 bb2:1 | c#3:2 -:2', .46, .05);
+  // Slot: afbouwen tot wat er in maat 1 begint
+  gitaar(57, ['dm', 'dmc', 'gb', 'a4'], .34); wijs('bas', 57, 'd2:3 -:1 | c2:3 -:1 | b1:3 -:1 | a1:3 -:1', .46, -.05); slag('veeg', 57, 2, 'xoxooxxo', .28, .4);
+  wijs('basklarinet', 57, '-:2 a3:1 ab3:1 | g3:3 -:1', .42, .3);
+
+  // Laag heel: het dorp doet weer mee. Accordeon met liggende akkoorden, een tweede gitaar en zaadjes.
+  const ac = (maat, tekst, v = .3) => wijs('accordeon', maat, tekst, v, -.5, HEEL);
+  const Aac = 'd4+a4:4 | f4+a4:4 | d4+f4:4 | d4+f4:3 -:1 | d4+a4:4 | c4+a4:4 | d4+g4:4 | c#4+g4:3 -:1', Bac = 'd4+f4:4 | c4+a4:4 | c4+g4:4 | d4+a4:3 -:1 | d4+f4:4 | c4+f4:4 | d4+g4:4 | c#4+e4:2 -:2';
+  ac(5, Aac, .26); ac(13, Aac); ac(21, Bac); ac(33, 'd4+g4:4 | bb3+g4:4 | d4+a4:4 | d4+f4:4 | bb3+g4:4 | bb3+g4:4 | d4+a4:4 | c#4+a4:3 -:1', .28); ac(41, Aac); ac(49, Bac, .34);
+  slag('shaker', 13, 16, 'oxoxoxox', .2, -.4, HEEL); slag('shaker', 41, 15, 'oxoxoxox', .22, -.4, HEEL);
+  wijs('klarinet', 13, '-:4 | -:2 c5:1.5 a4:.5 | f4:4 | -:1 b4:1.5 g4:1.5 | -:4 | -:1.5 a4:.5 c5:.5 f5:1.5 | d5:3 -:1 | c#5:1.5 e5:1.5 -:1', .38, .5, HEEL);
+
+  // De gitaar wijkt uit als een stem ernaast een halve toon verderop ligt, en laat aan het eind van A' en B' een gat vallen.
+  const wringt = (e, n) => N.some(x => x.i !== 'gitaar' && x.i !== 'bas' && x.n !== 60 && x.laag === 'basis' && x.d > .4 && x.t < e.t + e.d && x.t + x.d > e.t + .05 && [1, 11].includes(Math.abs(x.n - n) % 12));
+  const noten = N.filter(e => { if (e.i !== 'gitaar') return true; if ([20, 56].includes(Math.floor(e.t / 4) + 1) && e.t % 4 > 1.6) return false; if (!wringt(e, e.n)) return true; const stem = [-3, -5, 2, -4, 3, 5].map(q => e.n + q).find(n => [0, 2, 4, 5, 7, 9].includes(n % 12) && !wringt(e, n) && N.some(x => x.i === 'gitaar' && x !== e && Math.abs(x.t - e.t) < 4 && Math.floor(x.t / 4) === Math.floor(e.t / 4) && x.n % 12 === n % 12)); if (stem === undefined) return false; e.n = stem; return true; });
+
+  G.stukken.dag = {
+    titel: 'Aan het werk', uitleg: 'overdag in het dorp; laag heel gaat open naarmate er meer hersteld is',
+    tempo: 116, maat: 4, lengte: 240, lus: true, galm: .14, ruimte: 'dorp', speling: .007, v: 1.3, over: 2, onthoud: true, rust: [10, 25], noten
+  };
+})();
+// Eerste, rustige dagmuziek. Niet meer in het spel: Thijs koos op 25 december de vlottere (20-muziek-dag.js). Vorm: opmaat 4, A 8, A' 8, B 8, leegte 4, A'' 8, C 8, A''' 8. Samen 56 maten.
 // De zakkende as-g van Gloop krijgt elke keer een ander akkoord: Bes7, f-klein, G en C.
 // De droge grap: aan het eind van elk deel stopt iedereen, en dan komt er een te late noot. Of niet.
 (() => {
@@ -215,8 +284,8 @@ G.slag = (patroon, o) => { const uit = []; [...patroon.replace(/[\s|]/g, '')].fo
   const kl = { i: 'klarinet', v: .46, p: .14, kort: .95, laag: 'heel' }, ac = { i: 'accordeon', v: .28, p: -.55, kort: .96, laag: 'heel' };
   const veeg = (maat, patroon, v = .3) => adem(G.slag(patroon, { i: 'veeg', t: (maat - 1) * 4, stap: .5, d: .4, v: v * 1.9, p: .45, laag: 'heel' }));
   const O = deel(1), A = deel(5), A2 = deel(13), B = deel(21), L = deel(29), A3 = deel(33), C = deel(41), A4 = deel(49);
-  G.stukken.dag = {
-    titel: 'Aan het werk', uitleg: 'overdag in het kapotte dorp; laag heel gaat open naarmate er meer hersteld is',
+  G.stukken.dagrustig = {
+    titel: 'Aan het werk, rustig', uitleg: 'overdag in het kapotte dorp; laag heel gaat open naarmate er meer hersteld is',
     tempo: 84, maat: 4, lengte: 224, lus: true, swing: .4, galm: .16, ruimte: 'dorp', v: 1.5, over: 2, onthoud: true, rust: [25, 50],
     noten: [
       // Opmaat: de bas loopt alvast, de gitaar komt er te laat bij.

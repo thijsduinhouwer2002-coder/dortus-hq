@@ -1,0 +1,209 @@
+// Bron: gesprekken/engels/proefdag-en.js
+// DE VRIJE PROEFDAG IN HET ENGELS, 25 december. Zelf geschreven in het Engels, geen vertaling. Inhoud, aanwijzingen, namen van de blokjes en sleutels zijn gelijk aan stijlproef/.
+// Laden NA stijlproef/plein.js, los.js, vrij.js, ontknoping.js. Dit bestand vervangt alleen de tekst. De Nederlandse bestanden blijven staan.
+// NAMEN: één plek. Thijs moet de Engelse namen nog kiezen, dus hier staan nu de Nederlandse. Alleen deze regel aanpassen, de rest volgt.
+if (D.TAAL === 'en') {
+const N = D.NAMEN_EN; // de namen staan in 03-taal-en.js
+const { truus: TR, bol: BO, kaat: KA, mina: MI, prul: PR, sjaan: SJ, kip: KI } = N;
+
+D.INTRO_NIEUW = {
+  thuis: 'Eight years ago, a monster called Gloop moved to the village.',
+  leuk: 'At first, every door was locked. After a year, none were.',
+  taart: 'At the village party, he got the first slice of cake.',
+  cider: 'And three glasses of cider. That was at least one too many.',
+  licht: 'On his way home, he saw a light by the cave.',
+  verdwaald: 'He went to see if someone was lost.',
+  wacht: 'There was only a candle. He sat down, and fell asleep.'
+};
+
+Object.assign(D.RUZIE, {
+  iemand: [['prul', 'Someone has to tell Gloop what he did.'], ['prul', `We think ${BO} should do it.`], ['sjaan', 'Who\'s we? You\'re standing there on your own, Mayor.'], ['bol', 'I bake bread. Bad news is the mayor\'s job.'], ['kaat', 'Never mind, I\'ll do it. As usual.'], ['mina', 'Mom, he\'s right behind you.']],
+  lampion: [['kaat', `${MI}! Didn't I tell you not to talk to him?`], ['mina', 'I\'m not talking to him! I\'m talking to my lantern!']],
+  halverwege: [['bol', 'Gloop put my table back up for me.'], ['kaat', 'I wish he was a jerk. This would be so much easier.']],
+  nietbesproken: [['prul', `That is not what we agreed on with ${TR}.`], ['sjaan', 'Then why don\'t you go and tell her, Mayor?'], ['prul', 'We are not that brave.']]
+});
+
+Object.assign(D.GESPREK.w1, {
+  plein: [
+    ['gloop', 'Good morning, everyone! What happened here?'],
+    ['kaat', 'You tell us. You smashed up the whole square last night.'],
+    ['gloop', 'Me? I was asleep. Over by the cave.'],
+    ['bol', 'Something big and pink, right in the middle of the square. We all saw it. I mean, who else could it be?'],
+    ['gloop', 'Then I don\'t get it. Can I help clean up?'],
+    ['prul', 'Please do. And after that, we need to talk about you.']],
+  rond: {
+    bol: [
+      ['bol', 'Sorry, could you stay over there for now? I\'m still a bit jumpy after last night.'],
+      ['gloop', 'Is that the cake from the party?'],
+      ['bol', `Yes. I worked on it for two days, and then ${KA} stepped in it.`],
+      ['bol', 'Why did you leave so early, anyway? The party was just getting good.', [
+        ['I saw a light by the cave.', 1, 'Of course you did. I would have stayed in my chair.', 'bol.licht'],
+        ['The cider made me sleepy.', 1, 'Yeah, it\'s strong. I probably should have mentioned there was alcohol in it.', 'bol.cider'],
+        ['Are you afraid of me?', 1, 'Yes. One minute we were having a drink together, and an hour later I was running away from you.', 'bol.bang1']]]],
+    bolklaar: [['bol', 'Thanks. I couldn\'t have done that on my own.']],
+    kaat: [['kaat', 'There were fourteen pumpkins on this cart. Now there are eleven.'], ['gloop', 'Should I look for the other three?'], ['kaat', 'Please. You can swallow them, as long as you don\'t eat them.']],
+    kaatklaar: [
+      ['kaat', 'Yep, that\'s all fourteen. A bit wet, though.'],
+      ['kaat', 'You fixed my roof and never asked for a thing. So this isn\'t easy for me.', [
+        [`Is ${MI} okay?`, 1, 'She says she\'s fine. But she slept in my bed last night, with her cold feet in my back.', 'kaat.mina'],
+        ['I didn\'t do it.', 1, 'I\'d love to believe you. But I saw you with my own eyes.', 'kaat.niet'],
+        ['What can I do?', 1, `Just stay away from ${MI} for a bit, until I know what to make of you.`, 'kaat.doen']]]],
+    mina: [['mina', 'I\'m not allowed to talk to you. So I\'m talking to my lantern.'], ['gloop', 'What does it say?'], ['mina', 'It says it\'s stuck in the tree, and you should give that tree a good push.']],
+    minaklaar: [
+      ['mina', 'Got it!'],
+      ['mina', 'Did you smash up the square last night? Be honest.', [
+        ['No. I was asleep.', 1, 'That\'s what I said. But I\'m a kid, so it doesn\'t count.', 'mina.nee'],
+        ['What do you think?', 1, 'I don\'t think you did. But if I say that, it\'s suddenly my bedtime.', 'mina.denk'],
+        ['Are you asking your lantern?', 1, 'No, I\'m asking you now. Just don\'t tell anyone.', 'mina.lampion']]]],
+    sjaan: [['sjaan', 'Remember this stool?'], ['gloop', 'That\'s mine. I always sit on it, at your inn.'], ['sjaan', 'Not today, hon. The leg came off. Can you stick it back on?']],
+    sjaanklaar: [
+      ['sjaan', 'A little crooked. But who sits up straight at my inn after ten?'],
+      ['sjaan', 'And how about you? Are you all right?', [
+        ['Nobody said good morning back.', 1, 'No, that wasn\'t very nice of us. I didn\'t say it either, did I?', 'sjaan.groet'],
+        ['Can I come and sit with you tonight?', 1, 'When you walk in, everyone else walks out. Do you know what that costs me?', 'sjaan.zitten'],
+        ['Not really, no.', 1, 'No. I wouldn\'t be either, if the whole village looked at me like that.', 'sjaan.droef']]]],
+    prul: [['prul', 'We are checking if the stage is safe.'], ['gloop', 'You fell through it.'], ['prul', 'Yes, we have noticed. Now pull on my arm, please.']],
+    prulklaar: [
+      ['prul', 'Thank you. I couldn\'t feel my leg anymore.'],
+      ['prul', 'I have to give a speech about you in a minute. It\'s not a nice one.', [
+        ['What are you going to say?', 1, 'You\'ll hear it soon enough. I rewrote it four times, and it still isn\'t nice.', 'prul.wat'],
+        ['Then don\'t give it.', 1, 'Then they\'ll pick a mayor who will. And he won\'t be as nice as me.', 'prul.niet'],
+        ['Your hat is crooked.', 1, 'Oh, thank you. Otherwise that hat is all they\'ll remember.', 'prul.hoed']]]]
+  },
+  kring: [
+    ['prul', 'Dear friends. Last night Gloop smashed up our square. We were all there.'],
+    ['prul', 'The harvest festival is thirty days away. That day, we will vote on whether he can stay.'],
+    ['gloop', 'And if you vote no?'],
+    ['prul', 'Then you have to leave.'],
+    ['bol', `He's lived here for eight years, ${PR}. He fixed every roof in this village.`],
+    ['kaat', 'And last night he wrecked the whole square. My henhouse was open too, and I\'m missing three chickens.'],
+    ['kaat', `I have a child, ${BO}. What if he does it again?`],
+    { als: 'kaat.mina', dan: [['kaat', 'He did ask me how she was doing. He wouldn\'t do that if he didn\'t care.']] },
+    ['sjaan', 'Does Gloop get to say something too, or is that a strange idea?', [
+      ['I didn\'t do it.', 1, [['prul', 'So you say. But all of us saw you.']], 'kring.niet'],
+      ['I get that you\'re scared.', 1, [['kaat', 'That doesn\'t help me. Who\'s going to pay for all this?']], 'kring.snap'],
+      ['I\'m sorry about your things.', 1, [['bol', `You hear that, ${KA}? Does that sound like someone who just wrecked a square?`]], 'kring.erg']]],
+    ['gloop', 'Then I have thirty days to find out who did.'],
+    ['truus', 'I\'m the blacksmith, and I need the help. He can work for me until then.'],
+    ['kaat', `That's easy for you to say, ${TR}. You don't have a child at home.`],
+    ['truus', 'Come by the forge later, Gloop. There\'s plenty of work.']]
+});
+Object.assign(D.DOEL.w1, { plein: ['Ask what happened', 'Everyone is in the square.'], rond: ['See who you can help', 'Something is broken everywhere. You choose who to visit.'], kring: ['Join the circle', `${PR} wants to say something.`] });
+
+D.GESPREK.vrij = {
+  truus: [['truus', 'All the lamps came down. I\'m making new hooks. Can you hold them while I hammer?'], ['gloop', 'I don\'t have hands.'], ['truus', 'You\'re sticky. Even better.']],
+  truusvuur: [['truus', 'My bellows are broken. Could you blow on the fire for me?']],
+  truusvuurklaar: [['gloop', 'Everyone takes a step back when they see me. You don\'t.'], ['truus', 'Let\'s finish this hook first. Then I\'ll tell you why.']],
+  truushaak1: [['truus', 'Good. One more.']],
+  truusvader: [['truus', 'You asked why I don\'t step back.'], ['truus', 'This forge was my father\'s. When he died, I didn\'t leave the house for three weeks.'], ['truus', 'Everyone came by once. But you were at my door every single morning, just to say good morning.']],
+  truuswaarom: [['gloop', 'I didn\'t know if you could hear me.'], ['truus', 'Every time. The first week, it drove me up the wall.'], ['gloop', 'And after that?'], ['truus', 'After that, I started waiting for it.']],
+  truuswaarom2: [['truus', 'So no, I\'m not afraid of you. That\'s why you can work here.']],
+  truusklaar: [['gloop', 'What did you see last night, in the square?'], ['truus', 'The lamps went out, and then there was lightning. All I saw was its back, and it was huge.'], ['gloop', 'Nothing else?'], ['truus', 'Nope. Then it was dark again, and I ran.'],
+    ['truus', 'They\'re going to vote on you. What are you going to do about it?', [
+      ['Find out who did it.', 1, 'Then ask people one at a time. When they\'re together, they just repeat each other.', 'smidse.wie'],
+      ['Keep saying good morning.', 1, 'You do that. Just don\'t expect me to say it back.', 'smidse.groet'],
+      ['Make sure I can stay.', 1, 'Then fix something. People forgive a lot when their roof doesn\'t leak.', 'smidse.blijf']]],
+    ['truus', 'And don\'t knock after ten. I\'ll be asleep, and nothing wakes me up.']],
+  truuskipweet: [['gloop', `${KA} was late for the party, wasn't she?`], ['truus', 'Yes. She still had the padlock from her henhouse in her hand.']],
+  truuskip: [['gloop', 'Were you on time for the party last night?'], ['truus', `Yes. ${KA} got there last. She still had the padlock from her henhouse in her hand.`], ['gloop', 'Isn\'t that supposed to be on the door?'], ['truus', 'Yep. That\'s what I made it for.']],
+
+  kaat: [
+    ['kaat', 'I counted my chickens again, and there are still three missing. Where did you put them?', [
+      ['I don\'t have them.', 1, 'That\'s what you said about the square, too.', 'hok.niks'],
+      ['Why do you think it was me?', 1, 'The square got wrecked and my henhouse was open, all in one night. Seems pretty clear to me.', 'hok.waarom'],
+      ['Should I look for them?', 1, 'Yes, I\'d say that\'s the least you can do.', 'hok.zoek']]],
+    ['kaat', `Swallow them and spit them out in the henhouse. Carefully, because ${KI} pecks.`]],
+  kaatna: [['kaat', 'I\'m still missing three chickens. And now I know whose fault that is.'], ['kaat', `Would you find them for me? Swallow them carefully, because ${KI} pecks.`]],
+  kaatklaar: [['kaat', 'Three chickens, and they still have all their feathers. Thank you.'], ['kaat', 'I\'ve got soup. Sit down, if you have time.'],
+    ['gloop', 'I saw a candle by the cave last night. Do you know whose it is?'], ['kaat', `${MI}'s, I think. She plays there sometimes, with candles. She's not supposed to.`], ['gloop', 'At night, too?'], ['kaat', 'I hope not. Don\'t bring it up, or she\'ll go just to spite me.'],
+    ['kaat', 'It\'s easier to look after twelve chickens than one daughter.']],
+
+  bol: [['bol', 'I have to bake forty cookies, and I can barely keep my eyes open. Could you make the dough?'], ['gloop', 'How do I do that?'], ['bol', 'Swallow eggs, honey and flour, and then shake. The customers don\'t need to know.']],
+  bolbeslagklaar: [['bol', 'That\'s smoother than mine. And I\'ve been doing this for twenty years.']],
+  bolplaat1: [['bol', 'Take them out when they\'re golden brown. Nobody buys burnt ones.']],
+  bolwachten: [['gloop', 'What did you see last night, in the square?'], ['bol', 'I told you this morning. There was something else, but I\'d rather not tell you. Sorry.'], ['gloop', 'Who would you tell?'], ['bol', `${TR}. She just listens, and she never passes anything on.`], ['bol', 'Maybe I\'ll see her at the inn tonight.']],
+  bolklaar: [['bol', 'That was the last tray. Take one, you\'ve earned it.'],
+    ['bol', 'Does it bother you that I don\'t want to talk about it?', [
+      ['Yes.', 1, 'I get that. I don\'t think it\'s very nice of me either.', 'bol.ja'],
+      ['No, that\'s up to you.', 1, 'Thank you. Then let\'s stick to cookies today.', 'bol.nee'],
+      ['I\'ll ask you again later.', 1, 'I thought so. That gives me time to come up with something.', 'bol.later']]]],
+  bolkipweet: [['gloop', 'Did you see a chicken at the party too?'], ['bol', 'Yes, under the cake table. The square was still in one piece then. So was my cake.']],
+  bolkip: [['gloop', 'Tell me about the party. The part before it all went wrong.'], ['bol', 'There was a chicken under the cake table. The square was still in one piece then. So was my cake.'], ['gloop', `One of ${KA}'s chickens?`], ['bol', 'She\'s the only one who has any. I gave her some crumbs. The chicken, I mean.']],
+
+  minaweet: [['gloop', 'Did you see a chicken at the party too?'], ['mina', `That was ${KI}. She sat on my lap while everyone was still dancing.`]],
+  mina: [['mina', 'Mom isn\'t looking. Ask me something, quick.'], ['gloop', 'Did you dance last night?'], ['mina', `No, our chicken ${KI} was sitting on my lap. She wanted my cake.`], ['gloop', 'Was the square already broken by then?'], ['mina', 'Nope, everyone was still dancing. Really badly, by the way.'],
+    ['mina', 'So what do I get for this information?', [
+      ['An apple.', 1, `Two. One for me and one for ${KI}.`, 'mina.appel'],
+      ['Nothing.', 1, 'Then you owe me one. I\'ll remember that.', 'mina.niks'],
+      ['That depends. Is it true?', 1, `Of course it's true. Just ask ${KI}.`, 'mina.waar']]]],
+
+  prulweet: [['gloop', 'Did you have trouble with a chicken at the party too?'], ['prul', 'Yes, in the middle of my speech. After that, people danced for another hour.']],
+  prul: [['gloop', 'How did your speech go at the party?'], ['prul', 'Badly. You missed it, you were over by the cider. A chicken walked across the stage.'], ['gloop', 'Was the square already broken by then?'], ['prul', 'No, people danced for another hour. The chicken got more applause than I did.'], ['prul', `I should have said so when we were all together. But ${KA} was angry enough already.`]],
+
+  sjaanweet: [['gloop', `Was ${KA} late for the party?`], ['sjaan', 'She was the last to arrive. She still had straw from the henhouse on her dress.']],
+  sjaan: [['gloop', 'Was everyone on time for the party?'], ['sjaan', `Everyone but ${KA}. She came running in with straw on her dress.`], ['gloop', 'Where was she coming from?'], ['sjaan', 'From her chickens, she said. Who goes to get eggs in a party dress?']],
+
+  hok: [['gloop', `${KA}'s basket is behind the door, full of eggs.`], ['gloop', 'Why did she leave it here?']]
+};
+
+D.ONTKNOPING = {
+  kippen: {
+    begin: [['kaat', 'So, did you open my henhouse or not?'], ['gloop', 'No. And I think I can prove it.']],
+    vragen: [
+      { id: 'wanneer', vraag: ['kaat', 'The square got wrecked last night, and this morning my henhouse was open. So it was you, right?'],
+        dus: [['gloop', 'So your chickens were already out when the square was still in one piece.'], ['kaat', 'Then it had nothing to do with the square.']] },
+      { id: 'wie', vraag: ['kaat', 'But somebody left that henhouse open. So who was it?'],
+        dus: [['gloop', 'You were the last one there. You were in a hurry, and you forgot to close it.']] }
+    ],
+    aanwijzing: {
+      bol: { past: 'wanneer', knop: `${BO} saw a chicken by the cake`, zeg: `${BO} saw a chicken under the cake table at the party. The square was still in one piece then.`, goed: 'At the party? That early?' },
+      mina: { past: 'wanneer', knop: `${KI} was on ${MI}'s lap`, zeg: `${KI} was sitting on ${MI}'s lap at the party. Everyone was still dancing.`, goed: `So you did talk to ${MI}. We'll get back to that.` },
+      prul: { past: 'wanneer', knop: `${PR} had a chicken on stage`, zeg: `A chicken walked across the stage while ${PR} was giving his speech.`, goed: `Oh, that's why everyone was laughing. I thought they were laughing at ${PR}.` },
+      sjaan: { past: 'wie', knop: `${SJ} saw straw on your dress`, zeg: `${SJ} saw you come in late, with straw on your dress.`, goed: 'That was from the henhouse. I went to get the eggs right before the party, in a hurry.' },
+      truus: { past: 'wie', knop: `${TR} saw you with the padlock`, zeg: `${TR} saw you at the party with the padlock from your henhouse in your hand.`, goed: 'The padlock? I was still holding it when I ran off. I was late already.' },
+      hok: { past: 'wie', knop: 'Your basket is in the henhouse', zeg: 'Your basket is still in the henhouse. There are eggs in it.', goed: 'I\'ve been looking for that. I put it there right before the party. I was in a hurry.', fout: 'So that\'s where it is. But it doesn\'t tell me when the henhouse was opened.' },
+      rug: { knop: `${TR} saw a huge back`, zeg: `${TR} saw a huge back in the square last night.`, fout: 'I\'m talking about my chickens, Gloop. They have very small backs.' },
+      kaars: { knop: 'There was a candle by the cave', zeg: 'There was a candle by the cave.', fout: 'So? My chickens don\'t light candles.' }
+    },
+    fout: { wanneer: 'That may be true. But it doesn\'t tell me when the henhouse was opened.', wie: 'I believe that now. But a chicken can\'t open a door.' },
+    later: ['I\'ll come back later.', 'gloop', 'I\'ll come back later.', 'You do that. I\'m not going anywhere, I\'m still missing chickens.', 'You do that. I\'m not going anywhere.'],
+    slot: [
+      ['kaat', 'Yes. I left it open myself.'],
+      ['kaat', 'And then I blamed you, because that was easier.', [
+        ['It could happen to anyone.', 1, 'It never happens to me. I always lock everything.', 'hok.iedereen'],
+        ['That wasn\'t fair.', 1, 'No, it wasn\'t. I\'m sorry.', 'hok.eerlijk'],
+        ['Thank you for saying so.', 1, 'Don\'t tell anyone. I\'ll do that myself.', 'hok.dank']]],
+      ['kaat', 'I was wrong about the chickens. But I really did see you in the square, Gloop.']]
+  }
+};
+
+Object.assign(D.PRAAT, {
+  truus: ['If you\'re going to stand there, you might as well hold something.', 'Nobody buys nails anymore. They all use your slime.', `${BO} sings when he makes dough. That's when I close my window.`, `${PR} wants a statue. I told him I'm out of iron.`],
+  bol: ['I\'m not scared. I just like standing near a door.', 'I haven\'t slept well since the party. You can taste it in the bread.', 'I used to save the broken rolls for you. Now I eat them myself.', `${KA} laughed at my joke today. Or at my hat.`],
+  kaat: ['I\'m not angry, I\'m tired. This is just my face.', 'The slugs are eating my cabbages. They never pay.', 'Buy a farm, they said. You\'ll be outside all day.', `${MI} stays by the fence. I sleep badly enough as it is.`],
+  mina: ['I\'m not allowed to talk to you. So this isn\'t talking.', 'Our dog buried four bones. I\'ll tell you where for a cookie.', 'Mom checks every night if I\'m asleep. I\'m really good at faking it.', 'Grown-ups whisper so loudly that I can hear everything.'],
+  prul: ['A man wants money for a dent in his cart. It\'s from last year.', 'Everyone wants to vote. Nobody wants to put out the chairs.', 'We have everything under control. Have you seen my glasses?', 'Seven years as mayor. I thought I\'d cut more ribbons.'],
+  sjaan: ['Have you eaten yet, or do you live on other people\'s pumpkins?', 'Nobody dares to walk home in the dark. Good for business, isn\'t it?', 'Know who talks the most about that night? People who saw nothing.', `Did you know ${BO} hasn't paid his tab since summer?`]
+});
+D.PRAAT.teun = ['I\'m just standing here for a bit...', 'No bridge, no flour. No flour, no... what was I saying?', 'They say I\'m always asleep. I think I dreamed that.', 'Are you Gloop? I thought you were... no. That was a pillow.'];
+for (const [id, g] of Object.entries({
+  nek: [['bol', `Sorry I hid behind you after the party, ${KA}.`], ['kaat', `You're two heads taller than me, ${BO}. He could still see you.`], ['bol', 'You were angry. I was just scared.']],
+  achter: [['mina', `${BO}, if Gloop wrecks everything again, can I hide behind you?`], ['bol', 'If Gloop wrecks everything again, I\'ll be hiding behind your mom.'], ['mina', `Then I'll hide behind ${TR}. At least she has a hammer.`]],
+  stem: [['prul', `${TR}, will you vote for or against Gloop?`], ['truus', `It's a secret vote, ${PR}. That was your idea.`], ['prul', 'Yes. We regret that now.']]
+})) { const o = D.OPVANG.find(o => o.id === id); if (o) o.g = g; }
+
+D.BOEK.vrij = {
+  vraag: { plein: 'Who was in the square?', kippen: `Who let ${KA}'s chickens out?`, kaars: 'Whose candle was by the cave?' },
+  weet: {
+    plein: { bol: `${BO}: something big and pink.`, truus: `${TR}: a huge back. She saw nothing else.`, bolzwijgt: `${BO} saw something else. He'll only tell ${TR}.` },
+    kippen: { kaat: `${KA} thinks it was me.`, bol: `${BO}: there was a chicken under the cake table.`, mina: `${MI}: ${KI} sat on her lap at the party.`, prul: `${PR}: a chicken walked across the stage.`, truus: `${TR}: ${KA} had the henhouse padlock with her.`, sjaan: `${SJ}: ${KA} was late, with straw on her dress.`, hok: `${KA}'s basket is still in the henhouse, full of eggs.`,
+      opgelost: `I think I can explain to ${KA} what happened.`, verteld: `${KA} left the henhouse open herself. She admitted it.` },
+    kaars: { kaat: `${KA}: maybe ${MI}'s. I'm not supposed to bring it up.` }
+  },
+  hulp: { truus: `${TR} is making hooks. At the forge.`, kaat: `${KA} is missing three chickens. At her house, left of the square.`, bol: `${BO} is baking cookies. At the bakery.` }
+};
+D.DOEL.vrij = { groot: ['Find out who was in the square.', '{n} days left.'] };
+// korte zinnen bij de vijf klusjes, zie stijlproef/kort.js
+D.KORT_EN = { bol: 'I can take it from here.', kaat: 'Hang on, I\'m counting the pumpkins again.', mina: 'Shh. Mom\'s looking.', sjaan: 'Isn\'t there someone else who needs your help?', prul: 'Not now, I\'m memorizing my speech.' };
+D.NOG_EN = { bol: 'Can you lift that side? I\'ll stay over here.', kaat: n => n === 1 ? 'There\'s one pumpkin still missing.' : `There are ${n === 2 ? 'two' : 'three'} pumpkins still missing.`, mina: 'Just give the tree a push.', sjaan: 'Can you stick that leg on, with your slime?', prul: 'Pull on my arm, Gloop.' };
+}

@@ -232,7 +232,7 @@ D.ONTKNOPING = {
     begin: [['kaat', 'Heb je mijn hok nou opengezet of niet?'], ['gloop', 'Nee. En ik denk dat ik dat kan bewijzen.']],
     vragen: [
       { id: 'wanneer', vraag: ['kaat', 'Vannacht ging het plein kapot, en vanochtend stond mijn hok open. Dan was jij het toch?'],
-        dus: [['gloop', 'Dus je kippen liepen al los toen het plein nog heel was.'], ['kaat', 'En toen zat jij nog aan de taart. Goed, dan was jij het niet.']] },
+        dus: [['gloop', 'Dus je kippen liepen al los toen het plein nog heel was.'], ['kaat', 'Dan had het niets met het plein te maken.']] },
       { id: 'wie', vraag: ['kaat', 'Maar iemand heeft dat hok open laten staan. Wie dan?'],
         dus: [['gloop', 'Jij was als laatste bij het hok. Je had haast, en toen ben je vergeten het dicht te doen.']] } // lang stil. Ze kijkt naar het hok, en dan naar jou
     ],
@@ -240,16 +240,16 @@ D.ONTKNOPING = {
       // wanneer
       bol: { past: 'wanneer', knop: 'Bol zag een kip bij de taart', zeg: 'Bol zag op het feest een kip onder de taarttafel. Het plein was toen nog heel.', goed: 'Op het feest? Toen al?' },
       mina: { past: 'wanneer', knop: 'Mina had Gerda op schoot', zeg: 'Gerda zat op het feest bij Mina op schoot. Iedereen danste nog.', goed: 'Je hebt dus met Mina gepraat. Daar hebben we het nog over.' },
-      prul: { past: 'wanneer', knop: 'Prul had een kip op het podium', zeg: 'Er liep een kip over het podium, toen Prul zijn toespraak hield.', goed: 'O, daarom moest iedereen zo lachen. Ik dacht om Prul.' },
+      prul: { past: 'wanneer', knop: 'Prul had een kip op het podium', zeg: 'Er liep een kip over het podium, toen Prul zijn toespraak hield.', goed: 'O, daarom moest iedereen zo lachen. Ik dacht dat ze om Prul lachten.' },
       // wie
-      sjaan: { past: 'wie', knop: 'Sjaan zag stro op je jurk', zeg: 'Sjaan zag dat je te laat op het feest kwam, met stro op je jurk.', goed: 'Dat was van het kippenhok. Ik had nog snel de eieren gehaald.' },
-      truus: { past: 'wie', knop: 'Truus zag de grendel in je hand', zeg: 'Truus zag dat je op het feest de grendel van het hok in je hand had.', goed: 'De grendel? Die ligt bij mij op de keukentafel. O.' },
-      hok: { past: 'wie', knop: 'Je mandje staat nog in het hok', zeg: 'Je mandje staat nog in het hok. Er zitten eieren in.', goed: 'Dat mandje zocht ik al de hele ochtend.' },
+      sjaan: { past: 'wie', knop: 'Sjaan zag stro op je jurk', zeg: 'Sjaan zag dat je te laat op het feest kwam, met stro op je jurk.', goed: 'Dat was van het kippenhok. Ik had vlak voor het feest nog snel de eieren gehaald.' },
+      truus: { past: 'wie', knop: 'Truus zag de grendel in je hand', zeg: 'Truus zag dat je op het feest de grendel van het hok in je hand had.', goed: 'De grendel? Die had ik nog vast toen ik wegrende. Ik was al te laat.' },
+      hok: { past: 'wie', knop: 'Je mandje staat nog in het hok', zeg: 'Je mandje staat nog in het hok. Er zitten eieren in.', goed: 'Dat zocht ik al. Dat heb ik daar vlak voor het feest neergezet. Ik had haast.', fout: 'Dat mandje zocht ik al. Maar dan weet ik nog niet wanneer dat hok openging.' },
       // hoort bij het andere raadsel. Mag ertussen staan als je hem al hebt
       rug: { knop: 'Truus zag een grote rug', zeg: 'Truus zag vannacht een grote rug op het plein.', fout: 'Ik heb het over mijn kippen, Gloop. Die hebben kleine ruggen.' },
-      kaars: { knop: 'Er stond een kaars bij de grot', zeg: 'Er stond een kaars bij de grot.', fout: 'Dat weet ik. Maar mijn kippen steken geen kaarsen aan.' }
+      kaars: { knop: 'Er stond een kaars bij de grot', zeg: 'Er stond een kaars bij de grot.', fout: 'En dan? Mijn kippen steken geen kaarsen aan.' }
     },
-    // een goede aanwijzing bij de verkeerde vraag
+    // een goede aanwijzing bij de verkeerde vraag. Heeft de aanwijzing zelf een `fout`, dan gaat die voor
     fout: { wanneer: 'Dat kan wel. Maar dan weet ik nog niet wanneer dat hok openging.', wie: 'Dat geloof ik nu wel. Maar een kip doet zelf geen deur open.' },
     later: ['Ik kom nog terug.', 'gloop', 'Ik kom straks nog terug.', 'Doe dat. Ik ga nergens heen, ik mis nog kippen.', 'Doe dat. Ik ga nergens heen.'], // knop, wie, zin, Kaat als de kippen nog weg zijn, Kaat als ze terug zijn
     slot: [
