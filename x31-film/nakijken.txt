@@ -1,18 +1,38 @@
-duur 5:16.5
+A1: metingen {}
+A2: metingen {}
+A3: metingen {'hoogte_na_pose': 1.737}
+A4: metingen {'punten_weg': 5822}
+LET OP A5 op 10.1 s: klik gemist: niet gevonden: {'tekst': 'Body', 'vak': 'outliner'}; gelezen: ['Q', 'i Scene Collection', '“ |B Collection', '2°o0', '- oO', 'V R', '© oO', '—', '© oO', 'v', 'oo', 'J Hairs', '© ©', 'J- secondary', '© oO']
+LET OP A5 op 10.1 s: regel Body niet geraakt (gekozen: ['Body', 'Face', 'Hair001']), zelf gekozen
+A5: metingen {'hoogte': 1.737, 'hoogte_mm': 300.5}
+LET OP A6 op 15.6 s: eis 'wimpers weg' niet gehaald met de muis, zelf gedaan
+LET OP A6 op 23.1 s: klik gemist: niet gevonden: {'tekst': 'Body.002', 'vak': 'outliner'}; gelezen: ['Q', 'i Scene Collection', '“ |B Collection', '2°o0', '- oO', 'iV) ose', 'oo', '© ©', 'V Face', 'V Hair0o1', '© oO', 'J Hairs', '© ©', 'J- s
+LET OP A6 op 23.1 s: regel Body.002 niet geraakt (gekozen: ['Body', 'Body.001', 'Body.002', 'Body.003']), zelf gekozen
+A6: metingen {}
+LET OP A7 op 8.8 s: klik gemist: pictogram DATA niet geleerd: {'TOOL': (1421.5, 531), 'OUTPUT': (1421.5, 619), 'SCENE': (1421.5, 652), 'VIEW_LAYER': (1421.5, 696), 'COMPOSITOR': (1421.5, 740), 'WORLD': (1421.5, 773), 'COLLECTION': (1421.5, 
+LET OP A7 op 8.8 s: eis 'Data-tabblad' niet gehaald met de muis, zelf gedaan
+LET OP A7 op 14.6 s: klik gemist: niet gevonden: {'tekst': 'Voxel Remesh', 'vak': 'eigenschappen'}; gelezen: ['a”', 'Q', 's¥', '| Body > *V/ Body.baked', 'x', 'VW» Body.baked', '» Vertex Groups', '» Shape Keys', '(a', '» UV Maps', '> Color A
+LET OP A7 op 15.2 s: eis 'remesh klaar' niet gehaald met de muis, zelf gedaan
+A7: metingen {'vlakken': 612018}
+LET OP A8 op 9.3 s: eis 'kruimels weg' niet gehaald met de muis, zelf gedaan
+A8: metingen {'kruimelpunten': 80, 'punten_over': 611912}
+A9: metingen {'niet_manifold': 0, 'stl_mb': 61}
+duur 6:09.6
   0:00 Your avatar on your desk
   0:12 Why a quick conversion fails
   0:33 Open your VRM in Blender
   1:01 Pick a pose
-  1:23 Lock the pose and close the seams
-  1:45 Set the size in millimeters
-  2:31 Give the clothes and hair thickness
-  3:09 Turn it into one solid piece
-  3:34 The difference, seen from below
-  3:59 Check it and export the STL
-  4:26 Good to know before you print
-  4:46 Want to pose it afterwards?
-goed 12 hoofdstukken (12 verwacht)
-goed product 17.0 s (hooguit 20)
+  1:26 Lock the pose and close the seams
+  1:54 Set the size in millimeters
+  2:43 Clean up the face
+  3:04 Give the clothes and hair thickness
+  3:55 Turn it into one solid piece
+  4:21 The difference, seen from below
+  4:51 Check it and export the STL
+  5:19 Good to know before you print
+  5:38 Want to pose it afterwards?
+FOUT 13 hoofdstukken (12 verwacht)
+FOUT product -339.1 s (hooguit 20)
 goed kapotte jurk op 4.6 s (binnen 10)
 Zelf bekijken: contactblad.png, R1 naast een echte figuurfoto, elke LET OP hierboven, en de stem een keer beluisteren.
-GOED: /tmp/klaar/CONCEPT-niet-plaatsen.mp4: gemiddeld -17.1 dB, piek -1.8 dB
+GOED: /tmp/klaar/CONCEPT-niet-plaatsen.mp4: gemiddeld -17.0 dB, piek -1.6 dB

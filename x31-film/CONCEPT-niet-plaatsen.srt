@@ -9,7 +9,7 @@ But skip one step, and
 the dress falls to pieces.
 
 3
-00:00:08,540 --> 00:00:11,740
+00:00:08,540 --> 00:00:11,750
 Here's how to keep it
 whole, for free, in Blender.
 
@@ -32,7 +32,7 @@ At thirty centimeters tall, most of
 the hair is thinner than a millimeter.
 
 8
-00:00:25,343 --> 00:00:29,183
+00:00:25,323 --> 00:00:29,183
 And the face, the body and
 the hair are separate pieces.
 
@@ -69,338 +69,418 @@ Then go to File, Import,
 glTF, and pick your file.
 
 16
-00:01:02,283 --> 00:01:05,173
+00:01:02,283 --> 00:01:05,093
 Your avatar comes in with
 its arms straight out.
 
 17
-00:01:05,503 --> 00:01:07,803
+00:01:05,403 --> 00:01:07,623
 That looks stiff, and it's hard to print.
 
 18
-00:01:08,133 --> 00:01:11,163
+00:01:07,933 --> 00:01:11,263
 So click the armature,
 and switch to Pose Mode.
 
 19
-00:01:11,493 --> 00:01:15,233
-Click an upper arm bone, press
-R, and bring the arm down.
+00:01:11,563 --> 00:01:14,263
+Turn the view, so you look at
+it straight from the front.
 
 20
-00:01:15,703 --> 00:01:17,203
-Do the other side too.
+00:01:14,623 --> 00:01:18,723
+Click an upper arm bone, press
+R, bring the arm down, and click.
 
 21
-00:01:17,533 --> 00:01:19,583
-Then bend an elbow, if you like.
+00:01:19,083 --> 00:01:20,583
+Do the other side too.
 
 22
-00:01:19,923 --> 00:01:22,783
+00:01:20,923 --> 00:01:22,963
+Then bend an elbow, if you like.
+
+23
+00:01:23,303 --> 00:01:26,163
 Whatever you pick here is
 how your figure will stand.
 
-23
-00:01:23,450 --> 00:01:25,180
+24
+00:01:26,817 --> 00:01:28,357
 Now lock that pose in.
 
-24
-00:01:25,490 --> 00:01:29,370
-Go back to Object Mode, and select
-the body, the face and the hair.
-
 25
-00:01:29,840 --> 00:01:31,990
-Choose Object, Convert, Mesh.
+00:01:28,677 --> 00:01:30,377
+Go back to Object Mode.
 
 26
-00:01:32,330 --> 00:01:33,840
-Then hide the armature.
+00:01:30,697 --> 00:01:33,147
+In the list at the top
+right, hold Control,
 
 27
-00:01:34,150 --> 00:01:35,920
-Select the three meshes again.
+00:01:33,167 --> 00:01:35,247
+and click the body, the face and the hair.
 
 28
-00:01:36,220 --> 00:01:39,820
+00:01:35,557 --> 00:01:37,807
+Choose Object, Convert, Mesh.
+
+29
+00:01:38,127 --> 00:01:40,832
+Then click the armature,
+and press H to hide it.
+
+30
+00:01:41,147 --> 00:01:45,147
+Select the three meshes again, and
+keep the mouse over the 3D view.
+
+31
+00:01:45,527 --> 00:01:48,857
 Press Tab, then A, then
 M, and pick By Distance.
 
-29
-00:01:40,290 --> 00:01:43,360
+32
+00:01:49,197 --> 00:01:52,197
 That closes the tiny seams
 between the textures.
 
-30
-00:01:43,660 --> 00:01:45,230
+33
+00:01:52,497 --> 00:01:53,927
 Press Tab to go back.
 
-31
-00:01:46,317 --> 00:01:47,837
+34
+00:01:55,017 --> 00:01:56,407
 Next, the size.
 
-32
-00:01:48,137 --> 00:01:49,877
+35
+00:01:56,707 --> 00:01:58,387
 Printers think in millimeters.
 
-33
-00:01:50,187 --> 00:01:56,577
+36
+00:01:58,707 --> 00:02:04,827
 In the Scene tab, set Unit Scale to
 0.001, and Length to Millimeters.
 
-34
-00:01:56,877 --> 00:02:01,687
-To measure the whole avatar, press
-Shift D, Escape, and Control J.
-
-35
-00:02:02,107 --> 00:02:03,967
-That gives you a joined copy.
-
-36
-00:02:04,277 --> 00:02:06,557
-Press N, and read the Z dimension.
-
 37
-00:02:06,877 --> 00:02:08,237
-Then delete the copy.
+00:02:05,157 --> 00:02:07,792
+To measure the whole
+avatar, select all three,
 
 38
-00:02:08,737 --> 00:02:11,447
-This one is 1.737.
+00:02:07,817 --> 00:02:11,057
+then press Shift D, Escape, and Control J.
 
 39
-00:02:11,807 --> 00:02:13,807
-I want three hundred millimeters.
+00:02:11,477 --> 00:02:13,187
+That gives you a joined copy.
 
 40
-00:02:14,117 --> 00:02:19,557
+00:02:13,497 --> 00:02:15,687
+Press N, and read the Z dimension.
+
+41
+00:02:16,037 --> 00:02:17,377
+Then delete the copy.
+
+42
+00:02:17,797 --> 00:02:20,537
+This one is 1.737.
+
+43
+00:02:21,077 --> 00:02:23,037
+I want three hundred millimeters.
+
+44
+00:02:23,347 --> 00:02:28,627
 Three hundred divided
 by 1.737 is about 173.
 
-41
-00:02:19,977 --> 00:02:25,337
+45
+00:02:29,047 --> 00:02:33,967
 So select the meshes, press
 S, type 173, and press Enter.
 
-42
-00:02:25,707 --> 00:02:28,437
+46
+00:02:34,297 --> 00:02:35,687
+Is the figure out of view?
+
+47
+00:02:35,997 --> 00:02:37,977
+Choose View, Frame Selected.
+
+48
+00:02:38,287 --> 00:02:40,937
 Then press Control A, and pick Scale.
 
-43
-00:02:28,847 --> 00:02:31,227
+49
+00:02:41,287 --> 00:02:43,647
 Without that, the next step goes wrong.
 
-44
-00:02:31,883 --> 00:02:34,023
+50
+00:02:44,283 --> 00:02:45,783
+Now clean up the face.
+
+51
+00:02:46,093 --> 00:02:49,733
+The eyelashes are too thin to
+print, and they leave ragged edges.
+
+52
+00:02:50,063 --> 00:02:53,063
+Click the face, press Tab, then Alt A.
+
+53
+00:02:53,373 --> 00:02:55,763
+Point at the nose, and press L.
+
+54
+00:02:56,063 --> 00:02:58,613
+Do that on both eyes too, so they stay.
+
+55
+00:02:58,933 --> 00:03:02,343
+Then press Control I,
+X, and pick Vertices.
+
+56
+00:03:02,653 --> 00:03:03,823
+Press Tab again.
+
+57
+00:03:04,483 --> 00:03:06,533
 Now the step that saves the dress.
 
-45
-00:02:34,363 --> 00:02:37,223
+58
+00:03:06,893 --> 00:03:09,603
 In this model, the clothes
 are part of the body.
 
-46
-00:02:37,533 --> 00:02:42,213
+59
+00:03:09,913 --> 00:03:14,293
 Select the body, press Tab, A,
 and P, and choose By Material.
 
-47
-00:02:42,683 --> 00:02:43,863
+60
+00:03:14,603 --> 00:03:15,663
 Press Tab again.
 
-48
-00:02:44,243 --> 00:02:46,543
+61
+00:03:16,073 --> 00:03:18,103
 Now the dress is its own object.
 
-49
-00:02:46,843 --> 00:02:49,503
-Click it, and add a Solidify modifier.
+62
+00:03:18,533 --> 00:03:22,893
+Click it, open the tab with the
+wrench, and add a Solidify modifier.
 
-50
-00:02:50,053 --> 00:02:54,213
-Keep the mode on Simple, and set the
-thickness to one and a half millimeters.
+63
+00:03:23,303 --> 00:03:27,963
+This dress is one piece with its
+sleeves, so keep the mode on Simple,
 
-51
-00:02:54,563 --> 00:02:56,013
-Do the same for the hair.
+64
+00:03:28,053 --> 00:03:30,773
+and set the thickness to
+one and a half millimeters.
 
-52
-00:02:56,443 --> 00:02:58,153
+65
+00:03:31,213 --> 00:03:34,153
+For the hair, add Solidify too, on Simple.
+
+66
+00:03:34,483 --> 00:03:37,643
+Set the thickness to one
+millimeter, and the offset to one.
+
+67
+00:03:38,073 --> 00:03:41,003
+Now it grows outward, and
+that keeps the hair cleaner.
+
+68
+00:03:41,403 --> 00:03:43,083
 The other mode, Complex,
 
-53
-00:02:58,213 --> 00:03:03,413
+69
+00:03:43,253 --> 00:03:48,053
 gave the hair long spikes on five
 of the six VRoid models we tried.
 
-54
-00:03:03,723 --> 00:03:05,113
+70
+00:03:48,383 --> 00:03:49,743
 And check for back hair.
 
-55
-00:03:05,523 --> 00:03:08,243
-Here, it was hiding in the body too.
+71
+00:03:50,193 --> 00:03:53,983
+Here it was hiding in the body,
+and it needs the same settings.
 
-56
-00:03:09,650 --> 00:03:11,770
+72
+00:03:55,383 --> 00:03:57,483
 Now make it one solid piece.
 
-57
-00:03:12,100 --> 00:03:16,460
-Select all the meshes, and choose
+73
+00:03:57,783 --> 00:04:00,843
+Save your file first, so you
+can come back to this point.
+
+74
+00:04:01,313 --> 00:04:05,753
+Then select all the meshes, and choose
 Object, Convert, Mesh once more.
 
-58
-00:03:16,830 --> 00:03:18,920
+75
+00:04:06,133 --> 00:04:08,173
 Press Control J to join them.
 
-59
-00:03:19,390 --> 00:03:22,220
-And save your file, because
-the next step is heavy.
-
-60
-00:03:22,650 --> 00:03:25,000
+76
+00:04:08,583 --> 00:04:10,913
 In the Data tab, open Remesh.
 
-61
-00:03:25,370 --> 00:03:30,930
-Choose Voxel, set the voxel size to half
-a millimeter, and click Voxel Remesh.
+77
+00:04:11,303 --> 00:04:15,013
+Choose Voxel, set the voxel
+size to half a millimeter,
 
-62
-00:03:34,717 --> 00:03:36,967
+78
+00:04:15,163 --> 00:04:18,343
+turn off Volume, and click Voxel Remesh.
+
+79
+00:04:22,150 --> 00:04:24,450
 Here is the difference, seen from below.
 
-63
-00:03:37,377 --> 00:03:41,497
+80
+00:04:24,850 --> 00:04:28,730
 Without thickness, the model broke
 into more than two thousand pieces.
 
-64
-00:03:41,807 --> 00:03:45,377
+81
+00:04:29,040 --> 00:04:32,380
 With thickness, the dress is
 whole, and still open underneath.
 
-65
-00:03:45,737 --> 00:03:48,417
+82
+00:04:32,720 --> 00:04:34,820
 Only some tiny crumbs are left.
 
-66
-00:03:48,717 --> 00:03:51,667
+83
+00:04:35,290 --> 00:04:37,810
 To remove them, press Tab, then Alt A.
 
-67
-00:03:51,987 --> 00:03:53,987
+84
+00:04:38,120 --> 00:04:40,010
 Point at the figure, and press L.
 
-68
-00:03:54,317 --> 00:03:57,167
+85
+00:04:40,330 --> 00:04:42,960
 Then Control I, X, and Vertices.
 
-69
-00:03:59,783 --> 00:04:02,143
+86
+00:04:43,260 --> 00:04:47,950
+Go back to Object Mode, add a Smooth
+modifier, and set Repeat to ten.
+
+87
+00:04:48,310 --> 00:04:50,330
+That takes the roughness off the hair.
+
+88
+00:04:51,717 --> 00:04:54,057
 One last check, still in Edit Mode.
 
-70
-00:04:02,543 --> 00:04:04,073
+89
+00:04:54,427 --> 00:04:55,817
 Press 2, then Alt A.
 
-71
-00:04:04,383 --> 00:04:07,603
+90
+00:04:56,127 --> 00:04:59,307
 Choose Select, Select All
 by Trait, Non Manifold.
 
-72
-00:04:07,903 --> 00:04:10,493
+91
+00:04:59,607 --> 00:05:02,157
 If nothing lights up,
 your model is closed.
 
-73
-00:04:10,803 --> 00:04:14,573
+92
+00:05:02,467 --> 00:05:06,167
 Press Tab, and go to File, Export, STL.
 
-74
-00:04:14,873 --> 00:04:17,793
+93
+00:05:06,467 --> 00:05:09,327
 Turn on Selection Only,
 and leave Scene Unit off.
 
-75
-00:04:18,163 --> 00:04:21,023
+94
+00:05:09,677 --> 00:05:12,507
 Then open it in your slicer,
 and look through the layers.
 
-76
-00:04:21,323 --> 00:04:24,013
+95
+00:05:12,807 --> 00:05:15,487
 Is a hair tip or the edge
 of the dress missing?
 
-77
-00:04:24,323 --> 00:04:26,273
-Go back, and make it a bit thicker.
+96
+00:05:15,837 --> 00:05:19,247
+Open the file you saved, and
+make that part a bit thicker.
 
-78
-00:04:26,917 --> 00:04:30,077
+97
+00:05:19,883 --> 00:05:23,143
 Good to know: an STL has no color.
 
-79
-00:04:30,457 --> 00:04:33,459
-The face comes out plain,
-with rough eyelashes,
+98
+00:05:23,533 --> 00:05:27,993
+The face comes out plain, so you
+paint the eyes, or use a decal.
 
-80
-00:04:33,479 --> 00:04:36,227
-so you paint the eyes, or use a decal.
+99
+00:05:28,493 --> 00:05:33,793
+The figures in this video are 3D renders
+from Blender, not photos of a print.
 
-81
-00:04:36,657 --> 00:04:39,057
-Everything you see here
-comes from Blender.
-
-82
-00:04:39,417 --> 00:04:41,457
-These are not photos of a print.
-
-83
-00:04:41,927 --> 00:04:46,077
+100
+00:05:34,263 --> 00:05:38,433
 And if you didn't make the avatar
 yourself, check its license first.
 
-84
-00:04:46,717 --> 00:04:48,227
+101
+00:05:39,083 --> 00:05:40,593
 This gives you a statue.
 
-85
-00:04:48,697 --> 00:04:51,907
+102
+00:05:41,063 --> 00:05:44,273
 If you want to move the arms
 and legs, you need joints.
 
-86
-00:04:52,377 --> 00:04:55,927
+103
+00:05:44,743 --> 00:05:48,293
 We make a paid add-on for
 that, Click Joints Pro.
 
-87
-00:04:56,257 --> 00:05:00,257
+104
+00:05:48,593 --> 00:05:52,593
 On our test avatars it placed
 anywhere from nine joints to none.
 
-88
-00:05:00,567 --> 00:05:02,137
+105
+00:05:52,893 --> 00:05:54,463
 So check yours first.
 
-89
-00:05:02,437 --> 00:05:03,437
+106
+00:05:54,773 --> 00:05:55,773
 That's free.
 
-90
-00:05:03,750 --> 00:05:06,260
-All the steps are written
-out below the video.
+107
+00:05:56,083 --> 00:05:59,303
+The link below the video
+has all the steps in text.
 
-91
-00:05:06,570 --> 00:05:09,640
+108
+00:05:59,603 --> 00:06:02,743
 So, which avatar would
 you put on your desk?

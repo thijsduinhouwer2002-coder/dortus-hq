@@ -1,27 +1,114 @@
-00:01.364  blend            | Writing user preferences: "/tmp/opname-user.3zRj/config/userpref.blend" 
+00:01.519  blend            | Writing user preferences: "/tmp/opname-user.52Jv/config/userpref.blend" 
 Info: Preferences saved
 Info: Saved as "avatar.blend"
 Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
 
 Blender quit
 ATTENTION: default value of option vblank_mode overridden by environment.
-00:01.524  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
-Traceback (most recent call last):
-  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/codex/team/rollen-2112/x31-film/opname.py", line 75, in <module>
-    SCT = mss.MSS()
-          ^^^^^^^
-AttributeError: module 'mss' has no attribute 'MSS'. Did you mean: 'mss'?
+00:01.585  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
+[opname] indeling PROPERTIES x 1400 doel 1400
+[opname] indeling PROPERTIES y 470 doel 470
+[opname]   0 opname     film 0.00-0.00 echt 0.61
+[opname]   1 python     film 0.00-0.00 echt 0.36
+[opname] tabs {'TOOL': (1421.5, 531), 'OUTPUT': (1421.5, 619), 'SCENE': (1421.5, 652), 'VIEW_LAYER': (1421.5, 696), 'COMPOSITOR': (1421.5, 740), 'WORLD': (1421.5, 773), 'COLLECTION': (1421.5, 828), 'OBJECT': (1421.5, 872), 'MODIFIER': (1421.5, 916), 'PARTICLES': (1421.5, 949), 'PHYSICS': (1421.5, 993), 'CONSTRAINT': (1421.5, 1026)}
+[opname]   2 leer_tabs  film 0.00-0.00 echt 43.91
+[opname]   3 opname     film 0.00-0.00 echt 0.51
+[opname]   4 merk       film 0.00-0.00 echt 0.0
+[opname]   5 wacht      film 0.00-0.30 echt 0.61
+[opname]   6 muis       film 0.30-0.33 echt 0.03
+[opname]   7 toets      film 0.33-1.03 echt 1.06
+[opname]   8 eis        film 1.03-1.03 echt 0.0
+[opname]   9 python     film 1.03-1.03 echt 0.34
+[opname]  10 merk       film 1.03-1.03 echt 0.0
+[opname]  11 wacht      film 1.03-1.30 echt 0.24
+[opname]  12 klik      Object film 1.30-2.63 echt 1.68
+[opname]  13 klik      Convert film 2.63-3.87 echt 2.77
+01:13.893  operator         | WARNING Object 'Hairs' has no evaluated Mesh data
+01:13.893  operator         | WARNING Object 'secondary' has no evaluated Mesh data
+[opname]  14 klik      Mesh film 3.87-5.43 echt 5.82
+[opname]  15 eis        film 5.43-5.43 echt 0.0
+[opname]  16 merk       film 5.43-5.43 echt 0.0
+[opname]  17 wacht      film 5.43-5.70 echt 0.23
+[opname]  18 muis       film 5.70-6.10 echt 0.23
+[opname]  19 toets      film 6.10-7.10 echt 1.27
+[opname]  20 eis        film 7.10-7.10 echt 0.0
+[opname]  21 merk       film 7.10-7.10 echt 0.0
+[opname]  22 wacht      film 7.10-7.37 echt 0.22
+01:17.994  operator         | Saved "avatar.blend"
+[opname]  23 toets      film 7.37-8.57 echt 1.75
+[opname]  24 merk       film 8.57-8.57 echt 0.0
+[opname]  25 wacht      film 8.57-8.83 echt 0.2
 ...
-00:01.364  blend            | Writing user preferences: "/tmp/opname-user.3zRj/config/userpref.blend" 
+00:01.519  blend            | Writing user preferences: "/tmp/opname-user.52Jv/config/userpref.blend" 
 Info: Preferences saved
 Info: Saved as "avatar.blend"
 Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
 
 Blender quit
 ATTENTION: default value of option vblank_mode overridden by environment.
-00:01.524  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
-Traceback (most recent call last):
-  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/codex/team/rollen-2112/x31-film/opname.py", line 75, in <module>
-    SCT = mss.MSS()
-          ^^^^^^^
-AttributeError: module 'mss' has no attribute 'MSS'. Did you mean: 'mss'?
+00:01.585  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
+[opname] indeling PROPERTIES x 1400 doel 1400
+[opname] indeling PROPERTIES y 470 doel 470
+[opname]   0 opname     film 0.00-0.00 echt 0.61
+[opname]   1 python     film 0.00-0.00 echt 0.36
+[opname] tabs {'TOOL': (1421.5, 531), 'OUTPUT': (1421.5, 619), 'SCENE': (1421.5, 652), 'VIEW_LAYER': (1421.5, 696), 'COMPOSITOR': (1421.5, 740), 'WORLD': (1421.5, 773), 'COLLECTION': (1421.5, 828), 'OBJECT': (1421.5, 872), 'MODIFIER': (1421.5, 916), 'PARTICLES': (1421.5, 949), 'PHYSICS': (1421.5, 993), 'CONSTRAINT': (1421.5, 1026)}
+[opname]   2 leer_tabs  film 0.00-0.00 echt 43.91
+[opname]   3 opname     film 0.00-0.00 echt 0.51
+[opname]   4 merk       film 0.00-0.00 echt 0.0
+[opname]   5 wacht      film 0.00-0.30 echt 0.61
+[opname]   6 muis       film 0.30-0.33 echt 0.03
+[opname]   7 toets      film 0.33-1.03 echt 1.06
+[opname]   8 eis        film 1.03-1.03 echt 0.0
+[opname]   9 python     film 1.03-1.03 echt 0.34
+[opname]  10 merk       film 1.03-1.03 echt 0.0
+[opname]  11 wacht      film 1.03-1.30 echt 0.24
+[opname]  12 klik      Object film 1.30-2.63 echt 1.68
+[opname]  13 klik      Convert film 2.63-3.87 echt 2.77
+01:13.893  operator         | WARNING Object 'Hairs' has no evaluated Mesh data
+01:13.893  operator         | WARNING Object 'secondary' has no evaluated Mesh data
+[opname]  14 klik      Mesh film 3.87-5.43 echt 5.82
+[opname]  15 eis        film 5.43-5.43 echt 0.0
+[opname]  16 merk       film 5.43-5.43 echt 0.0
+[opname]  17 wacht      film 5.43-5.70 echt 0.23
+[opname]  18 muis       film 5.70-6.10 echt 0.23
+[opname]  19 toets      film 6.10-7.10 echt 1.27
+[opname]  20 eis        film 7.10-7.10 echt 0.0
+[opname]  21 merk       film 7.10-7.10 echt 0.0
+[opname]  22 wacht      film 7.10-7.37 echt 0.22
+01:17.994  operator         | Saved "avatar.blend"
+[opname]  23 toets      film 7.37-8.57 echt 1.75
+[opname]  24 merk       film 8.57-8.57 echt 0.0
+[opname]  25 wacht      film 8.57-8.83 echt 0.2
+[opname] klik gemist pictogram DATA niet geleerd: {'TOOL': (1421.5, 531), 'OUTPUT': (1421.5, 619), 'SCENE': (1421.5, 652), 'VIEW_LAYER': (1421.5, 696), 'COMPOSITOR': (1421.5, 740), 'WORLD': (1421.5, 773), 'COLLECTION': (1421.5, 828), 'OBJECT': (1421.5, 872), 'MODIFIER': (1421.5, 916), 'PARTICLES': (1421.5, 949), 'PHYSIC
+[opname]  26 klik      Data film 8.83-8.83 echt 0.0
+[opname] NOOD Data-tabblad
+[opname]  27 eis        film 8.83-8.83 echt 3.5
+[opname]  28 klik      Remesh film 8.83-10.37 echt 2.04
+[opname]  29 eis        film 10.37-10.37 echt 0.0
+[opname]  30 klik      Voxel Size film 10.37-11.57 echt 1.67
+[opname]  31 toets      film 11.57-11.70 echt 0.17
+[opname]  32 typ        film 11.70-12.40 echt 0.78
+[opname]  33 wacht      film 12.40-12.60 echt 0.18
+[opname]  34 toets      film 12.60-13.10 echt 0.62
+[opname]  35 eis        film 13.10-13.10 echt 0.0
+[opname]  36 klik      Volume film 13.10-14.33 echt 1.83
+[opname]  37 eis        film 14.33-14.33 echt 0.0
+[opname]  38 python     film 14.33-14.33 echt 0.31
+[opname]  39 merk       film 14.33-14.33 echt 0.0
+[opname]  40 wacht      film 14.33-14.60 echt 0.26
+[opname] klik gemist niet gevonden: {'tekst': 'Voxel Remesh', 'vak': 'eigenschappen'}; gelezen: ['a”', 'Q', 's¥', '| Body > *V/ Body.baked', 'x', 'VW» Body.baked', '» Vertex Groups', '» Shape Keys', '(a', '» UV Maps', '> Color Attributes', '| }', '> Attributes', '» Texture Space', 'L=]', 's“ Remesh', 'Mode', 'oxel', 'Qu
+[opname]  41 klik      Voxel Remesh film 14.60-14.60 echt 8.22
+[opname]  42 wacht_tot  film 14.60-15.20 echt 20.02
+[opname] NOOD remesh klaar
+[opname]  43 eis        film 15.20-15.20 echt 6.4
+[opname]  44 opname     film 15.20-15.20 echt 0.51
+[opname]  45 python     film 15.20-15.20 echt 0.5
+[opname]  46 opname     film 15.20-15.20 echt 0.51
+[opname]  47 merk       film 15.20-15.20 echt 0.0
+[opname]  48 wacht      film 15.20-15.70 echt 0.45
+[opname]  49 beeld      film 15.70-18.10 echt 35.69
+[opname]  50 wacht      film 18.10-18.60 echt 0.46
+[opname] meting vlakken 612018
+[opname]  51 meet       film 18.60-18.60 echt 0.0
+[opname]  52 merk       film 18.60-18.60 echt 0.0
+[opname] KLAAR  558 beelden 5.55 per sec, vangnet: [{'t': 8.833, 'wat': "klik gemist: pictogram DATA niet geleerd: {'TOOL': (1421.5, 531), 'OUTPUT': (1421.5, 619), 'SCENE': (1421.5, 652), 'VIEW_LAYER': (1421.5, 696), 'COMPOSITOR': (1421.5, 740), 'WORLD': (1421.5, 773), 'COLLECTION': (1421.5, 828), 'OBJECT': (1421.5, 872), 'MODIFIER': (1421.5, 916), 'PARTICLES': (1421.5, 949), 'PHYSIC"}, {'t': 8.833, 'wat': "eis 'Data-tabblad' niet gehaald met de muis, zelf gedaan"}, {'t': 14.6, 'wat': "klik gemist: niet gevonden: {'tekst': 'Voxel Remesh', 'vak': 'eigenschappen'}; gelezen: ['a”', 'Q', 's¥', '| Body > *V/ Body.baked', 'x', 'VW» Body.baked', '» Vertex Groups', '» Shape Keys', '(a', '» UV Maps', '> Color Attributes', '| }', '> Attributes', '» Texture Space', 'L=]', 's“ Remesh', 'Mode', 'oxel', 'Qu"}, {'t': 15.2, 'wat': "eis 'remesh klaar' niet gehaald met de muis, zelf gedaan"}]

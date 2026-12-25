@@ -1,27 +1,105 @@
-00:02.282  blend            | Writing user preferences: "/tmp/opname-user.1vo8/config/userpref.blend" 
+00:01.521  blend            | Writing user preferences: "/tmp/opname-user.q5ha/config/userpref.blend" 
 Info: Preferences saved
 Info: Saved as "avatar.blend"
 Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
 
 Blender quit
 ATTENTION: default value of option vblank_mode overridden by environment.
-00:01.855  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
-Traceback (most recent call last):
-  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/codex/team/rollen-2112/x31-film/opname.py", line 75, in <module>
-    SCT = mss.MSS()
-          ^^^^^^^
-AttributeError: module 'mss' has no attribute 'MSS'. Did you mean: 'mss'?
+00:01.400  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
+[opname] indeling PROPERTIES x 1400 doel 1400
+[opname] indeling PROPERTIES y 470 doel 470
+[opname]   0 opname     film 0.00-0.00 echt 0.63
+[opname]   1 python     film 0.00-0.00 echt 0.31
+[opname]   2 opname     film 0.00-0.00 echt 0.61
+[opname]   3 merk       film 0.00-0.00 echt 0.0
+[opname]   4 wacht      film 0.00-0.50 echt 32.08
+[opname]   5 klik      Pose Mode film 0.50-1.83 echt 1.68
+[opname]   6 klik      Object Mode film 1.83-3.17 echt 1.96
+[opname]   7 eis        film 3.17-3.17 echt 0.0
+[opname]   8 merk       film 3.17-3.17 echt 0.0
+[opname]   9 wacht      film 3.17-3.43 echt 0.23
+[opname]  10 rij        film 3.43-4.43 echt 2.32
+[opname]  11 rij        film 4.43-5.43 echt 2.12
+[opname]  12 rij        film 5.43-6.43 echt 4.28
+[opname]  13 merk       film 6.43-6.43 echt 0.0
+[opname]  14 wacht      film 6.43-6.70 echt 0.25
+[opname]  15 klik      Object film 6.70-8.03 echt 2.16
+[opname]  16 klik      Convert film 8.03-9.27 echt 2.8
+[opname]  17 klik      Mesh film 9.27-10.83 echt 5.14
+[opname]  18 eis        film 10.83-10.83 echt 0.0
+[opname]  19 merk       film 10.83-10.83 echt 0.0
+[opname]  20 wacht      film 10.83-11.10 echt 0.24
+[opname]  21 rij        film 11.10-12.10 echt 2.65
+[opname]  22 muis       film 12.10-12.60 echt 0.51
+01:19.971  operator         | 1 object(s) hidden
+[opname]  23 toets      film 12.60-13.20 echt 1.33
+[opname]  24 eis        film 13.20-13.20 echt 0.0
+[opname]  25 merk       film 13.20-13.20 echt 0.0
+[opname]  26 wacht      film 13.20-13.47 echt 0.23
+[opname]  27 rij        film 13.47-14.47 echt 1.6
+[opname]  28 rij        film 14.47-15.47 echt 2.08
 ...
-00:02.282  blend            | Writing user preferences: "/tmp/opname-user.1vo8/config/userpref.blend" 
+00:01.521  blend            | Writing user preferences: "/tmp/opname-user.q5ha/config/userpref.blend" 
 Info: Preferences saved
 Info: Saved as "avatar.blend"
 Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
 
 Blender quit
 ATTENTION: default value of option vblank_mode overridden by environment.
-00:01.855  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
-Traceback (most recent call last):
-  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/codex/team/rollen-2112/x31-film/opname.py", line 75, in <module>
-    SCT = mss.MSS()
-          ^^^^^^^
-AttributeError: module 'mss' has no attribute 'MSS'. Did you mean: 'mss'?
+00:01.400  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
+[opname] indeling PROPERTIES x 1400 doel 1400
+[opname] indeling PROPERTIES y 470 doel 470
+[opname]   0 opname     film 0.00-0.00 echt 0.63
+[opname]   1 python     film 0.00-0.00 echt 0.31
+[opname]   2 opname     film 0.00-0.00 echt 0.61
+[opname]   3 merk       film 0.00-0.00 echt 0.0
+[opname]   4 wacht      film 0.00-0.50 echt 32.08
+[opname]   5 klik      Pose Mode film 0.50-1.83 echt 1.68
+[opname]   6 klik      Object Mode film 1.83-3.17 echt 1.96
+[opname]   7 eis        film 3.17-3.17 echt 0.0
+[opname]   8 merk       film 3.17-3.17 echt 0.0
+[opname]   9 wacht      film 3.17-3.43 echt 0.23
+[opname]  10 rij        film 3.43-4.43 echt 2.32
+[opname]  11 rij        film 4.43-5.43 echt 2.12
+[opname]  12 rij        film 5.43-6.43 echt 4.28
+[opname]  13 merk       film 6.43-6.43 echt 0.0
+[opname]  14 wacht      film 6.43-6.70 echt 0.25
+[opname]  15 klik      Object film 6.70-8.03 echt 2.16
+[opname]  16 klik      Convert film 8.03-9.27 echt 2.8
+[opname]  17 klik      Mesh film 9.27-10.83 echt 5.14
+[opname]  18 eis        film 10.83-10.83 echt 0.0
+[opname]  19 merk       film 10.83-10.83 echt 0.0
+[opname]  20 wacht      film 10.83-11.10 echt 0.24
+[opname]  21 rij        film 11.10-12.10 echt 2.65
+[opname]  22 muis       film 12.10-12.60 echt 0.51
+01:19.971  operator         | 1 object(s) hidden
+[opname]  23 toets      film 12.60-13.20 echt 1.33
+[opname]  24 eis        film 13.20-13.20 echt 0.0
+[opname]  25 merk       film 13.20-13.20 echt 0.0
+[opname]  26 wacht      film 13.20-13.47 echt 0.23
+[opname]  27 rij        film 13.47-14.47 echt 1.6
+[opname]  28 rij        film 14.47-15.47 echt 2.08
+[opname]  29 rij        film 15.47-16.47 echt 4.28
+[opname]  30 muis       film 16.47-16.97 echt 0.53
+[opname]  31 python     film 16.97-16.97 echt 0.3
+[opname]  32 merk       film 16.97-16.97 echt 0.0
+[opname]  33 wacht      film 16.97-17.23 echt 0.24
+[opname]  34 toets      film 17.23-17.83 echt 1.74
+[opname]  35 eis        film 17.83-17.83 echt 0.0
+[opname]  36 toets      film 17.83-18.43 echt 0.93
+[opname]  37 toets      film 18.43-19.23 echt 0.74
+01:35.214  operator         | Removed 5822 vertices
+[opname]  38 klik      By Distance film 19.23-20.47 echt 2.51
+[opname]  39 eis        film 20.47-20.47 echt 0.0
+[opname]  40 merk       film 20.47-20.47 echt 0.0
+[opname]  41 wacht      film 20.47-22.27 echt 1.4
+[opname]  42 merk       film 22.27-22.27 echt 0.0
+[opname]  43 wacht      film 22.27-22.53 echt 0.21
+[opname]  44 toets      film 22.53-23.13 echt 0.99
+[opname]  45 eis        film 23.13-23.13 echt 0.0
+[opname] meting punten_weg 5822
+[opname]  46 meet       film 23.13-23.13 echt 0.0
+[opname]  47 eis        film 23.13-23.13 echt 0.0
+[opname]  48 wacht      film 23.13-23.63 echt 0.39
+[opname]  49 merk       film 23.63-23.63 echt 0.0
+[opname] KLAAR  709 beelden 9.17 per sec, vangnet: []

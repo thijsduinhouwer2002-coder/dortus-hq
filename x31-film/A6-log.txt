@@ -1,27 +1,161 @@
-00:01.097  blend            | Writing user preferences: "/tmp/opname-user.PvLV/config/userpref.blend" 
+00:01.032  blend            | Writing user preferences: "/tmp/opname-user.rsx3/config/userpref.blend" 
 Info: Preferences saved
 Info: Saved as "avatar.blend"
 Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
 
 Blender quit
 ATTENTION: default value of option vblank_mode overridden by environment.
-00:01.547  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
-Traceback (most recent call last):
-  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/codex/team/rollen-2112/x31-film/opname.py", line 75, in <module>
-    SCT = mss.MSS()
-          ^^^^^^^
-AttributeError: module 'mss' has no attribute 'MSS'. Did you mean: 'mss'?
+00:01.395  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
+[opname] indeling PROPERTIES x 1400 doel 1400
+[opname] indeling PROPERTIES y 470 doel 470
+[opname]   0 opname     film 0.00-0.00 echt 0.5
+[opname]   1 python     film 0.00-0.00 echt 0.38
+[opname] tabs {'TOOL': (1421.5, 531), 'OUTPUT': (1421.5, 619), 'SCENE': (1421.5, 652), 'VIEW_LAYER': (1421.5, 696), 'COMPOSITOR': (1421.5, 740), 'WORLD': (1421.5, 773), 'COLLECTION': (1421.5, 828), 'OBJECT': (1421.5, 872), 'MODIFIER': (1421.5, 916), 'PARTICLES': (1421.5, 949), 'PHYSICS': (1421.5, 993), 'CONSTRAINT': (1421.5, 1026)}
+[opname]   2 leer_tabs  film 0.00-0.00 echt 27.66
+[opname]   3 opname     film 0.00-0.00 echt 0.51
+[opname]   4 merk       film 0.00-0.00 echt 0.0
+[opname]   5 wacht      film 0.00-0.50 echt 0.53
+[opname]   6 beeld      film 0.50-5.10 echt 37.95
+[opname]   7 beeld      film 5.10-5.70 echt 4.96
+[opname]   8 opname     film 5.70-5.70 echt 0.51
+[opname]   9 beeld      film 5.70-5.70 echt 1.21
+[opname]  10 opname     film 5.70-5.70 echt 0.5
+[opname]  11 merk       film 5.70-5.70 echt 0.0
+[opname]  12 wacht      film 5.70-6.00 echt 0.27
+[opname]  13 rij        film 6.00-7.00 echt 1.58
+[opname]  14 python     film 7.00-7.00 echt 0.3
+[opname]  15 muis       film 7.00-7.40 echt 0.34
+[opname]  16 toets      film 7.40-8.00 echt 1.83
+[opname]  17 eis        film 8.00-8.00 echt 0.0
+[opname]  18 toets      film 8.00-8.60 echt 0.91
+[opname]  19 muis       film 8.60-9.20 echt 0.39
+[opname]  20 toets      film 9.20-10.00 echt 1.2
+[opname]  21 muis       film 10.00-10.50 echt 0.3
+[opname]  22 toets      film 10.50-11.10 echt 0.92
+[opname]  23 muis       film 11.10-11.60 echt 0.3
+[opname]  24 toets      film 11.60-12.20 echt 0.93
+[opname]  25 eis        film 12.20-12.20 echt 0.0
+[opname]  26 merk       film 12.20-12.20 echt 0.0
+[opname]  27 wacht      film 12.20-12.47 echt 0.24
+[opname]  28 toets      film 12.47-13.27 echt 1.12
 ...
-00:01.097  blend            | Writing user preferences: "/tmp/opname-user.PvLV/config/userpref.blend" 
-Info: Preferences saved
-Info: Saved as "avatar.blend"
-Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
-
-Blender quit
-ATTENTION: default value of option vblank_mode overridden by environment.
-00:01.547  blend            | Read blend: "/home/maker/Documents/Characters/avatar.blend"
-Traceback (most recent call last):
-  File "/home/runner/work/dortus-hq/dortus-hq/organisatie/codex/team/rollen-2112/x31-film/opname.py", line 75, in <module>
-    SCT = mss.MSS()
-          ^^^^^^^
-AttributeError: module 'mss' has no attribute 'MSS'. Did you mean: 'mss'?
+[opname]  12 wacht      film 5.70-6.00 echt 0.27
+[opname]  13 rij        film 6.00-7.00 echt 1.58
+[opname]  14 python     film 7.00-7.00 echt 0.3
+[opname]  15 muis       film 7.00-7.40 echt 0.34
+[opname]  16 toets      film 7.40-8.00 echt 1.83
+[opname]  17 eis        film 8.00-8.00 echt 0.0
+[opname]  18 toets      film 8.00-8.60 echt 0.91
+[opname]  19 muis       film 8.60-9.20 echt 0.39
+[opname]  20 toets      film 9.20-10.00 echt 1.2
+[opname]  21 muis       film 10.00-10.50 echt 0.3
+[opname]  22 toets      film 10.50-11.10 echt 0.92
+[opname]  23 muis       film 11.10-11.60 echt 0.3
+[opname]  24 toets      film 11.60-12.20 echt 0.93
+[opname]  25 eis        film 12.20-12.20 echt 0.0
+[opname]  26 merk       film 12.20-12.20 echt 0.0
+[opname]  27 wacht      film 12.20-12.47 echt 0.24
+[opname]  28 toets      film 12.47-13.27 echt 1.12
+[opname]  29 eis        film 13.27-13.27 echt 0.0
+[opname]  30 toets      film 13.27-13.97 echt 0.69
+[opname]  31 klik      Vertices film 13.97-15.60 echt 2.75
+[opname] NOOD wimpers weg
+[opname]  32 eis        film 15.60-15.60 echt 3.47
+[opname]  33 toets      film 15.60-16.20 echt 1.2
+[opname]  34 eis        film 16.20-16.20 echt 0.0
+[opname]  35 wacht      film 16.20-17.00 echt 0.75
+[opname]  36 opname     film 17.00-17.00 echt 0.51
+[opname]  37 beeld      film 17.00-17.00 echt 0.67
+[opname]  38 opname     film 17.00-17.00 echt 0.5
+[opname]  39 merk       film 17.00-17.00 echt 0.0
+[opname]  40 wacht      film 17.00-17.27 echt 0.23
+[opname]  41 rij        film 17.27-18.27 echt 1.59
+[opname]  42 muis       film 18.27-18.67 echt 0.35
+[opname]  43 toets      film 18.67-19.27 echt 0.89
+[opname]  44 eis        film 19.27-19.27 echt 0.0
+[opname]  45 toets      film 19.27-19.87 echt 0.83
+[opname]  46 toets      film 19.87-20.67 echt 0.71
+[opname]  47 klik      By Material film 20.67-22.30 echt 2.05
+[opname]  48 eis        film 22.30-22.30 echt 0.0
+[opname]  49 toets      film 22.30-22.90 echt 0.85
+[opname]  50 eis        film 22.90-22.90 echt 0.0
+[opname]  51 merk       film 22.90-22.90 echt 0.0
+[opname]  52 wacht      film 22.90-23.10 echt 0.17
+[opname] klik gemist niet gevonden: {'tekst': 'Body.002', 'vak': 'outliner'}; gelezen: ['Q', 'i Scene Collection', '“ |B Collection', '2°o0', '- oO', 'iV) ose', 'oo', '© ©', 'V Face', 'V Hair0o1', '© oO', 'J Hairs', '© ©', 'J- secondary', '© oO', 'V R', '.001', '© oO', 'V R', '.002', '© oO', 'V R', '© oO']
+[opname]  53 rij        film 23.10-23.10 echt 9.03
+[opname]  54 wacht      film 23.10-23.70 echt 0.54
+[opname]  55 merk       film 23.70-23.70 echt 0.0
+[opname]  56 wacht      film 23.70-23.80 echt 0.09
+[opname]  57 klik      Modifiers film 23.80-25.03 echt 1.03
+[opname]  58 eis        film 25.03-25.03 echt 0.0
+[opname]  59 klik      Add Modifier film 25.03-26.47 echt 1.59
+[opname]  60 klik      Generate film 26.47-27.80 echt 1.76
+[opname]  61 klik      Solidify film 27.80-29.33 echt 2.89
+[opname]  62 eis        film 29.33-29.33 echt 0.0
+[opname]  63 eis        film 29.33-29.33 echt 0.0
+[opname]  64 klik      Thickness film 29.33-30.53 echt 1.65
+[opname]  65 toets      film 30.53-30.67 echt 0.15
+[opname]  66 typ        film 30.67-31.37 echt 0.74
+[opname]  67 wacht      film 31.37-31.57 echt 0.18
+[opname]  68 toets      film 31.57-32.07 echt 0.83
+[opname]  69 eis        film 32.07-32.07 echt 0.0
+[opname]  70 merk       film 32.07-32.07 echt 0.0
+[opname]  71 wacht      film 32.07-32.10 echt 0.03
+[opname]  72 beeld      film 32.10-34.10 echt 20.18
+[opname]  73 wacht      film 34.10-35.30 echt 1.09
+[opname]  74 opname     film 35.30-35.30 echt 0.51
+[opname]  75 beeld      film 35.30-35.30 echt 0.62
+[opname]  76 opname     film 35.30-35.30 echt 0.5
+[opname]  77 merk       film 35.30-35.30 echt 0.0
+[opname]  78 wacht      film 35.30-35.57 echt 0.26
+[opname]  79 rij        film 35.57-36.57 echt 3.79
+[opname]  80 wacht      film 36.57-36.77 echt 0.17
+[opname]  81 klik      Modifiers film 36.77-38.00 echt 1.57
+[opname]  82 eis        film 38.00-38.00 echt 0.0
+[opname]  83 klik      Add Modifier film 38.00-39.43 echt 1.54
+[opname]  84 klik      Generate film 39.43-40.77 echt 1.63
+[opname]  85 klik      Solidify film 40.77-42.30 echt 3.11
+[opname]  86 eis        film 42.30-42.30 echt 0.0
+[opname]  87 eis        film 42.30-42.30 echt 0.0
+[opname]  88 klik      Thickness film 42.30-43.50 echt 1.68
+[opname]  89 toets      film 43.50-43.63 echt 0.16
+[opname]  90 typ        film 43.63-43.87 echt 0.23
+[opname]  91 wacht      film 43.87-44.07 echt 0.16
+[opname]  92 toets      film 44.07-44.57 echt 0.94
+[opname]  93 eis        film 44.57-44.57 echt 0.0
+[opname]  94 klik      Offset film 44.57-45.77 echt 1.46
+[opname]  95 toets      film 45.77-45.90 echt 0.16
+[opname]  96 typ        film 45.90-46.13 echt 0.24
+[opname]  97 wacht      film 46.13-46.33 echt 0.19
+[opname]  98 toets      film 46.33-46.83 echt 0.95
+[opname]  99 eis        film 46.83-46.83 echt 0.0
+[opname] 100 merk       film 46.83-46.83 echt 0.0
+[opname] 101 wacht      film 46.83-46.87 echt 0.03
+[opname] 102 beeld      film 46.87-49.47 echt 25.34
+[opname] 103 wacht      film 49.47-50.07 echt 0.54
+[opname] 104 merk       film 50.07-50.07 echt 0.0
+[opname] 105 wacht      film 50.07-50.33 echt 0.25
+[opname] 106 rij        film 50.33-51.33 echt 1.89
+[opname] 107 wacht      film 51.33-51.63 echt 0.29
+[opname] 108 klik      Modifiers film 51.63-52.87 echt 1.48
+[opname] 109 eis        film 52.87-52.87 echt 0.0
+[opname] 110 klik      Add Modifier film 52.87-54.30 echt 1.54
+[opname] 111 klik      Generate film 54.30-55.63 echt 1.7
+[opname] 112 klik      Solidify film 55.63-57.17 echt 3.0
+[opname] 113 eis        film 57.17-57.17 echt 0.0
+[opname] 114 eis        film 57.17-57.17 echt 0.0
+[opname] 115 klik      Thickness film 57.17-58.37 echt 1.71
+[opname] 116 toets      film 58.37-58.50 echt 0.15
+[opname] 117 typ        film 58.50-58.73 echt 0.23
+[opname] 118 wacht      film 58.73-58.93 echt 0.17
+[opname] 119 toets      film 58.93-59.43 echt 0.9
+[opname] 120 eis        film 59.43-59.43 echt 0.0
+[opname] 121 klik      Offset film 59.43-60.63 echt 1.46
+[opname] 122 toets      film 60.63-60.77 echt 0.15
+[opname] 123 typ        film 60.77-61.00 echt 0.26
+[opname] 124 wacht      film 61.00-61.20 echt 0.18
+[opname] 125 toets      film 61.20-61.70 echt 0.9
+[opname] 126 eis        film 61.70-61.70 echt 0.0
+[opname] 127 beeld      film 61.70-63.30 echt 15.14
+[opname] 128 merk       film 63.30-63.30 echt 0.0
+[opname] KLAAR  1899 beelden 9.81 per sec, vangnet: [{'t': 15.6, 'wat': "eis 'wimpers weg' niet gehaald met de muis, zelf gedaan"}, {'t': 23.1, 'wat': "klik gemist: niet gevonden: {'tekst': 'Body.002', 'vak': 'outliner'}; gelezen: ['Q', 'i Scene Collection', '“ |B Collection', '2°o0', '- oO', 'iV) ose', 'oo', '© ©', 'V Face', 'V Hair0o1', '© oO', 'J Hairs', '© ©', 'J- secondary', '© oO', 'V R', '.001', '© oO', 'V R', '.002', '© oO', 'V R', '© oO']"}, {'t': 23.1, 'wat': "regel Body.002 niet geraakt (gekozen: ['Body', 'Body.001', 'Body.002', 'Body.003']), zelf gekozen"}]
