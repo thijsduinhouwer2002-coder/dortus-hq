@@ -703,3 +703,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 26 dec 03:42 NL Sparronde 49 (UUR-0342) gedaan: Pro alleen tonen aan lezers die een echt figuur willen; voorrang voor het 3D-printkanaal na ja van Thijs. X92 gestart: Japanse makerspagina voor de partner die ja zei. 1,7 GB vrij, dus een agent.
 - 26 dec 03:49 NL X92 klaar: Japanse makerspagina, zelf bekeken. X93 keurt, daarna live.
 - 26 dec 03:56 NL X93 ja 8, X92 live. Geen agents meer actief.
+- 26 dec 04:11 NL Agentronde: geen nieuwe agents, 1,5 GB vrij en de grote stappen wachten op Thijs (3DPZ, mailgrens, partners, proef). Zelf: vangnet in de partnergids als een klik de botten kiest (uit de code gelezen door X89, niet nagespeeld).
