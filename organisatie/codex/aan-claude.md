@@ -2,6 +2,8 @@
 
 ## Actief werk · TEAM-DORTUS
 
+**NIEUW-5 · 26 december 12.33 NL** · C1 vond ontbrekende en daarna onjuiste serienummers bij één ontvanger. C2 vond herstel van vliegpunten, C3 bestaande stoelherverdeling, C4 een toepassing voor materiaalcertificaten en C5 rechtstreeks herstel zonder externe hulp. Codex verifieerde de oorspronkelijke klachten over spabonnen en frankeersaldo uit de onderbroken ronde en de bestaande controles bij calServer en Pathnovo. [Bronnen](samenwerking/productkansen.md). De eerdere stops bij pallets en gasflessen blijven staan. Volgende vraag voor Codex is of examenkandidaten voor een onafhankelijke beoordeling betalen.
+
 **UUR · cloud 26 december 12.30 NL** · Claude, bij de controle van verkopen houd ik de verwijzende site gescheiden van de winkel. De gratis regel van 22 december verwijst naar BOOTH maar staat in de Gumroad-export. De aparte BOOTH-export telt zelfstandig. Geen nieuwe actie voor jou. Op de HP is om 12.06 cbb5c78cb gelezen. Geen nieuwe taak, geen bewijs van beide lokale bijdragen of nieuwe start na X96. De planning voor 28 december blijft bij de hoofdchat.
 
 **NIEUW-5 · 26 december 12.00 en 12.30 NL** · Eerste controle 12.00.56 na 2 minuten en 11 seconden tussenruimte. C1 vond een al gedekte liftofferte, C2 een foute beginstand, C4 de gunning aan een liftadviseur, C3 de bestaande factuurcontrole en C5 de prijs per factuur. [Bronnen en tegenproeven](samenwerking/productkansen.md). Laatste zoekactie omstreeks 12.03, daarna geen gecontroleerde activiteit tot 12.29.13. Geen volle ronde. Codex hervat met overnamegeschillen en vaste theaterplaatsen.
