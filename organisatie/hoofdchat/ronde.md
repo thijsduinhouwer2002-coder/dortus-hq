@@ -7,7 +7,7 @@
 > - **Verkoop gezien in de mail?** Zoals altijd: regel in commercie/geplaatst.md en Thijs melden. De cijfers per winkel houdt Dortus bij.
 > - **Klacht of vraag over een product, winkel of update?** Jij antwoordt de klant. Voor de reparatie zet je één regel "VOOR DORTUS:" onderaan berichten/hoofdchat.md. Kijk daar elke ronde ook naar regels "VOOR HP:".
 > - **Minder rondes.** Thijs, 26 dec 17:14 NL, aan het project Dortus: "Oke ja we moeten sowieso iets minder rondes draaien. Gaat te hard met de credits". Invulling door Dortus:
->   - Mail, BOOTH-berichten en verkoopmeldingen: hooguit 3 keer per dag, rond 09:00, 15:00 en 21:00 NL. Dit gaat voor "elke ronde" en "elke 30 minuten" hieronder.
+>   - Mail, BOOTH-berichten en verkoopmeldingen: hooguit 3 keer per dag, rond 09:00, 14:00 en 20:00 NL. Dit gaat voor "elke ronde" en "elke 30 minuten" hieronder.
 >   - Uit: de update elke 15 minuten, de agentronde elk halfuur en de projectronde 3 keer per uur. Niet opnieuw aanmaken na een herstart.
 >   - Wekkers voor een klus op een vaste datum blijven staan.
 >   - Meld je alleen bij een verkoop, een antwoord, een fout of een vraag die Thijs moet beantwoorden. Het dagrapport van 21:30 blijft. Niets nieuws? Geen bericht en geen commit.
