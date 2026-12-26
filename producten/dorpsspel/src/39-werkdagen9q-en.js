@@ -51,12 +51,13 @@ D.OPVANG17 = [
 {
 const { truus: TR, bol: BO, kaat: KA, prul: PR, nell: NE, ivo: IV } = D.NAMEN_EN, V = D.GESPREK.vrij17, DO = D.DOEL.vrij17_EN, B = D.BOEK.vrij17;
 Object.assign(V, { te_vroeg: ['It\'s still light out. I could wait on the bench.'], eerst: `${TR}'s waiting for me at the steps.`, eersthaak: `${KA} wants something. She's still at the steps.`, eerstdicht: 'They\'ll have to do without me tonight.' });
-D.KNOP17 = { trap: 'help with the steps', verder: 'go on with the steps', papier: 'read the sign', onder: 'get under the stone', los: 'let go', stapel: 'take the stones', leg: 'put a stone down', klaar: 'tell her it\'s done', raam: 'climb up' };
+D.KNOP17 = { trap: 'help with the steps', verder: 'go on with the steps', papier: 'read the sign', bel: 'look at your door', onder: 'get under the stone', los: 'let go', stapel: 'take the stones', leg: 'put a stone down', klaar: 'tell her it\'s done', raam: 'climb up' };
 Object.assign(DO, {
-  haak: [`Talk to ${KA}`, 'She\'s standing by the steps, with a bucket.'], vrij: ['The rest of the day is yours', 'Look around, or sit on the bench until it\'s dark.'], bed: ['Go to sleep', 'The window at the inn is still open.'],
+  haak: [`Talk to ${KA}`, 'She\'s standing by the steps, with a bucket.'], vrij: ['The rest of the day is yours', 'Look around, or sit on the bench until it\'s dark.'], bed: ['Go to sleep', 'Your bed\'s right below the inn.'],
   ivo: [`Help ${IV} without him noticing`, 'Get under the stone. Let go when he\'s about to look.'], nell: ['Put stones around the flowers', `As many as you like. Then tell ${NE}.`] });
+B.belhangt = 'There\'s a bell on my door. Now everybody can hear me go home.';
 B.regel = { ivo: `${DO.ivo[0]}. By the steps.`, stapel: `Take the stones that are left to ${NE}'s flowers. They're by the steps.`, leg: `${DO.nell[0]}. ${DO.nell[1]}` };
-D.SLOT17 = ['There\'s a hook on the wall of your hole now.', 'Up on the hill there are six steps, and not one of them is like the next.', 'That\'s the end of day 17. There\'s no day 18 yet.'];
+D.SLOT17 = ['There\'s a hook on the wall of your hole now.', 'The steps up the hill are back, all six of them.', 'That\'s the end of day 17. There\'s no day 18 yet.'];
 D.SLOT17_NIET = ['The search party is still waiting for its fourth lamp.', D.SLOT17[1], D.SLOT17[2]];
 Object.assign(D.PRENT5 ||= {}, { 'Even weg': 'Leave it', 'de trap op': 'up the steps', 'deze steen terugpakken': 'take this stone back', 'laatste steen terugpakken': 'take the last stone back', 'naar de stenen': 'to the stones', 'naar de trap': 'to the steps', 'nog een steen halen': 'get another stone', 'springen: hij kantelt': 'jump: it turns over', 'steen opslokken': 'swallow the stone',
   'Daar kom ik niet op.': 'I can\'t get up there.', 'Dan ga ik omlaag.': 'That would go down.', 'Dan stap ik over de heuvel heen.': 'That\'s higher than the hill.', terugleggen: 'put it back', omhoog: 'up', lopen: 'walk', verder: 'next' });

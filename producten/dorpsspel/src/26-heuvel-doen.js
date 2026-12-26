@@ -81,7 +81,7 @@
     nw('put', put(), PUT.x, PUT.y); nw('kikker', P.kik[0], PUT.x + 8, PUT.y - 13, PUT.y + .3); const b = nw('boom', boom(), BOOM.x + 14, BOOM.y, null, { wieg: 1 }); b.y = BOOM.y - 82; nw('hang', P.vl[1], 0, 0, BOOM.y + .4); nw('lijn', leeg, 0, 0, BOOM.y + .5); nw('hoog', P.vl[0], 0, 0, 1);
     { const s = zoek('stoeltje'); P.stoel = s ? s.c : leeg; nw('stoel', P.stoel, ...STOEL); } P.d.voetbal = zoek('bal'); P.plank = [-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => D.T.heuvelplank(i / 10)); { const p = nw('plank', P.plank[8], 0, 0, 490); p.x = SCH.x - 46; p.y = SCH.y - 2; } P.kon = [0, 1, 2, 3].map(D.T.heuvelkonijn); P.konl = P.kon.map(spiegel); nw('hol', D.T.heuvelhol(), HOL.x, HOL.y + 5, 2); nw('konijn', P.kon[0], HOL.x, HOL.y); nw('stokje', stokje(), 0, 0, 500);
     LES.forEach(([x, y], i) => { nw('les' + i, D.M.schoolstoeltje(LESKL[i]), x, y).weg = true; }); nw('lesbord', D.T.heuvelezel(), ...LESBORD).weg = true; P.lesgras = l.filter(d => (d.naam === 'gras' || d.naam === 'kei' && 0) && d.x < 540 && d.x + d.c.width > 424 && d.voet > 462 && d.voet < 566); lesbots = null; nw('bal', P.bal[0], 0, 0, 1); PLUIS.forEach(([x, y], i) => nw('pl' + i, P.pl[0], x, y));
-    for (let i = 0; i < 12; i++) nw('bl' + i, P.pl[2], 0, 0, 1); nw('krijt', P.krijt = D.mk(KR.b * 2, KR.h * 2), KR.x + KR.b, KR.y + KR.h * 2 - 2, 1.5); KIND.forEach((u, i) => nw('kind' + i, leeg, 0, 0, 1));
+    for (let i = 0; i < 12; i++) nw('bl' + i, P.pl[2], 0, 0, 1); nw('krijt', P.krijt = D.mk(KR.b * 2, KR.h * 2), KR.x + KR.b, KR.y + KR.h * 2 - 2, 1.5); kids.forEach((u, i) => nw('kind' + i, leeg, 0, 0, 1));
     G().bots.push([PUT.x - 15, PUT.y - 11, 30, 12], [BOOM.x - 6, BOOM.y - 7, 14, 8]); G().herken(); };
 
   // ---- de wind. Hij waait naar r toe, en vl is hoe hard (0 tot 1). Een halve tel van tevoren zie je hem aankomen over het gras
@@ -101,6 +101,8 @@
 
   // ================= de kinderen
   const kids = KIND.map((u, i) => { const k = { n: i, x: 560, y: 312, f: 0, r: 'onder', links: false, pose: 'sta', hop: 0, vis: false, rol: 'uit' }; k.b = { kamer: 'heuvel', get x() { return k.x; }, get y() { return k.y + 13; } }; return k; });
+  // drie kinderen die liever lezen: alleen op dag 18 van het vrije dorp, op hun stoeltje (59-w18-dag.js)
+  KIND.push({ huid: '#e2a07c', haar: '#2f2238', shirt: '#b06a9c', broek: '#40588c', stijl: 'bob' }, { huid: '#f2c6a4', haar: '#f0c45c', shirt: '#6aa7a0', broek: '#54414e', stijl: 'staart', jurk: 1 }, { huid: '#a86a4c', haar: '#3a2638', shirt: '#e2b04e', broek: '#5a9b7c', stijl: 'kort' });
   const buiten = S => { const h = st(S), u = S.tijd % 1440; if (h.stil) return false; if (h.pauze !== undefined && h.pauze !== null) return !!h.pauze; return u >= 570 && u < 720 || u >= 780 && u < 1110; };
   const spreek = (M, k, t, s = 1.8) => { M.roep(k.b, t, s); klink('stem_mina', k, { volume: .5, toon: 1.05 + k.n * .05 }); };
   const draai = (k, dx, dy) => { if (Math.abs(dx) > Math.abs(dy) * .8) { k.r = 'rechts'; k.links = dx < 0; } else { k.r = dy < 0 ? 'boven' : 'onder'; k.links = false; } };

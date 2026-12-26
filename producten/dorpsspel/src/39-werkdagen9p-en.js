@@ -58,7 +58,7 @@ D.GESPREK.n8_EN = {
       gloop: [['kaat', 'Two spots on the ceiling. Yes. I wouldn\'t know who else.'], ['kaat', 'Write down that not one chicken woke up.']] },
     maar: { bol_niets: [['kaat', `But he can't fly, ${TR}. How did he get up there?`]], bol_leeg: [['kaat', 'But then it\'d be all white in here. That man makes a cloud when he sneezes.']], bol_touw: [['kaat', `But ${BO} doesn't climb ropes. He's out of breath from my front step.`]], bol_schaal: [['kaat', `But ${BO} cracks his eggs on the edge. He doesn't poke little holes.`]],
       joop_niets: [['kaat', `But how did ${JO} get up that high? He had nothing to hang from.`]], joop_leeg: [['kaat', `But what makes it ${JO}? All I see is chicken.`]], joop_meel: [['kaat', `But ${JO} would leave fish scales on my ladder. Not flour.`]], joop_schaal: [['kaat', `But ${JO} pays for his eggs. In fish, but he pays.`]],
-      otter_plekken: [['kaat', 'An otter. On the ceiling.'], ['teun', 'It could happen. If something really scared him...']], otter_leeg: [['kaat', 'But what did he eat, then? There\'s nothing here.']], otter_meel: [['kaat', 'But who spilled the flour? The otter?']], otter_touw: [['kaat', 'But who hung up that rope? His wife?']],
+      otter_plekken: [['kaat', 'An otter. On the ceiling.'], ['teun', 'It could happen. If something really scared him...']], otter_leeg: [['kaat', 'But what did he eat, then? All the eggs are still here.']], otter_meel: [['kaat', 'But who spilled the flour? The otter?']], otter_touw: [['kaat', 'But who hung up that rope? His wife?']],
       gloop_schoon: [['kaat', 'But it\'s clean in here. After Gloop, even the rooster\'s sticky.']], gloop_meel: [['kaat', 'But what about the flour? Gloop is pink.']], gloop_touw: [['kaat', 'But Gloop doesn\'t need a rope. He stays up there all by himself.']], gloop_schaal: [['kaat', 'But Gloop eats the egg, shell and all.']] },
     spijker: [['kaat', 'So it wasn\'t me.'], ['prul', 'What was not?'], ['kaat', 'Nothing. Keep walking.']] }, // altijd, bij het weggaan
 
@@ -128,7 +128,7 @@ D.PLOEG_EN = Object.assign({}, D.GESPREK.n8_EN, {
   vraagteken: Object.assign({}, D.GESPREK.n8_EN.vraagteken, { oordeel: { 1: D.GESPREK.n8_EN.vraagteken.een, 2: D.GESPREK.n8_EN.vraagteken.twee } }),
   wieook: Object.assign({}, D.LOS.n8_EN.wieook, D.GESPREK.n8_EN.wieook),
   naam: { kaat: KA, prul: PR, teun: TE, truus: TR, gloop: GL, joop: JO, fenna: D.NAMEN_EN.fenna, bol: BO, otter: 'the otter', onduidelijk: 'unclear' },
-  plek: { hok: 'The henhouse', steiger: 'The dock', hol: 'Your own place' }, nacht: 'Night 8',
+  plek: { hok: 'The henhouse', steiger: 'The dock', hol: 'Your own place' }, nacht: 'Tonight',
   ding: { meel: 'Flour', touw: 'Rope', schaal: 'Egg', klodder: 'Blob', plek1: 'Spot', plek2: 'Spot', water: 'Under the boards', doek: 'The scarf' },
   doel: { doek: 'Take the headscarf off the line', hok: `Give ${KA} a name`, steiger: `Give ${KA} a name`, kruip: 'Crawl to your bed', adem: 'Breathe along with Bobble', otter: 'Be the otter' },
   lijst: { kop: `${KA}:`, regel: `${KA} says yes: at least one check, no crosses.`, niets: 'says nothing', ziet: 'later' },
@@ -164,13 +164,14 @@ Object.assign(V, { te_vroeg: ['It\'s still light out. I could wait on the bench.
 D.KNOP16 = { achter: 'hide behind it', boom: 'hide in the tree', vel: 'read the notice', smid: 'knock', lamp: 'hang the lantern', meel: 'take some flour', schaal: 'take the eggshell', touw: 'take the rope', doek: 'borrow the headscarf', meld: `report as ${TR}`, verder: 'go on with the search party', dok: 'ask about the dock' };
 D.DOEL.vrij16_EN = {
   roep: ['Go outside', 'Somebody\'s calling your dog.'], zoek: ['Hide from Bobble', 'Behind the well, behind the statue, or in the hollow tree.'], vel: N8.vel, riem: N8.riem, rek: ['Practice with Shift', 'Hold it and walk away. Then let go. Twice is enough.'],
-  prul: [`Talk to ${PR}`, 'He\'s at the well, with two lanterns.'], lamp: ['Hang two lanterns', 'Henhouse and dock. What you pick up on the way, you\'ll have tonight.'], klaar: [`Tell ${PR}`, 'Both lanterns are up.'],
-  vrij: ['The rest of the day is yours', 'Look around, or sit on the bench until it\'s dark.'], doek: ['Borrow the headscarf', `It's on the line, behind ${TR}'s forge. Then you can go along as ${TR}.`], bed: ['Go to sleep', 'The search party can wait.'], terug: ['Go to sleep', 'The headscarf is back on the line.'] };
+  prul: [`Talk to ${PR}`, 'He\'s at the well, with two lanterns.'], lamp: ['Hang two lanterns', 'One at the henhouse, one at the dock. Look around while you\'re there.'], klaar: [`Tell ${PR}`, 'Both lanterns are up.'],
+  vrij: ['The rest of the day is yours', 'Look around, or sit on the bench until it\'s dark.'], doek: ['Borrow the headscarf', `It's on the line, behind ${TR}'s forge. Then you can go along as ${TR}.`], bed: ['Go to sleep', 'The search party can wait.'], terug: ['Go to sleep', `The headscarf's hanging in ${TR}'s kitchen.`], ligt: { null: 'Something\'s lying on the ground here. It could be useful tonight.', haven: 'There\'s a rope on the ground here. It could be useful tonight.' } };
 B.regel = { hok: `Hang a lantern in the henhouse, at ${KA}'s.`, steiger: `Hang a lantern at the dock, in the harbor. ${JO}'s there.`, bol: `Ask ${BO} to come along to the dock.` };
 Object.assign(B.weet.wie, BN);
 Object.assign(D.PLOEG_EN.ding, { spoor: 'Trail', sleep: 'Trail', plekken: 'Spots', kop: 'Otter' });
-D.SLOT16 = ['The headscarf is back on the line, and there are two empty glasses.', 'They found somebody. It wasn\'t you.', 'That\'s the end of day 16. There\'s no day 17 yet.'];
-D.SLOT16_BEL = [...['The headscarf is back on the line, and there are two empty glasses.', 'You\'re getting a bell on your door.'], D.SLOT16[2]];
+D.SLOT16 = [`The headscarf's hanging in ${TR}'s kitchen, next to two full glasses of milk.`, 'The search party wrote down a name. It isn\'t yours.', 'That\'s the end of day 16. There\'s no day 17 yet.'];
+D.SLOT16_BEL = [...[`The headscarf's hanging in ${TR}'s kitchen, next to two full glasses of milk.`, 'You\'re getting a bell on your door.'], D.SLOT16[2]];
+D.SLOT16_VRAAG = 'The search party wrote down a name. And behind it, in pencil: "Gloop?"';
 D.SLOT16_NIET = ['The search party is still waiting for its fourth lamp.', `The scarf is still on ${TR}'s line.`, D.SLOT16[2]];
 D.REKKEN_EN = { smederij: ['Let go of the ground', 'Stretch to the left and let go.'], bakkerij: ['Hang the lantern on the hook', 'Stretch down and to the left. Then let go.'], hok: ['Hang the lantern on the hook', 'The rooster\'s sitting on it. He only moves if something flies past.'], steiger: ['Hang the lantern on the hook', 'Watch the wind. It never blows hard for long.'],
   vrij: 'The hook\'s free. Stretch down and to the left, and let go.', riem: ['Throw out the belt', 'It\'s right in front of you, on the anvil.'], straks: 'Later' };

@@ -19,7 +19,7 @@ D.GESPREK.vrij15 = {
   gesmeerd: [['fenna', 'Hear that?'], ['gloop', 'No.'], ['fenna', 'Exactly. One drop of oil. I could have done that years ago.'], ['gloop', 'Now you can\'t hear if anybody\'s there.'], ['fenna', 'If they want something, they can yell.']],
 
   pont: [['fenna', 'A ticket with a hole in it. Hop on.'], ['gloop', 'There\'s a tree across the path.'], ['fenna', 'Yes. You can\'t get off. Over and back is still a ride.'], ['gloop', 'I liked over.'], ['fenna', 'Back is the same thing, the other way around. Stay in your seat.']], // de eerste zin voor vertrek, de rest aan de overkant
-  ketsen: [['gloop', 'That was seven.'], ['joop', 'Your turn.'], ['gloop', 'I don\'t have an arm to throw with.'], ['joop', 'Spitting\'s fine.']],
+  ketsen: [['gloop', 'That was seven.'], ['joop', 'Your turn.'], ['gloop', 'I can\'t throw. Everything sticks to me.'], ['joop', 'Spitting\'s fine.']],
   ketsvraag: [['joop', 'So what did you tell her?', [['That you overslept.', 1, ''], ['(Say nothing.)', 1, '']]], ['joop', 'I say that, too.']], // bij los, zes sprongen
   bankje: [['bol', 'I always used to scoot over, didn\'t I? When you sat down.'], ['gloop', 'I thought that was nice of you. It gave me more room.'], ['bol', 'Yes. That\'s not actually why I did it.'], ['gloop', 'Oh.'], ['bol', 'I\'m staying put now. You\'re pretty cold on this side, though.']],
   slapen: [['gloop', 'Who was rowing?']]

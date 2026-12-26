@@ -5,7 +5,7 @@
 (() => {
   if (!D.vrij14 || !D.GESPREK.vrij15 || !D.sprong.n7) return;
   const M = D.motor, { S, ik, wie, afst, klank, roep, overgang, naar, praat } = M, V = D.GESPREK.vrij15, BB = D.BOEK.vrij15, DO = D.DOEL.vrij15_EN, KN = D.KNOP15, V2 = D.vrij2, H = D.gebied.haven, HV = 'haven', R = D.reis;
-  const { speel, erbij } = D.dagbasis, { BANKH, BANKS, HANKP } = D.vrij14.plek, HEKP = { x: 698, y: 688, kamer: HV }, BANKZIT = { x: 635, y: 512 }, BOOM = [1028, 742]; // de boom ligt aan de overkant over het pad
+  const { speel, erbij } = D.dagbasis, { BANKH, BANKS, BANKT, HANKP } = D.vrij14.plek, HEKP = { x: 698, y: 688, kamer: HV }, BANKZIT = { x: 635, y: 512 }, BOOM = [1028, 742]; // de boom ligt aan de overkant over het pad
   if (D.TAAL !== 'nl') { const M_ = D.MIST; for (const k in D.MIST_EN) M_[k] = D.MIST_EN[k] && typeof D.MIST_EN[k] === 'object' && !Array.isArray(D.MIST_EN[k]) ? { ...M_[k], ...D.MIST_EN[k] } : D.MIST_EN[k]; Object.assign(D.DOEL, Object.fromEntries(Object.entries(D.DOEL.n7_EN).filter(([k]) => /^n7/.test(k)))); }
 
   const mist = () => S.vrij?.vijftien?.mist, uit = () => ['gezegd', 'gebeld', 'los'].includes(KE().fenna) ? KE().fenna : 'los', schip = () => !!mist()?.klaar && mist().dag === S.vdag && /^v\d+(vrij|avond)$/.test(S.stap);
@@ -51,7 +51,7 @@
   const regels = () => { const n = nu(), l = [], h = hoofd(), r = BB.regel; if (h) l.push([h[0], zinnetje(h[1])]); if (n.fase !== 'vrij') return l; if (schip()) { if (samen()) l.push(['fenna', r.samen]); else if (aanhek()) l.push(['fenna', r.slijm]); else if (uit() === 'los' && !n.zag.gesmeerd) l.push(['fenna', r.gesmeerd]); if (volgend('joop')?.[0] === 'joopthuis') l.push(['joop', r.thuis]); } if (h?.[0] !== 'joop' && !n.zag.gekets && ketsmag()) l.push(['joop', r.ketsen]); if (pontmag()) l.push(['fenna', r.pont]); if (!n.zag.klep) l.push(['teun', r.klep]); if (n.thuis && !n.zag.stemming) l.push(['prul', r.stemming]); return l; };
 
   const mod = D.dagbasis({
-    dag: 15, naam: 'vijftien', vorige: D.vrij14, V, BB, DO, vragen: ['bel'], banken: [BANKH, BANKS, V2.LAND.BANK], wis: ['fenna', 'kaartje', 'petlaat', 'beker', 'hek'], LIJST, plek, spreek, na: naspreek, regels, klaar: () => nu().fase === 'vrij',
+    dag: 15, naam: 'vijftien', vorige: D.vrij14, V, BB, DO, vragen: ['bel'], banken: [BANKH, BANKS, BANKT, V2.LAND.BANK], wis: ['fenna', 'kaartje', 'petlaat', 'beker', 'hek'], LIJST, plek, spreek, na: naspreek, regels, klaar: () => nu().fase === 'vrij',
     banktekst: 'Done for today? Sit on a bench until it\'s dark.', eerst: () => V.eerst, leeg: () => ({ fase: 'haven', mist: {} }), uur: n => Math.min(420, n.t * .8), waar: id => id === 'kade' ? inn(HV, [602, 434]) : undefined,
     bezig: () => hekt.t > 0, knop: id => id === 'joop' && S.stap === 'v15vrij' && ketsmag() ? KN.kets : id === 'fenna' && S.stap === 'v15vrij' && pontmag() ? KN.pont : '', nieuws: id => S.stap === 'v15avond' && (id === 'bol' && !nu().zag.bankje || id === 'fenna' && schip() && aanhek() && !nu().zag.slijm),
     doel: () => { const h = hoofd(); if (h) return bord(h[1], h_.waar(h[0])); /* wie doorsliep, heeft een stille dag: dan zegt het bord wie er iets heeft */ if (!schip()) { const n = nu(); if (!n.zag.klep) return bord(DO.klep, h_.waar('teun')); if (n.thuis && !n.zag.stemming) return bord(DO.stemming, h_.waar('prul')); } return bord(DO.vrij, null); },

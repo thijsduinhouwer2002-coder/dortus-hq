@@ -35,7 +35,9 @@
     Object.assign(M.hond, { x: a + (r === 'rechts' ? -16 : r === 'links' ? 16 : 14), y: b + (r === 'boven' ? 6 : 3), route: null, haal: null, wacht: .5, loopt: false }); S.rook = []; S.zit = 0; S.drempel = null;
     if (id) { roepOp(id); if (!pak(S, 'geweest').includes(id)) S.geweest.push(id); } };
   // wat het verhaal nog nodig kan hebben, blijft nooit achter waar je niet meer bent: het ligt naast het pad in het dorp
-  const meenemen = van => { let i = 0; for (const d of S.los) { const g = d.kamer === van || D.kamers[d.kamer]?.gebied === van; if (!g || d.eigen || LATEN.includes(d.id) || VELDWERK(d)) continue; const [x, y] = [WEG[van].dorp.aan[0] + (van === 'haven' ? 26 - i % 4 * 17 : 20 + i % 4 * 16), WEG[van].dorp.aan[1] - (van === 'haven' ? 26 : -10) + (i >> 2) * 10]; i++; Object.assign(d, { kamer: null, vl: 0, x, y, doelX: x, doelY: y, bx: x, by: y, naarvrij: 1 }); } };
+  // in de vrije dagen raap je geen strandspul op: dan blijft het ook op het strand liggen
+  const strandspul = d => !!S.vrij && /^v([5-9]|\d\d)/.test(S.stap) && ['schelp', 'hout', 'steen', 'glas', 'zeester', 'laars', 'veer'].includes(d.id);
+  const meenemen = van => { let i = 0; for (const d of S.los) { const g = d.kamer === van || D.kamers[d.kamer]?.gebied === van; if (!g || d.eigen || LATEN.includes(d.id) || VELDWERK(d) || strandspul(d)) continue; const [x, y] = [WEG[van].dorp.aan[0] + (van === 'haven' ? 26 - i % 4 * 17 : 20 + i % 4 * 16), WEG[van].dorp.aan[1] - (van === 'haven' ? 26 : -10) + (i >> 2) * 10]; i++; Object.assign(d, { kamer: null, vl: 0, x, y, doelX: x, doelY: y, bx: x, by: y, naarvrij: 1 }); } };
   R.ochtend = () => { start(); naarHuis(); for (const n of Object.keys(WEG)) meenemen(n); ik.weg = false; S.wachtOp = null; };
   R.los = () => { S.oord = null; vrijleggen(); };
   const vrijleggen = () => S.los.forEach(d => { if (!d.naarvrij || d.kamer || S.kamer) return; delete d.naarvrij; const [x, y] = M.zoekVrij(d.x, d.y); Object.assign(d, { x, y, doelX: x, doelY: y, bx: x, by: y }); });

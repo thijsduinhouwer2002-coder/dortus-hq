@@ -7,7 +7,7 @@
 
   const NACHT1 = ['nTruus', 'nHoed', 'nHerberg', 'nBol', 'nTerug', 'nSlaap'];
   const vroeg = () => !!S.nieuwbegin && S.fase === 'spel' && (/^[wv][1-9]/.test(S.stap) || NACHT1.includes(S.stap) && S.nacht !== 2 || !!S.vrij && S.stap[0] === 'n');
-  const daar = () => RANDEN.includes(S.oord) && !!S.randopen?.[S.oord] && vroeg();
+  const daar = () => RANDEN.includes(S.oord) && !!S.randopen?.[S.oord] && vroeg() && !(S.oord === 'heuvel' && S.vrij?.achttien) /* vanaf dag 18 speelt het verhaal er zelf */;
 
   // ---- mag Gloop nu weg? Niet in de nacht, niet in de avond, en niet als er iets loopt waar hij bij hoort
   const AVOND = /^(w1(vavond|avond|hol)|w2(sjaan|slaap)|w3(raam|wachten)|w4(rust|schaduw|avond|slaap)|v[2-46-9]avond)$/, SAMEN = /^(w1(grot|dorp|plein|kring|mee|vuur|haak)|w2(mee|kippen|eieren|kolen|mina|soep|thuis)|w3plek|v[2-46-9]ochtend)$/;
