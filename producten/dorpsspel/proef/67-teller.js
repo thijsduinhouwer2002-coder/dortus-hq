@@ -11,7 +11,7 @@
   // een minuut zonder toets of muis telt niet als spelen. De film wel: daar kijk je alleen
   const tik = () => { const nu = klok.nu(), dt = Math.min(1, Math.max(0, nu - vorig)); vorig = nu; const film = S.fase === 'film', spel = S.fase === 'spel'; if (!film && !spel || document.hidden) return; meld('begin');
     if (film || nu - invoer < 60) T.tel += dt; if (spel) { const st = S.stap || '', q = S.vrij?.speur, w = S.vrij?.weet?.kippen; T.stap = st; const d = document.getElementById('doeltekst')?.textContent; if (d) T.waar = d;
-      if (/^w1/.test(st)) meld('intro uit'); if (st === 'w1vrij') meld('kring op het plein klaar'); if (Object.keys(q?.waar || {}).length) meld('eerste aanwijzing'); if (Object.keys(q?.raar || {}).length) meld('"Hmm. That\'s odd" gezien'); if (w?.opgelost) meld('kippenraadsel opgelost');
+      if (/^w1/.test(st)) meld('intro uit'); if (st === 'w1vrij') meld('kring op het plein klaar'); if (Object.keys(q?.waar || {}).length) meld('eerste aanwijzing'); if (Object.keys(q?.raar || {}).length) meld('"Hmm. That\'s odd" gezien'); if (w?.verteld) meld('kippenraadsel opgelost');
       if (st === 'w1vavond') meld('avond 1'); if (st === 'v2ochtend') meld('dag 1 uit'); if (st === 'v2avond') { meld('avond 2'); if (S.ik.hoed === 'doek') meld('vermomd'); } }
     if (nu - geschreven > 5) { geschreven = nu; schrijf(); } };
   const stap = D.stap; D.stap = dt => { const uit = stap(dt); tik(); return uit; }; addEventListener('pagehide', schrijf);

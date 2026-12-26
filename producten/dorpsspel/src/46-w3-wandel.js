@@ -38,5 +38,7 @@
   // loopt er net iemand door Gloop heen als het gesprek begint, dan schuift Gloop opzij. Anders zie je hem niet meer
   { const oud = D.stap; let was = false; D.stap = dt => { oud(dt); const nu = !!D.praatNu(); if (nu && !was && S.nieuwbegin && S.fase === 'spel' && !S.kamer && /^(w1(rond|vrij)|v\d+vrij)$/.test(S.stap) && !D.w1rond.bezig()) { const m = S.mensen.find(q => !q.binnen && !q.kamer && Math.abs(q.x - ik.x) < 17 && Math.abs(q.y - ik.y) < 15); if (m) { const k = ik.x < m.x ? -1 : 1; [ik.x, ik.y] = M.zoekVrij(m.x + k * 24, m.y + 6); M.kijk(ik, m.x - ik.x, m.y - ik.y); } } was = nu; }; }
   // in de smidse staat het bord onderaan: bovenin hangt het precies over het vuur waar je naar moet kijken
-  { const oud = D.stap; D.stap = dt => { oud(dt); document.getElementById('linksboven').classList.toggle('laag', S.kamer === 'smidse'); }; }
+  { const oud = D.stap; D.stap = dt => { oud(dt); const e = document.getElementById('linksboven'); if (S.kamer !== 'smidse') return e.classList.remove('laag');
+    // in de smidse hangt het bord laag, zodat je het vuur ziet. Ligt het daar over Gloop (in een klein venster, bij de blaasbalg), dan gaat het naar boven
+    const v = document.getElementById('v'), q = D.ikvak, was = e.classList.contains('laag'), u = parseFloat(v.style.getPropertyValue('--u')) || 2, H = v.clientHeight, top = (H - 42 * u - e.offsetHeight) / H, erop = q && e.offsetHeight && q[0] * v.clientWidth < e.offsetWidth + 10 * u && q[3] + (was ? .03 : .08) > top && q[1] < top + e.offsetHeight / H; e.classList.toggle('laag', !erop); }; }
 })();
