@@ -1,5 +1,7 @@
 # Steam-festivals van derden voor Hats (Sem, begonnen 16 nov 2026)
 
+**LET OP, 26 dec 2026 (hoofdchat, GEZIEN op Steamworks):** Next Fest van februari 2027 is door Valve geschrapt. Eerste kans is 14 tot 21 juni 2027, aanmelden tot en met 25 april. Alles hieronder over februari vervalt. Zie `organisatie/codex/team/rollen-2112/x94-slime-markt.md`.
+
 Naast de fests van Valve (Desktop Companion Fest 14 tot 18 jan, Next Fest 22 feb tot 1 mrt) houden uitgevers en curatoren zelf festivals op Steam: een eigen salepagina met vakken, vaak ook voor "binnenkort". Bron: de lijst op https://howtomarketagame.com/festivals/ (GEZIEN 16 nov 15:43 UTC, met curl). Elke week opnieuw lezen: er komen er steeds bij.
 
 ## Waarom dit telt (GEZIEN)

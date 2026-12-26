@@ -705,3 +705,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 26 dec 03:56 NL X93 ja 8, X92 live. Geen agents meer actief.
 - 26 dec 04:11 NL Agentronde: geen nieuwe agents, 1,5 GB vrij en de grote stappen wachten op Thijs (3DPZ, mailgrens, partners, proef). Zelf: vangnet in de partnergids als een klik de botten kiest (uit de code gelezen door X89, niet nagespeeld).
 - 26 dec 04:41 NL X94 gestart: marktonderzoek voor Blame the Slime (vergelijkbare spellen, waar hun eerste kopers vandaan kwamen, prijs, festivals 2027). Alleen lezen in de map van het project. 1,7 GB vrij, een agent.
+- 26 dec 04:53 NL X94 klaar: markt voor Blame the Slime. Next Fest februari 2027 geschrapt (GEZIEN, ook voor Hats; waarschuwing in fest-plan en festivals gezet). Voorstel: eerst dag 1 en 2 als gratis proef bij vreemden, dan dag 9 tot 15. Besluit bij Thijs, punten naar het project gestuurd.
