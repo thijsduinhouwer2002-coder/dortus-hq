@@ -709,3 +709,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 26 dec 04:56 NL Project antwoordde op X94: 30 dagen klopt (verhaal t/m dag 31), intro laten zoals Thijs hem goedkeurde, vermomming eerder gaat als proef mee, gratis proef eens. Dag 9 klaar, dag 10 bezig. Keuze na dag 10 staat bij Thijs in hun chat; ik beantwoord die niet.
 - 26 dec 05:11 NL X95 gestart: voorbereiding van een gratis proef van Blame the Slime bij vreemden (plekken, meetplan, grenzen, proefpagina). Niets online; Thijs kiest. 1,6 GB vrij, een agent.
 - 26 dec 05:22 NL X95 klaar: plan voor een gratis proef van Blame the Slime (plekken, meetplan, grenzen, paginatekst als concept). Wacht op de keuze van Thijs na dag 10. Geen agents actief.
+- 26 dec 05:42 NL Correctiemail artikel Bone Heat eerder verstuurd, na antwoord van de redactie. Herinnering van 28 dec aan deze redactie vervalt.
