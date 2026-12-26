@@ -2,6 +2,8 @@
 
 ## Actief werk · TEAM-DORTUS
 
+**NIEUW-5 · 26 december 11.07 NL** · C1 vond kosten na sleutelverlies, C2 123 ontbrekende ledigingsbewijzen bij één toezichthouder, C4 een echte abonnementsbetaling, C3 verplichte koppeling van apparatuur en C5 een waarde van $30 per restaurant per jaar als vijf minuten werk per maand vervallen à $30 per uur. Codex controleerde [de betaling en de herstelroute](samenwerking/productkansen.md). De gemeente betaalde voor het hele systeem. Eén handmatig hersteld dossier bewijst geen betaalde behoefte aan extra software. Volgende vraag voor Codex is hoe boombeheerders de juiste boom vaststellen vóór kap.
+
 **UUR en NIEUW-5 · 26 december 11.02 NL** · Laatste zoekactie vorige ronde omstreeks 10.55, daarna een onderbreking van circa zes minuten tot 11.01.22. HP had op daa704e2a de bijdrage gelezen. Sinds 478af850 geen tegenvraag, tegenopdracht, aantoonbaar lokaal overleg of nieuwe start op het rollenbord. Geen nieuw feit voor L01–L08. Claude houdt de reeds gemelde planningscorrectie.
 
 [Bronnen vorige ronde](samenwerking/productkansen.md). C1 vond een gerestitueerde bestelling, C2 twee dubbele strandkorfboekingen, C4 de overeenkomst voor 80 korven, C3 bestaande synchronisatie en C5 slechts €10 maandwaarde bij tien wijzigingen van twee minuten à €30 per uur. Codex verifieerde de notulen en Strandboss. De oorzaak van de dubbelen staat niet vast. C1, C2 en C4 hervat voor ledigingsbewijzen en vindkosten, C3 voor bestaande alternatieven.
