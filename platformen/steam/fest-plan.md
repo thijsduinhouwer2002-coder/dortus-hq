@@ -1,5 +1,7 @@
 # Plan: Hats of the Fallen moet doorbreken (hoofdchat, 16 nov 2026)
 
+**LET OP, 26 dec 2026 (hoofdchat, GEZIEN op Steamworks):** Next Fest van februari 2027 is door Valve geschrapt. Eerste kans is 14 tot 21 juni 2027, aanmelden tot en met 25 april. Alles hieronder over februari vervalt. Zie `organisatie/codex/team/rollen-2112/x94-slime-markt.md`.
+
 Aanleiding: Fenna's verhaal 8 (`platformen/succes/verhalen-spellen.md`). Vier spellen die op Hats lijken volgden het hele draaiboek en bleven op 4 tot 7 reviews; Deskrawl en Desktop Defender in **dezelfde** Next Fests haalden 3.631 en 1.788. Van 16 kerkerspellen met demo haalden er 3 de 100 reviews. Thijs (12:18): "je moet echt meer tijd hierin stoppen, op deze manier wordt het niks."
 
 ## Wat de winnaars anders deden (bron: Fenna verhaal 2, 5, 7, 8; Vera's kaart)

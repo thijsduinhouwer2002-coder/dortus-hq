@@ -1,0 +1,15 @@
+{
+  "workflow": "x31-film.yml",
+  "invoer": {
+    "alleen": "A2,A4,A8",
+    "vorige": "51817126423",
+    "proef": false
+  },
+  "van": "hoofdchat",
+  "waarom": "film, punten van de keurder",
+  "uitslag": {
+    "run_id": 51826308032,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51826308032",
+    "gestart": "2026-12-25T18:04:18Z"
+  }
+}

@@ -1,0 +1,242 @@
+name: "Korte clip Click Joints Pro (X81)"
+
+# CONCEPT van X81, 26 dec 2026. De hoofdchat zet dit bestand in .github/workflows/ en de naam op de lijst in opdracht.py.
+# opname: echte klik op Figure from rig in Blender (Pro 1.2.31, AvatarSample_G, CC0). beelden: 75 renders van het figuur dat Pro maakt. maak: clip in drie maten.
+# Pro is betaalde code: de zip en de .blend blijven op de machine in /tmp en gaan nooit in een artefact. Elke job bouwt ze daarom zelf. Artefacten: alleen beelden.
+# Alleen lezen, geen release, geen geheimen, geen geld. Job kijk zet de uitkomst op de tak schermen, map x81-clip/.
+on:
+  workflow_dispatch:
+    inputs:
+      alleen:
+        description: "alles, opname, beelden, eerste (alleen beeld 0) of montage (de rest komt dan uit de run bij vorige)"
+        type: string
+        default: "alles"
+      vorige:
+        description: "runnummer van een eerdere run van deze workflow, nodig als alleen niet alles is"
+        type: string
+        default: ""
+      proef:
+        description: "kleine, snelle renders, om eerst te kijken"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: x81-clip
+  cancel-in-progress: false
+
+env:
+  MAP: organisatie/codex/team/rollen-2112/x81-clip-pro
+  X31: organisatie/codex/team/rollen-2112/x31-film
+  PRO_VERSIE: "1.2.31"
+  PRO_INHOUD: 786e7239711835d5d5f2083d6b97eca18da37d3bbe7a2d7168382257a3a464ef   # inhoud van de verkochte zip van 25 dec (pro-zip-vast.sh inhoud)
+  AVATAR_SHA: ad5750ce944b708155abb7ac6807e19d7f5e73a939f0ee32daf0539acfca57c0
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Invoer controleren
+        env:
+          ALLEEN: ${{ inputs.alleen }}
+          VORIGE: ${{ inputs.vorige }}
+        run: |
+          case "$ALLEEN" in alles|opname|beelden|eerste|montage) ;; *) echo "FOUT: alleen moet alles, opname, beelden, eerste of montage zijn"; exit 1;; esac
+          [ "$ALLEEN" = alles ] || [[ "$VORIGE" =~ ^[0-9]{6,20}$ ]] || { echo "FOUT: geef het runnummer in vorige"; exit 1; }
+
+  opname:
+    needs: plan
+    if: inputs.alleen == 'alles' || inputs.alleen == 'opname'
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /organisatie/codex/team/rollen-2112/x81-clip-pro/
+            /organisatie/codex/team/rollen-2112/x31-film/
+            /commercie/filmpjes/demo-pro/demo.py
+            /commercie/filmpjes/apt-snel.sh
+            /ontwerp/winkelset/atelier.py
+            /ontwerp/winkelset/bouw_vroid.py
+            /ontwerp/winkelset/kleur_vroid.py
+            /.github/actions/apt-snel/
+      - name: Broncode van de verkochte Pro 1.2.31
+        uses: actions/checkout@v4
+        with:
+          ref: 7ec70b11b46e8dbd267bebeb2a9afd268a34ce63
+          path: pro-bron
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /producten/blender-gewrichten/click_joints/
+            /producten/blender-gewrichten/kern/
+            /producten/blender-gewrichten/e2e/
+            /producten/blender-gewrichten/winkel/pro-zip-vast.sh
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/blender-cache
+          key: blender-5.3.0-linux-x64
+      - uses: ./.github/actions/apt-snel
+        with:
+          pakketten: xvfb libgl1 libegl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 zip unzip ffmpeg tesseract-ocr x11-xserver-utils
+      - run: bash $MAP/klaar.sh "$GITHUB_WORKSPACE/pro-bron"
+      - name: Opnemen
+        run: |
+          python3 -m pip install -q --target /tmp/pylib mss==9.0.2 python-xlib
+          C=0; bash $MAP/neem_op.sh /tmp/uit/opname /tmp/click_joints_betaald.zip "$X31/bron/avatar.glb" || C=1
+          grep -aE "^\[lang\]" /tmp/uit/opname.log | cut -c1-300 | tail -40 || true
+          mv /tmp/uit/opname.log /tmp/opname.log 2>/dev/null || true
+          [ "$C" = 0 ] || { echo "== laatste 25 regels"; tail -25 /tmp/opname.log | cut -c1-300; echo "FOUT: geen opname"; exit 1; }
+          python3 -c "import json,sys; J=json.load(open('/tmp/uit/opname/film.json')); print(json.dumps(J, indent=1)); sys.exit('FOUT: ' + str(J['vangnet']) if J['vangnet'] or 'eind' not in J['delen'] else 0)"
+      - name: Alleen beelden in het artefact
+        if: always()
+        run: |
+          mkdir -p /tmp/uit; F=$(find /tmp/uit -type f ! -name '*.jpg' ! -name '*.ts' ! -name 'film.json' ! -name 'beelden.json' ! -name 'muis.txt')
+          [ -z "$F" ] || { echo "FOUT: hoort niet in een artefact:"; echo "$F"; rm -rf /tmp/uit; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: x81-opname, path: /tmp/uit/, retention-days: 14, compression-level: 1, overwrite: true}
+
+  beelden:
+    needs: plan
+    if: inputs.alleen == 'alles' || inputs.alleen == 'beelden' || inputs.alleen == 'eerste'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        deel: ${{ fromJSON(inputs.alleen == 'eerste' && '[0]' || '[1, 2, 3, 4, 5, 6]') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /organisatie/codex/team/rollen-2112/x81-clip-pro/
+            /organisatie/codex/team/rollen-2112/x31-film/
+            /commercie/filmpjes/demo-pro/demo.py
+            /commercie/filmpjes/apt-snel.sh
+            /ontwerp/winkelset/atelier.py
+            /ontwerp/winkelset/bouw_vroid.py
+            /ontwerp/winkelset/kleur_vroid.py
+            /.github/actions/apt-snel/
+      - name: Broncode van de verkochte Pro 1.2.31
+        uses: actions/checkout@v4
+        with:
+          ref: 7ec70b11b46e8dbd267bebeb2a9afd268a34ce63
+          path: pro-bron
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /producten/blender-gewrichten/click_joints/
+            /producten/blender-gewrichten/kern/
+            /producten/blender-gewrichten/e2e/
+            /producten/blender-gewrichten/winkel/pro-zip-vast.sh
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/blender-cache
+          key: blender-5.3.0-linux-x64
+      - uses: ./.github/actions/apt-snel
+        with:
+          pakketten: libgl1 libegl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 zip unzip
+      - run: bash $MAP/klaar.sh "$GITHUB_WORKSPACE/pro-bron"
+      - name: Figuur maken met de echte Figure from rig
+        env:
+          CJ_VERSIE: "1.2.31"
+          BLENDER_USER_RESOURCES: /tmp/x81-gebruiker
+        run: |
+          mkdir -p "$BLENDER_USER_RESOURCES"; C=0
+          timeout 9000 /tmp/blender/blender -b --factory-startup --python-exit-code 1 --python ontwerp/winkelset/bouw_vroid.py -- /tmp/click_joints_betaald.zip "$X31/bron/avatar.glb" /tmp/figuur.blend > /tmp/figuur.log 2>&1 || C=$?
+          grep -a "\[vroid\]" /tmp/figuur.log | cut -c1-300 || true
+          [ "$C" = 0 ] && [ -s /tmp/figuur.blend ] || { echo "== laatste 25 regels"; tail -25 /tmp/figuur.log | cut -c1-300; echo "FOUT: geen figuur, code $C"; exit 1; }
+      - name: Renderen
+        env:
+          DEEL: ${{ matrix.deel }}
+          GROOTTE: ${{ inputs.proef && '640 12' || '1600 48' }}
+        run: |
+          python3 $X31/haal_assets.py /tmp/assets; mkdir -p /tmp/uit/beelden; C=0
+          /tmp/blender/blender -b /tmp/figuur.blend --factory-startup --python-exit-code 1 --python $MAP/beelden.py -- /tmp/uit/beelden "$DEEL" 6 /tmp/assets $GROOTTE > /tmp/beelden.log 2>&1 || C=$?
+          grep -a "\[beelden\]" /tmp/beelden.log || true
+          [ "$C" = 0 ] || { echo "== laatste 40 regels"; tail -40 /tmp/beelden.log | cut -c1-300; echo "FOUT: renders, code $C"; exit 1; }
+      - name: Alleen beelden in het artefact
+        if: always()
+        run: |
+          mkdir -p /tmp/uit; F=$(find /tmp/uit -type f ! -name '*.jpg' ! -name '*.ts' ! -name 'film.json' ! -name 'beelden.json' ! -name 'muis.txt')
+          [ -z "$F" ] || { echo "FOUT: hoort niet in een artefact:"; echo "$F"; rm -rf /tmp/uit; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "x81-beelden-${{ matrix.deel }}", path: /tmp/uit/, retention-days: 14, compression-level: 1, overwrite: true}
+
+  maak:
+    needs: [plan, opname, beelden]
+    if: ${{ !cancelled() && !failure() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /organisatie/codex/team/rollen-2112/x81-clip-pro/
+            /commercie/filmpjes/apt-snel.sh
+            /.github/actions/apt-snel/
+      - name: Delen uit de vorige run
+        if: inputs.vorige != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: "x81-*", path: /tmp/in, merge-multiple: true, run-id: "${{ inputs.vorige }}", github-token: "${{ github.token }}"}
+      - name: Delen uit deze run
+        if: inputs.alleen != 'montage'
+        uses: actions/download-artifact@v4
+        with: {pattern: "x81-*", path: /tmp/in, merge-multiple: true}
+      - uses: ./.github/actions/apt-snel
+        with:
+          pakketten: ffmpeg fonts-inter
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Clip maken
+        env:
+          KERNEN: "4"
+          PYTHONUNBUFFERED: "1"
+          PROEF: ${{ inputs.proef && '--proef' || '' }}
+        run: |
+          python3 -m pip install -q numpy pillow
+          mkdir -p /tmp/klaar; set +e; python3 $MAP/clip.py /tmp/in /tmp/klaar $PROEF 2>&1 | tee /tmp/klaar/clip-log.txt; C=${PIPESTATUS[0]}
+          for m in /tmp/klaar/*.mp4; do [ -s "$m" ] && ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate,duration -of csv "$m" | sed "s|^|$(basename "$m") |"; done | tee -a /tmp/klaar/clip-log.txt
+          for n in 000 020 074; do cp /tmp/in/beelden/beeld-$n.jpg /tmp/klaar/render-$n.jpg; done
+          exit "$C"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: clip, path: /tmp/klaar/, retention-days: 14, compression-level: 1, overwrite: true}
+
+  kijk:
+    needs: maak
+    if: always() && needs.maak.result != 'cancelled' && needs.maak.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: clip, path: /tmp/klaar}
+      - name: Op de tak schermen zetten
+        env:
+          TOKEN: ${{ github.token }}
+          RUN: ${{ github.run_id }}
+        run: |
+          echo "run $RUN, $(date -u +%FT%TZ)" > /tmp/klaar/RUN.txt; find /tmp/klaar -type f ! -name '*.jpg' ! -name '*.mp4' ! -name '*.gif' ! -name '*.txt' -delete; ls -la /tmp/klaar
+          URL="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898233+github-actions[bot]@users.noreply.github.com"
+          for poging in 1 2 3 4 5; do
+            rm -rf /tmp/s; git clone -q --depth 1 --filter=blob:none --sparse --branch schermen "$URL" /tmp/s
+            git -C /tmp/s sparse-checkout set x81-clip
+            rm -rf /tmp/s/x81-clip; mkdir -p /tmp/s/x81-clip; cp /tmp/klaar/* /tmp/s/x81-clip/
+            cd /tmp/s; git add -A x81-clip; git commit -q -m "Clip X81, run $RUN" || exit 0
+            git push -q origin schermen && exit 0
+            cd /; sleep $((poging * 3))
+          done
+          exit 1

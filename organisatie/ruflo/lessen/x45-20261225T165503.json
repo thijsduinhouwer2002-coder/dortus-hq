@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-x45-20261225T165503",
+   "namespace": "dortus",
+   "value": "Pro 1.2.30 op AI-figuur met eigen skelet: Meshy 4 van 9, Tripo 5 van 9 op 30 cm met Voxel 1 mm; armen of benen spreiden en met de hand plaatsen hielp niet. GLB met animatie komt in actiehouding binnen: eerst rusthouding. Met Voxel 0,5 duurt het langer dan 15 minuten. Stop een slotscript nooit hard zonder daarna te kijken of je eigen blender-slot is blijven staan.",
+   "tags": [
+    "x45"
+   ],
+   "createdAt": 1798217704029,
+   "updatedAt": 1798217704029
+  }
+ ]
+}

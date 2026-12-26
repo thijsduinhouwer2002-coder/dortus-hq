@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-X30-20261225T131102",
+   "namespace": "dortus",
+   "value": "Keuring Blender-gids: ook naar het beeld kijken; 0 open randen zegt niets over pieken, een bal die eruit valt of botten die niet meeschalen. Meshes altijd samen met het skelet schalen, Voxel Remesh via de Data-tab (modifier start op 0,1 mm)",
+   "tags": [
+    "X30"
+   ],
+   "createdAt": 1798204263749,
+   "updatedAt": 1798204263749
+  }
+ ]
+}

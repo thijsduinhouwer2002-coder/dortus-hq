@@ -1,0 +1,76 @@
+diff --git a/ja/touch/index.html b/ja/touch/index.html
+index 4f62944..10fc823 100644
+--- a/ja/touch/index.html
++++ b/ja/touch/index.html
+@@ -114,9 +114,9 @@
+       <div class="wrap">
+         <div class="prose">
+ 
+-          <figure>
+-            <a href="/touch/floating-and-touching-ja.jpg"><img src="/touch/floating-and-touching-ja.jpg" width="1600" height="896" alt="同じ手のアップ2枚。左は指のあいだにすき間があり「浮いている手（再現）」、右は指が触れています。" /></a>
+-            <figcaption>手をつなぐポーズのアップです。右はアドオンの結果です。左は再現で、1人を横に7.5cmずらして、すき間を見せています。3Dレンダー。</figcaption>
++          <figure class="clip">
++            <video id="clip" src="/touch/hold-hands.mp4" poster="/touch/hold-hands.jpg" width="720" height="720" muted loop playsinline controls preload="none" aria-label="音なしの短い動画。離れている2人の手。Blenderで Make Them Touch を1回押すと進行バーが動き、2人が手をつなぎます。"></video>
++            <figcaption>実際のBlenderの画面です。<strong>Make Them Touch</strong> を1回押すと、2人が手をつなぎます。待ち時間（このときは10秒）はカットしています。最初の浮いている手は再現で、1人を横にずらして、すき間を見せています。手のアップは3Dレンダーです。</figcaption>
+           </figure>
+ 
+           <h2 id="how">インストールと使い方（5ステップ）</h2>
+diff --git a/touch/index.html b/touch/index.html
+index 276614f..c8e26c1 100644
+--- a/touch/index.html
++++ b/touch/index.html
+@@ -92,9 +92,9 @@
+       <div class="wrap">
+         <div class="prose">
+ 
+-          <figure>
+-            <a href="floating-and-touching.jpg"><img src="floating-and-touching.jpg" width="1600" height="896" alt="Two close-ups of the same hands. Left: a gap between the fingers, labelled Floating, recreated. Right: the fingers touch." /></a>
+-            <figcaption>Holding hands, up close. Right is the result of the add-on. Left is recreated: we slid one character 7.5 cm to the side to show the gap you know from posing by hand. 3D render.</figcaption>
++          <figure class="clip">
++            <video id="clip" src="hold-hands.mp4" poster="hold-hands.jpg" width="720" height="720" muted loop playsinline controls preload="none" aria-label="Short clip without sound. Two hands float apart. One press on Make Them Touch in Blender, a progress bar runs, and the two characters hold hands."></video>
++            <figcaption>One press on <strong>Make Them Touch</strong> in Blender, then the result up close. Waiting time is cut: it took 10 seconds here. The floating hands at the start are recreated, we slid one character to the side. The close-ups are 3D renders.</figcaption>
+           </figure>
+ 
+           <h2>How to use it</h2>
+diff --git a/touch/touch.css b/touch/touch.css
+index 3de79d1..76c0064 100644
+--- a/touch/touch.css
++++ b/touch/touch.css
+@@ -10,3 +10,5 @@ figure img { width: 100%; height: auto; display: block; }
+ .wil button + p, .wil #dank + .small, #dank { margin-top: 1rem; }
+ .prose ol { padding-left: 1.3rem; }
+ .prose ol li { margin-bottom: .5rem; }
++.clip video { display: block; width: 100%; max-width: 34rem; height: auto; aspect-ratio: 1; border-radius: 8px; background: #13213a; }
++.clip figcaption { margin-top: .6rem; }
+diff --git a/touch/touch.js b/touch/touch.js
+index 555b78b..2a2debb 100644
+--- a/touch/touch.js
++++ b/touch/touch.js
+@@ -19,3 +19,27 @@
+     });
+   });
+ })();
++
++/* The clip plays by itself while it is on screen. Not when someone asked for less motion or less data: then the still stays, with a play button. */
++(function () {
++  "use strict";
++  var clip = document.getElementById("clip");
++  if (!clip || !("IntersectionObserver" in window)) return;
++  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
++  if (navigator.connection && navigator.connection.saveData) return;
++  var byUs = false;
++  var stopped = false;
++  clip.addEventListener("play", function () { stopped = false; });
++  clip.addEventListener("pause", function () { if (!byUs) { stopped = true; } byUs = false; });
++  new IntersectionObserver(function (entries) {
++    var visible = entries[entries.length - 1].isIntersecting;
++    if (visible && clip.paused && !stopped) {
++      clip.muted = true;
++      var started = clip.play();
++      if (started) { started.catch(function () {}); }
++    } else if (!visible && !clip.paused) {
++      byUs = true;
++      clip.pause();
++    }
++  }, { threshold: 0.4 }).observe(clip);
++})();

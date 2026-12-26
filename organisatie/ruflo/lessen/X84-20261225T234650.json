@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-X84-20261225T234650",
+   "namespace": "dortus",
+   "value": "Blender-gids met VRoid: de VRM-add-on en VRM 1.0 draaien het model 180 graden, dan keren been, knie en knik van teken om maar armen en vingers niet; altijd links en rechts apart meten (duim)",
+   "tags": [
+    "X84"
+   ],
+   "createdAt": 1798242410944,
+   "updatedAt": 1798242410944
+  }
+ ]
+}

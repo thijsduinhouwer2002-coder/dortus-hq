@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-x52-20261225T174927",
+   "namespace": "dortus",
+   "value": "Belofte over AI-figuren keuren: meting naast de zoekbeschrijving en de eerste alinea leggen, cijfer als link naar de uitslag en niet als kop; tips voor meer gewrichten pas zo noemen als dat gemeten is",
+   "tags": [
+    "x52"
+   ],
+   "createdAt": 1798220968526,
+   "updatedAt": 1798220968526
+  }
+ ]
+}

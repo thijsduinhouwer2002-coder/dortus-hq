@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-X17-20261225T111942",
+   "namespace": "dortus",
+   "value": "Japanse Blender noemt Thickness bij Solidify 幅 (breedte); ja.po staat op github blender/blender. Python urllib voor Japanse zoekaanvullingen, curl in Git Bash maakt er vraagtekens van. note.com/tag mag van robots, zoeken niet. Gewrichtsmaten zonder Blender te toetsen met manifold3d.",
+   "tags": [
+    "X17"
+   ],
+   "createdAt": 1798197583222,
+   "updatedAt": 1798197583222
+  }
+ ]
+}

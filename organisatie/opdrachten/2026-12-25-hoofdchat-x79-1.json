@@ -1,0 +1,11 @@
+{
+  "workflow": "x79-clip.yml",
+  "invoer": {},
+  "van": "hoofdchat",
+  "waarom": "korte clip handen vasthouden, drie maten en gif",
+  "uitslag": {
+    "run_id": 51858487359,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51858487359",
+    "gestart": "2026-12-25T22:36:54Z"
+  }
+}

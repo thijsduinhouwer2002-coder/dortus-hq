@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-x44-20261225T171612",
+   "namespace": "dortus",
+   "value": "VRoid-gids: neus plus ogen met L, haar 1 mm Offset 1, Volume uit, Smooth 10 werkt op 3 modellen; plooirok en wijde broek blijven blokkerig. Blender: libraries.load en append uit het open bestand zelf geeft een fout of crash, laad uit een kopie",
+   "tags": [
+    "x44"
+   ],
+   "createdAt": 1798218973551,
+   "updatedAt": 1798218973551
+  }
+ ]
+}

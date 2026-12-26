@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-x24-20261225T120548",
+   "namespace": "dortus",
+   "value": "YouTube-hoofdstukken altijd meten in het geplaatste bestand: bij m3sNvDOJYQ0 stonden ze 6 seconden te vroeg. Zoekwoorden zijn per video, niet per taal; titel, beschrijving en ondertitels wel per taal.",
+   "tags": [
+    "x24"
+   ],
+   "createdAt": 1798200348766,
+   "updatedAt": 1798200348766
+  }
+ ]
+}

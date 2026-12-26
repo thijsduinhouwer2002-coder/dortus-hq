@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-x46-20261225T172656",
+   "namespace": "dortus",
+   "value": "VRoid-gezichtsstanden: Blender 5.3 noemt ze target_0, target_1 enz. omdat de namen bij de primitive staan; namen zelf uit de GLB lezen (standen() in touchset.py). Een eigen controle eerst klein in Blender draaien voor hij de cloud in gaat.",
+   "tags": [
+    "x46"
+   ],
+   "createdAt": 1798219617636,
+   "updatedAt": 1798219617636
+  }
+ ]
+}

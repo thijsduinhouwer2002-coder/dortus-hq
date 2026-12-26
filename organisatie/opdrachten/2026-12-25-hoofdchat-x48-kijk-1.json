@@ -1,0 +1,14 @@
+{
+  "workflow": "x48-kijk.yml",
+  "invoer": {
+    "run": "51818803987",
+    "film": true
+  },
+  "van": "hoofdchat",
+  "waarom": "proefrun handenvideo bekijken",
+  "uitslag": {
+    "run_id": 51820059684,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51820059684",
+    "gestart": "2026-12-25T17:12:55Z"
+  }
+}

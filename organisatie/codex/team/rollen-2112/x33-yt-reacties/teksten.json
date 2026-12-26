@@ -1,0 +1,167 @@
+{
+ "_jYrQXgm4qU": {
+  "video": "Model knippen, Click Cuts",
+  "oude_eerste_regels": "https://dortus.com/click-cuts/?utm_source=youtube-cuts-lang\nHow to split a model for 3D printing in Blender, the short answer: cut it into parts that fit your printer bed, and put pins in every cut so the parts line up again.",
+  "oude_bron": "link uit geplaatst.md regel 319; zin uit het concept regisseur-32, live tekst niet gezien",
+  "nieuwe_eerste_regels": "Model too big for your printer? Cut it in Blender into parts that fit your bed, with pins where they fit.\nClick Cuts, the add-on in this video: https://dortus.com/click-cuts/?utm_source=yt-knip-besch",
+  "tekens_zonder_link": 143,
+  "vervang_als_het_er_nog_staat": [
+   {
+    "oud": "Works in Blender 4.2 and newer.",
+    "nieuw": "Use Blender 4.5 or newer."
+   },
+   {
+    "oud": "put pins in every cut so the parts line up again.",
+    "nieuw": "put pins in the cuts where they fit, so the parts line up again."
+   },
+   {
+    "oud": "with pins, pin holes and a part number on the cut faces.",
+    "nieuw": "with pins, pin holes and part numbers where they fit."
+   }
+  ],
+  "vaste_reactie": "Two things to do differently from the video: use Blender 4.5 or newer, because in older versions Click Cuts can lose pieces of a model made of overlapping parts, and keep the export on STL. Only need one or two cuts? Blender can do that by itself, for free. The steps, and where to hide the seams: https://dortus.com/click-cuts/gids/split-model-3d-print-blender/?utm_source=yt-knip-reactie",
+  "oude_reactie": "Bestaat, vastgezet op 5 dec: link met youtube-cuts-lang-comment plus zin over de fit test.",
+  "bronnen": [
+   "yt-knip-besch",
+   "yt-knip-reactie"
+  ]
+ },
+ "Yte--ysR1ZI": {
+  "video": "Demo Pro, VRoid in 30 seconden",
+  "oude_eerste_regels": "Real screen recording in Blender. Processing time cut.\nYour VRoid avatar in, one click on Figure from rig, a hinge with an end stop at every knee and elbow, and one STL per part.",
+  "oude_bron": "demo-pro/README.md, 14 dec",
+  "nieuwe_eerste_regels": "Your own VRoid avatar as a figure you can pose: one click in Blender cuts it into 3D printable parts with joints.\nHow it went on 7 avatars: https://dortus.com/avatar/?utm_source=yt-demo-pro-besch#tested",
+  "tekens_zonder_link": 139,
+  "vervang_als_het_er_nog_staat": [
+   {
+    "oud": "Your VRoid avatar in, one click on Figure from rig, a hinge with an end stop at every knee and elbow, and one STL per part.",
+    "nieuw": "This sample avatar got all 9 joints, with a hinge and an end stop at every knee and elbow. Six other VRoid characters, all with clothes, got 8, 6, 3, 3, 2 and 0, so check every joint before you print. You export one STL per part."
+   }
+  ],
+  "vaste_reactie": "Will it work on your avatar? The outfit matters most. A short skirt or a dress above the knee works best. With a long coat, or trousers whose legs touch, you usually lose the knees and hips. Drop your .vrm in here to see which joints it will likely get. It's free, it's an estimate, and the file stays on your computer: https://dortus.com/click-joints/joint-check/?utm_source=yt-demo-pro-reactie\n日本語：ひざと股関節も動かしたいなら、短いスカートか、ひざ上丈のワンピースがいちばん向いています。どこに関節が入りそうかは、.vrmをドロップするだけで無料チェックできます（結果は目安です。ファイルはアップロードされません）： https://dortus.com/ja/click-joints/joint-check/?utm_source=yt-demo-pro-reactie-ja",
+  "oude_reactie": "Niets gevonden in geplaatst.md.",
+  "bronnen": [
+   "yt-demo-pro-besch",
+   "yt-demo-pro-reactie",
+   "yt-demo-pro-reactie-ja"
+  ]
+ },
+ "4-3l3MZZWPc": {
+  "video": "Kogels en scharnieren uit je rig",
+  "oude_eerste_regels": "https://dortus.com/yt/\nGot a rigged figure in Blender? Click Joints Pro 1.1 turns it into printable parts with one button.",
+  "oude_bron": "wachtrij 23 nov",
+  "nieuwe_eerste_regels": "Your rigged character as an action figure you can pose: one button in Blender adds joints where they fit.\nEvery step, and what to check: https://dortus.com/click-joints/gids/articulated-figure-3d-print-blender/?utm_source=yt-rig-figuur-besch",
+  "tekens_zonder_link": 136,
+  "vervang_als_het_er_nog_staat": [
+   {
+    "oud": "and a ball joint at shoulders, hips and neck.",
+    "nieuw": "and a ball joint at the shoulders and neck. The hips get a ball joint, or a hinge that swings the leg forward when no ball fits. Results vary by model: some joints may be skipped, so check every joint before you print."
+   },
+   {
+    "oud": "Measured in Blender, not print tested by us yet. Print a test joint first, every printer is different.",
+    "nieuw": "Measured in Blender. Print one joint from your model first, every printer is different."
+   },
+   {
+    "oud": "about 200 mm tall or more",
+    "nieuw": "about 25 to 30 cm tall"
+   },
+   {
+    "oud": "Already bought Pro? 1.1 is a free update.",
+    "nieuw": "Recorded with version 1.1. The current version looks a little different."
+   }
+  ],
+  "vaste_reactie": "Scale your character to about 25 to 30 cm before you press Figure from rig, not the 200 mm this older video shows. On our VRoid sample avatar all nine joints went in at 25 and 30 cm, but only four at 17 cm. How other VRoid and Mixamo characters did, including the ones that got only a few joints: https://dortus.com/click-joints/?utm_source=yt-rig-figuur-reactie#yours\n日本語：動画では約200 mmと表示されますが、今のおすすめは高さ約25〜30 cmです。VRoidのサンプルアバターでは、25 cmと30 cmで9か所すべてに関節が入り、17 cmでは4か所だけでした。手順とテスト結果はこちら： https://dortus.com/ja/avatar/?utm_source=yt-rig-figuur-reactie-ja",
+  "oude_reactie": "stond in het wachtrijbestand om mee te plaatsen, niet nagekeken of hij er nog staat: \"Click Joints Pro with Figure from rig, one button from rig to printable figure: https://dortus.com/yt/\"",
+  "bronnen": [
+   "yt-rig-figuur-besch",
+   "yt-rig-figuur-reactie",
+   "yt-rig-figuur-reactie-ja"
+  ]
+ },
+ "m3sNvDOJYQ0": {
+  "video": "Scharnier met stop, 90, 115 of 135 graden",
+  "oude_eerste_regels": "https://dortus.com/yt/\nWe make Click Joints, a Blender add-on that cuts a part into joints for 3D printed figures...",
+  "oude_bron": "GEZIEN in Studio, 25 dec (opdracht)",
+  "nieuwe_eerste_regels": "A figure with knees that bend and stop where they should: cut the hinge into your own model in Blender.\nAll the steps, and the gap to use: https://dortus.com/click-joints/gids/hinge-joint-3d-print-blender/?utm_source=yt-hinge-besch",
+  "tekens_zonder_link": 138,
+  "vervang_als_het_er_nog_staat": [
+   {
+    "oud": "Measured in Blender, not printed yet.",
+    "nieuw": "Measured in Blender. Print one joint from your model first, every printer is different."
+   }
+  ],
+  "vaste_reactie": "Which stop for a knee? 135° lets the leg fold far, and it's what Click Joints Pro picks when your rig sets no limit. 90° stops it at a right angle. If it bends the wrong way, click Flip bend. You can bend a knee on our sample robot in your browser, no Blender needed: https://dortus.com/click-joints/try/?utm_source=yt-hinge-reactie\n日本語：ひざのストッパーは、90°なら直角で止まり、135°ならもっと深く曲がります。曲がる向きが逆のときは「Flip bend」をクリックします。VRoidでのキャラ作りから書き出しまでの手順はこちら： https://dortus.com/ja/click-joints/vroid/?utm_source=yt-hinge-reactie-ja",
+  "oude_reactie": "stond in het wachtrijbestand om mee te plaatsen, niet nagekeken of hij er nog staat: \"Get Click Joints Pro, with the hinge that stops at 90°, 115° or 135°: https://dortus.com/yt/\"",
+  "bronnen": [
+   "yt-hinge-besch",
+   "yt-hinge-reactie",
+   "yt-hinge-reactie-ja"
+  ]
+ },
+ "mpR4AGRZDs8": {
+  "video": "Articulated 3D prints",
+  "oude_eerste_regels": "https://dortus.com/yt/\nHow to make articulated 3D prints in Blender, the short answer: cut the model where it bends, put a joint in every cut with a bit of clearance, then check the fit and export every part.",
+  "oude_bron": "wachtrij 1 dec",
+  "nieuwe_eerste_regels": "Make a 3D print with arms and legs that move: cut the model where it bends, put a joint in every cut.\nBy hand or with an add-on, step by step: https://dortus.com/click-joints/gids/make-model-poseable-3d-print/?utm_source=yt-articulated-besch",
+  "tekens_zonder_link": 142,
+  "vervang_als_het_er_nog_staat": [
+   {
+    "oud": "a ball joint at shoulders, hips and neck.",
+    "nieuw": "a ball joint at the shoulders and neck, and at the hips a ball joint or a hinge that swings the leg forward. Results vary by model: some joints may be skipped, so check every joint before you print."
+   },
+   {
+    "oud": "about 200 mm tall or more",
+    "nieuw": "about 25 to 30 cm tall"
+   }
+  ],
+  "vaste_reactie": "If this is your first one, start with two knees instead of a whole figure. The free version of our add-on Click Joints comes with a sample character to practise on. When you move on to your own model, make it about 30 cm tall, so the arms and legs have room for a joint. The 9 steps for the two knees: https://dortus.com/click-joints/free/?utm_source=yt-articulated-reactie",
+  "oude_reactie": "stond in het wachtrijbestand om mee te plaatsen, niet nagekeken of hij er nog staat: \"Click Joints Pro, one button from a rigged figure to printable parts with joints: https://dortus.com/yt/\". Het antwoord op de kijker over de bromtoon laten staan.",
+  "bronnen": [
+   "yt-articulated-besch",
+   "yt-articulated-reactie"
+  ]
+ },
+ "22MkDDqF-9M": {
+  "video": "Blender hinge, zoekvraag",
+  "oude_eerste_regels": "https://dortus.com/yt/\nBlender hinge for 3D printing, the short answer: cut the part where it should bend, put a hinge in the cut with clearance, and give it an end stop so it stops where it should.",
+  "oude_bron": "wachtrij 3 dec",
+  "nieuwe_eerste_regels": "A hinge for your 3D print that stops where you want: cut the part, leave a small gap, add an end stop.\nThe full guide, with the numbers: https://dortus.com/click-joints/gids/hinge-joint-3d-print-blender/?utm_source=yt-zoek-hinge-besch",
+  "tekens_zonder_link": 136,
+  "vervang_als_het_er_nog_staat": [],
+  "vaste_reactie": "Start with a gap of 0.20 mm on every side. For a hinge with a pin, that means a 4.6 mm pin in a 5 mm hole. Too tight? Make the gap a little wider. Print one joint before the whole figure, because every printer is different. How to model the hinge yourself, without our add-on: https://dortus.com/click-joints/gids/make-model-poseable-3d-print/?utm_source=yt-zoek-hinge-reactie#hinge",
+  "oude_reactie": "stond in het wachtrijbestand om mee te plaatsen, niet nagekeken of hij er nog staat: \"Click Joints Pro, a hinge with an end stop for 3D printing in Blender: https://dortus.com/yt/\"",
+  "bronnen": [
+   "yt-zoek-hinge-besch",
+   "yt-zoek-hinge-reactie"
+  ]
+ },
+ "UtrFjU8r1aY": {
+  "video": "Handen vasthouden, Click Together",
+  "oude_eerste_regels": "Free add-on (Blender 4.2 and newer): https://dortus.com/touch/?utm_source=youtube&utm_medium=video\nTwo characters that hold hands in Blender: the hands float, or the fingers go through each other.",
+  "oude_bron": "touch-lang/video.md, live sinds 25 dec",
+  "nieuwe_eerste_regels": "Two characters in Blender that hold hands, without floating hands or fingers poking through.\nFree add-on, no account, for Blender 4.2 and newer: https://dortus.com/touch/?utm_source=yt-touch-besch",
+  "tekens_zonder_link": 144,
+  "vervang_als_het_er_nog_staat": [],
+  "vaste_reactie": "If the hands still overlap, change the Variation number and press Make Them Touch again. With thick clothes, two or three tries is normal. If the bones show up as grey balls, turn off Bones in the viewport overlays menu. More fixes, and which characters work: https://dortus.com/touch/help/?utm_source=yt-touch-reactie\n日本語：手が重なったり、指が突き抜けたりするときは、Variationの数字を変えて、もう一度「Make Them Touch」を押してみてください。服が厚いと、2〜3回かかるのは普通です。無料アドオンはこちら（登録不要、ページは英語）： https://dortus.com/touch/?utm_source=yt-touch-reactie-ja",
+  "oude_reactie": "Niets gevonden in geplaatst.md.",
+  "bronnen": [
+   "yt-touch-besch",
+   "yt-touch-reactie",
+   "yt-touch-reactie-ja"
+  ]
+ },
+ "J8pO7x3YKdE": {
+  "video": "Helm knippen, Click Cuts",
+  "oude_eerste_regels": "https://dortus.com/click-cuts/?utm_source=youtube-cuts-helm\nHow to split a helmet for 3D printing when it is too big for your printer.",
+  "oude_bron": "cuts-helm/video.md, live sinds 25 dec",
+  "nieuwe_eerste_regels": "A full-size helmet on a small printer: split it in Blender into parts for your bed, with pins where they fit.\nClick Cuts, the add-on in this video: https://dortus.com/click-cuts/?utm_source=yt-cuts-helm-besch",
+  "tekens_zonder_link": 147,
+  "vervang_als_het_er_nog_staat": [],
+  "vaste_reactie": "Is your helmet model only a surface, without thickness? Add a Solidify modifier and apply it before you split, otherwise the helmet can come out solid instead of hollow. A 3 mm wall leaves more room for pins than 2 mm: in Blender, our own test helmet got pins in 10 of 12 joints instead of 6. Where to hide the seams, and when to use magnets: https://dortus.com/click-cuts/gids/cosplay-prop-3d-print-blender/?utm_source=yt-cuts-helm-reactie",
+  "oude_reactie": "Niets gevonden in geplaatst.md.",
+  "bronnen": [
+   "yt-cuts-helm-besch",
+   "yt-cuts-helm-reactie"
+  ]
+ }
+}

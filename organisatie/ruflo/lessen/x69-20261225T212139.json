@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-x69-20261225T212139",
+   "namespace": "dortus",
+   "value": "Gumroad klapt de beschrijving op telefoon dicht na 400 px (CollapsibleDescription.tsx): alleen kop, een zin en drie korte punten zijn zichtbaar; belasting hoort in Additional details",
+   "tags": [
+    "x69"
+   ],
+   "createdAt": 1798233700215,
+   "updatedAt": 1798233700215
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261225T180003",
+   "namespace": "dortus",
+   "value": "Filmkeuring: leg elk bordje naast het menu dat op dat moment openstaat; een bordje linksonder dekte precies de regel af die de stem noemde (Merge > By Distance). Vergelijk ook gesproken getallen met wat het veld afrondt (1.737 tegen 1.74)",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1798221604442,
+   "updatedAt": 1798221604442
+  }
+ ]
+}

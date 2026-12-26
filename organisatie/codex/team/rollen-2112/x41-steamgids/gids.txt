@@ -1,0 +1,170 @@
+STEAM-GIDS BIJ VROID STUDIO · klaar om te plakken (gekeurd en herschreven door X41, 25 dec 2026)
+Alles tussen de ===== regels is uitleg voor de plaatser en wordt NIET geplakt.
+Maken: https://steamcommunity.com/app/1486350/guides/ , knop voor een nieuwe gids. Per sectie: titel in het titelveld, tekst in het tekstveld.
+Beelden: map beelden/ hiernaast. Zet het beeld op de eerste regel van de sectie, boven het schuine bijschrift.
+
+===== VELDEN =====
+Title:        3D print your VRoid character: from VRM to STL in Blender
+Description:  Turn your VRoid character into a solid figure you can 3D print. A step by step guide in free Blender, written for people who have never opened it: export, pose, scale, thicken the clothes, fuse and save an STL.
+Category:     Walkthroughs (mag er een tweede bij: Crafting)
+Language:     English
+Guide image:  beelden/0-cover-square.jpg
+
+===== SECTIE 1 · titel: Your character, on your desk =====
+===== beeld boven de tekst: beelden/1-figure-on-desk.jpg =====
+[i]3D render of a free VRoid sample avatar (AvatarSample_G, CC0), made with the steps in this guide. The colours come from the avatar's textures.[/i]
+
+You picked the hair, the eyes and the outfit. Now picture that character next to your keyboard, as a real figure you can pick up.
+
+VRoid Studio used to have an "Export for 3D printing" option. It was removed in v2.2.0 (July 2025), "due to the end of related services": [url=https://store.steampowered.com/news/app/1486350/view/503954252358484073]official announcement[/url]. You can still do it yourself, with free tools.
+
+[b]Why not just convert the file?[/b] A VRM is made for a screen. Skirts and sleeves are often sheets with no thickness, hair is very thin, and the body, face and clothes are separate pieces. A printer needs one solid shape. This guide makes that shape.
+
+[b]You need[/b]
+[list]
+[*]VRoid Studio and your character
+[*]Blender 4.2 or newer. It is free, also [url=https://store.steampowered.com/app/365670/Blender/]here on Steam[/url]
+[*]A 3D printer, or a print service that accepts STL files
+[/list]
+
+[b]New to Blender? Four things to know[/b]
+[list]
+[*]Keep the mouse over the big 3D view when you press a key. Otherwise nothing happens, or the wrong thing.
+[*]Hold the middle mouse button to turn the view. Scroll to zoom.
+[*]The list at the top right shows everything in your scene. Click a name there to select it, and hold Ctrl to select more.
+[*]Ctrl Z takes you one step back.
+[/list]
+
+===== SECTIE 2 · titel: Step 1: From VRoid Studio to Blender =====
+[olist]
+[*]In VRoid Studio, open your character, click the export icon at the top right, choose [b]Export VRM[/b] and save the file.
+[*]Open Blender and start a General file. Click the grey cube in the middle and press [b]Delete[/b]. If it stays, it ends up in your print.
+[*]Go to [b]Edit, Preferences, Get Extensions[/b]. If Blender asks for online access, allow it. Search for [b]VRM format[/b] and click Install.
+[*]Close that window and choose [b]File, Import, VRM[/b]. Pick your file.
+[/olist]
+
+[b]Does the add-on not work for you?[/b] A VRM is a glTF file inside. Copy your file, rename the copy from .vrm to .glb, and use File, Import, glTF 2.0 with Bone Dir set to Temperance. Windows hides the ending? In Explorer, turn on File name extensions (under View, Show).
+
+In the list at the top right, click the small triangle next to the skeleton (the Armature). You should see a body, a face and hair. In this guide I call those the meshes.
+
+===== SECTIE 3 · titel: Step 2: Give it a pose =====
+[h1]The face[/h1]
+Click the face. In the panel at the bottom right, open the tab with the green triangle and find [b]Shape Keys[/b]. Click an expression and drag its Value up. Happy with it? Open the small arrow menu next to that list and choose [b]Apply All[/b] (Blender 4.2 calls it Apply All Shape Keys). Do this even if you keep the normal face.
+
+[h1]The body[/h1]
+[olist]
+[*]Click the skeleton. In the menu at the top left of the 3D view, change Object Mode to [b]Pose Mode[/b].
+[*]Choose [b]View, Viewpoint, Front[/b], so the arm does not bend crooked.
+[*]Click an upper arm bone, press [b]R[/b], move the mouse until the arm hangs down, and click. Do the other arm too.
+[*]Change back to [b]Object Mode[/b].
+[/olist]
+Arms close to the body are easier to print than arms straight out.
+
+[h1]Lock the pose[/h1]
+Click the body. Open the tab with the wrench. At the Armature modifier, open the arrow menu and choose [b]Apply[/b]. Do the same for the face and the hair. Now the pose is in the model itself.
+
+===== SECTIE 4 · titel: Step 3: Close the seams and set the size =====
+[h1]Close the seams first[/h1]
+Click the body in the list, then hold Ctrl and click the face and the hair. With the mouse over the 3D view, press [b]Tab[/b], then [b]A[/b], then [b]M[/b], and choose [b]By Distance[/b]. Leave the distance at 0.0001 m. Press Tab again. Do this before you scale.
+
+[h1]Switch to millimetres[/h1]
+Open the Scene tab (the icon with a small cone and ball). Under Units, set [b]Unit Scale to 0.001[/b] and [b]Length to Millimeters[/b]. Your avatar now reads about 1.7 mm. That is fine.
+
+[h1]Measure the height[/h1]
+Blender shows the size of one object at a time, so measure a joined copy.
+[olist]
+[*]Select the body, face and hair again. Press [b]Shift D[/b], then [b]Esc[/b], then [b]Ctrl J[/b].
+[*]Press [b]N[/b]. On the Item tab, under Dimensions, write down the [b]Z[/b] number.
+[*]Press [b]X[/b] and delete this copy.
+[/olist]
+
+[h1]Scale it[/h1]
+[olist]
+[*]Pick a height that fits your printer, in mm. Divide it by the number you wrote down. Example: 300 / 1.737 = 172.7. For 200 mm it is 200 / 1.737 = 115.1. Use your own number.
+[*]Select the body, face and hair, and Ctrl click the skeleton too. The bones must grow along.
+[*]Press [b]S[/b], type your result and press [b]Enter[/b].
+[*]Out of view? Choose [b]View, Frame Selected[/b].
+[*]Press [b]Ctrl A[/b] and choose [b]Scale[/b]. Skip this and the thickness in the next step comes out wrong.
+[/olist]
+Six VRoid models we measured were 1.61 to 1.92 m tall, so do not copy my 1.737.
+
+===== SECTIE 5 · titel: Step 4: Make the clothes and hair thicker =====
+===== twee beelden boven de tekst: beelden/2-dress-without-thickness.jpg en daaronder beelden/3-dress-with-thickness.jpg =====
+[i]3D renders of the same avatar after step 5. First without this step, then with it.[/i]
+
+This step makes the difference between a dress and a net.
+
+[h1]Split the outfit from the body[/h1]
+Click the body, press [b]Tab[/b], [b]A[/b], [b]P[/b], choose [b]By Material[/b], and press Tab again. The skin, the clothes and the shoes are now separate pieces. Click them in the 3D view to see which is which. Sometimes a piece of the back hair is in there too. Treat it like the rest of the hair.
+
+[h1]Add the thickness[/h1]
+Click one thin part. In the wrench tab choose [b]Add Modifier, Generate, Solidify[/b] and set the [b]Thickness[/b]:
+[list]
+[*]Figure of 150 mm: about 1 mm
+[*]Figure of 300 mm: 1 to 2 mm. We used 1.5 mm
+[/list]
+Then pick the right [b]Mode[/b]:
+[list]
+[*][b]Hair:[/b] Simple. Complex gave long spikes on five of the six VRoid models we tried.
+[*][b]Dress in one piece with its sleeves:[/b] Simple. Complex gave spikes at the armpits on our sample avatar.
+[*][b]Separate skirt:[/b] Complex.
+[*][b]Loose sleeves, coat tails, ribbons:[/b] Complex.
+[*][b]Spikes anywhere?[/b] Go back to Simple.
+[/list]
+Do this for every thin part, one at a time. Are the eyelashes or the insides of the eyes and mouth separate pieces? Delete them. They are too small to print and can leave holes.
+
+===== SECTIE 6 · titel: Step 5: Fuse everything into one solid figure =====
+===== beeld boven de tekst: beelden/4-solid-single-colour.jpg =====
+[i]3D render of the fused figure in one colour. An STL has a shape, but no colour.[/i]
+
+[h1]Save, then join[/h1]
+[olist]
+[*]Press [b]Ctrl S[/b] and save your file. If something goes wrong later, you can come back to this point.
+[*]Select all the meshes in the list: click the first, Ctrl click the others. Leave the skeleton out.
+[*]Choose [b]Object, Convert, Mesh[/b]. This makes the thickness real. Do it before you join.
+[*]Press [b]Ctrl J[/b]. You now have one object.
+[/olist]
+
+[h1]Fuse it[/h1]
+Open the tab with the green triangle and find [b]Remesh[/b]. Choose Voxel. [b]First type 0.5 mm at Voxel Size, only then click Voxel Remesh.[/b] It starts at 0.1 mm, and that can use up your memory. Give it a moment.
+
+Now look closely at the hair, the fingers and the skirt. Thin parts can disappear here. Is something gone? Open the file you saved, make that part a bit thicker and try again.
+
+[h1]Remove the crumbs[/h1]
+Small loose bits stay behind. Ours had about 20.
+[olist]
+[*]Press [b]Tab[/b], then [b]Alt A[/b], so nothing is selected.
+[*]Hold the mouse over the figure and press [b]L[/b]. The whole figure lights up.
+[*]Press [b]Ctrl I[/b]. Now only the crumbs are selected.
+[*]Press [b]X[/b], choose [b]Vertices[/b], and press Tab.
+[/olist]
+
+[h1]Check it[/h1]
+Optional, but smart: install the free [b]3D Print Toolbox[/b] from Get Extensions and run its check. You want no open edges (it calls them non-manifold) and no intersecting faces.
+
+===== SECTIE 7 · titel: Step 6: Save the STL and print =====
+[olist]
+[*]Click your figure and choose [b]File, Export, STL[/b].
+[*]Turn [b]Selection Only[/b] on. Leave Scale at 1 and Scene Unit off. Save.
+[*]Open the STL in your slicer and check the height. It should match the number you picked in step 3.
+[/olist]
+[b]1000 times too small?[/b] Then Scene Unit was on. Export again with it off.
+
+With these settings our sample avatar came out 299.9 mm tall with 0 open edges in Blender 5.3. [b]We measured this in Blender. Do a small test print first[/b], for example only the head or a hand, to see how your printer handles the thin parts.
+
+===== SECTIE 8 · titel: Good to know =====
+===== beeld boven de tekst: beelden/5-face-close-up.jpg =====
+[i]3D render of the face after step 5, without colour. This is what an STL looks like up close.[/i]
+
+[list]
+[*][b]The face:[/b] most of it is texture, so an STL has no eye colour and no blush. Paint it, or use decals. Thin eyelashes come out rough, which is why step 4 tells you to delete them if you can.
+[*][b]Small figures:[/b] at 150 mm, anime fingers and wrists get very thin. Bigger is easier.
+[*][b]Rough surface:[/b] a Voxel Size of 0.3 mm is sharper than 0.5 mm, but slower. Save first.
+[*][b]Is it your character?[/b] A model you made yourself is yours. For a bought or commissioned model, check the terms before you print it.
+[/list]
+
+Stuck on a step? Tell me in the comments which step, your Blender version and what the character is wearing. I will try to help.
+
+I'm Thijs and I make 3D print tools at Dortus. The same guide with more background is on our site: [url=https://dortus.com/avatar/gids/vrm-to-stl/?utm_source=steam-vroid&utm_medium=guide&utm_campaign=vrm-to-stl]VRM to STL[/url]. Some of our tools are paid. You don't need them for anything in this guide.
+
+[i]VRoid is a trademark of pixiv Inc. This is an independent guide, not an official one.[/i]

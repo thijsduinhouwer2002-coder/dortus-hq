@@ -40,6 +40,15 @@ TOEGESTAAN = {
     "blender-gewrichten-proef.yml",    # bouwproef in echte Blender, schrijft niets
     "blender-chris-figuur.yml",        # figuur maken, alleen artefact
     "click-joints-render.yml",         # render, beelden naar schermen en artefact
+    "x31-film.yml",                    # 25 dec: film VRM naar STL (opname, render, montage), alleen lezen, alleen artefacten, geen geld
+    "x31-kijk.yml",                    # 25 dec: beelden van x31-film.yml naar de tak schermen, om te bekijken
+    "x46-touch-set.yml",               # 25 dec: beeldset Click Together, alleen lezen, alleen artefacten
+    "x46-kijk.yml",                    # 25 dec: die beelden naar de tak schermen, map touch-set
+    "x48-film.yml",                    # 25 dec: film handen vasthouden met vrije figuren, alleen lezen, alleen artefacten
+    "x48-kijk.yml",                    # 25 dec: beelden van x48-film.yml naar de tak schermen
+    "x79-clip.yml",                    # 25 dec: korte clip uit opnames van x48-film.yml, artefact en beelden naar de tak schermen (map x79-clip/)
+    "x81-clip.yml",                    # 26 dec: korte clip Click Joints Pro, alleen beelden als artefact en naar de tak schermen (map x81-clip/)
+    "x89-gids.yml",                    # 26 dec: startgids Pro naspelen, alleen schermbeelden en verslag als artefact en naar de tak schermen (map x89-gids/)
     "click-joints-pro-film.yml",       # demofilm renderen, alleen artefact (geen release)
     "click-joints-film-plak.yml",      # film plakken uit een eerdere run, naar schermen
     "garmin-proef.yml",                # simulator-test, beelden naar schermen

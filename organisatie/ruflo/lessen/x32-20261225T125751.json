@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-x32-20261225T125751",
+   "namespace": "dortus",
+   "value": "Vertaling ter goedkeuring: getallen tegen de ruwe meetlogs in de kladmap leggen, niet alleen tegen het keurverslag; meetlinks met utm niet aanklikbaar maken",
+   "tags": [
+    "x32"
+   ],
+   "createdAt": 1798203471856,
+   "updatedAt": 1798203471856
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+name: "Startgids naspelen (X89)"
+
+# CONCEPT van X89, 26 dec 2026. De hoofdchat zet dit bestand in .github/workflows/ en de naam op de lijst in opdracht.py.
+# Speelt deel 2, stap 3 tot en met 12, van de startgids na in Blender 5.3.0 met venster (Xvfb): Pro 1.2.31, AvatarSample_D.
+# Pro is betaalde code: de zip, de .blend-bestanden, de STL's en het logboek blijven op de machine in /tmp en gaan nooit in een artefact.
+# Alleen lezen, geen release, geen geheimen, geen geld. Job kijk zet beelden en verslag op de tak schermen, map x89-gids/.
+on:
+  workflow_dispatch:
+    inputs:
+      tot:
+        description: "alles, of stoppen na stap 5, 8, 11 of 12 van de gids (5 = snelle proef van een paar minuten)"
+        type: string
+        default: "alles"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: x89-gids
+  cancel-in-progress: false
+
+env:
+  MAP: organisatie/codex/team/rollen-2112/x89-gidsproef
+  PRO_VERSIE: "1.2.31"
+  PRO_INHOUD: 786e7239711835d5d5f2083d6b97eca18da37d3bbe7a2d7168382257a3a464ef   # inhoud van de verkochte zip van 25 dec (pro-zip-vast.sh inhoud)
+  AVATAR_SHA: 9adf1b44e959d2688d62c2dd558e74315d6aa40e3bf8d281390b7a85dc0df9b7   # x46-touch-set/bron/D.glb, gelijk aan AvatarSample_D.glb in de bijlage
+
+jobs:
+  gids:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Invoer controleren
+        env:
+          TOT: ${{ inputs.tot }}
+        run: |
+          case "$TOT" in alles) echo "GIDS_TOT=99" >> "$GITHUB_ENV";; 5|8|11|12) echo "GIDS_TOT=$TOT" >> "$GITHUB_ENV";; *) echo "FOUT: tot moet alles, 5, 8, 11 of 12 zijn"; exit 1;; esac
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /organisatie/codex/team/rollen-2112/x89-gidsproef/
+            /organisatie/codex/team/rollen-2112/x31-film/klaarzetten.sh
+            /organisatie/codex/team/rollen-2112/x46-touch-set/bron/D.glb
+            /commercie/filmpjes/demo-pro/demo.py
+            /commercie/filmpjes/apt-snel.sh
+            /.github/actions/apt-snel/
+      - name: Broncode van de verkochte Pro 1.2.31
+        uses: actions/checkout@v4
+        with:
+          ref: 7ec70b11b46e8dbd267bebeb2a9afd268a34ce63
+          path: pro-bron
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /producten/blender-gewrichten/click_joints/
+            /producten/blender-gewrichten/kern/
+            /producten/blender-gewrichten/e2e/
+            /producten/blender-gewrichten/winkel/pro-zip-vast.sh
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/blender-cache
+          key: blender-5.3.0-linux-x64
+      - uses: ./.github/actions/apt-snel
+        with:
+          pakketten: xvfb libgl1 libegl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 zip unzip tesseract-ocr x11-xserver-utils fonts-dejavu-core
+      - run: bash $MAP/klaar.sh "$GITHUB_WORKSPACE/pro-bron"
+      - name: Gids naspelen
+        run: |
+          python3 -m pip install -q --target /tmp/pylib mss==9.0.2 python-xlib
+          bash $MAP/neem_op.sh /tmp/opname /tmp/click_joints_betaald.zip organisatie/codex/team/rollen-2112/x46-touch-set/bron/D.glb || echo "neem_op.sh gaf een fout"
+          grep -aE "^\[lang\] (STAP|HULP|FOUT|KLAAR|GESTOPT|KORT ocr)" /tmp/opname.log | cut -c1-400 || true
+          grep -aq "^\[lang\] KLAAR" /tmp/opname.log || { echo "== laatste regels, zonder broncode"; grep -av '^    ' /tmp/opname.log | tail -25 | cut -c1-300; }
+      - uses: actions/setup-python@v5
+        if: always()
+        with: {python-version: "3.12"}
+      - name: Verslag en beelden
+        if: always()
+        run: |
+          python3 -m pip install -q pillow
+          mkdir -p /tmp/opname /tmp/uit; C=0; python3 $MAP/verslag.py /tmp/opname /tmp/uit || C=$?
+          F=$(find /tmp/uit -type f ! -name '*.jpg' ! -name 'verslag.txt' ! -name 'metingen.txt')
+          [ -z "$F" ] || { echo "FOUT: hoort niet in een artefact:"; echo "$F"; rm -rf /tmp/uit; exit 1; }
+          exit "$C"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: x89-gids, path: /tmp/uit/, retention-days: 14, compression-level: 1, overwrite: true}
+
+  kijk:
+    needs: gids
+    if: always() && needs.gids.result != 'cancelled' && needs.gids.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: x89-gids, path: /tmp/klaar}
+      - name: Op de tak schermen zetten
+        env:
+          TOKEN: ${{ github.token }}
+          RUN: ${{ github.run_id }}
+        run: |
+          echo "run $RUN, $(date -u +%FT%TZ)" > /tmp/klaar/RUN.txt; find /tmp/klaar -type f ! -name '*.jpg' ! -name '*.txt' -delete; ls -la /tmp/klaar
+          URL="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898233+github-actions[bot]@users.noreply.github.com"
+          for poging in 1 2 3 4 5; do
+            rm -rf /tmp/s; git clone -q --depth 1 --filter=blob:none --sparse --branch schermen "$URL" /tmp/s
+            git -C /tmp/s sparse-checkout set x89-gids
+            rm -rf /tmp/s/x89-gids; mkdir -p /tmp/s/x89-gids; cp /tmp/klaar/* /tmp/s/x89-gids/
+            cd /tmp/s; git add -A x89-gids; git commit -q -m "Startgids X89, run $RUN" || exit 0
+            git push -q origin schermen && exit 0
+            cd /; sleep $((poging * 3))
+          done
+          exit 1

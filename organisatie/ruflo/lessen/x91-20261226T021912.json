@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-x91-20261226T021912",
+   "namespace": "dortus",
+   "value": "Japanse partners zoeken: tagpagina's van note.com (mag volgens robots.txt) geven titel, datum en maker in de JSON; daarna profielteksten scannen op eigen site of adres. Websearch geeft vooral winkels. Robots.txt altijd helemaal lezen, ClaudeBot staat onderaan.",
+   "tags": [
+    "x91"
+   ],
+   "createdAt": 1798251552888,
+   "updatedAt": 1798251552888
+  }
+ ]
+}

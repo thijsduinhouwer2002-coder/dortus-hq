@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-X64-20261225T194448",
+   "namespace": "dortus",
+   "value": "Blokje na download: voorwaarden onder de knop en kortere kop brengen de mailknop op 360 breed 176 px hoger; het meetscript houdt een download tegen als de meetserver hangt",
+   "tags": [
+    "X64"
+   ],
+   "createdAt": 1798227889392,
+   "updatedAt": 1798227889392
+  }
+ ]
+}

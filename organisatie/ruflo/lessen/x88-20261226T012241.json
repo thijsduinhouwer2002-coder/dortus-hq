@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-x88-20261226T012241",
+   "namespace": "dortus",
+   "value": "Partnerpakket keuren: leg het naast het beloofde antwoord (wie stuurt het figuur, waar begint de maker), noem naast de snelste wachttijd ook de traagste, en zet vooraf wat het figuur niet kan",
+   "tags": [
+    "x88"
+   ],
+   "createdAt": 1798248162022,
+   "updatedAt": 1798248162022
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+--- a/producten/click-together/click_together/__init__.py
++++ b/producten/click-together/click_together/__init__.py
+@@ -19,8 +19,8 @@
+     # < direct-only
+ ]
+ STATUS = {'progress': -1}     # percent while working, -1 when idle. Not saved in the file
+-HELP = 'https://dortus.com/touch/help/?utm_source=addon-extensions&utm_medium=panel'
+ # direct-only >
++HELP = 'https://dortus.com/touch/help/?utm_source=addon-extensions&utm_medium=panel'
+ FEEDBACK = 'https://dortus.com/touch/?utm_source=addon&utm_medium=panel'
+ # < direct-only
+ 
+@@ -311,12 +311,12 @@
+             width = max(16, int(context.region.width / context.preferences.system.ui_scale / 7.5) - 6)
+             for k, line in enumerate(textwrap.wrap(s.result, width)):
+                 box.label(text=line, icon=('CHECKMARK' if s.good else 'ERROR') if k == 0 else 'BLANK1')
+-        col.separator()
+         # direct-only >
++        col.separator()
+         col.label(text='Free early version')
+         col.operator('wm.url_open', text='Tell Us What You Miss', icon='URL').url = FEEDBACK
+-        # < direct-only
+         col.operator('wm.url_open', text='Help and Problems (opens browser)', icon='URL').url = HELP
++        # < direct-only
+ 
+ 
+ CLASSES = (Settings, CLICKTOGETHER_OT_use_selected, CLICKTOGETHER_OT_swap, CLICKTOGETHER_OT_touch,
+--- a/producten/click-together/click_together/blender_manifest.toml
++++ b/producten/click-together/click_together/blender_manifest.toml
+@@ -1,8 +1,8 @@
+ schema_version = "1.0.0"
+ id = "click_together"
+-version = "0.1.5"
++version = "0.1.6"
+ name = "Click Together"
+-tagline = "Pose two characters so that they really touch"
++tagline = "Pose two characters so that their hands really meet"
+ maintainer = "Dortus <support@dortus.com>"
+ type = "add-on"
+ website = "https://dortus.com/touch/"

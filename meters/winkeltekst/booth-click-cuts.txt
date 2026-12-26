@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-24 16:05 NL, https://booth.pm/ja/items/9304014
+# GEZIEN met curl 2026-12-25 13:58 NL, https://booth.pm/ja/items/9304014
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Cuts｜3Dプリント用にモデルをベッドに収まるパーツへ分割【Blenderアドオン】 - Dortus - BOOTH
@@ -13,6 +13,7 @@ og:description: プリンターを選んで、クリックひとつ。すべて�
 使い方ガイド：https://dortus.com/ja/click-cuts/?utm_source=booth&utm_medium=referral&utm_content=cuts-page
 インストール、最初の分割、フィットテスト、マグネット、パネルのすべてのボタンを説明しています。
 ■ 更新情報
+Version 1.1.22：ヘルメットやマスクのような薄い壁を Draw cut や Add free cut で切ると、ピン穴が壁から外れ、両方のパーツが赤になることがある不具合を修正しました。壁の内側に小さなボスを付け、その中にピン穴を開けます。ボスを付ける余地がない所では、接着するよう表示します。1.1.21 でこのようなカットをした場合は、プリントする前に、1.1.22 でもう一度 Split to fit を押してから、同じ場所を切り直してください。
 Version 1.1.21：薄い壁にもピンが付くようになりました。
 Version 1.1.20：3つ目の接合方法「ロッド」（市販の金属棒・木製ダボ・カーボンパイプ用の穴）を追加しました。
 ■ できること
@@ -55,7 +56,7 @@ A. はい、並べて使えます。分割でベッドに収まるようにし�
 Click Joints Pro：https://dortus.booth.pm/items/9296907
 ■ サポート・ライセンス
 質問・不具合：thijs@dortus.com（英語で対応します）。Blenderのバージョンと、できればモデルかパネルのスクリーンショットを添えてください。
-Version 1.1.21。GPL-3.0-or-later。Made by Dortus.
+Version 1.1.22。GPL-3.0-or-later。Made by Dortus.
 利用規約
 ライセンス：GPL-3.0-or-later。Made by Dortus.
 更新情報

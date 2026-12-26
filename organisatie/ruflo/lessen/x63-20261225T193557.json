@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-x63-20261225T193557",
+   "namespace": "dortus",
+   "value": "BOOTH: *.booth.pm geeft curl 403, booth.pm/ja/items/ID.json werkt wel en toont het winkelplaatje; kopbeeld 1500x500 (DERDEN), plaatje max 400 px en rond op 24 px; winkelplaatje en kopbeeld zijn ook op artikelpagina's te zien, dus let op lopende proeven",
+   "tags": [
+    "x63"
+   ],
+   "createdAt": 1798227357642,
+   "updatedAt": 1798227357642
+  }
+ ]
+}

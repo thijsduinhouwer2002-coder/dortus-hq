@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261225T225111",
+   "namespace": "dortus",
+   "value": "Keuring korte lus: eerste zin moet het probleem noemen en de slotzin spiegelen (almost meet, really meet); op de site clip met preload none, spelen via IntersectionObserver en stil bij minder beweging",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1798239071977,
+   "updatedAt": 1798239071977
+  }
+ ]
+}

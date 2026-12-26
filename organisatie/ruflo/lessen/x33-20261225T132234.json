@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-x33-20261225T132234",
+   "namespace": "dortus",
+   "value": "YouTube-eerste regels: resultaat eerst, dan link naar de gids bij de zoekvraag; oude beschrijvingen noemen 200 mm, 4.2 en 1.1 en kloppen niet meer met de site. utm-door.js geeft yt-bronnen door aan Gumroad",
+   "tags": [
+    "x33"
+   ],
+   "createdAt": 1798204954335,
+   "updatedAt": 1798204954335
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+diff --git a/ja/avatar/index.html b/ja/avatar/index.html
+index 6702d7a..c758d6e 100644
+--- a/ja/avatar/index.html
++++ b/ja/avatar/index.html
+@@ -226,7 +226,7 @@
+ 
+   <footer class="site-footer">
+     <div class="wrap footer-rule">
+-      <p class="footer-legal">Dortus のほかのアドオン：<a href="/ja/click-cuts/">Click Cuts</a>（大きなモデルをベッドに収まるパーツに分割） &middot; <a href="/ja/click-bind/gids/bone-heat-weighting-failed/">Click Bind</a>（「自動のウェイトで」が失敗するとき）</p>
++      <p class="footer-legal">Dortus のほかのアドオン：<a href="/ja/click-cuts/">Click Cuts</a>（大きなモデルをベッドに収まるパーツに分割） &middot; <a href="/ja/click-bind/gids/bone-heat-weighting-failed/">Click Bind</a>（「自動のウェイトで」が失敗するとき） &middot; <a href="/ja/touch/" data-umami-event="naar-touch" data-umami-event-pagina="ja-avatar">Click Together</a>（無料。2人のキャラクターの手が触れるポーズに）</p>
+       <p class="footer-legal">
+         Click Joints は <a href="/">Dortus</a> が作っています。Blender は Blender Foundation の商標です。VRoid と VRChat はそれぞれの所有者の商標です。Dortus は Blender Foundation、pixiv（VRoid）、VRChat とは関係ありません。
+       </p>
+diff --git a/sitemap.xml b/sitemap.xml
+index 1ebada1..16c2cc3 100644
+--- a/sitemap.xml
++++ b/sitemap.xml
+@@ -7,6 +7,7 @@
+   <url><loc>https://dortus.com/click-bind/bone-heat-check/</loc><lastmod>2026-12-24</lastmod></url>
+   <url><loc>https://dortus.com/touch/</loc><lastmod>2026-12-24</lastmod></url>
+   <url><loc>https://dortus.com/touch/help/</loc><lastmod>2026-12-24</lastmod></url>
++  <url><loc>https://dortus.com/ja/touch/</loc><lastmod>2026-12-25</lastmod></url>
+   <url><loc>https://dortus.com/house-and-rooms/</loc><lastmod>2026-12-24</lastmod></url>
+   <url><loc>https://dortus.com/click-bind/gids/automatic-weights-alternatives/</loc><lastmod>2026-12-24</lastmod></url>
+   <url><loc>https://dortus.com/click-joints/</loc><lastmod>2026-12-24</lastmod></url>
+diff --git a/touch/index.html b/touch/index.html
+index 9018262..999ee4f 100644
+--- a/touch/index.html
++++ b/touch/index.html
+@@ -12,6 +12,9 @@
+   <link rel="alternate icon" href="/assets/app-icon.png" />
+   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+   <link rel="canonical" href="https://dortus.com/touch/" />
++  <link rel="alternate" hreflang="en" href="https://dortus.com/touch/" />
++  <link rel="alternate" hreflang="ja" href="https://dortus.com/ja/touch/" />
++  <link rel="alternate" hreflang="x-default" href="https://dortus.com/touch/" />
+   <meta property="og:title" content="How do you get two characters to actually touch?" />
+   <meta property="og:description" content="A free Blender add-on for handshakes, high fives, holding hands and more." />
+   <meta property="og:type" content="website" />
+@@ -33,6 +36,7 @@
+   <header class="site-header">
+     <div class="wrap">
+       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Dortus</a>
++      <nav class="nav" aria-label="Language"><a href="/ja/touch/" hreflang="ja" lang="ja">日本語</a></nav>
+     </div>
+   </header>
+ 
+@@ -99,12 +103,12 @@
+ 
+           <h2>What works, and what doesn&rsquo;t yet</h2>
+           <ul>
+-            <li><strong>Works well:</strong> handshake, high five, holding hands and caught punch, on human and anime characters. In our tests about 10 to 20 seconds per pose. Slower computers take longer.</li>
++            <li><strong>Works well:</strong> handshake, high five, holding hands and caught punch, on human and anime characters. In our tests about 10 to 30 seconds per pose. Slower computers take longer.</li>
+             <li><strong>Hit and miss:</strong> hug and arm on shoulder. These can take a minute or more. The panel tells you when the bodies still overlap.</li>
+             <li><strong>Often goes wrong:</strong> long loose hair, wide sleeves, thick clothes and very big heads.</li>
+             <li><strong>Does not work yet:</strong> control rigs, such as a generated Rigify rig or a rig with IK. You need a plain skeleton.</li>
+           </ul>
+-          <p>We tested it on VRoid, Mixamo and Unreal-style characters, among others. Blender does not open a .vrm file by itself. You can copy the file, change .vrm to .glb and import it as glTF. That is how we tested it. If you then see grey balls on the bones, turn off <strong>Bones</strong> in the viewport overlays menu. We have not tried it with the VRM add-on yet.</p>
++          <p>We tested it on VRoid, Mixamo and Unreal-style characters, among others. Blender does not open a .vrm file by itself. You can copy the file, change .vrm to .glb and import it as glTF. That is how we tested it. If you then see grey balls on the bones, turn off <strong>Bones</strong> in the viewport overlays menu. Click Together can also read the bones of characters imported with the VRM add-on. If that does not work, use the .glb route.</p>
+           <p>This is an early version, and we built it with help from AI. Save your file before you try it.</p>
+ 
+           <p>How do you do this now? Tell us through <a href="/support.html">our support page</a>. We read everything.</p>
+diff --git a/touch/touch.js b/touch/touch.js
+index 3a6fc42..555b78b 100644
+--- a/touch/touch.js
++++ b/touch/touch.js
+@@ -14,7 +14,7 @@
+   poses.forEach(function (button) {
+     button.addEventListener("click", function () {
+       button.setAttribute("aria-pressed", "true");
+-      done.textContent = "Noted, thank you.";
++      done.textContent = done.getAttribute("data-dank") || "Noted, thank you.";
+       setTimeout(function () { poses.forEach(function (b) { b.disabled = true; }); }, 0);
+     });
+   });

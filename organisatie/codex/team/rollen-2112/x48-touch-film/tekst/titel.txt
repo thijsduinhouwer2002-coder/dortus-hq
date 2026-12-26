@@ -1,0 +1,2 @@
+EN: How to Make Two Characters Hold Hands in Blender (VRoid)
+JA: VRoidキャラ2人に手をつながせる方法【Blender】手が浮く・指が突き抜けるときの直し方（無料アドオン）

@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-X42-20261225T152720",
+   "namespace": "dortus",
+   "value": "Click Joints en AI-modellen: nog nooit een Meshy- of Tripo-figuur met eigen skelet door Pro gehaald; bestanden staan in dortus-uitgaven/click-bind-modellen/mix, eerst maak.py daarop draaien voor je een maker iets belooft",
+   "tags": [
+    "X42"
+   ],
+   "createdAt": 1798212441226,
+   "updatedAt": 1798212441226
+  }
+ ]
+}

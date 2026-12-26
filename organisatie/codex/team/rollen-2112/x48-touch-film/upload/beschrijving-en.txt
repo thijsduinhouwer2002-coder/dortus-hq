@@ -1,0 +1,43 @@
+Pose two characters in Blender holding hands, with hands that really meet: no floating gap, no fingers straight through each other.
+Free add-on, no account, for Blender 4.2 and newer: https://dortus.com/touch/?utm_source=yt-touch-besch
+
+Pose two characters by hand and the hands float, or the fingers go through each other. This video shows why, and how Click Together, our free add-on, searches for a pose where both hands touch.
+
+0:00 Two characters holding hands
+0:14 Why it goes wrong by hand
+0:30 Install the free add-on
+0:48 Bring in two characters
+1:09 Make them hold hands
+1:35 Check the hands
+1:53 Change it, or pick another pose
+2:13 What still goes wrong
+2:41 Try it on your own two
+
+What still goes wrong
+Hugs: this one worked, but it took five minutes on our laptop. In an earlier test the hug worked for two of four pairs.
+An arm around the shoulder failed on these two.
+A bare elbow can end up with a sharp fold, as on the dark-haired character here. Another Variation may look better.
+Zoom in very close and a few finger edges can still cross.
+Big heads, long loose hair and wide clothes are hard.
+You get one still pose, not an animation, and control rigs such as Rigify do not work yet.
+Save your file first: the add-on replaces the current pose.
+
+How long it takes: 10 seconds to about a minute, depending on your computer. In this recording it took 10 seconds.
+
+Stuck?
+Grey balls on the bones after the import? Turn off Bones in the viewport overlays menu.
+The panel says "Not quite"? Change the Variation number and click Make Them Touch again.
+The add-on stops? Use a fresh import: it does not work while IK is still on the arms.
+Want to turn a head? Turn Bones on again, select the skeleton and switch to Pose Mode first.
+
+Rather do it by hand, with IK? In the VRoid files we used, the forearm bone stops about 15 cm before the wrist, so move its tip to the wrist first. All steps, with pictures: https://dortus.com/touch/gids/holding-hands-blender/?utm_source=yt-touch-gids
+For the add-on the normal import settings are fine.
+
+Good to know
+Recorded in Blender 5.3 with Click Together 0.1.4. Waiting time is cut. The floating and crossing hands near the start are recreated. In the 3D renders we added the light and the background, and in some of them a smile and turned heads.
+Characters: AvatarSample_D and AvatarSample_G by VRoid Project, listed as CC0 in "VRoid Studio CC0 models" on OpenGameArt.
+VRoid is a trademark of pixiv. We're not affiliated with pixiv or the Blender Foundation.
+
+Which pose breaks on your characters? Tell us in the comments.
+
+#blender #vroid #b3d

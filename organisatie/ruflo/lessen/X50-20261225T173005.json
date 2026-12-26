@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-X50-20261225T173005",
+   "namespace": "dortus",
+   "value": "AI-figuren: noem altijd 4 en 5 van 9 met beide knieen, film rond het voorbeeldfiguur; zoek een oude belofte ook in klaarliggende winkelteksten (BOOTH 29 dec), anders komt die terug",
+   "tags": [
+    "X50"
+   ],
+   "createdAt": 1798219805910,
+   "updatedAt": 1798219805910
+  }
+ ]
+}

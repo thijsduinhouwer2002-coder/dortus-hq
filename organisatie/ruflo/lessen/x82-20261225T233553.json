@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-x82-20261225T233553",
+   "namespace": "dortus",
+   "value": "VRoid in Blender: eerst Select Pattern J_Bip* en Shift H, anders pakt een klik haar- of rokbotten; gezicht zie je met Ctrl Numpad 1; smooth_view op 0 en splash uit bij event_simulate; Edge-paden zonder voorste schuine streep in Git Bash",
+   "tags": [
+    "x82"
+   ],
+   "createdAt": 1798241753666,
+   "updatedAt": 1798241753666
+  }
+ ]
+}
