@@ -41,7 +41,7 @@ const n3 = fs.readFileSync(__dirname + '/nacht3.js', 'utf8'), zaal = n3.slice(n3
   if (BONEN) { const t = await bank(0); eis('de bonen komen nog', await doe(() => D.S.stap === 'v6avond' && D.S.vrij.inhaal === 8 && D.S.vdag === 8), [t, await doe(() => waar())]); await herlaad('de bonen op dag 8'); }
   else {
     if (LUI || KLUS || LEEG) { if (await doe(() => !!D.S.oord)) await doe(() => { if (D.S.kamer !== D.S.oord) uit(); dorp(); }); const t = await bank(0); if (LUI) eis('Piffle komt alsnog langs', /empty houses you may skip.*assume/.test(t) && !/So many stairs/.test(t), t); }
-    else await doe(() => { loop(276, 150, 6); st(20); tik('e'); st(4); lees(1); licht(); for (let i = 0; i < 200 && D.S.stap !== 'v8avond'; i++) st(); licht(); st(30); });
+    else await doe(() => { if (D.S.kamer !== 'molen') { const m = D.gebied.akkers.deuren.find(q => q.naar === 'molen'); loop(m.x, m.y + 10, 4, 3000); st(5); tik('e'); licht(); st(40); } /* na laden sta je buiten voor de deur */ loop(276, 150, 6); st(20); tik('e'); st(4); lees(1); licht(); for (let i = 0; i < 200 && D.S.stap !== 'v8avond'; i++) st(); licht(); st(30); });
     eis('avond', await doe(() => D.S.stap === 'v8avond' && D.motor.wie.bol.hoed !== 'stro'), await doe(() => waar())); await foto('10avond'); await herlaad('de avond');
     if (LEEG) await slaapt();
     else {

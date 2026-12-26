@@ -19,7 +19,7 @@
   D.meeloopt = () => !!(S.mee && meeklaar); D.rustloopt = () => S.rustig > 0 && !!rustklaar;
   D.hoofd = () => { if (!S.hoofd || S.fase !== 'spel') return ''; const n = Math.max(0, 31 - D.toondag()); return D.DOEL.groot[0].replace(/Nog \{n\} dagen\./, n > 1 ? `Nog ${n} dagen.` : n ? 'Nog één dag.' : 'Vandaag is het feest.'); };
   // de dag die de speler ziet. Dag 1 tot en met 3 (w1, w2, w3) tellen gewoon. Alles daarna heet in de bestanden een dag minder dan op het scherm
-  D.toondag = () => S.nieuwbegin && !/^w[123]/.test(S.stap) && !['nTruus', 'nHoed', 'nHerberg', 'nBol', 'nTerug'].includes(S.stap) && !(S.stap === 'nSlaap' && S.nacht !== 2) ? M.vdag() + 1 : M.vdag();
+  D.toondag = () => S.nieuwbegin && !S.vrij && !/^w[123]/.test(S.stap) && !['nTruus', 'nHoed', 'nHerberg', 'nBol', 'nTerug'].includes(S.stap) && !(S.stap === 'nSlaap' && S.nacht !== 2) ? M.vdag() + 1 : M.vdag();
   const kaarten = []; D.kaart = (id, toets, tekst, klaar) => { if (S.geleerd['k_' + id] || kaarten.some(k => k.id === id)) return; kaarten.push({ id, toets, tekst, klaar, t: 0 }); };
   D.kaartNu = () => kaarten[0] || null;
   const oud = D.stap; D.stap = dt => { const uit = oud(dt); if (S.fase !== 'spel' || D.praatNu() || S.zwart || M.SCHERMEN.some(n => D[n]?.aan)) return uit;

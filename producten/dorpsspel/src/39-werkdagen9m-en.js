@@ -68,7 +68,7 @@ D.LOS.n7_EN = {
   scherm: { vijf: 'Five o\'clock.', bel: 'Ring the bell', rem: 'Slow down first', wijs: 'Pick something first: arrow keys, number, or mouse.', antwoord: 'Pick an answer, or ring the bell with E.', peddel: 'Take turns, left and right, to go straight.', muis: 'Or hold the mouse on the water.', geluid: 'Row toward a sound. Press E there.', recht: 'The ship sails in a straight line. Check the map (B).', nu: 'Good. It\'s now at', mis: 'No. Sand. It goes back to', mispalen: 'No. Posts. It goes back to', vaart: 'It\'s coming toward your bell', hard: 'Too fast. You bounced off.', opzij: 'Row out of the way, it\'s coming right at you!', touw: 'A rope!' }
 };
 D.DOEL.n7_EN = {
-  planken: ['Get the four planks', 'The blue rowboat is ready. Take turns, left and right, to go straight.'], steiger: ['Fix the dock', 'Five gaps, five planks.'], kaartje: ['Go to the ferry', `${FE} has something for you.`], vel: ['There\'s a new sheet up', 'At the town hall. It\'s getting foggy.'],
+  planken: ['Get the four planks', 'The blue rowboat is ready. Take turns, left and right, to go straight.'], steiger: ['Fix the dock', 'Five gaps, five planks.'], kaartje: ['Go to the ferry', `${FE} has something for you.`], vel: ['There\'s a new sheet up', 'On the big shed. It\'s getting foggy.'],
   n7Pet: [`Borrow ${JO}'s cap`, 'Fog watch starts at five. There\'s a gap under his door.'], n7Boot: ['Go to the dock', `${FE} is there with the rowboat. You can see her lamp.`], n7Loods: ['Bring in the ship', 'It comes straight at your bell. Listen for where you are.'], n7Terug: ['Bring back the cap', 'Before it gets light.']
 };
 
