@@ -1,6 +1,8 @@
 # X83 · Wie kan Click Joints Pro geloofwaardig laten zien? · za 26 dec 2026
 **Uitslag: vijf nieuwe kandidaten en drie reserves, geen twaalf. Niet opgevuld.** De beste twee: een Japanse Blender-nieuwssite voor onder meer VTuber-makers, en een kanaal over Blender voor 3D-printen. Namen, links en adressen staan bij Thijs (x83.md). Niets verstuurd of uitgenodigd.
 
+**Eindlijst na keuring (X85): vier keer ja, een keer nee.** Volgorde 2, 4, 5, en daarna 1. Nummer 3 valt af: de eigen site is gekaapt. Nummer 1 pas vanaf 12 jan, of eerder als die zelf antwoordt. Nog geen enkele uitnodiging zonder ja van Thijs.
+
 **Dit is een proef.** Eigen partners leverden tot nu toe niets op: 0 verwijzingen. De drie orders van 26 nov, 2 en 10 dec kwamen via verwijzers van Superhive zelf (ongeveer 5%), waarschijnlijk door een oude klik op iets anders. Daarom telt "laat ons echt zien aan mensen met een eigen karakter" zwaarder dan veel partnerlinks.
 
 ## 1 en 2. Kandidaten, op kans op een betaalde verkoop (volgorde is GOK)
@@ -8,9 +10,9 @@ GEZIEN = zelf gelezen op 26 dec, of in ons eigen onderzoek van 22 tot 24 dec. DE
 | # | Wie | Partnerlinks | Publiek en activiteit | Waarom heeft dit publiek Pro nodig? | Route |
 |---|---|---|---|---|---|
 | 1 | Nieuwssite over Blender, Japan | GEZIEN: vaste code in 6 van de 9 bekeken artikelen, waarvan 4 van 18 tot 25 dec 2026; ook bij een printadd-on (jan 2025) | 300.000 paginaweergaven per maand (eigen opgave, juni 2023); bijna dagelijks nieuws | Noemt VTuber-makers als doelgroep: wie een avatar met botten heeft, krijgt met Pro de hoofdgewrichten in een klik in plaats van ze een voor een te plaatsen | Superhive; formulier |
-| 2 | Kanaal over Blender voor 3D-printen, VK | DERDEN: 35 add-ons gelinkt onder de video van 2 dec over een Superhive-bundel. Ons onderzoek van 17 dec zag veel partnerlinks van Gumroad; een Superhive-code is niet gezien | 69.200 abonnees, mediaan 2.977 per video, laatste 21 dec | Deze kijkers printen al en ontwerpen zelf in Blender; wie een figuur met botten heeft, hoeft armen en benen niet met de hand in delen te knippen | alleen Superhive |
-| 3 | Klein kanaal met rig-les en add-onlijsten, Ghana | GEZIEN (eigen onderzoek 24 dec): code onder de rig-les van 18 okt | 1.600 abonnees; rig-les 1.231, lijst van 17 sep 9.275 | Wie de les volgt, eindigt met precies wat Pro nodig heeft: een karakter met botten | alleen Superhive |
-| 4 | Studioblog met gidsen, land onbekend | GEZIEN: 3 tot 5 links met code in elk van drie gidsen over karakters en riggen, 29 jun 2026 | bereik niet gevonden; gidsen blijven staan | De lezer leert een karakter maken en riggen; Pro is een volgende stap voor wie het wil printen | Superhive; mail als land klopt |
+| 2 | Kanaal over Blender voor 3D-printen, VK | DERDEN: 35 add-ons gelinkt onder de video van 2 dec over een Superhive-bundel. Ons onderzoek van 17 dec zag veel partnerlinks van Gumroad; een Superhive-code is niet gezien | 69.200 abonnees, mediaan 2.977 per video, laatste 21 dec | Deze kijkers printen al en bouwen onderdelen in Blender. Pro zet er een scharnier met eindstop in, en maakt teststrips voor de speling; de gratis versie heeft die twee niet. Niet beginnen over karakters: de 35 gelinkte add-ons gaan vooral over harde vormen (GEZIEN) | alleen Superhive |
+| 3 | Klein kanaal met rig-les en add-onlijsten, Ghana | GEZIEN (eigen onderzoek 24 dec): code onder de rig-les van 18 okt | 1.600 abonnees; rig-les 1.231, lijst van 17 sep 9.275 | **NEE (X85).** Het onderwerp past, maar de eigen site toont casinotekst en 1.600 abonnees leveren hooguit 1 verkoop op (GOK) | alleen Superhive |
+| 4 | Studioblog met gidsen, land onbekend | GEZIEN: links met code in drie gidsen over karakters en riggen, 29 jun 2026; in de riggids alleen al 20 keer | bereik niet gevonden; gidsen blijven staan | De lezer heeft na de gids een karakter met botten, en dat is wat Pro leest. Zwak punt: de gids is voor games en animatie, niet voor printen | alleen Superhive; land niet gevonden |
 | 5 | Blender-kanaal met karakters en losse add-onuitleg, Australie | GEZIEN (eigen onderzoek 22 dec): code bij een add-onuitleg van 26 nov | 102.000 abonnees, mediaan 1.673, laatste 22 dec | Kijkers werken met kant-en-klare karakters met botten; die kan Pro lezen. Over printen gaat het kanaal zelden | alleen Superhive |
 
 **Reserve, eerst iets nakijken:**
@@ -40,18 +42,20 @@ GEZIEN = zelf gelezen op 26 dec, of in ons eigen onderzoek van 22 tot 24 dec. DE
 
 ## 4. Wat geven we mee?
 1. **Gratis Pro Personal** (mag sinds 24 dec). Wie figuren of bestanden verkoopt, heeft Studio nodig; dat geven we niet weg.
-2. **Voorbeeldfiguur:** AvatarSample_D (CC0). 9 van 9 gewrichten in onze tests met 1.2.30, bij 30 cm. Zo begint niemand met een lange jas.
+2. **Voorbeeldfiguur:** AvatarSample_D (CC0). 9 van 9 gewrichten bij 30 cm: geeist in de vaste test, groen op 1.2.31 in Blender 5.2.3 en 5.3.0 (run 51796445739, GEZIEN). Zo begint niemand met een lange jas.
 3. **Demo van 60 seconden:** `demo-60s.md`.
 4. **Beelden:** https://dortus.com/click-joints/creators/ (renders, dat staat erbij). De korte clip x81 pas meegeven als hij af en gekeurd is. x79 gaat over Click Together: niet voor Pro gebruiken.
 
-## 5. Uitnodiging voor Superhive (concept, nog keuren)
-Welke tekst op 25 dec is gebruikt en hoeveel tekens er passen, staat niet in ons logboek. Daarom twee lengtes.
-> **Kort:** Your viewers' own character, as a figure they can pose. Click Joints Pro cuts a rigged character into jointed parts for 3D printing. Free copy to try?
+## 5. Uitnodiging voor Superhive (gekeurd door X85)
+Hoeveel tekens er passen, weten we niet. Daarom twee lengtes.
+> **Kort:** Click Joints Pro cuts a rigged character into jointed parts for 3D printing. Results vary by model. Want a free Personal copy to try? No video or article expected.
 
-> **Lang:** Your viewers' own character, as a figure they can pose. Click Joints Pro reads a character's rig and cuts it into jointed parts for 3D printing, up to 9 joints. Results vary: long coats often lose the knees and hips. Your rate is 40%, about $4.90 on a $19 sale. Want a free Personal copy to try? No video expected. Thijs, Dortus
+> **Lang:** I make Click Joints Pro, a Blender add-on. It reads a character's rig and cuts the character into jointed parts for 3D printing, up to 9 joints. Results vary: long coats often lose the knees and hips. You'd get 40% of what's left after store fees, about $4.90 on a $19 sale. Want a free Personal copy to try? No video or article expected. Thijs, Dortus
 
-De mailtekst (Engels) en een Japanse formuliertekst staan bij Thijs. Nummer 1 krijgt op 28 dec al een bericht over Click Together: dus nu alleen de uitnodiging, geen tweede bericht voor 11 jan.
+> **Voor nummer 2 (printpubliek):** I make Click Joints Pro, a Blender add-on for 3D printing. It cuts ball joints, and hinges with an end stop, into a watertight model, and makes test strips so you can find the right clearance for your printer. Results vary by model. You'd get 40% of what's left after store fees, about $4.90 on a $19 sale. Want a free Personal copy to try? No video expected. Thijs, Dortus
+
+Japanse tekst: staat bij Thijs. Nummer 1 krijgt op 28 dec al een bericht over Click Together, dus niet ook nog een uitnodiging in dezelfde week.
 
 ## Meten
-Uitnodigen op 29 dec of later, een voor een. Aangenomen en geplaatst: kijken op 12 jan. Bezoek, orders en netto: 26 jan in Affiliate Details. Geen enkele vermelding op 26 jan: stoppen met uitnodigen.
+Uitnodigen op 29 dec of later, een voor een (nummer 1 vanaf 12 jan, meten op 9 feb). Aangenomen en geplaatst: kijken op 12 jan. Bezoek, orders en netto: 26 jan in Affiliate Details. Geen enkele vermelding op 26 jan: stoppen met uitnodigen.
 **Niet nagekeken:** Superhive en YouTube zelf (mocht niet), of 1 tot en met 5 nog in de partnerlijst staan, en hoe zij over AI denken, behalve wat in de gelezen teksten stond.

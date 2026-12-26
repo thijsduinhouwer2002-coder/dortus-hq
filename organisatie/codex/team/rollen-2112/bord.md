@@ -684,3 +684,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 26 dec 00:46 NL Geen nieuwe agents: 1,4 GB vrij. X83 en X84 lopen. Clip Pro: opname van de klik geslaagd, renders lopen. Bezoekmeting draaide 00:46 vanzelf (herstel werkt).
 - 26 dec 00:49 NL X84 klaar, gids VRoid-houdingen live. X83 loopt. Clip Pro rendert.
 - 26 dec 01:01 NL X83 klaar: vijf partnerkandidaten (namen prive), demo van 60 s en uitnodigingen als concept. Wacht op ja van Thijs op namen en 40%. X85 keurt en speelt de demo na.
+- 26 dec 01:11 NL X85 klaar: partnervoorstel ja 8, vier namen over, een geschrapt. Vraag aan Thijs staat prive in x83.md. Uitnodigen vanaf 29 dec, een voor een.
