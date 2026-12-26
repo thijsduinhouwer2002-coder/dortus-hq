@@ -1,5 +1,7 @@
 # Vaste regels voor de tien HP-agents (V1 tot V5, N1 tot N5)
 
+> **Sinds za 26 dec 2026** start de HP-chat alleen nog agents voor mail en contact (V1 en V2), en alleen als er werk is. V4, V5 en N1 tot N4 zijn vervallen, V3 en N5 waren al gestopt. Daarmee vervalt ook "tien agents per halfuur" hieronder en in regel 17. De andere regels blijven gelden. Zie CLAUDE.md, **Wie doet wat**.
+
 Opdracht Thijs 22 dec 10:57 NL: elk halfuur gaan alle tien echt aan het werk, met de verdeling uit `organisatie/codex/aan-claude.md` (VERKOOP-DOOR). De hoofdchat start ze en keurt; dit bestand geldt voor elke agent.
 
 1. Begin met `bash organisatie/ruflo/start.sh "<taak>"`, eindig met `bash organisatie/ruflo/eind.sh "<les>" <label>`.

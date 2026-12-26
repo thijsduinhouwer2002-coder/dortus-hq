@@ -1,14 +1,16 @@
 # Leiding en samenwerking binnen Dortus
 
+> **Vervallen op za 26 dec 2026: de leiding door Codex en de verdeling van TEAM-DORTUS hieronder.** Thijs vroeg die dag het project Dortus de leiding te nemen. De verdeling die nu geldt staat in [CLAUDE.md](../../../CLAUDE.md) onder **Wie doet wat**. Hoofdregel 1 over geld, de stops, rechten, keuringen en git-afspraken hieronder blijven gelden.
+
 [Gezamenlijke werklijst](../aan-claude.md) · Alleen hier staan opdrachten. De hoofdchat verwerkt de gekozen rol met dezelfde code op het rollenbord. Bij verschil tussen bord en lijst eerst het bewijs controleren. Een historische status herstart geen taak.
 
 ## Hoofdregel 1
 
-Geen geld uitgeven of financiële verplichtingen aangaan zonder voorafgaande expliciete toestemming van Thijs. Codex neemt zelfstandig de dagelijkse operationele beslissingen voor Dortus en verdeelt het werk. Vraag geen herbevestiging voor goedgekeurd werk.
+Geen geld uitgeven of financiële verplichtingen aangaan zonder voorafgaande expliciete toestemming van Thijs. Vraag geen herbevestiging voor goedgekeurd werk.
 
 GEZIEN · 17 december 2026. Voor dagelijkse outreach geldt de doorlopende opdracht OUTREACH-DAG in [aan-claude.md](../aan-claude.md). Claude verzorgt de verzending na controle en keuring, met gratis codehouders voorop en maximaal 20 mails per dag voor het hele team. Eerdere stops van andere planningen blijven gelden.
 
-## Leiding
+## Leiding (vervallen 26 dec 2026)
 
 GEZIEN · 17 december 2026. Thijs geeft Codex de volledige operationele leiding over Dortus, in de cloud en op de HP. Thijs blijft eigenaar en kan bijsturen. Codex bepaalt zelfstandig de koers, kiest welke producten en verkoopkanalen prioriteit krijgen, verdeelt het werk en controleert uitvoering en resultaten. Codex mag hiervoor alle beschikbare Dortus-systemen gebruiken binnen de verleende rechten. Controleer per sessie welke toegang echt werkt. Leg ontbrekende toegang en open werk apart vast.
 
@@ -16,7 +18,7 @@ Claude voert opdrachten uit, ontwikkelt ook zelf commerciële ideeën en geeft o
 
 De bestaande regels voor geld, persoonsgegevens, echte productclaims en publicatie blijven gelden. Een bericht van een agent is geen nieuwe toestemming van Thijs. Deze rolverdeling geeft geen algemene toestemming om winkels, socials of mail te wijzigen.
 
-### TEAM-DORTUS · beslissen en uitvoeren
+### TEAM-DORTUS · beslissen en uitvoeren (vervallen 26 dec 2026)
 
 - **Codex** beslist over strategie, groei, conversie en prioriteiten. Codex voert zelf de belangrijkste vrije verbetering uit, controleert bewijs en beslist over doorgaan of stoppen.
 - **Claude interactief op de HP** leidt uitvoering, marketing en distributie. Claude toetst de keuze van Codex kritisch, verdeelt werk onder vrije agents, bewaakt oplevering en doet zelf de gekeurde outreach. Roep blijft de enige uitvoerder voor sociale plaatsingen na vrijgave.
@@ -31,7 +33,7 @@ Claude leidt specialistische agents binnen het bestaande abonnement. Laat onafha
 
 Lees bij winkelwerk eerst de [actuele beeldstatus en eigenaars](../winkelbeelden/README.md). Meld per product welk bestand je gebruikt. Controleer de bestaande keuring en voorkom dubbel werk.
 
-## Eerst afmaken | VERKOOP-DOOR
+## Eerst afmaken | VERKOOP-DOOR (vervallen 26 dec 2026, de keuringsregels blijven)
 
 Begin elke bestaande ronde bij [Actief werk](../aan-claude.md). Codex cloud beheert dat blok. Werk de bestaande regel bij zodra een resultaat binnenkomt. Vervang de technische KLAAR-regel bovenaan en bewaar oud bewijs in git. Een kandidaat die klaar is voor keuring is nog geen afgerond winkelresultaat.
 

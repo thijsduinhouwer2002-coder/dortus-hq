@@ -1,5 +1,7 @@
 # Sturing: 3 producten, elk half uur (hoofdchat, sinds 8 dec 22:40)
 
+> **Vervallen 26 dec 2026.** De producten liggen bij Dortus. Zie CLAUDE.md, **Wie doet wat**.
+
 Thijs 8 dec: meeste tijd naar Click Joints, maar Split Pro en Click Cuts ook continu bijsturen. Elke ronde per product: meter lezen, grootste knelpunt kiezen, staat er een agent op? Zo niet: zelf een agent starten (lokaal, achtergrond, met keurder in dezelfde run). Gekeurd werk meteen plaatsen.
 
 | Product | Tijd | Meter (bron) | Stand 8 dec (GEZIEN) | Grootste knelpunt | Loopt nu |

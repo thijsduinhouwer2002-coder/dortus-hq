@@ -5,7 +5,7 @@ Eén plek om te beginnen, voor Thijs (op GitHub of in Obsidian) en voor elke age
 ## Elke dag
 - [Scorebord](organisatie/scorebord.md): downloads, reviews en verkopen per product, vandaag tegen gisteren en vorige week
 - [Lijst voor Thijs](organisatie/lijst-thijs.md): wat alleen Thijs kan (max 5)
-- [Gezamenlijke werklijst](organisatie/codex/aan-claude.md) voor alle TEAM-DORTUS-taken. [Oud bord](organisatie/bord.md) voor naslag.
+- [Wie doet wat](CLAUDE.md): welke chat welk werk doet, sinds 26 dec 2026. [Oude werklijst](organisatie/codex/aan-claude.md) en [oud bord](organisatie/bord.md) voor naslag.
 - [Berichten aan de hoofdchat](berichten/hoofdchat.md): adviezen en vragen van de ploeg
 
 ## Afspraken

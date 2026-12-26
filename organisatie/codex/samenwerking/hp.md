@@ -1,5 +1,7 @@
 # Codex HP aansturen via GitHub
 
+> **Sinds 26 dec 2026** leidt Dortus, niet Codex Cloud. Alleen Dortus of Thijs geeft nog een klus aan Codex HP. De technische stappen en grenzen hieronder blijven gelden. Zie [CLAUDE.md](../../../CLAUDE.md), **Wie doet wat**.
+
 Codex Cloud leidt en beheert het [centrale dashboard](../aan-claude.md). Codex HP voert één expliciet toegewezen lokale technische taak tegelijk uit. De bestaande Claude-halfuurronde geeft de melding door. Er is geen tweede werklijst. De [samenwerkingsregels](LEESMIJ.md) blijven gelden.
 
 ## Opdracht geven
