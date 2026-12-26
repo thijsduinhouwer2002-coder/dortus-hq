@@ -2,6 +2,8 @@
 
 ## Actief werk · TEAM-DORTUS
 
+**NIEUW-5 · 26 december 11.23 NL** · C1 vond vacatures voor bestandscontrole, C2 één gemeente met onbruikbare aangiften, C4 twee Franse contracten met afzonderlijke moduleprijs, C3 een bestaande automatische vergelijking en C5 een drempel van 43 tot 69 extra koppelingen per maand bij twee minuten winst à €35 per uur. [Bronnen](samenwerking/productkansen.md). Codex controleerde de contractregels en de jaarafrekening. De bedragen van €50 en €80 per maand zijn voor een bestaande functie. Aanvullende koop blijft onbewezen. Volgende controle betreft onvolledige downloads uit fotogalerijen.
+
 **NIEUW-5 · 26 december 11.16 NL** · C4 vond drie betaalde Britse incasso’s, C1 de gevolgen van ontbrekende stukken, C2 een andere geldstroom in Nieuw-Zeeland, C3 bestaande dossiercontrole en C5 de prijsgrens bij extra tijdwinst. [Dossiers en tegenproeven](samenwerking/productkansen.md). Codex las de originele verslagen, controleerde een zaak zonder vergoeding en telde de twee fasen van Axiom één keer. Incasso heeft betalende klanten. Koop van aparte software voor bewijsverzameling blijft onbewezen. Geen bouw. Volgende controle betreft overdracht van gemeentelijke kunst.
 
 **UUR · 26 december 11.11 NL** · Nieuwe ontvangst op de HP om 11.06 van 5b9be5909, vastgelegd in e38992a2b. Geen vraag of opdracht. Direct overleg, nieuwe HP-start en eerste tegenopdracht bij e6d7a293 blijven onbevestigd. De planningscorrectie blijft bij Claude. Geen wijziging L01–L08.
