@@ -172,6 +172,9 @@ def probeer(pl, pu, pv, i, punt3, n, ua, va, rect, rb, lb, labels, gekozen, cell
         for (p2, q2, r2) in pl.gaten.get(ijk, ()):
             if segment_afstand(a, b, p2, q2) < rb + r2 + opties["wand"]:
                 return None
+    for (p2, q2, r2) in opties.get("oude_gaten", ()):  # free cut: a boss never fills a hole the piece already has
+        if segment_afstand(a, b, p2, q2) < rb + r2 + opties["wand"]:
+            return None
     if not past_boss(pl, q, n, g_in, rb, lb):
         return None
     return q
@@ -222,9 +225,10 @@ def naven_uit(gaten):
     return uit
 
 
-def met_naven(ob, naven, u, hulp, solver):
+def met_naven(ob, naven, u, hulp, solver, kader=None):
     """A baked copy of ob with every boss added (Boolean Union), or (None, bad edges) when the union is not
-    watertight. Bosses are closed cylinders of 32 sides (vormen.gat_bmesh), like the holes."""
+    watertight. Bosses are closed cylinders of 32 sides (vormen.gat_bmesh), like the holes. kader: the matrix of
+    a free cut, when the bosses were planned in the frame of that cut."""
     import bmesh
     import bpy
     from . import vormen
@@ -238,6 +242,8 @@ def met_naven(ob, naven, u, hulp, solver):
     bm.free()
     gereedschap = bpy.data.objects.new("sj_naven", me)
     hulp.objects.link(gereedschap)
+    if kader is not None:
+        gereedschap.matrix_world = kader
     kopie = bak(ob, "sj_model_kopie", hulp)
     uit, _telling = verschil(kopie, gereedschap, solver, "sj_model_naven", hulp, u, actie="UNION")
     fout = foute_randen(uit.data)
@@ -246,11 +252,45 @@ def met_naven(ob, naven, u, hulp, solver):
     return uit, 0
 
 
+def plak_erbij(ruw, delen, gaten, u, hulp, solver):
+    """Bosses on parts that are not one whole cell (brokken.py; delen: their keys): add this part's own half of
+    each boss, up to the cut plane, to the raw part. Returns the number of bad edges (0: all good)."""
+    import bmesh
+    import bpy
+    from . import vormen
+    from .gesloten import foute_randen
+    from .splitsen import verschil, weg
+    for sleutel in delen:
+        bm = bmesh.new()
+        for g in gaten.get(sleutel, ()):
+            if g.get("naaf"):
+                rb, lb = g["naaf"]
+                p = [x - g["teken"] * lb / 2.0 * (a == g["as"]) for a, x in enumerate(g["p"])]
+                vormen.gat_bmesh(bm, p, g["as"], rb, lb / 2.0, u)
+        if not bm.verts:
+            bm.free()
+            continue
+        me = bpy.data.meshes.new("sj_naven")
+        bm.to_mesh(me)
+        bm.free()
+        naaf = bpy.data.objects.new("sj_naven", me)
+        hulp.objects.link(naaf)
+        uit, _telling = verschil(ruw[sleutel], naaf, solver, "sj_ruw", hulp, u, actie="UNION")
+        weg(naaf)
+        fout = foute_randen(uit.data)
+        if fout:
+            return fout
+        uit["sj_fout"] = [0, 0]
+        weg(ruw[sleutel])
+        ruw[sleutel] = uit
+    return 0
+
+
 def snij_opnieuw(model, ruw, cellen, gaten, n_ijk, u, hulp, solver):
     """Cut the cells that hold a boss again, now from the model with its bosses (same cell box as before)."""
     from .gesloten import foute_randen
     from .splitsen import bak, boolean, cel_doos, herstel, weg
-    for ijk in [k for k in ruw if any(g.get("naaf") for g in gaten.get(k, ()))]:
+    for ijk in [k for k in cellen if k in ruw and any(g.get("naaf") for g in gaten.get(k, ()))]:
         doos, kopie = cel_doos(ijk, cellen[ijk], n_ijk, u, hulp), bak(model, "sj_kopie", hulp)
         boolean(kopie, doos, "INTERSECT", solver)
         weg(ruw[ijk])

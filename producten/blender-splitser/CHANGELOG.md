@@ -1,5 +1,20 @@
 # Click Cuts changelog
 
+## 1.1.23
+- New: Clean cuts. The bed often leaves room to choose where a cut goes. Split to fit now moves each cut to a narrow place with a short seam, instead of always cutting at equal distances. It prefers places where your pins, magnets or rods fit. Switch off Clean cuts in step 2 under More settings to get the equal distances back.
+- New: One solid part per number. A straight cut can also clip the tip of an ear or cut through four legs at once. Until now such loose chunks shared one number and Check showed green. Now a chunk stays on its neighbor when the two fit the bed together and can still be put together, or it becomes a part with its own number. So you often get fewer parts. Switch it off in step 2.
+- Cuts you moved or added stay where you put them, also when the model needed a watertight copy first. If a part gets too big that way, Check turns it red. Only when you give the model another size, or pick a printer the parts no longer fit, Split to fit plans the cuts again, and a note says so.
+- Fixed: in Blender 4.2 to 4.4, a model with parts that pass through each other (like eyes in a head) could lose some of them without a word. Click Cuts now measures the volume after cutting, joins the overlapping parts first when something is missing, and refuses with a reason when that does not work.
+- In Blender 4.5 and later, a model made of separate shapes pushed into each other is joined into one skin first when that works, so pins can also go where the shapes overlap.
+- Fixed: two legs or arms less than a millimeter apart on a cut are now looked at one by one. One of them could get no pin, without a note.
+- Fixed: on a solid model, a number is no longer engraved where the part is too thin and it would come out on the other side. You get a note instead.
+- A part that touches no other part (it was already loose in your model) now gets a note.
+- Good to know: a joint without room for a pin, magnet or rod still needs glue; a note says which one. Splitting a solid model often takes longer than before, in our tests mostly 1.4 to 2 times as long.
+- Good to know: a model with a closed hollow inside, or with a part that is inside out (mirrored parts can be), is cut as before: at equal distances, with one number per cell. So is a model of separate shapes that cannot be joined, and in Blender 4.2 to 4.4 every model of separate shapes that overlap.
+
+## 1.1.22
+- Fixed: Draw cut and Add free cut on a thin wall, like a helmet or a mask. Click Cuts said the pins sit in inner bosses, but the bosses were never added: the pin holes ended up beside the wall and both parts turned red. Now the bosses are there, half on each part, and they stay clear of holes the part already has. The result line counts them. Where a boss does not fit, you get the note to glue the joint, as before.
+
 ## 1.1.21
 - New: thin walls get pins too. A helmet, mask or armor shell with a thin wall (we tested 2 and 3 mm) used to get no pins at all: the cut through the wall is too narrow for a hole. Now Click Cuts adds a small round boss on the inside of the wall at each such cut, half on each part, with the pin hole in the middle. Two per cut where they fit, so the parts line up and cannot turn. The outside of your model stays exactly as it was. The result line says it, like "8 pins (8 in inner bosses)". Thick parts get their pins as before. Bosses are for pins only: with magnets or rods a thin wall still gets the note to glue it. Don't want them? Switch off Thin walls: add inner bosses in step 3 under More settings.
 

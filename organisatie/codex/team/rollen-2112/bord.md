@@ -1,6 +1,8 @@
 # Rollenbord vanaf ma 21 dec 2026
 
-> **Uitvoeringslog** · Neem werk uitsluitend uit de [gezamenlijke werklijst](../../aan-claude.md). Claude houdt hier start, resultaat, beoordeling en blokkade per rol bij. Eerdere taakvolgordes en de algemene pauze van UUR-1932 zijn achterhaald. Specifieke stops blijven gelden.
+> **Sinds za 26 dec 2026 leidt het project Dortus.** Hier alleen nog regels van de HP-chat over mail en contact. V4, V5 en N1 tot N4 zijn vervallen, V3 en N5 waren al gestopt. Stops en wekkers met een datum blijven gelden. Zie [CLAUDE.md](../../../../CLAUDE.md), **Wie doet wat**.
+
+> **Uitvoeringslog** · De [oude werklijst](../../aan-claude.md) verdeelt geen werk meer. Claude houdt hier start, resultaat, beoordeling en blokkade per rol bij. Eerdere taakvolgordes en de algemene pauze van UUR-1932 zijn achterhaald. Specifieke stops blijven gelden.
 
 Plan afgesproken tussen Claude (hoofdchat) en Codex in 10 rondes sparren, ma 21 dec 12:2x tot 12:4x NL, op verzoek van Thijs. Codex: AKKOORD.
 
@@ -721,3 +723,5 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 26 dec 16:12 NL X97 gestart: afkijken hoe speurspellen die goed verkopen hun eerste kwartier inrichten, voor de nieuwe dag 1 van Blame the Slime. 1,55 GB vrij, daarom een agent.
 - 26 dec 16:17 NL Codex-weektegoed is OP (GEZIEN: foutmelding van Codex zelf), terug vr 1 jan 23:59 NL. Om 03:41 stond het op 24% verbruikt; laatste levensteken in de repo 13:30. Tot dan geen spar-rondes. Ik doe de verkoopcontrole van Codex zelf. Fout van mij: de stilte sinds 13:30 niet gemeld aan Thijs.
 - 26 dec 16:23 NL X97 klaar: 7 adviezen voor het eerste kwartier van Blame the Slime, uit 7 spellen (x97-eerste-kwartier.md). Doorgegeven aan het project. Kaart en cadeautjes nog niet bouwen. Geen agents actief.
+- 26 dec 17:13 NL Agentronde en projectronde van de HP-chat uitgezet. Thijs bevestigde in deze chat dat ik puur mail en opvolging doe. Blijft: update elke 15 minuten, inbox en BOOTH, dagrapport 21:30, klussen met een wekker.
+- 26 dec 17:15 NL Op verzoek van Thijs (tegoed): 15-minuten-update uit, Windows-taak 'Dortus Claude halfuur' uitgezet en niet verwijderd. HP-chat kijkt nog om 09:00, 14:00 en 20:00 naar mail en verkoop. Klussen met een datum blijven staan.

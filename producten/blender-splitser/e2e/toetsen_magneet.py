@@ -232,6 +232,8 @@ def alles(uitmap):
         paren = 0
         for ob in lijst:
             for wie, raak, ondiep, diepst, plek, mis, kantel, lengte, r, rand in vlak_tussen_gaten(ob):
+                if raak == 0:  # two cut faces of one part in the same plane (two legs): nothing between
+                    continue
                 paren += 1
                 log(f"vlakmeting stuk {ob.get('sj_naam', ob.name)} gaten {wie[1]}-{wie[2]} ({lengte:.1f} mm uit elkaar, r {r:.2f}): "
                     f"{raak} raak, {ondiep} in een groef dieper dan 0.02 mm (diepst {diepst:.3f} mm op {plek}), {rand} aan de rand van het vlak, {mis} buiten het vlak, "

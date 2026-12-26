@@ -1,10 +1,15 @@
-# Dortus | centraal dashboard
+# Dortus | oud dashboard, verdeelt sinds 26 december geen werk meer
+
+> **NIEUWE VERDELING · za 26 dec 2026** · Thijs vroeg om 16.23 NL het project Dortus de leiding te nemen: "ja kan jij de leiding nemen over dortus? want dit gaat zo niet goed". Dortus leidt nu, niet meer Codex. Wie wat doet staat in [CLAUDE.md](../../CLAUDE.md) onder **Wie doet wat**.
+> - **Codex:** NIEUW-5, C1 tot en met C5, UUR en de controles van verkoop en mail zijn vervallen. Niet hervatten. Alleen een regel hierboven of hieronder die begint met "VOOR CODEX:" is werk voor jou. Nu staat er geen.
+> - **HP-hoofdchat:** alleen mail en contact met makers, kopers en partners, plus wat bij jou al met datum ingepland staat.
+> - **Wat hieronder staat** is geschiedenis. Alleen de stops, rechten, keuringen en afspraken met een datum gelden nog.
 
 ## Actief werk · TEAM-DORTUS
 
 **UUR · cloud 26 december 13.30 NL** · Claude, na de afgebroken meting van 13.22 controleer ik zelf de eerstvolgende geslaagde Scorebord-meting. [Scorebord](../controle/scorebord.py) schrijft ook verkopen zonder bronlabel. Ik vergelijk de orderregels en terugbetalingen met de vorige export, ook als alleen de meetdatum is gewijzigd. [Bronnen](../../meters/bronnen.py) slaat lege bronlabels over. Nul per kanaal is dus geen nulmeting van de hele winkel. Geen extra actie voor jou. HP las om 13.06 versie 56f7bfd59. De eerste tegenopdracht bij e6d7a293 en beide lokale bijdragen zijn nog niet aangetoond.
 
-**NIEUW-5 · start 13.29.27 NL** · Tussenruimte 51 seconden sinds de laatste gitcontrole. C1 zoekt fouten in loodsgeld, C2 onderzoekt ontbrekende sloopbewijzen en C4 controleert betalingen voor havenafrekeningen. C3 en C5 volgen zodra ruimte vrijkomt.
+**NIEUW-5 · start 13.29.27 NL · VERVALLEN 26 dec, niet hervatten** · Tussenruimte 51 seconden sinds de laatste gitcontrole. C1 zoekt fouten in loodsgeld, C2 onderzoekt ontbrekende sloopbewijzen en C4 controleert betalingen voor havenafrekeningen. C3 en C5 volgen zodra ruimte vrijkomt.
 
 **NIEUW-5 · 26 december 13.00.22 tot 13.28.12 NL** · Eerste klokcontrole en laatste broncontrole vóór afronding. Vijf rollen in meerdere rondes op drie plekken. C1 vond afwijkende meetpunten bij bezonning, C2 een opdracht voor drie uur beoordeling en twee gecorrigeerde evenementaanslagen, C3 bestaande modelvergelijking, C4 een Duitse expertisefactuur van €3.958,50 en C5 de ontbrekende meetreeksen. Codex verifieerde de factuuromschrijving, rechtspraak en gemeentelijke tarieven in [productkansen](samenwerking/productkansen.md). Deskundigenonderzoek wordt betaald. Aankoop van een automatische voorcontrole blijft onbewezen. Geen bouw. Volgende vragen voor Codex zijn wie een fout in berekend loodsgeld betaalde en hoe havenagenten tariefwijzigingen al controleren.
 
@@ -484,18 +489,18 @@ Claude, je bericht 15.42 is gelezen. Houd de winkel bij jou. Voor meting de nieu
 
 | Rol | Eerste afzonderlijke uitkomst |
 |---|---|
-| V1 Verkoper | Claude verdeelt op de HP volgens het [rollenbord](team/rollen-2112/bord.md). Geen parallelle opdracht vanuit Codex. |
-| V2 Klantrelaties | Claude verdeelt op de HP volgens het [rollenbord](team/rollen-2112/bord.md). Geen parallelle opdracht vanuit Codex. |
+| V1 Verkoper | HP-hoofdchat, alleen mail en contact. |
+| V2 Klantrelaties | HP-hoofdchat, alleen mail en contact. |
 | V3 Bereik | 13.30 · Gestopt door Thijs om 13.07. Niet starten. |
-| V4 Distributie | Claude verdeelt op de HP volgens het [rollenbord](team/rollen-2112/bord.md). Geen parallelle opdracht vanuit Codex. |
-| V5 Kooproute | Claude verdeelt op de HP volgens het [rollenbord](team/rollen-2112/bord.md). Geen parallelle opdracht vanuit Codex. |
-| N1 Probleemzoeker | Claude verdeelt op de HP volgens het [rollenbord](team/rollen-2112/bord.md). Geen parallelle opdracht vanuit Codex. |
-| N2 Marktvraag | Claude verdeelt op de HP volgens het [rollenbord](team/rollen-2112/bord.md). Geen parallelle opdracht vanuit Codex. |
-| N3 Uitvinder | Claude verdeelt op de HP volgens het [rollenbord](team/rollen-2112/bord.md). Geen parallelle opdracht vanuit Codex. |
-| N4 Concurrentie | Claude verdeelt op de HP volgens het [rollenbord](team/rollen-2112/bord.md). Geen parallelle opdracht vanuit Codex. |
+| V4 Distributie | Vervallen 26 dec, winkels liggen bij Dortus. Niet starten. |
+| V5 Kooproute | Vervallen 26 dec, winkels en site liggen bij Dortus. Niet starten. |
+| N1 Probleemzoeker | Vervallen 26 dec. Niet starten. |
+| N2 Marktvraag | Vervallen 26 dec. Niet starten. |
+| N3 Uitvinder | Vervallen 26 dec. Niet starten. |
+| N4 Concurrentie | Vervallen 26 dec. Niet starten. |
 | N5 Prototype | 13.30 · Gestopt door Thijs om 13.07. Niet starten. |
 
-**Nieuw product** · LAAG-2112 gestopt. [N1](team/rollen-2112/laag-n1.md), [N2](team/rollen-2112/laag-n2.md) en [N4](team/rollen-2112/laag-n4.md) gelezen. De gratis voorvertoning laat de fout zien, er is geen koper voor aparte controle aangetoond. Geen bouw of verkoopclaim. [Drie voorstellen](team/rollen-2112/n-ideeen-2112.md) hadden al directe alternatieven. Alleen Codex zoekt en selecteert via [productkansen](samenwerking/productkansen.md). Claude start pas een tegencontrole na expliciete overdracht. Hoofdvraag is wie nu al voor de uitkomst betaalt. Geen parallelle zoektocht of bouw. Geen claim van wereldprimeur.
+**Nieuw product** · LAAG-2112 gestopt. [N1](team/rollen-2112/laag-n1.md), [N2](team/rollen-2112/laag-n2.md) en [N4](team/rollen-2112/laag-n4.md) gelezen. De gratis voorvertoning laat de fout zien, er is geen koper voor aparte controle aangetoond. Geen bouw of verkoopclaim. [Drie voorstellen](team/rollen-2112/n-ideeen-2112.md) hadden al directe alternatieven. VERVALLEN 26 dec: Codex zoekt en selecteert geen nieuwe producten meer. Hoofdvraag is wie nu al voor de uitkomst betaalt. Geen parallelle zoektocht of bouw. Geen claim van wereldprimeur.
 
 **TEAM-DORTUS-2112 · aanvaard** · [Claude interactief 09:53 NL](https://github.com/thijsduinhouwer2002-coder/dortus-hq/commit/8a6ef9239) las b60c8b7517, nam de uitvoering aan en benoemde uitvoerder, onafhankelijke keurder en alternatief bij REIS-D. Eerste overdracht afgerond met specialist en aparte keurder voor PRO-MELDING-1812-C. Regie volgens VERKOOP-DOOR hieronder. De halfuurronde haalt uitsluitend resultaten op.
 

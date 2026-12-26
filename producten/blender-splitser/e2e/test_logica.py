@@ -732,5 +732,46 @@ with tempfile.TemporaryDirectory() as tmp:
          oud is False and lm._van_ons(eigen) is True and lm._van_ons(os.path.join(tmp, "nee.txt")) is True,
          f"{oud} {lm.NAAM_ANDERS}")
 
+# Clean cuts (schoon.py): the voxel model, the room on the bed and the shift, without Blender
+schoon = importlib.import_module("split_joints.schoon")
+
+
+def samen(*delen):
+    """Meshes side by side in one (points, triangles)."""
+    ps, fs, n = [], [], 0
+    for p_, f_ in delen:
+        ps.append(np.asarray(p_, dtype=float))
+        fs.append(np.asarray(f_) + n)
+        n += len(p_)
+    return np.concatenate(ps), np.concatenate(fs)
+
+
+pk, fk = doos((0, 0, 0), (100, 60, 40))
+vx, _lo, hh = schoon.voxels(pk, fk)
+stap("schoon: voxels van een doos geven het volume", abs(vx.sum() * hh ** 3 / 240000.0 - 1.0) < 0.05, str(vx.sum() * hh ** 3))
+vx, _lo, hh = schoon.voxels(*samen(doos((0, 0, 0), (60, 60, 40)), doos((40, 0, 0), (100, 60, 40))))
+stap("schoon: dozen die door elkaar steken tellen als vol", abs(vx.sum() * hh ** 3 / 240000.0 - 1.0) < 0.05, str(vx.sum() * hh ** 3))
+halter = samen(doos((0, 0, 0), (160, 100, 100)), doos((150, 40, 40), (180, 60, 60)), doos((170, 0, 0), (250, 100, 100)))
+m = schoon.Model(*halter)
+stap("schoon: snede door de stang geeft 2 brokken", m.brokken([[165.0], [], []])[0] == 2, str(m.brokken([[165.0], [], []])))
+tafel = samen(doos((0, 0, 100), (160, 160, 130)), *(doos((x, y, 0), (x + 30, y + 30, 110)) for x in (0, 130) for y in (0, 130)))
+m = schoon.Model(*tafel)
+stap("schoon: snede door 4 poten geeft 5 brokken en 4 eilanden", m.brokken([[], [], [50.0]])[0] == 5
+     and m.eiland[2][m.laag(2, 50.0)] == 4, f"{m.brokken([[], [], [50.0]])} {m.eiland[2][m.laag(2, 50.0)]}")
+bed_mini = (176.0, 176.0, 178.0)
+gelijk, beter = plan.maak(halter[0], bed_mini, halter[1]), plan.maak(halter[0], bed_mini, halter[1], True)
+stap("schoon: zonder de optie blijft de snede in het midden", gelijk["snedes"] == [(0, 125.0)], str(gelijk["snedes"]))
+stap("schoon: met de optie door de dunne stang, en elk deel past", 160 < beter["snedes"][0][1] < 170
+     and all(printers.past([b - a for a, b in zip(mn, mx)], bed_mini)
+             for _i, mn, mx in plan.cellen(beter["lo"], beter["hi"], beter["snedes"])[0]), str(beter["snedes"]))
+lang = plan.maak(*[doos((0, 0, 0), (500, 60, 60))[0], bed_mini, doos((0, 0, 0), (500, 60, 60))[1]], True)
+stap("schoon: een rechte balk houdt gelijke stukken (niets te winnen)",
+     [round(p, 3) for _a, p in lang["snedes"]] == [166.667, 333.333], str(lang["snedes"]))
+buis = ring(60.0, 58.0, 300.0)
+stap("schoon: een wand van 2 mm is te dun om te beoordelen, dus niet schuiven", schoon.fijnheid(*buis) is None
+     and schoon.verschuif(*buis, plan.maak(buis[0], bed_mini, buis[1]), bed_mini) is None)
+stap("schoon: ruimte kiest eerst de stand van het model zelf", schoon.ruimte((100.0, 100.0, 100.0), (2, 1, 1), (180.0, 200.0, 250.0))
+     == (200.0, 180.0, 250.0), str(schoon.ruimte((100.0, 100.0, 100.0), (2, 1, 1), (180.0, 200.0, 250.0))))
+
 print(f"[sj-logica] KLAAR {len(fouten)} FOUT {fouten}")
 sys.exit(1 if fouten else 0)

@@ -47,6 +47,13 @@ class SplitJointsInstellingen(bpy.types.PropertyGroup):
     marge_mm: FloatProperty(
         name="Margin (mm)", description="Keep this much room free on every side of the bed",
         default=2.0, min=0.0, max=30.0, precision=1)
+    schone_snedes: BoolProperty(
+        name="Clean cuts", description="Move the planned cuts to a better spot where the bed leaves room: "
+        "narrow places, short seams and as few loose chunks as possible. Off: cuts at equal distances", default=True)
+    hele_delen: BoolProperty(
+        name="One solid part per number", description="A cut can leave loose chunks, like the tip of an ear. On: such "
+        "a chunk stays on its neighbor when they fit the bed together, or becomes a part with its own number and "
+        "pins. Off: loose chunks in one cell share one number", default=True)
     verbinder: EnumProperty(
         name="Joint", description="What holds the pieces together",
         items=(("PIN", "Pins", "Printed pins in holes on both sides of every cut. A face with room for one pin gets a D-pin (one flat side), so the part cannot spin around the pin"),

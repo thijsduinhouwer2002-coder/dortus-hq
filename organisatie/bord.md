@@ -1,6 +1,6 @@
 # Bord Dortus (nieuw sinds di 8 dec 2026 19:40, CLAUDE.md versie 4)
 
-> **TEAM-DORTUS** gebruikt alleen de [gezamenlijke werklijst](codex/aan-claude.md). De voorrang, voorraad en het ritme hieronder zijn voor dit team historisch. Specifieke stops en rechten blijven gelden.
+> **Sinds za 26 dec 2026 leidt het project Dortus.** Wie wat doet staat in [CLAUDE.md](../CLAUDE.md) onder **Wie doet wat**. De voorrang, teams en het ritme hieronder zijn geschiedenis. Specifieke stops en rechten blijven gelden.
 
 **Eén doel: geld.** Kijk eerst in `meters/stand.md`: dat is de stand. Elke run moet een meter bewegen. Oud bord: in git (tag `voor-opruimen-2026-12-08`).
 

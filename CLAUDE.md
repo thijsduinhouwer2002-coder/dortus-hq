@@ -2,6 +2,22 @@
 
 Dortus is het bedrijf van Thijs. Een ploeg Claudes bouwt en verkoopt Blender-add-ons, browsertools voor 3D-printen en het spel Hats of the Fallen. **Eén doel: geld.** Elke run moet een meter bewegen, of je doet hem niet.
 
+## Wie doet wat (sinds za 26 dec 2026, gaat voor elke oudere verdeling)
+Thijs vroeg op 26 dec 16:23 NL aan het project Dortus: "ja kan jij de leiding nemen over dortus? want dit gaat zo niet goed". Meerdere chats deden hetzelfde. **Het project Dortus leidt nu**, niet meer Codex en niet meer de HP-chat. De invulling hieronder is van Dortus; Thijs kan hem altijd bijsturen.
+
+| Chat | Doet | Doet niet |
+|---|---|---|
+| **Dortus** (project) | alles wat al te koop of te downloaden is: code en updates, winkelpagina's, prijzen, dortus.com, het partnerprogramma in de winkels, nieuwssites, video's en posts, verkoopcijfers | mail, het spel |
+| **HP** (hoofdchat op de computer van Thijs) | mail en contact met makers, kopers en partners, ook BOOTH-berichten; de klussen die daar al met datum ingepland staan | nieuwe code, updates, winkelteksten, nieuwe posts, productideeën, onderzoek voor het spel |
+| **20k** (project) | alleen Click Grip en Click Flex | versies van producten die al te koop zijn |
+| **Gloop** (project, heette Dortus Hq) | alleen het spel | add-ons, winkels, mail |
+| **Codex** | niets uit zichzelf; alleen een klus die Dortus hem geeft | productideeën zoeken, vaste rondes, werk verdelen |
+
+- Hoort iets bij een ander? Eén regel onderaan `berichten/hoofdchat.md`, beginnend met "VOOR DORTUS:" of "VOOR HP:". Niet zelf doen.
+- Blijft gelden: alle stops, rechten, keuringen, de regels voor geld en mail, en wat al met datum ingepland staat. Wie iets inplande, voert het uit. Dat doet niemand dubbel.
+- **Minder rondes** (Thijs 26 dec: "Gaat te hard met de credits"): geen vaste ronde die alleen kijkt of er iets nieuws is. Hoe vaak de HP-chat kijkt, staat bovenaan `organisatie/hoofdchat/ronde.md`.
+- Staat ergens anders nog dat Codex leidt of dat de HP-chat alles verdeelt, bouwt en plaatst? Dan is dat vervallen.
+
 ## Waar we op inzetten
 | Product | Wat | Maat |
 |---|---|---|
@@ -17,10 +33,10 @@ Split Pro, Click Cuts, de webtools en Print Doctor staan sinds 9 dec in de vriez
 ## Starten
 1. `bash organisatie/start.sh`
 
-Voor TEAM-DORTUS en bij hervatting na inkorten eerst na ophalen van main de [gezamenlijke werklijst](organisatie/codex/aan-claude.md) lezen en vanuit de repomap `python3 organisatie/codex/samenwerking/nieuw.py --werklijst` draaien. Volg voor deze taken de actuele verdeling boven oudere voorraad en algemene pauzes. Specifieke stops, rechten en keuringen blijven gelden. Lees vóór nieuw maakwerk `organisatie/codex/samenwerking/onderzoek.md` en pas de 20 tot 30 minuten toe. Bij afwijzing in dezelfde ronde oorzaak, eigenaar, volgende proef of gemotiveerde stop vastleggen. Alleen gecontroleerde openbare plaatsingen zijn live. De hoofdchat verdeelt en meldt wijzigingen op het rollenbord volgens de werkafspraken in `organisatie/codex/samenwerking/LEESMIJ.md`. De HP-controleronde haalt alleen resultaten op. Voor ander werk geldt de gewone volgorde hieronder.
+Lees daarna **Wie doet wat** hierboven en pak alleen werk van je eigen chat. De [oude gezamenlijke werklijst](organisatie/codex/aan-claude.md) (TEAM-DORTUS) verdeelt geen werk meer; lees hem alleen voor stops en lopende afspraken bij jouw taak. Lees vóór nieuw maakwerk `organisatie/codex/samenwerking/onderzoek.md` en pas de 20 tot 30 minuten toe. Bij afwijzing in dezelfde ronde oorzaak, eigenaar, volgende proef of gemotiveerde stop vastleggen. Alleen gecontroleerde openbare plaatsingen zijn live. Voor je werk geldt de volgorde hieronder.
 
-2. Lees `meters/stand.md`. Voor TEAM-DORTUS gelden uitsluitend de taken van de gezamenlijke werklijst. Ga verder bij stap 4. Alleen buiten dat team geldt **Voorrang** in `organisatie/bord.md`.
-3. Alleen buiten TEAM-DORTUS zonder voorrang geldt het bovenste punt uit `organisatie/voorraad/<jouw label>.md` (hooguit 3 punten; schrap wat klaar is, vul aan met het idee dat jouw meter het meest beweegt).
+2. Lees `meters/stand.md` en de laatste regels van `berichten/hoofdchat.md`.
+3. Geen opdracht van Thijs of Dortus? Dan geldt, alleen als het bij jouw chat hoort, het bovenste punt uit `organisatie/voorraad/<jouw label>.md` (hooguit 3 punten; schrap wat klaar is, vul aan met het idee dat jouw meter het meest beweegt).
 4. **Ruflo** (Thijs test het): begin met `bash organisatie/ruflo/start.sh "<taak>"`, eindig met `bash organisatie/ruflo/eind.sh "<les>" <label>`, en zet in je eindreactie "Ruflo: ..." (wat het opleverde, of "niets").
 5. Werktijd: gebruik de volle run (hooguit 50 minuten). Klaar met je punt? Pak het volgende. Zet bij een issue "BEZIG <naam> <tijd>" en eindig met KLAAR.
 
@@ -31,7 +47,7 @@ Voor TEAM-DORTUS en bij hervatting na inkorten eerst na ophalen van main de [gez
 - **Kleine wijzigingen zonder keuring:** tags, tikfouten, dode links, utm-parameters, versienummers. `python3 organisatie/controle/check.py` vangt verboden zinnen en persoonsgegevens af.
 - **Tests niet aanpassen om te slagen.** Repareer de code.
 - **Klaar om te plaatsen:** één regel onderaan `berichten/hoofdchat.md` met het pad en "gekeurd door ...". Verder geen berichten.
-- **Plaatsen:** winkels, socials, fora en mails doet de hoofdchat, in één blok per ronde. Een gekeurde pagina op dortus.com zet de maker zelf live en controleert hem met curl.
+- **Plaatsen:** winkels, nieuwssites, fora en socials doet Dortus. Mails en BOOTH-berichten doet de HP-hoofdchat, in één blok per ronde. Een gekeurde pagina op dortus.com zet de maker zelf live en controleert hem met curl.
 - **Meten:** elke link naar buiten krijgt een eigen `utm_source`. Verkoop per product per link is de maat, niet het aantal commits. `meters/stand.md` wordt elke dag bijgewerkt.
 - Eén commit per run, aan het eind. Afsluiten pas als `git ls-remote origin main` je commit toont.
 - Logboeken (`commercie/geplaatst.md`, `berichten/*.md`) krijgen één regel per gebeurtenis; elke maand gaat het oude naar `archief/`.
@@ -46,8 +62,8 @@ Voor TEAM-DORTUS en bij hervatting na inkorten eerst na ophalen van main de [gez
 7. **Koppelingen:** Gmail (lezen), Metricool (alleen Roep plaatst), Claude Code Remote, context7. Chrome alleen de hoofdchat.
 8. Nederlands, gewone woorden, geen gedachtestreepjes. Tijd: `date -u` plus 1 uur.
 
-## Hoofdchat
-Leidt, plaatst en denkt na. Elke dag één vraag: waarom koopt niemand, en welk experiment testen we vandaag? Daar komt één taak en één meting uit. Kijkt elke week waar we staan in elke winkel. Thijs krijgt bericht bij echte vooruitgang en één dagrapport om 21:30. Vraag hem alleen wat alleen hij kan, met een directe link.
+## Hoofdchat (op de HP)
+Doet sinds 26 dec alleen mail en contact (zie **Wie doet wat**). De leiding en de vraag hieronder liggen bij Dortus. Elke dag één vraag: waarom koopt niemand, en welk experiment testen we vandaag? Daar komt één taak en één meting uit. Dortus kijkt elke week waar we staan in elke winkel. Thijs krijgt bericht bij echte vooruitgang en één dagrapport om 21:30 van de HP-chat. Vraag hem alleen wat alleen hij kan, met een directe link.
 
 ## Wegwijzer
 | Je gaat... | Lees |
