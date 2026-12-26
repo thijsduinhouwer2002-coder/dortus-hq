@@ -90,7 +90,7 @@ Object.assign(D.GESPREK.w1, {
     ['kaat', `That's easy for you to say, ${TR}. You don't have a child at home.`],
     ['truus', 'Come by the forge later, Gloop. There\'s plenty of work.']]
 });
-Object.assign(D.DOEL.w1, { plein: ['Ask what happened', 'Everyone is in the square.'], rond: ['See who you can help', 'Everyone has something that needs fixing. You choose where to start.'], kring: ['Go to the village meeting', 'It\'s in the square, and it\'s about you.'] });
+Object.assign(D.DOEL.w1, { plein: ['Ask what happened', 'Everyone is in the square.'], rond: ['See who you can help', 'Everybody has something that needs fixing. You choose where to start.'], kring: ['Go to the village meeting', 'It\'s in the square, and it\'s about you.'] });
 
 D.GESPREK.vrij = {
   truus: [['truus', 'All the lamps came down. I\'m making new hooks. Can you hold them while I hammer?'], ['gloop', 'I don\'t have hands.'], ['truus', 'You\'re sticky. Even better.']],

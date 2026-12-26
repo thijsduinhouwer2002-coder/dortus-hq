@@ -2,7 +2,7 @@
 (() => {
   const M = D.motor, $ = id => document.getElementById(id), VRAGEN = [
     ['If day 3 were right here, what would you do?', ['Play it now', 'Maybe later', 'I\'m done']],
-    ['Where did you get stuck?', ['Nowhere', 'At the start', 'Finding clues', 'At night']],
+    ['Where did you get stuck?', ['I didn\'t', 'At the start', 'Finding clues', 'At night']],
     ['What did you like most?', ['The villagers', 'Solving it', 'Dressing up as somebody', 'Fixing things', 'Nothing really']]];
   const einde = M.einde; M.einde = () => { D.teller?.meld('dag 2 uit'); einde(); const slot = $('slot'), p = $('slottekst'), alles = p.textContent; p.textContent = alles.replace(/That's the end of day 2\..*$/, '').trim();
     [...slot.children].forEach(e => { if (e !== p && e.tagName !== 'H2') e.hidden = true; }); let vak = $('proefslot'); if (!vak) { vak = document.createElement('div'); vak.id = 'proefslot'; slot.append(vak); }
