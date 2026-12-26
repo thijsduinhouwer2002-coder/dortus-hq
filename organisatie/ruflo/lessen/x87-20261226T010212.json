@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-x87-20261226T010212",
+   "namespace": "dortus",
+   "value": "Partnerpakket printkanaal: begin met de gratis kit (STL plus testparen), niet met Blender; Opening bepaalt of de kogel erin gaat, Clearance maakt de rand niet wijder; testkogel 12 mm, nek 9 mm",
+   "tags": [
+    "x87"
+   ],
+   "createdAt": 1798246933039,
+   "updatedAt": 1798246933039
+  }
+ ]
+}
