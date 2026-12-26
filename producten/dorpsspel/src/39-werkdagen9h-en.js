@@ -36,7 +36,7 @@ D.GESPREK.vrij9 = {
   // direct erna. Voor "Who buys" veegt ze een schoon aambeeld schoon. Dan legt ze het ijzer en het briefje neer
   glas: [['truus', 'The night of the party, I was outside. I couldn\'t hold my glass still.'], ['truus', 'There was a light by the cave. I should have said something.'], ['gloop', 'Why didn\'t you?'], ['truus', 'A blacksmith with one good hand. Who buys anything from her?'], ['gloop', `${TE}. Today.`], ['truus', 'This was mine, though. The one that went wrong.']],
   // na het briefje, groot in beeld (D.LOS.n9_EN.briefje). Niemand zegt iets over het handschrift, en niemand zegt waar hoepels voor zijn
-  briefje: [['gloop', 'Who\'s it from?'], ['truus', 'No name. Money, though. I thought it was for the party.'], ['gloop', 'I won\'t tell anyone. About your hand.'], ['truus', `Good. Tell ${TE} he can come and pay.`]],
+  briefje: [['gloop', 'Who\'s it from?'], ['truus', 'No name. Money, though. I thought it was for the party. Cider.'], ['gloop', 'I won\'t tell anyone. About your hand.'], ['truus', `Good. Tell ${TE} he can come and pay.`]],
   draait: [['teun', 'It\'s turning. And you\'re standing right next to me.'], ['gloop', 'It looks different from down here.'], ['teun', 'I was up all night, and now this. Do you think I could just...'], ['gloop', 'Yes. Now you can.']],
 
   // ---- "I THINK IT WAS YOU"
@@ -60,6 +60,8 @@ D.GESPREK.vrij9 = {
   // ---- DE AVOND: het luikje
   raam: [['sjaan', 'Aren\'t you going to ask me today?'], ['gloop', 'Can I come in?'], ['sjaan', 'Can you come to the window? Would that be all right, too?'], ['gloop', 'There\'s a plate by my stool. Who eats there?'], ['sjaan', 'Nobody, hon. I set one too many every night. Now eat, will you?']],
   raamdicht: [['gloop', `${SJ}? Thanks for the soup.`], ['sjaan', 'Eat it out there. Who knows what they\'ll write down next?']], // je schreef Sal op bij het pand
+  // achter de herberg rolt Sal een ton naar binnen, met zes glimmende hoepels. Vraag je ernaar:
+  ton: [['sjaan', 'This? Came by boat. Why?']],
   slapen: [['gloop', 'Who ordered six hoops?']],
   slapenniet: [['gloop', 'There\'s a fire in the forge. I can hear one hammer. Slowly.']], // na de beschuldiging
   d10krat: [['gloop', 'There\'s iron on my crate, and a note.']] // niet bij Tilda geweest
@@ -67,7 +69,7 @@ D.GESPREK.vrij9 = {
 D.LOS.n9_EN = {
   // Tilda bij het smeden. voet = ronde 1, neurie = ronde 2, stil = ronde 3
   voet: 'Watch my foot.', rand: 'Left.', laat: 'Crooked.', rust: 'Not there.', neurie: 'I\'m not humming.', stil: 'Keep going.', vuur: 'Back in the fire.',
-  briefje: ['Six hoops of iron, joined together.', 'Light, but strong.', 'Leave it under the bridge.', 'Don\'t talk about it.'],
+  briefje: ['Six iron hoops for a barrel,', 'the biggest in the middle.', 'Leave them under the bridge.', 'Don\'t talk about it.'],
   groet: 'Morning, Gloop.', groetBol: `Did ${TR} just say "morning"?`, hand: 'Don\'t tell anyone.',
   beugelrecht: 'It\'s never been this quiet. You could almost...', beugelbijna: 'One little tap every time around. It\'s kind of cozy...', beugelkrom: 'It wobbles. Like a cradle...'
 };
@@ -88,12 +90,12 @@ D.BOEK.vrij9 = {
   vraag: { morgen: `Why does ${TR} say "tomorrow"?`, hoepels: 'Who ordered six hoops?' },
   weet: {
     morgen: { emmer: `${TR} fixed the milk bucket. It was hot.`, belletje: `${TR} fixed the hand bell. In the vise.`, dopje: `The cap of ${OT}'s cane: "Tomorrow."`, beugel: 'The bracket for the mill: "Tomorrow."', ivo: `${IV} says the rest goes under a cloth.`, opgelost: 'She won\'t do anything you have to hold and hit at the same time.' },
-    hoepels: { briefje: '"Six hoops of iron, joined together. Leave it under the bridge."', geld: 'No name on the note. But there was money with it.', licht: `${TR} saw a light by the cave, the night of the party.` } },
+    hoepels: { briefje: '"Six iron hoops for a barrel, the biggest in the middle. Leave them under the bridge."', geld: 'No name on the note. But there was money with it.', licht: `${TR} saw a light by the cave, the night of the party.` } },
   hulp: { ivo: `${IV} wants to work for ${TR}. On the wall by the forge.`, ada: `${AD}'s class is always late. At the school.`, otis: `${OT} wants me to make a move. At the checkerboard.` }
 };
 D.VAKJE9 = { truus: 'Outside. She couldn\'t hold her glass still.' }; // bij "Where were you?"
 Object.assign(D.RAAR, {
-  briefje: { dag: 9, a: 'The note: "Leave it under the bridge."', b: `${TR}: "No name. Money, though."`, vraag: 'Who pays, and doesn\'t say who they are?' }
+  briefje: { dag: 9, a: 'The note: "Leave them under the bridge."', b: `${TR}: "No name. Money, though."`, vraag: 'Who pays, and doesn\'t say who they are?' }
 });
 D.OPVANG9 = [
   { id: 'bloembed', wie: ['nell', 'truus'], g: [['nell', 'You walked around my flowers today.'], ['truus', 'You told me to.'], ['nell', 'I know. They were asking where you were.']] },
@@ -104,11 +106,15 @@ D.OPVANG9 = [
 // Wat de bouwer erbij zette: de keuzes op de knop, en de korte zinnen als je iets terugbrengt
 Object.assign(D.GESPREK.vrij9, {
   begin: ['(Put the iron on the anvil. Say nothing.)', 'I could hold something.', `${D.NAMEN_EN.ivo} could hold it for you.`, 'I think it was you.'],
-  terugcora: [['cora', 'Look at that! It\'s straighter than when I bought it!'], ['gloop', 'She says no cheese.'], ['cora', 'No cheese? Then I\'ll leave it by her door. She can\'t say no to a door.']],
+  terugcora: [['cora', 'Look at that! It\'s straighter than when I bought it!'], ['gloop', 'She says no cheese.'], ['cora', 'No cheese? Then one\'s going to fall off my cart. Right by her door.']],
   terugada: [['ada', '(ding) Quiet, please.'], ['ada', 'See? Even the birds stopped. Thank you, Gloop.']],
-  terugotis: [['otis', 'Tap, tap. That\'s how a cane should sound.'], ['gloop', `${D.NAMEN_EN.ivo} held it.`], ['otis', 'And nobody lost a finger? I would have voted for that boy.']],
+  terugotis: [['otis', 'Tap, tap. That\'s how a cane should sound.'], ['gloop', `${D.NAMEN_EN.ivo} held it.`], ['otis', 'And I still have a cane? Tell him well done. Only once.']],
   verdenk: [['Nothing. Nice day.', 'I think it was you.'], 'What do I say?'],
-  damfout: ['Then he takes two of mine. I mean, of his.', 'I did that in the spring. I\'m still sorry.']
+  // Ivo staat er al als Gloop dit zegt, en Ada's belletje rinkelt alleen buiten
+  ivowerk: [['gloop', `${D.NAMEN_EN.ivo} could hold ${D.NAMEN_EN.otis}'s cane.`], ...D.GESPREK.vrij9.ivowerk.slice(1)],
+  adawerkklaar: [...D.GESPREK.vrij9.adawerkklaar.slice(0, -1), ['ada', 'One of them came in a box.']],
+  damfout: ['Then he takes two of mine. He\'s me, by the way.', 'I did that in the spring. I\'m still sorry.']
 });
+Object.assign(D.LOS.n9_EN, { rand: 'Too soon.', laat: 'Too late.', rust: 'Not yet.' }); // het gaat om wanneer, niet om waar
 if (D.TAAL !== 'nl') { const { groet, hand, groetBol, ...smid } = D.LOS.n9_EN; Object.assign(D.LOS.n4, smid, { smeedtoets: ['Space', 'hold: lift the hammer', 'let go: strike'] }); }
 }

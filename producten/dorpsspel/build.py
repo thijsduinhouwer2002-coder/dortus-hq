@@ -8,7 +8,7 @@ html = (hier / "src/index.html").read_text(encoding="utf-8").replace("/*LETTERS*
 for a in [a for a in sys.argv if a.startswith("intro")]: html = html.replace("D.SCENES = {};", f"D.ALLEENINTRO = 1; D.INTROVAN = {a[6:] or 0}; D.SCENES = {{}};", 1); sys.argv.remove(a)   # alleen de intro, daarna weer het beginscherm. intro=5: begin bij scene 5 (tellen vanaf 0)
 if "dag2" in sys.argv: html = html.replace("D.SCENES = {};", "D.PROEFDAG2 = 1; D.SCENES = {};", 1); sys.argv.remove("dag2")   # proefversie met een knop "Start at day 2" op het beginscherm
 if "dag3" in sys.argv: html = html.replace("D.SCENES = {};", "D.PROEFDAG3 = 1; D.SCENES = {};", 1); sys.argv.remove("dag3")   # hetzelfde voor dag 3
-for d in "456789":
+for d in ["10", *"456789"]:
     if f"dag{d}" in sys.argv: html = html.replace("D.SCENES = {};", f"D.PROEFDAG{d} = 1; D.SCENES = {{}};", 1); sys.argv.remove(f"dag{d}")   # en voor de dagen erna
 if len(sys.argv) > 2: html = html.replace("|| bewaard || 'en'", f"|| bewaard || '{sys.argv[2]}'")
 pathlib.Path(sys.argv[1]).write_text(html, encoding="utf-8")

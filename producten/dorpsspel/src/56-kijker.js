@@ -58,7 +58,7 @@ D.KIJKER = {
 
   // ---- het spel
   let s = null, opt = {}, eigen = {};
-  const bewaar = () => { const o = opt.onthoud; if (typeof o === 'function') o('kijker', eigen); else if (o && typeof o === 'object') { o.kijker = eigen; if (S.vrij) D.bewaar.vast?.(); /* wat je opschreef staat meteen op schijf */ } };
+  const bewaar = () => { const o = opt.onthoud; if (typeof o === 'function') o('kijker', eigen); else if (o && typeof o === 'object') { o.kijker = eigen; if (D.S.vrij) D.bewaar.vast?.(); /* wat je opschreef staat meteen op schijf */ } };
   const doe = (...l) => { s.film.push(...l.map(([d, u, e]) => ({ d, u, e, t: 0 }))); };
   const lus = (w, u = s.uur) => L.ramen[w] ? L.ramen[w].lus[u] : 'rivier', licht = (w, u = s.uur) => lus(w, u) !== 'donker', vrij = () => s.fase === 'wacht' && !s.film.length && !s.vraag && !s.pr, mag = () => eigen.ver >= EEN, kijkbaar = () => s.uur === EEN ? VAKKEN : RAMEN, kanbel = w => s.uur === EEN && !!L.ramen[w] && eigen.bel.length < 2 && !eigen.bel.includes(w);
   // een gesprek in dit scherm: zelfde lijsten als in het spel, met de vraag als derde deel. naam: { prul: 'stem' } verandert wie er boven staat
