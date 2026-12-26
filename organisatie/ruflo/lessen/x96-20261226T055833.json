@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-x96-20261226T055833",
+   "namespace": "dortus",
+   "value": "Een terugdraaiscript een dag van tevoren opnieuw proefdraaien op de nieuwste site: een nieuwe pagina met een datum (12月26日に確認) liet de toets van d68-m61.sh onterecht stoppen; toets op de zin, niet op de kale datum",
+   "tags": [
+    "x96"
+   ],
+   "createdAt": 1798264714156,
+   "updatedAt": 1798264714156
+  }
+ ]
+}
