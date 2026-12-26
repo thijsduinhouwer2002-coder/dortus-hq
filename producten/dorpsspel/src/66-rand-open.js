@@ -6,7 +6,7 @@
   Object.assign(D.TALEN.en.zinnen, { 'Morgen weer. Het wordt donker.': 'Tomorrow. It is getting dark.', 'Straks. Eerst dit.': 'Later. This first.', 'Niet nu. Het is nacht.': 'Not now. It is night.', 'Dag.': 'Hello.' });
 
   const NACHT1 = ['nTruus', 'nHoed', 'nHerberg', 'nBol', 'nTerug', 'nSlaap'];
-  const vroeg = () => !!S.nieuwbegin && S.fase === 'spel' && (/^[wv][1-5]/.test(S.stap) || NACHT1.includes(S.stap) && S.nacht !== 2);
+  const vroeg = () => !!S.nieuwbegin && S.fase === 'spel' && (/^[wv][1-9]/.test(S.stap) || NACHT1.includes(S.stap) && S.nacht !== 2 || !!S.vrij && S.stap[0] === 'n');
   const daar = () => RANDEN.includes(S.oord) && !!S.randopen?.[S.oord] && vroeg();
 
   // ---- mag Gloop nu weg? Niet in de nacht, niet in de avond, en niet als er iets loopt waar hij bij hoort
@@ -40,8 +40,8 @@
   const aan = R.aan; R.aan = (id, van) => { const r = van === undefined ? aan(id) : aan(id, van); if (S.randopen && vroeg()) { weg(id); /* wie deze dagen in het dorp staat, staat niet ook hier */ if (RANDEN.includes(id)) for (let i = S.mensen.length; i--;) if (S.mensen[i].gebied === id && D.BUREN?.[S.mensen[i].id]) S.mensen.splice(i, 1); } return r; };
   const groet = m => { M.kijk(m, ik.x - m.x, ik.y - m.y); m.wacht = 2.5; m.route = null; M.klank.praat(m.id); M.roep(m, m.gegroet === S.dag ? 'Dag.' : M.groet() + '.', 2.4); m.gegroet = S.dag; return true; };
   // en wat er in het dorp aan de gang is, staat zolang stil en luistert niet naar E
-  for (const n of Object.keys(T)) { if (!/^[wv][1-5]/.test(n) || !T[n] || typeof T[n] !== 'object') continue; const o = T[n], oud = { ...o }, ver = () => daar() && !(n[1] >= '4' && S.oord === 'haven'); // vanaf dag 4 is er ook in de haven werk
-    o.spreek = m => ver() ? groet(m) : oud.spreek?.(m); o.tik = (...a) => daar() ? undefined : oud.tik?.(...a); o.kansen = (...a) => ver() ? undefined : oud.kansen?.(...a);
+  for (const n of Object.keys(T)) { if (!/^[wv][1-9]/.test(n) || !T[n] || typeof T[n] !== 'object') continue; const o = T[n], oud = { ...o }, ver = () => daar() && !(n[1] >= '4' && S.oord === 'haven'); // vanaf dag 4 is er ook in de haven werk
+    o.spreek = m => ver() ? groet(m) : oud.spreek?.(m); o.tik = (...a) => daar() && !oud.overal ? undefined : oud.tik?.(...a); o.kansen = (...a) => ver() ? undefined : oud.kansen?.(...a);
     for (const k of ['voor', 'knop', 'zwijgt']) if (oud[k]) o[k] = (...a) => ver() ? false : oud[k](...a); }
 
   // ---- de deuren: aankloppen kan, open gaan ze niet
@@ -49,8 +49,9 @@
   const DEUREN = ['joop', 'pakhuis', 'fenna', 'klas', 'wacht', 'toren'], deur = R.deur;
   R.deur = (id, ja) => ja === undefined && DEUREN.includes(id) && daar() ? false : ja === undefined ? deur(id) : deur(id, ja);
 
-  // ---- de pijl wijst terug naar het dorp. Ook als er niets op het bord staat: er is hier niets dat moet
-  const wijs = R.wijs; R.wijs = d => daar() ? [d[0], d[1], R.WEG[S.oord].daar.uit.slice(0, 2), d[3], d[4]] : wijs(d);
+  // ---- de pijl wijst terug naar het dorp. Ook als er niets op het bord staat: er is hier niets dat moet.
+  // Ligt het doel wel hier (de papieren zakken van dag 4), dan wijst hij daarnaartoe
+  const wijs = R.wijs; R.wijs = d => daar() && !(d[2] && d[2][2] === S.oord) ? [d[0], d[1], R.WEG[S.oord].daar.uit.slice(0, 2), d[3], d[4]] : wijs(d);
 
   // ---- de trap is nog heel. 21-trap.js tekent bij een open heuvel de scheve treden van na dag 16
   { const i = w.dingen.findIndex(d => d.naam === 'heuveltrap'), t = w.dingen[i], RECHT = [2, 3, 2, 2, 3, 2]; let heel = null;

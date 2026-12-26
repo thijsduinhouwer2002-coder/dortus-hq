@@ -5,6 +5,8 @@
   L.pad([bij('dot', 0, 2), bij('dot', 6, 16), bij('dot', 60, 18), [742, 572]]);
   L.pad([bij('otis', 0, 2), bij('otis', -4, 24), [992, 616]]);
   L.pad([bij('nell', 0, 2), bij('nell', 10, 14), [740, 198], [896, 194]]);
+  // naast de herberg moet je Mina op haar ton kunnen zien zitten: de grote boom daar werd een struik, op dezelfde plek zodat iedereen dezelfde weg blijft lopen
+  L.ruim(926, 840, 20, 10); L.ruim(912, 800, 10, 2); L.PLEK.minastruik = [938, 850]; L.zet('minastruik', T.struik(43, D.GROEN), { b: [12, 8], wieg: 1 });
   L.pad([[896, 940], [960, 918], bij('cora', -20, 16), bij('cora', 0, 4)]); L.pad([bij('cora', 0, 10), [1150, 850], [1196, 776], [1340, 748], [1484, 760]]);
   L.pad([bij('schuur', 0, 2), bij('schuur', -4, 30), [1404, 420], [1440, 458], [1486, 484]]);
   // ---- de huizen

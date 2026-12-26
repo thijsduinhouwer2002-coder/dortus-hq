@@ -59,9 +59,9 @@ D.GESPREK.vrij4 = {
     mina: 'I got old bread this morning. I traded it to a duck.'
   },
   // alleen met hand.truus
-  d5truus: [['truus', 'Morning.', [
+  d5truus: [['truus', 'Oh. Gloop.', [
     ['Did you like the little candle?', 1, 'What candle?', 'kaars.gezegd'], // eerst staat ze stil. Daarna kijkt ze naar de bakkerij
-    ['Good morning.', 1, 'There\'s work, if you want it.', 'kaars.stil']]]],
+    ['Hello, Tilda.', 1, 'There\'s work, if you want it.', 'kaars.stil']]]],
   d5nell: [['gloop', 'Could I have a flower? It\'s for someone\'s door.'], ['nell', 'Take this yellow one. She\'s a marigold, and she likes to travel.']],
   d5bloem: [['gloop', `My flower is in ${TR}'s window. She put it in a nail tin.`]],
   echo: [['gloop', 'I still hear it. "I\'d have work again."']], // één keer in nacht 4 en één keer in nacht 8, alleen met hand.truus

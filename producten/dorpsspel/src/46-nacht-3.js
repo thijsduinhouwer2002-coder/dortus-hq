@@ -4,10 +4,10 @@ D.sprong = D.sprong || {};
 (() => {
   const M = D.motor, { S, ik, hond, wie, w, G, P, praat, roep, naar, noteer, klank, kijk } = M, T = D.dagen, N = G.n3, L = D.LOS.n3;
   // zinnen die nog niet in 39-nacht-03.js staan
-  const EIGEN = { luik: ['Er zit een kattenluik in. Het is iets kleiner dan ik.'], psst: 'Psst. Hier. Bij het raam.', slaap: ['Naar je hol', 'Het is laat. En stil.'], hoed: 'De hoed, zoals ik hem het laatst zag' };
+  const EIGEN = { luik: ['Er zit een kattenluik in. Het is iets kleiner dan ik.'], psst: 'Psst. Hier. Bij het raam.', slaap: ['Naar je hol', 'Het is laat. En stil.'], hoed: 'De hoed, zoals ik hem het laatst zag', ...D.N3EIGEN };
   const STAP = { n3Strik: 1258, n3Hoed: 1262, n3Loop: 1410, n3Bonen: 1425, n3Slaap: 1500 };
-  for (const [st, u] of Object.entries(STAP)) { M.STAPPEN.push(st); M.UUR[st] = u; M.DAGVAN[st] = 5; M.NODIG[st] = 'kaat'; if (D.DOEL.n3[st]) D.DOEL[st] = D.DOEL.n3[st]; } M.NODIG.n3Strik = 'mina';
-  D.DOEL.n3Slaap = EIGEN.slaap; D.DOEL.n3Hand = ['Pak de hand van Kaat', 'Ze wacht op je. Loop naar haar toe.']; D.BOEK.n3bonen = D.BOEK.n3.bonen; // wie de helft van de bonen niet meer weet, krijgt de halve aanwijzing
+  for (const [st, u] of Object.entries(STAP)) { M.STAPPEN.push(st); M.UUR[st] = u; Object.defineProperty(M.DAGVAN, st, { enumerable: true, configurable: true, get: () => S.vrij ? 6 : 5 }); M.NODIG[st] = 'kaat'; if (D.DOEL.n3[st]) D.DOEL[st] = D.DOEL.n3[st]; } M.NODIG.n3Strik = 'mina';
+  D.DOEL.n3Slaap = EIGEN.slaap; D.DOEL.n3Hand = D.DOEL.n3.n3Hand || ['Pak de hand van Kaat', 'Ze wacht op je. Loop naar haar toe.']; D.BOEK.n3bonen = D.BOEK.n3.bonen; // wie de helft van de bonen niet meer weet, krijgt de halve aanwijzing
   const STOEL = mis => mis >= 3 ? '"Haar stoel was leeg."  Mina, over Truus' : D.BOEK.n3.stoel; Object.defineProperty(D.BOEK, 'n3stoel', { configurable: true, enumerable: true, get: () => STOEL(D.S.keus?.bonen_mis) });
   const keus = () => S.keus = S.keus || {}, st3 = () => S.n3 = S.n3 || {}, ver = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
@@ -35,14 +35,14 @@ D.sprong = D.sprong || {};
     doel: d => d('n3Strik', [TON.x, TON.y - 52]), tik: () => { minaop(); wie.mina.hoed = wie.mina.eigen; },
     kansen: k => { k({ x: TON.x, y: TON.y + 4, beeld: 1 }, 42, 'praten', () => praat(N.strik.slice(0, -2), () => { wie.mina.hoed = null; ik.hoed = 'strik'; S.handschoen = 1; ik.bol = 1; klank.pak(); praat(N.strik.slice(-2), () => { M.hartje(wie.mina); naar('n3Hoed'); }); }), 30); k(LUIK, 26, 'bekijken', () => M.denk(EIGEN.luik), 4); } };
   // ---- 2. door het luik: de hoed onder de tafels
-  const onderdoor = () => { klank.plop?.(); klank.spuug(); S.zwart = 0; const h = st3(); h.tafels = h.tafels || {}; D.tafels.open({ onthoud: h.tafels, klaar: u => {
-    Object.assign(keus(), { hoed: u.hoed.slice(), n3ogen: u.ogen || 0, n3betrapt: u.betrapt ? 1 : 0 }); noteer('n3bonen', 1); S.sinds = 0; S.zwartF = buitenhand; S.zwart = .5; } }); };
+  const onderdoor = () => { klank.plop?.(); klank.spuug(); S.zwart = 0; const h = st3(); h.tafels = h.tafels || {}; D.tafels.open({ onthoud: h.tafels, kort: !!S.vrij, klaar: u => {
+    Object.assign(keus(), { hoed: u.hoed.slice(), n3ogen: u.ogen || 0, n3betrapt: u.betrapt ? 1 : 0 }); if (!S.vrij) noteer('n3bonen', 1); S.sinds = 0; S.zwartF = buitenhand; S.zwart = .5; } }); };
   T.n3Hoed = { doel: d => d('n3Hoed', [LUIK.x, LUIK.y - 44]), tik: () => { minaop(); bobbelwacht(); }, kansen: k => { k(LUIK, 34, 'door het luik', onderdoor, 40); k({ x: TON.x, y: TON.y + 4, beeld: 1 }, 34, 'praten', () => { klank.praat('mina'); roep(wie.mina, N.strik[5][1], 3); }, 4); } };
 
   // ---- 3. aan de hand
-  const DORPSTAPPEN = 44, ALLES = 112, VAART = 29, RAAM = { x: 538, y: 886, kamer: 'akkers' };
+  const DORPSTAPPEN = 53, ALLES = 112, VAART = 34, RAAM = { x: 417, y: 666, kamer: 'akkers' };
   // haar weg: over het pad, met ruimte voor jou ernaast. Nagelopen op 0, 8 en 14 pixels eronder.
-  const WEG = { dorp: [[902, 816], [1070, 818], [1078, 810], [1078, 676], [890, 661], [810, 656], [750, 666], [712, 792], [500, 792], [300, 796], [176, 802], [136, 828], [62, 834]], akkers: [[1558, 350], [1430, 350], [1220, 346], [1080, 348], [860, 352], [770, 362], [710, 490], [520, 518], [482, 562], [450, 610], [442, 800], [442, 876], [480, 888], [560, 884]] };
+  const WEG = { dorp: [[902, 816], [903, 895], [840, 915], [745, 920], [722, 860], [718, 805], [500, 800], [300, 797], [176, 802], [130, 828], [62, 838]], akkers: [[1130, 356], [980, 354], [800, 350], [620, 352], [480, 380], [400, 415], [345, 470], [322, 540], [322, 660], [352, 668], [440, 668]] };
   const vanaf = (r, x, y) => { let m = 1e9, b = 1; for (let i = 1; i < r.length; i++) { const [p, q] = r[i - 1], [s, t] = r[i], l = (s - p) ** 2 + (t - q) ** 2, u = Math.max(0, Math.min(1, ((x - p) * (s - p) + (y - q) * (t - q)) / l)), d = Math.hypot(p + (s - p) * u - x, q + (t - q) * u - y); if (d < m) { m = d; b = i; } } return r.slice(b); };
   const lang = (r, x, y) => { let l = 0; for (const q of r) { l += Math.hypot(q[0] - x, q[1] - y); [x, y] = q; } return l; };
   let W3 = null; // de wandeling zoals hij nu loopt; wat bewaard moet worden staat in S.n3
@@ -50,7 +50,7 @@ D.sprong = D.sprong || {};
     if (oord && h.n < DORPSTAPPEN) h.n = DORPSTAPPEN;
     // na het reizen, of als de stand van schijf komt: Kaat staat naast je
     const [x, y] = W3 && W3.oord === oord ? [m.x, m.y] : M.zoekVrij(ik.x + (oord ? -4 : 2), ik.y - 11); Object.assign(m, { x, y, kamer: oord || null, binnen: false, route: null, loopt: false });
-    const heel = oord || !D.naad?.aan() ? WEG[oord || 'dorp'] : [...WEG.dorp, [-16, 618]], r = vanaf(heel, x, y); m.mee = 1; // samen over de streep, zonder zwart beeld
+    const heel = oord || !D.naad?.aan() ? WEG[oord || 'dorp'] : [...WEG.dorp, [-16, 842]], r = vanaf(heel, x, y); m.mee = 1; // samen over de streep, zonder zwart beeld
     W3 = { oord: oord || null, r, tot: lang(heel, ...heel[0]), van: oord ? DORPSTAPPEN : 0, naar: oord ? ALLES : DORPSTAPPEN, hx: -1, hy: 0, vast: true, x: ik.x, y: ik.y, knijp: 0, stil: 0, reik: 0, fout: 0, voet: 0, t: 0 }; };
   { const oud = D.reis.aan; D.reis.aan = (id, van) => { oud(id, van); if (S.stap === 'n3Loop' && st3().begonnen) { W3 = null; been(id); } }; }
   const boontjes = () => [0, .16, .27, .45, .6].forEach((t, i) => setTimeout(() => { if (S.stap === 'n3Loop') window.Geluid?.speel?.('kies', { volume: .35, toon: .7 + i * .05 }); }, t * 1000));
@@ -101,8 +101,8 @@ D.sprong = D.sprong || {};
     if (ziel.t > 1.6 && ziel.t < 2.6) { m.loopt = false; m.r = 'onder'; return; } // ze kijkt een keer om
     let over = 44 * dt; while (over > 0 && ziel.r.length) { const [X, Y] = ziel.r[0], dx = X - m.x, dy = Y - m.y, l = Math.hypot(dx, dy); if (l <= over) { m.x = X; m.y = Y; over -= l; ziel.r.shift(); continue; } m.x += dx / l * over; m.y += dy / l * over; kijk(m, dx, dy); over = 0; } m.loopt = true; m.f += dt * 9;
     if (!h.psst && ver(m, RAAM) > 150) { h.psst = 1; klank.praat('mina'); roep(raamplek, EIGEN.psst, 4.5); } if (!ziel.r.length || ver(m, ik) > 420) { h.weg = 0; m.binnen = true; m.kamer = null; m.loopt = false; ziel = null; } };
-  const raamplek = { x: 537, y: 849, kamer: 'akkers' };
-  const betaal = () => { klank.pak(); D.tafels.open({ deel: 'bank', onthoud: st3().bank = st3().bank || {}, klaar: u => { Object.assign(keus(), { bonen: u.zwart, bonen_per: u.bonen, kaat_boon: u.kaat_boon }); keus().bonen_mis = u.mis; noteer('n3stoel', 1); S.zwartF = () => { S.ballon = []; ik.hoed = null; S.handschoen = 0; wie.mina.hoed = wie.mina.eigen; naar('n3Slaap'); M.meld(D.MELD.boek, 2.5); }; S.zwart = .5; } }); };
+  const raamplek = { x: 417, y: 634, kamer: 'akkers' };
+  const betaal = () => { klank.pak(); D.tafels.open({ deel: 'bank', onthoud: st3().bank = st3().bank || {}, klaar: u => { Object.assign(keus(), { bonen: u.zwart, bonen_per: u.bonen, kaat_boon: u.kaat_boon }); keus().bonen_mis = u.mis; if (!S.vrij) noteer('n3stoel', 1); S.zwartF = () => { S.ballon = []; ik.hoed = null; S.handschoen = 0; wie.mina.hoed = wie.mina.eigen; if (S.vrij) return D.vrij6.nachtklaar(); naar('n3Slaap'); M.meld(D.MELD.boek, 2.5); }; S.zwart = .5; } }); };
   T.n3Bonen = { overal: true, doel: d => d('n3Bonen', st3().psst || !st3().weg ? [RAAM.x, RAAM.y - 40, 'akkers'] : null), tik: dt => { kaatweg(dt); wie.mina.binnen = true; if (S.oord === 'akkers' && !st3().weg && !st3().psst) st3().psst = 1; }, kansen: k => { if (S.kamer === 'akkers' && (st3().psst || !st3().weg)) k(RAAM, 34, 'bij het raam', betaal, 60); } };
 
   // ---- 5. alleen naar je hol
@@ -129,6 +129,9 @@ D.sprong = D.sprong || {};
         if (S.stap === 'n3Bonen') { g.globalAlpha = .9; g.fillStyle = '#4a2038'; g.fillRect(x - 3, y - 2, 7, 6); g.fillRect(x - 2, y - 3, 5, 1); g.fillRect(x - 5, y, 2, 5); g.fillRect(x + 4, y, 2, 5); g.fillRect(x - 3, y + 4, 7, 2); }
         g.globalCompositeOperation = 'lighter'; g.fillStyle = '#ffb060'; for (const [r, a] of [[34, .05], [24, .07], [14, .09]]) { g.globalAlpha = a * f; g.beginPath(); g.ellipse(x, y + 3, r, r * .8, 0, 0, 7); g.fill(); } g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; } };
     const boek = A.boekje; A.boekje = l => { boek(l); const b = S.keus?.hoed; if (!S.boek.n3bonen || !b) return; const li = document.createElement('li'), c = D.tafels.hoedbeeld(b, 1); li.className = 'handen'; c.style.width = `calc(var(--p)*${c.width >> 1})`; const s = document.createElement('span'); s.append(c, EIGEN.hoed); li.append(s); l.append(li); }; }
+
+  // ---- in het vrije dorp begint de nacht gewoon waar je staat: achter de herberg, met Mina op de ton
+  D.nacht3 = { TON, LUIK, minaop, begin: () => { Object.assign(S, { n3: {}, handschoen: 0, ballon: [], fx: [], zit: 0 }); W3 = ziel = null; for (const q of ['hoed', 'bonen', 'bonen_per', 'bonen_mis', 'kaat_boon', 'knijp', 'n3ogen', 'n3betrapt']) delete keus()[q]; ik.hoed = null; S.mensen.forEach(m => { if (!m.gebied) Object.assign(m, { binnen: true, kamer: null, route: null, loopt: false, hoed: m.eigen }); D.zet?.(m.id, null); }); S.tijd = Math.max(S.tijd, 1258); D.reis.open('akkers', false); naar('n3Strik'); minaop(); }, op: () => { S.n3 = null; S.handschoen = 0; ik.hoed = null; W3 = ziel = null; } };
 
   // ---- begin: alles goed, waar je ook vandaan komt
   D.sprong.n3 = () => {

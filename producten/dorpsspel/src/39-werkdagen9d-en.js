@@ -36,7 +36,7 @@ D.GESPREK.vrij5 = {
   bolvraag: [['gloop', 'What was in the jars?'], ['bol', 'You read it? Oh no. Well, they had lids. That\'s all I can say.']], // hooguit één keer
   fenna: [['gloop', 'Can I borrow a bell? It\'s for a trap.'], ['fenna', 'There\'s one on the ferry. Catch my rope three times, and you can have the bell till tomorrow.']],
   fennamis: 'That\'s okay. The river caught it.', // ballon
-  fennaklaar: [['fenna', 'Three for three. Hang it low, by the way. People always look up.']],
+  fennaklaar: [['fenna', 'That\'s three. Hang it low, by the way. People always look up.']],
 
   // ---- DE AVOND
   kist: [['gloop', 'An empty crate. I fit, if I don\'t breathe out.']],
@@ -46,10 +46,10 @@ D.GESPREK.vrij5 = {
   lampweg: [['gloop', 'The lamp is leaving. Where is it going?']],
 
   // ---- VOLGEN. Ballonnen van Dot als ze je ziet, en als je ver achter bent
-  volg: ['Just a puddle.', 'Just a bucket.', 'Just the wind. With eyes.'],
+  volg: ['Is somebody there?', 'Just a puddle.', 'Just a bucket.', 'Just the wind. With eyes.'],
   volgtel: ['Forty-one. Forty-two.', 'Sixty. Good. Sixty.'], // ze telt haar stappen
   volgpaal: ['Six posts. Seven.', 'Eight. All there.'], // alleen van dichtbij, op de kade: ze telt de meerpalen, fluisterend
-  volgkwijt: [['gloop', 'The lamp went the other way.']],
+  volgkwijt: [['gloop', 'It saw me. I have to stay a puddle until the lamp walks on.']],
   // ---- HET RAAM
   raam: [['gloop', `It's ${DO}.`]],
   raamkoppen: [['gloop', 'Two cups.'], ['gloop', 'No. One.']], // na het terugzetten

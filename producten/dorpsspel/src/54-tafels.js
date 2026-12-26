@@ -7,9 +7,10 @@ D.TAFELS = {
   naam: { truus: 'IJzeren neuzen', bol: 'Klompen', joop: 'Waterlaarzen', sjaan: 'Natte sloffen', kaat: 'Nette laarzen', prul: 'Prul', fenna: 'Touw om de enkel', gloop: 'Gloop', mina: 'Mina' },
   bank: ['truus', 'bol', 'kaat', 'joop', 'fenna', 'sjaan'], kort: { truus: 'Truus', bol: 'Bol', kaat: 'mama', joop: 'Joop', fenna: 'touw', sjaan: 'Sjaan' },
   begin: 'Negen uur.', opnieuw: 'De hoed staat er nog.',
-  tip: { hoed: 'Duw de hoed onder de hand. Hou E vast: dan ben je plat en kun je eronderdoor.', vloer: 'Er rolt een boon. Kruip erheen, dan heb je hem.', buik: 'Je hebt de boon in je buik. Q: in de hoed.', ver: 'Te ver. Eerst dichter bij de hoed.', voet: 'Daar komt een voet. Hou E vast om plat te blijven, of ga opzij.', wagen: 'Kruip onder het wagentje.', rem: 'Staan haar sloffen stil? Hou dan E vast om te remmen.', bank: 'Pijltjes: welke schoen. W is wit, Z is zwart.' },
+  tip: { hoed: 'Duw de hoed onder de hand. Hou E vast: dan ben je plat en kun je eronderdoor.', vloer: 'Er rolt een boon. Kruip erheen, dan heb je hem.', buik: 'Je hebt de boon in je buik. Q: in de hoed.', ver: 'Te ver. Eerst dichter bij de hoed.', voet: 'Daar komt een voet. Hou E vast om plat te blijven, of ga opzij.', wagen: 'Kruip onder het wagentje.', volg: 'Kruip achter de hoed aan.', rem: 'Staan haar sloffen stil? Hou dan E vast om te remmen.', bank: 'Pijltjes: welke schoen. W is wit, Z is zwart.' },
   knop: { e: 'Vasthouden: plat', rem: 'Vasthouden: remmen', q: 'Spugen', verder: 'Verder' }, bankknop: { wit: 'Wit', zwart: 'Zwart', klaar: 'Zo was het' }, dit: 'Enter'
 };
+if (D.TAFELS_EN) for (const k in D.TAFELS_EN) D.TAFELS[k] = typeof D.TAFELS_EN[k] === 'string' ? D.TAFELS_EN[k] : { ...D.TAFELS[k], ...D.TAFELS_EN[k] };
 (() => {
   const L = D.TAFELS, Z = D.SCHOEN, ZIN = D.GESPREK.n3, LOS = D.LOS.n3, W = 640, H = 360, R = D.hash, N = D.noise, hex = D.kleur, mix = D.mix, P = Math.PI, klem = (v, a, b) => Math.max(a, Math.min(b, v)), glad = t => (t = klem(t, 0, 1), t * t * (3 - 2 * t)), INKT = '#1c0d22', rnd = Math.round;
   const ZOOM = 100, VLOER = 262, HORIZON = 214, GY = 322;
@@ -138,7 +139,7 @@ D.TAFELS = {
     const op = ZIN.opening; s.ga = 330; for (const [id, t] of op) { if (id === 'prul') s.kijk = 1; yield* zegt(id, t); if (id !== 'prul') s.kijk = 1; }
     s.kijk = 0; yield* hoedkomt(); s.camnaar = 330; s.min = 66; s.max = 594; s.ga = null; s.naam = 'haard'; yield* wacht(.5); tip('hoed', 9);
     for (const id of L.handen.haard) yield* hand(id);
-    yield* rit(); s.naam = 'raam'; for (const id of L.handen.raam) yield* hand(id);
+    yield* (opt.kort ? schuif() : rit()); s.naam = 'raam'; for (const id of L.handen.raam) yield* hand(id);
     yield* uitslag(); }
   const doe_klok = () => { s.klok = 9; s.klokT = 0; };
   function* hoedkomt() { const h = s.hoed; Object.assign(h, { x: 640, v: -430 }); fx('sleep', .5); fx('voetstaphout', .5); while (Math.abs(h.v) > 14) yield; }
@@ -151,7 +152,7 @@ D.TAFELS = {
     joop: { max: 13, pad: t => HX('joop', 60) + 215 * tussen(t, .5, 1.7) - 118 * tussen(t, 2.3, 3.5), voet: 1 },
     fenna: { max: 15, pad: t => HX('fenna', -150) + 300 * tussen(t, .7, 2.5) - 300 * tussen(t, 3, 4.8) + 208 * tussen(t, 5.3, 6.9), voet: 1 } };
   function* hand(id) { s.beurt = id; if (id === 'sjaan') return yield* schenken(); if (id === 'kaat') return yield* kaat(); const q = PAD[id], h = s.hand = { id, t: 0, x: q.pad(0), op: 0, st: 'dicht', wit: L.boon[id], laag: 0 }; s.boon = null; let raak = 0; fx('stoel', .4); s.voetT = q.voet ? 4.4 : 1e9;
-    while (h.t < q.max) { const dt = yield; h.t += dt; h.op = Math.min(1, h.op + dt * 1.6); const x = q.pad(h.t), v = Math.abs(x - h.x) / dt; h.kneed = q.kneed && h.t < q.kneed ? 1 : 0; h.x = x; const goed = v < 30 && !h.kneed && h.op >= 1 && Math.abs(h.x - s.hoed.x) < 28 && Math.abs(s.hoed.v) < 90; raak = goed ? raak + dt : 0; h.laag += ((goed ? 1 : 0) - h.laag) * Math.min(1, dt * 7); if (raak > .6) break; }
+    while (h.t < q.max) { const dt = yield; h.t += dt * (opt.kort ? 1.4 : 1); h.op = Math.min(1, h.op + dt * 1.6); const x = q.pad(h.t), v = Math.abs(x - h.x) / dt; h.kneed = q.kneed && h.t < q.kneed ? 1 : 0; h.x = x; const goed = v < 30 && !h.kneed && h.op >= 1 && Math.abs(h.x - s.hoed.x) < 28 && Math.abs(s.hoed.v) < 90; raak = goed ? raak + dt : 0; h.laag += ((goed ? 1 : 0) - h.laag) * Math.min(1, dt * 7); if (raak > .6) break; }
     yield* laatlos(h); yield* wacht(.55); h.weg = 1; while (h.op > 0) { h.op -= (yield) * 1.7; } s.hand = null; s.voetT = 1e9; yield* wacht(.5); }
   function* laatlos(h) { h.st = 'open'; h.los = 1; s.boon = { id: h.id, wit: h.wit, waar: 'valt', x: h.x, y: 236 + h.laag * 6, vy: 0, vx: 0, t: 0 }; fx('kies', .4, { toon: .9 }); yield* totinhoed(); }
   function* totinhoed() { let t = 0; while (s.boon && s.boon.waar !== 'hoed') { const dt = yield; t += dt; if (s.boon?.waar === 'vloer') leer('vloer', 6); if (s.boon?.waar === 'buik') leer('buik', 7); if (t > 14) { t = 0; tip(s.boon.waar === 'buik' ? 'buik' : 'vloer', 5); } } s.boon = null; }
@@ -169,8 +170,13 @@ D.TAFELS = {
     yield* wacht(.7); h.st = 'dicht'; h.los = 1; yield* wacht(.6); while (h.op > 0) h.op -= (yield) * 1.1; s.gezien_kaat = 1; yield* wacht(1.9);
     Object.assign(h, { st: 'knijp', los: 0, wit: 1, x: x0, dy: 0, op: 0 }); while (h.op < 1) h.op = Math.min(1, h.op + (yield) * .9); yield* wacht(1); s.stilstaan = 0; s.plat = 0; yield* laatlos(h); yield* wacht(1.6); while (h.op > 0) h.op -= (yield) * 1.1; s.hand = null; s.donker = 0; s.zacht = 0; yield* wacht(1.4); s.stil = 0; stilte(0); }
   // Sjaan schenkt boven door. Eerst druppelt er melk, en daar valt even later ook de boon.
-  function* schenken() { s.voetT = 3.6; yield* zegt('sjaan', LOS.schenk); const pl = [96, -120, 20, -76].map(d => TAFEL.raam.x + d), h = s.druppel = { x: pl[0], l: [], t: 0 }; let t = 0, dr = 0; while (t < 8.2) { const dt = yield; t += dt; h.x = t < 6 ? pl[Math.min(3, t / 1.7 | 0)] : pl[3]; if ((dr -= dt) <= 0) { dr = .34; h.l.push({ x: h.x + (R(t * 99, 1) - .5) * 10, y: 104, v: 40 }); fx('kies', .12, { toon: 1.6 }); } for (const q of h.l) { q.v += 520 * dt; q.y = Math.min(300, q.y + q.v * dt); if (q.y >= 300) q.t = (q.t || 0) + dt; } h.l = h.l.filter(q => !(q.t > 5)); if (t > 6.4 && t < 6.5) s.schok = .12; }
+  function* schenken() { s.voetT = 3.6; yield* zegt('sjaan', LOS.schenk); const pl = [96, -120, 20, -76].map(d => TAFEL.raam.x + d), h = s.druppel = { x: pl[0], l: [], t: 0 }; let t = 0, dr = 0; while (t < 8.2) { const dt = yield; t += dt * (opt.kort ? 1.6 : 1); h.x = t < 6 ? pl[Math.min(3, t / 1.7 | 0)] : pl[3]; if ((dr -= dt) <= 0) { dr = .34; h.l.push({ x: h.x + (R(t * 99, 1) - .5) * 10, y: 104, v: 40 }); fx('kies', .12, { toon: 1.6 }); } for (const q of h.l) { q.v += 520 * dt; q.y = Math.min(300, q.y + q.v * dt); if (q.y >= 300) q.t = (q.t || 0) + dt; } h.l = h.l.filter(q => !(q.t > 5)); if (t > 6.4 && t < 6.5) s.schok = .12; }
     s.boon = { id: 'sjaan', wit: 0, waar: 'valt', x: h.x, y: 108, vy: 0, vx: 0, t: 0 }; fx('kies', .4); yield* totinhoed(); s.druppel.t = 1; s.voetT = 1e9; yield* wacht(.5); }
+
+  // ---- de korte weg: iemand geeft de hoed een zet, en hij glijdt onder de kleden door naar de andere tafel. Jij erachteraan
+  function* schuif() { const h = s.hoed, x0 = h.x, EIND = 1590; s.naam = 'schuif'; s.hoedvast = 1; s.max = 1892; s.voetT = 1e9; fx('sleep', .5); fx('voetstaphout', .5); tip('volg', 7); let t = 0, sl = 0;
+    const volg = () => { s.camnaar = klem(s.x + 90, 330, 1680); }; while (t < 5) { const dt = yield; t += dt; h.x = x0 + (EIND - x0) * (1 - (1 - t / 5) ** 1.6 || 0); if ((sl -= dt) <= 0 && t < 4) { sl = .5; fx('sleep', .18); } volg(); }
+    h.x = EIND; h.v = 0; t = 0; while (s.x < 1470) { t += yield; volg(); if (t > 6) { t = 0; tip('volg', 5); } } s.min = 1444; s.hoedvast = 0; s.camnaar = 1680; yield* wacht(.6); }
 
   // ---- het wagentje: Sjaan duwt, jij hangt eronder en bent de rem
   function* rit() { s.naam = 'wagen'; const w = s.wagen = { x: 1000, v: 0, rol: 0 }, l = s.loper = { id: 'sjaan', x: 880, naar: 880, f: 0, kant: -1, v: 0 }; s.mens.sjaan.weg = 1; s.camnaar = 500; s.max = 760; s.hoedvrij = 0; fx('sleep', .3); fx('voetstaphout', .6);
@@ -200,7 +206,7 @@ D.TAFELS = {
   function* bankverloop() { const b = s.bankstand; yield* wacht(.9); yield* bankzegt(ZIN.betalen); b.deel = 'leg'; b.t = 0; tip('bank', 9); while (!b.klaar) yield; b.deel = 'af'; fx('stempel', .7); yield* wacht(.6); const n = L.bank.filter(id => b.bonen[id] === 0).length; b.zwart = n;
     yield* bankzegt(n === 0 ? ZIN.bonen.nul : n === 1 ? ZIN.bonen.een : ZIN.bonen.meer); const mis = L.bank.filter(id => b.bonen[id] !== L.boon[id]).length; b.mis = mis;
     // je legde bij Kaat net zwart neer en zegt dan wit: dat ziet Mina. En wie er drie of meer fout heeft, krijgt de halve ruil
-    yield* bankzegt(b.bonen.kaat === 0 ? ZIN.mama.map(r => !r[2] ? r : [r[0], r[1], r[2].map(q => q[0] === 'Wit.' ? [q[0], q[1], 'Wit? Je legde daarnet een zwarte bij haar neer.', q[3]] : q)]) : ZIN.mama); yield* wacht(.5); yield* bankzegt(mis >= 3 ? ZIN.ruil.filter(r => !/glas/.test(r[1])) : ZIN.ruil); b.blik = 2; yield* wacht(.7); s.strikvlucht = .001; fx('hoedaf', .6); while (s.strikvlucht < 1) { s.strikvlucht = Math.min(1, s.strikvlucht + (yield) * 1.3); } s.strik = 0; yield* wacht(1.1);
+    yield* bankzegt(b.bonen.kaat === 0 ? ZIN.mama.map(r => !r[2] ? r : [r[0], r[1], r[2].map(q => q[3] === 'wit' ? [q[0], q[1], ZIN.mamawit || 'Wit? Je legde daarnet een zwarte bij haar neer.', q[3]] : q)]) : ZIN.mama); yield* wacht(.5); yield* bankzegt(mis >= 3 ? ZIN.ruil.filter(r => !/glas|glass/.test(r[1])) : ZIN.ruil); b.blik = 2; yield* wacht(.7); s.strikvlucht = .001; fx('hoedaf', .6); while (s.strikvlucht < 1) { s.strikvlucht = Math.min(1, s.strikvlucht + (yield) * 1.3); } s.strik = 0; yield* wacht(1.1);
     let t = 0; while (t < .8) { t += yield; s.zwart = Math.min(1, t / .8); } const u = { bonen: { ...b.bonen }, zwart: n, mis: b.mis, kaat_boon: b.kaat }; dicht(); opt.klaar?.(u); }
   const legboon = (i, wit) => { const b = s.bankstand; if (b.deel !== 'leg' || b.t < .4) return; b.bonen[L.bank[i]] = wit; b.vak = i; b.val = { i, t: 0 }; fx('kies', .8, { toon: wit ? 1.2 : .8 }); }, allegelegd = () => L.bank.every(id => s.bankstand.bonen[id] !== undefined), volgendvak = () => { const b = s.bankstand, l = L.bank.map((id, i) => i).filter(i => b.bonen[L.bank[i]] === undefined); if (l.length) b.vak = l.find(i => i > b.vak) ?? l[0]; }, bankklaar = () => { const b = s.bankstand; if (b.deel !== 'leg' || b.t < .6) return; if (!allegelegd()) return nee(); b.klaar = 1; };
   const bankkies = i => { const b = s.bankstand; if (b.deel !== 'keus' || b.t < .6 || !b.keuzes[i]) return; b.kies = i; klank('kies'); };
