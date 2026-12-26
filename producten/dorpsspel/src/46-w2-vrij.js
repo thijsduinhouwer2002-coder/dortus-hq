@@ -172,6 +172,6 @@
   const wakkerin = (dag, stap) => { D.hoorstil?.(); S.vrij.wijs = null; blik = ligt = null; H.herstel(); H.donkerom(false); Object.assign(S, { dag, vdag: dag, nacht: 0, zit: 0, holbed: 0, argwaan: 0, straks: null, ballon: [], fx: [], cam: null, zwart: .49, zwartF: null }); Object.assign(ik, { hoed: null, weg: false });
     let n = 0; const hok = w.hok; for (const d of S.los) if (d.id === 'kip' && !d.kamer) { d.x = hok[0] + 22 + n % 3 * 22; d.y = hok[1] + 44 + (n / 3 | 0) * 16; Object.assign(d, { dak: 0, bij: null, vl: 0, doelX: d.x, doelY: d.y, bx: d.x, by: d.y }); n++; }
     M.kamerIn('hol'); Object.assign(ik, { x: 404, y: 214, r: 'onder', links: false }); S.drempel = null; naar(stap); S.tijd = 440; plaats(); };
-  D.sprong.v2 = () => { if (!S.vrij) { D.sprong.w1vrij(); for (const id of W.WIE) W.r()[id] = 3; } delete S.vrij.twee; delete S.vrij.drie; delete S.vrij.vier; delete S.vrij.vijf; delete S.vrij.zes; delete S.vrij.zeven; delete S.vrij.acht; delete S.vrij.negen; delete S.vrij.tien; delete S.vrij.elf; delete S.vrij.twaalf; delete S.vrij.dertien; wakkerin(2, 'v2ochtend'); nu(); };
+  D.sprong.v2 = () => { if (!S.vrij) { D.sprong.w1vrij(); for (const id of W.WIE) W.r()[id] = 3; } delete S.vrij.twee; delete S.vrij.drie; delete S.vrij.vier; delete S.vrij.vijf; delete S.vrij.zes; delete S.vrij.zeven; delete S.vrij.acht; delete S.vrij.negen; delete S.vrij.tien; delete S.vrij.elf; delete S.vrij.twaalf; delete S.vrij.dertien; D.wislater?.(); wakkerin(2, 'v2ochtend'); nu(); };
   D.vrij2.wakkerin = wakkerin;
 })();
