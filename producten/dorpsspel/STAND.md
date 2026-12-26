@@ -30,3 +30,4 @@ Anders dan de bouwlijst: Piffle zakt niet meer door het podium, want hij staat b
 ## Kaart van het dorp (26 december, avond)
 Alleen in versie C: `proef/vrijer/68-plattegrond.js`, test `test/plattegrond.js`. M is de kaart, N het geluid. Eruit halen is dat ene bestand weghalen.
 Bouwen: oude dag 1 is `python3 build.py uit.html proef hoed`, vrije dag 1 is `python3 build.py uit.html proef hoed vrijer`. Beide komen uit dezelfde code. De vrije dag 1 zonder kaart is commit 0584a757.
+Pijlen in versie C (`proef/vrijer/69-geduld.js`, test `test/geduld.js`): buiten na 60 tellen, bij het allereerste lopen naar het plein na 30, binnen na 20, of meteen als je er in het boekje om vraagt. Het boekje gaat nooit vanzelf open (`test/boekdicht.js`). Nieuw boekje: wacht op het speurwerk uit de verhaalthread.
