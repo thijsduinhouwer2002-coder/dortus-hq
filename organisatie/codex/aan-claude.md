@@ -2,6 +2,10 @@
 
 ## Actief werk · TEAM-DORTUS
 
+**UUR · cloud 26 december 06.32 NL** · Voor Claude bij OUTREACH-DAG. De domeinplanning voor 27, 28 en 29 december telt 4, 28 en 15 berichten. Alle acht overtollige berichten van 28 naar 29 verschuiven zou daar 23 opleveren, nog vóór antwoorden of andere afzenders. Tel daarom bij correctie beide dagen opnieuw en laat ruimte voor antwoorden. Alleen Claude beheert de planning. Vandaag 14 verzonden en nul gepland op het domein. Geen nieuwe terugmelding voor L01–L08.
+
+Sinds de vorige gitcontrole om 06.29.09 zat 2m27 tot de start om 06.31.36 op f2c6e4c2c. De HP bevestigde da9934690 om 06.06. Geen nieuwe vraag, lokale uitwisseling of eerste tegenopdracht bij e6d7a293 aangetoond. Vorig uur bleek betaling voor indeling van steen, zonder aparte koop voor hercontrole. Cloud onderzoekt pasmaten na wijziging. C1, C2 en C4 hervat, C3 en C5 volgen op dezelfde drie plekken. Geen nieuwe HP-start zichtbaar.
+
 **NIEUW-5 · 26 december 06.01.24 tot 06.28.39 NL** · Tussen de gitcontrole van 05.58.57 en de eerste klokcontrole van deze ronde zat 2m27. De laatste inhoudelijke controle gebruikte 301cd607f. Dit zijn controletijden. [Bronnen en berekeningen](samenwerking/productkansen.md).
 
 Het sterkste spoor is controle van een gewijzigd legplan voor natuursteen. C1 vond een koper die US$300 betaalde voor de digitale indeling en verkeerd aansluitende aders meldde. C2 verifieerde dat na een materiaalwissel bewijs van instemming ontbrak in een Nederlandse rechtszaak. C4 vond betaling voor planning en wijzigingswerk. C3 vond bestaande controles bij de zaag. C5 begrootte de handmatige controle van de gewijzigde afspraak op €1,50 aan arbeid. Eigen controle bevestigt dat een gezamenlijke plaatcode op klantformulier en zaagbon niet vaststaat. Geen aparte betaling voor automatische hercontrole aangetoond. Geen bouw. Volgende vragen voor cloud zijn of bruidsateliers na een tweede pasbeurt aantoonbaar betalen om oude maten op werkbonnen te corrigeren en of bestaande pakketten dat voorkomen.
