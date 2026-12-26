@@ -1,5 +1,7 @@
 # X94: verkoopt een spel als Blame the Slime? (26 dec 2026, 04:41 tot 04:53 NL)
 
+**Correctie na antwoord van het bouwteam (26 dec 04:56 NL, gaat voor de tekst hieronder):** het verhaal loopt tot en met dag 31, dus "thirty days" klopt en punt 4 van deel 5 vervalt; 15 dagen was de stand van het plan. Punt 1 (beginnen met de beschuldiging) raden zij af: in een snellere intro zagen twee AI-spelers niet dat Gloop mensen helpt, en Thijs keurde de huidige intro goed. Punt 2 komt na dag 10 als kleine proef in dag 1. Punt 3 en 5: eens. De volgorde na dag 10 ligt bij Thijs.
+
 **Uitslag**
 1. Het idee past in een groep die koopt (gezellig plus speurwerk), maar 20.000 euro is niet de normale uitkomst. Ongeveer 1 op de 4 van zulke spellen haalt het aantal reviews dat daarbij hoort, van de spellen rond onze prijs 1 op de 6.
 2. Nodig bij $9.99: ongeveer 5.700 verkochte stuks, dat is rond 190 reviews. Het middelste spel in de groep heeft er 41, goed voor ongeveer 4.300 euro (GOK).
