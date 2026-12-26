@@ -119,7 +119,7 @@
   const kieswie = dan => { ligt = { i: -1, t: 0, dan }; ik.loopt = false; for (const k of 'wasd') dispatchEvent(new KeyboardEvent('keyup', { key: k })); steen.hidden = false; toonsteen(); };
   let boekdicht = 0; /* dezelfde B doet ook het boekje open: meteen weer dicht */ const steendicht = () => { ligt = null; steen.hidden = true; };
   const leg = () => { const id = LEG[ligt.i], dan = ligt.dan; if (!id) return; const l = D.speur.nu().stenen ||= {}, vorig = l[M.vdag() - 1]; l[M.vdag()] = id; steendicht(); klank.feit?.(); if (vorig && vorig !== id && ST.anders[vorig]) { roep(ik, ST.anders[vorig], 2.4); return M.straks(2, dan); } dan(); };
-  { const oud = D.hol.slaap; D.hol.slaap = () => { if (ligt) return; if (!/^v[2-9]avond$/.test(S.stap) || !S.vrij || D.speur.nu().stenen?.[M.vdag()]) return oud(); kieswie(oud); }; }
+  { const oud = D.hol.slaap; D.hol.slaap = () => { if (ligt) return; if (!/^v([2-9]|\d\d)avond$/.test(S.stap) || !S.vrij || D.speur.nu().stenen?.[M.vdag()]) return oud(); kieswie(oud); }; }
   addEventListener('keydown', e => { if (!ligt || S.fase !== 'spel') return; const k = e.key.toLowerCase(); if (e.ctrlKey || e.metaKey || e.altKey || k === 'm') return; e.preventDefault(); e.stopImmediatePropagation(); if (e.repeat || ligt.t < .4) return; const op = { a: -1, arrowleft: -1, d: 1, arrowright: 1 }[k];
     if (op) { ligt.i = ligt.i < 0 ? op > 0 ? 0 : LEG.length - 1 : (ligt.i + op + LEG.length) % LEG.length; klank.kies?.(); toonsteen(); } else if (k === 'b' || k === 'escape') { steendicht(); boekdicht = 2; } else if (k === 'e' || k === 'enter' || k === ' ') leg(); }, true);
   { const oud = D.stap; D.stap = dt => { if (boekdicht) { boekdicht--; $('boek').hidden = true; } if (!ligt) return oud(dt); S.t += dt; ligt.t += dt; }; }
@@ -172,6 +172,6 @@
   const wakkerin = (dag, stap) => { S.vrij.wijs = null; blik = ligt = null; H.herstel(); H.donkerom(false); Object.assign(S, { dag, vdag: dag, nacht: 0, zit: 0, holbed: 0, argwaan: 0, straks: null, ballon: [], fx: [], cam: null, zwart: .49, zwartF: null }); Object.assign(ik, { hoed: null, weg: false });
     let n = 0; const hok = w.hok; for (const d of S.los) if (d.id === 'kip' && !d.kamer) { d.x = hok[0] + 22 + n % 3 * 22; d.y = hok[1] + 44 + (n / 3 | 0) * 16; Object.assign(d, { dak: 0, bij: null, vl: 0, doelX: d.x, doelY: d.y, bx: d.x, by: d.y }); n++; }
     M.kamerIn('hol'); Object.assign(ik, { x: 404, y: 214, r: 'onder', links: false }); S.drempel = null; naar(stap); S.tijd = 440; plaats(); };
-  D.sprong.v2 = () => { if (!S.vrij) { D.sprong.w1vrij(); for (const id of W.WIE) W.r()[id] = 3; } delete S.vrij.twee; delete S.vrij.drie; delete S.vrij.vier; delete S.vrij.vijf; delete S.vrij.zes; wakkerin(2, 'v2ochtend'); nu(); };
+  D.sprong.v2 = () => { if (!S.vrij) { D.sprong.w1vrij(); for (const id of W.WIE) W.r()[id] = 3; } delete S.vrij.twee; delete S.vrij.drie; delete S.vrij.vier; delete S.vrij.vijf; delete S.vrij.zes; delete S.vrij.zeven; wakkerin(2, 'v2ochtend'); nu(); };
   D.vrij2.wakkerin = wakkerin;
 })();

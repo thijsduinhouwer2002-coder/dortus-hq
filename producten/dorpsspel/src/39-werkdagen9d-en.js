@@ -87,7 +87,7 @@ D.VAL = {
   zet: {
     meel: { deur: 'Flour by the door. Anyone who comes in will leave footprints.', water: 'Flour by the water. Nice and smooth.', raam: 'Flour under the window. There\'s some cat hair here.' },
     bel: { deur: 'A string across the door, with a bell on it.', water: 'A string by the water, with a bell on it.', raam: 'A string under the window, with a bell on it.' },
-    kist: 'One crate, turned backward. And a chalk line next to it.',
+    kist: 'One crate, turned backward. And a chalk line next to it.', kistkaal: 'One crate, turned backward.',
     geen: 'No trap. Just me, in a crate.' },
   zie: {
     meel: { deur: 'Footprints. Small, neat ones.', water: 'Nobody stepped in it. Except a cat.', raam: 'Paw prints.' },

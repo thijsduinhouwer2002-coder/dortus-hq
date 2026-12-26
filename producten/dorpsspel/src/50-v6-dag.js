@@ -22,12 +22,14 @@
   for (const [id, z] of Object.entries({ ada: 'A sheep counted me this morning. It got to one.', wim: 'I hear there\'s nothing tonight. I wasn\'t invited.', vera: ' ' })) if (z.trim()) D.BUREN[id].zegt[6] = z;
   const vers = {}, zetbuur = (id, [x, y, r, li], kamer) => { const m = buur(id); if (vers[id] !== S.stap + kamer + !!ze()?.zag.smoezen) { vers[id] = S.stap + kamer + !!ze()?.zag.smoezen; Object.assign(m, { x, y, r, links: !!li, loopt: false, route: null }); } m.kamer = kamer; return m; };
   const thuis = id => { if (NAAST[id]) return NAAST[id]; const b = D.BUREN[id]; return b.ronde ? [...b.ronde[0], 'onder', 0] : [b.x, b.y, b.r || 'onder', b.links]; };
+  const HANKDORP = [168, 806, 'onder', 0];
   let hk = null; // Hank met zijn kruiwagen op de akkers
   let weglopers = null; // Joe en Fenna lopen na hun smoes naar de haven
   { const oud = D.buren.nu; D.buren.nu = () => { if (!dag6() || S.fase !== 'spel') return oud(); if (S.stap === 'v6avond') return []; const n = nu();
-      if (S.kamer === 'haven') return [zetbuur('hank', V5.plek.HANKB, 'haven'), ...(n.zag.smoezen ? [zetbuur('fenna', HAVEN.fenna, 'haven'), zetbuur('joop', HAVEN.joop, 'haven')] : [])];
+      if (S.kamer === 'haven') return [...(n.hankdorp ? [] : [zetbuur('hank', V5.plek.HANKB, 'haven')]), ...(n.zag.smoezen ? [zetbuur('fenna', HAVEN.fenna, 'haven'), zetbuur('joop', HAVEN.joop, 'haven')] : [])];
       if (inakkers() && hk) { const m = buur('hank'); m.kamer = 'akkers'; m.binnen = false; return [m]; }
-      if (S.kamer) return []; return [...DORP.map(id => zetbuur(id, thuis(id), null)), ...(S.stap === 'v6vrij' && !n.zag.smoezen ? BOVEN.map(id => zetbuur(id, BORD[id], null)) : weglopers ? weglopers.map(buur) : [])]; }; }
+      if (S.kamer) return []; if (S.stap === 'v6vrij' && !n.hankdorp && dotklaar() && n.zag.kaathek && !vijf().hank) n.hankdorp = 1; /* op de akkers voorbijgelopen? Dan staat hij aan de weg, met dezelfde vraag */
+      return [...DORP.map(id => zetbuur(id, thuis(id), null)), ...(n.hankdorp ? [zetbuur('hank', HANKDORP, null)] : []), ...(S.stap === 'v6vrij' && !n.zag.smoezen ? BOVEN.map(id => zetbuur(id, BORD[id], null)) : weglopers ? weglopers.map(buur) : [])]; }; }
   const opplek = id => { const b = wie[id], [x, y, r, li] = nu().zag.smoezen ? V2.PLEK[id] : BORD[id] || V2.PLEK[id]; if (b.kamer || b.binnen || !S.staat?.[id]) D.meteen(id, x, y, r, li, null); };
   const zorgteun = () => { let t = wie.teun; if (!t) { t = wie.teun = M.mens('teun', 'Molenaar Teun', { ...D.TEUN }, [206, 338], [[206, 338]], 0); t.beeld.wie = t; S.mensen.push(t); } if (!t.gebied && !S.oord) t.binnen = true; };
   // Teun en Riek wandelen op andere dagen over de akkers. Vandaag heb je ze op een vaste plek nodig
@@ -103,9 +105,10 @@
   const hank = () => { let l = null; met('hank', [['gloop', `Do I tell ${N.hank}?`, [['Yes. All of it.', 1, null, () => { l = V5T.hankja; S.vrij.vijf.hank = 'ja'; }], ['Only that there\'s no thief.', 1, null, () => { l = V5T.hankhalf; S.vrij.vijf.hank = 'half'; }], ['No. I\'ll let him count.', 1, null, () => { l = V5T.d6hank; S.vrij.vijf.hank = 'nee'; }]]]], () => met('hank', l || V5T.d6hank, () => { nu().zag.d6hank = 1; })); };
   // Hank komt je op de akkers tegemoet als je weet wie zijn lijst bijwerkt. Zo zie je meteen wat je keuze doet. Loop je weg, dan kan het later nog in de haven
   const HWEG = [[1118, 352], [980, 352], [800, 349], [650, 351]], hankmag = () => S.stap === 'v6vrij' && inakkers() && dotklaar() && !vijf().hank;
-  const hktik = dt => { if (!hk) { if (!hankmag() || S.zwart || nu().weggereden) return; if ((nu().hankt = (nu().hankt || 0) + dt) < 1.5) return; hk = { f: 'komt', i: 1 }; Object.assign(buur('hank'), { x: HWEG[0][0], y: HWEG[0][1], r: 'rechts', links: true, route: null, loopt: false }); }
+  const hktik = dt => { if (nu().hankdorp && !S.kamer && !S.oord && !vijf().hank && !nu().hankriep && !S.ballon.length && afst(buur('hank'), ik) < 130) { nu().hankriep = 1; klank.praat('hank'); roep(buur('hank'), 'Gloop! It\'s about my warehouse.', 3.4); }
+    if (!hk) { if (!hankmag() || S.zwart || nu().weggereden) return; if ((nu().hankt = (nu().hankt || 0) + dt) < 1.5) return; hk = { f: 'komt', i: 1 }; Object.assign(buur('hank'), { x: HWEG[0][0], y: HWEG[0][1], r: 'rechts', links: true, route: null, loopt: false }); }
     const m = buur('hank'); if (!inakkers()) { hk = null; delete vers.hank; m.loopt = false; return; }
-    if (hk.f === 'komt') { const q = HWEG[hk.i]; if (afst(m, ik) < 120 && !hk.riep) { hk.riep = 1; klank.praat('hank'); roep(m, 'Watch the wheel.', 2.4); } if (!q || afst(m, ik) < 44) { hk.f = 'staat'; m.loopt = false; return; } if (D.loop(m, q[0], q[1], 46, dt)) { hk.i++; m.route = null; } return; }
+    if (hk.f === 'komt') { const q = HWEG[hk.i]; if (afst(m, ik) < 120 && !hk.riep) { hk.riep = 1; klank.praat('hank'); roep(m, 'Gloop! It\'s about my warehouse.', 3.4); } if (!q || afst(m, ik) < 44) { hk.f = 'staat'; m.loopt = false; return; } if (D.loop(m, q[0], q[1], 46, dt)) { hk.i++; m.route = null; } return; }
     if (hk.f === 'staat') return kijk(m, ik.x - m.x, ik.y - m.y);
     if ((hk.t = (hk.t || 0) + dt) > 1.4 && hk.zin?.length && !S.ballon.length) { klank.praat('hank'); roep(m, hk.zin.shift(), 2.8); } if (hk.t > .5 && D.loop(m, HWEG[0][0], HWEG[0][1], 46, dt)) { hk = null; nu().weggereden = 1; delete vers.hank; } };
   const hankvraag = () => { let l = null, zin = []; const zeg = (wat, regels, na) => () => { S.vrij.vijf.hank = wat; l = regels; zin = na; };
@@ -195,7 +198,7 @@
 
   // ---- slapen
   { const oud = D.hol.slaap; D.hol.slaap = () => { if (S.stap !== 'v6avond' || !S.vrij) return oud(); const k = nu().nacht ? 'slapen' : 'slapenniet'; if (nu().zag[k]) return oud(); zag(k, V[k], () => oud()); }; }
-  const slaap = () => { if (D.sprong.v7) return D.sprong.v7(); const e = $('slottekst'); if (e) e.textContent = [nu().nacht ? `${N.prul} said one black. You know better.` : 'You still don\'t know what they do at the inn.', 'That\'s the end of day 6. There\'s no day 7 yet.'].join(' '); M.einde(); };
+  const slaap = () => { if (S.vrij?.inhaal === 7 && D.vrij7) return D.vrij7.slaap(); if (D.sprong.v7) return D.sprong.v7(); const e = $('slottekst'); if (e) e.textContent = [nu().nacht ? `${N.prul} said one black. You know better.` : 'You still don\'t know what they do at the inn.', 'That\'s the end of day 6. There\'s no day 7 yet.'].join(' '); M.einde(); };
   M.NASLAAP.v6avond = slaap;
 
   { const oudt = D.tekens; D.tekens = () => { if (!speelt()) return oudt(); if (bezig() || S.stap !== 'v6vrij') return []; if (inakkers() && hk && hk.f !== 'terug') return [{ m: buur('hank'), ver: 240 }]; if (!nu().zag.smoezen) return S.kamer ? [] : [{ m: wie.bol, ver: 420 }]; return S.mensen.filter(m => !m.binnen && !m.loopt && (m.kamer || null) === S.kamer && afst(m, ik) > 46 && volgend(m.id)?.[6]).slice(0, 1).map(m => ({ m, ver: 200 })); }; }
@@ -204,5 +207,5 @@
 
   // van dag 5 naar dag 6, of er meteen naartoe. Zonder dag 5 geldt: gewacht in het pakhuis en gevolgd tot het raam
   D.sprong.v6 = () => { if (!S.vrij?.vijf) { D.sprong.v5(); const q = V5.nu(); q.weet.pakhuis = { hank: 1, tel: 2, vloer: 3, bel: 4, opgelost: 5 }; q.weet.vertel.open = 1; q.weet.potten.boek = 1; q.geteld = Array(12).fill(1); q.trek = 4; q.vang = 3; q.val = { meel: 'deur', bel: 'deur', kist: 2 }; Object.assign(q, { hadmeel: 1, hadkrijt: 1, wie: 'dot' }); for (const k of ['pontpraat', 'pont', 'hank', 'hankval', 'gevolgd', 'raam', 'slapen']) q.zag[k] = 1; for (const k of ['kisten', 'potten']) D.speur.nu().raar[k] ||= ++D.speur.nu().t; }
-    D.volg.stop(); delete S.vrij.zes; delete S.vrij.inhaal; S.duwen = null; S.wit = 0; kar = naald = hoort = weglopers = hk = null; rij = papier = kaarsT = 0; if (sm) smdicht(); for (const k in vers) delete vers[k]; for (const m of Object.values(wie)) m.gt = m.gz = 0; for (const id of ['meelbak', 'bel', 'krijt']) while (M.tel(id)) M.eruit(id); nu(); V2.wakkerin(6, 'v6ochtend'); for (const id of ['haven', 'akkers']) R.open(id); };
+    D.volg.stop(); delete S.vrij.zes; delete S.vrij.zeven; delete S.vrij.inhaal; S.duwen = null; S.wit = 0; kar = naald = hoort = weglopers = hk = null; rij = papier = kaarsT = 0; if (sm) smdicht(); for (const k in vers) delete vers[k]; for (const m of Object.values(wie)) m.gt = m.gz = 0; for (const id of ['meelbak', 'bel', 'krijt']) while (M.tel(id)) M.eruit(id); nu(); V2.wakkerin(6, 'v6ochtend'); for (const id of ['haven', 'akkers']) R.open(id); };
 })();

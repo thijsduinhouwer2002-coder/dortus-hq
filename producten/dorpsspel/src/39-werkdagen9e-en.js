@@ -57,7 +57,7 @@ D.GESPREK.vrij6 = {
   psst: 'Psst. Over here.', // Mina, als je het niet uitzocht
 
   // ---- LAATSTE GEDACHTE
-  slapen: [['gloop', 'Five of them know something.'], ['gloop', 'Or they think they do.']], // nacht gespeeld
+  slapen: [['gloop', 'There were five black beans in that hat.'], ['gloop', 'He said one.']], // nacht gespeeld
   slapenniet: [['gloop', 'There\'s light at the inn. It doesn\'t look like nothing.']],
   d7mina: [['mina', 'Mom\'s going for a walk again tonight. In her good boots.'], ['mina', 'So if you want to know what they do in there, come find me.']] // nacht overgeslagen
 };
@@ -70,7 +70,7 @@ D.SMOES = {
   weet: { bol: `Both cups by the checkerboard are ${OT}'s.`, otis: `${OT}: "${BO}? He's never asked me to play."`, kaat: `${RI}'s cane is on its hook. Her candle is out.`, joop: `${JO}'s fishing rod is in the warehouse. There's a spider web on the hook.`, fenna: 'A sign on the ferry: "Back tomorrow."', truus: `${TR}'s boots with the iron toes are by the door, polished.` },
   fout: 'No. That could still be true.',
   waar: { vraag: 'Where are they going, then?', knop: { raadhuis: 'The town hall.', molen: 'The mill.', herberg: 'The inn.', podium: 'The stage.' },
-    goed: 'The curtains are closed. But I can see six chairs.', fout: { raadhuis: 'It\'s dark. There\'s a note on the door: "Gone to nothing."', molen: `Nobody here. Just ${TE}, asleep.`, podium: 'Nobody here. Just leaves.' } }
+    goed: 'The curtains are closed. But I can see six chairs.', fout: { raadhuis: `Nobody\'s in there. Just ${PR}, guarding the door.`, molen: `Nobody here. Just ${TE}, asleep.`, podium: 'Nobody here. Just leaves.' } }
 };
 
 // NACHT 3. Zelfde sleutels als D.GESPREK.n3
@@ -87,6 +87,7 @@ D.GESPREK.n3_EN = {
   betalen: [['mina', 'So? Put them down. One bean for each of them.']],
   bonen: { nul: [['mina', 'Nobody? Did you even look?']], een: [['mina', `Just one? So ${PR} was right. That's boring.`]], meer: [['mina', `That many? ${PR} said there was one!`]] },
   mama: [['mina', 'And Mom?', [['White.', 1, 'Oh. So she doesn\'t know anything. Well. Good.', 'wit'], ['She wasn\'t sure.', 1, 'She\'s always sure. She counts everything twice.', 'twijfelde'], ['Ask her yourself.', 1, 'That\'s what grown-ups say when it\'s bad.', 'vraag']]]],
+  mamazwart: 'So Mom knows something.', // in plaats van "And Mom?", als je bij haar net een zwarte legde
   mamawit: 'White? You just put a black one there.', // in plaats van het antwoord op "White.", als je bij haar een zwarte legde
   ruil: [['mina', `You get something too. When the lights went out, I looked at ${TR}. Her chair was empty.`], ['mina', 'And her glass was still full.'], ['gloop', 'Your mom gave me a kiss.'], ['mina', 'That one was mine.'], ['mina', 'You can keep it. I\'ll get another one tomorrow.']]
 };
@@ -101,7 +102,7 @@ D.TAFELS_EN = {
 // DE STAMMEN EN DE KAR. Zelfde sleutels als D.DUWEN
 D.DUWEN_EN = {
   doel: { een: 'Push the logs off the road', twee: 'Careful, this one is on the slope', kar: 'Get the cart down the hill', rit: 'Get the cart down the hill' },
-  tip: { lopen: ['WASD', 'walk and push'], plat: ['E', 'hold: go flat'], onder: ['E', 'crawl under the cart'], rem: ['E', 'hold: brake'], los: ['E', 'let go: speed up'], verder: ['E', 'next'] },
+  tip: { lopen: ['WASD', 'walk and push'], plat: ['E', 'hold: go flat'], onder: ['E', 'crawl under. Then hold E to brake'], rem: ['E', 'hold: brake'], los: ['E', 'let go: speed up'], verder: ['E', 'next'] },
   kaat: {
     berm: ['Forty-eight cabbages, and one less log.', 'Two. Now the cart can get through.'], modder: ['That one\'s staying there. Still forty-eight.'], pas: ['Gloop? It\'s coming this way.', 'Here comes another one.'], kool: ['Forty-two, Gloop!'], koolweer: ['Same six. They were already flat.'],
     plat: ['It rolled right over you. Once.', 'Twice.', 'Three times. Doesn\'t that hurt?', 'I stopped counting. I never do that.'], vrij: [`The road's clear. Now for ${TE}.`], bocht: ['Brake! Those are my cabbages!'], zak: ['That was one sack of flour.', 'Two sacks.', 'Three. Now it\'s empty.'], kip: [`That's ${D.NAMEN_EN.kip || 'Gerda'}. What is she doing here?`],

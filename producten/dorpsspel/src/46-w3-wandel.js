@@ -13,7 +13,7 @@
   };
   const lijst = {}, PAS = 30, RUST = 7;
   const maak = (id, b) => { const [x, y] = zoekVrij(...(b.ronde ? b.ronde[0] : [b.x, b.y])), m = M.mens(id, D.NAAM2[id], D.UIT[id](), [x, y], [[x, y]], 0); Object.assign(m, { x, y, r: b.r || 'onder', links: !!b.links, buur: b, bocht: 0, rust: 2 }); m.beeld.wie = m; return m; };
-  const hier = () => S.nieuwbegin && S.fase === 'spel' && !S.kamer && !S.oord && /^(w1(rond|kring|vrij)|v[2-9]vrij|v3avond)$/.test(S.stap);
+  const hier = () => S.nieuwbegin && S.fase === 'spel' && !S.kamer && !S.oord && /^(w1(rond|kring|vrij)|v\d+vrij|v3avond)$/.test(S.stap);
   const nu = () => { if (S.kamer === 'wagenschuur' && S.vrij?.drie?.binnen) return [lijst.ivo ||= maak('ivo', D.BUREN.ivo)]; /* op dag 4 staat Hank op de kade */ if (S.kamer === 'haven' && S.stap === 'v4vrij') return [lijst.hank ||= maak('hank', D.BUREN.hank)]; /* 's avonds is alleen Lou nog buiten */ if (S.stap === 'v3avond') return hier() ? [lijst.lou ||= maak('lou', D.BUREN.lou)] : []; if (!hier()) return []; for (const id in D.BUREN) if (D.BUREN[id].zegt[deel()]) lijst[id] ||= maak(id, D.BUREN[id]); return Object.values(lijst).filter(m => m.buur.zegt[deel()]); };
   const deel = () => S.stap === 'v4vrij' ? 4 : S.stap === 'v3vrij' ? 3 : S.stap === 'v2vrij' ? 2 : S.stap === 'w1vrij' ? 1 : 0, gegroet = () => S.w1b.buren ||= {};
   const vrijeweg = m => ((ik.x - m.x) / 22) ** 2 + ((ik.y - m.y) / 14) ** 2 >= 1;
@@ -36,7 +36,7 @@
   { const oud = D.stap; D.stap = dt => { const uit = oud(dt); if (hier()) tik(dt); return uit; }; }
   D.buren = { nu, lijst, maak: id => lijst[id] ||= maak(id, D.BUREN[id]) };
   // loopt er net iemand door Gloop heen als het gesprek begint, dan schuift Gloop opzij. Anders zie je hem niet meer
-  { const oud = D.stap; let was = false; D.stap = dt => { oud(dt); const nu = !!D.praatNu(); if (nu && !was && S.nieuwbegin && S.fase === 'spel' && !S.kamer && /^(w1(rond|vrij)|v[2-9]vrij)$/.test(S.stap) && !D.w1rond.bezig()) { const m = S.mensen.find(q => !q.binnen && !q.kamer && Math.abs(q.x - ik.x) < 17 && Math.abs(q.y - ik.y) < 15); if (m) { const k = ik.x < m.x ? -1 : 1; [ik.x, ik.y] = M.zoekVrij(m.x + k * 24, m.y + 6); M.kijk(ik, m.x - ik.x, m.y - ik.y); } } was = nu; }; }
+  { const oud = D.stap; let was = false; D.stap = dt => { oud(dt); const nu = !!D.praatNu(); if (nu && !was && S.nieuwbegin && S.fase === 'spel' && !S.kamer && /^(w1(rond|vrij)|v\d+vrij)$/.test(S.stap) && !D.w1rond.bezig()) { const m = S.mensen.find(q => !q.binnen && !q.kamer && Math.abs(q.x - ik.x) < 17 && Math.abs(q.y - ik.y) < 15); if (m) { const k = ik.x < m.x ? -1 : 1; [ik.x, ik.y] = M.zoekVrij(m.x + k * 24, m.y + 6); M.kijk(ik, m.x - ik.x, m.y - ik.y); } } was = nu; }; }
   // in de smidse staat het bord onderaan: bovenin hangt het precies over het vuur waar je naar moet kijken
   { const oud = D.stap; D.stap = dt => { oud(dt); document.getElementById('linksboven').classList.toggle('laag', S.kamer === 'smidse'); }; }
 })();

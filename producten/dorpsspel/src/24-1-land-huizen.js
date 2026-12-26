@@ -25,5 +25,5 @@
   // ---- het kerkhofje: een laag hek eromheen, met een hekje naar het pad. Vier stenen stonden er al, er komt er een bij
   { const [x, y] = P.kerkhof; L.ruim(x - 60, y - 42, 130, 88); for (let i = -3; i <= 3; i++) L.zet('kerkhof', T.hek(), { dx: i * 16, dy: -28, b: [16, 5] }); for (let i = -3; i <= 3; i++) if (i < 1 || i > 2) L.zet('kerkhof', T.hek(), { dx: i * 16, dy: 40, b: [16, 5] });
     for (const s of [-1, 1]) { for (let i = 0; i < 5; i++) { const c = T.hekzij2(i & 1); L.zet('kerkhof', c, { dx: s * 57, dy: -28 + i * 14 + 6, ox: 2, oy: c.height + 5, b: [6, 14], schaduw: false }); } for (const j of [-27, 41]) L.zet('kerkhof', T.hekpaal(), { dx: s * 57, dy: j, b: [6, 6] }); }
-    L.zet('kerkhof', T.graf(1), { dx: 34, dy: 26, b: [12, 5] }); L.zet('kerkhof', T.bloempot(), { dx: 22, dy: 28, b: [10, 5] }); L.zet('kerkhof', T.buxus(), { dx: -42, dy: 32, b: [10, 6] }); L.zet('kerkhof', T.buxus(), { dx: 44, dy: -14, b: [10, 6] }); }
+    L.zet('kerkhof', T.graf(1), { dx: 34, dy: 26, b: [12, 5] }); L.zet('kerkhof', T.bloempot(), { dx: 46, dy: 6, b: [10, 5] }); L.zet('kerkhof', T.buxus(), { dx: -42, dy: 32, b: [10, 6] }); L.zet('kerkhof', T.buxus(), { dx: 44, dy: -14, b: [10, 6] }); }
 })();
