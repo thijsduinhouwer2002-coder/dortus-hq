@@ -172,6 +172,9 @@ def probeer(pl, pu, pv, i, punt3, n, ua, va, rect, rb, lb, labels, gekozen, cell
         for (p2, q2, r2) in pl.gaten.get(ijk, ()):
             if segment_afstand(a, b, p2, q2) < rb + r2 + opties["wand"]:
                 return None
+    for (p2, q2, r2) in opties.get("oude_gaten", ()):  # free cut: a boss never fills a hole the piece already has
+        if segment_afstand(a, b, p2, q2) < rb + r2 + opties["wand"]:
+            return None
     if not past_boss(pl, q, n, g_in, rb, lb):
         return None
     return q
@@ -222,9 +225,10 @@ def naven_uit(gaten):
     return uit
 
 
-def met_naven(ob, naven, u, hulp, solver):
+def met_naven(ob, naven, u, hulp, solver, kader=None):
     """A baked copy of ob with every boss added (Boolean Union), or (None, bad edges) when the union is not
-    watertight. Bosses are closed cylinders of 32 sides (vormen.gat_bmesh), like the holes."""
+    watertight. Bosses are closed cylinders of 32 sides (vormen.gat_bmesh), like the holes. kader: the matrix of
+    a free cut, when the bosses were planned in the frame of that cut."""
     import bmesh
     import bpy
     from . import vormen
@@ -238,6 +242,8 @@ def met_naven(ob, naven, u, hulp, solver):
     bm.free()
     gereedschap = bpy.data.objects.new("sj_naven", me)
     hulp.objects.link(gereedschap)
+    if kader is not None:
+        gereedschap.matrix_world = kader
     kopie = bak(ob, "sj_model_kopie", hulp)
     uit, _telling = verschil(kopie, gereedschap, solver, "sj_model_naven", hulp, u, actie="UNION")
     fout = foute_randen(uit.data)

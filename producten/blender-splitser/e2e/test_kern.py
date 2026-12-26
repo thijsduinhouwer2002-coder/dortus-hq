@@ -31,6 +31,7 @@ import toetsen_staaf  # noqa: E402
 import toetsen_web  # noqa: E402
 import toetsen_passing  # noqa: E402
 import toetsen_vrij  # noqa: E402
+import toetsen_vrij_naven  # noqa: E402
 from hulp import (SCHAAL, bestaat, buren_gemeten, dicht, fouten, gat_maten, gat_vlak, gaten, label_punten, labels, lees_3mf,  # noqa: E402
                   lees_stl, log, losse_brokken, maat, past, pen_objecten, pen_vormen, pennen, stap, stukken)
 
@@ -314,6 +315,7 @@ def main():
                     ("menu", lambda: toetsen_menu.alles(uitmap)), ("beoordeel", lambda: toetsen_beoordeel.alles(uitmap)),
                     ("clip", lambda: toetsen_clip.alles(uitmap)), ("bedden", lambda: toetsen_bedden.alles(uitmap)),
                     ("web", lambda: toetsen_web.alles(uitmap)), ("naven", lambda: toetsen_naven.alles(uitmap)),
+                    ("vrij_naven", lambda: toetsen_vrij_naven.alles(uitmap)),
                     ("brokken", lambda: toetsen_brokken.alles(uitmap)),
                     ("eigen sneden", lambda: toetsen_eigen.alles(uitmap))):
         try:

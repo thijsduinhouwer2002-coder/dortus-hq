@@ -17,7 +17,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 
-from . import controle, eigenschappen, kleuren, splitsen, uit_elkaar, verbind_3d, vormen
+from . import binnenblok, controle, eigenschappen, kleuren, splitsen, uit_elkaar, verbind_3d, vormen
 from .lijn import deel_eraf, eraf_hoeken, herband, omdraaien, vlak_uit_lijn
 from .eigenschappen import bed, eenheid_per_mm
 from .vertaal import t
@@ -131,6 +131,13 @@ def naar_wereld(item, R, o):
     return uit
 
 
+def gat_in_kader(g, R, o):
+    """An existing hole of the piece as (start, end, radius) in the frame of the cut, in mm."""
+    n, _e1, _e2 = controle.gat_assen(g)
+    p = Vector(g["p"])
+    return tuple(Vector(((np.array(p + n * (s * g["diepte"])) - o) @ R).tolist()) for s in (-1.0, 1.0)) + (g["r_gat"],)
+
+
 def maak_vrije_snede(context, stuk):
     """Adds a free cut plane through the middle of the piece, a bit larger than the piece, lying flat."""
     scene = context.scene
@@ -190,7 +197,9 @@ def _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getek
     grenzen = [[x0, x1], [y0, y1], [lo[2], c, hi[2]]]
     nummers = {(0, 0, 0): nr_a, (0, 0, 1): nr_b}
     opties = eigenschappen.verbind_opties(inst)
+    opties["oude_gaten"] = [gat_in_kader(g, R, o) for g in oude_gaten]
     gaten, labels, pennen, meldingen = verbind_3d.plan_alles(lok, tri, cellen, nummers, grenzen, opties, inst.labels)
+    naven = binnenblok.naven_uit(gaten)
 
     solver = splitsen.solver_naam()
     hulp = splitsen.nieuwe_collectie("sj_hulp", scene)
@@ -205,15 +214,24 @@ def _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getek
             splitsen.weg(x)
         bpy.data.collections.remove(hulp)
 
+    bron = stuk
+    if naven:  # thin wall: the piece with its inner bosses, as in splitsen.py; without them the holes miss the wall
+        bron, nfout = binnenblok.met_naven(stuk, naven, u, hulp, solver, m_snede)
+        if bron is None:  # not watertight with bosses: plan again without them
+            bron, naven, opties["naven"] = stuk, [], False
+            gaten, labels, pennen, meldingen = verbind_3d.plan_alles(lok, tri, cellen, nummers, grenzen, opties,
+                                                                     inst.labels)
+            meldingen.append(t("Inner bosses left out: the model with bosses was not watertight ({} bad edges)", nfout))
+
     doos = in_kader(vormen.doos("sj_vrij_doos", (-a, -b, c), (a, b, hi[2] + splitsen.BUITEN_MM), u, hulp))
-    ruw_b, f_b = splitsen.verschil(stuk, doos, solver, "sj_ruw_b", hulp, u, actie="INTERSECT")
+    ruw_b, f_b = splitsen.verschil(bron, doos, solver, "sj_ruw_b", hulp, u, actie="INTERSECT")
     opp = wand_vlak(ruw_b, R, o, a, b, u)
     if opp > WAND_OPP_MM2 or len(ruw_b.data.polygons) == 0:
         opruimen()
         report({"ERROR"}, LIJN_TE_KORT if getekend else
                t("The free cut box touches {} at its side ({:.1f} mm2). Scale the plane up (S) so it goes around the whole part, or turn it", stuk.name, opp))
         return None
-    ruw_a, f_a = splitsen.verschil(stuk, doos, solver, "sj_ruw_a", hulp, u)
+    ruw_a, f_a = splitsen.verschil(bron, doos, solver, "sj_ruw_a", hulp, u)
     fout_a, fout_b = list(f_a), list(f_b)
 
     def werk_uit(ruw, ijk, naam, fout, met_doos):
@@ -227,7 +245,7 @@ def _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getek
                 if met_doos:  # numbers first in the box, then piece times that box (as in splitsen.py)
                     gesneden, f1 = splitsen.verschil(doos, lbo, solver, "sj_doos_nummers", hulp, u,
                                                      voxel_mm=max(0.05, kleinste / 40.0))
-                    nieuw, f2 = splitsen.verschil(stuk, gesneden, solver, naam, hulp, u, actie="INTERSECT")
+                    nieuw, f2 = splitsen.verschil(bron, gesneden, solver, naam, hulp, u, actie="INTERSECT")
                     fout += f1 + f2
                 else:
                     nieuw, f1 = splitsen.verschil(werk, lbo, solver, naam, hulp, u, voxel_mm=max(0.05, kleinste / 40.0))
@@ -307,6 +325,8 @@ def _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getek
         bpy.data.meshes.remove(me)
     a_ob, b_ob = uit
     a_ob.name = f"Piece {nr_a:02d}"
+    if naven:  # the result box counts the bosses of all cuts
+        scene["sj_naven"] = int(scene.get("sj_naven", 0)) + len(naven)
     if meldingen:
         inst.meldingen = "\n".join(dict.fromkeys((inst.meldingen.split("\n") if inst.meldingen else []) + meldingen))
     return a_ob, b_ob, pob, sum(n for _d, _v, n in pennen)
