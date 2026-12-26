@@ -21,3 +21,7 @@ Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef
 41:42 min in totaal, dag 1 uit op 25:25, eerste aanwijzing 13:10, eerste vermomming 37:36. Niet vastgelopen, leukst: vermommen. Kritiek: voelt als een checklist. Thijs koos: eerst dag 1 vrijer.
 Hersteld: gesprek over de deken en over de kippen (`45-ontknoping.js`, nagespeeld met `test/deken.js`), en de bladzijde "That's odd" (`46-w1-zoek.js`): open en beantwoord apart, met antwoord. Een nieuw raadsel in D.RAAR krijgt `dicht: 'vraag.opgelost'` zodra het antwoord bestaat.
 `test/ontknoping.js` start in het Nederlands en dat loopt al langer vast op latere dagen zonder Nederlandse tekst. `test/deken.js` neemt het over.
+
+## Vrijere dag 1 (versie C van de proef)
+`python3 build.py uit.html proef hoed vrijer`. Alles staat in `proef/vrijer/`: 39-z-vrijer-en.js (tekst), 65-vrijer.js (sporen, bel, bord, hints, zon, boekje), 66-pet.js (de pet van Otis, vervangt die van versie B). In src/ staat alleen `D.vrijer?.` waar de vrije dag iets anders moet doen. Test: `test/vrijer.js`, volgordes 1 t/m 6 en r1, r2, ... voor een gehusselde dag met opnieuw openen ertussen.
+Anders dan de bouwlijst: Piffle zakt niet meer door het podium, want hij staat bij de bel. De klussen op het plein kunnen ook voor de kring, die van Tilda en de losse kippen erna.

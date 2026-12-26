@@ -69,10 +69,10 @@
   // de bladzijde met alles wat niet klopt: kies een vraag, dan zie je weer welke twee dingen er botsten
   const vreemden = () => Object.keys(nu().raar).filter(k => R[k]).sort((a, b) => nu().raar[a] - nu().raar[b]);
   // is het raadsel erachter opgelost, dan staat de vraag bij Answered, met het antwoord onder de twee kaartjes. Is hij nog open, dan staat er wie je er nog naar kunt vragen
-  const antwoord = id => { if (id === 'kip') return weet().verteld ? B.weet.kippen.verteld : ''; const d = R[id].dicht; if (!d || !alweet(d)) return ''; const [v, k] = d.split('.'); for (let n = 2; n < 31; n++) { const t = D.BOEK['vrij' + n]?.weet?.[v]?.[k]; if (t) return t; } return ''; };
+  const antwoord = id => { if (id === 'kip') return weet().verteld ? R.kip.antwoord || B.weet.kippen.verteld : ''; if (id === 'voor') return S.vrij.v?.petaf ? R.voor.antwoord : ''; const d = R[id].dicht; if (!d || !alweet(d)) return ''; if (R[id].antwoord && !(id === 'klop' && S.vrij.twee?.weet.deken.opgelost === 99 /* van Bun gehoord, niet van Ted zelf */)) return R[id].antwoord; const [v, k] = d.split('.'); for (let n = 2; n < 31; n++) { const t = D.BOEK['vrij' + n]?.weet?.[v]?.[k]; if (t) return t; } return ''; };
   const regel = (id, c) => el('li', c + (antwoord(id) ? ' af' : ''), R[id].lijst || R[id].vraag);
   // de bladzijde: links wat nog open is, rechts wat al beantwoord is. De twee witte kaartjes horen bij de gekozen vraag, met daarboven waarom ze er staan en eronder het antwoord als Gloop dat weet
-  const navraag = id => { const w = Object.keys(R[id].na || {}).find(q => N[q] && !nu().na[id + '_' + q]); return w ? `I could ask ${N[w]} about this.` : ''; };
+  const navraag = id => { const w = Object.keys(R[id].na || {}).find(q => N[q] && !nu().na[id + '_' + q]); return w ? `I could ask ${N[w]} about this.` : R[id].verderna || ''; };
   const oddlijst = () => { const l = vreemden(), open = l.filter(id => !antwoord(id)); return { open, af: l.filter(id => antwoord(id)) }; }, oddeerst = () => { const { open, af } = oddlijst(); return (open.length || af.length) - 1; };
   const vreemd = (e, i) => { const { open, af } = oddlijst(), l = [...open, ...af], n = i ?? oddeerst(), id = l[n], q = R[id], t = antwoord(id), veel = l.length > 10, u = el('div', 'oddrij' + (veel ? ' veel' : '')), k = el('div', 'botst');
     for (const [kop, deel] of [['Still open', open], ['Answered', af]]) if (deel.length) { const vak = el('div'), ul = el('ul'); ul.append(...deel.map(x => regel(x, 'kan' + (x === id ? ' nu' : '')))); if (veel || deel.length > 6 && !(open.length && af.length)) ul.className = 'twee'; vak.append(el('h3', '', kop), ul); u.append(vak); }
@@ -81,5 +81,5 @@
   /* wie er later bij komt: Joe, de ochtend na de mistwacht */ const RIJNU = () => S.vrij.vijftien?.mist?.klaar && D.VERDACHT_JOOP ? [...RIJ.slice(0, -1), 'joop', 'gloop'] : RIJ;
   const blad = e => { const t = el('div', 'verdacht'); t.append(el('i'), el('i'), ...V.vraag.map(q => el('b', '', q))); for (const id of RIJNU()) { t.append(kopje(id), el('span', 'wie', id === 'gloop' ? V.ik : N[id])); for (let i = 0; i < 3; i++) { const x = cel(id, i); t.append(el('span', !x ? 'leeg' : /^But /.test(x) ? 'maar' : '', x || V.leeg)); } }
     const o = vreemden().length > 2 ? [] : /* meer dan twee: die krijgen hun eigen bladzijde */ vreemden().map(k => regel(k, 'weet')); e.replaceChildren(el('h2', '', V.kop), t); if (o.length) { const u = el('ul', '', ''); u.append(...o); e.append(el('h2', '', V.odd), u); } D.vrij4?.handregel(e); e.append(el('p', '', 'A en D: omslaan.  E of B: dicht.')); };
-  D.speur = { vreemden, vreemd, oddeerst, RIJ, kopje, open1, nu, spreek, spreekna, knop, tik, blad, begin, stond, get raar() { return raar; }, dicht };
+  D.speur = { naover, antwoord, vreemden, vreemd, oddeerst, RIJ, kopje, open1, nu, spreek, spreekna, knop, tik, blad, begin, stond, get raar() { return raar; }, dicht };
 })();

@@ -40,7 +40,7 @@
   w.dingen.sort((a, b) => a.voet - b.voet);
   // waar je tegenaan loopt. Aan zolang de spullen er staan
   const VAK = [[564, 360, 40, 13], [272, 576, 46, 14], [931, 882, 18, 8], [758, 544, 52, 26]]; w.uitgang.w1plein = { x: 806, y: 556, open: true, wat: VAK.map(vak => ({ d: {}, s: {}, vak, open: false })) };
-  const beeld = () => { const q = r(); d.tafel.c = TAFEL[+(q.bol > 1)]; d.kar.c = KAR[q.kar]; d.kruk.c = KRUK[+(q.sjaan > 1)]; d.podium.c = PODIUM[+!/dorp|plein/.test(S.stap)]; };
+  const beeld = () => { const q = r(); d.tafel.c = TAFEL[+(q.bol > 1)]; d.kar.c = KAR[q.kar]; d.kruk.c = KRUK[+(q.sjaan > 1)]; d.podium.c = PODIUM[+!(D.vrijer || /dorp|plein/.test(S.stap))]; };
 
   // ---- een handeling: Gloop staat even vast, er gebeurt iets, en dan pas is het klaar
   let doet = null; const doen = (duur, elk, dan) => { doet = { t: 0, duur, elk, dan, x: ik.x, y: ik.y }; ik.loopt = false; }, schud = (n, a = 0) => { if (d[n]) d[n].x = d[n].x0 + a; }; for (const n in d) d[n].x0 = d[n].x, d[n].y0 = d[n].y;
@@ -92,12 +92,12 @@
   const kring = () => { if (S.stap !== 'w1kring') naar('w1kring'); S.ballon = []; const h = D.hoortNu?.(); if (h) h.i = 99; X().kr = 0; for (const id of WIE) { D.zet(id, ...KR[id], id === 'mina' ? 92 : 70); } const x = ik.x, y = ik.y; doet = null; loopt = 0;
     speel({ duur: 3.6, cam: (t, f) => gauw(f.van, [816, 640], t / 1.2), elk: (f, dt) => { const a = Math.min(1, f.t / 1.1); if (!D.praatNu()) { const q = 1 - a; ik.x = KRINGPLEK.x + (x - KRINGPLEK.x) * q; ik.y = KRINGPLEK.y + (y - KRINGPLEK.y) * q; } if (f.t > 3.5) f.t = WIE.some(id => Math.hypot(wie[id].x - KR[id][0], wie[id].y - KR[id][1]) > 40) && (f.w = (f.w || 0) + dt) < 3 ? 3.5 : 9; }, klaar: () => { for (const id of WIE) D.meteen(id, ...KR[id], null); praten(); } }); };
   let loopt = 0;
-  const praten = () => { loopt = 1; Object.assign(ik, { x: KRINGPLEK.x, y: KRINGPLEK.y, r: 'boven', links: false, loopt: false }); S.cam = [816, 640]; const l = G.w1.kring, a = l.findLastIndex(z => z[0] === 'gloop'), b = l.findIndex(z => z[0] === 'truus');
+  const praten = () => { loopt = 1; Object.assign(ik, { x: KRINGPLEK.x, y: KRINGPLEK.y, r: 'boven', links: false, loopt: false }); S.cam = [816, 640]; const l = D.vrijer?.kring() || G.w1.kring, a = l.findLastIndex(z => z[0] === 'gloop'), b = l.findIndex(z => z[0] === 'truus');
     praat(l.slice(0, a), () => { S.hoofd = 1; praat(l.slice(a, b), () => { D.zet('truus', ...TR, 62); fx('hout', .8); speel({ duur: 1.5, van: [816, 640], cam: () => [820, 640], klaar: () => { S.cam = [820, 640]; D.meteen('truus', ...TR, null); praat(l.slice(b), () => { S.cam = null; loopt = 0; D.vrij.begin(); }); } }); }); }); };
   T.w1kring = { nietpakken: true, doel: () => D.LEEG, zwijgt: () => true, spreek: () => true, tik: () => { if (!loopt && !H.isfilm() && !D.praatNu()) { for (const id of WIE) D.meteen(id, ...KR[id], null); D.meteen('truus', ...H.VEEG.truus, null); praten(); } } };
 
   { const oud = D.tekens; D.tekens = () => S.stap === 'w1rond' && !doet && !bezigmet() ? /* pas als iemand bij zijn eigen huis staat, anders lopen er vijf uitroeptekens tegelijk weg */ WIE.filter(id => r()[id] === 0 && Math.hypot(wie[id].x - PLEK[id][0], wie[id].y - PLEK[id][1]) < 24).map(id => ({ m: wie[id], ver: 164 })) : oud?.() || []; }
-  D.w1rond = { begin, r, klaar, WIE, PLEK, DING, POMP, KRINGPLEK, LEES, kring, basis, tik, kansen, spreek, plekvan, bezigmet, beeld, bezig: () => doet || H.isfilm() };
+  D.w1rond = { KR, spreekrond: spreek, begin, r, klaar, WIE, PLEK, DING, POMP, KRINGPLEK, LEES, kring, basis, tik, kansen, spreek, plekvan, bezigmet, beeld, bezig: () => doet || H.isfilm() };
   D.sprong.w1vrij = () => { D.sprong.w1(); w1klaar(); r(); D.vrij.begin(); }; D.sprong.w1rond = () => { D.sprong.w1(); w1klaar(); naar('w1rond'); begin(); };
   const w1klaar = () => { if (S.kamer) M.naarBuiten(806, 580); for (let n = 0; D.praatNu() && n < 50; n++) { D.praatNu().klaar = null; D.praatNu().n = 999; D.doeE(); } S.zwart = 0; Object.assign(X(), { gezien: 1, om: 1, gepraat: 1, hoorklaar: 1, slaapt: 0, vet: 1 }); Object.assign(ik, { x: 806, y: 580, weg: false }); S.hoofd = 1; };
 
