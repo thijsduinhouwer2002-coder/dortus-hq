@@ -15,6 +15,7 @@ Thijs vroeg op 26 dec 16:23 NL aan het project Dortus: "ja kan jij de leiding ne
 
 - Hoort iets bij een ander? Eén regel onderaan `berichten/hoofdchat.md`, beginnend met "VOOR DORTUS:" of "VOOR HP:". Niet zelf doen.
 - Blijft gelden: alle stops, rechten, keuringen, de regels voor geld en mail, en wat al met datum ingepland staat. Wie iets inplande, voert het uit. Dat doet niemand dubbel.
+- **Minder rondes** (Thijs 26 dec: "Gaat te hard met de credits"): geen vaste ronde die alleen kijkt of er iets nieuws is. Hoe vaak de HP-chat kijkt, staat bovenaan `organisatie/hoofdchat/ronde.md`.
 - Staat ergens anders nog dat Codex leidt of dat de HP-chat alles verdeelt, bouwt en plaatst? Dan is dat vervallen.
 
 ## Waar we op inzetten
