@@ -31,3 +31,9 @@ Anders dan de bouwlijst: Piffle zakt niet meer door het podium, want hij staat b
 Alleen in versie C: `proef/vrijer/68-plattegrond.js`, test `test/plattegrond.js`. M is de kaart, N het geluid. Eruit halen is dat ene bestand weghalen.
 Bouwen: oude dag 1 is `python3 build.py uit.html proef hoed`, vrije dag 1 is `python3 build.py uit.html proef hoed vrijer`. Beide komen uit dezelfde code. De vrije dag 1 zonder kaart is commit 0584a757.
 Pijlen in versie C (`proef/vrijer/69-geduld.js`, test `test/geduld.js`): op dag 1 komt er nooit vanzelf een pijl, ook niet na een tijdje. Alleen als je er in het boekje om vraagt (ook 's avonds en in de smidse) of daar het bankje kiest. Hulp in de wereld zelf: de bel gaat nog eens als je wegblijft, en 's avonds brandt er een lantaarn bij het hol. Voor het boekje er is (grot, weg naar het plein) zijn er alleen het bord en de kaart. Dag 2 en later hebben hun eigen pijlen nog. De testrobot vraagt zelf steeds om de weg (`test/hulp.js`). Het boekje gaat nooit vanzelf open (`test/boekdicht.js`). Nieuw boekje, bord en gebieden: wacht op het speurwerk uit de verhaalthread.
+
+## Dag 1 helemaal vrij, met dagboek (versie D van de proef, 26 december)
+
+`python3 build.py uit.html proef hoed vrijer open`. Alles staat in `proef/open/`: 70-dagboek.js (Q schrijft op, zelf typen, bladzijdes), 72-betrappen.js ("That's not true!", zelf zeggen wie de kippen losliet, Mina), 74-bord.js (leeg bord, de weg vragen, pauze met "I'm stuck"), 76-kaars.js (het raadsel van de kaars, het bankje, het licht bij de grot), 00-typen.js (typen drukt geen speltoetsen in), 39-zz* (tekst van de schrijver).
+Test: `node test/dagboek.js uit.html [verhaal niets mina minaweg slapen mis klus paren typen]`. Dag 2 leest `S.vrij.licht`.
+Nog niet: de haven op dag 1 zelf openen, en de briefjes zijn vanaf dag 2 niet meer te zien (dag 2 heeft nog het oude boekje).
