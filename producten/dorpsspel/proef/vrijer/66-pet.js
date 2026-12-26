@@ -13,7 +13,7 @@
     const vraag = nog => { let koos = 'waar'; const z = nog ? Z.petkeusnog[0] : Z.petkeus[0]; praat([...(nog ? [] : Z.petbegin), [z[0], z[1], over.map(id => { const k = z[2].find(q => q[3] === 'pet.' + id); return [k[0], 1, T1[id], () => { koos = id; }]; })]], () => { over.splice(over.indexOf(koos), 1); if (koos !== 'waar') return vraag(1); v().petaf = 1; klank.feit?.(); dan(); }); }; vraag(0); };
   const start = () => { ik.loopt = false; S.ballon = []; q = { f: 'zit', t: 0, x: KRUK.x, y: KRUK.y + 1, vx: ik.x, vy: ik.y }; geluid('hoedop'); ik.bol = .6; D.teller?.meld(v().petn ? 'pet nog eens op' : 'eerste keer vermomd'); };
   const klaar = () => { ik.hoed = null; [ik.x, ik.y] = zoekVrij(q.vx, q.vy); v().petn++; S.vrij.zag.pet = 1; D.zet('prul', ...(D.vrijer.plek('prul') || D.vrij.PLEK.prul)); wie.prul.wacht = 0; q = null; rust = 25; };
-  { const oud = T.kansen; T.kansen = k => { if (q) { k(ik, 1e7, '', () => {}, 2e7); return; } oud(k); if (kan() && rust <= 0 && !S.zwart && !D.w1rond.bezig()) k(KRUK, 36, 'zitten', start, 70, 'sit down'); }; }
+  { const oud = T.kansen; T.kansen = k => { if (q) { k(ik, 1e7, '', () => {}, 2e7); return; } oud(k); if (kan() && rust <= 0 && !S.zwart && !D.w1rond.bezig()) k(KRUK, 36, 'zitten', start, 70, 'put on the cap'); }; }
   { const oud = T.zwijgt; T.zwijgt = m => !!q || !!oud?.(m); }
   { const oud = D.buren.nu; D.buren.nu = () => { const l = oud(); if (kan()) for (const m of l) if (m.id === 'otis') m.hoed = q?.f === 'uit' || rust > 0 && !q ? m.eigen : null; return l; }; }
   { const oud = D.stap; D.stap = dt => { if (!q && S.stap === 'w1vrij' && ik.hoed === 'platpet') ik.hoed = null; if (q && !kan()) { ik.hoed = null; q = null; }

@@ -38,7 +38,7 @@ D.RAAR = {
       bol: [['gloop', 'How did that chicken get to the party?'], ['bol', `I don't know. She was already there when I put the cake down. Ask ${KA}, they're her chickens.`]],
       mina: [['gloop', `How did ${KI} get to the party?`], ['mina', 'She walked. She\'s a chicken, not a pumpkin.']],
       prul: [['gloop', 'How did that chicken get on your stage?'], ['prul', 'Up the steps, like everyone else. We found it very rude.']] } },
-  voor: { dag: 1, a: `${PR}: "Nobody was in front of us."`, b: `${SJ}: "${PR} was behind me."`, vraag: 'Why would he say that?', lijst: `Why did ${PR} say he was in front?`,
+  voor: { dag: 1, a: `${PR}: "Nobody was in front of us."`, b: `${SJ}: "${PR} was behind me."`, vraag: 'Why would he say that?', lijst: `Why did ${PR} say he was in front?`, verderna: 'He won\'t tell me. Not me.',
     na: {
       prul: [['gloop', `${SJ} says you were standing behind her.`], ['prul', 'We were in front.'], ['gloop', 'In front of what?'], ['prul', 'Of the wall.']],
       sjaan: [['gloop', `${PR} says he was in front.`], ['sjaan', 'In front of whom, hon? Do you want to see what he did to my apron?']] } },

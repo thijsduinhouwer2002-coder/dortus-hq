@@ -114,6 +114,43 @@ D.VRAAGKOP1_EN = {
   sjaan: ['Go on, hon. What do you want to know?', 'You again? What is it, hon?']
 };
 D.VRAAGKNOP1_EN = { waar: 'Where were you that night?', bolfeest: 'Tell me about the party.', niets: 'Never mind.' };
+
+// ---- ALLES KAN OOK VOOR DE VERGADERING (26 december, tweede ronde). truusvoor, kaatnogniet en HINT1_EN.truusvoor hierboven zijn dan niet meer nodig
+D.VRIJER2_EN = {
+  // Sal en Piffle staan naast elkaar bij de bel. Ballonnen. Geen van beide legt uit wat er niet klopt, dat moet de speler zien
+  salbij: 'Is that what we\'re calling it?', // na "Nobody was in front of us."
+  prulbij: 'We would remember that.', // na "Piffle was behind me." Hij geeft niets toe
+  kou: ['We can still feel one ear.', 'Our toes have stopped complaining. That is a bad sign.', 'We are not shivering. We are warming up the bell.', 'A duck just looked at us with pity.'],
+  belavond: 'It is getting dark. We are ringing it now.',
+  petgroet: 'Good day, Otis.', petdenk: 'He said that to the cap. Not to Otis.',
+
+  // ---- DE VERGADERING. Deze vervangen Kates zin(nen) over het kippenhok. Daarna gaat het gewoon door met "I have a child"
+  kringtoe: [['kaat', 'About my chickens. I left the henhouse open myself. That wasn\'t Gloop.'], ['kaat', 'But I saw him in the square. We all did.']], // ze gaf het al toe, en zei dat ze het zelf zou vertellen
+  kringterug: [['kaat', 'And then last night. He brought my chickens back, yes. But who let them out?']], // ze heeft hem bedankt, maar weet nog niet dat ze het zelf was
+  kringterugnieuw: [['kaat', 'And then last night. My henhouse was wide open, and I\'m missing three chickens.'], ['gloop', 'They\'re back in the henhouse.'], ['kaat', 'All three? ...Thank you. But who let them out?']], // ze zitten er weer in, en ze heeft het nog niet gezien
+  // Gloop werkte al bij Tilda
+  kringtruus: ['truus', 'He works for me now. I\'m the blacksmith. That goes on until the vote.'], // in plaats van "He can work for me until then."
+  kringtruusslot: ['truus', 'Good hooks, Gloop. See you tomorrow.'], // in plaats van "Come by the forge later, Gloop."
+
+  // ---- TILDA, KLAAR MET DE HAKEN, VOOR DE VERGADERING. Vervangt vrij.truusklaar
+  truusklaar: [['gloop', 'What did you see in the square, the night of the party?'], ['truus', 'The lamps went out. Then lightning. I saw a huge back.'], ['gloop', 'Nothing else?'], ['truus', 'Nope. Then it was dark again, and I ran.'],
+    ['truus', `There's a meeting later. ${PR} wants a vote.`], ['gloop', 'About what?'], ['truus', 'About whether you can stay.'],
+    ['truus', 'So what are you going to do about it?', [
+      ['Find out who did it.', 1, 'Ask them one by one. Not in a group.', 'smidse.wie'],
+      ['Keep saying good morning.', 1, 'Good. Start early.', 'smidse.groet'],
+      ['Make sure I can stay.', 1, 'Fix a roof. That helps.', 'smidse.blijf']]],
+    ['truus', 'Don\'t knock after ten. I\'m asleep, and nothing wakes me up.']],
+
+  hint: { plek: `${SJ} talks to everybody. She's in the square, next to ${PR}.` }, // vervangt HINT1_EN.geen.plek
+
+  // ---- KATE EN DE KIPPEN. fout = bij de vraag "wanneer", in plaats van de gedeelde zin. Ze maakt het klein, en vraagt door
+  fout: { sjaan: 'I always have straw on me, Gloop. What does that have to do with the square?', truus: 'So I had a padlock in my hand. That doesn\'t tell me when they got out.' },
+  // terug = bij de vraag "wie", als Gloop het eerder al noemde. zeg = Gloop, goed = Kate
+  terug: {
+    sjaan: { knop: 'The straw on your dress', zeg: 'Then I\'d like to go back to the straw on your dress.', goed: 'I went to get the eggs right before the party. In a hurry.' },
+    truus: { knop: 'The padlock in your hand', zeg: 'Then I\'d like to go back to that padlock.', goed: 'I was still holding it when I ran off. I was late already.' },
+    hok: { knop: 'Your basket in the henhouse', zeg: 'Then I\'d like to go back to your basket.', goed: 'I put it down in there right before the party. I was in a hurry.' } }
+};
 }
 
 // de laatste zin op het plein zegt nu waar de bel voor is

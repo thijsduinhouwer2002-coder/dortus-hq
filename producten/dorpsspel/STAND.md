@@ -23,5 +23,6 @@ Hersteld: gesprek over de deken en over de kippen (`45-ontknoping.js`, nagespeel
 `test/ontknoping.js` start in het Nederlands en dat loopt al langer vast op latere dagen zonder Nederlandse tekst. `test/deken.js` neemt het over.
 
 ## Vrijere dag 1 (versie C van de proef)
+Tweede ronde (na x97-eerste-kwartier.md): Sal staat bij het begin naast Piffle, Piffle groet de pet op de kruk, Kate en Tilda wachten niet meer op de vergadering (de kring past zich aan aan wat je al deed), Piffle luidt pas zelf na 765 s, 'Show me where to go' staat altijd in het boekje, de kaars staat onder 'For another day' en is niet te kiezen, een uitroepteken alleen bij wie iets weet voor de vraag op het bord. Test ook volgorde 7 en 8.
 `python3 build.py uit.html proef hoed vrijer`. Alles staat in `proef/vrijer/`: 39-z-vrijer-en.js (tekst), 65-vrijer.js (sporen, bel, bord, hints, zon, boekje), 66-pet.js (de pet van Otis, vervangt die van versie B). In src/ staat alleen `D.vrijer?.` waar de vrije dag iets anders moet doen. Test: `test/vrijer.js`, volgordes 1 t/m 6 en r1, r2, ... voor een gehusselde dag met opnieuw openen ertussen.
 Anders dan de bouwlijst: Piffle zakt niet meer door het podium, want hij staat bij de bel. De klussen op het plein kunnen ook voor de kring, die van Tilda en de losse kippen erna.

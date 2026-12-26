@@ -10,7 +10,7 @@
   // Zei je iets te vroeg dat pas bij de volgende vraag klopt, dan haalt Gloop het daar zelf weer aan. Na een fout antwoord kies je meteen verder, zonder dat de vraag opnieuw gesteld wordt
   const start = (id, o) => { const q = O(id), A = q.aanwijzing, B = bewezen(id), heb = o.heb, gezegd = (S.bewezen[id + 'gezegd'] ||= []); S.bewezen[id + 'begin'] ||= 0;
     const stap = zin => { const nr = q.vragen.findIndex(v => !B.includes(v.id)), v = q.vragen[nr]; if (!v) return M.praat(q.slot, o.klaar); const klaar = () => { B.push(v.id); stap(); };
-      const al = gezegd.find(a => A[a]?.past === v.id); if (al) return M.praat([v.vraag, ['gloop', A[al].knop + '.'], [v.vraag[0], A[al].goed], ...v.dus], klaar);
+      const al = gezegd.find(a => A[a]?.past === v.id); if (al) return M.praat([v.vraag, ['gloop', A[al].terug?.zeg || A[al].knop + '.'], [v.vraag[0], A[al].terug?.goed || A[al].goed], ...v.dus], klaar);
       let uit = ''; const weg = [...gezegd, ...heb.filter(a => B.includes(A[a]?.past))], [knop, wie, laat, bezig, terug] = q.later;
       const knoppen = kies(id, v, heb, weg, nr).map(a => { const w = A[a], goed = w.past === v.id; return [w.knop, 1, [['gloop', w.zeg], ...(goed ? [[v.vraag[0], w.goed], ...v.dus] : [])], () => { uit = a; gezegd.push(a); }]; });
       knoppen.push([knop, 1, [[wie, laat], [v.vraag[0], o.terug ? terug : bezig]], () => { uit = 'later'; }]);
