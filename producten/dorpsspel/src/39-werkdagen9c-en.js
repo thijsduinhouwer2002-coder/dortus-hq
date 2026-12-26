@@ -129,7 +129,7 @@ D.BOEK.vrij4 = {
 };
 
 Object.assign(D.RAAR, {
-  zakken: { dag: 4, a: `${BO}: "Nobody needs a bag. Everyone has a basket."`, b: `${HA}: "${BO} ordered paper bags."`, vraag: 'Then who are the bags for?',
+  zakken: { dag: 4, dicht: 'bol.opgelost', a: `${BO}: "Nobody needs a bag. Everyone has a basket."`, b: `${HA}: "${BO} ordered paper bags."`, vraag: 'Then who are the bags for?',
     na: {
       bol: [['gloop', 'Who are the paper bags for?'], ['bol', 'What bags? Oh, those bags. I\'m scared you\'re going to keep asking.']],
       hank: [['gloop', 'Who are the paper bags for?'], ['hank', 'I just carry them. Nobody tells me anything. Well, they do, but it\'s never right.']] } },

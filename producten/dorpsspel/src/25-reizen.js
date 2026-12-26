@@ -11,6 +11,7 @@
     akkers: { dorp: { aan: [50, 843, 'rechts'], rand: (x, y) => x < 29 && Math.abs(y - 842) < 34, uit: [40, 824] }, daar: { aan: [1112, 357, 'links'], rand: (x, y) => x > 1133 && Math.abs(y - 356) < 40, uit: [1120, 338] } },
     jaagpad: { dorp: { aan: [914, 992, 'boven'], rand: (x, y) => y > 1002 && Math.abs(x - 914) < 34, uit: [914, 978] }, daar: { aan: [214, 48, 'onder'], rand: (x, y) => y < 27 && Math.abs(x - 214) < 40, uit: [214, 40] } },
     heuvel: { dorp: { aan: [894, 70, 'onder'], rand: (x, y) => y < 52 && Math.abs(x - 894) < 30, uit: [894, 62] }, daar: { aan: [550, 716, 'boven'], rand: (x, y) => y > 740 && Math.abs(x - 550) < 40, uit: [550, 728] } } };
+  const VELDWERK = d => S.vrij && d.id === 'bloemzak';                                       // de zakken meel van dag 4 blijven bij de molen
   const LATEN = ['steen', 'stok', 'brood', 'laars', 'vis', 'jam', 'deken', 'behang'];       // dit blijft liggen waar je het liet, de rest komt mee terug
   const TEKST = {
     dicht: { jaagpad: ['Een hekje. Daarachter hoor ik water.', 'Nat gras, en een pad dat weet waar het heen wil.'], get heuvel() { return [D.S.dag < 16 ? 'Er staat Later. Dat is niet nu.' : 'De trap ligt in stukken. Ik ben zacht, maar niet zo zacht.']; }, get akkers() { return [D.S.nieuwbegin && D.S.vdag > 1 ? 'Een hele boom, dwars over het karrenpad. Zonder Kaat ga ik daar niet onderdoor.' : 'Een hele boom, dwars over het karrenpad. Daar kom ik niet omheen.', 'Iemand is begonnen met zagen. En weer gestopt.']; }, haven: ['Met touw vastgebonden. De knoop ziet er boos uit.', 'Daarachter ruikt het naar vis en naar touw.'] },
@@ -34,12 +35,14 @@
     Object.assign(M.hond, { x: a + (r === 'rechts' ? -16 : r === 'links' ? 16 : 14), y: b + (r === 'boven' ? 6 : 3), route: null, haal: null, wacht: .5, loopt: false }); S.rook = []; S.zit = 0; S.drempel = null;
     if (id) { roepOp(id); if (!pak(S, 'geweest').includes(id)) S.geweest.push(id); } };
   // wat het verhaal nog nodig kan hebben, blijft nooit achter waar je niet meer bent: het ligt naast het pad in het dorp
-  const meenemen = van => { let i = 0; for (const d of S.los) { const g = d.kamer === van || D.kamers[d.kamer]?.gebied === van; if (!g || d.eigen || LATEN.includes(d.id)) continue; const [x, y] = [WEG[van].dorp.aan[0] + (van === 'haven' ? 26 - i % 4 * 17 : 20 + i % 4 * 16), WEG[van].dorp.aan[1] - (van === 'haven' ? 26 : -10) + (i >> 2) * 10]; i++; Object.assign(d, { kamer: null, vl: 0, x, y, doelX: x, doelY: y, bx: x, by: y, naarvrij: 1 }); } };
+  const meenemen = van => { let i = 0; for (const d of S.los) { const g = d.kamer === van || D.kamers[d.kamer]?.gebied === van; if (!g || d.eigen || LATEN.includes(d.id) || VELDWERK(d)) continue; const [x, y] = [WEG[van].dorp.aan[0] + (van === 'haven' ? 26 - i % 4 * 17 : 20 + i % 4 * 16), WEG[van].dorp.aan[1] - (van === 'haven' ? 26 : -10) + (i >> 2) * 10]; i++; Object.assign(d, { kamer: null, vl: 0, x, y, doelX: x, doelY: y, bx: x, by: y, naarvrij: 1 }); } };
   R.ochtend = () => { start(); naarHuis(); for (const n of Object.keys(WEG)) meenemen(n); ik.weg = false; S.wachtOp = null; };
   R.los = () => { S.oord = null; vrijleggen(); };
   const vrijleggen = () => S.los.forEach(d => { if (!d.naarvrij || d.kamer || S.kamer) return; delete d.naarvrij; const [x, y] = M.zoekVrij(d.x, d.y); Object.assign(d, { x, y, doelX: x, doelY: y, bx: x, by: y }); });
   R.open = (id, ja = true) => { start(); S.open[id] = ja; w.zetUit(id, ja); };
   R.deur = (id, ja) => { start(); if (ja === undefined) return S.deur[id] ?? !donker(); S.deur[id] = ja; };
+  // wijst de pijl naar een uitgang, dan wijst hij erdoorheen: aan de rand van het beeld, en niet als "hier is het" op leeg gras
+  R.rand = p => { if (!p || S?.kamer && S.kamer !== S.oord) return p; for (const n of Object.keys(WEG)) { if (S.oord && S.oord !== n) continue; const [x, y] = WEG[n][S.oord ? 'daar' : 'dorp'].uit; if (Math.hypot(p[0] - x, p[1] - y) > 22) continue; const g = S.oord ? D.gebied[n] : w, B = g.W || g.w, H = g.H || g.h, l = [[x, -90, 0], [B - x, 90, 0], [y, 0, -90], [H - y, 0, 90]].sort((a, b) => a[0] - b[0])[0]; return [x + l[1], y + l[2]]; } return p; };
   R.waar = () => D.S.oord || 'dorp';
 
   // elke tik, ook tijdens een gesprek: paden open of dicht, en vast tekenen als er tijd over is

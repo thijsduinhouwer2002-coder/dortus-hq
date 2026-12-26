@@ -115,7 +115,7 @@ D.BOEK.vrij5 = {
 };
 
 Object.assign(D.RAAR, {
-  kisten: { dag: 5, a: `${HA}: "Eleven?"`, b: 'I counted them myself. Twelve.', vraag: 'How can we both be right?',
+  kisten: { dag: 5, dicht: 'pakhuis.opgelost', a: `${HA}: "Eleven?"`, b: 'I counted them myself. Twelve.', vraag: 'How can we both be right?',
     na: {
       dot: [['gloop', `${HA} counts eleven crates. I counted twelve.`], ['dot', 'Then I\'d go with yours.']] } }, // bij Hank zelf: hanktwaalf
   potten: { dag: 5, a: `${BO}'s book: "Forty jars." The night before the party.`, b: 'I was at the party until I left. I didn\'t see a single jar.', vraag: 'Where did forty jars go?',
