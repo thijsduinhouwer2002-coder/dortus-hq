@@ -8,7 +8,7 @@ const { truus: TR, bol: BO, kaat: KA, mina: MI, prul: PR, sjaan: SJ, teun: TE, r
 
 D.GESPREK.vrij8 = {
   // ---- DE OCHTEND: een rij voor de bakkerij
-  rij: [['bol', 'There\'s no bread. There\'s no flour. There\'s no wind. No, there is wind. There\'s no mill.'], ['kaat', 'What do you mean, no mill? Did it fall over?'], ['bol', 'It stopped turning.'], ['otis', 'Then why are we all standing in line?'], ['mina', 'Because everyone else is.'], ['ivo', 'I could fix it. I mean, if it was lower.']],
+  rij: [['bol', 'There\'s no bread. There\'s no flour. There\'s no wind. No, there is wind. There\'s no mill.'], ['kaat', 'What do you mean, no mill? Did it fall over?'], ['bol', 'It stopped turning.'], ['otis', 'Then why are we all standing in line?'], ['mina', 'Because everybody else is.'], ['ivo', 'I could fix it. I mean, if it was lower.']],
   rijhoed: [['otis', 'That hat was made for my head. I lost by three votes.']], // hij ziet Piffle zijn hoed omhoog duwen. Niemand gaat erop in, niet in het boekje
   rijivo: [['ivo', 'Yesterday I jumped off a roof. You can ask Gloop.']], // na ivodakklaar
 
@@ -19,7 +19,7 @@ D.GESPREK.vrij8 = {
 
   // ---- BOVEN, BIJ DE KIJKER
   kijker: [['teun', 'Go ahead, look through it...'], ['gloop', 'I can\'t see any faces. Just little black shapes.'], ['teun', 'It\'s far away. But my father always knew who was who.'], ['gloop', 'How did he do that?'], ['teun', 'I asked him. He said, "Just look." That was the longest talk we ever had...']],
-  schaduwen: [['teun', 'This was his notebook. He drew everyone who walked by, and I\'m trying to do it, too.'], ['teun', 'I drew somebody yesterday. Then I fell asleep before I could write down the name...'], ['gloop', 'Do you remember anything about it?'], ['teun', 'I remember it was a very nice nap.']],
+  schaduwen: [['teun', 'This was his notebook. He drew everybody who walked by, and I\'m trying to do it, too.'], ['teun', 'I drew somebody yesterday. Then I fell asleep before I could write down the name...'], ['gloop', 'Do you remember anything about it?'], ['teun', 'I remember it was a very nice nap.']],
   // Kate en Bun, van ver gezien
   strohoed: [['kaat', 'It\'s for one day. I have two, so I\'ll notice if one is gone.'], ['bol', 'Does it look good on me?'], ['kaat', 'It keeps the sun off. Ask me something else.']],
   schaduwklaar: [['teun', 'You got it. My father would have said... well, nothing. But he\'d have nodded.']],
@@ -80,7 +80,7 @@ D.GESPREK.n4_EN = {
     bol: [['prul', `You were in the boarded-up house last night, ${BO}. It's in the book.`], ['bol', 'Me? I\'m scared to even walk past it! I was in bed. Well. In a bed.'], ['prul', 'A bed?'], ['bol', 'Would you like a roll? They\'re still warm.']],
     wim: [['prul', `You were seen in the boarded-up house, ${WI}.`], ['wim', 'Two places at once? That would save me a lot of time.'], ['prul', 'So you deny it.'], ['wim', 'I spent the night watching an empty bar. Let me see that thumb.']] },
   sjaanweg: [['prul', `The book says you were at the river at one o'clock, ${SJ}.`], ['sjaan', 'At one? I was in bed. Where else would I be?'], ['prul', 'Then the watch should have seen that.'], ['sjaan', 'My bedroom\'s in the back. Do you want to come up and look?'], ['prul', 'No. We will take your word for it.']],
-  ruilpraat: [['bol', 'Everyone\'s staring at me! I slept, and she kneaded the dough. That\'s all it was.'], ['truus', 'He snores.'], ['bol', 'You can\'t know that. You were at the bakery.'], ['truus', 'I heard it from there.'], ['bol', 'Oh. Was the bread okay?'], ['truus', 'The bread was straight.']],
+  ruilpraat: [['bol', 'Everybody\'s staring at me! I slept, and she kneaded the dough. That\'s all it was.'], ['truus', 'He snores.'], ['bol', 'You can\'t know that. You were at the bakery.'], ['truus', 'I heard it from there.'], ['bol', 'Oh. Was the bread okay?'], ['truus', 'The bread was straight.']],
   dekenkaat: [['kaat', 'So it\'s the dog. The dog took your blanket.'], ['gloop', 'Yes. He walks backward. I think it\'s easier to pull that way.'], ['kaat', 'Okay. Then I\'ll cross off the blanket.'], ['kaat', 'Just the blanket, Gloop. The rest stays.'], ['gloop', 'Should I wash it?'], ['kaat', 'The blanket or the dog? Do both.']]
 };
 D.LOS.n4_EN = {
@@ -96,7 +96,7 @@ D.KIJKER_EN = {
   ramen: { kaat: KA, bakkerij: 'Bakery', raadhuis: 'Town hall', herberg: 'Inn', smederij: 'Forge', pand: 'Boarded-up house' }, rivier: 'By the river',
   mensen: { truus: [TR, 'Arms crossed. Then a bang.'], bol: [BO, 'Leans forward and pushes.'], prul: [PR, 'Pushes his hat up. Twice.'], sjaan: [SJ, 'Big circles, with a rag.'], wim: [WI, 'Sits still. Checks his pulse.'], kaat: [KA, 'Licks her thumb and counts.'] },
   knop: { pet: ['Borrow cap'], zolder: ['Look', 'Turn it over', 'Turn it back', 'Logbook'], lens: ['Back', 'Turn it over', 'Logbook', 'Ring the bell'], loopt: ['Follow', 'Faster'], leer: ['Done'] },
-  tab: { schets: 'Seen', uur: 'One', dag: 'By day', oud: 'Before' }, teken: 'Close the book', vraag: `${PR} reads it after this.`, nee: 'Keep looking', ja: 'Close the book',
+  tab: { schets: 'Seen', uur: '1 a.m.', dag: 'By day', oud: 'Before' }, teken: 'Close the book', vraag: `${PR} reads it after this.`, nee: 'Keep looking', ja: 'Close the book',
   uurvraag: 'You haven\'t looked everywhere yet.', uurnee: 'Look first', uurja: 'Turn it anyway',
   hulp: 'Click or drag a stamp', hulptoets: '1 to 6, arrows, Enter', vijf: 'Five o\'clock.', twee: 'Two o\'clock.',
   druk: { touw: 'Throw the cap', zak: 'Get under', stoel: 'Push', eerst: 'The cap doesn\'t go there.', trap: `${TE}? We're coming up.`, tree: 'So many stairs...' },
@@ -113,7 +113,7 @@ D.BOEK.vrij8 = {
 };
 Object.assign(D.RAAR, {
   logboek: { dag: 8, a: `${TE}'s logbook, the night of the party: "Eleven to twelve: quiet. Nothing happened."`, b: `${KA}: "Quarter past eleven." "And then the lights went out."`, vraag: 'Who was awake that night?' }, // bij Ted: gebeld
-  pand: { dag: 8, a: `${PR}, about the empty houses: "Nobody goes in there."`, b: 'My drawing from the mill. A light behind the boards, and somebody there.', vraag: 'Who goes in there?' } // bij Piffle: duim
+  pand: { dag: 8, a: `${PR}, about the empty houses: "Nobody goes in there."`, b: 'My drawing from the mill. A light behind the boards. Somebody\'s standing there.', get vraag() { return D.S.keus?.log_pand === 'prul' || D.S.vrij?.acht?.n4?.kijker?.logboek?.prul === 'pand' ? 'So what was he doing in there?' : 'Who goes in there?'; } } // bij Piffle: duim
 });
 D.OPVANG8 = [
   { id: 'nieuw', wie: ['nell', 'lou'], g: [['nell', 'I\'ve been here two years, and they still call me the new one.'], ['lou', 'I\'ve been here three. They call me "still here?"'], ['nell', 'Do you want to be the new one again?'], ['lou', 'No, you keep it.']] },
@@ -125,6 +125,6 @@ D.OPVANG8 = [
 if (D.TAAL !== 'nl') { const N = D.NAMEN_EN, E = D.KIJKER_EN; Object.assign(D.GESPREK.n4, D.GESPREK.n4_EN); Object.assign(D.LOS.n4, D.LOS.n4_EN, { toets: ['Space', 'hold: catch the wind', 'let go: flat'] });
   D.KIJKDAG_EN = { plek: { prul: 'On the town hall steps', truus: 'At the forge', kaat: 'By the market stall', sjaan: 'Outside the inn', wim: 'On the bench', bol: `In ${N.kaat}'s yard` }, dit: 'That\'s the one', weg: 'Leave it', uitleg: 'Look around until you see somebody who moves like this.' };
   // de kijker (56-kijker.js) houdt zijn eigen lijst vast, dus de woorden gaan daar op hun plek
-  const zet = () => { const K = D.KIJKER; for (const w in E.ramen) K.ramen[w].naam = E.ramen[w]; K.rivier.naam = E.rivier; for (const w in E.knop) E.knop[w].forEach((t, i) => { K.knop[w][i][1] = t; }); Object.assign(K.druk, E.druk); Object.assign(K.leer, { ...E.leer }); Object.assign(K, { uren: E.uren, mensen: E.mensen, tab: E.tab, teken: E.teken, vraag: E.vraag, nee: E.nee, ja: E.ja, uurvraag: E.uurvraag, uurnee: E.uurnee, uurja: E.uurja, hulp: E.hulp, hulptoets: E.hulptoets, vijf: E.vijf, twee: E.twee, verder: 'Go on', herbergtwee: 'A rag in circles. A pulse.', donker: 'Dark. As it should be.' }); K.naam = { gloop: 'Gloop', stem: E.stem }; for (const id of ['prul', 'teun', 'wim', 'kaat', 'bol', 'truus']) K.naam[id] = N[id]; };
+  const zet = () => { const K = D.KIJKER; for (const w in E.ramen) K.ramen[w].naam = E.ramen[w]; K.rivier.naam = E.rivier; for (const w in E.knop) E.knop[w].forEach((t, i) => { K.knop[w][i][1] = t; }); Object.assign(K.druk, E.druk); Object.assign(K.leer, { ...E.leer }); Object.assign(K, { uren: E.uren, mensen: E.mensen, tab: E.tab, teken: E.teken, vraag: E.vraag, nee: E.nee, ja: E.ja, uurvraag: E.uurvraag, uurnee: E.uurnee, uurja: E.uurja, hulp: E.hulp, hulptoets: E.hulptoets, vijf: E.vijf, twee: E.twee, verder: 'Go on', herbergtwee: 'A rag, going in circles. Two fingers on a wrist.', donker: 'Dark. As it should be.' }); K.naam = { gloop: 'Gloop', stem: E.stem }; for (const id of ['prul', 'teun', 'wim', 'kaat', 'bol', 'truus']) K.naam[id] = N[id]; };
   D.kijkeren = zet; }
 }

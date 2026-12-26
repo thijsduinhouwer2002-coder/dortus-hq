@@ -4,7 +4,7 @@ const { truus: TR, bol: BO, kaat: KA, mina: MI, prul: PR, sjaan: SJ, teun: TE, d
 
 D.GESPREK.vrij4 = {
   // ---- DE OCHTEND. Bun slaapt staand tegen de deurpost
-  ochtend: [['bol', 'Is it four in the morning yet?'], ['gloop', 'It\'s nine. The sun is up.'], ['bol', 'Oh, good.'], ['gloop', 'Your rolls are all over the square. Do you have a bag for them?'], ['bol', 'Nobody needs a bag. Everyone has a basket.']], // en hij loopt tegen de lantaarnpaal
+  ochtend: [['bol', 'Is it four in the morning yet?'], ['gloop', 'It\'s nine. The sun is up.'], ['bol', 'Oh, good.'], ['gloop', 'Your rolls are all over the square. Do you have a bag for them?'], ['bol', 'Nobody needs a bag. Everybody has a basket.']], // en hij loopt tegen de lantaarnpaal
 
   // ---- VIER
   wekker: [['gloop', 'There\'s an alarm clock in the bakery window. It\'s set for 3:55.']],
@@ -18,10 +18,10 @@ D.GESPREK.vrij4 = {
   teun: [['teun', 'I never sleep on the job.'], ['gloop', 'Your eyes are closed.'], ['teun', 'That\'s how I listen to the mill.'], ['gloop', 'There\'s a paper bag in your pocket, with mocha crumbs on it.'], ['teun', 'So that\'s where it went...']],
   // ---- TELT NIET MEE
   mina: [['gloop', 'What\'s that on your sleeve?'], ['mina', 'Stems. From currants. The currants were for Grandma, and I only carried them. In my mouth.']],
-  sjaan: [['sjaan', 'Morning, hon. Is it me, or does everyone look tired today?']],
+  sjaan: [['sjaan', 'Morning, hon. Is it me, or does everybody look tired today?']],
   truus: [['gloop', 'Anything special today?'], ['truus', 'No. Ordinary day.']],
   truuskalender: [['gloop', 'She circled today.']],
-  otisfeest: [['gloop', 'What did you see the night of the party?'], ['otis', 'That night? I saw a big pink back. Same as everyone.']],
+  otisfeest: [['gloop', 'What did you see the night of the party?'], ['otis', 'That night? I saw a big pink back. Same as everybody.']],
 
   // ---- BUN IN DE BAKKERIJ
   bol: [['gloop', 'Why are you so tired?'], ['bol', 'I can\'t tell you. I\'m scared I\'ll say too much if I start. So I\'m not starting.']],
@@ -49,13 +49,13 @@ D.GESPREK.vrij4 = {
   slapen: [['gloop', 'Whoever it was, they said it so quietly.']],
 
   // ---- DE OCHTEND VAN DAG 5
-  d5bol: [['bol', 'I slept. The whole night. And the bread is gone, and the money\'s all there.'], ['bol', 'I wasn\'t there, Gloop. Somebody did it for me, and I\'m a little scared of who.'], ['bol', 'I\'m only telling you. Everyone else thinks I was there.']],
+  d5bol: [['bol', 'I slept. The whole night. And the bread is gone, and the money\'s all there.'], ['bol', 'I wasn\'t there, Gloop. Somebody did it for me, and I\'m a little scared of who.'], ['bol', 'I\'m only telling you. Everybody else thinks I was there.']],
   // wie de verkeerde zak kreeg. Ze geven niets toe
   d5fout: {
     prul: 'Somebody left a cake with a candle on our desk. We ate the evidence.',
     kaat: 'My own bread came out strange today. It\'s all currants. How does that happen?',
     teun: 'I had the wrong breakfast... I\'ve been asleep since six.',
-    sjaan: 'The soup\'s a little odd today, hon. Why does everyone keep asking?',
+    sjaan: 'The soup\'s a little odd today, hon. Why does everybody keep asking?',
     mina: 'I got old bread this morning. I traded it to a duck.'
   },
   // alleen met hand.truus
@@ -111,7 +111,7 @@ D.LUIK_EN = {
   // TILDA, altijd als laatste en één keer. Vóór de zak. '...' is een stilte zonder tekst, minstens 2 tellen
   truus: {
     zin: ['Did you tell anyone?', '...', 'I had a thought today.', '...', 'If Gloop leaves, I\'d have work again.', '...', 'I can\'t get rid of it.'],
-    keus: [['Everyone has thoughts like that.', 'That doesn\'t make it a nice one.'], ['Do you want him gone?', 'I didn\'t say that.'], ['(Say nothing.)', 'Never mind. Forget it.']], // bij de tweede eerst heel lang niets
+    keus: [['Everybody has thoughts like that.', 'That doesn\'t make it a nice one.'], ['Do you want him gone?', 'I didn\'t say that.'], ['(Say nothing.)', 'Never mind. Forget it.']], // bij de tweede eerst heel lang niets
     laat: 'It\'s late. So am I.', // als de nacht een dag of meer later wordt gespeeld, vóór de eerste zin
     kaars: 'You lit the candle. Thank you.', // kaarsje aan
     slot: 'No names.' }
@@ -129,7 +129,7 @@ D.BOEK.vrij4 = {
 };
 
 Object.assign(D.RAAR, {
-  zakken: { dag: 4, dicht: 'bol.opgelost', a: `${BO}: "Nobody needs a bag. Everyone has a basket."`, b: `${HA}: "${BO} ordered paper bags."`, vraag: 'Then who are the bags for?',
+  zakken: { dag: 4, dicht: 'bol.opgelost', a: `${BO}: "Nobody needs a bag. Everybody has a basket."`, b: `${HA}: "${BO} ordered paper bags."`, vraag: 'Then who are the bags for?',
     na: {
       bol: [['gloop', 'Who are the paper bags for?'], ['bol', 'What bags? Oh, those bags. I\'m scared you\'re going to keep asking.']],
       hank: [['gloop', 'Who are the paper bags for?'], ['hank', 'I just carry them. Nobody tells me anything. Well, they do, but it\'s never right.']] } },

@@ -101,7 +101,7 @@
   D.stap = dt => { if (D.vooraf?.aan) return; if (!toezicht) stapje(dt); else { toezicht--; try { stapje(dt); } catch (e) { return mis(e); } }
     for (const id in wacht) if (wie[id]) { const { hart, beurt, dg, gdag, gn, leeg } = wacht[id]; Object.assign(wie[id], { hart: hart || 0, beurt: beurt || 0, dg, gdag, gn, leeg }); delete wacht[id]; } if (!bezig) { bezig = 1; try { kijk(dt); } finally { bezig = 0; } } };
   D.teken = () => { if (!toezicht) return tekenen(); try { tekenen(); } catch (e) { mis(e); } };
-  Object.assign(D.bewaar, { maak, nu: () => los(S.stap) && veilig() && bewaar(null), laad, lees, wis, veilig, instel: uit, er: () => lees('nu') || lees('begin') || lees('oud') });
+  Object.assign(D.bewaar, { maak, /* ook midden in het zwart: alleen gebruiken op een plek waar de stand klopt en er nog niets loopt */ vast: () => { const z = [S.zwart, S.zwartF]; S.zwart = 0; S.zwartF = null; try { return uit.aan && los(S.stap) && bewaar(null); } catch (e) { return false; } finally { [S.zwart, S.zwartF] = z; } }, nu: () => los(S.stap) && veilig() && bewaar(null), laad, lees, wis, veilig, instel: uit, er: () => lees('nu') || lees('begin') || lees('oud') });
   if (D.manden.terug) D.bewaar.erbij('manden', D.manden.bewaar, D.manden.terug);
   { let k = null; try { k = sessionStorage.getItem(HERLAAD); sessionStorage.removeItem(HERLAAD); } catch (e) { /* dan niet */ } D.titel?.(k); if (k && k !== 'niets') { addEventListener('keydown', () => M.klank.start(), { once: true }); addEventListener('pointerdown', () => M.klank.start(), { once: true }); if (!laad(k)) D.titel?.('niets'); } }
 

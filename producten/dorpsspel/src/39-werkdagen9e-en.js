@@ -22,7 +22,7 @@ D.GESPREK.vrij6 = {
   prul: [['gloop', 'Is there a meeting tonight?'], ['prul', 'There is not. We wrote that on the board ourselves.'], ['gloop', 'It also says the council will attend it at nine.'], ['prul', 'Certainly. We have never missed one.']],
 
   // ---- DE VIJF SMOEZEN, samen bij het prikbord, één zin elk
-  smoezen: [['gloop', 'What\'s everyone doing tonight?'], ['bol', `Checkers. With ${OT}. Why? Did somebody say something?`], ['kaat', 'Just a walk. With my mother. That\'s allowed, isn\'t it?'], ['joop', 'Fishing. Till late.'], ['fenna', 'Working. The ferry runs till ten.'], ['truus', 'Bed. Early.']],
+  smoezen: [['gloop', 'What\'s everybody doing tonight?'], ['bol', `Checkers. With ${OT}. Why? Did somebody say something?`], ['kaat', 'Just a walk. With my mother. That\'s allowed, isn\'t it?'], ['joop', 'Fishing. Till late.'], ['fenna', 'Working. The ferry runs till ten.'], ['truus', 'Bed. Early.']],
   minasmoes: [['mina', 'You missed it. Five people said what they\'re doing tonight, and I remembered all of it.'], ['mina', 'It\'s free this time. You can owe me.']], // kwam je later
   // ---- WAT NIET KLOPT. Gloop alleen, behalve Otis
   breekdambord: [['gloop', `Two cups by the checkerboard. They're both ${OT}'s.`]],
@@ -78,7 +78,7 @@ D.GESPREK.n3_EN = {
   strik: [['mina', 'Mom said she was going for a walk. In her good boots.'], ['gloop', 'Maybe it\'s a good walk.'], ['mina', 'She\'s in there. And she knows something. When I walk in, she starts counting.'], ['mina', 'If they look under the table and see a bow, they\'ll think it\'s me. Then you just get sent to bed.'], ['gloop', 'What do you want for it?'],
     ['mina', 'I want to know who knows something. All of them.', [['Even if it\'s your mom?', 1, 'Especially then.'], ['What if I miss one?', 1, 'Then look again. They\'ll be in there all night.']]], // hij krijgt de strik en de handschoen
     ['mina', 'Here, Grandma\'s glove. And don\'t say anything. You always say sorry.'], ['gloop', 'Sorry.']],
-  opening: [['prul', 'Good. This meeting is not taking place.'], ['bol', 'Can I go home, then?'], ['prul', 'No. Sit. Everyone has one white bean and one black bean.'], ['prul', 'White means: I know nothing. Black means: I know something about that night.'], ['bol', 'Do I have to say what it is? The thing I know?'], ['prul', 'No. The hat goes around under the table. That way, nobody sees.'], ['truus', 'Get on with it.']],
+  opening: [['prul', 'Good. This meeting is not taking place.'], ['bol', 'Can I go home, then?'], ['prul', 'No. Sit. Everybody has one white bean and one black bean.'], ['prul', 'White means: I know nothing. Black means: I know something about that night.'], ['bol', 'Do I have to say what it is? The thing I know?'], ['prul', 'No. The hat goes around under the table. That way, nobody sees.'], ['truus', 'Get on with it.']],
   uitslag: [['prul', 'Five white.'], ['prul', 'One black.'], ['bol', 'Just one. I bet they feel pretty alone right now.'], ['joop', 'Poor thing.']],
   luchten: [['prul', 'We are going to give the hat some air.'], ['sjaan', 'Why, does it smell?']],
   hand: [['kaat', 'Come on. I knew you were there.']],
@@ -112,7 +112,7 @@ D.DUWEN_EN = {
 };
 
 D.BOEK.vrij6 = {
-  vraag: { vanavond: 'Where is everyone going tonight?', bonen: 'What do five people know?' },
+  vraag: { vanavond: 'Where is everybody going tonight?', bonen: 'What do five people know?' },
   weet: {
     vanavond: { bord: 'There is no meeting. The council will attend it at nine.', sjaan: `${SJ} is closed tonight. She said something about six chairs.`, lou: `${SJ} asked Lou to play somewhere else tonight.`, opgelost: 'They\'re all at the inn.' },
     bonen: { kwart: `${KA}: "Quarter past eleven. And then the lights went out."`, kaars: `${SJ} lights her candle at nine. By one, it's burned down.`, weg: `${SJ} lit her candle at the party after I left.`, uitslag: `${PR}: "Five white. One black."`, stoel: `${MI}: "Her chair was empty. And her glass was still full."` } },

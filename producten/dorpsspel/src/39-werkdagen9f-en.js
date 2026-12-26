@@ -37,7 +37,7 @@ D.GESPREK.vrij7 = {
   streep: [['gloop', 'There\'s a blue stripe at the bottom.']],
   vetmee: [['gloop', 'It came off in one piece.']],
   // voor ze weggaat, alleen als je het van Kate miste
-  minaterug: [['mina', 'Mom looked at her watch that night. Quarter past eleven, and then the lights went out. She tells everyone.']],
+  minaterug: [['mina', 'Mom looked at her watch that night. Quarter past eleven, and then the lights went out. She tells everybody.']],
 
   // ---- IEMAND LATEN ZIEN. Kate telt alleen jouw tijden na en stopt bij kwart over elf, ze zegt niet of het klopt. Bij vetkaatgoed is ze tussen haar twee zinnen lang stil
   vetkaat: [['kaat', 'What\'s that? Is it broken?'], ['gloop', 'Candle wax, from the cave. It got hard right up against me.'], ['kaat', 'So what time was this? Go on. Tell me.']],

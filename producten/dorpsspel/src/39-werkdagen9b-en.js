@@ -5,7 +5,7 @@
 const { truus: TR, bol: BO, kaat: KA, mina: MI, prul: PR, sjaan: SJ, riek: RI, dot: DO, otis: OT, hank: HA } = D.NAMEN_EN;
 D.BUUR = {
   dot: {
-    dag1: [['dot', 'You can look, but don\'t touch anything, please. I just lined it all up.'], ['gloop', 'What are you selling?'], ['dot', `Brooms, mostly. Everyone needs one today. ${BO} took three, and he'll pay me later. It's fine.`, [
+    dag1: [['dot', 'You can look, but don\'t touch anything, please. I just lined it all up.'], ['gloop', 'What are you selling?'], ['dot', `Brooms, mostly. Everybody needs one today. ${BO} took three, and he'll pay me later. It's fine.`, [
       ['Does he always pay later?', 1, 'He always says he will. Forget I said that.', 'dot.later'],
       ['Are you afraid of me?', 1, 'A little. Sorry. But you\'ve never owed me money, and I do notice that.', 'dot.bang']]]],
     dag2: [['dot', `${KA} was here this morning, and she paid for everything right away. I never know what to say to her.`], ['gloop', 'Thank you?'], ['dot', 'I said "Are you sure?"'], ['dot', `And ${HA} brought my crates. He's very punctual.`, [
@@ -48,7 +48,7 @@ D.BUUR = {
     dag1: [['cora', 'Hey, Gloop! Bet you a cheese it rains today!'], ['gloop', 'The sky is blue.'], ['cora', `Then I'll lose. I've already lost one this morning. My goats ate ${KA}'s cabbages again.`, [
       [`Is ${KA} mad at you?`, 1, 'She counted the leaves, and then she took the cheese. We\'re fine.', 'cora.kool'],
       ['Do you ever win?', 1, `Once. ${SJ} said she'd never fall off her own stool.`, 'cora.wint']]]],
-    dag2: [['cora', 'You talk to everyone, Gloop. My son is sixteen. How do I get him to say something?'], ['gloop', 'What does he say now?'], ['cora', '"Fine." The soup is fine. School is fine. He fell in the pond, and that was fine too.', [
+    dag2: [['cora', 'You talk to everybody, Gloop. My son is sixteen. How do I get him to say something?'], ['gloop', 'What does he say now?'], ['cora', '"Fine." The soup is fine. School is fine. He fell in the pond, and that was fine too.', [
       ['Maybe he doesn\'t want you to worry.', 1, 'Too late. I\'ve been worrying for sixteen years.', 'cora.zorg'],
       ['Ask him something else.', 1, 'Like what? I asked him if he wanted to bet on it. He just walked away.', 'cora.vraag']]]]
   },

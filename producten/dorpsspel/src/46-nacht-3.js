@@ -56,7 +56,7 @@ D.sprong = D.sprong || {};
   { const oud = D.reis.aan; D.reis.aan = (id, van) => { oud(id, van); if (S.stap === 'n3Loop' && st3().begonnen) { W3 = null; been(id); } }; }
   const boontjes = () => [0, .16, .27, .45, .6].forEach((t, i) => setTimeout(() => { if (S.stap === 'n3Loop') window.Geluid?.speel?.('kies', { volume: .35, toon: .7 + i * .05 }); }, t * 1000));
   const buitenhand = () => { Object.assign(ik, { x: LUIK.x, y: LUIK.y + 2, r: 'onder', links: false, hoed: 'strik', bol: 1 }); S.handschoen = 1; S.n3 = { tafels: S.n3?.tafels, n: 0 }; W3 = null; naar('n3Loop'); S.tijd = 1395; wie.mina.binnen = true; const m = wie.kaat; Object.assign(m, { x: LUIK.x + 18, y: LUIK.y + 3, kamer: null, binnen: false, r: 'rechts', links: true, loopt: false, hoed: null });
-    W3 = { oord: null }; been(null); W3.wacht = 1; S.straks = null; M.straks(1.1, () => { boontjes(); M.straks(1.5, () => { klank.pak(); praat(N.hand, () => { st3().begonnen = 1; st3().zin = 0; W3.t = 0; }); }); }); };
+    W3 = { oord: null }; been(null); W3.wacht = 1; S.straks = null; D.bewaar.vast?.(); /* sluit je nu, dan hoeft de hoed niet over */ M.straks(1.1, () => { boontjes(); M.straks(1.5, () => { klank.pak(); praat(N.hand, () => { st3().begonnen = 1; st3().zin = 0; W3.t = 0; }); }); }); };
   // de zinnen, op het getal dat ze telt. De vierde is de vraag.
   const [Z1, Z2, VRAAG, Z4, Z5] = N.wandeling, ZINNEN = [[6, Z1], [20, Z2], [54, VRAAG], [76, Z4], [92, Z5]];
   const zeg = (t, d = 4.6) => { klank.praat('kaat'); roep(wie.kaat, t, d); };
@@ -93,7 +93,7 @@ D.sprong = D.sprong || {};
     if (!W.r.length) { if (!S.oord) { if (D.naad?.aan() && (W.streep = (W.streep || 0) + dt) < 7) { m.loopt = false; return; } W.vast = true; return D.reis.naar('akkers'); } if (h.vraag || W.na) { m.loopt = false; return; } h.n = ALLES; W.dt = 0; } };
   // van waar ze nu staat weer terug naar haar weg
   const weerhand = () => { const W = W3, m = wie.kaat; if (!W?.r) return; if (W.r.length) { const p = M.kiesHier().pad(m.x, m.y, ...W.r[0]); if (p?.length) W.r = [...p, ...W.r]; } m.route = null; W.vast = true; W.schrik = 0; W.los = 0; W.knijp = 1; klank.pak(); };
-  T.n3Loop = { overal: true, doel: d => S.oord && S.oord !== 'akkers' ? d('n3Loop', [60, 820]) : d(W3?.vast === false && !W3.schrik ? 'n3Hand' : 'n3Loop', W3?.vast === false && !W3.schrik ? [wie.kaat.x, wie.kaat.y - 44, ...(S.oord ? [S.oord] : [])] : null), tik: loop,
+  T.n3Loop = { overal: true, doel: d => S.oord && S.oord !== 'akkers' ? d('n3Loop', [60, 820]) : d(W3?.vast === false && !W3.schrik ? 'n3Hand' : 'n3Loop', W3?.vast === false && !W3.schrik ? [wie.kaat.x, wie.kaat.y - 44, ...(wie.kaat.kamer ? [wie.kaat.kamer] : [])] : null), tik: loop,
     kansen: k => { const W = W3; if (!W?.r || S.kamer && S.kamer !== S.oord) return; if (W.schrik || W.dt !== undefined || !st3().begonnen) return k(hond, 1e5, null, () => {}, 1e4); if (W.vast) return k(hond, 1e5, (st3().knepen || 0) < 2 || st3().vraag ? 'knijpen' : null, knijp, 1e4); k(wie.kaat, 52, 'hand pakken', weerhand, 1e4); k(hond, 1e5, null, () => {}, 5e3); },
     spuug: () => W3?.vast ? { id: 'klont', t: null, f: () => {} } : null };
 
