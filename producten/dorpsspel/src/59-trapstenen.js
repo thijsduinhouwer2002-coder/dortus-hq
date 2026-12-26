@@ -2,7 +2,7 @@
 // D.trapstenen.open({ onthoud, hand: 'gezegd' | 'gezwegen', klaar: hoogtes => {} }). hoogtes is wat S.trap_krom moet worden: zes getallen, de onderste eerst (2 en 3 zijn recht, 1 en 4 krom).
 // Rekent precies zoals inhoud/bouwklaar/controle/n8.py: GROND, STENEN en TOP zijn dezelfde. onthoud.l is wat er al ligt: [[steen, 0 liggend of 1 staand], ...].
 (() => {
-  const PR = D.prent, { klem, glad, schrijf, breed, ballon } = PR, W = 640, H = 360, R = D.hash, N = D.noise, K = D.kleur, mix = D.mix, M = D.motor, Q = () => D.GESPREK.n8, LS = () => D.LOS.n8;
+  const PR = D.prent5 || D.prent, { klem, glad, schrijf, breed, ballon } = PR, W = 640, H = 360, R = D.hash, N = D.noise, K = D.kleur, mix = D.mix, M = D.motor, Q = () => D.GESPREK.n8, LS = () => D.LOS.n8;
   const speel = (n, v = 1, o = {}) => { try { window.Geluid?.speel?.(n, { volume: v, ...o }); } catch (e) { /* geluid mag ontbreken */ } };
   const GROND = [0, 3, 4, 8, 9, 13], TOP = 18, STENEN = [[1, 2], [2, 3], [2, 4], [1, 4], [3, 5], [1, 3], [3, 4], [2, 5]];
   const U = 9, BX = 356, TP = 41, SB = 40, GY = 322, VOET = 326, HOOPX = i => 30 + i * 41, TX = i => i < 0 ? BX - 20 : i > 5 ? 620 : BX + TP * i + TP / 2, MENS = 298;

@@ -184,7 +184,7 @@ D.MIST = {
       p.rect(X - 15, 20, 9, 7, '#f0dcb0').rect(X - 15, 20, 9, 1, '#fff6dc').rect(X - 11, 22, 1, 3, '#7a5a48').rect(X - 12, 24, 3, 1, '#7a5a48'); uit.push(p.rand(.28).klaar()); } return uit; };
 
   // Fenna, veervrouw. Hoofd, romp en arm los van elkaar, zodat ze kan kijken, praten, bellen en schenken.
-  const HAAR = ramp('#6e4a40', 7), VEL = ramp('#d0946e', 7), JAS = ramp('#d89a34', 7), DAS = ramp('#34557a', 7);
+  const HAAR = ramp('#4c3630', 7), VEL = ramp('#ab6c4b', 7), JAS = ramp('#d89a34', 7), DAS = ramp('#34557a', 7);
   const maakFenna = () => { const o = { hoofd: {} };
     { const p = new D.Doek(84, 84), X = 42; // romp, zittend, warm licht van rechts want daar hangt de lamp
       rijen(p, 52, 78, t => [X - 25 - t * 3, X + 25 + t * 3], (u, t, x, y) => { const been = Math.abs(u) < .06; return been ? INKT : tint(ramp('#4c4258', 7), .56 + u * .2 - t * .34, x, y); });
@@ -196,7 +196,7 @@ D.MIST = {
     const kop = q => { const p = new D.Doek(48, 52), X = 24, k = q.k || 0, n = q.neer ? 3 : 0;
       ei(p, X - k * 1.5, 22, 15, 16, (u, t, x, y) => tint(HAAR, .4 + u * .22 + (N(x / 2.5, y / 9, 4) - .5) * .34 - t * .1, x, y)); // haar achter
       rijen(p, 9, 38, t => { const b = t < .55 ? 11.6 * Math.sqrt(1 - ((.55 - t) / .72) ** 2) : 11.6 * Math.sqrt(Math.max(0, 1 - ((t - .55) / .5) ** 2.6)); return [X + k * 2 - b, X + k * 2 + b]; }, (u, t, x, y) => tint(VEL, .66 + u * .22 - Math.max(0, -u - .5) * .4 - (t > .86 ? .24 : 0), x, y, .7));
-      const fx = X + k * 4, ey = 23 + n; for (const z of [-1, 1]) { const x = Math.round(fx + z * 5 - (z < 0 ? 2 : 1)), smal = k && z === k ? 1 : 0; if (q.dicht || q.neer) { p.rect(x, ey + 1, 4 - smal, 1, '#5a2c30'); if (q.neer) p.rect(x, ey, 4 - smal, 1, VEL[3]); } else { p.rect(x, ey - 1, 4 - smal, 1, '#4a2430').rect(x, ey, 4 - smal, 3, '#fffaf0').rect(x + 1 + (k > 0 ? 1 : 0) - (k < 0 ? 1 : 0), ey, 2, 3, '#31506a').set(x + 1 + (k > 0 ? 1 : 0) - (k < 0 ? 1 : 0), ey, '#d8ecf4'); } p.rect(x, ey - 4 - (q.wijd ? 1 : 0), 4 - smal, 1, HAAR[2]); p.rect(x, ey + 4, 3, 1, VEL[3]); }
+      const fx = X + k * 4, ey = 23 + n; for (const z of [-1, 1]) { const x = Math.round(fx + z * 5 - (z < 0 ? 2 : 1)), smal = k && z === k ? 1 : 0; if (q.dicht || q.neer) { p.rect(x, ey + 1, 4 - smal, 1, '#5a2c30'); if (q.neer) p.rect(x, ey, 4 - smal, 1, VEL[3]); } else { p.rect(x, ey - 1, 4 - smal, 1, '#4a2430').rect(x, ey, 4 - smal, 3, '#fffaf0').rect(x + 1 + (k > 0 ? 1 : 0) - (k < 0 ? 1 : 0), ey, 2, 3, '#3a2430').set(x + 1 + (k > 0 ? 1 : 0) - (k < 0 ? 1 : 0), ey, '#d8ecf4'); } p.rect(x, ey - 4 - (q.wijd ? 1 : 0), 4 - smal, 1, HAAR[2]); p.rect(x, ey + 4, 3, 1, VEL[3]); }
       p.rect(fx, ey + 2, 1, 4, VEL[3]).rect(fx + (k < 0 ? -1 : 0), ey + 6, 2, 1, VEL[2]).set(fx + 1, ey + 5, VEL[6]); p.rect(fx - 7, ey + 5, 3, 2, mix(VEL[4], [220, 90, 90], .3)).rect(fx + 6, ey + 5, 3, 2, mix(VEL[5], [220, 90, 90], .3));
       const my = ey + 9; if (q.mond === 1) p.rect(fx - 2, my, 5, 3, '#6a2434').rect(fx - 1, my, 3, 1, '#ffe8e0').rect(fx - 1, my + 3, 3, 1, VEL[3]); else if (q.mond === 2) p.rect(fx - 1, my, 3, 1, '#8a3a44'); else p.rect(fx - 2, my, 5, 1, '#8a3a44').rect(fx + 3, my - 1, 1, 1, '#a85a54').rect(fx - 1, my + 2, 3, 1, VEL[3]);
       // pony, vlecht over haar schouder, en een blauwe veermuts met een ankertje

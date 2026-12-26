@@ -64,7 +64,7 @@
 
   D.NACHTLIJST.push({ dag: 16, open: () => !!S.vrij.zestien && !S.vrij.zestien.nacht, tekst: () => `To the forge. ${D.NAMEN_EN.truus}'s headscarf is on the line, and the search party's still waiting.`, ga: () => { naar('v16avond'); S.tijd = 1262; } });
   Object.assign(mod, { smederij, ophangen, SCHUIL, LIGT, waarl, fase, rekt: () => dagt() && na('rek'), geoefend: () => { const n = nu(); n.geoefend++; S.sinds = 0; if (n.fase === 'rek' && n.geoefend >= 2) fase('prul'); }, draagt: () => dagt() && nu().fase === 'lamp' ? over().length : 0, hangt: () => !!S.vrij?.zestien && S.vdag === 16 && S.fase === 'spel',
-    velhangt: () => !!S.vrij?.zestien && !S.vrij.zestien.nacht && S.vdag >= 16, lijnhangt: () => S.stap === 'v16avond' && !S.vrij.zestien.nacht, gedaan: () => { const n = nu(); n.nacht = 1; KE().briefjes = 0; for (const z of [KE().n8_schuld === 'bel' ? 'bel' : 'zaak' + KE().n8_schuld, 'briefje', 'recht']) h.weet('wie', z); D.bewaar.vast?.(); },
+    velhangt: () => !!S.vrij?.zestien && !S.vrij.zestien.nacht && S.vdag >= 16, lijnhangt: () => S.stap === 'v16avond' && !S.vrij.zestien.nacht, gedaan: () => { const n = nu(); n.nacht = 1; KE().n8_dag = S.vdag; KE().briefjes = 0; for (const z of [KE().n8_schuld === 'bel' ? 'bel' : 'zaak' + KE().n8_schuld, 'briefje', 'recht']) h.weet('wie', z); D.bewaar.vast?.(); },
     nachtregels: () => S.stap === 'n8Terug' ? [['hol', zin(DO.terug)]] : [['vel', zin(D.DOEL.n8Meld)]], herladen: () => { zk = null; for (const m of S.mensen) if (!m.gebied) Object.assign(m, { binnen: true, route: null, loopt: false }); } });
 
   // ---- het tweede vel hangt in de herberg, en het licht danst achter het raam van de smederij

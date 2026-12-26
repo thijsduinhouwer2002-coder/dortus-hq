@@ -164,7 +164,7 @@ Object.assign(V, { te_vroeg: ['It\'s still light out. I could wait on the bench.
 D.KNOP16 = { achter: 'hide behind it', boom: 'hide in the tree', vel: 'read the notice', smid: 'knock', lamp: 'hang the lantern', meel: 'take some flour', schaal: 'take the eggshell', touw: 'take the rope', doek: 'borrow the headscarf', meld: `report as ${TR}`, verder: 'go on with the search party', dok: 'ask about the dock' };
 D.DOEL.vrij16_EN = {
   roep: ['Go outside', 'Somebody\'s calling your dog.'], zoek: ['Hide from Bobble', 'Behind the well, behind the statue, or in the hollow tree.'], vel: N8.vel, riem: N8.riem, rek: ['Practice with Shift', 'Hold it and walk away. Then let go. Twice is enough.'],
-  prul: [`Talk to ${PR}`, 'At the well. Two lanterns in hand.'], lamp: ['Hang two lanterns', 'Henhouse and dock. What you pick up on the way, you\'ll have tonight.'], klaar: [`Tell ${PR}`, 'Both lanterns are up.'],
+  prul: [`Talk to ${PR}`, 'He\'s at the well, with two lanterns.'], lamp: ['Hang two lanterns', 'Henhouse and dock. What you pick up on the way, you\'ll have tonight.'], klaar: [`Tell ${PR}`, 'Both lanterns are up.'],
   vrij: ['The rest of the day is yours', 'Look around, or sit on the bench until it\'s dark.'], doek: ['Borrow the headscarf', `It's on the line, behind ${TR}'s forge. Then you can go along as ${TR}.`], bed: ['Go to sleep', 'The search party can wait.'], terug: ['Go to sleep', 'The headscarf is back on the line.'] };
 B.regel = { hok: `Hang a lantern in the henhouse, at ${KA}'s.`, steiger: `Hang a lantern at the dock, in the harbor. ${JO}'s there.`, bol: `Ask ${BO} to come along to the dock.` };
 Object.assign(B.weet.wie, BN);

@@ -59,6 +59,6 @@
 
   // ---- de trap is nog heel. 21-trap.js tekent bij een open heuvel de scheve treden van na dag 16
   { const i = w.dingen.findIndex(d => d.naam === 'heuveltrap'), t = w.dingen[i], RECHT = [2, 3, 2, 2, 3, 2]; let heel = null;
-    if (t) w.dingen[i] = Object.create(t, { c: { enumerable: true, get: () => { if (!S.randopen?.heuvel || !w.uitgang.heuvel.open) return t.c; if (heel) return heel; const k = S.trap_krom; S.trap_krom = RECHT; try { return heel = t.c; } finally { if (k === undefined) delete S.trap_krom; else S.trap_krom = k; } } } }); }
+    if (t) w.dingen[i] = Object.create(t, { c: { enumerable: true, get: () => { if (!S.randopen?.heuvel || !w.uitgang.heuvel.open || D.trapstuk?.() || Array.isArray(S.trap_krom) && S.vdag >= 17) return t.c; if (heel) return heel; const k = S.trap_krom; S.trap_krom = RECHT; try { return heel = t.c; } finally { if (k === undefined) delete S.trap_krom; else S.trap_krom = k; } } } }); }
   D.randopen = { waarom, daar, vroeg };
 })();

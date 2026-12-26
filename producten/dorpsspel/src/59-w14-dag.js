@@ -9,7 +9,7 @@
   // de zinnen van het water en van nacht 7 zijn vanaf nu Engels
   const engels = () => { if (D.LOS.n7.v14) return; Object.assign(D.GESPREK.n7, D.GESPREK.n7_EN); Object.assign(D.LOS.n7, D.LOS.n7_EN, { v14: 1 }); }; engels();
 
-  const BANKH = { x: 648, y: 516, hoog: 26, kamer: HV }, VELH = { x: 410, y: 452, hoog: 34, kamer: HV }, HEKP = { ...DD.HX, kamer: HV }, HANKP = [494, 424], CORAP = [560, 712], VERAP = [606, 522], DRIJF = [848, 402];
+  const BANKH = { x: 648, y: 516, hoog: 26, kamer: HV }, BANKS = { x: 444, y: 722, hoog: 26, kamer: HV } /* onder de bomen, langs het pad */, VELH = { x: 410, y: 452, hoog: 34, kamer: HV }, HEKP = { ...DD.HX, kamer: HV }, HANKP = [494, 424], CORAP = [560, 712], VERAP = [606, 522], DRIJF = [848, 402];
   const joopthuis = () => { const d = DD.deurj(); return [d.x + 18, d.y + 14, 'onder', 0, HV]; };
   const plek = (id, av) => { const n = nu(), leg = n.fase === 'leg' || n.fase === 'klaar'; if (av) return id === 'fenna' ? [666, 691, 'onder', 0, HV] : id === 'vera' ? [...VERAP, 'rechts', 0, HV] : null;
     if (id === 'joop') return na('ziek') && n.zag.ziekjoop ? joopthuis() : na('ziek') ? joopthuis() : leg ? [699, 470, 'rechts', 0, HV] : [702, 488, 'onder', 0, HV]; if (id === 'fenna') return leg ? [686, 522, 'rechts', 0, HV] : [666, 691, 'onder', 0, HV]; if (id === 'hank') return [...HANKP, 'rechts', 0, HV]; if (id === 'cora') return [...CORAP, 'rechts', 0, HV]; };
@@ -61,7 +61,7 @@
   const klaar = () => nu().fase === 'vrij';
 
   const mod = D.dagbasis({
-    dag: 14, naam: 'veertien', vorige: D.vrij13, V, BB, DO, vragen: ['ziek', 'water'], banken: [BANKH, V2.LAND.BANK], wis: ['steiger', 'kaartgat', 'hankkrat'], LIJST, plek, spreek, na: naspreek, regels, waar, klaar,
+    dag: 14, naam: 'veertien', vorige: D.vrij13, V, BB, DO, vragen: ['ziek', 'water'], banken: [BANKH, BANKS, V2.LAND.BANK], wis: ['steiger', 'kaartgat', 'hankkrat'], LIJST, plek, spreek, na: naspreek, regels, waar, klaar,
     banktekst: 'Done for today? Sit on a bench until it\'s dark.', eerst: () => na('kaart') ? V.eerstvel : V.eerst,
     leeg: () => ({ fase: 'drijf', steiger: { varen: { heb: ['palen'], gehad: { palen: 1 }, boot: [786, 522, 0] } }, krat: 0, geit: { x: 470, y: 646, links: true } }),
     uur: n => ({ water: 40, leg: 170, klaar: 200, kaart: 210, hek: 220, vel: 300, ziek: 360, fenna: 400, vrij: 480 }[n.fase] || 0),
@@ -70,18 +70,18 @@
     doel: () => { const h = hoofd(); if (h) return bord(h[1], waar(h[0]) || h_.waar(h[0]), h[2] || ''); return nu().fase === 'vrij' ? bord(DO.vrij, null) : null; },
     avregels: () => !nu().zag.avond ? [['fenna', zinnetje(DO.avond)]] : [], avdoel: () => !nu().zag.avond ? bord(DO.avond, h_.waar('fenna')) : bord(DO.bed, h_.waar('hol')),
     kansen: k => { const n = nu(); if (arm) return k(ik, 1e7, 'grijpen', grijp, 2e7, KN.pak); if (S.kamer !== HV) return; if (n.fase === 'leg' && !vaart()) DD.legkans(k); if (na('water') && n.fase !== 'leg') DD.bootkans(k); if (na('hek') && !DD.hekt) k(HEKP, 17, 'duwen', duw, n.geduwd ? 4 : 60, KN.hek); if (na('vel')) k(VELH, 28, 'lezen', leesvel, n.fase === 'vel' ? 40 : 8, KN.vel); if (n.krat === 1 && opkade()) k({ x: ik.x, y: ik.y, hoog: 44, kamer: HV }, 20, 'grijpen', grijp, 30, KN.reik); },
-    blijf: () => S.oord === HV, avond: oord => { if (oord === HV) { [ik.x, ik.y] = M.zoekVrij(BANKH.x, BANKH.y + 12); M.straks(1.4, () => { klank.praat('vera'); roep(buur('vera'), V.vera[0][1], 3); }); } }, voorav: () => { arm = null; if (nu().zag.ziekjoop) weet('ziek', 'open'); },
+    blijf: () => S.oord === HV, avond: oord => { if (oord === HV) { [ik.x, ik.y] = M.zoekVrij(BANKH.x, BANKH.y + 12); M.straks(1.4, () => { klank.praat('vera'); roep(buur('vera'), V.vera[0][1], 3); }); } }, voorav: () => { arm = null; const g = geit(); if (g?.pont > 0) { g.pont = 0; nu().geitin = 1; } /* 's avonds is ze er niet meer: dan ook geen zin over haar */ if (nu().zag.ziekjoop) weet('ziek', 'open'); },
     slapen: () => V.slapen, slot: () => D.SLOT14,
     vorig: () => { D.sprong.v13(); const q = D.vrij13.staat(); Object.assign(q, { fase: 'klaar', br: Object.fromEntries(Object.keys(q.br).map(k => [k, 2])) }); Object.assign(q.zag, { goed: 1, riek: 1, bolwerk: 1, bolwerkklaar: 1, verawerk: 1, verawerkklaar: 1, raam: 1, slapen: 1, uit: 1, briefje: 1 }); Object.assign(q.weet, { vergeet: { briefjes: 1, hond: 2, goed: 3 }, onder: { mandje: 1, teun: 2 } }); Object.assign(KE(), { briefjes: 4, mandje: 1, mist: 1, zakken_fout: [], teun_langs: 'ja' }); },
     begin: () => { engels(); arm = kat = null; duwt = wind = 0; spoor.length = 0; DD.stil(); const h = (S.gebied ||= {}).haven ||= {}; h.herstel ||= {}; delete h.herstel.steiger; R.aan(HV, null); [ik.x, ik.y] = DRIJF; },
     af: () => { arm = kat = null; wind = duwt = 0; }, bouw: () => bouw(),
     voor: () => { if (nu().fase === 'drijf' && S.kamer === HV) { Object.assign(ik, { x: DRIJF[0] + Math.sin(S.t * .8) * 2, y: DRIJF[1] + Math.sin(S.t * 1.3) * 1.5, loopt: false, r: 'rechts', links: true }); } },
     tik: dt => { const n = nu(); if (n.fase === 'drijf') { Object.assign(ik, { x: DRIJF[0] + Math.sin(S.t * .8) * 2, y: DRIJF[1] + Math.sin(S.t * 1.3) * 1.5, loopt: false }); S.cam = [772, 436]; if (S.kamer === HV && !S.zwart && (tikt -= dt) < 0) { tikt = 1.7; D.peddel.klinkt('tik', undefined, 0, { hard: .5 }); S.fx.push({ plons: 1, x: ik.x + 12, y: ik.y + 5, t: 0 }); } }
-      if (S.kamer === HV) { if (n.fase !== 'drijf') DD.redding?.(); if (n.fase === 'leg' && !vaart()) DD.legtik(dt); hektik(dt); armtik(dt); geittik(dt); if (S.stap === 'v14avond') DD.snurk(dt); } else { arm = null; spoor.length = 0; } },
+      if (S.kamer === HV) { if (n.fase !== 'drijf') DD.redding?.(); if (n.fase === 'leg' && !vaart()) DD.legtik(dt); hektik(dt); armtik(dt); if (S.stap !== 'v14avond') geittik(dt); if (S.stap === 'v14avond') DD.snurk(dt); } else { arm = null; spoor.length = 0; } },
     rust: () => { const n = nu(); if (S.stap !== 'v14vrij' || S.kamer !== HV) return; if (n.fase === 'drijf' && n.t > 2.4) allen([['gloop', BB.begin], ...V.drijf], () => overgang(() => { n.fase = 'joop'; hoorde('palen'); opsteiger(); n.t = 0; D.bewaar.vast?.(); })); else if (n.fase === 'joop' && n.t > .5) allen(V.steiger, () => { n.fase = 'water'; D.bewaar.vast?.(); }); else if (n.fase === 'klaar' && S.sinds > 1.6) steigerklaar(); else if (n.fase === 'water' && varen().heb.length >= 5) n.fase = 'leg'; }
   });
   const h_ = mod.h, { nu, KE, weet, buur, allen, bord, inn, volgend, vast: bzet } = h_; let tikt = .6;
-  Object.assign(mod, { oudstap: () => S.stap === 'v14avond' ? 'd13fenna' : OUD[nu().fase], verder, hoorde, steigerklaar, plek: { BANKH, VELH, HEKP, HANKP, CORAP, VERAP }, kratp, geit, opkade, hekvrij: () => na('hek') });
+  Object.assign(mod, { oudstap: () => S.stap === 'v14avond' ? 'd13fenna' : OUD[nu().fase], verder, hoorde, steigerklaar, plek: { BANKH, BANKS, VELH, HEKP, HANKP, CORAP, VERAP }, kratp, geit, opkade, hekvrij: () => na('hek') });
   Object.defineProperties(mod, { wind: { get: () => wind > 0 }, arm: { get: () => arm } });
   const leesvel = () => { const n = nu(); klank.schrijf?.(); ik.r = 'boven'; roep(ik, V.vel[0][1], 4.6); if (n.fase === 'vel') { n.zag.vel = 1; M.straks(1.4, () => { if (n.fase === 'vel') n.fase = 'ziek'; D.bewaar.vast?.(); }); } };
 
