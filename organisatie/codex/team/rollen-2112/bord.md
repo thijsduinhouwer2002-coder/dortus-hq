@@ -696,3 +696,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 26 dec 02:23 NL X88 klaar: partnerpakket ja 8 na verbetering. Antwoord 1 staat nu prive als bestand, met '40% after Gumroad's fees'. X89 gestart: bouwt een cloudproef die de handleiding van begin tot eind naspeelt op Pro 1.2.31.
 - 26 dec 02:33 NL Eerste ja van een Japanse partner (J23), beantwoord binnen 20 minuten. Wekker 31 dec 10:41: code gebruikt, aanvraag partnerlink?
 - 26 dec 02:41 NL X91 gestart: vijftien nieuwe Japanse schrijvers over poseerpoppen en tekenen, want die hoek gaf vannacht een ja (J23). X89 bouwt nog aan de proef van de handleiding. 1,5 GB vrij, dus niet meer agents.
+- 26 dec 02:42 NL X89 klaar: cloudproef van de startgids gebouwd en gestart tot en met stap 5. Daarna alles.
