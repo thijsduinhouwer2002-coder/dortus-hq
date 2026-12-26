@@ -1,0 +1,21 @@
+gewrichten in de opname:
+  Left elbow · Hinge · 0–135° · preset
+  Right elbow · Hinge · 0–135° · preset
+  Left knee · Hinge · 0–135° · preset
+  Right knee · Hinge · 0–135° · preset
+  Left shoulder · Ball · ±20° · preset
+  Right shoulder · Ball · ±20° · preset
+  Left hip · Hinge · 0–56° · preset
+  Right hip · Hinge · 0–56° · preset
+klik op beeld 83, uitkomst op 84, figuur gerekend in 622.0 s
+breed: boven het hoogste punt 168 beeldpunten vrij, de zin gaat tot 112
+breed: 1920x1080, 8.0 s, 1.8 MB, verschil laatste en eerste beeld 0.16
+vierkant: boven het hoogste punt 168 beeldpunten vrij, de zin gaat tot 109
+vierkant: 1080x1080, 8.0 s, 1.2 MB, verschil laatste en eerste beeld 0.11
+staand: boven het hoogste punt 551 beeldpunten vrij, de zin gaat tot 285
+staand: 1080x1920, 8.0 s, 1.9 MB, verschil laatste en eerste beeld 0.10
+  made-to-pose-breed.gif: 960 breed, 12 per s, 4.6 MB
+  made-to-pose-vierkant.gif: 600 breed, 15 per s, 4.2 MB
+made-to-pose-breed.mp4 stream,video,1920,1080,30/1,8.000000
+made-to-pose-staand.mp4 stream,video,1080,1920,30/1,8.000000
+made-to-pose-vierkant.mp4 stream,video,1080,1080,30/1,8.000000
