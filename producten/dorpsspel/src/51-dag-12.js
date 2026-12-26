@@ -5,7 +5,7 @@
 D.sprong = D.sprong || {}; D.LOS.d12 = { beneden: 'O. Ben ik er al...' };
 (() => {
   const M = D.motor, { S, ik, hond, wie, w, naar, praat, eerst, roep, noteer, klank, afst, tel, eruit, leg, zoekVrij, hartje, STAPPEN, UUR, RUST } = M, G = D.GESPREK.n6, L = D.LOS.n6, X = D.DOEL.n6, T = D.dagen, AK = () => D.gebied.akkers;
-  const KE = () => S.keus = S.keus || {}, Q = () => S.d12 = S.d12 || {}, speel = (n, v = 1, o = {}) => D.prent?.speel(n, v, o), dag12 = () => M.vdag() === 12 && S.fase === 'spel', opveld = () => S.oord === 'akkers', veldzicht = () => S.kamer === 'akkers';
+  const KE = () => S.keus = S.keus || {}, Q = () => S.d12 = S.d12 || {}, speel = (n, v = 1, o = {}) => D.prent?.speel(n, v, o), dag12 = () => M.vdag() === 12 && !S.vrij?.twaalf && S.fase === 'spel', opveld = () => S.oord === 'akkers', veldzicht = () => S.kamer === 'akkers';
   const RIJ = { d12: 500, d12kaat: 560, d12tel: 590, d12zak: 660, d12wiel: 820, d12vrij: 1010, d12hek: 1150, d12raam: 1270, d12bed: 1300 }, LIJST = Object.keys(RIJ), na = st => LIJST.indexOf(S.stap) >= LIJST.indexOf(st);
   for (const st in RIJ) { if (!STAPPEN.includes(st)) STAPPEN.push(st); M.DAGVAN[st] = 12; UUR[st] = RIJ[st]; }
   M.SLAAP.push('d12bed'); M.THUIS.push('d12raam', 'd12bed'); M.NASLAAP.d12bed = () => D.sprong.d13 ? D.sprong.d13() : M.overgang(M.einde); RUST.d12vrij = ['d12raam', 30];
@@ -75,7 +75,7 @@ D.sprong = D.sprong || {}; D.LOS.d12 = { beneden: 'O. Ben ik er al...' };
   const alt = T.altijd, om = (n, f) => { const oud = alt[n]; alt[n] = (...a) => { const u = oud?.(...a); return f(...a) ?? u; }; };
   om('kansen', k => { if (!dag12() || !veldzicht()) return; for (const [n, [, , , sx, sy]] of hangt()) k({ x: sx, y: sy, kamer: 'akkers' }, 26, 'lezen', () => { Q().lees = { n, t: 0 }; kraak(); speel('blader', .7); }, -2);
     if (na('d12tel') && !sliep()) k({ x: HEK.x, y: HEK.y + (ik.y < 262 ? -20 : 8), kamer: 'akkers' }, 24, Q().hek ? 'openen' : 'dichtdoen', () => { Q().hek = Q().hek ? 0 : 1; speel('kraak', .5); klank.klop(); }, -4); });
-  let net = null; om('tik', dt => { S.d12net = S.oord !== net ? .3 : Math.max(0, (S.d12net || 0) - dt); net = S.oord; schotel.aan = M.vdag() === 12 && !!Q().schotel; krat.aan = M.vdag() === 12 && na('d12vrij'); const l = S.d12?.lees; if (l) { l.t += dt; const b = BR[l.n === 'muts' ? 'emmers' : l.n]; if (l.t > 3.4 || !b || !opveld() || Math.hypot(ik.x - b[3], ik.y - b[4]) > 60) delete S.d12.lees; }
+  let net = null; om('tik', dt => { S.d12net = S.oord !== net ? .3 : Math.max(0, (S.d12net || 0) - dt); net = S.oord; schotel.aan = dag12() && !!Q().schotel; krat.aan = dag12() && na('d12vrij'); const l = S.d12?.lees; if (l) { l.t += dt; const b = BR[l.n === 'muts' ? 'emmers' : l.n]; if (l.t > 3.4 || !b || !opveld() || Math.hypot(ik.x - b[3], ik.y - b[4]) > 60) delete S.d12.lees; }
     // geen klodder meer? Dan ligt er een op een schoteltje bij je hol
     if (dag12() && na('d12vrij') && !S.oord && !S.kamer && !Q().schotel && !tel('jam') && !S.los.some(q => q.id === 'jam')) { Q().schotel = 1; leg('jam', 602, 786); } });
   const emmer = (g, m, cx, cy, z) => { const x = Math.round(m.x) - cx + z * 11, y = Math.round(m.y) - cy - 2, v = (k, a, b, c, d) => { g.fillStyle = k; g.fillRect(x + a, y + b, c, d); }; v('#3a2434', -5, -10, 10, 10); v('#8e96a8', -4, -9, 8, 8); v('#dfe6ea', -4, -9, 2, 8); v('#5d6480', 2, -9, 2, 8); v('#7cc4c8', -3, -9, 6, 1); v('#3a2434', -4, -14, 1, 4); v('#3a2434', 3, -14, 1, 4); v('#3a2434', -3, -15, 6, 1); };

@@ -69,7 +69,7 @@ D.GESPREK.vrij9 = {
 D.LOS.n9_EN = {
   // Tilda bij het smeden. voet = ronde 1, neurie = ronde 2, stil = ronde 3
   voet: 'Watch my foot.', rand: 'Left.', laat: 'Crooked.', rust: 'Not there.', neurie: 'I\'m not humming.', stil: 'Keep going.', vuur: 'Back in the fire.',
-  briefje: ['Six iron hoops for a barrel,', 'the biggest in the middle.', 'Leave them under the bridge.', 'Don\'t talk about it.'],
+  briefje: ['Six iron hoops for a barrel.', 'Leave them under the bridge.', 'Don\'t talk about it.'],
   groet: 'Morning, Gloop.', groetBol: `Did ${TR} just say "morning"?`, hand: 'Don\'t tell anyone.',
   beugelrecht: 'It\'s never been this quiet. You could almost...', beugelbijna: 'One little tap every time around. It\'s kind of cozy...', beugelkrom: 'It wobbles. Like a cradle...'
 };
@@ -90,7 +90,7 @@ D.BOEK.vrij9 = {
   vraag: { morgen: `Why does ${TR} say "tomorrow"?`, hoepels: 'Who ordered six hoops?' },
   weet: {
     morgen: { emmer: `${TR} fixed the milk bucket. It was hot.`, belletje: `${TR} fixed the hand bell. In the vise.`, dopje: `The cap of ${OT}'s cane: "Tomorrow."`, beugel: 'The bracket for the mill: "Tomorrow."', ivo: `${IV} says the rest goes under a cloth.`, opgelost: 'She won\'t do anything you have to hold and hit at the same time.' },
-    hoepels: { briefje: '"Six iron hoops for a barrel, the biggest in the middle. Leave them under the bridge."', geld: 'No name on the note. But there was money with it.', licht: `${TR} saw a light by the cave, the night of the party.` } },
+    hoepels: { briefje: '"Six iron hoops for a barrel. Leave them under the bridge."', geld: 'No name on the note. But there was money with it.', licht: `${TR} saw a light by the cave, the night of the party.` } },
   hulp: { ivo: `${IV} wants to work for ${TR}. On the wall by the forge.`, ada: `${AD}'s class is always late. At the school.`, otis: `${OT} wants me to make a move. At the checkerboard.` }
 };
 D.VAKJE9 = { truus: 'Outside. She couldn\'t hold her glass still.' }; // bij "Where were you?"

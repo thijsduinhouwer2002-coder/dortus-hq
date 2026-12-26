@@ -46,14 +46,14 @@ D.sprong = D.sprong || {};
 
   // ---- 3. op de rand van het bed. Kaat, tien tellen stil, en dan de droom
   const open = () => { zinnen(); D.droom.open({ onthoud: S.droom = S.droom || {}, klaar }); };
-  const zit = () => { S.wachtOp = () => D.lappen.alvast(); M.overgang(() => n6().kaat ? open() : D.lappen.open({ soort: 'kaat', klaar: () => { n6().kaat = 1; open(); } })); };
+  const zit = () => { S.wachtOp = () => D.lappen.alvast(); M.overgang(() => n6().kaat || S.vrij?.twaalf && !S.vrij.tien?.nacht ? open() : D.lappen.open({ soort: 'kaat', klaar: () => { n6().kaat = 1; open(); } })); };
   T.n6Kaat = { overal: true, doel: d => d('n6Kaat', in_() ? [BED.x, BED.y - 40] : null), tik: () => { alsnacht(); if (!in_()) return weer(); ik.hoed = 'slaapmuts6'; }, voor: () => false,
     kansen: k => { if (in_()) { k(BED, 44, 'gaan zitten', zit, 60); k({ x: 320, y: 292, kamer: 'mina' }, 30, 'luisteren', () => { klank.snurk?.(); roep({ x: 423, y: 178, kamer: 'mina' }, 'Zzz', 2); }, 50); } } };
-  const klaar = u => { const k = K(); k.riek = u.riek || 'zweeg'; k.garen = true; k.muts = u.muts || 'haak'; k.droom_pogingen = u.pogingen || 0; if (!k.kaat_slaap) k.kaat_slaap = 'zweeg'; noteer('n6_tent', 1); for (const id of NODIG) while (tel(id)) eruit(id); D.droom.aan = false; ik.weg = false; ik.hoed = k.muts === 'vergeten' ? 'slaapmuts6' : null; n6().balk = 0; S.zwart = 0; M.naarBuiten(RAAM.x, RAAM.y + 6, 'akkers'); Object.assign(hond, { x: RAAM.x + 26, y: RAAM.y + 8, route: null, wacht: 1 }); naar('n6Slaap'); S.zwart = .5; S.zwartF = () => M.meld(D.MELD.boek, 2.5); };
+  const klaar = u => { const k = K(); k.riek = u.riek || 'zweeg'; k.garen = true; k.muts = u.muts || 'haak'; k.droom_pogingen = u.pogingen || 0; if (!k.kaat_slaap) k.kaat_slaap = 'zweeg'; if (S.vrij?.twaalf) S.vrij.twaalf.nacht = 1; else noteer('n6_tent', 1); for (const id of NODIG) while (tel(id)) eruit(id); D.droom.aan = false; ik.weg = false; ik.hoed = k.muts === 'vergeten' ? 'slaapmuts6' : null; n6().balk = 0; S.zwart = 0; M.naarBuiten(RAAM.x, RAAM.y + 6, 'akkers'); Object.assign(hond, { x: RAAM.x + 26, y: RAAM.y + 8, route: null, wacht: 1 }); naar('n6Slaap'); S.zwart = .5; S.zwartF = S.vrij?.twaalf ? null : () => M.meld(D.MELD.boek, 2.5); };
 
   // ---- 4. naar je hol
   T.n6Slaap = { overal: true, doel: d => d('n6Slaap', [P.hol.x, P.hol.y - 30]), tik: () => { ik.weg = false; S.mensen.forEach(m => { if (['kaat', 'mina', 'riek'].includes(m.id)) m.binnen = true; }); zetdingen(); }, kansen: k => { if (!S.kamer) k(P.hol, 36, 'slapen', M.slapen, 60); } };
-  M.NASLAAP.n6Slaap = () => { S.nacht = 0; S.n6 = null; ik.hoed = null; if (S.gebied?.mina) S.gebied.mina.raam = 0; if (D.sprong.d12) D.sprong.d12(); else M.overgang(M.einde); };
+  M.NASLAAP.n6Slaap = () => { if (S.vrij?.twaalf && D.vrij12) return D.vrij12.slaap(); S.nacht = 0; S.n6 = null; ik.hoed = null; if (S.gebied?.mina) S.gebied.mina.raam = 0; if (D.sprong.d12) D.sprong.d12(); else M.overgang(M.einde); };
 
   // ---- na het licht: de druppel die eraan komt, en de zzz van Riek
   { const alt = T.altijd, oud = alt.teken; alt.teken = (g, cx, cy) => { oud(g, cx, cy); if (S.fase !== 'spel' || !S.stap.startsWith('n6') || !in_()) return; const q = S.n6 || {};

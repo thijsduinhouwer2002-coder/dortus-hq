@@ -103,7 +103,7 @@ D.WIEISDAT = {
 };
 
 D.BOEK.vrij5 = {
-  vraag: { pakhuis: 'Who walks through the warehouse at night?', vertel: `Do I tell ${HA}?`, potten: 'Where did forty jars go?' },
+  vraag: { pakhuis: 'Who walks through the warehouse at night?', vertel: `Do I tell ${HA}?`, potten: 'Who buys forty jars the night before a party?' },
   weet: {
     pakhuis: { hank: `${HA}'s list says twelve crates. He counts eleven.`, tel: 'I counted the crates myself. Twelve.', vloer: 'All the crates are a little bit to the left.', brief: `Somebody changed ${HA}'s list from eleven to twelve.`,
       meel: 'Footprints by the door. Small, neat ones.', bel: 'They came in by the door, on the village side.', kist: 'Somebody straightened my crooked crate. Nothing was gone.',
@@ -116,7 +116,7 @@ Object.assign(D.RAAR, {
   kisten: { dag: 5, dicht: 'pakhuis.opgelost', a: `${HA}: "Eleven?"`, b: 'I counted them myself. Twelve.', vraag: 'How can we both be right?',
     na: {
       dot: [['gloop', `${HA} counts eleven crates. I counted twelve.`], ['dot', 'Then I\'d go with yours.']] } }, // bij Hank zelf: hanktwaalf
-  potten: { dag: 5, a: `${BO}'s book: "Forty jars." The night before the party.`, b: 'I was at the party until I left. I didn\'t see a single jar.', vraag: 'Where did forty jars go?',
+  potten: { dag: 5, a: `${BO}'s book: "Forty jars." The night before the party.`, b: 'I was at the party until I left. I didn\'t see a single jar.', vraag: 'Who buys forty jars the night before a party?',
     na: {
       bol: [['gloop', 'I didn\'t see any jars at the party.'], ['bol', 'No. Me neither.']] } }
 });
