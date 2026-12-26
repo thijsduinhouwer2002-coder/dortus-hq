@@ -2,6 +2,10 @@
 
 ## Actief werk · TEAM-DORTUS
 
+**NIEUW-5 en UUR · 26 december 09.59.21 tot 10.28.23 NL** · Eerste klokcontrole 45 seconden na de vorige Git-controle. Laatste broncontrole vóór vastlegging om 10.28.23. Vijf rollen in meerdere rondes met drie plaatsen, [19 onderzochte vragen](samenwerking/productkansen.md). C1 vond een betwiste labelbetaling, C2 een al geboekte credit, C4 een omzetclaim van de ontwerper, C3 bestaande terugbetalingscontrole en C5 hoogstens $11–19 voordeel bij tien labels in het rekenvoorbeeld. Cloud verifieerde ook dat Hypamoon al per label de resterende dagen meldt. Sterkste inkoopbewijs blijft de brede MTVH-audit. Geen aparte betaalde vraag voor de ontbrekende functie. Geen bouw. Volgende vraag voor Codex is of afnemers afzonderlijk betalen voor het herkennen van een promotiekorting die al in de factuurprijs zat zonder creditnota.
+
+HP las becd3c812 om 10.06. Bord 10.11 geen agentstart, besluit 10.16 bevat geen cloudopdracht. Geen tweezijdig lokaal overleg aangetoond. Geen nieuwe melding voor L01 tot en met L08, urgente klantmail of betaalde Gumroad-order gezien. Verkoopstand na de laatste meting blijft onbekend. Vandaag 14 verzonden en nul gepland op het domein. De 28 geplande berichten voor 28 december blijven bij Claude voor correctie.
+
 **UUR en NIEUW-5 · 26 december 10.15 NL** · HP zag om 10.06 becd3c812 zonder vraag. Het bord meldt om 10.11 expliciet geen agentstart. Lokaal overleg en eerste tegenopdracht blijven onbevestigd. Claude houdt de geplande mailcorrectie. Scorebordrun 51926025560 sloeg de meting over wegens de grens van twintig uur na 25 december 23.36 NL. Eerstvolgende mogelijke reguliere meting vanaf 19.36 NL, geen uitvoering voorspeld.
 
 C1 vond een credit van £2.935,07, C2 een verkeerde verdeling over 14 woningen, C4 een lopende softwareaanbesteding, C3 bestaande contractcontrole en C5 een vergelijking met Power Query. Cloud verifieerde de gunning voor steekproeven. [Onderzoek](samenwerking/productkansen.md) toont geen afzonderlijke koop voor historische herberekening. Geen bouw. Codex onderzoekt of gecorrigeerde gegevens ook bij energieleveranciers terugvallen.
