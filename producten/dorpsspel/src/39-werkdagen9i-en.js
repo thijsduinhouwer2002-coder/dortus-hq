@@ -152,7 +152,7 @@ D.BOEK.vrij10 = {
   vraag: { drie: 'What happened three years ago?', kar: 'Who washes a cart that isn\'t theirs?' },
   weet: {
     drie: { kaat: `${KA} brought ten sacks. She doesn't count wrong.`, teun: `${TE} paid for seven. The scale said so.`, schaal: 'Ten sacks, ten weights. The scale hangs straight.', duw: 'If I push on the right, it only needs seven.', voordoen: `I showed ${TE}. He fell asleep. With his eyes open.`, zegkaat: `${KA} knows. She'd like him to say it.`, duim: `${TE}: "It was my thumb, ${KA}. On the scale."` },
-    kar: { weg: `${TE}'s cart was gone, the night of the party.`, schoon: 'In the morning it was back. Scrubbed. Rain doesn\'t scrub.', dank: `${TE} thought it was ${KA}.` } },
+    kar: { weg: `${TE}'s cart was gone, the night of the party.`, schoon: 'In the morning it was back. Scrubbed. Rain doesn\'t do that.', dank: `${TE} thought it was ${KA}.` } },
   hulp: { cora: `${CO}'s goat won't get off the scale. At the mill.`, lou: `${LO}'s accordion has a hole in it.` }
 };
 D.BOEK.n5_EN = {

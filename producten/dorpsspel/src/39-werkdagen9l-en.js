@@ -62,7 +62,7 @@ D.BOEK.vrij13 = {
   hulp: { bol: `${BO} forgot the salt. He doesn't know where.`, vera: `${VE} needs notes hung up. On the hill.` }
 };
 Object.assign(D.RAAR, {
-  mandje: { dag: 13, a: `${TE}, about his cart: "In the morning it was. Clean."`, b: 'The basket under it. With stains.', vraag: 'Clean on top. Who forgets to look underneath?' } // alleen na nacht 5
+  mandje: { dag: 13, a: `${TE}, about his cart: "In the morning it was. Scrubbed."`, b: 'The basket under it. With stains.', vraag: 'Clean on top. Who forgets to look underneath?' } // alleen na nacht 5
 });
 D.OPVANG13 = [
   { id: 'touw', wie: ['hank', 'fenna'], g: [['hank', 'How much rope is in a rope?'], ['fenna', 'All of it.'], ['hank', 'That\'s what I ordered.']] },
