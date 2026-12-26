@@ -2494,3 +2494,23 @@ Bij [Global Trash Solutions](https://globaltrashsolutions.com/enrollment-applica
 
 - **C2, C4 en C5.** Het [Musée d’Orsay, p. 72](https://www.epmo-musees.fr/sites/default/files/2021-07/RAMO-2006.pdf#page=72) nam diefstalpreventie op in een concessie. [Berlijn](https://bmm-charite.de/en/informationen-fuer-lehrer-innen-erzieher-innen-und-paedagog-innen) kan verlies verhalen. [CardsSafe](https://cardssafe.com/cardssafe-for-museums-and-galleries/) meldt invoering bij de National Portrait Gallery in 2011. De huidige vraagprijs van £39,95 plus £9,95 per maand maakt £159,35 in jaar één. Bij £100 nettoverlies per gids moeten er twee vermissingen worden voorkomen.
 - **C3 en eigen controle.** [Guide-ID](https://help.guide-id.com/features/alarm/) biedt een uitgangsalarm en [vFound](https://vfound.io/de/museum-equipment-checkout-software) telt ontbrekende apparatuur. Zonder verliescijfers na borg of alarm en afzonderlijke betaling voor opsporing geen bouw.
+
+### 26 december · Dezelfde straatnaam in twee gemeenten, verkeerde boom gekapt
+
+- **Eigen dossiercontrole en C2.** Volgens de [Kew Society, p. 5](https://www.kewsociety.org/wp-content/uploads/2026/02/Winter-Web-version-compressed.pdf#page=5) verwarde een aannemer twee gelijknamige straten in Kew en Ealing. Hij erkende de fout en beloofde vervanging. In [East Hampton](https://www.easthamptonstar.com/villages/2025213/if-tree-falls-east-hampton-who-hears-it) ontbrak de werkbon. Een tweede bewezen adresfout ontbreekt. [Oude grensgeschillen](https://law.justia.com/cases/washington/court-of-appeals/1981/28-wash-app-669.html) van C1 betreffen bospercelen.
+- **C4 en eigen verificatie.** [Royal Oak](https://www.romi.gov/DocumentCenter/View/29855/Claims-May-18-2021#page=8) boekte $5.250 voor drie jaar TreeKeeper. [Green Isle](https://greenislemn.gov/wp-content/uploads/2026/04/Tree-Committee-Minutes-03-03-2026.pdf#page=2) bevestigt herbetaling van TreePlotter in maart 2026. Geen van beide bronnen koppelt de uitgave aan een foutieve kap.
+- **C3, C5 en eigen tegenproef.** [EineStadt](https://www.einestadt.com/baumkontrolle) laat de medewerker de fysieke chip lezen om het dossier te openen. [TreeKeeper](https://www.davey.com/environmental-consulting-services/treekeeper-inventory-management-software/) koppelt werkbon en kaart. Bij hypothetisch €500 per jaar en €5.000 schade is één extra voorkomen fout in tien jaar het omslagpunt. Stop zonder herhaalde fout ondanks fysieke markering en vraag naar een verplichte blokkering bij een afwijkende scan.
+
+### 26 december · Maatfout of montagefout bij zonwering
+
+- **C1, C3 en C5.** De [Geschillencommissie](https://www.degeschillencommissie.nl/uitspraken/schadevergoeding-na-gebrekkige-montage-van-zonnescherm/) kende herstelkosten toe wegens montagegebreken. Een verkeerde bestelling is daarmee niet bewezen. [ZonEx](https://zonex.nl/inmeetservice/) meet regionaal gratis en [Billy Markiser](https://www.billymarkiser.se/mattgaranti-kontroll/) controleert maten telefonisch. Twee betaalde correcties ondanks inmeting ontbreken.
+
+### 26 december · Een andere naam op de congresbadge
+
+- **C1, C4 en eigen controle.** [NCA](https://www.natcom.org/exhibitor-badge-registration/) biedt per stand één gratis late wijziging ter plaatse. Daarna geldt $25 per herdruk. [IIW](https://iiw2026.com/registration/) vraagt €15 voor verlies of vergeten. Geen twee afgerekende naamcorrecties.
+- **C3 en C5.** [Eventur](https://www.eventur.com/onsite-event-badge-printing-check-in-kiosk/) wijzigt en herdrukt ter plaatse. [pretix](https://marketplace.pretix.eu/products/badges/) ondersteunt live afdrukken. Tegen [het tarief per pdf](https://www.conferencebadge.com/pricing) zijn tien nieuwe bestanden $3,90 vóór druk en werk. Geen bewezen reden om voor automatische herdruk te wisselen.
+
+### 26 december · Schoolkleding na personalisatie
+
+- **C1 en C4.** Bij [French Toast](https://www.trustpilot.com/review/www.frenchtoast.com?page=2) meldt een koper betaalde retourverzending na logofouten. [Global Schoolwear](https://www.bbb.org/us/wi/oak-creek/profile/clothing/global-schoolwear-0694-1000034869/customer-reviews) bood gratis vervanging aan. Geen twee betaalde correcties door schoolwissel.
+- **C3 en C5.** [UniformMarket](https://www.uniformmarket.com/solutions/schools) biedt goedkeuring vóór personalisatie en [WooCommerce](https://wordpress.org/plugins/order-approval-woocommerce/) heeft een gratis goedkeuringsplugin. Tien minuten winst à £20 per uur vertegenwoordigt £3,33. Stop zonder aangetoonde schade na goedkeuring en afzonderlijke aankoop.
