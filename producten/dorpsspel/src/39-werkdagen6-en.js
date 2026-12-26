@@ -31,7 +31,7 @@ D.RAAR_KOP = 'That\'s odd.';
 D.RAAR_KIES = { vraag: 'What did I hear that doesn\'t match this?', fout: 'No. Those two can both be true. What doesn\'t match?' }; // vanaf de tweede melding kiest de speler zelf de zin
 D.RAAR_KNOP = 'Ask about something odd';
 D.RAAR = {
-  kip: { dag: 1, a: `${KA}: "After the square got wrecked, my henhouse was open."`,
+  kip: { dag: 1, a: `${KA}: "He wrecked the whole square. After that, my henhouse was open."`,
     b: { bol: `${BO}: "There was a chicken under the cake table. The square was still in one piece then."`, mina: `${MI}: "${KI} was sitting on my lap. Everyone was still dancing."`, prul: `${PR}: "A chicken walked across the stage. People danced for another hour."` },
     vraag: 'How did a chicken get out before that?',
     na: { // bij Kate begint gewoon D.ONTKNOPING.kippen, zij krijgt hier geen eigen antwoord

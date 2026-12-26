@@ -20,7 +20,7 @@
   const PAAL = { x: 752, y: 578 }, BOLP = [772, 588], ROL = [[704, 604], [722, 628], [786, 624], [812, 600], [838, 624], [884, 598]], RAAMB = { x: 474, y: 346, hoog: 30 }, DEUR = { x: 504, y: 350, hoog: 42 }, STOEP = { x: 540, y: 366, hoog: 26 }, LUIK = { x: 462, y: 240, hoog: 26 }, LES = { x: 842, y: 356, hoog: 36 }, TAFEL = { x: 292, y: 590, hoog: 38 }, KRAAM = { x: 182, y: 546, hoog: 28 }, KAL = { x: 1146, y: 372, hoog: 40 }, TROG = { x: 600, y: 404, hoog: 28 };
   const KAATP = [262, 592, 'onder', 0], SJAANP = [228, 604, 'rechts', 0], HANKD = [946, 448], KADE = { x: 500, y: 446 }, KIST = [{ x: 546, y: 374 }, { x: 546, y: 434 }, { x: 600, y: 462 }], ZAKM = [[286, 372], [312, 384]], { INN, BANK } = V2.LAND, H = D.gebied.haven;
   const kr = (x, y) => ({ x: K.nacht2.x0 + x, y: K.nacht2.y0 + y }), KLOK = { ...kr(142, 108), hoog: 26 }, HAAK = { ...kr(287, 14), hoog: 24 }, GAT = { ...kr(256, 14), hoog: 32 }, PLANK = { ...kr(296, 112), hoog: 30 };
-  for (const [id, z] of Object.entries({ joop: 'Something bit. It was my own hook.', fenna: 'The ferry leaves when it leaves. That\'s the schedule.', ada: 'School is on. I\'m only out here to count to ten.', wim: 'Everyone says "fine." Then they yawn.' })) D.BUREN[id].zegt[4] = z;
+  for (const [id, z] of Object.entries({ joop: 'Got a bite. Me.', fenna: 'The ferry leaves when it leaves. That\'s the schedule.', ada: 'School\'s in session. I\'m just out here to count to ten.', wim: 'Everyone says "fine." Then they yawn.' })) D.BUREN[id].zegt[4] = z;
   for (const id of ['dot', 'ivo', 'nell', 'cora', 'lou', 'otis', 'vera']) D.BUREN[id].zegt[4] = ' ';
   // Hank staat eerst bij Otis te kletsen. Daarna is hij in de haven aan het werk
   Object.defineProperty(D.BUREN.hank.zegt, 4, { enumerable: true, configurable: true, get: () => vi()?.hankweg && !oord() ? '' : ' ' });
@@ -84,7 +84,7 @@
 
   // ---- deeg kneden: heen en weer rollen, om en om
   const KNEE = 14; let kneed = null; const kneedbegin = () => { kneed = { x: 0, wil: 0, op: 0 }; ik.r = 'onder'; for (const q of 'wasd') dispatchEvent(new KeyboardEvent('keyup', { key: q })); };
-  const kneedtik = dt => { const q = kneed, n = nu(); q.x += (q.wil - q.x) * Math.min(1, dt * 11); ik.x = TROG.x + q.x; ik.y = TROG.y - 11; ik.loopt = Math.abs(q.wil - q.x) > 2; if (n.kneed >= KNEE && Math.abs(q.wil - q.x) < 2) { kneed = null; ik.loopt = false; [ik.x, ik.y] = zoekVrij(TROG.x - 20, TROG.y + 12); M.straks(.5, () => { S.vrij.wijs = 'bol'; roep(ik, 'It\'s flat. I\'m a little flat too.', 2.6); }); } };
+  const kneedtik = dt => { const q = kneed, n = nu(); q.x += (q.wil - q.x) * Math.min(1, dt * 11); ik.x = TROG.x + q.x; ik.y = TROG.y - 11; ik.loopt = Math.abs(q.wil - q.x) > 2; if (n.kneed >= KNEE && Math.abs(q.wil - q.x) < 2) { kneed = null; ik.loopt = false; [ik.x, ik.y] = zoekVrij(TROG.x - 20, TROG.y + 12); M.straks(.5, () => { S.vrij.wijs = 'bol'; roep(ik, 'It\'s flat. So am I, a little.', 2.6); }); } };
   addEventListener('keydown', e => { if (!kneed || S.fase !== 'spel' || D.praatNu()) return; const k = e.key.toLowerCase(), op = { a: -1, arrowleft: -1, d: 1, arrowright: 1 }[k]; if (e.ctrlKey || e.metaKey || e.altKey || k === 'm') return; e.preventDefault(); e.stopImmediatePropagation(); if (k === 'q' || k === 'escape' || k === 'b') { kneed = null; [ik.x, ik.y] = zoekVrij(TROG.x - 20, TROG.y + 12); return; } if (e.repeat || !op || op === kneed.op) return; kneed.op = op; kneed.wil = op * 17; nu().kneed++; ik.bol = .7; ik.links = op < 0; klank.pak?.(); }, true);
 
   // ---- de ochtend: broodjes rapen, en Bol loopt tegen de paal
@@ -157,7 +157,7 @@
   const handregel = e => { if (!S.vrij?.hand) return; const id = S.vrij.hand; e.append(el('h2', '', BB.hang), el('p', '', `${BB.weet.plein.hand}  ${id === 'niemand' ? 'I don\'t know.' : N[id] + '.'}  (W and S: change.)`)); };
   const hang = op => { if (!S.vrij?.hand) return false; const i = LEG.indexOf(S.vrij.hand); S.vrij.hand = LEG[(i + op + LEG.length) % LEG.length]; klank.kies?.(); return true; };
 
-  const slaap = () => { if (D.sprong.v5) return D.sprong.v5(); const n = nu(), e = $('slottekst'); if (e) e.textContent = [n.nacht ? V.slot.nacht : V.slot.over, klaar() ? '' : `You still don't know why ${N.bol} is so tired.`, 'That\'s the end of day 4. The rest isn\'t finished yet.'].filter(Boolean).join(' '); M.einde(); };
+  const slaap = () => { if (D.sprong.v5) return D.sprong.v5(); const n = nu(), e = $('slottekst'); if (e) e.textContent = [n.nacht ? V.slot.nacht : V.slot.over, klaar() ? '' : `You still don't know why ${N.bol} is so tired.`, 'That\'s the end of day 4. There\'s no day 5 yet.'].filter(Boolean).join(' '); M.einde(); };
   M.NASLAAP.v4avond = slaap;
 
   // ---- boekje en uitroeptekens
@@ -172,6 +172,6 @@
   for (const st of Object.keys(UUR)) for (const f of ['tik', 'kansen', 'doel']) { const o = T[st][f]; if (o) T[st][f] = a => S.vrij ? o(a) : f === 'doel' ? D.LEEG : undefined; }
   // van dag 3 naar dag 4, of er meteen naartoe. Zonder dag 3 geldt: alles aangewezen, en samen naar Truus gegaan
   D.sprong.v4 = () => { if (!S.vrij?.drie) { D.sprong.v3(); const q = V3.nu(); q.weet.scharnier = { deur: 1, dot: 2, hek: 3, bord: 4, hok: 5, ivo: 6, schuur: 7, opgelost: 8 }; q.weet.truus = { nagels: 1, blik: 2 }; q.goed = ['scharnier', 'gewicht', 'klink']; q.krat = [1, 1]; Object.assign(q.zag, { deur: 1, deurkijk: 1, schuur: 1, schuurkijk: 1, ivobegin: 1, truusblik: 1 }); q.vaan = 'smidse'; (S.zei ||= {}).vaan = 'tonen'; for (const k of ['kaas', 'nagels']) D.speur.nu().raar[k] ||= ++D.speur.nu().t; }
-    delete S.vrij.vier; delete S.vrij.hand; hangt = kneed = hoort = na = null; krijt = 0; hvak.hidden = kvak.hidden = true; const d = V3.nu(); d.binnen = d.samen = 0; if (V3.klaar()) d.deurvast = 1; S.los = S.los.filter(q => !['steen', 'broodje', 'bloemzak'].includes(q.id)); for (const id of ['steen', 'papier', 'bloemzak', 'broodje', 'wekker']) while (M.tel(id)) M.eruit(id);
+    delete S.vrij.vier; delete S.vrij.vijf; delete S.vrij.hand; hangt = kneed = hoort = na = null; krijt = 0; hvak.hidden = kvak.hidden = true; const d = V3.nu(); d.binnen = d.samen = 0; if (V3.klaar()) d.deurvast = 1; S.los = S.los.filter(q => !['steen', 'broodje', 'bloemzak'].includes(q.id)); for (const id of ['steen', 'papier', 'bloemzak', 'broodje', 'wekker']) while (M.tel(id)) M.eruit(id);
     nu(); V2.wakkerin(4, 'v4ochtend'); D.meteen('bol', ...BOLP, 'onder', false, null); D.meteen('kaat', ...KAATP, null); D.meteen('sjaan', ...SJAANP, null); D.meteen('truus', ...V2.PLEK.truus, null); ROL.forEach(([x, y]) => M.leg('broodje', ...zoekVrij(x, y), { kamer: null })); };
 })();

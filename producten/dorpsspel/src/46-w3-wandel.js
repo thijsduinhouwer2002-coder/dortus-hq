@@ -34,7 +34,7 @@
   const tik = dt => { for (const m of nu()) { if (D.praatNu() || S.zwart) { m.loopt = false; continue; } if (m.buur.ronde) wandel(m, dt); if (m.zegt && (m.zegt.t -= dt) <= 0) { klank.praat(m.id); S.ballon = S.ballon.filter(b => b.o !== ik); roep(m, m.zegt.tekst, 4); m.zegt = null; } } };
   for (const st of ['w1rond', 'w1vrij', 'v2vrij'].filter(st => D.dagen[st])) { const T = D.dagen[st], oud = T.kansen; T.kansen = k => { oud(k); if (hier() && !D.w1rond.bezig() && !S.zwart) kansen(k); }; }
   { const oud = D.stap; D.stap = dt => { const uit = oud(dt); if (hier()) tik(dt); return uit; }; }
-  D.buren = { nu, lijst };
+  D.buren = { nu, lijst, maak: id => lijst[id] ||= maak(id, D.BUREN[id]) };
   // loopt er net iemand door Gloop heen als het gesprek begint, dan schuift Gloop opzij. Anders zie je hem niet meer
   { const oud = D.stap; let was = false; D.stap = dt => { oud(dt); const nu = !!D.praatNu(); if (nu && !was && S.nieuwbegin && S.fase === 'spel' && !S.kamer && /^(w1(rond|vrij)|v[2-9]vrij)$/.test(S.stap) && !D.w1rond.bezig()) { const m = S.mensen.find(q => !q.binnen && !q.kamer && Math.abs(q.x - ik.x) < 17 && Math.abs(q.y - ik.y) < 15); if (m) { const k = ik.x < m.x ? -1 : 1; [ik.x, ik.y] = M.zoekVrij(m.x + k * 24, m.y + 6); M.kijk(ik, m.x - ik.x, m.y - ik.y); } } was = nu; }; }
   // in de smidse staat het bord onderaan: bovenin hangt het precies over het vuur waar je naar moet kijken

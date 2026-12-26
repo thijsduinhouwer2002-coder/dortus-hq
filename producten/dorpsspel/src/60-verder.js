@@ -49,7 +49,7 @@
 
   // ---- de knoppen
   // Vanaf de dag met de manden is de speler een dag verder dan de namen in de bestanden (D.toondag in 43-rustig.js): d5 heet op het scherm dag 6. De nachten tellen gewoon
-  const NAAM = { w1: 'Dag 1', [D.sprong?.v2 ? 'v2' : 'w2']: 'Dag 2', [D.sprong?.v3 ? 'v3' : 'w3']: 'Dag 3', n1: 'Nacht 1', [D.sprong?.v4 ? 'v4' : 'w4']: 'Dag 4', d4: 'Dag 5', d5: 'Dag 6', n3: 'Nacht 3', d6: 'Dag 7', d7: 'Dag 8', n4: 'Nacht 4', d8: 'Dag 9', d9: 'Dag 10', n5: 'Nacht 5', d10: 'Dag 11', d11: 'Dag 12', n6: 'Nacht 6', d12: 'Dag 13', d13: 'Dag 14', n7: 'Nacht 7', d14: 'Dag 15', d15: 'Dag 16', n8: 'Nacht 8', d16: 'Dag 17', d17: 'Dag 18', n9: 'Nacht 9', d18: 'Dag 19', d19: 'Dag 20', n10: 'Nacht 10', d20: 'Dag 21' }, TUSSEN = ['w1rond', 'w1vrij', 'w1smidse', 'w1avond', D.sprong?.v2 ? 'w2' : 'v2', D.sprong?.v3 ? 'w3' : 'v3', D.sprong?.v4 ? 'w4' : 'v4'], nieuw = $('beginknop').onclick;
+  const NAAM = { w1: 'Dag 1', [D.sprong?.v2 ? 'v2' : 'w2']: 'Dag 2', [D.sprong?.v3 ? 'v3' : 'w3']: 'Dag 3', n1: 'Nacht 1', [D.sprong?.v4 ? 'v4' : 'w4']: 'Dag 4', [D.sprong?.v5 ? 'v5' : 'd4']: 'Dag 5', d5: 'Dag 6', n3: 'Nacht 3', d6: 'Dag 7', d7: 'Dag 8', n4: 'Nacht 4', d8: 'Dag 9', d9: 'Dag 10', n5: 'Nacht 5', d10: 'Dag 11', d11: 'Dag 12', n6: 'Nacht 6', d12: 'Dag 13', d13: 'Dag 14', n7: 'Nacht 7', d14: 'Dag 15', d15: 'Dag 16', n8: 'Nacht 8', d16: 'Dag 17', d17: 'Dag 18', n9: 'Nacht 9', d18: 'Dag 19', d19: 'Dag 20', n10: 'Nacht 10', d20: 'Dag 21' }, TUSSEN = ['w1rond', 'w1vrij', 'w1smidse', 'w1avond', D.sprong?.v2 ? 'w2' : 'v2', D.sprong?.v3 ? 'w3' : 'v3', D.sprong?.v4 ? 'w4' : 'v4'], nieuw = $('beginknop').onclick;
   const weg = () => { M.klank.start(); document.activeElement?.blur(); $('begin').hidden = true; };
   let ja = null; const klaar = () => { ja = null; $('zeker').hidden = true; $('beginblok').hidden = false; };
   // is er iets bewaard, dan eerst even vragen
@@ -59,7 +59,7 @@
   // De oude dag 3 staat niet meer op het titelscherm. De knop bestaat nog voor de oude tests
   $('verderknop').onclick = () => vraag('Beginnen bij dag 3?', () => start('d3')); $('verderknop').hidden = true;
   // alleen in de proefversie (python3 build.py uit.html dag2 of dag3): meteen naar die dag, voor wie de vorige al speelde. Eerst de film helemaal uit, dan pas springen
-  for (const [dag, aan] of [[2, D.PROEFDAG2], [3, D.PROEFDAG3], [4, D.PROEFDAG4]]) if (aan && D.sprong?.['v' + dag]) { const q = document.createElement('button'); q.id = `dag${dag}knop`; q.textContent = `Start at day ${dag}`; $('beginrij').append(q);
+  for (const [dag, aan] of [[2, D.PROEFDAG2], [3, D.PROEFDAG3], [4, D.PROEFDAG4], [5, D.PROEFDAG5]]) if (aan && D.sprong?.['v' + dag]) { const q = document.createElement('button'); q.id = `dag${dag}knop`; q.textContent = `Start at day ${dag}`; $('beginrij').append(q);
     const erheen = () => { const o = D.bewaar.instel; if (o) o.aan = false; /* anders blijft de ochtend van dag 1 als bewaring staan */ weg(); D.film.start(() => D.begin()); D.film.klaar(); const wacht = () => { if (S.fase !== 'spel' || S.zwart) return requestAnimationFrame(wacht); D.sprong['v' + dag](); Object.assign(S.vrij.weet.kippen, { kaat: 1, opgelost: 2, verteld: 3 }); if (o) o.aan = true; /* op dag 1 loste je de kippen op */ }; requestAnimationFrame(() => requestAnimationFrame(wacht)); };
     q.onclick = () => vraag(`Start at day ${dag}?`, erheen); }
   // nacht 1 en de dag met de manden: alles klaarzetten zoals het na het nieuwe begin is

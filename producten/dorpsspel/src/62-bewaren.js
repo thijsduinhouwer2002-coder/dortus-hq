@@ -83,7 +83,7 @@
   // ---- laden
   const kopie = o => JSON.parse(JSON.stringify(o));
   const herstel = r => { D.vanaf0(); D.zetLos?.(); for (const k of Object.keys(S)) if (!(k in r.s) && !BASIS.has(k) && !NIET.has(k)) delete S[k]; wacht = {}; S.straks = S.zwartF = S.wachtOp = null; S.zwart = 0; Object.assign(S, kopie(r.s)); S.stap = '_'; S.kamer = S.oord = null; for (const n in w.uitgang) if (!!w.uitgang[n].open !== !!S.open?.[n]) w.zetUit(n, !!S.open?.[n]); zetmensen(kopie(r.mensen), 0); zetwereld(r.w);
-    if (r.oord && D.gebied[r.oord]) { D.reis.aan(r.oord, null); if (r.kamer && r.kamer !== r.oord) { const d = D.gebied[r.oord].deuren.find(q => q.naar === r.kamer); if (d) Object.assign(ik, { x: d.x, y: d.y + 10 }); } else Object.assign(ik, { x: r.ik.x, y: r.ik.y }); }
+    if (r.oord && D.gebied[r.oord]) { D.reis.aan(r.oord, null); if (r.kamer && r.kamer !== r.oord) { const d = D.gebied[r.oord].deuren.find(q => q.naar === r.kamer) || D.kamers[r.kamer]?.voordeur; if (d) Object.assign(ik, { x: d.x, y: d.y + 10 }); } else Object.assign(ik, { x: r.ik.x, y: r.ik.y }); }
     else if (r.kamer && D.kamers[r.kamer]) { M.kamerIn(r.kamer); Object.assign(ik, { x: r.ik.x, y: r.ik.y }); } else { M.naarBuiten(r.ik.x, r.ik.y); }
     { const { x, y, ...rest } = r.ik; Object.assign(ik, rest, { loopt: false, route: null, weg: false }); if (!D.vrijNu(ik.x, ik.y)) [ik.x, ik.y] = M.zoekVrij(ik.x, ik.y); }
     zetmensen(kopie(r.mensen), 1); Object.assign(S, kopie(r.s)); S.stap = r.stap; Object.assign(hond, { x: r.hond?.x ?? ik.x, y: r.hond?.y ?? ik.y, weg: !!r.hond?.weg, route: null, haal: null, bek: 0, wacht: .5 }); if (r.kamer !== r.oord) Object.assign(hond, { x: ik.x + 14, y: ik.y + 4 });

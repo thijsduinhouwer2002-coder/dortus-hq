@@ -6,11 +6,11 @@
   Object.assign(D.TALEN.en.zinnen, { 'Morgen weer. Het wordt donker.': 'Tomorrow. It is getting dark.', 'Straks. Eerst dit.': 'Later. This first.', 'Niet nu. Het is nacht.': 'Not now. It is night.', 'Dag.': 'Hello.' });
 
   const NACHT1 = ['nTruus', 'nHoed', 'nHerberg', 'nBol', 'nTerug', 'nSlaap'];
-  const vroeg = () => !!S.nieuwbegin && S.fase === 'spel' && (/^[wv][1-4]/.test(S.stap) || NACHT1.includes(S.stap) && S.nacht !== 2);
+  const vroeg = () => !!S.nieuwbegin && S.fase === 'spel' && (/^[wv][1-5]/.test(S.stap) || NACHT1.includes(S.stap) && S.nacht !== 2);
   const daar = () => RANDEN.includes(S.oord) && !!S.randopen?.[S.oord] && vroeg();
 
   // ---- mag Gloop nu weg? Niet in de nacht, niet in de avond, en niet als er iets loopt waar hij bij hoort
-  const AVOND = /^(w1(vavond|avond|hol)|w2(sjaan|slaap)|w3(raam|wachten)|w4(rust|schaduw|avond|slaap)|v[2-9]avond)$/, SAMEN = /^(w1(grot|dorp|plein|kring|mee|vuur|haak)|w2(mee|kippen|eieren|kolen|mina|soep|thuis)|w3plek|v[2-9]ochtend)$/;
+  const AVOND = /^(w1(vavond|avond|hol)|w2(sjaan|slaap)|w3(raam|wachten)|w4(rust|schaduw|avond|slaap)|v[2-46-9]avond)$/, SAMEN = /^(w1(grot|dorp|plein|kring|mee|vuur|haak)|w2(mee|kippen|eieren|kolen|mina|soep|thuis)|w3plek|v[2-46-9]ochtend)$/;
   const bezig = () => SAMEN.test(S.stap) || !!S.mee || S.rustig > 0 || !!S.film || !!S.zit || !!D.hoortNu?.() || !!D.werk?.nu?.() || !!D.w1rond?.bezig?.() || !!D.w1hulp?.isfilm?.() || D.doel()?.[4] === 'leeg';
   const waarom = () => S.stap[0] === 'n' ? 'Niet nu. Het is nacht.' : AVOND.test(S.stap) ? 'Morgen weer. Het wordt donker.' : bezig() ? 'Straks. Eerst dit.' : null;
   // net voor de rand blijven staan
@@ -25,7 +25,7 @@
     }
     return stap(dt); };
 
-  // ---- open op dag 1, weer dicht na dag 4
+  // ---- open op dag 1, weer dicht na dag 5
   const open = () => { S.randopen ||= {}; S.gebied ||= {}; for (const n of RANDEN) S.randopen[n] = 1, S.open[n] = true;
     { const h = S.gebied.haven ||= {}; (h.herstel ||= {}).stil = 1; } };                  // de drie klussen in de haven zijn voor later
   const dicht = () => { const later = (M.DAGVAN[S.stap] ?? S.dag) >= 13; for (const n of RANDEN) { const van = S.randopen[n]; if (van) S.open[n] = false; if (later) { if (n === 'haven') delete S.gebied?.haven?.herstel?.stil; continue; }
@@ -40,7 +40,7 @@
   const aan = R.aan; R.aan = (id, van) => { const r = van === undefined ? aan(id) : aan(id, van); if (S.randopen && vroeg()) { weg(id); /* wie deze dagen in het dorp staat, staat niet ook hier */ if (RANDEN.includes(id)) for (let i = S.mensen.length; i--;) if (S.mensen[i].gebied === id && D.BUREN?.[S.mensen[i].id]) S.mensen.splice(i, 1); } return r; };
   const groet = m => { M.kijk(m, ik.x - m.x, ik.y - m.y); m.wacht = 2.5; m.route = null; M.klank.praat(m.id); M.roep(m, m.gegroet === S.dag ? 'Dag.' : M.groet() + '.', 2.4); m.gegroet = S.dag; return true; };
   // en wat er in het dorp aan de gang is, staat zolang stil en luistert niet naar E
-  for (const n of Object.keys(T)) { if (!/^[wv][1-4]/.test(n) || !T[n] || typeof T[n] !== 'object') continue; const o = T[n], oud = { ...o }, ver = () => daar() && !(n[1] >= '4' && S.oord === 'haven'); // vanaf dag 4 is er ook in de haven werk
+  for (const n of Object.keys(T)) { if (!/^[wv][1-5]/.test(n) || !T[n] || typeof T[n] !== 'object') continue; const o = T[n], oud = { ...o }, ver = () => daar() && !(n[1] >= '4' && S.oord === 'haven'); // vanaf dag 4 is er ook in de haven werk
     o.spreek = m => ver() ? groet(m) : oud.spreek?.(m); o.tik = (...a) => daar() ? undefined : oud.tik?.(...a); o.kansen = (...a) => ver() ? undefined : oud.kansen?.(...a);
     for (const k of ['voor', 'knop', 'zwijgt']) if (oud[k]) o[k] = (...a) => ver() ? false : oud[k](...a); }
 
