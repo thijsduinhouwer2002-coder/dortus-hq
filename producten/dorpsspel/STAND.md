@@ -36,4 +36,5 @@ Pijlen in versie C (`proef/vrijer/69-geduld.js`, test `test/geduld.js`): op dag 
 
 `python3 build.py uit.html proef hoed vrijer open`. Alles staat in `proef/open/`: 70-dagboek.js (Q schrijft op, zelf typen, bladzijdes), 72-betrappen.js ("That's not true!", zelf zeggen wie de kippen losliet, Mina), 74-bord.js (leeg bord, de weg vragen, pauze met "I'm stuck"), 76-kaars.js (het raadsel van de kaars, het bankje, het licht bij de grot), 00-typen.js (typen drukt geen speltoetsen in), 39-zz* (tekst van de schrijver).
 Test: `node test/dagboek.js uit.html [verhaal niets mina minaweg slapen mis klus paren typen]`. Dag 2 leest `S.vrij.licht`.
-Nog niet: de haven op dag 1 zelf openen, en de briefjes zijn vanaf dag 2 niet meer te zien (dag 2 heeft nog het oude boekje).
+78-haven.js: ketting en Hank, open zodra iemand voor je instaat (proef `haven`); `D.havendicht` wordt gelezen door src/66-rand-open.js.
+Nog niet: de briefjes zijn vanaf dag 2 niet meer te zien (dag 2 heeft nog het oude boekje).

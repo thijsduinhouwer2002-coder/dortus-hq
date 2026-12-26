@@ -27,7 +27,7 @@
     return stap(dt); };
 
   // ---- open op dag 1, weer dicht na dag 5
-  const open = () => { S.randopen ||= {}; S.gebied ||= {}; for (const n of RANDEN) S.randopen[n] = 1, S.open[n] = true;
+  const open = () => { S.randopen ||= {}; S.gebied ||= {}; for (const n of RANDEN) { const op = !(n === 'haven' && D.havendicht?.()) /* versie D: op dag 1 hangt er een ketting */; S.randopen[n] = op ? 1 : 0; S.open[n] = op; }
     { const h = S.gebied.haven ||= {}; (h.herstel ||= {}).stil = 1; } };                  // de drie klussen in de haven zijn voor later
   const dicht = () => { const later = (M.DAGVAN[S.stap] ?? S.dag) >= 13; for (const n of RANDEN) { const van = S.randopen[n]; if (van) S.open[n] = false; if (later) { if (n === 'haven') delete S.gebied?.haven?.herstel?.stil; continue; }
       if (!van) continue; if (S.gebied) delete S.gebied[n]; S.los = S.los.filter(d => d.kamer !== n); S.geweest = (S.geweest || []).filter(q => q !== n); }
@@ -55,7 +55,7 @@
 
   // ---- de pijl wijst terug naar het dorp. Ook als er niets op het bord staat: er is hier niets dat moet.
   // Ligt het doel wel hier (de papieren zakken van dag 4), dan wijst hij daarnaartoe
-  const wijs = R.wijs; R.wijs = d => daar() && !(d[2] && d[2][2] === S.oord) ? [d[0], d[1], R.WEG[S.oord].daar.uit.slice(0, 2), d[3], d[4]] : wijs(d);
+  const wijs = R.wijs; R.wijs = d => daar() && !(d[2] && d[2][2] === S.oord) ? [d[0], d[1], D.boekje?.vrij() && !S.vrij.v.hulp /* versie D: geen pijl zolang je er niet om vraagt */ ? null : R.WEG[S.oord].daar.uit.slice(0, 2), d[3], d[4]] : wijs(d);
 
   // ---- de trap is nog heel. 21-trap.js tekent bij een open heuvel de scheve treden van na dag 16
   { const i = w.dingen.findIndex(d => d.naam === 'heuveltrap'), t = w.dingen[i], RECHT = [2, 3, 2, 2, 3, 2]; let heel = null;

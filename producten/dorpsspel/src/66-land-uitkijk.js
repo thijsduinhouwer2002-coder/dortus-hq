@@ -5,7 +5,7 @@
 // Een naam verschuiven doe je in NAMEN: [tekst, x, y in het dorp]. De pijlen staan aan de rand van het beeld.
 (() => {
   const M = D.motor, { S, ik } = M, w = D.wereld, L = D.land, N0 = L.noord, W = D.W, H = D.H, v = document.getElementById('v'), klem = (q, a, b) => Math.max(a, Math.min(b, q));
-  Object.assign(D.TALEN.en.zinnen, { 'Plein': 'Square', 'Bakkerij': 'Bakery', 'Smederij': 'Forge', 'Herberg': 'Inn', 'Kaat': D.NAMEN_EN.kaat, 'Vijver': 'Pond', 'Dichte winkel': 'Closed shop', 'Raadhuis': 'Town hall', 'Akkers': 'Fields', 'Haven': 'Harbour', 'Heuvel': 'Hill', 'Grot': 'Cave' });
+  Object.assign(D.TALEN.en.zinnen, { 'Plein': 'Square', 'Bakkerij': 'Bakery', 'Smederij': 'Forge', 'Herberg': 'Inn', 'Kaat': D.NAMEN_EN.kaat, 'Vijver': 'Pond', 'Dichte winkel': 'Closed shop', 'Raadhuis': 'Town hall', 'Akkers': 'Fields', 'Haven': 'Harbor', 'Heuvel': 'Hill', 'Grot': 'Cave' });
   const NAMEN = [['Plein', 810, 470], ['Bakkerij', 504, 252], ['Smederij', 1120, 262], ['Herberg', 810, 782], ['Kaat', 200, 462], ['Vijver', 1170, 650], ['Dichte winkel', 1310, 442], ['Raadhuis', 806, 196]],
     PIJLEN = [['Akkers', 'links', 20, 842], ['Haven', 'onder', 1484, 1000], ['Heuvel', 'boven', 894, 24], ['Grot', 'boven', 1490, 262]];
 
