@@ -1,4 +1,4 @@
-STATUS: nog NIET geplaatst, wacht op een ja van Thijs. e2e groen op 4199b25 in 4.2.23, 5.2.3 en 5.3.0 (run 51982614124). Slotkeuring ja (9).
+STATUS: LIVE 26 dec op Gumroad, Superhive, itch en BOOTH (ja Thijs op de kaart 22:53 NL en getypt 23:24 NL). BlendKit: geüpload, wacht op hun veiligheidscontrole; daarna daar de versieregel van 1.2.31 naar 1.2.32. e2e groen op 4199b25 (run 51982614124), slotkeuring ja (9).
 
 # Plakkaart Click Joints Pro 1.2.32 (tweede gewricht op de goede plek, za 26 dec 2026)
 Prijzen en andere teksten niet aanraken. Alleen Pro. De gratis versie gaat hier niet mee.
