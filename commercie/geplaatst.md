@@ -1180,3 +1180,4 @@ Ronde 18 mail 6 (Joey Carlino, affiliate) VERSTUURD do 17 dec 17:00 NL (Gmail Ve
 - 25 dec 23:29 NL · Search Console: indexering aangevraagd voor /touch/gids/holding-hands-blender/ en /ja/touch/ (melding 'Indexering aangevraagd' GEZIEN).
 - 26 dec 00:00 NL · dortus.com: korte clip 'Hands that almost meet. One click. Hands that really meet.' (7,6 s, 0,3 MB) op /touch/ en /ja/touch/, onder de high five (X79, gekeurd X80 ja 8). Live met curl. Gumroad Click Together: dezelfde clip als gif op beeldplek 2.
 - 26 dec 00:49 NL · dortus.com: nieuwe gids https://dortus.com/avatar/gids/pose-vroid-blender/ (X82, nagespeeld in Blender 5.3.0 op twee VRoid-modellen, gekeurd X84 ja 8), links vanaf vijf pagina's. Live met curl. Grens na 28 dagen: 20 vertoningen of 3 doorkliks.
+- 26 dec 01:47 NL Mail x5401 (Click Joints Pro, partnervoorstel, gekeurd ja 7) ingepland voor vr 8 jan 16:27; bevestiging van Gmail GEZIEN, 99 mails gepland.
