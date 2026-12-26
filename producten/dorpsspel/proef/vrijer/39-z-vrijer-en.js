@@ -151,6 +151,26 @@ D.VRIJER2_EN = {
     truus: { knop: 'The padlock in your hand', zeg: 'Then I\'d like to go back to that padlock.', goed: 'I was still holding it when I ran off. I was late already.' },
     hok: { knop: 'Your basket in the henhouse', zeg: 'Then I\'d like to go back to your basket.', goed: 'I put it down in there right before the party. I was in a hurry.' } }
 };
+
+// ---- NA DE EERSTE VIER SPELERS (26 december, derde ronde)
+D.VRIJER3_EN = {
+  // Extra keuze bij Sals "Does Gloop get to say something too", alleen als de pet zijn werk deed. Gloop vraagt het aan iedereen en verraadt dus niets: Piffle verpraat zich zelf, en denkt nog steeds dat hij het tegen Otis zei
+  kringprul: ['Where was everybody standing?', 1, [
+    ['prul', 'In front. Nobody was in front of us.'], ['sjaan', 'Is that so? Then who was hanging on to my apron, hon?'],
+    ['prul', 'We have already discussed this with Otis. In private.'], ['otis', 'With me? I was asleep.'], // even stil
+    ['prul', 'You were very quiet, yes. Next question.']], 'kring.prul'],
+  kringtruus: { nogniet: ['truus', 'He can work for me until then. He\'s sticky. I need that.'], al: ['truus', 'He works for me until the vote. He\'s sticky. I need that.'] }, // vervangt ook VRIJER2_EN.kringtruus
+
+  // Tilda. vuurklaar loopt vanzelf door in de tweede haak. vader vervangt alleen de eerste zin van vrij.truusvader
+  vuurklaar: [['gloop', 'You\'re not afraid of me.'], ['truus', 'No.'], ['gloop', 'Why not?'], ['truus', 'Hold the next hook. I talk better when I\'m hammering.']],
+  vader: ['truus', 'You asked why I\'m not afraid of you.'],
+
+  belbord: ['Ring the bell', `${PR} is still waiting in the square.`],
+  herberg: ['sjaan', 'They fixed my roof and my windows today. Did you hear all that hammering, hon?'],
+  pompoen: `There's still a pumpkin in me. I'll leave it by ${KA}'s cart.`,
+  // eerste als Gloop zag dat Piffle de pet groette, anders de tweede
+  petsneller: ['He won\'t tell me. But he did say good day to a cap.', 'He won\'t tell me. He talks to Otis, though. Every day.']
+};
 }
 
 // de laatste zin op het plein zegt nu waar de bel voor is

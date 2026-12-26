@@ -12,7 +12,7 @@
   // ---- wat er staat. PLEK: waar iemand bij zijn eigen ding staat, DING: het ding zelf (de voet)
   // Iedereen staat bij zijn eigen huis, zodat er hooguit twee uitroeptekens tegelijk in beeld zijn. Wat Kaat en Sjaan kwijt zijn, ligt een eind verderop
   const PLEK = { bol: [552, 372, 'rechts', 0], kaat: [262, 592, 'rechts', 0], mina: [1010, 622, 'rechts', 0], sjaan: [912, 888, 'rechts', 0], prul: [784, 559, 'onder', 0] };
-  const DING = { bol: { x: 584, y: 372, hoog: 34 }, kaat: { x: 296, y: 590, hoog: 36 }, mina: { x: 1336, y: 660, hoog: 20 }, sjaan: { x: 940, y: 890, hoog: 24 }, prul: { x: 784, y: 574, hoog: 46 } }, POMP = [[384, 822], [640, 420], [1010, 736]], POOT = { x: 846, y: 562, hoog: 12 }, KRINGPLEK = { x: 822, y: 576, hoog: 26 };
+  const DING = { bol: { x: 584, y: 372, hoog: 34 }, kaat: { x: 296, y: 590, hoog: 36 }, mina: { x: 1336, y: 660, hoog: 20 }, sjaan: { x: 940, y: 890, hoog: 24 }, prul: { x: 784, y: 574, hoog: 46 } }, POMP = [[384, 822], [640, 420], [1104, 772]], POOT = { x: 846, y: 562, hoog: 12 }, KRINGPLEK = { x: 822, y: 576, hoog: 26 };
   const pompoen = (p, x, y) => p.rect(x + 1, y + 2, 9, 6, '#e07a34').rect(x, y + 3, 11, 4, '#e07a34').rect(x + 2, y + 1, 7, 8, '#e07a34').rect(x + 2, y + 2, 2, 2, '#ffb468').rect(x + 1, y + 3, 1, 3, '#ffb468').rect(x + 4, y + 1, 1, 8, '#b8562c').rect(x + 7, y + 1, 1, 8, '#b8562c').rect(x + 2, y + 8, 7, 1, '#a8462a').rect(x + 5, y - 1, 1, 2, '#569c4e').rect(x + 6, y - 1, 2, 1, '#7dbb52');
   const POMPOEN = doe(13, 12, p => pompoen(p, 1, 2)); D.SPUL.pompoen ||= { naam: 'Pompoen', een: 'een pompoen', c: POMPOEN };
   const kar = n => doe(54, 38, p => { // houten bak op twee wielen, de pompoenen steken erboven uit

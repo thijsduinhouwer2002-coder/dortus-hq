@@ -20,7 +20,7 @@
   // de dokter loopt zijn ronde en staat bij elke deur even stil. Staat Gloop in de weg, dan wacht hij
   const wandel = (m, dt) => {
     if (m.rust > 0) { m.rust -= dt; m.loopt = false; return; }
-    if (!vrijeweg(m) && (m.wachtik = (m.wachtik || 0) + dt) < 1.2) { m.loopt = false; return; }
+    if (!vrijeweg(m) && (m.wachtik = (m.wachtik || 0) + dt) < 1.2) { m.loopt = false; return; } /* duurt het te lang, dan loopt hij langs je heen. Zonder dit schoof hij Gloop voor zich uit over het plein */ m.spook = vrijeweg(m) ? 0 : .5; if (vrijeweg(m)) m.wachtik = 0;
     if (!m.route) { m.bocht = (m.bocht + 1) % m.buur.ronde.length; const doel = zoekVrij(...m.buur.ronde[m.bocht]); m.route = [...(w.pad(m.x, m.y, ...doel) || []), doel]; }
     while (m.route.length && Math.hypot(m.route[0][0] - m.x, m.route[0][1] - m.y) < 2) m.route.shift();
     if (!m.route.length) { m.route = null; m.loopt = false; m.rust = m.bocht % 2 ? .1 : RUST; m.wachtik = 0; return; }

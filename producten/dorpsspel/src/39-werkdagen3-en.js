@@ -86,7 +86,7 @@ Object.assign(D.GESPREK.w1, {
       ['I get that you\'re scared.', 1, [['kaat', 'That doesn\'t help me. Who\'s going to pay for all this?']], 'kring.snap'],
       ['I\'m sorry about your things.', 1, [['bol', `You hear that, ${KA}? Does that sound like someone who just wrecked a square?`]], 'kring.erg']]],
     ['gloop', 'Then I have thirty days to find out who did.'],
-    ['truus', 'He can work for me until then. I\'m the blacksmith. I need help.'],
+    ['truus', 'He can work for me until then. He\'s sticky. I need that.'],
     ['kaat', `That's easy for you to say, ${TR}. You don't have a child at home.`],
     ['truus', 'Come by the forge later, Gloop. There\'s plenty of work.']]
 });
@@ -95,9 +95,9 @@ Object.assign(D.DOEL.w1, { plein: ['Ask what happened', 'Everyone is in the squa
 D.GESPREK.vrij = {
   truus: [['truus', 'All the lamps came down. I\'m making new hooks. Can you hold them while I hammer?'], ['gloop', 'I don\'t have hands.'], ['truus', 'You\'re sticky. Even better.']],
   truusvuur: [['truus', 'My bellows are broken. Could you blow on the fire for me?']],
-  truusvuurklaar: [['gloop', 'Everyone takes a step back when they see me. You don\'t.'], ['truus', 'Let\'s finish this hook first. Then I\'ll tell you why.']],
+  truusvuurklaar: [['gloop', 'You\'re not afraid of me.'], ['truus', 'No.'], ['gloop', 'Why not?'], ['truus', 'Hold this hook. I talk better when I\'m hammering.']],
   truushaak1: [['truus', 'We need two hooks. This is the first one.']],
-  truusvader: [['truus', 'You wondered why I don\'t back away from you like the others.'], ['truus', 'This forge was my father\'s. When he died, I didn\'t leave the house for three weeks.'], ['truus', 'Everyone came by once. But you were at my door every single morning, just to say good morning.']],
+  truusvader: [['truus', 'You asked why I\'m not afraid of you.'], ['truus', 'This forge was my father\'s. When he died, I didn\'t leave the house for three weeks.'], ['truus', 'Everyone came by once. But you were at my door every single morning, just to say good morning.']],
   truuswaarom: [['gloop', 'I never knew if you could hear me through the door.'], ['truus', 'Every single "good morning." The first week, it drove me up the wall.'], ['gloop', 'And after that?'], ['truus', 'After that, I started waiting for it.']],
   truuswaarom2: [['truus', 'So no, I\'m not afraid of you. That\'s why you can work here.']],
   truusklaar: [['gloop', 'What did you see in the square, the night of the party?'], ['truus', 'The lamps went out. Then lightning. I saw a huge back.'], ['gloop', 'Nothing else?'], ['truus', 'Nope. Then it was dark again, and I ran.'],
