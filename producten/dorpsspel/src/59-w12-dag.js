@@ -82,7 +82,7 @@
       if (inakkers()) { if (g.otiswerk && !g.otiswerkklaar) k(BOOM, 34, 'stuiteren', stuiter, 40, KN.appel); return; } if (S.kamer) return; if (g.nellwerk && !g.nellwerkklaar) BLOEM.forEach((b, i) => { if (n.nat[i] < 2) k(b, 30, 'water geven', () => giet(i), 30, KN.giet); }); k(BANK, 32, 'zitten', () => V2.bankje(avond), 6, 'zitten tot het avond is'); },
     tik: () => { if (!td()) return; const v = S.vrij.wijs; if (v && !regels().some(q => q[0] === v)) S.vrij.wijs = null; } };
   T.v12avond = { nietpakken: true, nietslapen: () => false, overal: true, zwijgt: () => true, voor: () => false, knop: () => '', spreek: () => true,
-    doel: () => D.praatNu() || S.zwart || S.straks || bezig() || S.kamer === 'hol' ? D.LEEG : S.vrij.wijs === 'hol' ? bord(DO.bed, waar('hol')) : bord(DO.huis, waar('huis')),
+    doel: () => !td() || D.praatNu() || S.zwart || S.straks || bezig() || S.kamer === 'hol' ? D.LEEG : S.vrij.wijs === 'hol' ? bord(DO.bed, waar('hol')) : bord(DO.huis, waar('huis')),
     kansen: k => { if (S.zwart || bezig() || S.straks) return; if (inakkers()) return k(DEUR, 44, 'aankloppen', klop, 60, KN.klop); if (S.kamer) return; if (!S.drempel) k(P.hol, 36, 'naar binnen', () => { klank.slok(); D.hol.in(slaap); }, 10, 'naar binnen gaan'); }, tik: () => {} };
 
   let bT = 0; { const oudstap = D.stap; D.stap = dt => { if (td() && NACHT.includes(S.stap)) engels(); if (!speelt()) { hoort = sl = val = null; bz = 0; if (td() && wie.kaat && !wie.kaat.hoed && S.stap.startsWith('n6')) wie.kaat.hoed = wie.kaat.eigen; return oudstap(dt); }
