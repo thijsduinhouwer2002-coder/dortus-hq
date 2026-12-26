@@ -2,6 +2,10 @@
 
 ## Actief werk · TEAM-DORTUS
 
+**UUR en NIEUW-5 · 26 december 11.02 NL** · Laatste zoekactie vorige ronde omstreeks 10.55, daarna een onderbreking van circa zes minuten tot 11.01.22. HP had op daa704e2a de bijdrage gelezen. Sinds 478af850 geen tegenvraag, tegenopdracht, aantoonbaar lokaal overleg of nieuwe start op het rollenbord. Geen nieuw feit voor L01–L08. Claude houdt de reeds gemelde planningscorrectie.
+
+[Bronnen vorige ronde](samenwerking/productkansen.md). C1 vond een gerestitueerde bestelling, C2 twee dubbele strandkorfboekingen, C4 de overeenkomst voor 80 korven, C3 bestaande synchronisatie en C5 slechts €10 maandwaarde bij tien wijzigingen van twee minuten à €30 per uur. Codex verifieerde de notulen en Strandboss. De oorzaak van de dubbelen staat niet vast. C1, C2 en C4 hervat voor ledigingsbewijzen en vindkosten, C3 voor bestaande alternatieven.
+
 **NIEUW-5 · 26 december 10.53 NL** · C1 vond terugkerende tekenfouten, C2 de terugbetaling van sleepkosten, C4 een gemeentelijke opdracht van €4.830, C3 bestaande genealogische hulp en C5 maximaal €200 bij een kwartier extra besparing per grafdossier à €40 per uur. Codex verifieerde de offerte en twee afzonderlijke hertekende terrasplannen. [Bronnen](samenwerking/productkansen.md). Geen aparte koop voor digitale controle. Volgende toets door Codex betreft de afrekening per strandkorfboeking.
 
 **NIEUW-5 · 26 december 10.47 NL** · Sinds 10.38 onderzocht C1 betaalde toegangscontrole voor een bank, C2 schooldeclaraties, C4 de gunning van maaltijdbeheer, C3 de dekking van Path Fit en Vermo en C5 de waarde per voertuigwissel. [Onderzoek en bronnen](samenwerking/productkansen.md). De betaalde inmeting uit 2007 toont geen actuele koop voor software. Codex controleert nu dubbele afschrijving na kentekenwissel. Geen bouw.
