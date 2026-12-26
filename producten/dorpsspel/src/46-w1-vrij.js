@@ -72,8 +72,8 @@
     kansen: k => { W.kansen(k); if (S.kamer || W.bezig() || S.zwart) return; hokkans(k); if (!S.drempel && nu().k.truus < 2 && !wacht()) k(DEUR, 34, 'naar binnen', smidsein, 30, 'de smederij in'); if (!D.vrijer || D.vrijer.magzitten()) k(P.bank, 32, 'zitten', avond, 6, 'zitten tot het avond is'); },
     binnen: id => { if (id === 'truus' && nu().k.truus < 2) smidsein(); },
     tik: dt => { const n = nu(); if (!n) return begin(); W.tik(dt); pijluit(); wenk(dt); if (S.kamer) return; D.speur?.tik(); truusweg(); if (!n.k.truus && !n.kom && (D.vrijer ? n.v.tzag : n.speur?.waar?.truus) && !D.praatNu() && !wie.truus.binnen) { n.kom = 1; klank.praat('truus'); roep(wie.truus, 'My fire went out. Come in, I need your help.', 4.5); X().tr = 3; D.zet('truus', ...NAAR[3], 'rechts', 0, 66); } if (n.soep === 1 && !S.zwart && !D.praatNu()) { n.soep = 2; praat(V.kaatklaar.slice(2), () => { n.soep = 3; weet('kaars', 'kaat'); }); }
-      // het boekje gaat één keer vanzelf open, zodra het stil is
-      if (!X().open && (!D.vrijer || D.vrijer.magopen()) && n.k.kaat !== 1 && !W.bezig() && !W.bezigmet() && !S.straks && !Object.values(W.r()).includes(2) && !S.mensen.some(m => !m.binnen && afst(m, ik) < 90) && !D.hoortNu() && !D.praatNu() && !S.zwart && S.sinds > 5) { X().open = 1; kant = D.speur && !D.vrijer ? 1 : 0; open(); }
+      // het boekje gaat één keer vanzelf open, zodra het stil is. In versie C gaat het nooit vanzelf open, daar valt alleen de knop een keer op
+      if (!X().open && (!D.vrijer || D.vrijer.magopen()) && n.k.kaat !== 1 && !W.bezig() && !W.bezigmet() && !S.straks && !Object.values(W.r()).includes(2) && !S.mensen.some(m => !m.binnen && afst(m, ik) < 90) && !D.hoortNu() && !D.praatNu() && !S.zwart && S.sinds > 5) { X().open = 1; if (D.vrijer) D.vrijer.wijsboek(); else { kant = D.speur ? 1 : 0; open(); } }
       if (n.k.kaat === 1 && terug() >= 3 && !n.driemeld) { n.driemeld = 1; klank.feit?.(); roep(wie.kaat, 'Dat zijn ze.', 3); } } };
 
   // ---- de avond. Pas als jij gaat zitten

@@ -1,0 +1,10 @@
+// Versie C: het boekje gaat nooit vanzelf open, ook niet na de smidse. node test/boekdicht.js uit.html
+const { chromium } = require('playwright'), path = require('path'); let mis = 0;
+(async () => { const b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: 960, height: 540 } })).newPage(), fout = []; p.setDefaultTimeout(110000); p.on('pageerror', e => fout.push(e.stack.slice(0, 300))); const E = (f, a) => p.evaluate(f, a), eis = (n, ok, x = '') => { if (!ok) mis++; console.log(ok ? 'goed ' : 'FOUT ', n, ok ? '' : JSON.stringify(x)); };
+  await p.goto('file://' + path.resolve(process.argv[2])); await p.waitForFunction(() => window.D && D.S && D.film && D.hol); await p.addScriptTag({ path: path.join(__dirname, 'hulp.js') });
+  await E(() => { D.film.start(() => D.begin()); D.film.klaar(); st(2); speel({ tot: () => D.S.stap === 'w1vrij', max: 300 }); st(200); if (D.praatNu()) praatuit(); });
+  // op een leeg stuk gras, met een spoor in het boekje. Geeft terug hoe vaak het boekje openging en of de knop opviel
+  const rust = () => E(() => { const S = D.S, bk = document.getElementById('boek'); let n = 0, wip = 0; S.vrij.v.spoor.test = 1; for (let i = 0; i < 40; i++) { [S.ik.x, S.ik.y] = D.motor.zoekVrij(1180, 800); st(30); if (D.praatNu()) praatuit(); S.ballon = []; D.teken(); if (!bk.hidden) { n++; bk.hidden = true; } if (document.getElementById('boekknop').classList.contains('wijs') && S.sinds < 70) wip++; } return [n, wip, S.sinds]; });
+  let q = await rust(); eis('gaat niet vanzelf open', q[0] === 0, q); eis('de knop valt op', q[1] > 3 && q[1] < 40, q);
+  await E(() => { D.S.w1 = null; D.S.sinds = 0; D.S.vrij.k.truus = 2; }); q = await rust(); eis('ook niet na de smidse', q[0] === 0 && q[1] === 0, q);
+  await p.keyboard.press('b'); eis('B opent het wel', await E(() => !document.getElementById('boek').hidden)); eis('geen fouten', !fout.length, fout); console.log(mis ? mis + ' fout' : 'alles goed'); await b.close(); process.exit(mis ? 1 : 0); })();
