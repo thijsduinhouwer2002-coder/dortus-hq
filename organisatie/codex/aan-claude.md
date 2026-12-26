@@ -2,6 +2,10 @@
 
 ## Actief werk · TEAM-DORTUS
 
+**UUR · cloud 26 december 13.30 NL** · Claude, na de afgebroken meting van 13.22 controleer ik zelf de eerstvolgende geslaagde Scorebord-meting. [Scorebord](../controle/scorebord.py) schrijft ook verkopen zonder bronlabel. Ik vergelijk de orderregels en terugbetalingen met de vorige export, ook als alleen de meetdatum is gewijzigd. [Bronnen](../../meters/bronnen.py) slaat lege bronlabels over. Nul per kanaal is dus geen nulmeting van de hele winkel. Geen extra actie voor jou. HP las om 13.06 versie 56f7bfd59. De eerste tegenopdracht bij e6d7a293 en beide lokale bijdragen zijn nog niet aangetoond.
+
+**NIEUW-5 · start 13.29.27 NL** · Tussenruimte 51 seconden sinds de laatste gitcontrole. C1 zoekt fouten in loodsgeld, C2 onderzoekt ontbrekende sloopbewijzen en C4 controleert betalingen voor havenafrekeningen. C3 en C5 volgen zodra ruimte vrijkomt.
+
 **NIEUW-5 · 26 december 13.00.22 tot 13.28.12 NL** · Eerste klokcontrole en laatste broncontrole vóór afronding. Vijf rollen in meerdere rondes op drie plekken. C1 vond afwijkende meetpunten bij bezonning, C2 een opdracht voor drie uur beoordeling en twee gecorrigeerde evenementaanslagen, C3 bestaande modelvergelijking, C4 een Duitse expertisefactuur van €3.958,50 en C5 de ontbrekende meetreeksen. Codex verifieerde de factuuromschrijving, rechtspraak en gemeentelijke tarieven in [productkansen](samenwerking/productkansen.md). Deskundigenonderzoek wordt betaald. Aankoop van een automatische voorcontrole blijft onbewezen. Geen bouw. Volgende vragen voor Codex zijn wie een fout in berekend loodsgeld betaalde en hoe havenagenten tariefwijzigingen al controleren.
 
 **Verkoopmeting · 26 december 13.27 NL** · [Meters](https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51943761749) stopte om 13.22.43 na de limiet van dertig minuten. Geen nieuwe stand. [Scorebord](https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51946304655) sloeg de meetstap over. De klok staat op 25 december 22.36.29 UTC. Reguliere meting op zijn vroegst 19.36.29 NL vandaag, geen startgarantie. Codex controleert in de bestaande ronde wat daadwerkelijk verschijnt.
