@@ -551,7 +551,7 @@ def heup_scharnier(context, arm, pb, mesh, fig, lengte, voorkant, naam, herkomst
     """1.2.15 (#881): heup als scharnier, buigkant naar de voorkant van de figuur (de dij gaat naar voren), op 10 tot
     40% van het dijbot. Elke plek met een los stuk of verlies boven VERLOREN_MAX wordt teruggedraaid. Geeft
     (ok, matrix, nieuwe delen)."""
-    from . import figuur
+    from . import figuur, verlies
     from ..eigenschappen import eenheid_per_mm
     u = eenheid_per_mm(context.scene)
     m0 = buig_naar(cursor_matrix(arm, pb, 1), voorkant)
@@ -579,6 +579,7 @@ def heup_scharnier(context, arm, pb, mesh, fig, lengte, voorkant, naam, herkomst
         cursor.rotation_mode = "QUATERNION"
         cursor.matrix = mk
         voor = {o.name for o in bpy.data.objects}
+        verlies.STRENG[0] = max(0.6 * lengte, 15 * u)
         ok, _melding, nieuw = figuur.plaats_gewricht(context, "HIP", naam, HEUP_GRADEN, herkomst,
                                                      soort_over=("HINGE", HEUP_STAND))
         if not ok:
@@ -587,8 +588,8 @@ def heup_scharnier(context, arm, pb, mesh, fig, lengte, voorkant, naam, herkomst
         if not kapot:  # #953 (Shino): de snede nam beide dijen mee (benen raken elkaar), dus geen eigen been
             from .heup_lijm import beide_dijen
             kapot = beide_dijen(context, arm, [d for d in nieuw or [] if d.get("cj_deel") in ("A", "B")]) is not None
-        verlies = verloren_stuk(context, doel, nieuw, mk.to_translation(), max(0.6 * lengte, 15 * u))
-        if kapot or verlies > VERLOREN_MAX or ver_weg(doel, nieuw, u):
+        weg = verloren_stuk(context, doel, nieuw, mk.to_translation(), max(0.6 * lengte, 15 * u))
+        if kapot or weg > VERLOREN_MAX or ver_weg(doel, nieuw, u, mk.to_translation(), max(verlies.STRENG[0], verlies.BEREIK[0])):
             draai_terug(context, doel, voor)
             return None, voor, None
         return nieuw, voor, heup_bereik(nieuw)
@@ -837,14 +838,13 @@ RICHTINGEN = [Vector(r).normalized() for r in ((1, 0, 0), (0, 1, 0), (0, 0, 1), 
                                                (0, 1, 1), (0, 1, -1), (1, 1, 1), (1, 1, -1), (1, -1, 1), (1, -1, -1))]
 
 
-def ver_weg(bron, nieuw, u):
+def ver_weg(bron, nieuw, u, centrum, straal):
     """Haalde het scharnier ver van het gewricht iets weg? 25 dec (keuring, Soldier.glb van 300 mm): de wangen van een
     elleboog liepen langs de scharnieras door het hoofd, de kruin was eraf en het scharnier zei "Hinge placed" met een
-    waarschuwing die Figure from rig niet liet zien. verloren_stuk (6%) zag het niet. Twee tekens: die waarschuwing
-    (verlies.py, alleen met Manifold), en in elke versie: de delen samen zijn in een van 13 richtingen kleiner."""
+    waarschuwing die Figure from rig niet liet zien. verloren_stuk (6%) zag het niet. Met Manifold weigert verlies.py
+    zo'n snede al (STRENG). Hier voor elke versie: buiten de bol om het gewricht steekt het figuur in een van 13
+    richtingen meer dan RAND_MM verder uit dan de delen samen."""
     twee = [d for d in nieuw or [] if d.get("cj_deel") in ("A", "B") and d.type == "MESH"]
-    if any(d.get("cj_verlies") for d in twee):
-        return True
     import numpy as np
     r = np.array([list(v) for v in RICHTINGEN])
     maten = []
@@ -855,7 +855,12 @@ def ver_weg(bron, nieuw, u):
         bpy.data.meshes.remove(me)
         if not len(co):
             return False
-        ver = co.reshape(-1, 3) @ r.T
+        co = co.reshape(-1, 3)
+        if ob is bron:
+            co = co[np.linalg.norm(co - np.array(centrum), axis=1) > straal]
+            if not len(co):
+                return False
+        ver = co @ r.T
         maten.append((ver.min(0), ver.max(0)))
     laag, hoog = np.min([m[0] for m in maten[1:]], axis=0), np.max([m[1] for m in maten[1:]], axis=0)
     return bool(max((laag - maten[0][0]).max(), (maten[0][1] - hoog).max()) > RAND_MM * u)
@@ -1216,13 +1221,12 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 self._uitslag = None
                 from .. import maat
                 from . import verlies
-                verlies.STRENG[0] = True  # 25 dec (Soldier.glb): een snede die een stuk weghaalt telt hier als mislukt
                 gewricht.STIL[0] = True  # 1.2.24 (R1): geen tussenmeldingen van elke poging, alleen het eindbericht
                 maat.NEK_EERST[0] = True  # 15 dec: steel van 3 mm gaat voor de grootste stand (maat.NEK_EERST)
                 try:
                     uit = met_dichte_kopie(self, context)
                 finally:
-                    verlies.STRENG[0] = False
+                    verlies.STRENG[0] = None
                     gewricht.STIL[0] = False
                     maat.NEK_EERST[0] = False
                 if self._uitslag is not None:
@@ -1396,7 +1400,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 schuin_vanaf = len(kandidaten)
             if soort != "HINGE" or sleutel != "ELBOW":
                 eigen_n = len(kandidaten)
-            from . import afstand, benen_vast, een_lid_diep
+            from . import afstand, benen_vast, een_lid_diep, verlies
             eerste_kand = None  # 1.2.4: kernmelding van de eerste plek (op het bot), zie reden_eerste
             # #953 (VRoid AvatarSample_F, 300 mm): de schouderkogel strandde op "keep 34 mm apart" met 30,7 mm tot
             # de elleboog (reik elleboog 26,9 + bolnaad 6,4, GEZIEN). Een kleinere kogel heeft een kleinere bolnaad.
@@ -1437,6 +1441,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                             cursor.matrix = m
                             voor = {o.name for o in bpy.data.objects}
                             een_lid_diep.ALTIJD_H[0] = i >= eigen_n or naar_voren
+                            verlies.STRENG[0] = max(0.6 * vang_lengte, 15 * eenheid_per_mm(context.scene))
                             try:
                                 if i >= schuin_vanaf:  # #1073: schuine knie, scharnier 0 tot 60 zoals de VRoid-heup
                                     ok, melding, nieuw = figuur.plaats_gewricht(
@@ -1471,7 +1476,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 # 1.2.3 (keuring Betrouwbaarheid A, M1): ook bij een kogel, want die krijgt nu soms het voxel-
                                 # omhulsel (omhulsel.py); verliest de snede meer dan 6% van het model, dan de volgende plek.
                                 fout = "the cut lost part of the model here, place it by hand"
-                            elif ok and soort == "HINGE" and ver_weg(doel, nieuw, eenheid_per_mm(context.scene)):
+                            elif ok and soort == "HINGE" and ver_weg(doel, nieuw, eenheid_per_mm(context.scene), m.to_translation(),
+                                                                      max(verlies.STRENG[0], verlies.BEREIK[0])):
                                 fout = "the cut lost part of the model here, place it by hand"
                             elif ok and sleutel == "HIP" and _beide_dijen(context, arm, nieuw):
                                 fout = "the cut would take both legs (they touch here), place it by hand"
@@ -1601,6 +1607,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             if o.get("cj_figuur") == fig and (o.get("cj_deel") or o.type == "MESH"):
                 o["cj_rig_overgeslagen"] = "; ".join(overgeslagen)
                 benen_vast.onthoud(o, vaste_benen)
+        if not vaste_benen:
+            benen_vast.klaar(context.scene, arm)
         if mesh_of_deel is not None:
             context.view_layer.objects.active = mesh_of_deel
         else:

@@ -17,7 +17,12 @@ from mathutils.bvhtree import BVHTree
 
 MET_H = [False]     # True tijdens de tweede poging met omhulsel H (opnieuw)
 ZONDER = [False]    # True: geen controle, de snede zoals voor 1.2.12 (laatste terugval van opnieuw)
-STRENG = [False]    # True tijdens Figure from rig: nooit terug naar de oude snede, die knop heeft nog andere plekken
+# Tijdens Figure from rig: de straal (Blender-eenheden) waarbuiten een scharnier niets mag weghalen, anders None. Is daar
+# iets weg, dan nooit terug naar de oude snede: die knop heeft nog andere plekken. De straal is die van
+# rig.verloren_stuk: een enkel die 90 graden buigt haalt op een blokvoet terecht verder iets weg dan `straal` (robot).
+STRENG = [None]
+BEREIK = [0.0]      # straal() van het laatste scharnier: tot daar haalt het buigen terecht iets weg (een kuit, een hiel)
+VER = [False]       # haalde de laatste snede met te veel verlies ook buiten STRENG iets weg
 MELD_STRENG = "the cut lost part of the model here, place it by hand"
 LAATST = [(0, 0)]   # (weg, nagekeken) van de eerste snede, voor de melding en cj_verlies na de terugval
 # Keuring Daan #506: de terugval op de oude snede is nooit stil. WARNING, geen ERROR (dan geeft bpy.ops een RuntimeError).
@@ -79,7 +84,7 @@ def opnieuw(op, context):
             for soort, tekst in stil.berichten:
                 op.report(soort, tekst)
             return uit
-    if STRENG[0]:
+    if STRENG[0] is not None and VER[0]:
         op_ob = context.active_object
         if op_ob is not None:
             op_ob["cj_weigering"] = MELD_STRENG
