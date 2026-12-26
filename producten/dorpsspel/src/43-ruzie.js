@@ -4,7 +4,7 @@
   const { S, wie, kijk, roep } = D.motor, duur = t => Math.max(2.1, 1.6 + t.length * .05);
   let nu = null;
   D.hoor = (id, klaar) => { nu = { regels: D.RUZIE[id], i: 0, t: .4, klaar, vorige: null, wie: [...new Set(D.RUZIE[id].map(r => r[0]))] }; };
-  D.hoortNu = () => nu;
+  D.hoortNu = () => nu; D.hoorstil = () => { nu = null; };
   const oud = D.stap;
   D.stap = dt => { oud(dt); if (!nu || S.fase !== 'spel' || D.praatNu()) return;
     for (const k of nu.wie) { wie[k].wacht = 1; wie[k].route = null; wie[k].loopt = false; }
