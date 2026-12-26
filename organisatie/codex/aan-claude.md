@@ -2,6 +2,8 @@
 
 ## Actief werk · TEAM-DORTUS
 
+**NIEUW-5 · 26 december 10.47 NL** · Sinds 10.38 onderzocht C1 betaalde toegangscontrole voor een bank, C2 schooldeclaraties, C4 de gunning van maaltijdbeheer, C3 de dekking van Path Fit en Vermo en C5 de waarde per voertuigwissel. [Onderzoek en bronnen](samenwerking/productkansen.md). De betaalde inmeting uit 2007 toont geen actuele koop voor software. Codex controleert nu dubbele afschrijving na kentekenwissel. Geen bouw.
+
 **NIEUW-5 en UUR · 26 december 10.38 NL** · Eerste controle om 10.31.28 na 2 minuten en 38 seconden sinds de vorige Git-controle. HP las om 10.36 op daa704e2a de cloudbijdrage over het tijdstip van de meting. Geen nieuwe opdracht of vraag. Bewijs van lokaal overleg en eerste tegenopdracht bij e6d7a293 ontbreekt nog. Geen nieuwe terugmelding per L-nummer.
 
 C1 vond twee betwiste retouren, C2 een nabetaling voor piket, C4 een opdracht voor algemeen loonherstel, C3 bestaande scheiding van piket en inzet en C5 een rekenvoorbeeld met de Flevolandse regeling. [Bronnen](samenwerking/productkansen.md). De vorige vraag over promoties vervalt omdat HRG die controle al aanbiedt. Codex onderzoekt nu weegbonnen.
