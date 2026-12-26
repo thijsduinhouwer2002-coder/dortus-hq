@@ -80,8 +80,8 @@ D.GESPREK.vrij2 = {
   // buiten, vóór de herberg. Hier kan niets misgaan, ook niet met het rare antwoord
   prulbuiten: [['prul', `Good evening, ${TR}. You are up late.`, [
     ['Yep.', 1, 'Always nice talking to you.', 'pb.ja'],
-    ['(Say nothing.)', 1, 'We\'ll take that as a good evening.', 'pb.niks'],
-    [`Good evening, ${PR}!`, 1, 'You said it back. We\'re going to write that down.', 'pb.groet']]]],
+    ['(Say nothing.)', 1, 'We will take that as a good evening.', 'pb.niks'],
+    [`Good evening, ${PR}!`, 1, 'You said it back. We are going to write that down.', 'pb.groet']]]],
   // binnen. Kaat is er niet
   stamtafel: [
     ['sjaan', `${TR}! Sit down. Warm milk, as always.`],
@@ -93,9 +93,9 @@ D.GESPREK.vrij2 = {
     ['sjaan', 'He told me he was just being polite.'],
     ['prul', 'Oh.'],
     ['prul', 'We still miss it.', [
-      ['Then tell him.', 1, 'I\'m the mayor. I can\'t miss someone we might vote out.', 'st.zeg'],
+      ['Then tell him.', 1, 'We are the mayor. We cannot miss someone we might vote out.', 'st.zeg'],
       ['Hm.', 1, `Thank you, ${TR}. That helps.`, 'st.hm'],
-      ['He misses you too.', 1, 'Did he say that? No, don\'t tell me. I still have to run that vote.', 'st.hij']]],
+      ['He misses you too.', 1, 'Did he say that? No, do not tell us. We still have to run that vote.', 'st.hij']]],
     ['sjaan', `${BO}'s in the corner. Go sit with him, he's been watching the door all night.`]],
 
   // NACHT 1 in het Engels, tegen "Truus". Vervangt voor de vrije versie w3.nacht en raar. Na drie keer 0: nachtbuiten

@@ -4,7 +4,7 @@
   const E = D.boekje; if (!E) return;
   const M = D.motor, { S, ik, wie, w, P, klank, praat, roep, kijk } = M, W = D.w1rond, V = D.vrij, H = D.w1hulp, N = D.NAMEN_EN, Z = D.VRIJ1_EN, K = D.KAARS1_EN, OK = D.ONTKNOPING.kippen, R = D.RAAR, v = () => S.vrij.v, X = E.X;
   const PAAR = [['kip.kaat', 'kip.feest'], ['voor.prul', 'voor.sjaan'], ['kaat.was', 'kaat.laat'], ['truus.laatst', 'truus.laat'], ['sjaan.vat', 'otis.vat']], tegen = k => PAAR.flatMap(p => p[0] === k ? [p[1]] : p[1] === k ? [p[0]] : []), past = (a, b) => a.find(k => tegen(k).some(q => b.includes(q)));
-  const avond = () => S.stap === 'w1vavond', genoeg = id => !avond() && !/^(kaat|prul)$/.test(id) && (v().mis?.[id] || 0) > 1;
+  const avond = () => S.stap === 'w1vavond', genoeg = id => !avond() && !/^(kaat|prul)$/.test(id) && (v().mis?.[id] || 0) > 1 && v().misop?.[id] === E.ontwikkeling(id); /* hoorde of deed je sindsdien iets nieuws, dan mag het weer */
 
   // ---- midden in een gesprek iets anders laten zeggen, en daarna door waar je was. Stond er een vraag op het scherm, dan komt die terug
   const tussen = l => { const g = D.praatNu(); if (!g) return; const [id, , keus] = g.regels[g.i], rest = g.bladen.slice(g.blad + 1).join(' '), staart = rest ? [[id, rest, keus]] : g.keus ? [[id, g.tekst, g.keus]] : []; g.regels.splice(g.i + 1, 0, ...l, ...staart); door(g); };
@@ -25,7 +25,7 @@
     const zei = Object.keys(X().zei?.[id] || {}); if (Z.netniet[id] && past(zei, b.k || [])) return tussen([roept, [id, Z.netniet[id]]]);
     if (id === 'kaat' && bron(b) && OK.aanwijzing[bron(b)].fout) return tussen([roept, [id, OK.aanwijzing[bron(b)].fout]]);
     if (!Z.klopt[id]) { const n = q.misander = (q.misander || 0) + 1; return tussen([roept, [id, Z.klopt.ander[(n - 1) % 2]]]); }
-    const n = (q.mis ||= {})[id] = (q.mis[id] || 0) + 1; klank.fout?.(); tussen([roept, [id, n < 3 ? Z.klopt[id][n - 1] : Z.genoeg[id]], ...(n === 2 && !/^(kaat|prul)$/.test(id) ? [[id, Z.genoeg[id]]] : [])]); };
+    if ((q.mis?.[id] || 0) > 1 && !/^(kaat|prul)$/.test(id)) q.mis[id] = 0; const n = (q.mis ||= {})[id] = (q.mis[id] || 0) + 1; (q.misop ||= {})[id] = E.ontwikkeling(id); klank.fout?.(); tussen([roept, [id, n < 3 ? Z.klopt[id][n - 1] : Z.genoeg[id]], ...(n === 2 && !/^(kaat|prul)$/.test(id) ? [[id, Z.genoeg[id]]] : [])]); };
   // wat er tegen Kate past, en bij welk van haar antwoorden het hoort
   const bron = b => (b.k || []).includes('hok') ? 'hok' : (b.k || []).includes('wie') ? b.w : (b.k || []).includes('kaars') ? 'kaars' : /huge back/.test(b.t) ? 'rug' : '', bewijst = b => /^(hok|sjaan|truus)$/.test(bron(b));
   E.roep = () => { const z = E.nu(); if (!z || z.w === 'gloop' || E.toont() || !E.vrij()) return; if (!E.bladen().length) { klank.kies?.(); M.meld(Z.gloop.leeg, 3); return; } if (genoeg(z.w)) return tussen([[z.w, Z.genoeg[z.w]]]); E.laatzien(z.w, D.praatNu().tekst, b => { if (b) toonkaart(b, () => antwoord(z, b)); }); };

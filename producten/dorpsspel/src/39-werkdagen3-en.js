@@ -68,9 +68,9 @@ Object.assign(D.GESPREK.w1, {
     prulklaar: [
       ['prul', 'Thank you. We could not feel our leg anymore.'],
       ['prul', 'We have to give a speech about you in a minute. It is not a nice one.', [
-        ['What are you going to say?', 1, 'You\'ll hear it soon enough. I rewrote it four times, and it still isn\'t nice.', 'prul.wat'],
-        ['Then don\'t give it.', 1, 'Then they\'ll pick a mayor who will. And he won\'t be as nice as me.', 'prul.niet'],
-        ['Your hat is crooked.', 1, 'Oh, thank you. Otherwise that hat is all they\'ll remember.', 'prul.hoed']]]]
+        ['What are you going to say?', 1, 'You will hear it soon enough. We rewrote it four times, and it is still not nice.', 'prul.wat'],
+        ['Then don\'t give it.', 1, 'Then they will pick a mayor who does. And he will not be as nice as us.', 'prul.niet'],
+        ['Your hat is crooked.', 1, 'Oh, thank you. Otherwise that hat is all they will remember.', 'prul.hoed']]]]
   },
   kring: [
     ['prul', 'Dear friends. Last night Gloop smashed up our square. We were all there.'],

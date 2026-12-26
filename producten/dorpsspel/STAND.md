@@ -39,3 +39,10 @@ Test: `node test/dagboek.js uit.html [verhaal niets mina minaweg slapen mis klus
 78-haven.js: ketting en Hank, open zodra iemand voor je instaat (proef `haven`); `D.havendicht` wordt gelezen door src/66-rand-open.js.
 Nog niet: de briefjes zijn vanaf dag 2 niet meer te zien (dag 2 heeft nog het oude boekje).
 90-leerslijm.js: de stijl "leer en slijm" (keuze Thijs 26 dec) voor alle vakken in versie D. Elk vak krijgt een plaatje op eigen maat als border-image, er komt niets bij in het vak. Nieuw vak: class `perk` (papier in leer) of `hout` (leer), of een regel in `WIE`. Het losse 67-kaders.js van de tekenaar is niet gebruikt: dat maakt de namen op de kaart onleesbaar. De stijl zit nog niet in versie C of het volle spel.
+
+## 26 dec, 23:10: speelronde van de zus op dag 1 (versie D) verwerkt
+Bouwen: `python3 build.py uit.html proef hoed vrijer open`. Testen: `node test/dagboek.js uit.html [proef]`, nieuw is `ronde2`.
+- Kapotte Rita: elk tweede beeld van dezelfde persoon (portret, gezicht in het dagboek) nam het hoofddeksel over. Elk beeld heeft nu een eigen hoed. De arm van buren telde nooit af.
+- `74-bord.js`: kennismaken (`v().ken`), genoeg en weer open (`zat`, `ontwikkeling`), hints op volgorde (`raden`), uitroeptekens (`tekens`), doorverwijzen (`stuur`).
+- Zinnen van de schrijver: `39-zz2-ronde-2-en.js`. De gedachten bij de hintknop (`raad` in `39-zzz-open-en.js`) zijn van de bouwer en nog niet nagelezen.
+- Nog niet door een mens gespeeld.
