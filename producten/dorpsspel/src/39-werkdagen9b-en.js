@@ -1,6 +1,8 @@
 // DE ACHT NIEUWE BEWONERS, eigen gesprek op dag 1 en dag 2. 25 december, voorstel, nog niet gezien door Thijs. Laden NA engels/dag-3-en.js.
 // D.BUUR[wie].dag1 en .dag2: zelfde vorm als D.GESPREK. Eén keer per dag. Daarna op dag 1 D.GROET1[wie], vanaf dag 2 D.PRAAT[wie].
 // Ze roepen of wenken niet: de speler loopt er zelf naartoe. Geen uitroepteken, niets in het boekje: niemand hier heeft een aanwijzing. Op dag 1 zegt niemand goedemorgen, want Sal zegt later dat niemand dat deed.
+Object.assign(D.NAMEN_EN, { dot: 'Dot', ivo: 'Ivo', cora: 'Cora', nell: 'Nell', otis: 'Otis', lou: 'Lou', hank: 'Hank', vera: 'Vera' });
+D.GROET1 = { dot: 'Don\'t touch anything, please. I just lined it all up.', otis: 'Quiet, please. I\'m playing against myself, and I\'m losing.', nell: 'Mind the daisies. They had a rough night too.', ivo: 'I wasn\'t doing anything. I mean, not yet.', cora: 'Bet you a cheese it rains today!', lou: 'Don\'t get used to me. I\'m leaving tomorrow.', hank: 'Mind the crates. I just counted them.', vera: 'Gloomy today. And the weather\'s not great either.' };
 {
 const { truus: TR, bol: BO, kaat: KA, mina: MI, prul: PR, sjaan: SJ, riek: RI, dot: DO, otis: OT, hank: HA } = D.NAMEN_EN;
 D.BUUR = {

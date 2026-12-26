@@ -1,0 +1,12 @@
+// Alleen in de gratis proef: het scherm na dag 2. Drie vragen om aan te klikken, een voor een. De antwoorden blijven in deze browser (67-teller.js).
+(() => {
+  const M = D.motor, $ = id => document.getElementById(id), VRAGEN = [
+    ['If day 3 were right here, what would you do?', ['Play it now', 'Maybe later', 'I\'m done']],
+    ['Where did you get stuck?', ['Nowhere', 'At the start', 'Finding clues', 'At night']],
+    ['What did you like most?', ['The villagers', 'Solving it', 'Dressing up as somebody', 'Fixing things', 'Nothing really']]];
+  const einde = M.einde; M.einde = () => { D.teller?.meld('dag 2 uit'); einde(); const slot = $('slot'), p = $('slottekst'), alles = p.textContent; p.textContent = alles.replace(/That's the end of day 2\..*$/, '').trim();
+    [...slot.children].forEach(e => { if (e !== p && e.tagName !== 'H2') e.hidden = true; }); let vak = $('proefslot'); if (!vak) { vak = document.createElement('div'); vak.id = 'proefslot'; slot.append(vak); }
+    const zeg = (t, l, f) => { const q = document.createElement('p'), rij = document.createElement('div'); q.textContent = t; rij.style.cssText = 'display:flex;flex-wrap:wrap;gap:calc(var(--p)*4)'; l.forEach(a => { const b = document.createElement('button'); b.textContent = a; b.onclick = () => f(a); rij.append(b); }); vak.replaceChildren(...(nr || !eerste ? [] : [eerste]), q, rij); };
+    let nr = 0; const eerste = document.createElement('p'); eerste.textContent = 'That\'s the end of the demo.';
+    const volgende = () => { const v = VRAGEN[nr]; if (!v) return zeg('Thanks for playing.', ['Back to the start'], () => location.reload()); zeg(v[0], v[1], a => { D.teller?.antwoord(v[0], a); nr++; volgende(); }); }; volgende(); };
+})();

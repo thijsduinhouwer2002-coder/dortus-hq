@@ -148,7 +148,6 @@ D.BOEK.vrij3 = {
 };
 
 // GROETEN OP DAG 1, één per nieuwe bewoner. Niemand zegt goedemorgen terug, want daar gaat dag 1 over
-D.GROET1 = { dot: 'Don\'t touch anything, please. I just lined it all up.', otis: 'Quiet, please. I\'m playing against myself, and I\'m losing.', nell: 'Mind the daisies. They had a rough night too.', ivo: 'I wasn\'t doing anything. I mean, not yet.', cora: 'Bet you a cheese it rains today!', lou: 'Don\'t get used to me. I\'m leaving tomorrow.', hank: 'Mind the crates. I just counted them.', vera: 'Gloomy today. And the weather\'s not great either.' };
 // praatjes vanaf dag 2
 Object.assign(D.PRAAT, {
   dot: [`${KA} always pays right away. I don't know how to talk to her.`, 'He still owes me for three brooms. Not that I\'m counting.', 'I sell everything. Except what people ask for.'],
