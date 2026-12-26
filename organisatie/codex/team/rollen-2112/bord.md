@@ -719,3 +719,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 26 dec 15:43 NL Wekkers Short Arm en Japanse Short vervallen, beide op concept.
 - 26 dec 15:55 NL Eerste echte speler van Blame the Slime: saai begin, checklistgevoel; eerste aanwijzing na 13 min, vermommen na 37 min. BESLUIT THIJS 15:45: eerst dag 1 vrijer maken. Itch-proef wacht op de nieuwe dag 1. Les: cijfers van AI-testers zeggen niet of het leuk is.
 - 26 dec 16:12 NL X97 gestart: afkijken hoe speurspellen die goed verkopen hun eerste kwartier inrichten, voor de nieuwe dag 1 van Blame the Slime. 1,55 GB vrij, daarom een agent.
+- 26 dec 16:17 NL Codex-weektegoed is OP (GEZIEN: foutmelding van Codex zelf), terug vr 1 jan 23:59 NL. Om 03:41 stond het op 24% verbruikt; laatste levensteken in de repo 13:30. Tot dan geen spar-rondes. Ik doe de verkoopcontrole van Codex zelf. Fout van mij: de stilte sinds 13:30 niet gemeld aan Thijs.
