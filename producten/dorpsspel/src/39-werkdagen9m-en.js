@@ -23,7 +23,7 @@ D.GESPREK.vrij14 = {
   elfjaarjoop: [['gloop', 'Why didn\'t you get on that boat?'], ['joop', 'Overslept.'], ['gloop', 'Is that true?'], ['joop', 'Nice weather, huh?']],
   // de tang hangt met een ketting aan het hek
   kaartje: [['fenna', 'Here, a ticket. You earned it, with all those planks.'], ['gloop', 'Can I punch it at home?'], ['fenna', 'The punch is on a chain. You have to be standing here. Otherwise it\'s just a hole.'], ['gloop', 'It\'s a little anchor.'], ['fenna', 'Pretty, isn\'t it? Go ahead, push the gate. It sticks a little.']],
-  hekduw: [['fenna', 'It made that sound eleven years ago, early one morning. I thought it was the wind.']], // zonder op te kijken, als jij duwt
+  hekduw: [['fenna', 'Eleven years ago, it made that same sound. Early in the morning. I thought it was the wind.']], // zonder op te kijken, als jij duwt
   hekwind: [['gloop', 'The laundry\'s almost blowing away. The gate isn\'t moving.']],
   hekkat: [['gloop', 'The cat walked over it. It didn\'t make a sound.']],
 
@@ -99,7 +99,7 @@ D.KNOP14 = { reik: 'reach for the crate', pak: 'grab it', vel: 'read the sheet',
 D.DOEL.vrij14_EN = {
   planken: ['Get the four planks', 'The blue rowboat is at the dock. Take turns, left and right, to go straight.'], opwater: ['Get the four planks', 'Go slowly, and stick to one with E. Then row away.'], terug: [`Bring ${JO} his planks`, 'Tie up at the dock. Slowly.'], steiger: ['Fix the dock', 'Five gaps, five planks. Let go when it hangs straight.'],
   kaartje: ['Go to the ferry', `${FE} has something for you.`], hek: ['Push the ferry gate', 'It sticks a little.'], vel: ['There\'s a new sheet up', 'On the big shed. It\'s getting foggy.'], ziek: [`Go and see ${JO}`, 'His name is on the sheet. He\'s at his house.'], fenna: [`Go and tell ${FE}`, 'She\'s at the ferry.'],
-  fennanog: [`Talk to ${FE} again`, 'She isn\'t finished.'],
+  fennanog: [`Talk to ${FE} again`, 'She isn\'t done talking.'],
   vrij: ['The rest of the day is yours', 'You can help somebody, or sit on a bench until it\'s dark.'], avond: ['Go to the ferry', `${FE} is putting out two mugs.`], bed: ['Go to sleep', 'Your hole is back in the village, by the inn.'], krat: ['Get the crate out of the water', 'Stand at the edge. Reach, and then grab it.'], geit: ['Get the goat onto the ferry', 'She only walks when you\'re not looking.'] };
 Object.assign(B.vraag, { water: 'What does the water sound like?' });
 B.weet.water = B.haven;
