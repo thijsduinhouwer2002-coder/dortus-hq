@@ -16,3 +16,8 @@ Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef
 - Wim en Ada praten over de middag, maar rechtsboven staat nog "Morning".
 - "climb up" verschijnt al bij de tafel op het pad, een stuk van het raam af.
 - Een versie voor Thijs of de keurder die op dag 18 stopt: `python3 build.py uit.html dag2 ... dag18 tot18`.
+
+## 26 dec, eerste echte speler (zus van Thijs, demo B)
+41:42 min in totaal, dag 1 uit op 25:25, eerste aanwijzing 13:10, eerste vermomming 37:36. Niet vastgelopen, leukst: vermommen. Kritiek: voelt als een checklist. Thijs koos: eerst dag 1 vrijer.
+Hersteld: gesprek over de deken en over de kippen (`45-ontknoping.js`, nagespeeld met `test/deken.js`), en de bladzijde "That's odd" (`46-w1-zoek.js`): open en beantwoord apart, met antwoord. Een nieuw raadsel in D.RAAR krijgt `dicht: 'vraag.opgelost'` zodra het antwoord bestaat.
+`test/ontknoping.js` start in het Nederlands en dat loopt al langer vast op latere dagen zonder Nederlandse tekst. `test/deken.js` neemt het over.

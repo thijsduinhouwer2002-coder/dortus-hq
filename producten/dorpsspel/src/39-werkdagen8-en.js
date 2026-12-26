@@ -173,7 +173,7 @@ D.BOEK.vrij2 = {
   weet: {
     deken: { meel: 'There was white powder in the folds. It feels rough.', haren: 'There were orange hairs on it.', knoop: 'The string had a strange knot in it.',
       bolmeel: `${BO}: it's flour, but too coarse to be his.`, meelspoor: `A trail of the same powder, from ${BO}'s back door to the fields.`, kat: 'An orange cat sleeps on a cart by the fields. The hairs match.', mina: `${MI}: the orange cat only comes to the village on a cart.`, riek: `${RI}: the knot is from someone who lifts heavy sacks all day.`, zak: `${SJ} has a sack with the same knot.`,
-      teun: `${TE} asked if my blanket was dry yet.`, bolweet: `${BO} knows who it was. He's not allowed to say.`, vragen: 'I could ask someone about this.', opgelost: `${TE} brought it back. He doesn't want people to know.` },
+      teun: `${TE} asked if my blanket was dry yet.`, bolweet: `${BO} knows who it was. He's not allowed to say.`, vragen: 'I could ask someone about this.', opgelost: `${TE}, the miller, brought it back. He doesn't want people to know.` },
     plek: { teun: `${TE} won't tell me. ${BO} knows.`, bol: `${BO} will only tell ${TR}.`, gevonden: 'This morning it was in the middle of the square. But I was asleep.' },
     plein: { groet: `${BO}: he didn't say good evening.` } // bij de grote vraag van dag 1
   },

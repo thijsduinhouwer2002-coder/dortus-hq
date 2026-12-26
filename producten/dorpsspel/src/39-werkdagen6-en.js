@@ -33,20 +33,20 @@ D.RAAR_KNOP = 'Ask about something odd';
 D.RAAR = {
   kip: { dag: 1, a: `${KA}: "My henhouse was closed until the square got wrecked."`,
     b: { bol: `${BO}: "There was a chicken under the cake table. The square was still in one piece then."`, mina: `${MI}: "${KI} was sitting on my lap. Everyone was still dancing."`, prul: `${PR}: "A chicken walked across the stage. People danced for another hour."` },
-    vraag: 'How did a chicken get out before that?',
+    vraag: 'How did a chicken get out before that?', lijst: 'How did a chicken get out before the square was wrecked?',
     na: { // bij Kate begint gewoon D.ONTKNOPING.kippen, zij krijgt hier geen eigen antwoord
       bol: [['gloop', 'How did that chicken get to the party?'], ['bol', `I don't know. She was already there when I put the cake down. Ask ${KA}, they're her chickens.`]],
       mina: [['gloop', `How did ${KI} get to the party?`], ['mina', 'She walked. She\'s a chicken, not a pumpkin.']],
       prul: [['gloop', 'How did that chicken get on your stage?'], ['prul', 'Up the steps, like everyone else. We found it very rude.']] } },
-  voor: { dag: 1, a: `${PR}: "Nobody was in front of us."`, b: `${SJ}: "${PR} was behind me."`, vraag: 'Why would he say that?',
+  voor: { dag: 1, a: `${PR}: "Nobody was in front of us."`, b: `${SJ}: "${PR} was behind me."`, vraag: 'Why would he say that?', lijst: `Why did ${PR} say he was in front?`,
     na: {
       prul: [['gloop', `${SJ} says you were standing behind her.`], ['prul', 'We were in front.'], ['gloop', 'In front of what?'], ['prul', 'Of the wall.']],
       sjaan: [['gloop', `${PR} says he was in front.`], ['sjaan', 'In front of whom, hon? Do you want to see what he did to my apron?']] } },
-  klop: { dag: 2, dicht: 'deken.opgelost', a: 'Someone folded my blanket very neatly.', b: 'But they didn\'t knock.', vraag: 'Why not just knock?',
+  klop: { dag: 2, dicht: 'deken.opgelost', a: 'Someone folded my blanket very neatly.', b: 'But they didn\'t knock.', vraag: 'Why not just knock?', lijst: 'Why didn\'t they just knock?',
     na: { // Teun hoort hier niet bij: zijn verspreking krijgt geen melding
       sjaan: [['gloop', 'Someone brought my blanket back, but they didn\'t knock.'], ['sjaan', 'Who still knocks around here, hon? Everyone\'s scared of who might open.']],
       kaat: [['gloop', 'Someone brought my blanket back, but they didn\'t knock.'], ['kaat', 'So somebody was at your door, and you didn\'t notice? Do you ever lock it?']] } },
-  groet: { dag: 2, a: `${BO}: "He didn't say good evening."`, b: 'I say it to everyone. Even to the ducks.', vraag: 'Then why didn\'t I?' }, // geen `na`: Gloop hoorde dit met de hoofddoek op. Laat hem even stil staan
+  groet: { dag: 2, a: `${BO}: "He didn't say good evening."`, b: 'I say it to everyone. Even to the ducks.', vraag: 'Then why didn\'t I?', lijst: 'Why didn\'t I say good evening?' }, // geen `na`: Gloop hoorde dit met de hoofddoek op. Laat hem even stil staan
   kaas: { dag: 3, dicht: 'scharnier.opgelost', a: 'Someone took a piece of iron.', b: 'They left cheese in its place.', vraag: 'Who pays for something they steal?',
     na: {
       dot: [['gloop', 'Who pays for something they steal?'], ['dot', 'I don\'t know. Most people here don\'t even pay for what they buy. Sorry. Forget I said that.']],
