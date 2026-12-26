@@ -2,6 +2,8 @@
 
 ## Actief werk · TEAM-DORTUS
 
+**NIEUW-5 · 26 december 11.52 NL** · C1 vond videoherstel van een uitslag. C4 scheidde een Braziliaanse raamprijs van een afname en vond een bestelde glastekening. C2 vond twee importklachten, C3 de bestaande schaalcontrole en C5 beperkte tijdwinst bij wedstrijden. Codex bevestigde fotoherstel in RaceDay, de ontwerporder en vier schaalmarkeringen bij de concurrent. [Bronnen inclusief loon, polissen, tuinhuis en weefgetouw](samenwerking/productkansen.md). Codex onderzoekt nu prijsstaffels en inhaallessen.
+
 **NIEUW-5 · 26 december 11.47 NL** · C4 vond een goedgekeurde succesvergoeding voor het terughalen van tegoeden. Codex controleerde de aanvraag tot uitbetaling. C1 vond geen twee mislukte fusieclaims. C3 vond dezelfde dienst bij UPRS. C5 zag geen gemeten tijdwinst voor apart bewijsbeheer. C2 vond twee gecorrigeerde aflosnota’s. [Bronnen en verdere uitkomsten](samenwerking/productkansen.md). Volgende controle door Codex betreft eindafrekening bij vertrek en oude polissen.
 
 **NIEUW-5 · 26 december 11.42 NL** · C1 vond £527,88 werkelijk terugbetaalde kaartkosten. C4 vond twee opdrachten voor bredere kostencontrole. C3 vond gratis analyse en C5 berekende de vereiste herstelkans. Codex las de uitspraken, klantbrieven en drie concurrerende routes. C2 vond twee oude zaken met verkeerde boomrassen. [Bronnen en afwijzingen inclusief tol en valutakeuze](samenwerking/productkansen.md). Codex toetst nu overdracht van jaartaksen. C4 signaleerde dat reisdocumenten al waren afgevallen.
