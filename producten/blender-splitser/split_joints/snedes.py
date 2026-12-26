@@ -77,6 +77,11 @@ def verschoven(scene):
     return oud != json.dumps(handtekening(scene))
 
 
+def eigen_plan(scene):
+    """True when the cuts still are the ones Plan cuts placed: none moved, added or removed by hand."""
+    return scene.get("sj_plan_snedes") == json.dumps(handtekening(scene))
+
+
 def maak_snede(scene, as_, pos_mm, lo, hi):
     """Adds one cut plane, a bit larger than the model."""
     u = eenheid_per_mm(scene)
@@ -177,6 +182,7 @@ class SPLIT_JOINTS_OT_plan(bpy.types.Operator):
             and not ob.get("sj_pennen") and not ob.get("sj_passing") and not ob.get("sj_vrij")
 
     def execute(self, context):
+        from . import eigen_snedes
         ob = context.active_object
         scene = context.scene
         melding = te_groot_tekst(ob, scene)
@@ -186,7 +192,9 @@ class SPLIT_JOINTS_OT_plan(bpy.types.Operator):
         andere = [o for o in context.selected_objects if o is not ob and o.type == "MESH"]
         punten, tri = mesh_mm(ob, scene)
         b = bed(scene)
-        uit = plan.maak(punten, b, tri)
+        schone = scene.split_joints.schone_snedes
+        schone, verbindt = self._schoon(punten, tri, scene) if schone else (False, None)
+        uit = plan.maak(punten, b, tri, schone, verbindt)
         if uit is None:
             self.report({"ERROR"}, "No plan found: the model has no points")
             return {"CANCELLED"}
@@ -201,6 +209,8 @@ class SPLIT_JOINTS_OT_plan(bpy.types.Operator):
         for as_, pos in uit["snedes"]:
             maak_snede(scene, as_, pos, lo, hi)
         scene.split_joints.bron = ob.name
+        eigen_snedes.onthoud(ob, scene)
+        scene["sj_plan_snedes"] = json.dumps(handtekening(scene))
         scene["sj_plan"] = {"stukken": uit["stukken"], "n": list(uit["n"]), "cel": list(uit["cel"])}
         for o in context.view_layer.objects:
             if o is not None:
@@ -218,6 +228,21 @@ class SPLIT_JOINTS_OT_plan(bpy.types.Operator):
         return {"FINISHED"}
 
 
+    def _schoon(self, punten, tri, scene):
+        """(clean cuts or not, the check that the chosen connector fits on a cut). A hollow model and shapes that
+        cannot be joined into one skin get the even cuts (huid.py)."""
+        from . import huid, verbindt
+        from .eigenschappen import verbind_opties
+        from .printers import past
+        from .splitsen import solver_naam
+        if not len(tri) or past(tuple(punten.max(axis=0) - punten.min(axis=0)), bed(scene)):
+            return False, None
+        een, gewoon = huid.bekijk(punten, tri, eenheid_per_mm(scene), solver_naam())
+        if gewoon:
+            return False, None
+        return True, verbindt.Verbindt(*(een or (punten, tri)), verbind_opties(scene.split_joints))
+
+
 class SPLIT_JOINTS_OT_snede_erbij(bpy.types.Operator):
     bl_idname = "split_joints.snede_erbij"
     bl_label = "Add cut"
@@ -226,12 +251,15 @@ class SPLIT_JOINTS_OT_snede_erbij(bpy.types.Operator):
     as_: bpy.props.IntProperty(default=2, min=0, max=2)
 
     def execute(self, context):
+        from . import eigen_snedes
         ob = model(context)
         if ob is None:
             self.report({"WARNING"}, "Select the model first")
             return {"CANCELLED"}
         lo, hi = wereld_kader_mm(ob, context.scene)
         context.scene.split_joints.bron = ob.name
+        if not snede_objecten(context.scene):  # the first cut, without Plan cuts
+            eigen_snedes.onthoud(ob, context.scene, met_bed=False)
         maak_snede(context.scene, self.as_, (lo[self.as_] + hi[self.as_]) / 2.0, lo, hi)
         return {"FINISHED"}
 

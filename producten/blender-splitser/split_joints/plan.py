@@ -15,7 +15,7 @@ import math
 
 import numpy as np
 
-from . import doorsnede
+from . import doorsnede, schoon
 from .printers import past
 from .vertaal import eigen, t
 
@@ -144,13 +144,15 @@ def eenheid_tekst(naam, mm, nu, keuze):
     return t("{} is {}, it looks {}{}. Open More settings and press Convert to mm, then Split to fit again", naam, maat_tekst(mm), hoe, waarom)
 
 
-def maak(punten, bed, driehoeken=None):
+def maak(punten, bed, driehoeken=None, schone_snedes=False, verbindt=None):
     """Plan for a mesh (points N x 3 and triangles M x 3, mm) and a bed (x, y, z, mm, margin taken off).
 
     Returns a dict with n (slabs per axis), snedes (list of (axis, position mm)), stukken (cells with
     part of the model) and cel (largest cell size in mm); or a dict with "fout": "te_veel" and
     "minimaal" (more than MAX_CELLEN pieces needed); or None if the model has no points.
-    Without triangles only the points count (only for a point cloud)."""
+    Without triangles only the points count (only for a point cloud).
+    schone_snedes: move the cuts to a better spot inside the room the bed leaves (schoon.py).
+    verbindt: verbindt.Verbindt, so a cut only moves to where the pins, magnets or rods fit."""
     v = np.asarray(punten, dtype=np.float64).reshape(-1, 3)
     if len(v) == 0:
         return None
@@ -179,8 +181,15 @@ def maak(punten, bed, driehoeken=None):
         return fout
     (stukken, _naad, _z), n, grenzen, cel = beste
     snedes = [(i, float(pos)) for i in range(3) for pos in grenzen[i]]
-    return {"n": tuple(int(x) for x in n), "snedes": snedes, "stukken": int(stukken),
-            "cel": tuple(float(x) for x in cel), "lo": tuple(float(x) for x in lo), "hi": tuple(float(x) for x in hi)}
+    uit = {"n": tuple(int(x) for x in n), "snedes": snedes, "stukken": int(stukken),
+           "cel": tuple(float(x) for x in cel), "lo": tuple(float(x) for x in lo), "hi": tuple(float(x) for x in hi)}
+    beter = schoon.verschuif(v, driehoeken, uit, bed, verbindt) if schone_snedes and driehoeken is not None else None
+    if beter is not None:
+        uit["snedes"] = [(i, float(pos)) for i in range(3) for pos in beter[i]]
+        uit["stukken"] = int(bezette_cellen(p, beter, v, driehoeken, lo, hi))
+        randen = [[lo[i]] + beter[i] + [hi[i]] for i in range(3)]
+        uit["cel"] = tuple(float(max(b - a for a, b in zip(r, r[1:]))) for r in randen)
+    return uit
 
 
 def aantal_cellen(lo, hi, snedes):

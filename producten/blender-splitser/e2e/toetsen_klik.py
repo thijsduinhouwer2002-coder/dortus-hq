@@ -323,7 +323,7 @@ def alles(uitmap=None):
     modellen.actief(ob)
     bpy.ops.split_joints.plan()
     oud_boolean = _sp.boolean
-    _sp.boolean = lambda kopie, doos, actie, solver: kopie.data.clear_geometry()  # stands in for Exact giving nothing
+    _sp.boolean = lambda kopie, doos, actie, solver, zelf=False: kopie.data.clear_geometry()  # stands in for Exact giving nothing
     melding = ""
     try:
         r = bpy.ops.split_joints.split()

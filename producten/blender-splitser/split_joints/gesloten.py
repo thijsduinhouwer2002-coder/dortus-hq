@@ -258,6 +258,7 @@ class SPLIT_JOINTS_OT_maak_gesloten(bpy.types.Operator):
 
     def _klaar(self, context, bron, me, n_gaten, n_naad=0, dik=False):
         """Links the watertight mesh as bron_watertight, hides the original and says which way it went (#569)."""
+        from . import eigen_snedes
         me.name = bron.name + "_watertight"
         kopie = bpy.data.objects.new(bron.name + "_watertight", me)
         for c in bron.users_collection:
@@ -266,8 +267,11 @@ class SPLIT_JOINTS_OT_maak_gesloten(bpy.types.Operator):
         weg = gesloten_weg(n_gaten, n_naad, dik)
         kopie["sj_dicht_weg"] = weg
         context.scene["sj_dicht_weg"] = weg
+        if context.scene.split_joints.bron == bron.name:  # the cuts now belong to the copy: Split takes that one
+            context.scene.split_joints.bron = kopie.name
         bron.hide_set(True)
         context.view_layer.update()
+        eigen_snedes.merk_kopie(kopie, bron, context.scene)
         for o in context.view_layer.objects:
             if o is not None:
                 o.select_set(False)

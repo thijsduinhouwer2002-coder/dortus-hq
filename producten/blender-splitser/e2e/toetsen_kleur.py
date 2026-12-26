@@ -4,7 +4,7 @@ the same color, pins gold; Check gives green, orange or red from the status and 
 gives the same colors again; the mesh and the status do not change."""
 import bpy
 
-from hulp import log, pen_objecten, stap, stukken
+from hulp import buren_gemeten, log, pen_objecten, stap, stukken
 
 def lineair(hex_):
     uit = []
@@ -16,10 +16,6 @@ def lineair(hex_):
 
 def gelijk(a, b, tol=1e-3):
     return all(abs(x - y) < tol for x, y in zip(list(a)[:3], list(b)[:3]))
-
-
-def buren(a, b):
-    return sorted(abs(int(x) - int(y)) for x, y in zip(a, b)) == [0, 0, 1]
 
 
 def toets(naam):
@@ -38,7 +34,7 @@ def toets(naam):
         if not ok:
             log(f"{naam} kleur: stuk {o['sj_stuk']} materialen {[m.name for m in mats]}, kleur {list(o.color)}")
     stap(f"{naam} kleur: elk stuk een eigen materiaal met dezelfde objectkleur", goed)
-    paren = [(a, b) for i, a in enumerate(lijst) for b in lijst[i + 1:] if buren(a["sj_cel"], b["sj_cel"])]
+    paren = [(a, b) for i, a in enumerate(lijst) for b in lijst[i + 1:] if int(b["sj_stuk"]) in buren_gemeten(a, lijst)]
     zelfde = [(a["sj_stuk"], b["sj_stuk"]) for a, b in paren if gelijk(a.color, b.color)]
     stap(f"{naam} kleur: buren nooit dezelfde kleur", not zelfde, f"{len(paren)} paren buren, gelijk {zelfde}")
     soorten = {tuple(round(c, 3) for c in o.color[:3]) for o in lijst}
