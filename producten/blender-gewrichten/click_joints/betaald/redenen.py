@@ -30,6 +30,12 @@ def leesbaar(melding):
         return f"the cut gave no watertight parts here; place it by hand a few mm along the bone{extra}"
     if "loose piece" in laag and "pieces)" in laag:  # 1.2.8: weigering van het scharnier zelf (issue 14)
         return f"the cut left a loose piece here; place it by hand a few mm along the bone{extra}"
+    if "so nothing was cut" in laag:  # 25 dec: weigering van Place joint zelf (los_stuk.py)
+        for woord, wat in (("loose piece", "the cut would leave a loose piece here"),
+                           ("stuck in the other part", "the ball would be stuck in the other part here"),
+                           ("disappear", "part of the model would disappear with a cut here")):
+            if woord in laag:
+                return f"{wat}; place it by hand a few mm along the bone{extra}"
     if "the cut failed" in laag:
         return f"Blender could not make this cut (the cut failed); place it by hand a few mm along the bone{extra}"
     if "overlap before they move" in laag:

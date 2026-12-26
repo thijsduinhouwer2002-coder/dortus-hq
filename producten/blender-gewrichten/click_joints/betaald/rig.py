@@ -66,6 +66,46 @@ def naar_kind(armature, pose_bot):
     return None if verst is None else (verst - kop).normalized()
 
 
+KORT_BOT = 0.05  # een bot korter dan dit deel van de afstand tot zijn kind heeft geen echte lengte
+
+
+def _kind_afstand(armature, pose_bot):
+    """Afstand (wereld) van de botkop tot de verste kop van een kindbot, 0 zonder kind."""
+    mw = armature.matrix_world
+    kop = mw @ pose_bot.head
+    return max((((mw @ k.head) - kop).length for k in pose_bot.children), default=0.0)
+
+
+def bot_lengte(armature, pose_bot):
+    """Lengte van het bot in de wereld. 23 dec: een glb waarvan de rig met schaal 100 is opgeslagen (Quaternius en veel
+    andere FBX-omzettingen) komt in Blender binnen met botten van 1/100 van hun lengte; de koppen staan wel goed. De
+    schouder- en heupkogel zochten dan op "this 0 mm bone" en vonden nooit een plek. Is het bot korter dan KORT_BOT keer
+    de afstand tot zijn kind, dan telt die afstand. Een laatste bot (scheen zonder voet) krijgt dezelfde
+    vergroting als zijn ouder: de importeur gaf het de lengte van die ouder. Elke andere rig: gewoon de botlengte."""
+    mw = armature.matrix_world
+    lengte = ((mw @ pose_bot.tail) - (mw @ pose_bot.head)).length
+    kind = _kind_afstand(armature, pose_bot)
+    if kind > 0:
+        return kind if lengte < KORT_BOT * kind else lengte
+    ouder = pose_bot.parent
+    if ouder is not None and not pose_bot.children:
+        o_lengte = ((mw @ ouder.tail) - (mw @ ouder.head)).length
+        o_kind = _kind_afstand(armature, ouder)
+        if 0 < o_lengte < KORT_BOT * o_kind:
+            return lengte * o_kind / o_lengte
+    return lengte
+
+
+def bot_staart(armature, pose_bot):
+    """Staart van het bot in de wereld, op bot_lengte van de kop (zie daar)."""
+    mw = armature.matrix_world
+    kop, staart = mw @ pose_bot.head, mw @ pose_bot.tail
+    lengte = bot_lengte(armature, pose_bot)
+    if abs(lengte - (staart - kop).length) <= 1e-9 * max(1.0, lengte):
+        return staart
+    return kop + ((mw @ pose_bot.matrix).to_3x3() @ Vector((0, 1, 0))).normalized() * lengte
+
+
 def is_scheef(armature, pose_bot):
     """Staat het bot SCHEEF_MIN tot SCHEEF_MAX graden scheef op de lijn naar zijn kind? Dan zegt zijn rol niets."""
     d = naar_kind(armature, pose_bot)
@@ -110,6 +150,37 @@ def heeft_voeten(armature, lijst):
                 if d is not None:
                     som += Vector((d.x, d.y, 0.0))
     return som.length > 0.5
+
+
+def voor_uit_voetbot(armature, lijst):
+    """23 dec (Quaternius-mensen, 250 mm): het voetbot heeft geen teen als kind, of hangt met IK los van de scheen
+    (Foot.L onder Root). figuur_voor vond dan niets en de elleboog volgde de rol van het bot: hij boog zijwaarts naar
+    buiten (adventurer, worker), als Good fit. Hier de voorkant uit het voetbot zelf (enkel naar teen), vlak gemaakt.
+    None als er geen voetbot is of het niet plat ligt."""
+    knie = knie_kanten(pb.name for pb in armature.pose.bones)
+    som = Vector((0.0, 0.0, 0.0))
+    for botnaam, sleutel, naam in lijst:
+        pb = armature.pose.bones.get(botnaam)
+        if sleutel != "KNEE" or pb is None:
+            continue
+        enkel = ("ANKLE", naam.replace("knee", "ankle"))
+        for voet in list(pb.children) or [b for b in armature.pose.bones if herken(b.name, knie) == enkel][:1]:
+            y = ((armature.matrix_world @ voet.matrix).to_3x3() @ Vector((0, 1, 0))).normalized()
+            if math.hypot(y.x, y.y) > 0.7:
+                som += Vector((y.x, y.y, 0.0))
+    return som.normalized() if som.length > 0.5 else None
+
+
+def voor_uit_paar(armature, lijst, sleutel):
+    """Voorkant uit de lijn tussen linker- en rechterschouder (of heup): haaks erop, vlak. None zonder zo'n paar. Een
+    figuur met een uitgedraaide voet (adventurer) gaf uit de voet alleen een voorkant die 32 graden scheef stond."""
+    koppen = {naam.split()[0]: armature.matrix_world @ armature.pose.bones[b].head for b, k, naam in lijst
+              if k == sleutel and b in armature.pose.bones}
+    if "Left" not in koppen or "Right" not in koppen:
+        return None
+    d = koppen["Left"] - koppen["Right"]
+    voor = Vector((d.y, -d.x, 0.0))
+    return voor.normalized() if voor.length > 1e-9 else None
 
 
 def buig_naar(m, voor):
@@ -221,12 +292,12 @@ def _snijpunten(bvh, punt, richting):
     return n
 
 
-def binnen(ob, punt, dg):
+def binnen(ob, punt, dg, mw=None):
     """Ligt het punt (wereld) in de mesh? Dichtstbijzijnde punt op de huid en de richting van de normaal."""
     ev = ob.evaluated_get(dg)
     me = ev.to_mesh()
     try:
-        mw = ob.matrix_world
+        mw = ob.matrix_world if mw is None else mw
         punten = [mw @ v.co for v in me.vertices]
         bvh = BVHTree.FromPolygons(punten, [tuple(p.vertices) for p in me.polygons])
     finally:
@@ -242,14 +313,17 @@ def binnen_streng(ob, punt, dg):
     als dat punt op een rand of hoek van een boolean-naad ligt; in de CI (5.2.3) lag zo een punt van het onderbeen
     "binnen" de romp en weigerde de rechterheup op Rigify vals ("both arms"). Hier moet ook een straaltelling in drie
     scheve richtingen (oneven is binnen, meerderheid) het zeggen. Niet voor deel_met: op een Make watertight-kopie
-    met overlappende schillen klopt de straaltelling niet (4.2.23, man_backpack: linkerknie viel weg)."""
-    ok, _afst = binnen(ob, punt, dg)
+    met overlappende schillen klopt de straaltelling niet (4.2.23, man_backpack: linkerknie viel weg).
+    23 dec: op de echte plek. Met Exploded view (de standaard) staat deel B verschoven; het bot lag dan in geen van beide
+    delen en deze wachter keurde alles goed (goblin: een "left shin" met beide benen)."""
+    from ..uit_elkaar import echte_matrix
+    mw = echte_matrix(ob)
+    ok, _afst = binnen(ob, punt, dg, mw)
     if not ok:
         return False
     ev = ob.evaluated_get(dg)
     me = ev.to_mesh()
     try:
-        mw = ob.matrix_world
         bvh = BVHTree.FromPolygons([mw @ v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons])
     finally:
         ev.to_mesh_clear()
@@ -477,7 +551,7 @@ def heup_scharnier(context, arm, pb, mesh, fig, lengte, voorkant, naam, herkomst
     """1.2.15 (#881): heup als scharnier, buigkant naar de voorkant van de figuur (de dij gaat naar voren), op 10 tot
     40% van het dijbot. Elke plek met een los stuk of verlies boven VERLOREN_MAX wordt teruggedraaid. Geeft
     (ok, matrix, nieuwe delen)."""
-    from . import figuur
+    from . import figuur, verlies
     from ..eigenschappen import eenheid_per_mm
     u = eenheid_per_mm(context.scene)
     m0 = buig_naar(cursor_matrix(arm, pb, 1), voorkant)
@@ -505,16 +579,17 @@ def heup_scharnier(context, arm, pb, mesh, fig, lengte, voorkant, naam, herkomst
         cursor.rotation_mode = "QUATERNION"
         cursor.matrix = mk
         voor = {o.name for o in bpy.data.objects}
+        verlies.STRENG[0] = max(0.6 * lengte, 15 * u)
         ok, _melding, nieuw = figuur.plaats_gewricht(context, "HIP", naam, HEUP_GRADEN, herkomst,
                                                      soort_over=("HINGE", HEUP_STAND))
         if not ok:
             return None, voor, None
-        kapot = any(stukken(d) > 1 for d in nieuw or [] if d.get("cj_deel") in ("A", "B") and d.type == "MESH")
+        kapot = los_door_snede(nieuw, doel)
         if not kapot:  # #953 (Shino): de snede nam beide dijen mee (benen raken elkaar), dus geen eigen been
             from .heup_lijm import beide_dijen
             kapot = beide_dijen(context, arm, [d for d in nieuw or [] if d.get("cj_deel") in ("A", "B")]) is not None
-        verlies = verloren_stuk(context, doel, nieuw, mk.to_translation(), max(0.6 * lengte, 15 * u))
-        if kapot or verlies > VERLOREN_MAX:
+        weg = verloren_stuk(context, doel, nieuw, mk.to_translation(), max(0.6 * lengte, 15 * u))
+        if kapot or weg > VERLOREN_MAX or ver_weg(doel, nieuw, u, mk.to_translation(), max(verlies.STRENG[0], verlies.BEREIK[0])):
             draai_terug(context, doel, voor)
             return None, voor, None
         return nieuw, voor, heup_bereik(nieuw)
@@ -560,6 +635,21 @@ def gedraaid(m, voor=Vector((0, -1, 0))):
         k.col[0][:3] = nh
         k.col[1][:3] = nb
         uit.append(k)
+    uit.sort(key=lambda k: -k.col[1].to_3d().dot(voor))
+    return uit
+
+
+def schuin_voor(m, voor):
+    """25 dec: dezelfde plek met het scharnier een achtste slag om de lidas, naar beide kanten; wat het meest naar voor
+    buigt eerst, en alleen standen die echt naar voren buigen (minstens 0,5 op voor). Rechtshandig zoals gedraaid."""
+    h, buig = m.col[0].to_3d().normalized(), m.col[1].to_3d().normalized()
+    uit = []
+    for t in (1.0, -1.0):
+        k = m.copy()
+        k.col[0][:3] = (h - buig * t).normalized()
+        k.col[1][:3] = (buig + h * t).normalized()
+        if k.col[1].to_3d().dot(voor) >= 0.5:
+            uit.append(k)
     uit.sort(key=lambda k: -k.col[1].to_3d().dot(voor))
     return uit
 
@@ -715,6 +805,67 @@ def stukken(ob):
     return n
 
 
+def los_door_snede(delen, bron):
+    """Liet de snede een stuk los achter? Losse onderdelen die al in `bron` zaten (een haarpunt, een oog) tellen niet mee:
+    een schone snede maakt er precies een stuk bij. Voor 25 dec telde elk los stuk, en kreeg een figuur met drie losse
+    haarpunten (Avatar_Orion.vrm) na twintig minuten geen enkel gewricht. Zelfde regel als scharnier.los_stuk."""
+    twee = [d for d in delen or [] if d.get("cj_deel") in ("A", "B") and d.type == "MESH"]
+    aantal = [stukken(d) for d in twee]
+    if max(aantal, default=1) <= 1:
+        return False
+    if sum(aantal) > stukken(bron) + 1:
+        return True
+    from .. import los_stuk
+    from ..eigenschappen import eenheid_per_mm
+    mes = [_echte_mesh(d) for d in [bron, *twee]]
+    try:
+        return los_stuk.nieuwe_brokken(mes[0], mes[1:], eenheid_per_mm(bpy.context.scene)) > 0
+    finally:
+        for me in mes:
+            bpy.data.meshes.remove(me)
+
+
+def _echte_mesh(ob):
+    """Kopie van de mesh zoals hij in beeld gevormd is (Armature-modifier), op zijn echte plek in de wereld."""
+    from ..uit_elkaar import echte_matrix
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    me.transform(echte_matrix(ob))
+    return me
+
+
+RAND_MM = 1.0  # zoveel mag de buitenmaat van het figuur in een richting krimpen
+RICHTINGEN = [Vector(r).normalized() for r in ((1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 0), (1, -1, 0), (1, 0, 1), (1, 0, -1),
+                                               (0, 1, 1), (0, 1, -1), (1, 1, 1), (1, 1, -1), (1, -1, 1), (1, -1, -1))]
+
+
+def ver_weg(bron, nieuw, u, centrum, straal):
+    """Haalde het scharnier ver van het gewricht iets weg? 25 dec (keuring, Soldier.glb van 300 mm): de wangen van een
+    elleboog liepen langs de scharnieras door het hoofd, de kruin was eraf en het scharnier zei "Hinge placed" met een
+    waarschuwing die Figure from rig niet liet zien. verloren_stuk (6%) zag het niet. Met Manifold weigert verlies.py
+    zo'n snede al (STRENG). Hier voor elke versie: buiten de bol om het gewricht steekt het figuur in een van 13
+    richtingen meer dan RAND_MM verder uit dan de delen samen."""
+    twee = [d for d in nieuw or [] if d.get("cj_deel") in ("A", "B") and d.type == "MESH"]
+    import numpy as np
+    r = np.array([list(v) for v in RICHTINGEN])
+    maten = []
+    for ob in [bron, *twee]:
+        me = _echte_mesh(ob)
+        co = np.empty(len(me.vertices) * 3, dtype=np.float32)
+        me.vertices.foreach_get("co", co)
+        bpy.data.meshes.remove(me)
+        if not len(co):
+            return False
+        co = co.reshape(-1, 3)
+        if ob is bron:
+            co = co[np.linalg.norm(co - np.array(centrum), axis=1) > straal]
+            if not len(co):
+                return False
+        ver = co @ r.T
+        maten.append((ver.min(0), ver.max(0)))
+    laag, hoog = np.min([m[0] for m in maten[1:]], axis=0), np.max([m[1] for m in maten[1:]], axis=0)
+    return bool(max((laag - maten[0][0]).max(), (maten[0][1] - hoog).max()) > RAND_MM * u)
+
+
 LOS_DEEL = 0.15  # een los stuk telt als het minstens zo'n deel van de lengte van zijn deel is (kleiner: snipper)
 LOS_TEKST = "a loose piece with no joint stayed inside this part; check it before you print"
 
@@ -802,15 +953,26 @@ def verloren_stuk(context, bron, nieuw, centrum, straal, n=400):
     return mis / geteld if geteld else 0.0
 
 
-def kogel_fout(context, armature, naam, nieuw):
+def driekwart(armature, pose_bot):
+    """Punt (wereld) op driekwart van het bot: zeker in het lid, voorbij het gewricht.
+    8 dec: wijst het bot niet naar zijn kind (FBX of glTF zonder botrichting: dijbot recht omhoog), dan lag dit
+    punt in de romp, en de romp bevat de andere heup: vals "both legs" (GEZIEN, toetsen_mens.py CJ_RIG_FBX=1).
+    Dan driekwart van de botkop naar de kop van het kind."""
+    mw = armature.matrix_world
+    kop, eind = mw @ pose_bot.head, bot_staart(armature, pose_bot)
+    if is_scheef(armature, pose_bot) or _omgekeerd(armature, pose_bot):
+        eind = max((mw @ c.head for c in pose_bot.children), key=lambda v: (v - kop).length)
+    return kop + 0.75 * (eind - kop)
+
+
+def kogel_fout(context, armature, naam, nieuw, bron):
     """Pro 1.1 vangnet (run 14, echte Meshy-figuren): een kogel die meer dan zijn eigen lid meeneemt of een los stuk
     achterlaat is kapot, ook als de delen gesloten zijn. Gezien op knight_yellow: de heupkogel nam beide benen mee (de
     tuniek verbindt ze) en liet een blokje van 5 mm in het kruis achter. Geeft een melding, of None als het goed is.
     Meer dan zijn lid: deel B (het lid voorbij het gewricht) bevat de kop van een herkend bot van de andere kant."""
     delen = [d for d in nieuw or [] if d.get("cj_deel") in ("A", "B") and d.type == "MESH"]
-    for d in delen:
-        if stukken(d) > 1:
-            return "the cut left a loose piece here, place it by hand"
+    if los_door_snede(delen, bron):
+        return "the cut left a loose piece here, place it by hand"
     ander = ander_kant(naam)
     if not delen or ander is None:
         return None
@@ -822,14 +984,7 @@ def kogel_fout(context, armature, naam, nieuw):
     eigen = next((pb for pb in armature.pose.bones if (herken(pb.name, knie) or (None, ""))[1] == naam), None)
     b = None
     if eigen is not None:
-        mw = armature.matrix_world
-        # 8 dec: wijst het bot niet naar zijn kind (FBX of glTF zonder botrichting: dijbot recht omhoog), dan lag dit
-        # punt in de romp, en de romp bevat de andere heup: vals "both legs" (GEZIEN, toetsen_mens.py CJ_RIG_FBX=1).
-        # Dan driekwart van de botkop naar de kop van het kind.
-        eind = mw @ eigen.tail
-        if is_scheef(armature, eigen) or _omgekeerd(armature, eigen):
-            eind = max((mw @ c.head for c in eigen.children), key=lambda v: (v - mw @ eigen.head).length)
-        p = mw @ eigen.head + 0.75 * (eind - mw @ eigen.head)
+        p = driekwart(armature, eigen)
         b = next((d for d in delen if binnen_streng(d, p, dg)), None)
     if b is None:
         return None
@@ -842,7 +997,10 @@ def kogel_fout(context, armature, naam, nieuw):
             continue
         if (h[0] in benen) != (eigen_soort in benen):
             continue
-        if binnen_streng(b, armature.matrix_world @ pb.head, dg):
+        # 23 dec (goblin, 150 mm): de schoudersnede ging dwars door de borst; de kop van de andere arm lag net boven de
+        # snede, zijn hand eronder. Het kwam als gelukte "left upper arm" uit de knop, met hoofd en al. Daarom ook
+        # driekwart van het andere bot.
+        if any(binnen_streng(b, q, dg) for q in (armature.matrix_world @ pb.head, driekwart(armature, pb))):
             limb = "legs" if h[0] in ("HIP", "KNEE", "ANKLE") else "arms"
             return f"the cut would take both {limb} (they touch here), place it by hand"
     return None
@@ -922,7 +1080,7 @@ def bot_punten(arm, pb, punt):
     botten erboven). Bij een kogel ligt het midden van de kogel diep in de kom, dus punten dicht bij de snede zeggen
     niets; daarom tellen de botten eronder en erboven mee."""
     mw = arm.matrix_world
-    kop, staart = mw @ pb.head, mw @ pb.tail
+    kop, staart = mw @ pb.head, bot_staart(arm, pb)
     rest = (staart - kop).normalized().dot(staart - punt)
     voorbij = [mw @ ((b.head + b.tail) / 2) for b in pb.children_recursive]
     if not voorbij and rest > 0:
@@ -950,11 +1108,23 @@ def noem_lid(context, doel, nieuw, punt, kop, staart, sleutel, naam, botten=None
         return
     oud = doel.get("cj_lid", "body") if doel is not None else "body"
     ver = None
+
+    def in_bol(q):
+        # 23 dec (kikker): het hoofdbot ligt vlak voorbij de nek, dus in de kogel, en die hoort bij het andere deel. Zo'n
+        # punt zegt niets; anders kregen hoofd en romp elkaars naam (ook in de bestandsnaam van de STL).
+        d = delen[0]
+        return (d.get("cj_soort", "KOGEL") == "KOGEL" and "cj_centrum" in d
+                and (q - Vector(d["cj_centrum"])).length < 1.05 * float(d.get("cj_kogel_r", 0.0)))
+
     if botten is not None:
         score = [0, 0]
         for punten, teken in ((botten[0], 1), (botten[1], -1)):
             for q in punten:
-                raak = deel_met(context, delen, q)
+                if in_bol(q):
+                    continue
+                # 23 dec (kikker): met Exploded view (de standaard) staat deel B al verschoven; het hoofdbot lag dan in
+                # de kogel van de romp en hoofd en romp kregen elkaars naam. De botten staan op de echte plek.
+                raak = deel_met(context, delen, q, echt=True)
                 if raak is not None:
                     score[delen.index(raak)] += teken
         if score[0] != score[1]:
@@ -969,7 +1139,7 @@ def noem_lid(context, doel, nieuw, punt, kop, staart, sleutel, naam, botten=None
             staart = kop + d.normalized() * lengte
     if ver is None:
         p = lid_punt(punt, kop, staart, lengte)
-        raak = deel_met(context, delen, p)
+        raak = None if in_bol(p) else deel_met(context, delen, p, echt=True)
         ver = delen.index(raak) if raak is not None else ver_langs([kader_midden(d) for d in delen], punt,
                                                                    (staart - kop).normalized())
     delen[1 - ver]["cj_lid"] = oud
@@ -994,22 +1164,25 @@ def noem_delen(objecten, fig):
             o.data.name = nieuw
 
 
-def _in_kader(ob, punt):
-    hoeken = [ob.matrix_world @ Vector(h) for h in ob.bound_box]
+def _in_kader(ob, punt, mw=None):
+    hoeken = [(ob.matrix_world if mw is None else mw) @ Vector(h) for h in ob.bound_box]
     return all(min(h[i] for h in hoeken) - 1e-4 <= punt[i] <= max(h[i] for h in hoeken) + 1e-4 for i in range(3))
 
 
-def deel_met(context, kandidaten, punt):
-    """Het deel van de figuur waar het punt in ligt (het diepste, als het in meer ligt), of None."""
+def deel_met(context, kandidaten, punt, echt=False):
+    """Het deel van de figuur waar het punt in ligt (het diepste, als het in meer ligt), of None.
+    echt=True: de delen op hun echte plek, zonder de verschuiving van Exploded view (zie bvh_van)."""
+    from ..uit_elkaar import echte_matrix
     context.view_layer.update()  # kader van een net gesneden deel is anders nog oud
     dg = context.evaluated_depsgraph_get()
     beste = None
     for ob in kandidaten:
-        if not _in_kader(ob, punt):
+        mw = echte_matrix(ob) if echt else None
+        if not _in_kader(ob, punt, mw):
             # Run 18 (MakeHuman-mens, 220 mm): het teken van de normaal is op een naad soms vals; een ver deel (de
             # onderarm) "bevatte" zo de knie en won als diepste. Een punt buiten het kader van een deel ligt er nooit in.
             continue
-        ok, afst = binnen(ob, punt, dg)
+        ok, afst = binnen(ob, punt, dg, mw)
         if ok and (beste is None or afst > beste[1]):
             beste = (ob, afst)
     return None if beste is None else beste[0]
@@ -1047,17 +1220,19 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 from .. import gewricht
                 self._uitslag = None
                 from .. import maat
+                from . import een_lid_diep, verlies
+                een_lid_diep.RIG[0] = True
                 gewricht.STIL[0] = True  # 1.2.24 (R1): geen tussenmeldingen van elke poging, alleen het eindbericht
                 maat.NEK_EERST[0] = True  # 15 dec: steel van 3 mm gaat voor de grootste stand (maat.NEK_EERST)
                 try:
                     uit = met_dichte_kopie(self, context)
                 finally:
+                    verlies.STRENG[0] = None
+                    een_lid_diep.RIG[0] = False
                     gewricht.STIL[0] = False
                     maat.NEK_EERST[0] = False
                 if self._uitslag is not None:
                     self.report(*self._uitslag)
-                    from . import benen_vast  # de statusbalk knipt de lijst af: de stappen in een venster
-                    benen_vast.toon_uitleg(next((m for m in benen_vast.UITLEG if m in self._uitslag[1]), ""))
                 return uit
         finally:
             if inst.as_bron != oud_as:
@@ -1116,7 +1291,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         mesh["cj_figuur"] = fig
         cursor = context.scene.cursor
         oud_cursor = cursor.matrix.copy()
-        gelukt, overgeslagen = [], []
+        gelukt, overgeslagen, vaste_benen = [], [], None
         # Opruimen na afloop: alleen meshes die tijdens deze knop zijn ontstaan en door niets meer gebruikt
         # worden (17 nov run 25: 172 lege tussenmeshes bleven in het bestand). Oude data van de koper blijft.
         al_er = set(bpy.data.meshes[:])
@@ -1126,6 +1301,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         per_naam = spiegel_stops(stops)
         voorkant = figuur_voor(arm, lijst)
         uit_voeten = heeft_voeten(arm, lijst)
+        voetbot = None if uit_voeten else voor_uit_voetbot(arm, lijst)  # alleen voor de buigkant, niet voor de heup
         for i_stap, (botnaam, sleutel, naam) in enumerate(lijst):
             self._stap(1 + int(98 * i_stap / len(lijst)))  # Mixamo-proef 10 dec (punt 5): 745 s zonder voortgang
             pb = arm.pose.bones.get(botnaam)
@@ -1133,6 +1309,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             stop, herkomst = per_naam[naam]
             m = cursor_matrix(arm, pb, stop[1] if stop else 1, omgekeerd=soort != "HINGE")
             naar_voren = sleutel == "ELBOW" and stop is None and is_scheef(arm, pb)
+            op_voeten = False  # elleboog al naar voren gezet met de voorkant uit de voeten
             if naar_voren:
                 m = buig_naar(m, voorkant)
             elif stop is None and uit_voeten and sleutel in ("KNEE", "ELBOW"):
@@ -1142,6 +1319,15 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 # Zonder grens uit de rig buigt een knie nu naar de achterkant van de figuur en een elleboog naar
                 # de voorkant (voorkant uit de voeten). Bij een rig die al goed stond verandert er niets.
                 m = buig_naar(m, -voorkant if sleutel == "KNEE" else voorkant)
+                op_voeten = sleutel == "ELBOW"
+            op_voetbot = False
+            if stop is None and voetbot is not None and sleutel in ("KNEE", "ELBOW") and not naar_voren:
+                # Alleen als de rol van het bot echt de verkeerde kant op wijst (meer dan 60 graden ernaast); anders
+                # blijft alles zoals het was (de yeti verloor anders zijn nek en bereik in de elleboog, GEZIEN).
+                front = voor_uit_paar(arm, lijst, "HIP" if sleutel == "KNEE" else "SHOULDER") or voetbot
+                kant_op = -front if sleutel == "KNEE" else front
+                if m.col[1].to_3d().normalized().dot(kant_op) < 0.5:
+                    m, op_voetbot = buig_naar(m, kant_op), True
             vang_bot = pb  # bot waarvan de bol van verloren_stuk zijn maat krijgt
             if sleutel == "ANKLE" and pb.parent is not None:
                 # 1.2.5 (Regisseur 24 nov: robot en MakeHuman kregen nooit een enkel): de voet staat haaks op de
@@ -1163,8 +1349,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 overgeslagen.append(f"{naam} (joint outside the mesh)")
                 continue
             kandidaten, schuin, precies_vanaf = [(m, 0.0)], None, None
-            lengte = ((arm.matrix_world @ pb.tail) - (arm.matrix_world @ pb.head)).length
-            vang_lengte = ((arm.matrix_world @ vang_bot.tail) - (arm.matrix_world @ vang_bot.head)).length
+            lengte = bot_lengte(arm, pb)
+            vang_lengte = bot_lengte(arm, vang_bot)
             if soort != "HINGE":
                 # Kogel: uit de romp schuiven (de botkop van dij en bovenarm ligt meestal in bekken of borst).
                 # Eerst met de hele bolnaad buiten de romp (vol bereik); is het daar te dicht bij de knie, dan de
@@ -1201,14 +1387,22 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 # vangnet niet: 90 graden verder buigt hij omhoog of omlaag, precies wat het vangnet moet voorkomen.
                 if sleutel == "ELBOW":
                     eigen_n = len(kandidaten)
-                    if not naar_voren:
+                    if op_voetbot:  # buigt al naar voren: dezelfde plekken, nu met H
+                        kandidaten = kandidaten + kandidaten
+                    elif op_voeten:
+                        # 25 dec (koperscontrole, readyplayer.me met de armen omlaag): m wijst hier al naar voren. Een
+                        # kwartslag verder boog de elleboog opzij, de buik in: 0 tot 135 beloofd, geraakt voor 67 graden
+                        # (GEZIEN). Zelfde reden als #859. Dus eerst dezelfde plekken met H, dan een achtste slag.
+                        kandidaten = (kandidaten + kandidaten
+                                      + [(q, mm) for k, mm in kandidaten for q in schuin_voor(k, voorkant)])
+                    elif not naar_voren:
                         kandidaten = kandidaten + [(gedraaid(k)[0], mm) for k, mm in kandidaten]
             geblokkeerd, vangnet = False, None
             if schuin is None:
                 schuin_vanaf = len(kandidaten)
             if soort != "HINGE" or sleutel != "ELBOW":
                 eigen_n = len(kandidaten)
-            from . import afstand, benen_vast, een_lid_diep
+            from . import afstand, benen_vast, een_lid_diep, verlies
             eerste_kand = None  # 1.2.4: kernmelding van de eerste plek (op het bot), zie reden_eerste
             # #953 (VRoid AvatarSample_F, 300 mm): de schouderkogel strandde op "keep 34 mm apart" met 30,7 mm tot
             # de elleboog (reik elleboog 26,9 + bolnaad 6,4, GEZIEN). Een kleinere kogel heeft een kleinere bolnaad.
@@ -1249,6 +1443,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                             cursor.matrix = m
                             voor = {o.name for o in bpy.data.objects}
                             een_lid_diep.ALTIJD_H[0] = i >= eigen_n or naar_voren
+                            verlies.STRENG[0] = max(0.6 * vang_lengte, 15 * eenheid_per_mm(context.scene))
                             try:
                                 if i >= schuin_vanaf:  # #1073: schuine knie, scharnier 0 tot 60 zoals de VRoid-heup
                                     ok, melding, nieuw = figuur.plaats_gewricht(
@@ -1274,8 +1469,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 draai_terug(context, doel, voor)
                                 ok, melding, geblokkeerd = False, None, True
                                 continue
-                            if ok and soort == "HINGE" and any(stukken(d) > 1 for d in nieuw or []
-                                                               if d.get("cj_deel") in ("A", "B") and d.type == "MESH"):
+                            if ok and soort == "HINGE" and los_door_snede(nieuw, doel):
                                 # Run 17 (CI 4.2.23, knight_yellow): ook een scharnier kan losse stukken achterlaten; dan
                                 # terugdraaien met eerlijke reden in plaats van een deel uit vier stukken.
                                 fout = "the cut left a loose piece here, place it by hand"
@@ -1283,6 +1477,9 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                                       max(0.6 * vang_lengte, 15 * eenheid_per_mm(context.scene))) > VERLOREN_MAX:
                                 # 1.2.3 (keuring Betrouwbaarheid A, M1): ook bij een kogel, want die krijgt nu soms het voxel-
                                 # omhulsel (omhulsel.py); verliest de snede meer dan 6% van het model, dan de volgende plek.
+                                fout = "the cut lost part of the model here, place it by hand"
+                            elif ok and soort == "HINGE" and ver_weg(doel, nieuw, eenheid_per_mm(context.scene), m.to_translation(),
+                                                                      max(verlies.STRENG[0], verlies.BEREIK[0])):
                                 fout = "the cut lost part of the model here, place it by hand"
                             elif ok and sleutel == "HIP" and _beide_dijen(context, arm, nieuw):
                                 fout = "the cut would take both legs (they touch here), place it by hand"
@@ -1293,7 +1490,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 fout = (f"the neck of the ball would be thinner than {NEK_ONDER_MM:.1f} mm and could break "
                                         "when printed, place it by hand")
                             else:
-                                fout = kogel_fout(context, arm, naam, nieuw) if ok and soort != "HINGE" else None
+                                # 23 dec (goblin): ook een scharnier; de knie nam beide benen en de handen mee ("left shin").
+                                fout = kogel_fout(context, arm, naam, nieuw, doel) if ok else None
                             if soort != "HINGE":
                                 _log_maat(naam, nieuw, eenheid_per_mm(context.scene), fout)
                             if fout:
@@ -1309,7 +1507,12 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                             # overlappen; de mesh is dan onveranderd, dus ook dan de volgende plek.
                             # 1.2.8 (issue 14): het scharnier weigert nu zelf een snede met een los stuk; net als vroeger de volgende plek.
                             verder = ("too close" in laag or "no watertight parts" in laag or "overlap before they move" in laag
-                                      or "loose piece" in laag or melding == benen_vast.MELD
+                                      or "loose piece" in laag or "lost part of the model" in laag
+                                      # 25 dec: gewricht.py weigert nu zelf een snede met een los stuk, een vaste kogel
+                                      # of een verdwenen stuk ("..., so nothing was cut"). Vroeger zag kogel_vast of
+                                      # verloren_stuk dat achteraf en ging de lus door; dat blijft zo.
+                                      or "so nothing was cut" in laag
+                                      or melding == benen_vast.MELD
                                       or (soort == "HINGE" and ("too thin" in laag or "tight" in laag)))
                             if not ok and not verder and precies_vanaf is not None and i < precies_vanaf:
                                 # #1153 (VRChat-FBX, elk bot omhoog): de nek strandde op de eerste plek op "too thin
@@ -1379,15 +1582,19 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             if ok:
                 gelukt.append(naam)
                 noem_lid(context, doel, nieuw, m.to_translation(), arm.matrix_world @ pb.head,
-                         arm.matrix_world @ pb.tail, sleutel, naam, bot_punten(arm, pb, m.to_translation()))
+                         bot_staart(arm, pb), sleutel, naam, bot_punten(arm, pb, m.to_translation()))
             else:
                 from .redenen import leesbaar  # 1.2.3: wat de koper kan doen als de snede zelf misging
-                if melding in (benen_vast.MELD, benen_vast.MELD_VOETEN) and any(melding in o for o in overgeslagen):
-                    melding = benen_vast.KORT  # de uitleg staat al bij het eerste gewricht
+                if melding in benen_vast.MELDINGEN:
+                    al = vaste_benen is not None
+                    vaste_benen = vaste_benen or benen_vast.MELDINGEN[melding]
+                    melding = benen_vast.KORT if al else melding  # de uitleg staat al bij het eerste gewricht
                 overgeslagen.append(f"{naam} ({leesbaar(melding) or 'not placed'})")
         cursor.matrix = oud_cursor
         alle = figuur.figuur_gewrichten(context.scene.objects, fig)
         tekst = figuur.samenvatting(alle) if alle else "No joints placed"
+        if vaste_benen:  # vooraan: de statusbalk laat van een lange melding het midden weg
+            tekst += " (legs are joined: steps at the top of the panel)"
         noem_delen(list(context.scene.objects), fig)  # #858: "Dog body" in plaats van "Dog_A_A_A_A"
         for o in context.scene.objects:  # Mixamo-proef 10 dec (punt 1): een los lid in een deel nooit meer stil
             if o.get("cj_figuur") == fig and o.get("cj_deel") and o.visible_get() and los_stukken(o):
@@ -1401,8 +1608,19 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         for o in context.scene.objects:
             if o.get("cj_figuur") == fig and (o.get("cj_deel") or o.type == "MESH"):
                 o["cj_rig_overgeslagen"] = "; ".join(overgeslagen)
+                benen_vast.onthoud(o, vaste_benen)
+        if not vaste_benen:
+            benen_vast.klaar(context.scene, arm)
         if mesh_of_deel is not None:
             context.view_layer.objects.active = mesh_of_deel
+        else:
+            # 25 dec (cryptovoxels.vrm): geen enkel gewricht, en na het terugdraaien was er geen actief object meer: alle
+            # knoppen grijs. Het hele model weer kiezen, dan kan de koper meteen met de hand verder.
+            heel = next((o for o in context.scene.objects if o.type == "MESH" and o.get("cj_figuur") == fig
+                         and o.visible_get()), None)
+            if heel is not None:
+                heel.select_set(True)
+                context.view_layer.objects.active = heel
         if gelukt:
             # Daan punt 1: na de knop de hele figuur met zijn bereiken in beeld (scharnierbogen en kogelwaaiers).
             context.scene.click_joints.toon_bereik = True

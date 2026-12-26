@@ -15,18 +15,18 @@ from mathutils.bvhtree import BVHTree
 
 from .. import een_lid
 
-# Kort, want Blender knipt een lange regel in de statusbalk in het midden weg (keuring 25 dec: de stappen waren onleesbaar
-# en alleen het advies om bewust door allebei te snijden bleef over). De stappen staan in een venster, regel onder regel.
-MELD = "The legs are joined here or lower down, so this joint would cut both. Open the legs first"
-MELD_VOETEN = "The legs are joined near the feet, so this joint would hold both. Separate the feet first"
-STAPPEN = ("1. Using a watertight copy? Hide it and show your original model again (eye icon in the Outliner).",
-           "2. Select the rig. In Pose Mode, turn each thigh bone 10 to 15 degrees outward and each foot back.",
-           "3. Go back to Object Mode, select the model, click Make watertight and try again.")
-# De stappen als laatste: van een foutvenster toont de statusbalk alleen het begin en het eind.
-UITLEG = {MELD: ("A skirt that should move as one piece? Put the 3D cursor midway between the legs and click Place joint.",
-                 "Trousers that touch? Open the legs (a long coat can still join them):", *STAPPEN),
-          MELD_VOETEN: ("Both feet on one base? Split the base from the model first.",
-                        "Shoes or trouser legs that touch? Open the legs:", *STAPPEN)}
+WAAR = "Steps to open them: top of the Click Joints panel"
+MELD = f"The legs are joined here or lower down (trousers, coat or skirt), so this joint would cut both. {WAAR}"
+MELD_VOETEN = f"The legs are joined near the feet, so this joint would hold both. {WAAR}"
+MELDINGEN = {MELD: "BEEN", MELD_VOETEN: "VOET"}
+# De stappen staan in het paneel, op regels die in de zijbalk passen. 25 dec (keuring): als een lange melding liepen ze
+# van het scherm, en in de statusbalk stond alleen een stuk uit het midden.
+UITLEG = {"BEEN": ("Trousers, coat or skirt join the legs,", "so a joint here would cut both."),
+          "VOET": ("Feet, shoes or trouser legs touch.", "Both feet on one base? Split the base", "off the model first. Otherwise:")}
+STAPPEN = ("1. Show your original model (eye icon", "    in the Outliner), hide the copies.",
+           "2. Select the rig, go to Pose Mode.", "3. Turn each thigh 10-15\u00b0 outward and", "    each foot back.",
+           "4. Object Mode, select the model,", "    Make watertight and try again.")
+SLOT = ("To cut both on purpose: put the 3D", "cursor midway between the legs and", "click Place joint.")
 KORT = "the legs are joined here too"
 MELD_HEUP = ("This joint would take both legs. Put the 3D cursor lower on one thigh, where that leg is free, and click "
              "Hip again")
@@ -36,20 +36,45 @@ LICHAAMSDEEL = [None]  # het preset tijdens plaats_gewricht (figuur.py); None bi
 HIP_KNOP = [False]  # alleen de knop Hip: Figure from rig zoekt zelf lager op de dij verder (rig._beide_dijen)
 
 
-def met_uitleg(melding):
-    """De melding met de stappen eronder, voor een foutvenster (dat toont regeleinden)."""
-    return "\n".join([melding + ".", *UITLEG[melding]]) if melding in UITLEG else melding
+def _soort(ob, scene):
+    """De uitleg die bij het gekozen object hoort. Ook als de rig of het eerste model gekozen is: daar brengen stap 2 en 4
+    je, en dan moeten de stappen blijven staan (nakeuring 25 dec)."""
+    if ob.get("cj_benen_vast"):
+        return ob["cj_benen_vast"]
+    if ob.get("cj_deel"):
+        return None
+    arm = ob if ob.type == "ARMATURE" else arm_van(ob)
+    if arm is None:
+        return None
+    return next((o["cj_benen_vast"] for o in scene.objects if o.get("cj_benen_vast") and arm_van(o) is arm), None)
 
 
-def toon_uitleg(melding):
-    """De stappen in een venster bij de muis, voor een knop die zelf alleen de statusbalk vult."""
-    if bpy.app.background or melding not in UITLEG:
+def klaar(scene, arm):
+    """Figure from rig lukte zonder vaste benen: nergens op deze rig nog de uitleg."""
+    for o in scene.objects:
+        if o.get("cj_benen_vast") and arm_van(o) is arm:
+            onthoud(o, None)
+
+
+def teken(layout, ob, scene):
+    """Bovenaan het paneel: hoe je vaste benen losmaakt, zolang het gekozen model daarom een gewricht weigerde."""
+    soort = _soort(ob, scene)
+    if soort not in UITLEG:
         return
+    vak = layout.box()
+    vak.label(text="The legs are joined", icon="ERROR")
+    kol = vak.column(align=True)
+    kol.scale_y = 0.8
+    for regel in UITLEG[soort] + STAPPEN + (SLOT if soort == "BEEN" else ()):
+        kol.label(text=regel)
 
-    def teken(venster, _context):
-        for regel in met_uitleg(melding).split("\n"):
-            venster.layout.label(text=regel)
-    bpy.context.window_manager.popup_menu(teken, title="Click Joints", icon="ERROR")
+
+def onthoud(ob, soort):
+    """Zet of wist de uitleg in het paneel voor dit model."""
+    if soort:
+        ob["cj_benen_vast"] = soort
+    else:
+        ob.pop("cj_benen_vast", None)
 
 
 def arm_van(ob):
@@ -191,6 +216,13 @@ def schenen_vast(context, arm, ob):
         bpy.data.meshes.remove(me)
 
 
+def _cursor():
+    """De 3D-cursor op de echte plek, ook als het deel in beeld verschoven staat (gewricht.NAAR_ECHT)."""
+    from .. import gewricht
+    plek = bpy.context.scene.cursor.location
+    return plek if gewricht.NAAR_ECHT[0] is None else gewricht.NAAR_ECHT[0] @ plek
+
+
 def _bewust(cursor, frame, vlak_z, benen):
     """True als de 3D-cursor midden tussen de benen staat: dan wil de gebruiker door allebei (een jurk). Gemeten waar de
     benen door het snijvlak gaan: in looppas ligt een dij anders dicht bij het midden van de onderbenen."""
@@ -211,9 +243,11 @@ def bewaak(bereid):
         if een_lid.HEEL_VLAK[0] or EIGEN_FRAME[0]:
             return ok, melding
         ob = bpy.context.view_layer.objects.active
+        if ob is not None:
+            onthoud(ob, None)
         arm = arm_van(ob) if ob is not None else None
         benen = been_punten(arm) if arm is not None else None
-        if benen is None or (LICHAAMSDEEL[0] is None and _bewust(bpy.context.scene.cursor.location, frame, vlak_z, benen)):
+        if benen is None or (LICHAAMSDEEL[0] is None and _bewust(_cursor(), frame, vlak_z, benen)):
             return ok, melding
         vast = samen(werk.data, frame, vlak_z, benen)
         if vast == "BEEN":
@@ -225,8 +259,7 @@ def bewaak(bereid):
         else:
             return ok, melding
         een_lid.reset()
+        onthoud(ob, MELDINGEN.get(melding))
         ob["cj_weigering"] = melding  # ook bij een kogel: figuur.py leest hier de reden
-        if LICHAAMSDEEL[0] is None:
-            toon_uitleg(melding)
         return False, melding
     return met_controle

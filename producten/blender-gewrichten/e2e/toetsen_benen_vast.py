@@ -136,11 +136,18 @@ def main():
     check(len(d) == 2, f"knop Hip op een losse dij werkt ({t[:90]})")
     figuur("voetstuk")
     d, t = snij((14, 0, 50), "KNEE", om)
-    check(not d and "one base" in t and "trousers, coat" not in t, f"voetstuk: uitleg over het voetstuk, niet over een broek ({t[:60]})")
+    vast = importlib.import_module("bl_ext.user_default.click_joints.betaald.benen_vast")
+    soort = bpy.context.object.get("cj_benen_vast")
+    check(not d and "near the feet" in t and soort == "VOET" and any("one base" in r for r in vast.UITLEG[soort]),
+          f"voetstuk: uitleg over het voetstuk, niet over een broek ({t[:60]})")
+    # Keuring 25 dec: de uitleg liep als een regel van het scherm. Nu kort, met de stappen op eigen regels in het paneel.
+    check(all(len(m) <= 160 for m in vast.MELDINGEN), f"melding past op een regel ({[len(m) for m in vast.MELDINGEN]} tekens)")
+    regels = [r for s in vast.UITLEG for r in vast.UITLEG[s]] + list(vast.STAPPEN + vast.SLOT)
+    check(max(map(len, regels)) <= 40, f"regels in het paneel passen in de zijbalk (langste {max(map(len, regels))} tekens)")
     figuur("broek", met_rig=False)
     check(len(snij((14, 0, 50), "kogel", om)[0]) == 2, "zonder rig: geen oordeel, zoals het was")
 
-    for soort in ("los", "broek", "kuiten"):
+    for soort in ("los", "broek", "kuiten", "voetstuk"):
         ob = figuur(soort)
         try:
             bpy.ops.click_joints.figuur_uit_rig()
@@ -152,10 +159,12 @@ def main():
         print("[benen]", soort, namen, "overgeslagen:", over, flush=True)
         if soort == "los":
             check({"Left knee", "Right knee"} <= set(namen), "Figure from rig, losse benen: beide knieen")
-            check(uitleg not in over, "Figure from rig, losse benen: nooit de uitleg over vaste benen")
+            check("legs are joined" not in over, "Figure from rig, losse benen: nooit de uitleg over vaste benen")
+            check(not any(o.get("cj_benen_vast") for o in bpy.data.objects), "Figure from rig, losse benen: niets in het paneel")
         else:
             check(not namen, f"Figure from rig, {soort}: geen gewricht door beide benen")
-            check(over.count(uitleg) == 1, f"Figure from rig, {soort}: de uitleg staat er precies een keer")
+            check(over.count("The legs are joined") == 1, f"Figure from rig, {soort}: de uitleg staat er precies een keer")
+            check(bool(bpy.context.object.get("cj_benen_vast")), f"Figure from rig, {soort}: het paneel toont de stappen")
         check(ob.name in bpy.data.objects, f"{soort}: het model is er nog")
     print("[benen] KLAAR", len(FOUT), "FOUT", flush=True)
     sys.exit(1 if FOUT else 0)

@@ -19,6 +19,7 @@ import toetsen_auto  # noqa: E402
 import toetsen_beweeg  # noqa: E402
 import toetsen_boog  # noqa: E402
 import toetsen_correcties  # noqa: E402
+import toetsen_fouten  # noqa: E402
 import toetsen_gat  # noqa: E402
 import toetsen_huid  # noqa: E402
 import toetsen_kraag  # noqa: E402
@@ -156,6 +157,9 @@ def main():
 
     # 0.1.4 (#593): Place joint na Shift + rechtsklik (cursor op de huid). Wist de scene, dus als laatste.
     toetsen_huid.alles()
+
+    # 24 dec: modellen met fouten die echte gebruikers hebben. Ruimt de scene zelf leeg.
+    toetsen_fouten.alles()
 
 
 def lijst_solver():

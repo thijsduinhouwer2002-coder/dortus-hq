@@ -21,7 +21,8 @@ from mathutils.bvhtree import BVHTree
 
 from ..eigenschappen import eenheid_per_mm
 from ..gesloten import gespiegeld, is_gesloten
-from ..gewricht import kijk_regio, meld, ruim_op, solver_naam, verhuis
+from .. import gewricht
+from ..gewricht import in_echt, kijk_regio, meld, recht, ruim_op, solver_naam, verhuis
 from ..uit_elkaar import echte_matrix
 from .. import een_lid, uit_elkaar
 from . import afstand
@@ -85,11 +86,11 @@ def kijk_en_omhoog(context, kijk=None, omhoog=None):
     zo kan de toets in Blender zonder venster de echte operator met een kijkrichting draaien."""
     if kijk is not None and Vector(kijk).length > 1e-9:
         om = Vector(omhoog) if omhoog is not None and Vector(omhoog).length > 1e-9 else None
-        return Vector(kijk).normalized(), om
+        return recht(Vector(kijk).normalized()), None if om is None else recht(om)
     rv3d = kijk_regio(context)
     if rv3d is None:
         return None
-    return (rv3d.view_rotation @ Vector((0, 0, -1))).normalized(), rv3d.view_rotation @ Vector((0, 1, 0))
+    return (recht((rv3d.view_rotation @ Vector((0, 0, -1))).normalized()), recht(rv3d.view_rotation @ Vector((0, 1, 0))))
 
 
 def lid_naar_buiten(punt, h, buig, lid, bm):
@@ -171,9 +172,9 @@ def assen(context, inst, kijk=None, omhoog=None, omdraaien=False, bvh=None, u=1.
     huid, Z naar de kijker). bijgesteld is dan een korte uitleg voor de melding, anders een lege tekst.
     Pro 1.2.12: bm (de huid) alleen bij de knop van een figuurpreset, zie lid_naar_buiten."""
     cursor = context.scene.cursor
-    m = cursor.matrix
+    m = cursor.matrix if gewricht.NAAR_ECHT[0] is None else gewricht.NAAR_ECHT[0] @ cursor.matrix
     lid = m.col[2].xyz.normalized()
-    punt = cursor.location.copy()
+    punt = m.to_translation()
     if inst.as_bron == "KIJK":
         ko = kijk_en_omhoog(context, kijk, omhoog)
         if ko is not None:
@@ -204,12 +205,23 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
     # Leeg (0, 0, 0) = kijkrichting uit de 3D-weergave. Alleen voor scripts en de toets zonder venster.
     kijk_richting: FloatVectorProperty(size=3, default=(0.0, 0.0, 0.0), options={"HIDDEN", "SKIP_SAVE"})
     kijk_omhoog: FloatVectorProperty(size=3, default=(0.0, 0.0, 0.0), options={"HIDDEN", "SKIP_SAVE"})
+    # 25 dec: via de knop (invoke) staat de cursor op het deel zoals het in beeld staat (Exploded view, Bend); scripts en
+    # Figure from rig geven de echte plek. Voor 1.2.31 kwam een tweede scharnier ruim 20 mm naast de cursor, met Good fit.
+    in_beeld: BoolProperty(default=False, options={"HIDDEN", "SKIP_SAVE"})
 
     @classmethod
     def poll(cls, context):
         return context.active_object is not None and context.active_object.type == "MESH"
 
+    def invoke(self, context, _event):
+        self.in_beeld = True
+        return self.execute(context)
+
     def execute(self, context):
+        with in_echt(context, getattr(self, "in_beeld", False)):
+            return CLICK_JOINTS_OT_plaats_scharnier._plaats(self, context)  # self kan een verlies._Stil zijn
+
+    def _plaats(self, context):
         t0 = time.perf_counter()
         bron = context.active_object
         inst = context.scene.click_joints
@@ -394,9 +406,13 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
         # 1.2.12 (melding Beeldmaker): verdween ver van het gewricht een stuk van het figuur (een scharnieras langs
         # het lijf zonder omhulsel H), dan opnieuw met H (een_lid_diep.ALTIJD_H, zoals het vangnet van rig.py).
         # Lukt dat niet, dan de snede zoals voor 1.2.12 (nooit slechter dan nu live). Zie verlies.py.
+        verlies.BEREIK[0] = verlies.straal(maat, vorm.snede_reik(maat))
         if not verlies.ZONDER[0] and solver != "EXACT":
-            weg = verlies.kwijt(deel_a, deel_b, me_bron, punt, verlies.straal(maat, vorm.snede_reik(maat)), u)
+            weg = verlies.kwijt(deel_a, deel_b, me_bron, punt, verlies.BEREIK[0], u)
             if verlies.te_veel(*weg):
+                if verlies.STRENG[0] is not None and not verlies.MET_H[0]:
+                    r = max(verlies.STRENG[0], verlies.BEREIK[0])
+                    verlies.VER[0] = verlies.te_veel(*verlies.kwijt(deel_a, deel_b, me_bron, punt, r, u))
                 ruim_op(hulp)
                 bpy.data.meshes.remove(me_bron)
                 if verlies.MET_H[0]:  # ook met H een stuk kwijt: de aanroeper valt terug op de oude snede
