@@ -16,7 +16,7 @@ D.GESPREK.vrij17 = {
   kromtree: [['truus', 'That one\'s crooked.'], ['gloop', 'The stone or the step?'], ['truus', 'The hill.']],
   links: [['truus', `Put them in my left hand, ${KA}. My right one shakes.`], ['kaat', 'Left it is. Got it?'], ['truus', 'Got it.'], ['kaat', 'Three more. And then you sit down for a minute, so I can, too.']], // alleen als je zei dat Kate het weet. Anders geen tekst: Kate pakt haar de zwaarste steen uit handen
   haakje: [['kaat', 'Here. A hook. I had one left over.'], ['gloop', 'I don\'t have anything to hang up.'], ['kaat', 'No. Start with the hook.']], // na nacht 8. Vanaf morgen hangt zijn deken eraan
-  kaatlees: [['gloop', 'How did you know the last line of my note?'], ['kaat', 'I read fast.']],
+  kaatlees: [['gloop', 'How did you know the last line of my note?'], ['kaat', 'I read fast.'], ['kaat', 'And you\'re a light sleeper.']],
 
   // ---- KLUSSEN
   ivowerk: [['ivo', 'I\'ve got this one. It\'s not heavy. I mean, it\'s a little heavy.'], ['gloop', 'Do you want some help?'], ['ivo', 'No! You can walk next to me. But don\'t help.']], // je plakt eronder
@@ -55,7 +55,7 @@ D.KNOP17 = { trap: 'help with the steps', verder: 'go on with the steps', papier
 Object.assign(DO, {
   haak: [`Talk to ${KA}`, 'She\'s standing by the steps, with a bucket.'], vrij: ['The rest of the day is yours', 'Look around, or sit on the bench until it\'s dark.'], bed: ['Go to sleep', 'Your bed\'s right below the inn.'],
   ivo: [`Help ${IV} without him noticing`, 'Get under the stone. Let go when he\'s about to look.'], nell: ['Put stones around the flowers', `As many as you like. Then tell ${NE}.`] });
-B.belhangt = 'There\'s a bell on my door. Now everybody can hear me go home.';
+B.belhangt = 'There\'s a bell on my door. Now everybody can hear me come home.';
 B.regel = { ivo: `${DO.ivo[0]}. By the steps.`, stapel: `Take the stones that are left to ${NE}'s flowers. They're by the steps.`, leg: `${DO.nell[0]}. ${DO.nell[1]}` };
 D.SLOT17 = ['There\'s a hook on the wall of your hole now.', 'The steps up the hill are back, all six of them.', 'That\'s the end of day 17. There\'s no day 18 yet.'];
 D.SLOT17_NIET = ['The search party is still waiting for its fourth lamp.', D.SLOT17[1], D.SLOT17[2]];

@@ -153,7 +153,7 @@ D.BOEK.n8_EN = { zaakbol: `${PR}: "Case closed. It was ${BO}."`, zaakjoop: `${PR
 // stil: geen keuze, alleen de twee kaartjes. Pas de ochtend na nacht 8
 Object.assign(D.RAAR, {
   laatste: { dag: 17, stil: 1, a: `${KA} folded my note shut.`, b: `Then she said, "Don't talk about it."`, vraag: 'How did she know the last line?',
-    na: { kaat: [['gloop', 'How did you know the last line of my note?'], ['kaat', 'I read fast.']] } }
+    na: { kaat: [['gloop', 'How did you know the last line of my note?'], ['kaat', 'I read fast.'], ['kaat', 'And you\'re a light sleeper.']] } }
 });
 }
 
