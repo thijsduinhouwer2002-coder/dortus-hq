@@ -1220,13 +1220,15 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 from .. import gewricht
                 self._uitslag = None
                 from .. import maat
-                from . import verlies
+                from . import een_lid_diep, verlies
+                een_lid_diep.RIG[0] = True
                 gewricht.STIL[0] = True  # 1.2.24 (R1): geen tussenmeldingen van elke poging, alleen het eindbericht
                 maat.NEK_EERST[0] = True  # 15 dec: steel van 3 mm gaat voor de grootste stand (maat.NEK_EERST)
                 try:
                     uit = met_dichte_kopie(self, context)
                 finally:
                     verlies.STRENG[0] = None
+                    een_lid_diep.RIG[0] = False
                     gewricht.STIL[0] = False
                     maat.NEK_EERST[0] = False
                 if self._uitslag is not None:

@@ -125,6 +125,34 @@ def proef(soort, voetstuk=False):
     return r, delen, vol0, dict(een_lid.LAATSTE)
 
 
+def smal():
+    """Pro 1.2.32 (keuring 26 dec): raakt het ruime omhulsel een ander deel, dan nog eens met het smalle. Hier nagebootst:
+    de extra huidpunten krijgen er een blok in het andere been bij. Tijdens Figure from rig geen herkansing."""
+    from click_joints import een_lid
+    # Via de volle naam: "from click_joints.betaald" laadt een tweede kopie, en dan werkt RIG hier niet door.
+    een_lid_diep = sys.modules["bl_ext.user_default.click_joints.betaald.een_lid_diep"]
+    MAAT.update(r=10.0, x=12.0)
+    huid = een_lid._huid_punten
+    een_lid._huid_punten = lambda *a, **k: [*huid(*a, **k), *(Vector((x, y, z)) for x in (-18.0, -30.0) for y in (-6.0, 6.0) for z in (-6.0, 6.0))]
+    try:
+        for rig in (False, True):
+            een_lid_diep.RIG[0] = rig
+            _r, delen, _v, lid = proef("KOGEL")
+            a, b = delen.get("A"), delen.get("B")
+            if rig:
+                check(not delen and lid.get("vreemd", 0) > 0, f"smal, vanuit de rig: geweigerd ({lid.get('vreemd')} vreemd)")
+                continue
+            check(bool(a and b) and lid.get("smal") is True, f"smal, met de hand: geplaatst met het smalle omhulsel ({lid})")
+            if a and b:
+                na, fa, _, _, xa1, _ = stukken(a)
+                nb, fb, _, _, _, laag = stukken(b)
+                check((na, fa, nb, fb) == (1, 0, 1, 0) and xa1 < -0.5 and laag < 0.6, "smal: twee dichte delen, ander been heel")
+                check(b.get("cj_passing") in ("groen", "oranje"), f"smal: passing {b.get('cj_passing')}")
+    finally:
+        een_lid._huid_punten = huid
+        een_lid_diep.RIG[0] = False
+
+
 def main():
     zip_pad = sys.argv[sys.argv.index("--") + 1]
     bpy.ops.extensions.package_install_files(filepath=zip_pad, repo="user_default", enable_on_install=True)
@@ -153,6 +181,8 @@ def main():
         r, delen, _, lid = proef(soort, voetstuk=True)
         log(f"{soort} voetstuk: uitslag {r}, een_lid {lid}")
         check(not delen and lid.get("lid") is None, f"{soort} voetstuk: niet gesneden")
+    if pro:
+        smal()
     log(f"KLAAR {len(FOUT)} FOUT")
 
 

@@ -213,8 +213,38 @@ def bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp):
     return True, None
 
 
+RIG = [False]  # True tijdens Figure from rig: die zoekt zelf een volgende plek en krijgt geen smalle herkansing
+
+
+def bereid_smal(werk, frame, vlak_z, diepte, marge, solver, hulp):
+    """bereid_diep, en raakt het omhulsel een ander deel, dan nog eens met het smallere omhulsel van 1.2.31 (zonder de
+    extra punten van kom en huid en zonder bredere kraag). 26 dec (keuring 1.2.32, robot 200 mm, arm dicht langs het
+    lijf): 12 van 75 plekken die 1.2.31 plaatste, werden geweigerd en 8 daarvan waren goed. Of de smalle snede echt
+    klopt, zeggen de controles na de snede (los_stuk.py): kogel vast in deel B, een los brok of een stuk figuur kwijt."""
+    maat = _l.KRAAG[0]
+    kraag = None if maat is None else maat.get("kraag_r")
+    ok, melding = bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp)
+    if ok or melding != _l.MELD_DICHT or RIG[0]:
+        return ok, melding
+    ruim, kom, huid = maat and maat.get("kraag_r"), _l.KOM[0], _l._huid_punten
+    if kraag is not None:
+        maat["kraag_r"] = kraag
+    _l.KOM[0] = _l.KRAAG[0] = None
+    _l._huid_punten = lambda *_a, **_k: []
+    try:
+        ok, _ = bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp)
+    finally:
+        _l.KOM[0], _l.KRAAG[0], _l._huid_punten = kom, maat, huid
+    if ok:
+        _l.LAATSTE["smal"] = True
+        return True, None
+    if kraag is not None:
+        maat["kraag_r"] = ruim
+    return False, melding
+
+
 _oud = [None]
-_bewaakt = bewaak(bereid_diep)  # nooit door beide benen (benen_vast.py)
+_bewaakt = bewaak(bereid_smal)  # nooit door beide benen (benen_vast.py)
 
 
 def origineel():
