@@ -21,6 +21,8 @@ from .benen_vast import bewaak
 # voren buigt, sneed de wig zo de hele voorkant van romp en hoofd weg (Quaternius Yeti 150 mm: 18 tot 21% van de
 # punten kwijt, y van -38 tot 10 mm, GEZIEN). rig.py zet dit alleen aan voor de gedraaide plekken.
 ALTIJD_H = [False]
+# True tijdens Figure from rig: die zoekt zelf een volgende plek en houdt het ruime omhulsel, zonder smalle herkansing.
+RIG = [False]
 
 
 def bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp):
@@ -40,6 +42,8 @@ def bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp):
     lussen = _l._groepen(vlak)
     _l.LAATSTE["lussen"] = len(lussen)
     if len(lussen) < 1 or (len(lussen) == 1 and not ALTIJD_H[0]):
+        if lussen:
+            _l._kraag_om_lus(lussen[0], diepte, marge)
         bm.free()
         return True, None
     rond = [l for l in lussen if _l._binnen(l)]
@@ -47,6 +51,7 @@ def bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp):
         bm.free()
         return True, None
     lus0 = min(rond, key=_l._maat)
+    diepte = _l._kraag_om_lus(lus0, diepte, marge)  # 24 dec: zelfde herstel als een_lid.bereid (KOM en KRAAG)
     eigen = set(lus0)
     ander = set(vlak) - eigen
     # Aan beide kanten tegelijk zoeken vanaf de lus; de kant die het eerst klaar is, is de kleinste.
@@ -141,6 +146,7 @@ def bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp):
         if afstand[i] <= 1.2 * diepte and max(abs(v.co.z - vlak_z) for v in f.verts) <= diepte:
             punten.update(v.index for v in f.verts if bij(v))
     bm.verts.ensure_lookup_table()
+    bm.normal_update()  # transform draait de punten, niet de normalen (passing.binnen kijkt ernaar)
     # 0.1.1 ronde 2 (Meshy man_backpack): niet het omhulsel van het hele lid, want een schuin onderbeen met voet
     # gaf een omhulsel dat het andere been raakte. H = (omhulsel van alleen het stuk rond het vlak, tot `diepte`
     # aan beide kanten) samen met (het lid zelf, dichtgemaakt). Beide een fractie groter.
@@ -154,6 +160,15 @@ def bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp):
     m = max(marge, 0.04 * rl)
     hb = bmesh.new()
     nieuw = [hb.verts.new(bm.verts[i].co) for i in punten]
+    bvh_w = BVHTree.FromBMesh(bm)
+    nieuw += [hb.verts.new(p) for p in _l._kom_punten(bvh_w)]
+    # 26 dec (nakeuring 1.2.32): met de hand ook bij een kogel alleen als het figuur zelf geen punten heeft in de verste
+    # helft van `diepte`, zoals _huid_punten bij een scharnier al doet. Bij een schuine as reikten deze punten in de flank:
+    # Place joint op de robotarm nam op 4 van 74 plekken 421 tot 925 mm3 meer uit het lijf dan 1.2.31, met Good fit.
+    teken = 1.0 if andere_kant == "B" else -1.0
+    hoogten = [bm.verts[i].co.z for i in punten]
+    if RIG[0] or not any(teken * (z - vlak_z) > 0.5 * diepte for z in hoogten):
+        nieuw += [hb.verts.new(p) for p in _l._huid_punten(bvh_w, vlak_z, diepte, rl, teken, eigen_kant, hoogten)]
     h_uit = bmesh.ops.convex_hull(hb, input=nieuw)
     weg = [v for v in h_uit["geom_interior"] + h_uit["geom_unused"] if isinstance(v, bmesh.types.BMVert)]
     bmesh.ops.delete(hb, geom=list(set(weg)), context="VERTS")
@@ -186,8 +201,8 @@ def bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp):
     _l.LAATSTE["lid_open"] = lid_open
     # Raakt H een ander deel van het figuur?
     mag = stukken[lid] | dicht
-    bvh_w = BVHTree.FromBMesh(bm)
-    vreemde = sorted({j for b in (hb, lb) for _, j in BVHTree.FromBMesh(b).overlap(bvh_w) if j not in mag})
+    vreemde = sorted({j for b in (hb, lb) for _, j in BVHTree.FromBMesh(b).overlap(bvh_w) if j not in mag
+                      and not _l._eigen_huid(bvh_w, bm.faces[j], vlak_z, diepte)})
     vreemd = len(vreemde)
     if vreemde:
         _l.LAATSTE["vreemd_voorbeeld"] = [tuple(round(c, 1) for c in bm.faces[j].calc_center_median()) for j in vreemde[:4]]
@@ -205,8 +220,35 @@ def bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp):
     return True, None
 
 
+def bereid_smal(werk, frame, vlak_z, diepte, marge, solver, hulp):
+    """bereid_diep, en raakt het omhulsel een ander deel, dan nog eens met het smallere omhulsel van 1.2.31 (zonder de
+    extra punten van kom en huid en zonder bredere kraag). 26 dec (keuring 1.2.32, robot 200 mm, arm dicht langs het
+    lijf): 12 van 75 plekken die 1.2.31 plaatste, werden geweigerd en 8 daarvan waren goed. Of de smalle snede echt
+    klopt, zeggen de controles na de snede (los_stuk.py): kogel vast in deel B, een los brok of een stuk figuur kwijt."""
+    maat = _l.KRAAG[0]
+    kraag = None if maat is None else maat.get("kraag_r")
+    ok, melding = bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp)
+    if ok or melding != _l.MELD_DICHT or RIG[0]:
+        return ok, melding
+    ruim, kom, huid = maat and maat.get("kraag_r"), _l.KOM[0], _l._huid_punten
+    if kraag is not None:
+        maat["kraag_r"] = kraag
+    _l.KOM[0] = _l.KRAAG[0] = None
+    _l._huid_punten = lambda *_a, **_k: []
+    try:
+        ok, _ = bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp)
+    finally:
+        _l.KOM[0], _l.KRAAG[0], _l._huid_punten = kom, maat, huid
+    if ok:
+        _l.LAATSTE["smal"] = True
+        return True, None
+    if kraag is not None:
+        maat["kraag_r"] = ruim
+    return False, melding
+
+
 _oud = [None]
-_bewaakt = bewaak(bereid_diep)  # nooit door beide benen (benen_vast.py)
+_bewaakt = bewaak(bereid_smal)  # nooit door beide benen (benen_vast.py)
 
 
 def origineel():

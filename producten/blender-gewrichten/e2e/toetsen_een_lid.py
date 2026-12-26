@@ -125,6 +125,39 @@ def proef(soort, voetstuk=False):
     return r, delen, vol0, dict(een_lid.LAATSTE)
 
 
+def smal():
+    """Pro 1.2.32 (keuringen 26 dec, robotarm dicht langs het lijf), twee dingen, met de hand geplaatst:
+    - kom: raakt het ruime omhulsel een ander deel, dan nog eens met het smalle (hier krijgt de kom een blok in het
+      andere been erbij);
+    - huid: extra huidpunten alleen als het figuur er zelf geen heeft, anders ging er een hap uit de flank (zelfde blok).
+    Figure from rig houdt het ruime omhulsel en krijgt geen herkansing: die weigert en zoekt zelf verder."""
+    from click_joints import een_lid
+    # Via de volle naam: "from click_joints.betaald" laadt een tweede kopie, en dan werkt RIG hier niet door.
+    een_lid_diep = sys.modules["bl_ext.user_default.click_joints.betaald.een_lid_diep"]
+    MAAT.update(r=10.0, x=12.0)
+    blok = [Vector((x, y, z)) for x in (-18.0, -30.0) for y in (-6.0, 6.0) for z in (-6.0, 6.0)]
+    for wat, naam in (("kom", "_kom_punten"), ("huid", "_huid_punten")):
+        echt = getattr(een_lid, naam)
+        setattr(een_lid, naam, lambda *a, echt=echt, **k: [*echt(*a, **k), *(blok if een_lid.KOM[0] else [])])
+        try:
+            for rig in (False, True):
+                een_lid_diep.RIG[0] = rig
+                _r, delen, _v, lid = proef("KOGEL")
+                a, b = delen.get("A"), delen.get("B")
+                if rig:
+                    check(not delen and lid.get("vreemd", 0) > 0, f"{wat}, vanuit de rig: geweigerd ({lid.get('vreemd')} vreemd)")
+                    continue
+                check(bool(a and b) and bool(lid.get("smal")) == (wat == "kom"), f"{wat}, met de hand: geplaatst ({lid})")
+                if a and b:
+                    na, fa, _, _, xa1, _ = stukken(a)
+                    nb, fb, _, _, _, laag = stukken(b)
+                    check((na, fa, nb, fb) == (1, 0, 1, 0) and xa1 < -0.5 and laag < 0.6, f"{wat}: twee dichte delen, ander been heel")
+                    check(b.get("cj_passing") in ("groen", "oranje"), f"{wat}: passing {b.get('cj_passing')}")
+        finally:
+            setattr(een_lid, naam, echt)
+            een_lid_diep.RIG[0] = False
+
+
 def main():
     zip_pad = sys.argv[sys.argv.index("--") + 1]
     bpy.ops.extensions.package_install_files(filepath=zip_pad, repo="user_default", enable_on_install=True)
@@ -153,6 +186,8 @@ def main():
         r, delen, _, lid = proef(soort, voetstuk=True)
         log(f"{soort} voetstuk: uitslag {r}, een_lid {lid}")
         check(not delen and lid.get("lid") is None, f"{soort} voetstuk: niet gesneden")
+    if pro:
+        smal()
     log(f"KLAAR {len(FOUT)} FOUT")
 
 

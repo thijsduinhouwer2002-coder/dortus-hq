@@ -98,6 +98,12 @@ def gesloten(ob):
     return fout == 0
 
 
+def bron_eenheid(rigm):
+    """Blender-eenheden per mm in deze scene."""
+    from importlib import import_module
+    return import_module(rigm.__package__.rsplit(".", 1)[0] + ".eigenschappen").eenheid_per_mm(bpy.context.scene)
+
+
 def main():
     zip_pad = sys.argv[sys.argv.index("--") + 1]
     bpy.ops.extensions.package_install_files(filepath=zip_pad, repo="user_default", enable_on_install=True)
@@ -247,6 +253,8 @@ def main():
         r3 = bpy.ops.click_joints.figuur_uit_rig()
     except RuntimeError as e:
         r3 = f"fout {e}"
+    nu = bpy.context.view_layer.objects.active  # 25 dec: zonder gewrichten bleef er soms niets gekozen, alle knoppen grijs
+    check(nu is not None and nu.type == "MESH" and nu.visible_get(), f"9 mm: het model is nog gekozen ({nu})")
     t3 = rigm.met_maat("No joints placed", klein, bpy.context.scene)
     log(f"figuur van 9 mm: {r3}; melding '{t3}'")
     check(r3 == {"CANCELLED"} and t3.startswith("No joints placed. The whole mesh is only")
@@ -254,6 +262,49 @@ def main():
     bpy.context.scene.unit_settings.scale_length = 0.001
     check(rigm.met_maat("No joints placed", klein, bpy.context.scene) == "No joints placed",
           "gewone maat: melding ongewijzigd")
+    # 25 dec (Avatar_Orion.vrm): losse haarpunten die al in het model zaten, telden als "loose piece" van de snede
+    def blokken(naam, n, letter=None):
+        bm = bmesh.new()
+        for i in range(n):
+            bmesh.ops.create_cube(bm, size=1.0, matrix=Matrix.Translation((3.0 * i, 0.0, 0.0)))
+        me = bpy.data.meshes.new(naam)
+        bm.to_mesh(me)
+        bm.free()
+        ob = bpy.data.objects.new(naam, me)
+        if letter:
+            ob["cj_deel"] = letter
+        return ob
+    heel, los = blokken("heel", 1), blokken("los", 3)
+    een, drie, vier = blokken("een", 1, "B"), blokken("drie", 3, "A"), blokken("vier", 4, "A")
+    check(not rigm.los_door_snede([drie, een], los), "drie losse stukken in het model, snede schoon: geen los stuk")
+    check(rigm.los_door_snede([vier, een], los), "drie losse stukken in het model, snede maakt er een bij: los stuk")
+    check(rigm.los_door_snede([drie, een], heel), "model uit een stuk, deel A uit drie: los stuk")
+    # Keuring 25 dec: verdween een kruimel van het model in de snede, dan bleef een losgesneden brok ongemerkt zitten.
+    def doos(naam, dozen, letter=None):
+        import bmesh
+        bm = bmesh.new()
+        for x, z, maat in dozen:
+            bmesh.ops.create_cube(bm, size=maat, matrix=Matrix.Translation((x, 0, z)))
+        me = bpy.data.meshes.new(naam)
+        bm.to_mesh(me)
+        bm.free()
+        ob = bpy.data.objects.new(naam, me)
+        bpy.context.scene.collection.objects.link(ob)
+        if letter:
+            ob["cj_deel"] = letter
+        return ob
+    u = bron_eenheid(rigm)
+    bron = doos("bron", [(0, 0, 40 * u), (60 * u, 0, 1 * u)])
+    a, b = doos("a", [(0, 0, 20 * u), (30 * u, 0, 4 * u)], "A"), doos("b", [(0, 0, 18 * u)], "B")
+    check(rigm.los_door_snede([a, b], bron), "kruimel van het model weg, brok van 64 mm3 los: los stuk")
+    # Soldier.glb: een elleboog haalde de kruin van het hoofd, 10 mm van de hoogte.
+    bron = doos("lang", [(0, 0, 40 * u), (0, 100 * u, 10 * u)])
+    a, b = doos("la", [(0, 0, 40 * u)], "A"), doos("lb", [(0, 100 * u, 10 * u)], "B")
+    midden = Vector((0, 0, 0))
+    check(not rigm.ver_weg(bron, [a, b], u, midden, 15 * u), "niets weg: ver_weg zegt nee")
+    b.data.transform(Matrix.Translation((0, 0, -2 * u)))
+    check(rigm.ver_weg(bron, [a, b], u, midden, 15 * u), "2 mm van de buitenmaat weg: ver_weg zegt ja")
+    check(not rigm.ver_weg(bron, [a, b], u, Vector((0, 0, 100 * u)), 30 * u), "2 mm weg bij het gewricht zelf: ver_weg zegt nee")
     log(f"KLAAR {len(FOUT)} FOUT")
 
 
