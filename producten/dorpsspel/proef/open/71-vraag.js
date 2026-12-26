@@ -9,7 +9,7 @@
   // welke vragen er nu open staan. nieuw = 1 zodra het een volgende ronde is
   const open = (d, id, rondes, max = 3) => { const s = staat(d, id); if (s.op !== undefined) { if (s.op === E.ontwikkeling(id)) return []; delete s.op; s.nieuw = 1; } for (const r of rondes) { const l = r.filter(q => q && !s.al[q.k] && !s.weg[q.k] && (!q.als || q.als())); if (l.length) return l.slice(0, max); } return []; };
   // een vraag stellen: de andere vervallen, en deze ronde is voorbij zodra het gesprek klaar is
-  const stel = (d, id, q, l) => { const s = staat(d, id); s.al[q.k] = 1; for (const a of l) if (a !== q) s.weg[a.k] = 1; X().een = 1; s.nieuw = 0; const klaar = () => { s.op = E.ontwikkeling(id); }; s.op = null; /* nooit dezelfde rij terug, ook niet als het gesprek halverwege stopt */ q.doe(); const g = D.praatNu(); if (!g) return klaar(); const oud = g.klaar; g.klaar = (...a) => { oud?.(...a); klaar(); }; };
+  const stel = (d, id, q, l) => { const s = staat(d, id); s.al[q.k] = 1; for (const a of l) if (a !== q) s.weg[a.k] = 1; X().een = 1; s.nieuw = 0; const klaar = () => { s.op = E.ontwikkeling(id); }; s.op = null; /* nooit dezelfde rij terug, ook niet als het gesprek halverwege stopt */ q.doe(); const g = D.praatNu(); if (!g) return klaar(); g.vraag = q.t; /* komt boven een kort briefje, anders weet je later niet meer waar het over ging */ const oud = g.klaar; g.klaar = (...a) => { oud?.(...a); klaar(); }; };
   // rijen voor een lijstje: [naam, knop, doen]
   const rijen = (d, id, rondes, max) => { const l = open(d, id, rondes, max); return l.map(q => [q.k, q.t, () => stel(d, id, q, l)]); };
   // de zin boven de knoppen. De allereerste keer hoort de speler dat hij maar een ding mag vragen

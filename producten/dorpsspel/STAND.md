@@ -46,3 +46,8 @@ Bouwen: `python3 build.py uit.html proef hoed vrijer open`. Testen: `node test/d
 - `74-bord.js`: kennismaken (`v().ken`), genoeg en weer open (`zat`, `ontwikkeling`), hints op volgorde (`raden`), uitroeptekens (`tekens`), doorverwijzen (`stuur`).
 - Zinnen van de schrijver: `39-zz2-ronde-2-en.js`. De gedachten bij de hintknop (`raad` in `39-zzz-open-en.js`) zijn nagelezen door de schrijver.
 - Nog niet door een mens gespeeld.
+
+## 27 dec, 00:20: dag 1 tot en met 3 vrij met het dagboek (versie D)
+Bouwen: `python3 build.py uit.html proef hoed vrijer open dag2 dag3`. Een vraag per gesprek (keuze Thijs 26 dec): `71-vraag.js`, zinnen in `39-zzzz-een-vraag-en.js`, dag 2 en 3 in `80-dag-2-en-3.js`. De beginschermknoppen Day 2 en Day 3 zetten een logische voorgeschiedenis klaar.
+Getest met `test/dag23.js` en `test/dagboek.js` (script kiest steeds de slechtste vraag, van dag 1 tot en met 3, met herladen). Een AI-speler speelde alleen dag 2, niet tot het eind: hij vond Ted niet. Daarna gemaakt: hints die meelopen, een pijl die blijft staan tot in de akkers, uitleg over R in het dagboek, de vraag boven een kort briefje, het antwoord achter de vraag van de dag. Dag 3 is nog door niemand gespeeld behalve het script.
+Nog open: knoppen onderin liggen soms over een bewoner; spelgevoel en de haven.
