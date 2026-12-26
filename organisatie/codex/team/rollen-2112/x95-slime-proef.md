@@ -1,5 +1,9 @@
 # X95: gratis proef van Blame the Slime, dag 1 en 2 (26 dec 2026, 05:11 tot 05:22 NL)
 
+**Eerste menselijke speler (26 dec, gelogd 15:55 NL, bron: chat van het project):** oordeel "een beetje saai", voelt als een checklist. Eerste aanwijzing na 13 minuten, vermommen pas na 37 minuten, terwijl dat het leukste was. Wel goed: de speler verdacht de burgemeester of zichzelf (slaapwandelen). Gevraagd: zelf kiezen welk spoor je volgt, hint of pijl pas als je vastzit, een kaart, een klok die doorloopt, vriendschap met dorpelingen.
+**Gevolg:** AI-testers gaven hetzelfde begin een 7 tot 9. Hun cijfers tellen dus niet als bewijs dat het leuk is, alleen dat het werkt. Besluit Thijs 15:45: eerst dag 1 vrijer maken. De oude proef gaat niet online; eerst de nieuwe dag 1 bij een paar mensen, daarna pas de 30 vreemden.
+
+
 **Correctie van het bouwteam (26 dec 10:35 NL, gaat voor de tekst hieronder):** dag 1 duurt naar schatting 25 minuten (robot, geen mens). Bij 30% die dag 1 uitspeelt hoort dan een middelste speeltijd van ongeveer 14 minuten, geen 18. Voorstel: "30% speelt dag 1 uit" beslist, 14 minuten is een extra controle. Pas vastleggen als Thijs dag 1 zelf speelde en het spel zijn tijd bijhield. De teller telt nu alleen op dortus.com en krijgt voor itch.io een eigen instelling. Bekenden tellen apart van vreemden.
 **Uitslag**
 1. Honderd vreemden zonder geld kan in ongeveer drie weken, maar het is niet zeker. Wat we zelf kunnen plaatsen geeft 30 tot 110 spelers (GOK). Zeker over de honderd komen we alleen als een spelsite of CrazyGames ons oppikt.
