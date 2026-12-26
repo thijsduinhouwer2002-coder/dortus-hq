@@ -84,7 +84,7 @@
     bijbel(dt);
     // loop je van het plein weg terwijl hun verhalen botsen, dan denkt Gloop aan de pet
     if (!q.petn && !q.petz && waar('prul') && waar('sjaan') && afst(KRUK, ik) > 150 && !S.ballon.length && !S.straks && (q.petw = (q.petw || 0) + dt) > 3) { q.petz = 1; roep(ik, X3.petsneller[q.groet ? 0 : 1], 5); }
-    if (klus() && q.bord === 'klus') { q.klus += dt; return; } if (klaar()) return; q.stil += dt;
+    if (klus() && q.bord === 'klus') return; /* de pijl van een klus komt alleen als je erom vraagt: q.klus wordt dan 91 */ if (klaar()) return; q.stil += dt;
     if (q.hint < 2 && q.stil > (sleutel() === 'prul' ? [75, 150] : [180, 300])[q.hint] && !S.ballon.length) { const t = hint(q.hint++); if (t) { roep(ik, t, 5.5); meet(`hint ${q.hint}: ${sleutel()}`); } } if (q.stil > 420 && q.hint === 2) { q.hint = 3; if (sleutel()) M.meld('Stuck? Your notebook can show you the way. Press B.', 6); }
     if ((q.tijd > ZELF || q.leeg > 60)  && !q.kring && !q.luidt) { q.luidt = 1; klank.bel(); M.straks(.7, () => klank.bel()); meet('Piffle luidde zelf'); roep(wie.prul, X2.belavond, 4); M.meld('The bell is ringing in the square.', 6); V.iedereen(); }
     if (q.tijd > RUST && !q.laat && q.kring) { q.laat = 1; M.meld(D.DOEL.vrijer1_EN.laat.join(' '), 7); } };

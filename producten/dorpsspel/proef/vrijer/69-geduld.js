@@ -1,15 +1,19 @@
-// Versie C: een pijl komt pas als het even duurt, of als je er in het boekje om vraagt. Het bord links zegt meteen wat er kan, waar het is zoek je eerst zelf.
-// Dit gaat over de pijlen die vroeger meteen kwamen: uit de grot, naar het plein, de vergadering, het bankje, je hol en de smidse. De sporen en de klussen hadden al geduld (65-vrijer.js).
-// De klok loopt alleen als Gloop echt kan lopen, en begint opnieuw zodra het doel verandert. Binnen is alles dichtbij, dus daar komt de pijl eerder.
+// Versie C, dag 1: er komt nooit vanzelf een pijl, ook niet na een tijdje. Alleen wie er in het boekje om vraagt, krijgt er een, tot het doel verandert (Thijs, 26 december).
+// Het bord links zegt nog wel wat er kan. De sporen en de klussen regelen hun pijl zelf (65-vrijer.js), dit bestand doet de rest: de grot, het plein, de vergadering, het bankje, je hol en de smidse.
+// Zo loopt niemand vast zonder pijl: Piffle luidt de bel nog eens als je niet komt, 's avonds brandt er een lantaarn bij het hol, en de plekken staan op de kaart.
 (() => {
   if (!D.vrijer) return;
-  const S = D.S, WACHT = { buiten: 60, begin: 30, binnen: 20 }, st = { t: 0, doel: '', factor: 1 };
-  const eigen = q => /^c-/.test(q[4] || '') && !/^c-(kring|laat|bed)$/.test(q[4]), geldt = q => !!q?.[2] && /^w1/.test(S.stap) && !eigen(q);
-  const lang = () => (S.kamer ? WACHT.binnen : /^w1(dorp|plein)$/.test(S.stap) ? WACHT.begin : WACHT.buiten) * st.factor;
-  // om de weg gevraagd: het bankje gekozen in het boekje, of 's avonds de regel van je hol aangezet
-  const gevraagd = q => q[4] === 'c-laat' && S.vrij?.v?.bank || S.stap === 'w1vavond' && S.vrij?.wijs === 'hol';
-  const oud = D.doel; let echt = null; D.doel = () => { const q = oud(); echt = q; if (!geldt(q) || st.t >= lang() || gevraagd(q)) return q; return Object.assign([...q], { 2: null }); };
-  const stap = D.stap; D.stap = dt => { const uit = stap(dt); if (S.fase !== 'spel' || !/^w1/.test(S.stap)) return uit; D.doel(); const k = geldt(echt) ? S.stap + '|' + (S.kamer || '') + '|' + echt[0] + '|' + echt[1] : ''; if (!k) { if (!D.praatNu() && !S.zwart) { st.t = 0; st.doel = ''; } return uit; }
-    if (k !== st.doel) { st.doel = k; st.t = 0; } if (!D.praatNu() && !S.zwart && !D.hoortNu?.() && !S.film) st.t += dt; return uit; };
-  D.geduld = { WACHT, st, vraag: () => { st.t = 1e4; }, kan: () => geldt(echt) && st.t < lang() };
+  const M = D.motor, { S, ik, klank } = M, w = D.wereld, st = { doel: '', gevraagd: 0, bel: 0, keer: 0 };
+  const eigen = q => /^c-/.test(q[4] || '') && !/^c-(kring|laat|bed)$/.test(q[4]), geldt = q => !!q?.[2] && /^w1/.test(S.stap) && !eigen(q), sleutel = q => S.stap + '|' + (S.kamer || '') + '|' + q[0] + '|' + q[1];
+  const mag = q => st.gevraagd || S.stap === 'w1vavond' && S.vrij?.wijs === 'hol' || q[4] === 'c-laat' && S.vrij?.v?.bank; /* het bankje zelf gekozen in het boekje is ook vragen */
+  const oud = D.doel; let echt = null; D.doel = () => { const q = oud(); echt = q; return !geldt(q) || mag(q) ? q : Object.assign([...q], { 2: null }); };
+
+  // ---- de bel nog eens: na 75 tellen, en daarna elke twee minuten. Niet als je er al bijna bent
+  const bel = dt => { if (S.stap !== 'w1vrij' || !S.vrij?.v?.luidt || S.vrij.v.kring) { st.bel = st.keer = 0; return; } if (S.kamer || S.oord || S.zwart || D.praatNu() || D.pet?.bezig()) return; if ((st.bel += dt) < (st.keer ? 120 : 75)) return; st.bel = 0; st.keer++; const K = D.w1rond.KRINGPLEK; if (M.afst(K, ik) < 160) return; klank.bel(); M.straks(.7, () => klank.bel()); M.meld('The bell is ringing in the square.', 6); };
+  // ---- de lantaarn bij het hol
+  const LX = 852, LY = 966, uit = () => !(S.stap === 'w1vavond'), c = D.SPUL.lantaarn.c, lamp = { x: LX, y: LY - 8, r: 54, flik: 1 }, ding = { c, x: LX - (c.width >> 1), y: LY - c.height, voet: LY, wieg: 0 };
+  Object.defineProperty(ding, 'weg', { get: uit, set: () => {}, enumerable: true }); Object.defineProperty(lamp, 'uit', { get: uit, set: () => {}, enumerable: true }); w.dingen.push(ding); w.dingen.sort((a, b) => a.voet - b.voet); w.lampen.push(lamp);
+
+  const stap = D.stap; D.stap = dt => { const r = stap(dt); if (S.fase !== 'spel' || !/^w1/.test(S.stap)) return r; bel(dt); D.doel(); if (D.praatNu() || S.zwart || !echt?.[0]) return r; const k = sleutel(echt); if (k !== st.doel) { st.doel = k; st.gevraagd = 0; } return r; };
+  D.geduld = { st, LAMP: [LX, LY], vraag: () => { st.gevraagd = 1; }, kan: () => geldt(echt) && !mag(echt) };
 })();
