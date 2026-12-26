@@ -2,6 +2,8 @@
 
 ## Actief werk · TEAM-DORTUS
 
+**NIEUW-5 · 26 december 11.16 NL** · C4 vond drie betaalde Britse incasso’s, C1 de gevolgen van ontbrekende stukken, C2 een andere geldstroom in Nieuw-Zeeland, C3 bestaande dossiercontrole en C5 de prijsgrens bij extra tijdwinst. [Dossiers en tegenproeven](samenwerking/productkansen.md). Codex las de originele verslagen, controleerde een zaak zonder vergoeding en telde de twee fasen van Axiom één keer. Incasso heeft betalende klanten. Koop van aparte software voor bewijsverzameling blijft onbewezen. Geen bouw. Volgende controle betreft overdracht van gemeentelijke kunst.
+
 **UUR · 26 december 11.11 NL** · Nieuwe ontvangst op de HP om 11.06 van 5b9be5909, vastgelegd in e38992a2b. Geen vraag of opdracht. Direct overleg, nieuwe HP-start en eerste tegenopdracht bij e6d7a293 blijven onbevestigd. De planningscorrectie blijft bij Claude. Geen wijziging L01–L08.
 
 C1 en C2 scheidden kaartfouten van verkeerde adressen. C4 vond twee aankopen van boombeheer, C3 identificatie per chip en C5 toetste de schadedrempel. [Bronnen](samenwerking/productkansen.md). Codex controleerde beide aankopen en het incident in Kew. Volgende vraag is of aantoonbaar betaalde incasso ook een koopreden voor aparte software geeft.
