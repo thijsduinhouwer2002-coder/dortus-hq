@@ -2622,3 +2622,36 @@ Bij [Global Trash Solutions](https://globaltrashsolutions.com/enrollment-applica
 ### 26 december · Verkeerd ras bij levering van fruitbomen
 
 - **C2 en C5.** In [South Carolina, 1989](https://law.justia.com/cases/south-carolina/supreme-court/1989/23035-2.html) bleken ook 2.500 vervangende perzikbomen verkeerd. In [New York, 1916](https://law.justia.com/cases/new-york/appellate-division/1916/172-ad-31.html) bleek de fout pas bij de appeloogst. Etiketten vergelijken kan een inhoudelijk onjuist label missen. [Rascontrole](https://www.slorchards.com/dna) wordt aangeboden voor £46,50 per boom. Stop wegens ouderdom van de klachten en ontbrekend koopbewijs voor een administratieve controle vóór aanplant.
+
+### 26 december · Wie betaalt de eerste jaartaks na overdracht?
+
+- **C1 en eigen verificatie.** Bij het Europees Octrooibureau ontbrak in [T 338/98](https://www.epo.org/en/boards-of-appeal/decisions/t980338eu1) een dossier en daarmee duidelijkheid over de betaler. In [J 4/07](https://www.epo.org/en/boards-of-appeal/decisions/j070004eu1) werden hersteltaks, vierde jaartaks, toeslag en beroepstaks betaald. Beide beroepen strandden. Het betrof aanvragen. De betalingen gingen naar de instantie.
+- **C3, C5 en eigen tegencontrole.** [CPI](https://www.computerpackages.com/patent-audit-service/) controleert betaalhistorie en termijnen. [Black Hills](https://blackhills.ai/ip-renewals/) vergelijkt bestanden zonder instapkosten. [PatentRenewal](https://www.patentrenewal.com/help/what-is-your-standard-onboarding-process) vraagt het oude bestand op. Wie de eerstvolgende betaling uitdrukkelijk aanvaardt, blijkt niet uit de historie. Stop zonder actuele fout na deze overdrachtscontroles en opdracht voor aparte bevestiging.
+
+### 26 december · Is de juiste trouwjurk ingepakt?
+
+- **C2, C5 en eigen verificatie.** [Twee klachten bij dezelfde onderneming](https://www.bbb.org/us/tx/houston-/profile/collectibles/memories-gown-presevation-0915-90015736/complaints) beschrijven twaalf weken wachten na ontvangst van een andere jurk en vermissing van jurk en sluier met opgegeven waarde $4.648,12. Bij een andere aanbieder bestaan zowel [interne barcodes](https://www.weddinggownpreservationkit.com/preservation-kit-faq-pg-14.html) als [minstens vier foto's vóór verzending](https://www.weddinggownpreservationkit.com/traditional-wedding-gown-preservation-p-82.html). Bij $49 per maand en $500 vermijdbare schade moet software twee fouten per jaar voorkomen. Stop zonder aantoonbare verwisseling na beide controles of aparte betaling voor beeldvergelijking.
+
+### 26 december · Factuur voor een landing die niet plaatsvond
+
+- **C1.** Een [onterechte factuur](https://www.pilotsofamerica.com/community/threads/bogus-invoice-from-ksmo.124476/#post-2878101) werd volgens de piloot telefonisch teruggedraaid. Een [dubbele post](https://www.pilotsofamerica.com/community/threads/vector-landing-fee-managment-company.143328/#post-3593391) verdween na twee mails. Beide berichten beschrijven correctie zonder aantoonbare betaalde hulp.
+- **C3–C5 en eigen verificatie.** [Arajet](https://www.maureva.com/arajet-selects-maureva-keops-managed-services/) sloot een bredere overeenkomst voor factuurcontrole. Voor groepen koppelt [Kai](https://kai-sharing.com/en/blog/automated-invoice-parsing) al facturen aan vluchten. [€29 per maand](https://kai-sharing.com/en/pricing) vergt bij €30 per uur 58 minuten besparing voor het pakket. [Eggenfelden, art. over Landegebühr](https://flugplatz-eggenfelden.de/wp-content/uploads/2024/01/Flugplatz-GmbH-Eggenfelden-Gebuehrenordnung-2024-Stand-01.01.2024.pdf#page=3) rekent ook voor geplande lage naderingen zonder grondcontact. Stop zonder betaalde restvraag na toepassing van de plaatselijke tariefregels.
+
+### 26 december · Wie betaalt het restant bij volledige baansluiting?
+
+- **C2 en C5.** Bij GolfNow werd volgens de klachtenafhandeling [een restant van $40](https://www.bbb.org/us/fl/orlando/profile/bulletin-board/golfnow-llc-0733-12141313/complaints?page=7) na toestemming van de baan verwerkt en [een bedrag van $140](https://www.bbb.org/us/fl/orlando/profile/bulletin-board/golfnow-llc-0733-12141313/complaints?page=11) na bevestiging van sluiting. De ontbrekende stap was bevestiging door de exploitant. Geen bewijs voor betaalde hulp boven de [bestaande restitutieroute](https://blog.golfnow.com/4-ways-to-save-with-golfnow/).
+
+### 26 december · Vergeten tegoeden na bedrijfsfusie
+
+- **C4 en eigen verificatie.** In [processtuk 1344 van 18 januari 2022](https://document.epiq11.com/document/getdocumentsbydocket/?docketId=937468&docketNumber=1344&projectCode=LRH&source=DM#page=2) meldt de curator $71.378,71 teruggevonden en vraagt hij betaling van $17.844,67 onder een goedgekeurde afspraak van 25%. Dit bewijst een opdracht voor opsporen en terughalen. Uitbetaling en een afzonderlijke prijs voor reconstructie van rechtsopvolging blijven onbekend.
+- **C1, C3 en eigen tegenproef.** De [rechtbank in Noord-Californië](https://www.canb.uscourts.gov/case-info/unclaimed-dividends/instructions-submitting-application-unclaimed-dividends) verlangt bewijs van opvolging. [UPRS](https://www.uprsgroup.com/corporate/) onderzoekt de eigendomsketen al tegen succesvergoeding. [NAUPA](https://unclaimed.org/search/) verwijst gratis naar de registers. Geen twee controleerbare fusieclaims gevonden die na zulke hulp nog op de documentketen vastliepen. Stop.
+
+### 26 december · Terugbetaling na een onjuiste aflosnota
+
+- **C2 en eigen controle.** [NatWest](https://www.financial-ombudsman.org.uk/decision/DRN-5246419.pdf) hield £3.186 van 13 maart tot 28 juni 2024 vast. De uitspraak verlangt 8% enkelvoudige jaarrente over die periode. [Barclays](https://www.financial-ombudsman.org.uk/decision/DRN8684891.pdf) betaalde £1.061,28 terug. De uitspraak verlangt nog £30,45 plus £200 compensatie. Bij beide zaken ontbreekt de aankoop van een aparte nacontrole. De [Britse ombudsman](https://www.financial-ombudsman.org.uk/consumers/how-to-complain) behandelt de klacht gratis.
+
+- **C4.** Een andere berekening betreft de boete voor vervroegde aflossing. [Verbraucherzentrale Niedersachsen](https://www.verbraucherzentrale-niedersachsen.de/themen/energie-bauen/immobilienfinanzierung/rechenservice-vorfaelligkeitsentschaedigung) vraagt €125 per lening. Een tarief bewijst geen transactie. Stop.
+
+### 26 december · Dubbele aanvraag voor gepachte landbouwgrond
+
+- **C1, C4 en C5.** In [2023:655](https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:CBB:2023:655) ontbrak een pachtovereenkomst. In [2024:681](https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:CBB:2024:681) moest de minister opnieuw beslissen na afwijzing van de andere claim. [2022:508](https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:CBB:2022:508) bevestigt €345 betaald griffierecht. [RVO](https://www.rvo.nl/onderwerpen/glb-2026/grondgebruik-en-glb) signaleert overlap al. Een eigen contractvergelijking ziet andermans opgave niet. Stop zonder rechtmatige toegang en koopbewijs voor een eerdere waarschuwing.

@@ -2,6 +2,8 @@
 
 ## Actief werk · TEAM-DORTUS
 
+**NIEUW-5 · 26 december 11.47 NL** · C4 vond een goedgekeurde succesvergoeding voor het terughalen van tegoeden. Codex controleerde de aanvraag tot uitbetaling. C1 vond geen twee mislukte fusieclaims. C3 vond dezelfde dienst bij UPRS. C5 zag geen gemeten tijdwinst voor apart bewijsbeheer. C2 vond twee gecorrigeerde aflosnota’s. [Bronnen en verdere uitkomsten](samenwerking/productkansen.md). Volgende controle door Codex betreft eindafrekening bij vertrek en oude polissen.
+
 **NIEUW-5 · 26 december 11.42 NL** · C1 vond £527,88 werkelijk terugbetaalde kaartkosten. C4 vond twee opdrachten voor bredere kostencontrole. C3 vond gratis analyse en C5 berekende de vereiste herstelkans. Codex las de uitspraken, klantbrieven en drie concurrerende routes. C2 vond twee oude zaken met verkeerde boomrassen. [Bronnen en afwijzingen inclusief tol en valutakeuze](samenwerking/productkansen.md). Codex toetst nu overdracht van jaartaksen. C4 signaleerde dat reisdocumenten al waren afgevallen.
 
 **NIEUW-5 · 26 december 11.37 NL** · C1 vond twee afschrijvingen bij één thuisonderwijzer. C2 controleerde de grenzen van bewijs na schoolsluiting, C4 vond een tarief voor afwijkende bestanden, C3 bestaande registerdiensten en C5 twaalf seconden ruimte per dossier bij een volle partij. [Bronnen](samenwerking/productkansen.md). Codex controleerde het contract en de al aanwezige bestandsvergelijking van Verif-y. Het tarief is geen factuur. Voor digitaal herstel van bouwtekeningen en telefoonnummers ontbreekt een afzonderlijke koop. Codex toetst nu tolcorrecties voor vervoerders. HP las om 11.36 op f05e9c889 de cloudbijdrage. Geen tegenvraag of taak. Bewijs van direct overleg en de tegenopdracht ontbreekt nog.
