@@ -356,7 +356,9 @@
     if (D.reis.stap(dt)) { ik.loopt = false; return; } maakplek(dt);
     if (S.drempel && ((S.drempel.t -= dt) <= 0 || Math.hypot(ik.x - S.drempel.x, ik.y - S.drempel.y) > 22)) S.drempel = null;
     let dx = (toets.d || toets.arrowright ? 1 : 0) - (toets.a || toets.arrowleft ? 1 : 0), dy = (toets.s || toets.arrowdown ? 1 : 0) - (toets.w || toets.arrowup ? 1 : 0); if (dx || dy) S.zit = 0;
-    ik.loopt = !!(dx || dy); S.stilT = ik.loopt ? 0 : (S.stilT || 0) + dt; if (ik.loopt) { gelopenT = gelopenT + dt; const v = LOOP * dt / Math.hypot(dx, dy), ox = ik.x, oy = ik.y; let om = 0;
+    // zacht optrekken en uitglijden (alleen als D.zachtlopen aan staat): in een tiende tel op snelheid, en na het loslaten nog een paar beeldpunten door
+    let vaart = 1; if (D.zachtlopen) { const g = D.zachtlopen; if (S.t - g.t > .1) g.v = 0; g.t = S.t; if (dx || dy) { g.v = Math.min(1, Math.max(.4, g.v) + dt / .16); [g.x, g.y] = [dx, dy]; } else if (g.v > .3 && !S.zit) { g.v -= dt / .11; [dx, dy] = [g.x, g.y]; if (g.v <= .3) { g.v = 0; ik.bol = Math.max(ik.bol, .22); } } else g.v = 0; vaart = g.v; if (!vaart) dx = dy = 0; }
+    ik.loopt = !!(dx || dy); S.stilT = ik.loopt ? 0 : (S.stilT || 0) + dt; if (ik.loopt) { gelopenT = gelopenT + dt; const v = LOOP * vaart * dt / Math.hypot(dx, dy), ox = ik.x, oy = ik.y; let om = 0;
       // recht tegen iets aan: zit er vlakbij een vrije kant, dan glijdt hij erlangs in plaats van te haken
       if (!plaats(ik, dx * v, dy * v, vrijIk)) for (const e of glij ? [glij, -glij] : [1, -1]) if (!om) for (const n of [2, 4, 6, 8, 10, 12, 15, 18, 21, 24, 27]) if (dx ? !dy && vrijIk(ik.x + dx * v, ik.y + e * n) && plaats(ik, 0, e * v, vrijIk) : vrijIk(ik.x + e * n, ik.y + dy * v) && plaats(ik, e * v, 0, vrijIk)) { om = 1; glij = e; glijT = .25; break; } if (!om && (glijT -= dt) <= 0) glij = 0;
       if (Math.hypot(ik.x - ox, ik.y - oy) < v * .35) { const m = wieRaak(ik.x + dx * v * 2, ik.y + dy * v * 2); duwT = m ? duwT + dt : 0; if (m && duwT > .22 && !m.wijk) { if (m.route?.length) m.spook = 1.4; else opzij(m); }; if (m && duwT > .8) { m.spook = 1.4; duwT = 0; } } else duwT = 0;
