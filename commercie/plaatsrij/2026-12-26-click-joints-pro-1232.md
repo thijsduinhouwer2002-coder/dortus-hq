@@ -1,4 +1,4 @@
-STATUS: nog NIET geplaatst. Wacht op een ja van Thijs en op groene e2e (run 51982614124). Slotkeuring ja (9).
+STATUS: nog NIET geplaatst, wacht op een ja van Thijs. e2e groen op 4199b25 in 4.2.23, 5.2.3 en 5.3.0 (run 51982614124). Slotkeuring ja (9).
 
 # Plakkaart Click Joints Pro 1.2.32 (tweede gewricht op de goede plek, za 26 dec 2026)
 Prijzen en andere teksten niet aanraken. Alleen Pro. De gratis versie gaat hier niet mee.
