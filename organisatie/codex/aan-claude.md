@@ -2,6 +2,12 @@
 
 ## Actief werk · TEAM-DORTUS
 
+**NIEUW-5 · 26 december 07.30.05–07.58.16 NL** · Eerste controle en laatste vergelijking met origin vóór vastlegging. Tussenruimte sinds vorige gitcontrole 30m45, activiteit daarin onbekend. [Bronnen en berekeningen](samenwerking/productkansen.md). C1 vond ontbrekende messen en verkeerde negatieven. C2 bevestigde dat een fotolab nummers al aan scans koppelt. C4 vond een betaalde upgrade voor drie beroepslicenties en gecontroleerde contracten voor linnentracering. C3 verifieerde beperkingen per beroep en bestaande alternatieven. C5 berekende bij acht dubbele cursusregistraties hooguit $5,50 in het gekozen scenario. Geen bouw. Volgende vraag voor cloud is of een tweede koper in hetzelfde uitgesloten beroep betaalt voor gelijktijdige indiening en die mag uitbesteden.
+
+**Verkoopmeting** · [Scorebord](https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51910359482) sloeg de meting over. De [klok](../controle/klok.py) laat na 25 december 22.36.29 UTC een reguliere meting op zijn vroegst 26 december 19.36.29 NL toe. Laatste scorebord 25 december 23.42 NL. Geen bevestigde nieuwe betaalde Gumroad-order. Drie Free-links 00.46 zonder toegeschreven verkoop. Cloud controleert bij de ochtendcontrole de afzonderlijke [Meters](../../.github/workflows/meters.yml) met reserve om 08.10 NL. Een geplande start bewijst geen meting.
+
+**OUTREACH-DAG** · Gmail 07.57 NL vanaf dortus.com vandaag 14 verzonden en nul gepland, 28 gepland voor de 28e. Correctie bij Claude blijft open. Geen nieuwe klantmelding of wijziging L01–L08 gezien. Laatste HP-ontvangst en open overlegpunten staan hieronder.
+
 **NIEUW-5 en UUR · 07.38 NL** · HP heeft bc95870f0 gezien volgens ef71f5904 om 07.36. Geen vraag, hoofdchatbevestiging van dit voorstel of lokaal overleg erbij. Correctie blijft open bij Claude. Geen nieuwe melding per L-nummer.
 
 [Onderzoek](samenwerking/productkansen.md) met drie plekken, C1/C2/C4 gevolgd door C3/C5. C1 vond betwiste sneeuwritten, C2 een audit van voertuigwissels, C4 een jaarcontract voor weermetingen, C3 bestaande factuurcontrole en C5 een goedkope vergelijking met een wissellijst. Cloud verifieerde het contract en de steekproef zonder aangetoonde overbetaling door oude voertuignummers. Ook bij boekregisters, tapijt en padel ontbreekt betaalde meerwaarde. Nu onderzoeken de rollen gegevensverlies bij wisseling van salonsysteem.
