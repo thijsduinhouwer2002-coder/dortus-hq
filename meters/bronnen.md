@@ -1,6 +1,6 @@
 # Meting per bron en per knop (sinds 10 dec 2026)
 
-Gemeten 2026-12-26 00:46 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
+Gemeten 2026-12-26 19:54 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
 
 ## Hoe echt is dit bezoek?
 
@@ -65,7 +65,7 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | yt-rig-figuur-besch | YouTube 4-3l3MZZWPc, beschrijving, naar /click-joints/gids/articulated-figure-3d-print-blender/ (25 dec) | 1 | 0 | 0.00 | 0 | 0 |
 | yt-rig-figuur-reactie | YouTube 4-3l3MZZWPc, vaste reactie, naar /click-joints/ (25 dec) | 2 | 0 | 0.00 | 0 | 0 |
 | yt-rig-figuur-reactie-ja | YouTube 4-3l3MZZWPc, vaste reactie, Japanse regel, naar /ja/avatar/ (25 dec) | 2 | 0 | 0.00 | 0 | 0 |
-| yt-hinge-besch | YouTube m3sNvDOJYQ0, beschrijving, naar /click-joints/gids/hinge-joint-3d-print-blender/ (25 dec) | 1 | 0 | 0.00 | 0 | 0 |
+| yt-hinge-besch | YouTube m3sNvDOJYQ0, beschrijving, naar /click-joints/gids/hinge-joint-3d-print-blender/ (25 dec) | 2 | 0 | 0.00 | 1 | 0 |
 | yt-hinge-reactie | YouTube m3sNvDOJYQ0, vaste reactie, naar /click-joints/try/ (25 dec) | 2 | 0 | 0.00 | 0 | 0 |
 | yt-hinge-reactie-ja | YouTube m3sNvDOJYQ0, vaste reactie, Japanse regel, naar /ja/click-joints/vroid/ (25 dec) | 2 | 0 | 0.00 | 0 | 0 |
 | yt-articulated-besch | YouTube mpR4AGRZDs8, beschrijving, naar /click-joints/gids/make-model-poseable-3d-print/ (25 dec) | 2 | 0 | 0.00 | 0 | 0 |
@@ -182,8 +182,11 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | itch-split-top | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | 0 |
 | joint-check-ja | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | 0 |
 | mail-magnetenspecialist | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | onbekend |
+| partner-j08 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 1 | 0 |
 | partner-j09 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
 | partner-j11 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
+| partner-j23 | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 2 | 0 |
+| partner-j31 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 1 | 0 |
 | partner-p09 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
 | partner-p38 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
 | pers-mogura | nieuwstips aan de pers (11 dec) | 2 | 0 | 0.00 | 0 | onbekend |
@@ -211,7 +214,7 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | koop-superhive-pro | Pro op Superhive | ja | 1 | 0 |
 | gratis-extensions | Gratis versie op Blender Extensions | ja | 9 | 0 |
 | naar-extensions | Naar Blender Extensions | ja | 0 | 0 |
-| gratis-zip | Gratis zip downloaden | ja | 16 | 0 |
+| gratis-zip | Gratis zip downloaden | ja | 17 | 1 |
 | twijfel-gratis | Twijfelblok: naar de gratis versie (11 dec) | nee | 0 | 0 |
 | twijfel-demo | Twijfelblok: naar de Pro demo (11 dec) | nee | 0 | 0 |
 | results-demo | Real results: naar de Pro demo (11 dec) | nee | 0 | 0 |
@@ -295,7 +298,7 @@ Kliks op koop-gumroad-pro en koop-gumroad-studio samen per plek (oude bronnen va
 
 ## Proef: hulppagina gratis Click Joints laat zien wat Pro doet
 
-**loopt nog.** 0 bezoeken en 0 kliks op "See what Pro does with a rig", 2026-12-24 tot en met 2026-12-24.
+**loopt nog.** 4 bezoeken en 0 kliks op "See what Pro does with a rig", 2026-12-24 tot en met 2026-12-25.
 
 Grens, vooraf vastgelegd: oordeel bij 60 bezoeken of op 20 januari. 4 of meer kliks is doorgaan, 0 of 1 is stoppen, 2 of 3 is doormeten tot 120 bezoeken. Minder dan 30 bezoeken op 20 januari is geen uitslag. Eigen bezoek en automaten zitten in deze telling.
 
@@ -474,5 +477,10 @@ Hoort bij de uitslag: op 24 dec kreeg de pagina bovenaan drie knoppen, zes nieuw
 | 2026-12-25 | yt-touch-reactie-ja | bezoek dortus.com | 2 |
 | 2026-12-25 | yt-zoek-hinge-besch | bezoek dortus.com | 2 |
 | 2026-12-25 | yt-zoek-hinge-reactie | bezoek dortus.com | 2 |
+| 2026-12-26 | knop:gratis-zip | kliks | 1 |
+| 2026-12-26 | partner-j08 | bezoek dortus.com | 1 |
+| 2026-12-26 | partner-j23 | bezoek dortus.com | 2 |
+| 2026-12-26 | partner-j31 | bezoek dortus.com | 1 |
+| 2026-12-26 | yt-hinge-besch | bezoek dortus.com | 1 |
 
 Nullen per dag staan alleen in de csv. Een dag die nog loopt, telt tot het meetmoment.
