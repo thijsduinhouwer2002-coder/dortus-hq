@@ -1,9 +1,9 @@
-# GEZIEN met curl 2026-12-25 13:58 NL, https://superhivemarket.com/products/click-cuts
+# GEZIEN met curl 2026-12-26 15:23 NL, https://superhivemarket.com/products/click-cuts
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
-titel: Click Cuts: Split 3D Print Models to Fit Your Printer Bed, With Connectors - Superhive (formerly Blender Market)
+titel: Click Cuts: Split Models for 3D Printing to Fit Your Printer Bed - Superhive (formerly Blender Market)
 meta description: Model too big for your 3D printer? Pick your printer in Blender, click "Split to fit" and get parts sized for your bed, with pins, magnet holes or rod holes where they fit. Blender 4.5 or newer.
-og:title: Click Cuts: Split 3D Print Models to Fit Your Printer Bed, With Connectors
+og:title: Click Cuts: Split Models for 3D Printing to Fit Your Printer Bed
 og:description: Model too big for your 3D printer? Pick your printer in Blender, click "Split to fit" and get parts sized for your bed, with pins, magnet holes or rod holes where they fit. Blender 4.5 or newer.
 
 Become an affiliate
@@ -61,7 +61,7 @@ Bundles
 SALE
 Items
 X
-Click Cuts: Split 3D Print Models to Fit Your Printer Bed, With Connectors
+Click Cuts: Split Models for 3D Printing to Fit Your Printer Bed
 Dortus
 in Modeling
 About

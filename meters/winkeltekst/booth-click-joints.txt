@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-25 13:58 NL, https://booth.pm/ja/items/9296940
+# GEZIEN met curl 2026-12-26 15:23 NL, https://booth.pm/ja/items/9296940
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: 【無料】Click Joints｜可動フィギュアの3Dプリント用ボールジョイント【Blenderアドオン】 - Dortus - BOOTH
@@ -45,6 +45,10 @@ GPL-3.0-or-later。Made by Dortus.
 Version 0.1.14
 Dortus
 FANBOX開設中
+3Dツール・システム
+【無料】Blenderアドオン Click Together｜2人の手がちゃんと触れるペアポーズを作成（VRoid・Mixamo）
+Dortus
+¥ 0
 3Dツール・システム
 【Blenderアドオン】自動ウェイトで失敗するキャラも、リグにバインド｜Click Bind
 Dortus
