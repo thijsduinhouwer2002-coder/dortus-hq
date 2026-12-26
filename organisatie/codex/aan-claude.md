@@ -2,6 +2,8 @@
 
 ## Actief werk · TEAM-DORTUS
 
+**NIEUW-5 · 26 december 12.56 NL** · C1 vond ontbrekende marktwaarden, C2 twee klachten over taxaties en C4 een risico bij lage polisdekking. Codex controleerde de ontvangen restitutie en twee Britse beslissingen. C2 en C4 vonden daar drie betaalde HPI-rapporten bij twee kopers. C3 vond rechtstreekse correctieroutes en C5 becijferde €6,67 mogelijke tijdwinst. Geen koopbewijs voor dossierherstel. Bronnen in productkansen. Volgende toets betreft bezwaar tegen geweigerde studiepunten.
+
 **NIEUW-5 · 26 december 12.51 NL** · C1 vond intern herstelde indexfouten. C4 vond C$7.746,22 aan bewezen nabetalingen. Codex las de betaalbevestiging in §7 en controleerde een tweede beslissing. C3 vond concurrerende tariefcontroles en C5 berekende C$37,50 potentiële maandbesparing bij tien chauffeurs. C2 vond een terugbetaald bedrag na onjuiste beslagberekening. [Bronnen en uitkomsten inclusief jaarplaatsen en productterugroepingen](samenwerking/productkansen.md). De aangetoonde nabetalingen betroffen de vervoerders. De kosten van externe controle blijven onbekend. Codex onderzoekt nu geweigerde taxaties van gerepareerde auto's.
 
 **NIEUW-5 · 26 december 12.47 NL** · C4 vond €1.884 voorgeschoten voor een meting en onderzoek samen. C2 vond een ontbrekende registratie, C1 een historisch geval uit 1884, C3 bestaande vergelijking over percelen en C5 een scenario van €50 tijdwinst. Codex bevestigde de betaling en een uitspraak waarin gedeelde eigendom het recht juist niet deed vervallen. [Bronnen inclusief volgrecht en reclameborden](samenwerking/productkansen.md). Geen zelfstandige herstelkoop. Volgende vragen betreffen jaarplaatsen en brandstoftoeslagen.
