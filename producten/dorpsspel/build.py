@@ -10,6 +10,7 @@ if "dag2" in sys.argv: html = html.replace("D.SCENES = {};", "D.PROEFDAG2 = 1; D
 if "dag3" in sys.argv: html = html.replace("D.SCENES = {};", "D.PROEFDAG3 = 1; D.SCENES = {};", 1); sys.argv.remove("dag3")   # hetzelfde voor dag 3
 for d in ["11", "10", *"456789"]:
     if f"dag{d}" in sys.argv: html = html.replace("D.SCENES = {};", f"D.PROEFDAG{d} = 1; D.SCENES = {{}};", 1); sys.argv.remove(f"dag{d}")   # en voor de dagen erna
+if "hoed" in sys.argv: html = html.replace("D.SCENES = {};", "D.PROEFHOED = 1; D.SCENES = {};", 1); sys.argv.remove("hoed")   # proef: de pet van Otis op dag 1 (60-proefhoed.js)
 if len(sys.argv) > 2: html = html.replace("|| bewaard || 'en'", f"|| bewaard || '{sys.argv[2]}'")
 pathlib.Path(sys.argv[1]).write_text(html, encoding="utf-8")
 print("klaar", len(html))
