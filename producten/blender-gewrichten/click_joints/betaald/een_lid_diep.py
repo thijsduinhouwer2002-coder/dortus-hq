@@ -21,6 +21,8 @@ from .benen_vast import bewaak
 # voren buigt, sneed de wig zo de hele voorkant van romp en hoofd weg (Quaternius Yeti 150 mm: 18 tot 21% van de
 # punten kwijt, y van -38 tot 10 mm, GEZIEN). rig.py zet dit alleen aan voor de gedraaide plekken.
 ALTIJD_H = [False]
+# True tijdens Figure from rig: die zoekt zelf een volgende plek en houdt het ruime omhulsel, zonder smalle herkansing.
+RIG = [False]
 
 
 def bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp):
@@ -160,8 +162,13 @@ def bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp):
     nieuw = [hb.verts.new(bm.verts[i].co) for i in punten]
     bvh_w = BVHTree.FromBMesh(bm)
     nieuw += [hb.verts.new(p) for p in _l._kom_punten(bvh_w)]
-    nieuw += [hb.verts.new(p) for p in _l._huid_punten(bvh_w, vlak_z, diepte, rl, 1.0 if andere_kant == "B" else -1.0, eigen_kant,
-                                                      [bm.verts[i].co.z for i in punten])]
+    # 26 dec (nakeuring 1.2.32): met de hand ook bij een kogel alleen als het figuur zelf geen punten heeft in de verste
+    # helft van `diepte`, zoals _huid_punten bij een scharnier al doet. Bij een schuine as reikten deze punten in de flank:
+    # Place joint op de robotarm nam op 4 van 74 plekken 421 tot 925 mm3 meer uit het lijf dan 1.2.31, met Good fit.
+    teken = 1.0 if andere_kant == "B" else -1.0
+    hoogten = [bm.verts[i].co.z for i in punten]
+    if RIG[0] or not any(teken * (z - vlak_z) > 0.5 * diepte for z in hoogten):
+        nieuw += [hb.verts.new(p) for p in _l._huid_punten(bvh_w, vlak_z, diepte, rl, teken, eigen_kant, hoogten)]
     h_uit = bmesh.ops.convex_hull(hb, input=nieuw)
     weg = [v for v in h_uit["geom_interior"] + h_uit["geom_unused"] if isinstance(v, bmesh.types.BMVert)]
     bmesh.ops.delete(hb, geom=list(set(weg)), context="VERTS")
@@ -211,9 +218,6 @@ def bereid_diep(werk, frame, vlak_z, diepte, marge, solver, hulp):
     lb.free()
     _l.STAND.update(h=h, kant=lid, solver=solver, bronnen={})
     return True, None
-
-
-RIG = [False]  # True tijdens Figure from rig: die zoekt zelf een volgende plek en krijgt geen smalle herkansing
 
 
 def bereid_smal(werk, frame, vlak_z, diepte, marge, solver, hulp):
