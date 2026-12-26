@@ -710,3 +710,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 26 dec 05:11 NL X95 gestart: voorbereiding van een gratis proef van Blame the Slime bij vreemden (plekken, meetplan, grenzen, proefpagina). Niets online; Thijs kiest. 1,6 GB vrij, een agent.
 - 26 dec 05:22 NL X95 klaar: plan voor een gratis proef van Blame the Slime (plekken, meetplan, grenzen, paginatekst als concept). Wacht op de keuze van Thijs na dag 10. Geen agents actief.
 - 26 dec 05:42 NL Correctiemail artikel Bone Heat eerder verstuurd, na antwoord van de redactie. Herinnering van 28 dec aan deze redactie vervalt.
+- 26 dec 06:42 NL X96 gestart: generale repetitie voor zo 27 dec 07:00, kerstkorting overal weg. Alleen lezen en een eigen kloon; niets live. 1,5 GB vrij, een agent.
