@@ -185,7 +185,7 @@ D.ONTKNOPING = {
 };
 
 Object.assign(D.PRAAT, {
-  truus: ['If you\'re going to stand there, you might as well hold something.', 'Nobody buys nails anymore. They all use your slime.', `${BO} sings when he makes dough. That's when I close my window.`, `${PR} wants a statue. I told him I'm out of iron.`],
+  truus: ['If you\'re going to stand there, you might as well hold something.', `${BO} sings when he makes dough. That's when I close my window.`, `${PR} wants a statue. I told him I'm out of iron.`],
   bol: ['I\'m not scared. I just like standing near a door.', 'I haven\'t slept since the party. I put salt in the cookies.', 'I used to save the broken rolls for you. Now I eat them myself.', `${KA} laughed at my joke today. Or at my hat.`],
   kaat: ['Am I angry? No, I\'m tired. This is just my face.', 'Slugs in my cabbages again. What do I sell if they eat them all?', 'Up at five. Eggs, water, weeds, laundry. And then it\'s only nine.', `${MI} stays by the fence. I sleep badly enough as it is.`],
   mina: ['I\'m not allowed to talk to you. So this isn\'t talking.', 'Our dog buried four bones. I\'ll tell you where for a cookie.', 'Mom checks every night if I\'m asleep. I\'m really good at faking it.', 'Grown-ups whisper so loudly that I can hear everything.'],

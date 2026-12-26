@@ -103,6 +103,17 @@ D.GESPREK.vrij2.nachtdeken = [
 D.BOEK.vrij2.weet.deken.opgelost = `${TE}, the miller, brought it back. He doesn't want people to know.`;
 D.BOEK.vrij2.weet.plek.gevonden = `${TE} found it in the middle of the square. But I was asleep.`;
 D.SLOT2_DEKEN = `${TE}, the miller, found your blanket in the middle of the square. You were asleep. Weren't you?`; // vervangt de slottekst van dag 2 bij plek.gevonden
+
+// ---- DE ZIN BOVEN DE KEUZEKNOPPEN, dag 1. Eerste keer de eerste, daarna de tweede. Vervangt de zinnen uit D.PRAAT op die plek
+D.VRAAGKOP1_EN = {
+  truus: ['Ask. I\'ll keep hammering.', 'Still here? Then ask.'],
+  bol: ['I\'m not scared. I just like standing near a door.', 'You can ask me things. From over there.'],
+  kaat: ['Make it quick. I\'m counting.', 'What now, Gloop?'],
+  mina: ['I\'m not allowed to talk to you. So this isn\'t talking.', 'Mom\'s not looking. Quick.'],
+  prul: ['We have a moment. We have several, in fact.', 'We are listening. Briefly.'],
+  sjaan: ['Go on, hon. What do you want to know?', 'You again? What is it, hon?']
+};
+D.VRAAGKNOP1_EN = { waar: 'Where were you that night?', bolfeest: 'Tell me about the party.', niets: 'Never mind.' };
 }
 
 // de laatste zin op het plein zegt nu waar de bel voor is
