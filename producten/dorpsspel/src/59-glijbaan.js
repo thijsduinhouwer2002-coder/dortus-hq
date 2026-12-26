@@ -4,7 +4,7 @@
 // Links, rechts of omlaag zet de wissel. Hij blijft zo staan tot er iets langskwam. E vasthouden remt het voorste ding, hooguit twee tellen.
 // Aan de koker zie en hoor je wat eraan komt: meel wolkt en is traag, voer lekt graan en haalt in, de rest bonkt. Praat Teun, dan schuift hij niets: eerst rolt alles leeg, dan komt zijn vraag, en pas na je antwoord (je handen liggen drieënhalve tel stil) gaat het verder. Elk ding dat landt krijgt een vinkje of een zin die zegt waar het hoorde.
 (() => {
-  const PR = D.prent, { klem, glad } = PR, W = 640, H = 360, R = D.hash, N = D.noise, K = D.kleur, mix = D.mix, Z = () => D.GESPREK.n6, L = () => D.LOS.n6, TAU = Math.PI * 2;
+  const PR = D.prent, { klem, glad } = PR, W = 640, H = 360, R = D.hash, N = D.noise, K = D.kleur, mix = D.mix, Z = () => opt.tekst || D.GESPREK.n6, L = () => opt.los || D.LOS.n6, TAU = Math.PI * 2;
   const speel = (n, v = 1, o = {}) => PR.speel(n, v, { ruimte: 'kamer', ...o });
   const REM = 2, STIL = 3.5, WACHT = 25, KX = 320, KY = 250, VLOER = 330;
   const DUUR = { meel: 4, voer: 2.6, spul: 3.2, teun: 5.4 }, HOORT = { meel: -1, voer: 1, spul: 0, teun: 0 };
@@ -15,6 +15,8 @@
     rij(1.6, [['voer', 3], ['meel', 3.2], ['meel', 2.6], ['stok', 2.8], ['voer', 2.6], ['meel', 2.6], ['voer', 2.2]]),
     rij(1.6, [['meel', 3.4], ['voer', 2], ['voer', 2.4], ['meel', 2.2], ['laars', 2], ['voer', 1.8], ['meel', 2.4], ['meel', 1.7], ['voer', 1.6]]),
     rij(1.6, [['voer', 3], ['meel', 2.2], ['stok', 1.9], ['meel', 1.9], ['voer', 1.5], ['kip', 2.4], ['meel', 2.2], ['voer', 1.4], ['meel', 1.4], ['voer', 1.7], ['laars', 1.4], ['meel', 1.5], ['voer', 1.4], ['teun', 5]])];
+  // kort (dag 13): vier zakken om te oefenen, en dan acht en wat spul, met dezelfde drie vragen
+  const KORT = [RONDES[0], rij(1.6, [['voer', 3], ['meel', 3.2], ['stok', 2.8], ['meel', 2.6]]), rij(1.6, [['meel', 3.4], ['voer', 2], ['laars', 2.4], ['voer', 2]]), rij(1.6, [['voer', 3], ['meel', 2.2], ['kip', 2.4], ['voer', 2], ['meel', 1.7], ['teun', 5]])], ronden = () => opt.kort ? KORT : RONDES;
   const VRAAG = { 1: ['praat1', 2], 2: ['praat2', 2], 3: ['praat3', 1] };
   let s = null, opt = {}, A = null;
 
@@ -129,15 +131,15 @@
     const doel = s.stand || 0; s.hv += ((doel - s.hoek) * 420 - s.hv * 24) * dt; s.hoek += s.hv * dt; s.opzij += ((s.stand === 0 || s.ding.some(d => d.fase === 'valt') ? 1 : 0) - s.opzij) * Math.min(1, dt * 18);
     s.mist += ((s.ronde === 3 && s.fase !== 'begin' ? klem(s.klok / 9, 0, 1) : 0) - s.mist) * Math.min(1, dt * 2);
     if (s.fase === 'begin') { if (s.ft > 1.1) { s.fase = 'werkt'; s.ft = 0; s.klok = 0; s.i = 0; } }
-    else if (s.fase === 'werkt') { const l = RONDES[s.ronde], vr = VRAAG[s.ronde], wil = !!vr && !s.gevraagd[vr[0]] && s.i >= vr[1], ruimte = s.ronde === 0 && s.uitleg < 1 && s.ding.some(d => d.klem) || wil || s.vraag || s.handen > 0 || s.terug; if (!ruimte) s.klok += dt;
+    else if (s.fase === 'werkt') { const l = ronden()[s.ronde], vr = VRAAG[s.ronde], wil = !!vr && !s.gevraagd[vr[0]] && s.i >= vr[1], ruimte = s.ronde === 0 && s.uitleg < 1 && s.ding.some(d => d.klem) || wil || s.vraag || s.handen > 0 || s.terug; if (!ruimte) s.klok += dt;
       for (const q of l) if (!q.n) q.n = 1; while (s.klaarlijst?.r !== s.ronde) s.klaarlijst = { r: s.ronde, l: l.map(([w, a]) => ({ w, van: Math.max(.2, a - DUUR[soort(w)]) })).sort((a, b) => a.van - b.van) }; const rijt = s.klaarlijst.l;
       while (!ruimte && s.i < rijt.length && s.klok >= rijt[s.i].van) { if (rijt[s.i].w === 'teun' && (s.ding.some(d => d.fase !== 'weg') || s.vraag || s.zin || s.terug)) break; erin(rijt[s.i++].w); }
       if (wil && !s.zin && !s.ding.some(d => d.fase !== 'weg')) { s.gevraagd[vr[0]] = 1; const [, t, k] = Z()[vr[0]][0]; s.vraag = { n: vr[0], zin: t, k, t: WACHT }; D.klank?.praat?.('teun'); }
       // in de laatste ronde valt hij in slaap: elke snurk schuift er een zak in
-      if (s.ronde === 3 && !s.slaapt && s.i >= 4 && !s.vraag && !s.zin && !s.terug && !s.handen) s.slaapt = 1; if (s.slaapt && !s.weg && (s.snurkt = (s.snurkt || 0) - dt) <= 0) { s.snurkt = 2.6; speel('snurk', .5, { pan: -.4 }); }
+      if (s.ronde === 3 && !s.slaapt && s.i >= (opt.kort ? 2 : 4) && !s.vraag && !s.zin && !s.terug && !s.handen) s.slaapt = 1; if (s.slaapt && !s.weg && (s.snurkt = (s.snurkt || 0) - dt) <= 0) { s.snurkt = 2.6; speel('snurk', .5, { pan: -.4 }); }
       if (s.i >= rijt.length && s.ding.every(d => d.fase === 'weg' || d.fase === 'zit')) { s.ding = s.ding.filter(d => d.fase === 'zit'); s.fase = s.ronde === 3 ? 'uit' : 'tussen'; s.ft = 0; onthoud(Math.min(3, s.ronde + 1)); } }
     else if (s.fase === 'tussen') { if (!s.vraag && !s.handen && !s.terug && !s.zin && s.ft > .9) { s.ronde++; s.fase = 'werkt'; s.ft = 0; s.klok = 0; s.i = 0; } }
-    else if (s.fase === 'uit') { if (s.ft > 1.3 && !s.petvalt) { s.petvalt = s.t; } if (s.ft > 2.5 && !s.zei) { s.zei = 1; s.wakker = 1; zeg(D.LOS.d12.beneden, 2.8); } if (s.ft > 5) { s.fase = 'klaar'; s.ft = 0; } }
+    else if (s.fase === 'uit') { if (s.ft > 1.3 && !s.petvalt) { s.petvalt = s.t; } if (s.ft > 2.5 && !s.zei) { s.zei = 1; s.wakker = 1; zeg(L().beneden || D.LOS.d12.beneden, 2.8); } if (s.ft > 5) { s.fase = 'klaar'; s.ft = 0; } }
     else if (s.fase === 'klaar') { s.zwart = klem(s.ft * 2.4, 0, 1); if (s.ft > .5) { const u = { fout: Object.keys(s.fout).filter(k => s.fout[k]), goed: s.goed, plat: s.over, praat: s.praat || 'zakken' }, f = opt.klaar; dicht(); return f?.(u); } }
     // het voorste ding dat ver genoeg is, kun je tegenhouden
     s.remt = null; if (s.rem && !s.handen && !s.plat) { let b = null; for (const d of s.ding) if (d.fase === 'koker' && !d.klem && d.u > LANG * .34 && d.rem < REM && d.k !== 'teun' && (!b || d.u > b.u)) b = d; if (b) { s.remt = b; b.rem += dt; if (Math.random() < dt * 9) stuif(1, b.x, b.y, ['#ff86ba'], { d: .4, zw: 160 }); if (b.rem >= REM) { s.rem = false; s.remt = null; speel('spuugver', .6, { toon: 1.2 }); s.hv += 9; } } }
@@ -156,7 +158,7 @@
 
   // ---- tekenen
   const HOORDE = { meel: 'Dat was meel. Meel is voor Bol, links.', voer: 'Dat was voer. Voer is voor Kaat, rechts.', spul: 'Dat was geen zak. Dat mag door, omlaag.' };
-  const oordeel = g => { const o = s.oordeel; if (!o || o.t > (o.goed ? 1 : 2.6)) return; const v = (c, x, y, b, h) => { g.fillStyle = c; g.fillRect(x, y, b, h); }; if (o.goed) { const x = Math.round(klem(o.x, 40, 600)), y = 232 - Math.round(Math.min(1, o.t * 3) * 8); for (const [d, k] of [[2, '#1c0d22'], [0, '#8fe07a']]) for (let i = 0; i < 14; i++) v(k, x - 8 + i - d / 2, y + (i < 5 ? i : 9 - i) - d / 2, 3 + d, 4 + d); return; } const t = HOORDE[o.wat], b = PR.breed(t) + 34, x = 320 - (b >> 1); v('#1c0d22', x - 2, 194, b + 4, 24); v('#8e2a44', x, 196, b, 20); for (let i = 0; i < 10; i++) { v('#ffe9b8', x + 8 + i, 201 + i, 3, 2); v('#ffe9b8', x + 17 - i, 201 + i, 3, 2); } PR.schrijf(g, t, x + 27, 199, '#fff8ec'); };
+  const oordeel = g => { const o = s.oordeel; if (!o || o.t > (o.goed ? 1 : 2.6)) return; const v = (c, x, y, b, h) => { g.fillStyle = c; g.fillRect(x, y, b, h); }; if (o.goed) { const x = Math.round(klem(o.x, 40, 600)), y = 232 - Math.round(Math.min(1, o.t * 3) * 8); for (const [d, k] of [[2, '#1c0d22'], [0, '#8fe07a']]) for (let i = 0; i < 14; i++) v(k, x - 8 + i - d / 2, y + (i < 5 ? i : 9 - i) - d / 2, 3 + d, 4 + d); return; } const t = L()[{ meel: 'dof', voer: 'ritsel', spul: 'geenzak' }[o.wat]] || HOORDE[o.wat], b = PR.breed(t) + 34, x = 320 - (b >> 1); v('#1c0d22', x - 2, 194, b + 4, 24); v('#8e2a44', x, 196, b, 20); for (let i = 0; i < 10; i++) { v('#ffe9b8', x + 8 + i, 201 + i, 3, 2); v('#ffe9b8', x + 17 - i, 201 + i, 3, 2); } PR.schrijf(g, t, x + 27, 199, '#fff8ec'); };
   const beeldvan = d => d.w === 'laars' ? A.laars : d.w === 'stok' ? A.stok : d.w === 'kip' ? A.kip : A.zak[d.n % 3];
   const tekding = (g, d) => { if (d.k === 'teun') { g.save(); g.translate(Math.round(d.x), Math.round(d.y)); if (d.fase !== 'koker' || d.u > OPEN) { g.rotate(d.fase === 'koker' ? 1.5 : d.t * 7); g.drawImage(A.kop[1], -24, -26); } else { g.fillStyle = '#8a9cb4'; g.fillRect(-46, -13, 60, 26); g.fillStyle = '#efe6d6'; g.fillRect(-26, -13, 24, 26); g.drawImage(A.kop[1], 0, -28); } g.restore(); return; }
     const c = beeldvan(d), h = d.rol && d.fase === 'vlucht' ? d.t * 9 : d.fase === 'goot' ? d.zij * (d.k === 'spul' ? d.t * 6 : .24) : d.fase === 'valt' ? Math.sin(d.t * 9) * .4 : d.fase === 'koker' && d.k === 'voer' ? Math.sin(s.t * 40) * .06 : d.fase === 'vlucht' && !d.rol ? d.zij * .24 * (1 - d.t / d.duur) : 0; g.save(); g.translate(Math.round(d.x), Math.round(d.y)); if (h) g.rotate(h); g.drawImage(c, -(c.width >> 1), -(c.height >> 1) - (d.fase === 'koker' || d.fase === 'goot' ? 2 : 0)); g.restore(); };
