@@ -79,10 +79,9 @@ def alles(uitmap=None):
     mini = een("A1 mini json", os.path.join(WEB, "knipper_zwaard_A1MINI.json"), "A1MINI", 7)
     log(f"web: zwaard A1 {a1} tegen 5, A1 mini {mini} tegen 7")
     stap("web: zwaard op een A1 zelfde aantal als de webtool (5)", a1 == 5, str(a1))
-    # A1 mini: Click Cuts plans one grid through the whole model, the web tool cuts part by part. The cross guard
-    # (237 mm) needs a cut along X; in the grid that cut also runs down the blade, so 2 x 6 = 12 parts, against 7
-    # in the web tool (only the guard part is cut). Explained in CHANGELOG 1.1.18; logged, not a failure.
-    stap("web: zwaard op een A1 mini 12 delen (raster 2 x 6, zie CHANGELOG)", mini == 12, str(mini))
+    # A1 mini: the cross guard (237 mm) needs a cut along X. Until 1.1.21 that cut also ran down the blade (2 x 6 =
+    # 12 parts); now the two halves of the blade stay one part when they fit the bed (brokken.py), as in the web tool.
+    stap("web: zwaard op een A1 mini zelfde aantal als de webtool (7)", mini == 7, str(mini))
 
     tmp = tempfile.mkdtemp()
     # an unknown printer with a bed: Custom size with that bed

@@ -155,8 +155,9 @@ def label_maat(tekst, h):
     return (4 * max(1, len(tekst)) - 1) * h / 5.0, h
 
 
-def kies_pennen(pu, pv, kl, nodig, n, toets):
-    """Pick up to n points (indexes in pu/pv) with kl >= nodig. toets(i) is the 3D check."""
+def kies_pennen(pu, pv, kl, nodig, n, toets, laatste_kans=True):
+    """Pick up to n points (indexes in pu/pv) with kl >= nodig. toets(i) is the 3D check. laatste_kans: when the spread
+    search finds nothing, try for one pin at the roomiest spots."""
     kandidaat = np.nonzero(kl >= nodig)[0]
     if len(kandidaat) == 0:
         return []
@@ -189,6 +190,13 @@ def kies_pennen(pu, pv, kl, nodig, n, toets):
         vrij[best] = False
         if toets(i):
             gekozen.append(i)
+    # nothing after 400 spots from the edge inward: one pin where the face has the most room, evenly spread tries
+    if not gekozen and laatste_kans:
+        kandidaat = np.nonzero(kl >= nodig)[0]
+        volgorde = kandidaat[np.argsort(-kl[kandidaat])]
+        for i in volgorde[::max(1, len(volgorde) // 400)]:
+            if toets(int(i)):
+                return [int(i)]
     return gekozen
 
 
@@ -218,7 +226,8 @@ def plan_vlak(us, vs, binnen, kl, labels, n_eil, opties, toets, tekst):
             r_gat = d / 2.0 + opties["speling"]
             nodig = r_gat + opties["wand"]
             n = doel_aantal(opp, d)
-            gekozen = kies_pennen(pu, pv, k, nodig, n, lambda i: toets(float(pu[i]), float(pv[i]), r_gat))
+            gekozen = kies_pennen(pu, pv, k, nodig, n, lambda i: toets(float(pu[i]), float(pv[i]), r_gat),
+                                  not opties.get("als_1121"))
             if gekozen:
                 res["pennen"] = [(float(pu[i]), float(pv[i]), d) for i in gekozen]
                 res["d_pen"] = len(gekozen) == 1 and opties.get("soort", "pen") == "pen"
