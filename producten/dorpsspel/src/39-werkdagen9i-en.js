@@ -85,7 +85,7 @@ D.GESPREK.n5_EN = {
   kaat2: [['bol', `One more time, ${KA}. Sorry. I always think this is the hardest part.`, [['I\'m not angry. I\'m tired.', 1, 'We could have asked, actually.'], ['I\'m sleeping fine.', 0, 'Oh. Yes. That\'s what I always say, too.']]]],
   moe: [['sjaan', `Are you tired, ${KA}? Give me that glass. Why don't you stay until your coat's dry?`]],
   // VERPLICHT, hoe je ook speelde. Bij 'ja' gaat Ted rechtop zitten, maar geen wijd open ogen
-  kar: [['teun', `Tell ${KA} it was nice of her. About the cart.`], ['sjaan', `What cart, ${TE}?`], ['teun', 'Mine. The night of the party, I wanted to lie down in it. It wasn\'t there.'], ['teun', 'In the morning it was. Clean. I never clean it.'], ['teun', `I thought: that's ${KA}. She doesn't say sorry. She gets a bucket.`, [[`Tell ${TE} he's welcome.`, 1, 'I knew it. I sat next to it all morning. Not in it. Next to it.', 'ja'], [`Tell ${TE} it wasn't me.`, 1, 'Oh. Well. Then it was somebody else with a bucket.', 'nee'], ['(Say nothing.)', 1, 'Never mind. It was just nice to think so.', 'stil']]]],
+  kar: [['teun', `Tell ${KA} it was nice of her. About the cart.`], ['sjaan', `What cart, ${TE}?`], ['teun', 'Mine. The night of the party, I wanted to lie down in it. It wasn\'t there.'], ['teun', 'In the morning it was. Scrubbed. Rain doesn\'t scrub.'], ['teun', `I thought: that's ${KA}. She doesn't say sorry. She gets a bucket.`, [[`Tell ${TE} he's welcome.`, 1, 'I knew it. I sat next to it all morning. Not in it. Next to it.', 'ja'], [`Tell ${TE} it wasn't me.`, 1, 'Oh. Well. Then it was somebody else with a bucket.', 'nee'], ['(Say nothing.)', 1, 'Never mind. It was just nice to think so.', 'stil']]]],
   // VERVALLEN sinds 26 december: lantaarns en droom. Na de zin over de kar wordt het zwart, je hoort alleen de haan. Kate wordt nooit wakker. Het ei zit de volgende ochtend altijd in haar hoed, zonder tekst
   lantaarns: [['prul', 'A lady does not walk alone in the dark. We will go first.'], ['prul', 'There. Two lanterns. Now you can see the holes.'], ['prul', `I had a nice time, ${KA}. We did, I mean. Good night.`]],
   droom: [['kaat', 'Eight on the perch, one on my head. That\'s nine. I\'m dreaming this.']]
@@ -140,7 +140,7 @@ D.KRAAIEN_EN = {
   kieszelf: 'Pick one yourself: arrow keys, number, or mouse.',
   tel: 'I\'m counting the beans.', tellaatst: 'That was the last round. I\'m counting the beans.', telnaam: KA, getal: ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen'],
   telwinst: `for ${KA}. You started with eight. So you're ahead.`, telgelijk: `for ${KA}. Exactly what you started with.`, telverlies: `for ${KA}. You started with eight.`,
-  kar: [['', `${PR} gets his coat and leaves. ${BO} stays a little longer.`], ['teun', `Tell ${KA} it was nice of her. About the cart.`], ['sjaan', `What cart, ${TE}?`], ['teun', 'Mine. The night of the party, I wanted to lie down in it. It wasn\'t there.'], ['teun', 'In the morning it was. Clean. I never clean it.'], ['teun', `I thought: that's ${KA}. She doesn't say sorry. She gets a bucket.`]],
+  kar: [['', `${PR} gets his coat and leaves. ${BO} stays a little longer.`], ['teun', `Tell ${KA} it was nice of her. About the cart.`], ['sjaan', `What cart, ${TE}?`], ['teun', 'Mine. The night of the party, I wanted to lie down in it. It wasn\'t there.'], ['teun', 'In the morning it was. Scrubbed. Rain doesn\'t scrub.'], ['teun', `I thought: that's ${KA}. She doesn't say sorry. She gets a bucket.`]],
   karkeus: [[`Tell ${TE} he's welcome.`, 'teun', 'I knew it.', 0, 'ja'], [`Tell ${TE} it wasn't me.`, 'teun', 'Oh. Well. Then it was somebody else with a bucket.', 0, 'nee'], ['(Say nothing.)', 'teun', 'Never mind. It was just nice to think so.', 0, 'stil']],
   goed: 'A crow. Good eye.', mis: 'A cabbage. Wrong knock.', gezien: 'saw you drip. It was a crow.', erin: 'fell for it. It was a cabbage.', stil: 'Nobody knocks.', pikt: 'Your crow takes a bean.', niets: 'A cabbage. Nothing happens.',
   vraagklop: 'Who don\'t you believe?', vraagleg: 'What do you play?', niemand: 'Nobody', kool: 'Cabbage', kraai: 'Crow', inhouden: 'hold it in', druppen: 'drip', vast: 'Space', verder: 'E', ronde: 'Round', van: 'of', boek: 'Book', dicht: 'B: close', vandaag: 'Today', vanavond: 'At the table',
@@ -152,7 +152,7 @@ D.BOEK.vrij10 = {
   vraag: { drie: 'What happened three years ago?', kar: 'Who washes a cart that isn\'t theirs?' },
   weet: {
     drie: { kaat: `${KA} brought ten sacks. She doesn't count wrong.`, teun: `${TE} paid for seven. The scale said so.`, schaal: 'Ten sacks, ten weights. The scale hangs straight.', duw: 'If I push on the right, it only needs seven.', voordoen: `I showed ${TE}. He fell asleep. With his eyes open.`, zegkaat: `${KA} knows. She'd like him to say it.`, duim: `${TE}: "It was my thumb, ${KA}. On the scale."` },
-    kar: { weg: `${TE}'s cart was gone, the night of the party.`, schoon: 'In the morning it was back. Clean. He never cleans it.', dank: `${TE} thought it was ${KA}.` } },
+    kar: { weg: `${TE}'s cart was gone, the night of the party.`, schoon: 'In the morning it was back. Scrubbed. Rain doesn\'t scrub.', dank: `${TE} thought it was ${KA}.` } },
   hulp: { cora: `${CO}'s goat won't get off the scale. At the mill.`, lou: `${LO}'s accordion has a hole in it.` }
 };
 D.BOEK.n5_EN = {
@@ -160,7 +160,7 @@ D.BOEK.n5_EN = {
   prul1: `${PR}: "We read the complaints in the evening."`, prul2: `${PR}: "We voted for ourselves. We were still nervous."`
 };
 Object.assign(D.RAAR, {
-  kar: { dag: 10, a: `${TE}, about his cart: "It wasn't there."`, b: '"In the morning it was. Clean. I never clean it."', vraag: 'Who washes a cart that isn\'t theirs?' }
+  kar: { dag: 10, a: `${TE}, about his cart: "It wasn't there."`, b: '"In the morning it was. Scrubbed. Rain doesn\'t scrub."', vraag: 'Who washes a cart that isn\'t theirs?' }
 });
 D.OPVANG10 = [
   { id: 'raad', wie: ['otis', 'prul'], g: [['otis', 'If I were mayor, I\'d put a bench here.'], ['prul', 'You did put a bench here. Eight years ago.'], ['otis', 'Good. Then somebody listened.']] },
