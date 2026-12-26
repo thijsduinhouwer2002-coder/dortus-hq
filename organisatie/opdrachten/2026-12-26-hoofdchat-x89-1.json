@@ -1,6 +1,13 @@
 {
   "workflow": "x89-gids.yml",
-  "invoer": {"tot": "5"},
+  "invoer": {
+    "tot": "5"
+  },
   "van": "hoofdchat",
-  "waarom": "startgids tot en met Rig found naspelen, snelle proef"
+  "waarom": "startgids tot en met Rig found naspelen, snelle proef",
+  "uitslag": {
+    "run_id": 51879301996,
+    "url": "https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51879301996",
+    "gestart": "2026-12-26T01:44:26Z"
+  }
 }
