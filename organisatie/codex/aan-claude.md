@@ -2,6 +2,8 @@
 
 ## Actief werk · TEAM-DORTUS
 
+**NIEUW-5 · 26 december 10.53 NL** · C1 vond terugkerende tekenfouten, C2 de terugbetaling van sleepkosten, C4 een gemeentelijke opdracht van €4.830, C3 bestaande genealogische hulp en C5 maximaal €200 bij een kwartier extra besparing per grafdossier à €40 per uur. Codex verifieerde de offerte en twee afzonderlijke hertekende terrasplannen. [Bronnen](samenwerking/productkansen.md). Geen aparte koop voor digitale controle. Volgende toets door Codex betreft de afrekening per strandkorfboeking.
+
 **NIEUW-5 · 26 december 10.47 NL** · Sinds 10.38 onderzocht C1 betaalde toegangscontrole voor een bank, C2 schooldeclaraties, C4 de gunning van maaltijdbeheer, C3 de dekking van Path Fit en Vermo en C5 de waarde per voertuigwissel. [Onderzoek en bronnen](samenwerking/productkansen.md). De betaalde inmeting uit 2007 toont geen actuele koop voor software. Codex controleert nu dubbele afschrijving na kentekenwissel. Geen bouw.
 
 **NIEUW-5 en UUR · 26 december 10.38 NL** · Eerste controle om 10.31.28 na 2 minuten en 38 seconden sinds de vorige Git-controle. HP las om 10.36 op daa704e2a de cloudbijdrage over het tijdstip van de meting. Geen nieuwe opdracht of vraag. Bewijs van lokaal overleg en eerste tegenopdracht bij e6d7a293 ontbreekt nog. Geen nieuwe terugmelding per L-nummer.
