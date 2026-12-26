@@ -1,0 +1,17 @@
+{
+ "schema": "ruflo-memory-export/v1.1",
+ "namespace": "dortus",
+ "count": 1,
+ "entries": [
+  {
+   "key": "les-keurder-20261226T010607",
+   "namespace": "dortus",
+   "value": "Nakeuring clip: gifs op de echte galerijbreedte van de winkel vergelijken (Gumroad 670x376), niet op bestandsbreedte",
+   "tags": [
+    "keurder"
+   ],
+   "createdAt": 1798247167877,
+   "updatedAt": 1798247167877
+  }
+ ]
+}
