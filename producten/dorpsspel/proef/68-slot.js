@@ -1,10 +1,10 @@
-// Alleen in de gratis proef: het scherm na dag 2. Drie vragen om aan te klikken, een voor een. De antwoorden blijven in deze browser (67-teller.js).
+// Alleen in de gratis proef: het scherm na de laatste dag (dag 2, in versie D met dag 3 erbij dag 3). Drie vragen om aan te klikken, een voor een. De antwoorden blijven in deze browser (67-teller.js).
 (() => {
-  const M = D.motor, $ = id => document.getElementById(id), VRAGEN = [
-    ['If day 3 were right here, what would you do?', ['Play it now', 'Maybe later', 'I\'m done']],
-    ['Where did you get stuck?', ['I didn\'t', 'At the start', 'The fire at the forge', 'Finding clues', 'At night']],
+  const M = D.motor, $ = id => document.getElementById(id), LAATST = D.sprong.v3 ? 3 : 2, VRAGEN = [
+    [`If day ${LAATST + 1} were right here, what would you do?`, ['Play it now', 'Maybe later', 'I\'m done']],
+    ['Where did you get stuck?', LAATST === 3 ? ['I didn\'t', 'At the start', 'Finding clues', 'Catching somebody out', 'At night'] : ['I didn\'t', 'At the start', 'The fire at the forge', 'Finding clues', 'At night']],
     ['What did you like most?', ['The villagers', 'Solving it', 'Dressing up as somebody', 'Fixing things', 'Nothing really']]];
-  const einde = M.einde; M.einde = () => { D.teller?.meld('dag 2 uit'); einde(); const slot = $('slot'), p = $('slottekst'), alles = p.textContent; p.textContent = alles.replace(/That's the end of day 2\..*$/, '').trim();
+  const einde = M.einde; M.einde = () => { D.teller?.meld(`dag ${LAATST} uit`); einde(); const slot = $('slot'), p = $('slottekst'), alles = p.textContent; p.textContent = alles.replace(/That's the end of day \d\..*$/, '').trim();
     [...slot.children].forEach(e => { if (e !== p && e.tagName !== 'H2') e.hidden = true; }); let vak = $('proefslot'); if (!vak) { vak = document.createElement('div'); vak.id = 'proefslot'; slot.append(vak); }
     const zeg = (t, l, f) => { const q = document.createElement('p'), rij = document.createElement('div'); q.textContent = t; rij.style.cssText = 'display:flex;flex-wrap:wrap;gap:calc(var(--p)*4)'; l.forEach(a => { const b = document.createElement('button'); b.textContent = a; b.onclick = () => f(a); rij.append(b); }); vak.replaceChildren(...(nr || !eerste ? [] : [eerste]), q, rij); };
     let nr = 0; const eerste = document.createElement('p'); eerste.textContent = 'That\'s the end of the Blame the Slime demo.';

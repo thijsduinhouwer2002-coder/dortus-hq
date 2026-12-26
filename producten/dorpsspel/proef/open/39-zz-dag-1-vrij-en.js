@@ -204,11 +204,13 @@ D.BLAD1_EN = {
     { t: 'My henhouse was closed until the square got wrecked.', bron: 'kring, kaatvoor', plaat: 'kippenhok', zin: 1 },
     { t: 'Then it was already open. It had nothing to do with the square.', bron: 'goedpaar.na', plaat: 'open deur', zin: 1 },
     { t: `I was in the square, with ${MI} by the hand.`, bron: 'KAARS1.waar.kaat', plaat: 'Mina', zin: 1 },
+    { t: `He (${BO}) was shaking so hard that I could feel it.`, bron: 'WAAR1', plaat: 'Bun', zin: 0 },
     { t: 'I was late. I had things to do.', bron: 'KAARS1.na.kaat_laat', plaat: 'Kate', zin: 0 },
     { t: `${TR} came in right behind me.`, bron: 'KAARS1.slot', plaat: 'Tilda', zin: 1 },
     { t: 'It\'s easier to look after twelve chickens than one daughter.', bron: 'kaatklaar', plaat: 'kip', zin: 0 }],
   bol: [
     { t: 'There was a chicken under the cake table.', bron: 'bolkip, bolkipweet', plaat: 'taart', zin: 1 },
+    { t: `I was holding on to ${KA}'s sleeve.`, bron: 'WAAR1', plaat: 'mouw', zin: 0 },
     { t: 'Getting the cake. It takes two hands.', bron: 'KAARS1.waar.bol', plaat: 'taart', zin: 0 },
     { t: 'I haven\'t slept since the party. I put salt in the cookies.', bron: 'PRAAT', plaat: 'koek', zin: 0 }],
   mina: [
@@ -230,6 +232,8 @@ D.BLAD1_EN = {
     { t: `Did you know ${BO} hasn't paid his tab since summer?`, bron: 'PRAAT', plaat: 'munt', zin: 0 }],
   truus: [
     { t: `${KA} got there last, with her padlock still in her hand.`, bron: 'KAARS1.waar.truus', plaat: 'hangslot', zin: 1 },
+    { t: `She (${KA}) still had the padlock from her henhouse in her hand.`, bron: 'truuskip', plaat: 'hangslot', zin: 1 }, // telt hetzelfde als de zin hierboven
+    { t: 'At the edge of the square.', bron: 'WAAR1', plaat: 'plein', zin: 0 },
     { t: 'So I was outside.', bron: 'KAARS1.na.truus_laatst', plaat: 'Tilda', zin: 0 },
     { t: 'I saw a huge back.', bron: 'truusklaar', plaat: 'rug', zin: 0 },
     { t: `${PR} wants a statue. I told him I'm out of iron.`, bron: 'PRAAT', plaat: 'aambeeld', zin: 0 }],

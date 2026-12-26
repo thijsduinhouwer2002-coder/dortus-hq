@@ -2,8 +2,8 @@
 // Onthouden in S.vrij.v: hank = 1 (hij legde het uit), instaat = 'truus' (wie een goed woord doet), haven = 1 (de ketting ligt op de grond), prulwoord = 1. src/66-rand-open.js vraagt aan D.havendicht of de weg dicht moet
 (() => {
   const E = D.boekje; if (!E) return;
-  const M = D.motor, { S, ik, wie, w, klank, praat, roep, kijk } = M, W = D.w1rond, H = D.w1hulp, Z = D.VRIJ1_EN.haven, v = () => S.vrij?.v || {}, U = w.uitgang.haven, PLEK = [1512, 896], vrij = () => E.vrij() && S.stap === 'w1vrij';
-  D.havendicht = () => E.aan() && !v().haven;
+  const M = D.motor, { S, ik, wie, w, klank, praat, roep, kijk } = M, W = D.w1rond, H = D.w1hulp, Z = D.VRIJ1_EN.haven, v = () => S.vrij?.v || {}, U = w.uitgang.haven, PLEK = [1512, 896], vrij = () => E.dag1() && S.stap === 'w1vrij';
+  D.havendicht = () => E.dag1() && !v().haven;
 
   // ---- de ketting, in plaats van de slagboom: twee paaltjes met een ketting ertussen, of los op de grond
   const ketting = los => { const c = D.mk(92, 26), g = c.getContext('2d'), v_ = (k, x, y, b, h) => { g.fillStyle = k; g.fillRect(x, y, b, h); };

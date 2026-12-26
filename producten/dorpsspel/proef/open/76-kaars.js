@@ -23,7 +23,7 @@
   const zetlicht = ([x, y], r) => { aan = r > 0; licht.x = x; licht.y = y - 6; licht.r = r; ding.x = Math.round(x) - 3; ding.y = Math.round(y) - 12; ding.voet = y; };
   const zie = () => { S.vrij.licht = 1; const thuis = [ik.x, ik.y - 10]; H.speel({ duur: 15.5, van: thuis, cam: t => t < 13.6 ? H.gauw(thuis, PAD.cam, t / 2.2) : H.gauw(PAD.cam, thuis, (t - 13.6) / 1.9), klaar: () => { aan = 0; roep(ik, K.licht, 5); }, elk: f => { const t = f.t; ik.r = 'boven';
       if (t < 1.2) aan = 0; else if (t < 4) zetlicht(langs(PAD.heen, (t - 1.2) / 2.8), 46); else if (t < 7.2) aan = 0; else if (t < 13) zetlicht(langs(PAD.terug, (t - 7.2) / 5.8), 46 * Math.min(1, (13 - t) / .5)); else aan = 0; } }); };
-  { const oud = D.stap; D.stap = dt => { const uit = oud(dt); if (S.fase !== 'spel' || !E.aan()) { aan = 0; return uit; } wakker(); plein(dt); if (S.stap !== 'w1vavond') { aan = 0; return uit; }
+  { const oud = D.stap; D.stap = dt => { const uit = oud(dt); if (S.fase !== 'spel' || !E.dag1()) { aan = 0; return uit; } wakker(); plein(dt); if (S.stap !== 'w1vavond') { aan = 0; return uit; }
       if (!S.vrij?.licht && !S.zwart && !S.kamer && !D.praatNu() && !H.isfilm() && S.sinds > 1.2) zie(); else if (S.vrij?.licht && !H.isfilm() && !X().lichtweg && !D.praatNu() && Math.hypot(ik.x - PAD.grot[0], ik.y - PAD.grot[1]) < 130) { X().lichtweg = 1; roep(ik, K.lichtweg, 4.5); } return uit; }; }
   Object.assign(E, { bank, zie });
 })();

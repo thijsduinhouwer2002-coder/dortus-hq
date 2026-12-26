@@ -9,7 +9,8 @@ D.OPEN_EN = {
   kaat: { kop: 'About that henhouse...' }, // de knop bij Kate, als je haar betrapt hebt en nog niet zei wie het was
   pauze: { kop: 'Paused', verder: 'Keep playing', knop: 'Pause (P)' },
   weg: { plek: 'A place', meer: 'Somewhere else', knop: 'talk' },
-  hint: 'Hint (H)', waar: 'Where were you when the square got wrecked?',
+  hint: 'Hint (H)', begin: 'Ask about the start of the party', mis: 'Ask about the moment it went wrong',
+  vraag1: { kip: 'Did you see a chicken too?', beeld: 'Did the mayor order something?', laatst: 'Were you on time for the party?', nogiets: 'Did you see anything else?', kaars: 'Whose candle was in the cave?', grot: 'Do you ever play in the cave?', praat: 'What do people say about me?', stem: 'Why aren\'t you the mayor anymore?', schuld: 'Does anybody owe you money?' }, // knoppen op dag 1
   werk: { truus: 'Blacksmith', sjaan: 'Innkeeper', kaat: 'Farmer', bol: 'Baker', prul: 'Mayor', mina: 'Kate\'s daughter', teun: 'Miller', riek: 'Kate\'s mother', joop: 'Fisherman', fenna: 'Ferrywoman', ada: 'Teacher', wim: 'Doctor', dot: 'Shopkeeper', otis: 'Used to be the mayor', ivo: 'Collects scrap', lou: 'Musician', nell: 'Gardener', cora: 'Cheese maker', hank: 'Carries crates', vera: 'Weather watcher' }, // achter de naam in een gesprek en in het dagboek
   // wat Gloop denkt als je om een hint vraagt. VOORLOPIG
   raad: {

@@ -4,14 +4,15 @@
   const E = D.boekje; if (!E) return;
   const M = D.motor, { S, ik, wie, w, P, klank, praat, roep, kijk } = M, W = D.w1rond, V = D.vrij, H = D.w1hulp, N = D.NAMEN_EN, Z = D.VRIJ1_EN, K = D.KAARS1_EN, OK = D.ONTKNOPING.kippen, R = D.RAAR, v = () => S.vrij.v, X = E.X;
   const PAAR = [['kip.kaat', 'kip.feest'], ['voor.prul', 'voor.sjaan'], ['kaat.was', 'kaat.laat'], ['truus.laatst', 'truus.laat'], ['sjaan.vat', 'otis.vat']], tegen = k => PAAR.flatMap(p => p[0] === k ? [p[1]] : p[1] === k ? [p[0]] : []), past = (a, b) => a.find(k => tegen(k).some(q => b.includes(q)));
-  const avond = () => S.stap === 'w1vavond', genoeg = id => !avond() && !/^(kaat|prul)$/.test(id) && (v().mis?.[id] || 0) > 1 && v().misop?.[id] === E.ontwikkeling(id); /* hoorde of deed je sindsdien iets nieuws, dan mag het weer */
+  const NOOIT = /^(kaat|prul|teun|ivo)$/ /* bij hen kun je altijd nog met iets goeds komen */, genoegzin = id => /^w1/.test(S.stap) && Z.genoeg[id] || D.DAG23_EN.genoeg[id] || D.DAG23_EN.genoeg.ander;
+  const avond = () => S.stap === 'w1vavond', genoeg = id => !avond() && !NOOIT.test(id) && (v().mis?.[id] || 0) > 1 && v().misop?.[id] === E.ontwikkeling(id); /* hoorde of deed je sindsdien iets nieuws, dan mag het weer */
 
   // ---- midden in een gesprek iets anders laten zeggen, en daarna door waar je was. Stond er een vraag op het scherm, dan komt die terug
   const tussen = l => { const g = D.praatNu(); if (!g) return; const [id, , keus] = g.regels[g.i], rest = g.bladen.slice(g.blad + 1).join(' '), staart = rest ? [[id, rest, keus]] : g.keus ? [[id, g.tekst, g.keus]] : []; g.regels.splice(g.i + 1, 0, ...l, ...staart); door(g); };
   const afbreken = (l, dan) => { const g = D.praatNu(), oud = g.klaar; g.regels.splice(g.i + 1, Infinity, ...l); g.klaar = () => { oud?.(); if (!D.praatNu()) dan?.(); }; door(g); };
   const door = g => { g.blad = g.bladen.length - 1; g.keus = null; g.n = 999; g.slot = 0; D.doeE(); };
 
-  const antwoord = (z, b) => { const id = z.w, q = v(), tags = E.kenmerken(id, z.heel), roept = Z.gloop.roep; q.riep = 1; const k = past(tags, b.k || []);
+  const antwoord = (z, b) => { const id = z.w, q = v(), tags = E.kenmerken(id, z.heel), roept = Z.gloop.roep; q.riep = 1; if (D.vraag23?.aan() && D.vraag23.antwoord(z, b, tags, tussen, afbreken)) return; const k = past(tags, b.k || []);
     if (S.stap === 'w1kring' && id === 'kaat' && k) return tussen([roept, ...D.GESPREK.vrijer1.kaatnogniet]);
     if (k) { klank.feit?.(); D.speur.nu(); }
     if (k === 'kip.kaat') { const A = OK.aanwijzing[b.w]; q.paar = 1; V.weet('kippen', b.w); D.speur.nu().raar.kip ||= ++D.speur.nu().t; minakomt(); return afbreken([roept, ['gloop', A.zeg], Z.goedpaar.stil, ['kaat', A.goed], ...Z.goedpaar.na], () => wieware(Z.wie.vraag)); }
@@ -25,10 +26,10 @@
     const zei = Object.keys(X().zei?.[id] || {}); if (Z.netniet[id] && past(zei, b.k || [])) return tussen([roept, [id, Z.netniet[id]]]);
     if (id === 'kaat' && bron(b) && OK.aanwijzing[bron(b)].fout) return tussen([roept, [id, OK.aanwijzing[bron(b)].fout]]);
     if (!Z.klopt[id]) { const n = q.misander = (q.misander || 0) + 1; return tussen([roept, [id, Z.klopt.ander[(n - 1) % 2]]]); }
-    if ((q.mis?.[id] || 0) > 1 && !/^(kaat|prul)$/.test(id)) q.mis[id] = 0; const n = (q.mis ||= {})[id] = (q.mis[id] || 0) + 1; (q.misop ||= {})[id] = E.ontwikkeling(id); klank.fout?.(); tussen([roept, [id, n < 3 ? Z.klopt[id][n - 1] : Z.genoeg[id]], ...(n === 2 && !/^(kaat|prul)$/.test(id) ? [[id, Z.genoeg[id]]] : [])]); };
+    if ((q.mis?.[id] || 0) > 1 && !NOOIT.test(id)) q.mis[id] = 0; const n = (q.mis ||= {})[id] = (q.mis[id] || 0) + 1; (q.misop ||= {})[id] = E.ontwikkeling(id); klank.fout?.(); tussen([roept, [id, n < 3 ? Z.klopt[id][n - 1] : genoegzin(id)], ...(n === 2 && !NOOIT.test(id) ? [[id, genoegzin(id)]] : [])]); };
   // wat er tegen Kate past, en bij welk van haar antwoorden het hoort
   const bron = b => (b.k || []).includes('hok') ? 'hok' : (b.k || []).includes('wie') ? b.w : (b.k || []).includes('kaars') ? 'kaars' : /huge back/.test(b.t) ? 'rug' : '', bewijst = b => /^(hok|sjaan|truus)$/.test(bron(b));
-  E.roep = () => { const z = E.nu(); if (!z || z.w === 'gloop' || E.toont() || !E.vrij()) return; if (!E.bladen().length) { klank.kies?.(); M.meld(Z.gloop.leeg, 3); return; } if (genoeg(z.w)) return tussen([[z.w, Z.genoeg[z.w]]]); E.laatzien(z.w, D.praatNu().tekst, b => { if (b) toonkaart(b, () => antwoord(z, b)); }); };
+  E.roep = () => { const z = E.nu(); if (!z || z.w === 'gloop' || E.toont() || !E.vrij()) return; if (!E.bladen().length) { klank.kies?.(); M.meld(Z.gloop.leeg, 3); return; } if (genoeg(z.w)) return tussen([[z.w, genoegzin(z.w)]]); E.laatzien(z.w, D.praatNu().tekst, b => { if (b) toonkaart(b, () => antwoord(z, b)); }); };
   // het briefje komt groot in beeld
   const kaart = document.createElement('div'); kaart.id = 'bewijskaart'; kaart.hidden = true; document.getElementById('praat').before(kaart); let kaartT = 0;
   const toonkaart = (b, dan) => { const t = document.createElement('span'); t.textContent = b.p ? b.t : `"${b.t}"`; kaart.replaceChildren(E.plaat(b), t); kaart.hidden = false; kaartT = 4.5; dan(); };

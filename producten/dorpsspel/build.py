@@ -7,7 +7,9 @@ if proef:   # de gratis proef: alleen dag 1 en 2, in het Engels. De latere dagen
     for naam in (hier / "proef/WEGLATEN.txt").read_text().split(): del delen[naam]
     delen.update({p.name: p for p in (hier / "proef").glob("*.js") if hoed or p.name != "66-pet.js"})
     if vrijer: delen.update({p.name: p for p in (hier / "proef/vrijer").glob("*.js")})   # versie C: de vrijere dag 1, met de pet waar je zelf voor gaat zitten
-    if opendag: delen.update({p.name: p for p in (hier / "proef/open").glob("*.js")})   # versie D (altijd samen met vrijer): dag 1 helemaal vrij, met het boekje per persoon
+    if opendag:   # versie D (altijd samen met vrijer): dag 1 tot en met 3 helemaal vrij, met het dagboek
+        delen.update({n: hier / "src" / n for n in ("39-werkdagen9-en.js", "48-v3-beeld.js", "48-v3-dag.js")})   # dag 3 zit alleen hier in de proef
+        delen.update({p.name: p for p in (hier / "proef/open").glob("*.js")})
 code = "\n".join(delen[n].read_text(encoding="utf-8") for n in sorted(delen))
 if proef:
     def ruil(oud, nieuw):
@@ -21,12 +23,16 @@ if proef:
 # Jersey 10 en 15, vrij te gebruiken (lettertype/OFL.txt)
 letters = "".join("@font-face{font-family:J%d;src:url(data:font/woff2;base64,%s)}" % (n, base64.b64encode((hier / f"lettertype/Jersey{n}-Regular.woff2").read_bytes()).decode()) for n in (10, 15))
 html = (hier / "src/index.html").read_text(encoding="utf-8").replace('lang="nl"', 'lang="en"' if proef else 'lang="nl"').replace("/*LETTERS*/", letters).replace("/*CODE*/", code)
-for a in [a for a in sys.argv if a.startswith("intro")]: html = html.replace("D.SCENES = {};", f"D.ALLEENINTRO = 1; D.INTROVAN = {a[6:] or 0}; D.SCENES = {{}};", 1); sys.argv.remove(a)   # alleen de intro, daarna weer het beginscherm. intro=5: begin bij scene 5 (tellen vanaf 0)
-if "dag2" in sys.argv: html = html.replace("D.SCENES = {};", "D.PROEFDAG2 = 1; D.SCENES = {};", 1); sys.argv.remove("dag2")   # proefversie met een knop "Start at day 2" op het beginscherm
-if "dag3" in sys.argv: html = html.replace("D.SCENES = {};", "D.PROEFDAG3 = 1; D.SCENES = {};", 1); sys.argv.remove("dag3")   # hetzelfde voor dag 3
+def vooraf(zet):   # iets klaarzetten voor het spel begint. In de proef staan er geen spaties meer om de =
+    uit, n = re.subn(r"D\.SCENES ?= ?\{\};", lambda m: zet + ";" + m.group(0), html, count=1)
+    assert n == 1, "D.SCENES niet gevonden"
+    return uit
+for a in [a for a in sys.argv if a.startswith("intro")]: html = vooraf(f"D.ALLEENINTRO = 1; D.INTROVAN = {a[6:] or 0}"); sys.argv.remove(a)   # alleen de intro, daarna weer het beginscherm. intro=5: begin bij scene 5 (tellen vanaf 0)
+if "dag2" in sys.argv: html = vooraf("D.PROEFDAG2 = 1"); sys.argv.remove("dag2")   # proefversie met een knop "Start at day 2" op het beginscherm
+if "dag3" in sys.argv: html = vooraf("D.PROEFDAG3 = 1"); sys.argv.remove("dag3")   # hetzelfde voor dag 3
 for d in ["19", "18", "17", "16", "15", "14", "13", "12", "11", "10", *"456789"]:
-    if f"dag{d}" in sys.argv: html = html.replace("D.SCENES = {};", f"D.PROEFDAG{d} = 1; D.SCENES = {{}};", 1); sys.argv.remove(f"dag{d}")   # en voor de dagen erna
-for a in [a for a in sys.argv if a.startswith("tot")]: html = html.replace("D.SCENES = {};", f"D.TOT = {int(a[3:])}; D.SCENES = {{}};", 1); sys.argv.remove(a)   # tot18: na die dag stopt het spel met de slotkaart, ook als de volgende dag half af al in de code zit
+    if f"dag{d}" in sys.argv: html = vooraf(f"D.PROEFDAG{d} = 1"); sys.argv.remove(f"dag{d}")   # en voor de dagen erna
+for a in [a for a in sys.argv if a.startswith("tot")]: html = vooraf(f"D.TOT = {int(a[3:])}"); sys.argv.remove(a)   # tot18: na die dag stopt het spel met de slotkaart, ook als de volgende dag half af al in de code zit
 if len(sys.argv) > 2: html = html.replace("|| bewaard || 'en'", f"|| bewaard || '{sys.argv[2]}'")
 pathlib.Path(sys.argv[1]).write_text(html, encoding="utf-8")
 print("klaar", len(html))
