@@ -38,3 +38,4 @@ Pijlen in versie C (`proef/vrijer/69-geduld.js`, test `test/geduld.js`): op dag 
 Test: `node test/dagboek.js uit.html [verhaal niets mina minaweg slapen mis klus paren typen]`. Dag 2 leest `S.vrij.licht`.
 78-haven.js: ketting en Hank, open zodra iemand voor je instaat (proef `haven`); `D.havendicht` wordt gelezen door src/66-rand-open.js.
 Nog niet: de briefjes zijn vanaf dag 2 niet meer te zien (dag 2 heeft nog het oude boekje).
+90-leerslijm.js: de stijl "leer en slijm" (keuze Thijs 26 dec) voor alle vakken in versie D. Elk vak krijgt een plaatje op eigen maat als border-image, er komt niets bij in het vak. Nieuw vak: class `perk` (papier in leer) of `hout` (leer), of een regel in `WIE`. Het losse 67-kaders.js van de tekenaar is niet gebruikt: dat maakt de namen op de kaart onleesbaar. De stijl zit nog niet in versie C of het volle spel.

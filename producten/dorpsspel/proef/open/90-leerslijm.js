@@ -1,0 +1,101 @@
+// De stijl "leer en slijm" (door Thijs gekozen): tekstbalk, bord, knoppen, dagboek, kaart en alle andere vakken van paars leer met stiksel, zacht papier en het slijm van Gloop.
+// De vormen komen uit de tekening in stijl-kaders/vormen.js. Elk vak krijgt een eigen plaatje op zijn eigen maat, dus korte en lange tekst rekken vanzelf mee en er wordt geen pixel uitgerekt.
+// Het plaatje hangt als rand (border-image) om het vak. In het vak zelf komt niets bij, dus de rest van het spel merkt er niets van.
+(() => {
+  const el = document.getElementById('v'), mk = D.mk;
+  const cijfers = {}, hx = k => cijfers[k] ||= [1, 3, 5].map(i => parseInt(k.slice(i, i + 2), 16));
+  const H = (x, y, s = 0) => { let n = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(s | 0, 1442695041) | 0; n = Math.imul(n ^ n >>> 13, 1274126177); return ((n ^ n >>> 16) >>> 0) / 4294967296; };
+  const N = (x, y, s = 0) => { const a = Math.floor(x), b = Math.floor(y), f = t => t * t * (3 - 2 * t), u = f(x - a), v = f(y - b), m = (p, q, t) => p + (q - p) * t; return m(m(H(a, b, s), H(a + 1, b, s), u), m(H(a, b + 1, s), H(a + 1, b + 1, s), u), v); };
+  const rr = (x, y, x0, y0, w, h, r) => { const dx = Math.abs(x + .5 - x0 - w / 2) - w / 2 + r, dy = Math.abs(y + .5 - y0 - h / 2) - h / 2 + r; return -(Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) + Math.min(Math.max(dx, dy), 0) - r); };   // positief is binnen
+  const OUT = '#24101f', PAPIER = ['#a87a52', '#cfa56c', '#e6c78c', '#f3dda9', '#faebc4', '#fff7e0'], LEER = ['#3b1b30', '#562639', '#743646', '#914c50', '#b26a5c', '#d49174'], SLIJM = ['#6b1f56', '#a83078', '#d9489a', '#f470b4', '#ffa4d0', '#ffe4f0'];
+  const verf = (g, x0, y0, w, h, f) => { x0 |= 0; y0 |= 0; const im = g.getImageData(x0, y0, w, h), d = im.data; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const k = f(x + x0, y + y0); if (!k) continue; const i = (y * w + x) * 4; if (Array.isArray(k)) { const [c, a] = k, q = hx(c), b = d[i + 3] / 255, o = a + b * (1 - a); for (let j = 0; j < 3; j++) d[i + j] = (q[j] * a + d[i + j] * b * (1 - a)) / o; d[i + 3] = o * 255; } else { const q = hx(k); d[i] = q[0]; d[i + 1] = q[1]; d[i + 2] = q[2]; d[i + 3] = 255; } } g.putImageData(im, x0, y0); };
+  const schaduw = (g, x, y, w, h, F, dy = 4) => verf(g, x - 4, y - 4, w + 8, h + 12, (a, b) => F(a, b - dy) > 0 ? ['#1a0a1c', .38] : null);
+  // een blok met een bolle rand: licht komt van linksboven, diepte in hele pixels
+  const blok = (g, x, y, w, h, F, stof, rand = 2) => verf(g, x - 5, y - 5, w + 10, h + 10, (a, b) => { const d = F(a, b); if (d <= 0) return null; if (d > 7) return stof(a, b, d, 0); /* midden in het vak is geen rand te zien, dat scheelt veel rekenen */ const n = F(a, b - 1), l = F(a - 1, b), z = F(a, b + 1), r = F(a + 1, b); if (n <= 0 || l <= 0 || z <= 0 || r <= 0) return OUT; const licht = d <= rand + 1 ? ((z - n) + (r - l) * .7 > .35 ? 1 : (z - n) + (r - l) * .7 < -.35 ? -1 : 0) : 0; return stof(a, b, d, licht); });
+  const papier = (seed, warm = 9) => (x, y, d, licht) => { if (d <= 2) return PAPIER[licht < 0 ? 0 : 1]; const s = N(x / 26, y / 18, seed), v = N(x / 5, y / 2, seed + 1); const r = d + s * 7; if (r < warm * .55) return PAPIER[2]; if (r < warm + 1) return PAPIER[(x + y) & 1 && r > warm ? 4 : 3]; return v > .86 ? PAPIER[5] : v < .1 ? PAPIER[3] : PAPIER[4]; };
+  const leer = seed => (x, y, d, licht) => { const n = N(x / 2, y / 2, seed); let k = 2 + licht + (licht ? 0 : n > .86 ? 1 : n < .13 ? -1 : 0); return LEER[Math.max(0, Math.min(5, k))]; };
+  const golf = (x, y, w, h, r, seed, amp = 2) => (a, b) => rr(a, b, x, y, w, h, r) - Math.round(N(a / 22, b / 22, seed) * amp);
+  const steek = (g, x, y, w, h, r, k = '#f0c890', don = '#2f1428') => verf(g, x - 1, y - 1, w + 2, h + 2, (a, b) => { const l = rr(a, b, x, y, w, h, r), aan = Math.abs(a - x - w / 2) / w > Math.abs(b - y - h / 2) / h ? b : a; if (l > 0 && l <= 1 && aan % 6 < 4) return k; if (l > 1 && l <= 2 && aan % 6 < 4) return don; return null; });
+  // slijm dat over een rand hangt. van x tot x + w, top op y. Elke druppel hangt anders ver
+  const slijm = (g, x, y, w, seed, lang = 14, dik = 5) => { const top = a => y - 2 - N(a / 16, 1, seed) * 3, onder = a => { let m = y + dik + N(a / 9, 5, seed) * 3; for (let i = -1; i <= w / 15 + 1; i++) { const c0 = i * 15 + H(i, 1, seed) * 10, c = x + c0, r = 2.6 + H(i, 2, seed) * 2, l = H(i, 3, seed) > .38 ? H(i, 4, seed) * lang : 0, q = Math.abs(a + .5 - c); if (l && c0 > 9 && c0 < w - 9 && q < r + 2) m = Math.max(m, q < r ? y + dik + l + Math.sqrt(r * r - q * q) : y + dik + 3); } return m; };
+    const F = (a, b) => { const e = Math.min(a + .5 - x, x + w - a - .5), s = e < 8 ? (8 - e) * .8 : 0; return Math.min(b + 1 - top(a) - s, onder(a) - s - b, e); };
+    verf(g, x, y - 7, w, lang + dik + 18, (a, b) => { const d = F(a, b); if (d <= 0) return F(a, b - 2) > 0 && b > y + 3 ? ['#24101f', .28] : null; if (d <= 1) return SLIJM[0]; const o = onder(a) - b, t = b - top(a); if (t < 3.2 && t > 1.6 && N(a / 7, 3, seed) > .35) return SLIJM[5]; if (t < 4.4) return SLIJM[4]; if (o < 3) return SLIJM[1]; if (F(a - 2, b) <= 1.4 && t > 5) return SLIJM[4]; return SLIJM[F(a + 2, b) <= 1 ? 1 : N(a / 6, b / 6, seed) > .72 ? 3 : 2]; }); };
+  const spat = (g, x, y, r, seed = 1) => { const F = (a, b) => { const p = Math.atan2(b + .5 - y, a + .5 - x); return r * (.8 + .32 * N(p * 1.6 + 9, 2, seed)) - Math.hypot(a + .5 - x, (b + .5 - y) * 1.25); }; verf(g, x - r - 3 | 0, y - r - 3 | 0, 2 * r + 7 | 0, 2 * r + 7 | 0, (a, b) => { const d = F(a, b); return d <= 0 ? null : d <= 1 ? SLIJM[1] : a < x - r * .1 && b < y - r * .15 && d > 1.6 ? SLIJM[5] : b > y + r * .3 ? SLIJM[2] : SLIJM[3]; }); };
+  const vlek = (g, x, y, r) => verf(g, x - r - 2, y - r - 2, 2 * r + 4, 2 * r + 4, (a, b) => { const q = Math.hypot(a - x, b - y) + N(a / 5, b / 5, 8) * 2; return q < r && q > r - 1.8 && N(a / 6, b / 6, 3) > .3 ? ['#b07a48', .5] : q < r - 2 ? ['#d8a868', .14] : null; });
+
+  // ---- de vakken. Alles telt in vensterpixels; (x, y) is de hoek van het vak zelf, slijm en schaduw steken erbuiten
+  const ringvorm = (cx, cy) => (a, b, e = 0) => { const p = Math.atan2(b + .5 - cy, a + .5 - cx); return 29.5 + e + Math.sin(p * 3 + 1) + Math.sin(p * 5) * .8 - Math.hypot(a + .5 - cx, b + .5 - cy); };
+  const ring = (g, cx, cy) => { const bol = ringvorm(cx, cy); verf(g, cx - 38 | 0, cy - 38 | 0, 77, 77, (a, b) => { const d = bol(a, b, 5); if (d <= 0) return null; if (d <= 1) return OUT; if (bol(a, b) > 0) return bol(a, b) <= 1 ? OUT : N(a / 12, b / 5, 4) > .62 ? '#f8dcae' : '#efc68c'; const z = (a - cx) + (b - cy); return z < -24 ? SLIJM[5] : z < -4 ? SLIJM[3] : z > 26 ? SLIJM[1] : SLIJM[2]; }); };
+  const lap = (g, x, y, w, h, r, seed) => { const F = (a, b) => rr(a, b, x, y, w, h, r); schaduw(g, x, y, w, h, F); blok(g, x, y, w, h, F, leer(seed), 2); steek(g, x + 3, y + 3, w - 6, h - 6, r - 3); };
+  const P = 74, VAK = {
+    // het gesprek: links het gezicht in een ring, rechts het papier. Praat Gloop, dan is het andersom
+    praat: (g, x, y, w, h, kant) => { lap(g, x, y, w, h, 20, 4); const px = kant ? x + 9 : x + P, pw = w - P - 9; blok(g, px, y + 8, pw, h - 16, golf(px, y + 8, pw, h - 16, 13, 6, 1.6), papier(16, 6)); ring(g, kant ? x + w - 37 : x + 37, y + 39);
+      const sw = Math.min(128, (w - P) * .42 | 0), sx = kant ? x + 20 : x + w - sw - 20; slijm(g, sx, y, sw, 5, 9, 3); spat(g, kant ? sx + sw + 12 : sx - 12, y + 3, 4, 3); spat(g, kant ? x + w - P - 6 : x + P + 6, y + h - 5, 5, 7); },
+    bord: (g, x, y, w, h) => { const s = Math.min(62, w * .5) | 0; lap(g, x, y, w, h, 13, 14); slijm(g, x + w - s - 8, y, s, 9, 3, 1); spat(g, x + 9, y + h - 3, 4, 2); },
+    leer: (g, x, y, w, h) => lap(g, x, y, w, h, Math.min(13, h / 2), 14),
+    // een groot vel papier in een leren rand
+    vel: (g, x, y, w, h) => { lap(g, x - 4, y - 4, w + 8, h + 8, 20, 24); blok(g, x + 4, y + 4, w - 8, h - 8, golf(x + 4, y + 4, w - 8, h - 8, 13, 6, 1.6), papier(16, 6)); const s = Math.min(118, w * .4) | 0; slijm(g, x + w - s - 14, y - 3, s, 21, 10, 3); spat(g, x + 16, y + h + 1, 5, 7); },
+    strook: (g, x, y, w, h) => { const F = golf(x, y, w, h, Math.min(8, h / 2), 5, 1.4); schaduw(g, x, y, w, h, F, 2); blok(g, x, y, w, h, F, papier(16, 3), 2); },
+    knop: (g, x, y, w, h) => { const F = (a, b) => rr(a, b, x - 1, y - 1, w + 2, h + 2, 10) - N(a / 13, b / 9, 3) * 2.4; schaduw(g, x, y, w, h, F, 2); blok(g, x, y, w, h, F, (a, b, d, l) => b > y + h - 4 && d > 1 ? LEER[1] : leer(3)(a, b, d, l) === LEER[2] ? LEER[b < y + h * .45 ? 4 : 3] : leer(3)(a, b, d, l)); },
+    knopkies: (g, x, y, w, h) => slijmknop(g, x, y, w, h, true),
+    ring: (g, x, y, w, h) => ring(g, x + w / 2, y + h / 2),
+    kaartje: (g, x, y, w, h) => briefje(g, x, y, w, h, 5),
+    kaartjenu: (g, x, y, w, h) => { const F = golf(x - 3, y - 3, w + 6, h + 6, 12, 5, 2); blok(g, x - 3, y - 3, w + 6, h + 6, F, (a, b, d, l) => SLIJM[l > 0 ? 4 : l < 0 ? 2 : 3]); briefje(g, x, y, w, h, 5); },
+    boek: (g, x, y, w, h) => boek(g, x + 10, y + 10, w - 20, h - 20),
+    // de rand om de grote kaart. Het midden blijft open
+    lijst: (g, x, y, w, h) => { lap(g, x - 8, y - 8, w + 16, h + 16, 14, 24); g.clearRect(x, y, w, h); slijm(g, x + w - 150, y - 6, 130, 21, 10, 4); spat(g, x + 40, y + h + 4, 5, 6); }
+  };
+  const slijmknop = (g, x, y, w, h, kies) => { const F = (a, b) => { const p = N(a / 13, b / 9, x) * 2.4; return rr(a, b, x - 1, y - 1, w + 2, h + 2, 10) - p; }; schaduw(g, x, y, w, h, F, 2); verf(g, x - 3, y - 3, w + 6, h + 6, (a, b) => { const d = F(a, b); if (d <= 0) return null; if (d <= 1) return SLIJM[0]; const K = kies ? ['#d9489a', '#ff9cca', '#ffc4e0', '#ffffff'] : ['#8a2466', '#b83684', '#cc4494', '#ffb4d8']; if (b < y + 5 && b > y + 1 && d > 2 && d < 4.2 && a < x + w * .72) return K[3]; return F(a, b + 3) <= 1 ? K[0] : b < y + h * .45 ? K[2] : K[1]; }); if (w > 60) verf(g, x + w - 15, y + h - 4, 9, 13, (a, b) => { const u = Math.abs(a - x - w + 11), l = u < 2.2 ? 7 - u : 0; return b - y - h + 4 < l ? u > 1.4 || b - y - h + 5 > l - 1 ? SLIJM[0] : a < x + w - 11 ? SLIJM[4] : SLIJM[2] : null; }); };
+  const boek = (g, x, y, w, h) => { const m = x + w / 2 | 0, F = (a, b) => rr(a, b, x - 9, y - 9, w + 18, h + 18, 22) - Math.max(0, 4 - Math.abs(a - m) * .35); schaduw(g, x - 6, y - 6, w + 12, h + 12, F, 6);
+      // linten hangen onder de kaft uit
+      for (const [dx, l, a1, a2, a3] of [[-34, 24, '#3f8f86', '#6cc0a8', '#25585c'], [-22, 16, '#d8a03c', '#ffd873', '#8f5a2c']]) verf(g, m + dx, y + h, 9, l + 8, (a, b) => { const i = a - m - dx, z = b - y - h - 8, uit = z > l - 8 + Math.abs(i - 4) * 1.2 - 2; return uit ? null : i === 0 || i === 8 ? OUT : i < 3 ? a2 : i > 5 ? a3 : a1; });
+      blok(g, x - 9, y - 9, w + 18, h + 18, F, leer(24), 3); steek(g, x - 5, y - 5, w + 10, h + 10, 18);
+      for (const [a, b, sx, sy] of [[x - 9, y - 9, 1, 1], [x - 9, y + h + 8, 1, -1], [x + w + 8, y + h + 8, -1, -1]]) verf(g, sx > 0 ? a : a - 26, sy > 0 ? b : b - 26, 27, 27, (p, q) => { const i = (p - a) * sx, j = (q - b) * sy, d = F(p, q), s = 25 - i - j + Math.sin((i - j) / 3) * 1.6; if (d <= 1 || s <= 0) return null; return s <= 1 ? OUT : i > 5 && i < 9 && j > 5 && j < 9 ? '#8f5a2c' : s <= 2.4 ? '#a06a30' : d < 3 ? '#ffe08a' : (i + j) % 7 === 0 ? '#ffd873' : '#d8a03c'; });
+      for (let i = 3; i >= 0; i--) for (const s of [0, 1]) { const X = s ? m : x - i * 1.5 | 0, W = s ? m - x + (i * 1.5 | 0) : m - x + (i * 1.5 | 0), G = (a, b) => { const u = s ? (a - m) / W : (m - a) / W, bol = Math.sin(Math.min(1, u * 2.4) * Math.PI / 2) * 4; return Math.min(rr(a, b, s ? m - 14 : X, y + 5 - bol + i, W + 14, h - 9 + bol, 16), s ? a - m + 2 : m - a + 2) - N(a / 18, b / 18, i + s) * .9; }; const T = papier(30 + i, i ? 40 : 8), dik = i ? (a, b) => a > X + 12 && a < X + W - 12 && b > y + 16 && b < y + h - 16 ? 9 : G(a, b) : G; /* van de onderste bladen zie je alleen de rand */ blok(g, X, y, W, h + 4, dik, i ? (a, b, d, l) => d > 8 ? null : T(a, b, d, l) : T); }
+      verf(g, m - 22, y - 2, 45, h + 6, (a, b) => { const q = Math.abs(a - m); if (b < y + 5 || b > y + h - 6) return null; return q < 1 ? '#7e4c46' : q < 4 ? ['#9a6248', .55] : q < 10 ? ['#b88a58', .32] : q < 18 && (a + b) % 2 ? ['#c89a62', .24] : null; });
+      vlek(g, x + w - 60, y + h - 44, 17); slijm(g, x + w - 128, y - 7, 118, 21, 20, 6); spat(g, x + w - 26, y + h - 24, 6, 4); spat(g, x + w - 15, y + h - 36, 3, 5); spat(g, m + 26, y + h - 2, 5, 6); };
+  const briefje = (g, x, y, w, h, s) => { const F = golf(x, y, w, h, 9, s, 2); blok(g, x + 1, y + 2, w, h, (a, b) => F(a - 1, b - 2), () => '#c99a62'); blok(g, x, y, w, h, F, (a, b, d) => d <= 2 ? '#e8cfa4' : N(a / 5, b / 2, s) > .85 ? '#fffef6' : '#fff9e8'); spat(g, x + w - 9, y + 3, 5, s); };
+
+  // ---- plaatjes maken en onthouden. RUIM = wat er buiten het vak mag steken
+  const RUIM = { praat: 14, bord: 12, leer: 8, vel: 18, strook: 8, knop: 12, knopkies: 12, kaartje: 8, kaartjenu: 10, ring: 6, boek: 30, lijst: 24 }, klaar = new Map();
+  const plaatje = (soort, w, h, kant = 0) => { const k = [soort, w, h, kant].join(); if (klaar.has(k)) return klaar.get(k); const r = RUIM[soort], c = mk(w + 2 * r, h + 2 * r); VAK[soort](c.getContext('2d', { willReadFrequently: true }), r, r, w, h, kant); const url = c.toDataURL(); if (klaar.size > 400) klaar.delete(klaar.keys().next().value); klaar.set(k, url); return url; };
+
+  // ---- welk vak krijgt wat. De eerste regel die past telt
+  const WIE = [['#praat', 'praat'], ['#doel', 'bord'], ['#begin button.groot', 'knopkies'], ['.hout', 'leer'], ['#tip,#meld,#filmdoe,.dagboek .voet,#plattegrond .hint,#uitkijk .hint', 'leer'], ['.ballon,#hoofd,.naam', 'strook'], ['.perk', 'vel'], ['.dagboek .kaft', 'boek'], ['.dagboek .briefje.nu,.dagboek .claim,#bewijskaart', 'kaartjenu'], ['.dagboek .briefje,.vliegbrief,#raar .kaartje', 'kaartje'], ['.dagboek .wiezei', 'ring'], ['#plattegrond>div', 'lijst'], ['button:not(.vak):not(.kleinknop):not(.om):not(.zintoets button)', 'knop']];
+  const ALLES = WIE.map(w => w[0]).join(), soort = e => e.matches('#boek.dagboek') ? null : WIE.find(w => e.matches(w[0]))?.[1];
+  const kleed = e => { const s = soort(e); if (!s) { if (e._huid) { e._huid = ''; e.style.borderImage = ''; } return; }
+    const p = parseFloat(getComputedStyle(e).getPropertyValue('--p')) || 2, bw = e.offsetWidth, bh = e.offsetHeight; if (!bw || !bh) return;
+    const w = Math.ceil(bw / p - .05), h = Math.ceil(bh / p - .05), kant = s === 'praat' && e.classList.contains('ikzelf') ? 1 : 0, sleutel = [s, w, h, p, kant].join(); if (e._huid === sleutel) return; e._huid = sleutel;
+    const r = RUIM[s] * p, rx = r + w * p - bw, ry = r + h * p - bh, z = e.style, u0 = plaatje(s, w, h, kant), u1 = s === 'knop' && plaatje('knopkies', w, h);
+    const hang = () => { if (e._huid !== sleutel) return; z.setProperty('--h0', `url(${u0})`); if (u1) z.setProperty('--h1', `url(${u1})`); z.borderImage = `var(--h0) 1 fill / ${p}px / ${r}px ${rx}px ${ry}px ${r}px stretch`; };
+    // hangt er al iets, dan pas wisselen als het nieuwe plaatje klaar is: anders is het vak een beeldje lang leeg
+    if (!z.borderImage || geladen.has(u0)) hang(); else { const q = new Image(); q.src = u0; q.decode().then(() => { if (geladen.size > 400) geladen.clear(); geladen.set(u0, q); hang(); }, hang); } }, geladen = new Map();
+  const oog = new ResizeObserver(l => { for (const q of l) kleed(q.target); }), gezien = new WeakSet();
+  const volg = e => { if (!gezien.has(e)) { gezien.add(e); oog.observe(e, { box: 'border-box' }); } kleed(e); };
+  const zoek = n => { if (n.nodeType !== 1) return; if (n.matches(ALLES)) volg(n); n.querySelectorAll(ALLES).forEach(volg); };
+  new MutationObserver(l => { for (const m of l) if (m.type === 'attributes') { if (m.target.matches(ALLES) || m.target._huid) volg(m.target); } else m.addedNodes.forEach(zoek); }).observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+
+  // ---- de kleine vaste dingen: de vakjes onderin en het puntje van een tekstballon
+  const klein = (naam, w, h, f) => { const c = mk(w, h); f(c.getContext('2d')); el.style.setProperty(naam, `url(${c.toDataURL()})`); };
+  const vakje = stof => g => blok(g, 0, 0, 20, 20, (a, b) => { const F = rr(a, b, 0, 0, 20, 20, 5); return F; }, (a, b, d, l) => d > 3.4 ? '#2f1630' : d > 2.6 ? OUT : stof[l > 0 ? 4 : l < 0 ? 1 : 3], 2);
+  klein('--f-vak', 20, 20, vakje(LEER)); klein('--f-goud', 20, 20, vakje(SLIJM));
+  const punt = om => g => verf(g, 0, 0, 13, 8, (a, b) => { const j = om ? 7 - b : b, d = 6 - j - Math.abs(a - 6); return d < 0 ? null : d < 1 ? OUT : PAPIER[4]; });
+  klein('--puntonder', 13, 8, punt(0)); klein('--puntboven', 13, 8, punt(1));
+  { const c = mk(52, 52), F = ringvorm(26, 26); verf(c.getContext('2d'), 0, 0, 52, 52, (a, b) => F(a, b) <= 1 ? null : OUT); el.style.setProperty('--rond', `url(${c.toDataURL()})`); }
+
+  const stijl = document.createElement('style'); stijl.textContent = `
+#praat.perk{width:min(calc(var(--p)*456),94%);border:0 solid transparent;padding:calc(var(--p)*13) calc(var(--p)*22) calc(var(--p)*14) calc(var(--p)*11);gap:calc(var(--p)*24);min-height:calc(var(--p)*88);color:#46203a}#praat.perk.ikzelf{padding:calc(var(--p)*13) calc(var(--p)*11) calc(var(--p)*14) calc(var(--p)*22)}
+#praat.perk>canvas{border:0;background:none;-webkit-mask:var(--rond) 0 0/100% 100%;mask:var(--rond) 0 0/100% 100%;mask-mode:alpha}#praat b,h2,.vraag{color:#a82c70}
+.hout{color:#fff0d8;text-shadow:0 var(--p) 0 #2c1226}#doeltip{color:#ffc0dc}#doel{padding:calc(var(--p)*2) calc(var(--p)*9) calc(var(--p)*4)}#klok{padding:0 calc(var(--p)*6) var(--p)}
+button{color:#fff0d8;text-shadow:0 var(--p) 0 #2c1226;padding:0 calc(var(--p)*8) calc(var(--p)*2)}button:not(.vak):is(:hover,:focus-visible,.nu,.wijs){border-image-source:var(--h1)!important;color:#5a1448!important;text-shadow:none!important}#begin button.groot{border-image-source:var(--h0)!important;color:#5a1448!important;text-shadow:none!important}.zintoets button,.kleinknop{border-image:none!important;padding:0}
+.ballon{border-width:calc(var(--p)*4);padding:var(--p) calc(var(--p)*4) calc(var(--p)*2);color:#46203a}.ballon[data-naam]:not([data-naam=""])::before{color:#a82c70}.ballon[data-staart=onder]::after,.ballon[data-staart=boven]::after{border:0!important;width:calc(var(--p)*13);height:calc(var(--p)*8);margin-left:calc(var(--p)*-6);background:var(--puntonder) 0 0/100% 100%;image-rendering:pixelated}.ballon[data-staart=onder]::after{top:calc(100% + var(--p)*2)}.ballon[data-staart=boven]::after{bottom:calc(100% + var(--p)*2);background-image:var(--puntboven)}
+#tip,#meld,#filmdoe{background:none;border:calc(var(--u)*3) solid transparent;padding:0 calc(var(--u)*6) calc(var(--u)*2)}#plattegrond .hint,#uitkijk .hint{background:none;border:calc(var(--p)*3) solid transparent}
+.dagboek .kaft{filter:none;margin:0 calc(var(--p)*4);border:0 solid transparent}.dagboek .papier{background:none!important;clip-path:none!important;border:0;padding:calc(var(--p)*13) calc(var(--p)*12) calc(var(--p)*14)}
+.dagboek .briefje{background:none;box-shadow:none;border:0 solid transparent;padding:calc(var(--p)*6) calc(var(--p)*10)}.dagboek .briefje.nu{outline:0}#boek.dagboek #vrijblad p.claim{background:none;outline:0;border:0 solid transparent;padding:calc(var(--p)*8) calc(var(--p)*10);margin:0 calc(var(--p)*3)}.dagboek .voet{background:none;border:0 solid transparent;margin-top:calc(var(--p)*10)}
+.dagboek .wiezei{border:0 solid transparent;background:none;overflow:visible;width:calc(var(--p)*70);height:calc(var(--p)*70);align-items:center}.dagboek .wiezei canvas{width:calc(var(--p)*52);height:calc(var(--p)*52);-webkit-mask:var(--rond) 0 0/100% 100%;mask:var(--rond) 0 0/100% 100%}
+.vliegbrief,#bewijskaart{background:none;box-shadow:none;border:0 solid transparent;padding:calc(var(--u)*8) calc(var(--u)*11)}.vliegbrief,#bewijskaart{--p:var(--u)}
+body:has(#boek.dagboek:not([hidden])) #meld{visibility:hidden}
+#raar .kaartje{background:none;border:0 solid transparent;padding:calc(var(--p)*7) calc(var(--p)*10)}#vrijblad li.kan.nu,#raar .keus.nu,#steen .gezicht.nu{background:#ffb8da;color:#5a1448}
+#plattegrond>div{box-shadow:none;border:0 solid transparent}`; document.head.append(stijl);
+  zoek(el); D.huid = { plaatje, kleed, RUIM };
+})();
