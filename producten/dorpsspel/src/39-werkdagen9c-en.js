@@ -91,7 +91,7 @@ D.LUIK_EN = {
   // [van wie, krijt op de zak, wat Bun in zijn slaap zegt: alleen de hand, nooit een naam]
   zakken: {
     mokka: ['teun', 'To stay awake.', 'Clean hand. One short finger. The mocha buns.'],
-    oud: ['prul', 'Half price. We don\'t discuss it.', 'Gray glove. Mothballs. The old bread.'],
+    oud: ['prul', 'Half price. We do not discuss it.', 'Gray glove. Mothballs. The old bread.'],
     krent: ['mina', 'Grandma pays.', 'That glove is much too big. The currants.'],
     taart: ['truus', 'Once a year. Say nothing.', 'Smoke. The little cake.'],
     groot: ['sjaan', 'For the soup. Sure.', 'Wet hand. Soap. The big white loaf.'],

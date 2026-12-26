@@ -54,8 +54,8 @@ D.GESPREK.vrij3 = {
   // ---- DE TWEEDE VERDACHTE: Piffle wil ijzer voor zijn standbeeld
   kistbord: 'Iron for the statue. Please give generously.', // op de kist bij het raadhuis
   kist: [['gloop', 'There\'s one spoon in it.']],
-  prulkist: [['gloop', 'Are you collecting iron?'], ['prul', 'For our statue. The village has been very generous.'], ['gloop', 'There\'s one spoon in the box.'], ['prul', 'Yes. That one is mine.']],
-  prulkaas: [['gloop', 'Is this your cheese?'], ['prul', 'Is that goat cheese? Please take it away. It gives us bumps. The last time, I gave a speech with one eye shut.']],
+  prulkist: [['gloop', 'Are you collecting iron?'], ['prul', 'For our statue. The village has been very generous.'], ['gloop', 'There\'s one spoon in the box.'], ['prul', 'Yes. That one is ours.']],
+  prulkaas: [['gloop', 'Is this your cheese?'], ['prul', 'Is that goat cheese? Please take it away. It gives us bumps. The last time, we gave a speech with one eye shut.']],
   prulkar: [['gloop', `This is ${PR}'s wheelbarrow. It has two wheels.`]],
 
   // ---- "WAS JIJ HET?" Eén antwoord per mens, nooit een uitroepteken
@@ -164,6 +164,6 @@ Object.assign(D.PRAAT, {
 D.OPVANG3 = [
   { id: 'kratten', wie: ['dot', 'hank'], g: [['hank', 'Two crates. Sign here.'], ['dot', `I know where to sign, ${HA}.`], ['hank', 'Nice weather for it.'], ['dot', 'For what?'], ['hank', 'For crates.']] },
   { id: 'toespraak', wie: ['otis', 'prul'], g: [['otis', 'Too long. You lost them after "Dear friends."'], ['prul', 'We thought that was the strong part.']] },
-  { id: 'achtentwintig', wie: ['otis', 'prul'], g: [['otis', 'Twenty-eight days. What will you vote?'], ['prul', 'We haven\'t decided. All of us.'], ['otis', 'There\'s only one of you.']] }
+  { id: 'achtentwintig', wie: ['otis', 'prul'], g: [['otis', 'Twenty-eight days. What will you vote?'], ['prul', 'We have not decided. All of us.'], ['otis', 'There\'s only one of you.']] }
 ];
 }

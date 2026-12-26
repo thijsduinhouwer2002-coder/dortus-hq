@@ -64,10 +64,10 @@ Object.assign(D.GESPREK.w1, {
         ['Nobody said good morning back.', 1, 'No, that wasn\'t very nice of us. I didn\'t say it either, did I?', 'sjaan.groet'],
         ['Can I come and sit with you tonight?', 1, 'When you walk in, everyone else walks out. Do you know what that costs me?', 'sjaan.zitten'],
         ['Not really, no.', 1, 'No. I wouldn\'t be either, if the whole village looked at me like that.', 'sjaan.droef']]]],
-    prul: [['prul', 'We are checking if the stage is safe.'], ['gloop', 'You fell through it.'], ['prul', 'Yes, we have noticed. Now pull on my arm, please.']],
+    prul: [['prul', 'We are checking if the stage is safe.'], ['gloop', 'You fell through it.'], ['prul', 'Yes, we have noticed. Now pull on our arm, please.']],
     prulklaar: [
-      ['prul', 'Thank you. I couldn\'t feel my leg anymore.'],
-      ['prul', 'I have to give a speech about you in a minute. It\'s not a nice one.', [
+      ['prul', 'Thank you. We could not feel our leg anymore.'],
+      ['prul', 'We have to give a speech about you in a minute. It is not a nice one.', [
         ['What are you going to say?', 1, 'You\'ll hear it soon enough. I rewrote it four times, and it still isn\'t nice.', 'prul.wat'],
         ['Then don\'t give it.', 1, 'Then they\'ll pick a mayor who will. And he won\'t be as nice as me.', 'prul.niet'],
         ['Your hat is crooked.', 1, 'Oh, thank you. Otherwise that hat is all they\'ll remember.', 'prul.hoed']]]]
@@ -144,8 +144,8 @@ D.GESPREK.vrij = {
       ['Nothing.', 1, 'Then you owe me one. I\'ll remember that.', 'mina.niks'],
       ['That depends. Is it true?', 1, `Of course it's true. Just ask ${KI}.`, 'mina.waar']]]],
 
-  prulweet: [['gloop', 'Did you have trouble with a chicken at the party too?'], ['prul', 'Yes, in the middle of my speech. After that, people danced for another hour.']],
-  prul: [['gloop', 'How did your speech go at the party?'], ['prul', 'Badly. You missed it, you were over by the cider. A chicken walked across the stage.'], ['gloop', 'Was the square already broken by then?'], ['prul', 'No, people danced for another hour. The chicken got more applause than I did.'], ['prul', `I should have told ${KA} about that chicken. But she was angry enough already.`]],
+  prulweet: [['gloop', 'Did you have trouble with a chicken at the party too?'], ['prul', 'Yes, in the middle of our speech. After that, people danced for another hour.']],
+  prul: [['gloop', 'How did your speech go at the party?'], ['prul', 'Badly. You missed it, you were over by the cider. A chicken walked across the stage.'], ['gloop', 'Was the square already broken by then?'], ['prul', 'No, people danced for another hour. The chicken got more applause than we did.'], ['prul', `We should have told ${KA} about that chicken. But she was angry enough already.`]],
 
   sjaanweet: [['gloop', `Was ${KA} late for the party?`], ['sjaan', 'She was the last to arrive. She still had straw from the henhouse on her dress.']],
   sjaan: [['gloop', 'Was everyone on time for the party?'], ['sjaan', `Everyone but ${KA}. She came running in with straw on her dress.`], ['gloop', 'Where was she coming from?'], ['sjaan', 'From her chickens, she said. Who goes to get eggs in a party dress?']],
@@ -189,7 +189,7 @@ Object.assign(D.PRAAT, {
   bol: ['I\'m not scared. I just like standing near a door.', 'I haven\'t slept since the party. I put salt in the cookies.', 'I used to save the broken rolls for you. Now I eat them myself.', `${KA} laughed at my joke today. Or at my hat.`],
   kaat: ['Am I angry? No, I\'m tired. This is just my face.', 'Slugs in my cabbages again. What do I sell if they eat them all?', 'Up at five. Eggs, water, weeds, laundry. And then it\'s only nine.', `${MI} stays by the fence. I sleep badly enough as it is.`],
   mina: ['I\'m not allowed to talk to you. So this isn\'t talking.', 'Our dog buried four bones. I\'ll tell you where for a cookie.', 'Mom checks every night if I\'m asleep. I\'m really good at faking it.', 'Grown-ups whisper so loudly that I can hear everything.'],
-  prul: ['A man wants money for a dent in his cart. It\'s from last year.', 'Everyone wants to vote. Nobody wants to put out the chairs.', 'We have everything under control. Have you seen my glasses?', 'Seven years as mayor. I thought I\'d cut more ribbons.'],
+  prul: ['A man wants money for a dent in his cart. It is from last year.', 'Everyone wants to vote. Nobody wants to put out the chairs.', 'We have everything under control. Have you seen our glasses?', 'Seven years as mayor. We thought we would cut more ribbons.'],
   sjaan: ['Have you eaten yet, or do you live on other people\'s pumpkins?', 'Nobody dares to walk home in the dark. Good for business, isn\'t it?', 'You know what they say about you in here? Do you want to know, hon?', `Did you know ${BO} hasn't paid his tab since summer?`]
 });
 D.PRAAT.teun = ['I\'m not asleep. I\'m just resting my hat.', 'No bridge, no flour. No flour, no... what was I saying?', 'They say I\'m always asleep. I think I dreamed that.', 'Are you Gloop? I thought you were... no. That was a pillow.'];
@@ -211,7 +211,7 @@ D.BOEK.vrij = {
 };
 D.DOEL.vrij = { groot: ['Find out who was in the square.', '{n} days left.'] };
 // korte zinnen bij de vijf klusjes, zie stijlproef/kort.js
-D.KORT_EN = { bol: 'I can take it from here.', kaat: 'Hang on, I\'m counting the pumpkins again.', mina: 'Shh. I\'m not supposed to talk to you.', sjaan: 'Isn\'t there someone else who needs your help?', prul: 'Not now, I\'m memorizing my speech.' };
-D.NOG_EN = { bol: 'Can you lift that side? I\'ll stay over here.', kaat: n => n === 1 ? 'There\'s one pumpkin still missing.' : `There are ${n === 2 ? 'two' : 'three'} pumpkins still missing.`, mina: 'It\'s across the pond, in the reeds.', sjaan: () => D.w1rond.r().poot ? 'Can you stick that leg on, with your slime?' : 'That leg must still be in the square.', prul: 'Pull on my arm, Gloop.' };
+D.KORT_EN = { bol: 'I can take it from here.', kaat: 'Hang on, I\'m counting the pumpkins again.', mina: 'Shh. I\'m not supposed to talk to you.', sjaan: 'Isn\'t there someone else who needs your help?', prul: 'Not now, we are memorizing our speech.' };
+D.NOG_EN = { bol: 'Can you lift that side? I\'ll stay over here.', kaat: n => n === 1 ? 'There\'s one pumpkin still missing.' : `There are ${n === 2 ? 'two' : 'three'} pumpkins still missing.`, mina: 'It\'s across the pond, in the reeds.', sjaan: () => D.w1rond.r().poot ? 'Can you stick that leg on, with your slime?' : 'That leg must still be in the square.', prul: 'Pull on our arm, Gloop.' };
 if (D.LOS?.w1) D.LOS.w1.roet = ['truus', 'Great. Now we\'re both covered in soot.'];
 }

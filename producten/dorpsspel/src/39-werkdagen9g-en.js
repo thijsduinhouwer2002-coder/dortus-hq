@@ -62,12 +62,12 @@ D.GESPREK.n4_EN = {
   belkaat: [['kaat', 'I see a cap. I don\'t talk to that cap.', [[`Hi, ${KA}.`, 1, 'A hundred and twelve. Now I have to remember that number.'], ['I just wanted to...', 1, 'Still can\'t finish a sentence. Some things never change.'], ['(Just stand there.)', 1, 'It\'s drafty. I\'m saying that to the door.']]], ['kaat', `If anyone sees ${TE}, tell him it's quiet here. He can write that down.`]],
   vijfuur: [['teun', 'All quiet.'], ['prul', 'We prefer to read that for ourselves.']],
   lezen: {
-    prul: [['prul', 'Did you write this?'], ['teun', 'I must have. There was nobody else here.'], ['prul', 'There is a stain on it. What a shame. We can\'t keep it like this.'], ['teun', 'I don\'t see a stain.'], ['prul', 'It\'s on the back.']],
+    prul: [['prul', 'Did you write this?'], ['teun', 'I must have. There was nobody else here.'], ['prul', 'There is a stain on it. What a shame. We cannot keep it like this.'], ['teun', 'I don\'t see a stain.'], ['prul', 'It is on the back.']],
     ander: [['prul', 'Well. That is very clear. It is more than we hoped for.'], ['teun', 'Hoped?'], ['prul', 'Feared. More than we feared.']],
     leeg: [['prul', 'Boarded-up house: nothing to report. Excellent work.'], ['teun', 'Thanks. I really didn\'t see a thing.'], ['prul', 'That is what we mean.']] },
   ruil: {
-    bol: [['prul', `And here. The forge: ${BO}. In her bed? ${BO}?`], ['teun', 'Isn\'t he allowed to?'], ['prul', `He is. We won't tell anyone. Except ${WI}, maybe.`]],
-    truus: [['prul', `The bakery: ${TR}. What is ${TR} doing at an oven?`], ['teun', 'Getting warm?'], ['prul', `We won't tell anyone. Except ${WI}, maybe.`]] },
+    bol: [['prul', `And here. The forge: ${BO}. In her bed? ${BO}?`], ['teun', 'Isn\'t he allowed to?'], ['prul', `He is. We will not tell anyone. Except ${WI}, maybe.`]],
+    truus: [['prul', `The bakery: ${TR}. What is ${TR} doing at an oven?`], ['teun', 'Getting warm?'], ['prul', `We will not tell anyone. Except ${WI}, maybe.`]] },
   meelzakken: [['teun', 'Good morning, sacks.'], ['teun', 'It was in my book. So I must have seen it.'], ['teun', 'I stayed up all night, and I don\'t remember a thing...'], ['teun', 'Was it nice?']],
   // ---- DE OCHTEND ERNA (dag 9), naar wat je opschreef
   duim: [['gloop', 'Your thumb is blue.'], ['prul', 'Council business.'], ['gloop', 'Does it hurt?'], ['prul', 'Yes. We have blown on it three times this morning.']],
@@ -77,7 +77,7 @@ D.GESPREK.n4_EN = {
     leeg: [['teun', `Look. A pin, from ${PR}. For staying alert.`], ['gloop', 'It\'s shiny.'], ['teun', 'It\'s sharp, too. Every time I doze... ow.'], ['teun', 'See?']],
     kaat: [['prul', `The book says you were in the boarded-up house, ${KA}.`], ['kaat', 'I was home. A hundred and twelve. Go ahead and count.'], ['prul', 'A hundred and twelve what?'], ['kaat', 'Do you really want to know?'], ['prul', 'No. No, thank you.']],
     truus: [['prul', `According to the book, you broke in, ${TR}.`], ['truus', 'Then that door would be straight now.'], ['prul', 'That is not proof.'], ['truus', 'No. But look at it.']],
-    bol: [['prul', `You were in the boarded-up house last night, ${BO}. It's in the book.`], ['bol', 'Me? I\'m scared to even walk past it! I was in bed. Well. In a bed.'], ['prul', 'A bed?'], ['bol', 'Would you like a roll? They\'re still warm.']],
+    bol: [['prul', `You were in the boarded-up house last night, ${BO}. It is in the book.`], ['bol', 'Me? I\'m scared to even walk past it! I was in bed. Well. In a bed.'], ['prul', 'A bed?'], ['bol', 'Would you like a roll? They\'re still warm.']],
     wim: [['prul', `You were seen in the boarded-up house, ${WI}.`], ['wim', 'Two places at once? That would save me a lot of time.'], ['prul', 'So you deny it.'], ['wim', 'I spent the night watching an empty bar. Let me see that thumb.']] },
   sjaanweg: [['prul', `The book says you were at the river at one o'clock, ${SJ}.`], ['sjaan', 'At one? I was in bed. Where else would I be?'], ['prul', 'Then the watch should have seen that.'], ['sjaan', 'My bedroom\'s in the back. Do you want to come up and look?'], ['prul', 'No. We will take your word for it.']],
   ruilpraat: [['bol', 'Everybody\'s staring at me! I slept, and she kneaded the dough. That\'s all it was.'], ['truus', 'He snores.'], ['bol', 'You can\'t know that. You were at the bakery.'], ['truus', 'I heard it from there.'], ['bol', 'Oh. Was the bread okay?'], ['truus', 'The bread was straight.']],

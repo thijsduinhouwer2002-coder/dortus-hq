@@ -11,7 +11,7 @@ D.GESPREK.vrij7 = {
   // naar het getal dat je 's nachts neerlegde
   krijt: {
     vijf: [['prul', 'That is a house number.'], ['kaat', 'You already have a house number.'], ['prul', 'Well, now we have two.']],
-    een: [['prul', 'One. Exactly what we said. Leave it there. Somebody\'s paying attention.'], ['mina', 'I\'m washing it anyway. I like washing.'], ['kaat', 'Since when?']],
+    een: [['prul', 'One. Exactly what we said. Leave it there. Somebody is paying attention.'], ['mina', 'I\'m washing it anyway. I like washing.'], ['kaat', 'Since when?']],
     anders: [['prul', 'Does anyone know what this is supposed to mean?'], ['kaat', `${MI}. Go get a bucket.`], ['mina', 'It wasn\'t me! It does look nice, though.']] },
   // wat Mina met jouw antwoord over haar moeder doet. Bij 'twijfelde' alleen een lange blik
   minakaat: {

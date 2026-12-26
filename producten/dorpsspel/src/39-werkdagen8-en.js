@@ -43,7 +43,7 @@ D.GESPREK.vrij2 = {
   vraagbol: [['gloop', 'Did you bring my blanket back?'], ['bol', 'Me? No. And I\'m not allowed to say who did.'], ['gloop', 'So you know who it was?'], ['bol', 'I have to go check on my oven.']],
   vraagkaat: [['gloop', 'Did you bring my blanket back?'], ['kaat', 'No. But if I\'d found it, I would have. I\'m not a monster.'], ['kaat', 'That came out wrong.']],
   vraagmina: [['gloop', 'Did you bring my blanket back?'], ['mina', 'No. I would have kept it. You could make a really good tent out of that.']],
-  vraagprul: [['gloop', 'Did you bring my blanket back?'], ['prul', 'That depends. Will there be a thank-you speech?'], ['gloop', 'No.'], ['prul', 'Then it wasn\'t us.']],
+  vraagprul: [['gloop', 'Did you bring my blanket back?'], ['prul', 'That depends. Will there be a thank-you speech?'], ['gloop', 'No.'], ['prul', 'Then it was not us.']],
   vraagsjaan: [['gloop', 'Did you bring my blanket back?'], ['sjaan', 'No, hon. If I had, I\'d have put it on your tab.']],
   vraagriek: [['gloop', 'Did you bring my blanket back?'], ['riek', 'No, dear. I would have checked it for holes first.']],
 
@@ -78,7 +78,7 @@ D.GESPREK.vrij2 = {
   doek: [['gloop', `${TR}'s headscarf. I'll put it back tonight.`]],
   doekom: [['gloop', `${TR} doesn't say much. So I shouldn't either.`]],
   // buiten, vóór de herberg. Hier kan niets misgaan, ook niet met het rare antwoord
-  prulbuiten: [['prul', `Good evening, ${TR}. You're up late.`, [
+  prulbuiten: [['prul', `Good evening, ${TR}. You are up late.`, [
     ['Yep.', 1, 'Always nice talking to you.', 'pb.ja'],
     ['(Say nothing.)', 1, 'We\'ll take that as a good evening.', 'pb.niks'],
     [`Good evening, ${PR}!`, 1, 'You said it back. We\'re going to write that down.', 'pb.groet']]]],
@@ -89,10 +89,10 @@ D.GESPREK.vrij2 = {
       ['He\'s not allowed in.', 1, 'I know. I\'m the one who has to tell him.', 'st.binnen'],
       ['It\'s just a stool.', 1, 'It\'s his stool. He\'s been sitting on it for eight years.', 'st.kruk'],
       ['(Say nothing.)', 1, 'Don\'t look at me like that. I\'m not happy about it either.', 'st.niks']]],
-    ['prul', 'It\'s quiet here without him. He always laughed at my jokes.'],
+    ['prul', 'It is quiet here without him. He always laughed at our jokes.'],
     ['sjaan', 'He told me he was just being polite.'],
     ['prul', 'Oh.'],
-    ['prul', 'I still miss it.', [
+    ['prul', 'We still miss it.', [
       ['Then tell him.', 1, 'I\'m the mayor. I can\'t miss someone we might vote out.', 'st.zeg'],
       ['Hm.', 1, `Thank you, ${TR}. That helps.`, 'st.hm'],
       ['He misses you too.', 1, 'Did he say that? No, don\'t tell me. I still have to run that vote.', 'st.hij']]],

@@ -52,11 +52,11 @@ D.GESPREK.vrij10 = {
   // vraag je naar het brood op de kist. Het tikt als een deur
   brood: [['bol', 'Go ahead, have some. It\'s fresh. Really fresh.'], ['gloop', 'It sounds like a door.'], ['bol', 'That\'s the crust. Do you have teeth?'], ['gloop', 'No.'], ['bol', 'See? No problem.']],
   // wie je gisteren beschuldigde, is vandaag kortaf. Eén ballon, daarna geen losse praatjes
-  kortaf: { sjaan: 'We\'re closed. For you.', prul: 'You may file a complaint. We won\'t read it.', kaat: 'I\'m counting. Go away.', bol: 'I\'m not mad. I\'m just standing over here.', truus: 'Busy.' },
+  kortaf: { sjaan: 'We\'re closed. For you.', prul: 'You may file a complaint. We will not read it.', kaat: 'I\'m counting. Go away.', bol: 'I\'m not mad. I\'m just standing over here.', truus: 'Busy.' },
 
   // ---- KLUSSEN
-  corawerk: [['cora', 'I want to know what this goat weighs. He doesn\'t!'], ['gloop', 'He\'s already on the scale.'], ['cora', 'And now he won\'t get off. Bet you a cheese you can\'t move him.']],
-  corawerkklaar: [['cora', 'A hundred and sixty-one pounds! And you moved him. That\'s one cheese for you.'], ['gloop', 'I didn\'t bet anything.'], ['cora', 'I know. I lost all by myself.']],
+  corawerk: [['cora', 'I want to know what this goat weighs. She doesn\'t!'], ['gloop', 'She\'s already on the scale.'], ['cora', 'And now she won\'t get off. Bet you a cheese you can\'t move her.']],
+  corawerkklaar: [['cora', 'A hundred and sixty-one pounds! And you moved her. That\'s one cheese for you.'], ['gloop', 'I didn\'t bet anything.'], ['cora', 'I know. I lost all by myself.']],
   louwerk: [['lou', 'There\'s a hole in my accordion. I can\'t leave tomorrow with an accordion that wheezes.'], ['gloop', 'Keep playing. I\'ll feel where the air comes out.']],
   louwerkklaar: [['lou', 'It works. One of the notes sounds like you now.'], ['gloop', 'Should I take it out?'], ['lou', 'No. I\'ll play around it. Or I won\'t.']],
 
@@ -79,8 +79,8 @@ D.GESPREK.n5_EN = {
     teun2keus: { knop: ['Two.', '(Say nothing.)', 'Three.'], twee: [['teun', 'Two. Yeah.']], stil: [['teun', 'Three.']], drie: [['teun', '...Three. You always knew.']] },
     bol1: [['bol', 'I eat standing up. That way, it doesn\'t actually count as eating alone.'], ['teun', 'What do you eat?'], ['bol', 'A sandwich, by the window. Sometimes I wave at somebody. So it looks like I\'m on my way out.']],
     bol2: [['bol', `You laughed the other day, ${KA}. Was it the joke, or was it my hat?`, [['The joke.', 1, 'Oh. Well. Then I\'ll keep it.', 'grap'], ['The hat.', 1, 'I thought so, actually.', 'muts'], ['(Say nothing.)', 1, '', 'stil']]]],
-    prul1: [['prul', 'I read the complaints in the evening. If I read them at noon, I can\'t nap.'], ['sjaan', 'Are there that many?'], ['prul', 'One, today. About the duck. I wrote it myself.']],
-    prul2: [['prul', 'Seven years ago, I voted for myself. I was still nervous.'], ['bol', `I voted for you, too, ${PR}.`], ['prul', 'Oh. Nobody has ever told me that.']] },
+    prul1: [['prul', 'We read the complaints in the evening. If we read them at noon, we cannot nap.'], ['sjaan', 'Are there that many?'], ['prul', 'One, today. About the duck. We wrote it ourselves.']],
+    prul2: [['prul', 'Seven years ago, we voted for ourselves. We were still nervous.'], ['bol', `I voted for you, too, ${PR}.`], ['prul', 'Oh. Nobody has ever told us that.']] },
   kaat1: [['teun', 'Now she has to say something. It doesn\'t have to be long. As long as it\'s true...', [['I sleep with the chickens.', 1, 'Tell her I know. I can see her lamp.'], ['I don\'t miss anybody here.', 0, '']]]],
   kaat2: [['bol', `One more time, ${KA}. Sorry. I always think this is the hardest part.`, [['I\'m not angry. I\'m tired.', 1, 'We could have asked, actually.'], ['I\'m sleeping fine.', 0, 'Oh. Yes. That\'s what I always say, too.']]]],
   moe: [['sjaan', `Are you tired, ${KA}? Give me that glass. Why don't you stay until your coat's dry?`]],
@@ -122,7 +122,7 @@ D.KRAAIEN_EN = {
   waar: {
     teun: ['I pull that chair out every week. That way, it looks like you could just...', `It was my thumb, ${KA}. On the scale.`],
     bol: ['I eat standing up. That way, it doesn\'t actually count as eating alone.', `You laughed the other day, ${KA}. Was it the joke, or was it my hat?`],
-    prul: ['I read the complaints in the evening. If I read them at noon, I can\'t nap.', 'Seven years ago, I voted for myself. I was still nervous.'] },
+    prul: ['We read the complaints in the evening. If we read them at noon, we cannot nap.', 'Seven years ago, we voted for ourselves. We were still nervous.'] },
   naTeun: [['How many?', 'teun', 'Two sacks.'], ['(Say nothing.)', 'teun', 'Two sacks.']],
   naTeun2: [['Two.', 'teun', 'Two. Yeah.', 0, 'twee'], ['(Say nothing.)', 'teun', 'Three.', 0, 'drie'], ['Three.', 'teun', '...Three. You always knew.', 0, 'drie']], // de laatste alleen als je de getallen hoorde
   schenkt: `${SJ} pours. For all four of you. Nobody picks up their cards.`,
@@ -157,7 +157,7 @@ D.BOEK.vrij10 = {
 };
 D.BOEK.n5_EN = {
   teun1: `${TE}: "I pull that chair out every week."`, teun2: `${TE}: "It was my thumb, ${KA}. On the scale."`, bol1: `${BO}: "I eat standing up."`, bol2: `${BO}: "Was it the joke, or was it my hat?"`,
-  prul1: `${PR}: "I read the complaints in the evening."`, prul2: `${PR}: "I voted for myself. I was still nervous."`
+  prul1: `${PR}: "We read the complaints in the evening."`, prul2: `${PR}: "We voted for ourselves. We were still nervous."`
 };
 Object.assign(D.RAAR, {
   kar: { dag: 10, a: `${TE}, about his cart: "It wasn't there."`, b: '"In the morning it was. Clean. I never clean it."', vraag: 'Who washes a cart that isn\'t theirs?' }
@@ -169,8 +169,8 @@ D.OPVANG10 = [
 
 // Wat de bouwer erbij zette
 Object.assign(D.GESPREK.vrij10, {
-  krat: [['gloop', 'Iron, from the hoops. And a note.']],
-  geitkijkt: ['He saw me coming.', 'He digs his feet in when he\'s looking.'],
+  krat: [['gloop', 'A bent iron hoop. And a note.']],
+  geitkijkt: ['She saw me coming.', 'She digs her feet in when she\'s looking.'],
   tedlos: ['I\'m just resting my eyes. The left one first...', 'The cart\'s fine where it is...'],
   katelos: ['Two holes, two boards. I counted.', 'It\'s dry in there. They\'re almost quiet.'],
   minalos: ['My mom knocks twice on her hat. To check if there\'s a chicken.', 'Want to know a secret? I can\'t whistle.'],
@@ -183,7 +183,7 @@ D.PRENT5 = { 'slokken': 'swallow it', 'vastspijkeren': 'nail it down', 'lostikke
   'de muur op': 'up the wall', 'zakken': 'lower yourself', 'opslokken': 'swallow it', 'hoed pakken': 'take the hat', 'kip neerzetten': 'put the chicken down', 'kip pakken': 'take the chicken', 'hoed terugzetten': 'put the hat back', 'ei opslokken': 'swallow the egg',
   'Eerst een kip in mijn buik. Die zet ik dan op haar hoofd.': 'First a chicken in my belly. Then I put it on her head.', 'Buiten was het ook donker. Nog een keer.': 'It was dark outside, too. One more time.', 'Ze slaapt alweer. Haar hoed staat er weer op.': 'She\'s asleep again. Her hat is back on.', 'Met een lege buik valt er niets te ruilen.': 'With an empty belly, I have nothing to trade.',
   'Die hars heb ik eerst zelf geproefd.': 'I tasted that resin first. Myself.', 'Dat brood van vanochtend was van gisteren.': 'This morning\'s bread was yesterday\'s.', 'Mijn kraai pikt er een. Dat mag, als niemand klopt.': 'My crow takes one. It can, if nobody knocks.', 'Dan pik ik er een. Sorry.': 'Then I\'ll take one. Sorry.', 'Nu leg jij ook.': 'Now you play one, too.', 'Je hebt alleen je kraai nog.': 'All you have left is your crow.', 'Je druipt.': 'You\'re dripping.', 'Jij': 'You',
-  'Iedereen zegt altijd kool.': 'We all say "cabbage."', 'Soms ligt er een kraai.': 'Sometimes it\'s a crow.', 'Goed: jij krijgt een knikker.': 'Right: you get a marble.', 'Mis: jij betaalt er een.': 'Wrong: you pay one.', 'Kool is veilig.': 'A cabbage is safe.', 'Een kraai pikt een knikker.': 'A crow takes a marble.', 'Maar dan druip je. Zien ze': 'But then you drip. If they', 'dat, dan betaal jij er een.': 'see it, you pay one.',
+  'Iedereen zegt altijd kool.': 'We all say "cabbage."', 'Soms ligt er een kraai.': 'Sometimes it\'s a crow. Knock if you don\'t believe it.', 'Goed: jij krijgt een knikker.': 'If you\'re right, you get a marble.', 'Mis: jij betaalt er een.': 'If you\'re wrong, you pay one.', 'Kool is veilig.': 'A cabbage is safe.', 'Een kraai pikt een knikker.': 'A crow takes a marble.', 'Maar dan druip je. Zien ze': 'But then you drip. If they', 'dat, dan betaal jij er een.': 'see it, you pay one.',
   'Was dat een kraai? Bol, let eens op.': `Was that a crow? ${D.NAMEN_EN.bol}, pay attention.`, 'Een kool. Saai, maar eerlijk.': 'A cabbage. Boring, but honest.', 'Wie geloof je niet?': 'Who don\'t you believe?', 'Wat leg je neer?': 'What do you play?', 'Bol': D.NAMEN_EN.bol, 'Mina': D.NAMEN_EN.mina, 'Niemand': 'Nobody', 'Kool': 'Cabbage', 'Kraai': 'Crow', 'Kool.': 'Cabbage.', 'Knikkers': 'Marbles' };
 }
 }

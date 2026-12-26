@@ -18,7 +18,7 @@ D.STEEN = {
     [['gloop', `What was ${MI} like when she was little?`], ['kaat', 'Louder. She bit the doctor. Twice, because he came back.']],
     [['gloop', 'When was the last time you laughed?'], ['kaat', `Last week. ${BO} said hello to a scarecrow, and then he waited for an answer.`]]],
   prul: [
-    [['gloop', 'Why do you always say "we"?'], ['prul', 'It makes us feel less alone in the town hall.'], ['prul', 'Please don\'t write that down.']],
+    [['gloop', 'Why do you always say "we"?'], ['prul', 'It makes us feel less alone in the town hall.'], ['prul', 'Please do not write that down.']],
     [['gloop', 'What\'s the hardest part of being mayor?'], ['prul', 'The chain. It pulls our head forward, so we always look sorry.']],
     [['gloop', 'What would you do if you weren\'t the mayor?'], ['prul', 'Sing, perhaps. We were in a choir once. They asked us to hum.']]],
   sjaan: [
