@@ -13,7 +13,7 @@
   const klusplek = b => { if (b !== 'kip') return W.plekvan(b); const l = V.weg(), d = l.length && M.dichtst(l); return M.tel('kip') || !d ? [V.HEK.x, V.HEK.y - 26] : [d.x, d.y - 20]; };
   const doel = () => { if (W.bezig()) return D.LEEG; const q = v(), p = X().pin || '', pijl = q.hulp ? hulpplek() : null, k = p.slice(2); if (avond()) return LEEG(q.hulp ? [P.hol.x, P.hol.y - 34] : null);
     if (p[0] === 'k') { const t = lees(k); return [t[0], t[1], pijl, k === 'kip' ? V.terug() + '/3' : k === 'kaat' ? W.r().kar + M.tel('pompoen') + '/3' : '', 'c-' + p, k === 'kip' ? 'kaat' : k, 1]; }
-    if (p[0] === 'z') { const b = E.bladen().find(b => 'z_' + b.id === p); return b ? [b.p ? b.t : `"${b.t}"`, '', pijl, '', 'c-' + p, b.p ? null : b.w, 1] : LEEG(pijl); } if (p[0] === 'e' && E.eigen()[k]) return [E.eigen()[k], '', pijl, '', 'c-' + p, null, 1]; return LEEG(pijl); };
+    if (p[0] === 'z') { const b = E.bladen().find(b => 'z_' + b.id === p); return b ? [b.p ? b.t : `"${b.t}"`, '', pijl, '', 'c-' + p, b.p ? null : b.w, 1] : LEEG(pijl); } if (p[0] === 'e' && X().prik) return [X().prik, '', pijl, '', 'c-' + p, null, 1]; return LEEG(pijl); };
   for (const st of ['w1vrij', 'w1vavond']) { const T = D.dagen[st], oud = T.doel; T.doel = t => aan() && !S.kamer ? doel() : oud(t); }
   { const oud = D.hoofd; D.hoofd = () => aan() ? '' : oud(); }
 

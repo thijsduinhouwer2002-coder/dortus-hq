@@ -5,7 +5,7 @@ D.OPEN_EN = {
   klusvraag: { bol: ['bol', 'I can\'t lift that table by myself. Could you? I\'ll stand over here.'] }, // Bol vroeg nog nergens om
   nogeens: { bol: 'The table\'s still lying there. So is my cake.', kaat: 'Still three pumpkins short. Could you look for them?', mina: 'It\'s still in the reeds. It\'s getting wet.', sjaan: 'Your stool\'s still one leg short, hon.', kip: 'I\'m still missing three chickens. Would you look for them?' }, // je zei "Maybe later", en vraagt er zelf naar
   namen: { otis: 'Otis', dot: 'Dot', hank: 'Hank', nell: 'Nell', cora: 'Cora', vera: 'Vera', ivo: 'Ivo', lou: 'Lou', ada: 'Ada', wim: 'Wim', joop: 'Joe', fenna: 'Fenna', riek: 'Rita', teun: 'Ted' },
-  boek: { leeg: 'Nothing written down yet.', kiezen: 'Which note says otherwise?', laatzien: 'show this', weg: 'throw away', typ: 'write', dicht: 'close', allemaal: 'show all', alleen: n => `only ${n}` },
+  boek: { leeg: 'Nothing written down yet.', kiezen: 'Which note says otherwise?', laatzien: 'show this', weg: 'throw away', typ: 'write', klaar: 'done writing', dicht: 'close', allemaal: 'show all', alleen: n => `only ${n}` },
   kaat: { kop: 'About that henhouse...' }, // de knop bij Kate, als je haar betrapt hebt en nog niet zei wie het was
   pauze: { kop: 'Paused', verder: 'Keep playing', knop: 'Pause (P)' },
   weg: { plek: 'A place', meer: 'Somewhere else', knop: 'talk' },
