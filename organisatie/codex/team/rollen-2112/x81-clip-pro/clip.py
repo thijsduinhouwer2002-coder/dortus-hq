@@ -18,7 +18,7 @@ LUS, OVER = 14, 5                                                         # over
 MATEN = {
     "breed":    dict(maat=(1920, 1080), vp=(0, 0, 1060, 1080), pn=(1064, 0, 856, 1080), tekst=(960, 34, 92), tekst2=(530, 40, 92), klein=32, voet=1016),
     "vierkant": dict(maat=(1080, 1080), vp=(0, 0, 1080, 636), pn=(0, 640, 1080, 440), tekst=(540, 34, 88), tekst2=(540, 26, 76), klein=30, voet=1016),
-    "staand":   dict(maat=(1080, 1920), vp=(0, 0, 1080, 1076), pn=(0, 1080, 1080, 840), tekst=(540, 200, 100), tekst2=(540, 150, 100), klein=36, voet=1470),
+    "staand":   dict(maat=(1080, 1920), vp=(0, 0, 1080, 1076), pn=(0, 1080, 1080, 840), tekst=(540, 200, 100), tekst2=(540, 150, 100), klein=36, voet=1470, lucht=1.5),
 }
 
 
@@ -61,8 +61,10 @@ class Clip:
         s.ry = min(1 - s.rh, max(0, 1 - y0 + .06 - s.rh)) if s.rh < 1 else 0   # voeten vlak boven de onderrand, ruimte voor de zin boven het hoofd
         vrij = (1 - y1 - s.ry) / s.rh * s.H; nodig = s.m["tekst"][1] + s.m["tekst"][2] * .85; print(f"{naam}: boven het hoogste punt {vrij:.0f} beeldpunten vrij, de zin gaat tot {nodig:.0f}" + ("" if vrij > nodig else "  LET OP: de zin raakt het figuur"))
         # uitsnede uit de opname: het hele figuur met ruimte voor de zin, binnen het 3D-venster
-        X0, X1, Y0, Y1 = s.M["figuur_px"]; wx, wy, wb, wh = s.M["weergave"]; vw, vh = s.m["vp"][2:]; w = max((X1 - X0) * 1.08, (Y1 - Y0) * 1.30 * vw / vh); w = min(w, wb, wh * vw / vh); h = w * vh / vw
+        X0, X1, Y0, Y1 = s.M["figuur_px"]; wx, wy, wb, wh = s.M["weergave"]; vw, vh = s.m["vp"][2:]; w = max((X1 - X0) * 1.08, (Y1 - Y0) * s.m.get("lucht", 1.30) * vw / vh); w = min(w, wb, wh * vw / vh); h = w * vh / vw
         s.vc = (min(wx + wb - w, max(wx, (X0 + X1 - w) / 2)), min(wy + wh - h, max(wy, Y1 + h * .08 - h)), w)
+        top = (Y0 - s.vc[1]) * vw / w; nodig = s.m["tekst2"][1] + s.m["tekst2"][2] * .85; print(f"{naam}: in de opname begint het hoofd op {top:.0f}, de zin gaat tot {nodig:.0f}")
+        if top < nodig: stop(f"{naam}: de zin valt over het hoofd in de opname")
         ux, uy, ub, uh = s.M["ui"]; pw, ph = s.m["pn"][2:]; h = ub * ph / pw; s.pc = (ux, min(uy + uh - h, max(uy, s.M["knop"][1] - h * .42)), ub)
 
     def open(s, pad):

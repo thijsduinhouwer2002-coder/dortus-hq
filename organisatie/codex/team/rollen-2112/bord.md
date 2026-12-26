@@ -686,3 +686,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 26 dec 01:01 NL X83 klaar: vijf partnerkandidaten (namen prive), demo van 60 s en uitnodigingen als concept. Wacht op ja van Thijs op namen en 40%. X85 keurt en speelt de demo na.
 - 26 dec 01:11 NL X85 klaar: partnervoorstel ja 8, vier namen over, een geschrapt. Vraag aan Thijs staat prive in x83.md. Uitnodigen vanaf 29 dec, een voor een.
 - 26 dec 01:13 NL Partnerlijst van Superhive doorzocht: drie van de vijf namen gevonden, twee niet (namen prive in x83.md). Vraag aan Thijs aangepast.
+- 26 dec 01:37 NL Pro-clip x81: run 51864961627 geslaagd. Zelf bekeken: staande versie had de zin over het hoofd (hersteld in clip.py, met controle, nog niet opnieuw gemonteerd) en het eerste beeld toont al naden. X86 keurt breed en vierkant.
