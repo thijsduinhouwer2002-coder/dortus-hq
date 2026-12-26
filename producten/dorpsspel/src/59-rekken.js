@@ -268,7 +268,7 @@
       else if (d < (s.vogel?.zit ? 36 : 25)) raak(); }
     if (s.schrikhaan && s.haan?.op === 'haak' && Math.abs(s.x - hx) > 34) { s.haan.op = 'lucht'; s.haan.t = 0; s.schrikhaan = 0; speel('haan', 1); speel('kipschrik', .7); for (let i = 0; i < 12; i++) s.st.push({ x: hx, y: hy - 34, vx: (R(i, 1, 19) - .5) * 200, vy: -R(i, 2, 19) * 120, t: 0, d: 1.6, kl: 'veer', g: 3 }); }
     if (s.y < q.dak && s.vy < 0) { s.y = q.dak; return plak('dak', s.x, q.dak); }
-    if (s.plek === 'steiger') { if (s.x > 93 && s.x < 112 && s.y > 62 && s.vx < 0 && px >= 108) return plak('links', 112, s.y); if (s.x > 624) { s.x = 624; s.vx = 0; } if (s.x < 9) { s.fase = 'buiten'; s.ft = 0; speel('windstoot', .5); return; }
+    if (s.plek === 'steiger') { if (s.x > 93 && s.x < 112 && s.y > 62 && s.vx < 0 && px >= 108) return plak('links', 112, s.y); if (s.x > 624) { s.x = 624; s.vx = 0; } if (s.x < 30 && s.raak) { s.x = 30; s.vx = 0; } /* de lantaarn hangt al: dan niet meer uit beeld waaien, straks praat Joop met je */ if (s.x < 9) { s.fase = 'buiten'; s.ft = 0; speel('windstoot', .5); return; }
       if (s.x > 520 && s.x < 612 && s.y > 262 && s.vy > 0) { neerkomen(262, 1); s.inboot = 1; s.bootv = 6; if (!s.raak) eens('boot', LOS().plons, 'joop'); return; } if (s.x > 474 && s.y > 322) return plons(); if (s.x <= 474 && s.y > q.vloer && s.vy > 0) return neerkomen(q.vloer); return; }
     if (s.x < q.x0 + 10) return plak('links', q.x0, s.y); if (s.x > q.x1 - 10) return plak('rechts', q.x1, s.y);
     if (s.plek === 'bakkerij' && s.vy > 0 && s.x > 356 && s.x < 440 && s.y > 206 && s.y < 236) { neerkomen(214, 1); s.wit = 2; druppels(s.x, 214, 46, 1.1, 'wit'); s.wolk = { x: s.x, y: 214, t: 0 }; speel('klont', .8); s.pose = 'schrik'; s.poset = 1; return; }

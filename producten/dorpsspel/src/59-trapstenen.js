@@ -113,7 +113,7 @@
     const zw = s.einde?.uit ? klem(s.einde.uit / .5, 0, 1) : s.t < .35 ? 1 - s.t / .35 : 0; if (zw > 0) { g.globalAlpha = zw; v('#120a1c', 0, -8, W, H + 16); g.globalAlpha = 1; } g.restore(); };
   // hooguit drie toetsen tegelijk, en alleen wat nu echt kan
   const hints = () => { if (s.vast) { const kan = s.op === s.l.length - 1 && (s.op >= 0 || s.x > BX - 74) && s.l.length < 6, [j, z] = s.vast; const l = [['W', 'springen: hij kantelt']]; if (kan) l.unshift(['E', `tree ${s.l.length + 1} neerleggen`]); else if (s.op < 0) l.unshift(['E', 'terugleggen'], ['D', 'naar de trap']); void j; void z; return l; }
-    if (s.op < 0) { const j = maakdichtst(); if (j >= 0) return [['E', 'steen opslokken'], ...(s.l.length && s.l.length < 6 ? [] : [['A D', 'lopen']])]; return s.l.length ? [['E', 'laatste steen terugpakken'], ['D', 'de trap op']] : [['A', 'naar de stenen']]; }
+    if (s.op < 0) { const j = maakdichtst(); if (j >= 0) return [['E', 'steen opslokken'], ...(s.l.length && s.l.length < 6 ? [] : [['A D', 'lopen']])]; return s.l.length ? [...(s.vast || s.x > BX - 74 ? [['E', 'laatste steen terugpakken']] : []), ['D', 'de trap op']] : [['A', 'naar de stenen']]; }
     const l = []; if (s.l.length === 6 || s.op < s.l.length - 1) l.push(['D', 'omhoog']); if (bijlaatste()) l.push(['E', 'deze steen terugpakken']); if (s.l.length < 6) l.push(['A', 'nog een steen halen']); return l; };
   const KN = { x: 562, y: 10, b: 70, h: 24 }, neer = {}; addEventListener('keydown', e_ => { neer[e_.key.toLowerCase()] = 1; }); addEventListener('keyup', e_ => { neer[e_.key.toLowerCase()] = 0; }); addEventListener('blur', () => { for (const k in neer) neer[k] = 0; });
 
