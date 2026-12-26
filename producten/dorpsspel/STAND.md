@@ -10,3 +10,9 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 - Nog aan de schrijver melden: de sokkenregel is in tweeën geknipt.
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
+
+## Dag 19, gezien door de keurder (26 dec)
+- Na het vliegeren loopt onderin een harde rand door het gras, met een donkere strook eronder.
+- Wim en Ada praten over de middag, maar rechtsboven staat nog "Morning".
+- "climb up" verschijnt al bij de tafel op het pad, een stuk van het raam af.
+- Een versie voor Thijs of de keurder die op dag 18 stopt: `python3 build.py uit.html dag2 ... dag18 tot18`.

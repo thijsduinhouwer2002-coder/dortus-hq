@@ -24,6 +24,7 @@ if "dag2" in sys.argv: html = html.replace("D.SCENES = {};", "D.PROEFDAG2 = 1; D
 if "dag3" in sys.argv: html = html.replace("D.SCENES = {};", "D.PROEFDAG3 = 1; D.SCENES = {};", 1); sys.argv.remove("dag3")   # hetzelfde voor dag 3
 for d in ["19", "18", "17", "16", "15", "14", "13", "12", "11", "10", *"456789"]:
     if f"dag{d}" in sys.argv: html = html.replace("D.SCENES = {};", f"D.PROEFDAG{d} = 1; D.SCENES = {{}};", 1); sys.argv.remove(f"dag{d}")   # en voor de dagen erna
+for a in [a for a in sys.argv if a.startswith("tot")]: html = html.replace("D.SCENES = {};", f"D.TOT = {int(a[3:])}; D.SCENES = {{}};", 1); sys.argv.remove(a)   # tot18: na die dag stopt het spel met de slotkaart, ook als de volgende dag half af al in de code zit
 if len(sys.argv) > 2: html = html.replace("|| bewaard || 'en'", f"|| bewaard || '{sys.argv[2]}'")
 pathlib.Path(sys.argv[1]).write_text(html, encoding="utf-8")
 print("klaar", len(html))

@@ -69,7 +69,7 @@
 
     // ---- slapen en beginnen
     { const oud = D.hol.slaap; D.hol.slaap = () => { const l = c.slapen?.(); if (!av() || !td() || nu().zag.slapen || !l) return oud(); zag('slapen', l, () => oud()); }; }
-    const slaap = () => { if (S.vrij.inhaal > dag) return D['vrij' + S.vrij.inhaal].slaap(); if (S.vrij.inhaal === dag) { if (S.stap === 'v6avond') S.vrij.deur = 1; delete S.vrij.inhaal; } S.nacht = 0; S.n6 = null; ik.hoed = null; if (S.gebied?.mina) S.gebied.mina.raam = 0; const v = D.sprong['v' + (dag + 1)]; if (v) return v(); const e = $('slottekst'); if (e) e.textContent = c.slot().join(' '); M.einde(); };
+    const slaap = () => { if (S.vrij.inhaal > dag) return D['vrij' + S.vrij.inhaal].slaap(); if (S.vrij.inhaal === dag) { if (S.stap === 'v6avond') S.vrij.deur = 1; delete S.vrij.inhaal; } S.nacht = 0; S.n6 = null; ik.hoed = null; if (S.gebied?.mina) S.gebied.mina.raam = 0; const v = dag < (D.TOT || 99) && D.sprong['v' + (dag + 1)] /* build.py tot18: stop na dag 18 */; if (v) return v(); const e = $('slottekst'); if (e) e.textContent = c.slot().join(' '); M.einde(); };
     M.NASLAAP[avst] = slaap;
     { const oudt = D.tekens; D.tekens = () => { if (!speelt()) return oudt(); if (bezig() || c.stil?.()) return []; return [...S.mensen, ...D.buren.nu()].filter(m => !m.binnen && !m.loopt && (m.kamer || null) === S.kamer && afst(m, ik) > 46 && nieuws(m.id)).sort((a, b) => afst(a, ik) - afst(b, ik)).slice(0, 1).map(m => ({ m, ver: 200 })); }; }
     const beginnen = () => { delete S.vrij.deur; S.vdag = S.dag = dag; for (const id of [...HOOFD, 'teun', 'riek']) if (wie[id]) wie[id].vb = ''; for (const id of BUREN) buur(id).vb = ''; c.begin?.(); };
