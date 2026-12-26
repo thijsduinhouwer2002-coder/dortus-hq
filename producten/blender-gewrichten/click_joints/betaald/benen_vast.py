@@ -36,9 +36,29 @@ LICHAAMSDEEL = [None]  # het preset tijdens plaats_gewricht (figuur.py); None bi
 HIP_KNOP = [False]  # alleen de knop Hip: Figure from rig zoekt zelf lager op de dij verder (rig._beide_dijen)
 
 
-def teken(layout, ob):
+def _soort(ob, scene):
+    """De uitleg die bij het gekozen object hoort. Ook als de rig of het eerste model gekozen is: daar brengen stap 2 en 4
+    je, en dan moeten de stappen blijven staan (nakeuring 25 dec)."""
+    if ob.get("cj_benen_vast"):
+        return ob["cj_benen_vast"]
+    if ob.get("cj_deel"):
+        return None
+    arm = ob if ob.type == "ARMATURE" else arm_van(ob)
+    if arm is None:
+        return None
+    return next((o["cj_benen_vast"] for o in scene.objects if o.get("cj_benen_vast") and arm_van(o) is arm), None)
+
+
+def klaar(scene, arm):
+    """Figure from rig lukte zonder vaste benen: nergens op deze rig nog de uitleg."""
+    for o in scene.objects:
+        if o.get("cj_benen_vast") and arm_van(o) is arm:
+            onthoud(o, None)
+
+
+def teken(layout, ob, scene):
     """Bovenaan het paneel: hoe je vaste benen losmaakt, zolang het gekozen model daarom een gewricht weigerde."""
-    soort = ob.get("cj_benen_vast")
+    soort = _soort(ob, scene)
     if soort not in UITLEG:
         return
     vak = layout.box()

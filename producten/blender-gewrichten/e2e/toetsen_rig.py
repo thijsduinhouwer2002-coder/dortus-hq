@@ -300,9 +300,11 @@ def main():
     # Soldier.glb: een elleboog haalde de kruin van het hoofd, 10 mm van de hoogte.
     bron = doos("lang", [(0, 0, 40 * u), (0, 100 * u, 10 * u)])
     a, b = doos("la", [(0, 0, 40 * u)], "A"), doos("lb", [(0, 100 * u, 10 * u)], "B")
-    check(not rigm.ver_weg(bron, [a, b], u), "niets weg: ver_weg zegt nee")
+    midden = Vector((0, 0, 0))
+    check(not rigm.ver_weg(bron, [a, b], u, midden, 15 * u), "niets weg: ver_weg zegt nee")
     b.data.transform(Matrix.Translation((0, 0, -2 * u)))
-    check(rigm.ver_weg(bron, [a, b], u), "2 mm van de buitenmaat weg: ver_weg zegt ja")
+    check(rigm.ver_weg(bron, [a, b], u, midden, 15 * u), "2 mm van de buitenmaat weg: ver_weg zegt ja")
+    check(not rigm.ver_weg(bron, [a, b], u, Vector((0, 0, 100 * u)), 30 * u), "2 mm weg bij het gewricht zelf: ver_weg zegt nee")
     log(f"KLAAR {len(FOUT)} FOUT")
 
 

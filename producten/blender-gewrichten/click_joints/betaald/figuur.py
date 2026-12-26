@@ -325,10 +325,12 @@ def teken_boven(layout, context):
     bij ons stond onze sterkste knop in een tweede paneel onder ±880 px andere knoppen (GEZIEN, e2e 5.3.0).
     Zonder rig tekent dit niets: dan begin je gewoon bij stap 1."""
     ob = context.active_object
-    if ob is None or ob.type != "MESH":
+    if ob is None:
         return
     from . import benen_vast, rig
-    benen_vast.teken(layout, ob)
+    benen_vast.teken(layout, ob, context.scene)
+    if ob.type != "MESH":
+        return
     arm = rig.zoek_armature(ob)
     if arm is None:
         return
