@@ -1,10 +1,10 @@
 // Bron: gesprekken/engels/dag-5-en.js. Dag 5, vrij: "Who walks through the warehouse at night?"
 if (D.RAAR) {
-// DAG 5, VRIJ: "Who walks through the warehouse at night?", 25 december. Inhoud: inhoud/bouwklaar/VRIJE-DAG-5.md, versie 3. Laden NA engels/dag-4-en.js. Nog niet gezien door Thijs.
+// DAG 5, VRIJ: "Who walks through the warehouse at night?", 25 december. Inhoud: inhoud/bouwklaar/VRIJE-DAG-5.md, versie 3 (26 dec). Laden NA engels/dag-4-en.js. Nog niet gezien door Thijs.
 // Joop heet in het Engels Joe (zoals in 03-taal-en.js), hooguit vier woorden per zin. De ochtend na het luik (d5bol, d5fout, d5truus, d5nell, d5bloem) staat in dag-4-en.js.
 D.NAMEN_EN.joop ||= 'Joe'; D.NAMEN_EN.fenna ||= 'Fenna';
 {
-const { bol: BO, prul: PR, sjaan: SJ, dot: DO, hank: HA, joop: JO, fenna: FE, nell: NE, cora: CO } = D.NAMEN_EN;
+const { bol: BO, prul: PR, sjaan: SJ, dot: DO, hank: HA, joop: JO, fenna: FE, kaat: KA, cora: CO } = D.NAMEN_EN;
 
 D.GESPREK.vrij5 = {
   // ---- DE OCHTEND: de pont hangt scheef, iedereen loopt naar het water
@@ -37,9 +37,6 @@ D.GESPREK.vrij5 = {
   fenna: [['gloop', 'Can I borrow a bell? It\'s for a trap.'], ['fenna', 'There\'s one on the ferry. Catch my rope three times, and you can have the bell till tomorrow.']],
   fennamis: 'That\'s okay. The river caught it.', // ballon
   fennaklaar: [['fenna', 'Three for three. Hang it low, by the way. People always look up.']],
-  mina: [['gloop', 'Do you have any chalk?'], ['mina', 'Maybe. What do I get for it?', [
-    ['A stone from my belly.', 1, 'Is it still slimy? Deal.', 'krijt.steen'],
-    ['You can bounce on me.', 1, 'Five times. And you\'re not allowed to say "ow."', 'krijt.stuiter']]]],
 
   // ---- DE AVOND
   kist: [['gloop', 'An empty crate. I fit, if I don\'t breathe out.']],
@@ -51,6 +48,7 @@ D.GESPREK.vrij5 = {
   // ---- VOLGEN. Ballonnen van Dot als ze je ziet, en als je ver achter bent
   volg: ['Just a puddle.', 'Just a bucket.', 'Just the wind. With eyes.'],
   volgtel: ['Forty-one. Forty-two.', 'Sixty. Good. Sixty.'], // ze telt haar stappen
+  volgpaal: ['Six posts. Seven.', 'Eight. All there.'], // alleen van dichtbij, op de kade: ze telt de meerpalen, fluisterend
   volgkwijt: [['gloop', 'The lamp went the other way.']],
   // ---- HET RAAM
   raam: [['gloop', `It's ${DO}.`]],
@@ -100,8 +98,8 @@ D.VAL = {
 // AAN DE RAND VAN HET DORP, één keer. Zegt niet of het goed is, je ziet het zelf bij het raam
 D.WIEISDAT = {
   vraag: 'Who is it?',
-  knop: { dot: `${DO}.`, fenna: `${FE}.`, sjaan: `${SJ}.`, nell: `${NE}.` },
-  zeg: { dot: `${DO}? Those are small, neat steps. Maybe.`, fenna: `${FE}? She counts trips, not steps.`, sjaan: `${SJ}? She'd be humming.`, nell: `${NE}? She'd have said good night to that flowerpot.` }
+  knop: { dot: `${DO}.`, fenna: `${FE}.`, sjaan: `${SJ}.`, kaat: `${KA}.` },
+  zeg: { dot: `${DO}? Those are small, neat steps. Maybe.`, fenna: `${FE}? She counts trips, not steps.`, sjaan: `${SJ}? She'd be humming.`, kaat: `${KA}? She's always counting, too. Maybe.` }
 };
 
 D.BOEK.vrij5 = {
@@ -111,7 +109,7 @@ D.BOEK.vrij5 = {
       meel: 'Footprints by the door. Small, neat ones.', bel: 'They came in by the door, on the village side.', kist: 'Somebody straightened my crooked crate. Nothing was gone.',
       opgelost: `${DO} goes there every night, and fixes ${HA}'s list.` },
     potten: { boek: `Someone in gloves picked up forty jars from ${BO}, the night before the party.` } },
-  hulp: { bol: `${BO} has flour for a trap. At the bakery.`, fenna: `${FE} has a bell for a trap. At the ferry.`, mina: `${D.NAMEN_EN.mina} has chalk, and wants something for it.` }
+  hulp: { bol: `${BO} has flour for a trap. At the bakery.`, fenna: `${FE} has a bell for a trap. At the ferry.` }
 };
 
 Object.assign(D.RAAR, {
