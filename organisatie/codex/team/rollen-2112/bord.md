@@ -697,3 +697,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 26 dec 02:33 NL Eerste ja van een Japanse partner (J23), beantwoord binnen 20 minuten. Wekker 31 dec 10:41: code gebruikt, aanvraag partnerlink?
 - 26 dec 02:41 NL X91 gestart: vijftien nieuwe Japanse schrijvers over poseerpoppen en tekenen, want die hoek gaf vannacht een ja (J23). X89 bouwt nog aan de proef van de handleiding. 1,5 GB vrij, dus niet meer agents.
 - 26 dec 02:42 NL X89 klaar: cloudproef van de startgids gebouwd en gestart tot en met stap 5. Daarna alles.
+- 26 dec 02:56 NL X89 STAAT STIL. Codex annuleerde run 51879301996 om 02:44 onder STOP-PRO, terecht: de stop van 02:24 stond er al en ik had hem niet gelezen voor ik startte. Er is niets van de gids nagespeeld. Geen herstart zonder ja van Thijs. Workflow en script blijven liggen, starten niets vanzelf.
