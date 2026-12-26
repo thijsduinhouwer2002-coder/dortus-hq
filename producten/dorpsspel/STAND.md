@@ -44,5 +44,5 @@ Nog niet: de briefjes zijn vanaf dag 2 niet meer te zien (dag 2 heeft nog het ou
 Bouwen: `python3 build.py uit.html proef hoed vrijer open`. Testen: `node test/dagboek.js uit.html [proef]`, nieuw is `ronde2`.
 - Kapotte Rita: elk tweede beeld van dezelfde persoon (portret, gezicht in het dagboek) nam het hoofddeksel over. Elk beeld heeft nu een eigen hoed. De arm van buren telde nooit af.
 - `74-bord.js`: kennismaken (`v().ken`), genoeg en weer open (`zat`, `ontwikkeling`), hints op volgorde (`raden`), uitroeptekens (`tekens`), doorverwijzen (`stuur`).
-- Zinnen van de schrijver: `39-zz2-ronde-2-en.js`. De gedachten bij de hintknop (`raad` in `39-zzz-open-en.js`) zijn van de bouwer en nog niet nagelezen.
+- Zinnen van de schrijver: `39-zz2-ronde-2-en.js`. De gedachten bij de hintknop (`raad` in `39-zzz-open-en.js`) zijn nagelezen door de schrijver.
 - Nog niet door een mens gespeeld.
