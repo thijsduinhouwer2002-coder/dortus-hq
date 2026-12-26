@@ -18,3 +18,14 @@ Bekeken: alle 240 beelden uitgepakt, daarvan 6 per seconde bekeken plus uitvergr
 **Goed:** zinnen staan 1,6, 2,0 en ongeveer 4 s, lang genoeg, en vallen niet over het figuur of buiten beeld. Geen delen door elkaar, geen sprongen, lus zonder schok (overvloeien van een halve seconde). Standvoet op tafel, de andere voet hoort achter opgetild. Nooit een blik onder de rok; van 3,7 tot 5,2 s wel een stukje dij. Nergens de indruk dat wij printten.
 **Begrijpt een vreemde het?** Ja, met de paginatitel ernaast: stijf figuur, een knop, figuur in houding. Zonder titel mist "3D-printen".
 **Naast de huidige lus: beter in uitleg, minder in de rest.** Nieuw: knop, oorzaak en gevolg. De oude heeft vijf figuren, onze naam, meer beweging en is scherper (1280 breed, 20 per s, tegen 960 en 12). Na reparatie: beter voor plek 3, mits de oude lus in de tekst blijft, want plek 1 en 2 tonen dit VRoid-figuur ook al. Films van concurrenten niet bekeken.
+
+## Nakeuring X86 · versie x81r2 · za 26 dec 02:06 NL
+**JA, 8. Op plek 3 van Gumroad Pro: `made-to-pose-breed.gif`** (816 breed, 12 per s, 3,7 MB). Punt 1 tot en met 5 zijn opgelost.
+- **Eerste beeld:** het gladde origineel, zonder naden of oranje. Ogen, haar en kant kloppen. Voor en na zijn nu in één oogopslag anders.
+- **Eind van de lus (7,5 tot 8,0 s):** vloeit in een halve seconde over, geen sprong, voeten op dezelfde plek.
+- **Kortere rok:** niet storend. Je ziet een smalle strook dij boven de kousen, recht van voren, geen blik onder de rok. Het figuur heeft een rechte, iets langere zoom: Pro vult het kant op. Dat verschil is echt en mag te zien zijn.
+- **Labels in breed:** vrij van de schoenen, in de opname krap maar zonder te raken. Goed leesbaar op 600 breed, klein maar leesbaar op 390.
+- **Snijvlakken:** groen in beide gifs, iets doffer dan in de mp4.
+- **Waarom breed:** de galerij toont nu alles als 670 bij 376, dus 816 is daar scherp genoeg en vult het vak. In het vierkant staan voor de klik minder knoppen in beeld, zijn de ogen grijzer en is het figuur in Blender kleiner. `breed-1080.gif` is iets mooier van kleur maar 7,4 MB; dat is de extra laadtijd op een telefoon niet waard.
+- **Staand (voor later):** ja. Geen tekst over het figuur; "One click." staat er vlak boven.
+- **Blijft staan voor een volgende versie:** eenmaal in elkaar poseert het figuur nauwelijks (punt 6). Laat de oude lus in de paginatekst staan.

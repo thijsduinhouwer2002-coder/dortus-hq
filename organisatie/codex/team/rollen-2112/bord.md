@@ -691,3 +691,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 26 dec 01:49 NL X87 gestart: pakket voor de YouTube-partner die antwoordde (gids, printnotities, videoideeen), prive. Versturen pas na ja van Thijs. Een agent, 2,0 GB vrij.
 - 26 dec 02:04 NL X87 klaar: partnerpakket ligt prive klaar (nog keuren, verstuurt pas na ja van Thijs). Besluit hoofdchat: de print van een oudere versie waarbij nek en schouders misgingen noemen we eerlijk, zonder naam. Nagekeken in de mail: geen nieuwe print gemeld sinds 14 dec.
 - 26 dec 02:04 NL Pro-clip x81-2 (run 51872890744) geslaagd en zelf bekeken: begint nu met de ongeknipte avatar, tekst vrij van het hoofd in alle maten. X86 doet de nakeuring.
+- 26 dec 02:06 NL X86 nakeuring: Pro-clip JA 8. Gaat zo 27 dec 07:24 mee op plek 3 van Gumroad Pro (made-to-pose-breed.gif), plan x69 bijgewerkt. Vierkant en staand liggen klaar in films-2512.

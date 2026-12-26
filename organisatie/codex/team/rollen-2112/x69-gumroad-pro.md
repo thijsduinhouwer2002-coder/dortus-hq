@@ -36,6 +36,8 @@ Bron: gewone curl, 25 dec 22:12 tot 22:20 NL, dus GEZIEN, tenzij er iets anders 
 
 **A. Beeldvolgorde, niets weghalen** (oude plek tussen haakjes): 1 "Your character, made to pose." (1, blijft) · 2 "A new pose every day." (6) · 3 de lus (2) · 4 "One button: Figure from rig" (4) · 5 "Elbows and knees that bend." (3) · 6 "One robot. Ten STL parts." (5). De lus is het enige dat vanzelf beweegt en blijft daarom vooraan. Geen demofilm op 2 jan: op 14 dec kon er geen YouTube-film in de galerij (geplaatst.md), en een film start daar niet vanzelf.
 
+**A, bijgewerkt za 26 dec 02:10 (hoofdchat, na X86 ja 8).** Plek 3 wordt het nieuwe filmpje "Stuck in a T-pose. One click. Made to pose.": `C:/Users/thijs/dortus-lokaal/films-2512/made-to-pose-breed.gif` (816 breed, 3,7 MB, sha begint met 7209fec4). De oude lus gaat in de galerij naar plek 7 (niets weghalen) en blijft ook in de tekst staan. Weigert Gumroad het bestand, dan geldt de oude volgorde hierboven. Terugdraaien: het filmpje weg, de lus terug naar plek 3.
+
 **B. Begin.** Kop en eerste zin blijven. Daaronder:
 > - **One click, up to nine joints.** Pro reads your character's rig and makes the cuts.
 > - **Elbows and knees bend, then stop.** You see how far before you print.
