@@ -115,7 +115,7 @@ D.DOKTER_EN = Object.assign({}, D.GESPREK.n9_EN, {
   los: D.LOS.n9_EN, kast: D.LOS.n9_EN.kast,
   naam: { riek: RI, teun: TE, fenna: FE, wim: WI, gloop: GL, mina: MI, bol: BO, joop: JO },
   nacht: 'Tonight', doel: { wek: `Wake up ${WI}`, tas: 'Take the bag', langs: 'See all three of them', lei: 'Who\'s first?', leinu: 'Who\'s next?', pad: 'Walk on to the next one', weg: 'Go back outside', terug: 'Bring back the bag', zit: 'Stay where you are', kast: 'Give back the hat',
-    riek: `Why is ${RI} dizzy?`, teun: `Why is ${TE} dizzy?`, fenna: `Why is ${FE} dizzy?`, teunbuiten: `Now let some air into ${TE}'s room`, teunweg: 'Get going again' }, ruilvraag: 'Give him something else to hold',
+    riek: `Why is ${RI} dizzy?`, teun: `Why is ${TE} dizzy?`, fenna: `Why is ${FE} dizzy?`, teunraam: `Now open ${TE}'s window`, teunkat: 'Bring the cat outside too', teunneer: 'Put the cat down outside', teunweg: 'Get going again' }, ruilvraag: 'Give him something else to hold',
   nog: { even: 'One moment.', niet: 'Not right now.', kies: 'Pick an answer first.', lei: 'Pick somebody first.', hier: 'There\'s nothing here.' },
   ruil: [['A chicken.', 'kip'], ['A boot.', 'laars'], ['A pillow.', 'kussen']],
   leikop: 'Dizzy', leiklaar: `Back to ${WI}`, nogeens: 'try again', leigoed: 'better', leifout: 'still dizzy',
