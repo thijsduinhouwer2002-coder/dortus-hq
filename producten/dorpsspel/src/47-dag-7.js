@@ -14,7 +14,7 @@ D.sprong = D.sprong || {};
   // ---- de molen met een kale wiek. De tekening van stand 0, met onderin de latten van een andere stand zonder doek ertussen
   const A = D.gebied.akkers, tikA = A.tik; let was = null, ding = null;
   const kaal = c => { const k = D.mk(c.width, c.height), g = k.getContext('2d'); g.drawImage(c, 0, 0); const x0 = 54, y0 = 79, b = 14, h = 47, uit = was[2].getContext('2d').getImageData(x0, y0, b, h).data, im = g.getImageData(x0, y0, b, h), d = im.data, doek = (a, i) => a[i] > 214 && a[i + 1] > 196 && a[i + 2] > 176; for (let i = 0; i < d.length; i += 4) if (doek(d, i)) for (let j = 0; j < 4; j++) d[i + j] = uit[i + j]; g.putImageData(im, x0, y0); return k; };
-  const molen = () => { if (!ding || !A.dingen.includes(ding)) { ding = A.dingen.find(d => d.naam === 'molen' && d.beelden); if (!ding) return; was = ding.heel || (ding.heel = ding.beelden); } const stil = S.dag >= 7 && keus().molen !== 'draait'; if (stil !== !!ding.stil) { ding.stil = stil; ding.beelden = stil ? [ding.kaal || (ding.kaal = kaal(was[0]))] : was; } };
+  const molen = () => { if (!ding || !A.dingen.includes(ding)) { ding = A.dingen.find(d => d.naam === 'molen' && d.beelden); if (!ding) return; was = ding.heel || (ding.heel = ding.beelden); } const stil = S.dag >= (S.vrij ? 8 : 7) && keus().molen !== 'draait'; if (stil !== !!ding.stil) { ding.stil = stil; ding.beelden = stil ? [ding.kaal || (ding.kaal = kaal(was[0]))] : was; } };
   A.tik = (dt, ...r) => { molen(); return tikA(dt, ...r); };
 
   // ---- Teun: buiten naast de kale wiek, of binnen bij de trap. Loopt elke tik na het gebied
