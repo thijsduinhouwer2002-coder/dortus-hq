@@ -718,3 +718,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 26 dec 10:35 NL Gratis proef Blame the Slime gebouwd (10:33), teller verstuurt nog niets. Grenzen van X95 verbeterd door het bouwteam: 30% die dag 1 uitspeelt beslist, 14 minuten als controle. Wacht op Thijs: dag 1 spelen.
 - 26 dec 15:43 NL Wekkers Short Arm en Japanse Short vervallen, beide op concept.
 - 26 dec 15:55 NL Eerste echte speler van Blame the Slime: saai begin, checklistgevoel; eerste aanwijzing na 13 min, vermommen na 37 min. BESLUIT THIJS 15:45: eerst dag 1 vrijer maken. Itch-proef wacht op de nieuwe dag 1. Les: cijfers van AI-testers zeggen niet of het leuk is.
+- 26 dec 16:12 NL X97 gestart: afkijken hoe speurspellen die goed verkopen hun eerste kwartier inrichten, voor de nieuwe dag 1 van Blame the Slime. 1,55 GB vrij, daarom een agent.
