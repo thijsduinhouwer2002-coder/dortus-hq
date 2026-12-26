@@ -701,3 +701,5 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 26 dec 03:11 NL Mailgrens: Codex meldt een opdracht van Thijs van 26 dec (20 per dag, geen koude mail), ik heb 30 per dag van 24 dec. Voorgelegd aan Thijs. Tot antwoord niets nieuws inplannen; wekker 08:47 alleen uitvoeren na zijn ja op 30.
 - 26 dec 03:19 NL X91 klaar en GEPARKEERD: tien concepten voor Japanse schrijvers over poseerpoppen, prive. Niet gekeurd, niet ingepland, niets verstuurd. Wacht op besluit van Thijs over de mailgrens en nieuwe mensen. Er lopen nu geen agents.
 - 26 dec 03:42 NL Sparronde 49 (UUR-0342) gedaan: Pro alleen tonen aan lezers die een echt figuur willen; voorrang voor het 3D-printkanaal na ja van Thijs. X92 gestart: Japanse makerspagina voor de partner die ja zei. 1,7 GB vrij, dus een agent.
+- 26 dec 03:49 NL X92 klaar: Japanse makerspagina, zelf bekeken. X93 keurt, daarna live.
+- 26 dec 03:56 NL X93 ja 8, X92 live. Geen agents meer actief.
