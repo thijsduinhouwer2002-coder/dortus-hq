@@ -85,7 +85,7 @@ Object.assign(D.GESPREK.w1, {
       ['I didn\'t do it.', 1, [['prul', 'So you say. But all of us saw you.']], 'kring.niet'],
       ['I get that you\'re scared.', 1, [['kaat', 'That doesn\'t help me. Who\'s going to pay for all this?']], 'kring.snap'],
       ['I\'m sorry about your things.', 1, [['bol', `You hear that, ${KA}? Does that sound like someone who just wrecked a square?`]], 'kring.erg']]],
-    ['gloop', 'Then I have thirty days to find out who did.'],
+    ['gloop', 'Then I have thirty days to find out who really did it.'],
     ['truus', 'He can work for me until then. He\'s sticky. I need that.'],
     ['kaat', `That's easy for you to say, ${TR}. You don't have a child at home.`],
     ['truus', 'Come by the forge later, Gloop. There\'s plenty of work.']]
