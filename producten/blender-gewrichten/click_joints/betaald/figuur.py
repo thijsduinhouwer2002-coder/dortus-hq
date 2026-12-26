@@ -13,7 +13,7 @@ import json
 import math
 
 import bpy
-from bpy.props import EnumProperty
+from bpy.props import BoolProperty, EnumProperty
 
 
 # (sleutel, naam in het paneel, soort, stand van het scharnier of None); icoon: iconen/<sleutel>.png
@@ -238,33 +238,71 @@ def kogel_te_klein_tight(context, delen):
             f"(at least {nodig} mm). Try a thicker spot, or change the 3D cursor rotation (N panel, View tab)")
 
 
+def los_stuk(context, bron, delen):
+    """23 dec (vos, knop Shoulder op de voorpoot, 150 mm): de kogel schoof 26 mm naar het midden van de romp, de snede
+    liet de hele poot los achter en de knop zei "Good fit". Figure from rig en het scharnier weigeren zo'n snede al;
+    de kogel van een preset nu ook. Een melding, of None als er geen stuk bij kwam."""
+    from ..eigenschappen import eenheid_per_mm
+    from .rig import stukken
+    from .snippers import ruim_snippers
+    twee = [d for d in delen or [] if d.get("cj_deel") in ("A", "B") and d.type == "MESH"]
+    if len(twee) != 2 or twee[0].get("cj_soort", "KOGEL") != "KOGEL":
+        return None
+    hoogste = stukken(bron) + 1
+    if sum(stukken(d) for d in twee) <= hoogste:
+        return None
+    for d in twee:
+        if stukken(d) > 1:
+            d["cj_snippers"] = d.get("cj_snippers", 0) + ruim_snippers(d, eenheid_per_mm(context.scene))
+    if sum(stukken(d) for d in twee) <= hoogste:
+        return None
+    return ("Not placed: the cut left a loose piece here; the mesh is unchanged. Move the 3D cursor a few mm along "
+            "the limb, away from the body")
+
+
 class CLICK_JOINTS_OT_plaats_preset(bpy.types.Operator):
     bl_idname = "click_joints.plaats_preset"
     bl_label = "Place figure joint"
-    bl_description = "Place the right joint for this body part at the 3D cursor"
+    bl_description = ("Place the right joint for this body part at the 3D cursor. Knee, elbow and ankle bend around your "
+                      "view direction (look at them from the side first), or around the cursor if Axis is 3D cursor")
     bl_options = {"REGISTER", "UNDO"}
 
     deel: EnumProperty(name="Body part", items=KEUZES, default="KNEE")
+    # 25 dec: via de knop (invoke) staat de cursor op het deel zoals het in beeld staat (Exploded view, Bend); scripts en
+    # Figure from rig geven de echte plek. Voor 1.2.31 kwam een tweede scharnier ruim 20 mm naast de cursor, met Good fit.
+    in_beeld: BoolProperty(default=False, options={"HIDDEN", "SKIP_SAVE"})
 
     @classmethod
     def poll(cls, context):
         return context.active_object is not None and context.active_object.type == "MESH"
 
+    def invoke(self, context, _event):
+        self.in_beeld = True
+        return self.execute(context)
+
     def execute(self, context):
+        from ..gewricht import in_echt
+        with in_echt(context, getattr(self, "in_beeld", False)):
+            return self._plaats(context)
+
+    def _plaats(self, context):
+        from .. import los_stuk as nakijken
         from . import benen_vast, kogel_huid
         bron = context.active_object
         voor = {o.name for o in bpy.data.objects}
         benen_vast.HIP_KNOP[0] = self.deel == "HIP"
         kogel_huid.PRESET[0] = True  # 1.2.11, issue 419: alleen de knop, niet Figure from rig of Place joint
         kogel_huid.MIDDEN[0] = self.deel in ("HIP", "SHOULDER")  # 1.2.28 (R13): kogel naar het midden van het lid
+        nakijken.LATER[0] = True  # hieronder: eerst kogel_te_klein_tight, dan los_stuk
         try:
             ok, melding, _delen = plaats_gewricht(context, self.deel)
         finally:
+            nakijken.LATER[0] = False
             benen_vast.HIP_KNOP[0] = False
             kogel_huid.PRESET[0] = False
             kogel_huid.MIDDEN[0] = False
         if ok:
-            te_klein = kogel_te_klein_tight(context, _delen)
+            te_klein = kogel_te_klein_tight(context, _delen) or los_stuk(context, bron, _delen)
             if te_klein:
                 # 1.2.23 (MakeHuman-koper 11 dec): de knop plaatste een kogel van 2 mm in een nek van 20 mm met alleen
                 # "Tight". Figure from rig weigert dat al (rig.kogel_te_klein); hier ook, als de passing niet groen is.
@@ -275,7 +313,7 @@ class CLICK_JOINTS_OT_plaats_preset(bpy.types.Operator):
                 ok, melding = False, te_klein
         if not ok:
             if melding:
-                self.report({"ERROR"}, benen_vast.met_uitleg(melding))
+                self.report({"ERROR"}, melding)
             return {"CANCELLED"}  # anders gaf de onderliggende operator zijn eigen melding al
         self.report({"INFO"}, melding)
         return {"FINISHED"}
@@ -287,9 +325,12 @@ def teken_boven(layout, context):
     bij ons stond onze sterkste knop in een tweede paneel onder ±880 px andere knoppen (GEZIEN, e2e 5.3.0).
     Zonder rig tekent dit niets: dan begin je gewoon bij stap 1."""
     ob = context.active_object
-    if ob is None or ob.type != "MESH":
+    if ob is None:
         return
-    from . import rig
+    from . import benen_vast, rig
+    benen_vast.teken(layout, ob, context.scene)
+    if ob.type != "MESH":
+        return
     arm = rig.zoek_armature(ob)
     if arm is None:
         return
@@ -328,6 +369,10 @@ class CLICK_JOINTS_PT_figuur(bpy.types.Panel):
             else:
                 op = rooster.operator(CLICK_JOINTS_OT_plaats_preset.bl_idname, text=naam)
             op.deel = sleutel
+        if context.scene.click_joints.as_bron == "KIJK":
+            # 25 dec (koperscontrole): van voren gezien krijgt een knie een as naar voren en buigt hij opzij, met Good fit.
+            # Zonder skelet weten we niet wat voor is, dus zeggen we het hier, vóór de klik.
+            layout.label(text="Knee, elbow, ankle: look from the side", icon="INFO")
         lijst = figuur_gewrichten(context.scene.objects, figuur_naam(ob)) if ob is not None else []
         if lijst:
             vak = layout.box()

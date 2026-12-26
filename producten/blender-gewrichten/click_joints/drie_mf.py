@@ -5,9 +5,11 @@ Het model bevat één object met de hoekpunten en driehoeken in millimeter (unit
 Bambu Studio, PrusaSlicer en Cura het verwachten. Naam, vorm en plek zijn gelijk aan de STL-export:
 de geëvalueerde mesh (modifiers toegepast) in wereldcoördinaten, keer `schaal` naar mm."""
 import zipfile
+from contextlib import contextmanager
 from xml.sax.saxutils import escape
 
 import bpy
+import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.geometry import tessellate_polygon
 
@@ -80,7 +82,30 @@ def _opdeling(polys, co, randen):
     return stellen
 
 
+@contextmanager
+def _renderstand(ob):
+    """Modifiers even in de stand voor renderen, net als de STL-export van Blender vanaf 5.2 (24 dec): met Subdivision op
+    scherm 1 en render 2 kwam het bestand er anders vier keer zo grof uit. Ouder: wat je op het scherm ziet, ook net als
+    Blender zelf."""
+    oud = []
+    for m in ob.modifiers if bpy.app.version >= (5, 2, 0) else ():
+        for eigen, bron in (("show_viewport", "show_render"), ("levels", "render_levels")):
+            if hasattr(m, eigen) and hasattr(m, bron) and getattr(m, eigen) != getattr(m, bron):
+                oud.append((m, eigen, getattr(m, eigen)))
+                setattr(m, eigen, getattr(m, bron))
+    try:
+        yield
+    finally:
+        for m, eigen, waarde in oud:
+            setattr(m, eigen, waarde)
+
+
 def driehoeken(ob, schaal):
+    with _renderstand(ob):
+        return _driehoeken(ob, schaal)
+
+
+def _driehoeken(ob, schaal):
     """(hoekpunten in mm, driehoeken als drietallen indexen) van de geëvalueerde mesh in wereldcoördinaten.
     Eigen opdeling per vlak (`_opdeling`): de loop_triangles van Blender en bmesh.ops.triangulate (BEAUTY en
     EAR_CLIP) gaven bij de holle n-hoeken uit de Boolean randen die dubbel liepen (ronde h en j).
@@ -126,3 +151,22 @@ def schrijf(ob, pad, schaal):
         z.writestr("_rels/.rels", RELS)
         z.writestr("3D/3dmodel.model", model_xml(ob.name, punten, lijst))
     return len(lijst)
+
+
+def schrijf_stl(ob, pad, schaal):
+    """Schrijft één deel als binaire STL naar `pad`, met dezelfde driehoeken als de 3MF. Geeft het aantal terug.
+
+    De STL-export van Blender verdeelt elk vlak los van zijn buren: bij de n-hoeken uit de Boolean kregen twee vlakken
+    soms dezelfde diagonaal, en dan lopen er vier driehoeken op één rand ("non-manifold edges" in een slicer)."""
+    punten, lijst = driehoeken(ob, schaal)
+    t = np.array(lijst, dtype=np.int64).reshape(-1, 3)
+    hoek = np.array(punten, dtype=np.float32).reshape(-1, 3)[t]
+    n = np.cross((hoek[:, 1] - hoek[:, 0]).astype(np.float64), (hoek[:, 2] - hoek[:, 0]).astype(np.float64))
+    lang = np.linalg.norm(n, axis=1, keepdims=True)
+    uit = np.zeros(len(t), dtype=[("n", "<f4", 3), ("hoek", "<f4", (3, 3)), ("attr", "<u2")])
+    uit["n"] = np.divide(n, lang, out=np.zeros_like(n), where=lang > 0)
+    uit["hoek"] = hoek
+    with open(pad, "wb") as f:
+        f.write(b"Click Joints, millimeters".ljust(80, b" ") + len(t).to_bytes(4, "little"))
+        f.write(uit.tobytes())
+    return len(t)
