@@ -74,7 +74,7 @@ D.OPVANG13 = [
 {
 const N = D.NAMEN_EN, V = D.GESPREK.vrij13;
 Object.assign(V, {
-  geteld: 'Eight.', zesdag: 'The clothespin note is wrong. The others are right.', verder: 'All of these are right. I\'ll try another one.', eerst: `${N.teun} needs me at the mill first. It won't take long.`, telstart: 'One. Two. Three...',
+  geteld: 'Eight.', zesdag: 'That\'s five. One of them isn\'t right.', verder: 'All of these are right. I\'ll try another one.', eerst: `${N.teun} needs me at the mill first. It won't take long.`, telstart: 'One. Two. Three...',
   brood: ['Salty.', 'Salty. Good, though.', 'Tastes like a candle.', 'Salty.', 'Tastes like nothing.'], hoog: ['Too low. They\'ll draw on that.', 'Still too low. Somebody has a pencil.'], hangt: 'Nobody can reach that.',
   zelfkar: 'It\'s empty. I\'ll tip it over myself, that\'s quicker...', terug: 'It rolls again. Listen. You can\'t hear a thing...', stoel: 'She\'s looking at me.',
   te_vroeg: ['It\'s still light out. I could wait on the bench by the notice board.'] });

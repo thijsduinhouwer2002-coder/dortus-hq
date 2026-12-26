@@ -277,7 +277,7 @@ D.DROOM = {
     Object.assign(c, { nah: maakGloop(38, 44, { muts: 1, kijk: [-.9, -.3] }), nahdicht: maakGloop(38, 44, { muts: 1, oog: 1, kijk: [-.9, 0] }), g: maakGloop(24, 30, { muts: 1, kijk: [-1, -.2] }), gdicht: maakGloop(24, 30, { muts: 1, oog: 1, kijk: [-1, 0] }) }); yield; c.voor = maakVoor(); c.vlak = maakVlak(); yield; c.binnen = yield* maakBinnen(); C = c; }
 
   // ---- het spel
-  const SLOT = i => ({ x: 194 + i * 52, y: 297, w: 44, h: 42 }), KNOP = { r: { x: 10, y: 297, w: 112, h: 19 }, b: { x: 10, y: 320, w: 112, h: 19 }, m: { x: 10, y: 320, w: 148, h: 19 }, u: { x: 10, y: 297, w: 148, h: 19 } }, NEUS = { x: 251, y: 76 }, GL = { x: 556, y: 356 }, KEUS = i => ({ x: 150, y: 256 + i * 32, w: 340, h: 27 }), in_ = (q, x, y) => x >= q.x && x < q.x + q.w && y >= q.y && y < q.y + q.h;
+  const SLOT = i => ({ x: 194 + i * 52, y: 297, w: 44, h: 42 }), KNOP = { r: { x: 10, y: 297, w: 112, h: 19 }, b: { x: 10, y: 320, w: 112, h: 19 }, m: { x: 10, y: 320, w: 182, h: 19 }, u: { x: 10, y: 297, w: 182, h: 19 } }, NEUS = { x: 251, y: 76 }, GL = { x: 556, y: 356 }, KEUS = i => ({ x: 150, y: 256 + i * 32, w: 340, h: 27 }), in_ = (q, x, y) => x >= q.x && x < q.x + q.w && y >= q.y && y < q.y + q.h;
   const groot = t => t.charAt(0).toUpperCase() + t.slice(1), vulin = (t, g) => t.replace('{Geur}', groot(L.geur[g] || '')).replace('{geur}', L.geur[g] || '');
   let s = null, opt = {};
   const bewaar = (k, v) => { const o = opt.onthoud; try { if (typeof o === 'function') o(k, v); else if (o && typeof o === 'object') o[k] = v; } catch (e) { console.warn(e); } };

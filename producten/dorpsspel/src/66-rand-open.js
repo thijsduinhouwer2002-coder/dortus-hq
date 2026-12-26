@@ -12,7 +12,8 @@
   // ---- mag Gloop nu weg? Niet in de nacht, niet in de avond, en niet als er iets loopt waar hij bij hoort
   const AVOND = /^(w1(vavond|avond|hol)|w2(sjaan|slaap)|w3(raam|wachten)|w4(rust|schaduw|avond|slaap)|v[2-46-9]avond)$/, SAMEN = /^(w1(grot|dorp|plein|kring|mee|vuur|haak)|w2(mee|kippen|eieren|kolen|mina|soep|thuis)|w3plek|v[2-46-9]ochtend)$/;
   const bezig = () => SAMEN.test(S.stap) || !!S.mee || S.rustig > 0 || !!S.film || !!S.zit || !!D.hoortNu?.() || !!D.werk?.nu?.() || !!D.w1rond?.bezig?.() || !!D.w1hulp?.isfilm?.() || D.doel()?.[4] === 'leeg';
-  const waarom = () => S.stap[0] === 'n' ? 'Niet nu. Het is nacht.' : AVOND.test(S.stap) ? 'Morgen weer. Het wordt donker.' : bezig() ? 'Straks. Eerst dit.' : null;
+  const mistnacht = () => /^n7/.test(S.stap); /* de mistwacht speelt in de haven zelf */
+  const waarom = () => mistnacht() ? null : S.stap[0] === 'n' ? 'Niet nu. Het is nacht.' : AVOND.test(S.stap) ? 'Morgen weer. Het wordt donker.' : bezig() ? 'Straks. Eerst dit.' : null;
   // net voor de rand blijven staan
   const TERUG = { haven: () => { ik.y = 1001; }, heuvel: () => { ik.y = 53; } };
   let nee = 0;
@@ -21,7 +22,7 @@
     if (S.randopen && !S.zwart && vroeg()) {
       if (!S.kamer) for (const n of RANDEN) { if (!S.randopen[n] || !R.WEG[n].dorp.rand(ik.x, ik.y)) continue; const t = waarom(); if (!t) break; TERUG[n](); if (nee <= 0) { nee = 6; M.denk(t); } break; }
       // begint de avond toch terwijl hij daar is, dan staat hij even later weer in het dorp
-      else if (daar() && (S.stap[0] === 'n' || AVOND.test(S.stap))) { R.naar(null); return true; }
+      else if (daar() && !mistnacht() && (S.stap[0] === 'n' || AVOND.test(S.stap))) { R.naar(null); return true; }
     }
     return stap(dt); };
 
@@ -38,6 +39,9 @@
   const WONEN = RANDEN.flatMap(n => D.gebied[n].bewoners.map(b => b.id));
   const weg = behalve => { for (const id of WONEN) { const m = wie[id]; if (!m || !m.gebied || m.geleend || m.gebied === behalve) continue; const i = S.mensen.indexOf(m); if (i >= 0) S.mensen.splice(i, 1); delete wie[id]; } };
   const aan = R.aan; R.aan = (id, van) => { const r = van === undefined ? aan(id) : aan(id, van); if (S.randopen && vroeg()) { weg(id); /* wie deze dagen in het dorp staat, staat niet ook hier */ if (RANDEN.includes(id)) for (let i = S.mensen.length; i--;) if (S.mensen[i].gebied === id && D.BUREN?.[S.mensen[i].id]) S.mensen.splice(i, 1); } return r; };
+  // en nooit twee keer dezelfde: laden of beginnen in de haven roept de bewoners op, terwijl de dag ze zelf al neerzet
+  const enkel = () => { if (!S.vrij || S.fase !== 'spel') return; let nu = null; for (let i = S.mensen.length; i--;) { const m = S.mensen[i]; if (!WONEN.includes(m.id) || m.geleend) continue; nu ||= D.buren.nu(); const b = nu.find(q => q.id === m.id); if (!b || b === m || (b.kamer || null) !== (m.kamer || null)) continue; S.mensen.splice(i, 1); if (wie[m.id] === m) wie[m.id] = b; } };
+  { const oud = D.stap; D.stap = dt => { enkel(); return oud(dt); }; }
   const groet = m => { M.kijk(m, ik.x - m.x, ik.y - m.y); m.wacht = 2.5; m.route = null; M.klank.praat(m.id); M.roep(m, m.gegroet === S.dag ? 'Dag.' : M.groet() + '.', 2.4); m.gegroet = S.dag; return true; };
   // en wat er in het dorp aan de gang is, staat zolang stil en luistert niet naar E
   for (const n of Object.keys(T)) { if (!/^[wv][1-9]/.test(n) || !T[n] || typeof T[n] !== 'object') continue; const o = T[n], oud = { ...o }, ver = () => daar() && !(parseInt(n.slice(1)) >= 4 && S.oord === 'haven'); // vanaf dag 4 is er ook in de haven werk

@@ -31,7 +31,7 @@ D.GESPREK.vrij9 = {
   beginvast: [['gloop', 'I could hold something.'], ['truus', 'With what?'], ['gloop', 'With all of me. I stick.']],
   beginivo: [['gloop', `${IV} could hold it for you.`], ['truus', 'That boy just watches.'], ['gloop', 'He\'d stop if you let him in.'], ['truus', 'Maybe. Another day.']], // haar laatste zin komt laat
   // ze pakt de hamer met rechts, en hij valt. Je spuugt hem uit bij haar hand. Na haar eerste zin een lange stilte. Gloop vraagt niets over de hand
-  hamer: [['truus', 'Don\'t say anything.'], ['truus', 'First I dropped my coffee. Then nails. Now this.'], ['gloop', 'I could wrap myself around the handle.'], ['truus', 'You don\'t have an arm.'], ['gloop', 'No. But you still have one.'], ['truus', 'Hold on tight. I\'ll light the fire.']],
+  hamer: [['truus', 'Don\'t say anything.'], ['truus', 'First I dropped my coffee. Then nails. Now this.'], ['gloop', 'I could wrap myself around the handle.'], ['truus', 'You don\'t have an arm.'], ['gloop', 'No. But you still have one.'], ['truus', 'Hold on tight. Here we go.']],
   beugel: { recht: [['truus', 'Straight.'], ['truus', 'I checked twice. Still straight.']], bijna: [['truus', 'Almost straight. Only a blacksmith would see it.'], ['truus', 'And she won\'t tell.']], krom: [['truus', 'Crooked. But it fits.'], ['truus', `${TE}'s never upright, either.`]] },
   // direct erna. Voor "Who buys" veegt ze een schoon aambeeld schoon. Dan legt ze het ijzer en het briefje neer
   glas: [['truus', 'The night of the party, I was outside. I couldn\'t hold my glass still.'], ['truus', 'There was a light by the cave. I should have said something.'], ['gloop', 'Why didn\'t you?'], ['truus', 'A blacksmith with one good hand. Who buys anything from her?'], ['gloop', `${TE}. Today.`], ['truus', 'This was mine, though. The one that went wrong.']],
@@ -70,7 +70,7 @@ D.LOS.n9_EN = {
   // Tilda bij het smeden. voet = ronde 1, neurie = ronde 2, stil = ronde 3
   voet: 'Watch my foot.', rand: 'Left.', laat: 'Crooked.', rust: 'Not there.', neurie: 'I\'m not humming.', stil: 'Keep going.', vuur: 'Back in the fire.',
   briefje: ['Six iron hoops for a barrel.', 'Leave them under the bridge.', 'Don\'t talk about it.'],
-  groet: 'Morning, Gloop.', groetBol: `Did ${TR} just say "morning"?`, hand: 'Don\'t tell anyone.',
+  groet: 'Hello, Gloop.', groetBol: `Did ${TR} just say hello?`, hand: 'Don\'t tell anyone.',
   beugelrecht: 'It\'s never been this quiet. You could almost...', beugelbijna: 'One little tap every time around. It\'s kind of cozy...', beugelkrom: 'It wobbles. Like a cradle...'
 };
 

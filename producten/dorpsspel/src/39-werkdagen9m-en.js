@@ -23,7 +23,7 @@ D.GESPREK.vrij14 = {
   elfjaarjoop: [['gloop', 'Why didn\'t you get on that boat?'], ['joop', 'Overslept.'], ['gloop', 'Is that true?'], ['joop', 'Nice weather, huh?']],
   // de tang hangt met een ketting aan het hek
   kaartje: [['fenna', 'Here, a ticket. You earned it, with all those planks.'], ['gloop', 'Can I punch it at home?'], ['fenna', 'The punch is on a chain. You have to be standing here. Otherwise it\'s just a hole.'], ['gloop', 'It\'s a little anchor.'], ['fenna', 'Pretty, isn\'t it? Go ahead, push the gate. It sticks a little.']],
-  hekduw: [['fenna', 'That\'s the sound it made that morning. I thought it was the wind.']], // zonder op te kijken, als jij duwt
+  hekduw: [['fenna', 'It made that sound eleven years ago, early one morning. I thought it was the wind.']], // zonder op te kijken, als jij duwt
   hekwind: [['gloop', 'The laundry\'s almost blowing away. The gate isn\'t moving.']],
   hekkat: [['gloop', 'The cat walked over it. It didn\'t make a sound.']],
 
@@ -93,16 +93,17 @@ D.VERDACHT_JOOP = { zelf: 'Home.', gezien: 'Nobody, so far.', reden: '?' };
 {
 const { joop: JO, fenna: FE, hank: HA, cora: CO } = D.NAMEN_EN, V = D.GESPREK.vrij14, B = D.BOEK.vrij14;
 Object.assign(V, {
-  te_vroeg: ['It\'s still light out. I could wait on the bench by the water.'], eerst: 'The dock isn\'t done yet.', eerstvel: `Something's still bothering me about ${JO}.`,
+  te_vroeg: ['It\'s still light out. I could wait on a bench.'], eerst: 'The dock isn\'t done yet.', eerstvel: `Something's still bothering me about ${JO}.`,
   geitkijkt: 'She only walks when I\'m not looking.', geitin: 'She\'s on. Don\'t turn around.', reikmis: ['Too short.', 'It floated away.', 'Almost.'], reikval: 'That\'s as far as I go.' });
 D.KNOP14 = { reik: 'reach for the crate', pak: 'grab it', vel: 'read the sheet', hek: 'push the gate', kaart: 'ask for the ticket', plank: 'lay a plank' };
 D.DOEL.vrij14_EN = {
   planken: ['Get the four planks', 'The blue rowboat is at the dock. Take turns, left and right, to go straight.'], opwater: ['Get the four planks', 'Go slowly, and stick to one with E. Then row away.'], terug: [`Bring ${JO} his planks`, 'Tie up at the dock. Slowly.'], steiger: ['Fix the dock', 'Five gaps, five planks. Let go when it hangs straight.'],
   kaartje: ['Go to the ferry', `${FE} has something for you.`], hek: ['Push the ferry gate', 'It sticks a little.'], vel: ['There\'s a new sheet up', 'On the big shed. It\'s getting foggy.'], ziek: [`Go and see ${JO}`, 'His name is on the sheet. He\'s at his house.'], fenna: [`Go and tell ${FE}`, 'She\'s at the ferry.'],
-  vrij: ['The rest of the day is yours', 'You can help somebody, or sit on the bench by the water until it\'s dark.'], avond: ['Go to the ferry', `${FE} is putting out two mugs.`], bed: ['Go to sleep', 'Your hole is back in the village, by the inn.'], krat: ['Get the crate out of the water', 'Stand at the edge. Reach, and then grab it.'], geit: ['Get the goat onto the ferry', 'She only walks when you\'re not looking.'] };
+  fennanog: [`Talk to ${FE} again`, 'She isn\'t finished.'],
+  vrij: ['The rest of the day is yours', 'You can help somebody, or sit on a bench until it\'s dark.'], avond: ['Go to the ferry', `${FE} is putting out two mugs.`], bed: ['Go to sleep', 'Your hole is back in the village, by the inn.'], krat: ['Get the crate out of the water', 'Stand at the edge. Reach, and then grab it.'], geit: ['Get the goat onto the ferry', 'She only walks when you\'re not looking.'] };
 Object.assign(B.vraag, { water: 'What does the water sound like?' });
 B.weet.water = B.haven;
 B.regel = { geit: `Take ${CO}'s goat to the ferry. Don't look at her.`, geitklaar: `Tell ${CO} the goat is on.`, krat: `Get ${HA}'s crate out of the water.`, kratklaar: `Bring ${HA} the crate.`, joopnog: `Ask ${JO} why he didn't get on that boat.` };
 D.SLOT14 = ['The dock is straight again.', `${FE} put out two mugs.`, 'That\'s the end of day 14. There\'s no day 15 yet.'];
-Object.assign(D.TALEN.en.zinnen, { instappen: 'get in the boat', aanleggen: 'tie up', 'aan de plank plakken': 'stick to the plank', 'plank leggen': 'lay a plank', 'Hij zit klem. Roei weg, dan trek je hem los.': 'It\'s stuck. Row away, and you\'ll pull it loose.', 'Scheef.': 'Crooked.', 'Andersom.': 'Other way.', 'Bijna. Niet.': 'Almost. No.', 'DE PONT': 'THE FERRY', 'heen en terug': 'there and back', knippen: 'punch it', piiep: 'squeak' });
+Object.assign(D.TALEN.en.zinnen, { instappen: 'get in the boat', aanleggen: 'tie up', 'aan de plank plakken': 'stick to the plank', 'plank leggen': 'lay a plank', 'Hij zit klem. Roei weg, dan trek je hem los.': 'It\'s stuck. Row away, and you\'ll pull it loose.', 'Scheef.': 'Crooked.', 'Andersom.': 'Other way.', 'Bijna. Niet.': 'Almost. No.', 'DE PONT': 'THE FERRY', 'heen en terug': 'there and back', knippen: 'punch it', 'schuif het kaartje onder de tang': 'slide the ticket under the punch', terugroeien: 'row back to the dock', piiep: 'squeak' });
 }

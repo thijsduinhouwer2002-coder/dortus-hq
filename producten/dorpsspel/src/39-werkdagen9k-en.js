@@ -29,7 +29,7 @@ D.GESPREK.vrij12 = {
   // ---- KLUSSEN
   kaathoed: [['kaat', 'I can\'t find my hat. I\'ve looked everywhere.'], ['gloop', 'It\'s on the nail. Behind you.'], ['kaat', 'I looked there.'], ['kaat', 'I did look there. Didn\'t I?']], // alleen na nacht 5
   // Otis staat bij het hek van Rita en kan er net niet bij. Hij zegt niet voor wie hij kwam. Jij stuitert tegen de stam, hij vangt één appel met zijn pet
-  otiswerk: [['otis', 'That apple. I can almost reach it.'], ['gloop', `You could ask ${RI}.`], ['otis', 'I was about to. I\'ve been about to since lunch.'], ['otis', 'You bounce against the tree, and I\'ll catch. Quietly.']],
+  otiswerk: [['otis', 'That apple. I can almost reach it.'], ['gloop', `You could ask ${RI}.`], ['otis', 'I was about to. I\'ve been about to since breakfast.'], ['otis', 'You bounce against the tree, and I\'ll catch. Quietly.']],
   otiswerkklaar: [['otis', 'Got it. Right in the cap.'], ['gloop', 'Are you going to eat it?'], ['otis', 'No, no. It\'s not that kind of apple.']],
   d13appel: [['gloop', 'There\'s an apple on your board.'], ['otis', 'Yes. Don\'t touch it. It\'s winning.']], // de ochtend erna, de appel ligt op zijn dambord
   nellwerk: [['nell', `The flowers by ${GE}'s stone are thirsty. Do you have any water in you?`], ['gloop', 'Up to here.'], ['nell', 'Slowly, please. They\'re not used to visitors.']],
