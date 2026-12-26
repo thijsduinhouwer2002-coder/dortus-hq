@@ -699,3 +699,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 26 dec 02:42 NL X89 klaar: cloudproef van de startgids gebouwd en gestart tot en met stap 5. Daarna alles.
 - 26 dec 02:56 NL X89 STAAT STIL. Codex annuleerde run 51879301996 om 02:44 onder STOP-PRO, terecht: de stop van 02:24 stond er al en ik had hem niet gelezen voor ik startte. Er is niets van de gids nagespeeld. Geen herstart zonder ja van Thijs. Workflow en script blijven liggen, starten niets vanzelf.
 - 26 dec 03:11 NL Mailgrens: Codex meldt een opdracht van Thijs van 26 dec (20 per dag, geen koude mail), ik heb 30 per dag van 24 dec. Voorgelegd aan Thijs. Tot antwoord niets nieuws inplannen; wekker 08:47 alleen uitvoeren na zijn ja op 30.
+- 26 dec 03:19 NL X91 klaar en GEPARKEERD: tien concepten voor Japanse schrijvers over poseerpoppen, prive. Niet gekeurd, niet ingepland, niets verstuurd. Wacht op besluit van Thijs over de mailgrens en nieuwe mensen. Er lopen nu geen agents.
