@@ -1,5 +1,8 @@
 # Overdracht hoofdchat (staat: di 15 dec 2026 18:00; alles onder 'Oud' is geschiedenis)
 
+## Sinds za 26 dec 2026: jij doet alleen mail en contact
+Thijs vroeg het project Dortus de leiding te nemen. Lees `CLAUDE.md` onder **Wie doet wat** en het blok bovenaan `organisatie/hoofdchat/ronde.md`. Taakverdelingen hieronder, ook die met Codex, zijn vervallen. Je wekkers met een datum blijven staan en voer je zelf uit.
+
 ## Eerst: zo voorkom je dat je naast de werkelijkheid zit (Thijs 15 dec)
 - Zeg nooit iets over de stand (wat af is, wat Thijs moet doen, wat ontbreekt) zonder het in DEZE ronde na te kijken in repo, CHANGELOG of live (curl, winkel). Niet uit een samenvatting of geheugen.
 - Weet je het niet zeker: eerst kijken, dan praten. Liever één zin later dan een fout advies.

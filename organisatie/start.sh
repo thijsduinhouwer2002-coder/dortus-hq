@@ -37,10 +37,6 @@ else
 fi
 git config core.hooksPath .githooks
 chmod +x .githooks/* 2>/dev/null
-echo "TEAM-DORTUS gebruikt organisatie/codex/aan-claude.md. Lees de taken en open overdrachten met python3 organisatie/codex/samenwerking/nieuw.py --werklijst."
-# Toon ook na sessieverlies alleen een herinnering voor het actieve team.
-if sed '/^---$/q' organisatie/codex/aan-claude.md 2>/dev/null | grep -q '^\*\*Controle TIEN-2112'; then
-  echo "Alleen interactieve HP-hoofdchat: hervat TIEN-2112 ook na herstart zonder herbevestiging. Controleer eerst sessietaken en bestaand bewijs. Start alleen ontbrekend toegestaan werk volgens organisatie/hoofdchat/ronde.md stap 1. Meld exacte starts of blokkades. Geen tweede ploeg."
-fi
+echo "Sinds 26 dec 2026 leidt het project Dortus. Lees in CLAUDE.md Wie doet wat en pak alleen werk van je eigen chat."
 echo "Dortus: stand opgehaald ($(git log -1 --format='%h %cr')). Controle voor elke push staat aan."
 echo "Harde regels: geld alleen na ja van Thijs; geen persoonsgegevens (repo is openbaar); webpagina's met curl, nooit WebFetch; niets naar buiten onder de naam van Thijs; GEZIEN/GOK bij elk cijfer; alleen in je eigen plekken schrijven; alleen de koppelingen Gmail (lezen), Metricool (alleen de Maker van Roep plaatst), Claude Code Remote en context7, de rest nooit (ook AnythingMCP); Nederlands zonder gedachtestreepjes."
