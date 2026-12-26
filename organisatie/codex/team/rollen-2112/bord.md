@@ -694,3 +694,4 @@ De itch-alinea gaat langs keurder Daan of Lotte, niet langs Thijs.
 - 26 dec 02:06 NL X86 nakeuring: Pro-clip JA 8. Gaat zo 27 dec 07:24 mee op plek 3 van Gumroad Pro (made-to-pose-breed.gif), plan x69 bijgewerkt. Vierkant en staand liggen klaar in films-2512.
 - 26 dec 02:14 NL Agentronde: X88 loopt nog, geen nieuwe agents (1,2 GB vrij om 02:10). Zelf gedaan: filmpje op de makerspagina live.
 - 26 dec 02:23 NL X88 klaar: partnerpakket ja 8 na verbetering. Antwoord 1 staat nu prive als bestand, met '40% after Gumroad's fees'. X89 gestart: bouwt een cloudproef die de handleiding van begin tot eind naspeelt op Pro 1.2.31.
+- 26 dec 02:33 NL Eerste ja van een Japanse partner (J23), beantwoord binnen 20 minuten. Wekker 31 dec 10:41: code gebruikt, aanvraag partnerlink?
