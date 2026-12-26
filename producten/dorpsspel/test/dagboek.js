@@ -20,8 +20,10 @@ const HULP = () => { /* toetsen komen in het echt bij de pagina binnen, niet bij
 const j0 = p => (g, a) => p.evaluate(g, a), PROEF = {
   // alles langs: vragen, opschrijven, Kate betrappen, de kippen in een keer oplossen, het bankje, het licht, slapen en dag 2
   async verhaal(p, f, ok, log) { const j = j0(p); await j(() => begin1()); log(await j(() => zeg('kaat'))); log(await j(() => zeg('bol', { keus: ['party'], q: ['There was a chicken'] }))); log(await j(() => zeg('sjaan', { keus: ['late|on time'], q: ['straw'] })));
+    await j(() => { window.T = []; const o = D.boekje.laatzien; D.boekje.laatzien = (w, t, ...r) => { T.push(t); return o(w, t, ...r); }; });
     log(await j(() => zeg('kaat', { keus: ['Tell me again', 'Kate'], r: { 'My henhouse was closed': 'There was a chicken' } })));
-    await j(() => D.boekje.laatzien('kaat', 'My henhouse was closed.', () => {})); await f('d-toon'); await p.keyboard.press('b');
+    ok(await j(() => T[0] === D.BLAD1_EN.kaat[0].t), 'Kates hele zin staat in het boek, met de tijd erbij');
+    await j(() => D.boekje.laatzien('kaat', D.BLAD1_EN.kaat[0].t, () => {})); await f('d-toon'); await p.keyboard.press('b');
     ok(await j(() => S.vrij.v.paar && !S.vrij.weet.kippen.verteld), 'betrapt, nog niet opgelost: het briefje moest nog'); let l = await j(() => zeg('kaat', { keus: [D.OPEN_EN.kaat.kop, 'Kate'], toon: ['straw'] })); log(l); ok(await j(() => !!S.vrij.weet.kippen.verteld), 'kippen opgelost'); await p.keyboard.press('b'); await f('d-boek'); await p.keyboard.press('b');
     l = await j(() => { const l = zeg('prul', { keus: ['Ring the bell'] }); let n = 0; while (!S.vrij.v.kring && n++ < 40) { pak(D.w1rond.KRINGPLEK); tik('e'); st(3); l.push(...uit()); licht(); st(100); } return l; }); log(l); ok(await j(() => !!S.vrij.v.kring), 'vergadering geweest');
     l = await j(() => { pak(M.P.bank); tik('e'); st(5); const g = D.praatNu(); g.n = 999; st(3); return [tip(), g.tekst]; }); log(l); await f('d-bank'); log(await j(() => uit({ keus: ['Tilda|Sal'], toon: ['straw'] }))); ok(await j(() => S.w1b.bank?.[1]?.wie && !!S.w1b.bank[1].brief), 'verdachte van de avond onthouden');
