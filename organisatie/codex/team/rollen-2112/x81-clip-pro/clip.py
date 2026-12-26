@@ -9,14 +9,14 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 IN, UIT = sys.argv[1:3]; os.makedirs(UIT, exist_ok=True); FPS = 30; PROEF = "--proef" in sys.argv; NAAM = "made-to-pose"
 ZINNEN = ["Stuck in a T-pose.", "One click.", "Made to pose."]
-KLEIN = {"stijf": "3D render", "knip": "Waiting time cut", "eind": "3D render"}
+KLEIN = {"stijf": "3D render · STL files, no color", "knip": "Waiting time cut", "eind": "3D render · STL files, no color"}   # knip krijgt in main() de echte wachttijd
 TIJD = dict(stijf=48, druk=32, daarna=28, beweeg=70, eind=62)              # beelden per stuk, samen 8,0 s
 BEGIN = 5                                                                 # de render begint als de delen al bewegen: in Blender liggen ze dan ook al los
 KLIK_NA = 21                                                              # de klik valt op dit beeld van `druk`
 LUS, OVER = 14, 5                                                         # overvloeien: eind naar begin, en van opname naar render
 # vp = plek van het figuur, pn = plek van het paneel, tekst = (midden, boven, grootte) bij render en bij opname, voet = plek van het kleine label (bij render)
 MATEN = {
-    "breed":    dict(maat=(1920, 1080), vp=(0, 0, 1060, 1080), pn=(1064, 0, 856, 1080), tekst=(960, 34, 92), tekst2=(530, 40, 92), klein=32, voet=1016),
+    "breed":    dict(maat=(1920, 1080), vp=(0, 0, 1060, 1080), pn=(1064, 0, 856, 1080), tekst=(960, 34, 92), tekst2=(530, 40, 92), klein=48, voet=1032),
     "vierkant": dict(maat=(1080, 1080), vp=(0, 0, 1080, 636), pn=(0, 640, 1080, 440), tekst=(540, 34, 88), tekst2=(540, 26, 76), klein=30, voet=1016),
     "staand":   dict(maat=(1080, 1920), vp=(0, 0, 1080, 1076), pn=(0, 1080, 1080, 840), tekst=(540, 200, 100), tekst2=(540, 150, 100), klein=36, voet=1470, lucht=1.5),
 }
@@ -117,7 +117,7 @@ class Clip:
 def gif(bron, uit, breed):
     """Lus voor winkels, onder 5 MB (5.000.000 bytes): eerst mooi, dan steeds kleiner."""
     for b, fps, kl in ((breed, 15, 160), (breed, 12, 128), (round(breed * .85), 12, 128), (round(breed * .75), 10, 96), (round(breed * .6), 10, 64)):
-        ff("-i", bron, "-vf", f"fps={fps},scale={b // 2 * 2}:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors={kl}:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle", "-loop", "0", uit)
+        ff("-i", bron, "-vf", f"fps={fps},scale={b // 2 * 2}:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors={kl}:stats_mode=full[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle", "-loop", "0", uit)
         if os.path.getsize(uit) < 5_000_000: print(f"  {os.path.basename(uit)}: {b} breed, {fps} per s, {os.path.getsize(uit) / 1e6:.1f} MB"); return
     stop("gif blijft boven 5 MB")
 
@@ -144,6 +144,8 @@ def main():
     if mist: stop(f"renders ontbreken: {mist}")
     if K["maat"] < 1400 and not PROEF: stop("dit zijn kleine proefrenders")
     print("gewrichten in de opname:", *M["gewrichten"], sep="\n  ")
+    wacht = float(M.get("figuur_s") or 0)
+    if wacht >= 90: KLEIN["knip"] = f"{round(wacht / 60)} minutes of waiting cut"
     kies = sys.argv[sys.argv.index("--maten") + 1].split(",") if "--maten" in sys.argv else list(MATEN)
     with tempfile.TemporaryDirectory() as W:
         B = opnamebeelden(J, W); bladen, fouten = [], []

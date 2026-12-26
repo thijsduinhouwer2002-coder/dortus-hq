@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       alleen:
-        description: "alles, opname, beelden of montage (de rest komt dan uit de run bij vorige)"
+        description: "alles, opname, beelden, eerste (alleen beeld 0) of montage (de rest komt dan uit de run bij vorige)"
         type: string
         default: "alles"
       vorige:
@@ -45,7 +45,7 @@ jobs:
           ALLEEN: ${{ inputs.alleen }}
           VORIGE: ${{ inputs.vorige }}
         run: |
-          case "$ALLEEN" in alles|opname|beelden|montage) ;; *) echo "FOUT: alleen moet alles, opname, beelden of montage zijn"; exit 1;; esac
+          case "$ALLEEN" in alles|opname|beelden|eerste|montage) ;; *) echo "FOUT: alleen moet alles, opname, beelden, eerste of montage zijn"; exit 1;; esac
           [ "$ALLEEN" = alles ] || [[ "$VORIGE" =~ ^[0-9]{6,20}$ ]] || { echo "FOUT: geef het runnummer in vorige"; exit 1; }
 
   opname:
@@ -104,13 +104,13 @@ jobs:
 
   beelden:
     needs: plan
-    if: inputs.alleen == 'alles' || inputs.alleen == 'beelden'
+    if: inputs.alleen == 'alles' || inputs.alleen == 'beelden' || inputs.alleen == 'eerste'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
       fail-fast: false
       matrix:
-        deel: [1, 2, 3, 4, 5, 6]
+        deel: ${{ fromJSON(inputs.alleen == 'eerste' && '[0]' || '[1, 2, 3, 4, 5, 6]') }}
     steps:
       - uses: actions/checkout@v4
         with:
