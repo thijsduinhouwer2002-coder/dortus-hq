@@ -1,0 +1,209 @@
+# gemaakt: 2026-12-26T16:24:48Z
+# workflow: Blender splitser e2e (Click Cuts, echte Blender) (.github/workflows/blender-splitser-e2e.yml)
+# run: 51973552087 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/51973552087
+# commit: 88a8ef94 tak main gestart door push
+# mislukte stappen: e2e (4.2.23): Test zonder scherm (passen, waterdicht, pen in gat, nummers, export)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (4.2.23) / Test zonder scherm (passen, waterdicht, pen in gat, nummers, export) (laatste 200 van 4300 regels) =====
+Info: 2 pieces, 4 pins, all fit
+Info: 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+[sj-e2e] OK   eigen snede: plan, schuif, Make watertight, Split to fit (gat, 0 graden) verwacht -36.2, er [-36.2], stappen kept your moved cuts
+Info: 1 hole closed, the model keeps its detail: Own_watertight.001, 513 faces
+Info: 2 pieces, 4 pins, all fit
+Info: 1 hole closed, the model keeps its detail. 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+[sj-e2e] OK   eigen snede: na de split het eigen model weer aangeklikt (gat, 0 graden) verwacht -45.2, er [-45.2], stappen 1 hole closed, the model keeps its detail, kept your moved cuts
+Info: 2 pieces, 1 cuts. Move a cut with G if you like.
+Info: 1 hole closed, the model keeps its detail: Own_watertight, 513 faces
+Info: 2 pieces, 4 pins, all fit
+Info: 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+[sj-e2e] OK   eigen snede: plan, schuif, Make watertight, Split to fit (gat, 30 graden) verwacht -83.1, er [-83.1], stappen kept your moved cuts
+Info: 1 hole closed, the model keeps its detail: Own_watertight.001, 513 faces
+Info: 2 pieces, 4 pins, all fit
+Info: 1 hole closed, the model keeps its detail. 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+[sj-e2e] OK   eigen snede: na de split het eigen model weer aangeklikt (gat, 30 graden) verwacht -92.1, er [-92.1], stappen 1 hole closed, the model keeps its detail, kept your moved cuts
+Info: Seams joined, the model keeps its detail: Own_watertight, 512 faces
+Info: 2 pieces, 1 cuts. Move a cut with G if you like.
+Info: 2 pieces, 4 pins, all fit
+Info: Seams joined, the model keeps its detail. 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+Info: Seams joined, the model keeps its detail: Other name_watertight, 512 faces
+Warning: 2 pieces, 4 pins, 1 need attention
+Warning: Seams joined, the model keeps its detail. 2 parts, 1 need attention. 4 pins, 0.20 mm clearance
+[sj-e2e] OK   eigen snede: nieuwe naam en kopie gewist verwacht 83.6, er [83.6], stappen seams joined, the model keeps its detail, kept your moved cuts
+Info: Closed copy made (voxel): Other name_watertight_watertight, 182,098 faces
+Warning: 2 pieces, 4 pins, 1 need attention
+Warning: 2 parts, 1 need attention. 4 pins, 0.20 mm clearance
+[sj-e2e] OK   eigen snede: Make watertight op een kopie verwacht 88.6, er [88.6], stappen kept your moved cuts
+Info: 2 pieces, 1 cuts. Move a cut with G if you like.
+Info: 2 pieces, 4 pins, all fit
+Info: 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+Info: 2 pieces, 4 pins, all fit
+Info: 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+[sj-e2e] OK   eigen snede: model en sneden samen verplaatst (dicht, 0 graden) verwacht 63.8, er [63.8], stappen kept your moved cuts
+Info: 2 pieces, 4 pins, all fit
+Info: 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+[sj-e2e] OK   eigen snede: grotere printer (dicht, 0 graden) verwacht 63.8, er [63.8], stappen kept your moved cuts
+Info: 2 pieces, 1 cuts. Move a cut with G if you like.
+Info: 2 pieces, 4 pins, all fit
+Info: 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+Info: 2 pieces, 4 pins, all fit
+Info: 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+[sj-e2e] OK   eigen snede: model en sneden samen verplaatst (dicht, 30 graden) verwacht 16.9, er [16.9], stappen kept your moved cuts
+Info: 2 pieces, 4 pins, all fit
+Info: 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+[sj-e2e] OK   eigen snede: grotere printer (dicht, 30 graden) verwacht 16.9, er [16.9], stappen kept your moved cuts
+Info: Seams joined, the model keeps its detail: Own_watertight, 512 faces
+Info: 2 pieces, 1 cuts. Move a cut with G if you like.
+Info: 2 pieces, 4 pins, all fit
+Info: Seams joined, the model keeps its detail. 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+Info: 2 pieces, 4 pins, all fit
+Info: 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+[sj-e2e] OK   eigen snede: model en sneden samen verplaatst (naden, 0 graden) verwacht 63.8, er [63.8], stappen kept your moved cuts
+Info: 2 pieces, 4 pins, all fit
+Info: 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+[sj-e2e] OK   eigen snede: grotere printer (naden, 0 graden) verwacht 63.8, er [63.8], stappen kept your moved cuts
+Info: Seams joined, the model keeps its detail: Own_watertight, 512 faces
+Info: 2 pieces, 1 cuts. Move a cut with G if you like.
+Info: 2 pieces, 4 pins, all fit
+Info: Seams joined, the model keeps its detail. 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+Info: 2 pieces, 4 pins, all fit
+Info: 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+[sj-e2e] OK   eigen snede: model en sneden samen verplaatst (naden, 30 graden) verwacht 16.9, er [16.9], stappen kept your moved cuts
+Info: 2 pieces, 4 pins, all fit
+Info: 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+[sj-e2e] OK   eigen snede: grotere printer (naden, 30 graden) verwacht 16.9, er [16.9], stappen kept your moved cuts
+Info: 2 pieces, 1 cuts. Move a cut with G if you like.
+Info: 2 pieces, 4 pins, all fit
+Info: 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+Info: 2 pieces, 4 pins, all fit
+Info: 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+[sj-e2e] OK   eigen snede: onderkant 2 mm plat gemaakt verwacht -36.2, er [-36.2], stappen kept your moved cuts
+Info: 2 pieces, 4 pins, all fit
+Info: 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+[sj-e2e] OK   eigen snede: Add cut zonder Plan cuts verwacht 15.0, er [15.0], stappen kept your moved cuts
+Info: 2 pieces, 1 cuts. Move a cut with G if you like.
+Info: 2 pieces, 4 pins, all fit
+Info: 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+Info: 2 pieces, 4 pins, all fit
+Info: 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+Info: 3 pieces, 2 cuts. Move a cut with G if you like.
+Info: 3 pieces, 8 pins, all fit
+Info: With your cuts the parts would not fit the printer, so the cuts were planned again. 3 parts, all fit the bed. 8 pins, 0.20 mm clearance
+[sj-e2e] OK   opnieuw gepland: kleinere printer (dicht) niet groen [], stappen With your cuts the parts would not fit the printer, so the cuts were planned again, meldingen 'With your cuts the parts would not fit the printer, so the cuts were planned again'
+Info: 2 pieces, 1 cuts. Move a cut with G if you like.
+Info: 2 pieces, 4 pins, all fit
+Info: 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+Info: 3 pieces, 2 cuts. Move a cut with G if you like.
+Info: 3 pieces, 8 pins, all fit
+Info: The size of the model changed, so your cuts were planned again. 3 parts, all fit the bed. 8 pins, 0.20 mm clearance
+[sj-e2e] OK   opnieuw gepland: model groter gemaakt (dicht) niet groen [], stappen The size of the model changed, so your cuts were planned again, meldingen 'The size of the model changed, so your cuts were planned again'
+Info: 2 pieces, 1 cuts. Move a cut with G if you like.
+Info: 2 pieces, 4 pins, all fit
+Info: 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+Info: 2 pieces, 1 cuts. Move a cut with G if you like.
+Info: 2 pieces, 4 pins, all fit
+Info: With your cuts the parts would not fit the printer, so the cuts were planned again. 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+[sj-e2e] OK   opnieuw gepland: alleen het model ver verplaatst (dicht) niet groen [], stappen With your cuts the parts would not fit the printer, so the cuts were planned again, meldingen 'With your cuts the parts would not fit the printer, so the cuts were planned again'
+Info: Seams joined, the model keeps its detail: Own_watertight, 512 faces
+Info: 2 pieces, 1 cuts. Move a cut with G if you like.
+Info: 2 pieces, 4 pins, all fit
+Info: Seams joined, the model keeps its detail. 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+Info: 2 pieces, 4 pins, all fit
+Info: 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+Info: 3 pieces, 2 cuts. Move a cut with G if you like.
+Info: 3 pieces, 8 pins, all fit
+Info: With your cuts the parts would not fit the printer, so the cuts were planned again. 3 parts, all fit the bed. 8 pins, 0.20 mm clearance
+[sj-e2e] OK   opnieuw gepland: kleinere printer (naden) niet groen [], stappen With your cuts the parts would not fit the printer, so the cuts were planned again, meldingen 'With your cuts the parts would not fit the printer, so the cuts were planned again'
+Info: Seams joined, the model keeps its detail: Own_watertight, 512 faces
+Info: 2 pieces, 1 cuts. Move a cut with G if you like.
+Info: 2 pieces, 4 pins, all fit
+Info: Seams joined, the model keeps its detail. 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+Info: Seams joined, the model keeps its detail: Own_watertight.001, 512 faces
+Info: 3 pieces, 2 cuts. Move a cut with G if you like.
+Info: 3 pieces, 8 pins, all fit
+Info: The size of the model changed, so your cuts were planned again. 3 parts, all fit the bed. 8 pins, 0.20 mm clearance
+[sj-e2e] OK   opnieuw gepland: model groter gemaakt (naden) niet groen [], stappen seams joined, the model keeps its detail, The size of the model changed, so your cuts were planned again, meldingen 'The size of the model changed, so your cuts were planned again'
+Info: Seams joined, the model keeps its detail: Own_watertight, 512 faces
+Info: 2 pieces, 1 cuts. Move a cut with G if you like.
+Info: 2 pieces, 4 pins, all fit
+Info: Seams joined, the model keeps its detail. 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+Info: Seams joined, the model keeps its detail: Own_watertight.001, 512 faces
+Info: 2 pieces, 1 cuts. Move a cut with G if you like.
+Info: 2 pieces, 4 pins, all fit
+Info: With your cuts the parts would not fit the printer, so the cuts were planned again. 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+[sj-e2e] OK   opnieuw gepland: alleen het model ver verplaatst (naden) niet groen [], stappen seams joined, the model keeps its detail, With your cuts the parts would not fit the printer, so the cuts were planned again, meldingen 'With your cuts the parts would not fit the printer, so the cuts were planned again'
+Info: 2 pieces, 1 cuts. Move a cut with G if you like.
+Info: 2 pieces, 4 pins, all fit
+Info: 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+Info: 2 pieces, 1 cuts. Move a cut with G if you like.
+Info: 2 pieces, 4 pins, all fit
+Info: 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+[sj-e2e] OK   opnieuw gepland: ander model op dezelfde plek niet groen [], stappen , meldingen ''
+Info: 2 pieces, 1 cuts. Move a cut with G if you like.
+Info: 2 pieces, 4 pins, all fit
+Info: 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+Info: 2 pieces, 1 cuts. Move a cut with G if you like.
+Info: 2 pieces, 4 pins, all fit
+Info: 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+[sj-e2e] OK   opnieuw gepland: Shift D kopie ernaast niet groen [], stappen , meldingen ''
+Info: 2 pieces, 1 cuts. Move a cut with G if you like.
+Info: 2 pieces, 4 pins, all fit
+Info: With your cuts the parts would not fit the printer, so the cuts were planned again. 2 parts, all fit the bed. 4 pins, 0.20 mm clearance
+[sj-e2e] OK   opnieuw gepland: losse Add cut die niet genoeg is voor het bed niet groen [], stappen With your cuts the parts would not fit the printer, so the cuts were planned again, meldingen 'With your cuts the parts would not fit the printer, so the cuts were planned again'
+Info: 2 pieces, 1 cuts. Move a cut with G if you like.
+Info: Seams joined, the model keeps its detail: Own_watertight, 512 faces
+Info: 2 pieces, 4 pins, all fit
+[sj-e2e] OK   Make watertight en dan de knop Split werkt {'FINISHED'} 2
+[sj-e2e] KLAAR 1 FOUT ['holle bol, wand 3, hoofd overkant: blijft hol']
+Timer 'STL Import' took 3.20 ms
+FOUT: kerntest
+Error: Suzanne open is not watertight (42 bad edges). Use Make watertight first.
+[sj-e2e] open: melding 'Error: Suzanne open is not watertight (42 bad edges). Use Make watertight first.\n'
+Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+[sj-e2e] melding: 'Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit'
+Error: Box would need 250000 voxels across (limit 3000). Check the unit of the scene (Convert to mm) or use a bigger voxel size
+[sj-e2e] melding: 'Error: Box would need 250000 voxels across (limit 3000). Check the unit of the scene (Convert to mm) or use a bigger voxel size\n'
+Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+[sj-e2e] melding: 'Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit'
+Error: These cuts make 301 cells (limit 200). Remove cuts or plan again
+[sj-e2e] melding: 'Error: These cuts make 301 cells (limit 200). Remove cuts or plan again\n'
+Error: The free cut box touches Piece 01 at its side (691.2 mm2). Scale the plane up (S) so it goes around the whole part, or turn it
+[sj-e2e] vrij: melding Error: The free cut box touches Piece 01 at its side (691.2 mm2). Scale the plane up (S) so it goes around the whole part, or turn it
+Error: The free cut does not go through Piece 01. Move it (G) so it crosses the piece
+[sj-e2e] vrij: melding Error: The free cut does not go through Piece 01. Move it (G) so it crosses the piece
+Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2 mm away from the hole
+[sj-e2e] vrij: melding Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2 mm away from the hole
+[sj-e2e] OK   vrij: snede door een pengat geweigerd {'CANCELLED'} 'Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2'
+Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2 mm away from the hole
+[sj-e2e] vrij: melding Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2 mm away from the hole
+[sj-e2e] OK   vrij: 1,0 mm voorbij het gat nog geweigerd {'CANCELLED'} 'Error: The free cut goes through a pin hole of Piece 02 (to piece 1). Move it at least 1.2'
+Error: Drag the line all the way across the piece: Draw cut again, with the line past both edges
+[sj-e2e] vrij: melding Error: Drag the line all the way across the piece: Draw cut again, with the line past both edges
+[sj-e2e] OK   tekenen te kort: weigert met 'Drag the line all the way across' {'CANCELLED'} 'Error: Drag the line all the way across the piece: Draw cut again, with the line past both'
+Error: No pieces came out of Bust: parts of it overlap. Use Make watertight, then Split again
+Error: No pieces came out of Leeg: parts of it overlap. Use Make watertight, then Split again
+[sj-e2e] OK   overlap: Split zonder stukken noemt reden en uitweg (#426) {'CANCELLED'} 'Error: No pieces came out of Leeg: parts of it overlap. Use Make watertight, then Split again
+Error: No pieces came out of Leeg: parts of it overlap. Use Make watertight, then Split again
+Error: No pieces came out of Leeg_watertight: parts of it overlap. Use Make watertight, then Split again
+Error: No pieces came out: parts of the model overlap. Click Make watertight (More settings), then Split to fit again
+[sj-e2e] OK   overlap: lukt ook de dichte kopie niet, dan zegt het paneel wat te doen (#426) {'CANCELLED'} ['No pieces came out: parts of the model overlap', 'Click Make watertight (More settings)', 'then Split to fit again'] 'Error: No pieces came out: parts of the model overlap. Click Make watertight (More settings), then Split to fit again
+Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+[sj-e2e] klik: melding Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+[sj-e2e] OK   klik: meters melding in gewone getallen (#386) 'Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+Error: Box is 500,000 mm (about 500 m), it looks 1,000 times too big: a mm model in a meter scene. Open More settings and press Convert to mm, then Split to fit again
+Error: Cube is 2,000 x 2,000 x 2,000 mm, about 8 times as long as your bed (252 x 252 x 254 mm): that needs at least 512 pieces (limit 200). Scale it down (S) or pick a bigger printer
+Error: Cube is 2,000 x 2,000 x 2,000 mm, about 8 times as long as your bed (252 x 252 x 254 mm): that needs at least 512 pieces (limit 200). Scale it down (S) or pick a bigger printer
+[sj-e2e] OK   klik: standaardkubus noemt maat en uitweg (#385) {'CANCELLED'} 'Error: Cube is 2,000 x 2,000 x 2,000 mm, about 8 times as long as your bed (252 x 252 x 254 mm): that needs at least 512 pieces (limit 200). Scale it down (S) or pick a bigger printer
+Error: No click_cuts_settings.json in this zip. Split again on dortus.com/tools/split/
+[sj-e2e] OK   web weigert zip zonder json Error: No click_cuts_settings.json in this zip. Split again on dortus.com/tools/split/
+Error: This is not a web tool settings file
+[sj-e2e] OK   web weigert ander json Error: This is not a web tool settings file
+Error: Cannot write a single file with an animation format selected
+[sj-e2e] naven: beeld niet gemaakt: RuntimeError('Error: Cannot write a single file with an animation format selected\n')
+Error: Cannot write a single file with an animation format selected
+[sj-e2e] naven: beeld niet gemaakt: RuntimeError('Error: Cannot write a single file with an animation format selected\n')
+Error: No pieces came out of Hollow: parts of it overlap. Use Make watertight, then Split again
+[sj-e2e] FOUT holle bol, wand 3, hoofd overkant: blijft hol 7722 cm3, schaal 529
+[sj-e2e] KLAAR 1 FOUT ['holle bol, wand 3, hoofd overkant: blijft hol']
+##[error]Process completed with exit code 1.
