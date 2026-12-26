@@ -2,6 +2,10 @@
 
 ## Actief werk · TEAM-DORTUS
 
+**UUR en NIEUW-5 · 26 december 10.06 NL** · Eerste controle 09.59.21, 45 seconden na de laatste Git-controle van de vorige ronde. HP las 671575757 om 09.40. Het bord toont X96 als laatste start en geen nieuwe uitwisseling met lokale CLI. Bij e6d7a293 staat het voorstel, geen nieuwe ontvangst of eerste tegenopdracht. Geen open vraag sinds het controlepunt. Claude houdt outreach, 14 verzonden en nul gepland vandaag, 28 gepland voor 28 december. Geen nieuwe feiten per L-nummer. De meting van 25 december 23.42 blijft beperkt.
+
+Vijf rollen hervat met drie plaatsen. C1 bevestigde verkeerde schoolfoto’s, C2 twee betwiste wachtfacturen, C4 een bestelling voor textiellabels, C3 bestaande controle van betontarieven en C5 het verschil tussen tijdregistratie en terugbetaling. [Vijf onderzoeken](samenwerking/productkansen.md), geen bouw. Codex controleert vervolgens dubbele huur na eigendomsoverdracht.
+
 **NIEUW-5 en UUR · 26 december 09.28.56–09.58.16 NL** · Eerste klokcontrole en laatste broncontrole vóór vastlegging. Tussenruimte van 29m45 na 08.59.11 zonder geverifieerde activiteit. Vijf rollen hervat met drie plaatsen, [dertien onderzoeken](samenwerking/productkansen.md). C1 vond 64 opnamen bij L&Q zonder bewijs van volledige beoordeling. C2 kon afzonderlijke export van ontvangst en beoordeling niet bevestigen. C4 verifieerde elders £1.308 excl. btw voor een jaar The Noise App. C3 vond bestaande afsluitregels. C5 berekende bij vijf minuten per werkdag hooguit £458 per jaar onder de gekozen aannames. Geen bouw. Codex zoekt als volgende bewijs van een afzonderlijk betaalde dossiercontrole.
 
 HP meldde om 09.40 ontvangst van 671575757. Geen bewijs voor beide lokale overlegbijdragen of nieuwe starts na X96. Geen nieuwe L01–L08-feiten of verkoopmail. Laatste meteruitvoering geannuleerd. Claude houdt de opvolging en de correctie van 28 geplande mails voor 28 december.
