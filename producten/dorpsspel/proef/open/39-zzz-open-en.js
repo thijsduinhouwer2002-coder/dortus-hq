@@ -17,6 +17,8 @@ D.OPEN_EN = {
     terug: 'All three chickens are back. Kate should hear that.', kippen: 'Somebody told me something else about that henhouse. I could show Kate.', wie: 'Who left that henhouse open? Somebody at the party must have noticed.', wiebewijs: 'I think I have something to show Kate.', hok: 'Kate\'s henhouse. I never looked inside.', hoknog: 'That basket in the henhouse. I should write that down.', schrijf: n => `${n} said something I should have written down. I could ask again.`,
     kaat: 'Kate keeps counting something. I could ask her.', feest: n => `${n} was at the party. I could ask about that.`, praat: n => `I haven\'t talked to ${n} yet today.`, vraag: n => `I forgot to ask ${n} something.`, smid: 'Tilda is waiting for me at the forge.', klus: n => `${n} could use a hand with something.`, bel: 'That\'s everybody. Piffle can ring his bell now.'
   },
+  // E bij de rommel op het plein, op dag 1
+  puin: { knop: 'look at the mess', dit: 'look at this', vraag: 'That\'s too much for one slime. I\'ll ask around who needs a hand.', klaar: 'I\'ve helped everybody I could. The rest can wait.', poot: 'A wooden leg. It\'s off a stool, I think. Somebody will want it back.', pompoen: 'A pumpkin. Somebody must have lost it.' },
   hulp: { kring: 'They\'re all waiting for me in the square.', klus: 'I promised somebody something.', bed: 'My hole is just past the inn. The lantern is on.', bank: 'I could sit on the bench by the notice board until dark.', kaat: 'I should talk to Kate about those chickens.' }
 };
 // ---- wat er in de bestaande gesprekken verandert
