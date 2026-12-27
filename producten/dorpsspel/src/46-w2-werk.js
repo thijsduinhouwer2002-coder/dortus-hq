@@ -95,7 +95,7 @@
   const bijput = () => ver(ik.x, ik.y, PUT[0], PUT[1] - 6) < 42;
   const drink = () => { const w = W2(); if (slok > 0 || w.water >= VOL - .05) return; slok = .5; w.water = Math.min(VOL, Math.ceil(w.water + .99)); ik.bol = .9; klank.slok(); const a = PUT[0] + klem(ik.x - PUT[0], -12, 12), b = PUT[1] - 20; spat(14, i => ({ x: a + rnd(-3, 3), y: b, vx: (ik.x - a) * 2.3 + rnd(-7, 7), vy: rnd(-74, -52) + (ik.y - b) * 1.1, g: 210, l: .44 })); if (w.water >= VOL) { klank.klont?.(); roep(ik, 'Vol.', 1.4); } };
   const nu = r => { const w = W2(); for (let i = r * 8; i < r * 8 + 8; i++) if (w.nat[i] < 1) return i; return -1; };
-  E.rij = () => [0, 1, 2].find(r => natrij(r) < 8) ?? -1;
+  E.rij = () => { const l = [0, 1, 2].filter(r => natrij(r) < 8); return !l.length ? -1 : S.vrij ? l.reduce((a, b) => Math.abs(RIJ[b] - ik.y) < Math.abs(RIJ[a] - ik.y) ? b : a) : l[0]; }; /* vrije dagen: elke droge rij mag, de dichtstbijzijnde telt */
   const mond = () => ik.r === 'rechts' ? [ik.x + (ik.links ? -9 : 9), ik.y - 9] : [ik.x, ik.y - (ik.r === 'boven' ? 13 : 8)];
   const richt = () => { const w = W2(), fx = ik.r === 'rechts' ? ik.links ? -1 : 1 : 0, fy = ik.r === 'boven' ? -1 : ik.r === 'onder' ? 1 : 0, m = wie.kaat, a = m.x - ik.x, b = m.y - ik.y, l = Math.hypot(a, b); const opkaat = !m.binnen && l < 56 && l > 4 && (a * fx + b * fy) / l > .75;
     let beste = null, s = 70; const r = Math.max(w.nu ?? 0, 0);   // alleen de rij die aan de beurt is
