@@ -85,3 +85,5 @@ print('beelden',d.count('<img'),'film',d.count('<iframe'),'prijs',p['price_cents
 - **De prijs gaat dezelfde ochtend omhoog.** Een daling kan dus ook door de prijs komen; schrijf hem niet toe aan de tekst.
 - **Verkopen bewijzen dit niet:** zonder effect verwachten we er 3, en 6 of meer gebeurt ook dan nog in 1 op de 10 gevallen. Kijk zelf alleen met curl, anders tellen wij mee.
 - **Andere proeven:** de Gumroad-vergelijking van 29 dec wordt op 27 dec 06:50 afgelezen, want tekst en prijs veranderen daarna. De demofilmproef tot 2 jan blijft heel, want de film komt niet in de galerij. De koopknop op /click-joints/ (8 jan) en Superhive staan er los van.
+
+**Stap 1 en 2 gedaan zo 27 dec 06:49:** cijfers in `meters/gumroad-pro-2026-12-27.md`. Dortus zette op 26 dec versie 1.2.32 in de tekst; `nieuw` en `terug` zijn daarop bijgewerkt (twee regels over 1.2.32 erbij, versienummer). De hele tekst plakken kan dus. Oude tekst met kerstzin: `x69-gumroad-pro-oud-2712.html`.
