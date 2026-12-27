@@ -11,6 +11,15 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## Versie 5 van dag 1 tot en met 3 (27 december, 12:00)
+Bestand: blame-the-slime-dag-1-tot-3-v5.html (build: proef hoed vrijer open dag2 dag3), met bakkerij, oven en deken uit v4.
+- Het hardnekkige uitroepteken was de gevraagde hint: wees die naar een persoon, dan tekende 40-spel.js een uitroepteken. Nu altijd een pijl, en die gaat uit zodra je bij die persoon was.
+- Te zwak bewijs krijgt een uitweg, Gloop zegt dat hij iets sterkers nodig heeft, en je kiest meteen een ander briefje.
+- Q streept in een gesprek niets meer door. Doorstrepen gaat in het boekje.
+- Hints: raadsel rond, dan eerst het bankje. Kippen en pompoenen: eerst de volgende, het hok pas als alles binnen is.
+- Gespeeld door AI-spelers: New game tot eind dag 3 in een keer, met de raadsels van dag 2 en 3 overgeslagen. Dag 1 opgelost in een tweede keer. Dag 2 en 3 opgelost vanuit een nagemaakt vastgelopen spel. Daarna zijn nog kleine dingen gewijzigd (hints bij kippen, Q, "not my cat"), waarvan alleen dag 2 opnieuw is gespeeld.
+- Nog open: bij een aangenomen klus wisselt de hint tussen klus en raadsel, en dat leidt af.
+
 ## Dag 19, gezien door de keurder (26 dec)
 - Na het vliegeren loopt onderin een harde rand door het gras, met een donkere strook eronder.
 - Wim en Ada praten over de middag, maar rechtsboven staat nog "Morning".

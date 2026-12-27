@@ -17,7 +17,7 @@ D.OPEN_EN = {
     terug: 'All three chickens are back. Kate should hear that.', kippen: 'Somebody told me something else about that henhouse. I could show Kate.', wie: 'Who left that henhouse open? Somebody at the party must have noticed.', wiebewijs: 'I think I have something to show Kate.', hok: 'Kate\'s henhouse. I never looked inside.', hoknog: 'That basket in the henhouse. I should write that down.', schrijf: n => `${n} said something I should have written down. I could ask again.`,
     kaat: 'Kate keeps counting something. I could ask her.', feest: n => `${n} was at the party. I could ask about that.`, praat: n => `I haven\'t talked to ${n} yet today.`, vraag: n => `I forgot to ask ${n} something.`, smid: 'Tilda is waiting for me at the forge.', klus: n => `${n} could use a hand with something.`, bel: 'That\'s everybody. Piffle can ring his bell now.'
   },
-  hulp: { kring: 'They\'re all waiting for me in the square.', klus: 'I promised somebody something.', bed: 'My hole is just past the inn. The lantern is on.', bank: 'There\'s a bench in the square. I could sit down until dark.', kaat: 'I should talk to Kate about those chickens.' }
+  hulp: { kring: 'They\'re all waiting for me in the square.', klus: 'I promised somebody something.', bed: 'My hole is just past the inn. The lantern is on.', bank: 'I could sit on the bench by the notice board until dark.', kaat: 'I should talk to Kate about those chickens.' }
 };
 // ---- wat er in de bestaande gesprekken verandert
 G.w1.grot = K.stomp;

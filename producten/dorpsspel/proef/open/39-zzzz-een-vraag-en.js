@@ -46,6 +46,22 @@ D.EENVRAAG_EN = {
   teun2a: ['teun', 'All right. Maybe it was on my cart. A lot of things end up on my cart...'],
   teun2b: ['teun', 'All right. Maybe that\'s my string. But anyone can borrow my string...'],
   teun3: ['teun', 'Fine. My cart, and my string. But who says I knew anything about your blanket...?'],
+  ochtend2: 'First I want to look at my blanket. It\'s right outside my door.',
+  ochtend3: 'First I want to look at my door.',
+  // Ted, als wat je laat zien hem niet raakt. Hij praat zich eruit, en verwijst je zonder het te merken verder
+  teunlos: {
+    dekenmeel: [['gloop', 'There was white powder on my blanket.'], ['teun', 'White powder...? Sounds like the baker to me...']],
+    dekenharen: [['gloop', 'There were orange hairs on my blanket.'], ['teun', 'Look at me. I barely have any hair. That sounds like a cat...']],
+    dekenknoop: [['gloop', 'The string on my blanket had a strange knot in it.'], ['teun', 'That\'s just a knot... You see it on every sack around here...']],
+    ander: [['teun', 'And what does that have to do with me...?']]
+  },
+  teunzwak: 'He talked his way out of that. I need something that\'s really his.',
+  uitzoek: 'Somebody must be missing the other pieces. I should look around the village.',
+  open2: 'I still don\'t know who had my blanket.',
+  open3: 'I still don\'t have my hinge back.',
+  teunvroeg: 'He did ask that. But I need something else before he\'ll admit it.',
+  teunhalf: 'He admits one thing. But there was more on that blanket.',
+  teunander: 'Show him something else.',
   aanwijzing_teunkar: { zeg: 'There were orange hairs on my blanket. And you said the orange cat rides on your cart.', goed: 'I did say that...' },
   bolspoor: [['gloop', 'There\'s a trail of it by your back door.'], ['bol', 'Because the sack leaks! It isn\'t mine until I\'ve sifted it. Before that, it\'s just gravel.']],
 
@@ -104,8 +120,8 @@ D.DAG23_EN = {
   // wat Gloop denkt als je om een hint vraagt
   // onder de vraag van vandaag, zolang je het antwoord niet weet
   zoiets: 'Somebody\'s story doesn\'t match a note? Press R while they talk.',
-  hint: { deken: 'My blanket is right outside my door.', haren: 'Orange hairs. Somebody must know whose they are.', kat: 'I haven\'t looked around in the fields yet.', knoop: 'That knot again. There\'s a sack like that behind the inn.', teun: { meel: 'That flour goes all the way to the fields. Who\'s out there?', kat: 'That cat sleeps on somebody\'s cart. Who works out there?', niets: 'Maybe somebody in the fields knows more.', veld: 'Somebody\'s asleep out here. Standing up.' }, opschrijf: { kat: 'That cat in the fields. I should write that down.', zak: 'That sack behind the inn. I should write that down.' }, toonhaar: `Orange hairs, and an orange cat on a cart. I should show ${TE} that note.`, toonknoop: `That knot is on a flour sack. I should show ${TE} that note.`, teundroog: `${TE} has something to tell me.`, 
-    klaar: n => `All done. ${n} should hear about it.`, praat: n => `I haven't talked to ${n} yet today.`, vraag: n => `I forgot to ask ${n} something.`, klus: n => `${n} could use a hand with something.`, bank: 'There\'s a bench in the square. I could sit down until dark.', bol: `${BO} is at the inn tonight. He knows more about my blanket.`, raam: `${MI} is still awake. There's a light in her window.`, doek: `${TR}'s headscarf hangs at the forge at night.`, naarbinnen: `With this on, I'm ${TR}. I could walk right into the inn.`, zitten: `${BO} is sitting in the corner.`, eruit: 'I should leave before anyone looks too closely.', terug: 'The headscarf goes back on its hook, at the forge.', bed: 'I could go to sleep. My hole is just past the inn.',
+  hint: { deken: 'My blanket is right outside my door.', haren: `Orange hairs. ${MI} knows all the animals around here.`, kat: 'There\'s a cart out by the fields. I haven\'t looked at it yet.', dekenrest: 'I haven\'t looked at all of my blanket yet.', knoop: 'That knot again. There\'s a sack like that behind the inn.', teun: { meel: 'That flour goes all the way to the fields. Who\'s out there?', kat: 'That cat sleeps on somebody\'s cart. Who works out there?', niets: 'Maybe somebody in the fields knows more.', veld: 'Somebody\'s asleep out here. Standing up.' }, opschrijf: { kat: 'That cat in the fields. I should write that down.', zak: 'That sack behind the inn. I should write that down.' }, toonhaar: `Orange hairs, and an orange cat on a cart. I should show ${TE} that note.`, toonknoop: `That knot is on a flour sack. I should show ${TE} that note.`, teundroog: `${TE} has something to tell me.`, 
+    klaar: n => `All done. ${n} should hear about it.`, praat: n => `I haven't talked to ${n} yet today.`, vraag: n => `I forgot to ask ${n} something.`, klus: n => `${n} could use a hand with something.`, bank: 'I could sit on the bench by the notice board until dark.', bedhier: 'I could go to sleep now.', bol: `${BO} is at the inn tonight. He knows more about my blanket.`, raam: `${MI} is still awake. There's a light in her window.`, doek: `${TR}'s headscarf hangs at the forge at night.`, naarbinnen: `With this on, I'm ${TR}. I could walk right into the inn.`, zitten: `${BO} is sitting in the corner.`, eruit: 'I should leave before anyone looks too closely.', terug: 'The headscarf goes back on its hook, at the forge.', bed: 'I could go to sleep. My hole is just past the inn.',
     deur: 'My door is lying in the grass.', mist: 'Is my hinge the only thing that\'s gone?', spoor: 'There\'s a track by the scrap heap.', schuur: 'The old wagon shed, on the road to the cave. I never looked inside.', kratten: 'There\'s something behind these crates.', vaan: 'I know whose piece that is.', schuurweer: 'I know whose pieces those are now. Back to the wagon shed.', zoek: { dot: `${DO} might be missing something, too.`, bord: `${TR}'s sign is hanging crooked.`, hek: 'The graveyard gate looks strange.', hok: `${KA}'s henhouse is tied shut with rope.` }, deurvast: 'My door is still leaning next to my hole.', lou: 'Somebody is playing music by the inn.' }
 };
 Object.assign(D.OPEN_EN.nogeens, D.DAG23_EN.nogeens); D.OPEN_EN.later = D.DAG23_EN.later;
