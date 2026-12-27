@@ -10,6 +10,7 @@ module Demo {
     var begin as Number = 0;
     var extra as Number = 0;
     var vorige as Number = 0;
+    var start as Number = 0;
     var volledig as Array<Array<Float> > = [] as Array<Array<Float> >;
 
     // De klok loopt gewoon, maar tijdens het lopen twintig keer zo snel.
@@ -19,18 +20,20 @@ module Demo {
 
     function versnel(p as Proef) as Void {
         var nu = System.getTimer();
-        var snel = p.fase == Fase.LOOP ? 19 : (p.ronde > 0 && p.fase < Fase.UITSLAG ? 2 : 0);
+        if (start == 0) { start = nu; }
+        var snel = p.fase == Fase.LOOP ? 19 : (p.ronde > 0 && p.fase != Fase.UITSLAG && p.fase != Fase.THUIS ? 2 : 0);
         if (vorige != 0) { extra += (nu - vorige) * snel; }
         vorige = nu;
-        if (p.fase == Fase.THUIS && nu > 7000 && p.ronde == 0) { p.beginTest(); }
+        if (p.fase == Fase.THUIS && nu - start > 6000 && p.ronde == 0) { p.beginTest(); }
         if (p.fase == Fase.STA && p.inFase() > 4000) { p.knop(); }
         if (p.fase == Fase.UITSLAG && p.inFase() > 12000) { p.beginRustig(); }
+        if (p.fase == Fase.RUSTIG && p.inFase() > 45000) { p.terugNaarThuis(false); }
     }
 
     function hart(p as Proef) as Number {
         if (p.fase == Fase.RUSTIG) {
             var g = p.grens;
-            return (g == null ? 148 : g) + (p.inFase() < 9000 ? -9 : 7) + (p.inFase() / 1000) % 2;
+            return (g == null ? 148 : g) + (p.inFase() < 15000 ? -9 : 7) + (p.inFase() / 1000) % 2;
         }
         var i = p.ronde < HARTEN.size() ? p.ronde : HARTEN.size() - 1;
         if (p.fase != Fase.LOOP || i == 0) { return HARTEN[i]; }
@@ -43,10 +46,10 @@ module Demo {
     function praat(p as Proef) as Void {
         var i = p.ronde < ADEMS.size() ? p.ronde : ADEMS.size() - 1;
         p.oor.wis();
-        var tot = 3.0 + ADEMS[i];
+        var tot = 4.6 + ADEMS[i];
         begin = klok();
         for (var t = 0.0; t < tot + 1.6; t += 0.04) {
-            var praat = t > 3.0 && t < tot;
+            var praat = t > 4.6 && t < tot;
             // Lettergrepen: ongeveer vier per seconde, niet allemaal even hard.
             var k = (t / 0.24).toNumber();
             var golf = Math.sin(t / 0.24 * Math.PI).abs() * (0.55 + 0.45 * ((k * 37) % 11) / 10.0);

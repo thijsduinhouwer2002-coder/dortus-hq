@@ -12,7 +12,7 @@ monkeydo /tmp/app.prg "$D" >/tmp/do.log 2>&1 &
 sleep 5
 mkdir -p "/app/schermen/$D"
 # Een beeld per 2 seconden van het hele venster; alleen het ronde scherm wordt bewaard.
-for n in $(seq -w 1 95); do import -window root "/tmp/s$n.png"; sleep 1.5; done
+for n in $(seq -w 1 105); do import -window root "/tmp/s$n.png"; sleep 1.5; done
 tail -20 /tmp/do.log
 mogrify -fuzz 2% -trim +repage /tmp/s*.png
 mogrify -crop "$2" +repage /tmp/s*.png

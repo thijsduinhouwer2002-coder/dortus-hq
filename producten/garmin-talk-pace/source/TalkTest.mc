@@ -62,7 +62,7 @@ function alleenRuisIsNiets(logger as Test.Logger) as Boolean {
 function grensOpEenLijn(logger as Test.Logger) as Boolean {
     var u = Grens.bepaal([[120.0, 71.0], [130.0, 62.0], [140.0, 53.0], [150.0, 44.0]] as Array<Array<Float> >);
     logger.debug("grens: " + u);
-    return u != null && (u[0] - 146.7).abs() < 0.2 && u[1] < 2.5;
+    return u != null && (u[0] - 146.7).abs() < 0.2 && u[1] >= 4 && u[1] < 4.5;
 }
 
 (:test)

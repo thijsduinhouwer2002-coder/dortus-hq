@@ -83,7 +83,7 @@ class TalkView extends WatchUi.View {
             Stijl.regel(dc, Stijl.midden, 0.72, knopnaam, acc);
         } else if (f == Fase.ADEM) {
             // De ring vult zich met je longen mee.
-            Stijl.ring(dc, p.inFase() / 2500.0);
+            Stijl.ring(dc, p.inFase().toFloat() / p.ADEM_MS);
             Stijl.regel(dc, Stijl.groot, 0.42, "Breathe in", wit);
             Stijl.regel(dc, Stijl.klein, 0.60, "watch near your mouth", Stijl.GRIJS);
         } else if (f == Fase.TEL) {
@@ -191,30 +191,34 @@ class TalkView extends WatchUi.View {
         var y1 = h * 0.68;
         var laag = 999.0;
         var hoog = 0.0;
+        var min = Grens.KANTELPUNT;
+        var max = Grens.KANTELPUNT;
         for (var i = 0; i < p.punten.size(); i++) {
-            if (p.punten[i][0] < laag) { laag = p.punten[i][0]; }
-            if (p.punten[i][0] > hoog) { hoog = p.punten[i][0]; }
+            var q = p.punten[i];
+            if (q[0] < laag) { laag = q[0]; }
+            if (q[0] > hoog) { hoog = q[0]; }
+            if (q[1] < min) { min = q[1]; }
+            if (q[1] > max) { max = q[1]; }
         }
-        laag -= 3;
-        hoog += 3;
         var sx = (x1 - x0) / (hoog - laag);
-        var sy = (y1 - y0) / 70.0;             // van 20 tot 90 procent
-        var ky = y1 - (Grens.KANTELPUNT - 20) * sy;
-        Stijl.regel(dc, Stijl.klein, 0.15, "breath left", Stijl.GRIJS);
+        var sy = (y1 - y0) / (max - min + 4);
+        var ky = y1 - (Grens.KANTELPUNT - min + 2) * sy;
+        Stijl.regel(dc, Stijl.klein, 0.14, "breath per round", Stijl.GRIJS);
         dc.setPenWidth(2);
         dc.setColor(Stijl.GRIJS, Graphics.COLOR_TRANSPARENT);
         for (var x = x0; x < x1; x += b * 0.03) { dc.drawLine(x, ky, x + b * 0.014, ky); }
+        // De lijn, afgekapt binnen het vlak zodat hij nooit door de tekst loopt.
+        dc.setClip(x0 - b * 0.03, y0 - b * 0.02, x1 - x0 + b * 0.06, y1 - y0 + b * 0.04);
         dc.setColor(Stijl.accent(), Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth((b * 0.012).toNumber());
-        var ya = y1 - (u[2] * laag + u[3] - 20) * sy;
-        var yb = y1 - (u[2] * hoog + u[3] - 20) * sy;
-        dc.drawLine(x0, ya, x1, yb);
+        dc.setPenWidth((b * 0.014).toNumber());
+        dc.drawLine(x0, y1 - (u[2] * laag + u[3] - min + 2) * sy, x1, y1 - (u[2] * hoog + u[3] - min + 2) * sy);
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         for (var i = 0; i < p.punten.size(); i++) {
-            dc.fillCircle(x0 + (p.punten[i][0] - laag) * sx, y1 - (p.punten[i][1] - 20) * sy, b * 0.018);
+            dc.fillCircle(x0 + (p.punten[i][0] - laag) * sx, y1 - (p.punten[i][1] - min + 2) * sy, b * 0.022);
         }
-        Stijl.regel(dc, Stijl.midden, 0.78, (p.grens as Number) + " bpm", Graphics.COLOR_WHITE);
-        Stijl.regel(dc, Stijl.klein, 0.88, p.punten.size() + " rounds", Stijl.GRIJS);
+        dc.clearClip();
+        Stijl.regel(dc, Stijl.klein, 0.75, Math.round(laag).toNumber() + " to " + Math.round(hoog).toNumber() + " bpm", Stijl.GRIJS);
+        Stijl.regel(dc, Stijl.midden, 0.85, "max " + (p.grens as Number), Stijl.accent());
     }
 
     hidden function tekenRustig(dc as Graphics.Dc) as Void {
@@ -227,7 +231,7 @@ class TalkView extends WatchUi.View {
         Stijl.regel(dc, Stijl.reus, 0.46, hartTekst(), Graphics.COLOR_WHITE);
         Stijl.regel(dc, Stijl.midden, 0.67, "max " + g, Stijl.accent());
         var i = Toybox.Activity.getActivityInfo();
-        var t = i != null && i.timerTime != null ? (i.timerTime as Number) / 1000 : p.inFase() / 1000;
+        var t = !Bouw.DEMO && i != null && i.timerTime != null ? (i.timerTime as Number) / 1000 : p.inFase() / 1000;
         Stijl.regel(dc, Stijl.klein, 0.79, (t / 60) + ":" + (t % 60).format("%02d"), Stijl.GRIJS);
     }
 }

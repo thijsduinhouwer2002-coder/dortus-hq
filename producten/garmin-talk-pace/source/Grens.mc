@@ -39,7 +39,8 @@ module Grens {
         var rest = [] as Array<Float>;
         for (var i = 0; i < n; i++) { rest.add((p[i][1] - helling * p[i][0] - hoogte).abs()); }
         var g = (KANTELPUNT - hoogte) / helling;
-        var pm = 2.0 + 2.2 * midden(rest) / helling.abs() / Math.sqrt(n);
+        // Nooit zekerder dan 4 slagen: ook bij een mooie rechte lijn verschilt het per dag en per mens (GOK).
+        var pm = 4.0 + 2.2 * midden(rest) / helling.abs() / Math.sqrt(n);
         // Buiten het gemeten stuk weten we het niet: dan houden we de rand aan en zijn we minder zeker.
         if (g > hoog) { pm += g - hoog; g = hoog; }
         if (g < laag) { pm += laag - g; g = laag; }
@@ -48,6 +49,6 @@ module Grens {
     }
 
     function zekerheid(pm as Float) as String {
-        return pm <= 4.5 ? "solid" : (pm <= 8.5 ? "fairly sure" : "rough guess");
+        return pm <= 6.0 ? "clear result" : (pm <= 10.0 ? "fairly sure" : "rough guess");
     }
 }

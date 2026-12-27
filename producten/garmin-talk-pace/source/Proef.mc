@@ -25,7 +25,7 @@ module Fase {
 
 // Het verloop van de test en van de rustige loop. Tekenen gebeurt in TalkView.
 class Proef {
-    const ADEM_MS = 2500;
+    const ADEM_MS = 4000;       // tijd om je pols op te tillen en vol te ademen
     const EERSTE_MS = 180000;
     const RONDE_MS = 120000;
     const SCORE_MS = 8000;
@@ -148,6 +148,9 @@ class Proef {
                 if (gehoord != null && gehoord[2] > 0) { klaarMetTellen(false); return; }
             }
             if (t >= TEL_MAX_MS) { klaarMetTellen(false); }
+        } else if (fase == Fase.KORT) {
+            // Onderweg niet blijven hangen als de loper niet drukt: gewoon door met de volgende ronde.
+            if (t >= 15000 && (ronde > 0 || losseCheck)) { volgende(); }
         } else if (fase == Fase.SCORE) {
             if (t >= SCORE_MS) { volgende(); }
         } else if (fase == Fase.LOOP) {
