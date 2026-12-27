@@ -7,8 +7,9 @@
   const M = D.motor, { S } = M, X = E.X, Z = D.EENVRAAG_EN;
   const staat = (d, id) => ((X().vr ||= {})[d] ||= {})[id] ||= { al: {}, weg: {} }, gehad = (d, id, k) => { const s = X().vr?.[d]?.[id]; return !!(s?.al[k] || s?.weg[k]); };
   // welke vragen er nu open staan. nieuw = 1 zodra het een volgende ronde is
-  const open = (d, id, rondes, max = 3) => { const s = staat(d, id); if (s.op !== undefined) { if (s.op === E.ontwikkeling(id)) return []; delete s.op; s.nieuw = 1; } /* blijft: de grote vraag van de dag ("Did you bring my blanket back?") vervalt niet als je iets anders vroeg. Hij schuift door naar het volgende gesprek */
-    const kan = r => r.filter(q => q && !s.al[q.k] && !s.weg[q.k] && (!q.als || q.als())), over = kan(rondes.flat()).filter(q => q.blijft); for (const r of rondes) { const l = kan(r).filter(q => !q.blijft); if (l.length) return [...l.slice(0, max - over.length), ...over]; } return over; };
+  const open = (d, id, rondes, max = 3) => { const s = staat(d, id); /* blijft: de grote vraag van de dag ("Did you bring my blanket back?") vervalt niet als je iets anders vroeg. Hij schuift door naar het volgende gesprek */
+    const kan = r => r.filter(q => q && !s.al[q.k] && !s.weg[q.k] && (!q.als || q.als())), over = kan(rondes.flat()).filter(q => q.blijft);
+    if (s.op !== undefined) { if (s.op === E.ontwikkeling(id)) return over; delete s.op; s.nieuw = 1; } for (const r of rondes) { const l = kan(r).filter(q => !q.blijft); if (l.length) return [...l.slice(0, max - over.length), ...over]; } return over; };
   // een vraag stellen: de andere vervallen, en deze ronde is voorbij zodra het gesprek klaar is
   const stel = (d, id, q, l) => { const s = staat(d, id); s.al[q.k] = 1; for (const a of l) if (a !== q && !a.blijft) s.weg[a.k] = 1; X().een = 1; s.nieuw = 0; const klaar = () => { s.op = E.ontwikkeling(id); }; s.op = null; /* nooit dezelfde rij terug, ook niet als het gesprek halverwege stopt */ q.doe(); const g = D.praatNu(); if (!g) return klaar(); g.vraag = q.t; /* komt boven een kort briefje, anders weet je later niet meer waar het over ging */ const oud = g.klaar; g.klaar = (...a) => { oud?.(...a); klaar(); }; };
   // rijen voor een lijstje: [naam, knop, doen]

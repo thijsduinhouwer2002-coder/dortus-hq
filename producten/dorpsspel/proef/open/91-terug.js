@@ -10,7 +10,7 @@
 
   // ---- dag 2 en 3: Kate en Mina beginnen er een keer zelf over
   const G = D.vraag23.uitzichzelf, bij = (id, l) => { G[id] = [...l.map(q => ({ d: 2, door: 1, ...q })), ...(G[id] || [])]; };
-  bij('kaat', [{ k: 'naamkaat', als: () => v().naam === 'kaat', l: () => T.naamkaat }, { k: 'naamstil', als: () => v().naam === 'stil', l: () => T.naamstil }]);
+  bij('kaat', [{ k: 'naammina', als: () => !!v().blaam && !v().goed && !twee().zag.naamboos, l: () => T.kaatmina }, { k: 'naamkaat', als: () => v().naam === 'kaat', l: () => T.naamkaat }, { k: 'naamstil', als: () => v().naam === 'stil', l: () => T.naamstil }]);
   bij('mina', [{ k: 'naamboos', als: () => !!v().blaam && !v().goed, l: () => T.minaboos }, { k: 'naamgoed', als: () => !!v().goed, l: () => T.minagoed }]);
 
   // ---- de avond: stemmen door het plafond, zodra hij in zijn hol komt. Een keer per avond
@@ -21,6 +21,8 @@
   /* wie al op E drukt op weg naar bed, slaat de eerste zin niet over */ const stil = e => { if (S.t < rust && S.fase === 'spel' && D.praatNu() && (e.type !== 'keydown' || /^(e| |enter)$/i.test(e.key))) { e.preventDefault(); e.stopImmediatePropagation(); } }; for (const t of ['keydown', 'pointerdown', 'click']) addEventListener(t, stil, true);
   { const oud = D.stap; D.stap = dt => { const uit = oud(dt), d = S.stap === 'v2avond' && drie() ? 3 /* dan haal je de herberg van gisteren in */ : AVOND[S.stap]; if (S.fase !== 'spel' || !d || S.kamer !== 'hol' || !E.vrij() || v().plafond?.[d]) { wacht = 0; return uit; } if (S.zwart || S.straks || D.praatNu() || (wacht += dt) < .9) return uit;
     const k = welk[d](); (v().plafond ||= {})[d] = k; rust = S.t + 1.6; praat([...(d === 1 ? [T.plafond] : []), ...T['avond' + d][k]]); return uit; }; }
+  // bij wie er nog iets te halen valt: die krijgt op dag 2 een uitroepteken, tot je hem sprak
+  E.naroep = () => S.stap !== 'v2vrij' ? [] : [...(E.vraagnaam().als() ? ['truus'] : []), ...(v().blaam && !v().goed && !twee().zag.naamboos ? ['mina'] : [])].filter(id => !v().sprak?.['2' + id]);
   E.plafond = welk;
   // 's avonds is zijn hol van verder weg te openen, ook als je er net naast of achter staat
   for (const st in AVOND) { const T1 = D.dagen[st], oud = T1.kansen; T1.kansen = k => oud((o, r, soort, ...a) => k(o, o === M.P.hol && soort === 'naar binnen' ? 64 : r, soort, ...a)); }

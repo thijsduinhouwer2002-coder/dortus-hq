@@ -8,6 +8,8 @@ D.TERUG_EN = {
   // DAG 2 (of 3). Kate
   naamkaat: [['kaat', `You gave ${TR} my name. She hasn't said a word to me since.`], ['gloop', 'She asked who told me.'], ['kaat', 'Then you say you can\'t say. People do that here.']],
   naamstil: [['kaat', `${TR} came by. She wanted to know who'd been talking about her.`], ['kaat', 'So you didn\'t give her my name. Thank you.']],
+  // Kate, als je Mina aan het hek de schuld gaf en het nooit goedmaakte
+  kaatmina: [['kaat', `${MI} wouldn't eat last night. Because of what you said at my gate.`], ['gloop', 'Is she outside?'], ['kaat', 'By the pond. Ask her something this time. Don\'t tell her something.']],
   // Mina, als je haar op dag 1 de schuld gaf. boos: het is nooit goedgemaakt
   minaboos: [['mina', 'Did you ask everybody this time? Or are you just picking someone again?', [['I\'m asking first now.', 1, 'Good. Then ask.'], ['I\'m sorry.', 1, 'Okay. But I\'m still a little mad.']]]],
   minagoed: [['mina', 'I\'m not mad anymore. I checked this morning.']],

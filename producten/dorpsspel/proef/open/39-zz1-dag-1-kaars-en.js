@@ -31,7 +31,7 @@ D.KAARS1_EN = {
   na: {
     // Kate zei dat ze er was. zeg = Gloops zin, hangt af van het briefje
     kaat_laat: { zeg: { truus: ['gloop', `${TR} says you got there last.`], sjaan: ['gloop', `${SJ} says you came running in late.`], mina: ['gloop', `${MI} says she ran ahead of you.`] },
-      regels: [['kaat', 'Fine. I was late. I had things to do.'], ['gloop', 'What things?'], ['kaat', 'Things, Gloop. They\'re none of your business.']] },
+      regels: [['kaat', 'Fine. I was late. I had things to do.'], ['gloop', 'What things?'], ['kaat', 'Things, Gloop. They\'re none of your business.'], ['kaat', `And I wasn't the last one. ${TR} came in right behind me.`]] }, // zo weet je ook wie je nu kunt vragen
     getuige: { truus: [['truus', 'I know what I saw.']], sjaan: [['sjaan', 'She can say what she likes, hon. I swept up the straw.']], mina: [['mina', 'I did run ahead. I\'m faster than Mom.']] },
     kaat_al: [['kaat', 'I was late. I already told you that, Gloop.']], sjaan_al: [['sjaan', 'I was getting the second barrel, hon. I already told you.']], // als ze het al toegaf
     // DE BELANGRIJKSTE VAN DE DAG. Ze stopt met hameren bij de puntjes, en begint weer na de laatste zin. Meer krijg je vandaag niet
@@ -64,7 +64,7 @@ D.KAARS1_EN = {
   opnieuwbegin: { otis: 'Slowly, then.', dot: 'About the candles? Sorry. Yes.' },
 
   // HET BANKJE, in Gloops handschrift
-  bank: { vraag: 'Who lit that candle?', ander: 'Somebody else', weetniet: 'I don\'t know yet', bewijs: 'Why do I think so?', geenbewijs: 'Just a feeling', over: 'Skip' },
+  bank: { vraag: 'Who lit that candle? I\'ll keep it to myself for now.' /* zo is het geen beschuldiging: niemand hoort het */, ander: 'Somebody else', weetniet: 'I don\'t know yet', bewijs: 'Why do I think so?', geenbewijs: 'Just a feeling', over: 'Skip' },
   licht: 'That\'s my cave.', lichtweg: 'There was somebody here just now.', // de tweede alleen als hij erheen loopt
 
   dag2: {
