@@ -12,7 +12,7 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
 ## Versie 5 van dag 1 tot en met 3 (27 december, 12:00)
-Bestand: blame-the-slime-dag-1-tot-3-v5.html (build: proef hoed vrijer open dag2 dag3), met bakkerij, oven en deken uit v4.
+Bestand: blame-the-slime-dag-1-tot-3-v6.html (build: proef hoed vrijer open dag2 dag3). Nieuw in v6: kratten in de schuur duwen Gloop mee (`test/kratten.js`), vragen en hints die niet meer kloppen verdwijnen (`ONDERWERP` en `BEKEND` in 80-dag-2-en-3.js, `test/weten.js`), knop bij de buik om iets neer te leggen.
 - Het hardnekkige uitroepteken was de gevraagde hint: wees die naar een persoon, dan tekende 40-spel.js een uitroepteken. Nu altijd een pijl, en die gaat uit zodra je bij die persoon was.
 - Te zwak bewijs krijgt een uitweg, Gloop zegt dat hij iets sterkers nodig heeft, en je kiest meteen een ander briefje.
 - Q streept in een gesprek niets meer door. Doorstrepen gaat in het boekje.

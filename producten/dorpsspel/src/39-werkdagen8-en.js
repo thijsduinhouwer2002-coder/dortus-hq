@@ -74,6 +74,7 @@ D.GESPREK.vrij2 = {
 
   // ---- DE AVOND
   sjaandeur: [['sjaan', 'Not tonight, hon. If you come in, they all go home.'], ['gloop', `Is ${BO} in there?`], ['sjaan', `In the corner. He's hoping ${TR} comes by, but it's late for her.`]],
+  sjaanna: [['sjaan', `Not tonight, hon. But you just missed ${TR}.`], ['gloop', `Did she talk to ${BO}?`], ['sjaan', 'He did the talking. He looks a lot better now.']], // je zat al als Truus bij Bol, en klopt daarna als jezelf aan
   minaraam: [['mina', `Psst! ${SJ} won't let you in, will she?`], ['gloop', 'No.'], ['mina', `She'd let ${TR} in. ${TR}'s headscarf is on a hook at the forge.`], ['mina', `If you put that on, they'll think you're ${TR}. Nobody in there looks very closely.`], ['gloop', 'Isn\'t that stealing?'], ['mina', `It's borrowing, if you put it back. And ${TR} is always asleep by ten.`]],
   doek: [['gloop', `${TR}'s headscarf. I'll put it back tonight.`]],
   doekom: [['gloop', `${TR} doesn't say much. So I shouldn't either.`]],
