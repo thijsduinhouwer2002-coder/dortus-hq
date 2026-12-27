@@ -81,7 +81,7 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898233+github-actions[bot]@users.noreply.github.com"
           for poging in 1 2 3 4; do
-            rm -rf /tmp/s && git clone -q --depth 1 --branch schermen "$URL" /tmp/s
+            rm -rf /tmp/s && git clone -q --depth 1 --filter=blob:none --sparse --branch schermen "$URL" /tmp/s && git -C /tmp/s sparse-checkout set garmin-talk-pace
             rm -rf /tmp/s/garmin-talk-pace && mkdir -p /tmp/s/garmin-talk-pace && cp -r nieuw/*/* /tmp/s/garmin-talk-pace/
             cd /tmp/s && git add -A garmin-talk-pace && git commit -q -m "Schermen Talk Pace, run ${GITHUB_RUN_ID}" && git push -q origin schermen && break
             cd - && sleep $((poging * 3))
