@@ -66,3 +66,14 @@ Spelgevoel (`82-gevoel.js`): Gloop trekt zacht op en glijdt een paar beeldpunten
 **27 dec, 10:05, v4.** Deeg en oven in de bakkerij (`85-deeg.js`) en de fijne deken (`86-deken.js`), allebei uit de tekenthread. Esc stapt uit het bakken.
 
 **27 dec, 09:12.** AI-speler op dag 2 (niet uitgespeeld, tot het betrappen van Ted) en op de eerste tien minuten van dag 1. Opgelost: Ted betrapt elk briefje, de goede put op het bord, hints, deken, kolen. Uitroeptekens gaan weg zodra je diegene sprak (bleef op dag 2 staan bij Bun en Kate). Esc (`73-esc.js`): keuze terug, opstaan, boek en kaart dicht. Nog open: Esc midden in een klus, dag 2 en 3 echt uitspelen, begin dag 1 (stil stuk van 30 tellen in de film, Kate telt kolen en pompoenen door elkaar).
+
+## Na Britt (genoteerd 28 december, nog niet aan beginnen: eerst horen wat zij vindt)
+v17 is goedgekeurd door Codex en blijft zoals hij is. In deze volgorde:
+1. Cora: de vraag over de kaas verdwijnt na één andere vraag. Zelfde aanpak als `blijft` in `71-vraag.js`.
+2. Het scherm "wie verdenk je?" voor het slapen: E doet niets tot je A of D drukt.
+3. Tilda zegt "Dot lost a weight. Go help her" ook als Ivo al bekend heeft.
+4. Mina zegt op avond 2 "Sal won't let you in, will she?" terwijl je dat nog niet probeerde.
+5. Gloop zegt dat de deken de hele nacht weg was, terwijl die bij het inslapen op bed ligt.
+6. De man met de tas loopt weg.
+7. Bun: na "Never mind" en "Maybe later" sta je weer in hetzelfde lijstje.
+8. De vergadering, en Kate op dag 3, praten lang achter elkaar.
