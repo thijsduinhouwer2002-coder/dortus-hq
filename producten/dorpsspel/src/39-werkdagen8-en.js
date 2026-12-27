@@ -20,7 +20,7 @@ D.GESPREK.vrij2 = {
 
   // ---- DE SPOREN
   bolmeel: [['gloop', 'Do you know what this powder is?'], ['bol', 'That\'s flour. But it\'s not from my kitchen, it\'s much too coarse.'], ['bol', 'I sift everything. If I baked with that, you\'d break a tooth.']],
-  bolmeelweet: [['gloop', 'There\'s flour on the ground by your back door. Is it yours?'], ['bol', 'It\'s too coarse to be mine. I sift everything before I bake with it.']],
+  bolmeelweet: [['gloop', 'Is that your flour, by the back door?'], ['bol', 'It\'s too coarse to be mine. I sift everything before I bake with it.']],
   meelspoor: [['gloop', 'This is the same rough powder that\'s on my blanket.'], ['gloop', `It goes from ${BO}'s back door to the path to the fields.`]],
   meelspoorweet: [['gloop', 'There\'s that coarse flour again.'], ['gloop', `It goes from ${BO}'s back door to the path to the fields.`]],
   kat: [['gloop', 'An orange cat, asleep on an empty cart.'], ['gloop', 'Those are the hairs on my blanket.']], // de kat slaapt door, op de kar bij het begin van de akkers

@@ -82,6 +82,8 @@ D.EENVRAAG_EN = {
   truusleerling: [['gloop', 'Would you ever take on an apprentice?'], ['truus', 'There\'s no work.'], ['gloop', 'What if somebody was really good?'], ['truus', 'Then there\'d be two of us with no work.']],
   dotijzer: [['gloop', 'Did anybody want to buy iron?'], ['dot', 'Somebody asked what it costs. Then he put it back.'], ['gloop', 'Who?'], ['dot', 'Sorry. I never say who can\'t pay.']],
   dotmist: [['gloop', 'Is anything else missing in the village?'], ['dot', `The graveyard gate won't close, and ${TR}'s sign is crooked.`], ['dot', 'People come in to tell me. I wish they came in to buy something.']],
+  dotmistbord: [['gloop', 'Is anything else missing in the village?'], ['dot', 'The graveyard gate won\'t close.'], ['dot', 'People come in to tell me. I wish they came in to buy something.']], // het bord hangt al recht
+  truusschakel: ['truus', 'He hasn\'t put my link back yet.'], // op dag 3, als ze haar schakel in de haan zag
   sjaanlaat: [['gloop', 'Was anybody out late last night?'], ['sjaan', 'Somebody with a wheelbarrow, hon. That wheel squeaked all the way past my window.']],
   corazoon: [['gloop', 'How is your son?'], ['cora', 'Busy. That\'s all I got out of him yesterday. "Busy." Bet you a cheese I get "fine" today.']],
   coraontbijt: [['gloop', 'Did your son eat his breakfast?'], ['cora', 'His plate was empty. But he came home hungry. You tell me.']],

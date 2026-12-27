@@ -192,7 +192,7 @@ Object.assign(D.PRAAT, {
   prul: ['A man wants money for a dent in his cart. It is from last year.', 'Everyone wants to vote. Nobody wants to put out the chairs.', 'We have everything under control. Have you seen our glasses?', 'Seven years as mayor. We thought we would cut more ribbons.'],
   sjaan: ['Have you eaten yet, or do you live on other people\'s pumpkins?', 'Nobody dares to walk home in the dark. Good for business, isn\'t it?', 'You know what they say about you in here? Do you want to know, hon?', `Did you know ${BO} hasn't paid his tab since summer?`]
 });
-D.PRAAT.teun = ['I\'m not asleep. I\'m just resting my hat.', 'No bridge, no flour. No flour, no... what was I saying?', 'They say I\'m always asleep. I think I dreamed that.', 'Are you Gloop? I thought you were... no. That was a pillow.'];
+D.PRAAT.teun = ['I\'m not asleep. I\'m just resting my hat.', 'No sleep, no flour. No flour, no... what was I saying?', 'They say I\'m always asleep. I think I dreamed that.', 'Are you Gloop? I thought you were... no. That was a pillow.'];
 for (const [id, g] of Object.entries({
   nek: [['bol', `Sorry I hid behind you after the party, ${KA}.`], ['kaat', `You're two heads taller than me, ${BO}. He could still see you.`], ['bol', 'You were angry. I was just scared.']],
   achter: [['mina', `${BO}, if Gloop wrecks everything again, can I hide behind you?`], ['bol', 'If Gloop wrecks everything again, I\'ll be hiding behind your mom.'], ['mina', `Then I'll hide behind ${TR}. At least she has a hammer.`]],

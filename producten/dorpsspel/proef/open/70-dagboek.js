@@ -16,7 +16,7 @@
     truus: [[/padlock/, 'wie'], [/got there last|padlock from her henhouse/, LAAT], [/got there last|padlock from her henhouse/, 'truus.laatst']], otis: [[/nobody at the barrel/, 'otis.vat']] };
   // "Tell me again about that night." Alleen wat diegene al zei: [zin, waaraan je ziet dat het gezegd is, wanneer niet meer]
   const K = D.KAARS1_EN, A = Z.opnieuw, R = K.opnieuw, OPNIEUW = {
-    kaat: [[A.kaat.regels[0][0], 'kip.kaat', () => S.vrij.weet.kippen.verteld], [R.kaat[0][0], 'kaat.was', () => S.vrij.v.kaatlaat || S.vrij.weet.kippen.verteld], [R.kaat[1][0], /things to do/], [R.kaat[2][0], 'truus.laat']],
+    kaat: [[A.kaat.regels[0][0], 'kip.kaat', () => S.vrij.weet.kippen.verteld], [R.kaat[0][0], 'kaat.was', () => S.vrij.v.kaatlaat || S.vrij.twee?.zag.kaatlaat || S.vrij.twee?.zag.licht /* toen biechtte ze het zelf op */ || S.vrij.weet.kippen.verteld], [R.kaat[1][0], /things to do/], [R.kaat[2][0], 'truus.laat']],
     bol: [[A.bol.regels[0][0], 'kip.feest'], [R.bol[0][0], /etting the cake/]], mina: [[A.mina.regels[0][0], 'kip.feest'], [R.mina[0][0], LAAT]],
     prul: [[A.prul.regels[0][0], 'voor.prul'], [A.prul.regels[1][0], 'kip.feest'], [R.prul[0][0], /lit every one/]], sjaan: [[A.sjaan.regels[0][0], 'voor.sjaan'], [A.sjaan.regels[1][0], 'wie'], [R.sjaan[0][0], 'sjaan.vat', () => S.vrij.v.vatbetrapt], [R.sjaan[1][0], /second barrel/]],
     truus: [[A.truus.regels[0][0], 'wie'], [A.truus.regels[1][0], /huge back/], [R.truus[1][0], /I was outside/]], otis: [[R.otis[0][0], 'otis.vat']], dot: [[R.dot[0][0], /long ones/]] };

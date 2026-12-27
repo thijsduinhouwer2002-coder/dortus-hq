@@ -69,7 +69,7 @@ D.KAARS1_EN = {
 
   dag2: {
     kaat: [['kaat', 'That light by the cave last night? That was me.'], ['gloop', 'What were you doing there?'], ['kaat', `I wanted to know if that candle was one of ${MI}'s.`], ['gloop', 'Was it?'], ['kaat', 'I couldn\'t tell. There wasn\'t much left of it.']],
-    kaat3: ['kaat', 'Two nights ago, somebody walked around by the cave with a light. That was me.'], // op dag 3: "last night" klopt dan niet meer, en niet iedereen zag het licht
+    kaat3: ['kaat', 'Did you see a light by the cave, two nights ago? That was me.'], // op dag 3: "last night" klopt dan niet meer, en niet iedereen zag het licht
     kaatlaat: [['kaat', `And before you hear it from somebody else: I was late to the party. But ${TR} came in right behind me.`]], // alleen als de kippen op dag 1 niet opgelost zijn, meteen hierna
     prul: 'We have not told anyone that you were late. For the party.', // na zijn "Good evening, Tilda" en het antwoord daarop
     denk: 'Late?' // ballon van Gloop, als Piffle weg is

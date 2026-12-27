@@ -24,7 +24,8 @@ D.GESPREK.vrijer1 = {
   // je wilt het haar al uitleggen. Niet "in front of everybody": straks hoort ze het alleen, en wil ze het zelf vertellen
   kaatnogniet: [['kaat', 'Not now, Gloop. First the meeting. After that, I\'ll listen.']],
   // vervangt Kates zin over het kippenhok in de kring, maar alleen als kaatvoor al gespeeld is
-  kringkaat: ['kaat', 'And then last night. My henhouse was wide open, and I\'m still missing three chickens.'],
+  // hoeveel er nog weg zijn op het moment van de vergadering
+  kringkaat: { 3: ['kaat', 'And then last night. My henhouse was wide open, and I\'m still missing three chickens.'], 2: ['kaat', 'And then last night. My henhouse was wide open, and I\'m still missing two chickens.'], 1: ['kaat', 'And then last night. My henhouse was wide open, and I\'m still missing one chicken.'] },
   kiplos: [['gloop', `That's one of ${KA}'s chickens. What's she doing out here?`]], // bij een losse kip, als het spoor nog niet liep
 
   // ---- TILDA
