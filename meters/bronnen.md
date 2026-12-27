@@ -1,20 +1,20 @@
 # Meting per bron en per knop (sinds 10 dec 2026)
 
-Gemeten 2026-12-27 15:58 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
+Gemeten 2026-12-28 00:29 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
 
 ## Hoe echt is dit bezoek?
 
 Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting per dag, regels in `meters/echt.md`:
 
-| | 12-20 | 12-21 | 12-22 | 12-23 | 12-24 | 12-25 | 12-26 |
+| | 12-21 | 12-22 | 12-23 | 12-24 | 12-25 | 12-26 | 12-27 |
 |---|---|---|---|---|---|---|---|
-| Alle bezoekers | 21 | 44 | 61 | 32 | 19 | 29 | 19 |
-| **Waarschijnlijk echt** | 3 tot 7 | 3 tot 5 | 7 tot 21 | 10 tot 12 | 6 tot 7 | 13 tot 16 | 6 tot 9 |
-| Waarschijnlijk wij | 0 | 1 | 3 | 4 | 3 | 5 | 1 |
-| Waarschijnlijk automaat | 14 | 38 | 37 | 16 | 9 | 8 | 9 |
-| Niet te zeggen (telt mee in de bovenkant) | 4 | 2 | 14 | 2 | 1 | 3 | 3 |
+| Alle bezoekers | 44 | 61 | 32 | 19 | 29 | 19 | 15 |
+| **Waarschijnlijk echt** | 3 tot 5 | 7 tot 21 | 10 tot 12 | 6 tot 7 | 13 tot 16 | 6 tot 9 | 2 tot 7 |
+| Waarschijnlijk wij | 1 | 3 | 4 | 3 | 5 | 1 | 2 |
+| Waarschijnlijk automaat | 38 | 37 | 16 | 9 | 8 | 9 | 6 |
+| Niet te zeggen (telt mee in de bovenkant) | 2 | 14 | 2 | 1 | 3 | 3 | 5 |
 
-## Per bron (utm_source): sinds 10 dec, en vandaag (2026-12-27)
+## Per bron (utm_source): sinds 10 dec, en vandaag (2026-12-28)
 
 | Bron | Waar de link staat | Bezoek dortus.com | Verkopen Gumroad | Omzet USD | Vandaag bezoek | Vandaag verkopen |
 |---|---|---|---|---|---|---|
@@ -77,7 +77,7 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | yt-touch-reactie-ja | YouTube UtrFjU8r1aY, vaste reactie, Japanse regel, naar /touch/ (25 dec) | 2 | 0 | 0.00 | 0 | 0 |
 | yt-cuts-helm-besch | YouTube J8pO7x3YKdE, beschrijving, naar /click-cuts/ (25 dec) | 2 | 0 | 0.00 | 0 | 0 |
 | yt-cuts-helm-reactie | YouTube J8pO7x3YKdE, vaste reactie, naar /click-cuts/gids/cosplay-prop-3d-print-blender/ (25 dec) | 2 | 0 | 0.00 | 0 | 0 |
-| madewithvrm | Made with VRM, gewrichtencheck, project 158 (25 dec) | 1 | 0 | 0.00 | 1 | 0 |
+| madewithvrm | Made with VRM, gewrichtencheck, project 158 (25 dec) | 1 | 0 | 0.00 | 0 | 0 |
 | steam-vroid | Steam-gids bij VRoid Studio, link onderaan (25 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | vrchat-forum | VRChat-forum, Tools, gewrichtencheck (25 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | yt-vrm-stl-besch | YouTube, film VRM naar STL, besch (25 dec) | 0 | 0 | 0.00 | 0 | 0 |
@@ -178,6 +178,7 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | chatgpt.com | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | 0 |
 | digitalproduction.com | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | onbekend |
 | eigen-proef | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
+| extensions-gids | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
 | gratis-hulp | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
 | itch-split-top | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | 0 |
 | joint-check-ja | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | 0 |
@@ -202,10 +203,11 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | yt-droom-ja-dortus | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | onbekend |
 | yt-droom1 | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | onbekend |
 | yt-droom1-ja | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | onbekend |
+| yt-lang-samoerai | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | 0 |
 | yt-neck-d | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | 0 |
 | Superhive (alle bronnen) | superhivemarket.com, met de hand | n.v.t. | 3 (Superhive) | 32.29 (na kosten) | n.v.t. | 0 |
 
-## Per knop op dortus.com: kliks sinds 10 dec, en vandaag (2026-12-27)
+## Per knop op dortus.com: kliks sinds 10 dec, en vandaag (2026-12-28)
 
 | Knop (event) | Wat | Naar een winkel | Kliks | Vandaag |
 |---|---|---|---|---|
@@ -214,7 +216,7 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | koop-superhive-pro | Pro op Superhive | ja | 1 | 0 |
 | gratis-extensions | Gratis versie op Blender Extensions | ja | 9 | 0 |
 | naar-extensions | Naar Blender Extensions | ja | 0 | 0 |
-| gratis-zip | Gratis zip downloaden | ja | 17 | 0 |
+| gratis-zip | Gratis zip downloaden | ja | 18 | 0 |
 | twijfel-gratis | Twijfelblok: naar de gratis versie (11 dec) | nee | 0 | 0 |
 | twijfel-demo | Twijfelblok: naar de Pro demo (11 dec) | nee | 0 | 0 |
 | results-demo | Real results: naar de Pro demo (11 dec) | nee | 0 | 0 |
@@ -241,7 +243,7 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | naar-gids-bone-heat | Click Bind-hulp: naar de gids Bone Heat | nee | 0 | 0 |
 | bind-help-mail | Click Bind-hulp: mail aan ons | nee | 0 | 0 |
 | naar-tools-maze-puzzle-box | Tools: naar het doolhofdoosje | nee | 0 | 0 |
-| mazepuzzlebox-klaar | Doolhofdoosje: eerste doosje gemaakt (gaat vanzelf bij openen, dus geen gebruik) | nee | 1 | 1 |
+| mazepuzzlebox-klaar | Doolhofdoosje: eerste doosje gemaakt (gaat vanzelf bij openen, dus geen gebruik) | nee | 1 | 0 |
 | mazepuzzlebox-melding | Doolhofdoosje: foutmelding getoond | nee | 0 | 0 |
 | mazepuzzlebox-download | Doolhofdoosje: STL gedownload | nee | 0 | 0 |
 | naar-tools | Naar het overzicht van de tools | nee | 0 | 0 |
@@ -482,7 +484,10 @@ Hoort bij de uitslag: op 24 dec kreeg de pagina bovenaan drie knoppen, zes nieuw
 | 2026-12-26 | partner-j23 | bezoek dortus.com | 2 |
 | 2026-12-26 | partner-j31 | bezoek dortus.com | 1 |
 | 2026-12-26 | yt-hinge-besch | bezoek dortus.com | 1 |
+| 2026-12-27 | extensions-gids | bezoek dortus.com | 1 |
+| 2026-12-27 | knop:gratis-zip | kliks | 1 |
 | 2026-12-27 | knop:mazepuzzlebox-klaar | kliks | 1 |
 | 2026-12-27 | madewithvrm | bezoek dortus.com | 1 |
+| 2026-12-27 | yt-lang-samoerai | bezoek dortus.com | 2 |
 
 Nullen per dag staan alleen in de csv. Een dag die nog loopt, telt tot het meetmoment.
