@@ -1,0 +1,6 @@
+<fonts>
+    <font id="Reus" filename="reus.fnt" antialias="true"/>
+    <font id="Groot" filename="groot.fnt" antialias="true"/>
+    <font id="Midden" filename="midden.fnt" antialias="true"/>
+    <font id="Klein" filename="klein.fnt" antialias="true"/>
+</fonts>

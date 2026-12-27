@@ -1,0 +1,233 @@
+import Toybox.Graphics;
+import Toybox.Lang;
+import Toybox.Math;
+import Toybox.System;
+import Toybox.Timer;
+import Toybox.WatchUi;
+
+class TalkView extends WatchUi.View {
+    var p as Proef;
+    var klok as Timer.Timer?;
+    var knopnaam as String = "START";
+    var grafiek as Boolean = false;
+    hidden var teller as Number = 0;
+
+    function initialize(proef as Proef) {
+        View.initialize();
+        p = proef;
+    }
+
+    function onLayout(dc as Graphics.Dc) as Void {
+        Stijl.laad();
+        var i = System.getDeviceSettings().inputButtons;
+        if ((i & System.BUTTON_INPUT_SELECT) == 0) { knopnaam = "TAP"; }
+        if (Bouw.LUISTERPROEF) { p.mic.start(); System.println("LUISTER start " + p.mic.aan); }
+    }
+
+    function onShow() as Void {
+        var k = new Timer.Timer();
+        k.start(method(:opTik), 100, true);
+        klok = k;
+    }
+
+    function onHide() as Void {
+        var k = klok;
+        if (k != null) { k.stop(); }
+        klok = null;
+    }
+
+    function opTik() as Void {
+        teller++;
+        if (Bouw.LUISTERPROEF) { luisterproef(); return; }
+        if (Bouw.DEMO) { Demo.versnel(p); Demo.hoor(p); grafiek = p.fase == Fase.UITSLAG && p.inFase() > 6000; }
+        p.tik();
+        // Alleen het tellen beweegt vloeiend; de rest een keer per seconde, dat spaart de batterij.
+        if (p.fase == Fase.TEL || p.fase == Fase.ADEM || teller % 10 == 0) { WatchUi.requestUpdate(); }
+    }
+
+    hidden function luisterproef() as Void {
+        if (teller == 160) {
+            p.mic.stop();
+            var m = p.oor.meet();
+            System.println("LUISTER bytes=" + p.mic.bytes + " blokken=" + p.oor.luid.size() + " fout=" + p.mic.fout
+                + (m == null ? " niets" : " begin=" + m[0].format("%.2f") + " einde=" + m[1].format("%.2f") + " klaar=" + m[2]));
+        }
+    }
+
+    function onUpdate(dc as Graphics.Dc) as Void {
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+        dc.clear();
+        dc.setAntiAlias(true);
+        var wit = Graphics.COLOR_WHITE;
+        var acc = Stijl.accent();
+        var f = p.fase;
+        if (f == Fase.THUIS) {
+            var g = p.grens;
+            if (g == null) {
+                Stijl.ring(dc, 0.0);
+                Stijl.regel(dc, Stijl.groot, 0.34, "Find your", wit);
+                Stijl.regel(dc, Stijl.groot, 0.49, "easy pace", wit);
+                Stijl.regel(dc, Stijl.midden, 0.68, knopnaam, acc);
+            } else {
+                Stijl.ring(dc, 1.0);
+                Stijl.regel(dc, Stijl.klein, 0.24, "easy ceiling", Stijl.GRIJS);
+                Stijl.regel(dc, Stijl.reus, 0.47, g.toString(), wit);
+                Stijl.regel(dc, Stijl.midden, 0.68, "bpm", acc);
+                Stijl.regel(dc, Stijl.klein, 0.80, p.dag, Stijl.GRIJS);
+            }
+        } else if (f == Fase.STA) {
+            Stijl.ring(dc, 0.0);
+            Stijl.regel(dc, Stijl.groot, 0.30, "Stand still", wit);
+            Stijl.regel(dc, Stijl.klein, 0.45, "count out loud", Stijl.GRIJS);
+            Stijl.regel(dc, Stijl.klein, 0.54, "on one breath", Stijl.GRIJS);
+            Stijl.regel(dc, Stijl.midden, 0.72, knopnaam, acc);
+        } else if (f == Fase.ADEM) {
+            // De ring vult zich met je longen mee.
+            Stijl.ring(dc, p.inFase() / 2500.0);
+            Stijl.regel(dc, Stijl.groot, 0.42, "Breathe in", wit);
+            Stijl.regel(dc, Stijl.klein, 0.60, "watch near your mouth", Stijl.GRIJS);
+        } else if (f == Fase.TEL) {
+            tekenTellen(dc);
+        } else if (f == Fase.KORT) {
+            Stijl.ring(dc, 0.0);
+            Stijl.regel(dc, Stijl.groot, 0.30, p.duur > 0 ? "Too short" : "Not heard", wit);
+            Stijl.regel(dc, Stijl.klein, 0.46, p.duur > 0 ? "fill your lungs first" : "press " + knopnaam, Stijl.GRIJS);
+            Stijl.regel(dc, Stijl.klein, 0.55, p.duur > 0 ? "and keep counting" : "when you need air", Stijl.GRIJS);
+            Stijl.regel(dc, Stijl.midden, 0.73, knopnaam, acc);
+        } else if (f == Fase.SCORE) {
+            tekenScore(dc);
+        } else if (f == Fase.LOOP) {
+            var d = p.inFase().toFloat() / p.rondeDuur();
+            Stijl.ring(dc, d);
+            Stijl.regel(dc, Stijl.klein, 0.22, "round " + p.ronde, Stijl.GRIJS);
+            Stijl.regel(dc, Stijl.reus, 0.46, hartTekst(), wit);
+            Stijl.regel(dc, Stijl.midden, 0.67, "bpm", acc);
+            Stijl.regel(dc, Stijl.klein, 0.79, p.ronde == 1 ? "very easy" : "a bit faster", Stijl.GRIJS);
+        } else if (f == Fase.UITSLAG) {
+            if (p.uitslag == null) {
+                Stijl.ring(dc, 0.0);
+                Stijl.regel(dc, Stijl.groot, 0.32, "No clear", wit);
+                Stijl.regel(dc, Stijl.groot, 0.47, "answer yet", wit);
+                Stijl.regel(dc, Stijl.klein, 0.64, "speed up more", Stijl.GRIJS);
+                Stijl.regel(dc, Stijl.klein, 0.73, "each round", Stijl.GRIJS);
+            } else if (grafiek) {
+                tekenGrafiek(dc);
+            } else {
+                Stijl.ring(dc, 1.0);
+                Stijl.regel(dc, Stijl.klein, 0.22, "your easy ceiling", Stijl.GRIJS);
+                Stijl.regel(dc, Stijl.reus, 0.46, (p.grens as Number).toString(), wit);
+                Stijl.regel(dc, Stijl.midden, 0.67, "± " + Math.round(p.plusmin).toNumber() + " bpm", acc);
+                Stijl.regel(dc, Stijl.klein, 0.79, Grens.zekerheid(p.plusmin), Stijl.GRIJS);
+            }
+        } else if (f == Fase.RUSTIG) {
+            tekenRustig(dc);
+        }
+    }
+
+    hidden function hartTekst() as String {
+        var h = p.hart;
+        return h == null ? "--" : h.toString();
+    }
+
+    // Tellen: grote seconden, de golf van je stem, en de ring loopt naar je adem in rust.
+    hidden function tekenTellen(dc as Graphics.Dc) as Void {
+        var s = p.telSeconden();
+        var r = p.rust;
+        var vol = (p.ronde == 0 && !p.losseCheck) || r == null ? 25.0 : r;
+        Stijl.ring(dc, s / vol);
+        Stijl.regel(dc, Stijl.klein, 0.20, "count out loud", Stijl.GRIJS);
+        Stijl.regel(dc, Stijl.reus, 0.43, s.toNumber().toString(), Graphics.COLOR_WHITE);
+        var b = dc.getWidth();
+        var n = 21;
+        var stap = (b * 0.0265).toNumber();
+        var dik = (b * 0.0125).toNumber();
+        if (dik < 3) { dik = 3; }
+        var x = b / 2 - stap * (n - 1) / 2 - dik / 2;
+        var my = (dc.getHeight() * 0.70).toNumber();
+        var tot = p.oor.luid.size();
+        for (var i = 0; i < n; i++) {
+            var k = tot - (n - i) * 2;
+            var h = dik;
+            var klank = false;
+            if (k >= 0) {
+                klank = p.oor.stem[k] > 0.5 || p.oor.stem[k + 1] > 0.5;
+                var l = p.oor.luid[k] > p.oor.luid[k + 1] ? p.oor.luid[k] : p.oor.luid[k + 1];
+                h = ((l - 28) / 38.0 * b * 0.15).toNumber();
+                if (h < dik || !klank) { h = dik; }
+                if (h > b * 0.15) { h = (b * 0.15).toNumber(); }
+            }
+            dc.setColor(klank ? Stijl.accent() : Stijl.GRIJS, Graphics.COLOR_TRANSPARENT);
+            dc.fillRoundedRectangle(x + i * stap, my - h / 2, dik, h, dik / 2);
+        }
+        Stijl.regel(dc, Stijl.klein, 0.84, "then stop", Stijl.GRIJS);
+    }
+
+    hidden function tekenScore(dc as Graphics.Dc) as Void {
+        var wit = Graphics.COLOR_WHITE;
+        var eerste = p.ronde == 0 && !p.losseCheck;
+        Stijl.ring(dc, p.procent / 100.0);
+        if (eerste) {
+            Stijl.regel(dc, Stijl.klein, 0.22, "one full breath", Stijl.GRIJS);
+            Stijl.regel(dc, Stijl.reus, 0.46, Math.round(p.duur).toNumber().toString(), wit);
+            Stijl.regel(dc, Stijl.midden, 0.67, "seconds", Stijl.accent());
+            Stijl.regel(dc, Stijl.klein, 0.79, "now run easy", Stijl.GRIJS);
+            return;
+        }
+        var woord = p.procent >= 52 ? "EASY" : (p.procent >= 42 ? "CLOSE" : "TOO HARD");
+        Stijl.regel(dc, Stijl.groot, 0.40, woord, wit);
+        Stijl.regel(dc, Stijl.midden, 0.56, Math.round(p.procent).toNumber() + "%", Stijl.accent());
+        Stijl.regel(dc, Stijl.klein, 0.66, "of your full breath", Stijl.GRIJS);
+        Stijl.regel(dc, Stijl.klein, 0.80, knopnaam + " = redo", Stijl.GRIJS);
+    }
+
+    // Laat eerlijk zien waar de uitslag vandaan komt: elke ronde een stip, plus de lijn.
+    hidden function tekenGrafiek(dc as Graphics.Dc) as Void {
+        var u = p.uitslag as Array<Float>;
+        var b = dc.getWidth();
+        var h = dc.getHeight();
+        var x0 = b * 0.20;
+        var x1 = b * 0.80;
+        var y0 = h * 0.27;
+        var y1 = h * 0.68;
+        var laag = 999.0;
+        var hoog = 0.0;
+        for (var i = 0; i < p.punten.size(); i++) {
+            if (p.punten[i][0] < laag) { laag = p.punten[i][0]; }
+            if (p.punten[i][0] > hoog) { hoog = p.punten[i][0]; }
+        }
+        laag -= 3;
+        hoog += 3;
+        var sx = (x1 - x0) / (hoog - laag);
+        var sy = (y1 - y0) / 70.0;             // van 20 tot 90 procent
+        var ky = y1 - (Grens.KANTELPUNT - 20) * sy;
+        Stijl.regel(dc, Stijl.klein, 0.15, "breath left", Stijl.GRIJS);
+        dc.setPenWidth(2);
+        dc.setColor(Stijl.GRIJS, Graphics.COLOR_TRANSPARENT);
+        for (var x = x0; x < x1; x += b * 0.03) { dc.drawLine(x, ky, x + b * 0.014, ky); }
+        dc.setColor(Stijl.accent(), Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth((b * 0.012).toNumber());
+        var ya = y1 - (u[2] * laag + u[3] - 20) * sy;
+        var yb = y1 - (u[2] * hoog + u[3] - 20) * sy;
+        dc.drawLine(x0, ya, x1, yb);
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        for (var i = 0; i < p.punten.size(); i++) {
+            dc.fillCircle(x0 + (p.punten[i][0] - laag) * sx, y1 - (p.punten[i][1] - 20) * sy, b * 0.018);
+        }
+        Stijl.regel(dc, Stijl.midden, 0.78, (p.grens as Number) + " bpm", Graphics.COLOR_WHITE);
+        Stijl.regel(dc, Stijl.klein, 0.88, p.punten.size() + " rounds", Stijl.GRIJS);
+    }
+
+    hidden function tekenRustig(dc as Graphics.Dc) as Void {
+        var g = p.grens as Number;
+        var h = p.hart;
+        // De ring is vol op de grens; het onderste stuk begint 50 slagen eronder.
+        var d = h == null ? 0.0 : (h - g + 50) / 50.0;
+        Stijl.ring(dc, d < 0 ? 0.0 : d);
+        Stijl.regel(dc, p.boven ? Stijl.midden : Stijl.klein, 0.22, p.boven ? "Ease off" : "easy run", p.boven ? Stijl.accent() : Stijl.GRIJS);
+        Stijl.regel(dc, Stijl.reus, 0.46, hartTekst(), Graphics.COLOR_WHITE);
+        Stijl.regel(dc, Stijl.midden, 0.67, "max " + g, Stijl.accent());
+        var i = Toybox.Activity.getActivityInfo();
+        var t = i != null && i.timerTime != null ? (i.timerTime as Number) / 1000 : p.inFase() / 1000;
+        Stijl.regel(dc, Stijl.klein, 0.79, (t / 60) + ":" + (t % 60).format("%02d"), Stijl.GRIJS);
+    }
+}

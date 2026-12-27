@@ -1,26 +1,65 @@
-name: Garmin Talk Pace verkenning
+name: Garmin Talk Pace (Connect IQ simulator)
+
+# Tests, microfoonproef en schermbeelden van Talk Pace. De image van een derde draait zonder schrijfrechten en zonder sleutels.
 on:
   push:
-    branches: ["claude/garmin-talk-pace"]
+    branches: ["claude/garmin-talk-pace*"]
     paths: ["producten/garmin-talk-pace/**", ".github/workflows/garmin-talk-pace.yml"]
 permissions:
   contents: read
+env:
+  IMAGE: ghcr.io/matco/connectiq-tester:latest
+  APP: producten/garmin-talk-pace
 jobs:
-  kijk:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        horloge: [fenix847mm, fenix8solar47mm]
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: docker pull -q "$IMAGE"
+      - run: docker run --rm --entrypoint bash -v "$PWD/$APP:/app" -w /app "$IMAGE" bouw/tests.sh ${{ matrix.horloge }}
+  alle-horloges:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Wat zit er in de image
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: docker pull -q "$IMAGE"
+      - run: |
+          docker run --rm --entrypoint bash -v "$PWD/$APP:/app" -w /app "$IMAGE" -c '
+            openssl genrsa -out /tmp/k.pem 4096 2>/dev/null; openssl pkcs8 -topk8 -inform PEM -outform DER -in /tmp/k.pem -out /tmp/k.der -nocrypt
+            monkeyc -e -r -w -l 2 -f monkey.jungle -y /tmp/k.der -o /tmp/proef.iq; ls -la /tmp/proef.iq'
+  luisteren:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Opname van tellende mensen maken (Free Spoken Digit Dataset, alleen voor deze proef)
         run: |
-          mkdir uit && chmod 777 uit
-          docker pull -q ghcr.io/matco/connectiq-tester:latest
-          docker run --rm --entrypoint bash -v "$PWD/uit:/uit" ghcr.io/matco/connectiq-tester:latest -c '
-            cat /connectiq/bin/version.txt; ls /connectiq /connectiq/samples
-            grep -rlE "AudioInput|Audio\.Capture" /connectiq/samples /connectiq/bin/*.xml /connectiq/bin/*.mir 2>/dev/null | head -20
-            for f in $(grep -rl "Audio.Capture\|Audio.Output" /connectiq/samples --include=*.mc); do echo "== $f"; cat "$f"; done
-            cd /root/.Garmin/ConnectIQ/Devices; ls | tr "\n" " "
-            echo; for d in *; do v=$(tr -d " \n" < $d/compiler.json | grep -oE "\"connectIQVersion\":\"[0-9.]+\"" | sort -u | tail -1); r=$(tr -d " \n" < $d/compiler.json | grep -oE "\"resolution\":\{[^}]*\}"); m=$(grep -ciE "microphone|audioinput|audioCapture" $d/compiler.json $d/simulator.json | tr "\n" " "); echo "DEV $d $v $r $m"; done
-            cat fenix847mm/compiler.json | head -150
-            head -c 3000 fenix847mm/simulator.json
-            ldd /connectiq/bin/simulator | grep -iE "pulse|asound|audio|not found"; strings /connectiq/bin/simulator | grep -iE "microphone|pulse|alsa|portaudio|audio capture" | head -40
-            ls /connectiq/doc/Toybox/Audio 2>/dev/null'
+          git clone -q --depth 1 https://github.com/Jakobovski/free-spoken-digit-dataset fsdd
+          mkdir wav && python3 "$APP/hulp/maak_telproef.py" fsdd/recordings wav
+      - run: docker pull -q "$IMAGE"
+      - run: docker run --rm --entrypoint bash -v "$PWD/$APP:/app" -v "$PWD/wav:/wav" -w /app "$IMAGE" bouw/luister.sh fenix847mm
+  schermen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        horloge: [fenix847mm, fr57042mm, fenix8solar47mm]
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: docker pull -q "$IMAGE"
+      - run: docker run --rm --entrypoint bash -v "$PWD/$APP:/app" -w /app "$IMAGE" bouw/schermen.sh ${{ matrix.horloge }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: schermen-${{ matrix.horloge }}
+          path: producten/garmin-talk-pace/schermen
