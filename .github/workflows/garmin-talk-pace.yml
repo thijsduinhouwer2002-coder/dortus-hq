@@ -1,0 +1,26 @@
+name: Garmin Talk Pace verkenning
+on:
+  push:
+    branches: ["claude/garmin-talk-pace"]
+    paths: ["producten/garmin-talk-pace/**", ".github/workflows/garmin-talk-pace.yml"]
+permissions:
+  contents: read
+jobs:
+  kijk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Wat zit er in de image
+        run: |
+          mkdir uit && chmod 777 uit
+          docker pull -q ghcr.io/matco/connectiq-tester:latest
+          docker run --rm --entrypoint bash -v "$PWD/uit:/uit" ghcr.io/matco/connectiq-tester:latest -c '
+            cat /connectiq/bin/version.txt; ls /connectiq /connectiq/samples
+            grep -rlE "AudioInput|Audio\.Capture" /connectiq/samples /connectiq/bin/*.xml /connectiq/bin/*.mir 2>/dev/null | head -20
+            for f in $(grep -rl "Audio.Capture\|Audio.Output" /connectiq/samples --include=*.mc); do echo "== $f"; cat "$f"; done
+            cd /root/.Garmin/ConnectIQ/Devices; ls | tr "\n" " "
+            echo; for d in *; do v=$(tr -d " \n" < $d/compiler.json | grep -oE "\"connectIQVersion\":\"[0-9.]+\"" | sort -u | tail -1); r=$(tr -d " \n" < $d/compiler.json | grep -oE "\"resolution\":\{[^}]*\}"); m=$(grep -ciE "microphone|audioinput|audioCapture" $d/compiler.json $d/simulator.json | tr "\n" " "); echo "DEV $d $v $r $m"; done
+            cat fenix847mm/compiler.json | head -150
+            head -c 3000 fenix847mm/simulator.json
+            ldd /connectiq/bin/simulator | grep -iE "pulse|asound|audio|not found"; strings /connectiq/bin/simulator | grep -iE "microphone|pulse|alsa|portaudio|audio capture" | head -40
+            ls /connectiq/doc/Toybox/Audio 2>/dev/null'
