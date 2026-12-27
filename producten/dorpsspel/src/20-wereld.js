@@ -75,7 +75,8 @@ D.wereld = (() => {
   huis(1276, 258, { w: 76, dak: 40, muur: 35, ramen: [7, 55], deurX: 38, seed: 26, leeg: 1, kap: ['#4d3338', '#6d4c48', '#8c685a', '#ab8872'], gevel: ['#b3a083', '#cdbb98', '#e2d3b0'], deur: '#6a5570' });
   dingen.push({ c: T.bordomstandig(), x: 252, y: 255, voet: 277 }, { c: T.bordmaandag(), x: 1267, y: 235, voet: 259 }); zet(T.bordaltijd(), 1351, 536, { b: [38, 5] }).naam = 'bordaltijd';
   zet(T.put(), 810, 522, { oy: 50, b: [40, 20] });
-  zet(T.kraam('#e2553f'), 712, 538, { b: [56, 16] }); sloop(zet(T.kraam('#4c8fb0'), 902, 542, { b: [56, 16] }), 'de kraam', 652, 432);
+  // in het spel staat hij los van het winkeldak, zodat je ertussendoor kunt. In de film staat hij recht tegenover de blauwe (45-film.js)
+  zet(T.kraam('#e2553f'), 726, 510, { b: [56, 16] }).naam = 'rodekraam'; sloop(zet(T.kraam('#4c8fb0'), 902, 542, { b: [56, 16] }), 'de kraam', 652, 432);
   [[755, 350], [866, 350], [752, 578], [856, 580], [300, 530], [1218, 528], [750, 651], [702, 902]].forEach(([x, y], i) => { const d = zet(T.lantaarn(), x, y, { b: [14, 20] }), l = { x, y: y - 32, r: 62 }; lampen.push(l); if (i === 1 || i === 2) { l.uit = true; sloop(d, 'de lantaarn', x, y, l); } });
   const los = (f, l, b) => l.forEach(([x, y], i) => zet(f(i), x, y, { b }));
   los(() => T.ton(), [[448, 342], [463, 348], [450, 330], [1456, 530]], [12, 7]);
