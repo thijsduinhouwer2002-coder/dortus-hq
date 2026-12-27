@@ -7,7 +7,7 @@ D.OPEN_EN = {
   namen: { otis: 'Otis', dot: 'Dot', hank: 'Hank', nell: 'Nell', cora: 'Cora', vera: 'Vera', ivo: 'Ivo', lou: 'Lou', ada: 'Ada', wim: 'Wim', joop: 'Joe', fenna: 'Fenna', riek: 'Rita', teun: 'Ted' },
   boek: { leeg: 'Nothing written down yet.', kiezen: 'Which note says otherwise?', laatzien: 'show this', weg: 'throw away', typ: 'write', klaar: 'done writing', dicht: 'close', allemaal: 'show all', alleen: n => `only ${n}` },
   kaat: { kop: 'About that henhouse...' }, // de knop bij Kate, als je haar betrapt hebt en nog niet zei wie het was
-  pauze: { kop: 'Paused', verder: 'Keep playing', knop: 'Pause (P)' },
+  pauze: { kop: 'Paused', verder: 'Keep playing', knop: 'Pause (P)', geluid: uit => `Sound: ${uit ? 'off' : 'on'}`, nieuw: 'New game', zeker: 'Start a new game?', weg: 'Your saved game will be lost.', nee: 'No, go back', ja: 'Yes, start' },
   weg: { plek: 'A place', meer: 'Somewhere else', knop: 'talk' },
   hint: 'Hint (H)', begin: 'Ask about the start of the party', mis: 'Ask about the moment it went wrong',
   vraag1: { kip: 'Did you see a chicken too?', beeld: 'Did the mayor order something?', laatst: 'Were you on time for the party?', nogiets: 'Did you see anything else?', kaars: 'Whose candle was in the cave?', grot: 'Do you ever play in the cave?', praat: 'What do people say about me?', stem: 'Why aren\'t you the mayor anymore?', schuld: 'Does anybody owe you money?' }, // knoppen op dag 1

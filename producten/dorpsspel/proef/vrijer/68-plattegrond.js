@@ -41,7 +41,7 @@
   const wissel = () => open_() ? dicht() : open();
   knop.onclick = e => { wissel(); e.target.blur(); }; laag.onclick = dicht; addEventListener('resize', () => { if (open_()) { dicht(); open(); } });
   // vooraan in de rij: M is de kaart, N het geluid. Staat de kaart open, dan doet geen enkele andere toets iets in het spel eronder
-  addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(), op = open_(); if (!op && k !== 'm' && k !== 'n') return; if (op && k === '0') return; e.preventDefault(); e.stopImmediatePropagation(); if (e.repeat) return;
+  addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(), op = open_(); if (!op && (k !== 'm' && k !== 'n' || $('pauzevak')?.hidden === false /* het pauzescherm regelt zijn eigen toetsen */)) return; if (op && k === '0') return; e.preventDefault(); e.stopImmediatePropagation(); if (e.repeat) return;
     if (k === 'n') return void M.meld(klank.stil() ? 'Geluid uit' : 'Geluid aan', 1.5); if (k === 'm') return wissel(); if (/^(e|b|q|escape|enter| )$/.test(k)) dicht(); }, true);
   // ---- het spel staat stil zolang hij open is. Verder: onthouden wie er praat en waar Gloop het laatst buiten was
   { const oud = D.stap; D.stap = dt => { if (open_()) { if (S.fase === 'spel' && !S.zwart) { t += dt; return; } dicht(); } const uit = oud(dt); if (S.fase === 'spel') { luister(); if (!S.kamer && !S.oord) plek = [ik.x, ik.y]; knop.hidden = !mag() && !D.praatNu(); if (S.stap === 'w1vrij' && !S.geleerd.plattegrond && mag() && S.vrij?.v && (wacht += dt) > 20) { S.geleerd.plattegrond = 1; D.kaart('plattegrond', 'M', 'look at the map', () => keer); } } return uit; }; }

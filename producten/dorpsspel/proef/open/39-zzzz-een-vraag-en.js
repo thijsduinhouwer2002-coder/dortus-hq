@@ -58,6 +58,8 @@ D.EENVRAAG_EN = {
   teunzwak: 'He talked his way out of that. I need something that\'s really his.',
   // hij gaf al iets toe: dan zegt Gloop welk stuk nog openstaat. Met een 0: hij weet nog te weinig over dat stuk
   teunzwakknoop: 'That\'s not it. But he still hasn\'t explained that knot.', teunzwakknoop0: 'That\'s not it. I should find out more about that knot first.', teunzwakhaar: 'That\'s not it. But he still hasn\'t explained those orange hairs.', teunzwakhaar0: 'That\'s not it. I should find out where those orange hairs came from.',
+  // de windhaan: alleen wie je iets hoorde of zag missen staat bij de keuzes. Gloop zegt dat hij het anders eerst moet navragen
+  lijstkort: 'Not here? Then I have to ask around first.', navraag: 'I can\'t say whose it is until I\'ve asked. Somebody in the village must be missing it.', kombijterug: 'I\'ll ask around who\'s missing what. Then I\'ll come back here.',
   uitzoek: 'Somebody must be missing the other pieces. I should look around the village.',
   open2: 'I still don\'t know who had my blanket.',
   open3: 'I still don\'t have my hinge back.',
