@@ -63,3 +63,26 @@ jobs:
         with:
           name: schermen-${{ matrix.horloge }}
           path: producten/garmin-talk-pace/schermen
+  bewaar:
+    # Alleen deze taak mag schrijven, en hij draait de image niet.
+    needs: schermen
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: nieuw }
+      - name: Schermbeelden naar de tak schermen
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          URL="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898233+github-actions[bot]@users.noreply.github.com"
+          for poging in 1 2 3 4; do
+            rm -rf /tmp/s && git clone -q --depth 1 --branch schermen "$URL" /tmp/s
+            rm -rf /tmp/s/garmin-talk-pace && mkdir -p /tmp/s/garmin-talk-pace && cp -r nieuw/*/* /tmp/s/garmin-talk-pace/
+            cd /tmp/s && git add -A garmin-talk-pace && git commit -q -m "Schermen Talk Pace, run ${GITHUB_RUN_ID}" && git push -q origin schermen && break
+            cd - && sleep $((poging * 3))
+          done

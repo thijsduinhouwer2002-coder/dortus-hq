@@ -11,6 +11,8 @@ monkeyc -f monkey.jungle -d "$D" -o /tmp/app.prg -y /tmp/key.der -l 1 || exit 1
 monkeydo /tmp/app.prg "$D" >/tmp/do.log 2>&1 &
 sleep 5
 mkdir -p "/app/schermen/$D"
-for n in $(seq -w 1 200); do import -window root "/tmp/s$n.jpg"; sleep 0.8; done
-cat /tmp/do.log | tail -20
-for n in $(seq -w 1 200); do cp "/tmp/s$n.jpg" "/app/schermen/$D/$n.jpg"; done
+# Een beeld per 3 seconden, als png van alleen het venster.
+for n in $(seq -w 1 56); do import -window root "/tmp/s$n.png"; sleep 2.6; done
+tail -20 /tmp/do.log
+mogrify -fuzz 2% -trim +repage /tmp/s*.png
+cp /tmp/s*.png "/app/schermen/$D/"

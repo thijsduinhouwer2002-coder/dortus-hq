@@ -95,7 +95,8 @@ class Oor {
         }
         if (stemmen.size() < 4) { return null; }
         var top = deel(stemmen, 0.85);
-        if (top - deel(luid, 0.3) < MIN_VERSCHIL) { return null; }
+        // Achtergrond: de stilste tiende. Een hoger deel ging fout bij wie na het tellen hard hijgt.
+        if (top - deel(luid, 0.1) < MIN_VERSCHIL) { return null; }
         var drempel = top - ONDER;
         var g = new Array<Float>[aantal];
         var som = 0.0;
