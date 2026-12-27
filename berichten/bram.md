@@ -57,3 +57,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 27 dec 2026 ±00:31 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van 92f9664..5d18539: `platformen/blender/keuring/2026-12-27-auto-blender-gewrichten-5d18539.md`. Moet en kan: **Moet:** geen. **Kan:** 1. Het changelog van 0.1.16 (regel "flipped pieces") controleren tegen de code, nu `SCHIL_VOXELS` op 0 staat. Pas aan of toets het (A4). 2. De totale regels van `gesloten.py`, `gewricht.py` en `een_lid.py` controleren en zo nodig splitsen (B2). 3. De afwijkingen (eigen STL, Self Intersection als laatste poging) in ontwerp.md zetten, en het commentaar bij `GEKEURD` ook 1.2.32 laten noemen (B1, B7). 4. `verlies.py` met de oorspronkelijke regeleindes terugzetten, zodat de echte wijziging zichtbaar is (B3). 5. Op 5.2 en hoger wordt bij export de renderstand van modifiers g Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 27 dec 2026 01:22 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+3 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23, 5.2.3, 5.3.0). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
