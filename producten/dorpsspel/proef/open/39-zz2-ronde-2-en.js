@@ -1,7 +1,7 @@
 // RONDE 2: zinnen na het spelen door de zus (26 december). Laden na engels/dag-1-kaars-en.js.
 // Op dag 1 groet niemand Gloop terug. Hij zegt goedemorgen, en ze beginnen ergens anders over. Sal komt daar later op terug: laat dat dus zo.
 {
-const { truus: TR, bol: BO, kaat: KA, mina: MI, sjaan: SJ, kip: KI } = D.NAMEN_EN;
+const { truus: TR, bol: BO, kaat: KA, mina: MI, sjaan: SJ } = D.NAMEN_EN;
 D.RONDE2_EN = {
   // 1. HET EERSTE GESPREK VAN DE DAG
   kennis: {
@@ -39,7 +39,6 @@ D.RONDE2_EN = {
   stuurt: {
     truus: [['sjaan', `All the lamps came down, hon. ${TR} could use somebody to hold her hooks.`], ['bol', `${TR} is making new hooks for the lamps. Somebody has to hold them. I'd rather not.`]],
     kaatpomp: [['mina', 'Mom\'s missing three pumpkins. She counted twice, and now she\'s counting again.'], ['bol', `${KA} had fourteen pumpkins, and now she has eleven. I'm staying out of her way.`]],
-    kip: [['sjaan', `${KA}'s missing three chickens, hon. She won't ask you for help, so I'm telling you.`], ['mina', `Three of our chickens are gone. Even ${KI}.`]],
     bol: [['kaat', `${BO} can't get his cake table back up. He's been pushing it all morning.`], ['truus', `${BO}'s table fell over. Go lift it.`]],
     sjaan: [['truus', `One of ${SJ}'s stools lost a leg. Yours, I think.`], ['prul', `${SJ} has a stool with a leg missing. We found out by sitting on it.`]],
     mina: [['sjaan', `${MI}'s lantern blew into the reeds, hon. She can't reach it.`], ['bol', `${MI}'s lantern is in the reeds by the pond. I wanted to get it, but there are geese.`]]

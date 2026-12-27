@@ -18,8 +18,8 @@ D.EENVRAAG_EN = {
   },
 
   // DAG 1
-  // hier begint diegene zelf over de kip, zonder dat je iets vroeg
-  kipvanzelf: { mina: [['mina', 'Wait, I forgot something about the party.'], ...D.GESPREK.vrij.minakipgenoeg], bol: [['bol', 'Oh, I forgot something about the party. There was a chicken.'], ['bol', 'She liked my cake more than anyone.']] },
+  // alleen als je vraagt. Voor wie het gesprek over het feest wegdrukte voordat de kip langskwam
+  kipvraag: { knop: 'Did you see any chickens at the party?', mina: D.GESPREK.vrij.minakipgenoeg, bol: [['bol', 'There was a chicken under the cake table. She liked my cake more than anyone.']] },
   minagrot: [['gloop', 'Do you ever play in the cave?'], ['mina', 'Sometimes. Never at night. And you didn\'t hear that from me.']],
 
   // DAG 2

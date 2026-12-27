@@ -1,5 +1,5 @@
 // Versie D: iemand betrappen ("that's not true!"), zelf zeggen wie de kippen losliet, en wat er gebeurt als je Mina aanwijst. Bouwlijst: DAG-1-VRIJ.md, deel B, C en H4.
-// Onthouden in S.vrij.v: mis = { bol: 2 } missers (twee is genoeg tot het avond is, behalve bij Kate en Piffle), paar: Kate is betrapt over het hok, binnen: Mina zit achter het raam door jou, goed: weer goedgemaakt, wees = { truus: 1 } wie je ten onrechte aanwees, kaatlaat, truusbuiten
+// Onthouden in S.vrij.v: mis = { bol: 2 } missers (twee is genoeg tot het avond is, behalve bij Kate en Piffle), paar: Kate is betrapt over het hok, binnen: Mina zit achter het raam door jou, goed: weer goedgemaakt, kaatlaat, truusbuiten
 (() => {
   const E = D.boekje; if (!E) return;
   const M = D.motor, { S, ik, wie, w, P, klank, praat, roep, kijk } = M, W = D.w1rond, V = D.vrij, H = D.w1hulp, N = D.NAMEN_EN, Z = D.VRIJ1_EN, K = D.KAARS1_EN, OK = D.ONTKNOPING.kippen, R = D.RAAR, v = () => S.vrij.v, X = E.X;
@@ -37,7 +37,7 @@
 
   // ---- wie liet het hok open? Een gezicht, en bij Kate zelf ook een briefje
   const ZES = ['prul', 'sjaan', 'kaat', 'truus', 'bol', 'mina'], kent = id => id === 'kaat' || !!X().kent?.[id] || !!X().zei?.[id], gezicht = (id, t, ant, doe) => Object.assign([t, 1, ant, doe], { wie: id });
-  const wieware = vraag => { let dan = null; const F = Z.fout, q = v(), ander = id => gezicht(id, N[id], [['gloop', Z.wie.zeg.ander(N[id])], ['kaat', F[id].kaat]], () => { (q.wees ||= {})[id] = 1; });
+  const wieware = vraag => { let dan = null; const F = Z.fout, q = v(), ander = id => gezicht(id, N[id], [['gloop', Z.wie.zeg.ander(N[id])], ['kaat', F[id].kaat]]);
     praat([[...vraag, [...ZES.filter(kent).map(id => id === 'kaat' ? gezicht(id, N.kaat, [['gloop', Z.wie.zeg.kaat], Z.wie.bewijs, ...(E.bladen().some(bewijst) ? [] : [['gloop', Z.gloop.bewijs]])], () => { if (E.bladen().some(bewijst)) dan = bewijs; }) : id === 'mina' ? gezicht(id, N.mina, q.binnen ? [Z.mina.nogeens] : [], () => { if (!q.binnen) dan = beschuldig; }) : ander(id)), gezicht('gloop', D.VERDACHT.ik, [['gloop', Z.wie.zeg.gloop], ['kaat', F.gloop.kaat]]), Z.wie.weetniet]]], () => { if (dan) dan(); else if (!q.binnen) minaterug(); }); };
   const bewijs = () => E.laatzien('kaat', Z.wie.bewijs[1], b => { if (!b) return praat([Z.wie.niets], minaterug); if (!bewijst(b)) { const A = OK.aanwijzing[bron(b)]; klank.fout?.(); return praat([['kaat', A?.fout || OK.fout.wie], Z.wie.bewijs], bewijs); } klank.feit?.(); toonkaart(b, () => slot(OK.aanwijzing[bron(b)])); }, 'What will I show her?');
   const slot = A => { const q = v(), was = q.binnen, [s0, s1, s2] = OK.slot, voor = [['gloop', A.zeg], ['kaat', A.goed], OK.vragen[1].dus[0]], na = [...K.slot, s2], klaar = () => { S.vrij.weet.kippen.opgelost ||= 99; V.weet('kippen', 'verteld'); q.stil = 0; M.hartje(wie.kaat); if (was) q.goed = 1; minaterug(); };
