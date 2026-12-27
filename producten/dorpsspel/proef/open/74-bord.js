@@ -78,7 +78,7 @@
     // wat er al liep gaat voor: iets inleveren, de bel, een eerste gesprek
     if (!avond() && (r === 2 || r === 1 && W.basis.knop(m) || id === 'prul' && !q.kring && q.luidt || id === 'kaat' && !q.kaatv && !q.kring && !S.vrij.weet.kippen.verteld || id === 'truus' && !q.tzag && !S.vrij.k.truus) || id === 'kaat' && S.vrij.k.kaat === 1 && V.terug() >= 3) return undefined;
     // wie je ten onrechte aanwees, zegt daar de eerstvolgende keer iets over. Niet pas 's avonds: dan zitten Bun, Tilda en Piffle binnen
-    if (kipvrij(id)) return praat(OUD[id + 'kipgenoeg'], () => { S.vrij.zag[id] = 1; V.vlag(V.KIP[id][0], id); }), true;
+    /* Bun of Mina begint hier zelf over de kip. Zonder aanloopje lijkt het een antwoord op je vorige vraag */ if (kipvrij(id)) return praat(D.EENVRAAG_EN.kipvanzelf[id] || OUD[id + 'kipgenoeg'], () => { S.vrij.zag[id] = 1; V.vlag(V.KIP[id][0], id); }), true;
     if (q.wees?.[id] === 1 && Z.fout[id]?.avond) { q.wees[id] = 2; return praat([[id, Z.fout[id].avond]]), true; }
     const l = rijen(m), bel = id === 'prul' && !q.kring && !avond();
     if (bel) { const eersteK = !q.bel, z = (eersteK ? G.vrijer1.bel : G.vrijer1.belnog).at(-1), nog = z[2].find(k => k[3] === 'bel.nog'); q.bel = 1; let doe = null; return praat([...(eersteK ? G.vrijer1.bel.slice(0, -1) : []), ['prul', z[1], [...[...l, WEG(m)].map(k => [k[1], 1, k[3] || '', () => { doe = k[2]; }]), [nog[0], 1, nog[2]], [z[2][0][0], 1, z[2][0][2], () => { doe = VR.luid; }]]]], () => doe?.()), true; }
