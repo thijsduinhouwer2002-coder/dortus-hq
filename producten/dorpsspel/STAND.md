@@ -12,7 +12,7 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
 ## Versie 5 van dag 1 tot en met 3 (27 december, 12:00)
-Bestand: blame-the-slime-dag-1-tot-3-v7.html (build: proef hoed vrijer open dag2 dag3). Nieuw in v7: verdachten duidelijker (inhoud/bouwklaar/VERDENKEN-DAG-1-3.md, `87-verdacht.js`, `39-zzzzz-verdacht-en.js`): vergadering, vaste vraag in het dagboek, steentje weet wie je gisteren koos, Tilda bij de herberg op dag 3. Doorsturen op dag 2 (dialoog/ronde3-zinnen.js) wacht op ja van Thijs. v6: kratten, `test/weten.js`, knop om neer te leggen.
+Bestand: blame-the-slime-dag-1-tot-3-v8.html (build: proef hoed vrijer open dag2 dag3). Nieuw in v8: doorsturen op handige momenten (`88-doorsturen.js`, `test/doorsturen.js`): hooguit een tip tegelijk, na een klusje of als je geen spoor hebt. v7: verdachten duidelijker (`87-verdacht.js`). v6: kratten, `test/weten.js`, knop om neer te leggen.
 - Het hardnekkige uitroepteken was de gevraagde hint: wees die naar een persoon, dan tekende 40-spel.js een uitroepteken. Nu altijd een pijl, en die gaat uit zodra je bij die persoon was.
 - Te zwak bewijs krijgt een uitweg, Gloop zegt dat hij iets sterkers nodig heeft, en je kiest meteen een ander briefje.
 - Q streept in een gesprek niets meer door. Doorstrepen gaat in het boekje.
