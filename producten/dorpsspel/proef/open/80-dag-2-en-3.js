@@ -37,7 +37,7 @@
       return zwak(...(Q.teunlos[b.p] || Q.teunlos.ander)); /* nooit "But it is true": hij liegt hier echt */ }
     const op = (t, bij, naam, l, dan) => { if (!tags.includes(t) || !k.includes(bij)) return false; goed(); betr[naam] = 1; tussen([roept, ...l]); dan?.(); return true; };
     return op('kaat.bed', 'kaat.uit', 'kaatnacht', [...Q.kaatbetrapt, ...lichtzin()], () => { twee().zag.licht = 1; }) || op('bol.grof', 'meelspoor', 'bolmeel', Q.bolspoor) || op('ivo.kaas', 'zoon', 'ivokaas', Q.ivokaasbetrapt) || op('ivo.scharnier', 'schuur', 'vraagivo', G3.ivobewijs, () => zet(3, 'ivobewijs')) || op('prul.gul', 'lepel', 'prulkist', G3.prulkist.slice(2)) || op('kaat.wind', 'wind', 'kaatwind', Q.kaatwindbetrapt, () => V3.weet('scharnier', 'hok')); };
-  const standzin = () => ({ '2a': Q.teun2a, '2b': Q.teun2b, 3: Q.teun3 }[v().teun] || Q.teun_slot), lichtzin = () => [...K.dag2.kaat, ...(v().kaatlaat || S.vrij.weet.kippen.verteld ? [] : K.dag2.kaatlaat)];
+  const standzin = () => ({ '2a': Q.teun2a, '2b': Q.teun2b, 3: Q.teun3 }[v().teun] || Q.teun_slot), lichtzin = () => [...K.dag2.kaat, ...(v().kaatlaat || zag(2, 'kaatlaat') || S.vrij.weet.kippen.verteld ? [] : K.dag2.kaatlaat)];
 
   // ---- wat Gloop al weet, vraagt hij niet meer. Elke vraag hoort bij een onderwerp, en BEKEND zegt wanneer dat onderwerp klaar is.
   // '' = altijd zinnig zolang de vraag er staat. Een vraag zonder regel hier laat test/weten.js falen, zodat een nieuwe vraag nooit vergeten wordt
@@ -83,7 +83,7 @@
   // ---- wat iemand uit zichzelf zegt. Kost geen vraag, en alles wat je echt nodig hebt zit hierin. door: daarna gaat het gesprek gewoon verder
   const z2 = (k, als, l, o = {}) => ({ k, d: 2, als, l, ...o }), hart = m => { M.hartje(m); klank.hersteld?.(); };
   const GRATIS = {
-    kaat: [z2('kaatklaar', () => dag() === 2 && twee().zag.kaat && klusaf('kool'), () => [...G2.kaatklaar, ['kaat', G2.kaatvijver[1][1].replace('Once was enough. ', '')], ...G2.kaatvijver.slice(2)], { dan: hart }), z2('kaathok', () => dag() === 2 && S.vrij.weet.kippen.verteld, () => G2.kaathok, { door: 1 }), z2('licht', () => S.vrij.licht && (dag() === 3 || zag(2, 'kaatklaar')), () => lichtzin(), { door: 1 })],
+    kaat: [z2('kaatklaar', () => dag() === 2 && twee().zag.kaat && klusaf('kool'), () => [...G2.kaatklaar, ['kaat', G2.kaatvijver[1][1].replace('Once was enough. ', '')], ...G2.kaatvijver.slice(2)], { dan: hart }), z2('kaatlaat', () => !S.vrij.weet.kippen.verteld && !v().kaatlaat, () => D.VERDACHT_EN.kaatlaat, { door: 1 }), z2('kaathok', () => dag() === 2 && S.vrij.weet.kippen.verteld, () => G2.kaathok, { door: 1 }), z2('licht', () => S.vrij.licht && (dag() === 3 || zag(2, 'kaatklaar')), () => lichtzin(), { door: 1 })],
     bol: [z2('bolwerkklaar', () => dag() === 2 && twee().werk?.bak === 2, () => G2.bolwerkklaar, { dan: hart })], riek: [z2('riekappelsklaar', () => dag() === 2 && twee().werk?.appel >= 3, () => G2.riekappelsklaar, { dan: hart }), z2('riekhallo', () => 1, () => G2.riekhallo, { door: 1 })], teun: [z2('teun', () => !dekenklaar(), () => [...G2.teun, Q.teun_slot], { dan: () => { V2.weet('deken', 'teun'); v().teun ||= 1; } })] };
   // die van dag 3 staan al in 48-v3-dag.js. Hun naam is genoeg, dat bestand onthoudt en regelt de rest
   const GRATIS3 = { kaat: ['kaatdeken', 'kaatwie', 'kaatdroog', 'kaatmiddag'], bol: ['bolwieniet'], truus: ['truusbordklaar'], dot: ['dotwerkklaar', 'dot'], ivo: ['ivobewijs', 'ivoeerst'] }, DOOR3 = /^(dot|ivoeerst|kaatdroog)$/;
@@ -103,7 +103,7 @@
     E.menu(m, kop(m, l), alles.map(r => [r[1], () => E.metbuur(m, () => r[2](1))])); return true; };
 
   // ---- uitroeptekens: iets dat af is, iets wat iemand zelf kwijt wil, of een klus die je nog niet hoorde. Hooguit twee tegelijk
-  const eigenverhaal = id => { const a = gratis(id); return a && !/^(riekhallo|ivoeerst|ivobewijs|kaathok)$/.test(a.k); }, IEDER = [...ZES, 'riek', 'teun', 'dot', 'ivo'];
+  const eigenverhaal = id => { const a = gratis(id); return a && !/^(riekhallo|ivoeerst|ivobewijs|kaathok|kaatlaat)$/.test(a.k); }, IEDER = [...ZES, 'riek', 'teun', 'dot', 'ivo'];
   const nodig = () => { if (!/^v[23]vrij$/.test(S.stap)) return []; const klaar = IEDER.filter(id => /klaar$/.test(gratis(id)?.k || '')), wil = IEDER.filter(id => !klaar.includes(id) && eigenverhaal(id)), stuurt = v().stuurt ? [v().stuurt] : [], open = KLAAR.filter(k => klusopen(k) && !v().straks?.[k] && !v().sprak?.[dag() + KLUS[k].wie] /* al gesproken: teken weg */).map(k => KLUS[k].wie); return [...new Set([...klaar, ...stuurt, ...wil, ...open])]; };
   const zicht = id => { const m = wien(id); return m && !m.binnen && (m.kamer || null) === S.kamer ? m : null; }, tekens = () => nodig().map(zicht).filter(m => m && !m.loopt).slice(0, 2).filter(m => M.afst(m, ik) > 46).map(m => ({ m, ver: 150 })), nieuws = id => nodig().filter(zicht).slice(0, 2).includes(id);
 
