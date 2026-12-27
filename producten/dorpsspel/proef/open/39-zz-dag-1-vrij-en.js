@@ -23,6 +23,8 @@ D.VRIJ1_EN = {
     truus: 'Enough about that night. I have hooks to make.'
   },
   // HET GOEDE BRIEFJE, MAAR BIJ EEN ANDERE ZIN VAN DEZELFDE PERSOON. Telt niet als misser: de speler zit er vlakbij
+  // Kate, als je bij haar kippen Sals zin over de eieren laat zien
+  fouteieren: 'Somebody has to get the eggs, Gloop. That doesn\'t tell you when the henhouse was opened.',
   netniet: {
     kaat: 'Maybe. But that\'s not what I just said.', bol: 'I didn\'t say it wasn\'t. I was talking about something else.', mina: 'I wasn\'t talking about that.',
     prul: 'Perhaps. But we were talking about something else.', sjaan: 'Could be, hon. But that\'s not what I just said.'

@@ -7,5 +7,5 @@ D.OORZAAK_EN = {
   // dag 3, bij de deur. Alleen als je op dag 2 hoorde waar je deken lag
   deur: [['gloop', 'First my blanket ends up in the square. Now my door won\'t close.'], ['gloop', 'If something happens tonight, how do I prove I was in bed?']],
   // dag 3, als hij toegeeft. Komt na "she says there's no work"
-  bekent: [['ivo', 'I\'ve been asking her for a year. You got in on your first day.'], ['ivo', 'So when I needed a hinge, I took yours.']]
+  bekent: [['ivo', 'I\'ve been asking her for a year. You got it in one day.'], ['ivo', 'So when I needed a hinge, I took yours.']]
 };

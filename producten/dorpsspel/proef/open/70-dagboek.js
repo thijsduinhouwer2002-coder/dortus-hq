@@ -12,7 +12,7 @@
   // ---- wat een zin waard is. 'kip.feest' spreekt 'kip.kaat' tegen, enzovoort. 'wie' is bewijs dat Kate het hok zelf open liet
   const LAAT = 'kaat.laat', KENMERK = {
     kaat: [[/henhouse was closed until|that same night my henhouse/, 'kip.kaat'], [/in the square, with \w+ by the hand/, 'kaat.was'], [/right behind me|she came in after me/, 'truus.laat']], bol: [[/chicken/i, 'kip.feest']], mina: [[/on my lap|at the party\. She got/, 'kip.feest'], [/ran ahead/, LAAT]],
-    prul: [[/Behind \w+\. She/, 'voor.sjaan'], [/in front/i, 'voor.prul'], [/chicken/i, 'kip.feest']], sjaan: [[/He was behind me|to my apron/, 'voor.sjaan'], [/straw|eggs in a party dress/, 'wie'], [/straw|running in late/, LAAT], [/never left my barrel|Where I always am/, 'sjaan.vat']],
+    prul: [[/Behind \w+\. She/, 'voor.sjaan'], [/in front/i, 'voor.prul'], [/chicken/i, 'kip.feest']], sjaan: [[/He was behind me|to my apron/, 'voor.sjaan'], [/straw|eggs in a party dress/, 'wie'], [/straw|running in late|eggs in a party dress/, LAAT], [/never left my barrel|Where I always am/, 'sjaan.vat']],
     truus: [[/padlock/, 'wie'], [/got there last|padlock from her henhouse/, LAAT], [/got there last|padlock from her henhouse/, 'truus.laatst']], otis: [[/nobody at the barrel/, 'otis.vat']] };
   // "Tell me again about that night." Alleen wat diegene al zei: [zin, waaraan je ziet dat het gezegd is, wanneer niet meer]
   const K = D.KAARS1_EN, A = Z.opnieuw, R = K.opnieuw, OPNIEUW = {

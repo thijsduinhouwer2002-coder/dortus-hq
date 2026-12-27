@@ -15,9 +15,13 @@
 
   // ---- de avond: stemmen door het plafond, zodra hij in zijn hol komt. Een keer per avond
   const kippen = () => S.vrij.k.kaat > 1 || D.vrij.terug() >= 3, plek = () => !!twee()?.weet.plek.gevonden, loog = () => S.zei?.deken === 'weetniet' && !!drie()?.zag.kaatmiddag, eerlijk = () => !!drie()?.zag.kaatdeken && S.zei?.deken !== 'weetniet';
-  const welk = { 1: () => v().blaam && !v().goed ? 'mina' : kippen() ? 'kippen' : 'anders', 2: () => twee().zag.kaatklaar ? 'kool' : twee().zag.bolwerkklaar ? 'bak' : 'anders', 3: () => loog() ? 'gelogen' : drie().deurvast ? 'deur' : eerlijk() ? 'eerlijk' : 'anders' };
-  const AVOND = { w1vavond: 1, v2avond: 2, v3avond: 3 }; let wacht = 0;
-  { const oud = D.stap; D.stap = dt => { const uit = oud(dt), d = AVOND[S.stap]; if (S.fase !== 'spel' || !d || S.kamer !== 'hol' || !E.vrij() || v().plafond?.[d]) { wacht = 0; return uit; } if (S.zwart || S.straks || D.praatNu() || (wacht += dt) < .9) return uit;
-    const k = welk[d](); (v().plafond ||= {})[d] = k; praat([...(d === 1 ? [T.plafond] : []), ...T['avond' + d][k]]); return uit; }; }
+  const welk = { 1: () => v().blaam && !v().goed ? 'mina' : kippen() ? 'kippen' : 'anders', 2: () => twee().zag.kaatklaar ? 'kool' : twee().zag.bolwerkklaar ? 'bak' : 'anders', 3: () => loog() ? 'gelogen' : drie().deurvast ? 'deur' : eerlijk() ? 'eerlijk' : vaak() ? 'anders' : 'stil' };
+  const vaak = () => { const z = Object.keys(drie()?.zag || {}); return z.filter(k => /^(vraagsjaan|sjaan(kaas|laat))$/.test(k)).length > 1 && z.filter(k => /^vraag/.test(k)).length > 2; };
+  const AVOND = { w1vavond: 1, v2avond: 2, v3avond: 3 }; let wacht = 0, rust = 0;
+  /* wie al op E drukt op weg naar bed, slaat de eerste zin niet over */ const stil = e => { if (S.t < rust && S.fase === 'spel' && D.praatNu() && (e.type !== 'keydown' || /^(e| |enter)$/i.test(e.key))) { e.preventDefault(); e.stopImmediatePropagation(); } }; for (const t of ['keydown', 'pointerdown', 'click']) addEventListener(t, stil, true);
+  { const oud = D.stap; D.stap = dt => { const uit = oud(dt), d = S.stap === 'v2avond' && drie() ? 3 /* dan haal je de herberg van gisteren in */ : AVOND[S.stap]; if (S.fase !== 'spel' || !d || S.kamer !== 'hol' || !E.vrij() || v().plafond?.[d]) { wacht = 0; return uit; } if (S.zwart || S.straks || D.praatNu() || (wacht += dt) < .9) return uit;
+    const k = welk[d](); (v().plafond ||= {})[d] = k; rust = S.t + 1.6; praat([...(d === 1 ? [T.plafond] : []), ...T['avond' + d][k]]); return uit; }; }
   E.plafond = welk;
+  // 's avonds is zijn hol van verder weg te openen, ook als je er net naast of achter staat
+  for (const st in AVOND) { const T1 = D.dagen[st], oud = T1.kansen; T1.kansen = k => oud((o, r, soort, ...a) => k(o, o === M.P.hol && soort === 'naar binnen' ? 64 : r, soort, ...a)); }
 })();
