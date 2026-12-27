@@ -51,8 +51,9 @@
   const plaat = b => { if (!b.p) return gezicht(b.w); if (!DOEK[b.p]) { const T = PIX[b.p], p = new D.Doek(T[0].length + 2, T.length + 2); p.tekst(1, 1, T, { h: '#c08a58', b: '#6b4038', w: '#fff4e4', d: '#4a2c34', g: '#d8c4a8', r: '#dc4a4a', o: '#e08a3c' }); DOEK[b.p] = p.klaar(); } return kopie(DOEK[b.p]); };
 
   // ---- het boek. stand.kies: een briefje kiezen om te laten zien ({ wie, t, klaar }). aan: de gezichten die aan staan (geen = iedereen). dag: 0 = alle dagen, anders alleen die dag. Vastgeprikte briefjes staan vooraan. plek: 0 tot n briefjes, daarna je eigen bladzijden
+  const E_ = (b, w) => D.boekje.nietnogeens?.(b, w);
   let plek = 0, dag = 0, toont = null; const bij = new Set(); /* wie er aan staat */
-  const naam = b => b.w === 'gloop' ? '' : N[b.w] || O.namen[b.w] || '', vast = b => X().pin === 'z_' + b.id, gekozen = () => bladen().filter(b => (!dag || (b.d || 1) === dag) && (!bij.size || bij.has(b.w))), lijst = () => { const l = gekozen(); return [...l.filter(vast), ...l.filter(b => !vast(b))]; }, n = () => lijst().length, max = () => n() + (toont ? 0 : 1), pin = id => { X().pin = X().pin === id ? null : id; klank.kies?.(); D.boekje.gepind?.(); };
+  const naam = b => b.w === 'gloop' ? '' : N[b.w] || O.namen[b.w] || '', vast = b => X().pin === 'z_' + b.id, gekozen = () => ((l, w) => w ? l.some(b => !E_(b, w)) ? l.filter(b => !E_(b, w)) : l : l)(bladen(), toont?.wie).filter(b => (!dag || (b.d || 1) === dag) && (!bij.size || bij.has(b.w))), lijst = () => { const l = gekozen(); return [...l.filter(vast), ...l.filter(b => !vast(b))]; }, n = () => lijst().length, max = () => n() + (toont ? 0 : 1), pin = id => { X().pin = X().pin === id ? null : id; klank.kies?.(); D.boekje.gepind?.(); };
   // wie je sprak op dag 1. Die staat met een gezicht boven het boek, zonder oordeel. Erop klikken: alleen wat diegene zei
   const ZESWIE = ['kaat', 'bol', 'sjaan', 'truus', 'mina', 'prul'], ontmoet = () => [...ZESWIE.filter(id => S.vrij?.v?.ken?.[id]), ...Object.keys(O.namen).filter(id => X().zei?.[id] && (D.UIT[id] || id === 'teun'))], naamwerk = id => (N[id] || O.namen[id]) + (O.werk[id] ? ', ' + O.werk[id].toLowerCase().replace(/kate|piffle/g, t => t[0].toUpperCase() + t.slice(1)) : '');
   // de dagen boven de bladzijde: hooguit drie naast "All", rond de dag die je bekijkt
@@ -106,5 +107,5 @@ body:has(#boek.dagboek:not([hidden])) :is(#praat,#doel,#kaartknop,#boekknop,#hin
   // een briefje kiezen om te laten zien. klaar(briefje) of klaar(null) als de speler het toch niet doet
   const laatzien = (id, t, klaar, vraag, niets) => { toont = { wie: id, t, klaar, vraag, niets }; plek = 0; open(); };
   const ding = p => bladen().some(b => b.p === p);
-  D.boekje = { KENMERK, DING, PIX, noteer, aan, vrij, blad, knop: () => { if (D.praatNu()) return; boek.hidden ? open() : sluit(); }, kies: doe, sluit, open, laatzien, nu, staat, schrijf, bladen, tekst, schrift: S1, prik: () => X().prik, ding, typ, gezicht, plaat, kenmerken, opnieuw, X, toont: () => toont, zelfuitleg: 1 };
+  D.boekje = { lijst, KENMERK, DING, PIX, noteer, aan, vrij, blad, knop: () => { if (D.praatNu()) return; boek.hidden ? open() : sluit(); }, kies: doe, sluit, open, laatzien, nu, staat, schrijf, bladen, tekst, schrift: S1, prik: () => X().prik, ding, typ, gezicht, plaat, kenmerken, opnieuw, X, toont: () => toont, zelfuitleg: 1 };
 })();
