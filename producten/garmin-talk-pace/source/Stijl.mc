@@ -53,8 +53,11 @@ module Stijl {
         if (eind < 0) { eind += 360.0; }
         dc.drawArc(mx, my, r, Graphics.ARC_CLOCKWISE, 90, eind);
         var h = Toybox.Math.toRadians(eind);
-        dc.fillCircle(mx, my - r, dik / 2);
-        dc.fillCircle((mx + r * Toybox.Math.cos(h)).toNumber(), (my - r * Toybox.Math.sin(h)).toNumber(), dik / 2);
+        // Ronde uiteinden, een fractie smaller dan de baan, anders zie je knobbels.
+        if (dik < 9) { return; }
+        var k2 = dik / 2.0 - 0.8;
+        dc.fillCircle(mx, my - r, k2);
+        dc.fillCircle(mx + r * Toybox.Math.cos(h), my - r * Toybox.Math.sin(h), k2);
     }
 
     // De ring: grijze baan met de voortgang in de accentkleur.

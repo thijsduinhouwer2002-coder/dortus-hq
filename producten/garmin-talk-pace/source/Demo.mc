@@ -2,13 +2,15 @@ import Toybox.Lang;
 import Toybox.Math;
 import Toybox.System;
 
-// Alleen voor schermbeelden (Bouw.DEMO): verzonnen loper. Rondes duren hier 6 seconden in plaats van 2 minuten.
+// Alleen voor schermbeelden (Bouw.DEMO): verzonnen loper. Rondes duren hier 6 seconden in plaats van 2 minuten,
+// en alles behalve de eerste telling en de uitslag gaat drie keer zo snel.
 module Demo {
     const HARTEN = [72, 119, 127, 135, 143, 151, 158];
     const ADEMS = [21.0, 14.9, 13.6, 11.9, 10.6, 9.3, 8.2];
     var begin as Number = 0;
     var extra as Number = 0;
     var vorige as Number = 0;
+    var volledig as Array<Array<Float> > = [] as Array<Array<Float> >;
 
     // De klok loopt gewoon, maar tijdens het lopen twintig keer zo snel.
     function klok() as Number {
@@ -17,7 +19,8 @@ module Demo {
 
     function versnel(p as Proef) as Void {
         var nu = System.getTimer();
-        if (vorige != 0 && p.fase == Fase.LOOP) { extra += (nu - vorige) * 19; }
+        var snel = p.fase == Fase.LOOP ? 19 : (p.ronde > 0 && p.fase < Fase.UITSLAG ? 2 : 0);
+        if (vorige != 0) { extra += (nu - vorige) * snel; }
         vorige = nu;
         if (p.fase == Fase.THUIS && nu > 7000 && p.ronde == 0) { p.beginTest(); }
         if (p.fase == Fase.STA && p.inFase() > 4000) { p.knop(); }
@@ -44,16 +47,16 @@ module Demo {
         begin = klok();
         for (var t = 0.0; t < tot + 1.6; t += 0.04) {
             var praat = t > 3.0 && t < tot;
-            var golf = Math.sin(t * 21).abs();
-            p.oor.luid.add((praat ? 48 + 16 * golf : 26 + 3 * golf).toFloat());
-            p.oor.stem.add(praat && golf > 0.2 ? 0.9 : 0.2);
+            // Lettergrepen: ongeveer vier per seconde, niet allemaal even hard.
+            var k = (t / 0.24).toNumber();
+            var golf = Math.sin(t / 0.24 * Math.PI).abs() * (0.55 + 0.45 * ((k * 37) % 11) / 10.0);
+            p.oor.luid.add((praat ? 38 + 28 * golf : 22 + 3 * golf).toFloat());
+            p.oor.stem.add(praat && golf > 0.15 ? 0.9 : 0.2);
         }
         volledig = [p.oor.luid, p.oor.stem] as Array<Array<Float> >;
         p.oor.luid = [] as Array<Float>;
         p.oor.stem = [] as Array<Float>;
     }
-
-    var volledig as Array<Array<Float> > = [] as Array<Array<Float> >;
 
     function hoor(p as Proef) as Void {
         if (volledig.size() < 2) { return; }

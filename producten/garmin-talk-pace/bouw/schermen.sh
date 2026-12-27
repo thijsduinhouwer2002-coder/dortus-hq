@@ -11,8 +11,9 @@ monkeyc -f monkey.jungle -d "$D" -o /tmp/app.prg -y /tmp/key.der -l 1 || exit 1
 monkeydo /tmp/app.prg "$D" >/tmp/do.log 2>&1 &
 sleep 5
 mkdir -p "/app/schermen/$D"
-# Een beeld per 3 seconden, als png van alleen het venster.
-for n in $(seq -w 1 56); do import -window root "/tmp/s$n.png"; sleep 2.6; done
+# Een beeld per 2 seconden van het hele venster; alleen het ronde scherm wordt bewaard.
+for n in $(seq -w 1 95); do import -window root "/tmp/s$n.png"; sleep 1.5; done
 tail -20 /tmp/do.log
 mogrify -fuzz 2% -trim +repage /tmp/s*.png
+mogrify -crop "$2" +repage /tmp/s*.png
 cp /tmp/s*.png "/app/schermen/$D/"

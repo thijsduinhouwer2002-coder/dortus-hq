@@ -159,7 +159,7 @@ class TalkView extends WatchUi.View {
             dc.setColor(klank ? Stijl.accent() : Stijl.GRIJS, Graphics.COLOR_TRANSPARENT);
             dc.fillRoundedRectangle(x + i * stap, my - h / 2, dik, h, dik / 2);
         }
-        Stijl.regel(dc, Stijl.klein, 0.84, "then stop", Stijl.GRIJS);
+        Stijl.regel(dc, Stijl.klein, 0.84, "till you need air", Stijl.GRIJS);
     }
 
     hidden function tekenScore(dc as Graphics.Dc) as Void {

@@ -52,12 +52,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        horloge: [fenix847mm, fr57042mm, fenix8solar47mm]
+        include:
+          # uitsnede: waar het ronde scherm in het venster van de simulator zit
+          - { horloge: fenix847mm, uitsnede: 454x454+136+247 }
+          - { horloge: fr57042mm, uitsnede: 390x390+133+265 }
+          - { horloge: fenix8solar47mm, uitsnede: 260x260+81+177 }
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
       - run: docker pull -q "$IMAGE"
-      - run: docker run --rm --entrypoint bash -v "$PWD/$APP:/app" -w /app "$IMAGE" bouw/schermen.sh ${{ matrix.horloge }}
+      - run: docker run --rm --entrypoint bash -v "$PWD/$APP:/app" -w /app "$IMAGE" bouw/schermen.sh ${{ matrix.horloge }} ${{ matrix.uitsnede }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
