@@ -137,6 +137,15 @@ class TalkView extends WatchUi.View {
         Stijl.ring(dc, s / vol);
         Stijl.regel(dc, Stijl.klein, 0.20, "count out loud", Stijl.GRIJS);
         Stijl.regel(dc, Stijl.reus, 0.43, s.toNumber().toString(), Graphics.COLOR_WHITE);
+        // De s erachter: dit zijn seconden, niet het getal dat jij hardop zegt.
+        var reus = Stijl.reus;
+        var midden = Stijl.midden;
+        if (reus != null && midden != null) {
+            var half = dc.getTextWidthInPixels(s.toNumber().toString(), reus) / 2;
+            dc.setColor(Stijl.accent(), Graphics.COLOR_TRANSPARENT);
+            dc.drawText(dc.getWidth() / 2 + half + dc.getWidth() * 0.02, dc.getHeight() * 0.485, midden, "sec",
+                Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+        }
         var b = dc.getWidth();
         var n = 21;
         var stap = (b * 0.0265).toNumber();
@@ -168,7 +177,7 @@ class TalkView extends WatchUi.View {
         Stijl.ring(dc, p.procent / 100.0);
         if (eerste) {
             Stijl.regel(dc, Stijl.klein, 0.22, "one full breath", Stijl.GRIJS);
-            Stijl.regel(dc, Stijl.reus, 0.46, Math.round(p.duur).toNumber().toString(), wit);
+            Stijl.regel(dc, Stijl.reus, 0.46, p.duur.toNumber().toString(), wit);
             Stijl.regel(dc, Stijl.midden, 0.67, "seconds", Stijl.accent());
             Stijl.regel(dc, Stijl.klein, 0.79, "now run easy", Stijl.GRIJS);
             return;

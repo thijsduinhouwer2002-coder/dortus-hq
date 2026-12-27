@@ -142,7 +142,7 @@ class Proef {
                 gehoord = null;
             }
         } else if (fase == Fase.TEL) {
-            if (klok() - meetTik >= 500) {
+            if (klok() - meetTik >= 300) {
                 meetTik = klok();
                 gehoord = oor.meet();
                 if (gehoord != null && gehoord[2] > 0) { klaarMetTellen(false); return; }
@@ -164,12 +164,12 @@ class Proef {
         return ronde == 1 ? EERSTE_MS : RONDE_MS;
     }
 
-    // Seconden die op het scherm meelopen tijdens het tellen.
+    // Seconden die op het scherm meelopen: tot de laatste klank, dus het getal staat stil zodra je stopt
+    // en is hetzelfde als op het scherm daarna.
     function telSeconden() as Float {
         var g = gehoord;
         if (g == null) { return 0.0; }
-        var nu = (klok() - mic.begonnen) / 1000.0 - g[0];
-        return nu < 0 ? 0.0 : nu.toFloat();
+        return g[1] - g[0];
     }
 
     hidden function naarAdem() as Void {
