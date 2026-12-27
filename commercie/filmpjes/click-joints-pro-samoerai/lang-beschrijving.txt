@@ -1,0 +1,27 @@
+Turn a Rigged Character into a 3D Printable Action Figure in Blender
+
+Click Joints Pro (Blender add-on): https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=yt-lang-samoerai&utm_medium=video
+
+From one solid, rigged character in Blender to separate parts with ball joints and hinges, ready for your slicer. This video shows the main steps in Blender. Importing and scaling your own character is in the docs, linked below.
+
+0:00 From solid model to moving parts
+0:13 What you need
+0:30 Install the add-on
+0:44 Check the size
+1:14 Print a fit test first
+1:35 Make the joints
+1:54 See every joint move
+2:14 Export and slice
+2:43 Put it together
+
+What works best: a character with a rig, free arms and legs, and a height of about 25 to 30 cm. The samurai is our own model, gets 9 joints at 25 cm and took about a minute on our computer. The number of joints and the time depend on your model. All our test results are in the docs, linked below.
+
+The print estimate (23 h 41 min, 189 g of PLA) comes from PrusaSlicer with the Ender-3 V2 profile, 0.20 mm layers, 15% infill and supports. Your settings change it.
+
+Good to know: the figure in the thumbnail, the opening and the ending is a 3D render, not a photo of a print. The sword is a separate model, not one of the ten parts. The screen recordings are real Blender 5.3 with Click Joints Pro 1.2.32, a script moves the mouse, and waiting time is cut. The voice is computer generated. Click Joints Pro is our own product. It costs $19 for personal use or $49 with a commercial license.
+
+Docs: https://dortus.com/click-joints/docs/?utm_source=yt-lang-samoerai&utm_medium=video
+
+Did you try it? Show us your print in the comments.
+
+#blender #3dprinting #actionfigure

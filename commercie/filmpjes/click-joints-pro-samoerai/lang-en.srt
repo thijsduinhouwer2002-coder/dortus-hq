@@ -1,0 +1,257 @@
+1
+00:00:00,600 --> 00:00:03,380
+This samurai is one solid model.
+
+2
+00:00:03,820 --> 00:00:07,190
+Now it's ten parts, with
+nine joints that move.
+
+3
+00:00:07,660 --> 00:00:10,174
+I'll show you how to go
+from a rigged character
+
+4
+00:00:10,194 --> 00:00:13,120
+in Blender to files for your 3D printer.
+
+5
+00:00:13,783 --> 00:00:14,983
+Here's what you need.
+
+6
+00:00:15,313 --> 00:00:20,063
+A character with two arms, two legs,
+and a skeleton, also called a rig.
+
+7
+00:00:20,443 --> 00:00:21,443
+No rig yet?
+
+8
+00:00:21,713 --> 00:00:23,293
+Mixamo can add one.
+
+9
+00:00:23,593 --> 00:00:25,683
+This samurai is our own model.
+
+10
+00:00:26,003 --> 00:00:29,913
+Figures with free arms and
+legs, like this one, work best.
+
+11
+00:00:30,550 --> 00:00:34,390
+The tool is our own
+add-on, Click Joints Pro.
+
+12
+00:00:34,710 --> 00:00:37,390
+In Preferences, open Get Extensions.
+
+13
+00:00:37,780 --> 00:00:42,140
+Click the small arrow at the top
+right, and choose Install from Disk.
+
+14
+00:00:42,440 --> 00:00:43,780
+Then pick the zip.
+
+15
+00:00:45,283 --> 00:00:46,843
+Now check the size.
+
+16
+00:00:47,143 --> 00:00:49,093
+Press N, and look at Dimensions.
+
+17
+00:00:49,403 --> 00:00:52,013
+This one is twenty five centimeters tall.
+
+18
+00:00:52,563 --> 00:00:55,083
+That gives room for all nine joints.
+
+19
+00:00:55,383 --> 00:00:57,323
+Aim for twenty five to thirty.
+
+20
+00:00:57,663 --> 00:00:59,953
+Then open the Click Joints tab.
+
+21
+00:01:00,617 --> 00:01:02,237
+Save your file first.
+
+22
+00:01:02,567 --> 00:01:03,927
+Then click Check mesh.
+
+23
+00:01:04,287 --> 00:01:07,227
+This one is watertight,
+so it has no holes.
+
+24
+00:01:07,697 --> 00:01:10,881
+If yours has holes, one
+click on Make watertight
+
+25
+00:01:10,901 --> 00:01:13,907
+gives you a closed copy,
+and keeps your original.
+
+26
+00:01:14,550 --> 00:01:18,130
+For a good fit on your own
+printer, start with a fit test.
+
+27
+00:01:18,550 --> 00:01:20,140
+Click Fit test, ball.
+
+28
+00:01:20,470 --> 00:01:23,970
+You get five small joints,
+each with a bit more room.
+
+29
+00:01:24,410 --> 00:01:29,000
+Click Export, print all five, and find
+the one that turns without wobble.
+
+30
+00:01:29,650 --> 00:01:31,280
+Its number is your clearance.
+
+31
+00:01:31,580 --> 00:01:32,660
+Type that in here.
+
+32
+00:01:32,970 --> 00:01:34,870
+There's a test for hinges too.
+
+33
+00:01:35,517 --> 00:01:36,817
+Now the fun part.
+
+34
+00:01:37,117 --> 00:01:39,787
+Select the model, and
+click Figure from rig.
+
+35
+00:01:40,097 --> 00:01:42,037
+Give Blender a moment to work.
+
+36
+00:01:42,683 --> 00:01:44,633
+About a minute later, there it is.
+
+37
+00:01:44,973 --> 00:01:48,203
+Nine joints, shown apart,
+so you can look inside.
+
+38
+00:01:48,673 --> 00:01:51,483
+The neck, shoulders and hips get a ball.
+
+39
+00:01:51,853 --> 00:01:54,163
+The elbows and knees get a hinge.
+
+40
+00:01:54,817 --> 00:01:57,707
+Now see every joint
+move, before you print.
+
+41
+00:01:58,177 --> 00:01:59,857
+Scroll down to the list.
+
+42
+00:02:00,157 --> 00:02:02,517
+It shows how far each one can go.
+
+43
+00:02:02,917 --> 00:02:06,587
+These elbows bend up to a
+hundred and thirty nine degrees.
+
+44
+00:02:07,250 --> 00:02:09,570
+Click a part, and drag the Bend slider.
+
+45
+00:02:09,900 --> 00:02:12,560
+And there's your movement,
+right on the screen.
+
+46
+00:02:14,750 --> 00:02:15,750
+Happy with it?
+
+47
+00:02:15,990 --> 00:02:20,530
+Hide the fit test, pick STL
+or 3MF, and click Export.
+
+48
+00:02:20,970 --> 00:02:23,830
+You get one file for each
+part, in millimeters.
+
+49
+00:02:24,140 --> 00:02:26,430
+So here, that's ten files.
+
+50
+00:02:27,083 --> 00:02:29,133
+Open them in your slicer.
+
+51
+00:02:29,443 --> 00:02:32,343
+All ten parts fit on one normal print bed.
+
+52
+00:02:32,663 --> 00:02:36,583
+With supports, that's about a
+hundred and ninety grams of plastic.
+
+53
+00:02:36,933 --> 00:02:41,273
+Smart tip: print one joint
+first, and feel how it moves.
+
+54
+00:02:41,573 --> 00:02:42,913
+Then print the rest.
+
+55
+00:02:43,550 --> 00:02:46,330
+Then put the parts
+together, and strike a pose.
+
+56
+00:02:46,680 --> 00:02:49,530
+This samurai is a 3D render.
+
+57
+00:02:49,830 --> 00:02:52,160
+Now make your own, and show us your print.
+
+58
+00:02:52,630 --> 00:02:55,130
+The add-on is called Click Joints Pro.
+
+59
+00:02:55,430 --> 00:02:57,100
+Get it with the link below.

@@ -1,0 +1,10 @@
+Solid Samurai to Poseable Action Figure in Blender #shorts
+
+A rigged character in Blender becomes ten parts with nine joints, ready for your 3D printer.
+
+Click Joints Pro (Blender add-on): https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=yt-short-samoerai&utm_medium=video
+Full tutorial: (hier de YouTube-link van de lange video)
+
+The samurai is our own model and a 3D render. The number of joints depends on your model. The sword is a separate model. Real Blender screen, waiting time cut.
+
+#blender #3dprinting #actionfigure
