@@ -10,7 +10,7 @@
 
 Niet doen: Fab (DERDEN: verkoper kreeg een straf voor een Blender-add-on), Jinxxy (haalde Pro weg), ArtStation (betaald abonnement), BlenderHunt (site niet bereikbaar op 27 dec).
 
-Gekeurd door een aparte keurder op 27 dec: mail 1 ja 8,5; mail 2 ja na één zin, die is verwerkt. Nog niets verstuurd: mail 1 wacht op Thijs, mail 2 volgt daarna.
+Gekeurd door een aparte keurder op 27 dec: mail 1 ja 8,5; mail 2 ja na één zin, die is verwerkt. **Stand 27 dec 18:45 NL:** mail 2 is door Thijs zelf verstuurd via het contactformulier van FlippedNormals (gemeld door Thijs, 18:43). Mail 1 niet versturen: het bedrijf zit in de VS, daar moet een postadres in een reclamemail en dat hebben we niet.
 
 ## Mail 1: 3D Printer Academy
 Onderwerp: Your video on splitting big prints to fit the bed
@@ -41,7 +41,7 @@ Click Cuts ($19) splits a model that's too big for your printer into parts that 
 
 Click Joints Pro ($19) reads a character's rig and adds up to nine ball joints and hinges, so you can 3D print it as a poseable figure. Results vary by model: https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=flippednormals&utm_medium=discover
 
-You can use your own affiliate link. If you'd like to try them first, I'll send you free licenses.
+I can set up affiliate links for you, and send you free licenses if you'd like to try them first.
 
 If it's not a fit, just reply "no" and I won't write again.
 
