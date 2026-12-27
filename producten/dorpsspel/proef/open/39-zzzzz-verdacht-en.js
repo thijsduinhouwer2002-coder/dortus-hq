@@ -14,7 +14,7 @@ D.VERDACHT_EN = {
     ['prul', 'Thank you, Otis.'],
     ['truus', '...']],
   // helemaal aan het eind, als iedereen wegloopt
-  reden: [['sjaan', 'Come and eat, everybody. Nobody dared walk home last night. My inn hasn\'t been this full in years.'], ['prul', 'Did you notice? Everybody listened to our whole speech. That is new.']],
+  reden: [['sjaan', 'Come and eat, everybody. Half the village was too scared to walk home last night. My inn hasn\'t been this full in years.'], ['prul', 'Did you notice? Everybody listened to our whole speech. That is new.']],
 
   // HET DAGBOEK, elke dag, naast de kaars
   kaars2: 'Who lit the candle in the cave?', // vanaf dag 2 korter, anders blijft er geen plek voor je eigen notities

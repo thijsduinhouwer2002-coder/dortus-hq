@@ -20,6 +20,7 @@ D.EENVRAAG_EN = {
   // DAG 1
   // alleen als je vraagt. Voor wie het gesprek over het feest wegdrukte voordat de kip langskwam
   kipvraag: { knop: 'Did you see any chickens at the party?', mina: D.GESPREK.vrij.minakipgenoeg, bol: [['bol', 'There was a chicken under the cake table. She liked my cake more than anyone.']] },
+  sjaanpraat: [['gloop', 'What do people say about me?'], ['sjaan', 'In here? Do you really want to know, hon?'], ['gloop', 'Yes.'], ['sjaan', 'Half of them say you\'re dangerous. The other half say you\'re very sorry.'], ['sjaan', 'They all agree that you\'re pink.']],
   minagrot: [['gloop', 'Do you ever play in the cave?'], ['mina', 'Sometimes. Never at night. And you didn\'t hear that from me.']],
 
   // DAG 2
@@ -96,6 +97,7 @@ D.EENVRAAG_EN = {
 {
 const { truus: TR, bol: BO, kaat: KA, mina: MI, prul: PR, sjaan: SJ, teun: TE, riek: RI, dot: DO, vera: VE } = D.NAMEN_EN, WAS2 = 'Did you bring my blanket back?', WAS3 = 'Did you take my hinge?', KAAS = 'Where is this cheese from?', JOUW = 'Is this your cheese?';
 D.DAG23_EN = {
+  zakken: { open: 'A sack of flour. It\'s already open, so there\'s no string left on it.', stapel: 'A big stack of sacks. Whoever they belong to can\'t be far away.' }, // Gloop bij een zak die geen aanwijzing is
   // op de knop. Wat Gloop hardop vraagt staat in het gesprek zelf
   knop: { vraag2: WAS2, vraag3: WAS3, bolmeel: 'What is this powder?', bolvroeg: 'Did anybody come by early?', plek: 'Where was my blanket?', bolfeest: 'What about the party?', bolbang: 'Are you still afraid of me?', mina2: 'Whose orange hairs are these?', minanacht: 'Did you hear anything last night?', minaherberg: 'Is there a way into the inn?', minaboos: 'Is your mom still angry with me?',
     kaatnacht: 'Where were you last night?', kaatvroeg: 'Who\'s up early around here?', kaatbang: 'Are you still afraid of me?', kaatteun: `Do you ever talk to ${TE}?`, riek: 'Do you know this knot?', riekvroeg: 'Who comes past here early?', teunkar: 'Is that your cart?', teunmeel: 'Is this your flour?', teunslaap: 'Why do you sleep standing up?', toon: 'I want to show you something.', truusknoop: 'Is this your knot?', truusnacht: 'What do you do at night?',

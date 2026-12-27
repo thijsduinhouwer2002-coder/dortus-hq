@@ -21,7 +21,7 @@ D.KAARS1_EN = {
     sjaan: [['sjaan', 'Where I always am, hon. I never left my barrel.'], ['sjaan', 'Do you know what happens to cider when nobody\'s watching it?']],
     prul: [['prul', 'We lit every one of those lamps ourselves. It took eleven matches.'], ['gloop', 'Was everybody there?'], ['prul', 'Almost everybody. We do not name names.']], // hij zag dat Tilda er niet was. Komt terug op dag 2
     bol: [['bol', 'Getting the cake. It takes two hands.'], ['bol', 'So I couldn\'t have been holding a candle. If that\'s what you\'re asking.']],
-    mina: [['mina', 'I was with Mom.'], ['gloop', 'When the lamps were lit?'], ['mina', 'I was with Mom. Later.']],
+    mina: [['mina', 'I was with Mom.'], ['gloop', 'When the lamps were lit?'], ['mina', 'I ran ahead. Mom came later.']], // een echte aanwijzing: past tegen Kates "with Mina by the hand"
     otis: [['otis', 'I went to get some cider. There was nobody at the barrel when the lamps were lit.'], ['gloop', 'Are you sure?'], ['otis', 'Yes. Or I was asleep. At my age, it feels the same.']]
   },
   // De vierde is Bun. Nergens laten blijken. Sal maakt haar kaarsen zelf, dat moet zo blijven voor dag 7 en dag 24
@@ -30,9 +30,10 @@ D.KAARS1_EN = {
   // BETRAPT. Eerst roept Gloop "That's not true!" en komt het briefje in beeld (D.VRIJ1_EN.gloop.roep). Daarna:
   na: {
     // Kate zei dat ze er was. zeg = Gloops zin, hangt af van het briefje
-    kaat_laat: { zeg: { truus: ['gloop', `${TR} says you got there last.`], sjaan: ['gloop', `${SJ} says you came running in late.`] },
+    kaat_laat: { zeg: { truus: ['gloop', `${TR} says you got there last.`], sjaan: ['gloop', `${SJ} says you came running in late.`], mina: ['gloop', `${MI} says she ran ahead of you.`] },
       regels: [['kaat', 'Fine. I was late. I had things to do.'], ['gloop', 'What things?'], ['kaat', 'Things, Gloop. They\'re none of your business.']] },
-    getuige: { truus: [['truus', 'I know what I saw.']], sjaan: [['sjaan', 'She can say what she likes, hon. I swept up the straw.']] },
+    getuige: { truus: [['truus', 'I know what I saw.']], sjaan: [['sjaan', 'She can say what she likes, hon. I swept up the straw.']], mina: [['mina', 'I did run ahead. I\'m faster than Mom.']] },
+    kaat_al: [['kaat', 'I was late. I already told you that, Gloop.']], sjaan_al: [['sjaan', 'I was getting the second barrel, hon. I already told you.']], // als ze het al toegaf
     // DE BELANGRIJKSTE VAN DE DAG. Ze stopt met hameren bij de puntjes, en begint weer na de laatste zin. Meer krijg je vandaag niet
     truus_laatst: [['gloop', `${KA} says you came in right behind her.`], ['truus', '...'], ['truus', 'So I was outside.'], ['gloop', 'Doing what?'], ['truus', 'Standing.'],
       ['gloop', 'Why didn\'t you say so?'], ['truus', 'I\'m saying it now.']],
@@ -56,7 +57,7 @@ D.KAARS1_EN = {
     sjaan: [['I never left my barrel.', 'sjaan.vat'], ['I was rolling out the second barrel.', null], [`${KA} came running in late, with straw on her dress.`, 'kaat.laat']], // de tweede in plaats van de eerste zodra ze betrapt is. De derde staat ook in VRIJ1_EN, zelfde regel
     prul: [['We lit every one of those lamps ourselves.', null]],
     bol: [['I was getting the cake.', null]],
-    mina: [['I was with Mom. Later.', null]],
+    mina: [['I ran ahead. Mom came later.', 'kaat.laat']],
     otis: [['There was nobody at the barrel when the lamps were lit.', 'otis.vat']],
     dot: [[`${PR} and ${KA} buy the long candles. ${SJ} makes her own.`, null]]
   },
@@ -68,6 +69,7 @@ D.KAARS1_EN = {
 
   dag2: {
     kaat: [['kaat', 'That light by the cave last night? That was me.'], ['gloop', 'What were you doing there?'], ['kaat', `I wanted to know if that candle was one of ${MI}'s.`], ['gloop', 'Was it?'], ['kaat', 'I couldn\'t tell. There wasn\'t much left of it.']],
+    kaat3: ['kaat', 'Two nights ago, somebody walked around by the cave with a light. That was me.'], // op dag 3: "last night" klopt dan niet meer, en niet iedereen zag het licht
     kaatlaat: [['kaat', `And before you hear it from somebody else: I was late to the party. But ${TR} came in right behind me.`]], // alleen als de kippen op dag 1 niet opgelost zijn, meteen hierna
     prul: 'We have not told anyone that you were late. For the party.', // na zijn "Good evening, Tilda" en het antwoord daarop
     denk: 'Late?' // ballon van Gloop, als Piffle weg is

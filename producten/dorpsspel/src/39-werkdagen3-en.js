@@ -134,11 +134,11 @@ D.GESPREK.vrij = {
 
   // heeft de speler al twee mensen over de kip gehoord, dan zegt de derde alleen dit
   bolkipgenoeg: [['bol', 'The chicken? Yes, I saw her too. She liked my cake more than anyone.']],
-  minakipgenoeg: [['mina', `Everyone saw ${KI} at the party. She got more petting than I did.`]],
+  minakipgenoeg: [['mina', `Everyone saw ${KI} at the party. She got more petting than I did.`], ['mina', `Everyone except Mom. When she looked, ${KI} was under the table.`]],
   prulkipgenoeg: [['prul', 'We would rather not talk about that chicken.']],
 
-  minaweet: [['gloop', 'Did you see a chicken at the party too?'], ['mina', `That was ${KI}. She sat on my lap while everyone was still dancing.`]],
-  mina: [['mina', 'Mom isn\'t looking. Ask me something, quick.'], ['gloop', 'Did you dance at the party?'], ['mina', `No, our chicken ${KI} was sitting on my lap. She wanted my cake.`], ['gloop', 'Was the square already broken by then?'], ['mina', 'Nope, everyone was still dancing. Really badly, by the way.'],
+  minaweet: [['gloop', 'Did you see a chicken at the party too?'], ['mina', `That was ${KI}. She sat on my lap while everyone was still dancing.`], ['mina', `Mom didn't notice. When she looked, ${KI} was under the table.`]],
+  mina: [['mina', 'Mom isn\'t looking. Ask me something, quick.'], ['gloop', 'Did you dance at the party?'], ['mina', `No, our chicken ${KI} was sitting on my lap. She wanted my cake.`], ['mina', `Mom didn't notice. When she looked, ${KI} was under the table.`], ['gloop', 'Was the square already broken by then?'], ['mina', 'Nope, everyone was still dancing. Really badly, by the way.'],
     ['mina', 'So what do I get for this information?', [
       ['An apple.', 1, `Two. One for me and one for ${KI}.`, 'mina.appel'],
       ['Nothing.', 1, 'Then you owe me one. I\'ll remember that.', 'mina.niks'],

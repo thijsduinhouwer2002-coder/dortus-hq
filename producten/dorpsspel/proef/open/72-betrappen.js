@@ -18,7 +18,7 @@
     if (k === 'kip.kaat') { const A = OK.aanwijzing[b.w]; q.paar = 1; V.weet('kippen', b.w); D.speur.nu().raar.kip ||= ++D.speur.nu().t; minakomt(); return afbreken([roept, ['gloop', A.zeg], Z.goedpaar.stil, ['kaat', A.goed], ...Z.goedpaar.na], () => wieware(Z.wie.vraag)); }
     if (k === 'kip.feest') return tussen([roept, ...(R.kip.na[id] || [])]);
     if (k === 'voor.prul' || k === 'voor.sjaan' && id === 'sjaan') { D.speur.nu().na['voor_' + id] = 1; return tussen([roept, ...(b.w === 'prul' && id === 'prul' ? R.voor.na.prul.slice(1) : R.voor.na[id])]); }
-    if (k === 'kaat.was') { q.kaatlaat = 1; return tussen([roept, K.na.kaat_laat.zeg[b.w] || K.na.kaat_laat.zeg.truus, ...K.na.kaat_laat.regels]); }
+    if (k === 'kaat.was') { q.kaatlaat = 1; /* "Where else would I be?" komt niet meer na haar bekentenis */ const g = D.praatNu(); g.bladen = g.bladen.slice(0, g.blad + 1); if (/^Where else/.test(g.regels[g.i + 1]?.[1])) g.regels.splice(g.i + 1, 1); return tussen([roept, K.na.kaat_laat.zeg[b.w] || K.na.kaat_laat.zeg.truus, ...K.na.kaat_laat.regels]); }
     if (k === 'kaat.laat' && b.k.includes('kaat.was')) return tussen([roept, ...K.na.getuige[id]]);
     if (k === 'truus.laatst' || k === 'kaat.laat' && b.k.includes('truus.laat')) { const al = q.truusbuiten; q.truusbuiten = 1; return tussen([roept, ...(al ? [K.na.truus_nogeens] : K.na.truus_laatst)]); }
     if (k === 'truus.laat') return tussen([roept, ...K.na.kaat_truus]); if (k === 'sjaan.vat') { q.vatbetrapt = 1; return tussen([roept, ...K.na.sjaan_vat]); } if (k === 'otis.vat') return tussen([roept, ...K.na.otis_vat]);

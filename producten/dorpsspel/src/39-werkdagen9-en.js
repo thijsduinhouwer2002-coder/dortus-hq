@@ -26,7 +26,7 @@ D.GESPREK.vrij3 = {
     ['kaat', 'Who did?', [
       [`${TE}.`, 1, 'Him. We haven\'t spoken in three years. And he brings back your blanket.', 'deken.teun'],
       ['I promised not to say.', 1, 'Then don\'t. That\'s one person in this village who keeps a promise.', 'deken.belofte']]]],
-  kaatdroog: [['kaat', 'Is that blanket dry yet? You didn\'t sleep without one, did you?'], ['gloop', 'Almost.'], ['kaat', 'Then hang it in the sun, not under the tree. It gets cold at night.']],
+  kaatdroog: [['kaat', 'I walked past your hole. Is that blanket on the tree dry yet? You didn\'t sleep without one, did you?'], ['gloop', 'Almost.'], ['kaat', 'Then hang it in the sun, not under the tree. It gets cold at night.']],
   kaatmiddag: [['kaat', `${BO} let it slip. Your blanket was in the middle of the square.`],
     ['kaat', 'I asked you one question this morning, and you said you didn\'t know.', [
       ['I didn\'t want to scare you.', 1, 'It didn\'t work. Now I\'m scared, and I\'m wondering what else you\'re not telling me.', 'middag.bang'],

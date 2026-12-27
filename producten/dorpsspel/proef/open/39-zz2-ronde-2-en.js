@@ -5,7 +5,7 @@ const { truus: TR, bol: BO, kaat: KA, mina: MI, sjaan: SJ } = D.NAMEN_EN;
 D.RONDE2_EN = {
   // 1. HET EERSTE GESPREK VAN DE DAG
   kennis: {
-    prul: [['gloop', 'Good morning, Mr. Mayor.'], ['prul', 'Three votes, Gloop. That is how many we won by.'], ['prul', 'We count all of them as friends.']],
+    prul: [['gloop', 'Good morning, Mr. Mayor.'], ['prul', 'So you still remember who won the election. Good.'], ['prul', 'We won by three votes. We count all three as friends.']],
     sjaan: [['gloop', `Good morning, ${SJ}.`], ['sjaan', 'Did you eat yet, hon?'], ['gloop', 'Not yet.'], ['sjaan', 'Then you know where the soup is. Nobody leaves my inn hungry. Broke, maybe.']],
     kaat: [['gloop', `Good morning, ${KA}.`], ['kaat', 'Thirty-eight. Thirty-nine.'], ['gloop', 'Cabbages?'], ['kaat', 'Forty. If I don\'t count them, somebody eats one.']],
     truus: [['gloop', 'What are you making?'], ['truus', 'A pan.'], ['gloop', 'Is it going well?'], ['truus', 'It\'s a pan.']],

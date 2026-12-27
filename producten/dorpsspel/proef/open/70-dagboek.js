@@ -11,13 +11,13 @@
 
   // ---- wat een zin waard is. 'kip.feest' spreekt 'kip.kaat' tegen, enzovoort. 'wie' is bewijs dat Kate het hok zelf open liet
   const LAAT = 'kaat.laat', KENMERK = {
-    kaat: [[/henhouse was closed until|that same night my henhouse/, 'kip.kaat'], [/in the square, with \w+ by the hand/, 'kaat.was'], [/right behind me|she came in after me/, 'truus.laat']], bol: [[/chicken/i, 'kip.feest']], mina: [[/on my lap|at the party\. She got/, 'kip.feest']],
+    kaat: [[/henhouse was closed until|that same night my henhouse/, 'kip.kaat'], [/in the square, with \w+ by the hand/, 'kaat.was'], [/right behind me|she came in after me/, 'truus.laat']], bol: [[/chicken/i, 'kip.feest']], mina: [[/on my lap|at the party\. She got/, 'kip.feest'], [/ran ahead/, LAAT]],
     prul: [[/Behind \w+\. She/, 'voor.sjaan'], [/in front/i, 'voor.prul'], [/chicken/i, 'kip.feest']], sjaan: [[/He was behind me|to my apron/, 'voor.sjaan'], [/straw|eggs in a party dress/, 'wie'], [/straw|running in late/, LAAT], [/never left my barrel|Where I always am/, 'sjaan.vat']],
     truus: [[/padlock/, 'wie'], [/got there last|padlock from her henhouse/, LAAT], [/got there last|padlock from her henhouse/, 'truus.laatst']], otis: [[/nobody at the barrel/, 'otis.vat']] };
   // "Tell me again about that night." Alleen wat diegene al zei: [zin, waaraan je ziet dat het gezegd is, wanneer niet meer]
   const K = D.KAARS1_EN, A = Z.opnieuw, R = K.opnieuw, OPNIEUW = {
-    kaat: [[A.kaat.regels[0][0], 'kip.kaat', () => S.vrij.weet.kippen.verteld], [R.kaat[0][0], 'kaat.was', () => S.vrij.v.kaatlaat], [R.kaat[1][0], /things to do/], [R.kaat[2][0], 'truus.laat']],
-    bol: [[A.bol.regels[0][0], 'kip.feest'], [R.bol[0][0], /etting the cake/]], mina: [[A.mina.regels[0][0], 'kip.feest'], [R.mina[0][0], /with Mom\. Later/]],
+    kaat: [[A.kaat.regels[0][0], 'kip.kaat', () => S.vrij.weet.kippen.verteld], [R.kaat[0][0], 'kaat.was', () => S.vrij.v.kaatlaat || S.vrij.weet.kippen.verteld], [R.kaat[1][0], /things to do/], [R.kaat[2][0], 'truus.laat']],
+    bol: [[A.bol.regels[0][0], 'kip.feest'], [R.bol[0][0], /etting the cake/]], mina: [[A.mina.regels[0][0], 'kip.feest'], [R.mina[0][0], LAAT]],
     prul: [[A.prul.regels[0][0], 'voor.prul'], [A.prul.regels[1][0], 'kip.feest'], [R.prul[0][0], /lit every one/]], sjaan: [[A.sjaan.regels[0][0], 'voor.sjaan'], [A.sjaan.regels[1][0], 'wie'], [R.sjaan[0][0], 'sjaan.vat', () => S.vrij.v.vatbetrapt], [R.sjaan[1][0], /second barrel/]],
     truus: [[A.truus.regels[0][0], 'wie'], [A.truus.regels[1][0], /huge back/], [R.truus[1][0], /I was outside/]], otis: [[R.otis[0][0], 'otis.vat']], dot: [[R.dot[0][0], /long ones/]] };
   const opnieuw = id => { const q = X().zei?.[id] || {}, l = (OPNIEUW[id] || []).filter(([, w, weg], i) => (typeof w === 'string' ? q[w] : q['r' + i]) && !weg?.()).map(r => [id, r[0]]); return l.length ? [[id, A[id]?.begin || K.opnieuwbegin[id]], ...l] : null; };

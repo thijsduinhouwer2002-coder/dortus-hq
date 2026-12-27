@@ -216,6 +216,7 @@ D.BLAD1_EN = {
   mina: [
     { t: `No, our chicken ${KI} was on my lap during the dancing.`, bron: 'mina', plaat: 'kip', zin: 1 },
     { t: `She (${KI}) sat on my lap while everyone was still dancing.`, bron: 'minaweet', plaat: 'kip', zin: 1 },
+    { t: 'I ran ahead. Mom came later.', bron: 'KAARS1.waar.mina', plaat: 'Mina', zin: 1 },
     { t: 'Our dog buried four bones.', bron: 'PRAAT', plaat: 'bot', zin: 0 }],
   prul: [
     { t: 'We lit every one of those lamps ourselves.', bron: 'KAARS1.waar.prul', plaat: 'lamp', zin: 0 },

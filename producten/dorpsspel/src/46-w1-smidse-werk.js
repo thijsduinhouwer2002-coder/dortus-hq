@@ -18,7 +18,7 @@
   const tussen = stuk => { z.vast = false; z.links = z.rechts = 0; D.werk.tussen(stuk); };
 
   // ---- HET VUUR. d: fase, t, n (hoe vaak goed), p (hoe vol), heet, mis
-  const ZONE = [[.42, .84], [.46, .74], [.66, .92]], VOL = [.8, 1.12, 1.16];
+  const ZONE = [[.42, .84], [.42, .78], [.52, .86]], VOL = [.8, 1.12, 1.16];
   const blazen = { uitleg: 'Spatie vasthouden, en loslaten',
     begin: d => { Object.assign(d, { fase: 'kijk', t: 0, n: 0, p: 0, heet: .14, adem: 0, mis: 0, soort: '' }); this_open(); },
     hervat: d => { this_open(); if (['in', 'uit', 'hard', 'roet'].includes(d.fase)) { d.p = 0; ga(d, d.n > 2 ? 'klaar' : 'doe'); } },
@@ -88,7 +88,7 @@
   const zetneer = dt => { const n = wat(), d = n.d, f = d.fase, t = wie('truus'), praat = !!D.praatNu(); ik.oog = null; D.pof = 0; D.werktip = null;
     if (n.naam === 'blazen') { const wacht = D.werk.wacht(), inb = f === 'in', [gx, gy] = op(38, 36), te = inb && d.p > ZONE[Math.min(2, d.n)][1]; D.inzoom = { x: kamer().x0 + 62, y: kamer().y0 + 4, w: 320 };
       D.pof = d.p; zet(ik, gx + (te ? Math.sin(z.t * 60) : 0), gy, praat || f === 'na' || f === 'klaar' ? 'rechts' : f === 'voor' || f === 'kijk' ? 'rechts' : inb || f === 'roet' ? 'onder' : 'boven'); ik.oog = te || f === 'roet' && d.t < 1 ? 1 : f === 'na' ? 5 : f === 'roet' ? 6 : null; zet(t, ...op(92, 18 + (z.pomp > .5 ? 1 : 0)), praat && !['voor'].includes(f) ? 'onder' : 'rechts', !praat || f === 'voor');
-      if (!wacht && !praat && !S.zwart && (f === 'doe' || inb)) D.werktip = ['Spatie', inb ? d.p >= ZONE[Math.min(2, d.n)][0] ? 'loslaten' : 'vasthouden' : d.soort === 'puf' ? 'langer vasthouden, tot het gele stuk' : 'vasthouden: opblazen']; }
+      if (!wacht && !praat && !S.zwart && (f === 'doe' || inb)) D.werktip = ['Spatie', inb ? d.p >= ZONE[Math.min(2, d.n)][0] ? 'loslaten' : 'vasthouden' : d.soort === 'puf' ? 'langer vasthouden, tot het gele stuk' : d.soort === 'hard' ? 'eerder loslaten, in het gele stuk' : 'vasthouden: opblazen']; }
     else if (n.naam === 'houden') { const h = haal(d), u = f === 'water' ? glad(klem(d.t / .7, 0, 1)) : f === 'invuur' ? 1 - glad(klem(d.t / 1.1, 0, 1)) : 0; D.inzoom = { x: kamer().x0 + 112, y: kamer().y0 + 38, w: 320 };
       loop(t, op(...NAAST), op(...BIJVUUR), h, dt, h ? [f === 'kijkt' || f === 'stil' || praat ? 'onder' : 'boven'] : [praat ? 'onder' : 'rechts', !praat]);
       loop(ik, op(...ZIT), op(...BIJTON), u, dt, u ? ['rechts', true] : h && !praat ? ['boven'] : ['rechts']); if (f === 'slag') { ik.x += (d.ox || 0) * OP * .6; ik.oog = d.neer ? 1 : null; } if (f === 'proef' && d.t > 1.3 && d.t < 2.2) ik.oog = 6;

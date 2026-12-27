@@ -23,7 +23,7 @@ D.BUUR = {
       ['Do you want a towel?', 1, 'No. If my mom sees a towel, she\'ll start asking questions.', 'ivo.doek']]]]
   },
   otis: {
-    dag1: [['otis', 'Quiet, please. I\'m playing checkers against myself.'], ['gloop', 'Who\'s winning?'], ['otis', 'He is.'], ['otis', `I hear ${PR} wants to hold a vote about you. I know all about votes. I used to be the mayor.`, [
+    dag1: [['otis', 'Quiet, please. I\'m playing checkers against myself.'], ['gloop', 'Who\'s winning?'], ['otis', 'He is.'], ['otis', `I hear they're voting about you. I know all about votes. I used to be the mayor.`, [
       ['What happened?', 1, `I lost to ${PR}, by three votes. That was seven years ago. I still want to know who those three were.`, 'otis.drie'],
       ['Do you have any advice?', 1, 'Take your time. I always lose when I rush. I also lose when I don\'t.', 'otis.raad']]]],
     dag2: [['otis', `${PR} came by for advice about his speech. I told him to cut it in half.`], ['gloop', 'Did he do it?'], ['otis', 'Yes. And now he says it was his own idea.'], ['otis', `On Sundays I walk past ${RI}'s orchard.`], ['gloop', 'To buy apples?'], ['otis', 'No.', [
