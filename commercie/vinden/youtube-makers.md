@@ -1,23 +1,24 @@
-# YouTube-makers, nieuw gevonden 2026-12-26
+# YouTube-makers, nieuw gevonden 2026-12-27
 
 Bron: YouTube Data API v3 (GEZIEN), workflow youtube-makers.yml. Geen mailadressen in deze openbare repo; "mail" zegt alleen of er een adres in de kanaalbeschrijving staat. Score = passende woorden plus winkels plus mail; buiten 1.000 tot 500.000 abonnees min 5. Alles in youtube-gezien.csv wordt niet nog eens getoond.
 
 | score | kanaal | land | abonnees | mail | winkels | gevonden via |
 |---|---|---|---|---|---|---|
-| 2 | [Pretty Professional Productions](https://www.youtube.com/@prettyprofessionalproductions) | ? | 24100 | ja |  | indie game merch figure: Jazwares Springtrap LEAKED! #fnaf #leak #fivenightsatfreddys |
-| 2 | [Brock Mesarich / AI for Non Techies](https://www.youtube.com/@brockmesarich) | US | 180000 | ja |  | blender character to 3d print: Anthropic Just Dropped Claude 3D Builds (HUGE Update) |
-| 2 | [suhema  art](https://www.youtube.com/@suhemaart) | ? | 161000 | ja |  | my oc as a figure 3d print: Making Sprunki OC Lisa Simpson with 3d pen #sprunki #incredibox #shortsfeed #vir |
-| 1 | [TheStarfishface](https://www.youtube.com/@thestarfishface) | US | 263000 | nee |  | print my vtuber model: This print was a DISASTER |
-| 1 | [TimeTalk](https://www.youtube.com/@timetalkk) | CA | 9670 | nee |  | blender character to 3d print: If You Build a 3D Printer, Don't Forget the Box |
-| 0 | [Coastertronics](https://www.youtube.com/@coastertronics) | US | 17800 | nee |  | vtuber figure 3d printed: Hey Freddy do you like your new hat? #animatronics #fnaf #3dprinting |
-| 0 | [3D Print Therapy](https://www.youtube.com/@3d-printtherapy) | SE | 7720 | nee |  | vtuber figure 3d printed: I 3D Printed a Ronin from Titanfall 2! #3dprinting |
-| 0 | [WritFinch](https://www.youtube.com/@thesmolbrit) | GB | 54600 | nee |  | my oc as a figure 3d print: Whoops! I 3D modelled my Dispatch OC. |
-| 0 | [Chase AI](https://www.youtube.com/@chase-h-ai) | US | 203000 | nee |  | blender character to 3d print: Opus 5.6 + 3D Builds Just Reinvented Web Design (Full Breakdown) |
-| 0 | [AftonGoons](https://www.youtube.com/@aftongoons) | ? | 3580 | nee |  | indie game merch figure: Brand new LEAKED GOLDEN FREDDY ACTION FIGURE #fnaf #fnaftoys #fivenightsatfreddy |
-| -4 | [Professor Oak’s Blender Lab](https://www.youtube.com/@professoroakblenderlab) | US | 462 | nee |  | vroid model blender tutorial: Blender Modeling Tutorial: Instant 3D Anime Glass Eyes |
-| -4 | [Print Perfect Studios](https://www.youtube.com/@printperfectstudios) | ? | 592 | nee |  | vtuber figure 3d printed: 3D Printed Eevee Babies, All 9 Eeveelution Figures ✨ |
-| -5 | [Josiah](https://www.youtube.com/@ilovemywifesomuch-i6t) | ? | 3 | nee |  | VRChat avatar 3d print: How to make 2D Avatars In Vrchat for PC AND ANDROID |
-| -5 | [ADDPLUS](https://www.youtube.com/@addplus-eng) | ? | 0 | nee |  | indie game plush figure kickstarter: I Finally Looked Up Those Wolf Pups in My Feed / Family Time |
-| -5 | [LtGamez YT](https://www.youtube.com/@ltgamez-yt) | US | 965 | nee |  | poseable figure 3d print: Awesome Gilla VR 3-D Prints!!! #GillaVR #Gilla #VR#ShortsFeed #Cool |
-| -5 | [AIZUX](https://www.youtube.com/@aizux-ize) | TH | 234 | nee |  | blender character to 3d print: Can You Guess What He's Making Before It's Done? 🪵 #shorts |
-| -5 | [Roman Trestcov](https://www.youtube.com/@romull) | RU | 101 | nee |  | Mixamo character 3d print: Gameplay Animation Pipeline / Mixamo → mGear → Unity |
+| 4 | [M&Co.PrintBitz](https://www.youtube.com/@mcoprintbitz) | KR | 175000 | ja |  | print my vtuber model: 😤🎶 Natsuki - HMPH. ddlc // 3D Musical Fidget! # #3dprinting #natsuki #ddlcnatsuk |
+| 3 | [Curio3DPrint](https://www.youtube.com/@curio3dprint) | ? | 117000 | ja |  | 3d printed action figure blender: I 3D Printed Coffee Cup Fidget ☕ |
+| 2 | [Mojtaba Sorbi](https://www.youtube.com/@mojtaba.portfolio) | DE | 6000 | ja |  | Mixamo character 3d print: Create & Animate a 3D Character with Tripo AI! #Shorts |
+| 2 | [happy iPhone【まるり の iPhoneの設定・裏技】](https://www.youtube.com/@happyiphone112) | JP | 1340 | ja |  | VRoid 3D print figure: 【Meshy AI】で3D生成が簡単にできた！ |
+| 1 | [Ramaea](https://www.youtube.com/@ramaea) | CA | 8720 | nee |  | print my vtuber model: Don't think I got my points back in Drunken Goddess Reflux... #vtuber #memes |
+| 1 | [Blender Zone](https://www.youtube.com/@blenderzone5446) | GR | 14800 | nee |  | Mixamo character 3d print: TOON ASTRONAUT F-7  RIGIFY  DEMO |
+| 0 | [Mr. FNAF](https://www.youtube.com/@mr.fnaf-zl2dk) | US | 1630 | nee |  | indie game merch figure: He has hit the Store! @GalexyGamer596 @AftonGoons @JayFazbearr |
+| 0 | [Mars](https://www.youtube.com/@dareal_mars) | GB | 37600 | nee |  | indie game merch figure: FNAF Merch ANNOYS Me! #fnaf #fivenightsatfreddys |
+| 0 | [小跳](https://www.youtube.com/@jumptiny) | JP | 66300 | nee |  | vtuber merch figure acrylic: 隨機開箱 13 特別篇 (字幕あり) |
+| 0 | [Braekor](https://www.youtube.com/@braekor) | ? | 6250 | nee |  | 3d printed action figure blender: Making Tokon Spider-Man |
+| -3 | [Espressou Collects](https://www.youtube.com/@espressoucollects) | ? | 12 | nee |  | vtuber merch figure acrylic: Hina Jersey Acrylic Stand / Blue Archive |
+| -4 | [Pic2Figure](https://www.youtube.com/@pic2figure) | ? | 0 | nee |  | vtuber figure 3d printed: Anime & VTuber 2D Art to 500K-Tri Resin 3D Figure STL / Pic2Figure #anime #v |
+| -4 | [tiaramisu 🎐🪽](https://www.youtube.com/@tiaramisuvt) | ? | 109 | nee |  | indie game merch figure: The DDLC merch drops are tempting.... #goodsmilecompany​ #yuri​ #natsuki​ #ddlc​ |
+| -5 | [Melissa Metrano](https://www.youtube.com/@melissametrano) | US | 4890000 | nee |  | resin kit doll 3d printed: Everything I 3D Printed for My Kids! 🤯 |
+| -5 | [Serah Creates](https://www.youtube.com/@serahcreates-s7p) | ? | 248 | nee |  | Mixamo character 3d print: I Turned My 3D Printer into a Blender Asset with ZERO Skills #Shorts |
+| -5 | [R·Still·Frame](https://www.youtube.com/@r.still.frame) | ? | 7 | nee |  | Mixamo character 3d print: A creator builds a store product, so try Tripo's AI 3D models. #AIModeling # |
+| -5 | [Valar Morgulis](https://www.youtube.com/@egormykhailov7639) | ? | 716 | nee |  | Mixamo character 3d print: This AI Assistant Changes Maya Forever!🤯 |
+| -5 | [emad kh](https://www.youtube.com/@emadkhcg) | ? | 49 | nee |  | Mixamo character 3d print: ModuMatrig, Matrix-Driven Modular Rigging for Maya (No Constraints, No IK Handl |
