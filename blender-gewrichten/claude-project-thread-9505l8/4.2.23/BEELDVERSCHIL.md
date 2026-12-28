@@ -30,10 +30,10 @@ Referentie: referentie uit run 51982614124, commit 4199b25740b6d4d922e0bbdbeccae
 | 30-delen-na-x.png | gelijk | |
 | 30a-delen-voor-paneel.png | gelijk | |
 | 30a-delen-voor-x.png | gelijk | |
-| 4-material-preview-x.png | 8 px (0.000%), ruis | |
-| 5-waaier-x.png | 10 px (0.000%), ruis | |
+| 4-material-preview-x.png | gelijk | |
+| 5-waaier-x.png | gelijk | |
 | 6-rood-x.png | gelijk | |
-| 7-plat-x.png | gelijk | |
+| 7-plat-x.png | 46 px (0.002%), ruis | |
 | 8-winkel-x.png | gelijk | |
 | 9-winkel-rood-x.png | gelijk | |
 | d1-slot-paneel.png | gelijk | |
