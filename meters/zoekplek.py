@@ -166,25 +166,8 @@ def zoek_itch(term):
 
 
 def zoek_gumroad(term):
-    url = "https://gumroad.com/discover?query=" + urllib.parse.quote(term)
-    lijst, van = [], 1
-    while van <= 90:
-        body, code = curl("https://gumroad.com/products/search?query=" + urllib.parse.quote(term) + f"&from={van}",
-                          ("Accept: application/json",))
-        try:
-            d = json.loads(body) if body else None
-        except ValueError:
-            d = None
-        if not isinstance(d, dict):
-            if not lijst:
-                raise Onbekend(f"Discover niet leesbaar ({code})")
-            break
-        prods = d.get("products") or []
-        if not prods:
-            break
-        lijst += [(p.get("url", "").split("?")[0], p.get("name", "")) for p in prods]
-        van += len(prods)
-    return url, uniek(lijst)
+    """Vraagt niets op: de voorwaarden van Gumroad verbieden automatisch ophalen (gumroad.com/terms, GEZIEN 28 dec 2026)."""
+    raise Onbekend("wordt sinds 28 dec niet meer gemeten: voorwaarden van Gumroad verbieden automatisch ophalen")
 
 
 def zoek_superhive(term):
