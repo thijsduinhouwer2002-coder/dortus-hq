@@ -184,8 +184,8 @@ class TalkView extends WatchUi.View {
         var woord = p.procent >= 52 ? "True" : (p.procent >= 42 ? "Almost" : "Not true");
         var uitleg = p.procent >= 52 ? "this is easy for you" : (p.procent >= 42 ? "right at your limit" : "too fast to be easy");
         Stijl.regel(dc, Stijl.klein, 0.24, "\"my easy pace\"", Stijl.GRIJS);
-        Stijl.regel(dc, Stijl.groot, 0.43, woord, wit);
-        Stijl.regel(dc, Stijl.klein, 0.58, uitleg, Stijl.accent());
+        Stijl.regel(dc, Stijl.oordeel, 0.42, woord, wit);
+        Stijl.regel(dc, Stijl.klein, 0.59, uitleg, Stijl.accent());
         Stijl.regel(dc, Stijl.klein, 0.80, knopnaam + " = redo", Stijl.GRIJS);
     }
 
@@ -236,7 +236,7 @@ class TalkView extends WatchUi.View {
         // De ring is vol op de grens; het onderste stuk begint 50 slagen eronder.
         var d = h == null ? 0.0 : (h - g + 50) / 50.0;
         Stijl.ring(dc, d < 0 ? 0.0 : d);
-        Stijl.regel(dc, p.boven ? Stijl.midden : Stijl.klein, 0.22, p.boven ? "Ease off" : "truly easy", p.boven ? Stijl.accent() : Stijl.GRIJS);
+        Stijl.regel(dc, p.boven ? Stijl.midden : Stijl.klein, 0.22, p.boven ? "Ease off" : (h != null && h > g ? "just over" : "truly easy"), p.boven ? Stijl.accent() : Stijl.GRIJS);
         Stijl.regel(dc, Stijl.reus, 0.46, hartTekst(), Graphics.COLOR_WHITE);
         Stijl.regel(dc, Stijl.midden, 0.67, "max " + g, Stijl.accent());
         var i = Toybox.Activity.getActivityInfo();

@@ -9,6 +9,7 @@ CIJFERS = "0123456789%-"
 ASCII = "".join(chr(c) for c in range(32, 127)) + "±·"
 #        naam      bestand               maat (deel van de schermbreedte)  tekens
 SOORTEN = [("Reus", "InterDisplay-Bold.otf", 0.300, CIJFERS),
+           ("Oordeel", "InterDisplay-Bold.otf", 0.205, "TrueAlmostNot "),
            ("Groot", "InterDisplay-Bold.otf", 0.150, ASCII),
            ("Midden", "Inter-SemiBold.otf", 0.082, ASCII),
            ("Klein", "Inter-Medium.otf", 0.066, ASCII)]
@@ -16,6 +17,7 @@ MATEN = [260, 280, 390, 416, 454]
 
 
 def font(map_, naam, bestand, px, tekens):
+    tekens = "".join(dict.fromkeys(tekens))
     f = ImageFont.truetype(BRON + bestand, px)
     stijging, daling = f.getmetrics()
     hoog = stijging + daling

@@ -6,6 +6,7 @@ import Toybox.WatchUi;
 // Kleuren, letters en de vaste vormen. Zwart, wit, grijs en precies een accentkleur.
 module Stijl {
     var reus as FontResource?;
+    var oordeel as FontResource?;
     var groot as FontResource?;
     var midden as FontResource?;
     var klein as FontResource?;
@@ -21,6 +22,7 @@ module Stijl {
 
     function laad() as Void {
         reus = WatchUi.loadResource(Rez.Fonts.Reus) as FontResource;
+        oordeel = WatchUi.loadResource(Rez.Fonts.Oordeel) as FontResource;
         groot = WatchUi.loadResource(Rez.Fonts.Groot) as FontResource;
         midden = WatchUi.loadResource(Rez.Fonts.Midden) as FontResource;
         klein = WatchUi.loadResource(Rez.Fonts.Klein) as FontResource;
