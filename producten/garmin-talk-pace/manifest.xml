@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
-    <iq:application id="7d2f9c4be1a84f0c9b35d86e2a71c0f4" type="watch-app" name="@Strings.AppName" entry="TalkPaceApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="6.0.3">
+    <iq:application id="7d2f9c4be1a84f0c9b35d86e2a71c0f4" version="1.0.0" type="watch-app" name="@Strings.AppName" entry="TalkPaceApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="6.0.3">
         <iq:products>
             <iq:product id="d2mach2"/>
             <iq:product id="d2mach2pro"/>
