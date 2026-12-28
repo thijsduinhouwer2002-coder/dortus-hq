@@ -249,6 +249,12 @@ KNOPPEN = {
     "naar-tools-fit": ("Naar tool fit", False),
     "naar-gratis": ("Naar de gratis Click Joints (alle pagina's samen)", False),
     "naar-click-bind": ("Naar de Click Bind-pagina (alle pagina's samen)", False),
+    # 28 dec: eigen pagina's voor Click Flex en Click Grip
+    "naar-click-flex": ("Naar de Click Flex-pagina (voorpagina en Click Grip samen)", False),
+    "naar-click-grip": ("Naar de Click Grip-pagina (voorpagina en Click Flex samen)", False),
+    "koop-gumroad-flex": ("Koop Click Flex op Gumroad", True),
+    "koop-gumroad-grip": ("Koop Click Grip op Gumroad", True),
+    "film-start": ("Film gestart op de Click Flex- of Click Grip-pagina", False),
     "naar-docs": ("Naar de docs (alle pagina's samen)", False),
     "mail-link": ("Link naar jezelf mailen (telefoon)", False),
     "naar-werkt-het": ("Naar de testuitslagen (D82, zodra geplaatst)", False),
