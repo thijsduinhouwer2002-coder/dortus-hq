@@ -46,6 +46,8 @@ class Proef {
     var uitslag as Array<Float>?;
     var genoeg as Boolean = true;
     var losseCheck as Boolean = false;
+    hidden var puntErbij as Boolean = false;   // telde de laatste meting mee?
+    hidden var onderbroken as Boolean = false; // menu geopend tijdens het praten
 
     var grens as Number?;
     var plusmin as Float = 0.0;
@@ -93,6 +95,7 @@ class Proef {
 
     function naar(f as Number) as Void {
         fase = f;
+        onderbroken = false;
         sinds = klok();
     }
 
@@ -128,13 +131,25 @@ class Proef {
             klaarMetTellen(true);
         } else if (fase == Fase.SCORE) {
             // Opnieuw: de laatste meting telt niet.
-            if (!losseCheck && ronde > 0 && punten.size() > 0) {
+            if (puntErbij) {
+                puntErbij = false;
                 punten = punten.slice(0, punten.size() - 1) as Array<Array<Float> >;
             }
             naarAdem();
         } else if (fase == Fase.LOOP) {
-            naarAdem();
+            if (hart != null) { naarAdem(); }
         }
+    }
+
+    // Menu open: de microfoon gaat dan altijd uit.
+    function pauzeer() as Void {
+        mic.stop();
+        if (fase == Fase.ADEM || fase == Fase.TEL) { onderbroken = true; }
+    }
+
+    // Menu weer dicht: een afgebroken zin begint opnieuw.
+    function hervat() as Void {
+        if (onderbroken) { naarAdem(); }
     }
 
     // ---- verloop ----
@@ -161,7 +176,8 @@ class Proef {
         } else if (fase == Fase.SCORE) {
             if (t >= SCORE_MS) { volgende(); }
         } else if (fase == Fase.LOOP) {
-            if (t >= rondeDuur()) { naarAdem(); }
+            // Zonder hartslag telt een ronde niet mee. Dan loopt de ronde door en zegt het scherm waarom.
+            if (t >= rondeDuur() && hart != null) { naarAdem(); }
         } else if (fase == Fase.RUSTIG) {
             bewaakGrens();
         }
@@ -180,7 +196,11 @@ class Proef {
     }
 
     hidden function naarAdem() as Void {
-        if (ronde > 0 || losseCheck) { hartRonde = gemiddeldHart(); snelheid = gemiddeldeSnelheid(); }
+        if (ronde > 0 || losseCheck) { hartRonde = gemiddeldHart();
+            // Bij opnieuw praten zijn er geen nieuwe meters: dan blijft het tempo van deze ronde staan.
+            var v = gemiddeldeSnelheid();
+            if (v > 0 || fase == Fase.LOOP) { snelheid = v; }
+        }
         gehoord = null;
         naar(Fase.ADEM);
         if (Bouw.DEMO) { mic.begonnen = klok(); Demo.praat(self); } else { mic.start(); }
@@ -212,6 +232,7 @@ class Proef {
             return;
         }
         duur = d;
+        puntErbij = false;
         if (eerste) {
             rust = d;
             procent = 100.0;
@@ -219,7 +240,10 @@ class Proef {
         } else {
             var r = rust;
             procent = r == null ? 0.0 : 100.0 * d / r;
-            if (!losseCheck && hartRonde > 0) { punten.add([hartRonde, procent, snelheid] as Array<Float>); }
+            if (!losseCheck && hartRonde > 0) {
+                punten.add([hartRonde, procent, snelheid] as Array<Float>);
+                puntErbij = true;
+            }
         }
         naar(Fase.SCORE);
         tril(procent < 42 ? 2 : 1);
@@ -323,6 +347,8 @@ class Proef {
         if (h != null) {
             harten.add(h);
             if (harten.size() > 15) { harten = harten.slice(1, null) as Array<Number>; }
+        } else {
+            harten = [] as Array<Number>;
         }
     }
 

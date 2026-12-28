@@ -21,6 +21,8 @@ class Mic {
         bytes = 0;
         begonnen = System.getTimer();
         if (Bouw.DEMO) { return; }
+        // Zonder microfoon werkt de test nog: de loper drukt dan zelf op de knop.
+        if (!(Toybox has :Audio)) { fout = true; return; }
         try {
             Audio.Capture.initializeAudioCapture(self as Audio.Capture.Callbacks, {
                 :format => {

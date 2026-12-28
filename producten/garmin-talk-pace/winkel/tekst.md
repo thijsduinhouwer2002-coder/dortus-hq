@@ -13,13 +13,13 @@ Talk Pace: Easy Run Talk Test
 ```
 Are your easy runs really easy? Say "This is my easy pace" out loud while you run. Your watch tells you if it is true.
 
-If you can still talk, you are running easy. Runners have used that rule for years. Talk Pace turns it into a number that is yours: your own talking pace and the heart rate that goes with it.
+If you can still talk, you are probably running easy. Runners have used that rule for years. Talk Pace turns it into a number that is yours: your own talking pace and the heart rate that goes with it.
 
 1. ONE TEST RUN (about 20 minutes)
 • Stand still, breathe in, and keep saying the sentence until you need air. That is your starting point.
 • Then run in short rounds, each one a bit faster. After every round you say the sentence again.
 • Your watch answers: True, Almost or Not true.
-• At the end you get your talking pace, for example 6:20 per km (or per mile), and the heart rate to stay under.
+• Got a clear result? Then you see your talking pace, for example 6:20 per km (or per mile), and the heart rate to stay under. If your rounds were too much alike, the watch says so and you can try again.
 
 2. THEN JUST RUN
 • Start an easy run. No talking needed.
@@ -27,23 +27,24 @@ If you can still talk, you are running easy. Runners have used that rule for yea
 • Not sure on the day? Do a quick talk check from the menu. Your limit moves a little with it.
 • Do a new test whenever you like. Your fitness changes, so your talking pace does too.
 
-Runs can be saved to Garmin Connect as a running activity.
+Save your run and it goes to Garmin Connect as a running activity.
 
 GOOD TO KNOW, HONESTLY
 • The watch does not understand your words. It measures how long you can keep talking on one breath, compared with standing still.
 • This is an estimate, not a lab test. The idea comes from published research on the talk test in which people counted out loud. Using a sentence, and the exact point where easy ends, are our own choices.
-• Do the test on a flat road with GPS. Hills, wind, heat and tiredness change your pace, so the easy run guard uses heart rate. On a treadmill you may get a heart rate without a pace.
-• Hold the watch near your mouth. Strong wind and traffic make it harder to hear you. If it does not hear when you stop, press START when you need air.
-• This is the first version. It was tested in Garmin's simulator, not yet on every watch on the list. Something off? Mail us and we will look at it.
+• Do the test on a flat road with GPS. Hills, wind, heat and tiredness change your pace, so the easy run guard uses heart rate. Without GPS you may get a heart rate without a pace.
+• Hold the watch near your mouth. Strong wind and traffic make it harder to hear you. If it does not hear you stop, press START when you need air.
+• Wear the watch snug. Without a heart rate reading a round does not count.
+• This is the first version. It was tested in Garmin's simulator, not yet on a real watch. Something off? Mail us and we will look at it.
 • The app is in English.
 
 PRIVATE
-• The microphone is only on while you do a talk test. The sound is measured on the watch and thrown away. It is never saved and never sent.
+• The microphone is only on from "Breathe in" until you stop talking. The sound is measured on the watch and thrown away. It is never saved and never sent.
 • Your result stays on your watch. A run you save goes to Garmin Connect, under Garmin's privacy policy.
 • Free. No account, no ads, no phone app. Privacy notice: https://dortus.com/talk-pace/privacy.html
 
 WATCHES
-Needs a Garmin watch with a microphone that apps can use: fēnix 8, fēnix 9 and fēnix E, Enduro 3 and 4, Forerunner 70, 170, 570 and 970, Venu 4 and X1, vívoactive 6, MARQ (Gen 3), D2 Mach 2. The store shows if yours works.
+Needs a Garmin watch with a microphone that apps can use: fēnix 8 and fēnix 9 (also Pro and Solar), Forerunner 570 and 970, Venu 4, Venu X1, MARQ (Gen 3) and D2 Mach 2. Your watch needs recent software; the store shows if yours works.
 
 SAFETY
 The test gets harder each round. Stop when it feels wrong, and stop at once if you feel dizzy, unwell or have chest pain. Not sure if you can exercise? Ask your doctor first. Watch the road, not your watch. Not for medical use.

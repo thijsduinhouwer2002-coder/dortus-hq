@@ -52,6 +52,7 @@ class TalkDelegate extends WatchUi.BehaviorDelegate {
     }
 
     hidden function menu() as Void {
+        p.pauzeer();
         var m = new WatchUi.Menu2({ :title => "Talk Pace" });
         var f = p.fase;
         if (f == Fase.THUIS) {
@@ -78,6 +79,11 @@ class KeuzeDelegate extends WatchUi.Menu2InputDelegate {
         p = proef;
     }
 
+    function onBack() as Void {
+        WatchUi.popView(WatchUi.SLIDE_DOWN);
+        p.hervat();
+    }
+
     function onSelect(item as WatchUi.MenuItem) as Void {
         var id = item.getId();
         if (id == :kleur) {
@@ -92,6 +98,7 @@ class KeuzeDelegate extends WatchUi.Menu2InputDelegate {
         if (v instanceof TalkView && (id == :rustig || id == :test)) { v.grafiek = false; }
         if (id == :test) { p.beginTest(); }
         else if (id == :rustig && p.grens != null) { p.beginRustig(); }
+        else if (id == :verder) { p.hervat(); }
         else if (id == :check) { p.beginCheck(); }
         else if (id == :uitslag) { p.rondAf(); }
         else if (id == :bewaar) { p.terugNaarThuis(true); }

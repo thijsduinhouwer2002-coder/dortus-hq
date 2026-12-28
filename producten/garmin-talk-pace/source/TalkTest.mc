@@ -111,3 +111,33 @@ function grensSchuiftKleinBeetje(logger as Test.Logger) as Boolean {
     logger.debug("schuif: " + a + " en " + b);
     return (a - 149.75).abs() < 0.01 && b == 148.0;
 }
+
+(:test)
+function geenHartslagTeltNiet(logger as Test.Logger) as Boolean {
+    // Een ronde zonder hartslag komt niet in de uitslag, en opnieuw doen wist de goede ronde ervoor niet.
+    var p = new Proef();
+    p.rust = 20.0;
+    p.ronde = 2;
+    p.punten = [[120.0, 71.0, 2.2]] as Array<Array<Float> >;
+    p.hartRonde = 0.0;
+    p.verwerk(10.0);
+    var zonder = p.punten.size() == 1 && p.fase == Fase.SCORE;
+    p.knop();
+    p.mic.stop();
+    return zonder && p.punten.size() == 1 && p.fase == Fase.ADEM;
+}
+
+(:test)
+function menuZetMicrofoonUit(logger as Test.Logger) as Boolean {
+    var p = new Proef();
+    p.naar(Fase.STA);
+    p.knop();
+    p.pauzeer();
+    var uit = !p.mic.aan && p.fase == Fase.ADEM;
+    p.hervat();
+    var weer = p.fase == Fase.ADEM;
+    p.pauzeer();
+    p.naar(Fase.THUIS);
+    p.hervat();
+    return uit && weer && p.fase == Fase.THUIS && !p.mic.aan;
+}

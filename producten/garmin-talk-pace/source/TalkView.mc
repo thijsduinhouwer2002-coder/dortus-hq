@@ -11,6 +11,7 @@ class TalkView extends WatchUi.View {
     var knopnaam as String = "START";
     var grafiek as Boolean = false;
     hidden var teller as Number = 0;
+    hidden var verborgen as Boolean = false;
 
     function initialize(proef as Proef) {
         View.initialize();
@@ -25,21 +26,26 @@ class TalkView extends WatchUi.View {
     }
 
     function onShow() as Void {
+        verborgen = false;
+        if (klok != null) { return; }
         var k = new Timer.Timer();
         k.start(method(:opTik), 100, true);
         klok = k;
     }
 
     function onHide() as Void {
-        var k = klok;
-        if (k != null) { k.stop(); }
-        klok = null;
+        // De klok loopt door, zodat de bewaking van je hartslag niet stopt als het menu open staat.
+        verborgen = true;
     }
 
     function opTik() as Void {
         teller++;
         if (Bouw.LUISTERPROEF) { luisterproef(); return; }
         if (Bouw.DEMO) { Demo.versnel(p); Demo.hoor(p); grafiek = p.fase == Fase.UITSLAG && p.inFase() > 6000; }
+        if (verborgen) {
+            if (p.fase == Fase.RUSTIG) { p.tik(); }
+            return;
+        }
         p.tik();
         // Alleen het tellen beweegt vloeiend; de rest een keer per seconde, dat spaart de batterij.
         if (p.fase == Fase.TEL || p.fase == Fase.ADEM || teller % 10 == 0) { WatchUi.requestUpdate(); }
@@ -91,7 +97,7 @@ class TalkView extends WatchUi.View {
             tekenTellen(dc);
         } else if (f == Fase.KORT) {
             Stijl.ring(dc, 0.0);
-            Stijl.regel(dc, Stijl.groot, 0.30, p.duur > 0 ? "Too short" : "Not heard", wit);
+            Stijl.regel(dc, Stijl.groot, 0.30, p.duur > 0 ? "Too short" : (p.mic.fout ? "No mic" : "Not heard"), wit);
             Stijl.regel(dc, Stijl.klein, 0.46, p.duur > 0 ? "fill your lungs first" : "press " + knopnaam, Stijl.GRIJS);
             Stijl.regel(dc, Stijl.klein, 0.55, p.duur > 0 ? "and keep talking" : "when you need air", Stijl.GRIJS);
             Stijl.regel(dc, Stijl.midden, 0.73, knopnaam, acc);
@@ -104,7 +110,12 @@ class TalkView extends WatchUi.View {
             Stijl.regel(dc, Stijl.klein, 0.20, "test round " + p.ronde, Stijl.GRIJS);
             Stijl.regel(dc, Stijl.groot, 0.38, "Run", wit);
             Stijl.regel(dc, Stijl.groot, 0.53, p.ronde == 1 ? "very easy" : "a bit faster", wit);
-            Stijl.hartregel(dc, 0.74, hartTekst(), acc);
+            if (p.hart == null) {
+                Stijl.regel(dc, Stijl.klein, 0.70, "no heart rate yet,", acc);
+                Stijl.regel(dc, Stijl.klein, 0.78, "tighten your strap", acc);
+            } else {
+                Stijl.hartregel(dc, 0.74, hartTekst(), acc);
+            }
         } else if (f == Fase.UITSLAG) {
             if (p.uitslag == null) {
                 Stijl.ring(dc, 0.0);
@@ -162,7 +173,7 @@ class TalkView extends WatchUi.View {
             dc.setColor(klank ? Stijl.accent() : Stijl.GRIJS, Graphics.COLOR_TRANSPARENT);
             dc.fillRoundedRectangle(x + i * stap, my - h / 2, dik, h, dik / 2);
         }
-        Stijl.regel(dc, Stijl.klein, 0.84, "till you need air", Stijl.GRIJS);
+        Stijl.regel(dc, Stijl.klein, 0.84, p.mic.fout ? "then press " + knopnaam : "till you need air", Stijl.GRIJS);
     }
 
     hidden function tekenScore(dc as Graphics.Dc) as Void {
@@ -264,7 +275,6 @@ class TalkView extends WatchUi.View {
         var h = p.hart;
         var wit = Graphics.COLOR_WHITE;
         var acc = Stijl.accent();
-        if (grafiek && !Bouw.DEMO) { tekenLoop(dc); return; }
         if (p.boven) {
             var zwart = Graphics.COLOR_BLACK;
             dc.setColor(acc, acc);
@@ -275,10 +285,18 @@ class TalkView extends WatchUi.View {
             Stijl.regel(dc, Stijl.klein, 0.80, "easy is under " + g, zwart);
             return;
         }
+        if (grafiek && !Bouw.DEMO) { tekenLoop(dc); return; }
+        if (h == null) {
+            Stijl.ring(dc, 0.0);
+            Stijl.regel(dc, Stijl.groot, 0.36, "No heart", wit);
+            Stijl.regel(dc, Stijl.groot, 0.50, "rate yet", wit);
+            Stijl.regel(dc, Stijl.klein, 0.68, "tighten your strap", acc);
+            return;
+        }
         // De ring is vol op de grens; hij begint 50 slagen eronder.
-        var d = h == null ? 0.0 : (h - g + 50) / 50.0;
+        var d = (h - g + 50) / 50.0;
         Stijl.ring(dc, d < 0 ? 0.0 : d);
-        Stijl.regel(dc, Stijl.groot, 0.24, h != null && h > g ? "A bit high" : "Easy", wit);
+        Stijl.regel(dc, Stijl.groot, 0.24, h > g ? "A bit high" : "Easy", wit);
         Stijl.regel(dc, Stijl.reus, 0.47, hartTekst(), wit);
         Stijl.hartregel(dc, 0.67, "bpm", acc);
         Stijl.regel(dc, Stijl.klein, 0.80, "easy is under " + g, Stijl.GRIJS);
