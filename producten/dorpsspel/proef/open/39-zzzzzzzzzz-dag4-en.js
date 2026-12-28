@@ -1,0 +1,53 @@
+// Versie D, dag 4: vragen, briefjes, hints en klussen in de vorm van dag 2 en 3. De verhaallijn zelf staat in src/39-werkdagen9c-en.js (D.GESPREK.vrij4).
+// Alles hieronder is VOORLOPIG, nog niet langs de schrijver. Nergens zegt iemand uit zichzelf wat Bun 's nachts doet. De vergissing van Piffle ("At four") is expres
+if (D.GESPREK.vrij4) {
+const { truus: TR, bol: BO, kaat: KA, mina: MI, prul: PR, sjaan: SJ, teun: TE, dot: DO, hank: HA, otis: OT } = D.NAMEN_EN, V = D.GESPREK.vrij4, Y = D.DAG23_EN;
+const MOE = `Why is ${BO} so tired?`;
+D.DAG4_EN = {
+  // iedereen kun je naar Bun vragen. Wat ze zeggen is een vermoeden, een uitvlucht of een verwijzing
+  zeg: {
+    vraagkaat: [['kaat', 'Maybe he took a second job. How should I know what he does at night?'], ['kaat', 'Maybe he should go to bed.']],
+    vraagmina: [['mina', 'I\'m not supposed to...'], ['mina', 'I mean, I don\'t know.']],
+    vraagprul: [['prul', 'How would we know? At four in the morning, we are asleep.'], ['gloop', 'I didn\'t say anything about four.'], ['prul', 'Nobody did. Good day.']],
+    vraagtruus: [['truus', 'He bought oil. Said something was squeaking.'], ['gloop', 'What was squeaking?'], ['truus', 'He didn\'t say. He was asleep.']],
+    vraagsjaan: [['sjaan', `I don't know, hon. But ${OT} was up all night. Ask him if he saw something.`]],
+    vraagotis: [['otis', 'He forgot his own hat this morning. It was on his head.']],
+    vraaghank: [['hank', 'Retired? He\'s much too young for that.']],
+    vraagdot: [['dot', 'He pays me with very small coins lately. A whole bowl of them.'], ['dot', 'I didn\'t ask. I just counted them. Twice.']],
+    vraagivo: [['ivo', 'How would I know who\'s out at night? I mean, I\'m in bed.']],
+    vraagnell: [['nell', 'He fell asleep against the graveyard wall yesterday. I put a daisy on him. Just in case.']],
+    vraagcora: [['cora', 'My goats sleep four hours a night. Bet he sleeps less.'], ['cora', 'He brought them a whole bag of crusts yesterday. Wouldn\'t take a penny for it.']],
+    vraaglou: [['lou', 'When I stop playing, it never gets really quiet. Somebody\'s always walking around.'], ['lou', 'I don\'t look. It\'s not polite.']],
+    vraagvera: [['vera', 'It was a clear night. There was dew on the grass this morning.'], ['vera', 'And footprints in the dew, behind the bakery.']],
+    vraagteun: [['teun', 'Is he? I hadn\'t noticed. I was resting my eyes...']],
+    vraagriek: [['riek', 'He was already yawning when he was six, dear. But not like this.']],
+    bolvroeg: [['bol', 'At four. No, later. I meant later.']],
+    kaatbol: [['kaat', 'We bake our own. Can\'t you smell it?']],
+    sjaanoven: [['sjaan', 'It\'s delicious, hon. And there\'s never any smoke coming from her chimney. Isn\'t that clever?']],
+    teunslaapt: [['teun', 'I never sleep on the job.'], ['gloop', 'Your eyes are closed.'], ['teun', 'That\'s how I listen to the mill.']],
+    prulontbijt: [['prul', 'No. A mayor never eats yesterday\'s bread.']],
+    truuskalender: [['truus', 'I circle a lot of days.'], ['gloop', 'It\'s the only one.'], ['truus', 'Then I\'m not done yet.']]
+  },
+  knop: { vraag4: MOE, bol: 'Why are you so tired?', bolzak: 'Who are the paper bags for?', bolvroeg4: 'What time do you get up?', otis: 'How did you sleep?', otisfeest: 'What did you see the night of the party?', hank: 'What are you carrying?', prulontbijt: 'Is that your breakfast?', kaatbol: `Do you buy your bread from ${BO}?`, sjaanoven: `How do you like ${KA}'s bread?`, teunslaapt: 'Are you asleep?', truus: 'Anything special today?', mina4: 'What\'s that on your sleeve?',
+    denk: 'I think I know why you\'re so tired.' },
+  // betrapt met een briefje. Dezelfde zinnen als in het oude gesprek
+  betrapt: { prul: [['gloop', 'There\'s an old crust on your papers.'], ...V.prul.slice(2)], kaat: V.kaat, teun: V.teun.slice(3), bol: [['gloop', 'Then who are these paper bags for?'], ...D.RAAR.zakken.na.bol.slice(1)], truus: [['gloop', 'You circled today on your calendar.']] },
+  // wat Gloop ziet als je ergens naar kijkt, en wat er op het briefje komt
+  zie: { wekker: V.wekker, luik: V.luik, prul: [['gloop', `There's an old crust on ${PR}'s papers. It's lying on a paper bag.`]], kaat: [['gloop', 'There\'s a chicken in this oven. It looks comfortable.'], ['gloop', 'And there\'s a paper bag on the table.']], teun: [['gloop', 'There\'s a paper bag in his pocket, with mocha crumbs on it.']], kalender: V.truuskalender },
+  ding: { wekker: `${BO}'s alarm clock is set for 3:55.`, luik: 'A hatch behind the bakery, locked from the inside. There\'s a bowl of coins next to it.', prulkorst: `An old crust on ${PR}'s desk, on a paper bag.`, kaatoven: `There's a chicken in ${KA}'s oven, and a paper bag on her table.`, teunzak: `A paper bag in ${TE}'s pocket, with mocha crumbs.`, kalender: `${TR} circled today on her calendar.`, hand: 'A left hand that smells of smoke: "If Gloop leaves, I\'d have work again."' },
+  kijk: { prul: 'look at the desk', kaat: 'look in the window', tafel: 'look at the paper bag', teun: 'look at the paper bag', wekker: 'look in the window', luik: 'look at the hatch', kalender: 'look at the calendar' },
+  vraag: `Why can't ${BO} stay awake?`, antwoord: 'The hatch, at four in the morning', open: `I still don't know why ${BO} is so tired.`,
+  ochtend: `${BO} fell asleep standing up. I should help him first.`,
+  // hints: wat Gloop denkt
+  hint: { ruik: 'It smells like bread out there.', wek: `${BO} is asleep in the middle of the square.`, rapen: `${BO}'s rolls are all over the square.`, geef: `${BO} would like his rolls back.`,
+    vier: 'What does he do at night? I could look in the bakery window.', otis: `${OT} was up all night. He might have heard something.`, stilte: 'Somebody\'s hiding a paper bag. I should look at what\'s next to people.', stil: { prul: `There's something on ${PR}'s desk.`, kaat: `There's something strange in ${KA}'s oven.`, teun: `${TE} is at the mill. There's something in his pocket.` }, luik: 'There\'s a little hatch behind the bakery.', verder: `That wasn't it. I should find out a little more first.`, zeg: `I know enough. I should tell ${BO} what I think.`,
+    raam: 'There\'s still a light on in the bakery.', deur: 'I could slip under the bakery door.', klok: 'That alarm clock would wake him up. It has to go in my belly.', muts: `They only come for ${BO}. His hat and mitts are on the hook.`, gat: 'It\'s almost four. I should open the hatch.', hang: 'His hat and mitts go back on the hook.', zet: 'His alarm clock goes back where it was.', eruit: 'It\'s almost morning. I should go.', binnenuit: 'I should go back outside.' },
+  avond: 'There\'s still a light on in the bakery.', om: `As long as my hand is all they see, I'm ${BO}.`, hand: 'You wrote down what that hand said.',
+  slot: { klaar: `You know why ${BO} can't stay awake.`, open: `You still don't know why ${BO} is so tired.` }
+};
+Object.assign(Y.knop, { vraag4: MOE, deeg: 'Do you need help in the bakery?', papier: 'Can I carry those for you?', bolzak: D.DAG4_EN.knop.bolzak });
+Object.assign(Y.later, { deeg: 'That\'s okay. I\'ll ask again if I wake up.', papier: 'Fine. I\'ll just stand here with them.' }); Object.assign(Y.nogeens, { deeg: 'I still need that flour. Would you get it after all?', papier: 'Still dry. For now. Will you take them?' }); Object.assign(D.OPEN_EN.nogeens, Y.nogeens);
+Object.assign(Y.stuurt, { deeg: [['sjaan', `${BO} fell asleep on his flour, hon. I think he needs some help.`], ['kaat', `${BO}'s out of flour. He told me twice. He'd forgotten the first time.`]], papier: [['dot', `${HA} is standing in the harbor with a lot of paper bags. Next to all that water. It makes me nervous.`]] });
+Y.vraag[4] = D.DAG4_EN.vraag;
+Object.assign(Y.opnieuw, { prulontbijt: 'A mayor never eats yesterday\'s bread.', kaatbol: 'We bake our own.', teunslaapt: 'I never sleep on the job.', bolmand: 'Nobody needs a bag. Everybody has a basket.', truusdag: 'No. Ordinary day.' });
+}

@@ -18,7 +18,7 @@
   function HEK() { return D.vrij.HEK; }
   const plaats = () => { for (const id in PLEK) { D.meteen(id, ...PLEK[id], null); Object.assign(wie[id], { zit: 0, bezig: 0 }); } }, weg = (...l) => l.forEach(id => { D.zet(id, null); Object.assign(wie[id], { binnen: true, kamer: null, route: null, loopt: false }); });
   const om = (o, vast, als) => { const binnenin = (x, y) => als() && x > vast[0] && x < vast[0] + vast[2] && y > vast[1] && y < vast[1] + vast[3]; if (o.extra) return o.extra.push(binnenin); const oud = o.vast; o.vast = (x, y) => oud(x, y) || binnenin(x, y); };
-  /* versie D: de kar en de zak blijven op dag 3 staan zolang je niet weet wie de deken bracht */ const staatnog = () => dag2() || !!D.vraag23 && S.fase === 'spel' && S.stap === 'v3vrij' && !!S.vrij?.twee && !klaar();
+  /* versie D: de kar en de zak blijven op dag 3 staan zolang je niet weet wie de deken bracht */ const staatnog = () => dag2() || !!D.vraag23 && S.fase === 'spel' && /^v[34]vrij$/.test(S.stap) && !!S.vrij?.twee && !klaar();
   om(G, [KAR.x - 24, KAR.y - 13, 48, 14], staatnog); om(w, [ZAK.x - 9, ZAK.y - 8, 18, 9], staatnog);
 
   // ---- tekeningen: de opgevouwen deken, de zak met de knoop, de kar met de kat, de hoofddoek aan de haak
