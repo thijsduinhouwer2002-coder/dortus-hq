@@ -7,7 +7,11 @@ Zelfgemaakte figuren van 200 mm met een rig en gewichten, geen downloads. Code 0
 4. Botnamen met een volgnummer van Sketchfab: dezelfde gewrichten als zonder.
 5. Een mesh met een gat erin: de knop maakt zelf een dichte kopie, het model blijft bewaard.
 6. Korte bovenarm: de elleboog stopt bij 90 graden als de schouder er anders niet past; een grens uit de rig blijft.
-7. Zwaar figuur: het omhulsel gaat nooit met Exact door Self Intersection (meer dan 10 GB, Blender viel om)."""
+7. Zwaar figuur: het omhulsel gaat nooit met Exact door Self Intersection (meer dan 10 GB, Blender viel om).
+8. Na de keuring van 28 dec: lukt er geen enkel gewricht, staan de originelen in een verborgen collectie, of telt een
+   ronde op de fijne mesh, dan staat de rig weer zoals eerst. De ronde met krappe ellebogen krijgt ook een spleet.
+9. Een lijf in lappen langs zijn UV-naden krijgt geen vlies door de lucht.
+10. Houdt een ander deel (een stijve jas) het lid eerder tegen, dan zakt het aantal graden in de lijst mee."""
 import importlib
 import sys
 
@@ -49,7 +53,7 @@ def _vorm(naam, delen, voxel=1.0):
     return ob
 
 
-def figuur(schoen=9, arm_lang=45, arm_dik=8, gewichten=True):
+def figuur(schoen=9, arm_lang=45, arm_dik=8, dij_dik=9.5, gewichten=True):
     """Pop met twee meshes (lijf en schoenen) op een rig. schoen: halve breedte; boven X raken ze elkaar."""
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)
@@ -57,7 +61,7 @@ def figuur(schoen=9, arm_lang=45, arm_dik=8, gewichten=True):
             ((0, 0, 172), (6, 6, 20), "spine")]
     schoenen = []
     for k, s in (("L", 1), ("R", -1)):
-        lijf += [((s * X, 0, 76), (9.5, 9.5, 27), f"thigh.{k}"), ((s * X, 0, 30), (9, 9, 26), f"shin.{k}"),
+        lijf += [((s * X, 0, 76), (dij_dik, 9.5, 27), f"thigh.{k}"), ((s * X, 0, 30), (9, 9, 26), f"shin.{k}"),
                  ((s * (18 + arm_lang / 2), 0, 155), (arm_lang / 2 + 5, arm_dik, arm_dik), f"upper_arm.{k}"),
                  ((s * (18 + arm_lang * 1.5), 0, 155), (arm_lang / 2 + 5, arm_dik, arm_dik), f"forearm.{k}")]
         schoenen.append(((s * X, -5, 6), (schoen, 16, 7), f"foot.{k}"))
@@ -129,6 +133,29 @@ def stand(arm):
 def graden(lijst, naam):
     fig = importlib.import_module(P + "figuur")
     return next((fig.regel(x) for x in lijst if x["naam"] == naam), "")
+
+
+def boogbuis():
+    """Veer van twee slagen (straal 50, dik 5) in twee lappen, binnen en buiten, die alleen op dezelfde plek aan elkaar liggen; de
+    binnenste met een gat. Zoals een lijf van Sketchfab met losse UV-lappen."""
+    import math
+    import bmesh
+    bm = bmesh.new()
+    for lap in (0, 1):
+        ring = []
+        for i in range(129):
+            a = 4 * math.pi * i / 128
+            rij = []
+            for j in range(9):
+                b = math.pi * (j / 8 + lap) - math.pi / 2
+                r = 50 + 5 * math.cos(b)
+                rij.append(bm.verts.new((r * math.cos(a), 5 * math.sin(b) + 8 * a, r * math.sin(a))))
+            ring.append(rij)
+        for i in range(128):
+            for j in range(8):
+                if not (lap and i in (60, 61) and j in (3, 4)):
+                    bm.faces.new((ring[i][j], ring[i + 1][j], ring[i + 1][j + 1], ring[i][j + 1]))
+    return bm
 
 
 def main():
@@ -243,6 +270,112 @@ def main():
             check(kreeg == [wil], f"omhulsel van {len(h.data.polygons)} vlakken: {wil} (kreeg {kreeg})")
         lid.STAND.clear()
         lid.STAND.update(oud)
+
+    # 8. de rig van de koper blijft niet open staan (voxel 1 mm: hier telt het gedrag, niet de fijnheid)
+    bpy.context.scene.click_joints.voxel_mm = 1.0
+    a, b, arm = figuur(schoen=15)
+    for o in (a, b):
+        o.parent = arm
+        o.matrix_parent_inverse.identity()
+    arm.scale = (0.12,) * 3
+    bpy.context.view_layer.update()
+    v = stand(arm)
+    n, _l, t, over = draai()
+    check(not n and stand(arm) == v and "outward" not in t, f"figuur van 24 mm: niets gelukt en de rig staat als eerst ({t[:80]})")
+    zicht = [o.name for o in bpy.data.objects if o.type == "MESH" and o.visible_get()]
+    check(len(zicht) == 1 and not bpy.data.objects[zicht[0]].get("cj_deel"), f"figuur van 24 mm: het hele model in beeld ({zicht})")
+    for wijze in ("exclude", "hide_viewport"):
+        a, b, arm = figuur(schoen=15)
+        bpy.ops.click_joints.maak_gesloten()
+        kopie = bpy.context.object
+        c = bpy.data.collections.new("orig_" + wijze)
+        bpy.context.scene.collection.children.link(c)
+        for o in (a, b):
+            for cc in list(o.users_collection):
+                cc.objects.unlink(o)
+            c.objects.link(o)
+        laag = bpy.context.view_layer.layer_collection.children[c.name]
+        setattr(laag, wijze, True)
+        kies(kopie)
+        v = stand(arm)
+        n, _l, t, over = draai()
+        check(len(n) >= 4 and stand(arm) == v and "legs are joined" in over,
+              f"originelen in een verborgen collectie ({wijze}): {len(n)} gewrichten, uitleg blijft, rig zoals eerst")
+        setattr(laag, wijze, False)
+    a, b, arm = figuur(schoen=15)
+    kies(b)
+    a.select_set(True)
+    bpy.context.view_layer.objects.active = a
+    bpy.ops.object.join()
+    kies(a)
+    v, ronde = stand(arm), [0]
+    knop = importlib.import_module(P + "rig").CLICK_JOINTS_OT_figuur_uit_rig
+    echt = knop._uit_rig
+
+    def nep(op, context):  # ronde 1 en 3 (fijne mesh) nagespeeld: een stuk verloren en toch de meeste gewrichten
+        ronde[0] += 1
+        if ronde[0] == 2:
+            uit = echt(op, context)
+            open_[0] = stand(arm) != v
+            return uit
+        op._verloren, op._gelukt, op._al_dicht = 1, 99, False
+        op._tekst, op._uitslag = "", ({"INFO"}, "")
+        return {"FINISHED"}
+    open_ = [False]
+    knop._uit_rig = nep
+    try:
+        bpy.ops.click_joints.figuur_uit_rig()
+    finally:
+        knop._uit_rig = echt
+    check(ronde[0] == 3 and open_[0] and stand(arm) == v, f"terug op de fijne mesh: de rig staat als eerst (ronde {ronde[0]})")
+    a, b, arm = figuur(schoen=9, arm_lang=30, arm_dik=9, dij_dik=13)
+    kies(arm)
+    bpy.ops.object.mode_set(mode="EDIT")
+    for k, s in (("L", 1), ("R", -1)):
+        e = arm.data.edit_bones.new(f"toe.{k}")
+        e.head, e.tail, e.parent = (s * X, -14, 5), (s * X, -20, 5), arm.data.edit_bones[f"foot.{k}"]
+    bpy.ops.object.mode_set(mode="OBJECT")
+    kies(a)
+    n, _l, t, over = draai()
+    if gw.solver_naam() == "MANIFOLD":
+        # Zonder nieuwe spleet in de tweede ronde 6 gewrichten en geen heup (keuring 28 dec); met spleet 7.
+        check(n & {"Left hip", "Right hip"} and armen <= n, f"dijen tegen elkaar en krappe ellebogen: ook een heup ({sorted(n)})")
+
+    # 9. geen vlies
+    naden = importlib.import_module(P + "naden")
+    bm = boogbuis()
+    check(naden.vliezen_naaien(bm) > 100, "veer in twee lappen: de naad is genaaid")  # zomen_dik ziet deze veer als zoom
+    naden.dicht_gaten(bm)
+    lang = max(e.calc_length() for e in bm.edges)
+    check(lang < 25, f"veer in twee lappen: geen vlies in de lucht (langste rand {lang:.0f} mm)")
+    bm.free()
+
+    # 10. eerlijk aantal graden: een been van 60 lang draait om (0, 0, 0) naar -Y, een muur op y = -40 houdt het tegen
+    import json
+    heel = importlib.import_module(P + "heel_bereik")
+    for o in list(bpy.data.objects):
+        bpy.data.objects.remove(o)
+
+    def blok(naam, plek, half, **data):
+        bpy.ops.mesh.primitive_cube_add(location=plek)
+        o = bpy.context.object
+        o.name, o.scale = naam, half
+        bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+        rec = {"nr": 1, "naam": "Left knee", "soort": "HINGE", "graden": 135.0, "punt": [0.0, 0.0, 0.0]}
+        o["cj_figuur"], o["cj_gewrichten"] = "f", json.dumps([rec])
+        for k, w in data.items():
+            o[k] = w
+        return o
+    for muur, wil in ((-40, 36.0), (-90, 135.0)):
+        been = blok("been", (0, 0, -32), (3, 3, 28), cj_deel="B", cj_soort="SCHARNIER", cj_scharnier_punt=(0, 0, 0),
+                    cj_snijpunt=(0, 0, 0), cj_as=(0, 0, -1), cj_buigkant=(0, -1, 0), cj_bereik_graden=135.0)
+        jas = blok("jas", (0, muur, 0), (30, 1, 100), cj_deel="A")
+        bpy.context.view_layer.update()
+        heel.bijwerken(bpy.context, "f")
+        kreeg = [json.loads(o["cj_gewrichten"])[0]["graden"] for o in (been, jas)] + [been["cj_bereik_graden"]]
+        check(max(kreeg) == min(kreeg) and abs(kreeg[0] - wil) < 4, f"muur op {muur} mm: {kreeg} graden (verwacht {wil:.0f})")
+        for o in (been, jas):
+            bpy.data.objects.remove(o)
     print("[meer] KLAAR", len(FOUT), "FOUT", flush=True)
     sys.exit(1 if FOUT else 0)
 

@@ -8,13 +8,56 @@ Hier doet de knop het zelf, met de kleinste hoek die de benen los maakt.
 Alleen als het kan: het model is een dichte kopie waarvan de bronmeshes er nog zijn en aan de rig hangen, de kopie is
 niet bewerkt, en de botten laten zich draaien (geen IK). Lukt geen enkele hoek, dan staat de rig weer zoals hij stond en
 verandert er niets. Lukt het wel, dan blijft de rig zo staan: de delen en de botten horen bij elkaar. Ctrl+Z haalt alles
-terug."""
+terug. Komt er daarna toch geen enkel gewricht, gaat er iets mis, of telt een andere ronde (rig_dicht.py), dan zet
+`herstel` de rig en de dichte kopie terug: anders bleef de rig van de koper open staan zonder dat hij iets kreeg."""
 import math
 
 import bpy
 from mathutils import Matrix, Vector
 
 GRADEN = (10, 15, 20)  # per been; de eerste hoek waarbij de onderbenen los zijn telt
+_oud = [None]  # (naam rig, {bot: matrix_basis}, naam oude kopie, naam nieuwe kopie) zolang herstel nog kan
+
+
+def herstel(context):
+    """De rig weer zoals voor open_benen, de nieuwe kopie weg en de oude in beeld. Geeft de oude kopie, of None als er
+    niets te herstellen was."""
+    stand, _oud[0] = _oud[0], None
+    if stand is None:
+        return None
+    rig, botten, oude, nieuwe = stand
+    arm = bpy.data.objects.get(rig)
+    for naam, m in botten.items() if arm is not None else ():
+        pb = arm.pose.bones.get(naam)
+        if pb is not None:
+            pb.matrix_basis = m
+    for ob in [o for o in bpy.data.objects if o.name.startswith(nieuwe + "_joint_too_thin")]:
+        data = ob.data  # rode rand van een geweigerde plek, op de stand die nu weg is
+        bpy.data.objects.remove(ob)
+        if isinstance(data, bpy.types.Mesh) and data.users == 0:
+            bpy.data.meshes.remove(data)
+    nieuw = bpy.data.objects.get(nieuwe)
+    if nieuw is not None:
+        data = nieuw.data
+        bpy.data.objects.remove(nieuw)
+        if data.users == 0:
+            bpy.data.meshes.remove(data)
+    mesh = bpy.data.objects.get(oude)
+    if mesh is not None:
+        mesh.hide_set(False)
+    context.view_layer.update()
+    return mesh
+
+
+def klaar(net_gemaakt):
+    """De open stand blijft. Een oude kopie die deze knop zelf maakte gaat nu weg; die van de gebruiker blijft verborgen."""
+    stand, _oud[0] = _oud[0], None
+    mesh = bpy.data.objects.get(stand[2]) if stand is not None and net_gemaakt else None
+    if mesh is not None:
+        data = mesh.data
+        bpy.data.objects.remove(mesh)
+        if data.users == 0:
+            bpy.data.meshes.remove(data)
 
 
 def _bronnen(arm, mesh):
@@ -89,6 +132,7 @@ def open_benen(context, arm, mesh, voor, nieuwe_kopie):
     """(mesh, graden): een nieuwe dichte kopie met de benen open, of (mesh, 0) als het niet hoeft of niet kan.
     voor: voorkant van de figuur in de wereld. nieuwe_kopie(bronnen): maakt de kopie zoals Make watertight, of None."""
     from .benen_vast import schenen_vast
+    _oud[0] = None
     bron = _bronnen(arm, mesh)
     benen = _benen(arm) if bron else None
     if benen is None or not _hangt_aan(bron, [b for dij, scheen, _v in benen for b in (dij, scheen)]):
@@ -112,6 +156,10 @@ def open_benen(context, arm, mesh, voor, nieuwe_kopie):
     try:
         for o in bron:  # een verborgen mesh volgt zijn rig niet in de depsgraph
             o.hide_set(False)
+        # Staan de originelen in een uitgezette of verborgen collectie, dan volgen ze de rig ook niet en komt de kopie
+        # in diezelfde collectie terecht (keuring 28 dec: foutmelding in plaats van 4 gewrichten). Dan niets doen.
+        if not all(o.visible_get() for o in bron):
+            return mesh, 0
         for graden in GRADEN:
             terug()
             if not _zet_open(context, arm, benen, voor, graden):
@@ -134,6 +182,7 @@ def open_benen(context, arm, mesh, voor, nieuwe_kopie):
         context.view_layer.update()
     if gelukt is None:
         return mesh, 0
+    _oud[0] = arm.name, oud, mesh.name, gelukt[0].name
     print(f"[cj-rig] legs were joined: opened {gelukt[1]} degrees each", flush=True)
     return gelukt
 

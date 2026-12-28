@@ -18,7 +18,9 @@ DICHT_TEKST = "on a watertight copy (cuts on the original mesh lost part of it)"
 
 def _terug(context, bron, voor):
     """Alles weg wat na `voor` ontstond (delen, kopie), bron weer zichtbaar en zonder figuurgegevens."""
+    from .benen_open import herstel
     from .rig import draai_terug
+    herstel(context)  # stonden de benen open voor die ronde, dan ook de rig terug
     draai_terug(context, bron, voor)
     for sleutel in ("cj_figuur", "cj_rig_overgeslagen"):
         bron.pop(sleutel, None)
@@ -78,6 +80,7 @@ def met_dichte_kopie(op, context):
     print(f"[cj-rig] {op._verloren} joint(s) lost part of the fine mesh: again on a watertight copy", flush=True)
     _terug(context, bron, voor)
     kopie = _kopie(context, bron)
+    op._eigen_kopie = kopie is not None
     if kopie is not None:
         uit = op._uit_rig(context)
         if op._gelukt >= eerste:
@@ -89,5 +92,6 @@ def met_dichte_kopie(op, context):
         print(f"[cj-rig] watertight copy gave {op._gelukt} joints, the fine mesh {eerste}: back to the fine mesh",
               flush=True)
         _terug(context, bron, voor)
+    op._eigen_kopie = False
     op._al_dicht = True
     return op._uit_rig(context)

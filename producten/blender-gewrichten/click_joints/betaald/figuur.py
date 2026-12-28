@@ -86,6 +86,19 @@ def figuur_naam(ob):
     return ob.get("cj_bron", ob.name) if ob.get("cj_deel") else ob.name
 
 
+def zet_graden(objecten, punt, graden):
+    """Verlaag het bereik van het gewricht op dit snijpunt in de lijst van elk deel (heel_bereik.py). Naam of None."""
+    naam = None
+    for ob in objecten:
+        recs = lees(ob)
+        raak = [r for r in recs if list(r.get("punt", ())) == list(punt)]
+        for r in raak:
+            r["graden"], naam = graden, r["naam"]
+        if raak:
+            ob["cj_gewrichten"] = json.dumps(recs)
+    return naam
+
+
 def figuur_gewrichten(objecten, figuur):
     """Alle gewrichten van één figuur (cj_figuur), elk één keer (op snijpunt), in volgorde van plaatsen."""
     gezien, uit = set(), []

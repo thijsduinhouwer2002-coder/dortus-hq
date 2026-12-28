@@ -24,6 +24,9 @@ FORCEER_OPEN = 0
 # Manifold het omhulsel (1 s, 0,8 GB) en gaat Exact zonder Self Intersection over het figuur. Alleen waar Manifold er is:
 # in 4.2 maakt een_lid._voxel het omhulsel zelf al kleiner.
 MAX_VLAKKEN_ZELF_SNIJDEND = 40_000
+# In 4.2 (alleen Exact) mag Self Intersection wel op een zwaar figuur, zoals in 1.2.33, maar niet in de extra ronde met
+# krappe ellebogen (rig.py): die liep in CI 4.2.23 vol op een MPFB-mens van 1700 mm (14,7 GB).
+ZUINIG = [False]
 
 _oud = [None]
 _oud_markeer = [None]
@@ -59,7 +62,7 @@ def _maak_open(ob):
 
 
 def _zwaar(ob):
-    return len(ob.data.polygons) > MAX_VLAKKEN_ZELF_SNIJDEND and _gw[0].solver_naam() == "MANIFOLD"
+    return len(ob.data.polygons) > MAX_VLAKKEN_ZELF_SNIJDEND and (ZUINIG[0] or _gw[0].solver_naam() == "MANIFOLD")
 
 
 def _met_h(ob):
@@ -69,7 +72,10 @@ def _met_h(ob):
     if h is not None and _zwaar(h):
         for m in ob.modifiers:
             if m.type == "BOOLEAN" and m.object is h:
-                m.solver = "MANIFOLD"
+                if _gw[0].solver_naam() == "MANIFOLD":
+                    m.solver = "MANIFOLD"
+                else:
+                    m.use_self = False
 
 
 def _snij_licht(hulp, werk, frame, maat, soort, solver):
