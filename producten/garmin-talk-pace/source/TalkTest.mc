@@ -112,10 +112,26 @@ function grensSchuiftKleinBeetje(logger as Test.Logger) as Boolean {
     return (a - 149.75).abs() < 0.01 && b == 148.0;
 }
 
+// De simulator crasht als een test de echte microfoon start en meteen weer stopt. Snel uit en aan zit
+// daarom in de microfoonproef (bouw/luister.sh); hier gaat het om het verloop van de app.
+(:test)
+class NepMic extends Mic {
+    function initialize(o as Oor) {
+        Mic.initialize(o);
+    }
+    function start() as Void {
+        aan = true;
+    }
+    function stop() as Void {
+        aan = false;
+    }
+}
+
 (:test)
 function geenHartslagTeltNiet(logger as Test.Logger) as Boolean {
     // Een ronde zonder hartslag komt niet in de uitslag, en opnieuw doen wist de goede ronde ervoor niet.
     var p = new Proef();
+    p.mic = new NepMic(p.oor);
     p.rust = 20.0;
     p.ronde = 2;
     p.punten = [[120.0, 71.0, 2.2]] as Array<Array<Float> >;
@@ -130,14 +146,16 @@ function geenHartslagTeltNiet(logger as Test.Logger) as Boolean {
 (:test)
 function menuZetMicrofoonUit(logger as Test.Logger) as Boolean {
     var p = new Proef();
+    p.mic = new NepMic(p.oor);
     p.naar(Fase.STA);
     p.knop();
+    var aan = p.mic.aan;
     p.pauzeer();
     var uit = !p.mic.aan && p.fase == Fase.ADEM;
     p.hervat();
-    var weer = p.fase == Fase.ADEM;
+    var weer = p.fase == Fase.ADEM && p.mic.aan;
     p.pauzeer();
     p.naar(Fase.THUIS);
     p.hervat();
-    return uit && weer && p.fase == Fase.THUIS && !p.mic.aan;
+    return aan && uit && weer && p.fase == Fase.THUIS && !p.mic.aan;
 }

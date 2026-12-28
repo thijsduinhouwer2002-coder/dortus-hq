@@ -22,7 +22,7 @@ class TalkView extends WatchUi.View {
         Stijl.laad();
         var i = System.getDeviceSettings().inputButtons;
         if ((i & System.BUTTON_INPUT_SELECT) == 0) { knopnaam = "TAP"; }
-        if (Bouw.LUISTERPROEF) { p.mic.start(); System.println("LUISTER start " + p.mic.aan); }
+        if (Bouw.LUISTERPROEF) { p.mic.start(); }
     }
 
     function onShow() as Void {
@@ -55,7 +55,10 @@ class TalkView extends WatchUi.View {
     }
 
     hidden function luisterproef() as Void {
-        if (teller == 160) {
+        // Eerst snel uit en weer aan, zoals wanneer iemand het menu opent vlak na "Breathe in".
+        if (teller == 3) { p.mic.stop(); }
+        if (teller == 6) { p.mic.start(); System.println("LUISTER start " + p.mic.aan); }
+        if (teller == 166) {
             p.mic.stop();
             var m = p.oor.meet();
             System.println("LUISTER bytes=" + p.mic.bytes + " blokken=" + p.oor.luid.size() + " fout=" + p.mic.fout
