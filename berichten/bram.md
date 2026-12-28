@@ -61,3 +61,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 27 dec 2026 01:22 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 3 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23, 5.2.3, 5.3.0). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 28 dec 2026 ±11:26 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 538db11..9d03dc3: `platformen/blender/keuring/2026-12-28-auto-blender-gewrichten-9d03dc3.md`. Moet en kan: **Moet:** geen. **Kan, en eerst doen voor uitbrengen:** - Een groene e2e-run op 4.2, 5.2 en 5.3 met de nieuwe VRoid-ronde (A1). - Nog eens alle bestaande riggeluiden draaien (MakeHuman, Mixamo, Rigify) om te bevestigen dat een goede rig ongewijzigd blijft (A3). - Zet GEZIEN of GOK en de uitslag na de reparatie in de nieuwe regel van `architectuur.md` (B2). - Splits `rig.py` en `architectuur.md` op (B3). - Bekijk of de wrapper `RechteRig` overal waar een echt object nodig is, vervangen wordt door `echte_arm` (A4). Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
