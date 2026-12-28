@@ -13,7 +13,19 @@ from mathutils.bvhtree import BVHTree
 GROF = 2.5  # graden
 FIJN = 0.5
 SPELING = 1.0  # graden: zoveel minder dan beloofd melden we niet
+MELDEN = 10.0  # graden: vanaf zoveel verschil ook in het bericht; kleiner staat alleen in de lijst
 MEER = 3  # vlakparen die er in rechte stand nog niet waren; een los paar is rekenruis
+
+
+# Wat er aan een lid vastzit en dus mee beweegt. Zonder dit "raakte" de heup van AvatarSample_D op 0 graden zijn eigen
+# onderbeen (GEZIEN 29 dec).
+ERONDER = {"thigh": ("shin", "foot"), "shin": ("foot",), "upper arm": ("forearm", "hand"), "forearm": ("hand",)}
+
+
+def _mee(b, delen):
+    kant, _, lid = b.get("cj_lid", "").partition(" ")
+    onder = {f"{kant} {x}" for x in ERONDER.get(lid, ())}
+    return [o.name for o in delen if o is not b and o.get("cj_lid") in onder]
 
 
 def _vorm(ob):
@@ -22,14 +34,19 @@ def _vorm(ob):
     return [m @ v.co for v in ob.data.vertices], [tuple(p.vertices) for p in ob.data.polygons]
 
 
-def meet(b, vormen, bomen):
-    """(graden, naam van het deel dat raakt) voor scharnierdeel b, of None als het zijn beloofde bereik haalt."""
+def meet(b, vormen, bomen, mee=()):
+    """mee: namen van de delen die eronder hangen. (graden, naam van het deel dat raakt) voor scharnierdeel b, of None als het zijn beloofde bereik haalt."""
     c = Vector(b["cj_scharnier_punt"])
     as_ = Vector(b["cj_as"]).cross(Vector(b["cj_buigkant"])).normalized()
     top = float(b["cj_bereik_graden"])
-    punten, vlakken = vormen[b.name]
-    ander = [n for n in bomen if n != b.name]
-    nul = {n: len(bomen[n].overlap(bomen[b.name])) for n in ander}
+    punten, vlakken = list(vormen[b.name][0]), list(vormen[b.name][1])
+    for n in mee:
+        begin = len(punten)
+        punten += vormen[n][0]
+        vlakken += [tuple(i + begin for i in f) for f in vormen[n][1]]
+    ander = [n for n in bomen if n != b.name and n not in mee]
+    recht = BVHTree.FromPolygons(punten, vlakken)
+    nul = {n: len(bomen[n].overlap(recht)) for n in ander}
 
     def raakt(g):
         m = Matrix.Translation(c) @ Matrix.Rotation(math.radians(g), 4, as_) @ Matrix.Translation(-c)
@@ -57,7 +74,7 @@ def meet(b, vormen, bomen):
 
 
 def bijwerken(context, fig):
-    """Zet het bereik van elk scharnier van dit figuur op wat de hele delen halen. {naam: graden} van wat er zakte."""
+    """Zet het bereik van elk scharnier van dit figuur op wat de hele delen halen. {naam: graden} van wat minstens MELDEN zakte."""
     from . import figuur
     delen = [o for o in context.scene.objects if o.type == "MESH" and o.visible_get() and o.get("cj_figuur") == fig
              and (o.get("cj_deel") or o.get("cj_lid"))]
@@ -67,7 +84,8 @@ def bijwerken(context, fig):
     for b in delen:
         if b.get("cj_deel") != "B" or b.get("cj_soort") != "SCHARNIER" or "cj_scharnier_punt" not in b:
             continue
-        uit = meet(b, vormen, bomen)
+        was = float(b["cj_bereik_graden"])
+        uit = meet(b, vormen, bomen, _mee(b, delen))
         if uit is None:
             continue
         graden, wie = round(uit[0], 1), context.scene.objects[uit[1]].get("cj_lid") or uit[1]
@@ -77,7 +95,8 @@ def bijwerken(context, fig):
             if o.get("cj_soort") == "SCHARNIER" and "cj_snijpunt" in o and [round(c, 4) for c in o["cj_snijpunt"]] == punt:
                 o["cj_bereik_graden"] = graden
         if naam:
-            minder[naam] = graden
+            if was - graden >= MELDEN:
+                minder[naam] = graden
             print(f"[cj-rig] {naam}: bends to {graden:.0f}, there it touches {wie}", flush=True)
     return minder
 

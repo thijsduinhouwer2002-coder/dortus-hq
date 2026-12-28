@@ -369,12 +369,14 @@ def main():
     for muur, wil in ((-40, 36.0), (-90, 135.0)):
         been = blok("been", (0, 0, -32), (3, 3, 28), cj_deel="B", cj_soort="SCHARNIER", cj_scharnier_punt=(0, 0, 0),
                     cj_snijpunt=(0, 0, 0), cj_as=(0, 0, -1), cj_buigkant=(0, -1, 0), cj_bereik_graden=135.0)
+        been["cj_lid"] = "left thigh"
+        scheen = blok("scheen", (0, 0, -61), (3, 3, 4), cj_deel="B", cj_lid="left shin")  # hangt eraan, houdt niets tegen
         jas = blok("jas", (0, muur, 0), (30, 1, 100), cj_deel="A")
         bpy.context.view_layer.update()
         heel.bijwerken(bpy.context, "f")
         kreeg = [json.loads(o["cj_gewrichten"])[0]["graden"] for o in (been, jas)] + [been["cj_bereik_graden"]]
         check(max(kreeg) == min(kreeg) and abs(kreeg[0] - wil) < 4, f"muur op {muur} mm: {kreeg} graden (verwacht {wil:.0f})")
-        for o in (been, jas):
+        for o in (been, scheen, jas):
             bpy.data.objects.remove(o)
     print("[meer] KLAAR", len(FOUT), "FOUT", flush=True)
     sys.exit(1 if FOUT else 0)
