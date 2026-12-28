@@ -13,7 +13,7 @@ class TalkDelegate extends WatchUi.BehaviorDelegate {
 
     function onSelect() as Boolean {
         if (p.fase == Fase.THUIS) {
-            if (p.grens == null) { p.beginTest(); } else { menu(); }
+            if (p.grens == null) { eersteBlad(); p.beginTest(); } else { menu(); }
         } else if (p.fase == Fase.RUSTIG || p.fase == Fase.UITSLAG) {
             menu();
         } else {
@@ -21,6 +21,12 @@ class TalkDelegate extends WatchUi.BehaviorDelegate {
         }
         WatchUi.requestUpdate();
         return true;
+    }
+
+    // Een nieuwe uitslag opent altijd met het tempo, niet met de grafiek van de vorige keer.
+    hidden function eersteBlad() as Void {
+        var v = WatchUi.getCurrentView()[0];
+        if (v instanceof TalkView) { v.grafiek = false; }
     }
 
     function onMenu() as Boolean {

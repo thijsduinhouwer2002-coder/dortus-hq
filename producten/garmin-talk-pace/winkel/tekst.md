@@ -39,7 +39,7 @@ GOOD TO KNOW, HONESTLY
 • The app is in English.
 
 PRIVATE
-• The microphone is only on from "Breathe in" until you stop talking. The sound is measured on the watch and thrown away. It is never saved and never sent.
+• The microphone is only on from "Breathe in" until you stop talking (40 seconds at most). The sound is measured on the watch and thrown away. It is never saved and never sent.
 • Your result stays on your watch. A run you save goes to Garmin Connect, under Garmin's privacy policy.
 • Free. No account, no ads, no phone app. Privacy notice: https://dortus.com/talk-pace/privacy.html
 

@@ -27,6 +27,7 @@ class TalkView extends WatchUi.View {
 
     function onShow() as Void {
         verborgen = false;
+        p.hervat();
         if (klok != null) { return; }
         var k = new Timer.Timer();
         k.start(method(:opTik), 100, true);
@@ -36,6 +37,8 @@ class TalkView extends WatchUi.View {
     function onHide() as Void {
         // De klok loopt door, zodat de bewaking van je hartslag niet stopt als het menu open staat.
         verborgen = true;
+        // Gaat ons scherm weg, dan gaat de microfoon uit, ook als dat niet door ons menu komt.
+        p.pauzeer();
     }
 
     function opTik() as Void {

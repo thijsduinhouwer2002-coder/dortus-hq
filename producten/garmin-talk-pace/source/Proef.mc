@@ -281,6 +281,7 @@ class Proef {
     }
 
     function rondAf() as Void {
+        mic.stop();
         uitslag = Grens.bepaal(punten);
         var u = uitslag;
         if (u != null) {
