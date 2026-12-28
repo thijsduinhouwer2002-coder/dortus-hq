@@ -1,5 +1,7 @@
 # Lijst voor Thijs
 
+> **Vervallen sinds 28 dec 2026. Hieronder is geschiedenis, geen opdracht. Wat nu geldt staat in [CLAUDE.md](../CLAUDE.md). Wat op Thijs wacht, staat op het dashboard.**
+
 **Regel (17 nov, Thijs): nooit meer dan 5 punten.** Alleen wat echt alleen Thijs kan: geld uitgeven, inloggen met wachtwoord, eigen gegevens, voorwaarden accepteren, Reddit. Al het andere doet de hoofdchat zelf, of probeert het eerst zelf. Agents zetten niets meer direct hier: ze melden het in `berichten/hoofdchat.md`, de hoofdchat kiest. De oude lijst staat in `organisatie/archief/lijst-thijs-archief-2026-11-17.md`.
 
 ## Nu (max 5), bijgewerkt 3 dec 01:10 door de hoofdchat

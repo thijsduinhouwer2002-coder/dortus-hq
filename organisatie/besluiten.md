@@ -117,3 +117,4 @@
 - 22 dec 14:59 · **Oude winkelbeelden weg (Thijs):** "Ja" op "mogen de 74 oude winkelbeelden weg zodra de nieuwe klaar en goedgekeurd zijn?". Alleen de 74 uit `rollen-2112/winkelset-weg-lijst.md` (uitzonderingen en data staan daar).
 - 24 dec 17:46 NL Thijs op "mag 0.1.15 op 29 dec uit?": "je hebt overal toestemming voor hé". Geen geld uitgeven. (projectthread)
 - 26 dec 16:23 NL Thijs: "ja kan jij de leiding nemen over dortus? want dit gaat zo niet goed". Project Dortus leidt, niet meer Codex. Verdeling door Dortus: CLAUDE.md, Wie doet wat.
+- 28 dec 21:13 en 21:15 NL Thijs: "ik wil eventjes een veel betere structuur maken want ik wordt gek" en "ik zit nu met 5 chats tegelijk te praten". Invulling door Dortus: één chat, één dashboard, hooguit drie klussen tegelijk (CLAUDE.md, Zo werken we). Dit vervangt "minimaal 10 threads" van 24 dec.
