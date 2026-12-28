@@ -1,5 +1,7 @@
 # Winkelgaten vullen: Click Grip, Click Flex en Click Bind (ma 28 dec 2026)
 
+**Let op (28 dec 13:44, keuze Thijs):** de AI-zinnen in deze teksten zijn vervallen en van de pagina's gehaald. Niet meer overnemen.
+
 Opdracht Thijs 28 dec 12:19 NL: "laten we eerst zorgen dat onze huidige producten in elke winkel liggen waar kopers komen". Prijzen volgen de bestaande lijn: Click Bind is $14,99 en ¥1.500, dus Click Grip ($15) ¥1.500 en Click Flex ($9) ¥900.
 
 Gekeurd door een aparte keurder op 28 dec: A en B nee met samen 5 kleine moet-punten, alle letterlijk verwerkt. Hoofdbeelden staan al live op Gumroad en zijn op 26 dec door Thijs goedgekeurd (melding van 20k); geen blinde test gevonden.
