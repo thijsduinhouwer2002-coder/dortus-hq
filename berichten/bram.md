@@ -65,3 +65,38 @@ Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/sche
 ## 28 dec 2026 ±11:26 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van 538db11..9d03dc3: `platformen/blender/keuring/2026-12-28-auto-blender-gewrichten-9d03dc3.md`. Moet en kan: **Moet:** geen. **Kan, en eerst doen voor uitbrengen:** - Een groene e2e-run op 4.2, 5.2 en 5.3 met de nieuwe VRoid-ronde (A1). - Nog eens alle bestaande riggeluiden draaien (MakeHuman, Mixamo, Rigify) om te bevestigen dat een goede rig ongewijzigd blijft (A3). - Zet GEZIEN of GOK en de uitslag na de reparatie in de nieuwe regel van `architectuur.md` (B2). - Splits `rig.py` en `architectuur.md` op (B3). - Bekijk of de wrapper `RechteRig` overal waar een echt object nodig is, vervangen wordt door `echte_arm` (A4). Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 28 dec 2026 11:50 NL, van de week-test (automatisch): Click Joints tegen de volgende versies
+Run: https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/52266612871
+- ROOD: Click Joints / e2e (5.4.0-alpha), stap: Test zonder scherm (gewricht, speling, passing, gesloten, STL). Ter vergelijking, laatste push-run op main van blender-gewrichten-e2e.yml: success (run 52019468246, commit 08619536).
+- BEELD: 1 plaatje(s) sterk veranderd sinds de vorige geslaagde week-test (artefact beeldverschil-blender-gewrichten-5.2.6-stable, rood is anders; geen rode test, kijk of het zo bedoeld is):
+  3-kijkrichting-x.png: 1487 px (0.072%), x 509 tot 1383, y 657 tot 813
+- BEELD: 26 plaatje(s) sterk veranderd sinds de vorige geslaagde week-test (artefact beeldverschil-blender-gewrichten-5.3.0, rood is anders; geen rode test, kijk of het zo bedoeld is):
+  1-paneel-x.png: 42068 px (2.029%), x 1301 tot 1536, y 429 tot 808
+  10-winkel-paneel-x.png: 88183 px (4.253%), x 1636 tot 1889, y 348 tot 1008
+  15-figuur-paneel.png: 71292 px (27.188%), x 22 tot 247, y 348 tot 897
+  15-figuur-x.png: 72726 px (3.507%), x 814 tot 1531, y 429 tot 978
+  16-figuur-rig-paneel.png: 72669 px (27.713%), x 17 tot 252, y 348 tot 896
+  16-figuur-rig-x.png: 93101 px (4.490%), x 568 tot 1882, y 183 tot 977
+  16a-rig-boven-paneel.png: 44363 px (16.918%), x 22 tot 247, y 576 tot 897
+  16a-rig-boven-x.png: 44363 px (2.139%), x 1306 tot 1531, y 657 tot 978
+- BEELD: 26 plaatje(s) sterk veranderd sinds de vorige geslaagde week-test (artefact beeldverschil-blender-gewrichten-5.3.1-stable, rood is anders; geen rode test, kijk of het zo bedoeld is):
+  1-paneel-x.png: 42068 px (2.029%), x 1301 tot 1536, y 429 tot 808
+  10-winkel-paneel-x.png: 88183 px (4.253%), x 1636 tot 1889, y 348 tot 1008
+  15-figuur-paneel.png: 71292 px (27.188%), x 22 tot 247, y 348 tot 897
+  15-figuur-x.png: 72725 px (3.507%), x 814 tot 1531, y 429 tot 978
+  16-figuur-rig-paneel.png: 72669 px (27.713%), x 17 tot 252, y 348 tot 896
+  16-figuur-rig-x.png: 93101 px (4.490%), x 568 tot 1882, y 183 tot 977
+  16a-rig-boven-paneel.png: 44363 px (16.918%), x 22 tot 247, y 576 tot 897
+  16a-rig-boven-x.png: 44363 px (2.139%), x 1306 tot 1531, y 657 tot 978
+- BEELD: 26 plaatje(s) sterk veranderd sinds de vorige geslaagde week-test (artefact beeldverschil-blender-gewrichten-5.4.0-alpha, rood is anders; geen rode test, kijk of het zo bedoeld is):
+  1-paneel-x.png: 42070 px (2.029%), x 1301 tot 1536, y 429 tot 808
+  10-winkel-paneel-x.png: 88181 px (4.253%), x 1636 tot 1889, y 348 tot 1008
+  15-figuur-paneel.png: 71284 px (27.185%), x 22 tot 247, y 348 tot 897
+  15-figuur-x.png: 72718 px (3.507%), x 814 tot 1531, y 429 tot 978
+  16-figuur-rig-paneel.png: 72662 px (27.711%), x 17 tot 252, y 348 tot 896
+  16-figuur-rig-x.png: 93095 px (4.490%), x 568 tot 1882, y 183 tot 977
+  16a-rig-boven-paneel.png: 44357 px (16.916%), x 22 tot 247, y 576 tot 897
+  16a-rig-boven-x.png: 44357 px (2.139%), x 1306 tot 1531, y 657 tot 978
+Geteste versies: Blender: 5.2.6-stable, 5.3.0, 5.3.1-stable, 5.4.0-alpha (vast bij een push: 4.2.23, 5.2.3, 5.3.0). JetBrains: IIU: nieuwste EAP van een grote versie 263.7307.44 is 66 dagen oud (licentie verlopen), overgeslagen; nieuwste EAP is 2026.3.2 build 263.9005.22; CL: nieuwste EAP van een grote versie 263.7307.35 is 66 dagen oud (licentie verlopen), overgeslagen; nieuwste EAP is 2026.3 build 263.7307.35; Plugin Verifier ook tegen IU:2026.3.2,CL:2026.3.2.1,IU/263.9005.22. Obsidian: nieuwste app met de oudste en de nieuwste installer.
+Rood in de week-test blokkeert niets. Kijk of het aan de nieuwe versie ligt (dan aanpassen voor die uitkomt) of aan de test.
