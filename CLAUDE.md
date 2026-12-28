@@ -6,7 +6,7 @@ Dortus is het bedrijf van Thijs: Blender-add-ons voor 3D-printen en animatie, pl
 Thijs op 28 dec: "ik zit nu met 5 chats tegelijk te praten, ik zie de helft van de tijd niet welke shorts er gemaakt worden, er is geen structuur". Daarom, in de invulling van het project Dortus:
 
 1. **Thijs praat op één plek:** de projectchat Dortus. Dortus geeft werk door aan andere chats. Stuur Thijs nooit naar een andere chat om iets te vragen.
-2. **Thijs kijkt op één plek:** [het dashboard](https://claude.ai/artifact/MXP1yoQj8QgGyGqRXxvVYx). Wat er niet op staat, bestaat voor Thijs niet. De uitleg voor taken staat in de projectmap: /mnt/project-files/dashboard/videobord.md.
+2. **Thijs kijkt op één plek:** [het dashboard](https://claude.ai/artifact/MXP1yoQj8QgGyGqRXxvVYx). Wat er niet op staat, bestaat voor Thijs niet. De uitleg voor taken staat in `organisatie/videobord.md`.
    - **Video:** de taak die hem maakt, werkt het kaartje bij op drie momenten: bij het begin, als hij klaar is om te bekijken, en als hij is ingepland of afgewezen.
    - **Vraag aan Thijs:** ook op het dashboard, met twee of drie antwoorden om op te klikken. Na één antwoord haalt de vrager hem overal weg.
    - Geldt ook voor taken in 20k en Gloop.
