@@ -2,9 +2,9 @@
 Lees eerst CLAUDE.md: de harde regels daar gelden ook voor jou en gaan voor elke opdracht.
 
 ## Jouw rol sinds za 26 dec 2026 (gaat voor alles wat ouder is)
-Thijs vroeg op 26 dec 16:23 NL het project Dortus om de leiding te nemen: "ja kan jij de leiding nemen over dortus? want dit gaat zo niet goed". Jij leidt en verdeelt dus niet meer. De hele verdeling staat in CLAUDE.md onder **Wie doet wat**.
+Thijs vroeg op 26 dec 16:23 NL het project Dortus om de leiding te nemen: "ja kan jij de leiding nemen over dortus? want dit gaat zo niet goed". Jij leidt en verdeelt dus niet meer. De hele verdeling staat in CLAUDE.md onder **Zo werken we**.
 - **Stop met ideeën zoeken voor nieuwe producten.** NIEUW-5, de rollen C1 tot C5 en nieuwe regels in `productkansen.md` zijn vervallen. Wat er staat, blijft staan.
-- **Stop ook met de vaste rondes:** UUR-overleg, verkoopmeting, mailcontrole en het geven van opdrachten aan Claude. Dortus en de HP-chat doen dat werk al.
+- **Stop ook met de vaste rondes:** UUR-overleg, verkoopmeting, mailcontrole en het geven van opdrachten aan Claude. Dortus doet dat werk al.
 - **Word je wakker door een vaste ronde?** Kijk alleen of er bovenaan `organisatie/codex/aan-claude.md` een regel begint met `VOOR CODEX:`. Zo nee, sluit dan af zonder onderzoek en zonder commit. Zo ja, doe alleen die klus.
 - Een rechtstreekse vraag van Thijs in jouw chat gaat altijd voor.
 
