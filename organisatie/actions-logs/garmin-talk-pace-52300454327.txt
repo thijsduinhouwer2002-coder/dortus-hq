@@ -1,0 +1,107 @@
+# gemaakt: 2026-12-28T13:08:07Z
+# workflow: Garmin Talk Pace (Connect IQ simulator) (.github/workflows/garmin-talk-pace.yml)
+# run: 52300454327 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/52300454327
+# commit: dfb4eced tak claude/garmin-talk-pace gestart door push
+# mislukte stappen: tests (fenix8solar47mm): Run docker run --rm --entrypoint bash -v "$PWD/$APP:/app" -w /app "$IMAGE" bouw/tests.sh fenix8solar47mm; tests (fenix847mm): Run docker run --rm --entrypoint bash -v "$PWD/$APP:/app" -w /app "$IMAGE" bouw/tests.sh fenix847mm
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== tests (fenix8solar47mm) / Run docker run --rm --entrypoint bash -v "$PWD/$APP:/app" -w /app "$IMAGE" bouw/tests.sh fenix8solar47mm (laatste 48 van 48 regels) =====
+##[group]Run docker run --rm --entrypoint bash -v "$PWD/$APP:/app" -w /app "$IMAGE" bouw/tests.sh fenix8solar47mm
+docker run --rm --entrypoint bash -v "$PWD/$APP:/app" -w /app "$IMAGE" bouw/tests.sh fenix8solar47mm
+shell: /usr/bin/bash -e {0}
+env:
+  IMAGE: ghcr.io/matco/connectiq-tester:latest
+  APP: producten/garmin-talk-pace
+##[endgroup]
+BUILD SUCCESSFUL
+------------------------------------------------------------------------------
+Executing test hoortEenAdem...
+DEBUG (13:04): adem: [1.000000, 4.080000, 1.000000]
+PASS
+------------------------------------------------------------------------------
+Executing test hijgenTeltNiet...
+DEBUG (13:04): hijgen: [1.000000, 3.040000, 1.000000]
+PASS
+------------------------------------------------------------------------------
+Executing test alleenRuisIsNiets...
+PASS
+------------------------------------------------------------------------------
+Executing test grensOpEenLijn...
+DEBUG (13:04): grens: [146.666672, 4.000000, -0.900000, 179.000000]
+PASS
+------------------------------------------------------------------------------
+Executing test grensNegeertUitschieter...
+DEBUG (13:04): grens met uitschieter: [146.666672, 4.000000, -0.900000, 179.000000]
+PASS
+------------------------------------------------------------------------------
+Executing test grensZwijgtZonderSpreiding...
+PASS
+------------------------------------------------------------------------------
+Executing test testLooptTotUitslag...
+PASS
+------------------------------------------------------------------------------
+Executing test tempoHoortBijDeGrens...
+DEBUG (13:04): tempo: 2.700000
+PASS
+------------------------------------------------------------------------------
+Executing test geenTempoZonderAfstand...
+PASS
+------------------------------------------------------------------------------
+Executing test grensSchuiftKleinBeetje...
+DEBUG (13:04): schuif: 149.750000 en 148.000000
+PASS
+------------------------------------------------------------------------------
+Executing test geenHartslagTeltNiet...
+bouw/tests.sh: line 4:    13 Segmentation fault      (core dumped) simulator > /tmp/sim.log 2>&1
+##[error]Process completed with exit code 1.
+
+===== tests (fenix847mm) / Run docker run --rm --entrypoint bash -v "$PWD/$APP:/app" -w /app "$IMAGE" bouw/tests.sh fenix847mm (laatste 48 van 48 regels) =====
+##[group]Run docker run --rm --entrypoint bash -v "$PWD/$APP:/app" -w /app "$IMAGE" bouw/tests.sh fenix847mm
+docker run --rm --entrypoint bash -v "$PWD/$APP:/app" -w /app "$IMAGE" bouw/tests.sh fenix847mm
+shell: /usr/bin/bash -e {0}
+env:
+  IMAGE: ghcr.io/matco/connectiq-tester:latest
+  APP: producten/garmin-talk-pace
+##[endgroup]
+BUILD SUCCESSFUL
+------------------------------------------------------------------------------
+Executing test hoortEenAdem...
+DEBUG (13:03): adem: [1.000000, 4.080000, 1.000000]
+PASS
+------------------------------------------------------------------------------
+Executing test hijgenTeltNiet...
+DEBUG (13:03): hijgen: [1.000000, 3.040000, 1.000000]
+PASS
+------------------------------------------------------------------------------
+Executing test alleenRuisIsNiets...
+PASS
+------------------------------------------------------------------------------
+Executing test grensOpEenLijn...
+DEBUG (13:03): grens: [146.666672, 4.000000, -0.900000, 179.000000]
+PASS
+------------------------------------------------------------------------------
+Executing test grensNegeertUitschieter...
+DEBUG (13:03): grens met uitschieter: [146.666672, 4.000000, -0.900000, 179.000000]
+PASS
+------------------------------------------------------------------------------
+Executing test grensZwijgtZonderSpreiding...
+PASS
+------------------------------------------------------------------------------
+Executing test testLooptTotUitslag...
+PASS
+------------------------------------------------------------------------------
+Executing test tempoHoortBijDeGrens...
+DEBUG (13:03): tempo: 2.700000
+PASS
+------------------------------------------------------------------------------
+Executing test geenTempoZonderAfstand...
+PASS
+------------------------------------------------------------------------------
+Executing test grensSchuiftKleinBeetje...
+DEBUG (13:03): schuif: 149.750000 en 148.000000
+PASS
+------------------------------------------------------------------------------
+Executing test geenHartslagTeltNiet...
+bouw/tests.sh: line 4:    14 Segmentation fault      (core dumped) simulator > /tmp/sim.log 2>&1
+##[error]Process completed with exit code 1.
