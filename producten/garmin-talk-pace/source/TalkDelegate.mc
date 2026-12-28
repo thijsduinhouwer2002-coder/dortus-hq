@@ -56,7 +56,7 @@ class TalkDelegate extends WatchUi.BehaviorDelegate {
         var f = p.fase;
         if (f == Fase.THUIS) {
             if (p.grens != null) { m.addItem(new WatchUi.MenuItem("Easy run", "stay under " + p.grens, :rustig, null)); }
-            m.addItem(new WatchUi.MenuItem("Find my easy pace", "about 20 min", :test, null));
+            m.addItem(new WatchUi.MenuItem(p.grens == null ? "Find my easy pace" : "New test", "about 20 min", :test, null));
             m.addItem(new WatchUi.MenuItem("Color", Stijl.NAMEN[Stijl.kleur], :kleur, null));
         } else {
             if (f != Fase.UITSLAG) { m.addItem(new WatchUi.MenuItem("Resume", null, :verder, null)); }

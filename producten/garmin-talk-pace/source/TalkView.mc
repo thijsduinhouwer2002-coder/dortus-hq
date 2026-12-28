@@ -67,11 +67,13 @@ class TalkView extends WatchUi.View {
                 Stijl.ring(dc, 0.0);
                 Stijl.regel(dc, Stijl.groot, 0.29, "Run easy.", wit);
                 Stijl.regel(dc, Stijl.groot, 0.44, "For real.", acc);
-                Stijl.regel(dc, Stijl.klein, 0.59, "find the pace where", Stijl.GRIJS);
-                Stijl.regel(dc, Stijl.klein, 0.67, "you can still talk", Stijl.GRIJS);
+                Stijl.regel(dc, Stijl.klein, 0.59, "one test run first,", Stijl.GRIJS);
+                Stijl.regel(dc, Stijl.klein, 0.67, "then it guides you", Stijl.GRIJS);
                 Stijl.regel(dc, Stijl.midden, 0.82, knopnaam, acc);
             } else {
+                // De test is al gedaan: hier begint een gewone loop.
                 tekenPace(dc);
+                Stijl.regel(dc, Stijl.klein, 0.84, knopnaam + " = run", Stijl.GRIJS);
             }
         } else if (f == Fase.STA) {
             Stijl.ring(dc, 0.0);
@@ -253,7 +255,7 @@ class TalkView extends WatchUi.View {
         Stijl.regel(dc, Stijl.klein, 0.22, "your talking pace", Stijl.GRIJS);
         Stijl.regel(dc, Stijl.reus, 0.44, tempoTekst(v), Graphics.COLOR_WHITE);
         Stijl.regel(dc, Stijl.klein, 0.62, perAfstand() > 1000 ? "min per mile" : "min per km", Stijl.GRIJS);
-        Stijl.hartregel(dc, 0.77, "under " + g, Stijl.accent());
+        Stijl.hartregel(dc, p.fase == Fase.THUIS ? 0.73 : 0.77, "under " + g, Stijl.accent());
     }
 
     // Rustig lopen: in een blik goed of te hard. Te hard draait de kleuren om, dat zie je ook in beweging.
