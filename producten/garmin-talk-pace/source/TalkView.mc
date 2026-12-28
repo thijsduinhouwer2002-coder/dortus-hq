@@ -225,11 +225,16 @@ class TalkView extends WatchUi.View {
 
     // Snelheid in m/s als tempo per kilometer of mijl, op 5 seconden afgerond: preciezer weten we het niet.
     static function tempoTekst(v as Float) as String {
-        var s = (Math.round(perAfstand() / v / 5) * 5).toNumber();
+        return minuten(perAfstand() / v);
+    }
+
+    static function minuten(sec as Float) as String {
+        var s = (Math.round(sec / 5) * 5).toNumber();
         return (s / 60) + ":" + (s % 60).format("%02d");
     }
 
     static function perAfstand() as Float {
+        if (Bouw.DEMO) { return 1000.0; }
         return System.getDeviceSettings().paceUnits == System.UNIT_STATUTE ? 1609.34 : 1000.0;
     }
 

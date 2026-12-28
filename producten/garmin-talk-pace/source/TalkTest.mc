@@ -94,7 +94,7 @@ function tempoHoortBijDeGrens(logger as Test.Logger) as Boolean {
     var p = [[120.0, 71.0, 2.2], [130.0, 62.0, 2.4], [140.0, 53.0, 2.6], [150.0, 44.0, 2.8]] as Array<Array<Float> >;
     var v = Grens.tempo(p, 145.0);
     logger.debug("tempo: " + v);
-    return v != null && (v - 2.7).abs() < 0.01 && TalkView.tempoTekst(1000.0 / 372).equals("6:10");
+    return v != null && (v - 2.7).abs() < 0.01 && TalkView.minuten(372.0).equals("6:10") && TalkView.minuten(299.0).equals("5:00");
 }
 
 (:test)
