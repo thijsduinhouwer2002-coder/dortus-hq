@@ -41,7 +41,13 @@ GOOD TO KNOW, HONESTLY
 PRIVATE
 • The microphone is only on from "Breathe in" until you stop talking (40 seconds at most). The sound is measured on the watch and thrown away. It is never saved and never sent.
 • Your result stays on your watch. A run you save goes to Garmin Connect, under Garmin's privacy policy.
-• Free. No account, no ads, no phone app. Privacy notice: https://dortus.com/talk-pace/privacy.html
+• No account, no ads, no phone app. Privacy notice: https://dortus.com/talk-pace/privacy.html
+
+PRICE AND REFUNDS
+• Please know before you buy: this first version was tested in Garmin's simulator, not yet on a real watch.
+• This is a paid app. You pay once, through the Garmin Connect IQ Store. No subscription, nothing extra to unlock.
+• Changed your mind, or it does not work well on your watch? Garmin handles returns and has a 48-hour return window for app purchases. Do your test run right away, so you know in time.
+• After 48 hours we do not offer refunds. We do help: mail us and we will try to fix the problem. Your legal rights stay the same.
 
 WATCHES
 Needs a Garmin watch with a microphone that apps can use: fēnix 8 and fēnix 9 (also Pro and Solar), Forerunner 570 and 970, Venu 4, Venu X1, MARQ (Gen 3) and D2 Mach 2. Your watch needs recent software; the store shows if yours works.
@@ -68,6 +74,7 @@ First version.
 | App-versie | 1.0.1 |
 | Bèta-app | uit |
 | Categorie | hardlopen of fitness, wat het dichtst in de buurt staat |
-| Betaald | nee, tenzij Thijs anders kiest |
+| Betaald (monetized) | Yes, through Garmin CIQ merchant account |
+| Prijs | $3.00 (in Duitsland is dat €3,49, zie de prijslijst van Garmin) |
 | Support | thijs@dortus.com |
 | Privacy | https://dortus.com/talk-pace/privacy.html |
