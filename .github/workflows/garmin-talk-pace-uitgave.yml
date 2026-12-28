@@ -1,0 +1,53 @@
+name: Garmin Talk Pace (winkelbestand)
+
+# Bouwt en ondertekent TalkPace.iq voor de Connect IQ-winkel. Start als versie.txt verandert.
+# De image van een derde krijgt de sleutel alleen te lezen en heeft geen netwerk, dus hij kan hem niet versturen.
+on:
+  push:
+    branches: ["claude/garmin-talk-pace*"]
+    paths: ["producten/garmin-talk-pace/versie.txt"]
+permissions:
+  contents: read
+env:
+  IMAGE: ghcr.io/matco/connectiq-tester:latest
+  APP: producten/garmin-talk-pace
+jobs:
+  bouwen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: docker pull -q "$IMAGE"
+      - name: Bouwen en ondertekenen
+        env:
+          SLEUTEL: ${{ secrets.GARMIN_DEV_KEY }}
+        run: |
+          test -n "$SLEUTEL" || { echo "GARMIN_DEV_KEY ontbreekt"; exit 1; }
+          V=$(cat "$APP/versie.txt")
+          grep -q "version=\"$V\" type=" "$APP/manifest.xml" || { echo "versie in manifest is niet $V"; exit 1; }
+          grep -q 'const DEMO = false;' "$APP/source/Bouw.mc" && grep -q 'const LUISTERPROEF = false;' "$APP/source/Bouw.mc" || { echo "proefstand staat aan"; exit 1; }
+          mkdir -p sleutel uit && printf %s "$SLEUTEL" | base64 -d > sleutel/k.der
+          docker run --rm --network none --entrypoint bash -v "$PWD/$APP:/app:ro" -v "$PWD/sleutel:/sleutel:ro" -v "$PWD/uit:/uit" "$IMAGE" -c '
+            cp -r /app /tmp/a && cd /tmp/a && monkeyc -e -r -w -l 2 -f monkey.jungle -y /sleutel/k.der -o /uit/TalkPace.iq'
+          rm -rf sleutel
+          cd uit && sudo chown -R "$USER" . && ls -la && sha256sum TalkPace.iq | tee TalkPace.iq.sha256
+          unzip -l TalkPace.iq | grep -c '\.prg' | sed 's/^/horloge-bestanden: /'
+      - uses: actions/upload-artifact@v4
+        with: { name: TalkPace, path: "uit/TalkPace.iq*", if-no-files-found: error }
+  release:
+    needs: bouwen
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: TalkPace, path: uit }
+      - name: Als release klaarzetten
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(cat "$APP/versie.txt")
+          gh release create "talk-pace-v$V" uit/TalkPace.iq uit/TalkPace.iq.sha256 --target "$GITHUB_SHA" --prerelease --latest=false \
+            --title "Talk Pace $V" --notes "Store file for the Garmin Connect IQ Store. Tested in the Garmin simulator, not yet on a real watch."
