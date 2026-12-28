@@ -9,6 +9,7 @@ Thijs op 28 dec: "ik zit nu met 5 chats tegelijk te praten, ik zie de helft van 
 2. **Thijs kijkt op één plek:** [het dashboard](https://claude.ai/artifact/MXP1yoQj8QgGyGqRXxvVYx). Wat er niet op staat, bestaat voor Thijs niet. De uitleg voor taken staat in `organisatie/videobord.md`.
    - **Video:** de taak die hem maakt, werkt het kaartje bij op drie momenten: bij het begin, als hij klaar is om te bekijken, en als hij is ingepland of afgewezen.
    - **Vraag aan Thijs:** ook op het dashboard, met twee of drie antwoorden om op te klikken. Na één antwoord haalt de vrager hem overal weg.
+   - **Je chat:** elke taak schrijft zijn eigen regel in de lijst links: bij het begin, als hij op Thijs wacht, en als hij klaar is. Zo doe je dat: `organisatie/videobord.md`, kop "Je chat in de lijst links".
    - Geldt ook voor taken in 20k en Gloop.
 3. **Hooguit drie klussen tegelijk**, over alle chats samen. Een klus telt mee tot hij klaar of gestopt is, ook als hij op Thijs wacht. Is het vol, dan komt nieuw werk op de wachtlijst. Alleen een kapot product of een klant met een probleem mag voor.
 4. **Klaar is dicht.** Een taak sluit zichzelf als het resultaat er is. Een meting voor later is een geplande herinnering, geen open taak.
