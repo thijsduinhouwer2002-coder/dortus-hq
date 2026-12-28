@@ -35,3 +35,10 @@ Een echt horloge, een echte loper, wind in de microfoon van het horloge, hoeveel
 
 ## Draaien
 De bouwstraat `.github/workflows/garmin-talk-pace.yml` doet tests, alle horloges bouwen, de microfoonproef en schermbeelden (tak `schermen`). Letters en icoon: `python3 hulp/maak_fonts.py`.
+
+## Bijgewerkt 28 dec 2026
+- Kern van de app is **jouw talking pace**: het tempo en de hartslag waarbij je net nog kunt praten, per persoon gemeten. Tempo klopt alleen op vlakke weg met gps (GOK, niet op een echt horloge getest), daarom waarschuwt de app op hartslag.
+- Je zegt steeds "This is my easy pace" op een adem. Oordeel: True, Almost, Not true. Het onderzoek gebruikte tellen; dat deze zin hetzelfde werkt is een GOK.
+- Een losse talk check schuift de hartslaggrens hooguit 2 slagen. Een nieuwe test vervangt de uitslag.
+- Testronde: de opdracht ("Run a bit faster") staat groot, de hartslag klein.
+- Gewone loop: Easy, A bit high, en na 15 seconden te hoog een vol gekleurd scherm met Slow down.

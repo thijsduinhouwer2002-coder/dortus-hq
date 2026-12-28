@@ -98,10 +98,11 @@ class TalkView extends WatchUi.View {
         } else if (f == Fase.LOOP) {
             var d = p.inFase().toFloat() / p.rondeDuur();
             Stijl.ring(dc, d);
-            Stijl.regel(dc, Stijl.klein, 0.22, "round " + p.ronde, Stijl.GRIJS);
-            Stijl.regel(dc, Stijl.reus, 0.46, hartTekst(), wit);
-            Stijl.hartregel(dc, 0.67, "bpm", acc);
-            Stijl.regel(dc, Stijl.klein, 0.79, p.ronde == 1 ? "very easy" : "a bit faster", Stijl.GRIJS);
+            // De opdracht groot: tijdens de test telt wat je moet doen, niet je hartslag.
+            Stijl.regel(dc, Stijl.klein, 0.20, "test round " + p.ronde, Stijl.GRIJS);
+            Stijl.regel(dc, Stijl.groot, 0.38, "Run", wit);
+            Stijl.regel(dc, Stijl.groot, 0.53, p.ronde == 1 ? "very easy" : "a bit faster", wit);
+            Stijl.hartregel(dc, 0.74, hartTekst(), acc);
         } else if (f == Fase.UITSLAG) {
             if (p.uitslag == null) {
                 Stijl.ring(dc, 0.0);
