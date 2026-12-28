@@ -1370,6 +1370,14 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 # Eerst met de hele bolnaad buiten de romp (vol bereik); is het daar te dicht bij de knie, dan de
                 # oude plek (bereik kleiner, eerlijk in de lijst door de beweegproef).
                 kandidaten = kogel_schuif(context, doel, m, lengte)
+                if sleutel == "SHOULDER":
+                    # 28 dec (VRoid via de VRM Add-on, 300 mm): daar loopt het bot tot aan de elleboog. De zoektocht
+                    # mat dan een langer stuk van de arm en schoof de kogel 7,5 tot 12,8 mm het lid in, te
+                    # dicht bij de elleboog. Met de korte botten van de glTF-import was het 4 mm en paste hij. Daarom
+                    # na een weigering ook de plekken van een half zo lang bot.
+                    al = [mm for _k, mm in kandidaten]
+                    kandidaten = kandidaten + [(k, mm) for k, mm in kogel_schuif(context, doel, m, lengte / 2)
+                                               if all(abs(mm - x) > 0.2 for x in al)]
                 # 8 dec (VRChat-FBX, elk bot omhoog): wijkt de lidas een beetje af van de lijn naar het kind, dan
                 # daarna dezelfde plekken met de lidas precies naar het kind. Komt alleen aan de beurt na een
                 # weigering, dus een rig waar het al lukte merkt niets.

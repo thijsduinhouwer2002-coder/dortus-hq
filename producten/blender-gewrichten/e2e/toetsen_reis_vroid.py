@@ -36,6 +36,7 @@ FOUT = []
 MATEN = (("Body 300 mm", "Body", 0.300), ("hele figuur 300 mm", "alles", 0.300), ("Body 280 mm", "Body", 0.280))
 # 28 dec (Pro 1.2.33): ook met Bone Dir op de standaard van Blender (elk bot recht omhoog); gaf 4 van de 9 gewrichten.
 STANDAARD = ("Body 300 mm, Bone Dir standaard", "Body", 0.300)
+LANG = ("Body 300 mm, lange armbotten", "Body", 0.300)
 
 
 def log(t):
@@ -70,7 +71,20 @@ def hoogte(objs):
     return max(zs) - min(zs)
 
 
-def een_maat(glb, label, wat, doel, richting="TEMPERANCE"):
+def armen_lang(arm):
+    """De bovenarmbotten tot aan de elleboog, zoals de VRM Add-on ze neerzet (glTF maakt ze half zo lang)."""
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode="EDIT")
+    n = 0
+    for b in arm.data.edit_bones:
+        if b.name.endswith("_UpperArm"):
+            b.tail = next(k for k in b.children if k.name.endswith("_LowerArm")).head
+            n += 1
+    bpy.ops.object.mode_set(mode="OBJECT")
+    check(n == 2, f"twee bovenarmbotten verlengd ({n})")
+
+
+def een_maat(glb, label, wat, doel, richting="TEMPERANCE", lang=False):
     leeg()
     bpy.ops.import_scene.gltf(filepath=glb, bone_heuristic=richting)
     sc = bpy.context.scene
@@ -81,6 +95,8 @@ def een_maat(glb, label, wat, doel, richting="TEMPERANCE"):
     arm.select_set(True)
     bpy.context.view_layer.objects.active = arm
     bpy.context.view_layer.update()
+    if lang:
+        armen_lang(arm)
     f = doel / (body.dimensions.z if wat == "Body" else hoogte(sc.objects))
     bpy.ops.transform.resize(value=(f, f, f))  # S, typ het getal, Enter
     bpy.context.view_layer.update()
@@ -118,6 +134,10 @@ def een_maat(glb, label, wat, doel, richting="TEMPERANCE"):
     # gewrichten, "the cut gave no watertight parts ... use a newer Blender" (GEZIEN 11 dec): daar alleen in het log.
     streng = bpy.app.version >= (4, 5, 0)
     zacht = check if streng else (lambda ok, t: log(("OK   " if ok else "NIET ") + t + " (alleen log, Blender < 4.5)"))
+    if lang:  # 28 dec (Pro 1.2.33): schouders vielen weg, de kogel schoof tot tegen de elleboog
+        namen = {x.get("naam") for x in alle}
+        zacht({"Left shoulder", "Right shoulder"} <= namen, f"{label}: beide schouders geplaatst ({sorted(namen)})")
+        return
     zacht(nek is not None and not over, f"(a) {label}: de nek is geplaatst en niets is overgeslagen")
     zacht(len(alle) >= 9, f"(a) {label}: minstens 9 gewrichten ({len(alle)})")
 
@@ -132,6 +152,7 @@ def main():
     for label, wat, doel in MATEN:
         een_maat(glb, label, wat, doel)
     een_maat(glb, *STANDAARD, richting="BLENDER")
+    een_maat(glb, *LANG, lang=True)
     if len(argv) > 2:
         bpy.ops.wm.save_as_mainfile(filepath=argv[2])
     log(f"KLAAR {len(FOUT)} FOUT")
