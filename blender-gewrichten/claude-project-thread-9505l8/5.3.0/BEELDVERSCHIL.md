@@ -1,14 +1,16 @@
 ## Beeldvergelijking Click Joints, Blender 5.3.0 (claude-project-thread-9505l8)
-GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
+GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
 Referentie: referentie uit run 51982614124, commit 4199b25740b6d4d922e0bbdbeccaec5e30043b51, commitdatum 1798306092, 2026-12-26T18:37:39Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
 | 1-paneel-x.png | gelijk | |
 | 10-winkel-paneel-x.png | gelijk | |
+| 11-scharnier-x.png | gelijk | |
+| 12-scharnier-rood-x.png | gelijk | |
 | 13-pro-knie-schoon-x.png | gelijk | |
 | 13-pro-knie-x.png | gelijk | |
-| 13d-pro-knie-dicht-x.png | 5 px (0.000%), ruis | |
+| 13d-pro-knie-dicht-x.png | 86 px (0.004%), ruis | |
 | 14-pro-knie-rood-x.png | 13 px (0.001%), ruis | |
 | 14b-pro-knie-rood-los-x.png | gelijk | |
 | 15-figuur-paneel.png | gelijk | |
@@ -22,7 +24,7 @@ Referentie: referentie uit run 51982614124, commit 4199b25740b6d4d922e0bbdbeccae
 | 19-mens-paneel.png | gelijk | |
 | 19-mens-x.png | gelijk | |
 | 2-gewricht-x.png | gelijk | |
-| 20-testkaart.png | gelijk | |
+| 20-testkaart.png | 1 px (0.000%), ruis | |
 | 20d-testkaart-getal.png | gelijk | |
 | 20h-testkaart-scharnier.png | gelijk | |
 | 3-kijkrichting-x.png | gelijk | |
@@ -31,7 +33,7 @@ Referentie: referentie uit run 51982614124, commit 4199b25740b6d4d922e0bbdbeccae
 | 30a-delen-voor-paneel.png | gelijk | |
 | 30a-delen-voor-x.png | gelijk | |
 | 4-material-preview-x.png | gelijk | |
-| 5-waaier-x.png | 21 px (0.001%), ruis | |
+| 5-waaier-x.png | 37 px (0.002%), ruis | |
 | 6-rood-x.png | gelijk | |
 | 7-plat-x.png | 130 px (0.006%), ruis | |
 | 8-winkel-x.png | 59 px (0.003%), ruis | |
@@ -43,5 +45,3 @@ Referentie: referentie uit run 51982614124, commit 4199b25740b6d4d922e0bbdbeccae
 | p13-d-x.png | 57 px (0.003%), ruis | |
 | p13-e-x.png | gelijk | |
 | p14b-e-x.png | gelijk | |
-| 11-scharnier-x.png | verdwenen (wel in de referentie) | |
-| 12-scharnier-rood-x.png | verdwenen (wel in de referentie) | |
