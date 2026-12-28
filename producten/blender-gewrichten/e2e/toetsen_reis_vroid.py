@@ -34,6 +34,8 @@ import bpy
 FOUT = []
 # (naam, wat op maat gaat, hoogte in m): "Body" schaalt het lijf, "alles" alle meshes samen (met het haar).
 MATEN = (("Body 300 mm", "Body", 0.300), ("hele figuur 300 mm", "alles", 0.300), ("Body 280 mm", "Body", 0.280))
+# 28 dec (Pro 1.2.33): ook met Bone Dir op de standaard van Blender (elk bot recht omhoog); gaf 4 van de 9 gewrichten.
+STANDAARD = ("Body 300 mm, Bone Dir standaard", "Body", 0.300)
 
 
 def log(t):
@@ -68,9 +70,9 @@ def hoogte(objs):
     return max(zs) - min(zs)
 
 
-def een_maat(glb, label, wat, doel):
+def een_maat(glb, label, wat, doel, richting="TEMPERANCE"):
     leeg()
-    bpy.ops.import_scene.gltf(filepath=glb, bone_heuristic="TEMPERANCE")
+    bpy.ops.import_scene.gltf(filepath=glb, bone_heuristic=richting)
     sc = bpy.context.scene
     arm = next(o for o in sc.objects if o.type == "ARMATURE")
     body = bpy.data.objects["Body"]
@@ -129,6 +131,7 @@ def main():
     shutil.copyfile(vrm, glb)
     for label, wat, doel in MATEN:
         een_maat(glb, label, wat, doel)
+    een_maat(glb, *STANDAARD, richting="BLENDER")
     if len(argv) > 2:
         bpy.ops.wm.save_as_mainfile(filepath=argv[2])
     log(f"KLAAR {len(FOUT)} FOUT")

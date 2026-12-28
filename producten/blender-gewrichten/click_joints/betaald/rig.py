@@ -1276,6 +1276,10 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 o.hide_set(True)
             mesh = kopie
             context.view_layer.update()
+        echte_arm = arm
+        if heeft_voeten(arm, lijst):  # 28 dec: botten die niet langs hun lid liggen (recht_bot.py)
+            from .recht_bot import recht
+            arm = recht(arm, lambda pb: grens_x(pb) is not None)
         # Daan #921 kan: de rok van AvatarSample_D viel zonder melding weg (717 snippers, naden.zonder_snippers). De
         # kopie komt uit Make watertight of uit de samenvoeging hierboven; beide houden het aantal bij.
         from . import dun  # R9 (12 dec): wat er met dunne kleding (rok, cape) gebeurde; mesh is na de sneden weg
@@ -1610,7 +1614,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 o["cj_rig_overgeslagen"] = "; ".join(overgeslagen)
                 benen_vast.onthoud(o, vaste_benen)
         if not vaste_benen:
-            benen_vast.klaar(context.scene, arm)
+            benen_vast.klaar(context.scene, echte_arm)
         if mesh_of_deel is not None:
             context.view_layer.objects.active = mesh_of_deel
         else:
