@@ -1454,13 +1454,14 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                             eerste = (melding, vangnet, geblokkeerd)
                             afstand.kk_uit[0] = True
                         sla_tot, voor_sprong, voor_extra = 0, None, None
+                        d_gewoon = None  # per ronde: alleen de maat van deze ronde telt voor de kleinere kogels
                         for i, (m, _mm) in enumerate(kandidaten):
                             if i < sla_tot:
                                 continue
                             if i == extra_vanaf:
                                 if kleiner > 0:
                                     break  # de extra plekken alleen met de gewone maat
-                                voor_extra = (melding, vangnet, geblokkeerd, inst.kogel_mm)
+                                voor_extra, d_gewoon = (melding, vangnet, geblokkeerd), inst.kogel_mm
                             # Run 19 (CI 2569d26, 4.2.23): na een mislukte snede kan de lijst van de view layer in 4.2 nog een
                             # leeg plekje (None) hebben voor een weggehaald object; dat liet de knop vastlopen.
                             for o in [o for o in context.view_layer.objects if o is not None]:
@@ -1553,7 +1554,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                             if ok or i == len(kandidaten) - 1 or not verder:
                                 break
                         if not ok and voor_extra is not None:
-                            melding, vangnet, geblokkeerd, d_gewoon = voor_extra
+                            melding, vangnet, geblokkeerd = voor_extra
                         if not ok and voor_sprong is not None:
                             melding, vangnet, geblokkeerd = voor_sprong
                     afstand.kk_uit[0] = False
