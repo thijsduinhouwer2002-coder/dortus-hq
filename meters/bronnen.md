@@ -1,6 +1,6 @@
 # Meting per bron en per knop (sinds 10 dec 2026)
 
-Gemeten 2026-12-28 10:40 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
+Gemeten 2026-12-28 21:28 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
 
 ## Hoe echt is dit bezoek?
 
@@ -179,7 +179,7 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | chatgpt.com | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | 0 |
 | digitalproduction.com | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | onbekend |
 | eigen-proef | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
-| extensions-gids | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 1 | 0 |
+| extensions-gids | andere bron (niet door ons gezet of ouder) | 4 | 0 | 0.00 | 3 | 0 |
 | gratis-hulp | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
 | itch-split-top | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | 0 |
 | joint-check-ja | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | 0 |
@@ -216,7 +216,7 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | koop-gumroad-pro | Koop Pro op Gumroad | ja | 11 | 0 |
 | koop-gumroad-studio | Koop Studio op Gumroad | ja | 1 | 0 |
 | koop-superhive-pro | Pro op Superhive | ja | 1 | 0 |
-| gratis-extensions | Gratis versie op Blender Extensions | ja | 9 | 0 |
+| gratis-extensions | Gratis versie op Blender Extensions | ja | 10 | 1 |
 | naar-extensions | Naar Blender Extensions | ja | 0 | 0 |
 | gratis-zip | Gratis zip downloaden | ja | 18 | 0 |
 | twijfel-gratis | Twijfelblok: naar de gratis versie (11 dec) | nee | 0 | 0 |
@@ -251,7 +251,7 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | naar-tools | Naar het overzicht van de tools | nee | 0 | 0 |
 | naar-tools-hinge-box | Naar tool hinge box | nee | 0 | 0 |
 | naar-tools-fit | Naar tool fit | nee | 0 | 0 |
-| naar-gratis | Naar de gratis Click Joints (alle pagina's samen) | nee | 9 | 0 |
+| naar-gratis | Naar de gratis Click Joints (alle pagina's samen) | nee | 10 | 1 |
 | naar-click-bind | Naar de Click Bind-pagina (alle pagina's samen) | nee | 0 | 0 |
 | naar-click-flex | Naar de Click Flex-pagina (voorpagina en Click Grip samen) | nee | 0 | 0 |
 | naar-click-grip | Naar de Click Grip-pagina (voorpagina en Click Flex samen) | nee | 0 | 0 |
@@ -286,6 +286,7 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | menu-pro | ander event | ? | 4 | 0 |
 | mirror-bestand-geladen | ander event | ? | 1 | 1 |
 | naar-avatar | ander event | ? | 1 | 0 |
+| naar-booth-gratis | ander event | ? | 1 | 1 |
 | naar-click-cuts | ander event | ? | 1 | 0 |
 | naar-gratis-hulp | ander event | ? | 1 | 0 |
 | naar-ja | ander event | ? | 2 | 0 |
@@ -505,12 +506,15 @@ Hoort bij de uitslag: op 24 dec kreeg de pagina bovenaan drie knoppen, zes nieuw
 | 2026-12-27 | madewithvrm | bezoek dortus.com | 1 |
 | 2026-12-27 | yt-lang-samoerai | bezoek dortus.com | 2 |
 | 2026-12-28 | cgdive-check | bezoek dortus.com | 1 |
-| 2026-12-28 | extensions-gids | bezoek dortus.com | 1 |
+| 2026-12-28 | extensions-gids | bezoek dortus.com | 3 |
 | 2026-12-28 | knop:fit-bestand-geladen | kliks | 1 |
+| 2026-12-28 | knop:gratis-extensions | kliks | 1 |
 | 2026-12-28 | knop:hingebox-klaar | kliks | 1 |
 | 2026-12-28 | knop:joint-klaar | kliks | 1 |
 | 2026-12-28 | knop:mazepuzzlebox-klaar | kliks | 1 |
 | 2026-12-28 | knop:mirror-bestand-geladen | kliks | 1 |
+| 2026-12-28 | knop:naar-booth-gratis | kliks | 1 |
+| 2026-12-28 | knop:naar-gratis | kliks | 1 |
 | 2026-12-28 | knop:pro-geprobeerd | kliks | 1 |
 | 2026-12-28 | knop:pro-kaart-getoond | kliks | 1 |
 | 2026-12-28 | knop:repair-bestand-geladen | kliks | 1 |

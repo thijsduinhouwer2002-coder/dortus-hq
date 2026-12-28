@@ -1,6 +1,6 @@
 # Scorebord Dortus
 
-Gemeten op 2026-12-28 om 09:36 UTC met `organisatie/controle/scorebord.py`, openbare bronnen, plus Gumroad, Kit en bezoekers van dortus.com (Amami) met leessleutels. Elk cijfer is GEZIEN: het script leest het zelf; de bron staat per regel. Draait elke dag om 06:41 UTC (workflow "Scorebord"). Gisteren en 7 dagen terug: de laatste meting op of vóór die dag; staat er een datum tussen haakjes, dan is dat een oudere meting. Geschiedenis in `organisatie/scorebord-data.csv`.
+Gemeten op 2026-12-28 om 20:25 UTC met `organisatie/controle/scorebord.py`, openbare bronnen, plus Gumroad, Kit en bezoekers van dortus.com (Amami) met leessleutels. Elk cijfer is GEZIEN: het script leest het zelf; de bron staat per regel. Draait elke dag om 06:41 UTC (workflow "Scorebord"). Gisteren en 7 dagen terug: de laatste meting op of vóór die dag; staat er een datum tussen haakjes, dan is dat een oudere meting. Geschiedenis in `organisatie/scorebord-data.csv`.
 
 | Product | Platform | Maat | Vandaag | Gisteren | 7 dagen terug | Erbij in 7 dagen | Stand | Bron |
 |---|---|---|---|---|---|---|---|---|
@@ -38,22 +38,22 @@ Gemeten op 2026-12-28 om 09:36 UTC met `organisatie/controle/scorebord.py`, open
 | Kit (alle) | Kit | abonnees | ? | 0 (2026-12-15) | 0 (2026-12-15) |  | sleutel geweigerd | GEZIEN, Kit API (leessleutel), alleen aantallen |
 | Hats of the Fallen | Discord | leden | 2 | 2 | 2 | 0 | server Hats of the Fallen | GEZIEN, discord.com invite-API (with_counts) |
 | Hats of the Fallen | Discord | online | 0 | 0 | 0 | 0 | op het moment van meten | GEZIEN, discord.com invite-API (with_counts) |
-| YouTube @Dortusapps | YouTube | weergaven AxNTdiHXVxM | 86 | geen meting | geen meting |  | 2026-12-27 Solid Samurai to Poseable Action Figure in Blender #shorts | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven qIhcZYc4qmA | 0 | geen meting | geen meting |  | 2026-12-27 Turn a Rigged Character into a 3D Printable Action Figure in | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven J8pO7x3YKdE | 23 | 12 | geen meting |  | 2026-12-24 How to Split a Helmet for 3D Printing in Blender (Small Prin | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven UtrFjU8r1aY | 35 | 22 | geen meting |  | 2026-12-24 How to Make Two Characters Hold Hands in Blender (VRoid) | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| YouTube @Dortusapps | YouTube | weergaven 2sBVjoZHqxM | 547 | geen meting | geen meting |  | 2026-12-28 Hard Dragon, Soft Tail: One Click in Blender #shorts | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| YouTube @Dortusapps | YouTube | weergaven AxNTdiHXVxM | 154 | geen meting | geen meting |  | 2026-12-27 Solid Samurai to Poseable Action Figure in Blender #shorts | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| YouTube @Dortusapps | YouTube | weergaven qIhcZYc4qmA | 1 | geen meting | geen meting |  | 2026-12-27 Turn a Rigged Character into a 3D Printable Action Figure in | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| YouTube @Dortusapps | YouTube | weergaven J8pO7x3YKdE | 31 | 12 | geen meting |  | 2026-12-24 How to Split a Helmet for 3D Printing in Blender (Small Prin | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| YouTube @Dortusapps | YouTube | weergaven UtrFjU8r1aY | 40 | 22 | geen meting |  | 2026-12-24 How to Make Two Characters Hold Hands in Blender (VRoid) | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | YouTube @Dortusapps | YouTube | weergaven auF7GxdMjmw | 1087 | 1082 | geen meting |  | 2026-12-23 Ten parts to print. Which two do you test first? | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven k4GDnbR9Yxs | 1363 | 1358 | geen meting |  | 2026-12-22 What holds her head on? A ball joint in Blender | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| YouTube @Dortusapps | YouTube | weergaven k4GDnbR9Yxs | 1372 | 1358 | geen meting |  | 2026-12-22 What holds her head on? A ball joint in Blender | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | YouTube @Dortusapps | YouTube | weergaven WZE5xJTL2RQ | 905 | 900 | geen meting |  | 2026-12-18 Her Skeleton Decided Where to Cut This 30 cm Figure, in Blen | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven ArlZE3pevDU | 787 | 782 | 560 (2026-12-18) | +227 | 2026-12-17 A 30 cm VRoid Figure, Pulled Apart in Blender #Blender #3DPr | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven WINlH0sFyXo | 756 | 755 | 645 (2026-12-18) | +111 | 2026-12-16 Blender tip: Give your 3D printed ball joint room to turn #s | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven Yte--ysR1ZI | 52 | 50 | 9 (2026-12-18) | +43 | 2026-12-14 Click Joints Pro: your VRoid avatar to a printable figure in | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| YouTube @Dortusapps | YouTube | weergaven ArlZE3pevDU | 789 | 782 | 560 (2026-12-18) | +229 | 2026-12-17 A 30 cm VRoid Figure, Pulled Apart in Blender #Blender #3DPr | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| YouTube @Dortusapps | YouTube | weergaven WINlH0sFyXo | 757 | 755 | 645 (2026-12-18) | +112 | 2026-12-16 Blender tip: Give your 3D printed ball joint room to turn #s | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| YouTube @Dortusapps | YouTube | weergaven Yte--ysR1ZI | 62 | 50 | 9 (2026-12-18) | +53 | 2026-12-14 Click Joints Pro: your VRoid avatar to a printable figure in | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | YouTube @Dortusapps | YouTube | weergaven DsQa64zp9eA | 1040 | 1038 | 1028 (2026-12-18) | +12 | 2026-12-09 Want to 3D print a poseable mannequin? #blender #3dprinting | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | YouTube @Dortusapps | YouTube | weergaven ZdIBfrARKwc | 194 | 194 | 190 (2026-12-18) | +4 | 2026-12-08 Want the ankles of your 3D print to bend too? #blender #3dpr | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | YouTube @Dortusapps | YouTube | weergaven dgbRa4GcXOI | 338 | 338 | 338 (2026-12-18) | 0 | 2026-12-08 Model too big for your printer? Split it free in your browse | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | YouTube @Dortusapps | YouTube | weergaven B6g55IkTI4w | 604 | 603 | 599 (2026-12-18) | +5 | 2026-12-08 Your VRChat avatar as a figure, but no Blender? #shorts | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven Do7xPkEoAmw | 334 | 334 | 332 (2026-12-18) | +2 | 2026-12-08 Too big for your printer? Part 3: a 45 cm rocket on a 22 cm | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
-| YouTube @Dortusapps | YouTube | weergaven (RSS) | 7604 | 8513 | 8188 (2026-12-18) | -584 | 15 filmpjes in de RSS (alleen de nieuwste openbare, max 15) | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
+| YouTube @Dortusapps | YouTube | weergaven (RSS) | 7921 | 8513 | 8188 (2026-12-18) | -267 | 15 filmpjes in de RSS (alleen de nieuwste openbare, max 15) | GEZIEN, youtube.com/feeds/videos.xml (RSS) |
 | TikTok @screencuts.co | TikTok | weergaven 7710270617886444833 | 289 | 289 | 289 | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
 | TikTok @dortusstudio | TikTok | weergaven 7711044046633913632 | 289 | 289 | 289 | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
 | TikTok @dortusstudio | TikTok | weergaven 7715497647259307303 | 563 | 563 | 563 | 0 | videopagina | GEZIEN, tiktok.com videopagina (playCount) |
@@ -120,7 +120,7 @@ Bezoekers, bezoeken en weergaven gelden voor de hele site. Per pagina: het getal
 
 | Dag | Bezoekers | Bezoeken | Weergaven | voorpagina | free-kit | docs | Click Joints | Avatar | Click Cuts | Knipper | Ebb | Rollwright | Bison & Flex | TikTok-adres | YouTube-adres | Click Bind | Japans | Koreaans | overig |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-28 tot 10:32 (nog niet om, niet in de csv) | 9 | 10 | 22 | 2 | 0 | 0 | 4 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 11 |
+| 2026-12-28 tot 21:21 (nog niet om, niet in de csv) | 14 | 20 | 35 | 3 | 0 | 1 | 8 | 0 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 2 | 0 | 12 |
 | 2026-12-27 | 15 | 15 | 15 | 1 | 0 | 2 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 1 | 4 |
 | 2026-12-26 | 19 | 20 | 26 | 3 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 6 | 1 | 7 |
 | 2026-12-25 | 29 | 33 | 88 | 2 | 0 | 0 | 30 | 3 | 10 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | 0 | 15 |
@@ -142,7 +142,7 @@ Per dag het aantal bezoeken per verwijzende site (Umami-metrics type referrer). 
 
 | Dag | Bezoeken per verwijzer |
 |---|---|
-| 2026-12-28 tot 10:32 (nog niet om) | mail.google.com 1, youtube.com 1 |
+| 2026-12-28 tot 21:21 (nog niet om) | mail.google.com 1, youtube.com 1 |
 | 2026-12-27 | madewithvrm.vrm-consortium.org 1, noai.duckduckgo.com 1 |
 | 2026-12-26 | com.google.android.gm 2, youtube.com 1 |
 | 2026-12-25 | blendernation.com 1, com.google.android.gm 1, thijs-dortus.itch.io 1 |
@@ -162,12 +162,12 @@ Per dag het aantal bezoeken per verwijzende site (Umami-metrics type referrer). 
 
 Kliks tellen pas sinds de knoppen een data-umami-event hebben (dortus PR #132). Geen kliks naar Gumroad bij wel bezoek: het lek zit op de site. Wel kliks, geen verkoop: op Gumroad.
 
-| Wat | gisteren | vandaag tot 10:32 |
+| Wat | gisteren | vandaag tot 21:21 |
 |---|---|---|
-| Land | CN 3, US 3, HK 2, NL 2, SG 2, JP 1, SA 1, GB 1 | US 4, JP 2, HK 1, SG 1, TW 1 |
-| Apparaat | laptop 14, mobile 1 | laptop 6, desktop 3 |
-| Browser | chrome 11, firefox 2, edge-chromium 1, ios 1 | chrome 8, edge-chromium 1 |
-| Kliks op knoppen | gratis-zip 1, mazepuzzlebox-klaar 1 | fit-bestand-geladen 1, hingebox-klaar 1, joint-klaar 1, mazepuzzlebox-klaar 1, mirror-bestand-geladen 1, pro-geprobeerd 1, pro-kaart-getoond 1, repair-bestand-geladen 1 |
+| Land | CN 3, US 3, HK 2, NL 2, SG 2, JP 1, SA 1, GB 1 | US 5, JP 2, ID 1, IL 1, EC 1, NL 1, SG 1, TW 1 |
+| Apparaat | laptop 14, mobile 1 | laptop 9, desktop 5 |
+| Browser | chrome 11, firefox 2, edge-chromium 1, ios 1 | chrome 13, edge-chromium 1 |
+| Kliks op knoppen | gratis-zip 1, mazepuzzlebox-klaar 1 | fit-bestand-geladen 1, gratis-extensions 1, hingebox-klaar 1, joint-klaar 1, mazepuzzlebox-klaar 1, mirror-bestand-geladen 1, naar-booth-gratis 1, naar-gratis 1 |
 
 ## Trechter per bron op dortus.com (Amami: bezoeken per utm_source, kliks op koop-gumroad-pro en -studio per plek)
 
@@ -181,7 +181,7 @@ Bezoeken per utm_source uit Umami-metrics type query (alleen paginabezoeken met 
 | 2026-12-25 | yt-zoek-hinge-reactie 2, yt-hinge-reactie 2, yt-hinge-reactie-ja 2, yt-knip-besch 2, yt-knip-reactie 2, yt-rig-figuur-reactie 2, yt-rig-figuur-reactie-ja 2, yt-touch-besch 2, yt-touch-reactie-ja 2, yt-zoek-hinge-besch 2, joint-check-ja 2, joint-check 2, youtube 2, yt-articulated-besch 2, yt-articulated-reactie 2, yt-cuts-helm-besch 2, yt-cuts-helm-reactie 2, yt-demo-pro-besch 2, yt-demo-pro-reactie 2, yt-demo-pro-reactie-ja 2, itch-split-top 1, yt-rig-figuur-besch 1, gratis-hulp 1, partner-j09 1, partner-j11 1, partner-p38 1, youtube-cuts-helm 1, yt-hinge-besch 1, yt-touch-reactie 1 | hero 1, menu 1 |
 | 2026-12-26 | partner-j23 2, partner-j08 1, partner-j31 1, yt-hinge-besch 1 | geen |
 | 2026-12-27 | yt-lang-samoerai 2, extensions-gids 1, madewithvrm 1 | geen |
-| 2026-12-28 tot 10:33 | cgdive-check 1, extensions-gids 1, partner-j23 1, partner-q14 1, yt-cuts-helm-besch 1 | geen |
+| 2026-12-28 tot 21:22 | extensions-gids 3, zonder utm 2, partner-j23 1, cgdive-check 1, yt-cuts-helm-besch 1, partner-q14 1 | geen |
 
 ## Wat niet te zien is
 
