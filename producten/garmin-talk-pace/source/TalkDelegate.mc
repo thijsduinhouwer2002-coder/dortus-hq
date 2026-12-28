@@ -37,7 +37,7 @@ class TalkDelegate extends WatchUi.BehaviorDelegate {
     }
 
     hidden function blader() as Boolean {
-        if (p.fase != Fase.UITSLAG) { return false; }
+        if (p.fase != Fase.UITSLAG && p.fase != Fase.RUSTIG) { return false; }
         var v = WatchUi.getCurrentView()[0];
         if (v instanceof TalkView) { v.grafiek = !v.grafiek; }
         WatchUi.requestUpdate();
@@ -88,6 +88,8 @@ class KeuzeDelegate extends WatchUi.Menu2InputDelegate {
             return;
         }
         WatchUi.popView(WatchUi.SLIDE_DOWN);
+        var v = WatchUi.getCurrentView()[0];
+        if (v instanceof TalkView && (id == :rustig || id == :test)) { v.grafiek = false; }
         if (id == :test) { p.beginTest(); }
         else if (id == :rustig && p.grens != null) { p.beginRustig(); }
         else if (id == :check) { p.beginCheck(); }

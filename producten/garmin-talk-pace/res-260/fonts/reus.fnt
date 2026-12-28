@@ -1,7 +1,7 @@
 info face="Inter" size=78 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=1,1 outline=0
 common lineHeight=95 base=76 scaleW=512 scaleH=193 pages=1 packed=0 alphaChnl=1 redChnl=0 greenChnl=0 blueChnl=0
 page id=0 file="reus.png"
-chars count=12
+chars count=13
 char id=48 x=1 y=1 width=51 height=59 xoffset=0 yoffset=18 xadvance=51 page=0 chnl=15
 char id=49 x=54 y=1 width=30 height=57 xoffset=0 yoffset=19 xadvance=30 page=0 chnl=15
 char id=50 x=86 y=1 width=47 height=58 xoffset=0 yoffset=18 xadvance=47 page=0 chnl=15
@@ -14,3 +14,4 @@ char id=56 x=382 y=1 width=48 height=59 xoffset=0 yoffset=18 xadvance=48 page=0 
 char id=57 x=432 y=1 width=48 height=59 xoffset=0 yoffset=18 xadvance=48 page=0 chnl=15
 char id=37 x=1 y=97 width=73 height=59 xoffset=0 yoffset=18 xadvance=73 page=0 chnl=15
 char id=45 x=76 y=97 width=35 height=27 xoffset=0 yoffset=49 xadvance=35 page=0 chnl=15
+char id=58 x=113 y=97 width=19 height=40 xoffset=0 yoffset=37 xadvance=19 page=0 chnl=15

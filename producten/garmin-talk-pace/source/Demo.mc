@@ -42,6 +42,19 @@ module Demo {
         return (HARTEN[i - 1] + (HARTEN[i] - HARTEN[i - 1]) * d).toNumber();
     }
 
+    var afstand as Float = 0.0;
+    var vorigeMeting as Number = 0;
+
+    // Per ronde een vast tempo. De klok loopt hier versneld, dus we rekenen met de echte tijd ertussen.
+    function meters(p as Proef) as Float {
+        var i = p.ronde < HARTEN.size() ? p.ronde : HARTEN.size() - 1;
+        var nu = klok();
+        var dt = (nu - vorigeMeting) / 1000.0;
+        vorigeMeting = nu;
+        afstand += (2.0 + (HARTEN[i] - 110) * 0.0165) * dt;
+        return afstand.toFloat();
+    }
+
     // Zet kunstmatig luidheid en stem klaar; Oor.meet rekent er echt mee.
     function praat(p as Proef) as Void {
         var i = p.ronde < ADEMS.size() ? p.ronde : ADEMS.size() - 1;

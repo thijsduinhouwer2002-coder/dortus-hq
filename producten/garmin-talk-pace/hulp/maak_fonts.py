@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HIER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BRON = "/usr/share/fonts/opentype/inter/"
-CIJFERS = "0123456789%-"
+CIJFERS = "0123456789%-:"
 ASCII = "".join(chr(c) for c in range(32, 127)) + "±·"
 #        naam      bestand               maat (deel van de schermbreedte)  tekens
 SOORTEN = [("Reus", "InterDisplay-Bold.otf", 0.300, CIJFERS),

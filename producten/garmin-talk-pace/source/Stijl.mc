@@ -62,6 +62,24 @@ module Stijl {
         dc.fillCircle(mx + r * Toybox.Math.cos(h), my - r * Toybox.Math.sin(h), k2);
     }
 
+    // Een hartje plus tekst, samen in het midden. Zonder hartje weet een vreemde niet dat het hartslag is.
+    function hartregel(dc as Graphics.Dc, y as Float, s as String, k as Number) as Void {
+        var f = midden;
+        if (f == null) { return; }
+        var b = dc.getWidth() * 0.036;
+        var gat = dc.getWidth() * 0.022;
+        var breed = dc.getTextWidthInPixels(s, f) + gat + 4 * b * 0.55 + b * 0.3;
+        var x = (dc.getWidth() - breed) / 2;
+        var my = dc.getHeight() * y;
+        var r = b * 0.62;
+        var cx = x + 2 * r;
+        dc.setColor(k, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(cx - r * 0.92, my - r * 0.55, r);
+        dc.fillCircle(cx + r * 0.92, my - r * 0.55, r);
+        dc.fillPolygon([[cx - r * 1.78, my - r * 0.05], [cx + r * 1.78, my - r * 0.05], [cx, my + r * 1.9]] as Array<Graphics.Point2D>);
+        dc.drawText(x + 4 * r + gat, my, f, s, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+    }
+
     // De ring: grijze baan met de voortgang in de accentkleur.
     function ring(dc as Graphics.Dc, deel as Float) as Void {
         var w = dc.getWidth() < dc.getHeight() ? dc.getWidth() : dc.getHeight();

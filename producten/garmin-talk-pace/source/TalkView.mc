@@ -71,11 +71,7 @@ class TalkView extends WatchUi.View {
                 Stijl.regel(dc, Stijl.klein, 0.67, "you can still talk", Stijl.GRIJS);
                 Stijl.regel(dc, Stijl.midden, 0.82, knopnaam, acc);
             } else {
-                Stijl.ring(dc, 1.0);
-                Stijl.regel(dc, Stijl.klein, 0.24, "easy is under", Stijl.GRIJS);
-                Stijl.regel(dc, Stijl.reus, 0.47, g.toString(), wit);
-                Stijl.regel(dc, Stijl.midden, 0.68, "bpm", acc);
-                Stijl.regel(dc, Stijl.klein, 0.80, p.dag, Stijl.GRIJS);
+                tekenPace(dc);
             }
         } else if (f == Fase.STA) {
             Stijl.ring(dc, 0.0);
@@ -104,7 +100,7 @@ class TalkView extends WatchUi.View {
             Stijl.ring(dc, d);
             Stijl.regel(dc, Stijl.klein, 0.22, "round " + p.ronde, Stijl.GRIJS);
             Stijl.regel(dc, Stijl.reus, 0.46, hartTekst(), wit);
-            Stijl.regel(dc, Stijl.midden, 0.67, "bpm", acc);
+            Stijl.hartregel(dc, 0.67, "bpm", acc);
             Stijl.regel(dc, Stijl.klein, 0.79, p.ronde == 1 ? "very easy" : "a bit faster", Stijl.GRIJS);
         } else if (f == Fase.UITSLAG) {
             if (p.uitslag == null) {
@@ -116,11 +112,7 @@ class TalkView extends WatchUi.View {
             } else if (grafiek) {
                 tekenGrafiek(dc);
             } else {
-                Stijl.ring(dc, 1.0);
-                Stijl.regel(dc, Stijl.klein, 0.20, "easy is under", Stijl.GRIJS);
-                Stijl.regel(dc, Stijl.reus, 0.46, (p.grens as Number).toString(), wit);
-                Stijl.regel(dc, Stijl.midden, 0.67, "± " + Math.round(p.plusmin).toNumber() + " bpm", acc);
-                Stijl.regel(dc, Stijl.klein, 0.79, Grens.zekerheid(p.plusmin), Stijl.GRIJS);
+                tekenPace(dc);
             }
         } else if (f == Fase.RUSTIG) {
             tekenRustig(dc);
@@ -226,21 +218,75 @@ class TalkView extends WatchUi.View {
             dc.fillCircle(x0 + (p.punten[i][0] - laag) * sx, y1 - (p.punten[i][1] - min + 2) * sy, b * 0.022);
         }
         dc.clearClip();
-        Stijl.regel(dc, Stijl.klein, 0.75, Math.round(laag).toNumber() + " to " + Math.round(hoog).toNumber() + " bpm", Stijl.GRIJS);
-        Stijl.regel(dc, Stijl.midden, 0.85, "max " + (p.grens as Number), Stijl.accent());
+        Stijl.regel(dc, Stijl.midden, 0.76, p.grens + " ± " + Math.round(p.plusmin).toNumber() + " bpm", Stijl.accent());
+        var v = p.vorigTempo;
+        Stijl.regel(dc, Stijl.klein, 0.86, v == null ? Grens.zekerheid(p.plusmin) : "last time " + tempoTekst(v), Stijl.GRIJS);
     }
 
+    // Snelheid in m/s als tempo per kilometer of mijl, op 5 seconden afgerond: preciezer weten we het niet.
+    static function tempoTekst(v as Float) as String {
+        var s = (Math.round(perAfstand() / v / 5) * 5).toNumber();
+        return (s / 60) + ":" + (s % 60).format("%02d");
+    }
+
+    static function perAfstand() as Float {
+        return System.getDeviceSettings().paceUnits == System.UNIT_STATUTE ? 1609.34 : 1000.0;
+    }
+
+    // De uitslag waar het om draait: jouw talking pace. Zonder bruikbare afstand (loopband) alleen de hartslag.
+    hidden function tekenPace(dc as Graphics.Dc) as Void {
+        var g = p.grens as Number;
+        var v = p.tempo;
+        Stijl.ring(dc, 1.0);
+        if (v == null) {
+            Stijl.regel(dc, Stijl.klein, 0.22, "you can talk under", Stijl.GRIJS);
+            Stijl.regel(dc, Stijl.reus, 0.46, g.toString(), Graphics.COLOR_WHITE);
+            Stijl.hartregel(dc, 0.67, "bpm", Stijl.accent());
+            return;
+        }
+        Stijl.regel(dc, Stijl.klein, 0.22, "your talking pace", Stijl.GRIJS);
+        Stijl.regel(dc, Stijl.reus, 0.44, tempoTekst(v), Graphics.COLOR_WHITE);
+        Stijl.regel(dc, Stijl.klein, 0.62, perAfstand() > 1000 ? "min per mile" : "min per km", Stijl.GRIJS);
+        Stijl.hartregel(dc, 0.77, "under " + g, Stijl.accent());
+    }
+
+    // Rustig lopen: in een blik goed of te hard. Te hard draait de kleuren om, dat zie je ook in beweging.
     hidden function tekenRustig(dc as Graphics.Dc) as Void {
         var g = p.grens as Number;
         var h = p.hart;
-        // De ring is vol op de grens; het onderste stuk begint 50 slagen eronder.
+        var wit = Graphics.COLOR_WHITE;
+        var acc = Stijl.accent();
+        if (grafiek && !Bouw.DEMO) { tekenLoop(dc); return; }
+        if (p.boven) {
+            var zwart = Graphics.COLOR_BLACK;
+            dc.setColor(acc, acc);
+            dc.clear();
+            Stijl.regel(dc, Stijl.groot, 0.24, "Slow down", zwart);
+            Stijl.regel(dc, Stijl.reus, 0.47, hartTekst(), zwart);
+            Stijl.hartregel(dc, 0.67, "bpm", zwart);
+            Stijl.regel(dc, Stijl.klein, 0.80, "easy is under " + g, zwart);
+            return;
+        }
+        // De ring is vol op de grens; hij begint 50 slagen eronder.
         var d = h == null ? 0.0 : (h - g + 50) / 50.0;
         Stijl.ring(dc, d < 0 ? 0.0 : d);
-        Stijl.regel(dc, p.boven ? Stijl.midden : Stijl.klein, 0.22, p.boven ? "Ease off" : (h != null && h > g ? "just over" : "truly easy"), p.boven ? Stijl.accent() : Stijl.GRIJS);
-        Stijl.regel(dc, Stijl.reus, 0.46, hartTekst(), Graphics.COLOR_WHITE);
-        Stijl.regel(dc, Stijl.midden, 0.67, "max " + g, Stijl.accent());
+        Stijl.regel(dc, Stijl.groot, 0.24, h != null && h > g ? "A bit high" : "Easy", wit);
+        Stijl.regel(dc, Stijl.reus, 0.47, hartTekst(), wit);
+        Stijl.hartregel(dc, 0.67, "bpm", acc);
+        Stijl.regel(dc, Stijl.klein, 0.80, "easy is under " + g, Stijl.GRIJS);
+    }
+
+    // Tweede scherm tijdens de rustige loop: tijd, afstand en tempo.
+    hidden function tekenLoop(dc as Graphics.Dc) as Void {
         var i = Toybox.Activity.getActivityInfo();
-        var t = !Bouw.DEMO && i != null && i.timerTime != null ? (i.timerTime as Number) / 1000 : p.inFase() / 1000;
-        Stijl.regel(dc, Stijl.klein, 0.79, (t / 60) + ":" + (t % 60).format("%02d"), Stijl.GRIJS);
+        var t = i != null && i.timerTime != null ? (i.timerTime as Number) / 1000 : 0;
+        var m = i != null && i.elapsedDistance != null ? i.elapsedDistance as Float : 0.0;
+        var v = i != null && i.currentSpeed != null ? i.currentSpeed as Float : 0.0;
+        var mijl = perAfstand() > 1000;
+        var uur = t / 3600;
+        Stijl.ring(dc, 0.0);
+        Stijl.regel(dc, Stijl.groot, 0.28, (uur > 0 ? uur + ":" + (t / 60 % 60).format("%02d") : (t / 60).toString()) + ":" + (t % 60).format("%02d"), Graphics.COLOR_WHITE);
+        Stijl.regel(dc, Stijl.groot, 0.50, (m / perAfstand()).format("%.2f") + (mijl ? " mi" : " km"), Graphics.COLOR_WHITE);
+        Stijl.regel(dc, Stijl.groot, 0.72, (v > 0.8 ? tempoTekst(v) : "--") + (mijl ? " /mi" : " /km"), Stijl.accent());
     }
 }

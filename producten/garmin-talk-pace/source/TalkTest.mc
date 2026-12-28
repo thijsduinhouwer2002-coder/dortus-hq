@@ -88,3 +88,26 @@ function testLooptTotUitslag(logger as Test.Logger) as Boolean {
     p.punten = [[120.0, 71.0], [130.0, 62.0], [150.0, 45.0], [154.0, 44.0]] as Array<Array<Float> >;
     return p.genoegGemeten();
 }
+
+(:test)
+function tempoHoortBijDeGrens(logger as Test.Logger) as Boolean {
+    var p = [[120.0, 71.0, 2.2], [130.0, 62.0, 2.4], [140.0, 53.0, 2.6], [150.0, 44.0, 2.8]] as Array<Array<Float> >;
+    var v = Grens.tempo(p, 145.0);
+    logger.debug("tempo: " + v);
+    return v != null && (v - 2.7).abs() < 0.01 && TalkView.tempoTekst(1000.0 / 372).equals("6:10");
+}
+
+(:test)
+function geenTempoZonderAfstand(logger as Test.Logger) as Boolean {
+    return Grens.tempo([[120.0, 71.0, 0.0], [130.0, 62.0, 0.0], [140.0, 53.0, 0.0]] as Array<Array<Float> >, 130.0) == null
+        && Grens.tempo([[120.0, 71.0, 2.8], [130.0, 62.0, 2.6], [140.0, 53.0, 2.4]] as Array<Array<Float> >, 130.0) == null;
+}
+
+(:test)
+function grensSchuiftKleinBeetje(logger as Test.Logger) as Boolean {
+    // Makkelijker praten dan verwacht op 145: de grens gaat iets omhoog, maar nooit met een sprong.
+    var a = Grens.schuif(148.0, -0.9, 145.0, 56.0);
+    var b = Grens.schuif(148.0, -0.9, 145.0, 90.0);
+    logger.debug("schuif: " + a + " en " + b);
+    return (a - 149.75).abs() < 0.01 && b == 148.0;
+}

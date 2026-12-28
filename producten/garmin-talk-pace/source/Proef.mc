@@ -6,8 +6,6 @@ import Toybox.Lang;
 import Toybox.Position;
 import Toybox.Sensor;
 import Toybox.System;
-import Toybox.Time;
-import Toybox.Time.Gregorian;
 
 module Fase {
     enum {
@@ -51,7 +49,12 @@ class Proef {
 
     var grens as Number?;
     var plusmin as Float = 0.0;
-    var dag as String = "";
+    var tempo as Float?;       // m/s bij de grens, null als onbekend
+    var vorigTempo as Float?;  // van de test hiervoor
+    hidden var helling as Float = 0.0;
+    hidden var grensFijn as Float = 0.0;
+    hidden var snelheid as Float = 0.0;
+    hidden var meters as Array<Array<Float> > = [] as Array<Array<Float> >;  // [seconden, meters]
 
     var boven as Boolean = false;
     hidden var bovenSinds as Number = 0;
@@ -70,8 +73,12 @@ class Proef {
         if (g instanceof Lang.Number) { grens = g; }
         var p = Application.Storage.getValue("plusmin");
         if (p instanceof Lang.Float) { plusmin = p; }
-        var d = Application.Storage.getValue("dag");
-        if (d instanceof Lang.String) { dag = d; }
+        var t = Application.Storage.getValue("tempo");
+        if (t instanceof Lang.Float) { tempo = t; }
+        var h = Application.Storage.getValue("helling");
+        if (h instanceof Lang.Float) { helling = h; }
+        var gf = Application.Storage.getValue("grensFijn");
+        if (gf instanceof Lang.Float) { grensFijn = gf; }
         var r = Application.Storage.getValue("rust");
         if (r instanceof Lang.Float) { rust = r; }
     }
@@ -173,7 +180,7 @@ class Proef {
     }
 
     hidden function naarAdem() as Void {
-        if (ronde > 0 || losseCheck) { hartRonde = gemiddeldHart(); }
+        if (ronde > 0 || losseCheck) { hartRonde = gemiddeldHart(); snelheid = gemiddeldeSnelheid(); }
         gehoord = null;
         naar(Fase.ADEM);
         if (Bouw.DEMO) { mic.begonnen = klok(); Demo.praat(self); } else { mic.start(); }
@@ -212,7 +219,7 @@ class Proef {
         } else {
             var r = rust;
             procent = r == null ? 0.0 : 100.0 * d / r;
-            if (!losseCheck && hartRonde > 0) { punten.add([hartRonde, procent] as Array<Float>); }
+            if (!losseCheck && hartRonde > 0) { punten.add([hartRonde, procent, snelheid] as Array<Float>); }
         }
         naar(Fase.SCORE);
         tril(procent < 42 ? 2 : 1);
@@ -220,6 +227,12 @@ class Proef {
 
     hidden function volgende() as Void {
         if (losseCheck) {
+            if (fase == Fase.SCORE && helling < 0) {
+                grensFijn = Grens.schuif(grensFijn, helling, hartRonde, procent);
+                grens = Toybox.Math.round(grensFijn).toNumber();
+                Application.Storage.setValue("grensFijn", grensFijn);
+                Application.Storage.setValue("grens", grens as Number);
+            }
             losseCheck = false;
             naar(Fase.RUSTIG);
             return;
@@ -249,11 +262,16 @@ class Proef {
         if (u != null) {
             grens = Toybox.Math.round(u[0]).toNumber();
             plusmin = u[1];
-            var g = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
-            dag = g.day + " " + g.month;
+            grensFijn = u[0];
+            helling = u[2];
+            vorigTempo = tempo;
+            tempo = Grens.tempo(punten, u[0]);
+            Application.Storage.setValue("grensFijn", grensFijn);
+            Application.Storage.setValue("helling", helling);
+            if (tempo != null) { Application.Storage.setValue("tempo", tempo as Float); }
+            else { Application.Storage.deleteValue("tempo"); }
             Application.Storage.setValue("grens", grens as Number);
             Application.Storage.setValue("plusmin", plusmin);
-            Application.Storage.setValue("dag", dag);
         }
         naar(Fase.UITSLAG);
         tril(1);
@@ -290,6 +308,18 @@ class Proef {
             if (h == null) { h = Sensor.getInfo().heartRate; }
         }
         hart = h;
+        if (fase == Fase.LOOP) {
+            var m = Bouw.DEMO ? Demo.meters(self) : null;
+            var a = Activity.getActivityInfo();
+            if (m == null && a != null) { m = a.elapsedDistance; }
+            if (m != null) {
+                var nu = inFase() / 1000.0;
+                meters.add([nu, m] as Array<Float>);
+                if (nu - meters[0][0] > 60) { meters = meters.slice(1, null) as Array<Array<Float> >; }
+            }
+        } else if (meters.size() > 0 && fase != Fase.ADEM) {
+            meters = [] as Array<Array<Float> >;
+        }
         if (h != null) {
             harten.add(h);
             if (harten.size() > 15) { harten = harten.slice(1, null) as Array<Number>; }
@@ -301,6 +331,14 @@ class Proef {
         var s = 0;
         for (var i = 0; i < harten.size(); i++) { s += harten[i]; }
         return s.toFloat() / harten.size();
+    }
+
+    // Gemiddeld over de laatste minuut: dan is het tempo van de ronde gelijkmatig.
+    hidden function gemiddeldeSnelheid() as Float {
+        var n = meters.size();
+        if (n < 2) { return 0.0; }
+        var dt = meters[n - 1][0] - meters[0][0];
+        return dt < 30 ? 0.0 : (meters[n - 1][1] - meters[0][1]) / dt;
     }
 
     hidden function sensorenAan() as Void {
