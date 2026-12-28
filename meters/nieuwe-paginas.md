@@ -1,11 +1,11 @@
 # Nieuwe gratis pagina's op dortus.com
 
-Hele dagen, 2026-12-24 tot en met 2026-12-26.
+Hele dagen, 2026-12-24 tot en met 2026-12-27.
 
 | Pagina | Bezoek | Gebruik van het hulpje | Klik naar gratis | Klik naar Pro of productpagina |
 |---|---|---|---|---|
-| /tools/maze-puzzle-box/ | 0 | 0 | n.v.t. | 0 |
-| /click-bind/bone-heat-check/ | 0 | 0 | n.v.t. | 0 |
+| /tools/maze-puzzle-box/ | 1 | 0 | n.v.t. | 0 |
+| /click-bind/bone-heat-check/ | 1 | 0 | n.v.t. | 0 |
 | /click-joints/try/ | 4 | 2 | 0 | 0 |
 | /click-joints/joint-check/ | 2 | 0 | 0 | 1 |
 | /click-bind/help/ | 1 | n.v.t. | n.v.t. | 0 |
