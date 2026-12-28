@@ -56,11 +56,11 @@ class TalkDelegate extends WatchUi.BehaviorDelegate {
         var f = p.fase;
         if (f == Fase.THUIS) {
             if (p.grens != null) { m.addItem(new WatchUi.MenuItem("Easy run", "stay under " + p.grens, :rustig, null)); }
-            m.addItem(new WatchUi.MenuItem("Find my ceiling", "about 20 min", :test, null));
+            m.addItem(new WatchUi.MenuItem("Find my easy pace", "about 20 min", :test, null));
             m.addItem(new WatchUi.MenuItem("Color", Stijl.NAMEN[Stijl.kleur], :kleur, null));
         } else {
             if (f != Fase.UITSLAG) { m.addItem(new WatchUi.MenuItem("Resume", null, :verder, null)); }
-            if (f == Fase.RUSTIG && p.rust != null) { m.addItem(new WatchUi.MenuItem("Voice check", "count on one breath", :check, null)); }
+            if (f == Fase.RUSTIG && p.rust != null) { m.addItem(new WatchUi.MenuItem("Talk check", "is this still easy?", :check, null)); }
             if (f == Fase.UITSLAG && p.grens != null) { m.addItem(new WatchUi.MenuItem("Keep running", "stay under " + p.grens, :rustig, null)); }
             if (f != Fase.RUSTIG && f != Fase.UITSLAG && p.punten.size() >= 3) { m.addItem(new WatchUi.MenuItem("Finish test", null, :uitslag, null)); }
             m.addItem(new WatchUi.MenuItem("Save and stop", null, :bewaar, null));

@@ -44,6 +44,14 @@ jobs:
         run: |
           git clone -q --depth 1 https://github.com/Jakobovski/free-spoken-digit-dataset fsdd
           mkdir wav && python3 "$APP/hulp/maak_telproef.py" fsdd/recordings wav
+          # De zin uit de app, met drie kunststemmen. Zo is ook lopend praten getest, niet alleen losse cijfers.
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng sox >/dev/null
+          for v in "en-us 170 5" "en-gb+f3 190 4" "en-us+m4 150 2"; do set -- $v
+            Z=$(for i in $(seq "$3"); do printf 'This is my easy pace. '; done | tr -d .)
+            espeak-ng -v "$1" -s "$2" -w z.wav "$Z"
+            sox z.wav -r 8000 k.wav silence 1 0.02 1% reverse silence 1 0.02 1% reverse gain -n -9
+            sox k.wav "wav/zin-$1-$(soxi -D k.wav | cut -c1-4)s.wav" pad 2 3
+          done
       - run: docker pull -q "$IMAGE"
       - run: docker run --rm --entrypoint bash -v "$PWD/$APP:/app" -v "$PWD/wav:/wav" -w /app "$IMAGE" bouw/luister.sh fenix847mm
   schermen:

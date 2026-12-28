@@ -2,10 +2,13 @@
 
 **Wat:** een Garmin-app die met de microfoon meet hoe lang je op een adem kunt tellen, eerst stilstaand en daarna elke ronde iets sneller. Daaruit komt een hartslaggrens voor rustig lopen, die de app daarna tijdens gewone loopjes bewaakt.
 
-## Waarom tellen en niet een zin voorlezen
-Het eerste plan was een zin voorlezen en adempauzes tellen. Tellen op een adem is beter:
+## Het verhaal (Thijs 28 dec: "je moet een droom verkopen")
+Je zegt tijdens het lopen steeds "This is my easy pace" en je horloge zegt of dat waar is. Resultaat: rustige loopjes die echt rustig zijn. Tellen is uit de schermen: niemand snapte wat tellen met praten te maken had.
+De meting blijft dezelfde: hoe lang houd je het op een adem vol, vergeleken met stilstaan. Een vaste zin die je herhaalt is beter dan vrij praten, want wie nadenkt valt stil en dat lijkt op adem tekort. Nadeel: het onderzoek hieronder deed het met tellen, niet met deze zin. Dat de percentages dan ook gelden is een GOK.
+
+## Waarom op een adem en niet adempauzes tellen
 - het bestaat al als onderzochte test (Counting Talk Test);
-- je hoeft niet te lezen onder het lopen, en je kunt in elke taal tellen;
+- je hoeft niet te lezen onder het lopen: het is een korte zin die je onthoudt;
 - een lange stilte aan het eind is veel makkelijker te horen dan korte hapjes adem.
 
 Bronnen (GEZIEN): Loose e.a. 2012, 36 mensen, https://pubmed.ncbi.nlm.nih.gov/21904237/ . Mahmod e.a. 2022, 24 mensen, https://doi.org/10.3389/fphys.2022.832647 : 53% van de rusttelling bij 50% hartslagreserve, 48% bij 60%.
