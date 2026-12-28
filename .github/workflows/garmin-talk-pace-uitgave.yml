@@ -32,7 +32,7 @@ jobs:
             cp -r /app /tmp/a && cd /tmp/a && monkeyc -e -r -w -l 2 -f monkey.jungle -y /sleutel/k.der -o /uit/TalkPace.iq'
           rm -rf sleutel
           cd uit && sudo chown -R "$USER" . && ls -la && sha256sum TalkPace.iq | tee TalkPace.iq.sha256
-          unzip -l TalkPace.iq | grep -c '\.prg' | sed 's/^/horloge-bestanden: /'
+          7z l TalkPace.iq | grep -c '\.prg' | sed 's/^/horloge-bestanden: /'
       - uses: actions/upload-artifact@v4
         with: { name: TalkPace, path: "uit/TalkPace.iq*", if-no-files-found: error }
   release:

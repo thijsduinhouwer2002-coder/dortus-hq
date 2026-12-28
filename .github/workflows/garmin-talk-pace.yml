@@ -65,6 +65,8 @@ jobs:
           - { horloge: fenix847mm, uitsnede: 454x454+136+247 }
           - { horloge: fr57042mm, uitsnede: 390x390+133+265 }
           - { horloge: fenix8solar47mm, uitsnede: 260x260+81+177 }
+          # vierkant scherm, hele venster
+          - { horloge: venux1, uitsnede: 1280x1024+0+0 }
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
