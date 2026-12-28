@@ -21,7 +21,7 @@ Overal `1.2.32` wordt `1.2.33` in versieregels en bestandsnamen. Eerst GEZIEN ho
 - Geen mail aan kopers.
 
 ## Waar het op rust
-AvatarSample_D (CC0), 300 mm, Blender 5.3.0: Bone Dir standaard 4 naar 9, VRM Add-on 4.10.8 7 naar 9, Temperance 9 en 9. Vijf andere VRoid-figuren: 2 gewrichten, voor en na gelijk. Keuringen: `producten/blender-gewrichten/keuring/1.2.33/`.
+AvatarSample_D (CC0), 300 mm, Blender 5.3.0: Bone Dir standaard 4 naar 9, VRM Add-on 4.10.8 7 naar 9, Temperance 9 en 9. Drie andere VRoid-figuren: 2 gewrichten, voor en na gelijk. Keuringen: `producten/blender-gewrichten/keuring/1.2.33/`.
 
 ## Niet beweren
 Dat elk VRoid-figuur nu 9 gewrichten krijgt, of iets over printen.
