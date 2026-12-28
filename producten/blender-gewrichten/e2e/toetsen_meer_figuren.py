@@ -6,7 +6,8 @@ Zelfgemaakte figuren van 200 mm met een rig en gewichten, geen downloads. Code 0
 3. Kan het niet (geen gewichten, IK op het been, bewerkte kopie): de rig staat weer precies zoals eerst en de uitleg blijft.
 4. Botnamen met een volgnummer van Sketchfab: dezelfde gewrichten als zonder.
 5. Een mesh met een gat erin: de knop maakt zelf een dichte kopie, het model blijft bewaard.
-6. Korte bovenarm: de elleboog stopt bij 90 graden als de schouder er anders niet past; een grens uit de rig blijft."""
+6. Korte bovenarm: de elleboog stopt bij 90 graden als de schouder er anders niet past; een grens uit de rig blijft.
+7. Zwaar figuur: het omhulsel gaat nooit met Exact door Self Intersection (meer dan 10 GB, Blender viel om)."""
 import importlib
 import sys
 
@@ -225,6 +226,23 @@ def main():
     n, lijst, t, over = draai()
     check(armen <= n and "135" in graden(lijst, "Left elbow") and "Elbows bend" not in t,
           f"gewone bovenarm: de elleboog houdt 135 ({graden(lijst, 'Left elbow')})")
+
+    # 7. zwaar omhulsel (alleen waar Manifold er is; in 4.2 is het omhulsel zelf al kleiner)
+    gw = importlib.import_module(P.replace(".betaald.", ".gewricht"))
+    lid = importlib.import_module(P.replace(".betaald.", ".een_lid"))
+    if gw.solver_naam() == "MANIFOLD":
+        oud = dict(lid.STAND)
+        for n_seg, wil in ((400, "MANIFOLD"), (60, "EXACT")):
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=n_seg, ring_count=n_seg // 2)
+            h = bpy.context.object
+            bpy.ops.mesh.primitive_cube_add()
+            blok = bpy.context.object
+            lid.STAND.update(h=h, kant="A", solver="EXACT", bronnen={})
+            lid._snijd_met_h(blok)
+            kreeg = [m.solver for m in blok.modifiers]
+            check(kreeg == [wil], f"omhulsel van {len(h.data.polygons)} vlakken: {wil} (kreeg {kreeg})")
+        lid.STAND.clear()
+        lid.STAND.update(oud)
     print("[meer] KLAAR", len(FOUT), "FOUT", flush=True)
     sys.exit(1 if FOUT else 0)
 

@@ -1429,6 +1429,11 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             delen = [o for o in context.scene.objects if o.type == "MESH" and o.visible_get()
                      and (o is mesh or o.get("cj_figuur") == fig)]
             doel = deel_met(context, delen, m.to_translation())
+            if doel is None and soort != "HINGE":
+                # 28 dec (AvatarSample_A 300 mm): na de nek lag de kop van de bovenarm 0,3 mm naast het lijf, in de holte
+                # onder de capuchon. De kogel schuift toch het lid in, dus kijk een stukje verder langs het bot.
+                kop, eind = m.to_translation(), bot_staart(arm, pb)
+                doel = next((d for d in (deel_met(context, delen, kop.lerp(eind, f)) for f in (0.1, 0.2, 0.3)) if d), None)
             if doel is None:
                 overgeslagen.append(f"{naam} (joint outside the mesh)")
                 continue
