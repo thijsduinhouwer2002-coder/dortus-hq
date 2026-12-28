@@ -1362,7 +1362,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             if doel is None:
                 overgeslagen.append(f"{naam} (joint outside the mesh)")
                 continue
-            kandidaten, schuin, precies_vanaf = [(m, 0.0)], None, None
+            kandidaten, schuin, precies_vanaf, extra_vanaf = [(m, 0.0)], None, None, None
             lengte = bot_lengte(arm, pb)
             vang_lengte = bot_lengte(arm, vang_bot)
             if soort != "HINGE":
@@ -1370,14 +1370,6 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 # Eerst met de hele bolnaad buiten de romp (vol bereik); is het daar te dicht bij de knie, dan de
                 # oude plek (bereik kleiner, eerlijk in de lijst door de beweegproef).
                 kandidaten = kogel_schuif(context, doel, m, lengte)
-                if sleutel == "SHOULDER":
-                    # 28 dec (VRoid via de VRM Add-on, 300 mm): daar loopt het bot tot aan de elleboog. De zoektocht
-                    # mat dan een langer stuk van de arm en schoof de kogel 7,5 tot 12,8 mm het lid in, te
-                    # dicht bij de elleboog. Met de korte botten van de glTF-import was het 4 mm en paste hij. Daarom
-                    # na een weigering ook de plekken van een half zo lang bot.
-                    al = [mm for _k, mm in kandidaten]
-                    kandidaten = kandidaten + [(k, mm) for k, mm in kogel_schuif(context, doel, m, lengte / 2)
-                                               if all(abs(mm - x) > 0.2 for x in al)]
                 # 8 dec (VRChat-FBX, elk bot omhoog): wijkt de lidas een beetje af van de lijn naar het kind, dan
                 # daarna dezelfde plekken met de lidas precies naar het kind. Komt alleen aan de beurt na een
                 # weigering, dus een rig waar het al lukte merkt niets.
@@ -1391,6 +1383,16 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                     eerst = [kandidaten[precies_vanaf]] if precies_vanaf is not None else []
                     from .nek_ruim import nek_ruim_plekken
                     kandidaten = kandidaten + nek_ruim_plekken(context, doel, eerst + [kandidaten[0]])
+                if sleutel == "SHOULDER":
+                    # 28 dec (VRoid via de VRM Add-on, 300 mm): daar loopt het bot tot aan de elleboog. De zoektocht
+                    # mat dan een langer stuk van de arm en schoof de kogel 7,5 tot 12,8 mm het lid in, te dicht bij de
+                    # elleboog. Met de korte botten van de glTF-import was het 4 mm en paste hij. Daarom als laatste
+                    # ook de plekken van een half zo lang bot. Plekken bij de botkop zelf niet: dan vond de zoektocht
+                    # niets en ligt de kogel in de romp. Lukken deze ook niet, dan telt de uitslag van daarvoor.
+                    al = [mm for _k, mm in kandidaten]
+                    extra_vanaf = len(kandidaten)
+                    kandidaten = kandidaten + [(k, mm) for k, mm in kogel_schuif(context, doel, m, lengte / 2)
+                                               if mm > 0.5 and all(abs(mm - x) > 0.2 for x in al)]
             else:
                 kandidaten = scharnier_plekken(context, doel, m, lengte) or [(m, 0.0)]
                 if sleutel == "KNEE":
@@ -1430,7 +1432,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             # de elleboog (reik elleboog 26,9 + bolnaad 6,4, GEZIEN). Een kleinere kogel heeft een kleinere bolnaad.
             # Daarom bij een schouder die alleen op "too close" strandt: dezelfde plekken nog eens met een kogel 0,5
             # tot 3 mm kleiner. De gewone wachters blijven (passing niet rood, kogel_te_klein, beweegproef, verlies).
-            maten, kleiner = [None], 0
+            maten, kleiner, d_gewoon = [None], 0, None
             inst = context.scene.click_joints
             oud_auto, oud_mm = inst.kogel_auto, inst.kogel_mm
             while True:
@@ -1451,10 +1453,14 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 break
                             eerste = (melding, vangnet, geblokkeerd)
                             afstand.kk_uit[0] = True
-                        sla_tot, voor_sprong = 0, None
+                        sla_tot, voor_sprong, voor_extra = 0, None, None
                         for i, (m, _mm) in enumerate(kandidaten):
                             if i < sla_tot:
                                 continue
+                            if i == extra_vanaf:
+                                if kleiner > 0:
+                                    break  # de extra plekken alleen met de gewone maat
+                                voor_extra = (melding, vangnet, geblokkeerd, inst.kogel_mm)
                             # Run 19 (CI 2569d26, 4.2.23): na een mislukte snede kan de lijst van de view layer in 4.2 nog een
                             # leeg plekje (None) hebben voor een weggehaald object; dat liet de knop vastlopen.
                             for o in [o for o in context.view_layer.objects if o is not None]:
@@ -1546,6 +1552,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 continue
                             if ok or i == len(kandidaten) - 1 or not verder:
                                 break
+                        if not ok and voor_extra is not None:
+                            melding, vangnet, geblokkeerd, d_gewoon = voor_extra
                         if not ok and voor_sprong is not None:
                             melding, vangnet, geblokkeerd = voor_sprong
                     afstand.kk_uit[0] = False
@@ -1567,7 +1575,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                   break
               if kleiner == 0:
                   eerste_ronde = (melding, vangnet, geblokkeerd)
-                  d0 = inst.kogel_mm  # de maat die Auto bij de laatste plek koos
+                  d0 = inst.kogel_mm if d_gewoon is None else d_gewoon  # de maat die Auto bij de laatste gewone plek koos
                   maten += kleinere_maten(d0)
               kleiner += 1
               if kleiner >= len(maten):

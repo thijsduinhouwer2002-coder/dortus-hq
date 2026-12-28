@@ -77,8 +77,9 @@ def armen_lang(arm):
     bpy.ops.object.mode_set(mode="EDIT")
     n = 0
     for b in arm.data.edit_bones:
-        if b.name.endswith("_UpperArm"):
-            b.tail = next(k for k in b.children if k.name.endswith("_LowerArm")).head
+        onder = next((k for k in b.children if k.name.endswith("_LowerArm")), None)  # J_Sec_L_UpperArm heeft er geen
+        if b.name.endswith("_UpperArm") and onder is not None:
+            b.tail = onder.head
             n += 1
     bpy.ops.object.mode_set(mode="OBJECT")
     check(n == 2, f"twee bovenarmbotten verlengd ({n})")
