@@ -19,7 +19,7 @@ D.OPEN_EN = {
   },
   // E bij de rommel op het plein, op dag 1
   puin: { knop: 'look at the mess', dit: 'look at this', vraag: 'That\'s too much for one slime. I\'ll ask around who needs a hand.', klaar: 'I\'ve helped everybody I could. The rest can wait.', poot: 'A wooden leg. It\'s off a stool, I think. Somebody will want it back.', pompoen: 'A pumpkin. Somebody must have lost it.' },
-  hulp: { kring: 'They\'re all waiting for me in the square.', klus: 'I promised somebody something.', bed: 'My hole is just past the inn. The lantern is on.', bank: 'I could sit on the bench by the notice board until dark.', kaat: 'I should talk to Kate about those chickens.' }
+  hulp: { kring: 'They\'re all waiting for me in the square.', klus: 'I promised somebody something.', bed: 'My hole is just past the inn. The lantern is on.', bank: 'I could sit on the bench in front of the town hall until dark.', kaat: 'I should talk to Kate about those chickens.' }
 };
 // ---- wat er in de bestaande gesprekken verandert
 G.w1.grot = K.stomp;

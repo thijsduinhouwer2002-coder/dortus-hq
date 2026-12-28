@@ -67,13 +67,9 @@ Spelgevoel (`82-gevoel.js`): Gloop trekt zacht op en glijdt een paar beeldpunten
 
 **27 dec, 09:12.** AI-speler op dag 2 (niet uitgespeeld, tot het betrappen van Ted) en op de eerste tien minuten van dag 1. Opgelost: Ted betrapt elk briefje, de goede put op het bord, hints, deken, kolen. Uitroeptekens gaan weg zodra je diegene sprak (bleef op dag 2 staan bij Bun en Kate). Esc (`73-esc.js`): keuze terug, opstaan, boek en kaart dicht. Nog open: Esc midden in een klus, dag 2 en 3 echt uitspelen, begin dag 1 (stil stuk van 30 tellen in de film, Kate telt kolen en pompoenen door elkaar).
 
-## Na Britt (genoteerd 28 december, nog niet aan beginnen: eerst horen wat zij vindt)
-v17 is goedgekeurd door Codex en blijft zoals hij is. In deze volgorde:
-1. Cora: de vraag over de kaas verdwijnt na één andere vraag. Zelfde aanpak als `blijft` in `71-vraag.js`.
-2. Het scherm "wie verdenk je?" voor het slapen: E doet niets tot je A of D drukt.
-3. Tilda zegt "Dot lost a weight. Go help her" ook als Ivo al bekend heeft.
-4. Mina zegt op avond 2 "Sal won't let you in, will she?" terwijl je dat nog niet probeerde.
-5. Gloop zegt dat de deken de hele nacht weg was, terwijl die bij het inslapen op bed ligt.
-6. De man met de tas loopt weg.
-7. Bun: na "Never mind" en "Maybe later" sta je weer in hetzelfde lijstje.
-8. De vergadering, en Kate op dag 3, praten lang achter elkaar.
+## 28 december, 23:00: versie 18, na het spelen door de zus van Thijs
+Build "D v18": `python3 build.py uit.html proef hoed vrijer open dag2 dag3`. Test: `test/ronde18.js`. v17 blijft staan om op terug te vallen.
+Haar vier punten: kaarttip gaat weg na 14 tellen; "I said I'd help" in het dagboek met beloofde klussen (`E.beloofd`), en die klussen ook in de hint; hoofddoek met uitroepteken bij de haak en uitleg bij het opzetten, en een kort vakje na de pet op dag 1; naam boven elk stuk van de haan.
+Reparaties 1 tot en met 6 van de lijst "Na Britt" zijn gedaan. Niet gedaan: 7 (Bun: na "Never mind" hetzelfde lijstje, is misschien geen fout) en 8 (vergadering en Kate op dag 3 praten lang, werk voor de schrijver).
+Gespeeld door een AI-speler: heel dag 2 en het allereerste begin van dag 3. Dag 1 en de rest van dag 3 alleen door scripts. Wat de AI-speler vond (belofte weg na de nacht, bankje slecht te vinden, Bun 's nachts op de kaart bij de bakkerij, stemmen in het hol) is daarna gemaakt en alleen door scripts nagelopen.
+De zinnen in `39-zzzzzzzzz-ronde18-en.js` zijn voorlopig: nog niet door de schrijver nagelezen.

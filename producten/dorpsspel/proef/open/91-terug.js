@@ -20,7 +20,7 @@
   const AVOND = { w1vavond: 1, v2avond: 2, v3avond: 3 }; let wacht = 0, rust = 0;
   /* wie al op E drukt op weg naar bed, slaat de eerste zin niet over */ const stil = e => { if (S.t < rust && S.fase === 'spel' && D.praatNu() && (e.type !== 'keydown' || /^(e| |enter)$/i.test(e.key))) { e.preventDefault(); e.stopImmediatePropagation(); } }; for (const t of ['keydown', 'pointerdown', 'click']) addEventListener(t, stil, true);
   { const oud = D.stap; D.stap = dt => { const uit = oud(dt), d = S.stap === 'v2avond' && drie() ? 3 /* dan haal je de herberg van gisteren in */ : AVOND[S.stap]; if (S.fase !== 'spel' || !d || S.kamer !== 'hol' || !E.vrij() || v().plafond?.[d]) { wacht = 0; return uit; } if (S.zwart || S.straks || D.praatNu() || (wacht += dt) < .9) return uit;
-    const k = welk[d](); (v().plafond ||= {})[d] = k; rust = S.t + 1.6; praat([...(d === 1 ? [T.plafond] : []), ...T['avond' + d][k]]); return uit; }; }
+    const k = welk[d](); (v().plafond ||= {})[d] = k; rust = S.t + 1.6; praat([...(d === 1 ? [T.plafond] : [D.RONDE18_EN.plafond]), ...T['avond' + d][k]]); return uit; }; }
   // bij wie er nog iets te halen valt: die krijgt op dag 2 een uitroepteken, tot je hem sprak
   E.naroep = () => S.stap !== 'v2vrij' ? [] : [...(E.vraagnaam().als() ? ['truus'] : []), ...(v().blaam && !v().goed && !twee().zag.naamboos ? ['mina'] : [])].filter(id => !v().sprak?.['2' + id]);
   E.plafond = welk;
