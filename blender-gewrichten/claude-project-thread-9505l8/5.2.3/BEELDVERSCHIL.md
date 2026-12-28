@@ -1,13 +1,11 @@
 ## Beeldvergelijking Click Joints, Blender 5.2.3 (claude-project-thread-9505l8)
-GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
-Referentie: referentie uit run 51968381654, commit ff2c8761edbe6e2129d65a46e4b2cf11e766cc40, commitdatum 1798298984, 2026-12-26T16:33:31Z
+GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
+Referentie: referentie uit run 51982614124, commit 4199b25740b6d4d922e0bbdbeccaec5e30043b51, commitdatum 1798306092, 2026-12-26T18:46:14Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
 | 1-paneel-x.png | gelijk | |
 | 10-winkel-paneel-x.png | gelijk | |
-| 11-scharnier-x.png | gelijk | |
-| 12-scharnier-rood-x.png | gelijk | |
 | 13-pro-knie-schoon-x.png | gelijk | |
 | 13-pro-knie-x.png | gelijk | |
 | 13d-pro-knie-dicht-x.png | 52 px (0.003%), ruis | |
@@ -45,3 +43,5 @@ Referentie: referentie uit run 51968381654, commit ff2c8761edbe6e2129d65a46e4b2c
 | p13-d-x.png | 57 px (0.003%), ruis | |
 | p13-e-x.png | 8 px (0.000%), ruis | |
 | p14b-e-x.png | 9 px (0.000%), ruis | |
+| 11-scharnier-x.png | verdwenen (wel in de referentie) | |
+| 12-scharnier-rood-x.png | verdwenen (wel in de referentie) | |
