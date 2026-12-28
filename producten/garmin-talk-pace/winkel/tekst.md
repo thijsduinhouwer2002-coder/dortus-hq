@@ -1,4 +1,4 @@
-# Talk Pace: winkeltekst (Engels, versie 1.0.0)
+# Talk Pace: winkeltekst (Engels, versie 1.0.1)
 
 Plak alleen wat in de grijze blokken staat. Winkelbeelden zijn echte schermen van de app met voorbeeldcijfers.
 
@@ -65,7 +65,7 @@ First version.
 
 | Veld | Invullen |
 |---|---|
-| App-versie | 1.0.0 |
+| App-versie | 1.0.1 |
 | Bèta-app | uit |
 | Categorie | hardlopen of fitness, wat het dichtst in de buurt staat |
 | Betaald | nee, tenzij Thijs anders kiest |
