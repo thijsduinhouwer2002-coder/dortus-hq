@@ -953,6 +953,15 @@ def verloren_stuk(context, bron, nieuw, centrum, straal, n=400):
     return mis / geteld if geteld else 0.0
 
 
+def _houd_stand(arm, lijst):
+    """Voor recht_bot.recht: een bot met eigen grenzen blijft zoals het is, want die gelden om zijn eigen X-as. Het bot
+    aan de andere kant dan ook: dat krijgt dezelfde grens en buigkant (spiegel_stops). Zonder dit boog de knie zonder
+    grens opzij (keuring 28 dec, M1)."""
+    met = {sleutel for b, sleutel, _n in lijst if grens_x(arm.pose.bones[b]) is not None}
+    vast = {b for b, sleutel, _n in lijst if sleutel in met}
+    return lambda pb: pb.name in vast or grens_x(pb) is not None
+
+
 def driekwart(armature, pose_bot):
     """Punt (wereld) op driekwart van het bot: zeker in het lid, voorbij het gewricht.
     8 dec: wijst het bot niet naar zijn kind (FBX of glTF zonder botrichting: dijbot recht omhoog), dan lag dit
@@ -960,7 +969,8 @@ def driekwart(armature, pose_bot):
     Dan driekwart van de botkop naar de kop van het kind."""
     mw = armature.matrix_world
     kop, eind = mw @ pose_bot.head, bot_staart(armature, pose_bot)
-    if is_scheef(armature, pose_bot) or _omgekeerd(armature, pose_bot):
+    if (getattr(pose_bot, "cj_recht", False) and pose_bot.children  # 28 dec: rechtgezet, maar nog even kort
+            or is_scheef(armature, pose_bot) or _omgekeerd(armature, pose_bot)):
         eind = max((mw @ c.head for c in pose_bot.children), key=lambda v: (v - kop).length)
     return kop + 0.75 * (eind - kop)
 
@@ -1279,7 +1289,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         echte_arm = arm
         if heeft_voeten(arm, lijst):  # 28 dec: botten die niet langs hun lid liggen (recht_bot.py)
             from .recht_bot import recht
-            arm = recht(arm, lambda pb: grens_x(pb) is not None)
+            arm = recht(arm, _houd_stand(arm, lijst))
         # Daan #921 kan: de rok van AvatarSample_D viel zonder melding weg (717 snippers, naden.zonder_snippers). De
         # kopie komt uit Make watertight of uit de samenvoeging hierboven; beide houden het aantal bij.
         from . import dun  # R9 (12 dec): wat er met dunne kleding (rok, cape) gebeurde; mesh is na de sneden weg

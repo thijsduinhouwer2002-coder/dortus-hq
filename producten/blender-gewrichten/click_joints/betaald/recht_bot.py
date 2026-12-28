@@ -44,6 +44,11 @@ class _Bot:
         return getattr(self._pb, naam)
 
     @property
+    def cj_recht(self):
+        """Is dit bot rechtgezet? Dan zegt zijn lengte niets over het lid (rig.driekwart)."""
+        return self._draai is not None
+
+    @property
     def matrix(self):
         return self._pb.matrix @ self._draai.to_4x4() if self._draai is not None else self._pb.matrix
 
@@ -115,6 +120,7 @@ def _y(pb):
 
 def draaien(arm, heeft_grens):
     """{botnaam: 3x3 kwartslagen} voor elk bot dat RECHT_MAX graden of meer naast de lijn naar zijn kinderen ligt.
+    heeft_grens(pb): True voor een bot dat moet blijven zoals het is (rig._houd_stand).
     Een laatste bot dat net zo ligt als zijn ouder krijgt diens draaiing, zoals bij de importeur."""
     uit = {}
     for pb in arm.pose.bones:  # Blender geeft ouders voor kinderen
@@ -124,7 +130,8 @@ def draaien(arm, heeft_grens):
         ver = [v for v in ver if v.length > 1e-6]
         if ver:
             d = sum(ver, Vector((0.0, 0.0, 0.0)))
-            if d.length < 1e-6 or math.degrees(_y(pb).angle(d)) < RECHT_MAX:
+            verst = max(ver, key=lambda v: v.length)  # dezelfde lijn als rig.naar_kind: die moet er ook naast liggen
+            if d.length < 1e-6 or math.degrees(min(_y(pb).angle(d), _y(pb).angle(verst))) < RECHT_MAX:
                 continue
             lokaal = pb.matrix.to_3x3().normalized().inverted() @ d.normalized()
             k = _kwartslag(lokaal)
