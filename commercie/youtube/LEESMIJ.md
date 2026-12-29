@@ -5,6 +5,7 @@ Opdracht Thijs, 29 dec 2026. Gratis. Alleen voor het kanaal @Dortusapps. Plaatse
 ```
 python3 commercie/youtube/yt.py proef                              # werkt de koppeling, en is het het goede kanaal?
 python3 commercie/youtube/yt.py upload video.mp4 gegevens.json     # geeft het video-id terug
+python3 commercie/youtube/yt.py lijst                              # laatste 50, ook prive en gepland, met tijd
 python3 commercie/youtube/yt.py status <video-id>
 python3 commercie/youtube/yt.py miniatuur <video-id> beeld.jpg     # alleen jpg, hooguit 2 MB
 python3 commercie/youtube/yt.py cijfers                            # laatste 28 dagen
@@ -21,6 +22,11 @@ python3 commercie/youtube/yt.py cijfers                            # laatste 28 
 - De titel en tekst staan even in een openbare opdracht, de video zelf niet. `cijfers` komt in de openbare tak `youtube-antwoorden`.
 - Zegt hij MISLUKT na het sturen van de video? Kijk eerst in YouTube Studio, anders staat hij er dubbel op.
 - Tijd of titel achteraf wijzigen, of verwijderen, kan niet via de koppeling (bewust weinig rechten). Dat gaat in YouTube Studio.
+
+## Afspraken
+- Getest op 29 dec 2026 met het echte kanaal: proef, prive uploaden, status, miniatuur en cijfers. Gepland plaatsen is alleen met een nagemaakte Google getest: kijk bij de eerste echte video met `lijst` of de tijd klopt, en daarna of hij echt online kwam.
+- Een video gaat via een route: deze koppeling, Buffer of Metricool. Nooit twee. Draai `lijst` voor je iets inplant en kijk ook in Buffer en Metricool.
+- Het dashboard ziet deze video's niet vanzelf in "Gepland". Zet op het kaartje `videos/<id>`: `stand: "gepland"`, `dag` en `yt`.
 
 ## Hoe het werkt
 Een chat ziet nooit een sleutel. `yt.py` zet een tijdelijke tak `claude/youtube-opdracht-*` (een tag pushen mag niet vanuit een chat), `.github/workflows/youtube.yml` vraagt met de sleutels een uploadadres aan Google en geeft dat versleuteld terug. De chat stuurt de video daarna zelf naar Google.

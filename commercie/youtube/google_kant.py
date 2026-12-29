@@ -144,6 +144,17 @@ def video_status(token, o):
             "verwerking": v.get("processingDetails", {}).get("processingStatus")}
 
 
+def lijst(token, _o):
+    """De laatste 50, ook prive en gepland. Handig voor: staat hij klaar, is hij echt online, staat hij er dubbel op?"""
+    speel = kanaal(token)["contentDetails"]["relatedPlaylists"]["uploads"]
+    items = haal(token, "playlistItems", part="contentDetails", playlistId=speel, maxResults=50).get("items", [])
+    nrs = ",".join(i["contentDetails"]["videoId"] for i in items)
+    videos = haal(token, "videos", part="snippet,status", id=nrs, maxResults=50).get("items", []) if nrs else []
+    return {"videos": [{"video": v["id"], "titel": v["snippet"]["title"], "stand": v["status"]["privacyStatus"],
+                        "gepland": v["status"].get("publishAt"), "op": v["snippet"].get("publishedAt")}
+                       for v in videos]}
+
+
 def miniatuur(token, o, map_):
     kanaal(token)
     beeld = os.path.join(map_, "miniatuur.jpg")
@@ -190,6 +201,8 @@ def main(opdracht, uit):
             a = upload(token, o)
         elif soort == "status":
             a = video_status(token, o)
+        elif soort == "lijst":
+            a = lijst(token, o)
         elif soort == "miniatuur":
             a = miniatuur(token, o, os.path.dirname(opdracht))
         elif soort == "cijfers":
