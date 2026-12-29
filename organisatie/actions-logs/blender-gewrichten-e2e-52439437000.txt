@@ -1,0 +1,613 @@
+# gemaakt: 2026-12-29T03:50:44Z
+# workflow: Blender gewrichten e2e (Click Joints, echte Blender) (.github/workflows/blender-gewrichten-e2e.yml)
+# run: 52439437000 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/52439437000
+# commit: 0bdb0190 tak claude/project-thread-9505l8-1234 gestart door workflow_dispatch
+# mislukte stappen: e2e (5.3.0): Benen aan elkaar (Pro 1.2.31, broek, rok of voetstuk); e2e (4.2.23): Benen aan elkaar (Pro 1.2.31, broek, rok of voetstuk); e2e (5.2.3): Benen aan elkaar (Pro 1.2.31, broek, rok of voetstuk)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (5.3.0) / Benen aan elkaar (Pro 1.2.31, broek, rok of voetstuk) (laatste 200 van 403 regels) =====
+[meer] ['Left elbow', 'Left shoulder', 'Right elbow', 'Right shoulder'] | overgeslagen: Left knee (The legs are joined near the feet, so this joint would hold both. Steps to open them: top of the Click Joints panel); Right knee (the legs are joined here too); Left hip (the legs are joined here too); Right hip (the legs are joined here too) | ['4 joints (legs are joined: steps at the top of the panel)']
+[meer] OK   bewerkte kopie: de rig staat weer precies zoals eerst
+[meer] OK   bewerkte kopie: de uitleg blijft staan
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.87 mm, verhouding 0.60, auto goed, passing groen, wand 1.56 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.24/n6.31 30/0.85:g2.18/n4.17 30/0.94:g1.56/n5.56, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.87 mm, verhouding 0.60, auto goed, passing groen, wand 1.56 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.24/n6.31 30/0.85:g2.18/n4.17 30/0.94:g1.56/n5.56, geplaatst
+Warning: 6 joints (one mesh from lijf + 1 part). Skipped: Left hip (too close to another joint, keep 30 mm apart); Right hip (too close to another joint, keep 30 mm apart)
+[meer] ['Left elbow', 'Left knee', 'Left shoulder', 'Right elbow', 'Right knee', 'Right shoulder'] | overgeslagen: Left hip (too close to another joint, keep 30 mm apart); Right hip (too close to another joint, keep 30 mm apart) | ['6 joints (one mesh from lijf + 1 part)']
+[meer] OK   botnamen van Sketchfab: dezelfde gewrichten ([] anders)
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.87 mm, verhouding 0.60, auto goed, passing groen, wand 1.56 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.24/n6.31 30/0.85:g2.18/n4.17 30/0.94:g1.56/n5.56, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.87 mm, verhouding 0.60, auto goed, passing groen, wand 1.56 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.24/n6.31 30/0.85:g2.18/n4.17 30/0.94:g1.56/n5.56, geplaatst
+Warning: 6 joints (on a watertight copy, your model had open edges). Skipped: Left hip (too close to another joint, keep 30 mm apart); Right hip (too close to another joint, keep 30 mm apart)
+[meer] ['Left elbow', 'Left knee', 'Left shoulder', 'Right elbow', 'Right knee', 'Right shoulder'] | overgeslagen: Left hip (too close to another joint, keep 30 mm apart); Right hip (too close to another joint, keep 30 mm apart) | ['6 joints (on a watertight copy, your model had open edges)']
+[meer] OK   mesh met een gat: gelukt op een dichte kopie (['Left elbow', 'Left knee', 'Left shoulder', 'Right elbow', 'Right knee', 'Right shoulder'])
+[meer] OK   mesh met een gat: het model is niet veranderd
+[cj-rig] Left shoulder: smaller ball 6.0 mm
+[cj-rig] Left shoulder: smaller ball 5.5 mm
+[cj-rig] Left shoulder: smaller ball 5.0 mm
+[cj-rig] Left shoulder: smaller ball 4.5 mm
+[cj-rig] Left shoulder: smaller ball 4.0 mm
+[cj-rig] Left shoulder: smaller ball 3.5 mm
+[cj-rig] no room for a shoulder next to the elbow: again with elbows up to 90
+cj-maat Left shoulder: kogel 7.00 mm, breedte 17.90 mm, verhouding 0.39, auto goed, passing groen, wand 1.69 mm, stand 20, nek 5.45 mm, pogingen 30/0.98:g1.69/n4.50 k25/0.98:g1.69/n5.00 k20/0.98:g1.69/n5.45, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Left shoulder: kogel 7.50 mm, breedte 17.89 mm, verhouding 0.42, auto goed, passing groen, wand 1.62 mm, stand 20, nek 5.87 mm, pogingen 30/0.98:g1.62/n4.86 k25/0.98:g1.62/n5.39 k20/0.98:g1.62/n5.87, geplaatst
+cj-maat Right shoulder: kogel 7.00 mm, breedte 17.90 mm, verhouding 0.39, auto goed, passing groen, wand 1.69 mm, stand 20, nek 5.45 mm, pogingen 30/0.98:g1.69/n4.50 k25/0.98:g1.69/n5.00 k20/0.98:g1.69/n5.45, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Right shoulder: kogel 7.50 mm, breedte 17.89 mm, verhouding 0.42, auto goed, passing groen, wand 1.62 mm, stand 20, nek 5.87 mm, pogingen 30/0.98:g1.62/n4.86 k25/0.98:g1.62/n5.39 k20/0.98:g1.62/n5.87, geplaatst
+Warning: 6 joints (one mesh from lijf + 1 part). Elbows bend up to 90°, so the shoulders fit next to them. Skipped: Left hip (too close to another joint, keep 30 mm apart); Right hip (too close to another joint, keep 30 mm apart)
+[meer] ['Left elbow', 'Left knee', 'Left shoulder', 'Right elbow', 'Right knee', 'Right shoulder'] | overgeslagen: Left hip (too close to another joint, keep 30 mm apart); Right hip (too close to another joint, keep 30 mm apart) | ['6 joints (one mesh from lijf + 1 part). Elbows bend up to 90°, so the shoulders fit next to them']
+[meer] OK   korte bovenarm: schouders en ellebogen allebei ([] ontbreken)
+[meer] OK   korte bovenarm: de elleboog stopt bij 90, en dat staat erbij (Left elbow · Hinge · 0–90° · preset)
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.87 mm, verhouding 0.60, auto goed, passing groen, wand 1.56 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.24/n6.31 30/0.85:g2.18/n4.17 30/0.94:g1.56/n5.56, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.87 mm, verhouding 0.60, auto goed, passing groen, wand 1.56 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.24/n6.31 30/0.85:g2.18/n4.17 30/0.94:g1.56/n5.56, geplaatst
+Warning: 6 joints (one mesh from lijf + 1 part). Skipped: Left hip (too close to another joint, keep 30 mm apart); Right hip (too close to another joint, keep 30 mm apart)
+[meer] ['Left elbow', 'Left knee', 'Left shoulder', 'Right elbow', 'Right knee', 'Right shoulder'] | overgeslagen: Left hip (too close to another joint, keep 30 mm apart); Right hip (too close to another joint, keep 30 mm apart) | ['6 joints (one mesh from lijf + 1 part)']
+[meer] OK   gewone bovenarm: de elleboog houdt 135 (Left elbow · Hinge · 0–135° · preset)
+[meer] OK   omhulsel van 80000 vlakken: MANIFOLD (kreeg ['MANIFOLD'])
+[meer] OK   omhulsel van 1800 vlakken: EXACT (kreeg ['EXACT'])
+[cj-rig] legs were joined: opened 10 degrees each
+Warning: No joints placed (one mesh from lijf + 1 part). The whole mesh is only 26.4 mm: if it should be bigger, set Unit Scale in Scene properties > Units (0.1 makes a 1.65 m figure 165 mm). Skipped: Left knee (Too thin here for a hinge. Try a thicker spot); Left elbow (Too thin here for a hinge. Try a thicker spot); Right knee (Too thin here for a hinge. Try a thicker spot); Right elbow (Too thin here for a hinge. Try a thicker spot); Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Left shoulder (no clean spot for a shoulder ball on this upper arm (arm touches the body or is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right shoulder (no clean spot for a shoulder ball on this upper arm (arm touches the body or is short), place it by hand)
+[meer] [] | overgeslagen: Left knee (Too thin here for a hinge. Try a thicker spot); Left elbow (Too thin here for a hinge. Try a thicker spot); Right knee (Too thin here for a hinge. Try a thicker spot); Right elbow (Too thin here for a hinge. Try a thicker spot); Left hip (no clean spot for a hip ball on this thigh (legs t | ['No joints placed (one mesh from lijf + 1 part). The whole mesh is only 26.4 mm: if it should be bigger, set Unit Scale in Scene properties > Units (0.1 makes a 1.65 m figure 165 mm)']
+[meer] OK   figuur van 24 mm: niets gelukt en de rig staat als eerst (No joints placed (one mesh from lijf + 1 part). The whole mesh is only 26.4 mm: )
+[meer] OK   figuur van 24 mm: het hele model in beeld (['lijf_gesloten'])
+Info: Watertight copy lijf_gesloten made (44216 faces) from lijf + 1 part
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+Warning: 4 joints (legs are joined: steps at the top of the panel). Skipped: Left knee (The legs are joined near the feet, so this joint would hold both. Steps to open them: top of the Click Joints panel); Right knee (the legs are joined here too); Left hip (the legs are joined here too); Right hip (the legs are joined here too)
+[meer] ['Left elbow', 'Left shoulder', 'Right elbow', 'Right shoulder'] | overgeslagen: Left knee (The legs are joined near the feet, so this joint would hold both. Steps to open them: top of the Click Joints panel); Right knee (the legs are joined here too); Left hip (the legs are joined here too); Right hip (the legs are joined here too) | ['4 joints (legs are joined: steps at the top of the panel)']
+[meer] OK   originelen in een verborgen collectie (exclude): 4 gewrichten, uitleg blijft, rig zoals eerst
+Info: Watertight copy lijf_gesloten made (44216 faces) from lijf + 1 part
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+Warning: 4 joints (legs are joined: steps at the top of the panel). Skipped: Left knee (The legs are joined near the feet, so this joint would hold both. Steps to open them: top of the Click Joints panel); Right knee (the legs are joined here too); Left hip (the legs are joined here too); Right hip (the legs are joined here too)
+[meer] ['Left elbow', 'Left shoulder', 'Right elbow', 'Right shoulder'] | overgeslagen: Left knee (The legs are joined near the feet, so this joint would hold both. Steps to open them: top of the Click Joints panel); Right knee (the legs are joined here too); Left hip (the legs are joined here too); Right hip (the legs are joined here too) | ['4 joints (legs are joined: steps at the top of the panel)']
+[meer] OK   originelen in een verborgen collectie (hide_viewport): 4 gewrichten, uitleg blijft, rig zoals eerst
+[cj-rig] 1 joint(s) lost part of the fine mesh: again on a watertight copy
+[cj-rig] legs were joined: opened 10 degrees each
+cj-maat Left hip: kogel 11.50 mm, breedte 18.78 mm, verhouding 0.61, auto goed, passing groen, wand 2.00 mm, stand 20, nek 9.22 mm, pogingen 30/0.98:g2.00/n7.77 k25/0.98:g2.00/n8.53 k20/0.98:g2.00/n9.22, geplaatst
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+cj-maat Right hip: kogel 11.50 mm, breedte 18.78 mm, verhouding 0.61, auto goed, passing groen, wand 2.00 mm, stand 20, nek 9.22 mm, pogingen 30/0.98:g2.00/n7.77 k25/0.98:g2.00/n8.53 k20/0.98:g2.00/n9.22, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+[cj-rig] watertight copy gave 8 joints, the fine mesh 99: back to the fine mesh
+Info: 
+[meer] OK   terug op de fijne mesh: de rig staat als eerst (ronde 3)
+[cj-rig] legs were joined: opened 10 degrees each
+Traceback (most recent call last):
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig.py", line 1282, in execute
+    uit = met_dichte_kopie(self, context)
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig_dicht.py", line 75, in met_dichte_kopie
+    uit = op._uit_rig(context)
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig.py", line 1755, in _uit_rig
+    noem_lid(context, doel, nieuw, m.to_translation(), arm.matrix_world @ pb.head,
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             bot_staart(arm, pb), sleutel, naam, bot_punten(arm, pb, m.to_translation()))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_meer_figuren.py", line 342, in stuk
+    raise RuntimeError("nagespeelde fout")
+RuntimeError: nagespeelde fout
+07:51.571  bpy.rna          | ERROR Python script error in CLICK_JOINTS_OT_figuur_uit_rig.execute
+Error: Python: Traceback (most recent call last):
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig.py", line 1282, in execute
+    uit = met_dichte_kopie(self, context)
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig_dicht.py", line 75, in met_dichte_kopie
+    uit = op._uit_rig(context)
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig.py", line 1755, in _uit_rig
+    noem_lid(context, doel, nieuw, m.to_translation(), arm.matrix_world @ pb.head,
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             bot_staart(arm, pb), sleutel, naam, bot_punten(arm, pb, m.to_translation()))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_meer_figuren.py", line 342, in stuk
+    raise RuntimeError("nagespeelde fout")
+RuntimeError... truncated[meer] roducten/blender-gewrichten/e2e/toetsen_meer_figuren.py:345
+[meer] OK   fout midden in de knop: rig en model zoals ze stonden
+[meer] OK   fout midden in de knop: het model is weer gekozen
+Info: Watertight copy lijf_gesloten made (42878 faces) from lijf + 1 part
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+Warning: 6 joints. Skipped: Left hip (too close to another joint, keep 30 mm apart); Right hip (too close to another joint, keep 30 mm apart)
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+Traceback (most recent call last):
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig.py", line 1282, in execute
+    uit = met_dichte_kopie(self, context)
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig_dicht.py", line 75, in met_dichte_kopie
+    uit = op._uit_rig(context)
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig.py", line 1775, in _uit_rig
+    minder = heel_bereik.bijwerken(context, fig) if gelukt else {}  # 28 dec: een jas of rok houdt het lid eerder tegen
+             ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_meer_figuren.py", line 342, in stuk
+    raise RuntimeError("nagespeelde fout")
+RuntimeError: nagespeelde fout
+08:13.063  bpy.rna          | ERROR Python script error in CLICK_JOINTS_OT_figuur_uit_rig.execute
+Error: Python: Traceback (most recent call last):
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig.py", line 1282, in execute
+    uit = met_dichte_kopie(self, context)
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig_dicht.py", line 75, in met_dichte_kopie
+    uit = op._uit_rig(context)
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig.py", line 1775, in _uit_rig
+    minder = heel_bereik.bijwerken(context, fig) if gelukt else {}  # 28 dec: een jas of rok houdt het lid eerder tegen
+             ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_meer_figuren.py", line 342, in stuk
+    raise RuntimeError("nagespeelde fout")
+RuntimeError: nagespeelde fout
+Location: /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_meer_figuren.py:366
+[meer] roducten/blender-gewrichten/e2e/toetsen_meer_figuren.py:366
+[meer] OK   fout na het hernoemen: de 7 eerdere delen van de koper bestaan nog
+cj-maat Left hip: kogel 8.00 mm, breedte 26.47 mm, verhouding 0.30, auto goed, passing groen, wand 1.51 mm, stand 20, nek 6.29 mm, pogingen 30/0.98:g1.51/n5.22 k25/0.98:g1.51/n5.78 k20/0.98:g1.51/n6.29, overgeslagen: the cut would take both legs (they touch here), place it by hand
+cj-maat Left hip: kogel 7.50 mm, breedte 26.18 mm, verhouding 0.29, auto goed, passing groen, wand 1.81 mm, stand 20, nek 5.87 mm, pogingen 30/0.98:g1.81/n4.86 k25/0.98:g1.81/n5.39 k20/0.98:g1.81/n5.87, overgeslagen: the cut would take both legs (they touch here), place it by hand
+[cj-spleet] z=56.8 mm x=13.0: dij y -9.4 tot 3.6 mm
+[cj-spleet] z=56.8 mm x=-13.0: dij y -9.4 tot 3.6 mm
+[cj-spleet] z=62.3 mm x=13.0: dij y -9.4 tot 5.9 mm
+[cj-spleet] z=62.3 mm x=-13.0: dij y -9.4 tot 5.9 mm
+[cj-spleet] z=67.8 mm x=13.0: dij y -9.4 tot 8.2 mm
+[cj-spleet] z=67.8 mm x=-13.0: dij y -9.4 tot 8.2 mm
+[cj-spleet] z=73.3 mm x=13.0: dij y -9.5 tot 9.5 mm
+[cj-spleet] z=73.3 mm x=-13.0: dij y -9.5 tot 9.5 mm
+[cj-spleet] z=78.8 mm x=13.0: dij y -9.5 tot 9.5 mm
+[cj-spleet] z=78.8 mm x=-13.0: dij y -9.5 tot 9.5 mm
+[cj-spleet] z=84.3 mm x=13.0: dij y -9.4 tot 9.4 mm
+[cj-spleet] z=84.3 mm x=-13.0: dij y -9.4 tot 9.4 mm
+[cj-spleet] spleet y -11.0 tot 11.0 mm (12 van 12 maten)
+[cj-rig] Left shoulder: smaller ball 6.0 mm
+[cj-rig] Left shoulder: smaller ball 5.5 mm
+[cj-rig] Left shoulder: smaller ball 5.0 mm
+[cj-rig] Left shoulder: smaller ball 4.5 mm
+[cj-rig] Left shoulder: smaller ball 4.0 mm
+[cj-rig] Left shoulder: smaller ball 3.5 mm
+[cj-rig] no room for a shoulder next to the elbow: again with elbows up to 90
+cj-maat Left shoulder: kogel 7.00 mm, breedte 17.85 mm, verhouding 0.39, auto goed, passing groen, wand 1.72 mm, stand 20, nek 5.45 mm, pogingen 30/0.98:g1.72/n4.50 k25/0.98:g1.72/n5.00 k20/0.98:g1.72/n5.45, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Left shoulder: kogel 7.50 mm, breedte 17.84 mm, verhouding 0.42, auto goed, passing groen, wand 1.65 mm, stand 20, nek 5.87 mm, pogingen 30/0.98:g1.65/n4.86 k25/0.98:g1.65/n5.39 k20/0.98:g1.65/n5.87, geplaatst
+cj-maat Right shoulder: kogel 7.00 mm, breedte 17.85 mm, verhouding 0.39, auto goed, passing groen, wand 1.72 mm, stand 20, nek 5.45 mm, pogingen 30/0.98:g1.72/n4.50 k25/0.98:g1.72/n5.00 k20/0.98:g1.72/n5.45, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Right shoulder: kogel 7.50 mm, breedte 17.84 mm, verhouding 0.42, auto goed, passing groen, wand 1.65 mm, stand 20, nek 5.87 mm, pogingen 30/0.98:g1.65/n4.86 k25/0.98:g1.65/n5.39 k20/0.98:g1.65/n5.87, geplaatst
+cj-maat Left hip: kogel 8.00 mm, breedte 26.47 mm, verhouding 0.30, auto goed, passing groen, wand 1.51 mm, stand 20, nek 6.29 mm, pogingen 30/0.98:g1.51/n5.22 k25/0.98:g1.51/n5.78 k20/0.98:g1.51/n6.29, overgeslagen: the cut would take both legs (they touch here), place it by hand
+cj-maat Left hip: kogel 7.50 mm, breedte 26.18 mm, verhouding 0.29, auto goed, passing groen, wand 1.81 mm, stand 20, nek 5.87 mm, pogingen 30/0.98:g1.81/n4.86 k25/0.98:g1.81/n5.39 k20/0.98:g1.81/n5.87, overgeslagen: the cut would take both legs (they touch here), place it by hand
+[cj-spleet] z=56.8 mm x=13.0: dij y -9.4 tot 3.6 mm
+[cj-spleet] z=56.8 mm x=-13.0: dij y -9.4 tot 3.6 mm
+[cj-spleet] z=62.3 mm x=13.0: dij y -9.4 tot 5.9 mm
+[cj-spleet] z=62.3 mm x=-13.0: dij y -9.4 tot 5.9 mm
+[cj-spleet] z=67.8 mm x=13.0: dij y -9.4 tot 8.2 mm
+[cj-spleet] z=67.8 mm x=-13.0: dij y -9.4 tot 8.2 mm
+[cj-spleet] z=73.3 mm x=13.0: dij y -9.5 tot 9.5 mm
+[cj-spleet] z=73.3 mm x=-13.0: dij y -9.5 tot 9.5 mm
+[cj-spleet] z=78.8 mm x=13.0: dij y -9.5 tot 9.5 mm
+[cj-spleet] z=78.8 mm x=-13.0: dij y -9.5 tot 9.5 mm
+[cj-spleet] z=84.3 mm x=13.0: dij y -9.4 tot 9.4 mm
+[cj-spleet] z=84.3 mm x=-13.0: dij y -9.4 tot 9.4 mm
+[cj-spleet] spleet y -11.0 tot 11.0 mm (12 van 12 maten)
+cj-maat Right hip: kogel 11.50 mm, breedte 18.88 mm, verhouding 0.61, auto goed, passing groen, wand 2.00 mm, stand 20, nek 9.22 mm, pogingen 30/0.98:g2.00/n7.77 k25/0.98:g2.00/n8.53 k20/0.98:g2.00/n9.22, geplaatst
+Warning: 7 joints (one mesh from lijf + 1 part). Elbows bend up to 90°, so the shoulders fit next to them. Skipped: Left hip (glued seam: no room for a moving joint here, glue this joint)
+[meer] ['Left elbow', 'Left knee', 'Left shoulder', 'Right elbow', 'Right hip', 'Right knee', 'Right shoulder'] | overgeslagen: Left hip (glued seam: no room for a moving joint here, glue this joint) | ['7 joints (one mesh from lijf + 1 part). Elbows bend up to 90°, so the shoulders fit next to them']
+[meer] OK   dijen tegen elkaar en krappe ellebogen: ook een heup (['Left elbow', 'Left knee', 'Left shoulder', 'Right elbow', 'Right hip', 'Right knee', 'Right shoulder'])
+[cj-naden] 258 seam points sewn: the lid would hang outside the figure
+[meer] OK   veer in twee lappen: de naad is genaaid
+[meer] OK   veer in twee lappen: geen vlies in de lucht (langste rand 10 mm)
+[cj-rig] Left knee: touches jas at 34 in this pose
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_meer_figuren.py", line 435, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_meer_figuren.py", line 425, in main
+    check(goed and all(bool(fig.raakt_regel(r)) == bool(wil) for r in recs), f"muur op {muur} mm: raakt op {raakt} (verwacht {wil})")
+                   ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_meer_figuren.py", line 425, in <genexpr>
+    check(goed and all(bool(fig.raakt_regel(r)) == bool(wil) for r in recs), f"muur op {muur} mm: raakt op {raakt} (verwacht {wil})")
+                            ^^^
+NameError: name 'fig' is not defined
+
+Error: script failed, file: 'e2e/toetsen_meer_figuren.py', exiting.
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
+FOUT: toetsen_meer_figuren
+##[error][benen] KLAAR 0 FOUT
+##[error]KLAAR 0 FOUT
+##[error][staaf] KLAAR 0 FOUT van 42
+##[error]Traceback (most recent call last):
+##[error]Error: Python: Traceback (most recent call last):
+##[error]Traceback (most recent call last):
+##[error]Error: Python: Traceback (most recent call last):
+##[error]Traceback (most recent call last):
+##[error]FOUT: toetsen_meer_figuren
+##[error]Process completed with exit code 1.
+
+===== e2e (4.2.23) / Benen aan elkaar (Pro 1.2.31, broek, rok of voetstuk) (laatste 200 van 388 regels) =====
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.86 mm, verhouding 0.60, auto goed, passing groen, wand 1.55 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.24/n6.31 30/0.85:g2.18/n4.17 30/0.94:g1.56/n5.56, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.86 mm, verhouding 0.60, auto goed, passing groen, wand 1.55 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.24/n6.31 30/0.85:g2.18/n4.17 30/0.94:g1.56/n5.56, geplaatst
+Warning: 4 joints (legs are joined: steps at the top of the panel) (one mesh from lijf + 1 part, voxel 0.64 mm for this large model). Skipped: Left knee (The legs are joined near the feet, so this joint would hold both. Steps to open them: top of the Click Joints panel); Right knee (the legs are joined here too); Left hip (the legs are joined here too); Right hip (the legs are joined here too)
+[meer] ['Left elbow', 'Left shoulder', 'Right elbow', 'Right shoulder'] | overgeslagen: Left knee (The legs are joined near the feet, so this joint would hold both. Steps to open them: top of the Click Joints panel); Right knee (the legs are joined here too); Left hip (the legs are joined here too); Right hip (the legs are joined here too) | ['4 joints (legs are joined: steps at the top of the panel) (one mesh from lijf + 1 part, voxel 0.64 mm for this large model)']
+[meer] OK   IK op het been: de rig staat weer precies zoals eerst
+[meer] OK   IK op het been: de uitleg blijft staan
+Info: Watertight copy lijf_gesloten made (110660 faces) from lijf + 1 part. Voxel raised to 0.64 mm so this large model fits in memory
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.86 mm, verhouding 0.60, auto goed, passing groen, wand 1.55 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.24/n6.31 30/0.85:g2.18/n4.17 30/0.94:g1.56/n5.56, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.86 mm, verhouding 0.60, auto goed, passing groen, wand 1.55 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.24/n6.31 30/0.85:g2.18/n4.17 30/0.94:g1.56/n5.56, geplaatst
+Warning: 4 joints (legs are joined: steps at the top of the panel). Skipped: Left knee (The legs are joined near the feet, so this joint would hold both. Steps to open them: top of the Click Joints panel); Right knee (the legs are joined here too); Left hip (the legs are joined here too); Right hip (the legs are joined here too)
+[meer] ['Left elbow', 'Left shoulder', 'Right elbow', 'Right shoulder'] | overgeslagen: Left knee (The legs are joined near the feet, so this joint would hold both. Steps to open them: top of the Click Joints panel); Right knee (the legs are joined here too); Left hip (the legs are joined here too); Right hip (the legs are joined here too) | ['4 joints (legs are joined: steps at the top of the panel)']
+[meer] OK   bewerkte kopie: de rig staat weer precies zoals eerst
+[meer] OK   bewerkte kopie: de uitleg blijft staan
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 3); the mesh is unchanged.
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.86 mm, verhouding 0.60, auto goed, passing groen, wand 1.55 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.24/n6.31 30/0.85:g2.18/n4.17 30/0.94:g1.55/n5.56, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.87 mm, verhouding 0.60, auto goed, passing groen, wand 1.56 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.24/n6.31 30/0.85:g2.18/n4.17 30/0.94:g1.56/n5.56, geplaatst
+Warning: 6 joints (one mesh from lijf + 1 part, voxel 0.63 mm for this large model). Skipped: Left hip (too close to another joint, keep 30 mm apart); Right hip (too close to another joint, keep 30 mm apart)
+[meer] ['Left elbow', 'Left knee', 'Left shoulder', 'Right elbow', 'Right knee', 'Right shoulder'] | overgeslagen: Left hip (too close to another joint, keep 30 mm apart); Right hip (too close to another joint, keep 30 mm apart) | ['6 joints (one mesh from lijf + 1 part, voxel 0.63 mm for this large model)']
+[meer] OK   botnamen van Sketchfab: dezelfde gewrichten ([] anders)
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.87 mm, verhouding 0.60, auto goed, passing groen, wand 1.56 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.24/n6.31 30/0.85:g2.18/n4.17 30/0.94:g1.56/n5.56, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.87 mm, verhouding 0.60, auto goed, passing groen, wand 1.56 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.24/n6.31 30/0.85:g2.18/n4.17 30/0.94:g1.56/n5.56, geplaatst
+Warning: 6 joints (on a watertight copy, your model had open edges). Skipped: Left hip (too close to another joint, keep 30 mm apart); Right hip (too close to another joint, keep 30 mm apart)
+[meer] ['Left elbow', 'Left knee', 'Left shoulder', 'Right elbow', 'Right knee', 'Right shoulder'] | overgeslagen: Left hip (too close to another joint, keep 30 mm apart); Right hip (too close to another joint, keep 30 mm apart) | ['6 joints (on a watertight copy, your model had open edges)']
+[meer] OK   mesh met een gat: gelukt op een dichte kopie (['Left elbow', 'Left knee', 'Left shoulder', 'Right elbow', 'Right knee', 'Right shoulder'])
+[meer] OK   mesh met een gat: het model is niet veranderd
+[cj-rig] Left shoulder: smaller ball 6.0 mm
+[cj-rig] Left shoulder: smaller ball 5.5 mm
+[cj-rig] Left shoulder: smaller ball 5.0 mm
+[cj-rig] Left shoulder: smaller ball 4.5 mm
+[cj-rig] Left shoulder: smaller ball 4.0 mm
+[cj-rig] Left shoulder: smaller ball 3.5 mm
+[cj-rig] Right shoulder: smaller ball 6.0 mm
+[cj-rig] Right shoulder: smaller ball 5.5 mm
+[cj-rig] Right shoulder: smaller ball 5.0 mm
+[cj-rig] Right shoulder: smaller ball 4.5 mm
+[cj-rig] Right shoulder: smaller ball 4.0 mm
+[cj-rig] Right shoulder: smaller ball 3.5 mm
+Warning: 4 joints (one mesh from lijf + 1 part, voxel 0.61 mm for this large model). Skipped: Left hip (too close to another joint, keep 30 mm apart); Left shoulder (no room on this 30 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range); Right hip (too close to another joint, keep 30 mm apart); Right shoulder (no room on this 30 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range)
+[meer] ['Left elbow', 'Left knee', 'Right elbow', 'Right knee'] | overgeslagen: Left hip (too close to another joint, keep 30 mm apart); Left shoulder (no room on this 30 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range); Right hip (too close to another joint, keep 30 mm apart); Right shoulder (no room on this 30 mm bone for a ball  | ['4 joints (one mesh from lijf + 1 part, voxel 0.61 mm for this large model)']
+[meer] OK   korte bovenarm in 4.2: ellebogen (['Left elbow', 'Left knee', 'Right elbow', 'Right knee'])
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 3); the mesh is unchanged.
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.86 mm, verhouding 0.60, auto goed, passing groen, wand 1.55 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.24/n6.31 30/0.85:g2.18/n4.17 30/0.94:g1.55/n5.56, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.87 mm, verhouding 0.60, auto goed, passing groen, wand 1.56 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.24/n6.31 30/0.85:g2.18/n4.17 30/0.94:g1.56/n5.56, geplaatst
+Warning: 6 joints (one mesh from lijf + 1 part, voxel 0.63 mm for this large model). Skipped: Left hip (too close to another joint, keep 30 mm apart); Right hip (too close to another joint, keep 30 mm apart)
+[meer] ['Left elbow', 'Left knee', 'Left shoulder', 'Right elbow', 'Right knee', 'Right shoulder'] | overgeslagen: Left hip (too close to another joint, keep 30 mm apart); Right hip (too close to another joint, keep 30 mm apart) | ['6 joints (one mesh from lijf + 1 part, voxel 0.63 mm for this large model)']
+[meer] OK   gewone bovenarm: de elleboog houdt 135 (Left elbow · Hinge · 0–135° · preset)
+[cj-rig] legs were joined: opened 10 degrees each
+Warning: No joints placed (one mesh from lijf + 1 part). The whole mesh is only 26.4 mm: if it should be bigger, set Unit Scale in Scene properties > Units (0.1 makes a 1.65 m figure 165 mm). Skipped: Left knee (Too thin here for a hinge. Try a thicker spot); Left elbow (Too thin here for a hinge. Try a thicker spot); Right knee (Too thin here for a hinge. Try a thicker spot); Right elbow (Too thin here for a hinge. Try a thicker spot); Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Left shoulder (no clean spot for a shoulder ball on this upper arm (arm touches the body or is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right shoulder (no clean spot for a shoulder ball on this upper arm (arm touches the body or is short), place it by hand)
+[meer] [] | overgeslagen: Left knee (Too thin here for a hinge. Try a thicker spot); Left elbow (Too thin here for a hinge. Try a thicker spot); Right knee (Too thin here for a hinge. Try a thicker spot); Right elbow (Too thin here for a hinge. Try a thicker spot); Left hip (no clean spot for a hip ball on this thigh (legs t | ['No joints placed (one mesh from lijf + 1 part). The whole mesh is only 26.4 mm: if it should be bigger, set Unit Scale in Scene properties > Units (0.1 makes a 1.65 m figure 165 mm)']
+[meer] OK   figuur van 24 mm: niets gelukt en de rig staat als eerst (No joints placed (one mesh from lijf + 1 part). The whole mesh is only 26.4 mm: )
+[meer] OK   figuur van 24 mm: het hele model in beeld (['lijf_gesloten'])
+Info: Watertight copy lijf_gesloten made (44216 faces) from lijf + 1 part
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+Warning: 4 joints (legs are joined: steps at the top of the panel). Skipped: Left knee (The legs are joined near the feet, so this joint would hold both. Steps to open them: top of the Click Joints panel); Right knee (the legs are joined here too); Left hip (the legs are joined here too); Right hip (the legs are joined here too)
+[meer] ['Left elbow', 'Left shoulder', 'Right elbow', 'Right shoulder'] | overgeslagen: Left knee (The legs are joined near the feet, so this joint would hold both. Steps to open them: top of the Click Joints panel); Right knee (the legs are joined here too); Left hip (the legs are joined here too); Right hip (the legs are joined here too) | ['4 joints (legs are joined: steps at the top of the panel)']
+[meer] OK   originelen in een verborgen collectie (exclude): 4 gewrichten, uitleg blijft, rig zoals eerst
+Info: Watertight copy lijf_gesloten made (44216 faces) from lijf + 1 part
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+Warning: 4 joints (legs are joined: steps at the top of the panel). Skipped: Left knee (The legs are joined near the feet, so this joint would hold both. Steps to open them: top of the Click Joints panel); Right knee (the legs are joined here too); Left hip (the legs are joined here too); Right hip (the legs are joined here too)
+[meer] ['Left elbow', 'Left shoulder', 'Right elbow', 'Right shoulder'] | overgeslagen: Left knee (The legs are joined near the feet, so this joint would hold both. Steps to open them: top of the Click Joints panel); Right knee (the legs are joined here too); Left hip (the legs are joined here too); Right hip (the legs are joined here too) | ['4 joints (legs are joined: steps at the top of the panel)']
+[meer] OK   originelen in een verborgen collectie (hide_viewport): 4 gewrichten, uitleg blijft, rig zoals eerst
+[cj-rig] 1 joint(s) lost part of the fine mesh: again on a watertight copy
+[cj-rig] legs were joined: opened 10 degrees each
+cj-maat Left hip: kogel 11.50 mm, breedte 18.78 mm, verhouding 0.61, auto goed, passing groen, wand 2.00 mm, stand 20, nek 9.22 mm, pogingen 30/0.98:g2.00/n7.77 k25/0.98:g2.00/n8.53 k20/0.98:g2.00/n9.22, geplaatst
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+cj-maat Right hip: kogel 11.50 mm, breedte 18.78 mm, verhouding 0.61, auto goed, passing groen, wand 2.00 mm, stand 20, nek 9.22 mm, pogingen 30/0.98:g2.00/n7.77 k25/0.98:g2.00/n8.53 k20/0.98:g2.00/n9.22, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+[cj-rig] watertight copy gave 8 joints, the fine mesh 99: back to the fine mesh
+Info: 
+[meer] OK   terug op de fijne mesh: de rig staat als eerst (ronde 3)
+[cj-rig] legs were joined: opened 10 degrees each
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+Traceback (most recent call last):
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig.py", line 1282, in execute
+    uit = met_dichte_kopie(self, context)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig_dicht.py", line 75, in met_dichte_kopie
+    uit = op._uit_rig(context)
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig.py", line 1755, in _uit_rig
+    noem_lid(context, doel, nieuw, m.to_translation(), arm.matrix_world @ pb.head,
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_meer_figuren.py", line 342, in stuk
+    raise RuntimeError("nagespeelde fout")
+RuntimeError: nagespeelde fout
+Error: Python: Traceback (most recent call last):
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig.py", line 1282, in execute
+    uit = met_dichte_kopie(self, context)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig_dicht.py", line 75, in met_dichte_kopie
+    uit = op._uit_rig(context)
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig.py", line 1755, in _uit_rig
+    noem_lid(context, doel, nieuw, m.to_translation(), arm.matrix_world @ pb.head,
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_meer_figuren.py", line 342, in stuk
+    raise RuntimeError("nagespeelde fout")
+RuntimeError: nagespeelde fout
+Location: /tmp/blender/4.2/scripts/modules/bpy/ops.py:109
+[meer] t
+Location: /tmp/blender/4.2/scripts/modules/bpy/ops.py:109
+[meer] OK   fout midden in de knop: rig en model zoals ze stonden
+[meer] OK   fout midden in de knop: het model is weer gekozen
+Info: Watertight copy lijf_gesloten made (42878 faces) from lijf + 1 part
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+Warning: 6 joints. Skipped: Left hip (too close to another joint, keep 30 mm apart); Right hip (too close to another joint, keep 30 mm apart)
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+Traceback (most recent call last):
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig.py", line 1282, in execute
+    uit = met_dichte_kopie(self, context)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig_dicht.py", line 75, in met_dichte_kopie
+    uit = op._uit_rig(context)
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig.py", line 1775, in _uit_rig
+    minder = heel_bereik.bijwerken(context, fig) if gelukt else {}  # 28 dec: een jas of rok houdt het lid eerder tegen
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_meer_figuren.py", line 342, in stuk
+    raise RuntimeError("nagespeelde fout")
+RuntimeError: nagespeelde fout
+Error: Python: Traceback (most recent call last):
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig.py", line 1282, in execute
+    uit = met_dichte_kopie(self, context)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig_dicht.py", line 75, in met_dichte_kopie
+    uit = op._uit_rig(context)
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig.py", line 1775, in _uit_rig
+    minder = heel_bereik.bijwerken(context, fig) if gelukt else {}  # 28 dec: een jas of rok houdt het lid eerder tegen
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_meer_figuren.py", line 342, in stuk
+    raise RuntimeError("nagespeelde fout")
+RuntimeError: nagespeelde fout
+Location: /tmp/blender/4.2/scripts/modules/bpy/ops.py:109
+[meer] t
+Location: /tmp/blender/4.2/scripts/modules/bpy/ops.py:109
+[meer] OK   fout na het hernoemen: de 7 eerdere delen van de koper bestaan nog
+cj-maat Left hip: kogel 8.00 mm, breedte 26.47 mm, verhouding 0.30, auto goed, passing groen, wand 1.51 mm, stand 20, nek 6.29 mm, pogingen 30/0.98:g1.51/n5.22 k25/0.98:g1.51/n5.78 k20/0.98:g1.51/n6.29, overgeslagen: the cut would take both legs (they touch here), place it by hand
+cj-maat Left hip: kogel 7.50 mm, breedte 26.18 mm, verhouding 0.29, auto goed, passing groen, wand 1.81 mm, stand 20, nek 5.87 mm, pogingen 30/0.98:g1.81/n4.86 k25/0.98:g1.81/n5.39 k20/0.98:g1.81/n5.87, overgeslagen: the cut would take both legs (they touch here), place it by hand
+[cj-spleet] z=56.8 mm x=13.0: dij y -9.4 tot 3.6 mm
+[cj-spleet] z=56.8 mm x=-13.0: dij y -9.4 tot 3.6 mm
+[cj-spleet] z=62.3 mm x=13.0: dij y -9.4 tot 5.9 mm
+[cj-spleet] z=62.3 mm x=-13.0: dij y -9.4 tot 5.9 mm
+[cj-spleet] z=67.8 mm x=13.0: dij y -9.4 tot 8.2 mm
+[cj-spleet] z=67.8 mm x=-13.0: dij y -9.4 tot 8.2 mm
+[cj-spleet] z=73.3 mm x=13.0: dij y -9.5 tot 9.5 mm
+[cj-spleet] z=73.3 mm x=-13.0: dij y -9.5 tot 9.5 mm
+[cj-spleet] z=78.8 mm x=13.0: dij y -9.5 tot 9.5 mm
+[cj-spleet] z=78.8 mm x=-13.0: dij y -9.5 tot 9.5 mm
+[cj-spleet] z=84.3 mm x=13.0: dij y -9.4 tot 9.4 mm
+[cj-spleet] z=84.3 mm x=-13.0: dij y -9.4 tot 9.4 mm
+[cj-spleet] spleet y -11.0 tot 11.0 mm (12 van 12 maten)
+[cj-rig] Left shoulder: smaller ball 6.0 mm
+[cj-rig] Left shoulder: smaller ball 5.5 mm
+[cj-rig] Left shoulder: smaller ball 5.0 mm
+[cj-rig] Left shoulder: smaller ball 4.5 mm
+[cj-rig] Left shoulder: smaller ball 4.0 mm
+[cj-rig] Left shoulder: smaller ball 3.5 mm
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 3); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 3); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 3); the mesh is unchanged.
+[cj-rig] Right shoulder: smaller ball 6.0 mm
+[cj-rig] Right shoulder: smaller ball 5.5 mm
+[cj-rig] Right shoulder: smaller ball 5.0 mm
+[cj-rig] Right shoulder: smaller ball 4.5 mm
+[cj-rig] Right shoulder: smaller ball 4.0 mm
+[cj-rig] Right shoulder: smaller ball 3.5 mm
+Warning: 4 joints (one mesh from lijf + 1 part). Skipped: Left hip (glued seam: no room for a moving joint here, glue this joint); Left shoulder (no room on this 30 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range); Right hip (glued seam: no room for a moving joint here, glue this joint); Right shoulder (no room on this 30 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range)
+[meer] ['Left elbow', 'Left knee', 'Right elbow', 'Right knee'] | overgeslagen: Left hip (glued seam: no room for a moving joint here, glue this joint); Left shoulder (no room on this 30 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range); Right hip (glued seam: no room for a moving joint here, glue this joint); Right shoulder (no roo | ['4 joints (one mesh from lijf + 1 part)']
+[cj-naden] 258 seam points sewn: the lid would hang outside the figure
+[meer] OK   veer in twee lappen: de naad is genaaid
+[meer] OK   veer in twee lappen: geen vlies in de lucht (langste rand 10 mm)
+[cj-rig] Left knee: touches jas at 34 in this pose
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_meer_figuren.py", line 435, in <module>
+    main()
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_meer_figuren.py", line 425, in main
+    check(goed and all(bool(fig.raakt_regel(r)) == bool(wil) for r in recs), f"muur op {muur} mm: raakt op {raakt} (verwacht {wil})")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_meer_figuren.py", line 425, in <genexpr>
+    check(goed and all(bool(fig.raakt_regel(r)) == bool(wil) for r in recs), f"muur op {muur} mm: raakt op {raakt} (verwacht {wil})")
+                            ^^^
+NameError: name 'fig' is not defined
+
+Error: script failed, file: 'e2e/toetsen_meer_figuren.py', exiting.
+
+Blender quit
+FOUT: toetsen_meer_figuren
+##[error][benen] KLAAR 0 FOUT
+##[error]KLAAR 0 FOUT
+##[error][staaf] KLAAR 0 FOUT van 42
+##[error]Traceback (most recent call last):
+##[error]Error: Python: Traceback (most recent call last):
+##[error]Traceback (most recent call last):
+##[error]Error: Python: Traceback (most recent call last):
+##[error]Traceback (most recent call last):
+##[error]FOUT: toetsen_meer_figuren
+##[error]Process completed with exit code 1.
+
+===== e2e (5.2.3) / Benen aan elkaar (Pro 1.2.31, broek, rok of voetstuk) (laatste 200 van 403 regels) =====
+[meer] ['Left elbow', 'Left shoulder', 'Right elbow', 'Right shoulder'] | overgeslagen: Left knee (The legs are joined near the feet, so this joint would hold both. Steps to open them: top of the Click Joints panel); Right knee (the legs are joined here too); Left hip (the legs are joined here too); Right hip (the legs are joined here too) | ['4 joints (legs are joined: steps at the top of the panel)']
+[meer] OK   bewerkte kopie: de rig staat weer precies zoals eerst
+[meer] OK   bewerkte kopie: de uitleg blijft staan
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.87 mm, verhouding 0.60, auto goed, passing groen, wand 1.56 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.24/n6.31 30/0.85:g2.18/n4.17 30/0.94:g1.56/n5.56, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.87 mm, verhouding 0.60, auto goed, passing groen, wand 1.56 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.24/n6.31 30/0.85:g2.18/n4.17 30/0.94:g1.56/n5.56, geplaatst
+Warning: 6 joints (one mesh from lijf + 1 part). Skipped: Left hip (too close to another joint, keep 30 mm apart); Right hip (too close to another joint, keep 30 mm apart)
+[meer] ['Left elbow', 'Left knee', 'Left shoulder', 'Right elbow', 'Right knee', 'Right shoulder'] | overgeslagen: Left hip (too close to another joint, keep 30 mm apart); Right hip (too close to another joint, keep 30 mm apart) | ['6 joints (one mesh from lijf + 1 part)']
+[meer] OK   botnamen van Sketchfab: dezelfde gewrichten ([] anders)
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.87 mm, verhouding 0.60, auto goed, passing groen, wand 1.56 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.24/n6.31 30/0.85:g2.18/n4.17 30/0.94:g1.56/n5.56, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.87 mm, verhouding 0.60, auto goed, passing groen, wand 1.56 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.24/n6.31 30/0.85:g2.18/n4.17 30/0.94:g1.56/n5.56, geplaatst
+Warning: 6 joints (on a watertight copy, your model had open edges). Skipped: Left hip (too close to another joint, keep 30 mm apart); Right hip (too close to another joint, keep 30 mm apart)
+[meer] ['Left elbow', 'Left knee', 'Left shoulder', 'Right elbow', 'Right knee', 'Right shoulder'] | overgeslagen: Left hip (too close to another joint, keep 30 mm apart); Right hip (too close to another joint, keep 30 mm apart) | ['6 joints (on a watertight copy, your model had open edges)']
+[meer] OK   mesh met een gat: gelukt op een dichte kopie (['Left elbow', 'Left knee', 'Left shoulder', 'Right elbow', 'Right knee', 'Right shoulder'])
+[meer] OK   mesh met een gat: het model is niet veranderd
+[cj-rig] Left shoulder: smaller ball 6.0 mm
+[cj-rig] Left shoulder: smaller ball 5.5 mm
+[cj-rig] Left shoulder: smaller ball 5.0 mm
+[cj-rig] Left shoulder: smaller ball 4.5 mm
+[cj-rig] Left shoulder: smaller ball 4.0 mm
+[cj-rig] Left shoulder: smaller ball 3.5 mm
+[cj-rig] no room for a shoulder next to the elbow: again with elbows up to 90
+cj-maat Left shoulder: kogel 7.00 mm, breedte 17.90 mm, verhouding 0.39, auto goed, passing groen, wand 1.69 mm, stand 20, nek 5.45 mm, pogingen 30/0.98:g1.69/n4.50 k25/0.98:g1.69/n5.00 k20/0.98:g1.69/n5.45, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Left shoulder: kogel 7.50 mm, breedte 17.89 mm, verhouding 0.42, auto goed, passing groen, wand 1.62 mm, stand 20, nek 5.87 mm, pogingen 30/0.98:g1.62/n4.86 k25/0.98:g1.62/n5.39 k20/0.98:g1.62/n5.87, geplaatst
+cj-maat Right shoulder: kogel 7.00 mm, breedte 17.90 mm, verhouding 0.39, auto goed, passing groen, wand 1.69 mm, stand 20, nek 5.45 mm, pogingen 30/0.98:g1.69/n4.50 k25/0.98:g1.69/n5.00 k20/0.98:g1.69/n5.45, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Right shoulder: kogel 7.50 mm, breedte 17.89 mm, verhouding 0.42, auto goed, passing groen, wand 1.62 mm, stand 20, nek 5.87 mm, pogingen 30/0.98:g1.62/n4.86 k25/0.98:g1.62/n5.39 k20/0.98:g1.62/n5.87, geplaatst
+Warning: 6 joints (one mesh from lijf + 1 part). Elbows bend up to 90°, so the shoulders fit next to them. Skipped: Left hip (too close to another joint, keep 30 mm apart); Right hip (too close to another joint, keep 30 mm apart)
+[meer] ['Left elbow', 'Left knee', 'Left shoulder', 'Right elbow', 'Right knee', 'Right shoulder'] | overgeslagen: Left hip (too close to another joint, keep 30 mm apart); Right hip (too close to another joint, keep 30 mm apart) | ['6 joints (one mesh from lijf + 1 part). Elbows bend up to 90°, so the shoulders fit next to them']
+[meer] OK   korte bovenarm: schouders en ellebogen allebei ([] ontbreken)
+[meer] OK   korte bovenarm: de elleboog stopt bij 90, en dat staat erbij (Left elbow · Hinge · 0–90° · preset)
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.87 mm, verhouding 0.60, auto goed, passing groen, wand 1.56 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.24/n6.31 30/0.85:g2.18/n4.17 30/0.94:g1.56/n5.56, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.87 mm, verhouding 0.60, auto goed, passing groen, wand 1.56 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.24/n6.31 30/0.85:g2.18/n4.17 30/0.94:g1.56/n5.56, geplaatst
+Warning: 6 joints (one mesh from lijf + 1 part). Skipped: Left hip (too close to another joint, keep 30 mm apart); Right hip (too close to another joint, keep 30 mm apart)
+[meer] ['Left elbow', 'Left knee', 'Left shoulder', 'Right elbow', 'Right knee', 'Right shoulder'] | overgeslagen: Left hip (too close to another joint, keep 30 mm apart); Right hip (too close to another joint, keep 30 mm apart) | ['6 joints (one mesh from lijf + 1 part)']
+[meer] OK   gewone bovenarm: de elleboog houdt 135 (Left elbow · Hinge · 0–135° · preset)
+[meer] OK   omhulsel van 80000 vlakken: MANIFOLD (kreeg ['MANIFOLD'])
+[meer] OK   omhulsel van 1800 vlakken: EXACT (kreeg ['EXACT'])
+[cj-rig] legs were joined: opened 10 degrees each
+Warning: No joints placed (one mesh from lijf + 1 part). The whole mesh is only 26.4 mm: if it should be bigger, set Unit Scale in Scene properties > Units (0.1 makes a 1.65 m figure 165 mm). Skipped: Left knee (Too thin here for a hinge. Try a thicker spot); Left elbow (Too thin here for a hinge. Try a thicker spot); Right knee (Too thin here for a hinge. Try a thicker spot); Right elbow (Too thin here for a hinge. Try a thicker spot); Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Left shoulder (no clean spot for a shoulder ball on this upper arm (arm touches the body or is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right shoulder (no clean spot for a shoulder ball on this upper arm (arm touches the body or is short), place it by hand)
+[meer] [] | overgeslagen: Left knee (Too thin here for a hinge. Try a thicker spot); Left elbow (Too thin here for a hinge. Try a thicker spot); Right knee (Too thin here for a hinge. Try a thicker spot); Right elbow (Too thin here for a hinge. Try a thicker spot); Left hip (no clean spot for a hip ball on this thigh (legs t | ['No joints placed (one mesh from lijf + 1 part). The whole mesh is only 26.4 mm: if it should be bigger, set Unit Scale in Scene properties > Units (0.1 makes a 1.65 m figure 165 mm)']
+[meer] OK   figuur van 24 mm: niets gelukt en de rig staat als eerst (No joints placed (one mesh from lijf + 1 part). The whole mesh is only 26.4 mm: )
+[meer] OK   figuur van 24 mm: het hele model in beeld (['lijf_gesloten'])
+Info: Watertight copy lijf_gesloten made (44216 faces) from lijf + 1 part
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+Warning: 4 joints (legs are joined: steps at the top of the panel). Skipped: Left knee (The legs are joined near the feet, so this joint would hold both. Steps to open them: top of the Click Joints panel); Right knee (the legs are joined here too); Left hip (the legs are joined here too); Right hip (the legs are joined here too)
+[meer] ['Left elbow', 'Left shoulder', 'Right elbow', 'Right shoulder'] | overgeslagen: Left knee (The legs are joined near the feet, so this joint would hold both. Steps to open them: top of the Click Joints panel); Right knee (the legs are joined here too); Left hip (the legs are joined here too); Right hip (the legs are joined here too) | ['4 joints (legs are joined: steps at the top of the panel)']
+[meer] OK   originelen in een verborgen collectie (exclude): 4 gewrichten, uitleg blijft, rig zoals eerst
+Info: Watertight copy lijf_gesloten made (44216 faces) from lijf + 1 part
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+Warning: 4 joints (legs are joined: steps at the top of the panel). Skipped: Left knee (The legs are joined near the feet, so this joint would hold both. Steps to open them: top of the Click Joints panel); Right knee (the legs are joined here too); Left hip (the legs are joined here too); Right hip (the legs are joined here too)
+[meer] ['Left elbow', 'Left shoulder', 'Right elbow', 'Right shoulder'] | overgeslagen: Left knee (The legs are joined near the feet, so this joint would hold both. Steps to open them: top of the Click Joints panel); Right knee (the legs are joined here too); Left hip (the legs are joined here too); Right hip (the legs are joined here too) | ['4 joints (legs are joined: steps at the top of the panel)']
+[meer] OK   originelen in een verborgen collectie (hide_viewport): 4 gewrichten, uitleg blijft, rig zoals eerst
+[cj-rig] 1 joint(s) lost part of the fine mesh: again on a watertight copy
+[cj-rig] legs were joined: opened 10 degrees each
+cj-maat Left hip: kogel 11.50 mm, breedte 18.78 mm, verhouding 0.61, auto goed, passing groen, wand 2.00 mm, stand 20, nek 9.22 mm, pogingen 30/0.98:g2.00/n7.77 k25/0.98:g2.00/n8.53 k20/0.98:g2.00/n9.22, geplaatst
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+cj-maat Right hip: kogel 11.50 mm, breedte 18.78 mm, verhouding 0.61, auto goed, passing groen, wand 2.00 mm, stand 20, nek 9.22 mm, pogingen 30/0.98:g2.00/n7.77 k25/0.98:g2.00/n8.53 k20/0.98:g2.00/n9.22, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+[cj-rig] watertight copy gave 8 joints, the fine mesh 99: back to the fine mesh
+Info: 
+[meer] OK   terug op de fijne mesh: de rig staat als eerst (ronde 3)
+[cj-rig] legs were joined: opened 10 degrees each
+Traceback (most recent call last):
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig.py", line 1282, in execute
+    uit = met_dichte_kopie(self, context)
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig_dicht.py", line 75, in met_dichte_kopie
+    uit = op._uit_rig(context)
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig.py", line 1755, in _uit_rig
+    noem_lid(context, doel, nieuw, m.to_translation(), arm.matrix_world @ pb.head,
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             bot_staart(arm, pb), sleutel, naam, bot_punten(arm, pb, m.to_translation()))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_meer_figuren.py", line 342, in stuk
+    raise RuntimeError("nagespeelde fout")
+RuntimeError: nagespeelde fout
+08:01.657  bpy.rna          | ERROR Python script error in CLICK_JOINTS_OT_figuur_uit_rig.execute
+Error: Python: Traceback (most recent call last):
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig.py", line 1282, in execute
+    uit = met_dichte_kopie(self, context)
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig_dicht.py", line 75, in met_dichte_kopie
+    uit = op._uit_rig(context)
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig.py", line 1755, in _uit_rig
+    noem_lid(context, doel, nieuw, m.to_translation(), arm.matrix_world @ pb.head,
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             bot_staart(arm, pb), sleutel, naam, bot_punten(arm, pb, m.to_translation()))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_meer_figuren.py", line 342, in stuk
+    raise RuntimeError("nagespeelde fout")
+RuntimeError... truncated[meer] roducten/blender-gewrichten/e2e/toetsen_meer_figuren.py:345
+[meer] OK   fout midden in de knop: rig en model zoals ze stonden
+[meer] OK   fout midden in de knop: het model is weer gekozen
+Info: Watertight copy lijf_gesloten made (42878 faces) from lijf + 1 part
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+Warning: 6 joints. Skipped: Left hip (too close to another joint, keep 30 mm apart); Right hip (too close to another joint, keep 30 mm apart)
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+Traceback (most recent call last):
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig.py", line 1282, in execute
+    uit = met_dichte_kopie(self, context)
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig_dicht.py", line 75, in met_dichte_kopie
+    uit = op._uit_rig(context)
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig.py", line 1775, in _uit_rig
+    minder = heel_bereik.bijwerken(context, fig) if gelukt else {}  # 28 dec: een jas of rok houdt het lid eerder tegen
+             ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_meer_figuren.py", line 342, in stuk
+    raise RuntimeError("nagespeelde fout")
+RuntimeError: nagespeelde fout
+08:23.799  bpy.rna          | ERROR Python script error in CLICK_JOINTS_OT_figuur_uit_rig.execute
+Error: Python: Traceback (most recent call last):
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig.py", line 1282, in execute
+    uit = met_dichte_kopie(self, context)
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig_dicht.py", line 75, in met_dichte_kopie
+    uit = op._uit_rig(context)
+  File "/tmp/cj_toetsen_meer_figuren/extensions/user_default/click_joints/betaald/rig.py", line 1775, in _uit_rig
+    minder = heel_bereik.bijwerken(context, fig) if gelukt else {}  # 28 dec: een jas of rok houdt het lid eerder tegen
+             ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_meer_figuren.py", line 342, in stuk
+    raise RuntimeError("nagespeelde fout")
+RuntimeError: nagespeelde fout
+Location: /home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_meer_figuren.py:366
+[meer] roducten/blender-gewrichten/e2e/toetsen_meer_figuren.py:366
+[meer] OK   fout na het hernoemen: de 7 eerdere delen van de koper bestaan nog
+cj-maat Left hip: kogel 8.00 mm, breedte 26.47 mm, verhouding 0.30, auto goed, passing groen, wand 1.51 mm, stand 20, nek 6.29 mm, pogingen 30/0.98:g1.51/n5.22 k25/0.98:g1.51/n5.78 k20/0.98:g1.51/n6.29, overgeslagen: the cut would take both legs (they touch here), place it by hand
+cj-maat Left hip: kogel 7.50 mm, breedte 26.18 mm, verhouding 0.29, auto goed, passing groen, wand 1.81 mm, stand 20, nek 5.87 mm, pogingen 30/0.98:g1.81/n4.86 k25/0.98:g1.81/n5.39 k20/0.98:g1.81/n5.87, overgeslagen: the cut would take both legs (they touch here), place it by hand
+[cj-spleet] z=56.8 mm x=13.0: dij y -9.4 tot 3.6 mm
+[cj-spleet] z=56.8 mm x=-13.0: dij y -9.4 tot 3.6 mm
+[cj-spleet] z=62.3 mm x=13.0: dij y -9.4 tot 5.9 mm
+[cj-spleet] z=62.3 mm x=-13.0: dij y -9.4 tot 5.9 mm
+[cj-spleet] z=67.8 mm x=13.0: dij y -9.4 tot 8.2 mm
+[cj-spleet] z=67.8 mm x=-13.0: dij y -9.4 tot 8.2 mm
+[cj-spleet] z=73.3 mm x=13.0: dij y -9.5 tot 9.5 mm
+[cj-spleet] z=73.3 mm x=-13.0: dij y -9.5 tot 9.5 mm
+[cj-spleet] z=78.8 mm x=13.0: dij y -9.5 tot 9.5 mm
+[cj-spleet] z=78.8 mm x=-13.0: dij y -9.5 tot 9.5 mm
+[cj-spleet] z=84.3 mm x=13.0: dij y -9.4 tot 9.4 mm
+[cj-spleet] z=84.3 mm x=-13.0: dij y -9.4 tot 9.4 mm
+[cj-spleet] spleet y -11.0 tot 11.0 mm (12 van 12 maten)
+[cj-rig] Left shoulder: smaller ball 6.0 mm
+[cj-rig] Left shoulder: smaller ball 5.5 mm
+[cj-rig] Left shoulder: smaller ball 5.0 mm
+[cj-rig] Left shoulder: smaller ball 4.5 mm
+[cj-rig] Left shoulder: smaller ball 4.0 mm
+[cj-rig] Left shoulder: smaller ball 3.5 mm
+[cj-rig] no room for a shoulder next to the elbow: again with elbows up to 90
+cj-maat Left shoulder: kogel 7.00 mm, breedte 17.85 mm, verhouding 0.39, auto goed, passing groen, wand 1.72 mm, stand 20, nek 5.45 mm, pogingen 30/0.98:g1.72/n4.50 k25/0.98:g1.72/n5.00 k20/0.98:g1.72/n5.45, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Left shoulder: kogel 7.50 mm, breedte 17.84 mm, verhouding 0.42, auto goed, passing groen, wand 1.65 mm, stand 20, nek 5.87 mm, pogingen 30/0.98:g1.65/n4.86 k25/0.98:g1.65/n5.39 k20/0.98:g1.65/n5.87, geplaatst
+cj-maat Right shoulder: kogel 7.00 mm, breedte 17.85 mm, verhouding 0.39, auto goed, passing groen, wand 1.72 mm, stand 20, nek 5.45 mm, pogingen 30/0.98:g1.72/n4.50 k25/0.98:g1.72/n5.00 k20/0.98:g1.72/n5.45, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Right shoulder: kogel 7.50 mm, breedte 17.84 mm, verhouding 0.42, auto goed, passing groen, wand 1.65 mm, stand 20, nek 5.87 mm, pogingen 30/0.98:g1.65/n4.86 k25/0.98:g1.65/n5.39 k20/0.98:g1.65/n5.87, geplaatst
+cj-maat Left hip: kogel 8.00 mm, breedte 26.47 mm, verhouding 0.30, auto goed, passing groen, wand 1.51 mm, stand 20, nek 6.29 mm, pogingen 30/0.98:g1.51/n5.22 k25/0.98:g1.51/n5.78 k20/0.98:g1.51/n6.29, overgeslagen: the cut would take both legs (they touch here), place it by hand
+cj-maat Left hip: kogel 7.50 mm, breedte 26.18 mm, verhouding 0.29, auto goed, passing groen, wand 1.81 mm, stand 20, nek 5.87 mm, pogingen 30/0.98:g1.81/n4.86 k25/0.98:g1.81/n5.39 k20/0.98:g1.81/n5.87, overgeslagen: the cut would take both legs (they touch here), place it by hand
+[cj-spleet] z=56.8 mm x=13.0: dij y -9.4 tot 3.6 mm
+[cj-spleet] z=56.8 mm x=-13.0: dij y -9.4 tot 3.6 mm
+[cj-spleet] z=62.3 mm x=13.0: dij y -9.4 tot 5.9 mm
+[cj-spleet] z=62.3 mm x=-13.0: dij y -9.4 tot 5.9 mm
+[cj-spleet] z=67.8 mm x=13.0: dij y -9.4 tot 8.2 mm
+[cj-spleet] z=67.8 mm x=-13.0: dij y -9.4 tot 8.2 mm
+[cj-spleet] z=73.3 mm x=13.0: dij y -9.5 tot 9.5 mm
+[cj-spleet] z=73.3 mm x=-13.0: dij y -9.5 tot 9.5 mm
+[cj-spleet] z=78.8 mm x=13.0: dij y -9.5 tot 9.5 mm
+[cj-spleet] z=78.8 mm x=-13.0: dij y -9.5 tot 9.5 mm
+[cj-spleet] z=84.3 mm x=13.0: dij y -9.4 tot 9.4 mm
+[cj-spleet] z=84.3 mm x=-13.0: dij y -9.4 tot 9.4 mm
+[cj-spleet] spleet y -11.0 tot 11.0 mm (12 van 12 maten)
+cj-maat Right hip: kogel 11.50 mm, breedte 18.88 mm, verhouding 0.61, auto goed, passing groen, wand 2.00 mm, stand 20, nek 9.22 mm, pogingen 30/0.98:g2.00/n7.77 k25/0.98:g2.00/n8.53 k20/0.98:g2.00/n9.22, geplaatst
+Warning: 7 joints (one mesh from lijf + 1 part). Elbows bend up to 90°, so the shoulders fit next to them. Skipped: Left hip (glued seam: no room for a moving joint here, glue this joint)
+[meer] ['Left elbow', 'Left knee', 'Left shoulder', 'Right elbow', 'Right hip', 'Right knee', 'Right shoulder'] | overgeslagen: Left hip (glued seam: no room for a moving joint here, glue this joint) | ['7 joints (one mesh from lijf + 1 part). Elbows bend up to 90°, so the shoulders fit next to them']
+[meer] OK   dijen tegen elkaar en krappe ellebogen: ook een heup (['Left elbow', 'Left knee', 'Left shoulder', 'Right elbow', 'Right hip', 'Right knee', 'Right shoulder'])
+[cj-naden] 258 seam points sewn: the lid would hang outside the figure
+[meer] OK   veer in twee lappen: de naad is genaaid
+[meer] OK   veer in twee lappen: geen vlies in de lucht (langste rand 10 mm)
+[cj-rig] Left knee: touches jas at 34 in this pose
+Traceback (most recent call last):
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_meer_figuren.py", line 435, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_meer_figuren.py", line 425, in main
+    check(goed and all(bool(fig.raakt_regel(r)) == bool(wil) for r in recs), f"muur op {muur} mm: raakt op {raakt} (verwacht {wil})")
+                   ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/dortus-hq/dortus-hq/producten/blender-gewrichten/e2e/toetsen_meer_figuren.py", line 425, in <genexpr>
+    check(goed and all(bool(fig.raakt_regel(r)) == bool(wil) for r in recs), f"muur op {muur} mm: raakt op {raakt} (verwacht {wil})")
+                            ^^^
+NameError: name 'fig' is not defined
+
+Error: script failed, file: 'e2e/toetsen_meer_figuren.py', exiting.
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+
+Blender quit
+FOUT: toetsen_meer_figuren
+##[error][benen] KLAAR 0 FOUT
+##[error]KLAAR 0 FOUT
+##[error][staaf] KLAAR 0 FOUT van 42
+##[error]Traceback (most recent call last):
+##[error]Error: Python: Traceback (most recent call last):
+##[error]Traceback (most recent call last):
+##[error]Error: Python: Traceback (most recent call last):
+##[error]Traceback (most recent call last):
+##[error]FOUT: toetsen_meer_figuren
+##[error]Process completed with exit code 1.
