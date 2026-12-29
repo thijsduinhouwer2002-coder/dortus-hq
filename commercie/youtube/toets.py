@@ -100,10 +100,11 @@ def main():
     stop = threading.Event()
 
     def loper():
-        """Doet wat GitHub Actions doet: elke nieuwe tag uitpakken en de twee stappen draaien."""
+        """Doet wat GitHub Actions doet: elke nieuwe opdrachttak uitpakken en de twee stappen draaien."""
         n = 0
         while not stop.is_set():
-            for tag in sh("git", "-C", ver, "tag").split():
+            for tag in sh("git", "-C", ver, "for-each-ref", "--format=%(refname:short)",
+                          "refs/heads/claude/").split():
                 n += 1
                 ws, tmp = f"{d}/ws{n}", f"{d}/tmp{n}"
                 os.mkdir(tmp)
@@ -174,7 +175,7 @@ def main():
     stop.set()
     alles = sh("git", "-C", ver, "log", "-p", "--all")
     zeker("geen geheim in de openbare repo", "GEHEIM" not in alles.replace((open(HIER + "/toets.py").read()), ""))
-    zeker("tags opgeruimd", sh("git", "-C", ver, "tag").strip() == "")
+    zeker("opdrachttakken opgeruimd", "claude/" not in sh("git", "-C", ver, "branch"))
 
 
 if __name__ == "__main__":

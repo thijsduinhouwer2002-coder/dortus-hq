@@ -1,10 +1,11 @@
 name: YouTube (plaatsen en cijfers)
 
-# 29 dec 2026, opdracht Thijs. Start alleen op een tag youtube-* die commercie/youtube/yt.py maakt.
+# 29 dec 2026, opdracht Thijs. Start alleen op een tak claude/youtube-opdracht-* die commercie/youtube/yt.py maakt.
 # Gratis: YouTube Data API binnen het gewone dagtegoed. Uitleg: commercie/youtube/LEESMIJ.md
 on:
   push:
-    tags: ["youtube-*"]
+    branches: ["claude/youtube-opdracht-*"]
+    paths: ["youtube-opdracht/**"]
 
 permissions:
   contents: write
@@ -21,9 +22,9 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python3 commercie/youtube/google_kant.py youtube-opdracht/opdracht.json "$RUNNER_TEMP/antwoord.json"
-      - name: Antwoord bewaren en de tag opruimen
+      - name: Antwoord bewaren en de opdrachttak opruimen
         run: |
-          nr="${GITHUB_REF_NAME#youtube-}"
+          nr="${GITHUB_REF_NAME#claude/youtube-opdracht-}"
           git config user.name "github-actions[bot]"
           git config user.email "41898233+github-actions[bot]@users.noreply.github.com"
           blob=$(git hash-object -w "$RUNNER_TEMP/antwoord.json")
@@ -43,4 +44,4 @@ jobs:
             sleep $((poging * 3))
           done
           [ "$klaar" = ja ] || { echo "antwoord bewaren lukte niet"; exit 1; }
-          git push -q origin --delete "refs/tags/$GITHUB_REF_NAME"
+          git push -q origin --delete "refs/heads/$GITHUB_REF_NAME"
