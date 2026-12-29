@@ -31,7 +31,7 @@ UA = "dortus-meter/1.0"  # eerlijke naam, nooit een browsernaam; weigert een sit
 
 PRODUCTEN = ["Click Joints Pro", "Click Cuts", "Split Pro"]
 
-GUMROAD = {  # naam: permalink op duinhouwer8.gumroad.com
+GUMROAD = {  # naam: permalink op shop.dortus.com
     "Click Joints Pro": "click-joints-pro",
     "Click Cuts": "click-cuts",
     "Split Pro": "split-pro",
@@ -341,7 +341,7 @@ def blender_met_de_hand():
 def reviews_en_downloads():
     tot = 0
     for naam, perma in GUMROAD.items():
-        url = f"https://duinhouwer8.gumroad.com/l/{perma}"
+        url = f"https://shop.dortus.com/l/{perma}"
         d, code = curl_json(url + ".json")
         if isinstance(d, dict) and isinstance(d.get("ratings"), dict):
             n = int(d["ratings"].get("count") or 0)
@@ -405,7 +405,7 @@ def reviews_en_downloads():
          tot, "GEZIEN", "som van de regels hierboven")
     sleutel = os.environ.get("GUMROAD_ACCESS_TOKEN", "").strip()
     for naam in ("Click Joints (gratis)", "VRoid-printkit (gratis)"):
-        url = f"https://duinhouwer8.gumroad.com/l/{GUMROAD[naam]}"
+        url = f"https://shop.dortus.com/l/{GUMROAD[naam]}"
         if not sleutel:
             onbekend("downloads", f"downloads|Gumroad|{naam}", f"{naam}, Gumroad", "alleen met GUMROAD_ACCESS_TOKEN (workflow)", url)
             continue
