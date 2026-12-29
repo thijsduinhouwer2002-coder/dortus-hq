@@ -1,0 +1,24 @@
+{
+  "titel": "YouTube-uitlegvideo Click Bind (29 dec): miniatuur 'BONE HEAT FAILED? 4 FIXES TESTED' tussen 3 YouTube-video's over dezelfde foutmelding",
+  "rol": "You use Blender. You pressed Ctrl+P With Automatic Weights and got the warning 'Bone Heat Weighting: failed to find solution for one or more bones'. You search YouTube for that error. You see these four video thumbnails. Pick the one you would click and watch first.",
+  "ons": [
+    {
+      "naam": "Soldaat links, los rood skelet ernaast, tekst rechts",
+      "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/commercie/filmpjes/bind-lang/miniatuur-1.jpg"
+    }
+  ],
+  "concurrenten": [
+    {
+      "naam": "How to fix Bone heat weighting Failed Problem || Blender 3.1 (201.136 weergaven, GEZIEN 29 dec)",
+      "url": "https://i.ytimg.com/vi/7VLqDctzvAk/hqdefault.jpg"
+    },
+    {
+      "naam": "[SOLVED] Bone Heat Weighting failed (125.968 weergaven, GEZIEN 29 dec)",
+      "url": "https://i.ytimg.com/vi/FuiY0wtxdHQ/hqdefault.jpg"
+    },
+    {
+      "naam": "How to Fix Bone Heat Weighting Error in Blender 4.2 (14.391 weergaven, GEZIEN 29 dec)",
+      "url": "https://i.ytimg.com/vi/LtH0mgfL_ZM/hqdefault.jpg"
+    }
+  ]
+}
