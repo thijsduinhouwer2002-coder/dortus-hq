@@ -1,0 +1,209 @@
+# gemaakt: 2026-12-29T00:03:06Z
+# workflow: Blender gewrichten e2e (Click Joints, echte Blender) (.github/workflows/blender-gewrichten-e2e.yml)
+# run: 52397355036 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/52397355036
+# commit: d861262d tak claude/project-thread-9505l8-1234 gestart door workflow_dispatch
+# mislukte stappen: e2e (4.2.23): Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (4.2.23) / Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur) (laatste 200 van 5001 regels) =====
+[cj-rig] OK   buigkant langs +Z van het bot ((0.0, 1.0, 0.0))
+[cj-rig] OK   linkeronderbeen alleen links (max x -2.00)
+[cj-rig] OK   rechteronderbeen alleen rechts (min x 2.00)
+[cj-rig] delen na de eerste keer: ['pop body', 'pop left shin', 'pop left thigh', 'pop right shin', 'pop right thigh']
+[cj-rig] OK   nette namen na de eerste keer: ['pop body', 'pop left shin', 'pop left thigh', 'pop right shin', 'pop right thigh']
+[cj-rig] OK   linkeronderbeen heet 'pop left shin' (pop left shin)
+[cj-rig] OK   romp heet 'pop body'
+Warning: No rig found: this mesh has no Armature modifier or armature parent.
+[cj-rig] tweede keer Figure from rig op pop left shin: {'CANCELLED'}
+[cj-rig] delen na de tweede keer: ['pop body', 'pop left shin', 'pop left thigh', 'pop right shin', 'pop right thigh']
+[cj-rig] OK   nette namen na de tweede keer: ['pop body', 'pop left shin', 'pop left thigh', 'pop right shin', 'pop right thigh']
+[cj-rig] samenvatting: 4 joints · 1 rig · 1 mirror · 2 preset; overgeslagen: 
+[cj-rig] OK   samenvatting '4 joints · 1 rig · 1 mirror · 2 preset'
+Warning: No joints placed. The whole mesh is only 9.2 mm: if it should be bigger, set Unit Scale in Scene properties > Units (0.1 makes a 1.65 m figure 165 mm). Skipped: Left knee (Too thin here for a hinge. Try a thicker spot); Right knee (Too thin here for a hinge. Try a thicker spot); Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand)
+[cj-rig] OK   9 mm: het model is nog gekozen (<bpy_struct, Object("pop") at 0x7fbfeed5b708>)
+[cj-rig] figuur van 9 mm: {'CANCELLED'}; melding 'No joints placed. The whole mesh is only 9.2 mm: if it should be bigger, set Unit Scale in Scene properties > Units (0.1 makes a 1.65 m figure 165 mm)'
+[cj-rig] OK   9 mm: melding noemt de maat (No joints placed. The whole mesh is only 9.2 mm: if it should be bigger, set Unit Scale in Scene properties > Units (0.1 makes a 1.65 m figure 165 mm))
+[cj-rig] OK   gewone maat: melding ongewijzigd
+[cj-rig] OK   drie losse stukken in het model, snede schoon: geen los stuk
+[cj-rig] OK   drie losse stukken in het model, snede maakt er een bij: los stuk
+[cj-rig] OK   model uit een stuk, deel A uit drie: los stuk
+[cj-rig] OK   kruimel van het model weg, brok van 64 mm3 los: los stuk
+[cj-rig] OK   niets weg: ver_weg zegt nee
+[cj-rig] OK   2 mm van de buitenmaat weg: ver_weg zegt ja
+[cj-rig] OK   2 mm weg bij het gewricht zelf: ver_weg zegt nee
+[cj-rig] KLAAR 0 FOUT
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-mpfb] Blender 4.2.23 LTS
+[cj-mpfb] gewrichten in de rig: [('upperleg01.L', 'HIP', 'Left hip'), ('lowerleg01.L', 'KNEE', 'Left knee'), ('upperleg01.R', 'HIP', 'Right hip'), ('lowerleg01.R', 'KNEE', 'Right knee')]
+[cj-mpfb] OK   vier gewrichten op de 01-botten, 02 telt niet
+[cj-mpfb] OK   IK-grens op lowerleg01.L gelezen
+Warning: 2 joints · 2 rig. Skipped: Left hip (no room on this 14 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range); Right hip (no room on this 14 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)
+[cj-mpfb] OK   Figure from rig ({'FINISHED'})
+[cj-mpfb] regel: Left knee · Hinge · 0–150° · from rig
+[cj-mpfb] regel: Right knee · Hinge · 0–120° · from rig
+[cj-mpfb] OK   Left knee uit de rig, 150: {'nr': 1, 'naam': 'Left knee', 'preset': 'KNEE', 'soort': 'HINGE', 'graden': 150.0, 'herkomst': 'from rig', 'punt': [-8.969, 0.137, 30.071]}
+[cj-mpfb] OK   Right knee uit de rig, 120: {'nr': 2, 'naam': 'Right knee', 'preset': 'KNEE', 'soort': 'HINGE', 'graden': 120.0, 'herkomst': 'from rig', 'punt': [9.031, 0.137, 30.071]} (Left hip (no room on this 14 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range); Right hip (no room on this 14 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range))
+[cj-mpfb] OK   alle 3 delen gesloten
+[cj-mpfb] samenvatting: 2 joints · 2 rig; overgeslagen: Left hip (no room on this 14 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range); Right hip (no room on this 14 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)
+[cj-mpfb] OK   samenvatting noemt de rig: '2 joints · 2 rig'
+[cj-mpfb] KLAAR 0 FOUT
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-delen] Blender 4.2.23 LTS
+[cj-delen] mee ['pop', 'haar', 'broek'], buiten [('lijn', 'no faces')]
+[cj-delen] OK   lichaam eerst, dan haar en broek; het losse blok zonder rig telt niet
+[cj-delen] OK   mesh zonder vlakken bij left out met reden: [('lijn', 'no faces')]
+[cj-delen] OK   pop + 2 parts, 1 left out (lijn: no faces)
+Info: Watertight copy pop_gesloten made (53984 faces) from pop + 2 parts
+[cj-delen] OK   Make watertight ({'FINISHED'})
+[cj-delen] kopie pop_gesloten: 53984 vlakken, kader (-19.0, -12.0, -0.0) tot (19.0, 10.0, 100.0)
+[cj-delen] OK   kopie gesloten
+[cj-delen] OK   haar zit erin: top 100.0 mm (romp tot 92, haar tot 100)
+[cj-delen] OK   broek zit erin: x -19.0 tot 19.0, y -12.0
+[cj-delen] OK   cj_delen ['pop', 'haar', 'broek']
+[cj-delen] OK   originelen verborgen
+[cj-delen] OK   rig staat op de kopie
+[cj-delen] OK   rig zonder vertex groups verschuift niets (0.000000 mm)
+cj-maat Right hip: kogel 10.00 mm, breedte 16.52 mm, verhouding 0.61, auto goed, passing groen, wand 1.62 mm, stand 30, nek 5.88 mm, pogingen 30/0.98:o1.29/n6.68 30/0.85:g2.28/n4.41 30/0.94:g1.62/n5.88, overgeslagen: the cut would take both legs (they touch here), place it by hand
+cj-maat Right hip: kogel 10.00 mm, breedte 16.52 mm, verhouding 0.61, auto goed, passing groen, wand 1.62 mm, stand 30, nek 5.88 mm, pogingen 30/0.98:o1.29/n6.68 30/0.85:g2.28/n4.41 30/0.94:g1.62/n5.88, overgeslagen: the cut would take both legs (they touch here), place it by hand
+cj-maat Right hip: kogel 10.00 mm, breedte 16.52 mm, verhouding 0.61, auto goed, passing groen, wand 1.62 mm, stand 30, nek 5.88 mm, pogingen 30/0.98:o1.29/n6.68 30/0.85:g2.28/n4.41 30/0.94:g1.62/n5.88, overgeslagen: the cut would take both legs (they touch here), place it by hand
+cj-maat Right hip: kogel 10.00 mm, breedte 16.52 mm, verhouding 0.61, auto goed, passing groen, wand 1.62 mm, stand 30, nek 5.88 mm, pogingen 30/0.98:o1.29/n6.68 30/0.85:g2.28/n4.41 30/0.94:g1.62/n5.88, overgeslagen: the cut would take both legs (they touch here), place it by hand
+cj-maat Right hip: kogel 10.00 mm, breedte 16.52 mm, verhouding 0.61, auto goed, passing groen, wand 1.60 mm, stand 30, nek 5.88 mm, pogingen 30/0.98:o1.27/n6.68 30/0.85:g2.26/n4.41 30/0.94:g1.60/n5.88, overgeslagen: the cut would take both legs (they touch here), place it by hand
+cj-maat Right hip: kogel 10.00 mm, breedte 16.69 mm, verhouding 0.60, auto goed, passing groen, wand 1.52 mm, stand 30, nek 5.88 mm, pogingen 30/0.98:o1.19/n6.68 30/0.85:g2.18/n4.41 30/0.94:g1.52/n5.88, overgeslagen: the cut would take both legs (they touch here), place it by hand
+cj-maat Right hip: kogel 10.00 mm, breedte 16.52 mm, verhouding 0.61, auto goed, passing groen, wand 1.62 mm, stand 30, nek 5.88 mm, pogingen 30/0.98:o1.29/n6.68 30/0.85:g2.28/n4.41 30/0.94:g1.62/n5.88, overgeslagen: the cut would take both legs (they touch here), place it by hand
+Warning: 1 joint · 1 rig (one mesh from pop + 2 parts). Skipped: Right knee (too close to another joint, keep 29 mm apart); Left hip (too close to another joint, keep 18 mm apart); Right hip (the cut would take both legs (they touch here), place it by hand)
+[cj-delen] OK   Figure from rig ({'FINISHED'})
+[cj-delen] regel: Left knee · Hinge · 0–120° · from rig
+[cj-delen] OK   Left knee geplaatst (['Left knee'])
+[cj-delen] 2 delen: ['pop body', 'pop left shin']
+[cj-delen] OK   alle 2 delen gesloten
+[cj-delen] OK   originelen verborgen
+[cj-delen] OK   broek onder de linkerknie zit in een deel (2160 punten buiten r 7,6 mm)
+[cj-delen] OK   haar zit in een deel (top 100.0 mm)
+[cj-delen] Left knee: {'nr': 1, 'naam': 'Left knee', 'preset': 'KNEE', 'soort': 'HINGE', 'graden': 120.0, 'herkomst': 'from rig', 'punt': [-8.969, 0.137, 30.071]}
+Info: Watertight copy a_gesloten made (4028 faces) from a + 1 part
+[cj-delen] OK   zonder rig: geselecteerde meshes samen (z -5.0 tot 13.0)
+[cj-delen] OK   zonder rig: alleen de kopie zichtbaar
+Info: Watertight copy a_gesloten made (2684 faces)
+[cj-delen] OK   één mesh zonder rig: geen cj_delen, geen rig erbij
+[cj-delen] KLAAR 0 FOUT
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+
+Blender quit
+/tmp/mpfb-2.0.18.zip: OK
+STATUS Installed "mpfb"
+Log config does not exist. Creating empty template.
+Will rewrite log config /tmp/tmp.[weggehaald: lange base64-reeks].json
+[WARN ] services.locationservice ...............: User home directory does not exist /tmp/tmp.lvcxZnw1B0/extensions/.user/user_default/mpfb
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] services.locationservice ...............: Creating relevant directory: /tmp/tmp.lvcxZnw1B0/extensions/.user/user_default/mpfb
+[INFO ] services.locationservice ...............: Creating relevant directory: /tmp/tmp.lvcxZnw1B0/extensions/.user/user_default/mpfb/data
+[INFO ] services.locationservice ...............: Creating relevant directory: /tmp/tmp.lvcxZnw1B0/extensions/.user/user_default/mpfb/config
+[INFO ] services.locationservice ...............: Creating relevant directory: /tmp/tmp.lvcxZnw1B0/extensions/.user/user_default/mpfb/cache
+[INFO ] services.locationservice ...............: Creating relevant directory: /tmp/tmp.lvcxZnw1B0/extensions/.user/user_default/mpfb/logs
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+[cj-mpfb-kleren] Blender 4.2.23 LTS; mens 150 mm; rig Human.rig; meshes [('Human', 19158), ('Human.male_casualsuit02', 2136)]
+STATUS Installed "click_joints"
+[cj-mpfb-kleren] stap 1: Human + 1 part
+[cj-mpfb-kleren] OK   stap 1 ziet lichaam plus pak: Human + 1 part
+cj-maat Left hip: kogel 7.50 mm, breedte 22.40 mm, verhouding 0.33, auto goed, passing groen, wand 1.65 mm, stand 20, nek 5.87 mm, pogingen 30/0.98:g1.65/n4.86 k25/0.98:g1.65/n5.39 k20/0.98:g1.65/n5.87, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Left hip: kogel 7.00 mm, breedte 22.29 mm, verhouding 0.31, auto goed, passing groen, wand 1.92 mm, stand 20, nek 5.45 mm, pogingen 30/0.98:g1.92/n4.50 k25/0.98:g1.92/n5.00 k20/0.98:g1.92/n5.45, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Right hip: kogel 7.50 mm, breedte 22.42 mm, verhouding 0.33, auto goed, passing groen, wand 1.67 mm, stand 20, nek 5.87 mm, pogingen 30/0.98:g1.66/n4.86 k25/0.98:g1.66/n5.39 k20/0.98:g1.66/n5.87, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Right hip: kogel 7.00 mm, breedte 22.30 mm, verhouding 0.31, auto goed, passing groen, wand 1.94 mm, stand 20, nek 5.45 mm, pogingen 30/0.98:g1.94/n4.50 k25/0.98:g1.94/n5.00 k20/0.98:g1.94/n5.45, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-rig] Left shoulder: smaller ball 8.5 mm
+[cj-rig] Left shoulder: smaller ball 8.0 mm
+[cj-rig] Left shoulder: smaller ball 7.5 mm
+[cj-rig] Left shoulder: smaller ball 7.0 mm
+[cj-rig] Left shoulder: smaller ball 6.5 mm
+[cj-rig] Left shoulder: smaller ball 6.0 mm
+[cj-rig] no room for a shoulder next to the elbow: again with elbows up to 90
+cj-maat Neck: kogel 3.50 mm, breedte 9.91 mm, verhouding 0.35, auto goed, passing groen, wand 1.53 mm, stand 20, nek 2.56 mm, pogingen 30/0.98:g1.58/n2.01 30/0.85:g1.55/n1.33 25/0.98:o1.02/n2.30 25/0.85:o1.31/n1.65 20/0.98:g1.53/n2.56 20/0.85:g1.55/n1.96 nek-eerst:30/0.98:g1.58/n2.01 nek-eerst:30/0.94:g1.57/n1.79 nek-eerst:30/0.90:g1.56/n1.57 nek-eerst:30/0.85:g1.55/n1.33 nek-eerst:25/0.98:o1.02/n2.30 nek-eerst:25/0.94:o1.12/n2.08 nek-eerst:25/0.90:o1.21/n1.88 nek-eerst:25/0.85:o1.31/n1.65 nek-eerst:20/0.98:g1.53/n2.56 nek-eerst:20/0.94:g1.57/n2.37 nek-eerst:20/0.90:g1.56/n2.18 nek-eerst:20/0.85:g1.55/n1.96, geplaatst
+[cj-rig] Right shoulder: smaller ball 8.5 mm
+[cj-rig] Right shoulder: smaller ball 8.0 mm
+[cj-rig] Right shoulder: smaller ball 7.5 mm
+[cj-rig] Right shoulder: smaller ball 7.0 mm
+[cj-rig] Right shoulder: smaller ball 6.5 mm
+[cj-rig] Right shoulder: smaller ball 6.0 mm
+cj-maat Left hip: kogel 7.50 mm, breedte 22.40 mm, verhouding 0.33, auto goed, passing groen, wand 1.65 mm, stand 20, nek 5.87 mm, pogingen 30/0.98:g1.65/n4.86 k25/0.98:g1.65/n5.39 k20/0.98:g1.65/n5.87, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Left hip: kogel 7.00 mm, breedte 22.29 mm, verhouding 0.31, auto goed, passing groen, wand 1.92 mm, stand 20, nek 5.45 mm, pogingen 30/0.98:g1.92/n4.50 k25/0.98:g1.92/n5.00 k20/0.98:g1.92/n5.45, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Right hip: kogel 7.50 mm, breedte 22.42 mm, verhouding 0.33, auto goed, passing groen, wand 1.67 mm, stand 20, nek 5.87 mm, pogingen 30/0.98:g1.66/n4.86 k25/0.98:g1.66/n5.39 k20/0.98:g1.66/n5.87, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Right hip: kogel 7.00 mm, breedte 22.30 mm, verhouding 0.31, auto goed, passing groen, wand 1.94 mm, stand 20, nek 5.45 mm, pogingen 30/0.98:g1.94/n4.50 k25/0.98:g1.94/n5.00 k20/0.98:g1.94/n5.45, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+Warning: 5 joints (one mesh from Human + 1 part). Skipped: Left shoulder (the cut would leave a loose piece here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right shoulder (no room on this 6 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range); Left hip (only a tiny ball fits here (the bone sits near the skin), place it by hand); Right hip (only a tiny ball fits here (the bone sits near the skin), place it by hand)
+[cj-mpfb-kleren] OK   Figure from rig ({'FINISHED'})
+[cj-mpfb-kleren] regel: Left knee · Hinge · 0–135° · preset
+[cj-mpfb-kleren] regel: Right knee · Hinge · 0–135° · preset
+[cj-mpfb-kleren] regel: Neck · Ball · ±20° · preset
+[cj-mpfb-kleren] regel: Left elbow · Hinge · 0–135° · preset
+[cj-mpfb-kleren] regel: Right elbow · Hinge · 0–135° · preset
+[cj-mpfb-kleren] overgeslagen: Left shoulder (the cut would leave a loose piece here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right shoulder (no room on this 6 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range); Left hip (only a tiny ball fits here (the bone sits near the skin), place it by hand); Right hip (only a tiny ball fits here (the bone sits near the skin), place it by hand)
+[cj-mpfb-kleren] OK   beide knieën geplaatst (['Left elbow', 'Left knee', 'Neck', 'Right elbow', 'Right knee'])
+[cj-mpfb-kleren] OK   alle 6 delen gesloten
+[cj-mpfb-kleren] OK   originelen verborgen
+[cj-mpfb-kleren] OK   kopie van lichaam plus pak
+[cj-mpfb-kleren] voxel 0.50 mm (keuze 0.50)
+[cj-mpfb-kleren] OK   voxel alleen groter als het model meer dan 600 voxels lang zou worden
+[cj-mpfb-kleren] solver EXACT, vlakken na de remesh 80186
+[cj-mpfb-kleren] OK   Exact-solver: hooguit 120000 vlakken na de remesh (80186, Daan #755)
+[cj-mpfb-kleren] OK   alle delen komen uit de kopie van lichaam plus pak; het pak is niet los gesneden
+[cj-mpfb-kleren] KLAAR 0 FOUT
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+OBJ import of 'base.obj' took 11.11 ms
+OBJ import of 'base.obj' took 11.45 ms
+OBJ import of 'male_casualsuit02.obj' took 1.11 ms
+
+Blender quit
+STATUS Installed "mpfb"
+Log config does not exist. Creating empty template.
+Will rewrite log config /tmp/tmp.SimdFfQSyD/mpfb/config/log_levels.json
+[WARN ] services.locationservice ...............: User home directory does not exist /tmp/tmp.SimdFfQSyD/extensions/.user/user_default/mpfb
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] services.locationservice ...............: Creating relevant directory: /tmp/tmp.SimdFfQSyD/extensions/.user/user_default/mpfb
+[INFO ] services.locationservice ...............: Creating relevant directory: /tmp/tmp.SimdFfQSyD/extensions/.user/user_default/mpfb/data
+[INFO ] services.locationservice ...............: Creating relevant directory: /tmp/tmp.SimdFfQSyD/extensions/.user/user_default/mpfb/config
+[INFO ] services.locationservice ...............: Creating relevant directory: /tmp/tmp.SimdFfQSyD/extensions/.user/user_default/mpfb/cache
+[INFO ] services.locationservice ...............: Creating relevant directory: /tmp/tmp.SimdFfQSyD/extensions/.user/user_default/mpfb/logs
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+[cj-mpfb-kleren] Blender 4.2.23 LTS; mens 1700 mm; rig Human.rig; meshes [('Human', 19158), ('Human.male_casualsuit02', 2136)]
+STATUS Installed "click_joints"
+[cj-mpfb-kleren] stap 1: Human + 1 part
+[cj-mpfb-kleren] OK   stap 1 ziet lichaam plus pak: Human + 1 part
+[cj-rig] Left shoulder: smaller ball 47.9 mm
+[cj-rig] Left shoulder: smaller ball 45.8 mm
+[cj-rig] Left shoulder: smaller ball 43.8 mm
+[cj-rig] Left shoulder: smaller ball 41.7 mm
+[cj-rig] Left shoulder: smaller ball 39.6 mm
+[cj-rig] Left shoulder: smaller ball 37.5 mm
+[cj-rig] no room for a shoulder next to the elbow: again with elbows up to 90
+cj-maat Neck: kogel 50.00 mm, breedte 112.20 mm, verhouding 0.45, auto goed, passing groen, wand 2.00 mm, stand 20, nek 41.77 mm, pogingen 30/0.98:g2.00/n36.23 k25/0.98:g2.00/n39.15 k20/0.98:g2.00/n41.77, geplaatst
+cj-maat Left shoulder: kogel 50.00 mm, breedte 216.53 mm, verhouding 0.23, auto goed, passing groen, wand 2.00 mm, stand 20, nek 41.77 mm, pogingen 30/0.98:g2.00/n36.23 k25/0.98:g2.00/n39.15 k20/0.98:g2.00/n41.77, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Left shoulder: kogel 50.00 mm, breedte 216.51 mm, verhouding 0.23, auto goed, passing groen, wand 2.00 mm, stand 20, nek 41.77 mm, pogingen 30/0.98:g2.00/n36.23 k25/0.98:g2.00/n39.15 k20/0.98:g2.00/n41.77, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+FOUT: MPFB-mens met pak, 1700 mm (Daan #745)
+[geheugen] 22:45:01 vrij 14278 MB, grootste blender (KB): 598940 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_delen.py -- /tmp/click_joints_betaald.zip
+[geheugen] 22:46:00 vrij 14164 MB, grootste blender (KB): 538372 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 150
+[geheugen] 22:47:00 vrij 14137 MB, grootste blender (KB): 587960 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 150
+[geheugen] 22:48:01 vrij 14068 MB, grootste blender (KB): 748696 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+FOUT geheugen: nog 426 MB vrij, blender gestopt: 14721076 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+##[warning]cj-maat Left shoulder: kogel 50.00 mm, breedte 216.53 mm, verhouding 0.23, auto goed, passing groen, wand 2.00 mm, stand 20, nek 41.77 mm, pogingen 30/0.98:g2.00/n36.23 k25/0.98:g2.00/n39.15 k20/0.98:g2.00/n41.77, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+##[warning]cj-maat Left shoulder: kogel 50.00 mm, breedte 216.51 mm, verhouding 0.23, auto goed, passing groen, wand 2.00 mm, stand 20, nek 41.77 mm, pogingen 30/0.98:g2.00/n36.23 k25/0.98:g2.00/n39.15 k20/0.98:g2.00/n41.77, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+##[error][cj-mpfb-kleren] overgeslagen: Left shoulder (the cut would leave a loose piece here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right shoulder (no room on this 6 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range); Left hip (only a tiny ball fits here (the bone sits near the skin), place it by hand); Right hip (only a tiny ball fits here (the bone sits near the skin), place it by hand)
+##[error][cj-mpfb-kleren] KLAAR 0 FOUT
+##[error]cj-maat Left shoulder: kogel 50.00 mm, breedte 216.53 mm, verhouding 0.23, auto goed, passing groen, wand 2.00 mm, stand 20, nek 41.77 mm, pogingen 30/0.98:g2.00/n36.23 k25/0.98:g2.00/n39.15 k20/0.98:g2.00/n41.77, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+##[error]cj-maat Left shoulder: kogel 50.00 mm, breedte 216.51 mm, verhouding 0.23, auto goed, passing groen, wand 2.00 mm, stand 20, nek 41.77 mm, pogingen 30/0.98:g2.00/n36.23 k25/0.98:g2.00/n39.15 k20/0.98:g2.00/n41.77, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+##[error]FOUT: MPFB-mens met pak, 1700 mm (Daan #745)
+##[error]FOUT geheugen: nog 426 MB vrij, blender gestopt: 14721076 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+##[error]::warning title=Maat schouder::cj-maat Left shoulder: kogel 50.00 mm, breedte 216.53 mm, verhouding 0.23, auto goed, passing groen, wand 2.00 mm, stand 20, nek 41.77 mm, pogingen 30/0.98:g2.00/n36.23 k25/0.98:g2.00/n39.15 k20/0.98:g2.00/n41.77, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+##[error]::warning title=Maat schouder::cj-maat Left shoulder: kogel 50.00 mm, breedte 216.51 mm, verhouding 0.23, auto goed, passing groen, wand 2.00 mm, stand 20, nek 41.77 mm, pogingen 30/0.98:g2.00/n36.23 k25/0.98:g2.00/n39.15 k20/0.98:g2.00/n41.77, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+##[error]FOUT geheugen: nog 426 MB vrij, blender gestopt: 14721076 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+##[error]Process completed with exit code 1.
+##[group]Run [ -s /tmp/click_joints_betaald.zip ] || bash e2e/maak_zip.sh betaald
+[ -s /tmp/click_joints_betaald.zip ] || bash e2e/maak_zip.sh betaald
