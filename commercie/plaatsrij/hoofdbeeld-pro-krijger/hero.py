@@ -15,9 +15,13 @@ for m__,k__ in((STOF,(.03,.012,.012)),):
     b__=m__.node_tree.nodes['Principled BSDF']; b__.inputs['Base Color'].default_value=(*k__,1); b__.inputs['Specular IOR Level'].default_value=0; b__.inputs['Roughness'].default_value=1
 groen((0,.36,.07),.55); KL.inputs['Specular IOR Level'].default_value=.2
 Rz=lambda g:Matrix.Rotation(R(g),4,'Z'); Tr=lambda x,y,z:Matrix.Translation((x,y,z))
-X=(-305,0,305)
+X=(-296,0,296)
 DONK=mk('donkerlid',(.035,.018,.018),.8)
 DONK.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.03,.012,.012,1); DONK.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=0
+for m__ in(STOF,DONK):
+    nt=m__.node_tree; no=nt.nodes.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=.35; no.inputs['Detail'].default_value=6; tc=nt.nodes.new('ShaderNodeTexCoord'); nt.links.new(tc.outputs['Object'],no.inputs['Vector'])
+    ra=nt.nodes.new('ShaderNodeValToRGB'); ra.color_ramp.elements[0].position=.35; ra.color_ramp.elements[1].position=.7; ra.color_ramp.elements[0].color=(.004,.002,.002,1); ra.color_ramp.elements[1].color=(.022,.009,.009,1)
+    nt.links.new(no.outputs[0],ra.inputs[0]); nt.links.new(ra.outputs[0],nt.nodes['Principled BSDF'].inputs['Base Color'])
 def kopie(M,E,donker=False):
     for k,o in D.items():
         q=o.copy()
@@ -28,7 +32,7 @@ def kopie(M,E,donker=False):
         S.collection.objects.link(q); q.hide_render=False; q.matrix_world=E@M.get(k,Matrix())
 HEEL.hide_render=False; HEEL.matrix_world=Tr(X[0],0,0)@Rz(14)
 u=.8
-U=dict(zip(('head','left forearm','right forearm','left shin','right shin'),((0,0,24),(22,0,-14),(-22,0,-14),(9,0,-26),(-9,0,-26))))
+U=dict(zip(('head','left forearm','right forearm','left shin','right shin'),((0,0,13),(17,0,-13),(-17,0,-13),(9,0,-26),(-9,0,-26))))
 kopie({k:Tr(*(Vector(w)*u)) for k,w in U.items()},Tr(X[1],0,26*u)@Rz(0))
 import os
 HK,LE,RE,RK,LK,DR=[float(x) for x in os.environ.get('POSE','-24,95,45,80,0,25').split(',')]
@@ -51,7 +55,7 @@ for x in X:
     lamp((x-240,-480,470),C,170,4.2e6,(1,.93,.85)); lamp((x+230,-300,150),C,200,1.0e6,(.6,.8,1),400)
     lamp((x+150,330,420),C,120,4e6,(1,.62,.35),300); lamp((x-150,330,380),C,120,4e6,(.4,.75,1),300)
 lamp((0,300,900),(0,760,420),500,1.1e7,(.25,.6,1),1800)
-c=camera(80); kijk(c,(0,0,178),1540,0,4)
+c=camera(80); kijk(c,(0,0,172),1440,0,2)
 instel(int(PCT_),int(SPP_)); S.render.resolution_x,S.render.resolution_y=2400,1200
 if os.environ.get('DICHT'):
     S.render.resolution_x=S.render.resolution_y=640

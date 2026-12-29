@@ -51,3 +51,44 @@ Vergeleken met het beeld van Cleave in `commercie/plaatsrij/hoofdbeeld-pro/conta
 3. "Hinge" en "Ball joint" groter, "Hinge" vrij van de cirkel (C4).
 4. Productnaam groter (C3), kartels gladder (C5).
 5. Naamsvermelding ook in de paginatekst (B2).
+
+# Nakeuring, 29 dec 2026, aparte keurder
+Wat ik keurde: de nieuwe `click-joints-pro-hoofdbeeld-2400x1200.jpg` en `klein.png` (390x195), ook in uitsneden.
+Akkoord: nee. De drie Moet-punten zijn opgelost, maar één cijfer blijft onder de 8. De blinde test loopt apart.
+
+## De Moet-punten
+| # | Punt | Uitslag | Wat ik zie |
+|---|---|---|---|
+| 1 | Hals rechterfiguur | opgelost | De grijze schijf is nu stofkleur en leest op gewone grootte als kraag. Ingezoomd (rond 2010, 420) zie je nog een vlakke schijf met een bronzen rand onder de helm. |
+| 2 | Lijnen | opgelost | "Hinge" raakt het groene scharnier van de knie (1270, 847). "Ball joint" eindigt op de groene ring om de kogel (1178, 365), net niet op de kogel zelf. Dat is duidelijk genoeg. |
+| 3 | Groene sprieten | opgelost | Weg. Er zit nog een klein groen puntje aan de onderarm rechts in het midden (1345, 532), alleen ingezoomd te zien. |
+
+## Wat verder opvalt
+| # | Bevinding | Feit of vermoeden | Zekerheid |
+|---|---|---|---|
+| N1 | De houding rechts is beter: been, knie en beide armen zijn nu los van elkaar te zien, ook op 390 breed. Het gebaar met de open hand is eerder vriendelijk dan stoer. | feit, het gebaar is smaak | hoog |
+| N2 | Nieuw: de snijvlakken van beide onderarmen in het midden (1000, 530 en 1405, 535) zijn egaal bruin zonder schaduw. Ze lijken op platte, uitgeknipte vlekken. | feit | hoog |
+| N3 | De bovenarm rechts in het midden (rond 1330, 440) heeft een rafelige rand en de schouderplaten zijn er schuin afgesneden. De andere arm is netter. Dit is nu de rommeligste plek. | feit | hoog |
+| N4 | De knie van het opgetrokken been (1935, 850) toont nog een glad rood snijvlak. Stoort alleen ingezoomd. | feit | hoog |
+| N5 | De naad in het kruis van het linkerfiguur is nog rafelig (rond 430, 660). De kartels langs cape en lendendoek zijn er ook nog, alleen op groot formaat te zien. | feit | hoog |
+| N6 | "Hinge" staat nu vrij van de cirkel. Beide woorden zijn op 390 breed te lezen. | feit | hoog |
+| N7 | Botsing niet opnieuw gemeten. De buighoeken in `hero.py` zijn gelijk aan die van de eerste meting (-24, 95, 45, 80), dus die blijft gelden zolang de vorm gelijk is. Dat laatste is opgave van de maker. | vermoeden | hoog |
+| N8 | Eerlijkheid: de stofkleur op snijvlakken is uitleg met kleur. "3D render, STL files have no color" staat erbij. Akkoord. | feit | hoog |
+
+## Cijfers, opnieuw naast Cleave (`hoofdbeeld-pro/contactblad-cleave.jpg`)
+| Vraag | Eerst | Nu | Waarom |
+|---|---|---|---|
+| Ziet het er top uit, op het niveau van de beste in de winkel? | 7 | 7 | Netter en veel duidelijker dan Cleave. Maar Cleave heeft een groter figuur, rijker decor en schone snijvlakken. Bij ons zijn de figuren klein en ogen de armen in het midden plat en rafelig. |
+| Zou ik het zelf kopen of bekijken op basis van dit? | 8 | 8 | In twee seconden duidelijk, ook op mobiel. |
+| Zou Thijs er trots op zijn? | 7 | 8 | De fouten die direct opvielen zijn weg en je ziet meteen wat de app doet. |
+
+## Moet (voor een 8 op de eerste vraag)
+1. **Armen in het midden:** de bruine snijvlakken wat schaduw of stofstructuur geven, en de rafelige bovenarm rechts netter in beeld brengen (N2, N3). De vorm zelf niet mooier maken dan de add-on hem levert.
+2. **Figuren groter:** ongeveer 10 procent, bijvoorbeeld door het hoofd in het midden minder hoog te laten zweven.
+
+## Kan (mag later)
+1. Groen puntje bij de onderarm weg, naad in het kruis en kartels gladder.
+2. Productnaam groter, en de naamsvermelding ook in de paginatekst.
+
+## Na de nakeuring (maker, niet opnieuw gekeurd)
+Figuren groter, armen dichterbij en snijvlakken van de armen met stofstructuur, hoofd minder hoog. Dit is de laatste versie.
