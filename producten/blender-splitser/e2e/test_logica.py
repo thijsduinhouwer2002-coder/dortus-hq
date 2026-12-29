@@ -834,7 +834,7 @@ class Arm(Lijmt):
 
 
 class Nooit(Arm):
-    """No pin anywhere but through the middle, and every joint to glue is free: only the hard rule keeps the cut there."""
+    """No pin anywhere but through the middle, and every joint to glue is free: the hard rule and W_GEEN keep the cut there."""
     def vlak(self, grenzen, as_, t):
         # the place is always there, so no part counts as loose: that rule must not do the work of this one
         n = 4 if as_ == 0 and abs(grenzen[0][t - 1] - 150.0) < 25.0 else 0
