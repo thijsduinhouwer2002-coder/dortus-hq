@@ -194,7 +194,7 @@ class SPLIT_JOINTS_OT_plan(bpy.types.Operator):
         b = bed(scene)
         schone = scene.split_joints.schone_snedes
         schone, verbindt = self._schoon(punten, tri, scene) if schone else (False, None)
-        uit = plan.maak(punten, b, tri, schone, verbindt)
+        uit = plan.maak(punten, b, tri, schone, verbindt, om_hoofd=scene.split_joints.schone_snedes)
         if uit is None:
             self.report({"ERROR"}, "No plan found: the model has no points")
             return {"CANCELLED"}

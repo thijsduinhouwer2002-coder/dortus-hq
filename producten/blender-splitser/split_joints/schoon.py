@@ -9,6 +9,7 @@ import itertools
 
 import numpy as np
 
+from . import hoofd as kop
 from .doorsnede import samen
 from .printers import past
 
@@ -21,6 +22,7 @@ KANDIDATEN = 7      # per cut: this many promising planes get the full count of 
 MIN_WINST = 0.05    # a cut only moves when the price drops by this much: a loose chunk costs 1.0, and the whole cut
 #                     area of the even plan 1.0. A dome cut a little beside its middle gains nothing worth it.
 SCHERF_MM3 = 2000.0  # a chunk this small counts double: no room for a pin, and easy to lose
+W_HOOFD = 2.0       # a cut through the head (hoofd.py), as bad as two loose chunks
 W_BROK, W_VLAK, W_NAAD, W_EILAND, W_AFSTAND = 1.0, 1.0, 0.5, 0.25, 0.15
 
 
@@ -155,9 +157,69 @@ def ruimte(cel, n, bed):
     return beste[1] if beste else tuple(cel)
 
 
-def verschuif(punten, driehoeken, uit, bed, verbindt=None):
+def _marge(nu, as_, j, lo, hi, cel, lang):
+    """(from, to): where cut j on this axis can go, so that the slabs on both sides stay thick enough and fit."""
+    dun = min(max(MIN_PLAK_MM, 0.25 * cel[as_]), cel[as_])
+    links = nu[as_][j - 1] if j else lo[as_]
+    rechts = nu[as_][j + 1] if j + 1 < len(nu[as_]) else hi[as_]
+    return max(links + dun, rechts - lang[as_]), min(rechts - dun, links + lang[as_])
+
+
+def _verspreid(plek, kosten, h):
+    """The KANDIDATEN cheapest places, cheap ones first and not all next to each other."""
+    gekozen = []
+    for x in np.argsort(kosten, kind="stable"):
+        if all(abs(plek[x] - plek[y]) > 2.5 * h for y in gekozen):
+            gekozen.append(int(x))
+        if len(gekozen) == KANDIDATEN:
+            break
+    return gekozen
+
+
+def uit_hoofd(punten, driehoeken, uit, bed, hoofd, verbindt=None):
+    """Moves only the cuts that go through the head to the best place beside it, for the models where verschuif does not choose
+    (hollow, loose overlapping shapes, no better joints). Returns per axis the sorted positions (mm), or None when no
+    cut goes through the head or the bed leaves no room beside it."""
+    lo, hi, cel = uit["lo"], uit["hi"], uit["cel"]
+    nu = [sorted(p for a, p in uit["snedes"] if a == as_) for as_ in range(3)]
+    fout = [(a, j) for a in range(3) for j, p in enumerate(nu[a]) if kop.raakt(hoofd, a, p)]
+    if not fout:
+        return None
+    even = [list(g) for g in nu]
+    lang = [r - SPELING_MM for r in ruimte(cel, uit["n"], bed)]
+    m = Model(punten, driehoeken)
+    for as_, j in fout:
+        van, tot = _marge(nu, as_, j, lo, hi, cel, lang)
+        plek = m.lo[as_] + (np.arange(len(m.vlak[as_])) + 0.5) * m.h
+        k = np.nonzero((plek >= van) & (plek <= tot) & (m.vlak[as_] > 0))[0]
+        k = np.array([i for i in k if not kop.raakt(hoofd, as_, plek[i])], dtype=np.int64)
+        if len(k) == 0:
+            continue
+        v, s = m.vlak[as_][k], m.naad[as_][k]
+        kosten = (W_VLAK * v / v.max() + W_NAAD * s / s.max() + W_EILAND * np.maximum(m.eiland[as_][k] - 1, 0)
+                  + W_AFSTAND * np.abs(plek[k] - even[as_][j]) / cel[as_])
+        stap = None
+        for x in _verspreid(plek[k], kosten, m.h):
+            proef = [list(g) for g in nu]
+            proef[as_][j] = float(plek[k[x]])
+            p = kosten[x] + W_BROK * sum(m.brokken(proef))
+            if verbindt is not None and (stap is None or p < stap[0]):
+                p += verbindt.prijs(proef)
+            if stap is None or p < stap[0]:
+                stap = (p, proef)
+        nu = stap[1]
+    if nu == even:
+        return None
+    if verbindt is not None and verbindt.aantal(nu)[1] > verbindt.aantal(even)[1] + 1:
+        return None  # one joint to glue is better than a cut through the face, two are not
+    grootste = [max(b - a for a, b in zip(r, r[1:])) for r in ([lo[a]] + nu[a] + [hi[a]] for a in range(3))]
+    return nu if past(grootste, bed) else None
+
+
+def verschuif(punten, driehoeken, uit, bed, verbindt=None, hoofd=None):
     """Better positions for the cuts of a plan.maak result. Returns per axis the sorted positions (mm), or None
-    when there is nothing to choose. verbindt (verbindt.Verbindt) adds the price of cuts without room for a pin."""
+    when there is nothing to choose. verbindt (verbindt.Verbindt) adds the price of cuts without room for a pin.
+    hoofd (hoofd.zoek): a cut through the head costs W_HOOFD."""
     n, cel = uit["n"], uit["cel"]
     lo, hi = uit["lo"], uit["hi"]
     if max(n) < 2:
@@ -177,7 +239,8 @@ def verschuif(punten, driehoeken, uit, bed, verbindt=None):
         """Price of one plane, without the loose chunks."""
         k = m.laag(as_, p)
         return (W_VLAK * m.vlak[as_][k] / ref_vlak + W_NAAD * m.naad[as_][k] / ref_naad
-                + W_EILAND * max(m.eiland[as_][k] - 1, 0) + W_AFSTAND * abs(p - even) / cel[as_])
+                + W_EILAND * max(m.eiland[as_][k] - 1, 0) + W_AFSTAND * abs(p - even) / cel[as_]
+                + W_HOOFD * kop.raakt(hoofd, as_, p))
 
     even = [list(g) for g in nu]
 
@@ -191,25 +254,16 @@ def verschuif(punten, driehoeken, uit, bed, verbindt=None):
     for _ronde in range(2):
         voor = beste
         for as_ in range(3):
-            dun = min(max(MIN_PLAK_MM, 0.25 * cel[as_]), cel[as_])
             for j in range(len(nu[as_])):
-                links = nu[as_][j - 1] if j else lo[as_]
-                rechts = nu[as_][j + 1] if j + 1 < len(nu[as_]) else hi[as_]
-                van, tot = max(links + dun, rechts - lang[as_]), min(rechts - dun, links + lang[as_])
+                van, tot = _marge(nu, as_, j, lo, hi, cel, lang)
                 k = np.arange(len(m.vlak[as_]))
                 plek = m.lo[as_] + (k + 0.5) * m.h
                 plek = plek[(plek >= van) & (plek <= tot)]
                 if len(plek) == 0:
                     continue
                 kosten = np.array([los(as_, p, even[as_][j]) for p in plek])
-                gekozen = []
-                for x in np.argsort(kosten, kind="stable"):  # cheap ones first, not all next to each other
-                    if all(abs(plek[x] - plek[y]) > 2.5 * m.h for y in gekozen):
-                        gekozen.append(int(x))
-                    if len(gekozen) == KANDIDATEN:
-                        break
                 stap = None
-                for x in gekozen:
+                for x in _verspreid(plek, kosten, m.h):
                     proef = [list(g) for g in nu]
                     proef[as_][j] = float(plek[x])
                     p = prijs(proef)

@@ -1,5 +1,9 @@
 # Click Cuts changelog
 
+## 1.1.24
+- Better: Clean cuts now keeps cuts out of a figure's head when your bed leaves room. Click Cuts looks at the shape only: a compact lump on a neck or on wide shoulders, with the model standing upright. You need no rig. Sometimes that means one cut more, for example at both shoulders. This also works for models with loose overlapping shapes, which still got cuts at equal distances.
+- Good to know: this is not always possible, for example when the head itself is bigger than your bed. An arm is also thinner than a chest, so a joint can get fewer pins, or none and then it needs glue. A note says which one. Look at the cuts before you print, and move one if you like.
+
 ## 1.1.23
 - New: Clean cuts. The bed often leaves room to choose where a cut goes. Split to fit now moves each cut to a narrow place with a short seam, instead of always cutting at equal distances. It prefers places where your pins, magnets or rods fit. Switch off Clean cuts in step 2 under More settings to get the equal distances back.
 - New: One solid part per number. A straight cut can also clip the tip of an ear or cut through four legs at once. Until now such loose chunks shared one number and Check showed green. Now a chunk stays on its neighbor when the two fit the bed together and can still be put together, or it becomes a part with its own number. So you often get fewer parts. Switch it off in step 2.
