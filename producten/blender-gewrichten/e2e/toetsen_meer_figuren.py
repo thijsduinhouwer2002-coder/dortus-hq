@@ -6,7 +6,7 @@ Zelfgemaakte figuren van 200 mm met een rig en gewichten, geen downloads. Code 0
 3. Kan het niet (geen gewichten, IK op het been, bewerkte kopie): de rig staat weer precies zoals eerst en de uitleg blijft.
 4. Botnamen met een volgnummer van Sketchfab: dezelfde gewrichten als zonder.
 5. Een mesh met een gat erin: de knop maakt zelf een dichte kopie, het model blijft bewaard.
-6. Korte bovenarm: de elleboog stopt bij 90 graden als de schouder er anders niet past; een grens uit de rig blijft.
+6. Korte bovenarm (niet in 4.2): de elleboog stopt bij 90 graden als de schouder er anders niet past; een grens uit de rig blijft.
 7. Zwaar figuur: het omhulsel gaat nooit met Exact door Self Intersection (meer dan 10 GB, Blender viel om).
 8. Na de keuring van 28 dec: lukt er geen enkel gewricht, staan de originelen in een verborgen collectie, of telt een
    ronde op de fijne mesh, dan staat de rig weer zoals eerst. De ronde met krappe ellebogen krijgt ook een spleet.
@@ -246,9 +246,12 @@ def main():
     a, b, arm = figuur(schoen=9, arm_lang=30, arm_dik=9)
     n, lijst, t, over = draai()
     armen = {f"{k} {g}" for k in ("Left", "Right") for g in ("shoulder", "elbow")}
-    check(armen <= n, f"korte bovenarm: schouders en ellebogen allebei ({sorted(armen - n)} ontbreken)")
-    check(all("90" in graden(lijst, f"{k} elbow") for k in ("Left", "Right")) and "Elbows bend up to 90" in t,
-          f"korte bovenarm: de elleboog stopt bij 90, en dat staat erbij ({graden(lijst, 'Left elbow')})")
+    if importlib.import_module(P.replace(".betaald.", ".gewricht")).solver_naam() == "MANIFOLD":
+        check(armen <= n, f"korte bovenarm: schouders en ellebogen allebei ({sorted(armen - n)} ontbreken)")
+        check(all("90" in graden(lijst, f"{k} elbow") for k in ("Left", "Right")) and "Elbows bend up to 90" in t,
+              f"korte bovenarm: de elleboog stopt bij 90, en dat staat erbij ({graden(lijst, 'Left elbow')})")
+    else:  # 4.2: geen tweede ronde (geheugen), dus zoals 1.2.33: ellebogen wel, schouders niet, en geen valse belofte
+        check({"Left elbow", "Right elbow"} <= n and "Elbows bend" not in t, f"korte bovenarm in 4.2: ellebogen ({sorted(n)})")
     a, b, arm = figuur(schoen=9, arm_lang=45)
     n, lijst, t, over = draai()
     check(armen <= n and "135" in graden(lijst, "Left elbow") and "Elbows bend" not in t,

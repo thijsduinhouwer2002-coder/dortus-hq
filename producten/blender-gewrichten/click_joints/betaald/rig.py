@@ -1259,7 +1259,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 from .. import gewricht
                 self._uitslag = None
                 from .. import maat
-                from . import een_lid_diep, terugval, verlies
+                from . import een_lid_diep, verlies
                 from .benen_open import herstel, klaar
                 een_lid_diep.RIG[0] = True
                 gewricht.STIL[0] = True  # 1.2.24 (R1): geen tussenmeldingen van elke poging, alleen het eindbericht
@@ -1274,7 +1274,6 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                     alles_terug(context, stond)
                     raise
                 finally:
-                    terugval.ZUINIG[0] = False
                     verlies.STRENG[0] = None
                     een_lid_diep.RIG[0] = False
                     gewricht.STIL[0] = False
@@ -1314,8 +1313,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         return nieuw, graden
 
     def _uit_rig(self, context):
-        from . import figuur, terugval
-        terugval.ZUINIG[0] = False
+        from . import figuur
         from ..eigenschappen import eenheid_per_mm
         mesh = context.active_object
         arm = zoek_armature(mesh)
@@ -1401,6 +1399,10 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         # bovenarm geen schouder meer naast past; tot 90 graden wel (HairSample_Male 300 mm: 4 naar 6, GEZIEN). Alleen
         # als een schouder daarop strandt begint de ronde opnieuw, nu arm voor arm met ellebogen tot 90. Past de schouder
         # dan nog niet, dan krijgt die arm zijn gewone elleboog terug. Een grens uit de rig blijft altijd staan.
+        # Alleen met Manifold (4.5 en nieuwer): met Exact liep die extra ronde in CI 4.2.23 twee keer vol op een
+        # MPFB-mens van 1700 mm (14,9 GB). In 4.2 blijft de uitslag dus die van 1.2.33.
+        from ..gewricht import solver_naam
+        mag_krap = solver_naam() == "MANIFOLD"
         krap, gewoon, arm_begin = False, set(), None
         voor_lus = {o.name for o in bpy.data.objects}
         context.scene.pop("cj_benen_los", None)  # benen_los: één spleet per ronde, niet per bestand
@@ -1724,11 +1726,10 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                         continue
             elleboog = naam.replace("shoulder", "elbow")
             if not ok and sleutel == "SHOULDER" and elleboog in gelukt and per_naam[elleboog][0] is None:
-                if not krap and "next to the elbow" in (melding or ""):
+                if mag_krap and not krap and "next to the elbow" in (melding or ""):
                     print("[cj-rig] no room for a shoulder next to the elbow: again with elbows up to 90", flush=True)
                     draai_terug(context, mesh, voor_lus)
                     gelukt, overgeslagen, vaste_benen, krap = [], [], None, True
-                    terugval.ZUINIG[0] = True
                     context.scene.pop("cj_benen_los", None)  # keuring 28 dec: anders geen spleet meer tussen de dijen
                     context.scene.pop("cj_kruis_z", None)
                     rij, i_stap = arm_voor_arm(lijst), 0
