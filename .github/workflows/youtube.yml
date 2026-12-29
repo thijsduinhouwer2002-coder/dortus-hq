@@ -1,0 +1,47 @@
+name: YouTube (plaatsen en cijfers)
+
+# 29 dec 2026, opdracht Thijs. Start alleen op een tak claude/youtube-opdracht-* die commercie/youtube/yt.py maakt.
+# Gratis: YouTube Data API binnen het gewone dagtegoed. Uitleg: commercie/youtube/LEESMIJ.md
+on:
+  push:
+    branches: ["claude/youtube-opdracht-*"]
+    paths: ["youtube-opdracht/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  doe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Opdracht uitvoeren bij Google
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python3 commercie/youtube/google_kant.py youtube-opdracht/opdracht.json "$RUNNER_TEMP/antwoord.json"
+      - name: Antwoord bewaren en de opdrachttak opruimen
+        run: |
+          nr="${GITHUB_REF_NAME#claude/youtube-opdracht-}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898233+github-actions[bot]@users.noreply.github.com"
+          blob=$(git hash-object -w "$RUNNER_TEMP/antwoord.json")
+          export GIT_INDEX_FILE="$RUNNER_TEMP/index"
+          klaar=nee
+          for poging in 1 2 3 4 5; do
+            rm -f "$GIT_INDEX_FILE"
+            ouder=""
+            if git fetch -q --depth=1 origin youtube-antwoorden; then
+              ouder="-p $(git rev-parse FETCH_HEAD)"
+              git read-tree FETCH_HEAD
+            fi
+            git update-index --add --cacheinfo "100644,$blob,$nr.json"
+            # shellcheck disable=SC2086
+            commit=$(git commit-tree "$(git write-tree)" $ouder -m "Antwoord $nr")
+            if git push -q origin "$commit:refs/heads/youtube-antwoorden"; then klaar=ja; break; fi
+            sleep $((poging * 3))
+          done
+          [ "$klaar" = ja ] || { echo "antwoord bewaren lukte niet"; exit 1; }
+          git push -q origin --delete "refs/heads/$GITHUB_REF_NAME"

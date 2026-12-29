@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-27 15:36 NL, https://booth.pm/ja/items/9296907
+# GEZIEN met curl 2026-12-29 16:50 NL, https://booth.pm/ja/items/9296907
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: VRoid・VRMアバターをフィギュア化｜3Dプリントで作る可動フィギュア【Blenderアドオン】Click Joints Pro - Dortus - BOOTH
@@ -83,7 +83,7 @@ A. Studio（Gumroad）をお選びください。Pro をお持ちの方は、注
 ・Studio の商用ライセンスは、このアドオンについてのものです。アバターの権利は含まれません。
 ・「Click Joints」と「Dortus」の名前は当社のものです。当社の名前でアドオンのコピーを販売しないでください。
 更新情報｜Update History｜업데이트 내역
-最新：Version 1.2.32（2026年12月26日）
+最新：Version 1.2.33（2026年12月29日）
 ・1.2.27：約17 mの大きさで読み込まれるFBXキャラクターも、正しい大きさ（175 mm）に変換されます。
 ・1.2.26：シーンに同じアバターが2体あっても、スカートが消えなくなりました。
 ・1.2.25：スカートなどの薄い服に少し厚みが付き、パーツに残ります（「Thin clothing」で外すこともできます）。
@@ -93,6 +93,14 @@ A. Studio（Gumroad）をお選びください。Pro をお持ちの方は、注
 気に入っていただけたら、♡（スキ）を押していただけると励みになります。
 Dortus
 FANBOX開設中
+3Dツール・システム
+Blenderアドオン Click Flex｜硬い体にやわらかいしっぽ。TPUと硬いフィラメントを組み合わせる3Dプリント用
+Dortus
+¥ 900
+3Dツール・システム
+Blenderアドオン Click Grip｜クリックした場所を手がつかむ、足が乗る（VRoid・Mixamo・Rigify）
+Dortus
+¥ 1,500
 3Dツール・システム
 【無料】Blenderアドオン Click Together｜2人の手がちゃんと触れるペアポーズを作成（VRoid・Mixamo）
 Dortus
@@ -113,6 +121,7 @@ Dortus
 【無料】Click Joints｜可動フィギュアの3Dプリント用ボールジョイント【Blenderアドオン】
 Dortus
 ¥ 0
+もっと見る
 BOOTHで「売りたい」
 作品を出品しよう BOOTH Apps(拡張機能) 匿名配送について 発送代行・倉庫サービス イベント会場直接搬出サービス 梱包発送ガイド 委託販売とは 二次創作の著作権に関する取り組み
 BOOTHで「買いたい」

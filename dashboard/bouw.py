@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dortus-dashboard: de stand per project, de echte cijfers en de ploeg in data.json en index.html.
 
-Draait in GitHub Actions bij elke push en elk half uur (geen Claude, geen tokens). Leest alleen de
+Draait in GitHub Actions een paar keer per dag en bij een push naar dashboard/ (geen Claude, geen tokens). Leest alleen de
 repo (organisatie/projecten.json, scorebord, lijst-thijs, bord, git log) en de openbare GitHub-API.
 Gebruik: python3 dashboard/bouw.py <uitvoermap>
 """

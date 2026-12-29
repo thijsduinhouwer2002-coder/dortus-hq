@@ -2,14 +2,21 @@ name: Wegwijzer (dode verwijzingen in instructies)
 
 # Afgekeken bij Twenty (ci-agent-skills-drift): instructies verouderen stil.
 # Draait als CLAUDE.md, een skill, de regels of de workflows veranderen, en elke maandag.
-# Roestronde R7 (19 nov): het maandagschema draaide nog nooit vanzelf, daarom start hij bij elke push naar main en
-# beslist de job klok (organisatie/controle/klok.py): aan de beurt als de push een van de bestanden hieronder raakt
-# (het oude paths-filter), als de laatste keer 7 dagen geleden is, of bij een handmatige start.
+# 24 dec 2026: niet meer bij elke push. Alleen bij een push die deze bestanden raakt, volgens schema of met de hand.
+# Het schema probeert het elke dag, want GitHub laat geplande runs vallen; de job klok houdt het op één keer per 7 dagen.
 on:
   push:
     branches: [main]
+    paths:
+      - "CLAUDE.md"
+      - "START.md"
+      - ".claude/skills/**"
+      - "organisatie/regels/**"
+      - "organisatie/regels.md"
+      - "organisatie/toegang.md"
+      - ".github/workflows/**"
   schedule:
-    - cron: "17 6 * * 1"
+    - cron: "17 6 * * *"
   workflow_dispatch:
 
 permissions:

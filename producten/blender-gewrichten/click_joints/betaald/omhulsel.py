@@ -36,6 +36,9 @@ MAX_VLAKKEN_EXACT = 30000
 # Hooguit dit deel van de controlepunten van het lid mag buiten H vallen. Niet 0: in een holte van de figuur vouwt de
 # verschoven huid om, en daar ligt het controlepunt (huid min m langs de nieuwe normaal) niet meer op de echte huid
 # (run 45255097554: 0,2 tot 1,9 procent, ook waar de snede daarna goed was).
+# 29 dec (GEZIEN, trein 497.886 en robot 175.438 vlakken): 2,98 en 2,73 procent, terwijl alle 197.774 en 97.509 echte
+# huidpunten in H lagen. De goede H werd afgekeurd, de twee losse schillen gaven een open snede, en de redding daarvan
+# (Exact met Self Intersection) vroeg 14,5 GB: Blender stopte. Daarom telt boven de grens de echte huid (een_lid.PROEF).
 BUITEN_MAX = 0.02
 _oud = [None]
 # #900 (5 dec, GEZIEN 5.3.0, AvatarSample_D 300 mm met haar): de eerste kogel (schouder) liep van 2,6 naar meer dan
@@ -67,8 +70,9 @@ def _buiten_deel(bvh, punten):
     return buiten / max(1, len(punten))
 
 
-def voxel_h(hb, lb, frame, hulp, m):
-    """(object H, gegevens) of (None, gegevens). hb en lb blijven onaangeroerd (de oude weg kan ze nog nodig hebben)."""
+def voxel_h(hb, lb, frame, hulp, m, echt=None):
+    """(object H, gegevens) of (None, gegevens). hb en lb blijven onaangeroerd (de oude weg kan ze nog nodig hebben).
+    echt: van het frame van de snede naar deze coordinaten, voor de controle met de echte huid (BUITEN_MAX)."""
     a, b = hb.copy(), lb.copy()
     a.transform(frame)
     b.transform(frame)
@@ -110,6 +114,9 @@ def voxel_h(hb, lb, frame, hulp, m):
         bm.free()
         gegevens["h_buiten"] = round(buiten, 4)
         ok = buiten <= BUITEN_MAX
+        if not ok and _l.PROEF:
+            ok = _l._lid_buiten(nm, echt or frame) == 0
+            gegevens["h_echte_huid"] = ok
     if not ok:
         bpy.data.meshes.remove(nm)
         return None, gegevens
@@ -147,7 +154,7 @@ def samen_schoon(hb, lb, frame, hulp, lid_dicht):
     h = _oud[0](hb, lb, frame, hulp, lid_dicht)  # zet hb en lb om naar wereldcoordinaten
     if _l.LAATSTE.get("h_soort") != "los" or m <= 0:
         return h
-    nieuw, gegevens = voxel_h(hb, lb, Matrix.Identity(4), hulp, m)
+    nieuw, gegevens = voxel_h(hb, lb, Matrix.Identity(4), hulp, m, frame)
     _l.LAATSTE.update(gegevens)
     if nieuw is None:
         return h

@@ -31,7 +31,7 @@ UA = "dortus-meter/1.0"  # eerlijke naam, nooit een browsernaam; weigert een sit
 
 PRODUCTEN = ["Click Joints Pro", "Click Cuts", "Split Pro"]
 
-GUMROAD = {  # naam: permalink op duinhouwer8.gumroad.com
+GUMROAD = {  # naam: permalink op shop.dortus.com
     "Click Joints Pro": "click-joints-pro",
     "Click Cuts": "click-cuts",
     "Split Pro": "split-pro",
@@ -61,13 +61,14 @@ PRINTABLES_GEBRUIKER = "5743372"  # Thijs (Dortus), openbaar profielnummer
 # Zoekwoorden: uit organisatie/lat/vindbaar/meet.py en commercie/vindbaar/2026-12-08-*.md
 ZOEK_PRINTABLES = ["dummy 13", "dummy 13 grip", "articulated figure", "split model", "ball joint tolerance",
                    "joint tolerance", "clearance test", "vroid"]
-ZOEK_GUMROAD = ["ball joint blender", "articulated figure", "stl splitter", "split stl", "vroid figure"]
 
 # Wat we bewust niet meer meten: staat als zin onder de groep in stand.md
 NIET_MEER = {"zoek": "itch.io, plek op zoekwoorden: wordt sinds 24 dec 2026 niet meer gemeten. itch.io verbiedt automaten "
                      "op /search in robots.txt. De oude cijfers staan nog in `meters/geschiedenis.csv`.\n\n"
                      "Blender Extensions, plek op zoekwoorden: wordt sinds 24 dec 2026 niet meer gemeten. "
-                     "extensions.blender.org weert automaten in robots.txt. Oude cijfers: `meters/geschiedenis.csv`.",
+                     "extensions.blender.org weert automaten in robots.txt. Oude cijfers: `meters/geschiedenis.csv`.\n\n"
+                     "Gumroad Discover, plek op zoekwoorden: wordt sinds 28 dec 2026 niet meer gemeten. De voorwaarden van "
+                     "Gumroad verbieden automatisch ophalen. Oude cijfers: `meters/geschiedenis.csv`.",
              "reviews": "Blender Extensions, beoordelingen: worden sinds 24 dec 2026 niet meer gemeten en tellen niet mee in "
                         "de som (robots.txt). De laatste stand was 0 op 23 dec.",
              "downloads": "Blender Extensions vragen we niet meer zelf op (robots.txt). De hoofdchat kijkt in Chrome en zet "
@@ -283,27 +284,8 @@ def plek_printables(term):
     return 0, len(s["items"]), url, f"{s['totalCount']} uitslagen"
 
 
-def plek_gumroad(term):
-    url = "https://gumroad.com/discover?query=" + urllib.parse.quote(term)
-    lijst, van = [], 1
-    while van <= 90:
-        d, code = curl_json("https://gumroad.com/products/search?query=" + urllib.parse.quote(term) + f"&from={van}",
-                            ("Accept: application/json",))
-        if not isinstance(d, dict) or not d.get("products"):
-            if d is None and not lijst:
-                return None, None, url, f"Discover niet leesbaar ({code})"
-            break
-        lijst += [p.get("url", "") for p in d["products"]]
-        van += len(d["products"])
-    for i, u in enumerate(lijst, 1):
-        if "duinhouwer8.gumroad.com" in u:
-            return i, len(lijst), url, u.split("?")[0].rsplit("/", 1)[-1]
-    return 0, len(lijst), url, ""
-
-
 def zoekplek():
-    for winkel, termen, f in (("Printables", ZOEK_PRINTABLES, plek_printables),
-                              ("Gumroad Discover", ZOEK_GUMROAD, plek_gumroad)):
+    for winkel, termen, f in (("Printables", ZOEK_PRINTABLES, plek_printables),):
         for t in termen:
             plek, n, url, toel = f(t)
             sleutel = f"zoek|{winkel.split()[0]}|{t}"
@@ -359,7 +341,7 @@ def blender_met_de_hand():
 def reviews_en_downloads():
     tot = 0
     for naam, perma in GUMROAD.items():
-        url = f"https://duinhouwer8.gumroad.com/l/{perma}"
+        url = f"https://shop.dortus.com/l/{perma}"
         d, code = curl_json(url + ".json")
         if isinstance(d, dict) and isinstance(d.get("ratings"), dict):
             n = int(d["ratings"].get("count") or 0)
@@ -423,7 +405,7 @@ def reviews_en_downloads():
          tot, "GEZIEN", "som van de regels hierboven")
     sleutel = os.environ.get("GUMROAD_ACCESS_TOKEN", "").strip()
     for naam in ("Click Joints (gratis)", "VRoid-printkit (gratis)"):
-        url = f"https://duinhouwer8.gumroad.com/l/{GUMROAD[naam]}"
+        url = f"https://shop.dortus.com/l/{GUMROAD[naam]}"
         if not sleutel:
             onbekend("downloads", f"downloads|Gumroad|{naam}", f"{naam}, Gumroad", "alleen met GUMROAD_ACCESS_TOKEN (workflow)", url)
             continue

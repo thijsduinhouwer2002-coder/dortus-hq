@@ -32,8 +32,8 @@
   "paginas": [
     {"id": "itch-gratis", "url": "https://thijs-dortus.itch.io/click-joints", "product": "gratis"},
     {"id": "itch-pro", "url": "https://thijs-dortus.itch.io/click-joints-pro", "product": "pro"},
-    {"id": "gumroad-gratis", "url": "https://duinhouwer8.gumroad.com/l/click-joints-free", "product": "gratis"},
-    {"id": "gumroad-pro", "url": "https://duinhouwer8.gumroad.com/l/click-joints-pro", "product": "pro"},
+    {"id": "gumroad-gratis", "url": "https://shop.dortus.com/l/click-joints-free", "product": "gratis"},
+    {"id": "gumroad-pro", "url": "https://shop.dortus.com/l/click-joints-pro", "product": "pro"},
     {"id": "booth-gratis", "url": "https://booth.pm/ja/items/9296940.json", "product": "gratis"},
     {"id": "booth-pro", "url": "https://booth.pm/ja/items/9296907.json", "product": "pro"},
     {"id": "superhive-pro", "url": "https://superhivemarket.com/products/click-joints-pro", "product": "pro"},

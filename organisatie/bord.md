@@ -1,5 +1,7 @@
 # Bord Dortus (nieuw sinds di 8 dec 2026 19:40, CLAUDE.md versie 4)
 
+> **Vervallen sinds 28 dec 2026. Hieronder is geschiedenis, geen opdracht. Wat nu geldt staat in [CLAUDE.md](../CLAUDE.md).**
+
 > **Sinds za 26 dec 2026 leidt het project Dortus.** Wie wat doet staat in [CLAUDE.md](../CLAUDE.md) onder **Wie doet wat**. De voorrang, teams en het ritme hieronder zijn geschiedenis. Specifieke stops en rechten blijven gelden.
 
 **Eén doel: geld.** Kijk eerst in `meters/stand.md`: dat is de stand. Elke run moet een meter bewegen. Oud bord: in git (tag `voor-opruimen-2026-12-08`).

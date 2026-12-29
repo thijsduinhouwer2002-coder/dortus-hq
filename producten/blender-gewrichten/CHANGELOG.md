@@ -12,7 +12,19 @@ Write each line from the user's side, at most 5 lines per version.
 - Make watertight keeps more of figures built from separate or flipped pieces.
 - Export: parts with the same name no longer overwrite each other (STL and 3MF).
 - Convert to mm is no longer thrown off by a single stray point.
-- Works in the Blender 5.0 package from Ubuntu, where joints were not cut before.
+- Heavy models: Place joint no longer runs Blender out of memory on a dense mesh. Also works in the Blender 5.0 package from Ubuntu.
+
+## 0.1.15 (29 Dec 2026)
+
+### Fixed
+- Place joint often refused your second joint with "Too close" or "Too thin", even on a good spot. This happened while the parts were shown apart (Exploded view, on by default) or bent (Bend). You no longer have to reset either one: click the part to cut, set the 3D cursor where you see the joint, and click Place joint.
+
+### New
+- New "First steps: two knees" at the top of the Click Joints panel: nine steps from a new Blender file to three STL files, with the sample character. It starts closed, so the panel stays short.
+- Short tips when you need them: where to click on the sample character, what to do when the start cube hides it, and which part to select before your second cut.
+
+### Changed
+- The shape of the joints, the fit and the export are the same as in 0.1.14.
 
 ## 0.1.14 (15 Dec 2026)
 

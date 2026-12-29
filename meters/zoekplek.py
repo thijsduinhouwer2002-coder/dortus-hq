@@ -43,7 +43,7 @@ def wie(url_of_id):
         ("9296907", "Click Joints Pro"), ("9304014", "Click Cuts"), ("9296940", "Click Joints (gratis)"),
         ("9318023", "VRoid-voorbeeldfiguur (gratis)"), ("9410457", "Click Bind"),
     ]
-    ons = ("thijs-dortus.itch.io", "duinhouwer8.gumroad.com", "superhivemarket.com/products/", "booth:",
+    ons = ("thijs-dortus.itch.io", "shop.dortus.com", "duinhouwer8.gumroad.com", "superhivemarket.com/products/", "booth:",
            "extensions.blender.org", "printables:", "dortus.com")
     if not any(o in u for o in ons):
         return None
@@ -166,25 +166,8 @@ def zoek_itch(term):
 
 
 def zoek_gumroad(term):
-    url = "https://gumroad.com/discover?query=" + urllib.parse.quote(term)
-    lijst, van = [], 1
-    while van <= 90:
-        body, code = curl("https://gumroad.com/products/search?query=" + urllib.parse.quote(term) + f"&from={van}",
-                          ("Accept: application/json",))
-        try:
-            d = json.loads(body) if body else None
-        except ValueError:
-            d = None
-        if not isinstance(d, dict):
-            if not lijst:
-                raise Onbekend(f"Discover niet leesbaar ({code})")
-            break
-        prods = d.get("products") or []
-        if not prods:
-            break
-        lijst += [(p.get("url", "").split("?")[0], p.get("name", "")) for p in prods]
-        van += len(prods)
-    return url, uniek(lijst)
+    """Vraagt niets op: de voorwaarden van Gumroad verbieden automatisch ophalen (gumroad.com/terms, GEZIEN 28 dec 2026)."""
+    raise Onbekend("wordt sinds 28 dec niet meer gemeten: voorwaarden van Gumroad verbieden automatisch ophalen")
 
 
 def zoek_superhive(term):
@@ -363,9 +346,9 @@ PAGINAS = {
     "itch-click-joints-pro": "https://thijs-dortus.itch.io/click-joints-pro",
     "itch-pin-cut": "https://thijs-dortus.itch.io/pin-cut",
     "itch-stl-splitter": "https://thijs-dortus.itch.io/stl-splitter",
-    "gumroad-click-joints-pro": "https://duinhouwer8.gumroad.com/l/click-joints-pro",
-    "gumroad-click-cuts": "https://duinhouwer8.gumroad.com/l/click-cuts",
-    "gumroad-split-pro": "https://duinhouwer8.gumroad.com/l/split-pro",
+    "gumroad-click-joints-pro": "https://shop.dortus.com/l/click-joints-pro",
+    "gumroad-click-cuts": "https://shop.dortus.com/l/click-cuts",
+    "gumroad-split-pro": "https://shop.dortus.com/l/split-pro",
     "superhive-click-joints-pro": "https://superhivemarket.com/products/click-joints-pro",
     "superhive-click-cuts": "https://superhivemarket.com/products/click-cuts",
     "booth-click-joints-pro": "https://booth.pm/ja/items/9296907",

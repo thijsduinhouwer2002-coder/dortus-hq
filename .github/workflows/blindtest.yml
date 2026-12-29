@@ -13,9 +13,7 @@ on:
   push:
     branches: [main]
     paths: ["organisatie/blindtest/sets/*.json"]
-  # 8 dec 2026: sets die vastliepen op het quotum staan in wachtrij.txt en gaan elk uur vanzelf opnieuw.
-  schedule:
-    - cron: "23 * * * *"
+  # 28 dec 2026: het uurschema is eraf, de wachtrij was leeg. Vastgelopen set opnieuw? Start hem met de hand.
 
 permissions:
   contents: write
