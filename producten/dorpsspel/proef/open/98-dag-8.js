@@ -36,7 +36,7 @@
   // ---- wat Gloop zelf zegt en opschrijft
   const schrijf = (vlag, zin, l) => { const q = n(); if (q.zag[vlag]) return; q.zag[vlag] = 1; let nieuw = 0; for (const [w, t, p] of l) if (p ? !E.ding(p) : !E.bladen().some(b => b.w === w && b.t.includes(t.slice(0, 18)))) { V.brief(8, w, t, p); nieuw = 1; } if (nieuw) { klank.schrijf?.(); M.meld(zin, 5); } };
   { const oud = D.stap; D.stap = dt => { const uit = oud(dt); if (S.fase !== 'spel' || !dag8() || S.zwart || D.praatNu() || S.straks || V8.bezig) return uit; const q = n(), g = q.zag;
-      if (S.stap === 'v8ochtend' && !S.kamer && !g.beginzin && S.sinds > 1) { g.beginzin = 1; roep(ik, L.beginzin, 5); } if (S.stap === 'v8avond' && !S.kamer && !g.avondzin && !q.nacht && S.sinds > 1) { g.avondzin = 1; roep(ik, L.avond, 4); }
+      if (S.stap === 'v8ochtend' && !S.kamer && !g.beginzin && S.sinds > 1) { g.beginzin = 1; roep(ik, L.beginzin, 5); } if (S.stap === 'v8avond' && S.kamer === (S.oord || null) && !g.avondzin && !q.nacht && S.sinds > 1) { g.avondzin = 1; roep(ik, L.avond, 4); }
       if (g.goed) schrijf('b_bol', L.brief.bol, [['gloop', '', 'd8bol']]); if (g.wacht) schrijf('b_wacht', L.brief.wacht, [['prul', 'The empty houses you may skip. Nobody goes in there.']]); if (g.gebeld) schrijf('b_bel', L.brief.bel, [['teun', 'I rang the bell that night. I assume.']]);
       if (q.nacht) schrijf('b_nacht', L.brief.nacht, [...(q.weet.wacht?.boek ? [['gloop', '', 'd8boek']] : []), ...(g.pand ? [['gloop', '', 'd8pand']] : [])]); return uit; }; }
   { const T1 = T.v8avond, oud = T1.kansen; T1.kansen = k => oud((o, r, soort, ...a) => k(o, o === P.hol && soort === 'naar binnen' ? 64 : r, soort, ...a)); }

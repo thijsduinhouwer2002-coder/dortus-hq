@@ -35,7 +35,7 @@
 
   // ---- wat Gloop zelf opschrijft
   const schrijf = (vlag, zin, l) => { const q = n(); if (q.zag[vlag]) return; q.zag[vlag] = 1; let nieuw = 0; for (const [w, t, p] of l) if (p ? !E.ding(p) : !E.bladen().some(b => b.w === w && b.t.includes(t.slice(0, 18)))) { V.brief(10, w, t, p); nieuw = 1; } if (nieuw) { klank.schrijf?.(); M.meld(zin, 5); } };
-  { const oud = D.stap; D.stap = dt => { const uit = oud(dt); if (S.fase !== 'spel' || !dag10() || S.zwart || D.praatNu() || S.straks || V10.bezig) return uit; const g = z(), q = n();
+  { const oud = D.stap; D.stap = dt => { const uit = oud(dt); if (S.fase !== 'spel' || !dag10() || S.zwart || D.praatNu() || S.straks || V10.bezig) return uit; const g = z(), q = n(); if (S.stap === 'v10nacht' && !S.kamer && q.fase === 'tafel' && !g.alskaat && S.sinds > .6) { g.alskaat = 1; M.roep(M.ik, L.alskaat, 6); }
       if (g.licht && g.touw) schrijf('b_licht', L.brief.licht, [['prul', 'We are not afraid of chickens.']]);
       if (g.waaromkaat2 && g.waaromteun2) schrijf('b_getal', L.brief.getallen, [['kaat', 'I brought him ten sacks of grain. He paid me for seven.'], ['teun', 'The scale said seven. That\'s what a scale is for...']]);
       if (g.voordoen) schrijf('b_schaal', L.brief.schaal, [['gloop', '', 'd10schaal']]); if (g.kraaien2) schrijf('b_kraaien', L.brief.kraaien, [['gloop', '', 'd10kraaien']]);
@@ -48,7 +48,7 @@
   // een antwoord dat Kate nooit zou geven: Gloop merkt het zelf. In nacht 1 was dat Tilda
   for (const [k, z, i] of [['fout1', L.nietzo, 0], ['fout2', L.nietzo2, 1]]) { const w = D.LOS.w3?.[k]; if (!w) continue; const oud = L.tilda[i]; /* deze twee stonden er alleen in het Nederlands */ Object.defineProperty(w, 1, { enumerable: true, configurable: true, get: () => S.stap === 'v10nacht' ? z : oud }); }
   // het hok in het donker: meteen zeggen wat je nodig hebt, en welke kant je op kruipt
-  D.hokhoed.wijs = L.hok; { const oud = D.hokhoed.open; D.hokhoed.open = o => { oud(o); if (o?.wat === 'halen' && D.hokhoed.zeg) D.hokhoed.zeg(L.hok.kip, 6); }; }
+  D.hokhoed.wijs = L.hok; { const oud = D.hokhoed.open; D.hokhoed.open = o => { oud(o); if (o?.wat === 'halen' && D.hokhoed.zeg) D.hokhoed.zeg(L.hok.kip, 10); }; }
 
   // ---- meteen op dag 10 beginnen
   { const oud = D.sprong.v10; D.sprong.v10 = () => { const vers = !S.vrij?.negen; oud(); if (S.w1b) S.w1b.pin = null; const v = S.vrij.v; if (!v) return; v.stuurt = null; v.hulp = 0; v.sprak = Object.fromEntries(Object.entries(v.sprak || {}).filter(([k]) => !/^10/.test(k))); if (vers) for (const p of ['d9hamer', 'd9briefje']) if (!E.ding(p)) V.brief(9, 'gloop', '', p); }; }

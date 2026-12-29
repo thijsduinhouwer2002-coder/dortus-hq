@@ -82,7 +82,7 @@
 
   // ---- de avond. Wie Piffle vandaag misliep, hoort hem alsnog
   const avond = () => { const n = nu(), hier = inmolen(); hoort = spuug = naai = pt = null; S.zit = 0; S.ballon = []; n.zak.draagt = 0; naar('v8avond'); S.tijd = 1345; S.vrij.wijs = null; wie.bol.hoed = wie.bol.eigen; V2.weg('bol', 'prul', 'sjaan', 'kaat', 'mina', 'truus'); S.deur.molen = true; if (hier) return; [ik.x, ik.y] = zoekVrij(BANK.x, BANK.y + 14);
-    const kies = () => { if (zes().nacht) return; let dan = null; praat([['gloop', 'Where do I go tonight?', [['Behind the inn. Something starts at nine.', 1, null, () => { dan = () => { S.vrij.inhaal = 8; V6.avond(); }; }], [`To the mill. ${N.teun} has the watch.`, 1, null], ['To bed.', 1, null, () => { S.vrij.wijs = 'hol'; }]]]], () => dan?.()); };
+    const kies = () => { if (zes().nacht && !D.avondloop) return; let dan = null; praat([['gloop', 'Where do I go tonight?', [...(zes().nacht ? [] : [['Behind the inn. Something starts at nine.', 1, null, () => { dan = () => { S.vrij.inhaal = 8; V6.avond(); }; }]]), [`To the mill. ${N.teun} has the watch.`, 1, null], ['To bed.', 1, null, () => { S.vrij.wijs = 'hol'; }]]]], () => dan?.()); };
     if (n.zag.wacht) return M.straks(.5, kies); const [x, y] = [ik.x, ik.y]; D.meteen('prul', ...zoekVrij(x + 34, y + 4), 'rechts', 1, null); D.meteen('teun', ...zoekVrij(x + 62, y + 10), 'rechts', 1, null); laatst = 1; M.straks(.7, () => praat(V.wacht.slice(1), () => { n.zag.wacht = 1; V2.weg('prul'); praat(V.gebeld, () => { gebeld(); laatst = 0; V2.weg('teun'); M.straks(.5, kies); }); })); };
   const VIJFUUR = 1740; // om vijf uur werd Ted wakker: buiten is het nog donker, maar de klok zegt ochtend
   let laatst = 0;

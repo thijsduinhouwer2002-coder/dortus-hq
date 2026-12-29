@@ -67,7 +67,7 @@ D.DROOM_EN = {
   dag: { geel: 'A summer in the hayloft', groen: `${GE} falls out of the apple tree`, wit: `${KA} has just been born`, bruin: 'A calf, in the middle of the night', zwart: `${GE} is buried`, rood: 'A village party', roze: 'Not finished' },
   raamopen: 'The window is open. Your little cloud blows away.', vast: 'Her hand feels around, and stops. She can\'t find the way from here.', fris: 'Fresh air. Her hand is back, and you can smell everything again.', pakt: 'She takes your hand.', trekt: 'She pulls it back.',
   weg: 'Come on. I know the way.', blaas: 'Click a smell: blow', wijs: 'Point at a patch: smell', pijl: 'Up arrow: smell', raamdicht: 'Close window', lucht: 'Fresh air',
-  geprobeerd: 'Tried tonight', nogniets: 'Nothing yet.', dicht: 'B: close', houdt: 'She\'s holding on to you.', muts: 'H: hang up the nightcap', raamuit: 'R: out the window', drup: 'Wait until you\'ve dripped. Then lean over her.'
+  geprobeerd: 'Tried tonight', nogniets: 'Nothing yet.', dicht: 'B: close', houdt: 'She\'s holding on to you.', muts: 'H: hang up the nightcap', raamuit: 'R: out the window', drup: 'Wait until you\'ve dripped. Then crawl past her.'
 };
 D.DOEL.n6_EN = {
   was: ['Help with the clothesline', 'Bobble has to take the rope to the other pole. If you pull, he thinks it\'s a game.'], deken: [`Sit down with ${RI}`, 'She has a quilt on her lap. You\'re allowed to smell it.'], n6Muts: ['Borrow the nightcap', 'It\'s on the lamp hook. The window is open.'], n6Kaat: [`Wait until ${KA} is asleep`, 'She\'s in the blue bed.'],

@@ -11,6 +11,15 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## Versie 30 (29 december, dag 12 en kortere avonden)
+- **Regel voor elke avond, ook de dagen die nog komen:** hooguit 12 seconden achter elkaar leeg lopen. Staat in `proef/open/99z-avondloop.js` (hooibaal op de akkers om op te wachten, over de rand meteen vlak bij je doel, meteen in het goede gebied als je dat op het bankje koos). Nieuwe dag: zet `vNvrij` in `DAG`, een rij in `RIT` van `test/avondloop.js`, en draai die test. Gemeten: was tot 41 seconden, nu hooguit 11,4.
+- Dag 10: drie rondes Crows in plaats van vier, Kate halen gaat via een keuze, duidelijkere hoedzin, pijl van de stoel klopt.
+- Dag 12 in de vorm van dag 2 tot en met 11: `proef/open/99c-dag-12.js`, zinnen in `39-zzzzzzzzzzzzzzzzzzz-dag12-en.js`, haken in `src/59-w12-dag.js`. De vraag van de dag: wat droomt iedereen? Bouwen: zoals versie 29, met `dag12` erachter.
+- Na een AI-speler die dag 12 helemaal uitspeelde (137 opdrachten): H werkt nu ook in het dekenscherm en na drie keer frisse lucht komt er vanzelf hulp, Gloop zegt waarom hij buiten staat als hij op Rita drupte, na de droom sta je meteen bij je hol, de bloemen vragen drie keer E in plaats van zes. Dat is daarna alleen met vaste tests nagespeeld.
+- Na de laatste lap blijft het stil: geen boekje, geen zin. De tekening en de vraag boven de verdachten (`D.VERDACHT12`, `D.BOEK.n6_EN`) horen bij de ochtend van dag 13 en staan er nog NIET in.
+- Getest: open12 (dag, lui, drup, stilkaat), open5 tot en met open11 dag, inhalen op 8, 10 en 11, avondloop, het vaste rondje van 21 (kipvraag los).
+- Open: de nieuwe zinnen zijn niet nagelezen door de schrijver, geluid niet beluisterd, `d12zak` (derde zak bij de molen) niet gebruikt omdat hij niet getekend is.
+
 ## Versie 29 (29 december, dag 11)
 - Dag 11 in de vorm van dag 2 tot en met 10: `proef/open/99b-dag-11.js`, zinnen in `39-zzzzzzzzzzzzzzzzzz-dag11-en.js`, haken in `src/59-w11-dag.js`. Nieuw: rondvragen over de eerste rij en over het vat, en kolen vangen bij Ivo. Het bouwen: zoals versie 28, met `dag11` erachter.
 - Een lege zin gerepareerd: wie bij een klus van dag 6 tot en met 10 eerst "Maybe later" koos en terugkwam, zag geen vraag. Staat in `D.OPEN_EN.nogeens`; zet daar bij elke nieuwe klus een zin bij.
