@@ -1,6 +1,7 @@
 STATUS: NIET LIVE. Wacht op groene e2e op main en op het moment dat Thijs kiest (besluit 29 dec: volgende Pro gebundeld eind januari).
 
 # Plakkaart Click Joints Pro 1.2.34 (geen crash meer op zware modellen, di 29 dec 2026)
+De bundel van eind januari is 1.2.35: `2027-01-click-joints-pro-1235-bundel.md`.
 Prijzen en andere teksten niet aanraken. Alleen Pro.
 
 ## Tekst
