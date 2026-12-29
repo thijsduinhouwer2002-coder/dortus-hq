@@ -15,7 +15,7 @@ import math
 
 import numpy as np
 
-from . import doorsnede, hoofd, schoon
+from . import doorsnede, hoofd, schoon, uit_hoofd
 from .printers import past
 from .vertaal import eigen, t
 
@@ -155,7 +155,7 @@ def maak(punten, bed, driehoeken=None, schone_snedes=False, verbindt=None, om_ho
     schone_snedes: move the cuts to a better spot inside the room the bed leaves (schoon.py).
     verbindt: verbindt.Verbindt, so a cut only moves to where the pins, magnets or rods fit.
     om_hoofd: when a cut goes through the head (hoofd.py), look for a plan that does not, with at most one cut more
-    on that axis, and that still holds pins (schoon.uit_hoofd). All other plans stay as they are.
+    on that axis, and that still holds pins (uit_hoofd.py). All other plans stay as they are.
     teller: counts the connectors for that choice when verbindt is None (a hollow model, loose shells)."""
     v = np.asarray(punten, dtype=np.float64).reshape(-1, 3)
     if len(v) == 0:
@@ -212,7 +212,7 @@ def maak(punten, bed, driehoeken=None, schone_snedes=False, verbindt=None, om_ho
         rooster = [[float(lo[a] + lengte[a] * k / meer[a]) for k in range(1, meer[a])] for a in range(3)]
         starts.append(dict(even, n=tuple(meer), cel=tuple(float(lengte[a] / meer[a]) for a in range(3)),
                            snedes=[(a, pos) for a in range(3) for pos in hoofd.weerszijden(h, a, rooster[a])]))
-    beter = schoon.uit_hoofd(v, driehoeken, uit, starts, bed, h, verbindt or teller, verbindt is None and teller is not None)
+    beter = uit_hoofd.zoek(v, driehoeken, uit, starts, bed, h, verbindt or teller, verbindt is None and teller is not None)
     if beter is None:
         return uit
     twee = zet(*beter)

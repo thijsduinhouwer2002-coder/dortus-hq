@@ -803,14 +803,21 @@ class Lijmt:
     geteld = 0
 
     def vlak(self, grenzen, as_, t):
-        return [(400.0, 4)] if as_ != 0 or abs(grenzen[0][t - 1] - 150.0) <= 1.0 else [(400.0, 0)] * 5
+        return self.vlakken(grenzen, as_, t, 4, 1) if as_ != 0 or abs(grenzen[0][t - 1] - 150.0) <= 1.0 else \
+            self.vlakken(grenzen, as_, t, 0, 5)
+
+    def vlakken(self, grenzen, as_, t, n, aantal=1):
+        """The same faces as verbindt.Verbindt.vlak gives: area, connectors, cells and places (in the trunk)."""
+        plek = [150.0, 30.0, 100.0]
+        plek[as_] = grenzen[as_][t - 1]
+        return [(400.0, n, None, [tuple(plek)] * n)] * aantal
 
     def prijs_vlak(self, vlakken):
-        return float(sum(1 for _opp, n in vlakken if n == 0))
+        return float(sum(1 for _opp, n, *_ in vlakken if n == 0))
 
     def aantal(self, grenzen):
         alle = [x for a in range(3) for t in range(1, len(grenzen[a]) + 1) for x in self.vlak(grenzen, a, t)]
-        return sum(n for _opp, n in alle), sum(1 for _opp, n in alle if n == 0)
+        return sum(x[1] for x in alle), sum(1 for x in alle if x[1] == 0)
 
 
 for bed_ in (bed_x, krap):
@@ -822,14 +829,17 @@ class Arm(Lijmt):
     """A cut through an arm holds no pin; a cut at the waist only does below 100 mm."""
     def vlak(self, grenzen, as_, t):
         if as_ == 0:
-            return [(400.0, 4 if abs(grenzen[0][t - 1] - 150.0) < 40.0 else 0)]
-        return [(400.0, 4 if grenzen[2][t - 1] < 100.0 else 0)]
+            return self.vlakken(grenzen, as_, t, 4 if abs(grenzen[0][t - 1] - 150.0) < 40.0 else 0)
+        return self.vlakken(grenzen, as_, t, 4 if grenzen[2][t - 1] < 100.0 else 0)
 
 
 class Nooit(Arm):
-    """No pin anywhere but through the middle, and only one joint to glue beside it."""
+    """No pin anywhere but through the middle, and every joint to glue is free: only the hard rule keeps the cut there."""
     def vlak(self, grenzen, as_, t):
-        return [(400.0, 4 if as_ == 0 and abs(grenzen[0][t - 1] - 150.0) < 40.0 else 0)]
+        return self.vlakken(grenzen, as_, t, 4 if as_ == 0 and abs(grenzen[0][t - 1] - 150.0) < 25.0 else 0)
+
+    def prijs_vlak(self, vlakken):
+        return -3.0
 
 
 laag = (176.0, 176.0, 200.0)
@@ -839,6 +849,21 @@ stap("hoofd: naast het hoofd past geen pen, dan schuift de andere snede naar een
 om = plan.maak(pop[0], laag, pop[1], om_hoofd=True, teller=Nooit())
 stap("hoofd: nooit van pennen naar helemaal geen pennen", Nooit().aantal([[c for a, c in om["snedes"] if a == x] for x in range(3)])[0] > 0,
      str(om["snedes"]))
+
+
+class Taille(Nooit):
+    """Pins at the waist always, beside the head never, and glue is free: only the rule for cuts without a pin counts."""
+    def vlak(self, grenzen, as_, t):
+        return self.vlakken(grenzen, as_, t, 4 if as_ == 2 or abs(grenzen[0][t - 1] - 150.0) < 25.0 else 0)
+
+
+om = plan.maak(pop[0], (151.0, 151.0, 200.0), pop[1], om_hoofd=True, teller=Taille())
+stap("hoofd: twee sneden zonder pen erbij is te veel, dan blijft de snede staan", any(a == 0 and c == 150.0 for a, c in om["snedes"]),
+     str(om["snedes"]))
+m = schoon.Model(*pop)
+stap("hoofd: een stuk zonder pen wordt geteld", (m.zonder([[100.0, 200.0], [], []], [(0, (100.0, 30.0, 170.0))], False),
+     m.zonder([[100.0, 200.0], [], []], [(0, (100.0, 30.0, 170.0)), (0, (200.0, 30.0, 170.0))], False)) == (1, 0),
+     str(m.zonder([[100.0, 200.0], [], []], [(0, (100.0, 30.0, 170.0))], False)))
 klein = plan.maak(pop[0], (40.0, 40.0, 40.0), pop[1], om_hoofd=True)
 stap("hoofd: groter dan het bed, dan toch een plan", bool(klein) and klein.get("stukken", 0) > 8 and klein.get("fout") is None, str(klein)[:80])
 

@@ -1,5 +1,5 @@
 """Where is the head? A cut through a face is the first thing a buyer sees, so Clean cuts stays out of it when the bed
-leaves room (schoon.py). Only the shape counts, no rig: a head is a compact lump at the top of the model, on a
+leaves room (uit_hoofd.py). Only the shape counts, no rig: a head is a compact lump at the top of the model, on a
 narrower neck, or, without a neck (a hood, a robot), right on top of shoulders that are much wider. Other things look
 like that too (a pawn, a lamp, the knob on a lid): then the cuts stay out of that knob, which does no harm, because
 plan.maak only takes a few more parts or glued joints for it. A thin shell, like a helmet, has no head: None.
@@ -10,6 +10,7 @@ from .doorsnede import samen
 
 VOXELS = 64           # along the longest side: enough for a neck, and quick
 HOOG = (0.05, 0.50)   # height of a head as a share of the model (big heads on small figures too)
+HOOG_BREED = 0.35     # at most this for a model wider than it is high: a big lump on that is a loose head, not a figure
 NEK = 0.88            # the neck is at most this share of the widest layer of the head
 SCHOUDER = 2.0        # no neck: the shoulders are at least this many times as wide as the head
 RANK = 1.9            # a head is at most this many times as long as it is wide, in any direction
@@ -51,8 +52,9 @@ def zoek(punten, driehoeken):
     a, b = np.concatenate(a), np.concatenate(b)
     midden = np.array([np.median(x), np.median(y)])
     breed = np.array([np.ptp(x), np.ptp(y)]) + 1.0
+    hoog = HOOG[1] if nz >= breed.max() else HOOG_BREED
     beste = None
-    for k in range(int(nz * (1.0 - HOOG[1])), nz - max(3, int(nz * HOOG[0]))):
+    for k in range(int(nz * (1.0 - hoog)), nz - max(3, int(nz * HOOG[0]))):
         eerste = int(np.searchsorted(z, k))  # everything from layer k up
         s = (a >= eerste) & (b >= eerste)
         lab = samen(n - eerste, a[s] - eerste, b[s] - eerste)
@@ -97,7 +99,7 @@ def raakt(hoofd, as_, pos):
 
 
 def weerszijden(hoofd, as_, posities):
-    """These cuts, with the two around the middle of the head just beside it: a start for the search in schoon.py."""
+    """These cuts, with the two around the middle of the head just beside it: a start for the search in uit_hoofd.py."""
     lo, hi = hoofd[0][as_], hoofd[1][as_]
     onder = [p for p in posities if p < (lo + hi) / 2]
     boven = [p for p in posities if p >= (lo + hi) / 2]

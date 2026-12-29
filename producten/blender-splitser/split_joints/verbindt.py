@@ -18,7 +18,7 @@ class Verbindt:
         self.geteld = 0  # cut faces tried so far
 
     def vlak(self, grenzen, as_, t):
-        """[(area in mm2, connectors)] per face on cut t (1..) of this axis."""
+        """[(area in mm2, connectors, the two cells, places of the connectors)] per face on cut t (1..) of this axis."""
         g = [[round(p, 3) for p in r] for r in grenzen]
         s = (as_, tuple(g[as_][max(0, t - 2):t + 1]), t == 1, t == len(g[as_]), *(tuple(g[a]) for a in range(3) if a != as_))
         if s not in self.bekend:
@@ -49,9 +49,9 @@ class Verbindt:
     def prijs_vlak(self, vlakken):
         """The same price for the faces of one cut (vlak)."""
         return sum(W_LEEG if n == 0 else W_ENKEL if n == 1 and opp >= 36.0 * self.opties["pen_d"] ** 2 else 0.0
-                   for opp, n in vlakken if opp >= KLEIN_MM2)
+                   for opp, n, *_ in vlakken if opp >= KLEIN_MM2)
 
     def aantal(self, grenzen):
         """(connectors on all cuts together, cut faces without any)."""
         alle = [x for a in range(3) for t in range(1, len(grenzen[a]) + 1) for x in self.vlak(grenzen, a, t)]
-        return sum(n for _opp, n in alle), sum(1 for opp, n in alle if n == 0 and opp >= KLEIN_MM2)
+        return sum(n for _opp, n, *_ in alle), sum(1 for opp, n, *_ in alle if n == 0 and opp >= KLEIN_MM2)
