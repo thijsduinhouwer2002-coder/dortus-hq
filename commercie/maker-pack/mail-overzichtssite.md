@@ -1,4 +1,4 @@
-STATUS: gekeurd (Lotte 29 dec: ja met drie zinnen, die zijn letterlijk verwerkt). Niet verstuurd, wacht op een ja van Thijs.
+STATUS: VERSTUURD 29 dec 2026 11:26 NL, in Verzonden GEZIEN (ja van Thijs 29 dec 11:23). Gekeurd door Lotte 29 dec.
 
 # Eén mail: vermelding op Creators First 3D
 
