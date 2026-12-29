@@ -194,7 +194,8 @@ class SPLIT_JOINTS_OT_plan(bpy.types.Operator):
         b = bed(scene)
         schone = scene.split_joints.schone_snedes
         schone, verbindt = self._schoon(punten, tri, scene) if schone else (False, None)
-        uit = plan.maak(punten, b, tri, schone, verbindt)
+        uit = plan.maak(punten, b, tri, schone, verbindt, om_hoofd=scene.split_joints.schone_snedes,
+                        teller=self._teller(punten, tri, scene) if scene.split_joints.schone_snedes and verbindt is None else None)
         if uit is None:
             self.report({"ERROR"}, "No plan found: the model has no points")
             return {"CANCELLED"}
@@ -227,6 +228,14 @@ class SPLIT_JOINTS_OT_plan(bpy.types.Operator):
             self.report({"INFO"}, tekst)
         return {"FINISHED"}
 
+
+    def _teller(self, punten, tri, scene):
+        """Counts joints on a hollow model or loose shells, the way splitsen.py places the pins there (als_1121)."""
+        from . import verbindt
+        from .eigenschappen import verbind_opties
+        if not len(tri):
+            return None
+        return verbindt.Verbindt(punten, tri, dict(verbind_opties(scene.split_joints), als_1121=True))
 
     def _schoon(self, punten, tri, scene):
         """(clean cuts or not, the check that the chosen connector fits on a cut). A hollow model and shapes that
