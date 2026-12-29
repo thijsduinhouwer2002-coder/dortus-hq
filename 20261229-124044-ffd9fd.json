@@ -1,0 +1,4 @@
+{
+ "goed": false,
+ "fout": "deze secrets ontbreken nog: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN"
+}
