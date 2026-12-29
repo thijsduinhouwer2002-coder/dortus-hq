@@ -11,6 +11,14 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## Versie 27: dag 9 erbij (29 december)
+
+- Dag 9 is omgebouwd naar de vorm van dag 2 tot en met 8 (`proef/open/99-dag-9.js`, zinnen in `39-zzzzzzzzzzzzzzzz-dag9-en.js`). De dag zelf blijft in `src/59-v9-*.js`, `59-smeden.js` en `48-dag-8.js`.
+- Een AI-speler speelde de dag helemaal uit. Daarna aangepast: bij Ted kun je de beugel nu ook via het gesprek ophangen, en midden in het verhaal komen er geen klusjes meer tussen de hints. Dat is alleen met vaste tests nagespeeld. Zijn oordeel over het ritme bij het aambeeld telt niet zwaar: het spel stond voor hem tussen elke toets stil. Een mens moet dat stuk nog proberen.
+- Een gemiste nacht van dag 8 kan op dag 9 nog, met de hints van die nacht.
+- Bouwen: zoals versie 26, met `dag9` erachter. Test: `node test/open9.js uit.html [dag mensen jij stil inhaal]`. Volgende dagen: het bestand moet na `99-dag-9.js` sorteren, dus bijvoorbeeld `99a-dag-10.js`.
+- De nieuwe zinnen zijn nog niet door de schrijver nagelezen.
+
 ## Versie 26: dag 8 erbij (29 december)
 
 - Dag 8 is omgebouwd naar de vorm van dag 2 tot en met 7 (`proef/open/98-dag-8.js`, zinnen in `39-zzzzzzzzzzzzzzz-dag8-en.js`). De dag zelf blijft in `src/59-v8-dag.js`, `56-*.js` en `57-wiek.js`.
