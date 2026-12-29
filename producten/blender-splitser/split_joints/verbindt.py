@@ -43,10 +43,13 @@ class Verbindt:
             for t in range(1, len(grenzen[as_]) + 1):
                 if som >= genoeg:
                     return som
-                for opp, n in self.vlak(grenzen, as_, t):
-                    if opp >= KLEIN_MM2:
-                        som += W_LEEG if n == 0 else W_ENKEL if n == 1 and opp >= 36.0 * self.opties["pen_d"] ** 2 else 0.0
+                som += self.prijs_vlak(self.vlak(grenzen, as_, t))
         return som
+
+    def prijs_vlak(self, vlakken):
+        """The same price for the faces of one cut (vlak)."""
+        return sum(W_LEEG if n == 0 else W_ENKEL if n == 1 and opp >= 36.0 * self.opties["pen_d"] ** 2 else 0.0
+                   for opp, n in vlakken if opp >= KLEIN_MM2)
 
     def aantal(self, grenzen):
         """(connectors on all cuts together, cut faces without any)."""

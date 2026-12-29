@@ -1,8 +1,8 @@
 # Click Cuts changelog
 
 ## 1.1.24
-- Better: Clean cuts now tries to keep cuts out of a figure's head. Click Cuts looks at the shape only: a compact lump on a neck or on wide shoulders, with the model standing upright. You need no rig. It may use an extra cut or two for this, for example at both shoulders, and you can get a few more parts.
-- Good to know: it does not always work. A cut can still go through the head, for example when the head is bigger than your bed or when a cut beside it would leave too many joints to glue. An arm is thinner than a chest, so a joint can get fewer pins, or none and then it needs glue. A note says which one. Look at the cuts before you print, and move one if you like.
+- Better: Clean cuts now tries to keep cuts out of a figure's head. When a cut would go through it, Click Cuts looks for another plan: it moves all the cuts together, or uses one more (for example at both shoulders), and looks for places where your pins, magnets or rods fit. It looks at the shape only: a compact lump on a neck or on wide shoulders, with the model standing upright. You need no rig. Models without a cut through the head keep the plan they had.
+- Good to know: it does not always work. A cut can still go through the head, for example when the head is bigger than your bed or when every other plan leaves too many joints to glue. An arm is thinner than a chest, so you can get fewer pins, a part more, or now and then a joint that needs glue; a note says which one. Looking for the better plan can take half a minute, longer on a big model with many parts. Look at the cuts before you print, and move one if you like.
 
 ## 1.1.23
 - New: Clean cuts. The bed often leaves room to choose where a cut goes. Split to fit now moves each cut to a narrow place with a short seam, instead of always cutting at equal distances. It prefers places where your pins, magnets or rods fit. Switch off Clean cuts in step 2 under More settings to get the equal distances back.

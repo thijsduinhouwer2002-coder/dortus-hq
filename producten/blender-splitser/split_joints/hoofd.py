@@ -94,3 +94,15 @@ def raakt(hoofd, as_, pos):
         return bool(lo + KIN * (hi - lo) < pos < hi)
     rand = RAND * (hi - lo)
     return bool(lo - rand < pos < hi + rand)
+
+
+def weerszijden(hoofd, as_, posities):
+    """These cuts, with the two around the middle of the head just beside it: a start for the search in schoon.py."""
+    lo, hi = hoofd[0][as_], hoofd[1][as_]
+    onder = [p for p in posities if p < (lo + hi) / 2]
+    boven = [p for p in posities if p >= (lo + hi) / 2]
+    rand = 2 * RAND * (hi - lo)
+    if as_ == 2 or not onder or not boven:
+        return list(posities)
+    uit = onder[:-1] + [min(onder[-1], float(lo - rand)), max(boven[0], float(hi + rand))] + boven[1:]
+    return uit if all(a < b for a, b in zip(uit, uit[1:])) else list(posities)
