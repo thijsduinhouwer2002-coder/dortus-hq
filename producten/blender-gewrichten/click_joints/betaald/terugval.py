@@ -19,10 +19,12 @@ from .. import een_lid
 # 2: ook de tweede snede (dan haalt de toets echt één vlak uit deel A, zodat de operator zelf netjes weigert).
 FORCEER_OPEN = 0
 
-# 1.2.34: Exact met Self Intersection op een zwaar figuur vraagt binnen seconden meer dan 10 GB en dan valt Blender om
+# 1.2.35: Exact met Self Intersection op een zwaar figuur vraagt binnen seconden meer dan 10 GB en dan valt Blender om
 # (Dark Astronaut op 300 mm: omhulsel van 128.000 vlakken, figuur van 113.000; ook in 1.2.33). Boven deze grens snijdt
 # Manifold het omhulsel (1 s, 0,8 GB) en gaat Exact zonder Self Intersection over het figuur. Alleen waar Manifold er is:
 # in 4.2 maakt een_lid._voxel het omhulsel zelf al kleiner.
+# Samen met de rem van 1.2.34 (zwaar.py): die stopt een snede die niet in het geheugen past en plaatst dan niets. Deze
+# grens komt eerder en laat de snede doorgaan op een lichtere manier. Wat dan nog te zwaar is, houdt zwaar.py tegen.
 MAX_VLAKKEN_ZELF_SNIJDEND = 40_000
 
 _oud = [None]
