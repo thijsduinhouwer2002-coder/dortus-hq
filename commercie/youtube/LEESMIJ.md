@@ -25,7 +25,7 @@ python3 commercie/youtube/yt.py beschrijvingen                     # tekst en we
 - Tijd of titel achteraf wijzigen, of verwijderen, kan niet via de koppeling (bewust weinig rechten). Dat gaat in YouTube Studio.
 
 ## Afspraken
-- Getest op 29 dec 2026 met het echte kanaal: proef, prive uploaden, status, miniatuur en cijfers. Gepland plaatsen is alleen met een nagemaakte Google getest: kijk bij de eerste echte video met `lijst` of de tijd klopt, en daarna of hij echt online kwam.
+- Getest op 29 dec 2026 met het echte kanaal: proef, prive uploaden, status, miniatuur, cijfers en gepland plaatsen (Click Grip-short, kwam op de seconde af om 16:40 online).
 - Een video gaat via een route: deze koppeling, Buffer of Metricool. Nooit twee. Draai `lijst` voor je iets inplant en kijk ook in Buffer en Metricool.
 - Het dashboard ziet deze video's niet vanzelf in "Gepland". Zet op het kaartje `videos/<id>`: `stand: "gepland"`, `dag` en `yt`.
 
