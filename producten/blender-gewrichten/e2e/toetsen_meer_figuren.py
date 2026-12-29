@@ -395,6 +395,7 @@ def main():
     # 10. eerlijk aantal graden: een been van 60 lang draait om (0, 0, 0) naar -Y, een muur op y = -40 houdt het tegen
     import json
     heel = importlib.import_module(P + "heel_bereik")
+    fig = importlib.import_module(P + "figuur")
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)
 
