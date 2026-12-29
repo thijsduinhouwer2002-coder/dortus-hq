@@ -1,18 +1,21 @@
-name: Dashboard (elk half uur)
+name: Dashboard (paar keer per dag)
 
 # Hoofdchat, 9 nov 2026. Bouwt het Dortus-dashboard uit de repo en een paar openbare adressen,
 # zonder Claude. Uitvoer gaat naar de tak `dashboard` (GitHub Pages) en is ook te lezen als
 # https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/dashboard/data.json
 on:
   schedule:
-    - cron: "7,37 * * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
-  # Roestronde R7 (19 nov): GitHub liet het schema hier ±elke 8 uur draaien in plaats van elk half uur, daarom ook
-  # bij elke push naar main. De job klok (organisatie/controle/klok.py) laat hem hooguit elk half uur bouwen, en
-  # altijd als de push dashboard/ of deze workflow raakt (het oude paths-filter) of bij een handmatige start.
+  # 24 dec 2026: niet meer bij elke push. Alleen bij een push die deze bestanden raakt, volgens schema of met de hand.
+  # GitHub laat veel geplande runs vallen (23 dec: 5 van de 48), dus het dashboard kan een paar uur oud zijn.
   # 19 nov: ook organisatie/projecten.json (de ronde werkt die elk uur bij; dan meteen een nieuw dashboard).
   push:
     branches: [main]
+    paths:
+      - "dashboard/**"
+      - ".github/workflows/dashboard.yml"
+      - "organisatie/projecten.json"
 
 permissions:
   contents: write

@@ -1,5 +1,7 @@
 # Vaste ronde hoofdchat (elke wekker, lees dit ELKE ronde eerst)
 
+> **Vervallen sinds 28 dec 2026. Hieronder is geschiedenis, geen opdracht. Wat nu geldt staat in [CLAUDE.md](../../CLAUDE.md). Er zijn geen rondes op de HP meer.**
+
 > **Nieuw sinds za 26 dec 2026: jij doet alleen nog mail en contact.** Thijs vroeg om 16:23 NL het project Dortus de leiding te nemen: "ja kan jij de leiding nemen over dortus? want dit gaat zo niet goed". De hele verdeling staat in CLAUDE.md onder **Wie doet wat**. Dit blok gaat voor alles hieronder.
 > - **Doen:** stap 1 (zonder het blok TEAM-DORTUS), stap 3 (inbox en BOOTH-berichten), mails uit stap 4, stap 8 en 9.
 > - **Ook doen:** alles wat bij jou al met datum in een wekker staat, zoals de kerstkorting weghalen op 27 dec. Dortus doet dat niet nog eens.

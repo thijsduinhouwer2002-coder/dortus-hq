@@ -61,3 +61,102 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 27 dec 2026 01:22 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 3 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23, 5.2.3, 5.3.0). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 28 dec 2026 ±11:26 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 538db11..9d03dc3: `platformen/blender/keuring/2026-12-28-auto-blender-gewrichten-9d03dc3.md`. Moet en kan: **Moet:** geen. **Kan, en eerst doen voor uitbrengen:** - Een groene e2e-run op 4.2, 5.2 en 5.3 met de nieuwe VRoid-ronde (A1). - Nog eens alle bestaande riggeluiden draaien (MakeHuman, Mixamo, Rigify) om te bevestigen dat een goede rig ongewijzigd blijft (A3). - Zet GEZIEN of GOK en de uitslag na de reparatie in de nieuwe regel van `architectuur.md` (B2). - Splits `rig.py` en `architectuur.md` op (B3). - Bekijk of de wrapper `RechteRig` overal waar een echt object nodig is, vervangen wordt door `echte_arm` (A4). Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 28 dec 2026 11:50 NL, van de week-test (automatisch): Click Joints tegen de volgende versies
+Run: https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/52266612871
+- ROOD: Click Joints / e2e (5.4.0-alpha), stap: Test zonder scherm (gewricht, speling, passing, gesloten, STL). Ter vergelijking, laatste push-run op main van blender-gewrichten-e2e.yml: success (run 52019468246, commit 08619536).
+- BEELD: 1 plaatje(s) sterk veranderd sinds de vorige geslaagde week-test (artefact beeldverschil-blender-gewrichten-5.2.6-stable, rood is anders; geen rode test, kijk of het zo bedoeld is):
+  3-kijkrichting-x.png: 1487 px (0.072%), x 509 tot 1383, y 657 tot 813
+- BEELD: 26 plaatje(s) sterk veranderd sinds de vorige geslaagde week-test (artefact beeldverschil-blender-gewrichten-5.3.0, rood is anders; geen rode test, kijk of het zo bedoeld is):
+  1-paneel-x.png: 42068 px (2.029%), x 1301 tot 1536, y 429 tot 808
+  10-winkel-paneel-x.png: 88183 px (4.253%), x 1636 tot 1889, y 348 tot 1008
+  15-figuur-paneel.png: 71292 px (27.188%), x 22 tot 247, y 348 tot 897
+  15-figuur-x.png: 72726 px (3.507%), x 814 tot 1531, y 429 tot 978
+  16-figuur-rig-paneel.png: 72669 px (27.713%), x 17 tot 252, y 348 tot 896
+  16-figuur-rig-x.png: 93101 px (4.490%), x 568 tot 1882, y 183 tot 977
+  16a-rig-boven-paneel.png: 44363 px (16.918%), x 22 tot 247, y 576 tot 897
+  16a-rig-boven-x.png: 44363 px (2.139%), x 1306 tot 1531, y 657 tot 978
+- BEELD: 26 plaatje(s) sterk veranderd sinds de vorige geslaagde week-test (artefact beeldverschil-blender-gewrichten-5.3.1-stable, rood is anders; geen rode test, kijk of het zo bedoeld is):
+  1-paneel-x.png: 42068 px (2.029%), x 1301 tot 1536, y 429 tot 808
+  10-winkel-paneel-x.png: 88183 px (4.253%), x 1636 tot 1889, y 348 tot 1008
+  15-figuur-paneel.png: 71292 px (27.188%), x 22 tot 247, y 348 tot 897
+  15-figuur-x.png: 72725 px (3.507%), x 814 tot 1531, y 429 tot 978
+  16-figuur-rig-paneel.png: 72669 px (27.713%), x 17 tot 252, y 348 tot 896
+  16-figuur-rig-x.png: 93101 px (4.490%), x 568 tot 1882, y 183 tot 977
+  16a-rig-boven-paneel.png: 44363 px (16.918%), x 22 tot 247, y 576 tot 897
+  16a-rig-boven-x.png: 44363 px (2.139%), x 1306 tot 1531, y 657 tot 978
+- BEELD: 26 plaatje(s) sterk veranderd sinds de vorige geslaagde week-test (artefact beeldverschil-blender-gewrichten-5.4.0-alpha, rood is anders; geen rode test, kijk of het zo bedoeld is):
+  1-paneel-x.png: 42070 px (2.029%), x 1301 tot 1536, y 429 tot 808
+  10-winkel-paneel-x.png: 88181 px (4.253%), x 1636 tot 1889, y 348 tot 1008
+  15-figuur-paneel.png: 71284 px (27.185%), x 22 tot 247, y 348 tot 897
+  15-figuur-x.png: 72718 px (3.507%), x 814 tot 1531, y 429 tot 978
+  16-figuur-rig-paneel.png: 72662 px (27.711%), x 17 tot 252, y 348 tot 896
+  16-figuur-rig-x.png: 93095 px (4.490%), x 568 tot 1882, y 183 tot 977
+  16a-rig-boven-paneel.png: 44357 px (16.916%), x 22 tot 247, y 576 tot 897
+  16a-rig-boven-x.png: 44357 px (2.139%), x 1306 tot 1531, y 657 tot 978
+Geteste versies: Blender: 5.2.6-stable, 5.3.0, 5.3.1-stable, 5.4.0-alpha (vast bij een push: 4.2.23, 5.2.3, 5.3.0). JetBrains: IIU: nieuwste EAP van een grote versie 263.7307.44 is 66 dagen oud (licentie verlopen), overgeslagen; nieuwste EAP is 2026.3.2 build 263.9005.22; CL: nieuwste EAP van een grote versie 263.7307.35 is 66 dagen oud (licentie verlopen), overgeslagen; nieuwste EAP is 2026.3 build 263.7307.35; Plugin Verifier ook tegen IU:2026.3.2,CL:2026.3.2.1,IU/263.9005.22. Obsidian: nieuwste app met de oudste en de nieuwste installer.
+Rood in de week-test blokkeert niets. Kijk of het aan de nieuwe versie ligt (dan aanpassen voor die uitkomt) of aan de test.
+
+## 28 dec 2026 ±12:40 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 9d03dc3..f226dff: `platformen/blender/keuring/2026-12-28-auto-blender-gewrichten-f226dff.md`. Moet en kan: **Moet:** geen. **Kan:** 1. Zet de uitslag van de CI-run (4.2.23, 5.2.3, 5.3.0) bij de commit of in `architectuur.md`, met GEZIEN. Nu is werking alleen een vermoeden. 2. Maak de toets op 4.2 strenger of log daar het aantal geplaatste knieën, zodat de controle niet stil wegvalt. 3. Voeg een toets toe voor de schouder bij korte botten (`cj_recht` in `driekwart`). 4. Controleer dat de vierde ronde in `toetsen_reis_vroid.py` nog 9 van 9 gewrichten geeft na de aanpassing in `draaien`. 5. Splits `rig.py` op zodra het kan. 6. Geef uitbrengen van Pro 1.2.33 een eigen akkoord van Daan. Het laatste akko Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 28 dec 2026 ±12:50 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van f226dff..81ca769: `platformen/blender/keuring/2026-12-28-auto-blender-gewrichten-81ca769.md`. Moet en kan: **Moet:** geen. **Kan:** 1. Voeg een check toe in de toets: afstand kogel tot elleboog, of Good fit bij de schouders (A5). 2. Laat een groene run in 4.2.23, 5.2.x en 5.3.0 zien voor uitbrengen, met run-id in `architectuur.md` (A3). 3. Draai de toets ook met het echte VRM Add-on-bestand, niet alleen met verlengde botten (A4). 4. Label de getallen met GEZIEN, DERDEN of GOK (B4). 5. Splits `rig.py` op, bij een volgende grote wijziging (B3). Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 28 dec 2026 ±13:26 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 81ca769..59673fc: `platformen/blender/keuring/2026-12-28-auto-blender-gewrichten-59673fc.md`. Moet en kan: **Moet:** geen. **Kan:** - Voeg een toets toe voor het geval "extra schouderplekken falen, de oude melding en Auto-maat blijven gelden". Zo wordt de terugzetlogica (`voor_extra`, `d_gewoon`) niet alleen indirect gedekt. - Controleer of `sla_tot` over `extra_vanaf` kan springen (zie A5). Zo ja, zet `voor_extra` dan ook in dat pad. - Zorg dat de e2e-run groen is in 4.2.23, 5.2.3 en 5.3.0 voordat 1.2.33 wordt uitgebracht. De uitslag zit niet in deze tekst. - Controleer dat versie, `CHANGELOG.md` en `architectuur.md` bij 1.2.33 kloppen (zie B4). - Het akkoord van Daan in `ontwerp.md` loopt in de z Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 28 dec 2026 ±15:34 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 59673fc..1a46391: `platformen/blender/keuring/2026-12-28-auto-blender-gewrichten-1a46391.md`. Moet en kan: **Moet:** geen. **Kan:** - K1: draai een CI-run en rij 4 van de slotkeuring opnieuw op een zip van 1a463914b, voor je uitbrengt. De slotkeuring vroeg dat zelf al. - K2: zoek na of `d_gewoon` verderop in de lus of de functie wordt gelezen en of `None` daar goed gaat (A3). - K3: de nog open punten uit de keuringen (AvatarSample_F, 4.2.23 en 5.2.3 met de laatste zip, een echte print) blijven nodig voor de uitgave. Voor uitbrengen is verder het ja van Daan in ontwerp.md nodig. - K4: houd `e2e/_kort.py` (los in de werkmap, uit de nakeuring) buiten de commit. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 28 dec 2026 ±16:04 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van a6403dc..9f0942d: `platformen/blender/keuring/2026-12-28-auto-blender-gewrichten-9f0942d.md`. Moet en kan: **Moet:** geen. **Kan:** - Check of `RIG[0]` echt in `rig.py` wordt gezet (A3). - Schrap of onderbouw de changelogregel "keeps more of figures built from separate or flipped pieces", want `SCHIL_VOXELS = 0.0` maakt die fix voor de gratis build waarschijnlijk dood (B5). - Voeg een tijdslimiet of toets toe voor de derde snede met Self Intersection op een zwaar figuur (A2). - Splits `gewricht.py` en `gesloten.py` (B1) en controleer de regeleinden van `verlies.py` (B2). - Voeg een regel van Daan voor 1.2.32 toe aan ontwerp.md (A7) en noteer in de keuring wie keurde (B7). - Noem de nieuwe eigen STL Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 28 dec 2026 ±23:17 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 5875aa3..d861262: `platformen/blender/keuring/2026-12-28-auto-blender-gewrichten-d861262.md`. Moet en kan: **Moet:** geen. **Kan:** - Voor uitbrengen: een groene e2e-run in 4.2.23, 5.2.3 en 5.3.0 zien. Daarin moeten Dark Astronaut en AvatarSample_A zonder crash en met schouders door. - Controleer of `bot_staart` bestaat en in dezelfde ruimte rekent als `m`. - Voeg een kleine test toe voor de schouderfix: een figuur waarbij de kop 0,3 mm buiten het lijf valt. - Zet GEZIEN, DERDEN of GOK met runnummer bij de 10 GB en 0,8 GB. Zet de schouderfix en de versie (1.2.34 of na 1.2.33) gelijk in architectuur.md en de commentaar. - Ruim in de test de aangemaakte objecten op en herstel `STAND` ook bij een fout Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 29 dec 2026 ±00:47 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van d861262..22e5838: `platformen/blender/keuring/2026-12-29-auto-blender-gewrichten-22e5838.md`. Moet en kan: **Moet:** geen. **Kan:** - Zet het run-id van de groene e2e (4.2, 5.2, 5.3) bij de commit of in `ontwerp.md`. Nu is niet te zien dat de tests draaien en slagen (vermoeden). - Toets de extra spleet van de tweede ronde ook in 4.2. - `heel_bereik.meet` bouwt per hoekstap een nieuwe BVH (tot ±60 per scharnier). Meet de tijd op een zwaar figuur en zet hem bij het cijfer. - Zet GEZIEN of GOK bij de nieuwe cijfers in `architectuur.md`. - Splits `rig.py` op (ver boven de ±400 regels). - Test 8 zet `voxel_mm = 1.0` en zet die niet terug. Zet de oude waarde terug. - Heeft de koper een bronmesh zelf onzi Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 29 dec 2026 ±00:58 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 22e5838..3062999: `platformen/blender/keuring/2026-12-29-auto-blender-gewrichten-3062999.md`. Moet en kan: **Moet:** geen. **Kan:** - Draai de run `toetsen_meer_figuren.py` en meld de uitslag. Dat is de enige echte bevestiging van punt 3 en 7. Zonder groene run niet uitbrengen. - Controleer op AvatarSample_D dat de heup nu een bereik boven 0° haalt (punt 2). - Neem het onderste dijstuk of bovenste scheenstuk van een lid dat in twee stukken is gesneden mee in `_mee`, of toets dat (punt 4). - Voeg een testgeval toe voor bovenarm en onderarm (punt 6). - Leg de keuze van 10° vast in `ontwerp.md` of `architectuur.md` en werk `architectuur.md` bij als het meetgedrag daar staat (punt 5 en B3). - Hou `toet Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 29 dec 2026 ±01:35 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 3062999..b0b365e: `platformen/blender/keuring/2026-12-29-auto-blender-gewrichten-b0b365e.md`. Moet en kan: **Moet:** geen. **Kan:** 1. Laat de fouttoets eisen dat de nagespeelde fout echt optrad. Zorg ook dat de fout valt ná het aanmaken van objecten, zodat het opruimen bewezen wordt (A6). 2. Laat een toets de waarde van de schuif of boog lezen, niet alleen de eigenschappen (A3). 3. Controleer dat `figuur.zet_graden` goed omgaat met niet-meshes die `cj_figuur` dragen (A4). 4. Zet `alles_terug` en de nieuwe leesplek in `architectuur.md` als dat er nog niet in staat (B3). 5. Knip `rig.py` bij gelegenheid op, want het is ver boven ±400 regels (B2). 6. Bewaar de e2e-run van de volgende uitgave zodat te Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 29 dec 2026 ±01:41 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van b0b365e..d2f2486: `platformen/blender/keuring/2026-12-29-auto-blender-gewrichten-d2f2486.md`. Moet en kan: **Moet:** geen. **Kan:** 1. Laat de e2e in 4.2.23, 5.2.x en 5.3.0 draaien en noteer het runnummer. Dat bevestigt Deel A 1 en 2 en Deel B 3. 2. Voeg in de 4.2-tak van de test een check toe op het verwachte gedrag voor de schouders. 3. Zet een label (GEZIEN of DERDEN) bij de 14,9 GB, en leg uit waarom het getal afwijkt van de 14,7 GB uit de oude opmerking. 4. Meld de gebruiker in 4.2 duidelijk dat de schouders zijn overgeslagen, of zet het in de FAQ. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 29 dec 2026 ±01:57 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van d2f2486..cf98861: `platformen/blender/keuring/2026-12-29-auto-blender-gewrichten-cf98861.md`. Moet en kan: Moet: - Geen. Kan: - Vang in `alles_terug` een ReferenceError op voor `actief`, of controleer of het object nog bestaat (A4). - Splits `rig.py`, dat ver boven de ±400 regels zit (B2). - Zet een regel in `architectuur.md` en de Pro-changelog (B3, C1). - Controleer in het log van de e2e-run dat de nieuwe check "de N eerdere delen van de koper bestaan nog" echt draait en slaagt in alle drie de Blender-versies (A6). Dit oordeel berust op het lezen van de diff. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 29 dec 2026 ±04:15 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van cf98861..0bdb019: `platformen/blender/keuring/2026-12-29-auto-blender-gewrichten-0bdb019.md`. Moet en kan: **Moet:** geen. **Kan:** - Deel A 4: bij `zet_raakt` alleen een `raakt` zetten als het lager is dan het eigen bereik, of dit in de test vastleggen. - Deel A 5: oude `raakt` wissen als `bijwerken` opnieuw draait en niets meer raakt. Test erbij. - Deel A 6: de groene e2e-run noemen of linken voor het uitbrengen. - Deel B 2: architectuur.md nalopen op oude zinnen over zakkende lijst, bogen en schuif. - Deel B 5: bij de 98° of een eigen meting GEZIEN of GOK zetten. - Deel C 1 en 2: het deel noemen en "in this pose" op de panelregel. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 29 dec 2026 ±06:53 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 0bdb019..43eef1e: `platformen/blender/keuring/2026-12-29-auto-blender-gewrichten-43eef1e.md`. Moet en kan: **Moet:** geen. **Kan:** - Laat de volgende e2e-run (`toetsen_meer_figuren.py`, blok 10) groen zijn in alle drie de Blender-versies voor je op deze commit bouwt. Dat is het enige bewijs dat de import het gat echt dicht. - Kijk of het bestand boven de 400 regels is gekomen. Zo ja, splits blok 10 later af in een eigen toetsbestand. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 29 dec 2026 ±09:31 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 198e61e..372553a: `platformen/blender/keuring/2026-12-29-auto-blender-gewrichten-372553a.md`. Moet en kan: **Moet:** geen. **Kan:** - Controleer de zip voor het live zetten: versie 0.1.15 in het manifest, geen betaalde modules (`toets_zips` groen) en een groene e2e-run op deze zip. - Zet het akkoord van Daan voor 0.1.15 in `ontwerp.md`, als het er nog niet staat. Dit is een vermoeden uit het zichtbare deel. - Laat Daan en Iris het paneel "First steps: two knees" op een schermafbeelding keuren. Deze keuring ziet alleen tekst. - Zorg dat `architectuur.md` het nieuwe paneel en de fix voor Exploded view en Bend noemt. - Voeg in de eerste-stappenlijst één regel toe over het gebruik van een eigen figuur. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 29 dec 2026 ±10:37 NL, van de automatische keurder: blender-gewrichten akkoord nee
+Keuring van bd9bc8d..e50024f: `platformen/blender/keuring/2026-12-29-auto-blender-gewrichten-e50024f.md`. Moet en kan: **Moet** 1. De zip kan niet gekeurd worden. Noem de groene e2e-run (4.2, 5.2 en 5.3) en de sha256 van precies dit bestand. Laat `toets_zips` groen zijn, met het manifest op 0.1.15. Zonder dat mag de zip niet naar extensions.blender.org. 2. Er is geen akkoord voor 0.1.15. Daan moet het nieuwe paneelstuk "First steps" op een echt scherm bekijken en "Akkoord: ja" zetten in `ontwerp.md`, en een keurder moet de uiteindelijke zip nakijken vóór live zetten. **Kan** 1. Werk `architectuur.md` bij met het nieuwe paneelstuk en de tips. 2. Haal het kopje "Changed" weg of vul het met iets echts. 3. Kort he Los elk moet-punt op en push opnieuw; de keurder kijkt dan weer. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.

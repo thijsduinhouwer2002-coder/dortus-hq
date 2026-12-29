@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-27 15:36 NL, https://booth.pm/ja/items/9296907
+# GEZIEN met curl 2026-12-28 18:45 NL, https://booth.pm/ja/items/9296907
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: VRoid・VRMアバターをフィギュア化｜3Dプリントで作る可動フィギュア【Blenderアドオン】Click Joints Pro - Dortus - BOOTH
@@ -94,6 +94,14 @@ A. Studio（Gumroad）をお選びください。Pro をお持ちの方は、注
 Dortus
 FANBOX開設中
 3Dツール・システム
+Blenderアドオン Click Flex｜硬い体にやわらかいしっぽ。TPUと硬いフィラメントを組み合わせる3Dプリント用
+Dortus
+¥ 900
+3Dツール・システム
+Blenderアドオン Click Grip｜クリックした場所を手がつかむ、足が乗る（VRoid・Mixamo・Rigify）
+Dortus
+¥ 1,500
+3Dツール・システム
 【無料】Blenderアドオン Click Together｜2人の手がちゃんと触れるペアポーズを作成（VRoid・Mixamo）
 Dortus
 ¥ 0
@@ -113,6 +121,7 @@ Dortus
 【無料】Click Joints｜可動フィギュアの3Dプリント用ボールジョイント【Blenderアドオン】
 Dortus
 ¥ 0
+もっと見る
 BOOTHで「売りたい」
 作品を出品しよう BOOTH Apps(拡張機能) 匿名配送について 発送代行・倉庫サービス イベント会場直接搬出サービス 梱包発送ガイド 委託販売とは 二次創作の著作権に関する取り組み
 BOOTHで「買いたい」

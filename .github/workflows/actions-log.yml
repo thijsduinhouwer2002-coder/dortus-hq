@@ -6,18 +6,16 @@ name: Actions-log (log van mislukte runs in de repo)
 # niet tegen"; deze logs waren 1 op de 7 commits op main). actions.py --log leest ze daar. Lezen: python3 organisatie/controle/actions.py <run> --log. Uitleg: skill actions.
 # Draait na elke workflow, maar doet alleen iets bij een mislukte run (anders "overgeslagen", kost niets).
 # workflow_run gaat NIET af voor runs die met de workflow-sleutel zijn gestart (zoals runs uit een
-# opdrachtbestand), daarom veegt hij ook: mislukte runs van 24 uur zonder logbestand. Vegen gebeurt bij elke
-# push naar main en volgens schema; het schema alleen is niet genoeg, want GitHub laat geplande runs in deze
-# repo vaak vallen (GEZIEN 19 nov: "Dashboard (elk half uur)" draaide uren niet, veegronde nog nooit).
+# opdrachtbestand), daarom veegt hij ook: mislukte runs van 24 uur zonder logbestand. Vegen gebeurt sinds
+# 24 dec 2026 alleen nog volgens schema, niet meer bij elke push. GitHub laat geplande runs vaak vallen, dus zo'n
+# log kan uren op zich laten wachten. Niet wachten: start deze workflow met de hand of met een opdrachtbestand.
 
 on:
   workflow_run:
     workflows: ["**", "!Actions-log*"]
     types: [completed]
-  push:
-    branches: [main]
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    - cron: "22 * * * *"
   workflow_dispatch:   # ook via een opdrachtbestand, als je niet op de veegronde wilt wachten
     inputs:
       run:
