@@ -46,6 +46,9 @@ D.DAG4_EN = {
   praat: { bol: ['I put salt in the cookies yesterday.', 'Mind the flour. It gets everywhere.'] }, // als er niets nieuws meer is
   nogl: 'There\'s still a light on in the bakery. I\'d like to know why first.', // bij het bed, als je er nog niet was
   noglweet: `There's still a light on in the bakery. Maybe I can let ${BO} sleep for once.`, // hetzelfde, maar Bun vertelde het je al
+  // wat je overdag uitzocht heb je 's avonds nodig
+  weinig: `If ${BO} wakes up and finds me in his bakery tonight, what do I say? I should find out more first.`, nietin: `If ${BO} wakes up and finds me in there, what do I say? I don't know enough yet.`,
+  terug: { knop: 'Go back to this afternoon, and look around.', slaap: 'Go to sleep.', vraag: `I still don't know why ${BO} is so tired.`, dag: 'It\'s still light out. I should look around some more.' },
   avond: 'There\'s still a light on in the bakery.', om: `As long as all they see is a mitt, I'm ${BO}.`, hand: 'You wrote down what that hand said.',
   slot: { klaar: `You know why ${BO} can't stay awake.`, open: `You still don't know why ${BO} is so tired.` }
 };

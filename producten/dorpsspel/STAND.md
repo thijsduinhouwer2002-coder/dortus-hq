@@ -11,6 +11,13 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## Versie 22: wat je overdag hoort heb je 's avonds nodig (29 december)
+Bestand: blame-the-slime-dag-1-tot-5-v22.html (zelfde build als v21). Aanleiding: een echte speler merkte dat je dag 5 oplost zonder met iemand te praten, en dat de hint bleef zeggen dat je iemand iets vergat te vragen. Dag 4 had hetzelfde.
+- Dag 5: zonder Hank te vertellen wat je telde ga je 's nachts zijn pakhuis niet in. Halverwege het volgen gaat de lamp uit, en dan heb je een reden nodig om te weten wie het is (`V.wieisdat5` in `94-dag-5.js`). Dag 4: zonder tijd en twee papieren zakken sluipt Gloop niet bij Bun naar binnen (`92-dag-4.js`).
+- Niemand loopt vast: bij te weinig aanwijzingen kun je terug naar de middag (`V.terug`), met alles wat je al weet.
+- Hints: is het raadsel rond, dan eerst het bankje, en niemand meer om iets te vragen. Op dag 4 en 5 staan er geen losse mensen meer tussen.
+- Een AI-speler die zo min mogelijk praatte kwam er niet meer omheen, maar gaf het volgen op en zag het einde dus niet. Daarna wijst de pijl na een hint naar het lampje, en zegt Gloop elke keer waarom hij opnieuw moet. Dat laatste is alleen met scripts getest.
+
 ## Versie 21: dag 5 erbij (29 december)
 Bestand: blame-the-slime-dag-1-tot-5-v21.html (build: proef hoed vrijer open dag2 dag3 dag4 dag5). Verder dan dag 5 wordt nog niet gebouwd.
 - Dag 5 heeft dezelfde vorm als dag 2 tot en met 4 (`94-dag-5.js`, `39-zzzzzzzzzzz-dag5-en.js`). Proeven: `test/open5.js`. Dag 4 gaat nu door naar de ochtend van dag 5, daarom is `test/dag4.js` bijgewerkt.
