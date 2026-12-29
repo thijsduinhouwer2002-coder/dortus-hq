@@ -1,4 +1,4 @@
-STATUS: nog NIET geplaatst. Wacht op groen van run 52316351602 en op een getypt ja van Thijs.
+STATUS: LIVE 29 dec op Gumroad, Superhive, itch en BOOTH (ja Thijs getypt 10:08 NL). BlendKit: geüpload 10:52, wacht op hun controle; de tekst daar zegt nog Version 1.2.31, mee te nemen met de bundelversie eind januari. e2e groen op 1a463914 (run 52316351602).
 
 # Plakkaart Click Joints Pro 1.2.33 (VRoid, ma 28 dec 2026)
 Prijzen en andere teksten niet aanraken. Alleen Pro. De gratis versie gaat hier niet mee.
