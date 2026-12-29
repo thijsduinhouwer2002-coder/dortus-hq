@@ -1,0 +1,613 @@
+# gemaakt: 2026-12-29T01:28:29Z
+# workflow: Blender gewrichten e2e (Click Joints, echte Blender) (.github/workflows/blender-gewrichten-e2e.yml)
+# run: 52412687040 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/52412687040
+# commit: 30629995 tak claude/project-thread-9505l8-1234 gestart door workflow_dispatch
+# mislukte stappen: e2e (4.2.23): Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur); e2e (5.2.3): Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur); e2e (5.3.0): Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (4.2.23) / Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur) (laatste 200 van 511 regels) =====
+[cj-rig] OK   linkeronderbeen alleen links (max x -2.00)
+[cj-rig] OK   rechteronderbeen alleen rechts (min x 2.00)
+[cj-rig] delen na de eerste keer: ['pop body', 'pop left shin', 'pop left thigh', 'pop right shin', 'pop right thigh']
+[cj-rig] OK   nette namen na de eerste keer: ['pop body', 'pop left shin', 'pop left thigh', 'pop right shin', 'pop right thigh']
+[cj-rig] OK   linkeronderbeen heet 'pop left shin' (pop left shin)
+[cj-rig] OK   romp heet 'pop body'
+Warning: No rig found: this mesh has no Armature modifier or armature parent.
+[cj-rig] tweede keer Figure from rig op pop left shin: {'CANCELLED'}
+[cj-rig] delen na de tweede keer: ['pop body', 'pop left shin', 'pop left thigh', 'pop right shin', 'pop right thigh']
+[cj-rig] OK   nette namen na de tweede keer: ['pop body', 'pop left shin', 'pop left thigh', 'pop right shin', 'pop right thigh']
+[cj-rig] samenvatting: 4 joints · 1 rig · 1 mirror · 2 preset; overgeslagen: 
+[cj-rig] OK   samenvatting '4 joints · 1 rig · 1 mirror · 2 preset'
+Warning: No joints placed. The whole mesh is only 9.2 mm: if it should be bigger, set Unit Scale in Scene properties > Units (0.1 makes a 1.65 m figure 165 mm). Skipped: Left knee (Too thin here for a hinge. Try a thicker spot); Right knee (Too thin here for a hinge. Try a thicker spot); Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand)
+[cj-rig] OK   9 mm: het model is nog gekozen (<bpy_struct, Object("pop") at 0x7ff89570ea08>)
+[cj-rig] figuur van 9 mm: {'CANCELLED'}; melding 'No joints placed. The whole mesh is only 9.2 mm: if it should be bigger, set Unit Scale in Scene properties > Units (0.1 makes a 1.65 m figure 165 mm)'
+[cj-rig] OK   9 mm: melding noemt de maat (No joints placed. The whole mesh is only 9.2 mm: if it should be bigger, set Unit Scale in Scene properties > Units (0.1 makes a 1.65 m figure 165 mm))
+[cj-rig] OK   gewone maat: melding ongewijzigd
+[cj-rig] OK   drie losse stukken in het model, snede schoon: geen los stuk
+[cj-rig] OK   drie losse stukken in het model, snede maakt er een bij: los stuk
+[cj-rig] OK   model uit een stuk, deel A uit drie: los stuk
+[cj-rig] OK   kruimel van het model weg, brok van 64 mm3 los: los stuk
+[cj-rig] OK   niets weg: ver_weg zegt nee
+[cj-rig] OK   2 mm van de buitenmaat weg: ver_weg zegt ja
+[cj-rig] OK   2 mm weg bij het gewricht zelf: ver_weg zegt nee
+[cj-rig] KLAAR 0 FOUT
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-mpfb] Blender 4.2.23 LTS
+[cj-mpfb] gewrichten in de rig: [('upperleg01.L', 'HIP', 'Left hip'), ('lowerleg01.L', 'KNEE', 'Left knee'), ('upperleg01.R', 'HIP', 'Right hip'), ('lowerleg01.R', 'KNEE', 'Right knee')]
+[cj-mpfb] OK   vier gewrichten op de 01-botten, 02 telt niet
+[cj-mpfb] OK   IK-grens op lowerleg01.L gelezen
+Warning: 2 joints · 2 rig. Skipped: Left hip (no room on this 14 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range); Right hip (no room on this 14 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)
+[cj-mpfb] OK   Figure from rig ({'FINISHED'})
+[cj-mpfb] regel: Left knee · Hinge · 0–150° · from rig
+[cj-mpfb] regel: Right knee · Hinge · 0–120° · from rig
+[cj-mpfb] OK   Left knee uit de rig, 150: {'nr': 1, 'naam': 'Left knee', 'preset': 'KNEE', 'soort': 'HINGE', 'graden': 150.0, 'herkomst': 'from rig', 'punt': [-8.969, 0.137, 30.071]}
+[cj-mpfb] OK   Right knee uit de rig, 120: {'nr': 2, 'naam': 'Right knee', 'preset': 'KNEE', 'soort': 'HINGE', 'graden': 120.0, 'herkomst': 'from rig', 'punt': [9.031, 0.137, 30.071]} (Left hip (no room on this 14 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range); Right hip (no room on this 14 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range))
+[cj-mpfb] OK   alle 3 delen gesloten
+[cj-mpfb] samenvatting: 2 joints · 2 rig; overgeslagen: Left hip (no room on this 14 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range); Right hip (no room on this 14 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)
+[cj-mpfb] OK   samenvatting noemt de rig: '2 joints · 2 rig'
+[cj-mpfb] KLAAR 0 FOUT
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-delen] Blender 4.2.23 LTS
+[cj-delen] mee ['pop', 'haar', 'broek'], buiten [('lijn', 'no faces')]
+[cj-delen] OK   lichaam eerst, dan haar en broek; het losse blok zonder rig telt niet
+[cj-delen] OK   mesh zonder vlakken bij left out met reden: [('lijn', 'no faces')]
+[cj-delen] OK   pop + 2 parts, 1 left out (lijn: no faces)
+Info: Watertight copy pop_gesloten made (53984 faces) from pop + 2 parts
+[cj-delen] OK   Make watertight ({'FINISHED'})
+[cj-delen] kopie pop_gesloten: 53984 vlakken, kader (-19.0, -12.0, -0.0) tot (19.0, 10.0, 100.0)
+[cj-delen] OK   kopie gesloten
+[cj-delen] OK   haar zit erin: top 100.0 mm (romp tot 92, haar tot 100)
+[cj-delen] OK   broek zit erin: x -19.0 tot 19.0, y -12.0
+[cj-delen] OK   cj_delen ['pop', 'haar', 'broek']
+[cj-delen] OK   originelen verborgen
+[cj-delen] OK   rig staat op de kopie
+[cj-delen] OK   rig zonder vertex groups verschuift niets (0.000000 mm)
+cj-maat Right hip: kogel 10.00 mm, breedte 16.52 mm, verhouding 0.61, auto goed, passing groen, wand 1.62 mm, stand 30, nek 5.88 mm, pogingen 30/0.98:o1.29/n6.68 30/0.85:g2.28/n4.41 30/0.94:g1.62/n5.88, overgeslagen: the cut would take both legs (they touch here), place it by hand
+cj-maat Right hip: kogel 10.00 mm, breedte 16.52 mm, verhouding 0.61, auto goed, passing groen, wand 1.62 mm, stand 30, nek 5.88 mm, pogingen 30/0.98:o1.29/n6.68 30/0.85:g2.28/n4.41 30/0.94:g1.62/n5.88, overgeslagen: the cut would take both legs (they touch here), place it by hand
+cj-maat Right hip: kogel 10.00 mm, breedte 16.52 mm, verhouding 0.61, auto goed, passing groen, wand 1.62 mm, stand 30, nek 5.88 mm, pogingen 30/0.98:o1.29/n6.68 30/0.85:g2.28/n4.41 30/0.94:g1.62/n5.88, overgeslagen: the cut would take both legs (they touch here), place it by hand
+cj-maat Right hip: kogel 10.00 mm, breedte 16.52 mm, verhouding 0.61, auto goed, passing groen, wand 1.62 mm, stand 30, nek 5.88 mm, pogingen 30/0.98:o1.29/n6.68 30/0.85:g2.28/n4.41 30/0.94:g1.62/n5.88, overgeslagen: the cut would take both legs (they touch here), place it by hand
+cj-maat Right hip: kogel 10.00 mm, breedte 16.52 mm, verhouding 0.61, auto goed, passing groen, wand 1.60 mm, stand 30, nek 5.88 mm, pogingen 30/0.98:o1.27/n6.68 30/0.85:g2.26/n4.41 30/0.94:g1.60/n5.88, overgeslagen: the cut would take both legs (they touch here), place it by hand
+cj-maat Right hip: kogel 10.00 mm, breedte 16.69 mm, verhouding 0.60, auto goed, passing groen, wand 1.52 mm, stand 30, nek 5.88 mm, pogingen 30/0.98:o1.19/n6.68 30/0.85:g2.18/n4.41 30/0.94:g1.52/n5.88, overgeslagen: the cut would take both legs (they touch here), place it by hand
+cj-maat Right hip: kogel 10.00 mm, breedte 16.52 mm, verhouding 0.61, auto goed, passing groen, wand 1.62 mm, stand 30, nek 5.88 mm, pogingen 30/0.98:o1.29/n6.68 30/0.85:g2.28/n4.41 30/0.94:g1.62/n5.88, overgeslagen: the cut would take both legs (they touch here), place it by hand
+Warning: 1 joint · 1 rig (one mesh from pop + 2 parts). Skipped: Right knee (too close to another joint, keep 29 mm apart); Left hip (too close to another joint, keep 18 mm apart); Right hip (the cut would take both legs (they touch here), place it by hand)
+[cj-delen] OK   Figure from rig ({'FINISHED'})
+[cj-delen] regel: Left knee · Hinge · 0–120° · from rig
+[cj-delen] OK   Left knee geplaatst (['Left knee'])
+[cj-delen] 2 delen: ['pop body', 'pop left shin']
+[cj-delen] OK   alle 2 delen gesloten
+[cj-delen] OK   originelen verborgen
+[cj-delen] OK   broek onder de linkerknie zit in een deel (2160 punten buiten r 7,6 mm)
+[cj-delen] OK   haar zit in een deel (top 100.0 mm)
+[cj-delen] Left knee: {'nr': 1, 'naam': 'Left knee', 'preset': 'KNEE', 'soort': 'HINGE', 'graden': 120.0, 'herkomst': 'from rig', 'punt': [-8.969, 0.137, 30.071]}
+Info: Watertight copy a_gesloten made (4028 faces) from a + 1 part
+[cj-delen] OK   zonder rig: geselecteerde meshes samen (z -5.0 tot 13.0)
+[cj-delen] OK   zonder rig: alleen de kopie zichtbaar
+Info: Watertight copy a_gesloten made (2684 faces)
+[cj-delen] OK   één mesh zonder rig: geen cj_delen, geen rig erbij
+[cj-delen] KLAAR 0 FOUT
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+
+Blender quit
+/tmp/mpfb-2.0.18.zip: OK
+STATUS Installed "mpfb"
+Log config does not exist. Creating empty template.
+Will rewrite log config /tmp/tmp.[weggehaald: lange base64-reeks].json
+[WARN ] services.locationservice ...............: User home directory does not exist /tmp/tmp.eNw5WjS4w2/extensions/.user/user_default/mpfb
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] services.locationservice ...............: Creating relevant directory: /tmp/tmp.eNw5WjS4w2/extensions/.user/user_default/mpfb
+[INFO ] services.locationservice ...............: Creating relevant directory: /tmp/tmp.eNw5WjS4w2/extensions/.user/user_default/mpfb/data
+[INFO ] services.locationservice ...............: Creating relevant directory: /tmp/tmp.eNw5WjS4w2/extensions/.user/user_default/mpfb/config
+[INFO ] services.locationservice ...............: Creating relevant directory: /tmp/tmp.eNw5WjS4w2/extensions/.user/user_default/mpfb/cache
+[INFO ] services.locationservice ...............: Creating relevant directory: /tmp/tmp.eNw5WjS4w2/extensions/.user/user_default/mpfb/logs
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+[cj-mpfb-kleren] Blender 4.2.23 LTS; mens 150 mm; rig Human.rig; meshes [('Human', 19158), ('Human.male_casualsuit02', 2136)]
+STATUS Installed "click_joints"
+[cj-mpfb-kleren] stap 1: Human + 1 part
+[cj-mpfb-kleren] OK   stap 1 ziet lichaam plus pak: Human + 1 part
+cj-maat Left hip: kogel 7.50 mm, breedte 22.40 mm, verhouding 0.33, auto goed, passing groen, wand 1.65 mm, stand 20, nek 5.87 mm, pogingen 30/0.98:g1.65/n4.86 k25/0.98:g1.65/n5.39 k20/0.98:g1.65/n5.87, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Left hip: kogel 7.00 mm, breedte 22.29 mm, verhouding 0.31, auto goed, passing groen, wand 1.92 mm, stand 20, nek 5.45 mm, pogingen 30/0.98:g1.92/n4.50 k25/0.98:g1.92/n5.00 k20/0.98:g1.92/n5.45, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Right hip: kogel 7.50 mm, breedte 22.42 mm, verhouding 0.33, auto goed, passing groen, wand 1.67 mm, stand 20, nek 5.87 mm, pogingen 30/0.98:g1.66/n4.86 k25/0.98:g1.66/n5.39 k20/0.98:g1.66/n5.87, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Right hip: kogel 7.00 mm, breedte 22.30 mm, verhouding 0.31, auto goed, passing groen, wand 1.94 mm, stand 20, nek 5.45 mm, pogingen 30/0.98:g1.94/n4.50 k25/0.98:g1.94/n5.00 k20/0.98:g1.94/n5.45, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-rig] Left shoulder: smaller ball 8.5 mm
+[cj-rig] Left shoulder: smaller ball 8.0 mm
+[cj-rig] Left shoulder: smaller ball 7.5 mm
+[cj-rig] Left shoulder: smaller ball 7.0 mm
+[cj-rig] Left shoulder: smaller ball 6.5 mm
+[cj-rig] Left shoulder: smaller ball 6.0 mm
+[cj-rig] no room for a shoulder next to the elbow: again with elbows up to 90
+cj-maat Neck: kogel 3.50 mm, breedte 9.91 mm, verhouding 0.35, auto goed, passing groen, wand 1.53 mm, stand 20, nek 2.56 mm, pogingen 30/0.98:g1.58/n2.01 30/0.85:g1.55/n1.33 25/0.98:o1.02/n2.30 25/0.85:o1.31/n1.65 20/0.98:g1.53/n2.56 20/0.85:g1.55/n1.96 nek-eerst:30/0.98:g1.58/n2.01 nek-eerst:30/0.94:g1.57/n1.79 nek-eerst:30/0.90:g1.56/n1.57 nek-eerst:30/0.85:g1.55/n1.33 nek-eerst:25/0.98:o1.02/n2.30 nek-eerst:25/0.94:o1.12/n2.08 nek-eerst:25/0.90:o1.21/n1.88 nek-eerst:25/0.85:o1.31/n1.65 nek-eerst:20/0.98:g1.53/n2.56 nek-eerst:20/0.94:g1.57/n2.37 nek-eerst:20/0.90:g1.56/n2.18 nek-eerst:20/0.85:g1.55/n1.96, geplaatst
+[cj-rig] Right shoulder: smaller ball 8.5 mm
+[cj-rig] Right shoulder: smaller ball 8.0 mm
+[cj-rig] Right shoulder: smaller ball 7.5 mm
+[cj-rig] Right shoulder: smaller ball 7.0 mm
+[cj-rig] Right shoulder: smaller ball 6.5 mm
+[cj-rig] Right shoulder: smaller ball 6.0 mm
+cj-maat Left hip: kogel 7.50 mm, breedte 22.40 mm, verhouding 0.33, auto goed, passing groen, wand 1.65 mm, stand 20, nek 5.87 mm, pogingen 30/0.98:g1.65/n4.86 k25/0.98:g1.65/n5.39 k20/0.98:g1.65/n5.87, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Left hip: kogel 7.00 mm, breedte 22.29 mm, verhouding 0.31, auto goed, passing groen, wand 1.92 mm, stand 20, nek 5.45 mm, pogingen 30/0.98:g1.92/n4.50 k25/0.98:g1.92/n5.00 k20/0.98:g1.92/n5.45, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Right hip: kogel 7.50 mm, breedte 22.42 mm, verhouding 0.33, auto goed, passing groen, wand 1.67 mm, stand 20, nek 5.87 mm, pogingen 30/0.98:g1.66/n4.86 k25/0.98:g1.66/n5.39 k20/0.98:g1.66/n5.87, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Right hip: kogel 7.00 mm, breedte 22.30 mm, verhouding 0.31, auto goed, passing groen, wand 1.94 mm, stand 20, nek 5.45 mm, pogingen 30/0.98:g1.94/n4.50 k25/0.98:g1.94/n5.00 k20/0.98:g1.94/n5.45, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+[cj-rig] Left elbow: bends to 104, there it touches body
+[cj-rig] Right elbow: bends to 104, there it touches body
+Warning: 5 joints (one mesh from Human + 1 part). Bends less because another part is in the way: Left elbow 104°, Right elbow 104°. Skipped: Left shoulder (the cut would leave a loose piece here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right shoulder (no room on this 6 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range); Left hip (only a tiny ball fits here (the bone sits near the skin), place it by hand); Right hip (only a tiny ball fits here (the bone sits near the skin), place it by hand)
+[cj-mpfb-kleren] OK   Figure from rig ({'FINISHED'})
+[cj-mpfb-kleren] regel: Left knee · Hinge · 0–135° · preset
+[cj-mpfb-kleren] regel: Right knee · Hinge · 0–135° · preset
+[cj-mpfb-kleren] regel: Neck · Ball · ±20° · preset
+[cj-mpfb-kleren] regel: Left elbow · Hinge · 0–135° · preset
+[cj-mpfb-kleren] regel: Right elbow · Hinge · 0–104° · preset
+[cj-mpfb-kleren] overgeslagen: Left shoulder (the cut would leave a loose piece here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right shoulder (no room on this 6 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range); Left hip (only a tiny ball fits here (the bone sits near the skin), place it by hand); Right hip (only a tiny ball fits here (the bone sits near the skin), place it by hand)
+[cj-mpfb-kleren] OK   beide knieën geplaatst (['Left elbow', 'Left knee', 'Neck', 'Right elbow', 'Right knee'])
+[cj-mpfb-kleren] OK   alle 6 delen gesloten
+[cj-mpfb-kleren] OK   originelen verborgen
+[cj-mpfb-kleren] OK   kopie van lichaam plus pak
+[cj-mpfb-kleren] voxel 0.50 mm (keuze 0.50)
+[cj-mpfb-kleren] OK   voxel alleen groter als het model meer dan 600 voxels lang zou worden
+[cj-mpfb-kleren] solver EXACT, vlakken na de remesh 80186
+[cj-mpfb-kleren] OK   Exact-solver: hooguit 120000 vlakken na de remesh (80186, Daan #755)
+[cj-mpfb-kleren] OK   alle delen komen uit de kopie van lichaam plus pak; het pak is niet los gesneden
+[cj-mpfb-kleren] KLAAR 0 FOUT
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+OBJ import of 'base.obj' took 12.73 ms
+OBJ import of 'base.obj' took 12.08 ms
+OBJ import of 'male_casualsuit02.obj' took 1.36 ms
+
+Blender quit
+STATUS Installed "mpfb"
+Log config does not exist. Creating empty template.
+Will rewrite log config /tmp/tmp.[weggehaald: lange base64-reeks].json
+[WARN ] services.locationservice ...............: User home directory does not exist /tmp/tmp.8D8Km87Cxp/extensions/.user/user_default/mpfb
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] services.locationservice ...............: Creating relevant directory: /tmp/tmp.8D8Km87Cxp/extensions/.user/user_default/mpfb
+[INFO ] services.locationservice ...............: Creating relevant directory: /tmp/tmp.8D8Km87Cxp/extensions/.user/user_default/mpfb/data
+[INFO ] services.locationservice ...............: Creating relevant directory: /tmp/tmp.8D8Km87Cxp/extensions/.user/user_default/mpfb/config
+[INFO ] services.locationservice ...............: Creating relevant directory: /tmp/tmp.8D8Km87Cxp/extensions/.user/user_default/mpfb/cache
+[INFO ] services.locationservice ...............: Creating relevant directory: /tmp/tmp.8D8Km87Cxp/extensions/.user/user_default/mpfb/logs
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+[cj-mpfb-kleren] Blender 4.2.23 LTS; mens 1700 mm; rig Human.rig; meshes [('Human', 19158), ('Human.male_casualsuit02', 2136)]
+STATUS Installed "click_joints"
+[cj-mpfb-kleren] stap 1: Human + 1 part
+[cj-mpfb-kleren] OK   stap 1 ziet lichaam plus pak: Human + 1 part
+[cj-rig] Left shoulder: smaller ball 47.9 mm
+[cj-rig] Left shoulder: smaller ball 45.8 mm
+[cj-rig] Left shoulder: smaller ball 43.8 mm
+[cj-rig] Left shoulder: smaller ball 41.7 mm
+[cj-rig] Left shoulder: smaller ball 39.6 mm
+[cj-rig] Left shoulder: smaller ball 37.5 mm
+[cj-rig] no room for a shoulder next to the elbow: again with elbows up to 90
+cj-maat Neck: kogel 50.00 mm, breedte 112.20 mm, verhouding 0.45, auto goed, passing groen, wand 2.00 mm, stand 20, nek 41.77 mm, pogingen 30/0.98:g2.00/n36.23 k25/0.98:g2.00/n39.15 k20/0.98:g2.00/n41.77, geplaatst
+cj-maat Left shoulder: kogel 50.00 mm, breedte 216.53 mm, verhouding 0.23, auto goed, passing groen, wand 2.00 mm, stand 20, nek 41.77 mm, pogingen 30/0.98:g2.00/n36.23 k25/0.98:g2.00/n39.15 k20/0.98:g2.00/n41.77, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+cj-maat Left shoulder: kogel 50.00 mm, breedte 216.51 mm, verhouding 0.23, auto goed, passing groen, wand 2.00 mm, stand 20, nek 41.77 mm, pogingen 30/0.98:g2.00/n36.23 k25/0.98:g2.00/n39.15 k20/0.98:g2.00/n41.77, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+FOUT: MPFB-mens met pak, 1700 mm (Daan #745)
+[geheugen] 00:28:00 vrij 14467 MB, grootste blender (KB): 520680 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_delen.py -- /tmp/click_joints_betaald.zip
+[geheugen] 00:29:01 vrij 14372 MB, grootste blender (KB): 592676 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 150
+[geheugen] 00:30:00 vrij 13446 MB, grootste blender (KB): 1517316 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 150
+[geheugen] 00:31:00 vrij 14202 MB, grootste blender (KB): 695220 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 00:32:01 vrij 14077 MB, grootste blender (KB): 896776 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+FOUT geheugen: nog 494 MB vrij, blender gestopt: 14911304 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+##[warning]cj-maat Left shoulder: kogel 50.00 mm, breedte 216.53 mm, verhouding 0.23, auto goed, passing groen, wand 2.00 mm, stand 20, nek 41.77 mm, pogingen 30/0.98:g2.00/n36.23 k25/0.98:g2.00/n39.15 k20/0.98:g2.00/n41.77, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+##[warning]cj-maat Left shoulder: kogel 50.00 mm, breedte 216.51 mm, verhouding 0.23, auto goed, passing groen, wand 2.00 mm, stand 20, nek 41.77 mm, pogingen 30/0.98:g2.00/n36.23 k25/0.98:g2.00/n39.15 k20/0.98:g2.00/n41.77, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+##[error][cj-mpfb-kleren] overgeslagen: Left shoulder (the cut would leave a loose piece here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right shoulder (no room on this 6 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range); Left hip (only a tiny ball fits here (the bone sits near the skin), place it by hand); Right hip (only a tiny ball fits here (the bone sits near the skin), place it by hand)
+##[error][cj-mpfb-kleren] KLAAR 0 FOUT
+##[error]cj-maat Left shoulder: kogel 50.00 mm, breedte 216.53 mm, verhouding 0.23, auto goed, passing groen, wand 2.00 mm, stand 20, nek 41.77 mm, pogingen 30/0.98:g2.00/n36.23 k25/0.98:g2.00/n39.15 k20/0.98:g2.00/n41.77, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+##[error]cj-maat Left shoulder: kogel 50.00 mm, breedte 216.51 mm, verhouding 0.23, auto goed, passing groen, wand 2.00 mm, stand 20, nek 41.77 mm, pogingen 30/0.98:g2.00/n36.23 k25/0.98:g2.00/n39.15 k20/0.98:g2.00/n41.77, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+##[error]FOUT: MPFB-mens met pak, 1700 mm (Daan #745)
+##[error]FOUT geheugen: nog 494 MB vrij, blender gestopt: 14911304 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+##[error]::warning title=Maat schouder::cj-maat Left shoulder: kogel 50.00 mm, breedte 216.53 mm, verhouding 0.23, auto goed, passing groen, wand 2.00 mm, stand 20, nek 41.77 mm, pogingen 30/0.98:g2.00/n36.23 k25/0.98:g2.00/n39.15 k20/0.98:g2.00/n41.77, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+##[error]::warning title=Maat schouder::cj-maat Left shoulder: kogel 50.00 mm, breedte 216.51 mm, verhouding 0.23, auto goed, passing groen, wand 2.00 mm, stand 20, nek 41.77 mm, pogingen 30/0.98:g2.00/n36.23 k25/0.98:g2.00/n39.15 k20/0.98:g2.00/n41.77, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+##[error]FOUT geheugen: nog 494 MB vrij, blender gestopt: 14911304 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+##[error]Process completed with exit code 1.
+
+===== e2e (5.2.3) / Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur) (laatste 200 van 1641 regels) =====
+[cj-rust-toets] OK   (e) ronde 1: elk deel één stuk ([1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+[cj-mens] RIG: 20 botten, knie L (28.5, 80.5, -14.0), elleboog L (56.4, 210.0, -17.4)
+cj-maat Neck: kogel 9.50 mm, breedte 16.98 mm, verhouding 0.56, auto goed, passing groen, wand 1.55 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.21/n6.31 30/0.85:g1.62/n4.17 30/0.94:g1.55/n5.56 k30/0.98:o1.21/n6.31, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Neck: kogel 9.50 mm, breedte 16.93 mm, verhouding 0.56, auto goed, passing groen, wand 1.52 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g1.52/n4.17 30/0.94:g1.52/n5.56 k30/0.98:o1.22/n6.31, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Neck: kogel 9.00 mm, breedte 16.95 mm, verhouding 0.53, auto goed, passing groen, wand 1.56 mm, stand 25, nek 6.56 mm, pogingen 30/0.98:g1.56/n5.95 k25/0.98:g1.56/n6.56, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left shoulder: kogel 8.00 mm, breedte 13.64 mm, verhouding 0.59, auto goed, passing groen, wand 1.67 mm, stand 30, nek 4.61 mm, pogingen 30/0.98:o1.44/n5.22 30/0.85:g1.67/n3.45 30/0.94:g1.67/n4.61 k30/0.98:o1.44/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left shoulder: kogel 8.00 mm, breedte 13.68 mm, verhouding 0.58, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.53/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left shoulder: kogel 8.00 mm, breedte 13.75 mm, verhouding 0.58, auto goed, passing groen, wand 1.61 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.61/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left shoulder: kogel 8.00 mm, breedte 13.87 mm, verhouding 0.58, auto goed, passing groen, wand 1.67 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.67/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left shoulder: kogel 8.00 mm, breedte 13.99 mm, verhouding 0.57, auto goed, passing groen, wand 1.74 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.74/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left shoulder: kogel 8.00 mm, breedte 14.11 mm, verhouding 0.57, auto goed, passing groen, wand 1.80 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.80/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left shoulder: kogel 8.00 mm, breedte 14.23 mm, verhouding 0.56, auto goed, passing groen, wand 1.88 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.88/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left shoulder: kogel 8.00 mm, breedte 14.36 mm, verhouding 0.56, auto goed, passing groen, wand 1.93 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.93/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left shoulder: kogel 8.00 mm, breedte 14.51 mm, verhouding 0.55, auto goed, passing groen, wand 1.81 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.81/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left shoulder: kogel 8.00 mm, breedte 13.57 mm, verhouding 0.59, auto goed, passing groen, wand 1.65 mm, stand 30, nek 4.61 mm, pogingen 30/0.98:o1.38/n5.22 30/0.85:g1.65/n3.45 30/0.94:g1.65/n4.61 k30/0.98:o1.38/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 8.00 mm, breedte 13.64 mm, verhouding 0.59, auto goed, passing groen, wand 1.69 mm, stand 30, nek 4.61 mm, pogingen 30/0.98:o1.44/n5.22 30/0.85:g1.68/n3.45 30/0.94:g1.68/n4.61 k30/0.98:o1.44/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 8.00 mm, breedte 13.68 mm, verhouding 0.58, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.53/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 8.00 mm, breedte 13.75 mm, verhouding 0.58, auto goed, passing groen, wand 1.61 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.61/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 8.00 mm, breedte 13.87 mm, verhouding 0.58, auto goed, passing groen, wand 1.67 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.67/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 8.00 mm, breedte 13.99 mm, verhouding 0.57, auto goed, passing groen, wand 1.74 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.74/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 8.00 mm, breedte 14.11 mm, verhouding 0.57, auto goed, passing groen, wand 1.80 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.80/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 8.00 mm, breedte 14.23 mm, verhouding 0.56, auto goed, passing groen, wand 1.88 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.88/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 8.00 mm, breedte 14.36 mm, verhouding 0.56, auto goed, passing groen, wand 1.93 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.93/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 8.00 mm, breedte 14.51 mm, verhouding 0.55, auto goed, passing groen, wand 1.81 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.81/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 8.00 mm, breedte 13.57 mm, verhouding 0.59, auto goed, passing groen, wand 1.66 mm, stand 30, nek 4.61 mm, pogingen 30/0.98:o1.38/n5.22 30/0.85:g1.67/n3.45 30/0.94:g1.66/n4.61 k30/0.98:o1.38/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left hip: kogel 17.00 mm, breedte 28.61 mm, verhouding 0.59, auto goed, passing groen, wand 2.00 mm, stand 20, nek 13.85 mm, pogingen 30/0.98:g2.00/n11.81 k25/0.98:g2.00/n12.88 k20/0.98:g2.00/n13.85, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left hip: kogel 17.00 mm, breedte 28.71 mm, verhouding 0.59, auto goed, passing groen, wand 2.00 mm, stand 20, nek 13.85 mm, pogingen 30/0.98:g2.00/n11.81 k25/0.98:g2.00/n12.88 k20/0.98:g2.00/n13.85, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left hip: kogel 17.50 mm, breedte 28.81 mm, verhouding 0.61, auto goed, passing groen, wand 2.00 mm, stand 20, nek 14.27 mm, pogingen 30/0.98:g2.00/n12.17 k25/0.98:g2.00/n13.27 k20/0.98:g2.00/n14.27, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left hip: kogel 17.50 mm, breedte 28.90 mm, verhouding 0.61, auto goed, passing groen, wand 2.00 mm, stand 20, nek 14.27 mm, pogingen 30/0.98:g2.00/n12.17 k25/0.98:g2.00/n13.27 k20/0.98:g2.00/n14.27, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left hip: kogel 17.50 mm, breedte 28.99 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 20, nek 14.27 mm, pogingen 30/0.98:g2.00/n12.17 k25/0.98:g2.00/n13.27 k20/0.98:g2.00/n14.27, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left hip: kogel 17.50 mm, breedte 29.07 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 20, nek 14.27 mm, pogingen 30/0.98:g2.00/n12.17 k25/0.98:g2.00/n13.27 k20/0.98:g2.00/n14.27, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left hip: kogel 17.50 mm, breedte 29.14 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 20, nek 14.27 mm, pogingen 30/0.98:g2.00/n12.17 k25/0.98:g2.00/n13.27 k20/0.98:g2.00/n14.27, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left hip: kogel 17.50 mm, breedte 29.25 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 20, nek 14.27 mm, pogingen 30/0.98:g2.00/n12.17 k25/0.98:g2.00/n13.27 k20/0.98:g2.00/n14.27, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left hip: kogel 18.50 mm, breedte 30.85 mm, verhouding 0.60, auto goed, passing groen, wand 1.61 mm, stand 20, nek 15.11 mm, pogingen 30/0.98:g1.61/n12.91 k25/0.98:g1.61/n14.07 k20/0.98:g1.61/n15.11, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left hip: kogel 17.00 mm, breedte 28.55 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 20, nek 13.85 mm, pogingen 30/0.98:g2.00/n11.81 k25/0.98:g2.00/n12.88 k20/0.98:g2.00/n13.85, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right hip: kogel 17.00 mm, breedte 28.61 mm, verhouding 0.59, auto goed, passing groen, wand 2.00 mm, stand 20, nek 13.85 mm, pogingen 30/0.98:g2.00/n11.81 k25/0.98:g2.00/n12.88 k20/0.98:g2.00/n13.85, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right hip: kogel 17.00 mm, breedte 28.71 mm, verhouding 0.59, auto goed, passing groen, wand 2.00 mm, stand 20, nek 13.85 mm, pogingen 30/0.98:g2.00/n11.81 k25/0.98:g2.00/n12.88 k20/0.98:g2.00/n13.85, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right hip: kogel 17.50 mm, breedte 28.81 mm, verhouding 0.61, auto goed, passing groen, wand 2.00 mm, stand 20, nek 14.27 mm, pogingen 30/0.98:g2.00/n12.17 k25/0.98:g2.00/n13.27 k20/0.98:g2.00/n14.27, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right hip: kogel 17.50 mm, breedte 28.90 mm, verhouding 0.61, auto goed, passing groen, wand 2.00 mm, stand 20, nek 14.27 mm, pogingen 30/0.98:g2.00/n12.17 k25/0.98:g2.00/n13.27 k20/0.98:g2.00/n14.27, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right hip: kogel 17.50 mm, breedte 28.99 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 20, nek 14.27 mm, pogingen 30/0.98:g2.00/n12.17 k25/0.98:g2.00/n13.27 k20/0.98:g2.00/n14.27, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right hip: kogel 17.50 mm, breedte 29.07 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 20, nek 14.27 mm, pogingen 30/0.98:g2.00/n12.17 k25/0.98:g2.00/n13.27 k20/0.98:g2.00/n14.27, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right hip: kogel 17.50 mm, breedte 29.14 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 20, nek 14.27 mm, pogingen 30/0.98:g2.00/n12.17 k25/0.98:g2.00/n13.27 k20/0.98:g2.00/n14.27, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right hip: kogel 17.50 mm, breedte 29.25 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 20, nek 14.27 mm, pogingen 30/0.98:g2.00/n12.17 k25/0.98:g2.00/n13.27 k20/0.98:g2.00/n14.27, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right hip: kogel 18.50 mm, breedte 30.85 mm, verhouding 0.60, auto goed, passing groen, wand 1.65 mm, stand 20, nek 15.11 mm, pogingen 30/0.98:g1.65/n12.91 k25/0.98:g1.65/n14.07 k20/0.98:g1.65/n15.11, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right hip: kogel 17.00 mm, breedte 28.55 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 20, nek 13.85 mm, pogingen 30/0.98:g2.00/n11.81 k25/0.98:g2.00/n12.88 k20/0.98:g2.00/n13.85, overgeslagen: the cut lost part of the model here, place it by hand
+[cj-rig] 9 joint(s) lost part of the fine mesh: again on a watertight copy
+cj-maat Neck: kogel 9.50 mm, breedte 17.02 mm, verhouding 0.56, auto goed, passing groen, wand 1.63 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.31/n6.31 30/0.85:g1.70/n4.17 30/0.94:g1.63/n5.56 k30/0.98:o1.31/n6.31, geplaatst
+cj-maat Left shoulder: kogel 8.00 mm, breedte 13.66 mm, verhouding 0.59, auto goed, passing groen, wand 1.66 mm, stand 30, nek 4.61 mm, pogingen 30/0.98:o1.42/n5.22 30/0.85:g1.66/n3.45 30/0.94:g1.66/n4.61 k30/0.98:o1.42/n5.22, geplaatst
+cj-maat Right shoulder: kogel 8.00 mm, breedte 13.66 mm, verhouding 0.59, auto goed, passing groen, wand 1.67 mm, stand 30, nek 4.61 mm, pogingen 30/0.98:o1.42/n5.22 30/0.85:g1.67/n3.45 30/0.94:g1.67/n4.61 k30/0.98:o1.42/n5.22, geplaatst
+cj-maat Left hip: kogel 17.00 mm, breedte 28.61 mm, verhouding 0.59, auto goed, passing groen, wand 2.00 mm, stand 20, nek 13.85 mm, pogingen 30/0.98:g2.00/n11.81 k25/0.98:g2.00/n12.88 k20/0.98:g2.00/n13.85, geplaatst
+cj-maat Right hip: kogel 17.00 mm, breedte 28.61 mm, verhouding 0.59, auto goed, passing groen, wand 2.00 mm, stand 20, nek 13.85 mm, pogingen 30/0.98:g2.00/n11.81 k25/0.98:g2.00/n12.88 k20/0.98:g2.00/n13.85, geplaatst
+Info: 9 joints · 2 rig · 2 mirror · 5 preset on a watertight copy (cuts on the original mesh lost part of it).
+[cj-rust-toets] ronde 2: uitslag={'FINISHED'} gewrichten=9: Left elbow · Hinge · 0–140° · from rig; Right elbow · Hinge · 0–140° · mirror; Left knee · Hinge · 0–120° · from rig; Right knee · Hinge · 0–120° · mirror; Neck · Ball · ±30° · preset; Left shoulder · Ball · ±30° · preset; Right shoulder · Ball · ±30° · preset; Left hip · Ball · ±20° · preset; Right hip · Ball · ±20° · preset
+[cj-rust-toets] ronde 2: overgeslagen: 
+[cj-rust-toets] OK   (c) ronde 2: geen gewricht overgeslagen met 'lost part of the model'
+[cj-rust-toets] OK   (d) ronde 2: minstens 6 gewrichten met Left elbow, Right elbow, Left knee, Right knee (9)
+[cj-rust-toets] OK   (e) ronde 2: alle 10 delen gesloten
+[cj-rust-toets] OK   (e) ronde 2: elk deel één stuk ([1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+[cj-rust-toets] OK   (f) ronde 2: eerst op de fijne mesh (59 sneden), dan een dichte kopie (mens_gesloten), origineel verborgen bewaard (True)
+[cj-rust-toets] KLAAR 0 FOUT
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+OBJ import of 'mh_base.obj' took 23.07 ms
+OBJ import of 'mh_base.obj' took 21.41 ms
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-ai] Pro geladen: True
+[cj-mens] RIG: 20 botten, knie L (28.5, 14.0, 80.5), elleboog L (56.4, 17.4, 210.0)
+Info: Joint placed. Tight: wall 0.97 mm (aim for 1.5 mm or more). 7.04 s. Auto: no size gives a good fit here (mesh 15.6 mm thick at the cut). Ball centre 3 mm past the cursor, along the axis.
+Error: Not placed: only a 3.0 mm ball fits here, too small for this 16 mm thick part (at least 7 mm). Try a thicker spot, or change the 3D cursor rotation (N panel, View tab)
+[cj-nek-toets] (a) uitslag {'CANCELLED'}, nieuwe delen 0 [], melding ['Error: Not placed: only a 3.0 mm ball fits here, too small for this 16 mm thick part (at least 7 mm). Try a thicker spot, or change the 3D cursor rotation (N panel, View tab)\n']
+[cj-nek-toets] OK   (a) langs het bot: geweigerd, geen nieuwe delen
+[cj-nek-toets] OK   (a) de mens is weer zichtbaar en ongewijzigd
+[cj-nek-toets] OK   (a) melding zegt 'too small'
+[cj-nek-toets] OK   (a) de mens is weer actief en geselecteerd
+Info: Joint placed. Good fit. 0.762 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Neck: ball, ±20°.
+[cj-nek-toets] (a2) uitslag {'FINISHED'}, nieuwe delen 2
+[cj-nek-toets] OK   (a2) zonder opnieuw kiezen: de knop werkt meteen weer
+[cj-mens] RIG: 20 botten, knie L (28.5, 14.0, 80.5), elleboog L (56.4, 17.4, 210.0)
+Info: Joint placed. Good fit. 0.777 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Neck: ball, ±20°.
+[cj-nek-toets] (b) uitslag {'FINISHED'}, nieuwe delen 2, passing ['groen', 'groen']
+[cj-nek-toets] OK   (b) rechtop: nek geplaatst met Good fit
+[cj-nek-toets] KLAAR 0 FOUT
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+OBJ import of 'mh_base.obj' took 22.96 ms
+OBJ import of 'mh_base.obj' took 21.21 ms
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-ai] Pro geladen: True
+Info: Watertight copy mens_gesloten made (293294 faces)
+[cj-mens-buig] OK linkerelleboog in rust 46.9 graden gebogen
+Info: Hinge placed. Bends 0° to 135°. Limb axis taken from the mesh. Check the hinge direction; Undo if it is wrong. 14.21 s.
+[cj-mens-buig] OK Place hinge op de elleboog: {'FINISHED'}, weigering None
+[cj-mens-buig] OK twee gesloten delen
+[cj-mens-buig] OK bereik 135.35
+[cj-mens-buig] OK melding: Hinge placed. Bends 0° to 135°. Limb axis taken from the mesh. Check the hinge direction; Undo if it is wrong.
+[cj-mens-buig] OK lidas 0.1 graden van de looprichting van de arm (bovenarm plus onderarm)
+[cj-mens-buig] KLAAR 0 FOUT
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+OBJ import of 'mh_base.obj' took 23.34 ms
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-mens] RIG: 20 botten, knie L (28.5, 14.0, 80.5), elleboog L (56.4, 17.4, 210.0)
+[cj-knie-achter] OK   alleen een gewone knie krijgt ACHTER_KNIE; alleen na open randen nog eens met de oude as ({'KNEE open': [0.0, None], 'KNEE overlap': [0.0], 'KNEE schuin': [None], 'ELBOW': [None], 'ANKLE': [None]}), daarna None
+Info: Saved copy as "figuur.blend"
+Info: 2 joints · 1 rig · 1 mirror.
+[cj-knie-achter] ACHTER_KNIE 0.15: {'FINISHED'}, 3 delen, weg 12833 mm3, knieen {'Left knee': (120.0, None), 'Right knee': (120.0, None)}, maten [('KNEE', 0.15, 1.12), ('KNEE', 0.15, 1.12)], overgeslagen 
+00:05.310  blend            | Read blend: "/tmp/tmpo453c5iv/figuur.blend"
+[cj-rig] Left knee: bends to 118, there it touches body
+Info: 2 joints · 1 rig · 1 mirror.
+[cj-knie-achter] ACHTER_KNIE 0.0: {'FINISHED'}, 3 delen, weg 7530 mm3, knieen {'Left knee': (118.2, None), 'Right knee': (120.0, None)}, maten [('KNEE', 0.0, 3.97), ('KNEE', 0.0, 3.97)], overgeslagen 
+[cj-knie-achter] Blender 5.2.3 LTS, mens
+[cj-knie-achter] OK   ACHTER_KNIE is 0 en ACHTER_NU staat na afloop op None
+[cj-knie-achter] OK   beide knieën geplaatst (['Left knee', 'Right knee'])
+[cj-knie-achter] OK   knie: as midden in het lid, e = 0 ([0.0, 0.0])
+[cj-knie-achter] OK   knie: wand minstens 0,3 mm ([3.97, 3.97])
+[cj-knie-achter] OK   minder volume weg: 7530 mm3 tegen 12833 met de oude as
+[cj-knie-achter] FOUT Left knee: bereik 118.2 tegen 120.0 met de oude as
+[cj-knie-achter] OK   Right knee: bereik 120.0 tegen 120.0 met de oude as
+[cj-knie-achter] OK   3 delen, alle gesloten en één stuk
+[cj-knie-achter] KLAAR 1 FOUT
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+OBJ import of 'mh_base.obj' took 22.86 ms
+
+Blender quit
+FOUT: knie met de as in het midden op de MakeHuman-figuur
+[geheugen] 00:28:01 vrij 14906 MB, grootste blender (KB): 
+[geheugen] 00:29:00 vrij 13957 MB, grootste blender (KB): 823868 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 150
+[geheugen] 00:30:01 vrij 14055 MB, grootste blender (KB): 1023468 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 00:31:00 vrij 13471 MB, grootste blender (KB): 1349364 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 00:32:00 vrij 12981 MB, grootste blender (KB): 1838640 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 00:33:01 vrij 12353 MB, grootste blender (KB): 2600572 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 00:34:00 vrij 13153 MB, grootste blender (KB): 1750716 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 00:35:01 vrij 12940 MB, grootste blender (KB): 1986124 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 00:36:00 vrij 12930 MB, grootste blender (KB): 2090896 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 00:37:00 vrij 14408 MB, grootste blender (KB): 570288 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_omhoog.py -- /tmp/click_joints_betaald.zip
+[geheugen] 00:38:01 vrij 13854 MB, grootste blender (KB): 1018148 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_omhoog.py -- /tmp/click_joints_betaald.zip
+[geheugen] 00:39:00 vrij 14925 MB, grootste blender (KB): 
+[geheugen] 00:40:00 vrij 13595 MB, grootste blender (KB): 1271484 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:41:01 vrij 13498 MB, grootste blender (KB): 1492900 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:42:00 vrij 12978 MB, grootste blender (KB): 2098192 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:43:01 vrij 13038 MB, grootste blender (KB): 2079536 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:44:00 vrij 13223 MB, grootste blender (KB): 1655344 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:45:01 vrij 13103 MB, grootste blender (KB): 1596280 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:46:01 vrij 13244 MB, grootste blender (KB): 1706464 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:47:00 vrij 12734 MB, grootste blender (KB): 2086744 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:48:01 vrij 13166 MB, grootste blender (KB): 1857644 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:49:00 vrij 12935 MB, grootste blender (KB): 1806228 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:50:00 vrij 13447 MB, grootste blender (KB): 1705432 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:51:01 vrij 12854 MB, grootste blender (KB): 2050580 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:52:00 vrij 13382 MB, grootste blender (KB): 1364672 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:53:01 vrij 12568 MB, grootste blender (KB): 2241264 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:54:01 vrij 12915 MB, grootste blender (KB): 2084504 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:55:00 vrij 12465 MB, grootste blender (KB): 2545352 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:56:01 vrij 12989 MB, grootste blender (KB): 2037108 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:57:00 vrij 12806 MB, grootste blender (KB): 2107876 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:58:00 vrij 12952 MB, grootste blender (KB): 1963156 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:59:01 vrij 12778 MB, grootste blender (KB): 2365708 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:00:00 vrij 13291 MB, grootste blender (KB): 1669976 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:01:01 vrij 12801 MB, grootste blender (KB): 2305188 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:02:01 vrij 12837 MB, grootste blender (KB): 2313588 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:03:00 vrij 12778 MB, grootste blender (KB): 2134320 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:04:01 vrij 13181 MB, grootste blender (KB): 1504472 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:05:00 vrij 12983 MB, grootste blender (KB): 1765872 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:06:00 vrij 12685 MB, grootste blender (KB): 1951412 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:07:01 vrij 12382 MB, grootste blender (KB): 2592344 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:08:00 vrij 13898 MB, grootste blender (KB): 1055376 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_beeldje.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:09:01 vrij 12717 MB, grootste blender (KB): 2249044 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_knie_achter.py -- /tmp/click_joints_betaald.zip vroid /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:10:01 vrij 13108 MB, grootste blender (KB): 1727136 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_knie_achter.py -- /tmp/click_joints_betaald.zip vroid /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:11:00 vrij 14605 MB, grootste blender (KB): 
+[geheugen] 01:12:01 vrij 13976 MB, grootste blender (KB): 958028 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_meshy_rig.py -- /tmp/click_joints_betaald.zip /tmp/meshy/MESHY_GLB/people/man_backpack.glb
+[geheugen] 01:13:00 vrij 12735 MB, grootste blender (KB): 2251900 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_meshy_rig.py -- /tmp/click_joints_betaald.zip /tmp/meshy/MESHY_GLB/people/man_backpack.gl
+[geheugen] 01:14:00 vrij 14312 MB, grootste blender (KB): 631676 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 01:15:01 vrij 14246 MB, grootste blender (KB): 769532 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 01:16:00 vrij 13989 MB, grootste blender (KB): 698836 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 01:17:01 vrij 14169 MB, grootste blender (KB): 768112 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 01:18:00 vrij 14262 MB, grootste blender (KB): 693472 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 01:19:01 vrij 13234 MB, grootste blender (KB): 1461144 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 01:20:01 vrij 12865 MB, grootste blender (KB): 2183368 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 01:21:00 vrij 13883 MB, grootste blender (KB): 951524 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_buig.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+##[warning]cj-maat Right shoulder: kogel 8.00 mm, breedte 14.23 mm, verhouding 0.56, auto goed, passing groen, wand 1.88 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.88/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+##[warning]cj-maat Right shoulder: kogel 8.00 mm, breedte 14.36 mm, verhouding 0.56, auto goed, passing groen, wand 1.93 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.93/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+##[warning]cj-maat Right shoulder: kogel 8.00 mm, breedte 14.51 mm, verhouding 0.55, auto goed, passing groen, wand 1.81 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.81/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+##[warning]cj-maat Right shoulder: kogel 8.00 mm, breedte 13.57 mm, verhouding 0.59, auto goed, passing groen, wand 1.66 mm, stand 30, nek 4.61 mm, pogingen 30/0.98:o1.38/n5.22 30/0.85:g1.67/n3.45 30/0.94:g1.66/n4.61 k30/0.98:o1.38/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+##[warning]cj-maat Left shoulder: kogel 8.00 mm, breedte 13.66 mm, verhouding 0.59, auto goed, passing groen, wand 1.66 mm, stand 30, nek 4.61 mm, pogingen 30/0.98:o1.42/n5.22 30/0.85:g1.66/n3.45 30/0.94:g1.66/n4.61 k30/0.98:o1.42/n5.22, geplaatst
+##[warning]cj-maat Right shoulder: kogel 8.00 mm, breedte 13.66 mm, verhouding 0.59, auto goed, passing groen, wand 1.67 mm, stand 30, nek 4.61 mm, pogingen 30/0.98:o1.42/n5.22 30/0.85:g1.67/n3.45 30/0.94:g1.67/n4.61 k30/0.98:o1.42/n5.22, geplaatst
+##[error][cj-nek-toets] KLAAR 0 FOUT
+##[error][cj-mens-buig] KLAAR 0 FOUT
+##[error][cj-knie-achter] FOUT Left knee: bereik 118.2 tegen 120.0 met de oude as
+##[error][cj-knie-achter] KLAAR 1 FOUT
+##[error]FOUT: knie met de as in het midden op de MakeHuman-figuur
+##[error]::warning title=Maat schouder::cj-maat Right shoulder: kogel 8.00 mm, breedte 14.23 mm, verhouding 0.56, auto goed, passing groen, wand 1.88 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.88/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+##[error]::warning title=Maat schouder::cj-maat Right shoulder: kogel 8.00 mm, breedte 14.36 mm, verhouding 0.56, auto goed, passing groen, wand 1.93 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.93/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+##[error]::warning title=Maat schouder::cj-maat Right shoulder: kogel 8.00 mm, breedte 14.51 mm, verhouding 0.55, auto goed, passing groen, wand 1.81 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.81/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+##[error]::warning title=Maat schouder::cj-maat Right shoulder: kogel 8.00 mm, breedte 13.57 mm, verhouding 0.59, auto goed, passing groen, wand 1.66 mm, stand 30, nek 4.61 mm, pogingen 30/0.98:o1.38/n5.22 30/0.85:g1.67/n3.45 30/0.94:g1.66/n4.61 k30/0.98:o1.38/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+##[error]Process completed with exit code 1.
+
+===== e2e (5.3.0) / Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur) (laatste 200 van 1642 regels) =====
+[cj-mens] RIG: 20 botten, knie L (28.5, 80.5, -14.0), elleboog L (56.4, 210.0, -17.4)
+cj-maat Neck: kogel 9.50 mm, breedte 16.98 mm, verhouding 0.56, auto goed, passing groen, wand 1.55 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.21/n6.31 30/0.85:g1.62/n4.17 30/0.94:g1.55/n5.56 k30/0.98:o1.21/n6.31, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Neck: kogel 9.50 mm, breedte 16.93 mm, verhouding 0.56, auto goed, passing groen, wand 1.52 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g1.52/n4.17 30/0.94:g1.52/n5.56 k30/0.98:o1.22/n6.31, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Neck: kogel 9.00 mm, breedte 16.95 mm, verhouding 0.53, auto goed, passing groen, wand 1.56 mm, stand 25, nek 6.56 mm, pogingen 30/0.98:g1.56/n5.95 k25/0.98:g1.56/n6.56, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left shoulder: kogel 8.00 mm, breedte 13.64 mm, verhouding 0.59, auto goed, passing groen, wand 1.67 mm, stand 30, nek 4.61 mm, pogingen 30/0.98:o1.44/n5.22 30/0.85:g1.67/n3.45 30/0.94:g1.67/n4.61 k30/0.98:o1.44/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left shoulder: kogel 8.00 mm, breedte 13.68 mm, verhouding 0.58, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.53/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left shoulder: kogel 8.00 mm, breedte 13.75 mm, verhouding 0.58, auto goed, passing groen, wand 1.61 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.61/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left shoulder: kogel 8.00 mm, breedte 13.87 mm, verhouding 0.58, auto goed, passing groen, wand 1.67 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.67/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left shoulder: kogel 8.00 mm, breedte 13.99 mm, verhouding 0.57, auto goed, passing groen, wand 1.74 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.74/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left shoulder: kogel 8.00 mm, breedte 14.11 mm, verhouding 0.57, auto goed, passing groen, wand 1.80 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.80/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left shoulder: kogel 8.00 mm, breedte 14.23 mm, verhouding 0.56, auto goed, passing groen, wand 1.88 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.88/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left shoulder: kogel 8.00 mm, breedte 14.36 mm, verhouding 0.56, auto goed, passing groen, wand 1.93 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.93/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left shoulder: kogel 8.00 mm, breedte 14.51 mm, verhouding 0.55, auto goed, passing groen, wand 1.81 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.81/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left shoulder: kogel 8.00 mm, breedte 13.57 mm, verhouding 0.59, auto goed, passing groen, wand 1.65 mm, stand 30, nek 4.61 mm, pogingen 30/0.98:o1.38/n5.22 30/0.85:g1.65/n3.45 30/0.94:g1.65/n4.61 k30/0.98:o1.38/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 8.00 mm, breedte 13.64 mm, verhouding 0.59, auto goed, passing groen, wand 1.69 mm, stand 30, nek 4.61 mm, pogingen 30/0.98:o1.44/n5.22 30/0.85:g1.68/n3.45 30/0.94:g1.68/n4.61 k30/0.98:o1.44/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 8.00 mm, breedte 13.68 mm, verhouding 0.58, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.53/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 8.00 mm, breedte 13.75 mm, verhouding 0.58, auto goed, passing groen, wand 1.61 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.61/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 8.00 mm, breedte 13.87 mm, verhouding 0.58, auto goed, passing groen, wand 1.67 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.67/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 8.00 mm, breedte 13.99 mm, verhouding 0.57, auto goed, passing groen, wand 1.74 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.74/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 8.00 mm, breedte 14.11 mm, verhouding 0.57, auto goed, passing groen, wand 1.80 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.80/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 8.00 mm, breedte 14.23 mm, verhouding 0.56, auto goed, passing groen, wand 1.88 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.88/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 8.00 mm, breedte 14.36 mm, verhouding 0.56, auto goed, passing groen, wand 1.93 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.93/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 8.00 mm, breedte 14.51 mm, verhouding 0.55, auto goed, passing groen, wand 1.81 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.81/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 8.00 mm, breedte 13.57 mm, verhouding 0.59, auto goed, passing groen, wand 1.66 mm, stand 30, nek 4.61 mm, pogingen 30/0.98:o1.38/n5.22 30/0.85:g1.67/n3.45 30/0.94:g1.66/n4.61 k30/0.98:o1.38/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left hip: kogel 17.00 mm, breedte 28.61 mm, verhouding 0.59, auto goed, passing groen, wand 2.00 mm, stand 20, nek 13.85 mm, pogingen 30/0.98:g2.00/n11.81 k25/0.98:g2.00/n12.88 k20/0.98:g2.00/n13.85, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left hip: kogel 17.00 mm, breedte 28.71 mm, verhouding 0.59, auto goed, passing groen, wand 2.00 mm, stand 20, nek 13.85 mm, pogingen 30/0.98:g2.00/n11.81 k25/0.98:g2.00/n12.88 k20/0.98:g2.00/n13.85, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left hip: kogel 17.50 mm, breedte 28.81 mm, verhouding 0.61, auto goed, passing groen, wand 2.00 mm, stand 20, nek 14.27 mm, pogingen 30/0.98:g2.00/n12.17 k25/0.98:g2.00/n13.27 k20/0.98:g2.00/n14.27, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left hip: kogel 17.50 mm, breedte 28.90 mm, verhouding 0.61, auto goed, passing groen, wand 2.00 mm, stand 20, nek 14.27 mm, pogingen 30/0.98:g2.00/n12.17 k25/0.98:g2.00/n13.27 k20/0.98:g2.00/n14.27, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left hip: kogel 17.50 mm, breedte 28.99 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 20, nek 14.27 mm, pogingen 30/0.98:g2.00/n12.17 k25/0.98:g2.00/n13.27 k20/0.98:g2.00/n14.27, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left hip: kogel 17.50 mm, breedte 29.07 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 20, nek 14.27 mm, pogingen 30/0.98:g2.00/n12.17 k25/0.98:g2.00/n13.27 k20/0.98:g2.00/n14.27, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left hip: kogel 17.50 mm, breedte 29.14 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 20, nek 14.27 mm, pogingen 30/0.98:g2.00/n12.17 k25/0.98:g2.00/n13.27 k20/0.98:g2.00/n14.27, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left hip: kogel 17.50 mm, breedte 29.25 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 20, nek 14.27 mm, pogingen 30/0.98:g2.00/n12.17 k25/0.98:g2.00/n13.27 k20/0.98:g2.00/n14.27, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left hip: kogel 18.50 mm, breedte 30.85 mm, verhouding 0.60, auto goed, passing groen, wand 1.61 mm, stand 20, nek 15.11 mm, pogingen 30/0.98:g1.61/n12.91 k25/0.98:g1.61/n14.07 k20/0.98:g1.61/n15.11, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left hip: kogel 17.00 mm, breedte 28.55 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 20, nek 13.85 mm, pogingen 30/0.98:g2.00/n11.81 k25/0.98:g2.00/n12.88 k20/0.98:g2.00/n13.85, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right hip: kogel 17.00 mm, breedte 28.61 mm, verhouding 0.59, auto goed, passing groen, wand 2.00 mm, stand 20, nek 13.85 mm, pogingen 30/0.98:g2.00/n11.81 k25/0.98:g2.00/n12.88 k20/0.98:g2.00/n13.85, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right hip: kogel 17.00 mm, breedte 28.71 mm, verhouding 0.59, auto goed, passing groen, wand 2.00 mm, stand 20, nek 13.85 mm, pogingen 30/0.98:g2.00/n11.81 k25/0.98:g2.00/n12.88 k20/0.98:g2.00/n13.85, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right hip: kogel 17.50 mm, breedte 28.81 mm, verhouding 0.61, auto goed, passing groen, wand 2.00 mm, stand 20, nek 14.27 mm, pogingen 30/0.98:g2.00/n12.17 k25/0.98:g2.00/n13.27 k20/0.98:g2.00/n14.27, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right hip: kogel 17.50 mm, breedte 28.90 mm, verhouding 0.61, auto goed, passing groen, wand 2.00 mm, stand 20, nek 14.27 mm, pogingen 30/0.98:g2.00/n12.17 k25/0.98:g2.00/n13.27 k20/0.98:g2.00/n14.27, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right hip: kogel 17.50 mm, breedte 28.99 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 20, nek 14.27 mm, pogingen 30/0.98:g2.00/n12.17 k25/0.98:g2.00/n13.27 k20/0.98:g2.00/n14.27, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right hip: kogel 17.50 mm, breedte 29.07 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 20, nek 14.27 mm, pogingen 30/0.98:g2.00/n12.17 k25/0.98:g2.00/n13.27 k20/0.98:g2.00/n14.27, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right hip: kogel 17.50 mm, breedte 29.14 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 20, nek 14.27 mm, pogingen 30/0.98:g2.00/n12.17 k25/0.98:g2.00/n13.27 k20/0.98:g2.00/n14.27, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right hip: kogel 17.50 mm, breedte 29.25 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 20, nek 14.27 mm, pogingen 30/0.98:g2.00/n12.17 k25/0.98:g2.00/n13.27 k20/0.98:g2.00/n14.27, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right hip: kogel 18.50 mm, breedte 30.85 mm, verhouding 0.60, auto goed, passing groen, wand 1.65 mm, stand 20, nek 15.11 mm, pogingen 30/0.98:g1.65/n12.91 k25/0.98:g1.65/n14.07 k20/0.98:g1.65/n15.11, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right hip: kogel 17.00 mm, breedte 28.55 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 20, nek 13.85 mm, pogingen 30/0.98:g2.00/n11.81 k25/0.98:g2.00/n12.88 k20/0.98:g2.00/n13.85, overgeslagen: the cut lost part of the model here, place it by hand
+[cj-rig] 9 joint(s) lost part of the fine mesh: again on a watertight copy
+cj-maat Neck: kogel 9.50 mm, breedte 17.02 mm, verhouding 0.56, auto goed, passing groen, wand 1.63 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.31/n6.31 30/0.85:g1.70/n4.17 30/0.94:g1.63/n5.56 k30/0.98:o1.31/n6.31, geplaatst
+cj-maat Left shoulder: kogel 8.00 mm, breedte 13.66 mm, verhouding 0.59, auto goed, passing groen, wand 1.66 mm, stand 30, nek 4.61 mm, pogingen 30/0.98:o1.42/n5.22 30/0.85:g1.66/n3.45 30/0.94:g1.66/n4.61 k30/0.98:o1.42/n5.22, geplaatst
+cj-maat Right shoulder: kogel 8.00 mm, breedte 13.66 mm, verhouding 0.59, auto goed, passing groen, wand 1.67 mm, stand 30, nek 4.61 mm, pogingen 30/0.98:o1.42/n5.22 30/0.85:g1.67/n3.45 30/0.94:g1.67/n4.61 k30/0.98:o1.42/n5.22, geplaatst
+cj-maat Left hip: kogel 17.00 mm, breedte 28.61 mm, verhouding 0.59, auto goed, passing groen, wand 2.00 mm, stand 20, nek 13.85 mm, pogingen 30/0.98:g2.00/n11.81 k25/0.98:g2.00/n12.88 k20/0.98:g2.00/n13.85, geplaatst
+cj-maat Right hip: kogel 17.00 mm, breedte 28.61 mm, verhouding 0.59, auto goed, passing groen, wand 2.00 mm, stand 20, nek 13.85 mm, pogingen 30/0.98:g2.00/n11.81 k25/0.98:g2.00/n12.88 k20/0.98:g2.00/n13.85, geplaatst
+Info: 9 joints · 2 rig · 2 mirror · 5 preset on a watertight copy (cuts on the original mesh lost part of it).
+[cj-rust-toets] ronde 2: uitslag={'FINISHED'} gewrichten=9: Left elbow · Hinge · 0–140° · from rig; Right elbow · Hinge · 0–140° · mirror; Left knee · Hinge · 0–120° · from rig; Right knee · Hinge · 0–120° · mirror; Neck · Ball · ±30° · preset; Left shoulder · Ball · ±30° · preset; Right shoulder · Ball · ±30° · preset; Left hip · Ball · ±20° · preset; Right hip · Ball · ±20° · preset
+[cj-rust-toets] ronde 2: overgeslagen: 
+[cj-rust-toets] OK   (c) ronde 2: geen gewricht overgeslagen met 'lost part of the model'
+[cj-rust-toets] OK   (d) ronde 2: minstens 6 gewrichten met Left elbow, Right elbow, Left knee, Right knee (9)
+[cj-rust-toets] OK   (e) ronde 2: alle 10 delen gesloten
+[cj-rust-toets] OK   (e) ronde 2: elk deel één stuk ([1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+[cj-rust-toets] OK   (f) ronde 2: eerst op de fijne mesh (59 sneden), dan een dichte kopie (mens_gesloten), origineel verborgen bewaard (True)
+[cj-rust-toets] KLAAR 0 FOUT
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+OBJ import of 'mh_base.obj' took 26.53 ms
+OBJ import of 'mh_base.obj' took 25.14 ms
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-ai] Pro geladen: True
+[cj-mens] RIG: 20 botten, knie L (28.5, 14.0, 80.5), elleboog L (56.4, 17.4, 210.0)
+Info: Joint placed. Tight: wall 0.97 mm (aim for 1.5 mm or more). 7.235 s. Auto: no size gives a good fit here (mesh 15.6 mm thick at the cut). Ball centre 3 mm past the cursor, along the axis.
+Error: Not placed: only a 3.0 mm ball fits here, too small for this 16 mm thick part (at least 7 mm). Try a thicker spot, or change the 3D cursor rotation (N panel, View tab)
+[cj-nek-toets] (a) uitslag {'CANCELLED'}, nieuwe delen 0 [], melding ['Error: Not placed: only a 3.0 mm ball fits here, too small for this 16 mm thick part (at least 7 mm). Try a thicker spot, or change the 3D cursor rotation (N panel, View tab)\n']
+[cj-nek-toets] OK   (a) langs het bot: geweigerd, geen nieuwe delen
+[cj-nek-toets] OK   (a) de mens is weer zichtbaar en ongewijzigd
+[cj-nek-toets] OK   (a) melding zegt 'too small'
+[cj-nek-toets] OK   (a) de mens is weer actief en geselecteerd
+Info: Joint placed. Good fit. 0.796 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Neck: ball, ±20°.
+[cj-nek-toets] (a2) uitslag {'FINISHED'}, nieuwe delen 2
+[cj-nek-toets] OK   (a2) zonder opnieuw kiezen: de knop werkt meteen weer
+[cj-mens] RIG: 20 botten, knie L (28.5, 14.0, 80.5), elleboog L (56.4, 17.4, 210.0)
+Info: Joint placed. Good fit. 0.794 s. Ball centre 3 mm past the cursor, along the axis.
+Info: Neck: ball, ±20°.
+[cj-nek-toets] (b) uitslag {'FINISHED'}, nieuwe delen 2, passing ['groen', 'groen']
+[cj-nek-toets] OK   (b) rechtop: nek geplaatst met Good fit
+[cj-nek-toets] KLAAR 0 FOUT
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+OBJ import of 'mh_base.obj' took 26.42 ms
+OBJ import of 'mh_base.obj' took 24.56 ms
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-ai] Pro geladen: True
+Info: Watertight copy mens_gesloten made (293294 faces)
+[cj-mens-buig] OK linkerelleboog in rust 46.9 graden gebogen
+Info: Hinge placed. Bends 0° to 135°. Limb axis taken from the mesh. Check the hinge direction; Undo if it is wrong. 14.442 s.
+[cj-mens-buig] OK Place hinge op de elleboog: {'FINISHED'}, weigering None
+[cj-mens-buig] OK twee gesloten delen
+[cj-mens-buig] OK bereik 135.35
+[cj-mens-buig] OK melding: Hinge placed. Bends 0° to 135°. Limb axis taken from the mesh. Check the hinge direction; Undo if it is wrong.
+[cj-mens-buig] OK lidas 0.1 graden van de looprichting van de arm (bovenarm plus onderarm)
+[cj-mens-buig] KLAAR 0 FOUT
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+OBJ import of 'mh_base.obj' took 26.43 ms
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-mens] RIG: 20 botten, knie L (28.5, 14.0, 80.5), elleboog L (56.4, 17.4, 210.0)
+[cj-knie-achter] OK   alleen een gewone knie krijgt ACHTER_KNIE; alleen na open randen nog eens met de oude as ({'KNEE open': [0.0, None], 'KNEE overlap': [0.0], 'KNEE schuin': [None], 'ELBOW': [None], 'ANKLE': [None]}), daarna None
+Info: Saved copy as "figuur.blend"
+Info: 2 joints · 1 rig · 1 mirror.
+[cj-knie-achter] ACHTER_KNIE 0.15: {'FINISHED'}, 3 delen, weg 12833 mm3, knieen {'Left knee': (120.0, None), 'Right knee': (120.0, None)}, maten [('KNEE', 0.15, 1.12), ('KNEE', 0.15, 1.12)], overgeslagen 
+00:05.342  blend            | Read blend: "/tmp/tmpm7by55e5/figuur.blend"
+[cj-rig] Left knee: bends to 118, there it touches body
+Info: 2 joints · 1 rig · 1 mirror.
+[cj-knie-achter] ACHTER_KNIE 0.0: {'FINISHED'}, 3 delen, weg 7530 mm3, knieen {'Left knee': (118.2, None), 'Right knee': (120.0, None)}, maten [('KNEE', 0.0, 3.97), ('KNEE', 0.0, 3.97)], overgeslagen 
+[cj-knie-achter] Blender 5.3.0, mens
+[cj-knie-achter] OK   ACHTER_KNIE is 0 en ACHTER_NU staat na afloop op None
+[cj-knie-achter] OK   beide knieën geplaatst (['Left knee', 'Right knee'])
+[cj-knie-achter] OK   knie: as midden in het lid, e = 0 ([0.0, 0.0])
+[cj-knie-achter] OK   knie: wand minstens 0,3 mm ([3.97, 3.97])
+[cj-knie-achter] OK   minder volume weg: 7530 mm3 tegen 12833 met de oude as
+[cj-knie-achter] FOUT Left knee: bereik 118.2 tegen 120.0 met de oude as
+[cj-knie-achter] OK   Right knee: bereik 120.0 tegen 120.0 met de oude as
+[cj-knie-achter] OK   3 delen, alle gesloten en één stuk
+[cj-knie-achter] KLAAR 1 FOUT
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+OBJ import of 'mh_base.obj' took 26.74 ms
+
+Blender quit
+FOUT: knie met de as in het midden op de MakeHuman-figuur
+[geheugen] 00:28:01 vrij 14486 MB, grootste blender (KB): 364472 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig.py -- /tmp/click_joints_betaald.zip
+[geheugen] 00:29:00 vrij 14611 MB, grootste blender (KB): 479624 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 150
+[geheugen] 00:30:01 vrij 13993 MB, grootste blender (KB): 811312 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 150
+[geheugen] 00:31:01 vrij 12793 MB, grootste blender (KB): 2312664 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 00:32:00 vrij 12843 MB, grootste blender (KB): 2284352 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 00:33:01 vrij 13326 MB, grootste blender (KB): 1637668 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 00:34:00 vrij 12218 MB, grootste blender (KB): 2597368 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 00:35:00 vrij 13261 MB, grootste blender (KB): 1636440 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 00:36:01 vrij 12933 MB, grootste blender (KB): 1903060 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 00:37:00 vrij 13011 MB, grootste blender (KB): 1945712 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 00:38:01 vrij 14409 MB, grootste blender (KB): 536552 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_omhoog.py -- /tmp/click_joints_betaald.zip
+[geheugen] 00:39:01 vrij 13827 MB, grootste blender (KB): 1077048 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_omhoog.py -- /tmp/click_joints_betaald.zip
+[geheugen] 00:40:00 vrij 14904 MB, grootste blender (KB): 
+[geheugen] 00:41:01 vrij 13535 MB, grootste blender (KB): 1048356 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:42:01 vrij 13308 MB, grootste blender (KB): 1427360 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:43:00 vrij 12800 MB, grootste blender (KB): 2241200 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:44:01 vrij 12740 MB, grootste blender (KB): 2189004 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:45:00 vrij 14093 MB, grootste blender (KB): 881448 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:46:01 vrij 12821 MB, grootste blender (KB): 2195772 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:47:00 vrij 13119 MB, grootste blender (KB): 1756192 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:48:00 vrij 12729 MB, grootste blender (KB): 2411520 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:49:01 vrij 13580 MB, grootste blender (KB): 1416084 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:50:00 vrij 12679 MB, grootste blender (KB): 2232644 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:51:01 vrij 12943 MB, grootste blender (KB): 2043920 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:52:01 vrij 12726 MB, grootste blender (KB): 2427320 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:53:00 vrij 13323 MB, grootste blender (KB): 1675920 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:54:01 vrij 13355 MB, grootste blender (KB): 1774804 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:55:00 vrij 13250 MB, grootste blender (KB): 1747724 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:56:00 vrij 12789 MB, grootste blender (KB): 2182472 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:57:01 vrij 12694 MB, grootste blender (KB): 2091480 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:58:00 vrij 12884 MB, grootste blender (KB): 1850824 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 00:59:01 vrij 12581 MB, grootste blender (KB): 2009412 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:00:01 vrij 12605 MB, grootste blender (KB): 2163824 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:01:00 vrij 13286 MB, grootste blender (KB): 1598136 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:02:01 vrij 12642 MB, grootste blender (KB): 2267412 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:03:00 vrij 12490 MB, grootste blender (KB): 2610808 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:04:00 vrij 12791 MB, grootste blender (KB): 2062108 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:05:01 vrij 12737 MB, grootste blender (KB): 2189180 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:06:00 vrij 13051 MB, grootste blender (KB): 1709404 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:07:01 vrij 12504 MB, grootste blender (KB): 1983360 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:08:01 vrij 13025 MB, grootste blender (KB): 1919420 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:09:00 vrij 12957 MB, grootste blender (KB): 2116664 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:10:01 vrij 14231 MB, grootste blender (KB): 791140 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_knie_achter.py -- /tmp/click_joints_betaald.zip vroid /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:11:01 vrij 13160 MB, grootste blender (KB): 1775000 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_knie_achter.py -- /tmp/click_joints_betaald.zip vroid /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 01:12:00 vrij 14560 MB, grootste blender (KB): 370980 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_testkaart.py -- /tmp/click_joints_betaald.zip
+[geheugen] 01:13:01 vrij 13754 MB, grootste blender (KB): 1340660 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_meshy_rig.py -- /tmp/click_joints_betaald.zip /tmp/meshy/MESHY_GLB/people/man_backpack.gl
+[geheugen] 01:14:00 vrij 13797 MB, grootste blender (KB): 1133380 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_meshy_rig.py -- /tmp/click_joints_betaald.zip /tmp/meshy/MESHY_GLB/people/man_backpack.gl
+[geheugen] 01:15:01 vrij 12824 MB, grootste blender (KB): 2331692 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_meshy_rig.py -- /tmp/click_joints_betaald.zip /tmp/meshy/MESHY_GLB/people/man_backpack.gl
+[geheugen] 01:16:00 vrij 14345 MB, grootste blender (KB): 552088 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_t.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 01:17:01 vrij 14073 MB, grootste blender (KB): 878208 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 01:19:00 vrij 14211 MB, grootste blender (KB): 804104 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 01:20:01 vrij 13413 MB, grootste blender (KB): 1442996 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 01:21:00 vrij 13384 MB, grootste blender (KB): 1469444 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 01:22:01 vrij 12979 MB, grootste blender (KB): 1847476 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mens_rust.py -- /tmp/click_joints_betaald.zip /tmp/mh_base.obj
+[geheugen] 01:23:00 vrij 14249 MB, grootste blender (KB): 486792 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_knie_achter.py -- /tmp/click_joints_betaald.zip mens /tmp/mh_base.obj
+##[warning]cj-maat Right shoulder: kogel 8.00 mm, breedte 14.23 mm, verhouding 0.56, auto goed, passing groen, wand 1.88 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.88/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+##[warning]cj-maat Right shoulder: kogel 8.00 mm, breedte 14.36 mm, verhouding 0.56, auto goed, passing groen, wand 1.93 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.93/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+##[warning]cj-maat Right shoulder: kogel 8.00 mm, breedte 14.51 mm, verhouding 0.55, auto goed, passing groen, wand 1.81 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.81/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+##[warning]cj-maat Right shoulder: kogel 8.00 mm, breedte 13.57 mm, verhouding 0.59, auto goed, passing groen, wand 1.66 mm, stand 30, nek 4.61 mm, pogingen 30/0.98:o1.38/n5.22 30/0.85:g1.67/n3.45 30/0.94:g1.66/n4.61 k30/0.98:o1.38/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+##[warning]cj-maat Left shoulder: kogel 8.00 mm, breedte 13.66 mm, verhouding 0.59, auto goed, passing groen, wand 1.66 mm, stand 30, nek 4.61 mm, pogingen 30/0.98:o1.42/n5.22 30/0.85:g1.66/n3.45 30/0.94:g1.66/n4.61 k30/0.98:o1.42/n5.22, geplaatst
+##[warning]cj-maat Right shoulder: kogel 8.00 mm, breedte 13.66 mm, verhouding 0.59, auto goed, passing groen, wand 1.67 mm, stand 30, nek 4.61 mm, pogingen 30/0.98:o1.42/n5.22 30/0.85:g1.67/n3.45 30/0.94:g1.67/n4.61 k30/0.98:o1.42/n5.22, geplaatst
+##[error][cj-nek-toets] KLAAR 0 FOUT
+##[error][cj-mens-buig] KLAAR 0 FOUT
+##[error][cj-knie-achter] FOUT Left knee: bereik 118.2 tegen 120.0 met de oude as
+##[error][cj-knie-achter] KLAAR 1 FOUT
+##[error]FOUT: knie met de as in het midden op de MakeHuman-figuur
+##[error]::warning title=Maat schouder::cj-maat Right shoulder: kogel 8.00 mm, breedte 14.23 mm, verhouding 0.56, auto goed, passing groen, wand 1.88 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.88/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+##[error]::warning title=Maat schouder::cj-maat Right shoulder: kogel 8.00 mm, breedte 14.36 mm, verhouding 0.56, auto goed, passing groen, wand 1.93 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.93/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+##[error]::warning title=Maat schouder::cj-maat Right shoulder: kogel 8.00 mm, breedte 14.51 mm, verhouding 0.55, auto goed, passing groen, wand 1.81 mm, stand 30, nek 5.22 mm, pogingen 30/0.98:g1.81/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+##[error]::warning title=Maat schouder::cj-maat Right shoulder: kogel 8.00 mm, breedte 13.57 mm, verhouding 0.59, auto goed, passing groen, wand 1.66 mm, stand 30, nek 4.61 mm, pogingen 30/0.98:o1.38/n5.22 30/0.85:g1.67/n3.45 30/0.94:g1.66/n4.61 k30/0.98:o1.38/n5.22, overgeslagen: the cut lost part of the model here, place it by hand
+##[error]Process completed with exit code 1.
