@@ -11,6 +11,14 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## Versie 25: dag 7 erbij (29 december)
+
+- Dag 7 is omgebouwd naar de vorm van dag 2 tot en met 6 (`proef/open/97-dag-7.js`, zinnen in `39-zzzzzzzzzzzzzz-dag7-en.js`). De dag zelf blijft in `src/58-v7-*.js` en `57-*.js`.
+- Vanaf dag 7 meldt een dag zichzelf aan met `D.vraag23.meld(dag, {...})`. In `80-dag-2-en-3.js` hoeft voor dag 8 en verder dus niets meer bij.
+- Na een AI-speler aangepast: de verstopplek klopt nu met de tekst, Gloop wijst zelf op een goede plek, geen krijt meer achter puin, geen klusjeshints midden in het spoor, en de kaarsenpuzzel zegt nu wat je nodig hebt om hem te beredeneren. Die aanpassingen zijn alleen met vaste tests nagespeeld, niet opnieuw door een AI-speler.
+- Bouwen: `python3 build.py uit.html proef hoed vrijer open dag2 dag3 dag4 dag5 dag6 dag7`. Test: `node test/open7.js uit.html [dag mensen verstop bed stil inhaal]`. `open6.js` accepteert nu dat het spel na dag 6 doorloopt naar dag 7.
+- De nieuwe zinnen zijn nog niet door de schrijver nagelezen.
+
 ## Versie 24: een reden bij je verdenking, en dag 6 erbij (29 december)
 
 - Dag 4 en 5: na "Who do I suspect tonight?" kies je welk briefje van vandaag erbij hoort (`proef/open/95-reden.js`). "I don't know yet" mag altijd, en het spel zegt nooit of de keuze klopt. De avond erna staat je reden van gisteren erbij.

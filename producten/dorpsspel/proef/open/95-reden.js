@@ -14,7 +14,7 @@
 
   // ---- 2. waarom denk ik dat?
   const zin = b => b.p ? b.t : `"${b.t}"`;
-  D.reden = (id, dan) => { const d = M.vdag(), l = E.bladen().filter(b => (b.d || 1) === d), zet = b => { if (b) (D.speur.nu().redenen ||= {})[d] = zin(b); dan(); }; if (!E.vrij() || (d < 4 || d > 6) || id === 'niemand' || !l.length) return dan();
+  D.reden = (id, dan) => { const d = M.vdag(), l = E.bladen().filter(b => (b.d || 1) === d), zet = b => { if (b) (D.speur.nu().redenen ||= {})[d] = zin(b); dan(); }; if (!E.vrij() || d < 4 || id === 'niemand' || !l.length) return dan();
     const hand = l.find(b => b.p === 'hand'); if (hand && S.vrij.hand === id) return zet(hand); /* net zelf gekozen van wie die hand was: niet twee keer hetzelfde vragen */
     M.straks(.1, () => E.laatzien('gloop', id === 'gloop' ? D.VERDACHT.ik : N[id], zet, L.vraag, L.weetniet, d)); };
   D.redenvan = d => D.speur.nu().redenen?.[d];

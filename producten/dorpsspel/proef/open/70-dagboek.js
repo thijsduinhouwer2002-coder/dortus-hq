@@ -6,7 +6,7 @@
 (() => {
   if (!D.vrijer) return;
   const M = D.motor, { S, ik, wie, klank } = M, N = D.NAMEN_EN, Z = D.VRIJ1_EN, O = D.OPEN_EN, B = D.BLAD1_EN, $ = id => document.getElementById(id), boek = $('boek'), vel = $('vrijblad');
-  const X = () => S.w1b, aan = () => S.fase === 'spel' && !!X() && (/^(w1|v[2-6])/.test(S.stap) || !!S.vrij?.zes && /^n3/.test(S.stap)), vrij = () => aan() && !!S.vrij?.v, bladen = () => X().blad ||= [], tekst = () => { const x = X(); if (x.schrift === undefined) { /* een oude bewaring had drie of zes losse regels: die komen onder elkaar te staan */ const l = x.eigen || []; x.schrift = l.map(t => String(t || '').trim()).filter(Boolean).join('\n'); if (x.pin?.[0] === 'e') { x.prik = l[x.pin.slice(2)] || ''; x.pin = x.prik ? 'e_0' : null; } delete x.eigen; } return x.schrift; };
+  const X = () => S.w1b, aan = () => S.fase === 'spel' && !!X() && (/^(w1|v([2-9]|[12]\d))/.test(S.stap) || !!S.vrij?.zes && /^n\d/.test(S.stap)), vrij = () => aan() && !!S.vrij?.v, bladen = () => X().blad ||= [], tekst = () => { const x = X(); if (x.schrift === undefined) { /* een oude bewaring had drie of zes losse regels: die komen onder elkaar te staan */ const l = x.eigen || []; x.schrift = l.map(t => String(t || '').trim()).filter(Boolean).join('\n'); if (x.pin?.[0] === 'e') { x.prik = l[x.pin.slice(2)] || ''; x.pin = x.prik ? 'e_0' : null; } delete x.eigen; } return x.schrift; };
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
 
   // ---- wat een zin waard is. 'kip.feest' spreekt 'kip.kaat' tegen, enzovoort. 'wie' is bewijs dat Kate het hok zelf open liet

@@ -49,7 +49,7 @@ D.GESPREK.vrij5 = {
   volg: ['Is somebody there?', 'Just a puddle.', 'Just a bucket.', 'Just the wind. With eyes.'],
   volgtel: ['Forty-one. Forty-two.', 'Sixty. Good. Sixty.'], // ze telt haar stappen
   volgpaal: ['Six posts. Seven.', 'Eight. All there.'], // alleen van dichtbij, op de kade: ze telt de meerpalen, fluisterend
-  volgkwijt: [['gloop', 'It saw me. I have to stay a puddle until the lamp walks on.']],
+  volgkwijt: [['gloop', 'It saw me. Next time I\'ll be a puddle as soon as the lamp stops.']],
   // ---- HET RAAM
   raam: [['gloop', `It's ${DO}.`]],
   raamkoppen: [['gloop', 'Two cups.'], ['gloop', 'No. One.']], // na het terugzetten
