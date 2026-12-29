@@ -19,6 +19,7 @@ W_PEN = 0.15        # every connector less than the plan through the head had: a
 W_DUN = 3.0         # a part that is only a sliver, on top of W_STUK
 W_STUK, W_SNEDE = 1.0, 0.3  # a part more, the cut area (the whole of the old plan is 1.0)
 PLEKKEN, PROEVEN, BUNDEL = 13, 3, 2  # places per cut, how many of them get the whole price, plans kept
+PROEFSNEDEN, ANDERS_MM = 3, 4.0  # cut this many plans for real at most; plans closer than this count as the same
 RAND_MM = 0.5       # look this far on both sides of the chosen place (van_de_rand)
 MAX_GETELD = 1000   # cut faces to try from one start, so a model with many cuts does not take minutes
 
@@ -43,13 +44,15 @@ def kaal(verbindt, grenzen):
                if not any(x[1] for x in verbindt.vlak(grenzen, a, t)))
 
 
-def zoek(punten, driehoeken, oud, starts, bed, hoofd, verbindt=None, schillen=False):
+def zoek(punten, driehoeken, oud, starts, bed, hoofd, verbindt=None, schillen=False, proef=None,
+         slechter=None):
     """The plan goes through the head: looks for one that does not, and that holds together just as well.
 
     All cuts move, not only the one through the head: beside a head the cut goes through a thin arm, and then the pins
     have to come from a better place for the other cuts. oud: the plan (plan.maak) that goes through the head.
     starts: plans to start from, the same number of cuts and one more. The price counts the head, joints without a
-    connector (verbindt), slivers and extra parts, all compared with oud. Returns (start, positions per axis in mm),
+    connector (verbindt), slivers and extra parts, all compared with oud. proef and slechter (proefsplitsing.py): the best
+    plans are cut for real, and the first one that is no worse than oud wins. Returns (start, positions per axis in mm),
     or None when oud is the best there is."""
     lo, hi = oud["lo"], oud["hi"]
     m = schoon.Model(punten, driehoeken)
@@ -166,12 +169,24 @@ def zoek(punten, driehoeken, oud, starts, bed, hoofd, verbindt=None, schillen=Fa
             return float("inf")  # glue everywhere, or on two more cuts: never, the head is not worth that
         return prijs(g) - (W_ZOEK - W_KOP) * raak(g)
 
-    keuze = (eind(eerst) - schoon.MIN_WINST, None, eerst)
+    kan = []
     for uit in starts:
-        g = van_de_rand(daal(uit), uit)
-        grootste = [max(b - a for a, b in zip(r, r[1:])) for r in ([lo[a]] + g[a] + [hi[a]] for a in range(3))]
-        if raak(g):
-            continue  # one cut through the face is as bad as two: then the old plan is better
-        if eind(g) < keuze[0] and past(grootste, bed):
-            keuze = (eind(g), uit, g)
-    return keuze[1:] if keuze[1] is not None else None
+        eerste = van_de_rand(daal(uit), uit)
+        maten = [len(r) for r in eerste]
+        for s in [tuple(map(tuple, eerste))] + [s for s, (_p, heel) in bekend.items() if heel and [len(r) for r in s] == maten]:
+            g = [list(r) for r in s]
+            grootste = [max(b - a for a, b in zip(r, r[1:])) for r in ([lo[a]] + g[a] + [hi[a]] for a in range(3))]
+            if not raak(g) and past(grootste, bed):  # one cut through the face is as bad as two: then the old plan stays
+                kan.append((eind(g), len(kan), uit, g))
+    grens = eind(eerst) - schoon.MIN_WINST
+    gedaan, ref = [], proef(eerst) if proef is not None else None
+    for p, _nr, uit, g in sorted(kan, key=lambda x: x[:2]):
+        if p >= grens or len(gedaan) == PROEFSNEDEN:
+            break
+        if any([len(r) for r in g] == [len(r) for r in d] and all(abs(x - y) < ANDERS_MM for r, q in zip(g, d) for x, y in zip(r, q))
+               for d in gedaan):
+            continue  # nearly the same as one that failed
+        gedaan.append(g)
+        if proef is None or not slechter(proef(g), ref):
+            return uit, g
+    return None

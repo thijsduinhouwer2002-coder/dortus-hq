@@ -836,7 +836,9 @@ class Arm(Lijmt):
 class Nooit(Arm):
     """No pin anywhere but through the middle, and every joint to glue is free: only the hard rule keeps the cut there."""
     def vlak(self, grenzen, as_, t):
-        return self.vlakken(grenzen, as_, t, 4 if as_ == 0 and abs(grenzen[0][t - 1] - 150.0) < 25.0 else 0)
+        # the place is always there, so no part counts as loose: that rule must not do the work of this one
+        n = 4 if as_ == 0 and abs(grenzen[0][t - 1] - 150.0) < 25.0 else 0
+        return [(opp, n, cel, plek) for opp, _n, cel, plek in self.vlakken(grenzen, as_, t, 1)]
 
     def prijs_vlak(self, vlakken):
         return -3.0
@@ -846,7 +848,8 @@ laag = (176.0, 176.0, 200.0)
 om = plan.maak(pop[0], laag, pop[1], om_hoofd=True, teller=Arm())
 stap("hoofd: naast het hoofd past geen pen, dan schuift de andere snede naar een plek met pennen",
      not any(hoofd.raakt(h, a, c) for a, c in om["snedes"]) and any(a == 2 and c < 100.0 for a, c in om["snedes"]), str(om["snedes"]))
-om = plan.maak(pop[0], laag, pop[1], om_hoofd=True, teller=Nooit())
+ruim = (230.0, 230.0, 290.0)  # room for one cut beside the head: one cut without a pin is allowed, a model without any is not
+om = plan.maak(pop[0], ruim, pop[1], om_hoofd=True, teller=Nooit())
 stap("hoofd: nooit van pennen naar helemaal geen pennen", Nooit().aantal([[c for a, c in om["snedes"] if a == x] for x in range(3)])[0] > 0,
      str(om["snedes"]))
 
@@ -860,6 +863,12 @@ class Taille(Nooit):
 om = plan.maak(pop[0], (151.0, 151.0, 200.0), pop[1], om_hoofd=True, teller=Taille())
 stap("hoofd: twee sneden zonder pen erbij is te veel, dan blijft de snede staan", any(a == 0 and c == 150.0 for a, c in om["snedes"]),
      str(om["snedes"]))
+kapot = []
+om = plan.maak(pop[0], ruim, pop[1], om_hoofd=True, proef=lambda g: kapot.append(g) or len(kapot), slechter=lambda a, b: a == 2)
+stap("hoofd: valt de proefsnede tegen, dan het volgende plan", len(kapot) == 3 and [c for a, c in om["snedes"] if a == 0] == kapot[2][0]
+     and kapot[1][0] != kapot[2][0], str(kapot))
+om = plan.maak(pop[0], ruim, pop[1], om_hoofd=True, proef=lambda g: g, slechter=lambda a, b: True)
+stap("hoofd: vallen alle proefsneden tegen, dan het oude plan", om["snedes"] == [(0, 150.0)], str(om["snedes"]))
 m = schoon.Model(*pop)
 stap("hoofd: een stuk zonder pen wordt geteld", (m.zonder([[100.0, 200.0], [], []], [(0, (100.0, 30.0, 170.0))], False),
      m.zonder([[100.0, 200.0], [], []], [(0, (100.0, 30.0, 170.0)), (0, (200.0, 30.0, 170.0))], False)) == (1, 0),
