@@ -11,7 +11,8 @@ Zelfgemaakte figuren van 200 mm met een rig en gewichten, geen downloads. Code 0
 8. Na de keuring van 28 dec: lukt er geen enkel gewricht, staan de originelen in een verborgen collectie, of telt een
    ronde op de fijne mesh, dan staat de rig weer zoals eerst. De ronde met krappe ellebogen krijgt ook een spleet.
 9. Een lijf in lappen langs zijn UV-naden krijgt geen vlies door de lucht.
-10. Houdt een ander deel (een stijve jas) het lid eerder tegen, dan zakt het aantal graden in de lijst mee."""
+10. Houdt een ander deel (een stijve jas) het lid eerder tegen, dan zegt de lijst op hoeveel
+   graden; het eigen bereik van het scharnier blijft."""
 import importlib
 import sys
 
@@ -407,20 +408,24 @@ def main():
         for k, w in data.items():
             o[k] = w
         return o
-    for muur, wil in ((-40, 36.0), (-90, 135.0)):
+    for muur, wil in ((-40, 36.0), (-90, None)):
         been = blok("been", (0, 0, -32), (3, 3, 28), cj_deel="B", cj_soort="SCHARNIER", cj_scharnier_punt=(0, 0, 0),
                     cj_snijpunt=(0, 0, 0), cj_as=(0, 0, -1), cj_buigkant=(0, -1, 0), cj_bereik_graden=135.0)
         been["cj_lid"] = "left thigh"
         scheen = blok("scheen", (0, 0, -61), (3, 3, 4), cj_deel="B", cj_lid="left shin")  # hangt eraan, houdt niets tegen
         tussen = blok("been_gesloten_A", (0, 0, 32), (3, 3, 28), cj_deel="A", cj_soort="SCHARNIER", cj_snijpunt=(0, 0, 0),
-                      cj_bereik_graden=135.0)  # verborgen tussendeel: ook daar lezen lijst en boog het getal
+                      cj_bereik_graden=135.0)  # verborgen tussendeel: ook daar leest de lijst het getal
         tussen.hide_set(True)
         jas = blok("jas", (0, muur, 0), (30, 1, 100), cj_deel="A")
         bpy.context.view_layer.update()
         heel.bijwerken(bpy.context, "f")
-        kreeg = [json.loads(o["cj_gewrichten"])[0]["graden"] for o in (been, jas, tussen)]
-        kreeg += [been["cj_bereik_graden"], tussen["cj_bereik_graden"]]
-        check(max(kreeg) == min(kreeg) and abs(kreeg[0] - wil) < 4, f"muur op {muur} mm: {kreeg} graden (verwacht {wil:.0f})")
+        recs = [json.loads(o["cj_gewrichten"])[0] for o in (been, jas, tussen)]
+        raakt = [r.get("raakt") for r in recs]
+        goed = all(g is not None and abs(g - wil) < 4 for g in raakt) if wil else raakt == [None] * 3
+        check(goed and all(bool(fig.raakt_regel(r)) == bool(wil) for r in recs), f"muur op {muur} mm: raakt op {raakt} (verwacht {wil})")
+        # Het eigen bereik van het scharnier blijft: met de arm omhoog buigt een elleboog verder dan langs de romp.
+        eigen = [r["graden"] for r in recs] + [been["cj_bereik_graden"], tussen["cj_bereik_graden"]]
+        check(set(eigen) == {135.0}, f"muur op {muur} mm: het eigen bereik blijft 135 ({eigen})")
         for o in (been, scheen, jas, tussen):
             bpy.data.objects.remove(o)
     print("[meer] KLAAR", len(FOUT), "FOUT", flush=True)

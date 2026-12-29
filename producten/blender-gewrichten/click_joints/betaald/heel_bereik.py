@@ -3,8 +3,9 @@
 De beweegproef van het scharnier (scharnier_beweeg.py) kijkt alleen in een bol rond het draaipunt. Een stijve jas of rok
 verderop telt daar niet mee: op VRoid AvatarSample_B (300 mm) beloofde de lijst een knie van 0 tot 135 graden, en raakte
 het onderbeen al op 45 graden de jas (GEZIEN, eigen meting). Daarom na Figure from rig nog een keer, nu met elk deel in
-zijn geheel tegen alle andere delen in rechte stand. Raakt het eerder, dan komt dat getal in de lijst, de bogen en de
-schuif. Alleen omlaag, nooit omhoog; de vorm verandert niet."""
+zijn geheel tegen alle andere delen in rechte stand. Raakt het eerder, dan staat dat als eigen regel onder het gewricht in
+de lijst ("touches another part at 44 degrees") en in het bericht. Het bereik van het scharnier zelf blijft staan (CI 29 dec):
+een elleboog die op 98 graden de romp raakt, buigt verder zodra de koper de arm optilt. De vorm verandert niet."""
 import math
 
 from mathutils import Matrix, Vector
@@ -74,11 +75,12 @@ def meet(b, vormen, bomen, mee=()):
 
 
 def bijwerken(context, fig):
-    """Zet het bereik van elk scharnier van dit figuur op wat de hele delen halen. {naam: graden} van wat minstens MELDEN zakte."""
+    """Zet bij elk scharnier van dit figuur in de lijst waar het in deze stand een ander deel raakt. {naam: graden} van wat
+    minstens MELDEN eerder raakt dan het eigen bereik van het scharnier."""
     from . import figuur
     delen = [o for o in context.scene.objects if o.type == "MESH" and o.visible_get() and o.get("cj_figuur") == fig
              and (o.get("cj_deel") or o.get("cj_lid"))]
-    # Ook de verborgen tussendelen (..._gesloten_A): lijst, boog en schuif lezen het getal daar soms vandaan (nakeuring
+    # Ook de verborgen tussendelen (..._gesloten_A): de lijst leest het getal daar soms vandaan (nakeuring
     # 29 dec: het bericht zei 113 graden, de lijst nog 135).
     alle = [o for o in context.scene.objects if o.get("cj_figuur") == fig]
     vormen = {o.name: _vorm(o) for o in delen}
@@ -93,19 +95,16 @@ def bijwerken(context, fig):
             continue
         graden, wie = round(uit[0], 1), context.scene.objects[uit[1]].get("cj_lid") or uit[1]
         punt = [round(c, 4) for c in b["cj_snijpunt"]]
-        naam = figuur.zet_graden(alle, punt, graden)
-        for o in alle:
-            if o.get("cj_soort") == "SCHARNIER" and "cj_snijpunt" in o and [round(c, 4) for c in o["cj_snijpunt"]] == punt:
-                o["cj_bereik_graden"] = graden
+        naam = figuur.zet_raakt(alle, punt, graden)
         if naam:
             if was - graden >= MELDEN:
                 minder[naam] = graden
-            print(f"[cj-rig] {naam}: bends to {graden:.0f}, there it touches {wie}", flush=True)
+            print(f"[cj-rig] {naam}: touches {wie} at {graden:.0f} in this pose", flush=True)
     return minder
 
 
 def tekst(minder):
     if not minder:
         return ""
-    lijst = ", ".join(f"{n} {g:.0f}\u00b0" for n, g in minder.items())
-    return f"Bends less because another part is in the way: {lijst}"
+    lijst = ", ".join(f"{n} at {g:.0f}\u00b0" for n, g in minder.items())
+    return f"In this pose these touch another part before their end stop: {lijst}"
