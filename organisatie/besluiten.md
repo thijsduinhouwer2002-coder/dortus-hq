@@ -118,3 +118,4 @@
 - 26 dec 16:23 NL Thijs: "ja kan jij de leiding nemen over dortus? want dit gaat zo niet goed". Project Dortus leidt, niet meer Codex. Verdeling door Dortus: CLAUDE.md, Wie doet wat.
 - 28 dec 21:13 en 21:15 NL Thijs: "ik zit nu met 5 chats tegelijk te praten". Invulling door Dortus: CLAUDE.md, Zo werken we. Vervangt "minimaal 10 threads" van 24 dec.
 - 29 dec Thijs: ja op shop.dortus.com. Winkellinks altijd https://shop.dortus.com/l/<product>, nooit duinhouwer8.gumroad.com. Oude links blijven werken.
+- 29 dec Thijs: zin dat AI de code schreef "overal weghalen", ook uit FAQ. AI ook niet ontkennen; verplichte vakjes blijven aan.
