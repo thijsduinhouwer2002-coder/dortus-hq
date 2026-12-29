@@ -1,0 +1,329 @@
+{
+ "videos": [
+  {
+   "video": "WqgDSDL5twg",
+   "titel": "Blender add-on: a hinge for knees and elbows with an end stop at 115°",
+   "beschrijving": "We made a Blender add-on that places a hinge with an end stop for knees and elbows: in Blender it bends to 115° and stops there, instead of flopping backwards.\n\nBend it past the stop and the overshoot shows in red. Ball joints are free on Blender Extensions; the hinge is in Click Joints Pro. Measured in Blender. Print a test joint first: every printer is different. #blender #3dprinting #b3d #blenderaddon #articulated\n\nClick Joints Pro: dortus.com/yt\nThe link is also at the top of our channel page.",
+   "weergaven": 1637
+  },
+  {
+   "video": "wnbd8g0cFg8",
+   "titel": "Rigged character to 3D printable joints in one click | Blender",
+   "beschrijving": "Rigged a character in Blender? Click Joints Pro reads the bone names of your rig and adds the joints in one click with Figure from rig: ball joints in the neck, shoulders and hips, hinges in the elbows and knees. Exploded view shows each joint on its own, and Export STL writes one file per part.\nPrint the Fit test first: every printer is different.\n\nClick Joints Pro, add-on for Blender: https://dortus.com/yt/\n\nMusic: \"Deep Urban\" by Eugenio Mininni (Mixkit)\n\n#blender #3dprinting #rigging #b3d #blenderaddon",
+   "weergaven": 1423
+  },
+  {
+   "video": "k4GDnbR9Yxs",
+   "titel": "What holds her head on? A ball joint in Blender",
+   "beschrijving": "Add a ball joint like this one with Click Joints Pro. The Christmas sale shown at the end of this video ended on December 26, 2026.\n\nYour character, on your desk, in your hand.\n\nA ball on the neck, a socket under the head. Lift the head in Blender and you see how this figure goes together: ten separate parts, ready to export as STL.\n\nThe add-on reads the rig of your model and places the joints for you: ball joints at the neck and shoulders, hinges at the elbows and knees. Results vary by model: some joints may be skipped, so check every joint before you print. Before printing the whole figure, print one joint from your model and check how it fits.\n\nClick Joints Pro on Superhive: superhivemarket.com/products/click-joints-pro\nMore about Click Joints Pro: https://dortus.com/yt/?utm_source=yt-neck-d&utm_medium=short&utm_campaign=vroid-neck\n\nModel: early VRoid Studio alpha sample via OpenGameArt (CC0). Joints made with Click Joints Pro.\n\n#Blender #3DPrinting #VRoid #ActionFigure #STL",
+   "weergaven": 1397
+  },
+  {
+   "video": "lcUBuWMaJ_A",
+   "titel": "How far can a 3D printed knee bend? Check it in Blender",
+   "beschrijving": "How far can a 3D printed knee bend?\n\nThis knee stops at 120 degrees, read from the rig. Bend past it and the arc turns red and says how far. Back inside the stop, the red is gone. Measured in Blender. Print a test joint first: every printer is different.\n\nReal recording in Blender 5.3 with our add-on Click Joints Pro (now version 1.2.8), on a MakeHuman figure (CC0).\nClick Joints Pro: type dortus.com/yt in your browser.\n\n#blender #3dprinting #b3d #blenderaddon #shorts",
+   "weergaven": 1382
+  },
+  {
+   "video": "65JiRlDupNc",
+   "titel": "See how far a joint bends before you 3D print it (free Blender add-on)",
+   "beschrijving": "See how far a joint bends, before you print.\n\nClick Joints is a free Blender add-on for articulated, poseable 3D prints. Get it: in Blender, open Edit, Preferences, Get Extensions and search \"Click Joints\".\n\nWant a whole figure that moves? Click Joints Pro reads your rig and puts a hinge with an end stop at every elbow and knee: dortus.com/yt\n\n#blender #3dprinting #articulated #blenderaddon",
+   "weergaven": 1340
+  },
+  {
+   "video": "-fWSlDJi75Q",
+   "titel": "Make a figure STL poseable in Blender, free #shorts",
+   "beschrijving": "Got a figure STL that can't bend? Click Joints is a free Blender add-on: put the 3D cursor in the knee, click Place joint, and you get a ball and socket that shows how far it bends.\n\nGet it inside Blender: Edit → Preferences → Get Extensions, search \"Click Joints\", Install.\nPrint one test joint first: every printer is different.\n\nRobot: our own model.\nMusic: \"Deep Urban\" by Eugenio Mininni (Mixkit)\n\n#blender #3dprinting #b3d #blenderaddon #articulated",
+   "weergaven": 1296
+  },
+  {
+   "video": "K-OLhtpaXVE",
+   "titel": "Will this elbow bend too far? Blender figure joints with a stop #blender #3dprinting",
+   "beschrijving": "Click Joints Pro ($19): https://dortus.com/yt/\nFigure from rig turns your rigged figure into printable parts in one click. Elbows and knees get a hinge with an end stop; bend past it and Blender shows red where the parts hit.\nPrint the Fit test strip first: every printer is different.\nFree version (ball and pin joints): search \"Click Joints\" in Blender, under Get Extensions.",
+   "weergaven": 1273
+  },
+  {
+   "video": "_4VUcyL3mGk",
+   "titel": "Test fit first: print one small block before the big one | Blender",
+   "beschrijving": "Model too big for your printer? Click Cuts for Blender splits it to fit the bed and adds pins to join the parts.\nBefore you print all the parts, press Make fit test: one small block with your own pin at four clearances, plus four pins.\nPrint that block first and pick the clearance where the pin slides in by hand without wobble. Every printer is different.\n\nClick Cuts, add-on for Blender: https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=youtube-short\n\nModel: Horse Statue 01 by Poly Haven (CC0).\nMusic: \"Deep Urban\" by Eugenio Mininni (Mixkit)\n\n#blender #3dprinting #b3d #blenderaddon",
+   "weergaven": 1243
+  },
+  {
+   "video": "V4acsu2wQq8",
+   "titel": "Too big for your bed? Split it to fit | Blender",
+   "beschrijving": "Model too big for your printer bed? Click Cuts for Blender splits it into numbered parts that fit, with pins to join them.\nPrint the fit test first: every printer is different.\n\nClick Cuts for Blender: https://dortus.com/click-cuts/\n\nModel: Horse Statue 01 by Poly Haven (CC0).\nMusic: \"Deep Urban\" by Eugenio Mininni (Mixkit)\n\n#blender #3dprinting #b3d #blenderaddon",
+   "weergaven": 1227
+  },
+  {
+   "video": "KCJsdsBxYXU",
+   "titel": "How far will this knee bend? Check it before you print #shorts",
+   "beschrijving": "Place a ball joint in the knee with one click, see the fit and how far it bends, pose the leg, then export one STL per part.\nEvery printer is different, so start with the gap that suits yours.\n\nClick Joints is free in Blender: Edit, Preferences, Get Extensions, search \"Click Joints\", Install.\n\n#blender #3dprinting #b3d",
+   "weergaven": 1194
+  },
+  {
+   "video": "I78weVdhwdw",
+   "titel": "One click: rig to 10 printable parts in Blender",
+   "beschrijving": "One button turns a rigged figure into printable parts.\n\nHinges with an end stop at elbows and knees, ball joints at shoulders, hips and neck. 9 joints, 10 parts, and every joint shows its range in degrees. Measured in Blender. Print a test joint first: every printer is different.\n\nReal recording in Blender 5.3 with our add-on Click Joints Pro (now version 1.2.8), on a MakeHuman figure (CC0).\nClick Joints Pro: type dortus.com/yt in your browser.\n\n#blender #3dprinting #b3d #blenderaddon #shorts",
+   "weergaven": 1193
+  },
+  {
+   "video": "6-5rpiggTlg",
+   "titel": "Your VRoid avatar as a poseable figure? #vroid #blender #3dprinting",
+   "beschrijving": "Click Joints Pro for Blender: https://dortus.com/avatar/?utm_source=youtube-short-avatar\n\"Figure from rig\" reads the skeleton of a rigged avatar and makes separate parts with joints. On this free sample avatar from an early VRoid Studio: 9 parts and 8 joints (shoulders, elbows, hips, knees); the neck is skipped. The knee stops at 135 degrees; push further and red shows where the parts would hit.\nPrint the Fit test strip first: every printer is different.\n#vroid #vrchat #blender #3dprinting",
+   "weergaven": 1176
+  },
+  {
+   "video": "W-giu5Y8yL8",
+   "titel": "Model too big for your printer? Split it in Blender #shorts",
+   "beschrijving": "Pick your printer, click Split to fit, and every part fits your bed, with pins, pin holes and a part number on the cut faces. Want the cut somewhere else? Draw cut. Print the small fit test block first: every printer is different.\n\nClick Cuts, an add-on for Blender 4.2 and newer:\nhttps://dortus.com/click-cuts/?utm_source=youtube-cuts-short\n\nFull 2 minute walkthrough: https://youtu.be/_jYrQXgm4qU\nModel: Horse Statue 01 by Poly Haven (CC0).\n\n#blender #3dprinting #b3d #blenderaddon",
+   "weergaven": 1122
+  },
+  {
+   "video": "6ChkG9X9vjE",
+   "titel": "Will this elbow bend far enough? Check it before you print #shorts",
+   "beschrijving": "Place a ball joint in the elbow with one click, see the fit and how far it bends, pose it, then export one STL per part.\nEvery printer is different, so start with the gap that suits yours.\n\nClick Joints is free in Blender: Edit, Preferences, Get Extensions, search \"Click Joints\", Install.\n\n#blender #3dprinting #b3d",
+   "weergaven": 1121
+  },
+  {
+   "video": "auF7GxdMjmw",
+   "titel": "Ten parts to print. Which two do you test first?",
+   "beschrijving": "Ten parts to print. Start with two.\n\nPrint one knee first: the thigh and the shin, at full size, with the same settings as your final print. That shows how this hinge fits with your printer and settings. If it does not fit, you have printed two parts, not ten. The ball joints have a different shape, so test one of those too.\n\nClick Joints Pro reads the rig of your character in Blender and tries to place the joints for you: hinges at the elbows and knees, ball joints at the neck and shoulders. Results vary by model: some joints may be skipped, so check every joint before you print, even if you see no warning.\n\nClick Joints Pro: first link on our channel page. More about it: https://dortus.com/yt/?utm_source=yt-knie-2312&utm_medium=short&utm_campaign=vroid-knee\n\nModel: early VRoid Studio alpha sample via OpenGameArt (CC0). 3D render, joints made with Click Joints Pro.\n\n#Blender #3DPrinting #VRoid #ActionFigure #STL",
+   "weergaven": 1087
+  },
+  {
+   "video": "DsQa64zp9eA",
+   "titel": "Want to 3D print a poseable mannequin? #blender #3dprinting",
+   "beschrijving": "Click Joints Pro: https://dortus.com/yt/\n\"Figure from rig\" turns a rigged character into printable parts with joints: hinges with an end stop at the knees and elbows, balls at the neck, shoulders and hips. Here: a wooden-style art mannequin, 10 parts and 9 joints in one click. The knee stops where the rig stops; drag it past and red shows where the parts would hit.\nPrint the Fit test strip first: every printer is different.\n#blender #3dprinting #b3d #articulated",
+   "weergaven": 1040
+  },
+  {
+   "video": "2sBVjoZHqxM",
+   "titel": "Hard Dragon, Soft Tail: One Click in Blender #shorts",
+   "beschrijving": "Click the tail, press one button, and Click Flex splits your model into a hard body and a soft tail with an anchor inside.\n\nClick Flex (Blender add-on, $9): https://duinhouwer8.gumroad.com/l/click-flex?utm_source=yt-short-flex-draak&utm_medium=video\n\nFor printers that combine hard filament and TPU in one job. The dragon is our own model and a 3D render, not a printed part. Real Blender screen, waiting time cut.\n\n#blender #3dprinting #tpu",
+   "weergaven": 905
+  },
+  {
+   "video": "WZE5xJTL2RQ",
+   "titel": "Her Skeleton Decided Where to Cut This 30 cm Figure, in Blender",
+   "beschrijving": "Your avatar already has a skeleton. Each big bend in the rig becomes a joint: a ball at the shoulder, a hinge at the knee, and ten parts cut right at the bones.\n\nShown in Blender with Click Joints Pro, an add-on that turns a rigged avatar into a poseable figure with ball joints and hinges, exported as STL parts.\nGet it: https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=yt-short-c7&utm_medium=short&utm_campaign=week1218\n\nDigital files only; we did not print this ourselves.\nVoice: AI text to speech\nAvatar: VRoid AvatarSample_D (CC0, https://opengameart.org/content/vroid-studio-cc0-models)\n\n#3dprinting #blender #vroid #balljoint #articulated",
+   "weergaven": 905
+  },
+  {
+   "video": "eJWIkexKB4w",
+   "titel": "VRoidアバターを動かせるフィギュアに？ #VRoid #Blender #3Dプリント",
+   "beschrijving": "Click Joints Pro（Blenderアドオン）：https://dortus.com/ja/avatar/?utm_source=youtube-ja-avatar&utm_medium=avatar\n「Figure from rig」は、リグのあるアバターの骨格を読み取り、関節付きの別々のパーツを作ります。初期のVRoid Studioの無料サンプルアバターでは、9つのパーツと8つの関節（肩・ひじ・股関節・ひざ）。このアバターでは首はスキップされました。ひざは135°で止まり、さらに曲げると、パーツがぶつかる所が赤色で表示されます。\n最初に Fit test strip をプリントしてください。プリンターごとに合う隙間は違います。\n音声とアドオンの画面表示は英語です。\n#VRoid #VRChat #Blender #3Dプリント",
+   "weergaven": 902
+  },
+  {
+   "video": "pCyyQ4Qa9Gw",
+   "titel": "Your rigged character as printable parts with joints 🧩 | Blender",
+   "beschrijving": "From one rigged character to separate printable parts with joints, in Blender.\n\n1. Select the rigged figure and press Figure from rig.\n2. It is cut into parts with 9 joints.\n3. Exploded view moves the parts apart along each joint: you see the ball and socket at the shoulder and at the hip.\n4. Pick 3MF and press Export: one file per part (10 files here).\n\nMeasured in Blender. Print a test joint first: every printer is different.\n\nReal screen recording and viewport render in Blender 5.3 with our add-on Click Joints Pro (now version 1.2.8). Figure: MakeHuman base mesh (CC0 1.0, github.com/makehumancommunity/makehuman), colours and rig added by us.\nClick Joints Pro: type dortus.com/yt in your browser.\n\n#blender #3dprinting #b3d #blenderaddon #shorts",
+   "weergaven": 896
+  },
+  {
+   "video": "Y9V3-Zc7zdo",
+   "titel": "Too big for your printer? Part 2: a 40 cm vase on an 18 cm bed #shorts",
+   "beschrijving": "Part 2: a 40 cm vase on an 18 cm printer bed. Free STL splitter in your browser: pick your printer, it cuts the model into parts that fit and adds pin holes on the cut faces. Print one joint first and check the fit.\n\nFree splitter: https://dortus.com/tools/split/?utm_source=youtube-toobig-2\n\nVoice: ElevenLabs.\n#3dprinting #3dprint #bambulab #stl",
+   "weergaven": 816
+  },
+  {
+   "video": "lpwzHKMwZ-s",
+   "titel": "No seam through the face? Draw your own cut | Blender",
+   "beschrijving": "Choose where your model gets split for 3D printing. New in Click Cuts 1.1 for Blender:\n1. After Split to fit, click a part and press Draw cut.\n2. Drag a line where you want it cut, for example under the chin. The part that comes off lights up white.\n3. Wrong part? Press Flip side. Then press Cut piece.\n\nPrint the fit test first: every printer is different.\nClick Cuts, add-on for Blender: https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=youtube_short\n\nModel: Horse Statue 01 by Poly Haven (CC0).\nMusic: \"Deep Urban\" by Eugenio Mininni (Mixkit)\n\n#blender #3dprinting #b3d #blenderaddon",
+   "weergaven": 814
+  },
+  {
+   "video": "lpwzHKMwZ-s",
+   "titel": "No seam through the face? Draw your own cut | Blender",
+   "beschrijving": "Choose where your model gets split for 3D printing. New in Click Cuts 1.1 for Blender:\n1. After Split to fit, click a part and press Draw cut.\n2. Drag a line where you want it cut, for example under the chin. The part that comes off lights up white.\n3. Wrong part? Press Flip side. Then press Cut piece.\n\nPrint the fit test first: every printer is different.\nClick Cuts, add-on for Blender: https://duinhouwer8.gumroad.com/l/click-cuts?utm_source=youtube_short\n\nModel: Horse Statue 01 by Poly Haven (CC0).\nMusic: \"Deep Urban\" by Eugenio Mininni (Mixkit)\n\n#blender #3dprinting #b3d #blenderaddon",
+   "weergaven": 814
+  },
+  {
+   "video": "ArlZE3pevDU",
+   "titel": "A 30 cm VRoid Figure, Pulled Apart in Blender #Blender #3DPrinting",
+   "beschrijving": "Exploded view in Blender: select all parts (A), F3 Origin to Geometry, set Center to Bounds Center with F9, turn on Options, Affect Only, Locations, then S and drag. Same size, more space. Untick Locations when you're done. The 10 STL parts come from Click Joints Pro, a Blender add-on that cuts a model into parts with joints. Model: AvatarSample_D from the early VRoid Studio alpha via OpenGameArt (CC0). Digital files only; we did not print this kit ourselves. Voice: AI text to speech (ElevenLabs).\nClick Joints Pro: https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=yt-short&utm_medium=short&utm_campaign=vroid-explode\n#Blender #3DPrinting #VRoid",
+   "weergaven": 795
+  },
+  {
+   "video": "WINlH0sFyXo",
+   "titel": "Blender tip: Give your 3D printed ball joint room to turn #shorts",
+   "beschrijving": "Making a 20 mm ball joint in Blender? Duplicate the ball, press Esc to keep the copy centered and scale the copy by 1.03. Subtract that 20.60 mm sphere from the socket with Boolean Difference. That leaves 0.30 mm per side. Test the fit on your own printer before printing the whole model. #Blender #3DPrinting",
+   "weergaven": 759
+  },
+  {
+   "video": "q8rRPU_bnPQ",
+   "titel": "Will this knee be too tight? Set the gap before you print #shorts",
+   "beschrijving": "Set the gap between ball and socket, place the joint with one click, see the fit and how far it bends, then export one STL per part.\nEvery printer is different, so start with the gap that suits yours.\n\nClick Joints is free in Blender: Edit, Preferences, Get Extensions, search \"Click Joints\", Install.\n\n#blender #3dprinting #b3d",
+   "weergaven": 703
+  },
+  {
+   "video": "eQsepIbHdgU",
+   "titel": "Make your rigged character poseable for 3D printing 🔥 | Blender",
+   "beschrijving": "Make your rigged character poseable for 3D printing, step by step in Blender.\n\n1. Select your rigged character.\n2. Press Figure from rig: hinges at elbows and knees, ball joints at shoulders, hips and neck.\n3. Check the list: every joint with its range in degrees.\n4. Bend a knee to its end stop. Past the stop you see a red arc and how far past the limit you went.\n5. Exploded view shows the ball joints, then export every part as 3MF.\n\nMeasured in Blender. Print a test joint first: every printer is different.\n\nReal screen recording and viewport render in Blender 5.3 with our add-on Click Joints Pro (now version 1.2.8). Figure: MakeHuman base mesh (CC0 1.0, github.com/makehumancommunity/makehuman), colours and rig added by us.\nClick Joints Pro: type dortus.com/yt in your browser.\n\n#blender #3dprinting #b3d #blenderaddon #shorts",
+   "weergaven": 679
+  },
+  {
+   "video": "Ij-jc6t4WNo",
+   "titel": "How far can this knee bend? Check it before you print 👀 | Blender",
+   "beschrijving": "How far can the knee of your 3D printed figure bend? Check it in Blender before you print.\n\n1. Our rig has a Limit Rotation of 120° on the left knee.\n2. Select the figure and press Figure from rig.\n3. The list shows the left knee 0 to 120° from your rig; the right knee without a limit takes the same range (mirrored).\n4. Bend the knee with the Bend slider. At 120° it is at the end stop; past it you see a red arc and \"+12° past limit\".\n\nMeasured in Blender. Print a test joint first: every printer is different.\n\nReal screen recording and viewport render in Blender 5.3 with our add-on Click Joints Pro (now version 1.2.8). Figure: MakeHuman base mesh (CC0 1.0, github.com/makehumancommunity/makehuman), colours and rig added by us.\nClick Joints Pro: type dortus.com/yt in your browser.\n\n#blender #3dprinting #b3d #blenderaddon #shorts",
+   "weergaven": 625
+  },
+  {
+   "video": "6myygxOWvzo",
+   "titel": "Want your figure's knee to bend? Free Blender add-on #shorts",
+   "beschrijving": "Want a figure STL to bend at the knee? Click Joints is a free Blender add-on: put the 3D cursor in the knee, click Place joint, and you get a ball and socket that shows how far it bends. Pose it, then Export STL: one file per part.\n\nGet it inside Blender: Edit, Preferences, Get Extensions, search \"Click Joints\", Install.\nPrint one test joint first: every printer is different.\n\nRobot: our own model.\nMusic: \"Deep Urban\" by Eugenio Mininni (Mixkit)\n\n#blender #3dprinting #b3d #blenderaddon #articulated",
+   "weergaven": 621
+  },
+  {
+   "video": "B6g55IkTI4w",
+   "titel": "Your VRChat avatar as a figure, but no Blender? #shorts",
+   "beschrijving": "Made your avatar yourself in VRoid Studio? Send us the .vrm and we turn it into a poseable print kit with our own Blender add-on, Click Joints Pro: STL files for every part in millimetres, ball joints and hinges where your avatar has room for them, and a small fit test strip to print first. Files within 5 days. We don't print or ship anything: you get the files.\n\nKit service: https://dortus.com/avatar/?utm_source=youtube-kitdienst\n\nSample avatar: AvatarSample_D, CC0 (opengameart.org). Voice: ElevenLabs.\n#vrchat #vroid #3dprinting #blender",
+   "weergaven": 604
+  },
+  {
+   "video": "kZ2sTZCJ4fk",
+   "titel": "Mixamo character to a poseable 3D printed figure | Blender",
+   "beschrijving": "Got a character with a Mixamo rig? Click Joints Pro reads the Mixamo bone names and adds the joints in one click with Figure from rig: ball joints in the neck, shoulders and hips, hinges with an end stop in the elbows and knees. Exploded view shows every part on its own.\nPrint the Fit test first: every printer is different.\n\nClick Joints Pro, add-on for Blender: https://dortus.com/yt/\n\nMusic: \"Deep Urban\" by Eugenio Mininni (Mixkit)\n\n#blender #3dprinting #mixamo #b3d #blenderaddon",
+   "weergaven": 484
+  },
+  {
+   "video": "awtDyH5hOPI",
+   "titel": "Rigged character to poseable 3D print in Blender: one button",
+   "beschrijving": "From a rigged character to a poseable figure for 3D printing.\n\nOne button, Figure from rig, cuts hinges at elbows and knees and ball joints at shoulders, hips and neck from the figure itself. Then check the whole pose before you print. Measured in Blender. Print a test joint first: every printer is different.\n\nReal recording in Blender 5.3 with our add-on Click Joints Pro (now version 1.2.8), on a MakeHuman figure (CC0).\nClick Joints Pro: type dortus.com/yt in your browser.\n\n#blender #3dprinting #b3d #blenderaddon #shorts",
+   "weergaven": 430
+  },
+  {
+   "video": "dgbRa4GcXOI",
+   "titel": "Model too big for your printer? Split it free in your browser #shorts",
+   "beschrijving": "A 1030 mm sword split into 5 parts that each fit a 256 mm bed, with pin holes on every cut and the pins as their own files. Free, in your browser, no Blender needed. Your file never leaves your computer.\nPrint a small test first: every printer is different.\n\nFree split tool: https://dortus.com/tools/split/?utm_source=youtube-webtool\nWant part numbers, magnets and your own cut lines? Click Cuts for Blender: https://dortus.com/click-cuts/?utm_source=youtube-webtool\n\nExample sword by Dortus, CC BY 4.0. Voice: ElevenLabs.\n#3dprinting #cosplay #3dprint #stl",
+   "weergaven": 338
+  },
+  {
+   "video": "Do7xPkEoAmw",
+   "titel": "Too big for your printer? Part 3: a 45 cm rocket on a 22 cm bed #shorts",
+   "beschrijving": "Part 3: a 45 cm rocket on a 22 cm printer bed. The free splitter cuts it into 5 parts that fit, with 16 pins in the zip. No Blender, nothing uploaded.\n\nFree splitter: https://dortus.com/tools/split/?utm_source=youtube-toobig-3\n\nRocket model by Dortus (CC0). Voice: ElevenLabs.\n#3dprinting #ender3 #3dprint #stl",
+   "weergaven": 334
+  },
+  {
+   "video": "EXUnYa1Bvvk",
+   "titel": "No rig? Add knee and elbow joints to an STL | Blender",
+   "beschrijving": "Got an STL with no rig? You can still make it poseable in Blender with Click Joints Pro.\nShift + right click on the knee to put the 3D cursor there, then click Knee: the add-on cuts a hinge with an end stop. The panel shows how far it bends, in degrees. For the elbow: click the arm and do the same two steps.\nPrint the Fit test strip first: every printer is different.\n\nClick Joints Pro, add-on for Blender: https://dortus.com/yt/\n\nModel: Knight by Quaternius (CC0).\nMusic: \"Deep Urban\" by Eugenio Mininni (Mixkit)\n\n#blender #3dprinting #b3d #blenderaddon",
+   "weergaven": 316
+  },
+  {
+   "video": "mpR4AGRZDs8",
+   "titel": "How to make articulated 3D prints in Blender",
+   "beschrijving": "Make a 3D print with arms and legs that move: cut the model where it bends, put a joint in every cut.\nBy hand or with an add-on, step by step: https://dortus.com/click-joints/gids/make-model-poseable-3d-print/?utm_source=yt-articulated-besch\n\nHow to make articulated 3D prints in Blender, the short answer: cut the model where it bends, put a joint in every cut with a bit of clearance, then check the fit and export every part.\n\nIn this video we do it on a rigged figure with Click Joints Pro. One button (Figure from rig) cuts the figure at every joint: a hinge with an end stop at elbows and knees, a ball joint at the shoulders and neck, and at the hips a ball joint or a hinge that swings the leg forward. Results vary by model: some joints may be skipped, so check every joint before you print. Next to each joint you see how far it bends, in degrees. Exploded view shows every part before you print, clearance is 0.2 mm by default, and every part exports as STL or 3MF.\n\nPrint the Fit test strip first: every printer is different. Recorded in Blender 5.3 with the add-on itself, on a MakeHuman figure (CC0) with a simple 20-bone rig. Works best on figures with separate arms and legs, about 25 to 30 cm tall.\n\n0:00 The short answer\n0:12 Cut where it bends\n0:34 A joint in every cut\n0:55 Check the fit and export\n1:19 Good to know\n1:33 Where to get it\n\nNo rig? Put the 3D cursor on a joint and pick the body part (shoulder, hip, neck, elbow, knee, ankle).\nThere is a free version with ball joints on extensions.blender.org (search \"Click Joints\").\n\n#blender #3dprinting #b3d",
+   "weergaven": 248
+  },
+  {
+   "video": "jxjXfcwmXlw",
+   "titel": "Free ball joints for 3D printed figures in Blender #shorts",
+   "beschrijving": "Want a figure with a knee that bends? Click Joints is a free Blender add-on: put the 3D cursor in the joint, click Place joint, and you get a ball and socket that shows how far it bends.\n\nGet it inside Blender: Edit → Preferences → Get Extensions, search \"Click Joints\", Install.\nPrint one test joint first: every printer is different.\n\nRobot: our own model.\nMusic: \"Deep Urban\" by Eugenio Mininni (Mixkit)\n\n#blender #3dprinting #b3d #blenderaddon #articulated",
+   "weergaven": 242
+  },
+  {
+   "video": "B3ao5Jotv_Y",
+   "titel": "Can your rig become a poseable 3D print? Blender rig to 10 printable parts #blender #3dprinting",
+   "beschrijving": "Click Joints Pro ($19): https://dortus.com/yt/\nFigure from rig turns a rigged character into printable parts with joints: hinges with an end stop at the knees and elbows, balls at the neck, shoulders and hips. Here: 10 parts and 9 joints in one click. Drag a knee past its stop and red shows where the parts would hit.\nPrint the Fit test strip first: every printer is different.\nFree version (ball and pin joints): search \"Click Joints\" in Blender, Get Extensions.",
+   "weergaven": 230
+  },
+  {
+   "video": "AxNTdiHXVxM",
+   "titel": "Solid Samurai to Poseable Action Figure in Blender #shorts",
+   "beschrijving": "A rigged character in Blender becomes ten parts with nine joints, ready for your 3D printer.\n\nClick Joints Pro (Blender add-on): https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=yt-short-samoerai&utm_medium=video\nFull tutorial: https://youtu.be/qIhcZYc4qmA\n\nThe samurai is our own model and a 3D render. The number of joints depends on your model. The sword is a separate model. Real Blender screen, waiting time cut.\n\n#blender #3dprinting #actionfigure",
+   "weergaven": 223
+  },
+  {
+   "video": "ZdIBfrARKwc",
+   "titel": "Want the ankles of your 3D print to bend too? #blender #3dprinting",
+   "beschrijving": "Click Joints Pro: https://dortus.com/yt/\n\"More bones (ankles too)\" turns a rigged character into printable parts with joints, ankles included: hinges with an end stop at the knees, elbows and ankles, balls at the neck, shoulders and hips. Here: 12 parts and 11 joints in one click. Drag an ankle past its stop and red shows where the parts would hit.\nPrint the Fit test strip first: every printer is different.\nFree version (ball and pin joints): search \"Click Joints\" in Blender, Get Extensions.",
+   "weergaven": 194
+  },
+  {
+   "video": "JN7rsI-jRGk",
+   "titel": "Want 3MF files instead of STL? #blender #3dprinting",
+   "beschrijving": "Place a ball joint in Blender, pose it, then export each part as a 3MF file in millimeters, ready for your slicer. Free in Blender: Edit, Preferences, Get Extensions, search Click Joints. Every printer is different, so set the clearance for yours.",
+   "weergaven": 183
+  },
+  {
+   "video": "JrrqS6RqsGc",
+   "titel": "Which joint gap fits your printer? Blender fit test for 3D printed joints #blender #3dprinting",
+   "beschrijving": "Click Joints Pro ($19): https://dortus.com/yt/\nNot sure which clearance your printer needs? Fit test strip makes five ball joints from 0.10 to 0.30 mm, each with its number on top. Print all five and use the one that turns without wobble. Then Figure from rig turns your rigged figure into printable parts in one click.\nPrint the Fit test strip first: every printer is different.\nFree version (ball and pin joints): search \"Click Joints\" in Blender, under Get Extensions.",
+   "weergaven": 141
+  },
+  {
+   "video": "4-3l3MZZWPc",
+   "titel": "Ball Joints for 3D Printed Action Figures in Blender: One Button from Your Rig | Click Joints Pro",
+   "beschrijving": "Your rigged character as an action figure you can pose: one button in Blender adds joints where they fit.\nEvery step, and what to check: https://dortus.com/click-joints/gids/articulated-figure-3d-print-blender/?utm_source=yt-rig-figuur-besch\n\nGot a rigged figure in Blender? Click Joints Pro turns it into printable parts with one button. Figure from rig puts a hinge with an end stop at every elbow and knee, and a ball joint at the shoulders and neck. The hips get a ball joint, or a hinge that swings the leg forward when no ball fits. Results vary by model: some joints may be skipped, so check every joint before you print. Next to each joint you see how far it bends, in degrees.\n\nThe end stop comes from Limit Rotation in your rig. No limit on one side? It takes the other side (mirrored). No limit at all: a preset per body part. Drag Bend to check a hinge: past the stop the arc turns red and shows how far you went. Then Exploded view, and export every part as STL or 3MF.\n\nMeasured in Blender. Print a test joint first: every printer is different. Pro has a Fit test strip for that: five test joints from 0.10 to 0.30 mm, so you see which gap fits your printer. Recorded in Blender 5.3 with the add-on itself, on a MakeHuman figure (CC0) with a simple 20-bone rig. Works best on figures with separate arms and legs, about 25 to 30 cm tall.\n\n0:00 What it does\n0:10 Start with a rigged figure\n0:24 One button, every joint\n0:40 Every range in degrees\n0:56 Bend to the stop\n1:07 Past the stop\n1:19 Exploded view\n1:37 Export STL or 3MF\n1:49 Good to know\n2:03 Where to get it\n\nRecognises common bone names: Rigify, Mixamo, Auto-Rig Pro, Unreal, Character Creator, VRoid, 3ds Max Biped and Daz.\nRecorded with version 1.1. The current version looks a little different.\nThere is a free version with ball joints on extensions.blender.org (search \"Click Joints\").\n\n#blender #3dprinting #b3d",
+   "weergaven": 121
+  },
+  {
+   "video": "sgcC965GVps",
+   "titel": "Breathing exercise on your watch? Close your eyes and follow the buzz",
+   "beschrijving": "Breathing exercise on your watch? Close your eyes and follow the vibration instead of the screen. Sit or lie down. Ebb is my breathing app for Garmin: search \"Ebb\" in the Connect IQ Store. #garmin #breathing #breathwork #calm #smartwatch",
+   "weergaven": 111
+  },
+  {
+   "video": "igoHA3L2bf8",
+   "titel": "Will your 3D print bend like your rig? Blender rig limits to printable joints #blender #3dprinting",
+   "beschrijving": "Click Joints Pro ($19): https://dortus.com/yt/\nAlready set joint limits in your rig? Figure from rig reads them. A knee limited to 90 degrees in the rig gets a hinge that stops at 90 degrees, and a knee without a limit of its own gets the same range from the other side. Drag past the stop and red shows where the parts would hit.\nPrint the Fit test strip first: every printer is different.\nFree version (ball and pin joints): search \"Click Joints\" in Blender, under Get Extensions.",
+   "weergaven": 109
+  },
+  {
+   "video": "_jYrQXgm4qU",
+   "titel": "How to split a model for 3D printing in Blender (with pins that fit)",
+   "beschrijving": "Model too big for your printer? Cut it in Blender into parts that fit your bed, with pins where they fit.\nClick Cuts, the add-on in this video: https://dortus.com/click-cuts/?utm_source=yt-knip-besch\n\nHow to split a model for 3D printing in Blender, the short answer: cut it into parts that fit your printer bed, and put pins in the cuts where they fit, so the parts line up again.\n\nIn this video we do it with Click Cuts, an add-on for Blender, on a horse statue that is too tall for a Bambu Lab A1. Pick your printer, click Split to fit, and every part fits the bed, with pins, pin holes and part numbers where they fit. Want a cut somewhere else? Draw cut lets you drag a line across a part. Then make the fit test, so the pins fit your printer, and export one STL file per part.\n\nPrint the small fit test block first: every printer is different.\n\n0:00 The short answer\n0:18 Pick your printer and split\n0:43 Draw your own cut\n0:59 Pins that fit your printer\n1:25 Check and export\n1:53 Where to get it\n\nUse Blender 4.5 or newer. Recorded in Blender 5.3 with the add-on itself.\nModel: Horse Statue 01 by Poly Haven (CC0).\n\n#blender #3dprinting #b3d #blenderaddon",
+   "weergaven": 108
+  },
+  {
+   "video": "x2EPCddHnPc",
+   "titel": "Where will a 3D printed knee stop? Blender rig to printable hinge joints #blender #3dprinting",
+   "beschrijving": "Click Joints Pro ($19): https://dortus.com/yt/\nFigure from rig puts a hinge with an end stop at every knee and elbow. The knee here stops at 120 degrees, the limit from the rig. Drag past the stop and red shows where the parts would hit.\nPrint the Fit test strip first: every printer is different.\nFree version (ball and pin joints): search \"Click Joints\" in Blender, under Get Extensions.",
+   "weergaven": 101
+  },
+  {
+   "video": "2uR748TaQ1A",
+   "titel": "Want your Blender rig as a poseable 3D print? #blender #3dprinting",
+   "beschrijving": "Click Joints Pro: https://dortus.com/yt/\nFigure from rig turns a rigged character into printable parts with joints: hinges with an end stop at the knees and elbows, balls at the neck, shoulders and hips. Here: 10 parts and 9 joints in one click. Drag an elbow past its stop and red shows where the parts would hit.\nPrint the Fit test strip first: every printer is different.\nFree version (ball and pin joints): search \"Click Joints\" in Blender, Get Extensions.",
+   "weergaven": 94
+  },
+  {
+   "video": "Yte--ysR1ZI",
+   "titel": "Click Joints Pro: your VRoid avatar to a printable figure in Blender (30 s demo)",
+   "beschrijving": "Your own VRoid avatar as a figure you can pose: one click in Blender cuts it into 3D printable parts with joints.\nHow it went on 7 avatars: https://dortus.com/avatar/?utm_source=yt-demo-pro-besch#tested\n\nReal screen recording in Blender. Processing time cut.\nThis sample avatar got all 9 joints, with a hinge and an end stop at every knee and elbow. Six other VRoid characters, all with clothes, got 8, 6, 3, 3, 2 and 0, so check every joint before you print. You export one STL per part.\nNo Blender experience needed.\n\nClick Joints Pro: https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=yt-demo-pro&utm_medium=video&utm_campaign=pro\nFree version and docs: https://dortus.com/click-joints/?utm_source=yt-demo-pro\nSample avatar: VRoid AvatarSample_D (CC0).",
+   "weergaven": 67
+  },
+  {
+   "video": "m3sNvDOJYQ0",
+   "titel": "Hinges for Poseable 3D Printed Figures in Blender: Stops at 115° | Click Joints Pro",
+   "beschrijving": "A figure with knees that bend and stop where they should: cut the hinge into your own model in Blender.\nAll the steps, and the gap to use: https://dortus.com/click-joints/gids/hinge-joint-3d-print-blender/?utm_source=yt-hinge-besch\n\nWe make Click Joints, a Blender add-on that cuts a part into joints for 3D printed figures. This video shows the hinge from Click Joints Pro: pick an end stop of 90°, 115° or 135°, click Place hinge, and drag Bend to see how far it goes. Push past the stop and the arc turns red and shows how far you went, so you see the limit before you print.\n\nMeasured in Blender. Print a test joint first: every printer is different. Recorded in Blender 5.3 with the add-on itself; the colours and the arc come from the add-on.\n\n0:00 What it does\n0:10 Place a hinge\n0:36 Bend to the stop\n0:50 Past the stop\n1:08 90°, 115° or 135°\n1:38 Ball joints too\n1:48 Where to get it\n\nAlso in Pro: Figure from rig, ball joints with the green fit band, the Fit test strip, Exploded view, export as STL or 3MF.\nThere is a free version with ball joints on extensions.blender.org (search \"Click Joints\").\n\n#blender #3dprinting #b3d",
+   "weergaven": 66
+  },
+  {
+   "video": "UtrFjU8r1aY",
+   "titel": "How to Make Two Characters Hold Hands in Blender (VRoid)",
+   "beschrijving": "Two characters in Blender that hold hands, without floating hands or fingers poking through.\nFree add-on, no account, for Blender 4.2 and newer: https://dortus.com/touch/?utm_source=yt-touch-besch\n\nTwo characters that hold hands in Blender: the hands float, or the fingers go through each other. This video shows why that happens, how to fix it by hand with IK, and how to do it with Click Together, our free add-on that searches for a pose where both hands touch.\n\n0:00 Before and after\n0:17 Why the hands never meet\n0:38 Fix it by hand with IK\n1:16 Install Click Together\n1:33 Import two VRoid characters\n1:59 Make them hold hands\n2:25 Check it from every side\n2:43 Change the pose, or try another\n3:02 What still goes wrong\n3:29 Try it yourself\n\nWhat still goes wrong: in our last test hugs worked for 2 of 4 pairs, and an arm around the shoulder failed on both VRoid pairs. Big heads, long loose hair and wide clothes are hard. It makes a still pose, not an animation, and it does not work on control rigs such as Rigify yet. Save your file first: it replaces the current pose.\n\nBy hand with VRoid files: choose Bone Dir \"Temperance\" in the glTF import settings, otherwise the forearm bone does not end at the wrist. The add-on works with the normal import settings. Use a fresh import for the add-on: it stops when IK is still on the arms. If you see grey balls on the bones after the import, turn off Bones in the viewport overlays menu.\n\nRecorded in Blender 5.3 with Click Together 0.1.4. Waiting time is cut. The voice is computer generated. Which pose breaks on your characters? Tell us in the comments.\n\nCharacters: VRoid models by siroihakumai and AnimeFreak.\n\n#blender #vroid #b3d",
+   "weergaven": 46
+  },
+  {
+   "video": "J8pO7x3YKdE",
+   "titel": "How to Split a Helmet for 3D Printing in Blender (Small Printer)",
+   "beschrijving": "A full-size helmet on a small printer: split it in Blender into parts for your bed, with pins where they fit.\nClick Cuts, the add-on in this video: https://dortus.com/click-cuts/?utm_source=yt-cuts-helm-besch\n\nHow to split a helmet for 3D printing when it is too big for your printer. In this video a 36 cm helmet becomes 12 parts for a Bambu Lab A1 mini, or 4 parts for a Bambu Lab A1, in Blender.\n\nPick your printer, click Split to fit, and Click Cuts plans the cuts. The wall of this helmet is about 4 mm, too thin for a normal pin, so the pin holes go in small round blocks on the inside. Two small joints have no room for a pin: those are glue only, and the panel tells you which ones.\n\nPrint the small fit test first: every printer is different.\n\n0:00 Too big for the printer\n0:20 Pick your printer and split\n0:40 Pins in a thin helmet wall\n1:07 Same helmet, bigger printer\n1:17 Fit test and export\n\nClick Cuts is our add-on for Blender 4.5 and newer. Recorded in Blender 5.3 with the add-on itself; waiting time cut. The helmet images are renders, not photos of a print. Helmet model: made by Dortus.\n\n#3dprinting #blender #cosplay",
+   "weergaven": 34
+  },
+  {
+   "video": "22MkDDqF-9M",
+   "titel": "Blender hinge for 3D printing: a hinge with an end stop",
+   "beschrijving": "A hinge for your 3D print that stops where you want: cut the part, leave a small gap, add an end stop.\nThe full guide, with the numbers: https://dortus.com/click-joints/gids/hinge-joint-3d-print-blender/?utm_source=yt-zoek-hinge-besch\n\nBlender hinge for 3D printing, the short answer: cut the part where it should bend, put a hinge in the cut with clearance, and give it an end stop so it stops where it should.\n\nIn this video we do it with Click Joints Pro on a rigged figure: elbows and knees get a hinge, and each hinge takes its range from Limit Rotation in your rig (no limit on one side: it takes the other side, no limit at all: a preset). Drag Bend to check it: the knee stops at 120 degrees, and past the stop the arc turns red and shows how far you went. Then Exploded view and export every part as STL or 3MF.\n\nPrint the Fit test strip first: every printer is different. Recorded in Blender 5.3 with the add-on itself, on a MakeHuman figure (CC0) with a simple 20-bone rig. Clearance is 0.2 mm by default.\n\n0:00 The short answer\n0:10 Place the hinges\n0:33 The end stop\n0:54 Past the stop\n1:06 Check and export\n1:25 Good to know\n1:38 Where to get it\n\nNo rig? Put the 3D cursor where the part should bend and pick Elbow or Knee.\n\n#blender #3dprinting #b3d",
+   "weergaven": 27
+  },
+  {
+   "video": "qIhcZYc4qmA",
+   "titel": "Turn a Rigged Character into a 3D Printable Action Figure in Blender",
+   "beschrijving": "Click Joints Pro (Blender add-on): https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=yt-lang-samoerai&utm_medium=video\n\nFrom one solid, rigged character in Blender to separate parts with ball joints and hinges, ready for your slicer. This video shows the main steps in Blender. Importing and scaling your own character is in the docs, linked below.\n\n0:00 From solid model to moving parts\n0:13 What you need\n0:30 Install the add-on\n0:44 Check the size\n1:14 Print a fit test first\n1:35 Make the joints\n1:54 See every joint move\n2:14 Export and slice\n2:43 Put it together\n\nWhat works best: a character with a rig, free arms and legs, and a height of about 25 to 30 cm. The samurai is our own model, gets 9 joints at 25 cm and took about a minute on our computer. The number of joints and the time depend on your model. All our test results are in the docs, linked below.\n\nThe print estimate (23 h 41 min, 189 g of PLA) comes from PrusaSlicer with the Ender-3 V2 profile, 0.20 mm layers, 15% infill and supports. Your settings change it.\n\nGood to know: the figure in the thumbnail, the opening and the ending is a 3D render, not a photo of a print. The sword is a separate model, not one of the ten parts. The screen recordings are real Blender 5.3 with Click Joints Pro 1.2.32, a script moves the mouse, and waiting time is cut. The voice is computer generated. Click Joints Pro is our own product. It costs $19 for personal use or $49 with a commercial license.\n\nDocs: https://dortus.com/click-joints/docs/?utm_source=yt-lang-samoerai&utm_medium=video\n\nDid you try it? Show us your print in the comments.\n\n#blender #3dprinting #actionfigure",
+   "weergaven": 4
+  }
+ ],
+ "goed": true
+}
