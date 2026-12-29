@@ -11,6 +11,12 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## Versie 28 (29 december, dag 10)
+- Dag 10 in de vorm van dag 2 tot en met 9: `proef/open/99a-dag-10.js` (let op: na `99-` sorteert `99a-`), zinnen in `39-zzzzzzzzzzzzzzzzz-dag10-en.js`, haken in `src/59-w10-dag.js`. Hints in de nacht lopen via `R.nacht` (stap `v10nacht`).
+- Na twee AI-spelers aangepast: toetsen bij de weegschaal bovenin en "hold", sneller over het plafond, het hok zegt meteen wat je nodig hebt, stoel in de herberg makkelijker te raken, Escape uit weegschaal, trekzak en Crows. Twee zinnen van nacht 1 (fout1, fout2) stonden nog in het Nederlands, nu Engels.
+- Getest: open10 (dag, mensen, mis, twee, stil, jij, inhaal), open6 tot en met open9 dag, open9 inhaal, het vaste rondje van 21 (kipvraag los). AI-spelers speelden de dag en de nacht apart, niet op de laatste versie. Geluid niet beluisterd.
+- Open: het kaartspel heeft vier rondes en voelt voor een AI-speler wat lang (wachten op de anderen), de nieuwe zinnen zijn niet nagelezen door de schrijver, bij Kates huis staat ook een kippenren die je met het grote hok kunt verwarren.
+
 ## Versie 27: dag 9 erbij (29 december)
 
 - Dag 9 is omgebouwd naar de vorm van dag 2 tot en met 8 (`proef/open/99-dag-9.js`, zinnen in `39-zzzzzzzzzzzzzzzz-dag9-en.js`). De dag zelf blijft in `src/59-v9-*.js`, `59-smeden.js` en `48-dag-8.js`.

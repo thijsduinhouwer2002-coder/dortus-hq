@@ -1,0 +1,29 @@
+// Versie D, dag 10: vragen, briefjes en hints in de vorm van dag 2 tot en met 9. De verhaallijn zelf staat in src/39-werkdagen9i-en.js (D.GESPREK.vrij10 en n5_EN)
+// Nieuwe zinnen van 29 december, de schrijver heeft ze nog niet nagelezen
+if (D.GESPREK.vrij10 && D.DAG9_EN) {
+const { kaat: KA, mina: MI, teun: TE, bol: BO, sjaan: SJ, cora: CO, lou: LO } = D.NAMEN_EN, Y = D.DAG23_EN;
+D.DAG10_EN = {
+  // waarom praten die twee niet? Niemand noemt de getallen: die hoor je alleen van Kate en Ted zelf
+  zeg: {
+    vraagbol: [['bol', 'I don\'t get into that. I buy from both of them, actually.']], vraagtruus: [['truus', 'Two stubborn people. I like them both.']], vraagsjaan: [['sjaan', 'They used to sit next to each other, hon. Then one harvest, they didn\'t.']],
+    vraagprul: [['prul', 'We offered to settle it. They both said no. It is the last thing they agreed on.']], vraagmina: [['mina', 'Something with sacks. They stop talking about it when I walk in.']], vraagwim: [['wim', 'I can treat a cough. I can\'t treat that.']],
+    vraagotis: [['otis', 'They both think they won. I know that kind of game.']], vraagivo: [['ivo', 'They do talk. I mean, through other people. So, not really.']], vraagdot: [['dot', 'She shops on Mondays, he shops on Tuesdays. That\'s not an accident.']],
+    vraaghank: [['hank', 'They won\'t chalk? The miller has plenty of chalk.']], vraagvera: [['vera', 'Three years of frost up there. No change tomorrow.']], vraagnell: [['nell', 'My bees fly from her field to his. They\'re the only ones who do.']],
+    vraagcora: [['cora', 'My goat won\'t pick a side. She ate something from both of them.']], vraaglou: [['lou', 'I wrote them a duet. Nobody showed up.']], vraagada: [['ada', 'I told them to shake hands. They each shook mine.']], vraagriek: [['riek', 'One of them has to go first, dear. They\'re both being polite about it.']]
+  },
+  knop: { vraag10: `Why don't ${KA} and ${TE} talk?`, kraaien: 'Can I play, too?', brood: 'Is that bread fresh?', geit: 'What\'s the goat doing up there?', trekzak: 'Why does it wheeze like that?' },
+  vraag: { drie: 'What happened three years ago?', kar: 'Who washes a cart that isn\'t theirs?' },
+  antwoord: 'Somebody leaned on the scale',
+  open: `I still don't know what's going on between ${KA} and ${TE}.`, schaal: 'Ten sacks, or seven? I could just try that scale.',
+  ding: { d10schaal: 'The scale in the mill hangs straight. Ten sacks, ten weights. If I push on the right, it only needs seven.', d10kraaien: 'Crows. You always say "cabbage." If you don\'t believe somebody, you knock. Whoever\'s wrong says something true.', d10kar: `${TE}'s cart was gone, the night of the party. In the morning it was back. Scrubbed.` },
+  brief: { getallen: 'You wrote down what they both said about the sacks.', schaal: 'You wrote down what the scale did.', kraaien: 'You wrote down how to play Crows.', licht: 'You wrote down what the mayor said in the coop.', kar: `You wrote down what ${TE} said about his cart.` },
+  hok: { kip: 'I need something to put on her head instead. Something with feathers.', opzij: 'along the ceiling' }, nietzo: `${KA} wouldn't say that.`, tilda: [`${D.NAMEN_EN.truus} wouldn't say that.`, `${D.NAMEN_EN.truus} says less. Or nothing.`], nietzo2: `${KA} says less. Or nothing.`,
+  bord: { geit: ['Get the goat off the scale', 'She only budges when she isn\'t looking.'], trekzak: ['Find the hole in the accordion', 'Feel where the air comes out.'] },
+  hint: { ochtend: `${MI}'s by the chicken coop, in the fields.`, touw: 'They\'re standing right next to each other.', kaat: `I could ask ${KA} why she won't talk to him.`, teun: `I could ask ${TE} why she won't talk to him.`, kaat2: `He says to ask her. So I'll ask ${KA} again.`, teun2: `She says to ask him. So I'll ask ${TE} again.`,
+    schaal: 'The ten sacks are still in the mill. I could weigh them myself.', zeg: `I could tell ${KA} about the scale.`, kist: `${MI} and ${BO} are playing cards on a crate, by the coop.`, krat: 'There\'s something on my crate, by the inn window.', molen: `I still have ${TE}'s bracket. It goes on the mill.`, truus: 'I could go and see if she\'s still mad at me, in the forge.', bank: 'It\'s card night. I could sit on the bench by the notice board until it\'s dark.', eruit: 'I should go back outside.',
+    raam: 'It\'s card night at the inn. My crate is under the window.', roep: `Somebody should tell ${KA}. She sleeps in the big chicken coop, out in the fields.`, hoed: 'She\'s asleep. That hat could still go to card night.', inn: `Tonight, I'm ${KA}. They're waiting at the inn.`, stoel: `There's one free chair, next to ${TE}.` },
+  praat: { otis: ['Three moves behind. I\'m catching up. I think.'], bol: ['I\'m still at the table, actually. In my head.'], dot: ['Playing cards? Second shelf. They\'re missing a seven.'], hank: ['Card night? I thought it was Friday.'], lou: ['I\'m leaving tomorrow. I just need all my notes back.'], mina: ['Want to know a secret? I can\'t whistle.'], truus: ['The mill\'s turning. I can hear it from here.'], prul: ['The roof is closed. We have it in writing.'], kaat: ['Two holes, two boards. I counted.'], sjaan: ['I\'m wiping the good table, hon. It\'s that night of the week.'], wim: ['Out to lunch. That\'s what the sign says.'], teun: ['I\'m just resting my eyes. The left one first...'], nell: ['Everything needed that rain. Except the coop.'], ivo: ['I fixed a clock. I mean, it ticks. It doesn\'t do the rest.'], cora: ['She likes it up there. She likes being taller than me.'], ada: ['That is not a lunch sign. That is a cry for help.'], vera: ['I said rain. I just didn\'t say how much.'], riek: ['Come and dry off, dear.'] }
+};
+Object.assign(Y.knop, D.DAG10_EN.knop);
+Object.defineProperty(Y.vraag, 10, { enumerable: true, get: () => { const n = D.S.vrij?.tien, q = D.DAG10_EN.vraag; return !n || !n.zag.touw ? '' : n.weet.kar.weg ? q.kar : q.drie; } });
+}
