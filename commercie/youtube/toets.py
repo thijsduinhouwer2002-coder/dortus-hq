@@ -14,7 +14,7 @@ from urllib.parse import parse_qs, urlparse
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HIER))
-G = {"kanaal": "@Dortusapps", "videos": [], "stuk": 0, "bytes": b"", "meta": None, "mini": 0}
+G = {"kanaal": "UCTspMNCOwnBkGT2LZ7tB2dg", "videos": [], "stuk": 0, "bytes": b"", "meta": None, "mini": 0}
 
 
 class Google(http.server.BaseHTTPRequestHandler):
@@ -38,7 +38,7 @@ class Google(http.server.BaseHTTPRequestHandler):
         if self.headers.get("Authorization") != "Bearer kort":
             return self.uit(401)
         if u.path.endswith("/channels"):
-            return self.uit(200, {"items": [{"snippet": {"customUrl": G["kanaal"].lower()}, "statistics": {
+            return self.uit(200, {"items": [{"id": G["kanaal"], "snippet": {"customUrl": "@dortusapps"}, "statistics": {
                 "videoCount": "3"}, "contentDetails": {"relatedPlaylists": {"uploads": "UU"}}}]})
         if u.path.endswith("/playlistItems"):
             return self.uit(200, {"items": [{"snippet": {"title": t}} for t in G["videos"]]})
@@ -165,7 +165,7 @@ def main():
     zeker("miniatuur", c == 0 and G["mini"] == 5000, t)
     c, t = yt("cijfers")
     zeker("cijfers", c == 0 and '"views": 5' in t, t)
-    G["kanaal"] = "@ander"
+    G["kanaal"] = "UCander"
     c, t = yt("proef")
     zeker("verkeerd kanaal wordt geweigerd", c and "verkeerd kanaal" in t, t)
     geheim["token"] = "ingetrokken"

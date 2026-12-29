@@ -17,7 +17,7 @@ from datetime import date, datetime, timedelta, timezone
 API = os.environ.get("YT_API", "https://www.googleapis.com")
 TOKEN = os.environ.get("YT_TOKEN", "https://oauth2.googleapis.com/token")
 CIJFERS = os.environ.get("YT_CIJFERS", "https://youtubeanalytics.googleapis.com/v2/reports")
-KANAAL = "@dortusapps"
+KANAAL = "UCTspMNCOwnBkGT2LZ7tB2dg"  # @Dortusapps; er is nog een ander kanaal dat ook Dortus heet
 BASIS = "https://www.googleapis.com/auth/"
 NODIG = [BASIS + "youtube.upload", BASIS + "youtube.readonly"]
 
@@ -66,9 +66,8 @@ def kanaal(token):
     if not items:
         raise Stop("bij deze toestemming hoort geen YouTube-kanaal")
     k = items[0]
-    naam = k["snippet"].get("customUrl", "")
-    if naam.lower() != KANAAL:
-        raise Stop(f"verkeerd kanaal: {naam or 'zonder naam'}, verwacht {KANAAL}")
+    if k["id"] != KANAAL:
+        raise Stop(f"verkeerd kanaal: {k['snippet'].get('customUrl') or k['id']}, verwacht @Dortusapps")
     return k
 
 
@@ -176,7 +175,7 @@ def cijfers(token, _o):
 def proef(token, scopes):
     k = kanaal(token)
     mist = [s.rsplit("/", 1)[1] for s in NODIG + [BASIS + "yt-analytics.readonly"] if s not in scopes]
-    return {"kanaal": k["snippet"]["customUrl"], "videos": k["statistics"].get("videoCount"), "toestemming_mist": mist}
+    return {"kanaal": k["snippet"].get("customUrl"), "videos": k["statistics"].get("videoCount"), "toestemming_mist": mist}
 
 
 def main(opdracht, uit):
