@@ -32,7 +32,7 @@ def git(*a, invoer=None, env=None, mag_fout=False):
 
 
 def vraag(opdracht, bestanden=None, wacht=600):
-    """Zet de opdracht in een losse commit met een tag. De tag start de workflow, main blijft schoon."""
+    """Zet de opdracht in een losse commit op een eigen tak. Die start de workflow en ruimt de tak op, main blijft schoon."""
     nr = time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]
     git("fetch", "-q", "origin", "main")
     with tempfile.TemporaryDirectory() as d:
@@ -44,7 +44,7 @@ def vraag(opdracht, bestanden=None, wacht=600):
             git("update-index", "--add", "--cacheinfo", f"100644,{blob},youtube-opdracht/{naam}", env=env)
         boom = git("write-tree", env=env)
     commit = git("commit-tree", boom, "-p", BASIS, "-m", f"YouTube-opdracht {opdracht['soort']} {nr}")
-    git("push", "-q", "origin", f"{commit}:refs/tags/youtube-{nr}")
+    git("push", "-q", "origin", f"{commit}:refs/heads/claude/youtube-opdracht-{nr}")
     eind = time.time() + wacht
     while time.time() < eind:
         time.sleep(float(os.environ.get("YT_PAUZE", "10")))

@@ -23,7 +23,7 @@ python3 commercie/youtube/yt.py cijfers                            # laatste 28 
 - Tijd of titel achteraf wijzigen, of verwijderen, kan niet via de koppeling (bewust weinig rechten). Dat gaat in YouTube Studio.
 
 ## Hoe het werkt
-Een chat ziet nooit een sleutel. `yt.py` zet een tag `youtube-*`, `.github/workflows/youtube.yml` vraagt met de sleutels een uploadadres aan Google en geeft dat versleuteld terug. De chat stuurt de video daarna zelf naar Google.
+Een chat ziet nooit een sleutel. `yt.py` zet een tijdelijke tak `claude/youtube-opdracht-*` (een tag pushen mag niet vanuit een chat), `.github/workflows/youtube.yml` vraagt met de sleutels een uploadadres aan Google en geeft dat versleuteld terug. De chat stuurt de video daarna zelf naar Google.
 
 Sleutels, als GitHub-secret, alleen door Thijs in te voeren: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`.
 Toestemmingen: `youtube.upload`, `youtube.readonly`, `yt-analytics.readonly`.
