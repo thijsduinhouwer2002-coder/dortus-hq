@@ -1050,18 +1050,30 @@ def draai_terug(context, bron, voor):
     context.view_layer.update()
 
 
+def onthoud_alles(context):
+    """Wat er staat voordat de knop begint. Op het object zelf, niet op naam: noem_delen hernoemt ook oudere delen, en
+    op naam gingen die na een fout weg uit het bestand (nakeuring 29 dec, nagespeeld)."""
+    laag = context.view_layer.objects
+    return ({o.as_pointer() for o in bpy.data.objects}, {o.as_pointer(): (o.hide_get(), o.select_get()) for o in laag},
+            context.active_object)
+
+
 def alles_terug(context, stond):
-    """Na een fout: weg wat de knop maakte, en in beeld wat in beeld was (nakeuring 29 dec: losse delen bleven over het
-    model heen staan). stond: ({naam: verborgen}, namen van alle objecten)."""
-    verborgen, er_was = stond
-    for ob in [o for o in bpy.data.objects if o.name not in er_was]:
+    """Na een fout: weg wat de knop maakte, en in beeld en gekozen wat dat was (nakeuring 29 dec: losse delen bleven
+    over het model heen staan). stond: uit onthoud_alles."""
+    er_was, staat, actief = stond
+    for ob in [o for o in bpy.data.objects if o.as_pointer() not in er_was]:
         me = ob.data if ob.type == "MESH" else None
         bpy.data.objects.remove(ob, do_unlink=True)
         if me is not None and me.users == 0:
             bpy.data.meshes.remove(me)
     for o in context.view_layer.objects:
-        if o.name in verborgen:
-            o.hide_set(verborgen[o.name])
+        verborgen, gekozen = staat.get(o.as_pointer(), (o.hide_get(), False))
+        o.hide_set(verborgen)
+        if not verborgen:
+            o.select_set(gekozen)
+    if actief is not None:
+        context.view_layer.objects.active = actief
 
 
 def kogels_van_figuur(scene, fig):
@@ -1266,12 +1278,14 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 maat.NEK_EERST[0] = True  # 15 dec: steel van 3 mm gaat voor de grootste stand (maat.NEK_EERST)
                 try:
                     self._eigen_kopie = False
-                    stond = {o.name: o.hide_get() for o in context.view_layer.objects}, {o.name for o in bpy.data.objects}
+                    stond = onthoud_alles(context)
                     uit = met_dichte_kopie(self, context)
                     klaar(self._eigen_kopie)  # pas hier: rig_dicht kan een ronde met open benen nog terugdraaien
                 except Exception:
-                    herstel(context)  # de rig van de koper niet open laten staan
-                    alles_terug(context, stond)
+                    try:
+                        herstel(context)  # de rig van de koper niet open laten staan
+                    finally:
+                        alles_terug(context, stond)
                     raise
                 finally:
                     verlies.STRENG[0] = None

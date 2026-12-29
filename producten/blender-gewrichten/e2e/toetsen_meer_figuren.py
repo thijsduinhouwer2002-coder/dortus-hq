@@ -347,6 +347,28 @@ def main():
     finally:
         mod.noem_lid = noem
     check(stand(arm) == v and {o.name: o.hide_get() for o in bpy.data.objects} == er, "fout midden in de knop: rig en model zoals ze stonden")
+    check(bpy.context.object is a and a.select_get(), "fout midden in de knop: het model is weer gekozen")
+    # delen die de koper zelf hernoemde blijven bestaan, ook al hernoemt noem_delen ze eerst
+    a, b, arm = figuur(schoen=9)
+    bpy.ops.click_joints.maak_gesloten()
+    pop = bpy.context.object
+    bpy.ops.click_joints.figuur_uit_rig()
+    eigen = [o for o in bpy.data.objects if o.type == "MESH" and o.get("cj_deel") and o.visible_get()]
+    for i, o in enumerate(eigen):
+        o.name = f"mijn deel {i}"
+    aantal = len(bpy.data.objects)
+    pop.hide_set(False)
+    kies(pop)
+    heel = importlib.import_module(P + "heel_bereik")
+    goed, heel.bijwerken = heel.bijwerken, stuk
+    try:
+        bpy.ops.click_joints.figuur_uit_rig()
+    except RuntimeError as e:
+        print("[meer]", str(e)[-60:].strip())
+    finally:
+        heel.bijwerken = goed
+    check(len(eigen) > 3 and len(bpy.data.objects) == aantal and all(o.visible_get() for o in eigen),
+          f"fout na het hernoemen: de {len(eigen)} eerdere delen van de koper bestaan nog")
     a, b, arm = figuur(schoen=9, arm_lang=30, arm_dik=9, dij_dik=13)
     kies(arm)
     bpy.ops.object.mode_set(mode="EDIT")
