@@ -11,6 +11,13 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## Versie 29 (29 december, dag 11)
+- Dag 11 in de vorm van dag 2 tot en met 10: `proef/open/99b-dag-11.js`, zinnen in `39-zzzzzzzzzzzzzzzzzz-dag11-en.js`, haken in `src/59-w11-dag.js`. Nieuw: rondvragen over de eerste rij en over het vat, en kolen vangen bij Ivo. Het bouwen: zoals versie 28, met `dag11` erachter.
+- Een lege zin gerepareerd: wie bij een klus van dag 6 tot en met 10 eerst "Maybe later" koos en terugkwam, zag geen vraag. Staat in `D.OPEN_EN.nogeens`; zet daar bij elke nieuwe klus een zin bij.
+- Een AI-speler speelde de dag tot en met het kaarten, niet tot het slotscherm. Daarna aangepast: Bun loopt niet meer voor Gloop langs, geen muts tot Kate erover begint, een zin zodra het avond is. Dat laatste is alleen met vaste tests nagespeeld. Geluid niet beluisterd.
+- Getest: open11 (dag, lui, inhaal), open10 dag en inhaal, open6 tot en met open9 dag, het vaste rondje van 21. In open10 mag het nu ook doorlopen naar dag 11, dat is de bedoeling.
+- Open: 's avonds is het ver lopen van de akkers naar het bankje. De nieuwe zinnen zijn niet nagelezen door de schrijver. Volgende dag: `99c-dag-12.js`, zinnenbestand met nog een z.
+
 ## Versie 28 (29 december, dag 10)
 - Dag 10 in de vorm van dag 2 tot en met 9: `proef/open/99a-dag-10.js` (let op: na `99-` sorteert `99a-`), zinnen in `39-zzzzzzzzzzzzzzzzz-dag10-en.js`, haken in `src/59-w10-dag.js`. Hints in de nacht lopen via `R.nacht` (stap `v10nacht`).
 - Na twee AI-spelers aangepast: toetsen bij de weegschaal bovenin en "hold", sneller over het plafond, het hok zegt meteen wat je nodig hebt, stoel in de herberg makkelijker te raken, Escape uit weegschaal, trekzak en Crows. Twee zinnen van nacht 1 (fout1, fout2) stonden nog in het Nederlands, nu Engels.

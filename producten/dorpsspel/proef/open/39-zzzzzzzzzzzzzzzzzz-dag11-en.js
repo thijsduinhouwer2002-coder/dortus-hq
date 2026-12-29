@@ -1,0 +1,40 @@
+// Versie D, dag 11: vragen, briefjes en hints in de vorm van dag 2 tot en met 10. De verhaallijn zelf staat in src/39-werkdagen9j-en.js (D.GESPREK.vrij11)
+// Nieuwe zinnen van 29 december, de schrijver heeft ze nog niet nagelezen
+if (D.GESPREK.vrij11 && D.DAG10_EN) {
+const { kaat: KA, mina: MI, teun: TE, bol: BO, sjaan: SJ, ivo: IV } = D.NAMEN_EN, Y = D.DAG23_EN;
+D.DAG11_EN = {
+  // wie deed de eerste rij? Bijna niemand weet het. Dot en Cora zagen of hoorden iets
+  rij: {
+    bol: [['bol', 'Not me. I was baking. Since four, actually.']], truus: [['truus', 'Not me. I\'d have finished it.']], sjaan: [['sjaan', 'Somebody who couldn\'t sleep, hon.']], prul: [['prul', 'It was not us. We would have put up a sign.']], mina: [['mina', 'It goes all wobbly in the middle. I\'d have done the whole thing wobbly.']],
+    wim: [['wim', 'I don\'t know. But whoever it was needs to lie down.']], otis: [['otis', 'I had it down to five people. Then you walked over, and I lost count.']], ivo: [['ivo', 'I wish it was me. I mean, I was asleep.']], hank: [['hank', 'The first crow? Around five, I think.']], vera: [['vera', 'There\'s dew on top of those sacks, and none underneath. They were here before the sun was.']],
+    dot: [['dot', 'Those sacks are tied with a miller\'s knot. I have to untie one every Tuesday.']], cora: [['cora', 'I was up at five for the goats, and somebody was out here already. I couldn\'t see who. I did hear a yawn!']],
+    nell: [['nell', 'My bees weren\'t up yet. Neither was I.']], lou: [['lou', 'Not me. I don\'t start things I can\'t walk away from.']], ada: [['ada', 'Good start. Sloppy middle. I\'d give it a B.']], riek: [['riek', 'I heard somebody go past my window, dear. Slow steps. In no hurry at all.']], joop: [['joop', 'Not me.']], fenna: [['fenna', 'I was going to say it was me. Just to see your face.']]
+  },
+  // wie zag Sal na elven? Niemand zegt waar ze dan wel was, want niemand weet het
+  vat: {
+    bol: [['bol', 'I went back four times. I\'d remember, actually.']], cora: [['cora', 'She brought me a cup, around ten! After that I got my own.']], otis: [['otis', 'I had an empty cup in front of me for a very long time. I thought it was my move.']], ada: [['ada', 'When Sal pours, there\'s a line. There was no line.']], dot: [['dot', 'There were two coins on the barrel, and nobody to take them. They were mine.']],
+    hank: [['hank', 'After seven? Sure, she was there at seven.']], lou: [['lou', 'I was singing. I do that with my eyes closed.']], vera: [['vera', 'I was looking up. You could smell the rain by then.']], wim: [['wim', 'I had my back to the cider. On my own advice.']], ivo: [['ivo', 'She has to be somewhere. I mean, everybody is somewhere.']], nell: [['nell', 'I was talking to the ivy. It doesn\'t like parties.']],
+    joop: [['joop', 'Didn\'t look.']], fenna: [['fenna', 'I was talking. You don\'t see much when you\'re talking.']], riek: [['riek', 'I didn\'t hear the tap, dear. Not for a good long while.']], truus: [['truus', 'Didn\'t see her. Didn\'t look, either.']], prul: [['prul', 'We were not keeping track. We were holding an empty glass.']], kaat: [['kaat', `I was watching ${MI}. That's a full day's work.`]], mina: [['mina', 'Under the table you only see shoes. Hers weren\'t there.']], teun: [['teun', 'Was I still awake, after eleven?...']]
+  },
+  // aan tafel, na het eten. Iedereen zit nog even
+  tafel: {
+    ivo: ['I\'ll get up in a minute. I mean, not this minute.'], otis: ['I could eat that last roll in three moves.'], hank: ['Twenty plates. Nineteen spoons. Don\'t look at me.'], dot: ['Nobody has to pay for this. I keep reaching for my change.'], nell: ['I saved the crusts for the birds. They saw me do it.'], lou: ['I\'ll leave after dessert.'], vera: ['Eat up. It\'s getting colder by the minute.'],
+    riek: ['Lovely, isn\'t it, dear? All that chewing.'], bol: ['Is there something wrong with the rolls? No? Okay. Good.'], mina: ['There\'s a whole other party down here.'], sjaan: ['Seconds, hon?'], teun: ['I came for the bread...']
+  },
+  knop: { vraag11: 'Do you know who did the first row?', vat: 'Did you see Sal, after eleven?', sjaan: 'About that barrel, at the party.', rijkaat: 'I think I know who did the first row.', rijteun: 'It was you. The first row.', mina: 'Do you want my roll?', vang: 'What are you doing with those cabbages?' },
+  vraag: { rij: 'Who already did the first row?', vat: `Where was ${SJ}, after eleven?` }, antwoord: 'Pouring, she says. Nobody saw it',
+  open: `I never asked ${SJ} where she was, after eleven.`,
+  betrapt: [['gloop', 'That\'s what you said about the second barrel.'], ['sjaan', 'And I was with a barrel then, too, hon.']], // alleen als je haar op dag 1 betrapte
+  ding: { d11rij: 'The first row was already done this morning. It starts out straight, and then it gets more and more crooked.', d11pet: 'Somebody lay down in the dirt, halfway down the first row. With a cap on.', d11knie: `${TE} is awake. In the daytime. There's dirt on his knees.` },
+  brief: { rij: 'You wrote down what you saw at the first row.', vat: 'You wrote down what they said at the table.', sjaan: `You wrote down what ${SJ} said.`, kar: `You wrote down what they said about ${TE}'s cart.` },
+  vang: { l: [['ivo', 'Throwing them to the pile. I mean, near the pile.'], ['ivo', 'Do you want to catch a few? They stick to you anyway.']], raak: ['Got it!', 'Nice! I mean, nice throw.', 'Another one!'], mis: ['That one was still practicing.', 'Behind you! I mean, it was.', 'My fault. Mostly.'],
+    goed: n => [['ivo', `${n} out of eight! I mean, eight out of eight, from me.`], ['ivo', 'Nobody ever wants to catch. They say I throw too hard.']], slecht: n => [['ivo', n ? `${n} out of eight. I mean, they were hard ones.` : 'None! I mean, we both had an off day.'], ['ivo', 'We can call the rest of them soup.']] },
+  bord: { vang: [`Catch what ${IV} throws`, 'Stand on the shadow.'] },
+  hint: { lopen: 'Everybody\'s walking up to the fields. I should go, too.', hek: `${KA} is standing by the cart. She looks busy.`, rij: 'Somebody was here before us. I could take a good look at that first row.', wakker: `${TE} is awake. That's new. I could ask him about it.`, een: 'These cabbages stick to me. I could just slide right through them.', wie: `I think I know who did the first row. I could tell ${KA}, or him, or nobody.`,
+    tafel: 'It\'s time to eat. There\'s a long table by the chicken coop.', sjaan: `${SJ} and ${BO} can't both be right. I could ask ${SJ} about it.`, drie: 'There\'s one field left. It has to be done before the frost.', mina: `${MI} is under the table. She keeps looking at my roll.`, bank: 'All done. I could sit on the bench by the notice board until it\'s dark.', eruit: 'I should go back outside.', raam: 'The lights are on at the inn. My crate is under the window.' }
+};
+Y.knop.vraag11 = D.DAG11_EN.knop.vraag11; Y.knop.vang = D.DAG11_EN.knop.vang; Y.later.vang = 'No? I mean, sure. I\'ll just keep throwing.';
+// wie eerst "Maybe later" zei en terugkomt, kreeg bij de klussen van dag 6 tot en met 10 een lege zin
+Object.assign(D.OPEN_EN.nogeens, { draad: 'I still can\'t find that needle\'s eye, dear. Could you?', zak: 'The sacks are still there. So am I...', stenen: 'They\'re still lying there. Would you roll over them after all?', sok: 'My windsock\'s still stuck. Could you give it a try?', lap: 'There\'s still a hole in that sack, dear. Would you hold it for me?', kar: 'The sacks are still on the ground! Are you helping after all?', bel: 'My students still aren\'t here. Would you ring that bell?', dam: 'I\'m still stuck. Make a move for me?', geit: 'She\'s still up there! Bet you still can\'t move her.', trekzak: 'It still wheezes. Would you listen for the hole?', vang: 'I\'ve still got eight good ones. I mean, eight. Want to catch?' });
+Object.defineProperty(Y.vraag, 11, { enumerable: true, get: () => { const n = D.S.vrij?.elf, q = D.DAG11_EN.vraag; return !n || !n.fase || n.fase === 'hek' ? '' : n.weet.schenken.bol ? q.vat : q.rij; } });
+}
