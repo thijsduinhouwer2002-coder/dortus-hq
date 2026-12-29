@@ -4,7 +4,7 @@ Referentie: referentie uit run 52397355036, commit d861262db4a1779fdb3a1c637a7a8
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
-| 1-paneel-x.png | gelijk | |
+| 1-paneel-x.png | 1 px (0.000%), ruis | |
 | 10-winkel-paneel-x.png | gelijk | |
 | 13-pro-knie-schoon-x.png | gelijk | |
 | 13-pro-knie-x.png | gelijk | |
@@ -19,8 +19,8 @@ Referentie: referentie uit run 52397355036, commit d861262db4a1779fdb3a1c637a7a8
 | 16a-rig-boven-x.png | gelijk | |
 | 17-figuur-heel-paneel.png | gelijk | |
 | 17-figuur-heel-x.png | gelijk | |
-| 19-mens-paneel.png | 700 px (0.245%), x 170 tot 245, y 232 tot 281 | GROOT |
-| 19-mens-x.png | 4900 px (0.236%), x 803 tot 1873, y 312 tot 729 | GROOT |
+| 19-mens-paneel.png | 9966 px (3.490%), x 17 tot 252, y 249 tot 473 | GROOT |
+| 19-mens-x.png | 9966 px (0.481%), x 1645 tot 1880, y 329 tot 553 | GROOT |
 | 2-gewricht-x.png | 7 px (0.000%), ruis | |
 | 20-testkaart.png | gelijk | |
 | 20d-testkaart-getal.png | gelijk | |
