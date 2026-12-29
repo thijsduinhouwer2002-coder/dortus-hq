@@ -3,6 +3,7 @@
 
   yt.py proef
   yt.py upload video.mp4 gegevens.json
+  yt.py lijst
   yt.py status <video-id>
   yt.py miniatuur <video-id> beeld.jpg
   yt.py cijfers
@@ -120,6 +121,8 @@ def main(a):
     elif a[:1] == ["miniatuur"] and len(a) == 3 and re.fullmatch(r"[\w-]{11}", a[1]):
         with open(a[2], "rb") as f:
             u = vraag({"soort": "miniatuur", "video": a[1]}, {"miniatuur.jpg": f.read()})
+    elif a[:1] == ["lijst"]:
+        u = vraag({"soort": "lijst"})
     elif a[:1] == ["cijfers"]:
         u = vraag({"soort": "cijfers"})
     else:

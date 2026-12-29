@@ -41,7 +41,11 @@ class Google(http.server.BaseHTTPRequestHandler):
             return self.uit(200, {"items": [{"id": G["kanaal"], "snippet": {"customUrl": "@dortusapps"}, "statistics": {
                 "videoCount": "3"}, "contentDetails": {"relatedPlaylists": {"uploads": "UU"}}}]})
         if u.path.endswith("/playlistItems"):
-            return self.uit(200, {"items": [{"snippet": {"title": t}} for t in G["videos"]]})
+            return self.uit(200, {"items": [{"snippet": {"title": t}, "contentDetails": {"videoId": t}}
+                                            for t in G["videos"]]})
+        if u.path.endswith("/videos"):
+            return self.uit(200, {"items": [{"id": i, "snippet": {"title": i}, "status": {
+                "privacyStatus": "private", "publishAt": "2099"}} for i in parse_qs(u.query)["id"][0].split(",")]})
         if u.path.endswith("/reports"):
             return self.uit(200, {"columnHeaders": [{"name": "video"}, {"name": "views"}], "rows": [["abc", 5]]})
         self.uit(404)
@@ -164,6 +168,8 @@ def main():
     zeker("zonder stand gaat er niets online", c and "stand moet" in t, t)
     c, t = yt("miniatuur", "abcdefghijk", beeld)
     zeker("miniatuur", c == 0 and G["mini"] == 5000, t)
+    c, t = yt("lijst")
+    zeker("lijst", c == 0 and '"titel": "Later"' in t and '"gepland": "2099"' in t, t)
     c, t = yt("cijfers")
     zeker("cijfers", c == 0 and '"views": 5' in t, t)
     G["kanaal"] = "UCander"
