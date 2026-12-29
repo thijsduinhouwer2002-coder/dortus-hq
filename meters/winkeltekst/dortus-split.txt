@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-28 18:45 NL, https://dortus.com/tools/split/
+# GEZIEN met curl 2026-12-29 14:55 NL, https://dortus.com/tools/split/
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Free STL Splitter: cut an STL to fit your printer · Dortus
@@ -8,8 +8,9 @@ og:description: Split an STL, 3MF or OBJ that is too big for your 3D printer int
 
 Skip to content
 Dortus
+Menu
+Click Joints Pricing Guides Support 日本語 Split a model ↓
 Click Cuts guide
-Split a model ↓
 Free · in your browser · pins included · no Blender needed
 Free STL Splitter: split an STL online to fit your printer bed
 Drop in an STL, 3MF or OBJ, pick your printer and click Split. Free, and your file never leaves your computer.
