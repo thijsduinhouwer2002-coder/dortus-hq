@@ -14,3 +14,5 @@ Zoekeis: land waar koude mail aan een bedrijf mag (niet EU of Canada), openbaar 
 | Hacksmith | Canada | nee: vraagt toestemming vooraf, en zij hebben eigen ontwerpers |
 
 Conclusie: de 20 mails halen we zo niet. Beter: een vermelding vragen waar deze verkopers al kijken, zie `mail-overzichtssite.md`.
+
+Besluit Thijs 29 dec: de gids mailen plus de makers die passen. Gemaild: YKS Miniatures en Printed Obsession, met het idee van een grote versie voor op de plank (zie `mails-makers.md`). Niet gemaild: 3D Printing World, die deelt zijn zwaarden zelf al op, en reclame naar de VS moet een postadres bevatten.
