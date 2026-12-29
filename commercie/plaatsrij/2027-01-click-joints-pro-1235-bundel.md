@@ -11,3 +11,16 @@ STATUS: NIET LIVE. De bundel van eind januari (besluit Thijs 29 dec 2026, `comme
   4. Alle toetsen opnieuw in 4.2, 5.2 en 5.3, met `toetsen_zwaar.py` en `toetsen_meer_figuren.py`. De groene run van die tak was zonder de crashfix.
 - **BlendKit:** de tekst daar zegt nog Version 1.2.31, neem dat mee.
 - **Is 1.2.34 eind januari nog niet uitgebracht**, dan gaat de crashfix met deze bundel mee. Neem dan de tekst van de plakkaart van 1.2.34 over.
+
+## Stand van de tak (29 dec, 22:00 NL)
+Main met de crashfix zit erin, het nummer is overal 1.2.35. Beide geheugenremmen samen nagemeten (5.3.0, 300 mm): `terugval.py` maakt een zware snede lichter, `zwaar.py` stopt wat dan nog niet past. Dark Astronaut 9, AvatarSample_D 9, Draconic Sorceress 7 en HairSample_Male 6 gewrichten, gelijk aan de tak zonder crashfix. `toetsen_zwaar.py` 0 FOUT in 4.2.23, 5.2.3 en 5.3.0. De volledige e2e is run 52609755811.
+
+Voor het uitbrengen nog een losse keuring: de laatste twee reparaties (alles terug na een fout, en "touches another part") zijn getest, niet meer apart gekeurd.
+
+## Meldingen uit de videotaak (1.2.33, Blender 5.3, niet geprint)
+- **Zit in 1.2.35:** botnamen als `L_knee_2_03`, `L_leg_2_02` en `R_elbow_2_40` (ridder van DJMaesen op Sketchfab). Zelfde naamvorm als Overlord: daar vindt Figure from rig nu 9 botten en plaatst 5 gewrichten. De ridder zelf is niet getest.
+- **Voor later, niet begonnen:**
+  1. Kogel in het middel van een figuur met harnas: een dunne reep pantser hangt onder de snede, buiten de kraag.
+  2. Korte nek: de spleet om de kogel schaaft stukken van borst en schouder weg. 12 mm langere nek loste het op. Zelfde fout als bij Mech Suit gezien.
+  3. Make watertight laat dunne open delen verdwijnen (nekflap, hoorns van een helm). Eerst dikker maken helpt.
+  4. Dubbele punten eerst samenvoegen voorkomt een dun vlies tussen helm en schouder. Nakijken of `naden.vliezen_naaien` (1.2.35) dit al oplost.
