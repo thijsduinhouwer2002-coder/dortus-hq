@@ -156,7 +156,7 @@ GEKEURD = {
     "voorbeeld.py": "556d56a5b799312d727b53a416968e7a13126592b694e8b0dff2e2e5af88d12e",
     "vormen.py": "03575cd00fad6b14044a87d132fca53e4c34b045afc9cc77ba993030bb1b8af6",
     "waaier.py": "a08c0456fdfe5077f866a3652fb4d0608f6db9c3565963d41c10917d9a380c77",
-    "zwaar.py": "5761fe7dffb8e31b7aaf9dce836de91a51f017b7bba61d4cdb8f090757f6c864",
+    "zwaar.py": "3ea38beecad243629ad7f276058b805edba15f3607239d0225d7531c2121234e",
 }
 anders = sorted(set(namen) ^ set(GEKEURD))
 anders += [n for n in namen if n in GEKEURD and hashlib.sha256(zg.read(n)).hexdigest() != GEKEURD[n]]

@@ -74,5 +74,5 @@ def bewaak(ob):
     nodig, n = schat(ob)
     if not past(nodig):
         raise TeZwaar(f"This cut would need about {nodig / 1e9:.0f} GB of memory and could crash Blender ({n:,} triangles), "
-                      "so nothing was cut. Go back to your original model, set a larger Voxel size and click Make "
-                      "watertight again, or try a spot a little further along the limb.")
+                      "so nothing was cut. Try a spot a little further along the limb. If that does not help, go back "
+                      "to your original model, set a larger Voxel size and click Make watertight again.")

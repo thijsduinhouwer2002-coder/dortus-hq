@@ -91,6 +91,15 @@ def main():
     stap("te zwaar: niet gesneden, met melding", n == 0 and "GB of memory" in tekst and "Voxel size" in tekst, tekst)
     stap("te zwaar: model staat er nog en geen restjes", not ob.hide_get()
          and voor == (len(bpy.data.objects), len(bpy.data.collections)) and lid.STAND["h"] is None)
+    if om:  # Place hinge: zelfde melding, zonder "The cut failed (...)" eromheen
+        meshes = len(bpy.data.meshes)
+        try:
+            bpy.ops.click_joints.plaats_scharnier()
+        except RuntimeError as e:
+            ob["cj_weigering"] = str(e)
+        tekst = str(ob.get("cj_weigering"))
+        stap("te zwaar scharnier: zelfde melding, geen restjes", tekst.startswith("This cut would need") and not ob.hide_get()
+             and voor == (len(bpy.data.objects), len(bpy.data.collections)) and meshes == len(bpy.data.meshes), tekst)
     zwaar._totaal[0], gw.FORCEER_SOLVER = oud, None
     stap("daarna werkt Place joint weer", len(plaats(ob)) == 2, str(ob.get("cj_weigering")))
     print(f"[zwaar] KLAAR {fout} FOUT", flush=True)

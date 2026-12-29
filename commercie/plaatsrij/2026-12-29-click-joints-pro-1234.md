@@ -12,7 +12,7 @@ Overal `1.2.33` wordt `1.2.34` in versieregels en bestandsnamen.
 - **BOOTH, Blendkit:** versieregel en zip.
 
 ## Waar het op rust
-Zelfde plekken voor en na, Blender 5.3.0, computer van 15 GB: trein (497.886 vlakken) en robot (175.438 vlakken) lieten 1.2.33 stoppen; 1.2.34 plaatst daar een gewricht met Good fit, piek 1,8 en 1,3 GB. Alle 121 plekken op robot, trein en draak die 1.2.33 zonder crash afmaakte, geven precies hetzelfde resultaat. Cijfers GEZIEN.
+Zelfde plekken voor en na, Blender 5.3.0, computer van 15 GB: trein (497.886 vlakken) en robot (175.438 vlakken) lieten 1.2.33 stoppen; 1.2.34 plaatst daar een gewricht met Good fit, piek 1,8 en 1,3 GB. Alle 121 plekken op robot, trein en draak die 1.2.33 zonder crash afmaakte, geven precies hetzelfde resultaat (32 keer een gewricht, 89 keer dezelfde weigering). Keuring: `producten/blender-gewrichten/keuring/1.2.34/` (ja). Cijfers GEZIEN.
 
 ## Niet beweren
 Dat Blender nooit meer kan vastlopen, of iets over printen.
