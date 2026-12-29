@@ -161,4 +161,5 @@ Drie aanpakken: (a) veld op het object met get/set, live onder de modelregel; (b
 ## Snede niet door het hoofd (1.1.24, 29 dec 2026)
 Af: op de 8 testfiguren (250 mm, bed A1 mini) gaat geen standaardsnede meer door het hoofd (was 2 van 8).
 Keuze: a) botten lezen (werkt niet bij een STL), b) alles langs de naad van de vorm knippen zoals Cleave (groot werk), c) het hoofd op vorm herkennen en de rechte snede ernaast leggen. Gekozen: c, klein en zonder rig.
-Gemeten (GEZIEN, `plan` alleen): 16 figuren op 320, 400 en 500 mm: 23 van 48 plannen gingen door het hoofd, nu 5. Prijs: vaak minder pennen, omdat een arm dunner is dan een borst.
+Gemeten (GEZIEN, `plan` alleen): 16 figuren op 320, 400 en 500 mm: 23 van 48 plannen gingen door het hoofd, nu 8. Een snede telt als hij meer dan 12% van de rand van het hoofd ligt. Prijs: vaak minder pennen, omdat een arm dunner is dan een borst.
+Na de keuring (6,5): ook bij losse schillen telt nu het aantal lijmnaden mee (`teller`), een plak van de zijkant of bovenkant van het hoofd telt als raak, en dunne schillen (helmen) worden overgeslagen. Daardoor 8 in plaats van 5, maar zonder plannen met tien lijmnaden extra.

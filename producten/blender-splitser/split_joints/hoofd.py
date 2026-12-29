@@ -1,7 +1,8 @@
 """Where is the head? A cut through a face is the first thing a buyer sees, so Clean cuts stays out of it when the bed
 leaves room (schoon.py). Only the shape counts, no rig: a head is a compact lump at the top of the model, on a
-narrower neck, or, without a neck (a hood, a robot), right on top of shoulders that are much wider. No lump like that
-(a vase, a sword, a helmet): None, and the cuts go where they went before.
+narrower neck, or, without a neck (a hood, a robot), right on top of shoulders that are much wider. Other things look
+like that too (a pawn, a lamp, the knob on a lid): then the cuts stay out of that knob, which does no harm, because
+plan.maak only takes a few more parts or glued joints for it. A thin shell, like a helmet, has no head: None.
 numpy only, no bpy, so test_logica checks it without Blender."""
 import numpy as np
 
@@ -13,12 +14,25 @@ NEK = 0.88            # the neck is at most this share of the widest layer of th
 SCHOUDER = 2.0        # no neck: the shoulders are at least this many times as wide as the head
 RANK = 1.9            # a head is at most this many times as long as it is wide, in any direction
 RANK_PLAT = 2.5       # without a neck the lump starts higher up, so it looks flatter
-KERN = 0.10           # a cut this far inside the box of the head (share of its size) still only takes the edge
+KIN = 0.10            # a level cut this low in the head (share of its height) goes through the neck or under the chin
+RAND = 0.04           # an upright cut has to stay this far beside the head (share of its width), or it shaves off a slice
+MIN_WAND = 0.013      # a wall thinner than this share of the model: a shell
+
+
+def _wand(punten, driehoeken):
+    """Average wall (twice the volume over the surface) as a share of the longest side."""
+    v = np.asarray(punten, dtype=np.float64).reshape(-1, 3)
+    p = v[np.asarray(driehoeken, dtype=np.int64).reshape(-1, 3)] - v.mean(axis=0)
+    kruis = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+    dik = 2.0 / 3.0 * abs(float(np.einsum("ij,ij->", p[:, 0], kruis))) / max(float(np.linalg.norm(kruis, axis=1).sum()), 1e-9)
+    return dik / max(float((v.max(axis=0) - v.min(axis=0)).max()), 1e-9)
 
 
 def zoek(punten, driehoeken):
     """(lo, hi) in mm of the head as two arrays, or None. Z is up."""
     from .schoon import voxels
+    if _wand(punten, driehoeken) < MIN_WAND:
+        return None
     vol, lo, h = voxels(punten, driehoeken, VOXELS)
     nz = vol.shape[0]
     n = int(vol.sum())
@@ -72,9 +86,11 @@ def zoek(punten, driehoeken):
 
 
 def raakt(hoofd, as_, pos):
-    """True when a cut on this axis goes through the head, not just past its edge or through the neck."""
+    """True when a cut on this axis takes a part off the head. Through the neck, under the chin, is fine."""
     if hoofd is None:
         return False
     lo, hi = hoofd[0][as_], hoofd[1][as_]
-    rand = KERN * (hi - lo)
-    return bool(lo + rand < pos < hi - rand)
+    if as_ == 2:
+        return bool(lo + KIN * (hi - lo) < pos < hi)
+    rand = RAND * (hi - lo)
+    return bool(lo - rand < pos < hi + rand)

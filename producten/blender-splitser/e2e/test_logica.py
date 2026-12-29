@@ -782,8 +782,10 @@ stap("hoofd: gevonden boven de nek", h is not None and abs(h[0][0] - 120) < 8 an
      str(h))
 for naam_, vorm in (("doos", doos((0, 0, 0), (100, 60, 300))), ("buis", ring(60.0, 40.0, 300.0)), ("halter", halter), ("tafel", tafel)):
     stap(f"hoofd: een {naam_} heeft er geen", hoofd.zoek(*vorm) is None, str(hoofd.zoek(*vorm)))
-stap("hoofd: naast de rand telt niet als geraakt", hoofd.raakt(h, 0, 150.0) and not hoofd.raakt(h, 0, 115.0)
-     and not hoofd.raakt(None, 0, 150.0))
+stap("hoofd: ernaast en door de nek mag, een plak van de zijkant of de bovenkant niet", hoofd.raakt(h, 0, 150.0)
+     and hoofd.raakt(h, 0, 178.0) and hoofd.raakt(h, 2, 265.0) and not hoofd.raakt(h, 0, 115.0)
+     and not hoofd.raakt(h, 2, 205.0) and not hoofd.raakt(None, 0, 150.0))
+stap("hoofd: een dunne schil heeft er geen", hoofd.zoek(*ring(100.0, 98.0, 300.0)) is None)
 bed_x = (176.0, 176.0, 290.0)
 recht, om = plan.maak(pop[0], bed_x, pop[1]), plan.maak(pop[0], bed_x, pop[1], om_hoofd=True)
 stap("hoofd: gelijke sneden gaan erdoor, met de regel ernaast, en elk deel past",
@@ -794,6 +796,20 @@ krap = (151.0, 151.0, 290.0)  # half the width of the figure: one cut can only g
 om = plan.maak(pop[0], krap, pop[1], om_hoofd=True)
 stap("hoofd: past er geen snede naast, dan een snede meer", not any(hoofd.raakt(h, a, c) for a, c in om["snedes"])
      and len(om["snedes"]) > 1, str(om["snedes"]))
+
+
+class Lijmt:
+    """Stands in for verbindt.Verbindt: every cut that is not through the middle leaves five joints to glue."""
+    def aantal(self, grenzen):
+        return 4, sum(5 for c in grenzen[0] if abs(c - 150.0) > 1.0)
+
+    def prijs(self, grenzen, genoeg=float("inf")):
+        return float(self.aantal(grenzen)[1])
+
+
+for bed_ in (bed_x, krap):
+    om = plan.maak(pop[0], bed_, pop[1], om_hoofd=True, teller=Lijmt())
+    stap("hoofd: ernaast geeft veel lijmnaden, dan blijft de snede staan", om["snedes"] == [(0, 150.0)], str(om["snedes"]))
 klein = plan.maak(pop[0], (40.0, 40.0, 40.0), pop[1], om_hoofd=True)
 stap("hoofd: groter dan het bed, dan toch een plan", bool(klein) and klein.get("stukken", 0) > 8 and klein.get("fout") is None, str(klein)[:80])
 

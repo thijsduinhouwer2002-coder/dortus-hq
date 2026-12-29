@@ -151,7 +151,7 @@ def _los(verbindt, uit):
     return verbindt.aantal([[pos for a, pos in uit["snedes"] if a == i] for i in range(3)])[1]
 
 
-def maak(punten, bed, driehoeken=None, schone_snedes=False, verbindt=None, om_hoofd=False):
+def maak(punten, bed, driehoeken=None, schone_snedes=False, verbindt=None, om_hoofd=False, teller=None):
     """Plan for a mesh (points N x 3 and triangles M x 3, mm) and a bed (x, y, z, mm, margin taken off).
 
     Returns a dict with n (slabs per axis), snedes (list of (axis, position mm)), stukken (cells with
@@ -161,7 +161,9 @@ def maak(punten, bed, driehoeken=None, schone_snedes=False, verbindt=None, om_ho
     schone_snedes: move the cuts to a better spot inside the room the bed leaves (schoon.py).
     verbindt: verbindt.Verbindt, so a cut only moves to where the pins, magnets or rods fit.
     om_hoofd: move a cut that goes through the head (hoofd.py) beside it, also when schone_snedes is off. When
-    the bed leaves no room beside it, the plan may get one cut more."""
+    the bed leaves no room beside it, the plan may get one cut more on each axis.
+    teller: counts the joints for that choice when verbindt is None (loose shells), so a cut beside the head never
+    leaves many more joints to glue."""
     v = np.asarray(punten, dtype=np.float64).reshape(-1, 3)
     if len(v) == 0:
         return None
@@ -199,7 +201,7 @@ def maak(punten, bed, driehoeken=None, schone_snedes=False, verbindt=None, om_ho
             return uit
         beter = schoon.verschuif(v, driehoeken, uit, bed, verbindt, h) if ook_schoon else None
         if beter is None and h is not None:
-            beter = schoon.uit_hoofd(v, driehoeken, uit, bed, h, verbindt)
+            beter = schoon.uit_hoofd(v, driehoeken, uit, bed, h, teller)
         if beter is not None:
             uit["snedes"] = [(i, float(pos)) for i in range(3) for pos in beter[i]]
             uit["stukken"] = int(bezette_cellen(p, beter, v, driehoeken, lo, hi))
@@ -207,6 +209,7 @@ def maak(punten, bed, driehoeken=None, schone_snedes=False, verbindt=None, om_ho
             uit["cel"] = tuple(float(max(b - a for a, b in zip(r, r[1:]))) for r in randen)
         return uit
 
+    teller = teller or verbindt
     h = hoofd.zoek(v, driehoeken) if om_hoofd and driehoeken is not None and max(n) > 1 else None
     uit = uitwerken(n, grenzen, cel, stukken, h, schone_snedes)
     mis = [a for a, pos in uit["snedes"] if hoofd.raakt(h, a, pos)]
@@ -218,7 +221,7 @@ def maak(punten, bed, driehoeken=None, schone_snedes=False, verbindt=None, om_ho
             twee = uitwerken(meer, g2, cel2, bezette_cellen(p, g2, v, driehoeken, lo, hi), h, schone_snedes)
             if (sum(hoofd.raakt(h, a, pos) for a, pos in twee["snedes"]) < len(mis)
                     and twee["stukken"] <= uit["stukken"] + MEER_STUKKEN
-                    and (verbindt is None or _los(verbindt, twee) <= _los(verbindt, uit) + MEER_LIJM)):
+                    and (teller is None or _los(teller, twee) <= _los(teller, uit) + MEER_LIJM)):
                 return twee
     return uit
 
