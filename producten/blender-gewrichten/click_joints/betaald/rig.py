@@ -1050,6 +1050,20 @@ def draai_terug(context, bron, voor):
     context.view_layer.update()
 
 
+def alles_terug(context, stond):
+    """Na een fout: weg wat de knop maakte, en in beeld wat in beeld was (nakeuring 29 dec: losse delen bleven over het
+    model heen staan). stond: ({naam: verborgen}, namen van alle objecten)."""
+    verborgen, er_was = stond
+    for ob in [o for o in bpy.data.objects if o.name not in er_was]:
+        me = ob.data if ob.type == "MESH" else None
+        bpy.data.objects.remove(ob, do_unlink=True)
+        if me is not None and me.users == 0:
+            bpy.data.meshes.remove(me)
+    for o in context.view_layer.objects:
+        if o.name in verborgen:
+            o.hide_set(verborgen[o.name])
+
+
 def kogels_van_figuur(scene, fig):
     """Alle zichtbare kogeldelen B van de figuur (elke kogel één keer)."""
     return [o for o in scene.objects if o.type == "MESH" and o.visible_get() and o.get("cj_figuur") == fig
@@ -1252,10 +1266,12 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 maat.NEK_EERST[0] = True  # 15 dec: steel van 3 mm gaat voor de grootste stand (maat.NEK_EERST)
                 try:
                     self._eigen_kopie = False
+                    stond = {o.name: o.hide_get() for o in context.view_layer.objects}, {o.name for o in bpy.data.objects}
                     uit = met_dichte_kopie(self, context)
                     klaar(self._eigen_kopie)  # pas hier: rig_dicht kan een ronde met open benen nog terugdraaien
                 except Exception:
                     herstel(context)  # de rig van de koper niet open laten staan
+                    alles_terug(context, stond)
                     raise
                 finally:
                     terugval.ZUINIG[0] = False

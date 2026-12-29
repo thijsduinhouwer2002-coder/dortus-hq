@@ -328,6 +328,22 @@ def main():
     finally:
         knop._uit_rig = echt
     check(ronde[0] == 3 and open_[0] and stand(arm) == v, f"terug op de fijne mesh: de rig staat als eerst (ronde {ronde[0]})")
+    # fout midden in de knop: alles weer zoals het stond
+    a, b, arm = figuur(schoen=15)
+    v, er = stand(arm), {o.name: o.hide_get() for o in bpy.data.objects}
+    mod = importlib.import_module(P + "rig")
+    noem = mod.noem_lid
+
+    def stuk(*_a, **_k):
+        raise RuntimeError("nagespeelde fout")
+    mod.noem_lid = stuk
+    try:
+        bpy.ops.click_joints.figuur_uit_rig()
+    except RuntimeError as e:
+        print("[meer]", str(e)[-60:].strip())
+    finally:
+        mod.noem_lid = noem
+    check(stand(arm) == v and {o.name: o.hide_get() for o in bpy.data.objects} == er, "fout midden in de knop: rig en model zoals ze stonden")
     a, b, arm = figuur(schoen=9, arm_lang=30, arm_dik=9, dij_dik=13)
     kies(arm)
     bpy.ops.object.mode_set(mode="EDIT")
@@ -371,12 +387,16 @@ def main():
                     cj_snijpunt=(0, 0, 0), cj_as=(0, 0, -1), cj_buigkant=(0, -1, 0), cj_bereik_graden=135.0)
         been["cj_lid"] = "left thigh"
         scheen = blok("scheen", (0, 0, -61), (3, 3, 4), cj_deel="B", cj_lid="left shin")  # hangt eraan, houdt niets tegen
+        tussen = blok("been_gesloten_A", (0, 0, 32), (3, 3, 28), cj_deel="A", cj_soort="SCHARNIER", cj_snijpunt=(0, 0, 0),
+                      cj_bereik_graden=135.0)  # verborgen tussendeel: ook daar lezen lijst en boog het getal
+        tussen.hide_set(True)
         jas = blok("jas", (0, muur, 0), (30, 1, 100), cj_deel="A")
         bpy.context.view_layer.update()
         heel.bijwerken(bpy.context, "f")
-        kreeg = [json.loads(o["cj_gewrichten"])[0]["graden"] for o in (been, jas)] + [been["cj_bereik_graden"]]
+        kreeg = [json.loads(o["cj_gewrichten"])[0]["graden"] for o in (been, jas, tussen)]
+        kreeg += [been["cj_bereik_graden"], tussen["cj_bereik_graden"]]
         check(max(kreeg) == min(kreeg) and abs(kreeg[0] - wil) < 4, f"muur op {muur} mm: {kreeg} graden (verwacht {wil:.0f})")
-        for o in (been, scheen, jas):
+        for o in (been, scheen, jas, tussen):
             bpy.data.objects.remove(o)
     print("[meer] KLAAR", len(FOUT), "FOUT", flush=True)
     sys.exit(1 if FOUT else 0)

@@ -78,6 +78,9 @@ def bijwerken(context, fig):
     from . import figuur
     delen = [o for o in context.scene.objects if o.type == "MESH" and o.visible_get() and o.get("cj_figuur") == fig
              and (o.get("cj_deel") or o.get("cj_lid"))]
+    # Ook de verborgen tussendelen (..._gesloten_A): lijst, boog en schuif lezen het getal daar soms vandaan (nakeuring
+    # 29 dec: het bericht zei 113 graden, de lijst nog 135).
+    alle = [o for o in context.scene.objects if o.get("cj_figuur") == fig]
     vormen = {o.name: _vorm(o) for o in delen}
     bomen = {n: BVHTree.FromPolygons(*v) for n, v in vormen.items()}
     minder = {}
@@ -90,8 +93,8 @@ def bijwerken(context, fig):
             continue
         graden, wie = round(uit[0], 1), context.scene.objects[uit[1]].get("cj_lid") or uit[1]
         punt = [round(c, 4) for c in b["cj_snijpunt"]]
-        naam = figuur.zet_graden(delen, punt, graden)
-        for o in delen:
+        naam = figuur.zet_graden(alle, punt, graden)
+        for o in alle:
             if o.get("cj_soort") == "SCHARNIER" and "cj_snijpunt" in o and [round(c, 4) for c in o["cj_snijpunt"]] == punt:
                 o["cj_bereik_graden"] = graden
         if naam:
