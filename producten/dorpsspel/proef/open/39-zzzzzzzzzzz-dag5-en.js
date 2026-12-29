@@ -51,7 +51,7 @@ D.DAG5_EN = {
   hint: { bel: 'That bell is coming from the harbor.', pont: `${FE} is ringing that bell. I could ask her what happened.`, paal: `${FE} wants me to stick to the post.`,
     hank: `${HA} is counting something in his warehouse.`, tel: `I could count ${HA}'s crates myself.`, loop: 'I should walk past all of them.', zeil: 'There could be something behind that sail.', bovenop: 'There\'s one on top of another one.', vertel: `I should tell ${HA} what I counted.`,
     prul: `${HA} is worried about his warehouse. ${PR} would know more.`, bureau: `${PR} left something on his desk.`, meel: `${BO} has flour.`, belletje: `${FE} has a bell on her ferry.`, schep: 'The flour is in that barrel.', boek: `${BO} doesn't want me to read that book.`, val: 'I could set the trap now, in the warehouse.', plek: 'By the door, by the water, or under the window.', kist: 'I could turn one crate backward.',
-    kruip: 'I fit in that empty crate.', wacht: `Somebody goes into ${HA}'s warehouse at night. I could wait there.`, eruit: 'I should go back outside.' },
+    kruip: 'I fit in that empty crate.', lamp: 'I should stay behind the lamp, and be a puddle when it stops.', wacht: `Somebody goes into ${HA}'s warehouse at night. I could wait there.`, eruit: 'I should go back outside.' },
   praat: { fenna: ['Over, back, over, back. I sleep the same way.', `${HA} waves at me every day. From very far away.`], hank: ['One. Two. Don\'t talk to me now.', 'Nobody ever steals the list.'], joop: ['Tide\'s turning.', 'Quiet. Fish.'] },
   nogl: `Somebody goes into ${HA}'s warehouse at night. I'd like to see who first.`,
   brief: `You wrote down what ${DO} did.`

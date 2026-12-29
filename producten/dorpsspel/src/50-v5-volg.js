@@ -63,5 +63,5 @@
   // vlak voor ze omkijkt: een teken boven haar hoofd, dat in een tel volloopt
   { const oud = R.teken; R.teken = (g, cx, cy) => { oud(g, cx, cy); if (!v || !/^(stil|kijkt|betrapt)$/.test(v.modus)) return; const X = Math.round(v.m.x) - cx, Y = Math.round(v.m.y) - cy - 46, vol = v.modus === 'stil' ? Math.min(1, v.t / STIL) : 1, rood = v.modus !== 'stil'; g.fillStyle = '#2a1238'; g.fillRect(X - 5, Y - 1, 11, 14); g.fillStyle = '#5a4a6a'; g.fillRect(X - 4, Y, 9, 12); g.fillStyle = rood ? '#ff7a5a' : '#ffd772'; g.fillRect(X - 4, Y + 12 - Math.round(12 * vol), 9, Math.round(12 * vol)); g.fillStyle = '#2a1238'; if (rood) { g.fillRect(X - 1, Y + 2, 3, 5); g.fillRect(X - 1, Y + 8, 3, 2); } else { g.fillRect(X - 2, Y + 2, 5, 1); g.fillRect(X + 1, Y + 3, 2, 2); g.fillRect(X - 1, Y + 5, 3, 1); g.fillRect(X - 1, Y + 6, 2, 1); g.fillRect(X - 1, Y + 8, 2, 2); } }; }
   { const oud = D.buren.nu; D.buren.nu = () => { const l = oud(); return v && !v.uit && (v.m.kamer || null) === S.kamer ? [...l, v.m] : l; }; }
-  D.volg = { begin, stop, get aan() { return !!v; }, get staat() { return v; }, get plat() { return plat(); } };
+  D.volg = { waar: () => v && [v.m.x, v.m.y - 44], begin, stop, get aan() { return !!v; }, get staat() { return v; }, get plat() { return plat(); } };
 })();
