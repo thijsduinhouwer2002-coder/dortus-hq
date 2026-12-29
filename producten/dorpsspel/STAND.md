@@ -81,3 +81,7 @@ Ook hersteld: de bel op dag 1 heeft een eigen klok (`M.straks` onthoudt er maar 
 Gespeeld door AI-spelers: de ochtend en middag van dag 4 tot na het antwoord en het deeg (niet tot de avond), en in een tweede beurt de avond tot het eindscherm. Daarna gemaakt en alleen door scripts en op beeld nagekeken: Ted bekijken, de hond bij het deeg, uitleg en antwoorden bij het luik.
 Nog niet door een mens gespeeld. Bij het luik werkt de hintknop niet. `test/dag4.js` past niet in `par.sh`: los draaien.
 Dag 5 en verder: nog niet in deze vorm.
+
+**29 december, 02:00, v20.** Vijf punten uit de verhaalcontrole van v19 hersteld: Hanks vraag weg zodra je zijn klus hebt, Ivo pas een dag na je keuze (`vier.vaan0`), Kate noemt geen verkeerde nacht meer, Bun ontkent niet na het toegeven, Mina "the other night" vanaf dag 3. `controle.sh` neemt dag 4 mee: 48 van 48 vaste tests goed.
+Ook in v20, na drie AI-spelers van Codex op v19: ruiken kan bij de laatste hand bij het luik, de zin waar de slotvraag om draait blijft staan, klikken op de uitleg onderin werkt als de toets (`93-klik.js`), en bij het bed zegt Gloop een keer dat er nog licht brandt als je de nacht in de bakkerij oversloeg. Test: `test/ronde20.js`.
+Getest: de 21 suites, `dag4.js`, `ronde20.js` en de vaste verhaaltests. De herinnering bij het bed kwam na de 21 suites erbij en is alleen met `ronde20.js` en `dag4.js` nagelopen. Nog open: Ted loopt op dag 2 soms weg terwijl je op hem af loopt; Mina's mouw is niet te zien voor je ernaar vraagt.

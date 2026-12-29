@@ -10,7 +10,7 @@
   const nu = () => S.vrij && (S.vrij.drie ||= { weet: { plein: {}, scharnier: {}, truus: {} }, zag: {}, goed: [], krat: [0, 0], steen: 0, houd: 0 }), dr = () => S.vrij?.drie, W3 = () => nu().weet.scharnier, zei = id => (S.zei ||= {})[id];
   const MIST = ['dot', 'hek', 'bord', 'hok'], mist = () => MIST.filter(k => W3()[k]).length, klaar = () => !!W3().opgelost, wegen = () => ['hamer', 'licht', 'spoor', 'tik'].some(k => W3()[k]), speelt = () => dr() && S.fase === 'spel' && (/^v3/.test(S.stap) || S.stap === 'v4vrij' && !klaar());
   // op dag 4 staat alles weer waar het hoort, behalve als het nog weg is: dan loste je het niet op, of je beloofde niets te zeggen
-  const vier = () => !!S.vrij?.vier, terug = () => vier() && klaar() && zei('vaan') !== 'zwijg', zoekt = () => !!dr() && !(vier() && klaar());
+  const vier = () => !!S.vrij?.vier, terug = () => vier() && klaar() && zei('vaan') !== 'zwijg' && !(M.vdag() === 4 && S.vrij.vier.vaan0 === '') /* pas vandaag gekozen: morgen terug */, zoekt = () => !!dr() && !(vier() && klaar());
   Object.defineProperty(M.UUR, 'v3vrij', { enumerable: true, configurable: true, get: () => 540 + 70 * (dr() ? mist() + (W3().schuur ? 1 : 0) + (klaar() ? 2 : 0) : 0) });
   const weet = (v, k) => { const q = nu().weet[v]; if (q[k]) return; q[k] = 1 + Object.keys(q).length; if (D.boekje?.aan()) return; /* versie D: de speler schrijft zelf op */ klank.schrijf?.(); M.meld(D.MELD.boek, 2.5); }, zag = (id, l, dan) => praat(l, () => { nu().zag[id] = 1; dan?.(); });
   const klinkt = (n, x, y, vol, toon = 1) => { const a = Math.hypot(ik.x - x, ik.y - y); if (a < 300) try { window.Geluid.speel(n, { volume: vol * (1 - a / 310), toon, pan: Math.max(-.7, Math.min(.7, (x - ik.x) / 260)) }); } catch (e) { /* dan zonder */ } };

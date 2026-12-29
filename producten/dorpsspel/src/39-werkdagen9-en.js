@@ -61,7 +61,7 @@ D.GESPREK.vrij3 = {
   // ---- "WAS JIJ HET?" Eén antwoord per mens, nooit een uitroepteken
   vraagtruus: [HINGE, ['truus', 'No. I have a whole box of hinges.']],
   vraagbol: [HINGE, ['bol', 'No! Is your door okay? Well, no. Of course it isn\'t.']],
-  vraagkaat: [HINGE, ['kaat', 'No. My henhouse padlock is gone too. Did you lock your door last night? Does it even lock?']],
+  vraagkaat: [HINGE, ['kaat', 'No. My henhouse padlock is gone too. Did you lock your door? Does it even lock?']],
   vraagmina: [HINGE, ['mina', 'No. I would have traded you something for it. A frog, probably.']],
   vraagprul: [HINGE, ['prul', `Certainly not. We have people for hinges. Well, we have ${TR}.`]],
   vraagsjaan: [HINGE, ['sjaan', 'Do I look like I take doors apart, hon? With these nails?']],

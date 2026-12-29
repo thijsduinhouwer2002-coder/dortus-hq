@@ -11,7 +11,7 @@
 
   // ---- dag 2 en 3: Kate en Mina beginnen er een keer zelf over
   const G = D.vraag23.uitzichzelf, bij = (id, l) => { G[id] = [...l.map(q => ({ d: 2, door: 1, ...q })), ...(G[id] || [])]; };
-  bij('kaat', [{ k: 'naammina', als: () => !!v().blaam && !v().goed && !twee().zag.naamboos, l: () => T.kaatmina }, { k: 'naamkaat', als: () => v().naam === 'kaat' && later(), l: () => T.naamkaat }, { k: 'naamstil', als: () => v().naam === 'stil' && later(), l: () => T.naamstil }]);
+  bij('kaat', [{ k: 'naammina', als: () => !!v().blaam && !v().goed && !twee().zag.naamboos, l: () => (S.vdag || 1) > 2 ? T.kaatmina.map(q => [q[0], q[1].replace(' last night.', ' the other night.')]) : T.kaatmina }, { k: 'naamkaat', als: () => v().naam === 'kaat' && later(), l: () => T.naamkaat }, { k: 'naamstil', als: () => v().naam === 'stil' && later(), l: () => T.naamstil }]);
   bij('mina', [{ k: 'naamboos', als: () => !!v().blaam && !v().goed, l: () => T.minaboos }, { k: 'naamgoed', als: () => !!v().goed, l: () => T.minagoed }]);
 
   // ---- de avond: stemmen door het plafond, zodra hij in zijn hol komt. Een keer per avond
