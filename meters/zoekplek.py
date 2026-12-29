@@ -43,7 +43,7 @@ def wie(url_of_id):
         ("9296907", "Click Joints Pro"), ("9304014", "Click Cuts"), ("9296940", "Click Joints (gratis)"),
         ("9318023", "VRoid-voorbeeldfiguur (gratis)"), ("9410457", "Click Bind"),
     ]
-    ons = ("thijs-dortus.itch.io", "duinhouwer8.gumroad.com", "superhivemarket.com/products/", "booth:",
+    ons = ("thijs-dortus.itch.io", "shop.dortus.com", "duinhouwer8.gumroad.com", "superhivemarket.com/products/", "booth:",
            "extensions.blender.org", "printables:", "dortus.com")
     if not any(o in u for o in ons):
         return None
@@ -346,9 +346,9 @@ PAGINAS = {
     "itch-click-joints-pro": "https://thijs-dortus.itch.io/click-joints-pro",
     "itch-pin-cut": "https://thijs-dortus.itch.io/pin-cut",
     "itch-stl-splitter": "https://thijs-dortus.itch.io/stl-splitter",
-    "gumroad-click-joints-pro": "https://duinhouwer8.gumroad.com/l/click-joints-pro",
-    "gumroad-click-cuts": "https://duinhouwer8.gumroad.com/l/click-cuts",
-    "gumroad-split-pro": "https://duinhouwer8.gumroad.com/l/split-pro",
+    "gumroad-click-joints-pro": "https://shop.dortus.com/l/click-joints-pro",
+    "gumroad-click-cuts": "https://shop.dortus.com/l/click-cuts",
+    "gumroad-split-pro": "https://shop.dortus.com/l/split-pro",
     "superhive-click-joints-pro": "https://superhivemarket.com/products/click-joints-pro",
     "superhive-click-cuts": "https://superhivemarket.com/products/click-cuts",
     "booth-click-joints-pro": "https://booth.pm/ja/items/9296907",

@@ -37,7 +37,7 @@ def t_ass(t):
     return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
 
 
-LINK = "https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source={bron}&utm_medium=short&utm_campaign=sjabloon1217"
+LINK = "https://shop.dortus.com/l/click-joints-pro?utm_source={bron}&utm_medium=short&utm_campaign=sjabloon1217"
 UITLEG = ("Shown in Blender with Click Joints Pro, an add-on that turns a rigged character into a poseable figure "
           "with ball joints and hinges, exported as STL parts.")
 

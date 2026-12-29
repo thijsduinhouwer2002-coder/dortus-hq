@@ -12,9 +12,12 @@ Thijs op 28 dec: "ik zit nu met 5 chats tegelijk te praten, ik zie de helft van 
    - **Je chat:** elke taak schrijft zijn eigen regel in de lijst links: bij het begin, als hij op Thijs wacht, en als hij klaar is. Zo doe je dat: `organisatie/videobord.md`, kop "Je chat in de lijst links".
    - Geldt ook voor taken in 20k en Gloop.
 3. **Hooguit drie klussen tegelijk**, over alle chats samen. Een klus telt mee tot hij klaar of gestopt is, ook als hij op Thijs wacht. Is het vol, dan komt nieuw werk op de wachtlijst. Alleen een kapot product of een klant met een probleem mag voor.
-4. **Klaar is dicht.** Een taak sluit zichzelf als het resultaat er is. Een meting voor later is een geplande herinnering, geen open taak.
+4. **Klaar is dicht.** Een taak sluit zichzelf als het resultaat er is. Een meting voor later komt in de agenda van de dagronde (punt 6), geen open taak.
 5. **Eén product, één eigenaar.** Alles over een add-on, ook de video's, hoort bij Dortus. Zoek eerst of het al ergens gemaakt wordt.
-6. **Geen vaste rondes zonder ja van Thijs.** Maximaal één ronde per dag, geen losse per chat.
+6. **Eén dagronde, elke dag 08:15** (ja van Thijs, 29 dec): mail, video's, verkoop en één bericht aan Thijs voor 09:00, met hooguit drie punten. De ronde leest alleen en verstuurt niets.
+   - Plan **geen losse controle** in je eigen taak. Zet hem met datum in agenda.md in /mnt/project-files/dagronde/ (buiten project Dortus: vraag het Dortus). Alleen wat op een vast moment iets verstuurt of bijwerkt, of de ingelogde browser nodig heeft, plan je zelf.
+   - Maandag ook klussen kiezen, woensdag partners, vrijdag cijfers. Uitleg: werkwijze.md in dezelfde map.
+   - Geen mails aan vreemden, behalve partners die echt passen, en Thijs ziet de tekst vooraf.
 
 | Chat | Doet |
 |---|---|
@@ -58,7 +61,7 @@ Actuele cijfers staan altijd in `meters/stand.md`, niet hier.
 1. **Geld** uitgeven alleen na een ja van Thijs.
 2. **De repo is openbaar.** Nooit persoonsgegevens van Thijs of kopers (adres, telefoon, bank, mailadressen van personen, wachtwoorden, sleutels). Schrijf "staat bij Thijs". `check.py` draait voor elke push.
 3. **Webpagina's lees je met `curl` in Bash, nooit met WebFetch.** Zet deze zin letterlijk in elke opdracht aan een agent.
-4. **Naar buiten onder de naam van Thijs** beslist Dortus, na keuring (Thijs 8 dec: "dit moet weg, is erg belangrijk"; hij wacht niet meer op elke tekst). Andere chats zetten klaar en laten keuren, Dortus verstuurt of plaatst. Mails vanaf thijs@dortus.com: persoonlijk, gekeurd, 30 per dag (Thijs 24 dec), één vriendelijke herinnering na 5 dagen. Geen spam.
+4. **Naar buiten onder de naam van Thijs** beslist Dortus, na keuring (Thijs 8 dec: "dit moet weg, is erg belangrijk"; hij wacht niet meer op elke tekst). Andere chats zetten klaar en laten keuren, Dortus verstuurt of plaatst. Mails vanaf thijs@dortus.com: persoonlijk en gekeurd, alleen antwoorden en passende partners (sinds 29 dec, zie punt 6 bovenaan; de 30 per dag van 24 dec vervalt), één vriendelijke herinnering na 5 dagen. Geen spam.
 5. **Eerlijk.** Elk cijfer GEZIEN, DERDEN (met link) of GOK. Nooit beweren dat wij printten of dat het klikt; nooit "not print tested". Geen AI in titels, geen AI-beelden of AI-personen ("models made in AI tools like Meshy or Tripo" mag als soort model van de klant). Stem: ElevenLabs of Kokoro (besluit 8 dec). Vraagt een site of AI is gebruikt: eerlijk ja. Beloof niet meer dan getest is.
 6. **Alleen schrijven waar je mag:** je eigen map en product, een regel onderaan de besluiten, een regel onderaan `berichten/<naam>.md`. Nooit iets van een ander verwijderen (opruimen doet alleen Dortus, na een ja van Thijs). Nooit geforceerd pushen.
 7. **Koppelingen:** Gmail (lezen), Metricool en Buffer (alleen Dortus plaatst), Claude Code Remote, context7. Chrome alleen Dortus.

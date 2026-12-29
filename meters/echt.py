@@ -36,7 +36,7 @@ AUTOMAAT_LANDEN = ("CN", "HK", "SG")
 VASTE_LANDEN = (*AUTOMAAT_LANDEN, "US", "NL", "JP", "KR")  # deze staan apart, de rest heet "overig"
 # Verwijzers die niets bewijzen. Bing: 27 nov tot en met 22 dec liep "van bing.com" gelijk op met een Edge-versie die niet
 # meer bestaat en met bezoek uit de VS. De andere openen wijzelf ook, of een automaat die links nakijkt.
-GEEN_BEWIJS = ("geen", "bing.com", "gumroad.com", "github.com", "com.slack", "mail.google.com", "com.google.android.gm")
+GEEN_BEWIJS = ("geen", "bing.com", "gumroad.com", "shop.dortus.com", "github.com", "com.slack", "mail.google.com", "com.google.android.gm")
 REGELS = (
     ("A1", "automaat", "Browser is de oude Edge (naam \"edge\"). Die versie is sinds 2021 uit dienst; de gewone Edge heet \"edge-chromium\"."),
     ("A2", "automaat", "Geen schermmaat, of 0x0, of 800x600 (de standaard van een browser zonder venster)."),

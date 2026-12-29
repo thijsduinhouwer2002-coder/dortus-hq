@@ -1,0 +1,84 @@
+name: Click Joints op Mac en Windows
+
+# 29 dec 2026: werkt Click Joints Pro op een Mac? De site noemde alleen Windows en Linux, en niemand had het getest.
+# Echte Blender op een Mac (Apple-chip) en op Windows: de Pro-toetsen en daarna de VRoid-voorbeeldavatar (CC0) door de
+# echte knop Figure from rig. Alleen lezen en testen: er wordt niets geplaatst. Gratis, want de repo is openbaar.
+on:
+  push:
+    branches: ["claude/project-thread-dzuves"]
+    paths: [".github/workflows/click-joints-mac-windows.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  BL: "5.3.0"
+
+jobs:
+  zips:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add-ons inpakken
+        working-directory: producten/blender-gewrichten
+        run: |
+          bash e2e/maak_zip.sh
+          PRO_VERSIE=1.2.33 bash e2e/maak_zip.sh betaald
+          mkdir -p /tmp/zips && cp /tmp/click_joints.zip /tmp/click_joints_betaald.zip /tmp/zips/
+      - uses: actions/upload-artifact@v4
+        with: { name: mac-windows-zips, path: /tmp/zips, retention-days: 1 }
+
+  proef:
+    needs: zips
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+        deel: [toetsen, vroid]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run: { shell: bash }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: mac-windows-zips, path: zips }
+      - name: Blender ophalen
+        run: |
+          W="$PWD"; [ "$RUNNER_OS" = Windows ] && W="$(cygpath -m "$PWD")"
+          echo "W=$W" >> "$GITHUB_ENV"
+          haal() { for h in https://download.blender.org https://ftp.nluug.nl/pub/graphics/blender https://mirrors.ocf.berkeley.edu/blender; do
+            curl -fsSL --retry 3 -o "$2" "$h/release/Blender5.3/$1" && return 0; done; return 1; }
+          if [ "$RUNNER_OS" = macOS ]; then
+            haal "blender-$BL-macos-arm64.dmg" b.dmg
+            hdiutil attach -nobrowse -quiet -mountpoint /tmp/bl b.dmg
+            cp -R /tmp/bl/Blender.app "$W/Blender.app"
+            echo "BLENDER=$W/Blender.app/Contents/MacOS/Blender" >> "$GITHUB_ENV"
+          else
+            haal "blender-$BL-windows-x64.zip" b.zip
+            7z x -y b.zip > /dev/null
+            echo "BLENDER=$W/blender-$BL-windows-x64/blender.exe" >> "$GITHUB_ENV"
+          fi
+      - name: Versie en systeem
+        run: |
+          "$BLENDER" --version | head -1; uname -a
+      - name: Pro-toetsen
+        if: matrix.deel == 'toetsen'
+        run: |
+          "$BLENDER" -b --factory-startup --python producten/blender-gewrichten/e2e/test_betaald.py -- "$W/zips/click_joints_betaald.zip" "$W/zips/click_joints.zip" > log.txt 2>&1 || echo "exit $?" >> log.txt
+          echo "OK: $(grep -c '\] OK' log.txt)  FOUT: $(grep -c 'FOUT' log.txt)" | sed "s/^/::notice title=$RUNNER_OS toetsen::/"
+          grep -E 'FOUT|Traceback|Error|^exit' log.txt | head -20 | cut -c1-300 | sed "s/^/::warning title=$RUNNER_OS toetsen::/" || true
+          tail -40 log.txt
+      - name: VRoid-voorbeeld door Figure from rig
+        if: matrix.deel == 'vroid'
+        run: |
+          mkdir -p "$W/hier/vroidproef/uit" "$W/hier/cgt"
+          curl -fsSL --retry 3 -o d.zip https://opengameart.org/sites/default/files/avatarsample_d_0.zip
+          mkdir -p d; python3 -m zipfile -e d.zip d || python -m zipfile -e d.zip d
+          cp d/AvatarSample_D.vrm "$W/hier/vroidproef/avatar_d.glb"
+          cp zips/click_joints_betaald.zip "$W/hier/cgt/click_joints_pro-1.2.12.zip"
+          sed -e "s#/home/claude/#$W/hier/#g" producten/blender-gewrichten/proeven/vroid/proef_vroid.py > proef.py
+          CJ_BOTTEN=TEMPERANCE CJ_HOOGTE=300 CJ_NAAM=avatar_d_300 PYTHONIOENCODING=utf-8 "$BLENDER" -b --factory-startup --python proef.py > log.txt 2>&1 || echo "exit $?" >> log.txt
+          grep -E '\[cj-vroid\]|Traceback|Error|^exit' log.txt | cut -c1-300 | tail -30 | tee kort.txt
+          tail -9 kort.txt | sed "s/^/::notice title=$RUNNER_OS vroid::/"

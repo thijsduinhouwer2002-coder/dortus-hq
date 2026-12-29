@@ -1,4 +1,4 @@
-# GEZIEN met curl 2026-12-28 18:45 NL, https://thijs-dortus.itch.io/click-joints
+# GEZIEN met curl 2026-12-29 16:50 NL, https://thijs-dortus.itch.io/click-joints
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Joints: Free Blender Add-on for Ball Joints in Articulated 3D Prints by thijs_dortus
@@ -10,6 +10,11 @@ tags (itch, uit de links): 3d-printing, action-figure, articulated, ball-joint, 
 Your own avatar as a figure on your desk: that is Click Joints Pro. It reads your VRoid, VRChat or Mixamo rig and places hinges and ball joints in one click, ready to 3D print. Results vary by model. This free version does one joint at a time, in your own sculpt.
 Click where it should bend, and Click Joints cuts a printable ball joint that fits, and shows how far it bends before you print.
 Put the 3D cursor in a knee, elbow or shoulder of your figure and click Place joint. You get a ball and socket in two watertight parts, a fit ring on the cut, and the measured bend range in degrees. Blender 4.2 LTS, 5.2 LTS and 5.3.
+Click Joints 0.1.15 is out. Was your second joint refused, even on a good spot? That often happened while the parts were shown apart (Exploded view) or bent. It is fixed: set the 3D cursor where you see the joint, and the cut goes there.
+New here? Open "First steps: two knees" at the top of the panel: nine steps from a new Blender file to three STL files, with the sample character.
+Tried them? Leave an honest review on Blender Extensions , good or bad. You need a free Blender ID.
+Something stopped you? Tell us in one click .
+Already have Click Joints Pro? Skip this zip: it can replace Pro.
 What it does
 Ball and socket, or pin and hole, cut into two watertight parts
 Measured bend range of every ball joint, in degrees. Bend past the limit and it turns red, with how far you went
@@ -41,9 +46,9 @@ Report a problem: https://github.com/thijsduinhouwer2002-coder/click-joints/issu
 GPL-3.0-or-later. Made by Dortus.
 More information
 Updated
-4 days ago
+6 hours ago
 Published
-24 days ago
+25 days ago
 Status
 Released
 Category
@@ -55,9 +60,10 @@ Tags
 AI Disclosure
 AI Assisted , Code , Text
 Download
-Download click_joints_direct-0.1.14.zip 72 kB
+Download click_joints_direct-0.1.15.zip 74 kB
+Download click_joints_direct-0.1.14.zip (previous version) 72 kB
 Development log
-Bend our robot, then check your own VRoid character 4 days ago
-Send us your character, we'll show you Pro on it 17 days ago
-Click Joints 0.1.9: sample character, whole-character watertight 17 days ago
+Bend our robot, then check your own VRoid character 5 days ago
+Send us your character, we'll show you Pro on it 18 days ago
+Click Joints 0.1.9: sample character, whole-character watertight 18 days ago
 (hier afgeknipt bij 'Comments': daarna reacties of reviews)
