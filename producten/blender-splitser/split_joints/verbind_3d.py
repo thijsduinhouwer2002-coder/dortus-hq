@@ -137,8 +137,8 @@ def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan, 
     """cellen: ijk -> (mn, mx) mm. nummers: key -> piece number; the key is the cell ijk, unless delen
     (brokken.Delen) is given: it knows which part has a point on its cut face. Then one
     face between two cells can belong to several pairs of parts, and to no pair where a part goes on past the cut.
-    alleen: only this (axis, cut number); pl: a Plaatser to use again; telling: list that gets (area, connectors) per
-    face (these three for verbindt.py).
+    alleen: only this (axis, cut number); pl: a Plaatser to use again; telling: list that gets (area, connectors, cells,
+    places) per face (these three for verbindt.py).
     Returns (gaten per ijk, labels per ijk, pennen [(d, vorm, count)] with vorm "rond" or "D", meldingen)."""
     pl = pl or Plaatser(punten, driehoeken, opties)
     gaten, labels, meldingen, pennen = {}, {}, [], {}
@@ -196,7 +196,8 @@ def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan, 
                         binnenblok.vul_aan(pl, uitslag, us, vs, lab, kl, punt3, as_, rect, dik, diepte, opties,
                                            (ijk_p, ijk_q), naam)
                     if telling is not None:
-                        telling += [(eil["oppervlak"], len(eil["pennen"])) for eil in uitslag]
+                        telling += [(eil["oppervlak"], len(eil["pennen"]), (ijk_p, ijk_q), [tuple(punt3(u_, v_)) for u_, v_, _d in eil["pennen"]])
+                                    for eil in uitslag]
                     for eil in uitslag:
                         naaf_van = {(round(q[ua], 6), round(q[va], 6)): (rb, lb) for q, rb, lb in eil.get("naven", ())}
                         for (u_, v_, d) in eil["pennen"]:

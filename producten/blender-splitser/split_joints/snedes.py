@@ -182,7 +182,7 @@ class SPLIT_JOINTS_OT_plan(bpy.types.Operator):
             and not ob.get("sj_pennen") and not ob.get("sj_passing") and not ob.get("sj_vrij")
 
     def execute(self, context):
-        from . import eigen_snedes
+        from . import eigen_snedes, proefsplitsing
         ob = context.active_object
         scene = context.scene
         melding = te_groot_tekst(ob, scene)
@@ -195,7 +195,8 @@ class SPLIT_JOINTS_OT_plan(bpy.types.Operator):
         schone = scene.split_joints.schone_snedes
         schone, verbindt = self._schoon(punten, tri, scene) if schone else (False, None)
         uit = plan.maak(punten, b, tri, schone, verbindt, om_hoofd=scene.split_joints.schone_snedes,
-                        teller=self._teller(punten, tri, scene) if scene.split_joints.schone_snedes and verbindt is None else None)
+                        teller=self._teller(punten, tri, scene) if scene.split_joints.schone_snedes and verbindt is None else None,
+                        proef=self._proef(punten, tri, scene, verbindt), slechter=proefsplitsing.slechter)
         if uit is None:
             self.report({"ERROR"}, "No plan found: the model has no points")
             return {"CANCELLED"}
@@ -228,6 +229,18 @@ class SPLIT_JOINTS_OT_plan(bpy.types.Operator):
             self.report({"INFO"}, tekst)
         return {"FINISHED"}
 
+
+    def _proef(self, punten, tri, scene, verbindt):
+        """Cuts a plan for real, the way Split will: the joined skin when there is one (verbindt), else the model."""
+        from . import proefsplitsing
+        from .eigenschappen import verbind_opties
+        from .splitsen import solver_naam
+        inst = scene.split_joints
+        p, t_ = (verbindt.punten, verbindt.tri) if verbindt is not None else (punten, tri)
+        opties = dict(verbind_opties(inst), als_1121=verbindt is None)
+        return lambda grenzen: proefsplitsing.tel(p, t_, [(a, c) for a in range(3) for c in grenzen[a]], bed(scene),
+                                                  eenheid_per_mm(scene), opties, solver_naam(),
+                                                  inst.hele_delen and verbindt is not None)
 
     def _teller(self, punten, tri, scene):
         """Counts joints on a hollow model or loose shells, the way splitsen.py places the pins there (als_1121)."""

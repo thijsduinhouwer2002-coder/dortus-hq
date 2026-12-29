@@ -15,13 +15,12 @@ import math
 
 import numpy as np
 
-from . import doorsnede, hoofd, schoon
+from . import doorsnede, hoofd, schoon, uit_hoofd
 from .printers import past
 from .vertaal import eigen, t
 
 MAX_PUNTEN = 400_000
 MAX_CELLEN = 200
-MEER_LIJM = 2     # and this many joints more, at most, without room for a pin
 MEER_STUKKEN = 3  # this many parts more, at most, to keep a cut out of the head
 
 
@@ -146,12 +145,8 @@ def eenheid_tekst(naam, mm, nu, keuze):
     return t("{} is {}, it looks {}{}. Open More settings and press Convert to mm, then Split to fit again", naam, maat_tekst(mm), hoe, waarom)
 
 
-def _los(verbindt, uit):
-    """Cut faces of this plan without room for a connector."""
-    return verbindt.aantal([[pos for a, pos in uit["snedes"] if a == i] for i in range(3)])[1]
-
-
-def maak(punten, bed, driehoeken=None, schone_snedes=False, verbindt=None, om_hoofd=False, teller=None):
+def maak(punten, bed, driehoeken=None, schone_snedes=False, verbindt=None, om_hoofd=False, teller=None, proef=None,
+         slechter=None):
     """Plan for a mesh (points N x 3 and triangles M x 3, mm) and a bed (x, y, z, mm, margin taken off).
 
     Returns a dict with n (slabs per axis), snedes (list of (axis, position mm)), stukken (cells with
@@ -160,10 +155,10 @@ def maak(punten, bed, driehoeken=None, schone_snedes=False, verbindt=None, om_ho
     Without triangles only the points count (only for a point cloud).
     schone_snedes: move the cuts to a better spot inside the room the bed leaves (schoon.py).
     verbindt: verbindt.Verbindt, so a cut only moves to where the pins, magnets or rods fit.
-    om_hoofd: move a cut that goes through the head (hoofd.py) beside it, also when schone_snedes is off. When
-    the bed leaves no room beside it, the plan may get one cut more on each axis.
-    teller: counts the joints for that choice when verbindt is None (loose shells), so a cut beside the head never
-    leaves many more joints to glue."""
+    om_hoofd: when a cut goes through the head (hoofd.py), look for a plan that does not, with at most one cut more
+    on that axis, and that still holds pins (uit_hoofd.py). All other plans stay as they are.
+    teller: counts the connectors for that choice when verbindt is None (a hollow model, loose shells).
+    proef, slechter: cut the best of those plans for real first (proefsplitsing.py)."""
     v = np.asarray(punten, dtype=np.float64).reshape(-1, 3)
     if len(v) == 0:
         return None
@@ -192,38 +187,39 @@ def maak(punten, bed, driehoeken=None, schone_snedes=False, verbindt=None, om_ho
         return fout
     (stukken, _naad, _z), n, grenzen, cel = beste
 
-    def uitwerken(n, grenzen, cel, stukken, h, ook_schoon):
-        """The result dict for this grid, with the cuts moved to better places."""
-        uit = {"n": tuple(int(x) for x in n), "snedes": [(i, float(pos)) for i in range(3) for pos in grenzen[i]],
-               "stukken": int(stukken), "cel": tuple(float(x) for x in cel),
-               "lo": tuple(float(x) for x in lo), "hi": tuple(float(x) for x in hi)}
-        if driehoeken is None or not uit["snedes"]:
-            return uit
-        beter = schoon.verschuif(v, driehoeken, uit, bed, verbindt, h) if ook_schoon else None
-        if beter is None and h is not None:
-            beter = schoon.uit_hoofd(v, driehoeken, uit, bed, h, teller)
-        if beter is not None:
-            uit["snedes"] = [(i, float(pos)) for i in range(3) for pos in beter[i]]
-            uit["stukken"] = int(bezette_cellen(p, beter, v, driehoeken, lo, hi))
-            randen = [[lo[i]] + beter[i] + [hi[i]] for i in range(3)]
-            uit["cel"] = tuple(float(max(b - a for a, b in zip(r, r[1:]))) for r in randen)
-        return uit
+    uit = {"n": tuple(int(x) for x in n), "snedes": [(i, float(pos)) for i in range(3) for pos in grenzen[i]],
+           "stukken": int(stukken), "cel": tuple(float(x) for x in cel),
+           "lo": tuple(float(x) for x in lo), "hi": tuple(float(x) for x in hi)}
 
-    teller = teller or verbindt
-    h = hoofd.zoek(v, driehoeken) if om_hoofd and driehoeken is not None and max(n) > 1 else None
-    uit = uitwerken(n, grenzen, cel, stukken, h, schone_snedes)
-    mis = [a for a, pos in uit["snedes"] if hoofd.raakt(h, a, pos)]
-    if mis:  # one cut more on that axis leaves room for a cut on both sides of the head, often at the shoulders
-        meer = [n[a] + (a in mis) for a in range(3)]
-        if meer[0] * meer[1] * meer[2] <= MAX_CELLEN:
-            cel2 = lengte / np.array(meer, dtype=np.float64)
-            g2 = [[lo[i] + lengte[i] * k / meer[i] for k in range(1, meer[i])] for i in range(3)]
-            twee = uitwerken(meer, g2, cel2, bezette_cellen(p, g2, v, driehoeken, lo, hi), h, schone_snedes)
-            if (sum(hoofd.raakt(h, a, pos) for a, pos in twee["snedes"]) < len(mis)
-                    and twee["stukken"] <= uit["stukken"] + MEER_STUKKEN
-                    and (teller is None or _los(teller, twee) <= _los(teller, uit) + MEER_LIJM)):
-                return twee
-    return uit
+    def zet(uit, beter):
+        """uit with the cuts on these places."""
+        randen = [[lo[i]] + list(beter[i]) + [hi[i]] for i in range(3)]
+        return dict(uit, snedes=[(i, float(pos)) for i in range(3) for pos in beter[i]],
+                    stukken=int(bezette_cellen(p, beter, v, driehoeken, lo, hi)),
+                    cel=tuple(float(max(b - a for a, b in zip(r, r[1:]))) for r in randen))
+
+    if driehoeken is None or not uit["snedes"]:
+        return uit
+    even = uit
+    beter = schoon.verschuif(v, driehoeken, uit, bed, verbindt) if schone_snedes else None
+    if beter is not None:
+        uit = zet(uit, beter)
+    h = hoofd.zoek(v, driehoeken) if om_hoofd else None
+    mis = {a for a, pos in uit["snedes"] if hoofd.raakt(h, a, pos)}
+    if not mis:
+        return uit
+    starts = [even]
+    meer = [int(n[a]) + (a in mis) for a in range(3)]  # one cut more leaves room for a cut on both sides of the head
+    if meer[0] * meer[1] * meer[2] <= MAX_CELLEN:
+        rooster = [[float(lo[a] + lengte[a] * k / meer[a]) for k in range(1, meer[a])] for a in range(3)]
+        starts.append(dict(even, n=tuple(meer), cel=tuple(float(lengte[a] / meer[a]) for a in range(3)),
+                           snedes=[(a, pos) for a in range(3) for pos in hoofd.weerszijden(h, a, rooster[a])]))
+    beter = uit_hoofd.zoek(v, driehoeken, uit, starts, bed, h, verbindt or teller, verbindt is None and teller is not None,
+                           proef, slechter)
+    if beter is None:
+        return uit
+    twee = zet(*beter)
+    return twee if twee["stukken"] <= uit["stukken"] + MEER_STUKKEN else uit
 
 
 def aantal_cellen(lo, hi, snedes):

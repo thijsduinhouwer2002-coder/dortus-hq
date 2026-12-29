@@ -9,7 +9,6 @@ import itertools
 
 import numpy as np
 
-from . import hoofd as kop
 from .doorsnede import samen
 from .printers import past
 
@@ -22,7 +21,8 @@ KANDIDATEN = 7      # per cut: this many promising planes get the full count of 
 MIN_WINST = 0.05    # a cut only moves when the price drops by this much: a loose chunk costs 1.0, and the whole cut
 #                     area of the even plan 1.0. A dome cut a little beside its middle gains nothing worth it.
 SCHERF_MM3 = 2000.0  # a chunk this small counts double: no room for a pin, and easy to lose
-W_HOOFD = 2.0       # a cut through the head (hoofd.py), as bad as two loose chunks
+DUN_MM3 = 4000.0    # a part smaller than this (a cube of 16 mm) is a sliver nobody wants to print
+LOS_DEEL = 0.02     # a part from this share of the model (and SCHERF_MM3) has to hold a connector (Model.zonder)
 W_BROK, W_VLAK, W_NAAD, W_EILAND, W_AFSTAND = 1.0, 1.0, 0.5, 0.25, 0.15
 
 
@@ -110,22 +110,50 @@ class Model:
         """Layer whose middle is nearest to a plane."""
         return int(np.clip(round((pos - self.lo[as_]) / self.h - 0.5), 0, len(self.vlak[as_]) - 1))
 
+    def _cel(self, grenzen):
+        """Per solid voxel the number of its grid cell."""
+        nr = 0
+        for as_ in range(3):
+            midden = self.lo[as_] + (np.arange(len(self.vlak[as_])) + 0.5) * self.h
+            plak = np.searchsorted(np.asarray(grenzen[as_], dtype=np.float64), midden)
+            nr = nr * (len(grenzen[as_]) + 1) + plak[self.plek[as_]]
+        return nr
+
+    def _brok(self, grenzen):
+        """Per solid voxel the number of the chunk it is in when the model is cut on these planes."""
+        cel = self._cel(grenzen)
+        a, b = [], []
+        for x, y in self.paren:
+            heel = cel[x] == cel[y]
+            a.append(x[heel])
+            b.append(y[heel])
+        return samen(self.n, np.concatenate(a), np.concatenate(b))
+
+    def _tel(self, nr, klein):
+        inhoud = np.bincount(nr, minlength=1) * self.h ** 3
+        inhoud = inhoud[inhoud > 0]
+        return len(inhoud), int(np.count_nonzero(inhoud < klein))
+
+    def cellen(self, grenzen):
+        """(cells of the grid with part of the model, how many of them hold less than DUN_MM3)."""
+        return self._tel(self._cel(grenzen), DUN_MM3)
+
     def brokken(self, grenzen):
         """(number of loose chunks, how many of them are slivers under SCHERF_MM3) when the model is cut on these planes (per axis the sorted positions)."""
-        a, b = [], []
-        for as_ in range(3):
-            x, y = self.paren[as_]
-            if len(grenzen[as_]):
-                midden = self.lo[as_] + (np.arange(len(self.vlak[as_])) + 0.5) * self.h
-                plak = np.searchsorted(np.asarray(grenzen[as_], dtype=np.float64), midden)
-                heel = plak[self.plek[as_][x]] == plak[self.plek[as_][y]]
-                x, y = x[heel], y[heel]
-            a.append(x)
-            b.append(y)
-        lab = samen(self.n, np.concatenate(a), np.concatenate(b))
-        groot = np.bincount(lab, minlength=1)
-        groot = groot[groot > 0] * self.h ** 3
-        return len(groot), int(np.count_nonzero(groot < SCHERF_MM3))
+        return self._tel(self._brok(grenzen), SCHERF_MM3)
+
+    def zonder(self, grenzen, plekken, schillen):
+        """How many parts of some size (LOS_DEEL) hold no connector at all. plekken: [(axis, place in mm)] of the connectors."""
+        nr = self._cel(grenzen) if schillen else self._brok(grenzen)
+        vast = set()
+        for as_, p in plekken:
+            for kant in (-0.75, 0.75):  # the solid voxel on both sides of the cut
+                k = [int(np.clip((p[a] + kant * self.h * (a == as_) - self.lo[a]) / self.h, 0, self.vol.shape[2 - a] - 1)) for a in range(3)]
+                i = self.nr[k[2], k[1], k[0]]
+                if i >= 0:
+                    vast.add(int(nr[i]))
+        groot = np.nonzero(np.bincount(nr, minlength=1) * self.h ** 3 >= max(SCHERF_MM3, LOS_DEEL * self.n * self.h ** 3))[0]
+        return sum(1 for x in groot if int(x) not in vast)
 
 
 def fijnheid(punten, driehoeken):
@@ -176,50 +204,9 @@ def _verspreid(plek, kosten, h):
     return gekozen
 
 
-def uit_hoofd(punten, driehoeken, uit, bed, hoofd, verbindt=None):
-    """Moves only the cuts that go through the head to the best place beside it, for the models where verschuif does not choose
-    (hollow, loose overlapping shapes, no better joints). Returns per axis the sorted positions (mm), or None when no
-    cut goes through the head or the bed leaves no room beside it."""
-    lo, hi, cel = uit["lo"], uit["hi"], uit["cel"]
-    nu = [sorted(p for a, p in uit["snedes"] if a == as_) for as_ in range(3)]
-    fout = [(a, j) for a in range(3) for j, p in enumerate(nu[a]) if kop.raakt(hoofd, a, p)]
-    if not fout:
-        return None
-    even = [list(g) for g in nu]
-    lang = [r - SPELING_MM for r in ruimte(cel, uit["n"], bed)]
-    m = Model(punten, driehoeken)
-    for as_, j in fout:
-        van, tot = _marge(nu, as_, j, lo, hi, cel, lang)
-        plek = m.lo[as_] + (np.arange(len(m.vlak[as_])) + 0.5) * m.h
-        k = np.nonzero((plek >= van) & (plek <= tot) & (m.vlak[as_] > 0))[0]
-        k = np.array([i for i in k if not kop.raakt(hoofd, as_, plek[i])], dtype=np.int64)
-        if len(k) == 0:
-            continue
-        v, s = m.vlak[as_][k], m.naad[as_][k]
-        kosten = (W_VLAK * v / v.max() + W_NAAD * s / s.max() + W_EILAND * np.maximum(m.eiland[as_][k] - 1, 0)
-                  + W_AFSTAND * np.abs(plek[k] - even[as_][j]) / cel[as_])
-        stap = None
-        for x in _verspreid(plek[k], kosten, m.h):
-            proef = [list(g) for g in nu]
-            proef[as_][j] = float(plek[k[x]])
-            p = kosten[x] + W_BROK * sum(m.brokken(proef))
-            if verbindt is not None and (stap is None or p < stap[0]):
-                p += verbindt.prijs(proef)
-            if stap is None or p < stap[0]:
-                stap = (p, proef)
-        nu = stap[1]
-    if nu == even:
-        return None
-    if verbindt is not None and verbindt.aantal(nu)[1] > verbindt.aantal(even)[1] + 1:
-        return None  # one joint to glue is better than a cut through the face, two are not
-    grootste = [max(b - a for a, b in zip(r, r[1:])) for r in ([lo[a]] + nu[a] + [hi[a]] for a in range(3))]
-    return nu if past(grootste, bed) else None
-
-
-def verschuif(punten, driehoeken, uit, bed, verbindt=None, hoofd=None):
+def verschuif(punten, driehoeken, uit, bed, verbindt=None):
     """Better positions for the cuts of a plan.maak result. Returns per axis the sorted positions (mm), or None
-    when there is nothing to choose. verbindt (verbindt.Verbindt) adds the price of cuts without room for a pin.
-    hoofd (hoofd.zoek): a cut through the head costs W_HOOFD."""
+    when there is nothing to choose. verbindt (verbindt.Verbindt) adds the price of cuts without room for a pin."""
     n, cel = uit["n"], uit["cel"]
     lo, hi = uit["lo"], uit["hi"]
     if max(n) < 2:
@@ -239,8 +226,7 @@ def verschuif(punten, driehoeken, uit, bed, verbindt=None, hoofd=None):
         """Price of one plane, without the loose chunks."""
         k = m.laag(as_, p)
         return (W_VLAK * m.vlak[as_][k] / ref_vlak + W_NAAD * m.naad[as_][k] / ref_naad
-                + W_EILAND * max(m.eiland[as_][k] - 1, 0) + W_AFSTAND * abs(p - even) / cel[as_]
-                + W_HOOFD * kop.raakt(hoofd, as_, p))
+                + W_EILAND * max(m.eiland[as_][k] - 1, 0) + W_AFSTAND * abs(p - even) / cel[as_])
 
     even = [list(g) for g in nu]
 
