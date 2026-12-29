@@ -1,11 +1,13 @@
-## Beeldvergelijking Click Joints, Blender 4.2.23 (claude-project-thread-9505l8-1234) (terugval: laatste run, geslaagd of niet)
-GROOT: 1 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
-Referentie: run 52439437000, commit 0bdb0190e0c7b3c027c6e1f36a08469f02b96c94, 2026-12-29T03:49:42Z
+## Beeldvergelijking Click Joints, Blender 4.2.23 (claude-project-thread-9505l8-1234)
+GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
+Referentie: referentie uit run 52459775935, commit 43eef1ee2c4820bfaf6fccf0943664c79c9097da, commitdatum 1798523530, 2026-12-29T08:18:12Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
 | 1-paneel-x.png | gelijk | |
 | 10-winkel-paneel-x.png | gelijk | |
+| 11-scharnier-x.png | gelijk | |
+| 12-scharnier-rood-x.png | gelijk | |
 | 13-pro-knie-schoon-x.png | gelijk | |
 | 13-pro-knie-x.png | gelijk | |
 | 13d-pro-knie-dicht-x.png | 55 px (0.003%), ruis | |
@@ -21,20 +23,20 @@ Referentie: run 52439437000, commit 0bdb0190e0c7b3c027c6e1f36a08469f02b96c94, 20
 | 17-figuur-heel-x.png | gelijk | |
 | 19-mens-paneel.png | gelijk | |
 | 19-mens-x.png | gelijk | |
-| 2-gewricht-x.png | 11 px (0.001%), ruis | |
-| 20-testkaart.png | 2 px (0.000%), ruis | |
+| 2-gewricht-x.png | 22 px (0.001%), ruis | |
+| 20-testkaart.png | 1 px (0.000%), ruis | |
 | 20d-testkaart-getal.png | gelijk | |
 | 20h-testkaart-scharnier.png | gelijk | |
-| 3-kijkrichting-x.png | 429 px (0.021%), x 9 tot 811, y 263 tot 976 | GROOT |
+| 3-kijkrichting-x.png | 403 px (0.019%), ruis | |
 | 30-delen-na-paneel.png | gelijk | |
 | 30-delen-na-x.png | gelijk | |
 | 30a-delen-voor-paneel.png | gelijk | |
 | 30a-delen-voor-x.png | gelijk | |
 | 4-material-preview-x.png | gelijk | |
-| 5-waaier-x.png | 106 px (0.005%), ruis | |
+| 5-waaier-x.png | 99 px (0.005%), ruis | |
 | 6-rood-x.png | gelijk | |
-| 7-plat-x.png | gelijk | |
-| 8-winkel-x.png | 23 px (0.001%), ruis | |
+| 7-plat-x.png | 54 px (0.003%), ruis | |
+| 8-winkel-x.png | 58 px (0.003%), ruis | |
 | 9-winkel-rood-x.png | 36 px (0.002%), ruis | |
 | d1-slot-paneel.png | gelijk | |
 | d1-slot.png | gelijk | |
@@ -43,5 +45,3 @@ Referentie: run 52439437000, commit 0bdb0190e0c7b3c027c6e1f36a08469f02b96c94, 20
 | p13-d-x.png | 33 px (0.002%), ruis | |
 | p13-e-x.png | 1 px (0.000%), ruis | |
 | p14b-e-x.png | 7 px (0.000%), ruis | |
-| 11-scharnier-x.png | nieuw (niet in de referentie) | |
-| 12-scharnier-rood-x.png | nieuw (niet in de referentie) | |
