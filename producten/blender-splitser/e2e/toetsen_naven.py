@@ -19,6 +19,7 @@ import sys
 import bmesh
 import bpy
 from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modellen  # noqa: E402
@@ -47,18 +48,23 @@ def helm(wand):
 AX, AY, AZ = 115.0, 140.0, 150.0
 
 
-def helm_heel(wand):
-    """A helmet that closes over the head: an egg of 230 x 280 x 300 mm, open at the neck, with a slot for the eyes.
+def helm_heel(wand, neus=False):
+    """neus: no slot for the eyes, but a sharp nose. A helmet that closes over the head: an egg of 230 x 280 x 300 mm, open at the neck, with a slot for the eyes.
     The flat cut lies where the wall leans inward. Until 1.1.23 its 4 joints got no pin at all."""
     def bol(naam, a, b, c):
         bm = bmesh.new()
         bmesh.ops.create_uvsphere(bm, u_segments=128, v_segments=64, radius=1.0)
         bm.transform(Matrix.Diagonal((a, b, c, 1.0)))
+        for v in bm.verts:
+            if neus and v.co.y < 0:
+                v.co.y -= 60.0 * math.exp(-(v.co.x / 18.0) ** 2 - (v.co.z / 30.0) ** 2)
         return modellen._object(naam, bm)
     ob = bol(f"Full helmet {wand:g} mm", AX, AY, AZ)
     weg = [bol("in", AX - wand, AY - wand, AZ - wand), modellen.doos(400, 400, 60, "neck"), modellen.doos(170, 120, 45, "eyes")]
     weg[1].location = Vector((0.0, 0.0, -150.0)) / SCHAAL[0]
     weg[2].location = Vector((0.0, -130.0, 0.0)) / SCHAAL[0]
+    if neus:
+        bpy.data.objects.remove(weg.pop())
     for o in weg:
         m = ob.modifiers.new("b", "BOOLEAN")
         m.object, m.operation, m.solver = o, "DIFFERENCE", "EXACT"
@@ -148,6 +154,31 @@ def toets_helm(wand, uitmap, maak=helm, assen=(R, R, R)):
     bpy.context.scene.split_joints.naven = True
 
 
+def toets_neus(wand):
+    """The inside of a nose is a hollow bend: a boss with a foot at both ends would hang loose at the cut (review of
+    29 dec 2026). Measured on the model before the split: every foot is in the wall over its whole length."""
+    modellen.mm_scene()
+    ob = helm_heel(wand, neus=True)
+    boom, k = BVHTree.FromObject(ob, bpy.context.evaluated_depsgraph_get()), SCHAAL[0]
+    lijst = splits(ob)
+    blokjes = {tuple(round(c, 3) for c in g["p"]): g for o in lijst for g in gaten(o) if g.get("naaf")}
+    los = []
+    for p, g in blokjes.items():
+        rb, lb, *voet = g["naaf"]
+        if not voet or not voet[0]:
+            continue
+        onder, boven = (Vector(v) for v in voet[0])
+        kant = (onder + boven).normalized()
+        for f in (0.1, 0.3, 0.5, 0.7, 0.9):
+            q = Vector(p) + onder.lerp(boven, f) + kant * (rb - 0.05)
+            q[g["as"]] += lb * (2.0 * f - 1.0)
+            co, normaal, _i, _a = boom.find_nearest(q / k)
+            if (q / k - co).dot(normaal) > 0:
+                los.append((p, f))
+    stap(f"helm met neus {wand:g} mm: geen blokje hangt los van de wand", len(blokjes) > 8 and not los, f"{len(blokjes)} blokjes, los {los}")
+    stap(f"helm met neus {wand:g} mm: groen", all(o.get("sj_status") == "groen" for o in lijst))
+
+
 def beeld(lijst, uitmap, naam):
     """The cut face of one piece with its bosses, seen at an angle from inside the helmet (workbench)."""
     try:
@@ -192,6 +223,7 @@ def alles(uitmap):
         toets_helm(wand, uitmap)
     for wand in (2.0, 3.0, 4.0):
         toets_helm(wand, uitmap, helm_heel, (AX, AY, AZ))
+        toets_neus(wand)
 
 
 if __name__ == "__main__":

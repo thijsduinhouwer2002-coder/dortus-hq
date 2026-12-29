@@ -24,6 +24,7 @@ BOSS_WAND_MM = 1.6  # wall around the hole inside a boss, at least (more than Mi
 HUID_MM = 0.6  # the boss stays at least this far under the outside skin
 MAX_NAVEN = 2  # per island: two keep the parts from turning, one gets a D-pin
 MAX_VOET = 1.2  # a foot reaches at most this many boss radii: a wall that leans more is too flat for a boss
+VAST_MM = 0.3  # a boss with a foot is at least this deep in the wall over its whole length
 SPREIDING = 4.0  # bosses at least this many boss radii apart
 
 
@@ -102,7 +103,13 @@ def leunt(pl, q, n, g_in, rb, lb, ov):
     voeten = [e + naar_binnen for e in extra]
     if naar_binnen > MAX_VOET * rb or max(voeten) > MAX_VOET * rb:
         return None
-    return q + g_in * naar_binnen, voeten[0], voeten[1]
+    q = q + g_in * naar_binnen
+    # the wall can be hollow in between (the bridge of a nose): there the foot would span the gap, loose at the cut
+    for f in np.linspace(0.05, 0.95, 10):
+        voet = voeten[0] + (voeten[1] - voeten[0]) * float(f)
+        if not binnen(pl, q + n * (lb * (2.0 * float(f) - 1.0)) - g_in * (voet + rb - VAST_MM)):
+            return None
+    return q, voeten[0], voeten[1]
 
 
 def past_boss(pl, q, n, g_in, rb, lb, voet=(0.0, 0.0)):
@@ -232,12 +239,6 @@ def vul_aan(pl, uitslag, us, vs, lab, kl, punt3, as_, rect, dik, diepte, opties,
     m = np.isin(lab, [e["eiland"] for e in leeg])
     labels = [e["label"] for e in uitslag if e["label"]]
     naven = kies(pl, gu[m], gv[m], kl[m], punt3, as_, ua, va, rect, dik, diepte, opties, labels, cellen)
-    if not naven and labels and not opties.get("als_1121"):  # the engraved numbers take the whole band: a pin matters more than a number
-        naven = kies(pl, gu[m], gv[m], kl[m], punt3, as_, ua, va, rect, dik, diepte, opties, [], cellen)
-        for e in uitslag:
-            if e["label"] and any(math.hypot(q[ua] - e["label"][0], q[va] - e["label"][1]) < e["label"][2] * 2.0 + rb + 1.0
-                                  for q, rb, *_ in naven):
-                e["label"] = None
     if not naven:
         return
     d = maten(opties, diepte)[0]
