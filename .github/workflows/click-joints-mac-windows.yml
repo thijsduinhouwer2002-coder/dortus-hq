@@ -70,6 +70,15 @@ jobs:
           echo "OK: $(grep -c '\] OK' log.txt)  FOUT: $(grep -c 'FOUT' log.txt)" | sed "s/^/::notice title=$RUNNER_OS toetsen::/"
           grep -E 'FOUT|Traceback|Error|^exit' log.txt | head -20 | cut -c1-300 | sed "s/^/::warning title=$RUNNER_OS toetsen::/" || true
           tail -40 log.txt
+      - name: Rem bij te weinig geheugen (Pro 1.2.34)
+        # zwaar.geheugen() leest Mac en Windows anders dan Linux; hier naast wat het systeem zelf zegt.
+        if: matrix.deel == 'toetsen'
+        run: |
+          if [ "$RUNNER_OS" = macOS ]; then G=$(sysctl -n hw.memsize); else G=$(powershell -c "(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory"); fi
+          echo "systeem zegt $G bytes" > zwaar.txt
+          "$BLENDER" -b --factory-startup --python producten/blender-gewrichten/e2e/toetsen_zwaar.py -- "$W/zips/click_joints_betaald.zip" 2>&1 | grep -aE '\[zwaar\]|Traceback|Error' | cut -c1-300 >> zwaar.txt || true
+          cat zwaar.txt; grep -E 'systeem|geheugen van|KLAAR|FOUT|Traceback' zwaar.txt | sed "s/^/::notice title=$RUNNER_OS zwaar::/"
+          grep -q "KLAAR 0 FOUT" zwaar.txt
       - name: VRoid-voorbeeld door Figure from rig
         if: matrix.deel == 'vroid'
         run: |
