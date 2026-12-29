@@ -184,3 +184,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 29 dec 2026 ±11:17 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van 9204bba..5c55ebb: `platformen/blender/keuring/2026-12-29-auto-blender-gewrichten-5c55ebb.md`. Moet en kan: **Moet:** geen. De drie moet-punten van de eerste en tweede keuring (M1, M2, N1) zijn verwerkt, en de slotkeuring noemt geen blokkade. **Kan:** - Draai CI op de eindcommit 1a463914b (4.2.23, 5.2.3 en 5.3.0) voor het uitbrengen. Het is niet duidelijk dat de laatste wijziging (maat per ronde) daarna nog is gedraaid. Dit is een vermoeden, geen gevonden fout. - Zet in architectuur.md één zin over `d_gewoon` en de maat per ronde, en zet GEZIEN of DERDEN bij de nieuwe cijfers. - Splits `rig.py` (±1665 regels) op, bijvoorbeeld de schouderlus. - Laat `grens_een_kant` ook het bereik controleren (52 in  Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 29 dec 2026 11:34 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+1 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
