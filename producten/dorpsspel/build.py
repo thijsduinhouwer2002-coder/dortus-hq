@@ -8,7 +8,7 @@ if proef:   # de gratis proef: alleen dag 1 en 2, in het Engels. De latere dagen
     delen.update({p.name: p for p in (hier / "proef").glob("*.js") if hoed or p.name != "66-pet.js"})
     if vrijer: delen.update({p.name: p for p in (hier / "proef/vrijer").glob("*.js")})   # versie C: de vrijere dag 1, met de pet waar je zelf voor gaat zitten
     if opendag:   # versie D (altijd samen met vrijer): dag 1 tot en met 3 helemaal vrij, met het dagboek
-        delen.update({n: hier / "src" / n for n in ("39-werkdagen9-en.js", "48-v3-beeld.js", "48-v3-dag.js", "39-werkdagen9c-en.js", "50-luik.js", "50-v4-beeld.js", "50-v4-dag.js", "39-werkdagen9d-en.js", "50-v5-beeld.js", "50-v5-volg.js", "50-v5-dag.js")})   # dag 3, 4 en 5 zitten alleen hier in de proef
+        delen.update({n: hier / "src" / n for n in ("39-werkdagen9-en.js", "48-v3-beeld.js", "48-v3-dag.js", "39-werkdagen9c-en.js", "50-luik.js", "50-v4-beeld.js", "50-v4-dag.js", "39-werkdagen9d-en.js", "50-v5-beeld.js", "50-v5-volg.js", "50-v5-dag.js", "39-werkdagen9e-en.js", "39-nacht-03.js", "46-dag-5.js", "46-nacht-3.js", "50-v6-beeld.js", "50-v6-dag.js", "53-schoenen.js", "54-tafels.js")})   # dag 3 tot en met 6 zitten alleen hier in de proef
         delen.update({p.name: p for p in (hier / "proef/open").glob("*.js")})
 code = "\n".join(delen[n].read_text(encoding="utf-8") for n in sorted(delen))
 if proef:
@@ -18,7 +18,7 @@ if proef:
         code = code.replace(oud, nieuw)
     ruil("new URLSearchParams(location.search).get('taal') || bewaard || 'en'", "'en'"); ruil("SLEUTEL = 'gloop-bewaring2', HERLAAD = 'gloop-herlaad'", f"SLEUTEL = 'slime-proef-{'d' if opendag else 'c' if vrijer else 'b' if hoed else 'a'}', HERLAAD = 'slime-herlaad'")
     code = re.sub(r"(D\.VOORAF = \{\n    w1: [^\n]*?),?\n.*?\n  const dicht", r"\1 };\n  const dicht", code, count=1, flags=re.S)
-    code = "window.PROEFVERSIE = '%s';\n" % ("D v23" if opendag else "C" if vrijer else "B" if hoed else "A") + code.replace("const D = window.D = {};", "const D = window.D = { PROEFVERSIE: window.PROEFVERSIE };", 1)
+    code = "window.PROEFVERSIE = '%s';\n" % ("D v24" if opendag else "C" if vrijer else "B" if hoed else "A") + code.replace("const D = window.D = {};", "const D = window.D = { PROEFVERSIE: window.PROEFVERSIE };", 1)
     code = subprocess.run(["npx", "--yes", "esbuild@0.28.2", "--minify-whitespace", "--charset=utf8", "--loader=js"], input=code, capture_output=True, text=True, check=True).stdout   # zonder de uitleg van de makers erin
 # Jersey 10 en 15, vrij te gebruiken (lettertype/OFL.txt)
 letters = "".join("@font-face{font-family:J%d;src:url(data:font/woff2;base64,%s)}" % (n, base64.b64encode((hier / f"lettertype/Jersey{n}-Regular.woff2").read_bytes()).decode()) for n in (10, 15))

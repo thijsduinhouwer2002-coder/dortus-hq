@@ -27,8 +27,9 @@
   const stop = () => { const o = v?.o; v = null; spatie = false; plas = 0; ik.weg = false; M.hond.weg = false; return o; };
 
   // ---- betrapt: ze zegt iets, het lampje gaat uit, en je begint dit stuk opnieuw
+  const soepel = () => !D.vraag23 || !v.keren ? 0 : v.keren > 2 ? 2 : 1; /* versie D: na een keer betrapt kijkt ze minder scherp, na drie keer alleen nog wie vlakbij staat */
   const gezien = () => { if (v.modus === 'betrapt') return; v.modus = 'betrapt'; v.t = 0; v.m.loopt = false; kijk(v.m, ik.x - v.m.x, ik.y - v.m.y); klank.praat('dot'); roep(mond, v.o.gezien[v.keren++ % v.o.gezien.length], 2.4); };
-  const opnieuw = () => { v.uit = true; if (S.zwart) return; M.overgang(() => { const kwijt = v.o.kwijt; zet(); if (kwijt && v.keren === 1) M.straks(.6, () => M.praat(kwijt)); else if (kwijt && D.vraag23) M.straks(.6, () => roep(ik, kwijt[0][1], 4)); /* ook daarna: anders weet je niet waarom je weer achteraan staat */ }); };
+  const opnieuw = () => { v.uit = true; if (S.zwart) return; M.overgang(() => { const kwijt = v.o.kwijt; zet(); if (kwijt && v.keren === 1) M.straks(.6, () => M.praat(kwijt)); else if (kwijt && D.vraag23) M.straks(.6, () => roep(ik, kwijt[0][1], 6)); /* ook daarna: anders weet je niet waarom je weer achteraan staat */ }); };
 
   const schrik = (n, x, y, tekst) => { if (v.modus !== 'loop' || v.sus > 0) return; if (n) klank[n]?.(); if (tekst) roep({ x, y: y - 12, kamer: S.kamer }, tekst, 1.3); v.modus = 'stil'; v.t = 0; v.sus = 6; v.m.loopt = false; };
   const loop = dt => {
@@ -45,8 +46,8 @@
     }
     v.t += dt;
     if (v.modus === 'doet') { const d = v.wat; if (d.r && v.t < .1) { m.r = d.r; m.links = !!d.links; } if (!v.zei && v.t > .5) { v.zei = 1; if (a < DICHT) { v.dichtbij[d.id] = 1; if (d.tekst) roep(mond, d.tekst, d.doe - .4); d.dichtbij?.(); } } if (d.beweeg) d.beweeg(Math.min(1, v.t / d.doe)); if (v.t > d.doe) { v.zei = 0; v.t = 0; v.modus = 'stil'; } return; }
-    if (v.modus === 'stil') { if (v.t > STIL) { v.t = 0; v.modus = 'kijkt'; kijk(m, ik.x - m.x, ik.y - m.y); v.rond = 0; } return; }
-    if (v.modus === 'kijkt') { if (v.t > .22 && (a < BOTS || a < ZICHT && !plat())) return gezien(); if (v.t > KIJK) { v.modus = 'loop'; v.t = 0; } return; }
+    if (v.modus === 'stil') { if (v.t > STIL * (soepel() ? 1.45 : 1)) { v.t = 0; v.modus = 'kijkt'; kijk(m, ik.x - m.x, ik.y - m.y); v.rond = 0; } return; }
+    if (v.modus === 'kijkt') { if (v.t > .22 && (a < BOTS || a < ZICHT * (soepel() > 1 ? .4 : soepel() ? .7 : 1) && !plat())) return gezien(); if (v.t > KIJK) { v.modus = 'loop'; v.t = 0; } return; }
     if (v.modus === 'betrapt' && v.t > 2) opnieuw();
   };
   const volgende = () => { const m = v.m; m.loopt = false; if (v.nr + 1 >= v.o.stukken.length) { const u = { keren: v.keren, dichtbij: { ...v.dichtbij } }, o = stop(); return o.klaar(u); }

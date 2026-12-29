@@ -41,7 +41,7 @@ D.DAG5_EN = {
     hank: V.hankskip,
     hanklijst: [['gloop', 'Somebody changed your list from eleven to twelve.'], ['hank', 'I saw that. In a different pencil. So who did that?']]
   },
-  zie: { verhuur: [['gloop', `There's a notice on ${PR}'s desk. ${TELUIT}`], ['gloop', 'It isn\'t signed yet.']], potten: [['gloop', 'I was at the party. I didn\'t see a single jar.']] },
+  zie: { verhuur: [['gloop', `A notice, on ${PR}'s desk.`], ['gloop', TELUIT], ['gloop', 'It isn\'t signed yet.']], potten: [['gloop', 'I was at the party. I didn\'t see a single jar.']] },
   ding: { lijst: `${HA}'s list said eleven. Now it says twelve, in another pencil.`, twaalf: `I counted ${HA}'s crates myself. Twelve.`, verhuur: `A notice on ${PR}'s desk: ${TELUIT}`, potten: `${BO}'s book: forty jars, the night before the party. Somebody in gloves.`, dotlijst: `${DO} was in the warehouse last night. She fixed ${HA}'s list.` },
   kijk: { verhuur: 'look at the desk' },
   vraag: V && D.BOEK.vrij5.vraag.pakhuis, open: `I still don't know who's been in ${HA}'s warehouse.`,

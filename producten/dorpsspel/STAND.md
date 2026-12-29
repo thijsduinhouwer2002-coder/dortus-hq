@@ -11,6 +11,15 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## Versie 24: een reden bij je verdenking, en dag 6 erbij (29 december)
+
+- Dag 4 en 5: na "Who do I suspect tonight?" kies je welk briefje van vandaag erbij hoort (`proef/open/95-reden.js`). "I don't know yet" mag altijd, en het spel zegt nooit of de keuze klopt. De avond erna staat je reden van gisteren erbij.
+- Dag 5: het boek van de bakker kun je niet meer ongemerkt missen. Het achtervolgen wordt milder na een keer betrapt.
+- Dag 6 is omgebouwd naar de vorm van dag 2 tot en met 5 (`proef/open/96-dag-6.js`, zinnen in `39-zzzzzzzzzzzzz-dag6-en.js`): een vraag per gesprek, hints die passen bij wat je nu kunt doen, briefjes die vanzelf in het boekje komen. Wie overdag niets nakijkt, komt 's nachts niet verder en mag terug naar de middag.
+- Bouwen: `python3 build.py uit.html proef hoed vrijer open dag2 dag3 dag4 dag5 dag6`. Test: `node test/open6.js uit.html [dag mensen stil bed nogl]`.
+- Terugdraaien van de reden: `95-reden.js` en `39-zzzzzzzzzzzz-reden-en.js` weghalen. Zonder `dag6` in de bouwregel stopt het spel na dag 5.
+- De nieuwe zinnen van dag 6 zijn nog niet door de schrijver nagelezen.
+
 ## Versie 23: de handen bij het luik duidelijker (29 december)
 Bestand: blame-the-slime-dag-1-tot-5-v23.html (zelfde build). Een echte speler snapte sommige handen niet helemaal; welke weten we niet. In `src/50-luik.js` en `39-werkdagen9c-en.js`, alleen het vrije dorp:
 - Wat het lampje laat zien staat nu ook in woorden onder de hand (`ziet`), en de geur blijft daarnaast staan. Op het bord staat wat er in de zak zit (`inhoud`).

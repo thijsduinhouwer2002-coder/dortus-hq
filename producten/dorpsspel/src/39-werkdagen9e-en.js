@@ -101,7 +101,7 @@ D.TAFELS_EN = {
 };
 // DE STAMMEN EN DE KAR. Zelfde sleutels als D.DUWEN
 D.DUWEN_EN = {
-  doel: { een: 'Push the logs off the road', twee: 'Careful, this one is on the slope', kar: 'Get the cart down the hill', rit: 'Get the cart down the hill' },
+  doel: { een: 'Push the logs off the road', twee: 'Careful, this one is on the slope', kar: 'Crawl under the cart, at the arrow', rit: 'Get the cart down the hill' },
   tip: { lopen: ['WASD', 'walk and push'], plat: ['E', 'hold: go flat'], onder: ['E', 'crawl under. Then hold E to brake'], rem: ['E', 'hold: brake'], los: ['E', 'let go: speed up'], verder: ['E', 'next'] },
   kaat: {
     berm: ['Forty-eight cabbages, and one less log.', 'Two. Now the cart can get through.'], modder: ['That one\'s staying there. Still forty-eight.'], pas: ['Gloop? It\'s coming this way.', 'Here comes another one.'], kool: ['Forty-two, Gloop!'], koolweer: ['Same six. They were already flat.'],
