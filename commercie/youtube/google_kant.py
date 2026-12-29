@@ -155,6 +155,22 @@ def lijst(token, _o):
                        for v in videos]}
 
 
+def beschrijvingen(token, _o):
+    """Alleen lezen: tekst en weergaven van alle openbare video's. Prive en gepland blijven weg, het antwoord is openbaar."""
+    speel = kanaal(token)["contentDetails"]["relatedPlaylists"]["uploads"]
+    uit, blad = [], {}
+    while True:
+        a = haal(token, "playlistItems", part="contentDetails", playlistId=speel, maxResults=50, **blad)
+        nrs = ",".join(i["contentDetails"]["videoId"] for i in a.get("items", []))
+        videos = haal(token, "videos", part="snippet,status,statistics", id=nrs, maxResults=50).get("items", []) if nrs else []
+        uit += [{"video": v["id"], "titel": v["snippet"]["title"], "beschrijving": v["snippet"].get("description", ""),
+                 "weergaven": int(v.get("statistics", {}).get("viewCount", 0))}
+                for v in videos if v["status"]["privacyStatus"] == "public"]
+        if not a.get("nextPageToken"):
+            return {"videos": sorted(uit, key=lambda v: -v["weergaven"])}
+        blad = {"pageToken": a["nextPageToken"]}
+
+
 def miniatuur(token, o, map_):
     kanaal(token)
     beeld = os.path.join(map_, "miniatuur.jpg")
@@ -203,6 +219,8 @@ def main(opdracht, uit):
             a = video_status(token, o)
         elif soort == "lijst":
             a = lijst(token, o)
+        elif soort == "beschrijvingen":
+            a = beschrijvingen(token, o)
         elif soort == "miniatuur":
             a = miniatuur(token, o, os.path.dirname(opdracht))
         elif soort == "cijfers":

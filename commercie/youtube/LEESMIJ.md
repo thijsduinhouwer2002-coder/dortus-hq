@@ -9,6 +9,7 @@ python3 commercie/youtube/yt.py lijst                              # laatste 50,
 python3 commercie/youtube/yt.py status <video-id>
 python3 commercie/youtube/yt.py miniatuur <video-id> beeld.jpg     # alleen jpg, hooguit 2 MB
 python3 commercie/youtube/yt.py cijfers                            # laatste 28 dagen
+python3 commercie/youtube/yt.py beschrijvingen                     # tekst en weergaven van alle openbare video's
 ```
 
 `gegevens.json`:

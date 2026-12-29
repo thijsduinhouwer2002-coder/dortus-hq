@@ -7,6 +7,7 @@
   yt.py status <video-id>
   yt.py miniatuur <video-id> beeld.jpg
   yt.py cijfers
+  yt.py beschrijvingen
 """
 import json
 import os
@@ -125,6 +126,8 @@ def main(a):
         u = vraag({"soort": "lijst"})
     elif a[:1] == ["cijfers"]:
         u = vraag({"soort": "cijfers"})
+    elif a[:1] == ["beschrijvingen"]:
+        u = vraag({"soort": "beschrijvingen"})
     else:
         sys.exit(__doc__)
     print(json.dumps(u, indent=1, ensure_ascii=False))
