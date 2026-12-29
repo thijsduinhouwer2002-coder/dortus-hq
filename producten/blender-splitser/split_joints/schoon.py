@@ -34,6 +34,7 @@ W_PEN = 0.15        # every connector less than the plan through the head had: a
 W_DUN = 3.0         # a part that is only a sliver, on top of W_STUK
 W_STUK, W_SNEDE = 1.0, 0.3  # a part more, the cut area (the whole of the old plan is 1.0)
 PLEKKEN, PROEVEN, BUNDEL = 13, 3, 2  # places per cut, how many of them get the whole price, plans kept
+RAND_MM = 0.5       # look this far on both sides of the chosen place (van_de_rand)
 MAX_GETELD = 1000  # cut faces to try from one start, so a model with many cuts does not take minutes
 
 
@@ -302,6 +303,24 @@ def uit_hoofd(punten, driehoeken, oud, starts, bed, hoofd, verbindt=None, schill
                 bundel = [g for _p, g in goed]
         return bundel[0]
 
+    def van_de_rand(g, uit):
+        """A pin that fits here but not half a millimeter further can still be lost while cutting: then the cut moves
+        the other way, when that costs nothing."""
+        lang = [r - SPELING_MM for r in ruimte(uit["cel"], uit["n"], bed)]
+        for as_, j in [(a, j) for a in range(3) for j in range(len(g[a]))] * 2:
+            van, tot = _marge(g, as_, j, lo, hi, uit["cel"], lang)
+            buren = []
+            for stap in (-RAND_MM, RAND_MM):
+                buur = [list(r) for r in g]
+                buur[as_][j] += stap
+                buren.append((eigen(buur, as_, j + 1), buur, van <= buur[as_][j] <= tot))
+            hier = eigen(g, as_, j + 1)
+            for (slecht, _g, _k), (_p, ander, kan) in (buren, buren[::-1]):
+                if slecht >= hier + 1.0 and kan and prijs(ander) <= prijs(g) + MIN_WINST:
+                    g = ander
+                    break
+        return g
+
     def eind(g):
         """The price to compare the plans with. While searching the head costs more (W_ZOEK), or the search stays in it:
         beside the head there is often no pin until the other cuts have moved too."""
@@ -309,7 +328,7 @@ def uit_hoofd(punten, driehoeken, oud, starts, bed, hoofd, verbindt=None, schill
 
     keuze = (eind(eerst) - MIN_WINST, None, eerst)
     for uit in starts:
-        g = zoek(uit)
+        g = van_de_rand(zoek(uit), uit)
         grootste = [max(b - a for a, b in zip(r, r[1:])) for r in ([lo[a]] + g[a] + [hi[a]] for a in range(3))]
         if eind(g) < keuze[0] and past(grootste, bed):
             keuze = (eind(g), uit, g)
