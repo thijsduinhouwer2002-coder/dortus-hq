@@ -13,7 +13,7 @@ D.RONDE18_EN = {
   mina: [['mina', `Psst! Are you going to the inn? ${SJ} won't let you in.`], ['gloop', 'Why not?'], ['mina', 'Because you\'re you.']],
   plafond: ['gloop', 'Voices again. They\'re right above my ceiling.'],
   // op het bankje, als er nog iets openstaat wat je beloofde. Morgen kan dat niet meer
-  nogbeloofd: ['gloop', 'I still promised somebody some help. By tomorrow it\'ll be too late.'],
+  nogbeloofd: ['gloop', 'I promised somebody I\'d help. Tomorrow will be too late.'],
   kiesgezicht: 'Pick a face first, with A and D.'
 };
 D.VERDACHT_EN.deken[1][1] = 'It was on my bed when I fell asleep. Whoever brought it back knows where it went.';

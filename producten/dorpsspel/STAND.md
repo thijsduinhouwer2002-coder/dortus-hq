@@ -73,3 +73,11 @@ Haar vier punten: kaarttip gaat weg na 14 tellen; "I said I'd help" in het dagbo
 Reparaties 1 tot en met 6 van de lijst "Na Britt" zijn gedaan. Niet gedaan: 7 (Bun: na "Never mind" hetzelfde lijstje, is misschien geen fout) en 8 (vergadering en Kate op dag 3 praten lang, werk voor de schrijver).
 Gespeeld door een AI-speler: heel dag 2 en het allereerste begin van dag 3. Dag 1 en de rest van dag 3 alleen door scripts. Wat de AI-speler vond (belofte weg na de nacht, bankje slecht te vinden, Bun 's nachts op de kaart bij de bakkerij, stemmen in het hol) is daarna gemaakt en alleen door scripts nagelopen.
 De zinnen in `39-zzzzzzzzz-ronde18-en.js` zijn voorlopig: nog niet door de schrijver nagelezen.
+
+## 29 december, 01:15: versie 19, met dag 4
+Build "D v19": `python3 build.py uit.html proef hoed vrijer open dag2 dag3 dag4`. Test: `test/dag4.js` (naast de 21 van dag 1 tot en met 3). v18 blijft staan om op terug te vallen.
+Dag 4 werkt net als dag 2 en 3: `proef/open/92-dag-4.js`, zinnen in `39-zzzzzzzzzz-dag4-en.js`, nagelezen door de schrijver. De dag zelf staat nog in `src/50-v4-dag.js` en `50-luik.js`.
+Ook hersteld: de bel op dag 1 heeft een eigen klok (`M.straks` onthoudt er maar een), en Kate weet pas een dag later wat je Tilda vroeg.
+Gespeeld door AI-spelers: de ochtend en middag van dag 4 tot na het antwoord en het deeg (niet tot de avond), en in een tweede beurt de avond tot het eindscherm. Daarna gemaakt en alleen door scripts en op beeld nagekeken: Ted bekijken, de hond bij het deeg, uitleg en antwoorden bij het luik.
+Nog niet door een mens gespeeld. Bij het luik werkt de hintknop niet. `test/dag4.js` past niet in `par.sh`: los draaien.
+Dag 5 en verder: nog niet in deze vorm.

@@ -15,7 +15,9 @@
   const kring = () => { const q = v(), /* wat je voor de vergadering al deed, telt mee in wat ze zeggen */ l = D.GESPREK.w1.kring.flatMap(z => z[0] === 'kaat' && /henhouse was closed/.test(z[1]) ? kip().verteld ? X2.kringtoe : n().k.kaat > 1 ? X2.kringterug : V.terug() >= 3 ? X2.kringterugnieuw : [q.kaatv || V.terug() ? Z.kringkaat[3 - V.terug()] : z] : n().k.truus > 1 && z[0] === 'truus' ? [/work for me/.test(z[1]) ? X3.kringtruus.al : X2.kringtruusslot] : /* met de pet op hoorde je waar Piffle stond: dan kun je het hier aan iedereen vragen */ z[0] === 'sjaan' && z[2] && q.petaf ? [[z[0], z[1], [X3.kringprul, ...z[2]]]] : [z]); if (q.petaf) wie.otis = D.buren.maak('otis'); return q.luidt ? [...Z.belvanzelf, ...l] : l; };
   // help je Tilda voor de vergadering, dan is zij de eerste die over de stemming begint
   { const klaarT = OUD.truusklaar; Object.defineProperty(D.GESPREK.w1, 'hamerweg', { configurable: true, get: () => S.vrij?.v && !v().kring ? X2.truusklaar : klaarT }); }
-  const luid = () => { klank.bel(); M.straks(.7, () => { klank.bel(); W.kring(); D.zet('truus', ...H.VEEG.truus.slice(0, 4), 110); }); };
+  let belt = 0; /* een eigen klok: M.straks onthoudt er maar een, en een ander gesprekje kon de bel daarmee wissen */
+  const luid = () => { klank.bel(); belt = .7; };
+  { const oud = D.stap; D.stap = dt => { const uit = oud(dt); if (belt > 0 && (S.fase !== 'spel' || S.stap !== 'w1vrij')) belt = 0; if (belt > 0 && !D.praatNu() && !S.zwart && (belt -= dt) <= 0) { belt = 0; klank.bel(); W.kring(); D.zet('truus', ...H.VEEG.truus.slice(0, 4), 110); } return uit; }; }
   const plek = id => { if (!aan()) return null; const q = v(); if (q.luidt && !q.kring && W.KR[id]) return W.KR[id]; return id === 'prul' ? BEL : id === 'sjaan' && salhier() ? SALBIJ : null; };
   // Sal staat bij het begin naast Piffle, zodat hun verhalen meteen botsen. Ken je ze allebei en ben je verderop, dan loopt ze terug naar haar herberg
   const salhier = () => aan() && !v().salweg && !v().kring;

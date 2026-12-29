@@ -12,7 +12,7 @@ let fout = 0; const ok = (w, n, x = '') => { if (!w) fout++; console.log(w ? 'go
   r = await e(() => hints(4)); ok(r.some(t => /table back up/.test(t)), 'de hint noemt het klusje, ook als het niet op het scherm staat', r);
   // dag 2: de kolen
   await vers(); r = await e(() => { begind(2); buiten(); dekenkijk(); zeg('kaat', { keus: ['cabbages', "I'll do it"] }); const b = D.boekje.bladen()[0]; S.w1b.pin = 'z_' + b.id; st(60); return [D.boekje.beloofd(), hints(3)]; }); ok(r[0][0]?.[0] === 'k_kool' && r[1].some(t => /cabbages/.test(t)), 'dag 2: de kolen blijven staan als je iets anders vastprikt', r);
-  r = await e(() => { pak(M.P.bank); tik('e'); st(4); return uit({ keus: ['Not yet'] }).join(' // '); }); ok(/still promised/.test(r), 'het bankje zegt dat er nog iets openstaat', r);
+  r = await e(() => { pak(M.P.bank); tik('e'); st(4); return uit({ keus: ['Not yet'] }).join(' // '); }); ok(/promised somebody/.test(r), 'het bankje zegt dat er nog iets openstaat', r);
   // de man met de tas
   r = await e(() => { const m = D.buren.nu().find(q => q.id === 'wim'); naast(m.x + 20, m.y + 6, 5); los(); const x = m.x, y = m.y; st(200); return [Math.hypot(m.x - x, m.y - y), Math.hypot(m.x - S.ik.x, m.y - S.ik.y)]; }); ok(r[0] < 12 || r[1] > 46, 'Wim blijft even staan', r);
   // 3. de hoofddoek
@@ -30,4 +30,8 @@ let fout = 0; const ok = (w, n, x = '') => { if (!w) fout++; console.log(w ? 'go
   await vers(); r = await e(() => { begind(3); buiten(); bekijk(D.vrij3.DEUR); zeg('dot', { keus: ['help|weigh|scale', "I'll do it"] }); const a = S.w1b.pin; S.stap = 'v3avond'; st(60); return [a, S.w1b.pin]; }); ok(r[0] === 'k_dot' && !r[1], "'s avonds is het klusje van het bord", r);
   // 4. de namen bij het ijzer
   await vers(); r = await e(() => { begind(3); buiten(); bekijk(D.vrij3.DEUR); const s = S.vrij.drie; s.zag.schuur = 1; s.krat = [1, 1]; M.kamerIn('wagenschuur'); st(60); uit(); const v = D.vrij3.VAAN; naast(v.x, v.y + 16, 5); st(30); tik('e'); st(100); tik('e'); st(400); uit(); st(100); const l = []; for (let i = 0; i < 5; i++) { l.push(document.querySelector('#vaanvak .stukheet')?.textContent); tik('d'); st(30); } return l; }); ok(new Set(r).size === 5 && r.includes('A padlock') && r.includes('A latch'), 'elk stuk heeft een naam', r); await plaat('ijzer');
+  // de bel op dag 1: een ander uitgesteld gesprekje mag hem niet wissen
+  await vers(); r = await e(() => { begin1(); zeg('prul', { keus: ['Ring the bell'] }); M.straks(.3, () => {}); st(200); uit(); st(60); return [S.stap, S.vrij.v.kring]; }); ok(r[0] === 'w1kring' || r[1], 'de bel gaat altijd door', r);
+  // dag 2: vraag je Tilda nu pas of ze na Kate kwam, dan weet Kate dat pas de volgende dag
+  await vers(); r = await e(() => { begind(2); const q = D.vraag23.uitzichzelf.kaat.find(x => x.k === 'naamkaat'), v = S.vrij.v; v.naam = 'kaat'; v.naamdag = 2; const a = !!q.als(); v.naamdag = 1; return [a, !!q.als()]; }); ok(!r[0] && r[1], 'Kate weet het pas een dag later', r);
   console.log(fout ? fout + ' fout' : 'alles goed'); await b.close(); process.exit(fout ? 1 : 0); })();
