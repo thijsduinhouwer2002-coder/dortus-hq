@@ -807,8 +807,8 @@ class Lijmt:
             self.vlakken(grenzen, as_, t, 0, 5)
 
     def vlakken(self, grenzen, as_, t, n, aantal=1):
-        """The same faces as verbindt.Verbindt.vlak gives: area, connectors, cells and places (in the trunk)."""
-        plek = [150.0, 30.0, 100.0]
+        """The same faces as verbindt.Verbindt.vlak gives: area, connectors, cells and places (as high as the arms)."""
+        plek = [150.0, 30.0, 170.0]
         plek[as_] = grenzen[as_][t - 1]
         return [(400.0, n, None, [tuple(plek)] * n)] * aantal
 
