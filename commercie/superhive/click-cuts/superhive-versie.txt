@@ -1,0 +1,7 @@
+1.1.23: better cuts and fewer loose chunks.
+- Clean cuts: Split to fit can move a cut to a narrower place with a shorter seam, where your bed leaves room. Before, it always cut at equal distances. Switch it off in step 2 under More settings.
+- One solid part per number: a loose chunk, like the tip of an ear, stays on its neighbor when that fits the bed and can still be put together, or it becomes a part with its own number. So you often get fewer parts.
+- Cuts you moved or added stay where you put them, also when the model needed a watertight copy first. If a part gets too big that way, Check turns it red. When you change the size of the model, or pick a printer the parts no longer fit, Click Cuts plans again and tells you.
+- Fixed: two legs or arms less than a millimeter apart on a cut could miss a pin without a note.
+- Fixed: on a solid model, a number is no longer engraved where the part is too thin for it. You get a note instead.
+Good to know: joints without room for a pin, magnet or rod still need glue, and a note says which ones. Splitting a solid model often takes longer than in 1.1.22, in our tests mostly 1.4 to 2 times as long. Models with a closed hollow inside are cut as before. A helmet or another open shell can get other cuts and more part numbers than in 1.1.22. Projects you already split stay as they are until you press Split to fit again. Please keep using Blender 4.5 or newer.
