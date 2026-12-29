@@ -15,8 +15,8 @@ Thijs op 28 dec: "ik zit nu met 5 chats tegelijk te praten, ik zie de helft van 
 4. **Klaar is dicht.** Een taak sluit zichzelf als het resultaat er is. Een meting voor later komt in de agenda van de dagronde (punt 6), geen open taak.
 5. **Eén product, één eigenaar.** Alles over een add-on, ook de video's, hoort bij Dortus. Zoek eerst of het al ergens gemaakt wordt.
 6. **Eén dagronde, elke dag 08:15** (ja van Thijs, 29 dec): mail, video's, verkoop en één bericht aan Thijs voor 09:00, met hooguit drie punten. De ronde leest alleen en verstuurt niets.
-   - Plan **geen losse controle** in je eigen taak. Zet hem met datum in `/mnt/project-files/dagronde/agenda.md` (buiten project Dortus: vraag het Dortus). Alleen wat op een vast moment iets verstuurt of bijwerkt, of de ingelogde browser nodig heeft, plan je zelf.
-   - Maandag ook klussen kiezen, woensdag partners, vrijdag cijfers. Uitleg: `werkwijze.md` in dezelfde map.
+   - Plan **geen losse controle** in je eigen taak. Zet hem met datum in agenda.md in /mnt/project-files/dagronde/ (buiten project Dortus: vraag het Dortus). Alleen wat op een vast moment iets verstuurt of bijwerkt, of de ingelogde browser nodig heeft, plan je zelf.
+   - Maandag ook klussen kiezen, woensdag partners, vrijdag cijfers. Uitleg: werkwijze.md in dezelfde map.
    - Geen mails aan vreemden, behalve partners die echt passen, en Thijs ziet de tekst vooraf.
 
 | Chat | Doet |
