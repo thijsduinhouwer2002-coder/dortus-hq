@@ -18,11 +18,11 @@ import sys
 
 import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modellen  # noqa: E402
-from hulp import SCHAAL, dicht, gat_maten, gaten, log, maat, past, pen_objecten, pennen, stap, stukken  # noqa: E402
+from hulp import SCHAAL, dicht, gat_maten, gaten, log, losse_brokken, maat, past, pen_objecten, pennen, stap, stukken  # noqa: E402
 
 BED = (176.0, 176.0, 178.0)
 SPELING = 0.2
@@ -44,6 +44,32 @@ def helm(wand):
     return ob
 
 
+AX, AY, AZ = 115.0, 140.0, 150.0
+
+
+def helm_heel(wand):
+    """A helmet that closes over the head: an egg of 230 x 280 x 300 mm, open at the neck, with a slot for the eyes.
+    The flat cut lies where the wall leans inward. Until 1.1.23 its 4 joints got no pin at all."""
+    def bol(naam, a, b, c):
+        bm = bmesh.new()
+        bmesh.ops.create_uvsphere(bm, u_segments=128, v_segments=64, radius=1.0)
+        bm.transform(Matrix.Diagonal((a, b, c, 1.0)))
+        return modellen._object(naam, bm)
+    ob = bol(f"Full helmet {wand:g} mm", AX, AY, AZ)
+    weg = [bol("in", AX - wand, AY - wand, AZ - wand), modellen.doos(400, 400, 60, "neck"), modellen.doos(170, 120, 45, "eyes")]
+    weg[1].location = Vector((0.0, 0.0, -150.0)) / SCHAAL[0]
+    weg[2].location = Vector((0.0, -130.0, 0.0)) / SCHAAL[0]
+    for o in weg:
+        m = ob.modifiers.new("b", "BOOLEAN")
+        m.object, m.operation, m.solver = o, "DIFFERENCE", "EXACT"
+    modellen.actief(ob)
+    for m in list(ob.modifiers):
+        bpy.ops.object.modifier_apply(modifier=m.name)
+    for o in weg:
+        bpy.data.objects.remove(o)
+    return ob
+
+
 def splits(ob, naven=True):
     inst = bpy.context.scene.split_joints
     inst.printer = "A1MINI"
@@ -56,10 +82,10 @@ def splits(ob, naven=True):
     return stukken()
 
 
-def toets_helm(wand, uitmap):
+def toets_helm(wand, uitmap, maak=helm, assen=(R, R, R)):
     modellen.mm_scene()
-    ob = helm(wand)
-    naam = f"helm {wand:g} mm"
+    ob = maak(wand)
+    naam = f"{'helm' if maak is helm else 'dichte helm'} {wand:g} mm"
     lijst = splits(ob)
     scene = bpy.context.scene
     k = SCHAAL[0]
@@ -73,8 +99,9 @@ def toets_helm(wand, uitmap):
         stap(f"{naam} stuk {nr}: status groen", o.get("sj_status") == "groen",
              f"{o.get('sj_status')}, wand {o.get('sj_wand_mm')}")
         # Exploded view moves the object, the mesh stays where it was cut: measure in mesh coordinates
-        r_max = max((v.co * k).length for v in o.data.vertices)
-        stap(f"{naam} stuk {nr}: niets buiten de buitenkant (boss binnen)", r_max <= R + 0.01, f"r max {r_max:.3f}")
+        r_max = max(math.sqrt(sum((x * k / a) ** 2 for x, a in zip(v.co, assen))) for v in o.data.vertices)
+        stap(f"{naam} stuk {nr}: niets buiten de buitenkant (boss binnen)", r_max <= 1.0 + 0.01 / R, f"r max {r_max:.5f}")
+        stap(f"{naam} stuk {nr}: geen los brokje", max(len(losse_brokken(o)), 1) == 1)
     buren = [tuple(p) for p in __import__("json").loads(scene.get("sj_buren", "[]"))]
     per_vlak = []
     for p, q in buren:
@@ -105,6 +132,12 @@ def toets_helm(wand, uitmap):
     regel = klik.uitslag_tekst(scene)
     log(f"{naam}: UITSLAG {regel}")
     stap(f"{naam}: uitslag noemt de binnenblokjes", regel is not None and "in inner bosses" in regel[1], str(regel))
+    if maak is not helm:
+        per_boss = {tuple(round(c, 3) for c in g["p"]): g["naaf"] for o, g in alle if g.get("naaf")}
+        stap(f"{naam}: elk snijvlak heeft 2 pennen", all(n == 2 for _p, _q, n in per_vlak), str(per_vlak))
+        stap(f"{naam}: blokjes met een voet op de hellende naad", sum(len(x) > 2 and bool(x[2]) for x in per_boss.values()) >= 4,
+             str(list(per_boss.values())[:3]))
+        return
     beeld(lijst, uitmap, f"naven_{wand:g}mm.png")
     # with the box off: as before 1.1.20, no pins on this helmet
     modellen.mm_scene()
@@ -157,6 +190,8 @@ def beeld(lijst, uitmap, naam):
 def alles(uitmap):
     for wand in (3.0, 2.0):
         toets_helm(wand, uitmap)
+    for wand in (2.0, 3.0, 4.0):
+        toets_helm(wand, uitmap, helm_heel, (AX, AY, AZ))
 
 
 if __name__ == "__main__":

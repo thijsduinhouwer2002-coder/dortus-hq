@@ -9,6 +9,10 @@ Why a boss and not a lip along the wall: a lip has to follow the whole curved ba
 at the cell edges; a boss is one small closed cylinder per spot, its wall around the hole is known exactly, and
 it uses the existing hole, pin plate, fit test and checks unchanged.
 
+A wall that leans over (the top of a helmet): a straight boss would come out near the outside at one end and hang
+loose at the other. There the boss gets a foot (voet): it stands a bit further into the hollow, and its wall side
+widens towards the wall, so it touches over its whole length. The side with the pin hole stays straight.
+
 The model gets the bosses by one Boolean Union before the cells are cut again (splitsen.py), so every piece
 gets half a boss, cut by the same cell box as the rest of the piece: no extra faces in the cut plane."""
 import math
@@ -19,6 +23,7 @@ from mathutils import Vector
 BOSS_WAND_MM = 1.6  # wall around the hole inside a boss, at least (more than Min. wall: a boss is small)
 HUID_MM = 0.6  # the boss stays at least this far under the outside skin
 MAX_NAVEN = 2  # per island: two keep the parts from turning, one gets a D-pin
+MAX_VOET = 1.2  # a foot reaches at most this many boss radii: a wall that leans more is too flat for a boss
 SPREIDING = 4.0  # bosses at least this many boss radii apart
 
 
@@ -83,17 +88,35 @@ def waaier(pl, start, s):
     return raak / 25.0
 
 
-def past_boss(pl, q, n, g_in, rb, lb):
+def leunt(pl, q, n, g_in, rb, lb, ov):
+    """For a wall that leans over: (axis point, foot at the - end, foot at the + end) of a boss that sinks ov into the
+    wall at both ends, or None. The feet are lengths in mm, away from g_in. q: the axis of the straight boss."""
+    extra = []
+    for z in (-lb, lb):
+        start = q + g_in * rb + n * (0.98 * z)
+        hit = pl.bvh.ray_cast(start, -g_in)
+        if hit[0] is None or binnen(pl, start):
+            return None
+        extra.append(hit[3] - 2.0 * rb + ov)  # how much further away the wall is here than at the cut
+    naar_binnen = max(0.0, -min(extra))
+    voeten = [e + naar_binnen for e in extra]
+    if naar_binnen > MAX_VOET * rb or max(voeten) > MAX_VOET * rb:
+        return None
+    return q + g_in * naar_binnen, voeten[0], voeten[1]
+
+
+def past_boss(pl, q, n, g_in, rb, lb, voet=(0.0, 0.0)):
     """3D check: every point on and in the boss is inside the model or on the inner side of the wall, and
     points inside the wall keep HUID_MM to the outside skin. A point past the outside skin sees no model when
     it looks outward (-g_in)."""
     e1 = g_in.normalized()
     e2 = n.cross(e1)
     for z in np.linspace(-lb, lb, 7):
-        for r in (rb, 0.5 * rb):
+        s = voet[0] + (voet[1] - voet[0]) * (float(z) / lb + 1.0) / 2.0
+        for r, s in ((rb, 0.0), (0.5 * rb, 0.0)) + (((rb, s),) if s else ()):
             for k in range(16):
                 hoek = 2 * math.pi * k / 16
-                p = q + n * float(z) + (e1 * math.cos(hoek) + e2 * math.sin(hoek)) * r
+                p = q + n * float(z) + (e1 * math.cos(hoek) + e2 * math.sin(hoek)) * r - g_in * s
                 hit = pl.bvh.ray_cast(p, -g_in)
                 if hit[0] is None:
                     return False
@@ -104,8 +127,8 @@ def past_boss(pl, q, n, g_in, rb, lb):
 
 def kies(pl, pu, pv, k, punt3, as_, ua, va, rect, dik, diepte, opties, labels, cellen):
     """Up to MAX_NAVEN bosses on one island of a thin cut face. pu, pv, k: grid points of the island and their
-    clearance. Returns a list of (q, rb, lb): the boss axis point in the cut plane (Vector, mm), its radius and
-    half length. Each boss is added to pl as a hole (radius rb), so later faces keep their holes away."""
+    clearance. Returns a list of (q, rb, lb, voet): the boss axis point in the cut plane (Vector, mm), its radius,
+    half length and foot (None, or a vector in mm for the - and the + end). Each boss is added to pl as a hole (radius rb), so later faces keep their holes away."""
     d, r_gat, rb, lb = maten(opties, diepte)
     if len(k) == 0 or dik < lb + 0.5:
         return []
@@ -118,28 +141,39 @@ def kies(pl, pu, pv, k, punt3, as_, ua, va, rect, dik, diepte, opties, labels, c
     # spread: start far from the middle of the island, then farthest from what we have
     mu, mv = float(pu.mean()), float(pv.mean())
     afstand = np.hypot(pu[kand] - mu, pv[kand] - mv)
-    gekozen, geprobeerd = [], 0
+    gekozen, voeten, geprobeerd, scheef = [], [], 0, False
     vrij = np.ones(len(kand), dtype=bool)
-    while len(gekozen) < MAX_NAVEN and vrij.any() and geprobeerd < 80:
+    while len(gekozen) < MAX_NAVEN:
+        if not vrij.any() or geprobeerd >= 80:
+            if scheef or opties.get("als_1121"):  # loose shells through each other: only what 1.1.21 did
+                break
+            scheef, geprobeerd = True, 0  # no place left for a straight boss: once more, now with a foot
+            vrij[:] = True
+            for q in gekozen:
+                vrij &= np.hypot(pu[kand] - q[ua], pv[kand] - q[va]) >= SPREIDING * rb
+            continue
         geprobeerd += 1
         a = np.where(vrij, afstand, -1.0)
         j = int(np.argmax(a))
         vrij[j] = False
         i = int(kand[j])
-        uit = probeer(pl, pu, pv, i, punt3, n, ua, va, rect, rb, lb, labels, gekozen, cellen, opties)
+        uit = probeer(pl, pu, pv, i, punt3, n, ua, va, rect, rb, lb, labels, gekozen, cellen, opties, scheef)
         if uit is None:
+            if scheef:  # look further along the wall, not 80 times at the same spot
+                vrij &= np.hypot(pu[kand] - pu[i], pv[kand] - pv[i]) >= 0.5 * rb
             continue
-        q = uit
+        q, voet = uit
         gekozen.append(q)
+        voeten.append(voet)
         pl.voeg_toe(q, as_, rb, lb, cellen)
         nieuw = np.hypot(pu[kand] - q[ua], pv[kand] - q[va])
         afstand = nieuw if len(gekozen) == 1 else np.minimum(afstand, nieuw)
         vrij &= nieuw >= SPREIDING * rb
-    return [(q, rb, lb) for q in gekozen]
+    return [(q, rb, lb, voet) for q, voet in zip(gekozen, voeten)]
 
 
-def probeer(pl, pu, pv, i, punt3, n, ua, va, rect, rb, lb, labels, gekozen, cellen, opties):
-    """The boss for band point i, or None."""
+def probeer(pl, pu, pv, i, punt3, n, ua, va, rect, rb, lb, labels, gekozen, cellen, opties, scheef=False):
+    """(axis point, foot or None) of the boss for band point i, or None. scheef: with a foot, for a leaning wall."""
     from .verbind_3d import segment_afstand
     g2 = normaal_band(pu, pv, i)
     if g2 is None:
@@ -157,9 +191,14 @@ def probeer(pl, pu, pv, i, punt3, n, ua, va, rect, rb, lb, labels, gekozen, cell
         return None
     if vrij_in < 2.0 * rb - ov + 1.0:
         return None  # no room in the hollow (the other side of the shell is too close)
-    q = w3 + g_in * (a_in + rb - ov)
-    if (q[ua] - rb < rect[0] + 0.5 or q[ua] + rb > rect[2] - 0.5 or
-            q[va] - rb < rect[1] + 0.5 or q[va] + rb > rect[3] - 0.5):
+    q, voet = w3 + g_in * (a_in + rb - ov), (0.0, 0.0)
+    if scheef:
+        uit = leunt(pl, q, n, g_in, rb, lb, ov)
+        if uit is None or vrij_in < 2.0 * rb - ov + 1.0 + (uit[0] - q).length:
+            return None
+        q, voet = uit[0], uit[1:]
+    if any(c[ua] - rb < rect[0] + 0.5 or c[ua] + rb > rect[2] - 0.5 or
+           c[va] - rb < rect[1] + 0.5 or c[va] + rb > rect[3] - 0.5 for c in (q, q - g_in * ((voet[0] + voet[1]) / 2.0))):
         return None  # the boss would reach into the next cell beside this face
     for lu, lv, lh, _r in labels:  # never under an engraved number
         if math.hypot(q[ua] - lu, q[va] - lv) < lh * 2.0 + rb + 1.0:
@@ -175,9 +214,9 @@ def probeer(pl, pu, pv, i, punt3, n, ua, va, rect, rb, lb, labels, gekozen, cell
     for (p2, q2, r2) in opties.get("oude_gaten", ()):  # free cut: a boss never fills a hole the piece already has
         if segment_afstand(a, b, p2, q2) < rb + r2 + opties["wand"]:
             return None
-    if not past_boss(pl, q, n, g_in, rb, lb):
+    if not past_boss(pl, q, n, g_in, rb, lb, voet):
         return None
-    return q
+    return q, [list(g_in * -v) for v in voet] if scheef else None
 
 
 def vul_aan(pl, uitslag, us, vs, lab, kl, punt3, as_, rect, dik, diepte, opties, cellen, naam):
@@ -193,12 +232,18 @@ def vul_aan(pl, uitslag, us, vs, lab, kl, punt3, as_, rect, dik, diepte, opties,
     m = np.isin(lab, [e["eiland"] for e in leeg])
     labels = [e["label"] for e in uitslag if e["label"]]
     naven = kies(pl, gu[m], gv[m], kl[m], punt3, as_, ua, va, rect, dik, diepte, opties, labels, cellen)
+    if not naven and labels and not opties.get("als_1121"):  # the engraved numbers take the whole band: a pin matters more than a number
+        naven = kies(pl, gu[m], gv[m], kl[m], punt3, as_, ua, va, rect, dik, diepte, opties, [], cellen)
+        for e in uitslag:
+            if e["label"] and any(math.hypot(q[ua] - e["label"][0], q[va] - e["label"][1]) < e["label"][2] * 2.0 + rb + 1.0
+                                  for q, rb, *_ in naven):
+                e["label"] = None
     if not naven:
         return
     d = maten(opties, diepte)[0]
     eerste = leeg[0]
     eerste["naven"] = naven
-    eerste["pennen"] = [(float(q[ua]), float(q[va]), d) for q, _rb, _lb in naven]
+    eerste["pennen"] = [(float(q[ua]), float(q[va]), d) for q, *_ in naven]
     eerste["d_pen"] = len(naven) == 1
     eerste["melding"] = vt("{}: thin wall: {} pins in inner bosses", naam,
                            len(naven))
@@ -216,13 +261,54 @@ def is_info(regel):
 
 
 def naven_uit(gaten):
-    """Bosses from the planned holes (one per hole pair, from the + side): [(p, as, rb, lb)]."""
+    """Bosses from the planned holes (one per hole pair, from the + side): [(p, as, rb, lb, foot)]."""
     uit = []
     for lijst in gaten.values():
         for g in lijst:
             if g.get("naaf") and g.get("teken") == 1:
-                uit.append((g["p"], g["as"], g["naaf"][0], g["naaf"][1]))
+                uit.append((g["p"], g["as"], *g["naaf"]))
     return uit
+
+
+def boss_bmesh(bm, p, as_, rb, lb, voet, u, helft=0):
+    """Adds one boss to bm: a cylinder like the holes (vormen.gat_bmesh), or with a foot the hull around that cylinder
+    and the same circles moved to the wall. helft: only the - (-1) or the + (1) half of its length."""
+    import bmesh
+    import bpy
+    from . import vormen
+    if voet is None:
+        midden = [x + helft * lb / 2.0 * (a == as_) for a, x in enumerate(p)]
+        vormen.gat_bmesh(bm, midden, as_, rb, lb / 2.0 if helft else lb, u)
+        return
+    ua, va = (as_ + 1) % 3, (as_ + 2) % 3
+    tijdelijk = bmesh.new()
+    for z in ((-lb, lb) if not helft else sorted((0.0, helft * lb))):
+        f = (z / lb + 1.0) / 2.0
+        for deel in (0.0, 1.0):
+            schuif = [deel * (a + (b - a) * f) for a, b in zip(*voet)]
+            if deel and max(abs(x) for x in schuif) < 0.01:
+                continue
+            for k in range(vormen.SEGMENTEN):
+                hoek = 2 * math.pi * (k + 0.5) / vormen.SEGMENTEN
+                c = [x + s for x, s in zip(p, schuif)]
+                c[as_] += z
+                c[ua] += math.cos(hoek) * rb / math.cos(math.pi / vormen.SEGMENTEN)
+                c[va] += math.sin(hoek) * rb / math.cos(math.pi / vormen.SEGMENTEN)
+                tijdelijk.verts.new([x * u for x in c])
+    uit = bmesh.ops.convex_hull(tijdelijk, input=list(tijdelijk.verts))
+    binnenin = {v for v in uit["geom_interior"] + uit["geom_unused"] if isinstance(v, bmesh.types.BMVert)}
+    bmesh.ops.delete(tijdelijk, geom=[v for v in binnenin if not v.link_faces], context="VERTS")
+    bmesh.ops.recalc_face_normals(tijdelijk, faces=list(tijdelijk.faces))
+    me = bpy.data.meshes.new("sj_tmp")
+    tijdelijk.to_mesh(me)
+    tijdelijk.free()
+    bm.from_mesh(me)
+    bpy.data.meshes.remove(me)
+
+
+def voet_van(g):
+    """The foot of the boss of this hole, or None."""
+    return g["naaf"][2] if len(g["naaf"]) > 2 else None
 
 
 def met_naven(ob, naven, u, hulp, solver, kader=None):
@@ -231,12 +317,11 @@ def met_naven(ob, naven, u, hulp, solver, kader=None):
     a free cut, when the bosses were planned in the frame of that cut."""
     import bmesh
     import bpy
-    from . import vormen
     from .gesloten import foute_randen
     from .splitsen import bak, verschil
     bm = bmesh.new()
-    for p, as_, rb, lb in naven:
-        vormen.gat_bmesh(bm, p, as_, rb, lb, u)
+    for p, as_, rb, lb, *voet in naven:
+        boss_bmesh(bm, p, as_, rb, lb, voet[0] if voet else None, u)
     me = bpy.data.meshes.new("sj_naven")
     bm.to_mesh(me)
     bm.free()
@@ -257,16 +342,13 @@ def plak_erbij(ruw, delen, gaten, u, hulp, solver):
     each boss, up to the cut plane, to the raw part. Returns the number of bad edges (0: all good)."""
     import bmesh
     import bpy
-    from . import vormen
     from .gesloten import foute_randen
     from .splitsen import verschil, weg
     for sleutel in delen:
         bm = bmesh.new()
         for g in gaten.get(sleutel, ()):
             if g.get("naaf"):
-                rb, lb = g["naaf"]
-                p = [x - g["teken"] * lb / 2.0 * (a == g["as"]) for a, x in enumerate(g["p"])]
-                vormen.gat_bmesh(bm, p, g["as"], rb, lb / 2.0, u)
+                boss_bmesh(bm, g["p"], g["as"], g["naaf"][0], g["naaf"][1], voet_van(g), u, helft=-g["teken"])
         if not bm.verts:
             bm.free()
             continue

@@ -322,6 +322,17 @@ def alles(uitmap=None):
         goed = {"los": 0.0, "kruimels": 0}
         stap("proefsnede: een onderarm op lijm mag, een groot stuk of een kruimel niet", not ps.slechter({"los": 0.04, "kruimels": 0}, goed)
              and ps.slechter({"los": 0.08, "kruimels": 0}, goed) and ps.slechter({"los": 0.0, "kruimels": 1}, goed))
+        # and Split listens to it: when no trial cut is good enough, the cut through the head stays
+        echt, ps.slechter = ps.slechter, lambda a, b: True
+        try:
+            nieuw("Doll", ((110, 0, 0), (190, 60, 200)), ((135, 15, 190), (165, 45, 215)), ((120, 0, 210), (180, 60, 270)),
+                  ((0, 10, 150), (115, 50, 190)), ((185, 10, 150), (300, 50, 190)))
+            bpy.ops.split_joints.split_to_fit()
+            sn = snijvlakken()
+            stap("pop: valt elke proefsnede tegen, dan blijft het oude plan",
+                 any(a == 0 and 118.0 < x < 182.0 or a == 2 and x > 216.0 for a, x in sn), str(sn))
+        finally:
+            ps.slechter = echt
 
         for schone in (True, False):
             s, ob = nieuw("Barbell", *HALTER, schone=schone)
