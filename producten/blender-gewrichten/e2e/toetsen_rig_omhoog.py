@@ -191,6 +191,7 @@ def main():
     check(bool(delen) and all(ges.is_gesloten(o)[0] for o in delen), f"alle {len(delen)} delen gesloten")
     log(f"aantal gewrichten {len(per)} van {len(lijst)}")
     namen_kogels()
+    grens_een_kant()
     log(f"KLAAR {len(FOUT)} FOUT")
 
 
@@ -227,6 +228,28 @@ def namen_kogels():
     raak = rig.deel_met(bpy.context, delen, Vector((0, 0, B + 30)))
     check(raak is not None and raak.name == "avatar body", f"nek-figuur: romp heet 'avatar body' ({getattr(raak, 'name', None)})")
     check(kogels >= (2 if bpy.app.version < (4, 5, 0) else 3), f"nek-figuur: {kogels} kogels bij nek en schouders geplaatst")
+
+
+def grens_een_kant():
+    """28 dec (keuring Pro 1.2.33, M1): Limit Rotation op alleen het linker scheenbot. De rechterknie krijgt dezelfde
+    grens gespiegeld en moet ook naar achteren buigen; hij boog opzij toen alleen het rechterbot werd rechtgezet."""
+    _mesh, arm = figuur()
+    c = arm.pose.bones["shin.L"].constraints.new("LIMIT_ROTATION")
+    c.use_limit_x, c.min_x, c.max_x, c.owner_space = True, 0.0, math.radians(120), "LOCAL"
+    bpy.context.view_layer.update()
+    try:
+        bpy.ops.click_joints.figuur_uit_rig()
+    except RuntimeError as e:
+        log(f"grens links: fout {e}")
+    gezien = 0
+    for k in ("Left", "Right"):
+        d = next((o for o in bpy.context.scene.objects if o.get("cj_naam") == f"{k} knee" and "cj_buigkant" in o
+                  and o.visible_get()), None)
+        if d is not None:
+            gezien += 1
+            buig = Vector(d["cj_buigkant"]).normalized()
+            check(buig.y < -0.9, f"grens links: {k} knee buigt naar achteren ({tuple(round(x, 3) for x in buig)})")
+    check(gezien == 2 or bpy.app.version < (4, 5, 0), f"grens links: beide knieën geplaatst ({gezien})")
 
 
 main()
