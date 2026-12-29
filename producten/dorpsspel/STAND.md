@@ -11,6 +11,13 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## Versie 23: de handen bij het luik duidelijker (29 december)
+Bestand: blame-the-slime-dag-1-tot-5-v23.html (zelfde build). Een echte speler snapte sommige handen niet helemaal; welke weten we niet. In `src/50-luik.js` en `39-werkdagen9c-en.js`, alleen het vrije dorp:
+- Wat het lampje laat zien staat nu ook in woorden onder de hand (`ziet`), en de geur blijft daarnaast staan. Op het bord staat wat er in de zak zit (`inhoud`).
+- Twee geuren veranderd: Ted rook net als Sal naar zeep, nu naar koffie. Kate ruikt naar kippen, want het meel zie je al.
+- Bun praat al in zijn slaap vanaf de tweede poging. Eerst was dat pas vanaf de derde.
+- Bekeken op beeld per hand, en getest met `dag4.js avond`, `ronde20.js` en `open5.js dag`. Geen AI-speler, en geen mens speelde deze versie.
+
 ## Versie 22: wat je overdag hoort heb je 's avonds nodig (29 december)
 Bestand: blame-the-slime-dag-1-tot-5-v22.html (zelfde build als v21). Aanleiding: een echte speler merkte dat je dag 5 oplost zonder met iemand te praten, en dat de hint bleef zeggen dat je iemand iets vergat te vragen. Dag 4 had hetzelfde.
 - Dag 5: zonder Hank te vertellen wat je telde ga je 's nachts zijn pakhuis niet in. Halverwege het volgen gaat de lamp uit, en dan heb je een reden nodig om te weten wie het is (`V.wieisdat5` in `94-dag-5.js`). Dag 4: zonder tijd en twee papieren zakken sluipt Gloop niet bij Bun naar binnen (`92-dag-4.js`).

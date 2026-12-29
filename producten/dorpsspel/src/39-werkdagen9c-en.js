@@ -97,7 +97,10 @@ D.LUIK_EN = {
     groot: ['sjaan', 'For the soup. Sure.', 'Wet hand. Soap. The big white loaf.'],
     kaal: ['kaat', 'Must not taste like a bakery.', 'Flour, and dirt. The four plain ones.'],
     korst: [null, 'Yesterday\'s. For the duck.', ''] },
-  ruik: { sjaan: 'Soap.', kaat: 'Flour. Dirt.', mina: 'Currants.', teun: 'Soap.', prul: 'Mothballs.', truus: 'Smoke.' },
+  // wat erin zit staat boven het krijt, en wat het lampje laat zien staat onder de hand. Nooit een naam: van wie hij is bedenk je zelf
+  inhoud: { mokka: 'Mocha buns.', oud: 'Old bread.', krent: 'Currants.', taart: 'A little cake.', groot: 'A big white loaf.', kaal: 'Four plain loaves.', korst: 'Crusts.' },
+  ziet: { sjaan: 'Bubbles, up to the wrist.', kaat: 'Dirt, under all that flour.', mina: 'That glove is much too big.', teun: 'One finger is too short.', prul: 'Ink on the glove.', truus: 'A scar on the thumb.' },
+  ruik: { sjaan: 'Soap.', kaat: 'Chickens.', mina: 'Currants.', teun: 'Coffee.', prul: 'Mothballs.', truus: 'Smoke.' },
   zegt: { sjaan: 'It\'s for the soup.', kaat: 'Four, please. Are there four?', mina: '', teun: 'I\'m not asleep.', prul: 'The usual. We were never here.', truus: '' },
   keus: {
     sjaan: [['That\'s a lot of soup.', 'Is that a question?'], ['(Say nothing.)', 'See? It\'s not that hard.']],
