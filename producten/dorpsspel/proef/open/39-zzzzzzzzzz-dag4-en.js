@@ -45,6 +45,7 @@ D.DAG4_EN = {
     raam: 'There\'s still a light on in the bakery.', deur: 'I could slip under the bakery door.', klok: 'That alarm clock would wake him up. It has to go in my belly.', muts: `They only come for ${BO}. His hat and mitts are on the hook.`, gat: 'It\'s almost four. I should open the hatch.', hang: 'His hat and mitts go back on the hook.', zet: 'His alarm clock goes back where it was.', eruit: 'It\'s almost morning. I should go.', binnenuit: 'I should go back outside.' },
   praat: { bol: ['I put salt in the cookies yesterday.', 'Mind the flour. It gets everywhere.'] }, // als er niets nieuws meer is
   nogl: 'There\'s still a light on in the bakery. I\'d like to know why first.', // bij het bed, als je er nog niet was
+  noglweet: `There's still a light on in the bakery. Maybe I can let ${BO} sleep for once.`, // hetzelfde, maar Bun vertelde het je al
   avond: 'There\'s still a light on in the bakery.', om: `As long as all they see is a mitt, I'm ${BO}.`, hand: 'You wrote down what that hand said.',
   slot: { klaar: `You know why ${BO} can't stay awake.`, open: `You still don't know why ${BO} is so tired.` }
 };
