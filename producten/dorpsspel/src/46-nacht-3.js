@@ -85,7 +85,7 @@ D.sprong = D.sprong || {};
       if (W.los > 3 && a > 24 && D.loop(m, ik.x, ik.y - 2, 52, dt)) m.route = null; else if (W.los <= 3 || a <= 24) { m.route = null; kijk(m, rx, ry * .6); } if (W.los > 3.4 && a <= 24 || W.los > 8 && a < 57) weerhand(); return; }
     // de vraag: ze gaat langzamer lopen en wacht af
     if (h.vraag) { h.vraag += dt; if (h.vraag > 8) antwoord(1); } if (W.na && (W.na[0] -= dt) <= 0) { zeg(W.na[1], 4.2); W.na = null; }
-    let v = VAART * (h.vraag ? .55 : 1) * (.92 + .08 * Math.sin(W.t * 5.2)) * Math.min(1, W.t * 1.5); if (voor < -16) v *= .72; if (a > 34) v *= .55; if (a > 46) v *= .5; let over = v * dt;
+    let v = VAART * (D.vraag23 ? 1.3 : 1) * (h.vraag ? .55 : 1) * (.92 + .08 * Math.sin(W.t * 5.2)) * Math.min(1, W.t * 1.5); if (voor < -16) v *= .72; if (a > 34) v *= .55; if (a > 46) v *= .5; let over = v * dt;
     while (over > 0 && W.r.length) { const [X, Y] = W.r[0], dx = X - m.x, dy = Y - m.y, l = Math.hypot(dx, dy); if (l <= over) { m.x = X; m.y = Y; over -= l; W.r.shift(); continue; } m.x += dx / l * over; m.y += dy / l * over; const u = Math.min(1, dt * 6); W.hx += (dx / l - W.hx) * u; W.hy += (dy / l - W.hy) * u; over = 0; }
     m.loopt = true; m.f += dt * v / 5; kijk(m, W.hx * 1.2, W.hy); const n = !W.r.length ? W.naar : Math.min(W.naar, Math.floor(W.van + (W.naar - W.van) * (1 - lang(W.r, m.x, m.y) / W.tot) + 1e-6)); if (n > h.n) { h.n = n; W.tel = 1; } W.tel = Math.max(0, (W.tel || 0) - dt * 1.3);
     const z = ZINNEN[h.zin || 0]; if (z && h.n >= z[0] && !W.na && !h.vraag) { h.zin = (h.zin || 0) + 1; zeg(z[1][1], z[1] === VRAAG ? 7 : 5.2); if (z[1] === VRAAG) h.vraag = .01; }

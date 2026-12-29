@@ -51,7 +51,7 @@ D.GESPREK.vrij6 = {
 
   // ---- DE AVOND. MOET, dag 7 rekent ermee. Begint bij het aankloppen. Bij de voorlaatste zin draait ze de kaars vast: onderaan een blauwe streep. Alleen laten zien, niemand noemt de kleur
   drempel: [['sjaan', 'You can come as far as the doorstep, okay? Careful, the soup\'s hot.'], ['gloop', 'Do you light a new candle every night?'], ['sjaan', 'At nine. By one, it\'s burned all the way down. How else would I get them to go home?'],
-    ['gloop', 'Did you light one the night of the party, too?'], ['sjaan', 'Sure. You\'d already left by then. I thought, is he going to bed already?'], ['gloop', 'There was a light by the cave. A candle. It was still long.'], ['sjaan', 'By the cave? Who puts a candle there? How much cider did you have, hon?'],
+    ['gloop', 'Did you light one the night of the party, too?'], ['sjaan', 'Sure. You\'d already left by then. I thought, is Gloop going to bed already?'], ['gloop', 'There was a light by the cave. A candle. It was still long.'], ['sjaan', 'By the cave? Who puts a candle there? How much cider did you have, hon?'],
     ['gloop', 'What\'s that stripe for?'], ['sjaan', 'So I know it\'s mine. I don\'t sell them. Do you know what wax costs?']],
   wegwezen: [['sjaan', 'Finish your soup, hon, and then off you go. There\'s nothing here tonight.'], ['gloop', 'What kind of nothing?'], ['sjaan', 'The kind that starts at nine. You understand?']],
   psst: 'Psst. Over here.', // Mina, als je het niet uitzocht

@@ -18,6 +18,7 @@ Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef
 - Dag 6 is omgebouwd naar de vorm van dag 2 tot en met 5 (`proef/open/96-dag-6.js`, zinnen in `39-zzzzzzzzzzzzz-dag6-en.js`): een vraag per gesprek, hints die passen bij wat je nu kunt doen, briefjes die vanzelf in het boekje komen. Wie overdag niets nakijkt, komt 's nachts niet verder en mag terug naar de middag.
 - Bouwen: `python3 build.py uit.html proef hoed vrijer open dag2 dag3 dag4 dag5 dag6`. Test: `node test/open6.js uit.html [dag mensen stil bed nogl]`.
 - Terugdraaien van de reden: `95-reden.js` en `39-zzzzzzzzzzzz-reden-en.js` weghalen. Zonder `dag6` in de bouwregel stopt het spel na dag 5.
+- Twee AI-spelers. De eerste gaf het achtervolgen op dag 5 op (daarna milder gemaakt, niet opnieuw door een AI gespeeld). De tweede kwam op dag 6 tot de wandeling 's nachts (daarna 30 procent sneller gemaakt). Het eind van dag 6 is alleen met `test/open6.js` gespeeld.
 - De nieuwe zinnen van dag 6 zijn nog niet door de schrijver nagelezen.
 
 ## Versie 23: de handen bij het luik duidelijker (29 december)
