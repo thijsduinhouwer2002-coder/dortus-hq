@@ -12,7 +12,7 @@ Write each line from the user's side, at most 5 lines per version.
 - Make watertight keeps more of figures built from separate or flipped pieces.
 - Export: parts with the same name no longer overwrite each other (STL and 3MF).
 - Convert to mm is no longer thrown off by a single stray point.
-- Works in the Blender 5.0 package from Ubuntu, where joints were not cut before.
+- Heavy models: Place joint no longer runs Blender out of memory on a dense mesh. Also works in the Blender 5.0 package from Ubuntu.
 
 ## 0.1.15 (29 Dec 2026)
 

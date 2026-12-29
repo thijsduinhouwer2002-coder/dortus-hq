@@ -131,17 +131,19 @@ for n in namen:
 # Opnieuw 26 dec (Pro 1.2.31, koperscontrole): los_stuk.py (nieuw), drie_mf.py, een_lid.py, exporteer.py, gesloten.py, gewricht.py,
 # paneel.py en schaal.py. Keuring keuring/1.2.31/: eerst nee (drie punten), nakeuring en slotkeuring akkoord ja. Dit gaat
 # over de kern in de Pro-zip; de gratis uitgave 0.1.16 vraagt een eigen keuring. Uitgave pas na besluit van de hoofdchat.
+# Opnieuw 29 dec (Pro 1.2.34, geheugen vol op zware modellen): zwaar.py (nieuw), een_lid.py en gewricht.py. Keuring
+# keuring/1.2.34/. Dit gaat over de kern in de Pro-zip en over gratis 0.1.16 (nog niet uitgebracht).
 GEKEURD = {
     "__init__.py": "2948cf491efbd565f52a490a56de2a270e3fc01497c62c695885cc3e6151d699",
     "beweeg.py": "f7d9f2f26d2e780984b3b94e4e21ec983557f79e6d54f6f406b1ff83517219c6",
     "blender_manifest.toml": "14c70cedb2322afd828b2ed9e2e2142a9c4ad37cb55e71e3a4f0632bb30d904b",
     "cursor_lid.py": "9c5586fab2b0a0753eaec33d5b9903904ad6c584ae1f2794b6df756dcf0f25cd",
     "drie_mf.py": "c4c908cd4a1a7ad62f22b9beff0ef7f56f28886139f53712604ad2926e2bef37",
-    "een_lid.py": "4f0494d4e45612f693f6fa1ff10197d637d781f3ee5065aaad29194fe13e08a4",
+    "een_lid.py": "a003d22602b737296418ddc32ece718d00c74874644c9b488000a57be0f32139",
     "eigenschappen.py": "21f4025730aa40ce5037e892961bab76f0784716661625674541e049c3bdb89b",
     "exporteer.py": "67dc2b7fa873ebbd2a1eadd39b43bd1d8bc91b78e2f959a018a287d832d525dc",
     "gesloten.py": "8d2120b2756798e3bfcafdaa62f1a8b0a03965748bc66ca190fd27eb80cd9836",
-    "gewricht.py": "75f74db7f637dafd13ba4feacd215ded144c14d8aa4c900ae14695e3d3130bde",
+    "gewricht.py": "594591cf5073f53e6f39b393246b420e1f646ab627b5e25fcc566479ebcbec17",
     "gradenboog.py": "159a503b3621da1073c8c29ee026454c9146a9b46a90d0028fec97096612e251",
     "kleur.py": "9f98ca165bfbe06d5c5737185bd4eee973accb8818563dbec0c794c2e5c9e1c4",
     "los_stuk.py": "8499f8062a4b8fc639fba844eedc5db2bf5369010ff5f5509c7f45ea5b2411d0",
@@ -154,6 +156,7 @@ GEKEURD = {
     "voorbeeld.py": "556d56a5b799312d727b53a416968e7a13126592b694e8b0dff2e2e5af88d12e",
     "vormen.py": "03575cd00fad6b14044a87d132fca53e4c34b045afc9cc77ba993030bb1b8af6",
     "waaier.py": "a08c0456fdfe5077f866a3652fb4d0608f6db9c3565963d41c10917d9a380c77",
+    "zwaar.py": "3ea38beecad243629ad7f276058b805edba15f3607239d0225d7531c2121234e",
 }
 anders = sorted(set(namen) ^ set(GEKEURD))
 anders += [n for n in namen if n in GEKEURD and hashlib.sha256(zg.read(n)).hexdigest() != GEKEURD[n]]

@@ -14,7 +14,7 @@ from bpy.props import BoolProperty, FloatVectorProperty
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-from . import beweeg, cursor_lid, een_lid, kleur as kleuren, los_stuk, passing, schaal, uit_elkaar, vormen
+from . import beweeg, cursor_lid, een_lid, kleur as kleuren, los_stuk, passing, schaal, uit_elkaar, vormen, zwaar
 from .eigenschappen import eenheid_per_mm, zet_auto_diameter
 from .gesloten import gespiegeld, is_gesloten, noot_in_elkaar, open_tekst
 
@@ -163,6 +163,7 @@ def boolean(doel, gereedschap, actie, solver):
 
 
 def bak(ob, naam, collectie):
+    zwaar.bewaak(ob)  # liever niet snijden dan een Blender die door een vol geheugen stopt
     dg = bpy.context.evaluated_depsgraph_get()
     me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
     me.name = naam
@@ -298,7 +299,8 @@ def snij_kogel(hulp, werk, frame, maat, solver, groot):
 
 def snij_heel(hulp, werk, frame, maat, soort, solver, u):
     """Snijdt en kijkt of er niets van het figuur verdwenen is. Zo ja: opnieuw met Exact, en als dat ook misgaat met
-    Self Intersection aan (veel trager, daarom niet altijd: vis in 4.2.0 van 1 tot 4 s naar 12 tot 20 s, GEZIEN). Geeft (deel A, deel B, solver, mm2 kwijt)."""
+    Self Intersection aan (veel trager, daarom niet altijd: vis in 4.2.0 van 1 tot 4 s naar 12 tot 20 s, GEZIEN). Geeft (deel A, deel B, solver, mm2 kwijt).
+    Een poging die niet in het geheugen past, slaan we over. Was dat de enige uitweg, dan TeZwaar."""
     global EXACT_ZELF
     pogingen = [(solver, EXACT_ZELF)]
     if solver != "EXACT":
@@ -306,7 +308,7 @@ def snij_heel(hulp, werk, frame, maat, soort, solver, u):
     if not EXACT_ZELF:
         pogingen.append(("EXACT", True))
     voor, stand_zelf = {o.name for o in hulp.objects}, EXACT_ZELF
-    beste = None
+    beste, te_zwaar = None, None
     try:
         for methode, zelf in pogingen:
             for ob in [o for o in hulp.objects if o.name not in voor and (beste is None or o not in beste[:2])]:
@@ -317,7 +319,11 @@ def snij_heel(hulp, werk, frame, maat, soort, solver, u):
             if beste is not None and een_lid.STAND.get("h") is not None:
                 een_lid.STAND["solver"], een_lid.STAND["bronnen"] = methode, {}
             EXACT_ZELF = zelf
-            deel_a, deel_b = snij(hulp, werk, frame, maat, soort, methode)
+            try:
+                deel_a, deel_b = snij(hulp, werk, frame, maat, soort, methode)
+            except zwaar.TeZwaar as e:
+                te_zwaar = e
+                continue
             if len(deel_a.data.vertices) == len(deel_b.data.vertices) == len(werk.data.vertices):
                 return deel_a, deel_b, methode, 0.0  # niets gesneden: daar heeft _plaats een eigen melding voor
             weg = los_stuk.kwijt(hulp, werk, deel_a, deel_b, u)
@@ -326,6 +332,8 @@ def snij_heel(hulp, werk, frame, maat, soort, solver, u):
                 beste = (deel_a, deel_b, methode, weg)
             if weg <= los_stuk.KWIJT_MM2:
                 break
+        if te_zwaar is not None and (beste is None or beste[3] > los_stuk.KWIJT_MM2):
+            raise te_zwaar
         return beste
     finally:
         EXACT_ZELF = stand_zelf
@@ -561,6 +569,10 @@ class CLICK_JOINTS_OT_plaats(bpy.types.Operator):
                 return {"CANCELLED"}
         try:
             deel_a, deel_b, gegevens["cj_solver"], weg = snij_heel(hulp, werk, frame, maat, inst.soort, solver, u)
+        except zwaar.TeZwaar as e:
+            ruim_op(hulp)
+            weiger(self, bron, str(e))
+            return {"CANCELLED"}
         finally:
             een_lid.reset()
         stap(3)
