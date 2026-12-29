@@ -1,0 +1,27 @@
+# gemaakt: 2026-12-29T10:24:29Z
+# workflow: Click Joints op Mac en Windows (.github/workflows/click-joints-mac-windows.yml)
+# run: 52498889680 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/52498889680
+# commit: 724ccbdf tak claude/project-thread-dzuves gestart door push
+# mislukte stappen: proef (windows-latest, vroid): VRoid-voorbeeld door Figure from rig
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== proef (windows-latest, vroid) / VRoid-voorbeeld door Figure from rig (laatste 18 van 18 regels) =====
+##[group]Run mkdir -p "$W/hier/vroidproef/uit" "$W/hier/cgt"
+mkdir -p "$W/hier/vroidproef/uit" "$W/hier/cgt"
+curl -fsSL --retry 3 -o d.zip https://opengameart.org/sites/default/files/avatarsample_d_0.zip
+mkdir -p d && unzip -o -q d.zip -d d
+cp d/AvatarSample_D.vrm "$W/hier/vroidproef/avatar_d.glb"
+cp zips/click_joints_betaald.zip "$W/hier/cgt/click_joints_pro-1.2.12.zip"
+sed -e "s#/home/claude/#$W/hier/#g" producten/blender-gewrichten/proeven/vroid/proef_vroid.py > proef.py
+CJ_BOTTEN=TEMPERANCE CJ_HOOGTE=300 CJ_NAAM=avatar_d_300 PYTHONIOENCODING=utf-8 "$BLENDER" -b --factory-startup --python proef.py > log.txt 2>&1 || echo "exit $?" >> log.txt
+grep -E '\[cj-vroid\]|Traceback|Error|^exit' log.txt | cut -c1-300 | tail -30 | tee kort.txt
+tail -9 kort.txt | sed "s/^/::notice title=$RUNNER_OS vroid::/"
+shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+env:
+  BL: 5.3.0
+  W: D:/a/dortus-hq/dortus-hq
+  BLENDER: D:/a/dortus-hq/dortus-hq/blender-5.3.0-windows-x64/blender.exe
+##[endgroup]
+D:\a\_temp\9cd84a59-0fd6-495d-a7fd-3a7a6445d801.sh: line 3: unzip: command not found
+##[error]Process completed with exit code 127.
