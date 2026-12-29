@@ -75,7 +75,7 @@ jobs:
         run: |
           mkdir -p "$W/hier/vroidproef/uit" "$W/hier/cgt"
           curl -fsSL --retry 3 -o d.zip https://opengameart.org/sites/default/files/avatarsample_d_0.zip
-          mkdir -p d && unzip -o -q d.zip -d d
+          mkdir -p d; python3 -m zipfile -e d.zip d || python -m zipfile -e d.zip d
           cp d/AvatarSample_D.vrm "$W/hier/vroidproef/avatar_d.glb"
           cp zips/click_joints_betaald.zip "$W/hier/cgt/click_joints_pro-1.2.12.zip"
           sed -e "s#/home/claude/#$W/hier/#g" producten/blender-gewrichten/proeven/vroid/proef_vroid.py > proef.py
