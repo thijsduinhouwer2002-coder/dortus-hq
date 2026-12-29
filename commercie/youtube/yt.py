@@ -37,6 +37,20 @@ def vraag(opdracht, bestanden=None, wacht=600):
     """Zet de opdracht in een losse commit op een eigen tak. Die start de workflow en ruimt de tak op, main blijft schoon."""
     nr = time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]
     git("fetch", "-q", "origin", "main")
+    with tempfile.TemporaryDirectory() as geheim:
+        sleutel, cert = os.path.join(geheim, "k.pem"), os.path.join(geheim, "c.pem")
+        subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2", "-subj", "/CN=yt",
+                        "-keyout", sleutel, "-out", cert], check=True, capture_output=True)
+        with open(cert) as f:
+            opdracht = {**opdracht, "certificaat": f.read()}
+        verstuur(nr, opdracht, bestanden)
+        a = wacht_op(nr, wacht)
+        r = subprocess.run(["openssl", "cms", "-decrypt", "-inform", "PEM", "-inkey", sleutel, "-recip", cert],
+                           input=a["versleuteld"].encode(), check=True, capture_output=True)
+        return json.loads(r.stdout)
+
+
+def verstuur(nr, opdracht, bestanden):
     with tempfile.TemporaryDirectory() as d:
         env = {"GIT_INDEX_FILE": os.path.join(d, "index")}
         git("read-tree", BASIS, env=env)
@@ -47,6 +61,9 @@ def vraag(opdracht, bestanden=None, wacht=600):
         boom = git("write-tree", env=env)
     commit = git("commit-tree", boom, "-p", BASIS, "-m", f"YouTube-opdracht {opdracht['soort']} {nr}")
     git("push", "-q", "origin", f"{commit}:refs/heads/claude/youtube-opdracht-{nr}")
+
+
+def wacht_op(nr, wacht):
     eind = time.time() + wacht
     while time.time() < eind:
         time.sleep(float(os.environ.get("YT_PAUZE", "10")))
@@ -97,16 +114,7 @@ def stuur(adres, pad):
 def upload(pad, gegevens):
     with open(gegevens) as f:
         o = json.load(f)
-    with tempfile.TemporaryDirectory() as d:
-        sleutel, cert = os.path.join(d, "k.pem"), os.path.join(d, "c.pem")
-        subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2", "-subj", "/CN=yt",
-                        "-keyout", sleutel, "-out", cert], check=True, capture_output=True)
-        with open(cert) as f:
-            o.update(soort="upload", grootte=os.path.getsize(pad), certificaat=f.read())
-        a = vraag(o)
-        adres = subprocess.run(["openssl", "cms", "-decrypt", "-inform", "PEM", "-inkey", sleutel, "-recip", cert],
-                               input=a["uploadadres_versleuteld"].encode(), check=True, capture_output=True
-                               ).stdout.decode().strip()
+    adres = vraag({**o, "soort": "upload", "grootte": os.path.getsize(pad)})["uploadadres"]
     v = stuur(adres, pad)
     return {"video": v["id"], "stand": v["status"]["privacyStatus"], "gepland": v["status"].get("publishAt"),
             "adres": "https://youtu.be/" + v["id"]}

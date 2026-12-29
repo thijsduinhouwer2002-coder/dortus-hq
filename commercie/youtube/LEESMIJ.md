@@ -20,7 +20,7 @@ python3 commercie/youtube/yt.py beschrijvingen                     # tekst en we
 - `stand`: `prive`, `gepland` (met `tijd`) of `openbaar`. Verplicht, zodat niets per ongeluk online gaat.
 - `computerstem_of_bewerkt`: het vinkje Altered content. Verplicht: `true` bij een computerstem.
 - Een titel die al bij de laatste 50 video's staat, wordt geweigerd. `"zelfde_titel_mag": true` zet dat uit.
-- De titel en tekst staan even in een openbare opdracht, de video zelf niet. `cijfers` komt in de openbare tak `youtube-antwoorden`.
+- De titel en tekst staan even in een openbare opdracht, de video zelf niet. Antwoorden staan versleuteld in de openbare tak `youtube-antwoorden`: alleen de chat die vroeg, kan ze lezen.
 - Zegt hij MISLUKT na het sturen van de video? Kijk eerst in YouTube Studio, anders staat hij er dubbel op.
 - Tijd of titel achteraf wijzigen, of verwijderen, kan niet via de koppeling (bewust weinig rechten). Dat gaat in YouTube Studio.
 

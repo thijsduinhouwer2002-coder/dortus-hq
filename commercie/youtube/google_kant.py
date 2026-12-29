@@ -2,7 +2,8 @@
 """Draait alleen in GitHub Actions (.github/workflows/youtube.yml). Praat met Google met de sleutels uit de secrets.
 
 Leest een opdracht (json) en schrijft een antwoord (json). Het antwoord komt in een openbare tak: er staat dus nooit
-een sleutel in. Het uploadadres van Google is zelf ook geheim en gaat versleuteld mee, alleen de aanvrager kan het lezen.
+een sleutel in, en de inhoud is versleuteld: alleen de aanvrager kan hem lezen (uploadadres, titels van geplande video's,
+cijfers). Alleen de reden van een fout is leesbaar.
 """
 import json
 import os
@@ -130,7 +131,7 @@ def upload(token, o):
                       "X-Upload-Content-Length": str(o["grootte"]), "X-Upload-Content-Type": "video/mp4"}, "POST")
     if not kop.get("Location"):
         raise Stop("Google gaf geen uploadadres")
-    return {"uploadadres_versleuteld": versleutel(kop["Location"], o["certificaat"])}
+    return {"uploadadres": kop["Location"]}
 
 
 def video_status(token, o):
@@ -227,7 +228,7 @@ def main(opdracht, uit):
             a = cijfers(token, o)
         else:
             raise Stop("onbekende soort opdracht")
-        a["goed"] = True
+        a = {"goed": True, "versleuteld": versleutel(json.dumps(a, ensure_ascii=False), o["certificaat"])}
     except Stop as e:
         a = {"goed": False, "fout": str(e)}
     except Exception as e:  # noqa: BLE001  het antwoord is openbaar: alleen het soort fout noemen
