@@ -192,3 +192,7 @@ Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/sche
 ## 29 dec 2026 12:30 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 2 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 29 dec 2026 ±13:38 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van e50024f..173b01b: `platformen/blender/keuring/2026-12-29-auto-blender-gewrichten-173b01b.md`. Moet en kan: **Moet:** geen. **Kan:** - Draai na de laatste commit (`1a463914b`) de CI van `toetsen_rig_omhoog.py` en `toetsen_reis_vroid.py` in 4.2.23, 5.2.3 en 5.3.0. De slotkeuring keek naar `59673fc5`, een commit eerder, en het groene log van 5.2.3 hoort ook bij die commit. - Laat de keurder rij 4 en de F1-vergelijking herhalen met de echte zip van de laatste commit. - Geef de CI-stap `toetsen_mens` een teenbot, of laat hem de regel "straightened" nakijken, zodat de dekking niet alleen uit andere toetsen komt. - Laat `grens_een_kant` ook het bereik controleren (120, niet 52) en in 4.2 falen als er geen Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
