@@ -8,7 +8,7 @@ Referentie: referentie uit run 52397355036, commit d861262db4a1779fdb3a1c637a7a8
 | 10-winkel-paneel-x.png | gelijk | |
 | 13-pro-knie-schoon-x.png | gelijk | |
 | 13-pro-knie-x.png | gelijk | |
-| 13d-pro-knie-dicht-x.png | 98 px (0.005%), ruis | |
+| 13d-pro-knie-dicht-x.png | gelijk | |
 | 14-pro-knie-rood-x.png | gelijk | |
 | 14b-pro-knie-rood-los-x.png | gelijk | |
 | 15-figuur-paneel.png | gelijk | |
@@ -19,10 +19,10 @@ Referentie: referentie uit run 52397355036, commit d861262db4a1779fdb3a1c637a7a8
 | 16a-rig-boven-x.png | gelijk | |
 | 17-figuur-heel-paneel.png | gelijk | |
 | 17-figuur-heel-x.png | gelijk | |
-| 19-mens-paneel.png | 700 px (0.245%), x 170 tot 245, y 232 tot 281 | GROOT |
-| 19-mens-x.png | 4900 px (0.236%), x 803 tot 1873, y 312 tot 729 | GROOT |
+| 19-mens-paneel.png | 9966 px (3.490%), x 17 tot 252, y 249 tot 473 | GROOT |
+| 19-mens-x.png | 9966 px (0.481%), x 1645 tot 1880, y 329 tot 553 | GROOT |
 | 2-gewricht-x.png | gelijk | |
-| 20-testkaart.png | 1 px (0.000%), ruis | |
+| 20-testkaart.png | gelijk | |
 | 20d-testkaart-getal.png | gelijk | |
 | 20h-testkaart-scharnier.png | gelijk | |
 | 3-kijkrichting-x.png | gelijk | |
@@ -31,7 +31,7 @@ Referentie: referentie uit run 52397355036, commit d861262db4a1779fdb3a1c637a7a8
 | 30a-delen-voor-paneel.png | gelijk | |
 | 30a-delen-voor-x.png | gelijk | |
 | 4-material-preview-x.png | gelijk | |
-| 5-waaier-x.png | 37 px (0.002%), ruis | |
+| 5-waaier-x.png | 21 px (0.001%), ruis | |
 | 6-rood-x.png | gelijk | |
 | 7-plat-x.png | 130 px (0.006%), ruis | |
 | 8-winkel-x.png | 59 px (0.003%), ruis | |
