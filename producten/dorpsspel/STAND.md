@@ -11,6 +11,14 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## Versie 26: dag 8 erbij (29 december)
+
+- Dag 8 is omgebouwd naar de vorm van dag 2 tot en met 7 (`proef/open/98-dag-8.js`, zinnen in `39-zzzzzzzzzzzzzzz-dag8-en.js`). De dag zelf blijft in `src/59-v8-dag.js`, `56-*.js` en `57-wiek.js`.
+- Twee AI-spelers: de eerste liep vast bij de meelzak van Rita, de tweede speelde de avond en de nacht uit (begonnen in de middag). Daarna aangepast: de meelzak is leesbaar en vergevingsgezinder en je kunt eruit met Q, bijschriften op het zesluik lopen niet meer over elkaar, een cijfertoets vult de regel onder de muis. Die aanpassingen zijn alleen met vaste tests nagespeeld.
+- Ivo bleef voor de zakken staan als je eerder met hem praatte. Opgelost.
+- Bouwen: `python3 build.py uit.html proef hoed vrijer open dag2 dag3 dag4 dag5 dag6 dag7 dag8`. Test: `node test/open8.js uit.html [dag mensen stil inhaal]`.
+- De nieuwe zinnen zijn nog niet door de schrijver nagelezen.
+
 ## Versie 25: dag 7 erbij (29 december)
 
 - Dag 7 is omgebouwd naar de vorm van dag 2 tot en met 6 (`proef/open/97-dag-7.js`, zinnen in `39-zzzzzzzzzzzzzz-dag7-en.js`). De dag zelf blijft in `src/58-v7-*.js` en `57-*.js`.
