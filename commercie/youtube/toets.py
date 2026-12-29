@@ -181,6 +181,8 @@ def main():
     stop.set()
     alles = sh("git", "-C", ver, "log", "-p", "--all")
     zeker("geen geheim in de openbare repo", "GEHEIM" not in alles.replace((open(HIER + "/toets.py").read()), ""))
+    zeker("antwoorden zijn versleuteld", "averageView" not in sh("git", "-C", ver, "log", "-p", "youtube-antwoorden")
+          and '"titel"' not in sh("git", "-C", ver, "log", "-p", "youtube-antwoorden"))
     zeker("opdrachttakken opgeruimd", "claude/" not in sh("git", "-C", ver, "branch"))
 
 
