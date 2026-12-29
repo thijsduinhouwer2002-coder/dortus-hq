@@ -1,8 +1,10 @@
-STATUS: NIET LIVE. Wacht op groene e2e op main en op het moment dat Thijs kiest (besluit 29 dec: volgende Pro gebundeld eind januari).
+STATUS: KLAAR, NIET LIVE. e2e groen op main f43b6cb7 in 4.2.23, 5.2.3 en 5.3.0 (run 52591712332); Mac en Windows groen voor de rem (run 52591831135). Wacht op het moment dat Thijs kiest (kaart 29 dec: nu of eind januari).
 
 # Plakkaart Click Joints Pro 1.2.34 (geen crash meer op zware modellen, di 29 dec 2026)
 De bundel van eind januari is 1.2.35: `2027-01-click-joints-pro-1235-bundel.md`.
 Prijzen en andere teksten niet aanraken. Alleen Pro.
+
+Bouwen: `bash producten/blender-gewrichten/winkel/pro-zip-vast.sh bouw f43b6cb7aaa9109522a9030c638c2047fb075411 1.2.34 click_joints_pro-1.2.34.zip d7ccbfc3b178e7b11460fbe7f3f08697ca6254aaa8b20131b2a0fe40b669fe6e`. Blendkit: zelfde zip met `id = "click_joints_pro"`.
 
 ## Tekst
 Overal `1.2.33` wordt `1.2.34` in versieregels en bestandsnamen.
