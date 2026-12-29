@@ -1,6 +1,6 @@
 // Alleen in de gratis proef: het scherm na de laatste dag (dag 2, in versie D met dag 3 erbij dag 3). Drie vragen om aan te klikken, een voor een. De antwoorden blijven in deze browser (67-teller.js).
 (() => {
-  const M = D.motor, $ = id => document.getElementById(id), LAATST = D.sprong.v4 ? 4 : D.sprong.v3 ? 3 : 2, VRAGEN = [
+  const M = D.motor, $ = id => document.getElementById(id), LAATST = D.sprong.v5 ? 5 : D.sprong.v4 ? 4 : D.sprong.v3 ? 3 : 2, VRAGEN = [
     [`If day ${LAATST + 1} were right here, what would you do?`, ['Play it now', 'Maybe later', 'I\'m done']],
     ['Where did you get stuck?', LAATST > 2 ? ['I didn\'t', 'At the start', 'Finding clues', 'Catching somebody out', 'At night'] : ['I didn\'t', 'At the start', 'The fire at the forge', 'Finding clues', 'At night']],
     ['What did you like most?', ['The villagers', 'Solving it', 'Dressing up as somebody', 'Fixing things', 'Nothing really']]];

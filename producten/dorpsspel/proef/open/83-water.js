@@ -3,5 +3,5 @@
   if (!D.boekje) return;
   const M = D.motor, { S, ik, klank } = M;
   const weg = () => (S.w2?.water || 0) > 0 && !S.zwart && !S.zit ? { id: 'w2water', t: 'spit out the water', l: 'spit out the water', zwijg: 1, f: () => { S.w2.water = 0; ik.bol = .9; klank.plons?.(); klank.spuug?.(); } } : null;
-  for (const st of Object.keys(D.dagen).filter(n => /^v[234]/.test(n))) { const T = D.dagen[st]; if (!T || typeof T !== 'object') continue; const oud = T.spuug; T.spuug = (b, x) => oud?.call(T, b, x) || (S.vrij ? weg() : null); }
+  for (const st of Object.keys(D.dagen).filter(n => /^v[2-5]/.test(n))) { const T = D.dagen[st]; if (!T || typeof T !== 'object') continue; const oud = T.spuug; T.spuug = (b, x) => oud?.call(T, b, x) || (S.vrij ? weg() : null); }
 })();

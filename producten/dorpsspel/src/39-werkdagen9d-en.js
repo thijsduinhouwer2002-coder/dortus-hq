@@ -56,7 +56,7 @@ D.GESPREK.vrij5 = {
   raamslot: [['gloop', 'She fixed his list. And then she just went home.']],
 
   // ---- WAT JE ERMEE DOET. Nu, morgen of nooit
-  hankja: [['gloop', `There's no thief. You skip one when you count, and ${DO} fixes your list at night.`], ['hank', 'Every night?'], ['gloop', 'Every night.'], // hij is lang stil
+  hankja: [['gloop', `There's no thief. You skip one when you count, and ${DO} fixes your list at night.`], ['hank', 'Every night?'], ['gloop', 'Last night, anyway.'], // hij is lang stil
     ['hank', 'She always did count faster.'], ['hank', 'Then I\'d better not learn how.']],
   hankhalf: [['gloop', 'There\'s no thief. Nobody took anything.'], ['hank', 'Then who\'s in my warehouse at night?'], ['gloop', 'Somebody who can count.'], ['hank', 'Huh. Do you think they drink tea?']],
   hankfout: ['One. Two. Five. Nine.', 'Was that nine? Let\'s say nine.'], // ballonnen, elke avond na hankja, heel hard, met de deur open
@@ -107,7 +107,7 @@ D.BOEK.vrij5 = {
   weet: {
     pakhuis: { hank: `${HA}'s list says twelve crates. He counts eleven.`, tel: 'I counted the crates myself. Twelve.', vloer: 'All the crates are a little bit to the left.', brief: `Somebody changed ${HA}'s list from eleven to twelve.`,
       meel: 'Footprints by the door. Small, neat ones.', bel: 'They came in by the door, on the village side.', kist: 'Somebody straightened my crooked crate. Nothing was gone.',
-      opgelost: `${DO} goes there every night, and fixes ${HA}'s list.` },
+      opgelost: `${DO} was there last night, and fixed ${HA}'s list.` },
     potten: { boek: `Someone in gloves picked up forty jars from ${BO}, the night before the party.` } },
   hulp: { bol: `${BO} has flour for a trap. At the bakery.`, fenna: `${FE} has a bell for a trap. At the ferry.` }
 };
