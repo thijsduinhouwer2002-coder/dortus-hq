@@ -13,7 +13,7 @@ STATUS: NIET LIVE. De bundel van eind januari (besluit Thijs 29 dec 2026, `comme
 - **Is 1.2.34 eind januari nog niet uitgebracht**, dan gaat de crashfix met deze bundel mee. Neem dan de tekst van de plakkaart van 1.2.34 over.
 
 ## Stand van de tak (29 dec, 22:00 NL)
-Main met de crashfix zit erin, het nummer is overal 1.2.35. Beide geheugenremmen samen nagemeten (5.3.0, 300 mm): `terugval.py` maakt een zware snede lichter, `zwaar.py` stopt wat dan nog niet past. Dark Astronaut 9, AvatarSample_D 9, Draconic Sorceress 7 en HairSample_Male 6 gewrichten, gelijk aan de tak zonder crashfix. `toetsen_zwaar.py` 0 FOUT in 4.2.23, 5.2.3 en 5.3.0. De volledige e2e is run 52609755811.
+Main met de crashfix zit erin, het nummer is overal 1.2.35. Beide geheugenremmen samen nagemeten (5.3.0, 300 mm): `terugval.py` maakt een zware snede lichter, `zwaar.py` stopt wat dan nog niet past. Dark Astronaut 9, AvatarSample_D 9, Draconic Sorceress 7 en HairSample_Male 6 gewrichten, gelijk aan de tak zonder crashfix. `toetsen_zwaar.py` 0 FOUT in 4.2.23, 5.2.3 en 5.3.0. De volledige e2e is GROEN in 4.2.23, 5.2.3 en 5.3.0 (run 52609755811, commit 2d3eeaf9).
 
 Voor het uitbrengen nog een losse keuring: de laatste twee reparaties (alles terug na een fout, en "touches another part") zijn getest, niet meer apart gekeurd.
 
