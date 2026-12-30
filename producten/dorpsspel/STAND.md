@@ -11,6 +11,11 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## 30 december: versie 35, met dag 17
+- Dag 17 zit erin. Bestand: `blame-the-slime-dag-1-tot-17-v35.html`.
+- Een AI-speler speelde alleen de dag, niet de avond (duidelijk 4, leuk 6, nieuwsgierig 6). Daarna gerepareerd: de regel van de trap staat in beeld met de kleur erbij, het bankje bij de herberg werkt (alle dagen vanaf 16, avond begint daar), hints wisselen niet meer tussen twee mensen, het vraagteken boven Ivo staat uitgelegd. Na de reparaties is er niet opnieuw door een AI-speler gespeeld.
+- Getest met scripts: open17 (vijf proeven), de 21 proeven van alle dagen (kipvraag liep samen vast en was los goed), open15 en open16 dag, avondloop 16 en 17. Geluid niet gehoord.
+
 ## 30 december: versie 34, met dag 16
 Build "D v34": `python3 build.py uit.html proef hoed vrijer open dag2 ... dag16`. Test: `test/open16.js` (dag, leeg, lui). v33 blijft staan om op terug te vallen.
 Vorm: `proef/open/99g-dag-16.js`, zinnen in `39-zzzzzzzzzzzzzzzzzzzzzzz-dag16-en.js` (23 z's, dag 17 krijgt er 24).

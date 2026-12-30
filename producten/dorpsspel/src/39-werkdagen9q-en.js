@@ -12,7 +12,7 @@ D.GESPREK.vrij17 = {
   nabel: [['prul', `Well? Is it hanging nicely? We put it up ourselves. ${TR} said she was busy.`], ['gloop', 'It\'s crooked.'], ['prul', 'That is what she shouted from her door.'], ['gloop', 'Does it have to stay up long?'], ['prul', 'Two nights. We sleep very close by.']],
 
   // ---- DE TRAP. Tilda komt gewoon naast je staan, waar iedereen bij is
-  trap: [['truus', 'I\'m sick of going around. Six steps, eight stones. Come on.'], ['gloop', 'Everybody\'s looking at us.'], ['truus', 'Then they can see there are stones left.']],
+  trap: [['truus', 'I\'m sick of going around. Six steps, eight stones. Come on.'], ['gloop', 'Everybody\'s looking at us.'], ['truus', 'Then they can see who does the work.']],
   kromtree: [['truus', 'That one\'s crooked.'], ['gloop', 'The stone or the step?'], ['truus', 'The hill.']],
   links: [['truus', `Put them in my left hand, ${KA}. My right one shakes.`], ['kaat', 'Left it is. Got it?'], ['truus', 'Got it.'], ['kaat', 'Three more. And then you sit down for a minute, so I can, too.']], // alleen als je zei dat Kate het weet. Anders geen tekst: Kate pakt haar de zwaarste steen uit handen
   haakje: [['kaat', 'Here. A hook. I had one left over.'], ['gloop', 'I don\'t have anything to hang up.'], ['kaat', 'No. Start with the hook.']], // na nacht 8. Vanaf morgen hangt zijn deken eraan
