@@ -11,6 +11,14 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## v43 (30 december): dag 1 tot en met 25, met nacht 12
+
+Dag 25 in `src/59-w25-dag.js`, het dragen (dag en nacht) in `src/59-w24-dragen.js` (`D.dragen`), zinnen in `src/39-werkdagen9y-en.js`, vragen en hints in `proef/open/99p-dag-25.js`.
+Build "D v43": zelfde opdracht als v42 met dag25 erbij. Test: `test/open25.js` (over, dag, mis, lui). v42 blijft staan.
+Een AI-speler speelde dag 25 tot en met de slotkaart: plezier 6, duidelijkheid 5, sfeer 9, zin in morgen 8. Daarna gerepareerd: knop en bordje noemen nu dezelfde toets (Shift, Space), een rechte rug loopt sneller, twee stiltes in de nacht korter, label niet meer over het gezicht, geen uitroepteken in beeld tijdens het dragen. Die reparaties zijn alleen met scripts nagespeeld. Geluid niet gehoord.
+Goed om te weten: na nacht 12 slaapt Gloop meteen, zonder de vraag "wie verdenk je". Laden midden in de nacht begint weer bij hetzelfde stuk van de nacht. De toegevoegde zinnen (onderaan 9y en in dag25-en) zijn nog niet nagelezen door de schrijver.
+Voor dag 26: `S.keus.n12_prul` ('gedragen', 'gevallen', 'gesproken'), `n12_kaars` ('uit'), `S.vrij.vijfentwintig.nacht`, en `V.spijker` als nacht 12 is overgeslagen.
+
 ## v42 (30 december): dag 1 tot en met 24
 
 Build "D v42": zelfde opdracht als v41 met dag24 erbij. Test: `test/open24.js` (dag, fout, lui, open, over). v41 blijft staan.
