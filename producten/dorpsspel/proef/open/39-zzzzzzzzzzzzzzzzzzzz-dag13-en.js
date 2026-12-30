@@ -1,0 +1,32 @@
+// Versie D, dag 13: vragen, briefjes en hints in de vorm van dag 2 tot en met 12. De verhaallijn zelf staat in src/39-werkdagen9l-en.js (D.GESPREK.vrij13)
+// Nieuwe zinnen van 30 december, de schrijver heeft ze nog niet nagelezen. Niet noemen: jam, frambozen, fruit, potten, en wat het mandje is. Niemand vraagt wie Kates hoed droeg. Mina zegt er niets over
+if (D.GESPREK.vrij13 && D.DAG12_EN) {
+const { kaat: KA, mina: MI, riek: RI, teun: TE, truus: TR, bol: BO, vera: VE } = D.NAMEN_EN, Y = D.DAG23_EN;
+D.DAG13_EN = {
+  // Wat vergeet jij altijd? Iedereen vergeet iets. Dat is de troost van vandaag, maar niemand zegt het zo
+  vergeet: {
+    bol: [['bol', 'Salt. And this morning I forgot that I forgot it, actually.']], truus: [['truus', 'Lunch. It\'s on the anvil. By the time I remember, it\'s toast.']], sjaan: [['sjaan', 'Nothing, hon. It\'d be a quieter job if I did.']], prul: [['prul', 'We do not forget. We postpone.']], mina: [['mina', 'To shut the door. Mom says I was born in a barn. It was next to one.']], kaat: [['kaat', 'Ask the wall. That\'s what it\'s for.']], teun: [['teun', 'I had a good one for that...']],
+    riek: [['riek', 'Whether I\'ve had breakfast, dear. So I have another one.']], wim: [['wim', 'Names. I remember people by their knees.']], otis: [['otis', 'That she can move sideways, too.']], ivo: [['ivo', 'What I was going to say. I mean, not now. Now I know.']], hank: [['hank', 'For a bet? I don\'t gamble.']], vera: [['vera', 'My umbrella. And I\'m the one who said it would rain.']], dot: [['dot', 'What people owe me? Never. What I owe them? Now and then.']],
+    cora: [['cora', 'To close the gate. So now I\'ve got a goat with a favorite bench.']], nell: [['nell', 'To water myself. I only think of the plants.']], lou: [['lou', 'The second verse. That\'s why there\'s so much humming.']], ada: [['ada', 'Where I put my glasses. Stop looking at my head.']], fenna: [['fenna', 'When to stop talking. Then again, nobody ever tells me. They just walk off.']]
+  },
+  kaatna: [['kaat', 'Less than I thought.']],
+  knop: { vraag13: 'What do you always forget?', zout: 'Is something wrong with the bread?', bericht: 'What are those papers for?' },
+  vraag: { vergeet: `Is ${KA} forgetting things?`, onder: 'Who forgets to look underneath?' }, antwoord: 'No. She counts just fine',
+  telstart: `One. Two. Three... ${KA}'s mom is ${RI}. She lives out in the fields.`, stappen: `One hundred and twelve, right at her door. ${KA}'s note is right.`,
+  open: `One of ${KA}'s notes isn't right. I'd like to know which one.`,
+  mandje: 'I\'ll put it in my crate.',
+  ding: { d13mouw: `${RI}: "A tent doesn't have sleeves."`, d13brief: `Eight notes, all around ${KA}'s house.`, d13hond: 'Twenty-three pins on the line. Bobble was lying on the last one.', d13mandje: `A flat basket, stuck under ${TE}'s clean cart. It has pink stains.` },
+  brief: { brief: 'You wrote down the notes.', hond: `You wrote down where the last clothespin was.`, mandje: 'You drew the basket.' },
+  bord: { zout: ['Taste the bread', 'There are five on the shelf outside the bakery. One has no salt.'], bericht: [`Hang up ${VE}'s notices`, 'High up. Let go when I\'m at my tallest.'] },
+  los: { kaat: ['Gate, chickens, soup. Gate, chickens, soup.', 'Watch the clothesline.'], bol: ['It all looks the same from the outside, actually.', 'I\'ve put the salt next to the door now.'], truus: ['Mind the sparks.', 'If it squeaks, bring it here.'], sjaan: ['That cushion corner of mine is getting full.', 'You look tired, hon.'], prul: ['We have a note, too. It says "mayor."', 'We are not lost. We are walking.'], mina: ['...', 'I can keep a secret. I\'ve got nine.'], teun: ['Quiet, isn\'t it...', 'I\'d get up, but then I\'d be up...'], riek: ['Slowly, dear. The day\'s not going anywhere.', 'My fingers remember more than I do.'],
+    wim: ['Any aches? No? Pity.', 'I wrote down who\'s sick. Now I can\'t read it.'], otis: ['It\'s her move.', 'I\'m not losing. I\'m learning.'], ivo: ['I sorted the nails. I mean, I started.', 'They\'re all nails, though.'], hank: ['Speak up. The river\'s loud.', 'Rope? I\'ve got plenty of soap.'], vera: ['Look at those swallows. Low.', 'Tomorrow night. You\'ll see. Or you won\'t.'], dot: ['Don\'t touch the scale.', 'A pound is a pound.'], cora: ['She ate a hat once. It was a good hat.', 'That goat\'s smarter than half of us.'], nell: ['That rosebush is sulking.', 'Listen. That\'s the ivy.'], lou: ['Nothing rhymes with "month."', 'I\'m resting my voice. La.'], ada: ['No running. That goes for slimes, too.', 'Chalk\'s cheap. Good questions aren\'t.'], fenna: ['Hank says he\'s got no rope. He\'s standing on it.', 'I could tell you something about knots.'] },
+  hint: { lees: `There are notes all over ${KA}'s house, the one with the chickens. I could read one, and then see if it's right.`, verder: 'I could check another note. Five is enough to be sure.', tel: `I'm counting my steps. From ${KA}'s mailbox to ${RI}'s front door, out in the fields.`, zoek: 'Everything I checked is right. So it must be one I haven\'t looked at.', fout: `One of the notes I checked wasn't right. I could take that one down and give it to ${KA}.`, was: 'Twenty-four clothespins, says the note. I counted twenty-three.', geef: `I've got a note for ${KA}. She should read it herself.`,
+    molen: `${TE}'s wheel is dragging. He's at the mill, out in the fields.`, ijzer: `This iron is for ${TR}. She's at the forge.`, hang: 'This bracket belongs at the mill.', kar: 'The cart\'s empty now. I could push it over and look at that wheel.', riek: `${RI}'s up already. She's looking at me.`, otis: 'There\'s an apple on Otis\'s board.', bank: 'That\'s everything. I could sit on the bench by the notice board until it\'s dark.', eruit: 'I should go back outside.',
+    hek: `Somebody's leaning on ${KA}'s gate.`, raam: 'There\'s something on my crate, by the window of the inn.' }
+};
+const L = D.DAG13_EN; Object.assign(Y.knop, L.knop);
+D.GESPREK.vrij13.mandje.push(['gloop', L.mandje]);
+Object.assign(Y.later, { zout: 'No? Then everybody gets a surprise.', bericht: 'That\'s all right. It\'ll come anyway.' });
+Object.assign(D.OPEN_EN.nogeens, { zout: 'It\'s still in one of these. Would you taste them?', bericht: 'They\'re still here. Would you hang them up?' });
+Object.defineProperty(Y.vraag, 13, { enumerable: true, get: () => { const n = D.S.vrij?.dertien; return !n ? '' : D.vrij13?.heeft() && Object.keys(n.br).length ? L.vraag.vergeet : n.weet.onder.mandje ? L.vraag.onder : ''; } });
+}

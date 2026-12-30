@@ -11,6 +11,15 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## Versie 31 (30 december, dag 13)
+- Dag 13 in de vorm van dag 2 tot en met 12: `proef/open/99d-dag-13.js`, zinnen in `39-zzzzzzzzzzzzzzzzzzzz-dag13-en.js` (20 z's), haken in `src/59-w13-dag.js`. De vraag van de dag: wat vergeet iedereen altijd? Bouwen: zoals versie 30, met `dag13` erachter.
+- In de ochtend staan de mouw (`d13mouw`) en `D.VERDACHT12` in het boekje, zonder melding, alleen als nacht 6 gespeeld is.
+- Bewust anders dan het ontwerp: het slijm van dag 1 krijgt geen plaatje in het boekje. In dag 1 tot en met 3 komen geen extra vroege sporen.
+- Een AI-speler speelde tot en met de molen (150 opdrachten), niet de middag, de avond en het slapen. Daarna aangepast: bij het tellen staat er wie Kates moeder is, de uitslag bij de deur blijft staan, de eerste hint zegt welk huis. Dat is alleen met vaste tests nagespeeld.
+- Avondloop dag 13: hooguit 11,9 seconden (bankje naar het hek), net binnen de grens.
+- Getest: open13 (dag, sliep, zweeg, zonder), open12 dag en lui, open8, open10 en open11 dag, open10 inhaal, avondloop 12 en 13, het vaste rondje van 21 (kipvraag los). open12 mag nu doorlopen naar dag 13, dat is de bedoeling.
+- Open: nieuwe zinnen niet nagelezen door de schrijver, geluid niet beluisterd, het sturen van de zakken is door een mens nog niet geprobeerd.
+
 ## Versie 30 (29 december, dag 12 en kortere avonden)
 - **Regel voor elke avond, ook de dagen die nog komen:** hooguit 12 seconden achter elkaar leeg lopen. Staat in `proef/open/99z-avondloop.js` (hooibaal op de akkers om op te wachten, over de rand meteen vlak bij je doel, meteen in het goede gebied als je dat op het bankje koos). Nieuwe dag: zet `vNvrij` in `DAG`, een rij in `RIT` van `test/avondloop.js`, en draai die test. Gemeten: was tot 41 seconden, nu hooguit 11,4.
 - Dag 10: drie rondes Crows in plaats van vier, Kate halen gaat via een keuze, duidelijkere hoedzin, pijl van de stoel klopt.
