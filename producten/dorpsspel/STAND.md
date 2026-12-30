@@ -11,6 +11,14 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## v42 (30 december): dag 1 tot en met 24
+
+Build "D v42": zelfde opdracht als v41 met dag24 erbij. Test: `test/open24.js` (dag, fout, lui, open, over). v41 blijft staan.
+- Nieuw: `src/59-w24-dag.js`, `src/59-w23-kaarsen.js` (`D.dompelen`; `D.kaarsen` was al van dag 1), `src/39-werkdagen9x-en.js`, `proef/open/99o-dag-24.js`, `proef/open/39-(31 z's)-dag24-en.js`.
+- Voor dag 25: `S.vrij.vierentwintig.kaars` moet 1 zijn voor nacht 12 opengaat (staat in D.NACHTLIJST). Heeft iemand Sal pas 's avonds gesproken, dan moet `D.vrij24.kijk()` bij de brug op dag 25 nog kunnen. Plank vier ligt er (dingen `v24plank`).
+- AI-speler: hele dag tot en met slapen. Plezier 7, duidelijk 6, sfeer 9, volgende dag 8. Daarna: teller voor de lagen, uitleg bij plakken, tekst bij het lege briefje, briefje na het nadenken, Bun krijgt zijn muts terug. Die laatste punten zijn alleen met scripts nagespeeld.
+- Niet gedaan: geluid gehoord, toegevoegde zinnen door de schrijver laten nalezen, alle dagen achter elkaar.
+
 ## v41 (30 december): dag 1 tot en met 23, met nacht 11
 
 Build "D v41": zelfde opdracht als v40 met dag23 erbij. Test: `test/open23.js` (dag, lui, geulen, over). v40 blijft staan.
