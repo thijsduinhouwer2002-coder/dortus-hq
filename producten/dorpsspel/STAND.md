@@ -11,6 +11,16 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## v41 (30 december): dag 1 tot en met 23, met nacht 11
+
+Build "D v41": zelfde opdracht als v40 met dag23 erbij. Test: `test/open23.js` (dag, lui, geulen, over). v40 blijft staan.
+
+- De dag en de avond: `src/59-w23-dag.js`. Het water en de overkant: `src/59-n11-water.js`. De lantaarn (`src/59-lichtpad.js`) kan nu op elke paal staan (`lamp`, `kijk`).
+- Het klusje van Ted en Hank uit het plan is bewust weggelaten (PAPIER-DAG12-31.md: deze dag mag rustig).
+- Een AI-speler speelde hem uit tot en met slapen: sfeer 9, plezier 7, duidelijkheid 5, volgende dag 7. Daarna aangepast: toetsen op het bord bij de lantaarn, de golven van de hond vallen stil als je kijkt, een korte tik kiest ook bij de schaduwen, en een schuurtje aan de overkant (het leek op een galg). Daarna alleen met scripts nagespeeld. Geluid is niet beluisterd.
+- Los eindje: `D.inzoom` werkt alleen binnen het beeld rond Gloop, dus bij een vast beeld gaat hij onzichtbaar mee.
+- De toegevoegde zinnen (onderaan `39-werkdagen9w-en.js` en in `39-z...-dag23-en.js`) zijn nog niet door de schrijver gelezen.
+
 ## v40 (30 december): dag 1 tot en met 22
 
 Build "D v40": zelfde opdracht als v39 met dag22 erbij. Test: `test/open22.js` (dag, lui, dorp). v39 blijft staan.

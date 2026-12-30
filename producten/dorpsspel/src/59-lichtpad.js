@@ -21,10 +21,10 @@
   const kroosbeeld = dt => { for (const b of banen) { for (const q of b.p) q[2] += dt; b.p = b.p.filter(q => q[2] < b.traag); } const l = banen.filter(b => b.p.length); for (const d of kroos()) { const o = d.heelkroos ||= d.c; if (!l.length) { d.c = o; continue; } const c = d.snee ||= D.mk(o.width, o.height), g = c.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, c.width, c.height); g.drawImage(o, 0, 0); g.globalCompositeOperation = 'destination-out'; for (const b of l) for (const [x, y, t] of b.p) { const X = Math.round(x - d.x), Y = Math.round(y - d.y); if (X < -4 || X > c.width + 4) continue; const h = b.breed * (1 - Math.max(0, t / b.traag - .35) / .65); if (h < .6) continue; g.fillRect(X, Math.round(Y - h / 2), 2, Math.max(1, Math.round(h))); } d.c = c; } };
 
   // ================= Gloop als glas
-  const LAMP = { x: 331, y: 246 }, RAD = Math.PI / 180, VEL = { x: 512, y: 176 }, HAAN = { x: 528, y: 268 }, hoek = (x, y) => Math.atan2(y - LAMP.y, x - LAMP.x) / RAD, GEUL = [2, 0, 1], LANG = 330;
+  let LAMP = { x: 331, y: 246 }; const LAMP0 = LAMP, RAD = Math.PI / 180, VEL = { x: 512, y: 176 }, HAAN = { x: 528, y: 268 }, hoek = (x, y) => Math.atan2(y - LAMP.y, x - LAMP.x) / RAD, GEUL = [2, 0, 1], LANG = 330;
   let s = null, uit = 1; const half = () => 7 * Math.pow(2.1, s.b), raakt = (x, y, m = 0) => Math.abs(hoek(x, y) - s.a) < half() + m;
   const nieuweboot = () => { s.k = GEUL[s.beurt % 3]; s.x = 598; s.kwijt = 0; }, boven = () => JP.geul(s.k, s.x);
-  const open = q => { maakboten(); s = { o: q, t: 0, a: 12, b: 0, vast: 0, beurt: 0, mis: 0, fase: q.vrij ? 'vrij' : 'zoek', ring: [], hond: null, haan: 0, haanT: 0, velT: 0, brand: 0, rook: [] }; nieuweboot(); };
+  const open = q => { maakboten(); LAMP = q.lamp || LAMP0; s = { o: q, t: 0, a: 12, b: 0, vast: 0, beurt: 0, mis: 0, fase: q.kijk ? 'kijk' : q.vrij ? 'vrij' : 'zoek', ring: [], hond: null, haan: 0, haanT: 0, velT: 0, brand: 0, rook: [] }; nieuweboot(); };
   const stap = dt => { if (!s) return; s.t += dt; const f = s.fase; if (f !== 'stil') { s.a = klem(s.a + as('a', 'd') * dt * 42, -34, 72); s.b = klem(s.b + as('w', 's') * dt * 1.6, -1, 1); if (as('a', 'd')) s.draaide = 1; if (as('w', 's')) s.kneep = 1; }
     for (const q of s.ring) q.t += dt; s.ring = s.ring.filter(q => q.t < 5); for (const q of s.rook) { q.t += dt; } s.rook = s.rook.filter(q => q.t < 2.4);
     const ring = (x, y, v) => s.ring.push({ x, y, t: 0, v });
@@ -51,5 +51,5 @@
     for (const q of s.rook) { g.globalAlpha = .6 * (1 - q.t / 2.4); g.fillStyle = '#f4ece8'; const r = 2 + q.t * 2 | 0; g.fillRect(q.x - cx + Math.sin(q.t * 3) * 2 | 0, q.y - cy - q.t * 11 | 0, r, r); } g.globalAlpha = 1;
     // Gloop voor de vlam
     g.globalCompositeOperation = 'lighter'; g.drawImage(BOL(), LAMP.x - 30 - cx, LAMP.y - 30 - cy); g.globalCompositeOperation = 'source-over'; if (s.fase !== 'rust') { const c = D.gloop.nu(s.a > 45 ? 'onder' : 'rechts', S.t * 3), br = Math.round(30 * (1 + s.b * .28)), ho = Math.round(27 * (1 - s.b * .26)); g.globalAlpha = .82; g.drawImage(c, Math.round(LAMP.x - br / 2 - cx), Math.round(LAMP.y + 13 - ho - cy), br, ho); g.globalAlpha = 1; } g.restore(); s = oud; };
-  D.rivier = { tapijt, boot, maakboten, baan, kroosbeeld, neer, as, LAMP, VEL, HAAN, licht: { open, stap, teken, dicht: () => { s = null; }, get aan() { return !!s; }, staat: () => s, hoek, boven } };
+  D.rivier = { tapijt, boot, maakboten, baan, kroosbeeld, neer, as, LAMP, VEL, HAAN, licht: { open, stap, teken, dicht: () => { s = null; }, get aan() { return !!s; }, staat: () => s, hoek, boven, raakt: (x, y, m) => !!s && raakt(x, y, m) } };
 })();
