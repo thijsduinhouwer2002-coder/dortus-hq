@@ -202,7 +202,7 @@
     // rondkijken levert altijd iets op, al is het maar een gedachte
     k(P.put, 26, 'bekijken', () => denk(D.DENK.put), -8); k(P.prikbord, 26, 'lezen', () => denk([D.DENK.prikbord[0], totfeest(), ...D.DENK.prikbord.slice(1)]), -8); k(P.grot, 30, 'bekijken', () => denk(D.DENK.grot), -8); DICHT.forEach(q => k(q, 28, 'lezen', () => { S.gelezen = 1; denk([D.DENK.dicht[q.id]]); }, -6)); if (S.dag > 1) k(P.lei, 26, 'lezen', () => { denk(D.DENK.lei); noteer('lei'); }, -6);
     w.posters.forEach(q => { if (!q.weg) k({ x: q.x + (q.c.width >> 1), y: q.voet + 6 }, 24, 'bekijken', () => denk(D.DENK.affiche), -10); }); VELLEN.forEach(q => { if (!q.weg) k({ x: q.x + (q.c.width >> 1), y: q.voet + 8 }, 26, 'lezen', () => { denk(D.DENK.vel); noteer('vel'); }, -4); });
-    k(P.brug, 36, 'bekijken', () => denk(D.DENK.brug), -8); k(P.hengel, 26, 'bekijken', () => denk(D.DENK.hengel), -9);
+    if (S.vrij?.dertig?.fase !== 'vrij') /* dan is hij heel */ k(P.brug, 36, 'bekijken', () => denk(D.DENK.brug), -8); k(P.hengel, 26, 'bekijken', () => denk(D.DENK.hengel), -9);
     k(P.hol, 34, SLAAP.includes(st) ? 'slapen' : 'bekijken', SLAAP.includes(st) ? slapen : () => denk(deel()?.vroeg?.() || S.tijd > 1080 ? deel()?.vroeg?.() || D.DENK.holLaat : D.DENK.hol), SLAAP.includes(st) ? 10 : -8);
     if (S.los.some(d => d.dak)) k(P.voet, 34, 'kijken', () => denk(D.DENK.dak), -4);
     if (!(S.t - hond.stil < .5)) k(hond, 24, 'aaien', () => { klank.woef(); roep(hond, '♥'); hond.wacht = 1.5; }, -14); return laatste(); };

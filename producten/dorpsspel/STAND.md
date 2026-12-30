@@ -11,6 +11,16 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## v51 (30 december): dag 25, 26, 30 en 31 nagespeeld, en een kaart die klopt
+
+- Kaart: vanaf dag 4 staat iedereen waar hij die dag buiten is (`vandaag()` in `68-plattegrond.js`, via `mod.dagplek` uit 59-w14-0basis.js), bordje "River path" erbij, bordjes over elkaar schuiven opzij.
+- Dag 25: E is vasthouden in plaats van aan en uit, stippellijn waar je rug hoort, het knopje zegt wat nu slim is, teller bij Mina, kortere stiltes in nacht 12. AI-speler ervoor 6/5/8/7, erna 7/7/9/8 (plezier, duidelijkheid, sfeer, volgende dag). Daarna alleen nog de stippellijn altijd zichtbaar gemaakt.
+- Dag 26: rondvragen geeft een spoor, hints per persoon, Sal reageert op de kaars. AI-speler 5/4/8/6, erna 6/6/9/6.
+- Dag 30: AI-speler 7/6/8/8 (was 6/5/7/6). Dag 31: 6/6/8, slot 7 (was 6/5/8/6). De reparaties daarna zijn alleen met scripts getest.
+- Dag 22: touw heel, Dag 24: stoel naast de tafel.
+- Bekend: `test/plattegrond.js` heeft 3 fouten die er bij v50 ook al waren (boekje naar kaart, avond, hol).
+- Open: middag van dag 25 is mager, dag 23, 28 en 29 hebben nog duidelijkheid 5.
+
 ## v50 (30 december): dag 22, 30 en 31 duidelijker
 
 - Dag 22: Fenna, Joe, Kate en Vera staan nu langs de rivier (was haven en overal). Gele vlag bij elke roepplek, teller op het bord, teller bij het duwen, bank aan de rivier begint de avond ook daar, uitleg op het bord bij de lantaarn, na de lantaarn sta je dicht bij het dorp. AI-speler: plezier 7 (was 5), duidelijkheid 6 (was 3), sfeer 9, volgende dag 7 (was 6). Die speler haalde het slotscherm net niet binnen 170 opdrachten, wel het hele verhaal. Daarna nog aangepast (hint naar het zuiden, Vera uit het riet, plek na de lantaarn): alleen met scripts getest.

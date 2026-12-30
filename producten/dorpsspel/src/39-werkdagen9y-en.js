@@ -8,7 +8,7 @@ const { truus: TR, kaat: KA, mina: MI, prul: PR, sjaan: SJ, teun: TE } = D.NAMEN
 
 D.GESPREK.vrij25 = {
   // ---- DE OCHTEND: ze houdt je een plank voor en zegt niets
-  snee: [['truus', 'Look.'], ['gloop', 'It\'s very neat.'], ['truus', 'Yeah.'], ['prul', 'High water. We warned people.'], ['truus', 'High water doesn\'t saw straight.']],
+  snee: [['truus', 'Look.'], ['gloop', 'It\'s very neat.'], ['truus', 'Yeah.'], ['prul', 'High water. We warned people.'], ['truus', 'High water doesn\'t saw straight.'], ['truus', 'Come to the bridge.']],
   rondvraag: { kaat: [['kaat', 'I was asleep. For once.']], sjaan: [['sjaan', 'Who goes out to a bridge at night, hon?']], teun: [['teun', 'I had the watch. So, no. I didn\'t see...']] }, // iedereen sliep
 
   // ---- JIJ DRAAGT
@@ -47,7 +47,7 @@ D.GESPREK.n12_EN = {
   nogniet: [['gloop', 'It isn\'t dark yet.']]
   // van de andere kant: geen tekst
 };
-D.DOEL.vrij25_EN = { snee: [`Talk to ${TR}`, 'She\'s holding a plank in front of your face.'], rek: ['Be the bridge', 'Shift: stretch to the other side.'], draag: ['Carry them across', 'Hold Space: tight. Let go: sag. Keep the line straight.'], avond: [`Talk to ${TR}`, 'She\'s looking at number four.'] };
+D.DOEL.vrij25_EN = { snee: [`Talk to ${TR}`, 'She\'s holding a plank in front of your face.'], rek: ['Be the bridge', 'Shift: stretch to the other side.'], draag: ['Carry them across', 'Hold Space: up. Let go: down. Stay on the dotted line.'], avond: [`Talk to ${TR}`, 'She\'s looking at number four.'] };
 D.DOEL.n12_EN = { lig: ['Five pieces are missing', 'You\'re five pieces long.'], draag: ['', ''] };
 D.BOEK.vrij25 = { vraag: { zaag: 'Who\'s sawing up the bridge?' }, weet: { zaag: { snee: `${TR}: "High water doesn't saw straight."`, prul: `${PR}: "High water. We warned people."` } },
   stap: { truus: `${TR}: heavy and slow.`, teun: `${TE}: slower and slower.`, sjaan: `${SJ}: quick, on slippers. Never still.`, prul: `${PR}: heavy on the right, light on the left.`, kaat: `${KA}: fourteen. All the same.`, mina: `${MI}: up.` } }; // wat je zelf voelde, alleen wie je droeg of boven je had
@@ -57,7 +57,7 @@ D.OPVANG25 = [
 ];
 }
 // ---- toegevoegd bij het bouwen (30 december), nog niet nagelezen door de schrijver
-Object.assign(D.GESPREK.vrij25, { te_vroeg: D.GESPREK.vrij19.te_vroeg, eerst: 'Tilda wants to show me something. She\'s holding it in front of my face.', eerstbrug: 'Tilda\'s waiting at the bridge. She needs something to stand on.', nogmaals: [['truus', 'One more time. From the start.']], wie: [['gloop', 'Is anybody else coming?', [['(Stay put.)', 1, null], ['(Get up.)', 0, null]]]], pan: 'It\'s still dark. I could stay where I am.',
+Object.assign(D.GESPREK.vrij25, { lig: 'I\'ll lie still. And listen.', te_vroeg: D.GESPREK.vrij19.te_vroeg, eerst: 'Tilda wants to show me something. She\'s holding it in front of my face.', eerstbrug: 'Tilda\'s waiting at the bridge. She needs something to stand on.', nogmaals: [['truus', 'One more time. From the start.']], wie: [['gloop', 'Is anybody else coming?', [['(Stay put.)', 1, null], ['(Get up.)', 0, null]]]], pan: 'It\'s still dark. I could stay where I am.',
   over: { truus: [['truus', 'If I had, I wouldn\'t be asking you.']], prul: [['prul', 'We saw high water. We looked at it for a long time.']], bol: [['bol', 'I slept. The whole night, actually. First time in weeks.']], mina: [['mina', 'I wanted to stay up. Mom counted my eyes. Two closed.']], riek: [['riek', 'I don\'t see much at night, dear. Or at noon.']], wim: [['wim', 'I slept. I\'m as surprised as you are.']], hank: [['hank', 'A ridge? No, it\'s all flat here.']], dot: [['dot', 'If somebody\'s selling planks, I want to know.']], cora: [['cora', 'No. And I had money on the bridge.']], nell: [['nell', 'My plants close at night. So do I.']], lou: [['lou', 'I was singing. Quietly. To myself. So, no.']], ivo: [['ivo', 'I would\'ve heard it. I mean, not if I was asleep.']], otis: [['otis', 'I went to bed on a good move.']], vera: [['vera', 'It wasn\'t high water. It hasn\'t rained since Tuesday.']], ada: [['ada', 'A line that straight. Somebody paid attention in...'], ['gloop', '...school?'], ['ada', 'Yes. That\'s what bothers me.']], fenna: [['fenna', 'I heard sawing. I thought it was Joe snoring.']], joop: [['joop', 'I snore. I know.']] } });
 D.KNOP25 = { rek: 'stretch across', vast: 'hold tight', los: 'let go', zeg: 'say something', op: 'get up', lig: 'lie down in the gap', overslaan: 'get up' };
 Object.assign(D.DOEL.vrij25_EN, { brug: [`Go with ${D.NAMEN_EN.truus} to the bridge`, 'On the east side.'], mina: ['Throw her up', 'Hold tight when she lands.'], stil: ['Hold still', 'There\'s somebody right above you.'], brugavond: ['Lie down in the gap', 'Five pieces are missing. You\'re five pieces long.'] });

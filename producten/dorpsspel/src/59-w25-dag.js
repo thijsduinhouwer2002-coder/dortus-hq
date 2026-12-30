@@ -35,7 +35,7 @@
   const h = mod.h, { nu, KE } = h;
   // de antwoorden van gisteren mogen vandaag nog
   const denk = k => { if (V24.nacht() && S.vrij.vierentwintig && !S.vrij.vierentwintig.warm && V24.kan()) k(KIJK, 20, 'hier', V24.kijk, 30, D.KNOP24.kijk); };
-  const blok = k => { const q = DR.knop(); return k(ik, 1e7, q ? 'hier' : '', () => {}, 2e7, q ? KN[q] : undefined); }, bordje = () => { const q = DR.staat(); if (!q || q.nacht) return null; return q.rekmag ? h.bord(DO.rek, null) : q.doel ? h.bord(DO[q.doel], null) : null; };
+  const blok = k => { const q = DR.knop(); return k(ik, 1e7, q ? 'hier' : '', () => {}, 2e7, q ? KN[q] : undefined); }, bordje = () => { const q = DR.staat(); if (!q || q.nacht) return null; return q.rekmag ? h.bord(DO.rek, null) : q.doel === 'mina' ? h.bord([DO.mina[0], `${DO.mina[1]} ${Math.min(4, q.tel || 0)} of 4.`], null) : q.doel ? h.bord(DO[q.doel], null) : null; };
   Object.assign(mod, { dingen: () => dingen(), mee, fasenu: f, fase, open, bezet: () => !!bezet, draag, lig, LIG, waar: id => h.waar(id), weet: (a, b) => h.weet(a, b) });
   D.NACHTLIJST.push({ dag: 25, open, tekst: () => 'To the broken bridge. Somebody saws there at night.', ga: () => { M.naar('v25avond'); S.tijd = 1262; [ik.x, ik.y] = zoekVrij(1500, 604); S.cam = null; } });
   { const oud = D.stap; D.stap = dt => { const r = oud(dt); if (mod.aan() && S.fase === 'spel' && bezet) DR.stap(dt); return r; }; }

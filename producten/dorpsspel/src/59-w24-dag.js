@@ -5,7 +5,7 @@
   if (!D.vrij23 || !D.dompelen) return;
   const M = D.motor, { S, ik, wie, w, P, klank, roep, zoekVrij, hartje, overgang } = M, R = D.reis, V = D.GESPREK.vrij24, BB = D.BOEK.vrij24, DO = D.DOEL.vrij24_EN, KN = D.KNOP24, HV = 'haven', KS = D.dompelen, RW = D.RAAR.warm;
   const nacht = () => !!S.vrij?.drieentwintig?.nacht, dag = () => S.stap === 'v24vrij', avond = () => S.stap === 'v24avond', f = () => nu().fase, fase = q => { nu().fase = q; S.vrij.wijs = null; S.sinds = 0; D.bewaar.vast?.(); };
-  const BUN = [P.hol.x + 52, P.hol.y + 8], POT = { x: P.hol.x + 26, y: P.hol.y + 22 }, TAFEL = [848, 911], TILDA = [1530, 610], KIJK = { x: 1553, y: 592 }, STOEL = { x: 868, y: 914 };
+  const BUN = [P.hol.x + 52, P.hol.y + 8], POT = { x: P.hol.x + 26, y: P.hol.y + 22 }, TAFEL = [848, 911], TILDA = [1530, 610], KIJK = { x: 1553, y: 592 }, STOEL = { x: 830, y: 908 } /* naast het tafeltje, niet erop */;
   let bezet = 0, oog = null; const kijkop = (x, y, b) => { oog = { x, y, w: b }; D.inzoom = oog; }, kijkaf = () => { if (oog && D.inzoom === oog) D.inzoom = null; oog = null; }, weg = () => { KS.weg(); kijkaf(); bezet = 0; if (ik.weg24) ik.weg = ik.weg24 = false; };
 
   const plek = (id, av) => { if (av) { if (id !== 'sjaan' || !nacht() || nu().kaars && !bezet) return null; return bezet ? [...KS.SAL, 'boven', 0, null] : [842, 906, 'onder', 0, null]; }
