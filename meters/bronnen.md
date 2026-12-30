@@ -1,6 +1,6 @@
 # Meting per bron en per knop (sinds 10 dec 2026)
 
-Gemeten 2026-12-30 02:07 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
+Gemeten 2026-12-30 15:51 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
 
 ## Hoe echt is dit bezoek?
 
@@ -327,7 +327,7 @@ Kliks op koop-gumroad-pro en koop-gumroad-studio samen per plek (oude bronnen va
 
 ## Proef: hulppagina gratis Click Joints laat zien wat Pro doet
 
-**loopt nog.** 8 bezoeken en 0 kliks op "See what Pro does with a rig", 2026-12-24 tot en met 2026-12-28.
+**loopt nog.** 9 bezoeken en 1 kliks op "See what Pro does with a rig", 2026-12-24 tot en met 2026-12-29.
 
 Grens, vooraf vastgelegd: oordeel bij 60 bezoeken of op 20 januari. 4 of meer kliks is doorgaan, 0 of 1 is stoppen, 2 of 3 is doormeten tot 120 bezoeken. Minder dan 30 bezoeken op 20 januari is geen uitslag. Eigen bezoek en automaten zitten in deze telling.
 
