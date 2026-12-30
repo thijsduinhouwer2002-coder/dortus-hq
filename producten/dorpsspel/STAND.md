@@ -11,6 +11,15 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## 30 december: versie 38, met dag 20 en nacht 10
+Build "D v38": `python3 build.py uit.html proef hoed vrijer open dag2 ... dag20`. Test: `test/open20.js` (dag, dicht, zonder, dorp). v37 blijft staan om op terug te vallen.
+- Vorm: `src/59-w20-dag.js` (de dag), `58-nacht-10.js` en `59-dictee.js` (de nacht, nu ook Engels), `proef/open/99k-dag-20.js`, zinnen in `39-werkdagen9t-en.js` (van de schrijver) en `39-(27 z's)-dag20-en.js` (nieuw, nog niet nagelezen). Dag 21 krijgt 28 z's.
+- De nacht stond nog op plekken van de oude, kleine kaart. Rechtgezet, net als twee affiches die achter een dak en in de bomen stonden.
+- Kamers staan op een breed scherm dichterbij (480 breed): wat aan de rand hangt valt buiten beeld. `D.inzoom` in `58-nacht-10.js` lost dat hier op. Kijk bij elke nieuwe kamer ook op 1280 bij 720.
+- Een AI-speler speelde tot halverwege de nacht (duidelijk 7, leuk 8, nieuwsgierig 8) en stopte op zijn limiet. Daarna gemaakt: de hoed in beeld en voor het raam, duidelijkere krijtstrepen, twee zinnen. Het einde van de nacht is alleen met scripts gespeeld.
+- Getest met scripts: open20 (vier proeven), open19, 18, 16, 14 en 12 dag, avondloop 18, 19 en 20, twee van de 21 proeven van dag 1 tot en met 3. De volle 21 niet opnieuw. Geluid niet gehoord.
+- Open: `test/nacht10.js` gebruikt nog de oude plekken. Dat alle drie de affiches dicht het dictee tegenhoudt, staat alleen in de hint.
+
 ## 30 december: versie 37, met dag 19
 Build "D v37": `python3 build.py uit.html proef hoed vrijer open dag2 ... dag19`. Test: `test/open19.js` (dag, fout, zonder, dorp). v36 blijft staan om op terug te vallen. De regels bovenaan dit bestand over dag 19 van 26 december zijn hiermee oud.
 - Vorm: `proef/open/99j-dag-19.js`, zinnen in `39-zzzzzzzzzzzzzzzzzzzzzzzzzz-dag19-en.js` (26 z's, dag 20 krijgt er 27). Een rustdag zonder raadsel. `D.TOT` in een test zorgt dat een dag niet doorloopt naar de volgende.
