@@ -11,6 +11,12 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## v47 (30 december): dag 1 tot en met 29, met nacht 15
+Nieuw: `src/59-w28-laden.js` (D.laden: schermen 'stamp', 'wip', 'tafel', 'nacht'), `src/59-w29-dag.js` (D.vrij29, naam 'negenentwintig'), zinnen in `src/39-werkdagen9zc-en.js`, hints en vragen in `proef/open/39-(36 z's)-dag29-en.js` en `99t-dag-29.js`. `D.handschrift` komt uit 59-dictee.js.
+Build "D v47": zelfde opdracht als v46 met dag29 erbij. Test: `test/open29.js` (over, dag, nacht, stil, rest). v46 blijft staan.
+Voor dag 30: `S.keus.n15_teun` (blijf, waarom, stil), `n15_brief` (open, dicht, terug), `n15_hoed` (aambeeld, put); de nacht mag wachten via D.NACHTLIJST. PAPIER punt 1 zit in VRIJE-DAG-30.md deel 3b. Het spandoek is op dag 29 niet te verhangen, dat moet op dag 30 wel weer kunnen. De zin van Dot over het feest dat opschuift (`vrij29.schuift`) is nog niet gebruikt.
+AI-speler op dag 29 tot het slot: plezier 7, duidelijkheid 5, sfeer 9, volgende dag 7. Daarna gerepareerd (raam van de smidse, brieven blijven langer staan, tellers op het bord), dat is alleen met scripts nagespeeld. Geluid niet gehoord.
+
 ## v46 (30 december): dag 1 tot en met 28
 
 Dag 28 in `src/59-w28-dag.js`, de twee schermen (letters leggen, jij bent de lijn) in `src/59-w27-doek.js` (`D.doek`), zinnen in `src/39-werkdagen9zb-en.js`, vragen en hints in `proef/open/99s-dag-28.js`. PAPIER punt 8 is klaar: een vak voor GOOD met twee takken.
