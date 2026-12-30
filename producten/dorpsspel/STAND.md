@@ -11,6 +11,13 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## 30 december: versie 36, met dag 18
+- Dag 18 zit erin. Bestand: `blame-the-slime-dag-1-tot-18-v36.html`.
+- Anders dan het plan: de schoorsteen is eruit (de dag was te vol). Na de nacht zoekt de speler zelf wat erbij hoort, met gewone antwoorden in plaats van een kaart die vanzelf opent (die wilde Thijs niet). Het bankje brengt je 's avonds meteen naar de heuvel.
+- Een AI-speler speelde de dag en het begin van de nacht, tot de eerste patient (duidelijk 6, leuk 7, nieuwsgierig 7). Daarna gerepareerd: een Nederlands knopje, de hint in de lege kamer, uitleg na de hoed. De rest van de nacht is alleen met een script doorlopen dat niets onderzoekt: de goede uitkomst per patient is in deze versie niet nagespeeld.
+- Getest met scripts: open18 (drie proeven), de 21 proeven van alle dagen, open17 dag en zonder, open16 dag, avondloop 17 en 18. Geluid niet gehoord.
+- Nog te doen: de schrijver heeft de nieuwe zinnen van dag 6 tot en met 18 niet nagelezen.
+
 ## 30 december: versie 35, met dag 17
 - Dag 17 zit erin. Bestand: `blame-the-slime-dag-1-tot-17-v35.html`.
 - Een AI-speler speelde alleen de dag, niet de avond (duidelijk 4, leuk 6, nieuwsgierig 6). Daarna gerepareerd: de regel van de trap staat in beeld met de kleur erbij, het bankje bij de herberg werkt (alle dagen vanaf 16, avond begint daar), hints wisselen niet meer tussen twee mensen, het vraagteken boven Ivo staat uitgelegd. Na de reparaties is er niet opnieuw door een AI-speler gespeeld.
