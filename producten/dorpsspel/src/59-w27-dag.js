@@ -53,7 +53,7 @@
   });
   const h = mod.h, { nu, KE } = h; const bordje = () => na('cora') && KE().d27_prijs !== 'niets';
   const blok = k => { const q = SB.knop(); return k(ik, 1e7, q ? 'hier' : '', () => SB.doe(), 2e7, q ? KN[q] : undefined); }, wat = () => { const q = SB.staat(); if (!q || q.pr) return null; return q.wat === 'stem' ? q.tel || q.wil ? DO.bus : null : q.wat === 'boon' ? q.cur === SB.VREEMD && q.stand ? DO.anders : DO.zoek : q.wat === 'lied' ? q.speelt ? DO.ritme : q.laatste ? DO.eind : null : null; };
-  Object.assign(mod, { fasenu: f, na, fase, open, bezet: () => bezet, scherm: verder, leg, mina, duw, ui, lied, KAR0, DEUR, DOOS, waar: id => h.waar(id), weetboon: k => h.weet('boon', k) });
+  Object.assign(mod, { bordc: () => bordc(), soep,  fasenu: f, na, fase, open, bezet: () => bezet, scherm: verder, leg, mina, duw, ui, lied, KAR0, DEUR, DOOS, waar: id => h.waar(id), weetboon: k => h.weet('boon', k) });
   D.NACHTLIJST.push({ dag: 27, open, tekst: () => `To the inn. ${D.NAMEN_EN.lou} has half a song.`, ga: () => { M.naar('v27avond'); S.tijd = 1262; [ik.x, ik.y] = zoekVrij(812, 930); S.cam = null; } });
   { const oud = D.stap; D.stap = dt => { const r = oud(dt); if (mod.aan() && S.fase === 'spel' && bezet === 1) SB.stap(dt); return r; }; }
 

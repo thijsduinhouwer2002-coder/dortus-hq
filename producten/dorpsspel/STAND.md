@@ -11,6 +11,14 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## v46 (30 december): dag 1 tot en met 28
+
+Dag 28 in `src/59-w28-dag.js`, de twee schermen (letters leggen, jij bent de lijn) in `src/59-w27-doek.js` (`D.doek`), zinnen in `src/39-werkdagen9zb-en.js`, vragen en hints in `proef/open/99s-dag-28.js`. PAPIER punt 8 is klaar: een vak voor GOOD met twee takken.
+Build "D v46": zelfde opdracht als v45 met dag28 erbij. Test: `test/open28.js` (over, dag, rest). v45 blijft staan.
+Het spandoek hangt tussen de twee lampen bij het raadhuis (in het plan: raadhuis tot herberg, dat is in het dorp te ver uit elkaar om te lezen).
+Een AI-speler speelde dag 28 tot en met de slotkaart: plezier 7, duidelijkheid 5, sfeer 9, zin in morgen 8. Daarna gerepareerd: bekeken letters verdwijnen, het bord toont welke je al hebt, letters die achter een boom lagen zijn verplaatst, bij Otis houd je gewoon E vast en dat staat erbij, het bord zegt hoe je iemand vindt om te helpen. Alleen met scripts nagespeeld. Geluid niet gehoord. De toegevoegde zinnen (onderaan 9zb en in dag28-en) zijn nog niet nagelezen door de schrijver.
+Voor dag 29 en 30: `S.keus.d28_doek` ('luck', 'bye', 'niets', moet nog te verhangen zijn tot de avond van dag 30), `d28_hielp` (namen met komma's), `d28_vera` ('grot', 'leeg', alleen als er op dag 7 geen regel kwam). Wat er op het plein staat (tafel, stoelen, potten, kist, boek) staat in `S.vrij.achtentwintig`; wat de speler oversloeg, zetten ze zelf neer.
+
 ## v45 (30 december): dag 1 tot en met 27
 
 Dag 27 in `src/59-w27-dag.js`, de vier schermen (stembus, boon, lied, steentje) in `src/59-w26-stembus.js` (`D.stembus`), zinnen in `src/39-werkdagen9za-en.js`, vragen en hints in `proef/open/99r-dag-27.js`.
