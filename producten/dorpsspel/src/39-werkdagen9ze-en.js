@@ -34,16 +34,17 @@ D.GESPREK.feest_EN = {
   joop: [['joop', 'Boat\'s out, nights. For years.'], ['joop', 'It squeaks.'], ['joop', 'I said, "Calm water."']],
   ook: [['joop', 'You too?'], ['kaat', 'I thought I was the only one.'], ['truus', 'Me too.']],
   teun: [['teun', 'And I was on watch. I...'], ['prul', 'Rang the bell, yes. Nobody could hear it in that wind.']], // Ted gaat weer zitten, met zijn mond nog open
-  nogiets: [['ada', 'Is there anything else in there, Gloop?', [['No.', 1, 'Good.'], ['I\'m keeping that one.', 1, 'Yes. I would, too.']]]],
+  nogiets: [['ada', 'Is there anything else in there, Gloop?', [['No.', 1, 'Good.'], ['There\'s a note. I\'m keeping that one.', 1, 'Yes. I would, too.']]]],
 
   // ---- "THEN WHO ORDERED IT?" Je laatste steentje
+  terugblik: [['vera', 'I wrote it down as we went. One suit. Forty jars. Six hoops. Twenty baskets.'], ['vera', 'One customer.']],
   vraag: [['kaat', 'That leaves one. Who ordered it?']],
   ballon: { hem: `${MO}.`, zelf: 'I have to say something first.', niemand: 'None of them.', ander: { sjaan: `${SJ}.`, kaat: `${KA}.`, truus: `${TR}.`, bol: `${BO}.`, joop: `${JO}.`, prul: `${PR}.` } },
 
   // ---- A. Bij hem. Niemand schreeuwt
   a: [['gloop', `${MO}.`], ['bol', 'Didn\'t he move to the city?'], ['moss', 'No.']],
   a2: [['moss', `The jam was good, ${BO}.`]],
-  a3: [['moss', 'Keep it. You had it already anyway.']], // hij legt de platte hoed bij je neer, en loopt de brug over, verder dan zijn hut
+  a3: [['gloop', 'That\'s the hat. It\'s still flat.'], ['moss', 'Keep it. You had it already anyway.'], ['moss', 'You don\'t have to vote on me. I know the way.']], akomt: [['mina', 'Is he coming back?']], // hij legt de platte hoed bij je neer, en loopt de brug over, verder dan zijn hut
   aweer: [['sjaan', 'Does anybody want more?'], ['vera', 'It\'ll stay dry.'], ['dot', 'That\'s nice. That it\'ll stay dry.']],
 
   // ---- B. Bij jezelf
@@ -76,6 +77,6 @@ Object.assign(D.GESPREK.vrij31, { te_vroeg: 'Not now. Everybody\'s out in the sq
 Object.assign(D.GESPREK.feest_EN, { zeker: [['gloop', 'Is that everything I\'ve got?', [['No. There\'s more.', 1, ''], ['Yes. That\'s all.', 1, '']]]], veegna: [['kaat', 'Gloop stays. We\'re done voting on Gloop.']], blijft: [['prul', 'Then he stays. I have decided. I saw all of you decide, and I decided that.']], op: [['gloop', 'That\'s everything I\'ve got.']], ziet: 'He came.', niethem: 'No. Not them.', wacht: '...', stoel: [['dot', 'So that\'s who it\'s for.']] });
 D.KNOP31 = { stoel: 'sit in my chair', leg: 'put it down here', klaar: 'that\'s all I have', steen: 'put the stone down', zeg: 'say it', loop: 'ask them to come along', moss: `go stand next to ${D.NAMEN_EN.moss}`, kijk: 'look over there' };
 D.DING31_EN = { jam: 'the jam jar', bestel: 'the order slip', mandje: 'the pink basket', garen: 'the pink yarn' };
-Object.assign(D.DOEL.vrij31_EN, { buik: ['Empty your belly', 'Whose is this? Put it down in front of them.'], wissel: 'W and S: take out something else.', wie: ['Who ordered it?', 'Put your last stone down in front of somebody.'], zeg: ['Is that what I want to say?', 'E: say it. Walk away: take the stone back.'], moss: ['Everybody\'s standing', `Go stand next to ${D.NAMEN_EN.moss}.`] });
+Object.assign(D.DOEL.vrij31_EN, { buik: ['Empty your belly', 'Whose is this? Put it down in front of them.'], stenen: ['Every night, one stone.', 'Thirty-one nights.'], wissel: 'A and D: walk. E: put it down. W and S: something else.', wie: ['Who ordered it?', 'Put your last stone down in front of somebody.'], zeg: ['Is that what I want to say?', 'E: say it. Walk away: take the stone back.'], moss: ['Everybody\'s standing', `Go stand next to ${D.NAMEN_EN.moss}.`] });
 D.BOEK.vrij31 = { vraag: { stem: 'Tonight they decide.' } };
 D.SLOT31 = ['That was day 31.', 'The harvest is in.', 'End of part one.'];

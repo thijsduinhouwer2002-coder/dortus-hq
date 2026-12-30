@@ -22,8 +22,10 @@
   // ---- hints: altijd iets wat je nu kunt doen
   const deur = () => { const r = M.kiesHier(); return r?.deur ? [r.deur.x, r.deur.y - 14] : null; }, RIJ = new Set(Object.values(H)), klaar = () => vrij() && V22.klaar();
   const lijn = () => { const F = f(), l = [], N = n(); if (V22.vaar()) return [[H.wijs, null]]; if (F === 'ruzie') return [[H.ruzie, pijl('kaat')]]; if (F === 'boom') return [[H.boom, V22.waar('boom22')]]; if (F === 'fenna') return [[H.fenna, pijl('fenna')]];
-    if (N.vogel === 1) l.push([H.lig, V22.waar('riet22')]); if (N.touw === 1) l.push([H.touw, V22.waar('steiger22')]); if (N.touw === 2) l.push([H.knoop, V22.waar('knoop22')]);
-    if (F === 'terug') { const mis = ['eiland', 'riet', 'rots'].filter(k => !N.riep[k]); if (mis.length === 3) l.push([H.roep, V22.waar('eiland')]); else if (!N.riep.rots) l.push([H.roep2, V22.waar(mis[0])]); else l.push([H.haal, pijl('fenna')]); const wie = ['kaat', 'vera', 'joop'].find(k => !weet(k)); if (wie) l.push([H['vraag' + wie], pijl(wie)]); }
+    if (N.touw === 2) l.push([H.knoop, V22.waar('knoop22')]);
+    if (F === 'terug') { const mis = ['eiland', 'riet', 'rots'].filter(k => !N.riep[k]); if (mis.length === 3) l.push([H.roep, V22.waar('eiland')]); else if (!N.riep.rots) l.push([H.roep2, V22.waar(mis[0])]); else l.push([H.haal, pijl('fenna')]); }
+    if (N.vogel === 1) l.push([H.lig, V22.waar('riet22')]); if (N.touw === 1) l.push([H.touw, V22.waar('steiger22')]);
+    if (F === 'terug' && N.riep.rots) { const wie = ['kaat', 'vera', 'joop'].find(k => !weet(k)); if (wie) l.push([H['vraag' + wie], pijl(wie)]); }
     if (gratis('vera')) l.push([H.vera, pijl('vera')]); if (KE().n22_vera && !N.vogel) l.push([H.vera2, pijl('vera')]); if (!N.touw) l.push([H.joop, pijl('joop')]); return l.length ? l : [[H.niets, null]]; };
   const R = { is: q => RIJ.has(q), klaar, bank: () => H.bank, ochtend: () => [[H.eruit, deur()]], dag: lijn, binnen: () => [[f() === 'ruzie' ? H.eruit : H.buiten, deur()]],
     avond: () => { const Yh = D.DAG23_EN.hint, inhol = S.kamer === 'hol', q = D.rivier.licht.staat(); if (q) return q.fase === 'vrij' ? [[H.vrij, null]] : q.vast > 1 ? [[H.volg, null]] : [[H.glas, null], [H.dun, null]]; return [...(n().glas ? [] : [inhol ? [H.buiten, deur()] : [H.schemer, pijl('fenna')]]), inhol ? [Yh.bedhier, null] : [Yh.bed, pijl('hol')]]; } };

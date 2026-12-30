@@ -11,6 +11,14 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## v50 (30 december): dag 22, 30 en 31 duidelijker
+
+- Dag 22: Fenna, Joe, Kate en Vera staan nu langs de rivier (was haven en overal). Gele vlag bij elke roepplek, teller op het bord, teller bij het duwen, bank aan de rivier begint de avond ook daar, uitleg op het bord bij de lantaarn, na de lantaarn sta je dicht bij het dorp. AI-speler: plezier 7 (was 5), duidelijkheid 6 (was 3), sfeer 9, volgende dag 7 (was 6). Die speler haalde het slotscherm net niet binnen 170 opdrachten, wel het hele verhaal. Daarna nog aangepast (hint naar het zuiden, Vera uit het riet, plek na de lantaarn): alleen met scripts getest.
+- Dag 30: kloppen gaat voor bij de deur, water lekt pas bij hardlopen en het bord toont hoeveel er over is, hintballon boven Gloop. Alleen met scripts getest.
+- Dag 31: terugblik voor de laatste vraag, blik naar de rand van het licht, lege stoel telt ook, einde a duidelijker, onderschrift bij de steentjes. Alleen met scripts getest.
+- Gedeeld: 59-w14-0basis.js waar() gebruikt niet meer de oude plek van iemand in een ander gebied. Avonden 14 tot 30 nagelopen: goed.
+- Open: touw op dag 22 is in losse stukken getekend, Gloop verdwijnt achter rots, was en huizen, dag 30 en 31 nog eens door een AI-speler.
+
 ## v49 (30 december): dag 1 tot en met 31, het eerste deel is rond
 Nieuw: `src/59-w31-0feest.js` (D.feest: het feest van opzij, moet voor 59-w31-dag.js laden), `src/59-w31-dag.js` (D.vrij31, naam 'eenendertig'), zinnen in `src/39-werkdagen9ze-en.js`, hints in `proef/open/39-(38 z's)-dag31-en.js` en `99v-dag-31.js`.
 Build "D v49": zelfde opdracht als v48 met dag31 erbij. Test: `test/open31.js` (dag, buik, a, b, c). v48 blijft staan.

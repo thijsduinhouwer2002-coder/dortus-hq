@@ -63,8 +63,8 @@ D.GESPREK.vrij22 = {
 };
 D.LOS.vrij22_EN = { vel: 'Nobody goes along the river.', velgat: '     goes along the river.', eend: 'Quack?', ivoroep: 'Ooooover!', fennaroep: 'Over!' };
 D.DOEL.vrij22_EN = {
-  boom: ['Push the tree off the path', `${TR} and ${D.NAMEN_EN.teun} are pushing, too. Mostly ${TR}.`], fenna: [`Talk to ${FE}`, 'She\'s at the harbor, and she isn\'t happy.'], pad: ['Walk along the river', 'There are three spots where you can call. Hold E.'], haal: ['Who called back?', `If you know, take ${FE} there. She has a boat.`], wijs: [`Show ${FE} where to stop`, 'Point with A and D.'],
-  schemer: [`Help ${FE} get home`, 'It\'s getting dark on the river.'], glas: ['Be the glass', 'A and D: turn. W: thin and sharp. S: wide and dim.'], volg: [`Find ${FE}`, 'Keep her in your light until she\'s home.']
+  boom: ['Push the tree off the path', `${TR} and ${D.NAMEN_EN.teun} are pushing, too. Mostly ${TR}.`], fenna: [`Talk to ${FE}`, 'She\'s down by the water, and she isn\'t happy.'], pad: ['Walk along the river', 'There are three spots where you can call. Hold E.'], haal: ['Who called back?', `If you know, take ${FE} there. She has a boat.`], wijs: [`Show ${FE} where to stop`, 'Point with A and D.'],
+  schemer: [`Help ${FE} get home`, 'It\'s getting dark on the river.'], glas: ['Be the glass', 'A and D: turn. W: thin and sharp. S: wide and dim.'], volg: [`There's ${FE}`, 'Keep her in your light until she\'s home.']
 };
 D.BOEK.vrij22 = {
   vraag: { terug: 'Somebody called back. Who?' },
@@ -78,7 +78,7 @@ D.OPVANG22 = [
 }
 // ---- toegevoegd bij het bouwen (30 december), nog niet nagelezen door de schrijver
 Object.assign(D.GESPREK.vrij22, { te_vroeg: D.GESPREK.vrij19.te_vroeg, eerst: 'Fenna\'s in a mood. I want to know why first.', slapenniet: [['gloop', 'Somebody\'s still out on the river.']], nietshier: 'There\'s nobody here. Not even a duck.', velvast: 'It\'s one of Piffle\'s notices.', kom: [['truus', 'Hold still.']], zacht: 'It works better if I\'m thin.' });
-D.DOEL.vrij22_EN.pad[1] = 'There are three spots where you can call.';
+D.DOEL.vrij22_EN.pad = ['Who called back?', 'Call out at the yellow flags along the river.']; D.DOEL.vrij22_EN.haal = ['Who called back?', `If you know, ask ${D.NAMEN_EN.fenna} to come and yell.`]; D.DOEL.vrij22_EN.over = ['The rest of the day', 'Look around, or sit on the bench by the river until dark.']; D.GESPREK.vrij22.schuift = 'It moved!';
 D.DOEL.vrij22_EN.ruzie = ['Go outside', 'Two people are arguing out there.']; D.DOEL.vrij22_EN.vrij = ['Play with the light', 'As long as you like. E: climb down.'];
 D.KNOP22 = { duw: 'push the tree', roep: 'call out', stop: 'stop here', vaar: 'A and D: point the way', vel: 'read the notice', lig: 'lie down in the reeds', touw: 'take the rope', knoop: 'tie it on', af: 'climb down' };
 Object.assign(D.TALEN.en.zinnen, { 'Eerste!': 'First!', 'Verloren van een blad.': 'Beaten by a leaf.' });
