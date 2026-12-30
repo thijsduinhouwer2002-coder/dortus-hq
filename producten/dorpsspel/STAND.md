@@ -11,6 +11,14 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## v40 (30 december): dag 1 tot en met 22
+
+Build "D v40": zelfde opdracht als v39 met dag22 erbij. Test: `test/open22.js` (dag, lui, dorp). v39 blijft staan.
+- Nieuw: `src/59-w22-dag.js`, `src/59-lichtpad.js` (boot, baan door het kroos, Gloop als glas; ook voor nacht 11), `src/39-werkdagen9v-en.js`, `proef/open/99m-dag-22.js` met zijn zinnen. De toegevoegde zinnen heeft de schrijver nog niet nagelezen.
+- Het gebied langs de rivier (`jaagpad`) gaat op dag 22 open en blijft open. `D.rivier.boot` moet gemaakt zijn voor het tekenen begint (`maakboten`), anders staat Fenna te laag.
+- Hersteld: wie 's avonds van de rivier naar huis liep werd teruggezet (`25-reizen.js`, `net`). In de haven werd je 's avonds naar huis gestuurd als je net binnen was en naar links stapte (`99z-avondloop.js`, `diep`), dat zat er al sinds minstens v32 in.
+- Gedraaid: open22, open21 dag en zonder, open20 dag, open19 dag, open5, avondloop, dag23 (start, thijs), dagboek (verhaal). Niet alle proeven samen. AI-speler: duidelijkheid 4, plezier 6, sfeer 9, zin in morgen 7. Die liep vast op de weg naar huis; daarna hersteld en alleen met scripts nagespeeld. Geluid niet gehoord.
+
 ## 30 december: versie 39, met dag 21
 Build "D v39": `python3 build.py uit.html proef hoed vrijer open dag2 ... dag21`. Test: `test/open21.js` (dag, houd, zonder, dorp). v38 blijft staan.
 De dag: `src/59-w21-dag.js`, `src/39-werkdagen9u-en.js`, `proef/open/99l-dag-21.js`, vragen en hints in `proef/open/39-(28 z's)-dag21-en.js` (nog niet door de schrijver nagelezen).
