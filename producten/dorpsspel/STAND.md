@@ -11,6 +11,13 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## 30 december: versie 32, met dag 14
+Build "D v32": `python3 build.py uit.html proef hoed vrijer open dag2 ... dag14`. Test: `test/open14.js` (proeven dag en lui). v31 blijft staan om op terug te vallen.
+De haak voor versie D zit vanaf nu in `src/59-w14-0basis.js`, voor alle dagen vanaf 14 tegelijk. Per dag blijft over: `99?-dag-N.js`, een zinnenbestand en een test.
+Na de AI-speler gemaakt: rand om het gat die groen wordt als de plank recht hangt, uitleg bij roeien en lostrekken op het bord, Hint en Pause in de boot, klusjes pas in de hint na de hoofdzaak, bankje zegt wat je nog kunt doen, avond begint bij het bankje dat je koos.
+Gespeeld door een AI-speler: de hele dag tot en met slapen, voor die reparaties. De reparaties zijn alleen door scripts en op beeld nagekeken. Geluid niet gehoord.
+Open: roeien vroeg de AI-speler 65 beurten (door een mens nog niet geprobeerd), mist als streepjes over het beeld, geen "hier ben jij" gezien op de kaart, de nieuwe zinnen heeft de schrijver nog niet gelezen.
+
 ## Versie 31 (30 december, dag 13)
 - Dag 13 in de vorm van dag 2 tot en met 12: `proef/open/99d-dag-13.js`, zinnen in `39-zzzzzzzzzzzzzzzzzzzz-dag13-en.js` (20 z's), haken in `src/59-w13-dag.js`. De vraag van de dag: wat vergeet iedereen altijd? Bouwen: zoals versie 30, met `dag13` erachter.
 - In de ochtend staan de mouw (`d13mouw`) en `D.VERDACHT12` in het boekje, zonder melding, alleen als nacht 6 gespeeld is.
