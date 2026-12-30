@@ -11,6 +11,13 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## 30 december: versie 33, met dag 15
+Build "D v33": `python3 build.py uit.html proef hoed vrijer open dag2 ... dag15`. Test: `test/open15.js` (dag, beker, sliep). v32 blijft staan om op terug te vallen.
+Na de AI-speler gemaakt: Gloop hangt lager en dus in beeld, eigen boot op de kaart in de mist, knop Hint (H) op het water, de vraag blijft staan bij de antwoorden, geluiden vallen niet meer onder de kaart, uitleg bij de drie oogjes.
+Fout gevonden en gemaakt: dag 15 gebruikte dezelfde klusnaam (`pont`) als dag 14, waardoor de vraag over de geit weg was. Nu `vaar`. Les: namen in `Y.knop` en `V.KLUS` gelden voor alle dagen samen.
+Gespeeld door een AI-speler: de nacht en de ochtend, voor de reparaties. De middag, de avond en het slapen alleen door scripts. Geluid niet gehoord.
+Open: roeien in de mist vroeg de AI-speler ongeveer 100 beurten (door een mens nog niet geprobeerd), het bankje bij de herberg doet niets, nieuwe zinnen niet nagelezen door de schrijver.
+
 ## 30 december: versie 32, met dag 14
 Build "D v32": `python3 build.py uit.html proef hoed vrijer open dag2 ... dag14`. Test: `test/open14.js` (proeven dag en lui). v31 blijft staan om op terug te vallen.
 De haak voor versie D zit vanaf nu in `src/59-w14-0basis.js`, voor alle dagen vanaf 14 tegelijk. Per dag blijft over: `99?-dag-N.js`, een zinnenbestand en een test.
