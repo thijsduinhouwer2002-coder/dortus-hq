@@ -11,6 +11,13 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## v48 (30 december): dag 1 tot en met 30, met de avond in het bos
+Nieuw: `src/59-w29-bos.js` (D.bos: schermen 'brug' en 'bos', en D.wie30: het vak wie, waarmee, waarom), `src/59-w30-dag.js` (D.vrij30, naam 'dertig'), zinnen in `src/39-werkdagen9zd-en.js`, hints en vragen in `proef/open/39-(37 z's)-dag30-en.js` en `99u-dag-30.js`.
+Build "D v48": zelfde opdracht als v47 met dag30 erbij. Test: `test/open30.js` (over, dag, avond, rest). v47 blijft staan.
+Zonder nacht 15 is er geen stempel: dag 30 begint dan in fase 'geen' en komt terug tot je die nacht deed. Niet het bos in geweest: morgen is het weer dag 30, met wat al klaar was (`D.over30`). `mod.slaap` mag nu per dag vervangen worden (59-w14-0basis.js).
+Voor dag 31: `S.keus.d30_wie` (JSON: wie, waarmee, waarom), `d30_klont` (spijt, grap, niets), `S.vrij.dertig.zag.pan`, `n15_hoed`, `n15_teun`, `d28_doek` (nog te veranderen bij de lampen). PAPIER punt 1 is klaar (het vak). Punt 2 is klaar: Dot op dag 6 en Riek op dag 8.
+AI-speler op dag 30 tot het slot: plezier 6, duidelijkheid 5, sfeer 7, volgende dag 6. Daarna: kortere wegen, bos en brug mooier getekend, dagboek open bij het vak, duidelijkere borden. Dat is alleen met scripts nagespeeld. Geluid niet gehoord.
+
 ## v47 (30 december): dag 1 tot en met 29, met nacht 15
 Nieuw: `src/59-w28-laden.js` (D.laden: schermen 'stamp', 'wip', 'tafel', 'nacht'), `src/59-w29-dag.js` (D.vrij29, naam 'negenentwintig'), zinnen in `src/39-werkdagen9zc-en.js`, hints en vragen in `proef/open/39-(36 z's)-dag29-en.js` en `99t-dag-29.js`. `D.handschrift` komt uit 59-dictee.js.
 Build "D v47": zelfde opdracht als v46 met dag29 erbij. Test: `test/open29.js` (over, dag, nacht, stil, rest). v46 blijft staan.
