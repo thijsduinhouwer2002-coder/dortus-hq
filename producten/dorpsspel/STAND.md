@@ -11,6 +11,15 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## 30 december: versie 37, met dag 19
+Build "D v37": `python3 build.py uit.html proef hoed vrijer open dag2 ... dag19`. Test: `test/open19.js` (dag, fout, zonder, dorp). v36 blijft staan om op terug te vallen. De regels bovenaan dit bestand over dag 19 van 26 december zijn hiermee oud.
+- Vorm: `proef/open/99j-dag-19.js`, zinnen in `39-zzzzzzzzzzzzzzzzzzzzzzzzzz-dag19-en.js` (26 z's, dag 20 krijgt er 27). Een rustdag zonder raadsel. `D.TOT` in een test zorgt dat een dag niet doorloopt naar de volgende.
+- De nacht van dag 18 met alle goede antwoorden is nagespeeld met een script (`test/dokter-goed.js`): klopt.
+- Gemaakt: mensen verdwijnen niet meer voor je neus na hun gesprek (`houd` in `59-w19-dag.js`), de harde rand na het vliegeren, "Morning" in de middag, de knop bij het raam pas dichtbij.
+- Een AI-speler speelde de hele dag uit (duidelijk 6, leuk 7, nieuwsgierig 6), maar niet het klusje bij Rita, Ted en Fenna. Daarna gemaakt: sluitknop bij het kaartje, "Hold S" bij de vlieger, hints naar Kate. Na de reparaties niet opnieuw door een AI-speler gespeeld.
+- Getest met scripts: open19 (vier proeven), open18 (dag, lui), open17, open14 en open10 dag, avondloop 18 en 19, en vier van de 21 proeven van dag 1 tot en met 3. De volle 21 zijn niet opnieuw gedraaid. Geluid niet gehoord.
+- Open: de speler vond de middag wat doelloos en de wandeling lang. Nieuwe zinnen niet nagelezen door de schrijver.
+
 ## 30 december: versie 36, met dag 18
 - Dag 18 zit erin. Bestand: `blame-the-slime-dag-1-tot-18-v36.html`.
 - Anders dan het plan: de schoorsteen is eruit (de dag was te vol). Na de nacht zoekt de speler zelf wat erbij hoort, met gewone antwoorden in plaats van een kaart die vanzelf opent (die wilde Thijs niet). Het bankje brengt je 's avonds meteen naar de heuvel.

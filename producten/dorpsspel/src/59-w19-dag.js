@@ -8,6 +8,7 @@
   const M = D.motor, { S, ik, wie, afst, klank, roep, zoekVrij } = M, R = D.reis, V = D.GESPREK.vrij19, V18 = D.GESPREK.vrij18, BB = D.BOEK.vrij19, DO = D.DOEL.vrij19_EN, KN = D.KNOP19, X = D.d18, VL = D.vlieger, HV = 'haven', HE = 'heuvel', K = 'akkers', KRAT = D.vrij10.plek.KRAT;
   if (D.TAAL !== 'nl') { for (const k of ['touw18', 'vlieger', 'wakker', 'boek', 'wimdicht', 'wimopen', 'raam']) D.GESPREK.n9[k] = V[k]; Object.assign(X.TX, V.touwtekst); Object.assign(VL.TX, D.VLIEGER_EN); }
 
+  const PV = !!D.PROEFVERSIE; /* versie D: vragen, hints en boekje staan in proef/open/99j-dag-19.js */
   const DEUR = { x: 224, y: 352, kamer: HE }, KADE = { x: 706, y: 690, kamer: HV }, WEG = [[318, 436], [346, 440]], GELUK = ['bol', 'joop', 'otter', 'bel'];
   const dag = () => S.stap === 'v19vrij', nacht = () => KE().n9_dag === 18, goed = id => KE()['n9_' + id] === 'goed', klaarmet = () => !!nu().vlieger, bezet = () => !!X.staat().film || VL.aan || D.vel18.aan || D.film18.aan || D.dokter.aan;
   // twee ochtenden na nacht 8 vraagt Kaat waar het derde bewijs is, en dan gaat het eraf
@@ -18,9 +19,12 @@
   const plek = (id, av) => { if (av) return undefined; const n = nu();
     if (id === 'wim') return nacht() && klaarmet() ? [476, 588, 'onder', 0, HE] : null; if (id === 'ada') return [448, 566, 'onder', 1, HE]; if (id === 'mina') return [366, 562, 'onder', 0, HE];
     if (id === 'kaat') return bewijs() ? [...WEG[0], 'rechts', 0, HE] : touwfase() ? [476, 684, 'onder', 0, K] : undefined; if (id === 'prul' && bewijs()) return [...WEG[1], 'rechts', 1, HE];
-    if (id === 'riek' && nacht()) return KE().palen ? [500, 672, 'onder', 0, K] : X.staan() ? [552, 588, 'onder', 0, K] : [584, 594, 'onder', 0, K]; if (id === 'teun' && nacht()) return [160, 395, 'onder', 0, K];
+    if (id === 'riek' && nacht()) return KE().palen ? [500, 672, 'onder', 0, K] : X.staan() && !PV ? [552, 588, 'onder', 0, K] : [584, 594, 'onder', 0, K]; if (id === 'teun' && nacht()) return [160, 395, 'onder', 0, K];
     if (id === 'joop') return [522, 392, 'onder', 0, HV]; if (id === 'fenna') return X.drijft() ? [820, 692, 'onder', 0, HV] : [666, 691, 'onder', 0, HV];
     if (id === 'vera' && KE().verarecht && !n.zag.d19vera) return [736, 364, 'rechts', 1, HE]; if (id === 'cora') { const d = D.BUREN.dot; return [d.x + 36, d.y + 6, 'rechts', 1, null]; } };
+
+  // versie D: wie klaar is met praten blijft staan zolang jij in dat gebied bent, anders verdwijnt hij voor je neus
+  const houd = {}, blijfplek = (id, av) => { const q = plek(id, av), o = S.oord || null; if (!PV || av || !o) return q; if (houd.oord !== o || houd.stap !== S.stap) { for (const k in houd) delete houd[k]; houd.oord = o; houd.stap = S.stap; } const oud = houd[id]; if (oud && (!q || q[4] !== o || id === 'riek')) return oud; if (q && q[4] === o) houd[id] = q; return q; };
 
   const LIJST = {
     kaat: [['bewijs', bewijs, () => wie8() === 'bel' ? V.bewijsbel : V.bewijs], ['kaattouw', () => touwfase() && !bewijs(), () => V.kaat[soort()]]], prul: [['bewijs', bewijs, () => wie8() === 'bel' ? V.bewijsbel : V.bewijs]],
@@ -33,7 +37,7 @@
   const vliegeren = () => { if (S.zwart) return; h.vast(1); S.wachtOp = () => VL.voorbereid(); M.overgang(() => { h.vast(0); VL.open({ onthoud: S.vlieg ||= {}, hardop: !nacht(), klaar: () => { S.zwart = 0; S.zwartF = null; if (nacht()) { nu().wakker = 1; D.bewaar.vast?.(); X.wakker(); } else { VL.leeg(); buiten(); S.zwart = .5; S.zwartF = null; } }, stop: () => { S.zwart = .5; S.zwartF = null; } }); S.zwart = 0; }); };
   const minap = () => { if (nu().gepraat) return vliegeren(); h.allen(nacht() ? V.vlieger : V.vlieger.slice(4), () => { nu().gepraat = 1; vliegeren(); }); };
   // terug op het gras. Pas nu mag de dag om. Hij merkt het sleuteltje zelf, als jij er niets mee deed
-  const buiten = () => { const n = nu(); n.vlieger = 1; delete n.wakker; S.vrij.wijs = null; if (S.oord !== HE) R.aan(HE, null); const [x, y] = zoekVrij(420, 588); Object.assign(ik, { x, y, r: 'onder', loopt: false }); S.cam = null; S.fx = []; if (KE().kast === 'open') KE().wimzwijgt = 1; D.bewaar.vast?.(); if (nacht() && !n.sleutel) M.straks(1.4, () => { n.sleutel = 'wim'; klank.pak(); h.allen(V.wimsleutel); }); };
+  const buiten = () => { const n = nu(); n.vlieger = 1; delete n.wakker; S.vrij.wijs = null; S.tijd = Math.max(S.tijd, 840); if (S.oord !== HE) R.aan(HE, null); const [x, y] = zoekVrij(420, 588); Object.assign(ik, { x, y, r: 'onder', loopt: false }); S.cam = null; S.fx = []; if (KE().kast === 'open') KE().wimzwijgt = 1; D.bewaar.vast?.(); if (nacht() && !n.sleutel) M.straks(1.4, () => { n.sleutel = 'wim'; klank.pak(); h.allen(V.wimsleutel); }); };
 
   // ---- het sleuteltje. Binnen slaapt hij, en achter hem staat de kast
   const sleutel = () => { if (S.zwart) return; h.vast(1); S.wachtOp = () => D.dokter.voorbereid(); h.speel('deurkier', .4); M.overgang(() => { h.vast(0); D.dokter.open({ begin: 'kast', dag: 1, onthoud: {}, greep: KE().wim_greep || 'kussen', oogje: () => {}, klaar: u => { KE().kast = u.kast; KE().kast_laden = u.kast_laden; nu().sleutel = u.kast === 'open' ? 'open' : 'terug'; S.vrij.wijs = null; S.zwart = .5; S.zwartF = null; D.bewaar.vast?.(); if (u.kast !== 'open') M.straks(.7, () => h.allen(V.sleutelterug)); } }); S.zwart = 0; }); };
@@ -46,8 +50,8 @@
     if (nacht()) { if (!KE().palen && !bewijs()) l.push(!z.kaattouw ? ['kaat', DR.kaat] : X.staan() ? ['riek', DR.riek] : ['touw19', DR.touw]); if (!z.teunklaar) l.push(['teun', DR.teun]); if (goed('fenna') ? !z.fennaklaar : X.drijft()) l.push(goed('fenna') ? ['fenna', DR.fennagoed] : ['pont19', DR.fenna]); } if (KE().verarecht && !z.d19vera) l.push(['vera', BB.hulp.vera]); return l; };
 
   const mod = D.dagbasis({
-    dag: 19, naam: 'negentien', vorige: D.vrij18, V, BB, DO, vragen: ['vergeten'], wis: ['kast', 'kast_laden', 'wimzwijgt', 'palen', 'n8_af'], LIJST, plek, spreek, na: naspreek, regels, klaar: klaarmet, opvang: D.OPVANG19,
-    eerst: () => V.eerst, uur: n => (n.vlieger ? 360 : 0) + (KE().palen ? 50 : 0) + (n.zag.teunklaar ? 20 : 0) + (S.d18?.fenna || n.zag.fennaklaar ? 30 : 0), stil: bezet, bezig: bezet,
+    dag: 19, naam: 'negentien', vorige: D.vrij18, V, BB, DO, vragen: ['vergeten'], wis: ['kast', 'kast_laden', 'wimzwijgt', 'palen', 'n8_af'], LIJST, plek: blijfplek, spreek, na: naspreek, regels, klaar: klaarmet, opvang: D.OPVANG19,
+    eerst: () => V.eerst, uur: n => (n.vlieger || n.wakker ? 360 : 0) + (KE().palen ? 50 : 0) + (n.zag.teunklaar ? 20 : 0) + (S.d18?.fenna || n.zag.fennaklaar ? 30 : 0), stil: bezet, bezig: bezet,
     waar: id => id === 'deur19' ? h.inn(HE, [DEUR.x, 296]) : id === 'touw19' ? h.inn(K, [paal()[0], paal()[1] - 34]) : id === 'pont19' ? h.inn(HV, [KADE.x, KADE.y - 40]) : id === 'raam19' ? h.inn(null, [KRAT.x, KRAT.y - 56]) : undefined,
     knop: id => dag() && (id === 'mina' || id === 'ada') && klasbuiten() && nu().gepraat ? KN.vlieger : '', nieuws: id => dag() && id === 'mina' && klasbuiten(),
     doel: () => { const n = nu(); if (n.wakker || nacht() && !n.zag.wakker) return null; if (S.oord === K && n.zag.kaattouw && !KE().palen) return X.staan() ? h.bord(DO.riek, h.waar('riek')) : h.bord(DO.touw, h.waar('touw19'), `${S.d18?.paal0 || S.d18?.paal1 ? 1 : 0}/2`); if (S.oord === HV && X.drijft()) return h.bord(DO.fenna, h.waar('pont19')); return n.vlieger ? h.bord(DO.vrij, null) : h.bord(nacht() ? DO.klas : DO.klashard, h.waar('mina')); },
@@ -58,7 +62,7 @@
     bouw: () => { const o = (S.gebied ||= {}).heuvel ||= {}, z = slaapt() || !!nu().wakker; o.pauze = 0; o.stil = dag() && z ? 1 : 0; o.vel = dag() && z ? 1 : 0; o.kap = 'recht'; S.deur ||= {}; R.deur('klas', false); R.deur('wacht', !z); for (let i = S.mensen.length; i--;) if (S.mensen[i].gebied === HE && ['ada', 'wim'].includes(S.mensen[i].id)) S.mensen.splice(i, 1); },
     kansen: k => { const n = nu(); if (S.kamer === HE && magdeur()) { if (!n.zag.vel) k(DEUR, 34, 'vel lezen', leesvel, 55, KN.vel); else if (!n.sleutel) k(DEUR, 34, 'naar binnen', sleutel, 50, KN.sleutel); else k(DEUR, 34, 'vel lezen', leesvel, 12, KN.vel); for (const id of stoep()) k({ x: X.STOEP[id][0], y: X.STOEP[id][1] + 4, kamer: HE }, 18, 'bekijken', () => { klank.pak(); roep(ik, V.stoep[id].map(q => q[1]).join(' '), 3.6); }, 48, KN.stoep); }
       if (touwfase()) X.paalkans(k); if (S.kamer === HV && X.drijft() && !S.d18.trek) k(KADE, 60, 'trekken', () => { ik.r = 'rechts'; ik.links = false; h.allen(V.fennafout, () => { S.d18.trek = 1; S.d18.trekt = 0; ik.bol = .6; klank.pak(); }); }, 44, KN.trek); },
-    avkansen: k => { if (!S.kamer && !nu().zag.raam) k(KRAT, 40, 'opklimmen', () => X.kijkin(() => { nu().zag.raam = 1; S.vrij.wijs = null; S.tijd = Math.max(S.tijd, 1290); h.weet('vergeten', 'naalden'); D.bewaar.vast?.(); }), 40, KN.raam); },
+    avkansen: k => { if (!S.kamer && !nu().zag.raam) k(KRAT, PV ? 26 : 40, 'opklimmen', () => X.kijkin(() => { nu().zag.raam = 1; S.vrij.wijs = null; S.tijd = Math.max(S.tijd, 1290); if (!PV) h.weet('vergeten', 'naalden'); D.bewaar.vast?.(); }), 40, KN.raam); },
     tik: dt => { if (!dag()) return; const n = nu(); if (touwfase()) X.paaltik(dt); X.zethaven(dt); boottik();
       if (nacht() && !n.zag.wakker && !S.zwart && !D.praatNu() && !S.straks && S.sinds > 1.6 && S.oord === HE) { const l = stoep(); h.allen([...l.length ? l.flatMap(id => V.stoep[id]) : V.stoep.niets, ...V.sleutel], () => { n.zag.wakker = 1; ik.bol = .6; }); }
       /* Wim wordt wakker. Dit speelt zichzelf, ook na laden */ if (n.wakker && !X.staat().film && !D.praatNu() && !S.zwart && !VL.bezig() && !VL.aan) { while (!VL.voorbereid()); X.wakker(); } else if (S.kamer === HE && klasbuiten()) VL.voorbereid(); }
@@ -66,6 +70,6 @@
   const h = mod.h, { nu, KE } = h, leesvel = () => D.vel18.open(() => { nu().zag.vel = 1; });
   // Fenna in de roeiboot: ze dobbert midden op de rivier, tot jij haar terugtrekt
   const boottik = () => { if (S.kamer !== HV || !X.drijft()) return; const m = h.buur('fenna'), u = S.d18.trekt || 0, z = u * u * (3 - 2 * u); Object.assign(m, { x: 820 - 124 * z, y: 692, r: 'onder', loopt: false, route: null }); };
-  Object.assign(mod, { wimstoel: () => mod.aan() && !KE().n9_dag && S.kamer === 'wacht', slaapt, klasbuiten, nacht, touwfase, buiten, bewijs, minap, fluistert: () => slaapt() && S.kamer === HE, ochtend18: () => mod.aan() && nacht() && !nu().zag.wakker, boot: () => mod.aan() && dag() && nacht() && S.kamer === HV && X.drijft() ? h.buur('fenna') : null, buur: h.wien, DEUR, KADE, WEG, KRAT });
+  Object.assign(mod, { kaathier: () => S.oord === HE && !!houd.kaat && !bewijs(), kaattekst: () => V.kaat[soort()], wimstoel: () => mod.aan() && !KE().n9_dag && S.kamer === 'wacht', slaapt, klasbuiten, nacht, touwfase, buiten, bewijs, minap, fluistert: () => slaapt() && S.kamer === HE, ochtend18: () => mod.aan() && nacht() && !nu().zag.wakker, boot: () => mod.aan() && dag() && nacht() && S.kamer === HV && X.drijft() ? h.buur('fenna') : null, buur: h.wien, DEUR, KADE, WEG, KRAT });
   void afst; void wie;
 })();
