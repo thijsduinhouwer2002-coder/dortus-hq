@@ -1,18 +1,22 @@
-# YouTube-makers, nieuw gevonden 2026-12-29
+# YouTube-makers, nieuw gevonden 2026-12-30
 
 Bron: YouTube Data API v3 (GEZIEN), workflow youtube-makers.yml. Geen mailadressen in deze openbare repo; "mail" zegt alleen of er een adres in de kanaalbeschrijving staat. Score = passende woorden plus winkels plus mail; buiten 1.000 tot 500.000 abonnees min 5. Alles in youtube-gezien.csv wordt niet nog eens getoond.
 
 | score | kanaal | land | abonnees | mail | winkels | gevonden via |
 |---|---|---|---|---|---|---|
-| 4 | [OniZone Studio](https://www.youtube.com/@onizonestudio) | US | 111 | nee | cgtrader.com cults3d.com patreon.com | BJD 3d print: Luna Lovegood - Harry Potter - Custom Nendoroid hair - 3D printable custom hair |
-| 1 | [Epic Kool Scares](https://www.youtube.com/@epiccoolscares) | US | 33700 | nee |  | indie game merch figure: I WALKED INTO GAMESTOP AND FOUND TONS OF FNAF MERCH! 💀🔥 / Five Nights at Freddy& |
-| 1 | [kriya crafting](https://www.youtube.com/@kriyacrafting9419) | ? | 1120 | nee |  | vtuber merch figure acrylic: DIY Naruto Uzumaki Resin Keychain 🍥 / Naruto Anime Merch Making #Shorts |
-| 1 | [3DRules](https://www.youtube.com/@3drules-e9n) | ? | 3630 | nee |  | poseable figure 3d print: I 3D Printed A Mario Figure🇮🇹 #3dprinting #bambulab |
-| 0 | [BananaPong 3D Pen](https://www.youtube.com/@bananapong3dpen) | US | 39500 | nee |  | my oc as a figure 3d print: I Remade TOE JAMMER (from My Singing Monsters), Phase 4 Sprunki OC with 3D Pen |
-| 0 | [RedBeardLost](https://www.youtube.com/@redbeardlost) | US | 25100 | nee |  | indie game merch figure: Freddy Figure |
-| 0 | [Samin Yasar](https://www.youtube.com/@saminyasar_) | US | 142000 | nee |  | blender character to 3d print: Claude Can Now 3D Print Your Ideas to Life! |
-| 0 | [Simon Zhang](https://www.youtube.com/@simonzhang3d) | ? | 57600 | nee |  | Mixamo character 3d print: Did i master blender? |
-| 0 | [Lychee](https://www.youtube.com/@lychee3d) | FR | 82500 | nee |  | resin kit doll 3d printed: Everything You Need for Resin Printing (Any Budget!) |
-| 0 | [Craftulaura](https://www.youtube.com/@craftulaura) | ? | 2870 | nee |  | ball jointed doll blender: Головы для БЖД кукол #doll #ooak #diy #3дпечать #3dprinting #монстерхай #monster |
-| 0 | [Astralyn](https://www.youtube.com/@coldercarmean) | ? | 12800 | nee |  | vtuber merch figure acrylic: I get aha #honkaistarrail #hoyoverse #aha |
-| -5 | [Clouard](https://www.youtube.com/@clouardlp) | MX | 671 | nee |  | resin kit doll 3d printed: Lucy - CyberPunk Edgerunners - 3D Resin Print painting ESP / ENG Sub |
+| 2 | [3D Printylab](https://www.youtube.com/@3dprintylab) | US | 1580 | nee |  | resin kit doll 3d printed: 3D Print BMW M4 G82! 🏎️ Amazing 3D Printed Kit Card #shorts |
+| 2 | [XiaoJing](https://www.youtube.com/@xiaojing_live2d) | ? | 1420 | nee |  | print my vtuber model: The Live2D file behind a $1,000 VTuber model #vtuber |
+| 2 | [Lm3d_Official](https://www.youtube.com/@lm3d_official) | IT | 143000 | nee |  | 3d printed bjd articulated: 3d printing an articulated totodile!!!!!!! #pokemon #3dprinting #3dprinted #poke |
+| 1 | [LayerFoundry](https://www.youtube.com/@layer_foundry) | FI | 18200 | nee |  | poseable figure 3d print: I 3D Printed Grinch Hand… Now It Steals Christmas! 💚🎄 |
+| 1 | [blenderian](https://www.youtube.com/@blenderian.3d) | ? | 160000 | nee |  | VRoid 3D print figure: How to separate by loose parts in Blender #3d #blender |
+| 1 | [Print & Judge](https://www.youtube.com/@print_judge) | VN | 95800 | nee |  | 3d printed bjd articulated: This 3D Printed Ice Bear Has Serious Chill Vibes! |
+| 1 | [MIYA Dollrothy](https://www.youtube.com/@dollrothy) | JP | 1470 | nee |  | BJD 3d print: 3D Printing  Fix Software Errors & Enhance Your Prints!  #bjd  #dollcollecti |
+| 0 | [dollris_AIartist](https://www.youtube.com/@dollrisai) | ? | 5990 | nee |  | vtuber figure 3d printed: AI modeling 3d print ideas!for my dolls#3dprint #doll#TripoAl #ai3d #diy #chobit |
+| 0 | [Takerlama Official](https://www.youtube.com/@takerlamaofficial) | US | 3870 | nee |  | VRoid 3D print figure: How Good Is Takerlama’s $218 Mortal Kombat 2 Kitana Cosplay? #Takerlama |
+| -2 | [The Polygon Theory](https://www.youtube.com/@thepolygontheory) | ? | 18 | ja |  | VRoid 3D print figure: The Easiest Way to Create a 3D Character with AI (ChatGPT + Tripo + Blender) |
+| -2 | [Cults 3D](https://www.youtube.com/@cults.3d) | ? | 643 | nee | cults3d.com | poseable figure 3d print: 🩺 Doctor Doom Modular Figure • 3MF files |
+| -3 | [3DPupkin](https://www.youtube.com/@3dpupkin) | ? | 225 | nee | makerworld.com | blender character to 3d print: I 3D Printed a Chessboard That Rolls Up! |
+| -4 | [Slim](https://www.youtube.com/@slim41551) | ? | 151 | nee |  | VRChat avatar 3d print: Vibed to "ECHO" #vrchat #vrchatdancer |
+| -4 | [Clark Prints](https://www.youtube.com/@clarkprints) | ? | 8 | nee |  | 3d printed bjd articulated: How to 3D print a HUMAN SIZE statue 😳 #3dprinting #shorts |
+| -5 | [CUBIX VOID 3D](https://www.youtube.com/@cubix_void_3d) | ? | 16 | nee |  | Mixamo character 3d print: Prisma 3d physics animation #prisma3d #animation #simulation #3d #mobile |
+| -5 | [Arvent Clip.](https://www.youtube.com/@arventclip) | ID | 122 | nee |  | vtuber merch figure acrylic: The Most Chaotic Way to Display Merchandise on Your Wall |
