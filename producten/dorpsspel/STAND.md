@@ -11,6 +11,13 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## 30 december: versie 39, met dag 21
+Build "D v39": `python3 build.py uit.html proef hoed vrijer open dag2 ... dag21`. Test: `test/open21.js` (dag, houd, zonder, dorp). v38 blijft staan.
+De dag: `src/59-w21-dag.js`, `src/39-werkdagen9u-en.js`, `proef/open/99l-dag-21.js`, vragen en hints in `proef/open/39-(28 z's)-dag21-en.js` (nog niet door de schrijver nagelezen).
+Basis: 's avonds wordt eerst de open nacht van gisteren aangeboden, dan pas oudere. Tests: zet `D.TOT` opnieuw na herladen, anders loopt het spel door naar de volgende dag.
+Een AI-speler speelde heel dag 21 (niet: blaadjes houden, akkers, haven). Daarna gemaakt en alleen door scripts nagelopen: plek van Bun bij de school, twee hints, een zin van Bun. Bewust niet de hele reeks van 21 suites gedraaid. Geluid niet gehoord.
+Open: na het gesprek met Ada staat ze meteen klaar met de gewone vragen; van een bankje op de heuvel sta je 's avonds zonder uitleg bij de herberg.
+
 ## 30 december: versie 38, met dag 20 en nacht 10
 Build "D v38": `python3 build.py uit.html proef hoed vrijer open dag2 ... dag20`. Test: `test/open20.js` (dag, dicht, zonder, dorp). v37 blijft staan om op terug te vallen.
 - Vorm: `src/59-w20-dag.js` (de dag), `58-nacht-10.js` en `59-dictee.js` (de nacht, nu ook Engels), `proef/open/99k-dag-20.js`, zinnen in `39-werkdagen9t-en.js` (van de schrijver) en `39-(27 z's)-dag20-en.js` (nieuw, nog niet nagelezen). Dag 21 krijgt 28 z's.
