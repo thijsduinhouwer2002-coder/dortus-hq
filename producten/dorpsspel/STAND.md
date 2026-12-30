@@ -11,6 +11,14 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## v44 (30 december): dag 1 tot en met 26
+
+Dag 26 in `src/59-w26-dag.js`, de ochtend op de brug in `src/59-w24-dragen.js` ('ochtend', de speler drukt niets in: PAPIER punt 6 is klaar), zinnen in `src/39-werkdagen9z-en.js`, vragen en hints in `proef/open/99q-dag-26.js`.
+Build "D v44": zelfde opdracht als v43 met dag26 erbij. Test: `test/open26.js` (over, dag, keus, lui). v43 blijft staan. Nacht 12 eindigt nu met "doze off" in plaats van "get up", want je ligt er de volgende ochtend nog.
+Een AI-speler speelde dag 26 tot en met de slotkaart: plezier 6, duidelijkheid 5, sfeer 9, zin in morgen 7. Daarna gerepareerd: bij Kate kun je eerst rondvragen, een extra aanwijzing die past bij de stappen van gisteren, "that pan", de vraag blijft in het boekje, Sal gaat overdag terug naar de herberg en zit zichtbaar aan tafel. Alleen met scripts nagespeeld. Geluid niet gehoord. De toegevoegde zinnen (onderaan 9z en in dag26-en) zijn nog niet nagelezen door de schrijver.
+Geen vanzelf openend "That's odd": de vergelijking van de twee kaarsen zit op het stompje bij de brug, alleen als je er zelf naar kijkt.
+Voor dag 27: `S.keus.d26_wie` ('prul', 'hoogwater', 'niets') en `D.GESPREK.vrij26.prul.gezegd` / `.hoogwater` zijn voor de ochtend van dag 27 op het plein en staan er nog niet in. `S.keus.d26_zout` met `D.GESPREK.vrij26.soepna`: Sal, elke avond een keer. Nacht 12 overgeslagen: elke ochtend "Bigger nail."
+
 ## v43 (30 december): dag 1 tot en met 25, met nacht 12
 
 Dag 25 in `src/59-w25-dag.js`, het dragen (dag en nacht) in `src/59-w24-dragen.js` (`D.dragen`), zinnen in `src/39-werkdagen9y-en.js`, vragen en hints in `proef/open/99p-dag-25.js`.
