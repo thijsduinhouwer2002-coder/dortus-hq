@@ -11,6 +11,14 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## 30 december: versie 34, met dag 16
+Build "D v34": `python3 build.py uit.html proef hoed vrijer open dag2 ... dag16`. Test: `test/open16.js` (dag, leeg, lui). v33 blijft staan om op terug te vallen.
+Vorm: `proef/open/99g-dag-16.js`, zinnen in `39-zzzzzzzzzzzzzzzzzzzzzzz-dag16-en.js` (23 z's, dag 17 krijgt er 24).
+Fout gevonden en gemaakt: toets N (geef een naam) zette in de zoekploeg het geluid uit (`68-plattegrond.js`). Verstoppen kon niet als je er al helemaal achter stond.
+Na de AI-speler gemaakt: regels van de nacht staan er voor je ze nodig hebt, met lege handen mag je alsnog spullen halen, drie keer mis bij het meeademen is niet meer helemaal opnieuw kruipen, stippellijn bij elke sprong.
+Gespeeld door een AI-speler: de dag tot de tweede lantaarn (daarna overgeslagen) en de hele nacht, voor de reparaties. Daarna alleen scripts en beeld. Geluid niet gehoord.
+Open: in dag 17 moet nog een kaartje in het boekje over het briefje dat Kate dichtvouwde (`D.RAAR.laatste`, in versie D niet te zien). Meeademen na drie keer mis heeft geen eigen test. Nieuwe zinnen niet nagelezen door de schrijver. Er staat "Morning" terwijl het nog donker is na de nacht.
+
 ## 30 december: versie 33, met dag 15
 Build "D v33": `python3 build.py uit.html proef hoed vrijer open dag2 ... dag15`. Test: `test/open15.js` (dag, beker, sliep). v32 blijft staan om op terug te vallen.
 Na de AI-speler gemaakt: Gloop hangt lager en dus in beeld, eigen boot op de kaart in de mist, knop Hint (H) op het water, de vraag blijft staan bij de antwoorden, geluiden vallen niet meer onder de kaart, uitleg bij de drie oogjes.

@@ -5,7 +5,7 @@
 // 4. Wachtte je op de hooibaal, dan begint de avond ook vlak bij die plek.
 (() => {
   const V = D.vraag23, R = D.reis, T = D.dagen; if (!V || !R || !D.boekje) return;
-  const M = D.motor, { S, ik, hond, P } = M, AVOND = /^v\d+(avond|nacht)$|^n6Slaap$/ /* de weg terug na nacht 6 */, NAAST = 105, W = R.WEG.akkers, K = 'akkers';
+  const M = D.motor, { S, ik, hond, P } = M, AVOND = /^v\d+(avond|nacht)$|^n6Slaap$|^n8Terug$/ /* de weg terug na nacht 6 en 8 */, NAAST = 105, W = R.WEG.akkers, K = 'akkers';
   const avond = () => !!S.vrij && S.fase === 'spel' && AVOND.test(S.stap);
 
   // waar het verhaal je vanavond wil hebben: [x, y, gebied], ook in het donkere beeld
@@ -27,7 +27,7 @@
   let was = '', t0 = 0; const mee = dt => { if (!avond() || S.kamer || S.zwart || D.praatNu() || S.straks) { if (S.stap !== was && !avond()) was = ''; return; } if (S.stap === was) return; const p = doel(); if (!p) return; if (!p[2]) { if ((t0 += dt) > 1) { was = S.stap; t0 = 0; } return; } if (M.afst(P.bank, ik) > 90) { was = S.stap; return; } was = S.stap; t0 = 0; M.overgang(() => { R.aan(p[2], null); const q = doel(); if (inoord(q)) zetbij(q); }); };
 
   // ---- de hooibalen op de akkers: overdag, op de dagen dat je daar bezig bent
-  const BAAL = [{ x: 535, y: 474, hoog: 26, kamer: K }, { x: 141, y: 346, hoog: 26, kamer: K }], DAG = { v8vrij: () => D.vrij8, v9vrij: () => D.vrij9, v10vrij: () => D.vrij10, v11vrij: () => D.vrij11?.staat().fase === 'klaar' && D.vrij11, v12vrij: () => D.vrij12, v13vrij: () => D.vrij13?.staat().fase === 'klaar' && D.vrij13, v14vrij: () => D.vrij14?.klaar() && D.vrij14, v15vrij: () => D.vrij15?.klaar() && D.vrij15 };
+  const BAAL = [{ x: 535, y: 474, hoog: 26, kamer: K }, { x: 141, y: 346, hoog: 26, kamer: K }], DAG = { v8vrij: () => D.vrij8, v9vrij: () => D.vrij9, v10vrij: () => D.vrij10, v11vrij: () => D.vrij11?.staat().fase === 'klaar' && D.vrij11, v12vrij: () => D.vrij12, v13vrij: () => D.vrij13?.staat().fase === 'klaar' && D.vrij13, v14vrij: () => D.vrij14?.klaar() && D.vrij14, v15vrij: () => D.vrij15?.klaar() && D.vrij15, v16vrij: () => D.vrij16?.klaar() && D.vrij16 };
   const mag = () => !!S.vrij && S.fase === 'spel' && S.oord === K && S.kamer === K && (DAG[S.stap]?.() || null), dichtst = () => BAAL.slice().sort((a, b) => M.afst(a, ik) - M.afst(b, ik))[0]; let stil = 0;
   const wacht = (api, b) => D.vrij2.bankje(() => { S.zit = 0; if (S.oord) R.aan(null, S.oord); api.avond(); const p = doel(1); if (!p || p[2] && S.straks /* er komt nog een vraag waar je heen wilt: die gaat ervan uit dat je in het dorp staat */) return; if (p[2]) R.aan(p[2], null); const q = doel(1); if (inoord(q)) zetbij(q); }, b);
   for (const st in DAG) { const q = T[st]; if (!q) continue; const oud = q.kansen; q.kansen = k => { oud(k); const api = !S.zwart && mag(); if (!api || api.bezig || api.spel) return; for (const b of BAAL) k(b, 30, 'zitten', () => wacht(api, b), stil > 1 ? 6 : -200, 'zitten tot het avond is'); }; }
