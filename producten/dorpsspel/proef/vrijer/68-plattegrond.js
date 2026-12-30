@@ -7,7 +7,7 @@
   // [naam van de plek (leeg: gewoon een huis), x, y midden van het bordje, wie er woont of werkt, naar buiten (2: x is de linkerkant, zodat het naast de trap blijft staan)]
   const PLEKKEN = [['Square', 810, 445, []], ['Town hall', 810, 200, ['prul']], ['Bakery', 504, 246, ['bol']], ['Forge', 1122, 252, ['truus']], ['Inn', 796, 772, ['sjaan', 'lou']], ['', 200, 452, ['kaat', 'mina']], ['Shop', 636, 520, ['dot']], ['', 1010, 494, ['otis']], ['', 612, 138, ['nell']], ['', 1124, 794, ['cora', 'ivo']],
     ['Closed shop', 1310, 432, []], ['Pond', 1170, 650, []], ['Cave', 1512, 190, []], ['My hole', 810, 990, ['gloop']], ['Fields', 90, 905, ['teun', 'riek'], 1], ['Harbor', 1484, 960, ['joop', 'fenna', 'hank'], 1], ['Hill', 950, 60, ['wim', 'ada', 'vera'], 2]];
-  const DEUR = { truus: [1120, 362], smidse: [1120, 362], herberg: [810, 896], bakkerij: [504, 364], grot: [1490, 280], hol: [810, 960], akkers: [60, 842], haven: [1484, 980], heuvel: [894, 60] };
+  const DEUR = { truus: [1120, 362], smidse: [1120, 362], herberg: [810, 896], bakkerij: [504, 364], grot: [1490, 280], hol: [810, 960], akkers: [60, 842], haven: [1484, 980], heuvel: [894, 60], jaagpad: [914, 984] };
 
   // ---- wie Gloop kent: met wie hij gepraat heeft, of die hij gedag zei
   const kent = () => S.w1b ? S.w1b.kent ||= {} : {}, bekend = id => id === 'gloop' || !!kent()[id] || !!S.w1b?.buren?.[id];

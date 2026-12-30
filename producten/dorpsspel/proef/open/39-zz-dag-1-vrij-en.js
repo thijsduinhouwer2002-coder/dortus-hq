@@ -181,6 +181,7 @@ D.VRIJ1_EN = {
       akkers: 'Take the road out in the southwest corner.',
       haven: 'Take the road out in the southeast corner.',
       heuvel: 'North, past the town hall. Then keep climbing.',
+      jaagpad: 'Behind the inn, through the gap in the fence.',
       hier: 'Right here. Turn around.' // als het vlakbij is
     }
   },

@@ -9,7 +9,7 @@
   const WEG = {
     haven: { dorp: { aan: [1487, 992, 'boven'], rand: (x, y) => y > 1002 && Math.abs(x - 1490) < 40, uit: [1487, 976] }, daar: { aan: [48, 138, 'rechts'], rand: (x, y) => x < 27 && Math.abs(y - 134) < 40, uit: [40, 118] } },
     akkers: { dorp: { aan: [50, 843, 'rechts'], rand: (x, y) => x < 29 && Math.abs(y - 842) < 34, uit: [40, 824] }, daar: { aan: [1112, 357, 'links'], rand: (x, y) => x > 1133 && Math.abs(y - 356) < 40, uit: [1120, 338] } },
-    jaagpad: { dorp: { aan: [914, 992, 'boven'], rand: (x, y) => y > 1002 && Math.abs(x - 914) < 34, uit: [914, 978] }, daar: { aan: [214, 48, 'onder'], rand: (x, y) => y < 27 && Math.abs(x - 214) < 40, uit: [214, 40] } },
+    jaagpad: { dorp: { aan: [914, 982, 'boven'], rand: (x, y) => y > 1002 && Math.abs(x - 914) < 34, uit: [914, 978] }, daar: { aan: [214, 48, 'onder'], rand: (x, y) => y < 27 && Math.abs(x - 214) < 40, uit: [214, 40] } },
     heuvel: { dorp: { aan: [894, 70, 'onder'], rand: (x, y) => y < 52 && Math.abs(x - 894) < 30, uit: [894, 62] }, daar: { aan: [550, 716, 'boven'], rand: (x, y) => y > 740 && Math.abs(x - 550) < 40, uit: [550, 728] } } };
   const VELDWERK = d => S.vrij && d.id === 'bloemzak';                                       // de zakken meel van dag 4 blijven bij de molen
   const LATEN = ['steen', 'stok', 'brood', 'laars', 'vis', 'jam', 'deken', 'behang'];       // dit blijft liggen waar je het liet, de rest komt mee terug
@@ -31,7 +31,7 @@
   const klaar = {}, R = D.reis = { WEG, G, klaar }; const start = () => { if (M) return; ({ S, ik } = M = D.motor); S.open = S.open || {}; S.deur = S.deur || {}; S.gebied = S.gebied || {}; };
   // naar een gebied (of null: het dorp). Zwart beeld, en dat blijft zwart tot alles klaar is
   R.naar = id => { start(); const van = S.oord; id = id === 'dorp' ? null : id; if (S.zwart || (van || null) === id) return; if (id) { R.zwartduur = 0; S.wachtOp = () => { const t = performance.now(), ok = D.gebied[id].alvast(14); R.zwartduur += performance.now() - t; return ok; }; } M.overgang(() => R.aan(id, van)); };
-  R.aan = (id, van = S.oord) => { start(); if (id) { D.gebied[id].alvast(Infinity); klaar[id] = true; } const [x, y, r] = id ? WEG[id].daar.aan : (WEG[van] || WEG.haven).dorp.aan; naarHuis(); if (van) meenemen(van); M.naarBuiten(x, y, id); const [a, b] = M.zoekVrij(x, y); Object.assign(ik, { x: a, y: b, r: r === 'links' ? 'rechts' : r, links: r === 'links', loopt: false });
+  let net = false; /* net aangekomen, misschien nog op de rand: dan niet meteen weer terug */ R.aan = (id, van = S.oord) => { start(); net = true; if (id) { D.gebied[id].alvast(Infinity); klaar[id] = true; } const [x, y, r] = id ? WEG[id].daar.aan : (WEG[van] || WEG.haven).dorp.aan; naarHuis(); if (van) meenemen(van); M.naarBuiten(x, y, id); const [a, b] = M.zoekVrij(x, y); Object.assign(ik, { x: a, y: b, r: r === 'links' ? 'rechts' : r, links: r === 'links', loopt: false });
     Object.assign(M.hond, { x: a + (r === 'rechts' ? -16 : r === 'links' ? 16 : 14), y: b + (r === 'boven' ? 6 : 3), route: null, haal: null, wacht: .5, loopt: false }); S.rook = []; S.zit = 0; S.drempel = null;
     if (id) { roepOp(id); if (!pak(S, 'geweest').includes(id)) S.geweest.push(id); } };
   // wat het verhaal nog nodig kan hebben, blijft nooit achter waar je niet meer bent: het ligt naast het pad in het dorp
@@ -51,9 +51,9 @@
   R.tik = () => { start(); for (const n of Object.keys(WEG)) { const ja = !!S.open[n]; if (!!w.uitgang[n].open !== ja) w.zetUit(n, ja); }
     if (!S.wachtOp) for (const n of Object.keys(WEG)) if (S.open[n] && !klaar[n]) { klaar[n] = D.gebied[n].alvast(ik.loopt ? 2 : 4); break; } };
   // elke tik dat je rondloopt. Waar betekent: Gloop is net op reis gegaan, niet verder lopen
-  R.stap = dt => { start(); if (S.zwart) return false; wandel(dt); if (!S.kamer) { vrijleggen(); for (const n of Object.keys(WEG)) if (S.open[n] && WEG[n].dorp.rand(ik.x, ik.y)) { R.naar(n); return true; } return false; }
+  R.stap = dt => { start(); if (S.zwart) return false; wandel(dt); if (!S.kamer) { vrijleggen(); let op = false; for (const n of Object.keys(WEG)) if (S.open[n] && WEG[n].dorp.rand(ik.x, ik.y)) { if (net) { op = true; continue; } R.naar(n); return true; } if (!op) net = false; return false; }
     const n = S.oord; if (!n) return false; if (S.kamer !== n) { D.kamers[S.kamer]?.tik?.(dt, S, M); return false; }
-    if (WEG[n].daar.rand(ik.x, ik.y)) { R.naar(null); return true; } D.gebied[n].tik?.(dt, S, M); return false; };
+    if (!WEG[n].daar.rand(ik.x, ik.y)) net = false; else if (!net) { R.naar(null); return true; } D.gebied[n].tik?.(dt, S, M); return false; };
   const laag = (soort, g, cx, cy) => { if (!S?.kamer) return; const h = S.kamer === S.oord ? D.gebied[S.oord] : D.kamers[S.kamer]; h?.[soort]?.(g, cx, cy, S, M); };
   R.onder = (g, cx, cy) => laag('onder', g, cx, cy); R.teken = (g, cx, cy) => laag('teken', g, cx, cy);
 
