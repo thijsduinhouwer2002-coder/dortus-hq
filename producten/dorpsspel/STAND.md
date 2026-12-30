@@ -11,6 +11,18 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## v52 (30 december): dag 23, 28 en 29 duidelijker
+
+- Bakkerij: vanaf dag 7 lag het slapende hoofd van Bun (oude nacht 2) op de tafel. Weg (`40-spel.js`, regel 440).
+- Dag 23: het kloppen is in beeld (het beeld zoomt uit tot het raam), Gloop zegt bij stil licht of een geul rustig wordt, bord bij het slotbeeld, hint na de rondvraag. AI-speler ervoor 7/6/9/8. Reparaties alleen met scripts getest.
+- Dag 28: letters tellen mee (x van 11), eerste E bij het spandoek kiest niet meer per ongeluk, balkje bij Otis, beeld schuift omhoog bij gesprekken. AI-speler ervoor 7/5/9/7, erna 7/7/9/8.
+- Dag 29: bord en hint per stap van de nacht. AI-speler ervoor 7/6/8/8, haalde het slot net niet binnen 160 opdrachten. Reparaties alleen met scripts getest.
+- Poppetjes in close-up hebben hun pet op (`D.metpet` in 59-w24-dragen.js).
+- Kaart: iemand telt pas bij een plek als hij er echt dichtbij staat; Mina doet vanaf dag 20 mee.
+- Testwijziging: open28 verwacht nu dat de eerste E bij het spandoek nog niets ophangt.
+- `test/plattegrond.js`: de 3 fouten komen doordat de test bij een oudere uitvoering hoort. In het spel nagekeken op dag 26 en 31: kaart vanuit het boekje en 's avonds werkt.
+- Open: middag van dag 23 en 25 is mager, Gloop verdwijnt soms achter huizen, schrijver heeft de nieuwe zinnen niet gelezen.
+
 ## v51 (30 december): dag 25, 26, 30 en 31 nagespeeld, en een kaart die klopt
 
 - Kaart: vanaf dag 4 staat iedereen waar hij die dag buiten is (`vandaag()` in `68-plattegrond.js`, via `mod.dagplek` uit 59-w14-0basis.js), bordje "River path" erbij, bordjes over elkaar schuiven opzij.

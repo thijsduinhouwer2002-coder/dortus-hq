@@ -11,13 +11,15 @@
 
   // ---- de banen in het kroos: breed en recht van een boot, dun en krom van een eend. Ze blijven de hele nacht staan
   const breed = RV.baan(13, 1e9), dun = RV.baan(2.6, 1e9); let baanvan = '';
-  let schijnt = [0, 0, 0]; const banen = q => { const k = q ? q.goed + '/' + q.stoor : ''; if (k === baanvan) return; baanvan = k; breed.wis(); dun.wis(); if (!q) return; for (let x = 1036; x < 1226; x += 2) { breed.trek(x, JP.geul(q.goed, x)); dun.trek(x, JP.geul(q.stoor, x) + Math.sin(x / 8) * 6 + Math.sin(x / 19) * 5); } };
+  let schijnt = [0, 0, 0], gezien = [0, 0, 0]; const banen = q => { const k = q ? q.goed + '/' + q.stoor : ''; if (k === baanvan) return; baanvan = k; breed.wis(); dun.wis(); if (!q) return; for (let x = 1036; x < 1226; x += 2) { breed.trek(x, JP.geul(q.goed, x)); dun.trek(x, JP.geul(q.stoor, x) + Math.sin(x / 8) * 6 + Math.sin(x / 19) * 5); } };
 
   // ---- elke tik. Kies je planken, dan is dat je keuze
   let pt = 0, ht = 0, bezig = 0, eendT = 0; const eend = (n, i) => JP.dingen?.find(d => d.naam === 'slaapeend' + (n * 3 + i));
   const kop = (n, i, op) => { const d = eend(n, i); if (d) d.c = T.jaageend(op ? 1 : 0); };
   const stap = (dt, deel, n, api) => { schijnt = schijnt.map((t, i) => LI.aan && F[deel] && LI.raakt((SPL[F[deel]].x0 + SPL[F[deel]].x1) / 2, JP.geul(i, (SPL[F[deel]].x0 + SPL[F[deel]].x1) / 2), 3) ? t + dt : Math.max(0, t - dt * .5)); for (const q of ringen) q.t += dt; for (let i = ringen.length; i--;) if (ringen[i].t > 4) ringen.splice(i, 1); const q = n?.[deel]; banen(deel === 'bank' && n?.aan || n?.bank?.ok ? n.bank : null); if (n?.riet?.ok) kop(1, n.riet.goed, 1); if (n?.bank?.ok) kop(2, n.bank.goed, 1);
     const l = JP.lampen?.find(z => z.naam === 'jaaglamp2'); if (l) l.uit = deel !== 'klaar' && !n?.aan; if (!q || S.zwart) return; const s = SPL[F[deel]], mid = (s.x0 + s.x1) / 2;
+    // hou je het licht ergens lang op stil, dan zegt hij wat hij ziet. Kiezen doe je zelf
+    if (deel === 'riet' && LI.aan) { gezien = gezien.map((z, i) => schijnt[i] ? z : 0); schijnt.forEach((t, i) => { if (t > (i === q.stoor ? 5 : 3) && !gezien[i]) { gezien[i] = 1; M.roep({ x: mid, y: JP.geul(i, mid) - 6, kamer: 'jaagpad' }, D.GESPREK.vrij23[i === q.goed ? 'deint' : 'stil'], 2.4); } }); }
     if (deel === 'riet' && !q.ok && (ht -= dt) < 0) { ht = 2.1; const x = mid - 100 + Math.random() * 90, y = JP.geul(q.stoor, x); ring(x, y, 1); speel('plonsklein', .5); if (Math.random() < .4) zeg(x, y - 8, L().plons, 1.2); }
     if (deel === 'bank' && !q.ok && n.aan && (pt -= dt) < 0) { pt = 7; const x = 1262, y = 352; ring(x, y, 1, 1); speel('piep', .4); zeg(x, y - 8, L().piep, 1); M.straks || 0; ring(1300, 380, .8, 1, 1.1); }
     if (LI.aan || q.ok || ik.weg || api.bezig()) return; const i = DEK.findIndex(y => Math.abs(ik.y - y) < 17); if (i < 0 || ik.x < mid + 18 || ik.x > s.x1 - 70) return; if (!api.keek(deel)) return api.eerst(deel); // voorbij de eend: je hebt gekozen

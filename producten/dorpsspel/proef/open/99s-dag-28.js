@@ -10,7 +10,7 @@
   const rest3 = id => D.vrij3.klaar() ? [] : V.RONDES[3](id).map(r => r.filter(q => !S.vrij.drie.zag[q.k] && !/last night/i.test(q.t))), wie = Object.keys(G.onder.luck);
   V.ONDERWERP[28] = Object.fromEntries(wie.map(id => ['doek28' + id, 'doek28'])); V.BEKEND.doek28 = () => false;
   V.RONDES[28] = id => { const q = V.vraag(28, id), l = [], k = S.keus?.d28_doek || 'niets'; if (V28.na('bouw') && wie.includes(id)) l.push(q('doek28' + id, { altijd: 1, blijft: 1, t: L.knop.doek28, als: () => true, r: () => [[id, G.onder[S.keus?.d28_doek || 'niets'][id]]] })); return [l, ...rest3(id)]; };
-  const gratis = id => { if (!vrij()) return null; const e = (V28.LIJST[id] || []).find(q => !z()[q[0]] && q[1]()); return e ? { k: e[0], d: 28, e } : null; };
+  const gratis = id => { if (!vrij() || V28.bezet() === 1) return null; const e = (V28.LIJST[id] || []).find(q => !z()[q[0]] && q[1]()); return e ? { k: e[0], d: 28, e } : null; };
 
   // ---- hints
   const deur = () => { const r = M.kiesHier(); return r?.deur ? [r.deur.x, r.deur.y - 14] : null; }, RIJ = new Set(Object.values(H)), klaar = () => vrij() && V28.klaar();

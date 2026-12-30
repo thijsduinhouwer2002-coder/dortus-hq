@@ -49,7 +49,7 @@ D.GESPREK.vrij28 = {
 
   // ---- DE AVOND
   teun: ['All quiet...', 'Still quiet...', 'Zzz.'], // drie rondes, de derde slapend
-  truus: [['truus', 'That hat\'s too big for him. Seven years.']], // er brandt licht boven. Ze loopt door
+  truus: [['truus', 'Town hall\'s still got a light on.'], ['truus', 'That hat\'s too big for him. Seven years.']], // er brandt licht boven. Ze loopt door
   slapen: [['gloop', 'What does the mayor do at a draw?']]
 };
 D.DOEL.vrij28_EN = { letters: ['Look at the letters', 'They\'re drying all over the place. E: look.'], leg: ['What does it say?', 'Lay them out on the grass. There\'s room for two lines.'], lijn: ['Be the line', 'Between the town hall and the inn. Pick what goes in between.'], opbouw: ['Help set up the party', `${HA}, ${NE}, ${OT}, ${DO}, and ${VE} could use a hand.`] };
@@ -61,7 +61,7 @@ D.BOEK.vrij28 = {
 };
 }
 // ---- toegevoegd bij het bouwen (30 december), nog niet nagelezen door de schrijver
-Object.assign(D.GESPREK.vrij28, { te_vroeg: D.GESPREK.vrij19.te_vroeg, eerst: { letters: 'Everything\'s blue out here. I want to know what they\'re painting.', leg: 'I have all the letters. I want to know what they say.', lijn: 'There\'s a line missing between those two lamps. I\'m stretchy.' }, goodeerst: 'That\'s a word. But it doesn\'t go in front.', goed: 'Good. Good what?', naam: 'GLOOP. That\'s me. There\'s a little face in the second O.',
+Object.assign(D.GESPREK.vrij28, { te_vroeg: D.GESPREK.vrij19.te_vroeg, eerst: { letters: 'Everybody\'s got blue paint on. I want to know what they\'re painting.', leg: 'I have all the letters. I want to know what they say.', lijn: 'There\'s a line missing between those two lamps. I\'m stretchy.' }, watnou: 'LUCK? BYE? You pick.', genoeg: 'That\'s three. The bench by the town hall looks nice.', goodeerst: 'That\'s a word. But it doesn\'t go in front.', goed: 'Good. Good what?', naam: 'GLOOP. That\'s me. There\'s a little face in the second O.',
   hankroep: ['Left! No, the other left!', 'Mind the water! That\'s my side of it!', 'Yes, I\'d love some soup!'], pot: ['It came up.', 'It\'s less nervous now.', 'Hello.', 'That\'s all of them.'], otisroep: ['Steady.', 'Don\'t look at the hammer.', 'One more.', 'There.'], veralaag: '"Gloop: in the cave, asleep." In my handwriting.' });
 D.KNOP28 = { kijk: 'look at the letters', kind: 'say hello', leg: 'lay out the letters', zet: 'put it down', terug: 'take one back', lijn: 'be the line', hang: 'hang it like this', verhang: 'change the banner', tafel: 'get under the table', pot: 'splash', poot: 'hold the leg', vasthouden: 'hold it down', goedzo: 'keep holding', stoel: 'take two chairs', stoelneer: 'put the chairs down', boekneer: 'put the book down' };
 Object.assign(D.DOEL.vrij28_EN, { opbouw: ['Help set up the party', 'Look for the "!". I can\'t help everybody.'], schuif: ['What does it say?', 'A and D: pick a letter. E: put it down.'], tak: ['Good... what?', 'W and S: choose a branch. Use every letter.'], hang: ['What goes in between?', 'A or D: pick up a sheet. E: hang it.'], rol: ['Roll the table', 'Hold A.'], poot: ['Hold the leg', 'Keep E pressed until he\'s done.'], potten: ['One splash for every pot', 'They\'re around the well.'], stoelen: ['Carry the chairs', 'From the shop to the well.'], stoelneer: ['Carry the chairs', 'Put them down by the well.'], boek: ['Carry the weather book', 'There\'s a stand near the town hall.'], lijn: ['Be the line', 'Between the two lamps at the town hall.'], leg: ['What does it say?', 'Lay them out on the grass, next to the children.'] });
