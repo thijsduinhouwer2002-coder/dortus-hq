@@ -92,4 +92,4 @@ Object.assign(D.DOEL.vrij30_EN, { geen: ['Still no stamp', 'The bridge has to wa
 D.PRAAT30 = { hoeden: 'Who are those hats for?', brief: 'I found your letter.', klont: 'There\'s something in my belly.', feest: 'What happened that night?', laat: 'It\'s late.' };
 D.SLOT30 = ['That was day 30.', 'His door stayed open.'];
 D.GESPREK.bos_EN.feest[2][2][0][0] = `You ordered twenty more jars from ${D.NAMEN_EN.bol}. Why?`; // was "What about those twenty jars?": de eerste speler wist niet meer welke potten
-{ const V = D.GESPREK.vrij30, los = V.te_vroeg; Object.defineProperty(V, 'te_vroeg', { enumerable: true, get: () => { const f = D.vrij30?.fasenu?.(); return f === 'laatste' ? 'It\'s still light out. And they\'re waiting for me at the bridge.' : f === 'hoed' ? 'I just got up. And somebody\'s waiting out there.' : los; } }); }
+{ const V = D.GESPREK.vrij30, los = V.te_vroeg; Object.defineProperty(V, 'te_vroeg', { enumerable: true, get: () => { const f = D.motor?.S?.vrij?.dertig?.fase; return f === 'laatste' ? 'It\'s still light out. And they\'re waiting for me at the bridge.' : f === 'hoed' ? 'I just got up. And somebody\'s waiting out there.' : los; } }); }
