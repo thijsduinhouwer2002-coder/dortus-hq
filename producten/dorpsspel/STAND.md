@@ -11,6 +11,13 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## v45 (30 december): dag 1 tot en met 27
+
+Dag 27 in `src/59-w27-dag.js`, de vier schermen (stembus, boon, lied, steentje) in `src/59-w26-stembus.js` (`D.stembus`), zinnen in `src/39-werkdagen9za-en.js`, vragen en hints in `proef/open/99r-dag-27.js`.
+Build "D v45": zelfde opdracht als v44 met dag27 erbij. Test: `test/open27.js` (over, dag, keus, lui). v44 blijft staan.
+Een AI-speler speelde dag 27 tot en met de slotkaart: plezier 7, duidelijkheid 6, sfeer 9, zin in morgen 8. Hij bleef lang hangen bij de kar. Daarna gerepareerd: gewoon tegen de achterkant aan lopen duwt, Cora trekt voorop (en verbergt Gloop niet meer), bordje en hint noemen kant en richting, de rij loopt sneller, bonen lijken op bonen, bij het hol gaat de deur voor op de hond. Alleen met scripts nagespeeld. Geluid niet gehoord. De toegevoegde zinnen (onderaan 9za en in dag27-en) zijn nog niet nagelezen door de schrijver.
+Voor dag 28: `S.keus.d27_prijs` ('eerlijk', 'niets', 'mina'), `S.keus.d27_lied` ('hoog', 'laag', 'in'), `D.LOS.vrij27_EN.bordniets` (bord op de ochtend van dag 28 bij 'niets'), `D.GESPREK.vrij27.d28riek` en `.d28ivo` als `S.vrij.zevenentwintig.zag.riek` / `.ivo`. De soepzin van Sal op avonden na dag 27 staat nog alleen in dag 27.
+
 ## v44 (30 december): dag 1 tot en met 26
 
 Dag 26 in `src/59-w26-dag.js`, de ochtend op de brug in `src/59-w24-dragen.js` ('ochtend', de speler drukt niets in: PAPIER punt 6 is klaar), zinnen in `src/39-werkdagen9z-en.js`, vragen en hints in `proef/open/99q-dag-26.js`.
