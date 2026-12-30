@@ -11,6 +11,15 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## v49 (30 december): dag 1 tot en met 31, het eerste deel is rond
+Nieuw: `src/59-w31-0feest.js` (D.feest: het feest van opzij, moet voor 59-w31-dag.js laden), `src/59-w31-dag.js` (D.vrij31, naam 'eenendertig'), zinnen in `src/39-werkdagen9ze-en.js`, hints in `proef/open/39-(38 z's)-dag31-en.js` en `99v-dag-31.js`.
+Build "D v49": zelfde opdracht als v48 met dag31 erbij. Test: `test/open31.js` (dag, buik, a, b, c). v48 blijft staan.
+Wie helpt telt mee: `S.vrij.hielp` (bij elk hartje), `d28_hielp`, `d27_lied` en elke `zag.<id>werkklaar`. De steentjes van elke avond komen uit `D.speur.nu().stenen`. Halverwege herladen gaat verder via `S.vrij.eenendertig.feest.deel`.
+Blijft voor later: `S.keus.d31_einde` (a, b, c), `d31_wie`, `d31_stemmen`, `d31_blijft` (1 of 0), `d31_lach`.
+Weggelaten uit het plan: wie je van de zeven nooit hielp staat die middag niet te sjouwen. Bij de steentjes staat het nummer van de dag, de eerste speler snapte het zonder nummer niet.
+AI-speler op dag 31 tot het slot: plezier 5, duidelijkheid 5, sfeer 8, slot 6. Hij sloeg door doordrukken op E het neerleggen over. Daarna: eerst lopen en navragen, duidelijker afloop, minder wachten, betere tekeningen van het pak en de hoed. Dat is alleen met scripts nagespeeld. Geluid niet gehoord.
+Nog open: PAPIER punt 3 (dag 18, zelf het prentje kiezen bij Fenna), de schrijver heeft de toegevoegde zinnen van dag 6 tot en met 31 nog niet nagelezen, en niemand speelde alle dagen achter elkaar: de speelduur is dus niet gemeten.
+
 ## v48 (30 december): dag 1 tot en met 30, met de avond in het bos
 Nieuw: `src/59-w29-bos.js` (D.bos: schermen 'brug' en 'bos', en D.wie30: het vak wie, waarmee, waarom), `src/59-w30-dag.js` (D.vrij30, naam 'dertig'), zinnen in `src/39-werkdagen9zd-en.js`, hints en vragen in `proef/open/39-(37 z's)-dag30-en.js` en `99u-dag-30.js`.
 Build "D v48": zelfde opdracht als v47 met dag30 erbij. Test: `test/open30.js` (over, dag, avond, rest). v47 blijft staan.
