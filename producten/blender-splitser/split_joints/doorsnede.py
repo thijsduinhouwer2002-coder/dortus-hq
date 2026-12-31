@@ -90,7 +90,7 @@ def klaring(us, vs, binnen):
 
 
 def klaring_1121(us, vs, binnen):
-    """The same distances, worked out point by point as in 1.1.21 (slower). The last digits differ, and those decide
+    """The same distances, with the last digits of 1.1.21. Those differ from klaring, and decide
     between two equally good spots for a number. For models that must come out exactly as in 1.1.21 (huid.py)."""
     nv, nu = binnen.shape
     hu = (us[1] - us[0]) if nu > 1 else 1.0
@@ -104,17 +104,21 @@ def klaring_1121(us, vs, binnen):
     buur[:, :-1] |= pad[:, 1:]
     ri, rj = np.nonzero(buur & ~pad)  # outside points next to an inside point
     uit = np.zeros((nv, nu))
-    bi, bj = np.nonzero(binnen)
-    if len(bi) == 0 or len(ri) == 0:
+    if not binnen.any() or len(ri) == 0:
         return uit
-    ru, rv = us[0] + (rj - 1) * hu, vs[0] + (ri - 1) * hv
-    pu, pv = us[bj], vs[bi]
-    beste = np.empty(len(bi))
-    for s in range(0, len(bi), 4096):
-        du = pu[s:s + 4096, None] - ru[None, :]
-        dv = pv[s:s + 4096, None] - rv[None, :]
-        beste[s:s + 4096] = np.sqrt((du * du + dv * dv).min(axis=1))
-    uit[bi, bj] = np.maximum(beste - 0.5 * max(hu, hv), 0.0)
+    # du2 + dv2 is smallest where dv2 is smallest within one column, also in the last digit, so one distance per column
+    # is enough. That gives exactly the numbers of 1.1.21, without comparing with every point of the edge.
+    volgorde = np.argsort(rj, kind="stable")
+    ri, rj = ri[volgorde], rj[volgorde]
+    kol, begin = np.unique(rj, return_index=True)
+    rijen = np.nonzero(binnen.any(axis=1))[0]
+    dv = vs[rijen][:, None] - (vs[0] + (ri - 1) * hv)[None, :]
+    dv2 = np.minimum.reduceat(dv * dv, begin, axis=1)
+    du = us[:, None] - (us[0] + (kol - 1) * hu)[None, :]
+    du2 = du * du
+    for k, i in enumerate(rijen):
+        j = np.nonzero(binnen[i])[0]
+        uit[i, j] = np.maximum(np.sqrt((du2[j] + dv2[k]).min(axis=1)) - 0.5 * max(hu, hv), 0.0)
     return uit
 
 

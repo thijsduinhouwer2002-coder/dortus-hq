@@ -884,5 +884,26 @@ stap("hoofd: een stuk zonder pen wordt geteld", (m.zonder([[100.0, 200.0], [], [
 klein = plan.maak(pop[0], (40.0, 40.0, 40.0), pop[1], om_hoofd=True)
 stap("hoofd: groter dan het bed, dan toch een plan", bool(klein) and klein.get("stukken", 0) > 8 and klein.get("fout") is None, str(klein)[:80])
 
+
+def klaring_punten(us, vs, binnen):
+    """The distances of 1.1.21 as they were first written: every inside point against every outside grid point."""
+    hu, hv = us[1] - us[0], vs[1] - vs[0]
+    pad = np.pad(binnen, 1)
+    ri, rj = np.nonzero(~pad)
+    ru, rv = us[0] + (rj - 1) * hu, vs[0] + (ri - 1) * hv
+    uit = np.zeros(binnen.shape)
+    for i, j in zip(*np.nonzero(binnen)):
+        du, dv = us[j] - ru, vs[i] - rv
+        uit[i, j] = max(np.sqrt((du * du + dv * dv).min()) - 0.5 * max(hu, hv), 0.0)
+    return uit
+
+
+dobbel, anders = np.random.default_rng(1126), 0
+for k in range(60):
+    us, vs = (dobbel.uniform(-300, 300) + np.arange(dobbel.integers(2, 30)) * dobbel.uniform(0.3, 1.5) for _ in range(2))
+    binnen = dobbel.random((len(vs), len(us))) < (0.97 if k % 2 else 0.6)
+    anders += not np.array_equal(doorsnede.klaring_1121(us, vs, binnen), klaring_punten(us, vs, binnen))
+stap("klaring_1121: tot op het laatste cijfer als in 1.1.21", anders == 0, f"{anders} van 60 anders")
+
 print(f"[sj-logica] KLAAR {len(fouten)} FOUT {fouten}")
 sys.exit(1 if fouten else 0)
