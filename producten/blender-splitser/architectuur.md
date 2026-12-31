@@ -98,3 +98,4 @@ Op elk stuk: `sj_stuk`, `sj_cel`, `sj_midden_mm`, `sj_gaten` (JSON: p, as, teken
 
 Bekende grens (31 dec 2026, ook in 1.1.25): in Blender 4.2 geeft Exact bij een holle bol met een hoofd op één van 17 hoekpunten niets terug. Dan volgt de waterdichte kopie, en die is massief. In 5.3 niet. De toets "holle bol, hoofd overkant" kiest dat punt soms (volgorde van bmesh wisselt per start) en is dan terecht rood.
 Ook bekend: `hinder` kijkt met stralen vanuit een steekproef van driehoeken en kan twee dunne, kruisende balken missen. Het gotische beeld (700 mm, 35 delen) krijgt geen lijmplan, omdat delen elkaar over en weer hinderen; het paneel zegt dan "Try the fit before you glue".
+`controle.bvh_mm` meet de wand per driehoek en slaat driehoeken zonder breedte over (bloempot, 31 dec 2026: vals rood met "wall 0.0"; ook in 1.1.25).

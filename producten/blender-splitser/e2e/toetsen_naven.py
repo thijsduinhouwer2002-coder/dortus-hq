@@ -218,7 +218,35 @@ def beeld(lijst, uitmap, naam):
         log(f"naven: beeld niet gemaakt: {e!r}")
 
 
+def toets_plat_driehoekje():
+    """Flower pot, 31 dec 2026: a triangle without width on the cut, right across a boss, gave "wall 0.0" and a red part.
+    Two walls 5 mm to each side of the hole, one joined to the other by such a triangle; the wall must read 3 mm."""
+    import importlib
+    controle = importlib.import_module("bl_ext.user_default.click_cuts.controle")
+    me = bpy.data.meshes.new("sj_plat")
+    me.from_pydata([(-5, -9, -20), (-5, 9, -20), (-5, 9, 0), (-5, -9, 0), (5, -9, -20), (5, 9, -20), (5, 9, 0), (5, -9, 0),
+                    (-5, 0, 0), (0, 0, 0), (5, 0, 0)], [], [(0, 1, 2, 3), (4, 5, 6, 7), (8, 9, 10)])
+    ob = bpy.data.objects.new("sj_plat", me)
+    gat = {"p": [0.0, 0.0, 0.0], "as": 2, "teken": 1, "snede": 0.0, "r_gat": 2.0, "diepte": 6.0}
+    # the same triangle a hair under the cut (0.01 mm): not on the plane any more, still without width
+    for z in (0.0, -0.01):
+        for i in (8, 9, 10):
+            me.vertices[i].co.z = z
+        me.update()
+        wand = controle.wand_rond_gaten(ob, [gat], 1.0)
+        stap(f"naven: driehoekje zonder breedte op {z:g} mm telt niet als wand", abs(wand - 3.0) < 0.01, f"wand {wand:.3f}")
+    # a real thin spot must still be seen: one wall moved to 0.5 mm from the hole
+    for i in (4, 5, 6, 7):
+        me.vertices[i].co.x = 2.5
+    me.update()
+    wand = controle.wand_rond_gaten(ob, [gat], 1.0)
+    stap("naven: een echte dunne wand blijft zichtbaar", abs(wand - 0.5) < 0.01, f"wand {wand:.3f}")
+    bpy.data.objects.remove(ob)
+    bpy.data.meshes.remove(me)
+
+
 def alles(uitmap):
+    toets_plat_driehoekje()
     for wand in (3.0, 2.0):
         toets_helm(wand, uitmap)
     for wand in (2.0, 3.0, 4.0):

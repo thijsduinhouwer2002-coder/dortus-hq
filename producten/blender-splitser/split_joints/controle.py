@@ -20,6 +20,7 @@ from .verbind_3d import as_vec, segment_afstand
 KLEUREN = {"groen": (0.0, 0.84, 0.59, 1.0), "oranje": (1.0, 0.26, 0.0, 1.0), "rood": (1.0, 0.03, 0.03, 1.0)}
 NAMEN = {"groen": "green", "oranje": "orange", "rood": "red"}
 ROOD_WAND_MM = 0.8
+PLAT_MM = 1e-4  # a triangle less high than this is no surface
 
 
 def materiaal(status):
@@ -58,39 +59,27 @@ def volume_mm3(ob, u):
     return float(volume(ob.data) / (u ** 3))
 
 
-def vlakken_op(me, n, c, u):
-    """Indices of the faces whose points all lie within 0.001 mm of the plane co . n = c (mm), with numpy
-    (the loop over the bmesh faces took 2.5 s per piece on 1M polygons, speed test 24 nov)."""
-    if not me.polygons:
-        return np.zeros(0, dtype=np.int64)
-    co = np.empty(len(me.vertices) * 3)
-    me.vertices.foreach_get("co", co)
-    op = np.abs(co.reshape(-1, 3) / u @ np.array(n[:]) - c) < 1e-3
-    vi = np.empty(len(me.loops), dtype=np.int64)
-    me.loops.foreach_get("vertex_index", vi)
-    start = np.empty(len(me.polygons), dtype=np.int64)
-    me.polygons.foreach_get("loop_start", start)
-    # reduceat needs rising loop_start values: Blender 4.x and 5.x store the face loops in order
-    alle = np.minimum.reduceat(op[vi].astype(np.int8), start)
-    return np.flatnonzero(alle)
-
-
 def bvh_mm(ob, u, zonder_vlak=None):
-    """BVH of the mesh in mm. zonder_vlak=(axis, position mm): leave out the faces that lie on that plane
-    (the cut face a hole opens onto, which would otherwise be the nearest surface)."""
-    bm = bmesh.new()
-    bm.from_mesh(ob.data)
-    bm.transform(Matrix.Scale(1.0 / u, 4))
-    if zonder_vlak is not None:
-        a, c = zonder_vlak
-        n = as_vec(a) if isinstance(a, int) else Vector(a)  # a world axis, or the normal of a free cut
-        weg = vlakken_op(ob.data, n, c, u)
-        if weg.size:
-            bm.faces.ensure_lookup_table()
-            bmesh.ops.delete(bm, geom=[bm.faces[i] for i in weg.tolist()], context="FACES_ONLY")
-    boom = BVHTree.FromBMesh(bm)
-    bm.free()
-    return boom
+    """BVH of the mesh in mm. zonder_vlak=(axis, position mm): leave out what lies on that plane (the cut face a hole
+    opens onto, which would otherwise be the nearest surface). Looked at per triangle, not per face: a face of the wall
+    with three points in a row on the cut can hold a triangle without any width there, right across a boss. That gave
+    red parts with "wall 0.0" while the wall was fine (flower pot, 31 dec 2026). Such triangles are no surface."""
+    me = ob.data
+    me.calc_loop_triangles()
+    co, vi = np.empty(len(me.vertices) * 3), np.empty(len(me.loop_triangles) * 3, dtype=np.int64)
+    me.vertices.foreach_get("co", co)
+    me.loop_triangles.foreach_get("vertices", vi)
+    co, vi = co.reshape(-1, 3) / u, vi.reshape(-1, 3)
+    if len(vi):
+        a, b, c = (co[vi[:, k]] for k in range(3))
+        langste = np.maximum.reduce([np.linalg.norm(p - q, axis=1) for p, q in ((a, b), (b, c), (c, a))])
+        weg = np.linalg.norm(np.cross(b - a, c - a), axis=1) <= PLAT_MM * langste  # its height is nothing
+        if zonder_vlak is not None:
+            as_, pos = zonder_vlak
+            n = as_vec(as_) if isinstance(as_, int) else Vector(as_)  # a world axis, or the normal of a free cut
+            weg |= (np.abs(co @ np.array(n[:]) - pos) < 1e-3)[vi].all(axis=1)
+        vi = vi[~weg]
+    return BVHTree.FromPolygons(co.tolist(), vi.tolist())
 
 
 def gat_assen(g):
