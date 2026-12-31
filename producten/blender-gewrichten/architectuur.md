@@ -214,6 +214,11 @@ Los van Blender, op tak `webtool-gewricht` in de repo dortus (niet live): `tools
 - `rig.kogel_fout` weigert een arm met een dij eraan (31 dec, Ready Player Me-avatar: schoudersnede schuin door de romp).
 - `heup_lijm` (31 dec, Mech Suit): zit de scheen nog aan de dij, dan gaat de doos tot onder de voet; het deel van de romp mag nooit meer losse stukken krijgen dan het had.
 - `naden._mouwen` (31 dec, AvatarSample_B): sinds alle naden dichtgaan is een jurk met mouwen één eiland. Lappen zonder vrije zoom die met één kleine ring vastzitten, krijgen geen dikte: een holle mouw om een arm geeft geen elleboog.
+- 1.2.36 (31 dec, aparte testversie na de proef met tien mensfiguren):
+  - `kern/botten.py`: `STAART` haalt "_bind_JNT" en dergelijke weg als bijna het hele skelet zo eindigt. `_ketens` leest de volgorde uit de ouderbotten als namen alleen "arm" of "leg" zeggen. Daarom krijgt `knie_kanten` nu ook `ouders_van(armature)`.
+  - `rig.onder_kruis`: extra heupplekken net onder het kruis. De gewone plekken schoven naar het midden van het bekken.
+  - `knie_krap` in `_uit_rig`: past er naast een knie van 135 graden geen heup, dan de hele ronde opnieuw met knieën tot 90. Helpt dat niet, dan terug naar 135. Kost tijd: elke extra ronde duurt net zo lang als de eerste.
+  - `bot_lengte`: een bot langer dan `LANG_BOT` keer de afstand tot zijn kind (4 meter bij Mixamo in centimeters) telt als die afstand.
 - `waaier._plaat` (31 dec): donker vlak achter het getal en achter "past limit", als laatste getekend. Ligt "past limit" op het getal, dan schuift hij erboven.
 - De kopie van Make watertight en Figure from rig heet `<naam>_watertight` (was `_gesloten`); `basis_naam` kent de oude naam nog.
 - `betaald/heel_bereik.py` (29 dec): na Figure from rig buigt elk scharnier nog eens met de hele delen. Raakt het eerder (AvatarSample_B: knie op 45 graden tegen de jas, de lijst zei 135), dan staat dat als eigen regel onder het gewricht en in het bericht ("raakt" in `cj_gewrichten`). Het eigen bereik van het scharnier (`graden`, `cj_bereik_graden`) blijft: dat geldt zodra de houding ruimte geeft.
