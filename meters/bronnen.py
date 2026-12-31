@@ -281,9 +281,15 @@ SUPERHIVE = os.path.join(REPO, "organisatie", "meten", "verkopen-superhive.csv")
 UA = "dortus-meter/1.0"
 
 
+FILM = "film-"
+FILM_KOOP = ("koop-gumroad-click-cuts",)
+
+
 def soort(b):
     if b in BRONNEN:
         return BRONNEN[b]
+    if b.startswith(FILM):
+        return (f"kort adres dortus.com/{b[len(FILM):]} in een filmpje", "dortus")
     for v, w in VOORVOEGSELS.items():
         if b.startswith(v):
             return w
@@ -367,7 +373,35 @@ def amami_dagen(rijen, noten, oud=()):
         if gelezen:
             for w, b in PLEKKEN.items():
                 rijen[(d, b, "kliks naar Gumroad")] = (plek.get(w, 0), f"GEZIEN, Amami event {' en '.join(gelezen)}, plek {w}")
+        # Meter 31 dec: kliks naar de winkel per filmpje. utm-door.js zet de bron op de koopknop (eigenschap "bron").
+        for ev in FILM_KOOP:
+            p = lijst(amami.amami_get(f"/websites/{site}/event-data/values",
+                                      dict(bereik, eventName=ev, event=ev, propertyName="bron"), sleutel))
+            if isinstance(p, list):
+                for b in [k[1] for k in rijen if k[0] == d and k[1].startswith(FILM) and k[2] == "bezoek dortus.com"]:
+                    rijen[(d, b, "kliks naar winkel")] = (0, f"GEZIEN, Amami event {ev}, bron {b}")
+                for b, n in amami.plek_rijen(p):
+                    b = str(b).strip().lower()
+                    if b.startswith(FILM):
+                        rijen[(d, b, "kliks naar winkel")] = (n, f"GEZIEN, Amami event {ev}, bron {b}")
     return True
+
+
+def film_regels(alles):
+    """Tabel per filmpje: korte adressen van commercie/filmpjes/filmlink.py (utm_source=film-<woord>)."""
+    films = sorted({k[1] for k in alles if k[1].startswith(FILM)})
+    gumroad = any(k[2] == "verkopen Gumroad" for k in alles)  # niets gelezen: onbekend, geen 0
+    nul = 0 if gumroad else None
+    r = ["", "## Per filmpje (kort adres, sinds 31 dec 2026)", "",
+         "| Adres | Bezoek | Kliks naar Gumroad | Verkopen | Omzet USD |", "|---|---|---|---|---|"]
+    for b in films:
+        r.append(f"| dortus.com/{b[len(FILM):]} | {cel(som(alles, b, 'bezoek dortus.com'))} | "
+                 f"{cel(som(alles, b, 'kliks naar winkel'))} | {cel(som(alles, b, 'verkopen Gumroad') or nul)} | "
+                 f"{cel(som(alles, b, 'omzet Gumroad USD') or nul, True)} |")
+    if not films:
+        r.append("| nog geen bezoek | 0 | 0 | 0 | 0.00 |")
+    return r + ["", "dortus.com/cuts is het algemene adres (profiel, reacties, en de knop \"Send to my computer\"). "
+                "Wie de link van telefoon naar computer stuurt, telt twee keer als bezoek."]
 
 
 def gumroad_rijen(noten):
@@ -500,6 +534,7 @@ def maak_md(alles, noten, gemeten):
     r += ["", "Kliks op koop-gumroad-pro en koop-gumroad-studio samen per plek (oude bronnen van 10 dec; Studio telt mee sinds 21 dec, was tot dan 0):", "", "| Plek | Bron | Kliks |", "|---|---|---|"]
     for w, b in PLEKKEN.items():
         r.append(f"| {w} | {b} | {cel(som(alles, b, 'kliks naar Gumroad'))} |")
+    r += film_regels(alles)
     r += proef_hulppagina.regels(alles)
     r += ["", "## Per dag", "", "| Dag | Bron of knop | Maat | Waarde |", "|---|---|---|---|"]
     for d in sorted({k[0] for k in alles}):
