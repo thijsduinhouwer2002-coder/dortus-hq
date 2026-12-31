@@ -1,0 +1,5 @@
+- Your old weights are saved first, in a copy of the mesh. To go back later, pick that mesh in the Data tab.
+- A loose prop weighted fully to a socket bone, such as a sword, stays on that bone.
+- Moving a character to a new rig with mostly the same bone names replaces the old rig, and the message names it.
+- A mesh that also follows another rig, such as a face rig, keeps following it, and Click Bind tells you. If the two rigs share only some bone names, it stops and explains what to do.
+- A mesh linked from another file is refused, with the steps to fix it.
