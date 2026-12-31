@@ -11,6 +11,13 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## v54 (31 december): dag 1 en 4 duidelijker voor de demo
+- Dag 4: Gloop zegt hardop wat de vraag van de dag is zodra Bun zijn broodjes heeft, en elke hint noemt die vraag. Bun bedankt voor zijn broodjes. Q-uitleg verdwijnt als de buik leeg is.
+- Dag 1: vier zinnen die nergens op sloegen, en de hint "had je moeten opschrijven" noemt nu waar het over ging.
+- Gloop schijnt sterker door daken en bomen heen (`src/40-spel.js`, na het tekenen van de wezens).
+- `test/dagboek.js` (slapen): de haven is op dag 2 pas open als je bij de ketting staat, bewust anders.
+- AI-speler: dag 4 (leuk 6, duidelijk 4, sfeer 9) tot in de nacht, dag 1 (6, 4, 8) tot de pompoenen. Allebei voor deze reparaties en niet uitgespeeld. Daarna niet opnieuw door een AI-speler gespeeld.
+
 ## v53 (31 december): dag 1 tot 5 na het spelen van Thijs, en een demo van 4 dagen
 - De opmerkingen over dag 2 en 3 (kaars, keuzes in twee rijen, kaart van de velden, Ted en de deken, Q uitleg een keer, hints), Gloop weer zichtbaar achter dingen, grot in te lopen (`86-grot-in.js`, `87-zichtbaar.js`).
 - Bakkersluik in dorpsstijl (`88-luikstijl.js`). Ketting bij de haven: hangt tot je erbij staat, dan haalt Hank hem weg; is Hank er niet, dan gaat hij vanzelf open.

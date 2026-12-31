@@ -39,7 +39,7 @@ Object.assign(D.GESPREK.w1, {
       ['gloop', 'Is that the cake from the party?'],
       ['bol', `Yes. I worked on it for two days, and then ${KA} stepped in it.`],
       ['bol', 'Why did you leave so early, anyway? The party was just getting good.', [
-        ['I saw a light by the cave.', 1, 'Of course you did. I would have stayed in my chair.', 'bol.licht'],
+        ['I saw a light by the cave.', 1, 'And you walked toward it? I would have stayed in my chair.', 'bol.licht'],
         ['The cider made me sleepy.', 1, 'Yeah, it\'s strong. I probably should have mentioned there was alcohol in it.', 'bol.cider'],
         ['Are you afraid of me?', 1, 'Yes. One minute we were having a drink together, and an hour later I was running away from you.', 'bol.bang1']]]],
     bolklaar: [['bol', 'Thanks. I couldn\'t have done that on my own.']],

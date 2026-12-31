@@ -60,6 +60,7 @@
 
   // ---- de avond: Gloop ziet het licht, legt een keer uit wat de muts doet, en schrijft zelf op wat de hand zei
   let was = '', muts = 0; { const oud = D.stap; D.stap = dt => { const uit = oud(dt); if (S.fase !== 'spel' || !dag4()) { was = ''; return uit; } const q = n(); if (S.stap === 'v4avond' && !S.zwart && !S.kamer && !D.praatNu() && !q.zag.avondzin && S.sinds > 1) { q.zag.avondzin = 1; roep(ik, L.avond, 4); }
+      if (S.stap === 'v4vrij' && !S.zwart && !S.kamer && !D.praatNu() && !q.zag.beginzin && !V4.klaar() && S.sinds > 1 && !S.ballon.some(b => b.o !== ik)) { q.zag.beginzin = 1; roep(ik, L.begin, 6); }
       if (q.muts && !muts && !q.zag.om && S.kamer === 'bakkerij') { q.zag.om = 1; M.meld(L.om, 8); } muts = q.muts; if (S.stap === 'v4vrij' && q.misop && !D.praatNu()) mist += dt; if (q.nacht && !q.zag.handbrief && !D.luik.aan) { q.zag.handbrief = 1; V4.weet('bol', 'opgelost'); /* je stond er zelf */ if (!E.ding('hand')) { E.noteer('hand'); M.meld(L.hand, 5); } } return uit; }; }
   { const T1 = T.v4avond, oud = T1.kansen; T1.kansen = k => oud((o, r, soort, ...a) => k(o, o === P.hol && soort === 'naar binnen' ? 64 : r, soort, ...a)); }
   { const ok = T.v4vrij.kansen; T.v4vrij.kansen = k => { ok(k); if (aan4()) V.vondsten(k); }; } function aan4() { return vrij() && !S.zwart && !V4.kneed && !V4.krijt; }

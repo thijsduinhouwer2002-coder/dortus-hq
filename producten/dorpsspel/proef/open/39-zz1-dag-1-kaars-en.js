@@ -7,7 +7,7 @@ D.KAARS1_EN = {
   briefje: 'A tall candle in the cave. It was burning when I got there.', // als de speler de stomp opschrijft
 
   // Wakker in de grot. Geen woord over de streep, en niet over waar het vet ophoudt: dat is dag 7
-  stomp: [['gloop', 'The candle burned out. It was still tall when I got here.'], ['gloop', 'Somebody lit it. Maybe they saw me.']],
+  stomp: [['gloop', 'The candle burned out. When I got here, it was burning, and still tall.'], ['gloop', 'Somebody lit it. Maybe they saw me.']],
 
   // Een keer, aan iedereen. Na zijn tweede zin blijft het echt stil: drie tellen, niemand beweegt, Kate kijkt even naar Mina
   plein: [['gloop', 'There was a candle in the cave last night. Who lit it?'], ['gloop', 'If you were there, you saw me sleeping.'],
@@ -61,7 +61,7 @@ D.KAARS1_EN = {
     otis: [['There was nobody at the barrel when the lamps were lit.', 'otis.vat']],
     dot: [[`${PR} and ${KA} buy the long candles. ${SJ} makes her own.`, null]]
   },
-  opnieuwbegin: { otis: 'Slowly, then.', dot: 'About the candles? Sorry. Yes.' },
+  opnieuwbegin: { otis: 'Slowly, then.', dot: 'Sorry. It was about candles, mostly.' },
 
   // HET BANKJE, in Gloops handschrift
   bank: { vraag: 'Who lit that candle? I\'ll keep it to myself for now.' /* zo is het geen beschuldiging: niemand hoort het */, ander: 'Somebody else', weetniet: 'I don\'t know yet', bewijs: 'Why do I think so?', geenbewijs: 'Just a feeling', over: 'Skip' },

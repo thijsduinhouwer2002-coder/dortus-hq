@@ -68,6 +68,7 @@ D.GESPREK.vrij4 = {
 
   // ---- IVO, na dag 3
   ivoveegt: [['gloop', `Did ${TR} let you inside yet?`], ['ivo', 'No, just the step. But I\'m really good at the step. I mean, it\'s a step.'], ['ivo', 'My rooster\'s up on her roof, though. Did you see it?']], // na vaan.tonen
+  dank: 'Thank you. Good night.', // ballon van Bun, 's ochtends, als hij zijn broodjes terugkrijgt
   ivoterug: [['ivo', 'I put everything back. All of it. Nobody even saw me.'], ['ivo', 'I mean, one goat did.']], // na vaan.terug
   kaasdeur: [['gloop', `More cheese by my door. ${IV} must have given up another breakfast.`]], // na vaan.terug
   paal: 'Sorry. Didn\'t see you there.', // ballon: Bun tegen de lantaarnpaal

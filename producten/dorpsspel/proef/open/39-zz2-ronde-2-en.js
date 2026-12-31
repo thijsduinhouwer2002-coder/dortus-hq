@@ -31,7 +31,7 @@ D.RONDE2_EN = {
 
   // 4. BOVEN DE KEUZES, als er na een ontwikkeling weer over die nacht gevraagd mag worden
   weer: {
-    truus: 'Fine. Ask about that night.', bol: 'Okay. I sat down for a bit. You can ask about that night again.', kaat: 'All right. That night. What do you want to know?',
+    truus: 'Fine. Ask about that night.', bol: 'Okay. Deep breath. That night. Go ahead.', kaat: 'All right. That night. What do you want to know?',
     mina: 'I\'m not bored of that night anymore. Go.', prul: 'We are willing to discuss that night again. Briefly.', sjaan: 'All right, hon. Back to that night. What is it?'
   },
 
