@@ -726,10 +726,11 @@ def lid_naam(sleutel, naam):
 
 
 def basis_naam(fig):
-    """Naam van de figuur zonder wat de knoppen er zelf aan plakten: "Dog_gesloten_A_A" -> "Dog"."""
+    """Naam van de figuur zonder wat de knoppen er zelf aan plakten: "Dog_watertight_A_A" -> "Dog".
+    Bestanden van voor 1.2.35 hebben nog _gesloten."""
     uit = fig
     while True:
-        kort = re.sub(r"(_gesloten|_[AB])$", "", uit)
+        kort = re.sub(r"(_watertight|_gesloten|_[AB])$", "", uit)
         if kort == uit or not kort:
             return uit
         uit = kort
@@ -1353,12 +1354,12 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         kopie = None
         if samengevoegd:
             voxel = context.scene.click_joints.voxel_mm * eenheid_per_mm(context.scene)
-            kopie, fout = dichte_kopie(context, mee, voxel, mesh.name + "_gesloten")
+            kopie, fout = dichte_kopie(context, mee, voxel, mesh.name + "_watertight")
             if open_mesh and kopie is not None and len(kopie.data.polygons) > MAX_VLAKKEN_ZELF:
                 # Mech Suit (300 mm, armen wijd): 1,26 miljoen vlakken, 5 GB geheugen en 20 s per snede (GEZIEN).
                 voxel = kopie["cj_voxel"] * (len(kopie.data.polygons) / MAX_VLAKKEN_ZELF) ** 0.5 * 1.05
                 draai_terug(context, mesh, {o.name for o in bpy.data.objects if o is not kopie})
-                kopie, fout = dichte_kopie(context, mee, voxel, mesh.name + "_gesloten")
+                kopie, fout = dichte_kopie(context, mee, voxel, mesh.name + "_watertight")
             if kopie is None and not open_mesh:
                 self.report({"ERROR"}, f"Could not join {samen} into one watertight mesh: " + fout_tekst(fout))
                 return {"CANCELLED"}

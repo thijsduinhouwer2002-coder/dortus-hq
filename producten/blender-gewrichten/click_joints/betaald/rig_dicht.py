@@ -42,7 +42,7 @@ def _kopie(context, bron):
     from ..gesloten import MAX_VLAKKEN_EXACT, dichte_kopie, rig_van
     from ..gewricht import solver_naam
     voxel = context.scene.click_joints.voxel_mm * eenheid_per_mm(context.scene)
-    kopie, _fout = dichte_kopie(context, [bron], voxel, bron.name + "_gesloten")
+    kopie, _fout = dichte_kopie(context, [bron], voxel, bron.name + "_watertight")
     for _ in range(3):
         if kopie is None or solver_naam() != "EXACT" or len(kopie.data.polygons) <= MAX_VLAKKEN_EXACT:
             break
@@ -50,7 +50,7 @@ def _kopie(context, bron):
         me = kopie.data
         bpy.data.objects.remove(kopie)
         bpy.data.meshes.remove(me)
-        kopie, _fout = dichte_kopie(context, [bron], voxel, bron.name + "_gesloten")
+        kopie, _fout = dichte_kopie(context, [bron], voxel, bron.name + "_watertight")
     if kopie is None:
         return None
     rig = rig_van(bron)

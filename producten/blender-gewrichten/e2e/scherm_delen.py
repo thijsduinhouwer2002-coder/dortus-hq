@@ -101,7 +101,7 @@ def stap():
         bpy.context.scene.click_joints.uit_elkaar = True
         staat["knop"] = bpy.ops.click_joints.figuur_uit_rig()
         fig = importlib.import_module("bl_ext.user_default.click_joints.betaald.figuur")
-        staat["namen"] = [x["naam"] for x in fig.figuur_gewrichten(bpy.context.scene.objects, "pop_gesloten")]
+        staat["namen"] = [x["naam"] for x in fig.figuur_gewrichten(bpy.context.scene.objects, "pop_watertight")]
         log(f"DELEN knop {staat['knop']} gewrichten {staat['namen']}")
         return 1.5
     schiet("30-delen-na.png")

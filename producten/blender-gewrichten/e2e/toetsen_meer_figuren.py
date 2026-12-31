@@ -179,7 +179,7 @@ def main():
         arm.data.bones["foot.L"].matrix_local.to_quaternion())).angle
     check(voet < 0.01, "schoenen tegen elkaar: de voeten blijven plat staan")
     check(a.name in bpy.data.objects and not a.visible_get(), "schoenen tegen elkaar: het model is bewaard, verborgen")
-    check(sum(o.name.startswith("lijf_gesloten") and not o.get("cj_deel") for o in bpy.data.objects) == 1,
+    check(sum(o.name.startswith("lijf_watertight") and not o.get("cj_deel") for o in bpy.data.objects) == 1,
           "schoenen tegen elkaar: maar een dichte kopie over")
     zicht = [o for o in bpy.data.objects if o.type == "MESH" and o.visible_get()]
     check(all(o.get("cj_deel") for o in zicht), f"schoenen tegen elkaar: alleen delen in beeld ({[o.name for o in zicht]})")
@@ -386,7 +386,9 @@ def main():
     # 9. geen vlies
     naden = importlib.import_module(P + "naden")
     bm = boogbuis()
-    check(naden.vliezen_naaien(bm) > 100, "veer in twee lappen: de naad is genaaid")  # zomen_dik ziet deze veer als zoom
+    check(naden.naden_dicht(bm, alles=True) > 100, "veer in twee lappen: de naad is genaaid")
+    bm.free()
+    bm = boogbuis()
     naden.dicht_gaten(bm)
     lang = max(e.calc_length() for e in bm.edges)
     check(lang < 25, f"veer in twee lappen: geen vlies in de lucht (langste rand {lang:.0f} mm)")

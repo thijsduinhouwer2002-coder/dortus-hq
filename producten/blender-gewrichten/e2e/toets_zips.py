@@ -133,6 +133,7 @@ for n in namen:
 # over de kern in de Pro-zip; de gratis uitgave 0.1.16 vraagt een eigen keuring. Uitgave pas na besluit van de hoofdchat.
 # Opnieuw 29 dec (Pro 1.2.34, geheugen vol op zware modellen): zwaar.py (nieuw), een_lid.py en gewricht.py. Keuring
 # keuring/1.2.34/. Dit gaat over de kern in de Pro-zip en over gratis 0.1.16 (nog niet uitgebracht).
+# 31 dec: gesloten.py (kopie heet _watertight) en waaier.py (vlak achter het getal), bij Pro 1.2.35, keuring/1.2.35.
 GEKEURD = {
     "__init__.py": "2948cf491efbd565f52a490a56de2a270e3fc01497c62c695885cc3e6151d699",
     "beweeg.py": "f7d9f2f26d2e780984b3b94e4e21ec983557f79e6d54f6f406b1ff83517219c6",
@@ -142,7 +143,7 @@ GEKEURD = {
     "een_lid.py": "a003d22602b737296418ddc32ece718d00c74874644c9b488000a57be0f32139",
     "eigenschappen.py": "21f4025730aa40ce5037e892961bab76f0784716661625674541e049c3bdb89b",
     "exporteer.py": "67dc2b7fa873ebbd2a1eadd39b43bd1d8bc91b78e2f959a018a287d832d525dc",
-    "gesloten.py": "8d2120b2756798e3bfcafdaa62f1a8b0a03965748bc66ca190fd27eb80cd9836",
+    "gesloten.py": "72170ff0588caa0b4640c03751f6b1856b334f095811376f8933b96354c3f459",
     "gewricht.py": "594591cf5073f53e6f39b393246b420e1f646ab627b5e25fcc566479ebcbec17",
     "gradenboog.py": "159a503b3621da1073c8c29ee026454c9146a9b46a90d0028fec97096612e251",
     "kleur.py": "9f98ca165bfbe06d5c5737185bd4eee973accb8818563dbec0c794c2e5c9e1c4",
@@ -155,7 +156,7 @@ GEKEURD = {
     "uit_elkaar.py": "164a8308dc78c10bfb03def8da4f1d6e03ec3577b03fb671a42933a619a142ea",
     "voorbeeld.py": "556d56a5b799312d727b53a416968e7a13126592b694e8b0dff2e2e5af88d12e",
     "vormen.py": "03575cd00fad6b14044a87d132fca53e4c34b045afc9cc77ba993030bb1b8af6",
-    "waaier.py": "a08c0456fdfe5077f866a3652fb4d0608f6db9c3565963d41c10917d9a380c77",
+    "waaier.py": "5ec6aa888801029e93d68f1d4bb752e74bce2f38aac9aefb949ce067c32b0043",
     "zwaar.py": "3ea38beecad243629ad7f276058b805edba15f3607239d0225d7531c2121234e",
 }
 anders = sorted(set(namen) ^ set(GEKEURD))

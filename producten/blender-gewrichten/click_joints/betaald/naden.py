@@ -190,22 +190,25 @@ def zomen_dik(bm):
         return 0
     dik = set(dik)
     vlakken = [f for f in bm.faces if eiland[f.verts[0].index] in dik]
-    bmesh.ops.solidify(bm, geom=vlakken, thickness=ZOOM_DIK * lang)
+    # 31 dec (samoerai uit de videoreeks, GEZIEN 5.3.0): bmesh.ops.solidify rekt de dikte op bij een scherpe hoek. De
+    # zwaardpunt schoot 42 mm weg en werd een spriet naast het zwaard. dik_maken schuift elk punt precies de dikte.
+    dun.dik_maken(bm, vlakken, ZOOM_DIK * lang)
     return len(dik)
 
 
 def dicht_gaten(bm):
     """Naden dichtnaaien, vrij hangende vellen weghalen, vrije zomen dikte geven en elk overgebleven gat (rand met maar
     één vlak) dichten met nieuwe driehoeken. Aantal gedichte randen plus samengevoegde punten plus weggehaalde vellen
-    plus zomen (0: niets veranderd)."""
+    plus zomen (0: niets veranderd).
+
+    De volgorde telt (31 dec, GEZIEN 5.3.0 op 300 mm). Eerst alleen de pure naden, dan de losse kleding een dun laagje,
+    en pas daarna alle andere naden. Alles meteen naaien maakt van de rok van AvatarSample_D één geheel; die wordt dan
+    een schil om de dijen en beide heupen vallen af (7 in plaats van 9 gewrichten). De naden van een lijf met ook een
+    echt gat helemaal niet naaien geeft een deksel per lap: vliezen door de lucht (Dark Astronaut: 5 van 9)."""
     naden = naden_dicht(bm)
     naden += vrije_vellen_weg(bm)
+    naden += naden_dicht(bm, alles=True)
     naden += zomen_dik(bm)
-    for _ in range(3):
-        n = vliezen_naaien(bm)
-        if not n:
-            break
-        naden += n
     gaten = [e for e in bm.edges if e.is_boundary]
     if gaten:
         vlakken = bmesh.ops.holes_fill(bm, edges=gaten, sides=0)["faces"]
@@ -218,8 +221,8 @@ def dicht_gaten(bm):
 # randen, 10.444 punten met een tweeling). holes_fill zag elke schil als een open kap met een eigen deksel: twee halve
 # volumes door elkaar. Met haar liep Figure from rig daarna vol (gedood bij 5,8 GB na 3 gewrichten). Nu eerst de
 # naden dichtnaaien: dan is elke lok één dicht dun lichaam (Hair001: 0 open randen), piek 4,2 GB en klaar.
-# Alleen eilanden waarvan ELK open randpunt een tweeling heeft (een echte naad, nergens een gat). Alles naaien
-# (ook Body, 3.593 naar 181 open randen) brak de heupen: de overgebleven zomen werden grote deksels tussen de benen.
+# Vóór vrije_vellen_weg alleen eilanden waarvan ELK open randpunt een tweeling heeft (een echte naad, nergens een gat):
+# alles naaien brak toen de heupen. De rest volgt na vrije_vellen_weg (zie dicht_gaten).
 NAAD_REL = 1e-5
 # Deel open randpunten zonder tweeling dat een eiland mag hebben en toch genaaid wordt. 0: alleen pure naden.
 # Proef 5 dec (GEZIEN 5.3.0, met haar): 0 liep vol bij 5,8 GB zoals voorheen; 0,2 en alles naaien kwamen klaar
@@ -227,61 +230,11 @@ NAAD_REL = 1e-5
 NAAD_LOS = 0.0
 
 
-# 28 dec (Draconic Sorceress van Sketchfab, GEZIEN op het plaatje): een lijf dat langs zijn UV-naden in lappen ligt en ook
-# een echt gat heeft, wordt hieronder niet genaaid (NAAD_LOS). Zo'n lap kreeg dan een deksel van zijn gezicht tot zijn
-# hand: een vlies door de lucht dat meegeprint zou worden. Alleen de lussen waarvan het deksel buiten het figuur hangt en
-# die echt een naad zijn, worden alsnog genaaid. Een deksel binnen in het lijf blijft zoals het was (AvatarSample_D).
-VLIES_LANG = 0.1  # driehoek met een zijde langer dan dit deel van het figuur
-VLIES_DEEL = 0.02  # oppervlak van zulke driehoeken in de open lucht, als deel van de langste zijde in het kwadraat
-VLIES_NAAD = 0.5  # minstens dit deel van de punten van de lus heeft een tweeling
-
-
-def vliezen_naaien(bm):
-    """Naai de naden waar holes_fill een vlies in de open lucht van zou maken. Aantal samengevoegde punten."""
-    from mathutils.bvhtree import BVHTree
-    bm.verts.index_update()
-    rand = list({v for e in bm.edges if e.is_boundary for v in e.verts})
-    if len(rand) < 4:
-        return 0
-    co = np.array([v.co for v in bm.verts], dtype=np.float64)
-    lang = float((co.max(axis=0) - co.min(axis=0)).max()) or 1.0
-    paren = bmesh.ops.find_doubles(bm, verts=rand, dist=lang * NAAD_REL)["targetmap"]
-    if not paren:
-        return 0
-    tweeling = {v.index for kt in paren.items() for v in kt}
-    proef = bm.copy()
-    try:
-        boom = BVHTree.FromBMesh(proef)
-        deksels = bmesh.ops.holes_fill(proef, edges=[e for e in proef.edges if e.is_boundary], sides=0)["faces"]
-        fout = set()
-        for f in deksels:
-            lus = {v.index for v in f.verts}
-            if len(lus & tweeling) < VLIES_NAAD * len(lus):
-                continue
-            vrij = 0.0
-            for d in bmesh.ops.triangulate(proef, faces=[f])["faces"]:
-                if max(e.calc_length() for e in d.edges) < VLIES_LANG * lang:
-                    continue
-                d.normal_update()
-                m, n = d.calc_center_median(), d.normal
-                if all(boom.ray_cast(m + k * 1e-4 * lang * n, k * n)[0] is None for k in (1, -1)):
-                    vrij += d.calc_area()
-            if vrij > VLIES_DEEL * lang * lang:
-                fout |= lus
-    finally:
-        proef.free()
-    goed = {k: t for k, t in paren.items() if k.index in fout or t.index in fout}
-    if not goed:
-        return 0
-    print(f"[cj-naden] {len(goed)} seam points sewn: the lid would hang outside the figure", flush=True)
-    bmesh.ops.weld_verts(bm, targetmap=goed)
-    return len(goed)
-
-
-def naden_dicht(bm):
+def naden_dicht(bm, alles=False):
     """Eilanden die alleen open zijn langs een naad (elk open randpunt heeft een tweeling op dezelfde plek in een
-    ander of hetzelfde eiland, ook alleen naad) dichtnaaien. Aantal samengevoegde punten."""
-    rand = list({v for e in bm.edges if e.is_boundary for v in e.verts})
+    ander of hetzelfde eiland, ook alleen naad) dichtnaaien; met alles ook de naden van eilanden met een echt gat.
+    Aantal samengevoegde punten."""
+    rand = list(dict.fromkeys(v for e in bm.edges if e.is_boundary for v in e.verts))
     if len(rand) < 2:
         return 0
     co = np.array([v.co for v in bm.verts], dtype=np.float64)
@@ -311,7 +264,7 @@ def naden_dicht(bm):
         alle[eiland[v.index]] += 1
         if v not in tweeling:
             los[eiland[v.index]] += 1
-    gat = {i for i in range(n) if los[i] > alle[i] * NAAD_LOS}  # vooral gat of zoom: niet naaien
+    gat = set() if alles else {i for i in range(n) if los[i] > alle[i] * NAAD_LOS}  # vooral gat of zoom: niet naaien
     goed = {k: t for k, t in paren.items() if eiland[k.index] not in gat and eiland[t.index] not in gat}
     if not goed:
         return 0

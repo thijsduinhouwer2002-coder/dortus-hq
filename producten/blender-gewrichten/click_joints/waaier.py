@@ -15,6 +15,7 @@ from . import beweeg, gradenboog
 
 WIT = (1.0, 1.0, 1.0)
 ROOD = (1.0, 0x4D / 255.0, 0x4D / 255.0)  # #FF4D4D
+ACHTER = (0.067, 0.071, 0.082, 0.86)  # vlak achter het getal
 SCHUIN_MIN = 15.0  # graden tussen kijkrichting en vlak van de boog, daaronder geen streepjes en getal
 _handler = [None]
 laatst = {}  # wat de laatste tekenbeurt tekende, voor het bewijs in de schermtest
@@ -100,6 +101,21 @@ def _tekst(font, punt, tekst, kleur, px):
     return True
 
 
+def _plaat(shader, punt, tekst, px, schaal):
+    """Donker vlak achter een tekst bij de boog. Bij een kleine hoek liggen de witte lijnen dwars door het witte getal en was het
+    niet te lezen (samoerai, 20 graden, Direction 180, GEZIEN 31 dec)."""
+    import blf
+    from gpu_extras.batch import batch_for_shader
+    if punt is None:
+        return
+    blf.size(0, px)
+    breed, hoog = blf.dimensions(0, tekst)
+    x, y = breed / 2.0 + 7.0 * schaal, hoog / 2.0 + 5.0 * schaal
+    shader.uniform_float("color", ACHTER)
+    hoeken = [(punt.x + a * x, punt.y + b * y, 0.0) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, -1), (1, 1), (-1, 1))]
+    batch_for_shader(shader, "TRIS", {"pos": hoeken}).draw(shader)
+
+
 def teken_een(regio, rv3d, a, b, schaal):
     """Tekent de gradenboog voor één gewricht en geeft terug wat er getekend is."""
     import gpu
@@ -121,7 +137,6 @@ def teken_een(regio, rv3d, a, b, schaal):
         streep = streep_lijnen(q["streepjes"], schaal)
         for _, s0, s1 in streep:
             _lijn(dik, regio, [s0, s1], (*WIT, 0.9), 2.0 * schaal)
-        getal = _tekst(0, q["label"], v["tekst"], WIT, int(20 * schaal))
     rood_tekst = False
     if q["pose_eind"] is not None:
         if v["voorbij"]:
@@ -130,7 +145,14 @@ def teken_een(regio, rv3d, a, b, schaal):
         if v["voorbij"] and hoek >= SCHUIN_MIN:
             from mathutils import Vector
             plek = q["pose_eind"] + Vector((0.0, 18.0 * schaal))
+            t = q["label"]
+            if t is not None and abs(plek.x - t.x) < 120.0 * schaal and abs(plek.y - t.y) < 36.0 * schaal:
+                plek.y = t.y + 36.0 * schaal  # boven het getal, anders liggen ze over elkaar
+            _plaat(vlak, plek, v["voorbij_tekst"], int(16 * schaal), schaal)
             rood_tekst = _tekst(0, plek, v["voorbij_tekst"], ROOD, int(16 * schaal))
+    if hoek >= SCHUIN_MIN:  # als laatste: het getal ligt over de lijnen
+        _plaat(vlak, q["label"], v["tekst"], int(20 * schaal), schaal)
+        getal = _tekst(0, q["label"], v["tekst"], WIT, int(20 * schaal))
     return {"pose": round(float(b.get("cj_pose_graden", 0.0)), 3), "richting": k, "getal": v["tekst"], "getal_getekend": getal, "streepjes": len(streep), "kijkhoek": round(hoek, 1),
             "omtrek": sum(1 for x in q["omtrek"] if x is not None), "voorbij": v["voorbij"],
             "voorbij_tekst": v["voorbij_tekst"] if rood_tekst else None, "label_px": tuple(q["label"]) if q["label"] else None}

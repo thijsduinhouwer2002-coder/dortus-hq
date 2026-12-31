@@ -8,6 +8,8 @@ Twee zips: click_joints-0.1.16.zip (Blender Extensions, BlendKit, Superhive Lite
 0.1.15 kwam niet uit main maar uit de 0.1.14-zip met andere paneel.py, gewricht.py en manifest. Main houdt met opzet de
 oude paneel.py, anders komt de hulp in Pro. Daarom hier: paneel.py van main en van 0.1.15 samengevoegd (0.1.14 is de
 gedeelde voorouder). gewricht.py komt van main: die kan het klikken op verschoven delen uit 0.1.15 ook (in_echt).
+De zips in deze map zijn gemaakt en gekeurd op commit 657c009. Die gaan live, niet opnieuw bouwen: main is sindsdien
+veranderd (de naam _watertight en het vlak achter het getal, 31 dec), dus een nieuwe bouw geeft andere bytes.
 Stopt bij een conflict of als een van de twee oude zips anders is dan bij het maken."""
 import hashlib
 import os

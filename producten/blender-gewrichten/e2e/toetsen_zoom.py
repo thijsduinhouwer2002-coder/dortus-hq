@@ -9,7 +9,9 @@ Eisen (alles zonder VRM, een paar seconden):
     na dicht_gaten geen open rand meer en geen deksel over de zoom (geen vlak binnen de zoomring);
 (b) een open buis die met beide uiteinden tegen het lijf ligt (een mouw zonder vrije rand, een hals): zomen_dik
     geeft 0 en holes_fill dicht hem zoals altijd;
-(c) een gesloten mesh blijft precies zoals hij was (0).
+(c) een gesloten mesh blijft precies zoals hij was (0);
+(d) een open zwaardkling met een scherpe punt krijgt dikte zonder spriet: geen punt verder van het blad dan de dikte
+    (samoerai 31 dec: de punt schoot 42 mm weg).
 Gebruik: blender -b --factory-startup --python e2e/toetsen_zoom.py -- <betaalde zip>
 """
 import math
@@ -76,6 +78,26 @@ def main():
     bm = bmesh.new()
     lijf(bm)
     eis(naden.zomen_dik(bm) == 0, "(c) gesloten mesh blijft gelijk")
+    bm.free()
+
+    # (d) kling: twee platte kanten die in een snede samenkomen, open aan de rug, spits aan de punt
+    from mathutils.bvhtree import BVHTree
+    bm = bmesh.new()
+    lijf(bm)
+    rijen = []
+    for j in range(12):
+        b, z = 6.0 * (1 - j / 11) ** 0.5 + 0.02, 10.0 * j
+        rijen.append([bm.verts.new((60 + x * b, y * b, z)) for x, y in ((0, 0.04), (1, 0), (0, -0.04))])
+    kling = [bm.faces.new((a[i], a[i + 1], b[i + 1], b[i])) for a, b in zip(rijen, rijen[1:]) for i in (0, 1)]
+    top = bm.verts.new((60.5, 0, 110.4))
+    kling += [bm.faces.new((rijen[-1][i], rijen[-1][i + 1], top)) for i in (0, 1)]
+    bm.normal_update()
+    boom = BVHTree.FromBMesh(bm)
+    co = [v.co for v in bm.verts]
+    dikte = naden.ZOOM_DIK * max(max(c[i] for c in co) - min(c[i] for c in co) for i in range(3))
+    n = naden.zomen_dik(bm)
+    ver = max(boom.find_nearest(v.co)[3] for v in bm.verts)
+    eis(n == 1 and ver <= dikte * 1.01, f"(d) kling met scherpe punt: {n} eiland, {ver:.2f} mm van het blad (dikte {dikte:.2f})")
     bm.free()
 
     print(f"[toetsen_zoom] KLAAR {len(FOUT)} FOUT")

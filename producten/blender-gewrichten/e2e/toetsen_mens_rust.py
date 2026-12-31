@@ -176,7 +176,7 @@ def main():
     fijn = []
 
     def nep(context, bron, nieuw, centrum, straal, n=400):
-        if not bron.name.startswith("mens_gesloten"):
+        if not bron.name.startswith("mens_watertight"):
             fijn.append(bron.name)
             return 0.5
         return echt(context, bron, nieuw, centrum, straal, n)

@@ -134,12 +134,12 @@ def main():
     except RuntimeError as e:
         r = f"fout {e}"
     check(r == {"FINISHED"}, f"Figure from rig ({r})")
-    alle = fig.figuur_gewrichten(bpy.context.scene.objects, "pop_gesloten")
+    alle = fig.figuur_gewrichten(bpy.context.scene.objects, "pop_watertight")
     for rec in alle:
         log(f"regel: {fig.regel(rec)}")
     namen = {x["naam"] for x in alle}
     check("Left knee" in namen, f"Left knee geplaatst ({sorted(namen)})")
-    delen = [o for o in bpy.context.scene.objects if o.get("cj_figuur") == "pop_gesloten" and o.get("cj_deel")
+    delen = [o for o in bpy.context.scene.objects if o.get("cj_figuur") == "pop_watertight" and o.get("cj_deel")
              and o.visible_get()]
     log(f"{len(delen)} delen: {[o.name for o in delen]}")
     check(bool(delen) and all(gesloten(o) for o in delen), f"alle {len(delen)} delen gesloten")
