@@ -328,6 +328,7 @@ class Delen:
     def __init__(self):
         self.ruw, self.cel, self.gewoon, self.paren, self.los = {}, {}, set(), set(), []
         self.alleen = []  # parts that touch no other part
+        self.geplakt = set()  # {(axis, mm)}: cuts that did nothing, all parts stayed together
         self._raak, self._sleutel = None, {}
 
     def in_cel(self, ijk):
@@ -341,8 +342,7 @@ class Delen:
 
 def regel(ruw, grenzen, bed, u, hulp, solver, automatisch):
     """Turns the raw cells into solid parts. automatisch: the cuts are ours, so any two parts that fit the bed
-    together may stay one. A set {(axis, mm)}: only these cuts are ours, the others were moved or added by hand. Those are
-    kept, only a crumb (KRUIMEL_MM3) next to a bigger part in the same cell stays on its neighbor.
+    together may stay one. A set {(axis, mm)} (snedes.mag_plakken): only there. All other cuts are kept, only a crumb (KRUIMEL_MM3) next to a bigger part in the same cell stays on its neighbor.
     Returns Delen, or None when every cell already is one solid part and nothing can be joined."""
     brokken = zoek(ruw, u, hulp)
     raak = Raak(brokken, grenzen)
@@ -389,13 +389,16 @@ def regel(ruw, grenzen, bed, u, hulp, solver, automatisch):
                     som[(as_, pos)] = som.get((as_, pos), 0.0) + opp
         return max(som.values(), default=0.0)
 
+    geplakt = set()
+
+    def tussen(g, h):
+        """{(axis, mm)} of the cuts where these parts touch."""
+        return {(as_, grenzen[as_][max(alle[i].ijk[as_], alle[j].ijk[as_])]) for (i, j), assen in raak.paren.items()
+                if {van[i], van[j]} == {g, h} for as_ in assen}
+
     def van_ons(g, h):
-        """True when these parts touch only on cuts that are ours."""
-        if automatisch is True:
-            return True
-        vlakken = {(as_, grenzen[as_][max(alle[i].ijk[as_], alle[j].ijk[as_])]) for (i, j), assen in raak.paren.items()
-                   if {van[i], van[j]} == {g, h} for as_ in assen}
-        return all(any(a == as_ and abs(p - pos) < 0.02 for a, p in automatisch) for as_, pos in vlakken)
+        return automatisch is True or all(any(a == as_ and abs(p - pos) < 0.02 for a, p in automatisch)
+                                          for as_, pos in tussen(g, h))
 
     def mag(g, h, as_):
         lo, hi = np.minimum(kader[g][0], kader[h][0]), np.maximum(kader[g][1], kader[h][1])
@@ -447,6 +450,7 @@ def regel(ruw, grenzen, bed, u, hulp, solver, automatisch):
                 nieuw = _plak(ob[h], ob[g], solver, u, hulp)
                 if nieuw is None:
                     continue
+                geplakt |= tussen(g, h)
                 groep[h] += groep.pop(g)
                 for i in groep[h]:
                     van[i] = h
@@ -496,6 +500,7 @@ def regel(ruw, grenzen, bed, u, hulp, solver, automatisch):
     uit._sleutel = {i: namen[van[i]] for i in range(len(alle))}
     uit.paren = {tuple(sorted((uit._sleutel[i], uit._sleutel[j]))) for i, j in raak.paren
                  if uit._sleutel[i] != uit._sleutel[j]}
+    uit.geplakt = geplakt.difference(*(tussen(van[i], van[j]) for i, j in raak.paren if van[i] != van[j]))
     uit.alleen = [namen[g] for g in groep if not contact & set(groep[g])]
     uit.los = [namen[g] for g in uit.los if g in namen]
     return uit

@@ -206,7 +206,45 @@ def andere_sneden():
     stap("vinnen: door een zelf verschoven snede wordt niets vastgeplakt", len(stukken()) == 3, f"{len(stukken())} delen")
 
 
+def zelfde_plek():
+    """Review of 31 dec 2026: a cut of the user at the place of an old planned cut is a cut of the user."""
+    def balk(naam):
+        bm = bmesh.new()
+        bmesh.ops.create_cube(bm, size=1.0, matrix=Matrix.Diagonal((400.0, 100.0, 60.0, 1.0)))
+        ob = modellen._object(naam, bm)
+        klik(ob)
+        return ob
+
+    def zet(ob, plekken):
+        for x in plekken:
+            klik(ob)
+            col = bpy.data.collections.get(VLAKKEN)
+            eerst = set(col.objects) if col else set()
+            bpy.ops.split_joints.snede_erbij(as_=0)
+            (set(bpy.data.collections[VLAKKEN].objects) - eerst).pop().sj_plek_mm = x
+        klik(ob)
+
+    for naam, tweede, weg in (("gewist en zelf teruggezet", False, True), ("op een ander model", True, True),
+                              ("de snede van het plan blijft ook", False, False)):
+        s = modellen.mm_scene()
+        s.split_joints.printer = "A1"
+        ob = balk("Beam")
+        bpy.ops.split_joints.split_to_fit()
+        if weg:
+            for o in list(bpy.data.collections[VLAKKEN].objects):
+                bpy.data.objects.remove(o)
+        if tweede:  # the first model is gone, its old plan is still in the scene
+            for o in [ob, *stukken()]:
+                bpy.data.objects.remove(o)
+            ob = balk("Beam two")
+        zet(ob, (0.0, -100.0, 100.0) if weg else (-100.0, 100.0))
+        bpy.ops.split_joints.split_to_fit()
+        er = sorted(round(o.sj_plek_mm) for o in bpy.data.collections[VLAKKEN].objects)
+        stap(f"eigen snede op de plek van het plan: {naam}", er == [-100, 0, 100] and len(stukken()) == 4, f"{er} {len(stukken())} delen")
+
+
 def alles(_uitmap=None):
+    zelfde_plek()
     andere_sneden()
     bewaren()
     opnieuw_plannen()

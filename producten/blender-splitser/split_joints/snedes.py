@@ -82,10 +82,25 @@ def eigen_plan(scene):
     return scene.get("sj_plan_snedes") == json.dumps(handtekening(scene))
 
 
-def van_het_plan(scene):
-    """The cuts that still are where Plan cuts placed them: {(axis, position in mm)}. The rest was moved or added by hand."""
-    plan_ = {tuple(x) for x in json.loads(scene.get("sj_plan_snedes") or "[]")}
-    return {tuple(x) for x in handtekening(scene)} & plan_
+def _van_plan(o, u):
+    """True when Plan cuts made this very plane and it still is at that place."""
+    as_ = int(o["sj_as"])
+    return "sj_plan_mm" in o and abs(o.location[as_] / u - o["sj_plan_mm"]) < 0.01
+
+
+def onthoud_geplakt(scene, vlakken):
+    """After a split with only our own cuts: marks the cuts that did nothing, all parts stayed together ({(axis, mm)})."""
+    u = eenheid_per_mm(scene)
+    for o in snede_objecten(scene):
+        as_ = int(o["sj_as"])
+        o["sj_geplakt"] = _van_plan(o, u) and any(a == as_ and abs(p - o.location[as_] / u) < 0.02 for a, p in vlakken)
+
+
+def mag_plakken(scene):
+    """{(axis, mm)} of the cuts where parts may stay together now the user has moved or added others: cuts of the plan
+    that nobody touched and that did nothing in the plan itself either. So no cut disappears that was there."""
+    u = eenheid_per_mm(scene)
+    return {(int(o["sj_as"]), o["sj_plan_mm"]) for o in snede_objecten(scene) if o.get("sj_geplakt") and _van_plan(o, u)}
 
 
 def maak_snede(scene, as_, pos_mm, lo, hi):
@@ -215,7 +230,7 @@ class SPLIT_JOINTS_OT_plan(bpy.types.Operator):
         wis(scene)
         lo, hi = uit["lo"], uit["hi"]
         for as_, pos in uit["snedes"]:
-            maak_snede(scene, as_, pos, lo, hi)
+            maak_snede(scene, as_, pos, lo, hi)["sj_plan_mm"] = pos
         scene.split_joints.bron = ob.name
         eigen_snedes.onthoud(ob, scene)
         scene["sj_plan_snedes"] = json.dumps(handtekening(scene))
