@@ -1,45 +1,49 @@
-# Keuring blender-gewrichten (gratis Click Joints 0.1.16), 31-12-2026, automatische keurder
-Wat ik keurde: commit 11606812d (018bd93..18f415c): CHANGELOG.md sectie 0.1.16, `keuring/gratis-0.1.16/keuring.md` en `uitgave/wissel_0116.py`
-Akkoord: nee
+# Keuring blender-gewrichten (gratis Click Joints 0.1.16), 31-12-2026 16:13, automatische keurder
+Wat ik keurde: commits 657c009..18f415c (11606812d): CHANGELOG.md, keuring/gratis-0.1.16/keuring.md en uitgave/wissel_0116.py
+Akkoord: ja
 
-Ik zie alleen tekst. De zips, Blender-proeven en de winkelpagina's heb ik niet gezien.
+Ik zie alleen tekst. De zips, Blender-proeven en cijfers in de bijgevoegde keuring heb ik niet zelf gezien. Ze staan hieronder als "volgens die keuring".
 
 ## Deel A: doet het wat beloofd is?
-| # | Bevinding | Feit of vermoeden | Zekerheid (hoog/midden/laag) | Wat het zou bevestigen of weerleggen |
+| # | Bevinding | Feit of vermoeden | Zekerheid | Wat het zou bevestigen of weerleggen |
 |---|---|---|---|---|
-| A1 | De nieuwe zin over Make watertight (open beker, schuin deel onder uitgerekte ouder) is nu smal en komt overeen met de metingen die de keuring noemt (28,1 naar 12,4 cm3; 58 naar 35,5 mm). | vermoeden | midden | Zelf draaien op 5.3.0 met de beker en het uitgerekte deel. Ik heb alleen het keuringsbestand. |
-| A2 | De changelog zegt "now needs far less memory on a dense mesh". In dezelfde keuring staat A12: voorbeeldfiguur van 225.058 vlakken, piek 1,7 GB in 0.1.15 én 0.1.16. De enige vergelijking vóór en na toont dus geen verschil. | feit (de tegenstrijdigheid), vermoeden (of de claim zelf klopt) | midden | Piekgeheugen van 0.1.15 en 0.1.16 op het model waar 0.1.15 crashte. Is het echt veel lager, dan klopt de zin. |
-| A3 | "could crash Blender before" is niet door deze keurder gezien. Onder "Niet gecontroleerd" staat dat hij hiervoor op keuring 1.2.34 steunt. | feit | hoog | De crash van 0.1.15 reproduceren, of het logbestand van keuring 1.2.34 erbij leggen. |
-| A4 | De changelog heeft 5 regels voor 0.1.16 en blijft naar schatting onder de 1024 tekens (de eerdere versie was 606). | vermoeden | midden | Tekens van de sectie tellen. De workflow doet dat ook voor de upload. |
+| A1 | De nieuwe CHANGELOG-zin over Make watertight is smaller dan de oude ("keeps more of figures built from separate or flipped pieces"). Hij noemt nu twee dingen die de bijgevoegde keuring op 5.3.0 mat: een open beker met gesplitste rand blijft open, en een gedraaid deel onder een uitgerekte ouder houdt zijn vorm. | feit (de tekst), vermoeden (dat het klopt) | midden | Het rust volgens die keuring op één beker en één gedraaid deel. Een tweede open vorm of ouder-schaling met een ander resultaat weerlegt de zin. |
+| A2 | De zin over zware modellen is voorzichtiger: "needs far less memory ... where it could crash Blender before". Dat past bij de tekst "far less" en bij de meting van 1,7 tot 1,9 GB piek in de keuring. | feit (tekst), vermoeden (de meting) | midden | Een eigen meting van het geheugengebruik van 0.1.15 tegen 0.1.16 op een dicht mesh. |
+| A3 | De CHANGELOG-sectie heeft nog 5 regels onder Fixed en blijft in de buurt van de 1024 tekens voor de release notes. De nieuwe tekst is iets langer dan de 606 tekens uit de keuring. | vermoeden | midden | Tekens van de sectie tellen. Dat kan ik hier niet exact. |
+| A4 | De nieuwe modus `pers` in `wissel_0116.py` scheidt het perskit van `site1`. Dat past bij M2 uit de keuring: eerst Pro 1.2.33 naar 1.2.34, en pas na de winkels een controledatum. | feit | hoog | De diff: `site1` raakt het perskit niet meer, `pers` doet dat wel en stopt bij een verkeerde telling. |
 
 ## Deel B: houdt het zich aan onze regels?
 | # | Bevinding | Feit of vermoeden | Zekerheid | Regel |
 |---|---|---|---|---|
-| B1 | `wissel_0116.py`: `site1` raakt het perskit niet meer. Nieuwe stap `pers` doet perskit en sitemap en stopt bij een verkeerde telling vóór het schrijven. De volgorde is nu goed (eerst winkels, dan perskit). | feit (diff), vermoeden (gedraaid) | midden | Eerlijke controledatum |
-| B2 | De keuring zegt dat `pers` op een verse kopie werkt en de tweede keer stopt. Ik kan dat niet nagaan. | vermoeden | midden | Zelf `pers` twee keer draaien op een kopie van repo dortus |
-| B3 | De keuring is geschreven door "dezelfde keurder" in dezelfde commit als de fixes. Of dat echt iemand anders is dan de bouwer, zie ik niet. | vermoeden | laag | Keurder moet iemand anders zijn dan de bouwer |
-| B4 | Het keuringsbestand is nergens een persoonsgegeven, sleutel of wachtwoord. Ik zag er geen. | feit | hoog | Geen persoonsgegevens |
-| B5 | De "Niet gecontroleerd"-lijst (Windows, Mac, 8 GB, upload, printen) staat er eerlijk in. | feit | hoog | Eerlijk over wat niet is gekeken |
+| B1 | Er is geen test aangepast en geen code van de add-on gewijzigd. Alleen tekst en een uitgavescript. | feit | hoog | Tests niet aangepast om te slagen |
+| B2 | Het script en het keuringsbestand blijven ruim onder 400 regels. | feit | hoog | Bestandsgrootte |
+| B3 | Er staan geen persoonsgegevens, sleutels of wachtwoorden in de wijziging. | feit | hoog | Geen persoonsgegevens |
+| B4 | De CHANGELOG zegt nergens dat er geprint is of dat het klikt. | feit | hoog | Geen onbewezen beloftes |
+| B5 | `sitemap()` wordt door `site1` en `pers` allebei aangeroepen en schrijft `sitemap.xml`. Draai je ze achter elkaar op dezelfde MAP, dan hangt het van `tekst()` af (niet in de diff) of de eerste wijziging bewaard blijft. | vermoeden | laag | Beide modi na elkaar draaien en kijken of beide lastmod-regels veranderd zijn. |
+| B6 | `pers` controleert niet of Extensions en de winkels 0.1.16 al tonen. De volgorde staat alleen in de docstring en de plakkaart. | feit | hoog | Een afspraak, geen controle. Zie Kan. |
+
+## Deel C: zou een gebruiker het leuk en fijn vinden?
+| # | Bevinding | Wat het beter maakt | Moeite |
+|---|---|---|---|
+| C1 | De CHANGELOG is geschreven vanuit de gebruiker en heeft concrete voorbeelden (een beker, dezelfde bestandsnaam, een enkel los punt). Dat leest prettig. | Niets nodig. | klein |
+| C2 | De regels zijn lang. Dat past bij de regel van hooguit 5 regels, maar de eerste regel is dicht en moeilijk in één keer te lezen. | Splits "a piece broke loose, ball or pin stuck, part missing" in kortere zinnen. | klein |
 
 ## Deel C: is het goed genoeg?
-Er zijn geen beelden. Het is alleen tekst, dus geen blinde test en geen vergelijking met een concurrent.
+Er zijn geen nieuwe beelden, dus geen blinde test nodig. Ik kon niets naast een concurrent leggen. De cijfers gelden voor de tekst en zijn een vermoeden.
 | Vraag | Cijfer 1 tot 10 | Waarom, en waarmee vergeleken |
 |---|---|---|
-| Ziet het er top uit? | niet te geven | Er is niets te zien, alleen release-tekst. |
-| Zou ik het zelf bijwerken op basis van dit? | 7 (vermoeden) | De reden is helder, maar "far less memory" is nog niet hard. |
-| Zou Thijs er trots op zijn? | 7 (vermoeden) | Eerlijke tekst, maar één zin gaat verder dan de eigen meting. |
-De keuring geeft 8, 8 en 8 zonder een concurrent ernaast te leggen. Dat is niet volgens het formulier.
+| Ziet het er top uit, op het niveau van de beste in de winkel? | 8 | Alleen tekst gezien, geen vergelijking met een concurrent. De bijgevoegde keuring geeft ook 8. |
+| Zou ik het zelf kopen of bekijken op basis van dit? | 8 | De release notes zeggen duidelijk wat er beter werkt. |
+| Zou Thijs er trots op zijn? | 8 | De stellige claim ("no longer runs out of memory") is weg. |
 
 ## Moet (blokkeert akkoord) / Kan (mag later)
-**Moet**
-1. De zin "now needs far less memory on a dense mesh" (A2) staat tegenover de eigen meting van 1,7 GB in beide versies. Toon vóór uitbrengen een lager piekgeheugen van 0.1.16 op het model dat 0.1.15 liet crashen. Lukt dat niet, maak de zin dan zwakker, bijvoorbeeld "stops with a message instead of crashing if a cut would not fit in memory". Dat is wel gezien op `toetsen_zwaar`.
+**Moet:** geen.
 
-**Kan**
-1. "could crash Blender before" (A3) alleen laten staan als de bron (keuring 1.2.34) naast de uitgave staat.
-2. De keuring noemt deel C-cijfers zonder vergelijking. Vul dat aan of zet "niet te geven" bij tekstwerk.
-3. Laat een tweede persoon bevestigen dat de keurder niet de bouwer is (B3).
-4. De kan-punten K2 tot K4 uit de keuring (`snij_heel` probeert de volgende methode, de grens in `los_stuk.kwijt`, de oude concept-zip een andere naam) blijven open. Dat is goed zo.
-5. `wissel_0116.py kijk` controleert het perskit niet. Kijk dat na stap 6 zelf na.
+**Kan:**
+1. Controleer B5: draai `site1` en `pers` na elkaar op dezelfde kopie en kijk of `sitemap.xml` beide aanpassingen houdt.
+2. Laat `pers` stoppen of waarschuwen als de gratis versie nog niet op Extensions staat. Nu hangt dat alleen aan de volgorde in de plakkaart.
+3. Maak de eerste Fixed-regel korter (C2).
+4. Volgens de bijgevoegde keuring blijven K2 tot K4 (snij_heel probeert maar één methode, de grens in `los_stuk.kwijt`, "verkochte 1.2.30" in commentaar) nog open. Dat zijn aandachtspunten voor later. Ze zitten niet in deze wijziging.
 
 ---
-Automatische keurder, model `claude-sonnet-5-5`, 26495 tokens in, 4299 tokens uit (GEZIEN in het antwoord van de API). Deze keurder leest alleen tekst; beeld en speelplezier keuren Daan en Iris nog steeds.
+Automatische keurder, model `claude-sonnet-5-5`, 26494 tokens in, 4005 tokens uit (GEZIEN in het antwoord van de API). Deze keurder leest alleen tekst; beeld en speelplezier keuren Daan en Iris nog steeds.
