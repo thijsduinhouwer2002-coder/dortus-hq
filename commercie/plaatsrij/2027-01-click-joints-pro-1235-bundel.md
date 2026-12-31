@@ -31,3 +31,6 @@ Voor het uitbrengen nog een losse keuring: de laatste twee reparaties (alles ter
 - De kopie heet `_watertight` in plaats van `_gesloten`.
 - Het getal bij de buighoek staat op een donker vlakje.
 - Proef met tien mensfiguren met een skelet: `/mnt/project-files/pro-1235/proef-tien-figuren/`.
+- **Moet in de uitgavetekst: bij figuren met een harnas los van het lijf kunnen er minder gewrichten uitkomen dan in 1.2.34.** Cyber Hunter: 4 wordt 2, de heupen vallen weg. 1.2.34 vulde de lucht tussen harnas en dij op, 1.2.35 volgt het model en meldt dat je de heup zelf plaatst. Voorlopig besluit van Dortus (coördinator, 31 dec), alleen als de winst bij andere figuren blijft staan; Thijs beslist op 2 jan. Staat hier omdat `organisatie/besluiten.md` vol is.
+- Gerepareerd, zit ook in de live 1.2.34: bij Make watertight kon een rok verdwijnen terwijl de melding "Thin clothing kept" zei.
+- Een schoudersnede dwars door de romp wordt nu geweigerd (Ready Player Me-avatar).
