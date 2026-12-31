@@ -4,6 +4,7 @@ Gemaakt door `meters/echt.py`. De aantallen komen van Amami (GEZIEN); de verdeli
 
 | Dag | Bezoekers | Waarschijnlijk echt | Waarschijnlijk wij | Automaat | Niet te zeggen | Methode |
 |---|---|---|---|---|---|---|
+| 2026-12-30 | 23 | 5 tot 14 | 3 | 6 | 9 | sessie |
 | 2026-12-29 | 28 | 12 tot 19 | 5 | 4 | 7 | sessie |
 | 2026-12-28 | 14 | 6 tot 11 | 1 | 2 | 5 | sessie |
 | 2026-12-27 | 15 | 2 tot 7 | 2 | 6 | 5 | sessie |
@@ -66,6 +67,8 @@ Bezoek met een verwijzer tilt de onderkant op, behalve van: bing.com, gumroad.co
 | bron | partner-j23 | 4 | 4 | 0 | 0 | 0 |
 | bron | youtube-cuts-lang-comment | 4 | 3 | 0 | 1 | 0 |
 | bron | yt-cuts-helm-besch | 4 | 1 | 1 | 2 | 0 |
+| bron | youtube-kanaal | 3 | 1 | 0 | 2 | 0 |
+| bron | yt-knip-besch | 3 | 1 | 0 | 2 | 0 |
 | bron | chatgpt.com | 2 | 0 | 2 | 0 | 0 |
 | bron | itch-split-top | 2 | 1 | 1 | 0 | 0 |
 | bron | joint-check | 2 | 0 | 0 | 2 | 0 |
@@ -73,7 +76,6 @@ Bezoek met een verwijzer tilt de onderkant op, behalve van: bing.com, gumroad.co
 | bron | thangs | 2 | 0 | 0 | 0 | 2 |
 | bron | youtube | 2 | 0 | 0 | 2 | 0 |
 | bron | youtube-cuts-lang | 2 | 2 | 0 | 0 | 0 |
-| bron | youtube-kanaal | 2 | 0 | 0 | 2 | 0 |
 | bron | yt-articulated-besch | 2 | 0 | 0 | 2 | 0 |
 | bron | yt-articulated-reactie | 2 | 0 | 0 | 2 | 0 |
 | bron | yt-cuts-helm-reactie | 2 | 0 | 0 | 2 | 0 |
@@ -84,16 +86,17 @@ Bezoek met een verwijzer tilt de onderkant op, behalve van: bing.com, gumroad.co
 | bron | yt-hinge-reactie | 2 | 0 | 0 | 2 | 0 |
 | bron | yt-hinge-reactie-ja | 2 | 0 | 0 | 2 | 0 |
 | bron | yt-knie-2312 | 2 | 2 | 0 | 0 | 0 |
-| bron | yt-knip-besch | 2 | 0 | 0 | 2 | 0 |
 | bron | yt-knip-reactie | 2 | 0 | 0 | 2 | 0 |
 | bron | yt-lang-samoerai | 2 | 0 | 0 | 2 | 0 |
 | bron | yt-neck-d | 2 | 0 | 2 | 0 | 0 |
+| bron | yt-ridder-short | 2 | 0 | 0 | 2 | 0 |
 | bron | yt-rig-figuur-reactie | 2 | 0 | 0 | 2 | 0 |
 | bron | yt-rig-figuur-reactie-ja | 2 | 0 | 0 | 2 | 0 |
 | bron | yt-touch-besch | 2 | 0 | 0 | 2 | 0 |
 | bron | yt-touch-reactie-ja | 2 | 0 | 0 | 2 | 0 |
 | bron | yt-zoek-hinge-besch | 2 | 0 | 0 | 2 | 0 |
 | bron | yt-zoek-hinge-reactie | 2 | 0 | 0 | 2 | 0 |
+| bron | billybeige | 1 | 0 | 1 | 0 | 0 |
 | bron | blendhub | 1 | 0 | 1 | 0 | 0 |
 | bron | cgdive-check | 1 | 1 | 0 | 0 | 0 |
 | bron | creatorsfirst3d | 1 | 0 | 1 | 0 | 0 |
@@ -118,28 +121,29 @@ Bezoek met een verwijzer tilt de onderkant op, behalve van: bing.com, gumroad.co
 | bron | yt-demo-pro | 1 | 1 | 0 | 0 | 0 |
 | bron | yt-rig-figuur-besch | 1 | 0 | 0 | 1 | 0 |
 | bron | yt-touch-reactie | 1 | 0 | 0 | 1 | 0 |
-| pagina | /click-joints | 55 | 30 | 7 | 15 | 3 |
-| pagina | / | 41 | 14 | 12 | 11 | 4 |
+| pagina | /click-joints | 57 | 31 | 8 | 15 | 3 |
+| pagina | / | 47 | 16 | 15 | 12 | 4 |
+| pagina | /click-cuts | 19 | 9 | 1 | 9 | 0 |
 | pagina | /ja/avatar | 18 | 2 | 8 | 6 | 2 |
-| pagina | /avatar | 16 | 1 | 9 | 4 | 2 |
-| pagina | /click-cuts | 16 | 8 | 1 | 7 | 0 |
+| pagina | /avatar | 17 | 2 | 9 | 4 | 2 |
 | pagina | /click-joints/docs | 14 | 6 | 2 | 2 | 4 |
 | pagina | /click-joints/free | 8 | 3 | 3 | 2 | 0 |
+| pagina | /yt | 8 | 4 | 3 | 1 | 0 |
+| pagina | /ja/click-joints/joint-check | 7 | 4 | 0 | 2 | 1 |
 | pagina | /ja/click-joints/vroid | 7 | 4 | 0 | 2 | 1 |
+| pagina | /slack-questions-to-confluence.html | 7 | 0 | 0 | 0 | 7 |
 | pagina | /tools/split | 7 | 1 | 4 | 1 | 1 |
 | pagina | /touch | 7 | 0 | 1 | 5 | 1 |
-| pagina | /yt | 7 | 4 | 2 | 1 | 0 |
-| pagina | /ja/click-joints/joint-check | 6 | 4 | 0 | 2 | 0 |
 | pagina | /klopt/prijs.html | 6 | 0 | 0 | 0 | 6 |
 | pagina | /mailview-confluence.html | 6 | 0 | 0 | 0 | 6 |
 | pagina | /click-joints/joint-check | 5 | 0 | 1 | 3 | 1 |
 | pagina | /click-joints/try | 5 | 2 | 1 | 2 | 0 |
+| pagina | /avatar/free-kit | 4 | 0 | 1 | 0 | 3 |
 | pagina | /avatar/gids/vroid-vrm-to-3d-print | 4 | 2 | 1 | 0 | 1 |
 | pagina | /click-joints/gids/articulated-figure-3d-print-blender | 4 | 2 | 0 | 1 | 1 |
 | pagina | /click-joints/gids/make-model-poseable-3d-print | 4 | 0 | 0 | 4 | 0 |
 | pagina | /ja/avatar/free-kit | 4 | 4 | 0 | 0 | 0 |
 | pagina | /markdown-confluence-cloud.html | 4 | 1 | 1 | 0 | 2 |
-| pagina | /avatar/free-kit | 3 | 0 | 0 | 0 | 3 |
 | pagina | /avatar/vroid-figure | 3 | 0 | 1 | 0 | 2 |
 | pagina | /click-joints/gids/hinge-joint-3d-print-blender | 3 | 1 | 0 | 2 | 0 |
 | pagina | /ebb/privacy.html | 3 | 0 | 1 | 1 | 1 |
@@ -169,8 +173,10 @@ Bezoek met een verwijzer tilt de onderkant op, behalve van: bing.com, gumroad.co
 | pagina | /ja/avatar/gids/vroid-figure-3d-print | 2 | 0 | 0 | 0 | 2 |
 | pagina | /ja/click-cuts | 2 | 0 | 0 | 1 | 1 |
 | pagina | /ko/avatar | 2 | 0 | 0 | 0 | 2 |
+| pagina | /math.html | 2 | 0 | 1 | 0 | 1 |
 | pagina | /mermaid.html | 2 | 0 | 0 | 1 | 1 |
 | pagina | /open-msg-eml-in-jira.html | 2 | 0 | 0 | 0 | 2 |
+| pagina | /paste-chatgpt-answer-into-confluence.html | 2 | 1 | 0 | 0 | 1 |
 | pagina | /plantuml-confluence-cloud.html | 2 | 0 | 0 | 0 | 2 |
 | pagina | /plantuml.html | 2 | 0 | 0 | 0 | 2 |
 | pagina | /privacy.html | 2 | 0 | 1 | 0 | 1 |
@@ -236,6 +242,7 @@ Bezoek met een verwijzer tilt de onderkant op, behalve van: bing.com, gumroad.co
 | pagina | /index.php/sitemap.xml | 1 | 0 | 0 | 0 | 1 |
 | pagina | /ja/avatar/gids/vroid-figure-after-pixivfactory | 1 | 0 | 0 | 0 | 1 |
 | pagina | /ja/click-bind/gids/bone-heat-weighting-failed | 1 | 0 | 0 | 0 | 1 |
+| pagina | /ja/click-joints/free | 1 | 0 | 0 | 0 | 1 |
 | pagina | /jsm-not-creating-requests-from-email.html | 1 | 0 | 1 | 0 | 0 |
 | pagina | /jsm-shared-mailbox-microsoft-365.html | 1 | 0 | 0 | 0 | 1 |
 | pagina | /klopt/privacy.html | 1 | 0 | 0 | 0 | 1 |
@@ -247,7 +254,6 @@ Bezoek met een verwijzer tilt de onderkant op, behalve van: bing.com, gumroad.co
 | pagina | /mailview-security.html | 1 | 0 | 0 | 0 | 1 |
 | pagina | /mailview-vs-msg-eml-email-viewer.html | 1 | 0 | 0 | 0 | 1 |
 | pagina | /markdown.html | 1 | 0 | 0 | 0 | 1 |
-| pagina | /math.html | 1 | 0 | 0 | 0 | 1 |
 | pagina | /media | 1 | 0 | 0 | 0 | 1 |
 | pagina | /mermaid-examples-confluence.html | 1 | 0 | 0 | 0 | 1 |
 | pagina | /msg-vs-eml.html | 1 | 0 | 0 | 0 | 1 |
@@ -255,7 +261,6 @@ Bezoek met een verwijzer tilt de onderkant op, behalve van: bing.com, gumroad.co
 | pagina | /open-msg-on-mac-jira-confluence.html | 1 | 0 | 0 | 0 | 1 |
 | pagina | /original-email-jira-service-management.html | 1 | 0 | 0 | 0 | 1 |
 | pagina | /partners.html | 1 | 0 | 0 | 0 | 1 |
-| pagina | /paste-chatgpt-answer-into-confluence.html | 1 | 0 | 0 | 0 | 1 |
 | pagina | /phishing-reports-jira-service-management.html | 1 | 0 | 0 | 0 | 1 |
 | pagina | /pie-chart-confluence-cloud.html | 1 | 0 | 0 | 0 | 1 |
 | pagina | /pt/click-bind/gids/bone-heat-weighting-failed | 1 | 0 | 0 | 0 | 1 |
@@ -263,7 +268,6 @@ Bezoek met een verwijzer tilt de onderkant op, behalve van: bing.com, gumroad.co
 | pagina | /sitemap-1.xml | 1 | 0 | 0 | 0 | 1 |
 | pagina | /sitemap-news.xml | 1 | 0 | 0 | 0 | 1 |
 | pagina | /sitemap/sitemap.xml | 1 | 0 | 0 | 0 | 1 |
-| pagina | /slack-questions-to-confluence.html | 1 | 0 | 0 | 0 | 1 |
 | pagina | /state-diagram-confluence-cloud.html | 1 | 0 | 0 | 0 | 1 |
 | pagina | /support/sitemap.xml | 1 | 0 | 0 | 0 | 1 |
 | pagina | /talk-pace/privacy.html | 1 | 0 | 0 | 1 | 0 |
@@ -277,12 +281,12 @@ Bezoek met een verwijzer tilt de onderkant op, behalve van: bing.com, gumroad.co
 | pagina | /tools/split/bambu-lab-p1s | 1 | 0 | 0 | 0 | 1 |
 | pagina | /webshop/herroepingsknop-shopify.html | 1 | 0 | 0 | 0 | 1 |
 | pagina | /zh-hans/click-bind/gids/bone-heat-weighting-failed | 1 | 0 | 0 | 0 | 1 |
-| verwijzer | youtube.com | 14 | 11 | 2 | 1 | 0 |
+| verwijzer | youtube.com | 16 | 13 | 2 | 1 | 0 |
 | verwijzer | com.google.android.gm | 4 | 3 | 1 | 0 | 0 |
+| verwijzer | duckduckgo.com | 4 | 2 | 2 | 0 | 0 |
 | verwijzer | thijs-dortus.itch.io | 4 | 3 | 1 | 0 | 0 |
-| verwijzer | duckduckgo.com | 3 | 2 | 1 | 0 | 0 |
+| verwijzer | google.com | 3 | 1 | 2 | 0 | 0 |
 | verwijzer | blendernation.com | 2 | 2 | 0 | 0 | 0 |
-| verwijzer | google.com | 2 | 1 | 1 | 0 | 0 |
 | verwijzer | mail.google.com | 2 | 2 | 0 | 0 | 0 |
 | verwijzer | marketplace.atlassian.com | 2 | 0 | 2 | 0 | 0 |
 | verwijzer | bing.com | 1 | 0 | 1 | 0 | 0 |
