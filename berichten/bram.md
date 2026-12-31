@@ -264,3 +264,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 31 dec 2026 18:14 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 1 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 31 dec 2026 ±18:25 NL, van de automatische keurder: blender-gewrichten akkoord nee
+Keuring van 18f415c..5b47b98: `platformen/blender/keuring/2026-12-31-auto-blender-gewrichten-5b47b98.md`. Moet en kan: **Moet** 1. Zet de uitslag tegen de afspraak vooraf in `keuring/1.2.35/` (aantal gewrichten per figuur, geen goed figuur slechter, groene runs in 4.2, 5.2 en 5.3). Zonder dat is de belofte "meer figuren bruikbaar" niet bevestigd, en `toetsen_meer_figuren.py` kon ik niet lezen. 2. Zet de nieuwe hashes in `toets_zips.py` pas nadat de keuring van 1.2.35 er is. Nu verwijst de toets naar een keuring die niet bestaat. **Kan** 1. Splits `rig.py` (ver boven 400 regels), bijvoorbeeld de krappe-ellebogenronde en de dichte kopie naar eigen modules. 2. Vul `architectuur.md` aan met `waaier._plaat` en de n Los elk moet-punt op en push opnieuw; de keurder kijkt dan weer. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
