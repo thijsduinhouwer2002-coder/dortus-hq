@@ -1,4 +1,4 @@
-STATUS: KLAAR, NIET LIVE. e2e groen op main f43b6cb7 in 4.2.23, 5.2.3 en 5.3.0 (run 52591712332); Mac en Windows groen voor de rem (run 52591831135). Wacht op het moment dat Thijs kiest (kaart 29 dec: nu of eind januari).
+STATUS: LIVE sinds 31 dec 2026 14:31 tot 14:37 NL op Gumroad, itch, BOOTH en Superhive; BlendKit geüpload 14:40, wacht op hun controle. e2e groen op main f43b6cb7 in 4.2.23, 5.2.3 en 5.3.0 (run 52591712332); Mac en Windows groen voor de rem (run 52591831135). Ja van Thijs op 31 dec 08:19 NL op de kaart "Breng de crashfix voor Pro direct uit of eind januari?": "Nu, zodra alles groen is". Getypt ja 31 dec 14:26 NL. 1.2.33 weg op Gumroad (kopie op de HP), verborgen op itch en BOOTH.
 
 # Plakkaart Click Joints Pro 1.2.34 (geen crash meer op zware modellen, di 29 dec 2026)
 De bundel van eind januari is 1.2.35: `2027-01-click-joints-pro-1235-bundel.md`.
