@@ -12,7 +12,7 @@
   /* los: wat er na het oude gesprek zou gebeuren vervalt, want dat gesprek is niet afgemaakt */ const afbreken = (l, dan, los) => { const g = D.praatNu(), oud = g.klaar; g.regels.splice(g.i + 1, Infinity, ...l); g.klaar = () => { if (!los) oud?.(); if (!D.praatNu()) dan?.(); }; door(g); };
   const door = g => { g.blad = g.bladen.length - 1; g.keus = null; g.n = 999; g.slot = 0; D.doeE(); };
 
-  const antwoord = (z, b) => { const id = z.w, q = v(), tags = E.kenmerken(id, z.heel), roept = Z.gloop.roep; q.riep = 1; if (D.vraag23?.aan() && D.vraag23.antwoord(z, b, tags, tussen, afbreken)) return; const k = past(tags, b.k || []);
+  const antwoord = (z, b, toon) => { const id = z.w, q = v(), tags = E.kenmerken(id, z.heel), roept = Z.gloop.roep; q.riep = 1; if (D.vraag23?.aan() && D.vraag23.antwoord(z, b, tags, tussen, afbreken, toon)) return; const k = past(tags, b.k || []);
     if (S.stap === 'w1kring' && id === 'kaat' && k) return tussen([roept, ...D.GESPREK.vrijer1.kaatnogniet]);
     if (k) { klank.feit?.(); D.speur.nu(); }
     if (k === 'kip.kaat') { const A = OK.aanwijzing[b.w]; q.paar = 1; V.weet('kippen', b.w); D.speur.nu().raar.kip ||= ++D.speur.nu().t; minakomt(); return afbreken([roept, ['gloop', A.zeg], Z.goedpaar.stil, ['kaat', A.goed], ...Z.goedpaar.na], () => wieware(Z.wie.vraag)); }
@@ -31,7 +31,7 @@
   const bron = b => (b.k || []).includes('hok') ? 'hok' : (b.k || []).includes('wie') ? b.w : (b.k || []).includes('kaars') ? 'kaars' : /huge back/.test(b.t) ? 'rug' : '', bewijst = b => /^(hok|sjaan|truus)$/.test(bron(b));
   // Sals tweede zin gaat over eieren, dus dan begint Kate niet over stro
   const foutzin = b => /eggs in a party/.test(b.t) ? Z.fouteieren : OK.aanwijzing[bron(b)].fout;
-  E.roep = () => { const z = E.nu(); if (!z || z.w === 'gloop' || E.toont() || !E.vrij()) return; if (!E.bladen().length) { klank.kies?.(); M.meld(Z.gloop.leeg, 3); return; } if (genoeg(z.w)) return tussen([[z.w, genoegzin(z.w)]]); E.laatzien(z.w, D.praatNu().tekst, b => { if (b) toonkaart(b, () => antwoord(z, b)); }); };
+  E.roep = o => { const z = E.nu(); if (!z || z.w === 'gloop' || E.toont() || !E.vrij()) return; if (!E.bladen().length) { klank.kies?.(); M.meld(Z.gloop.leeg, 3); return; } if (genoeg(z.w)) return tussen([[z.w, genoegzin(z.w)]]); E.laatzien(z.w, o?.t || D.praatNu().tekst, b => { if (b) toonkaart(b, () => antwoord(z, b, !!o)); }, o?.vraag); };
   // het briefje komt groot in beeld
   const kaart = document.createElement('div'); kaart.id = 'bewijskaart'; kaart.hidden = true; document.getElementById('praat').before(kaart); let kaartT = 0;
   const toonkaart = (b, dan) => { const t = document.createElement('span'); t.textContent = b.p ? b.t : `"${b.t}"`; kaart.replaceChildren(E.plaat(b), t); kaart.hidden = false; kaartT = 4.5; dan(); };

@@ -97,5 +97,7 @@ button{color:#fff0d8;text-shadow:0 var(--p) 0 #2c1226;padding:0 calc(var(--p)*8)
 body:has(#boek.dagboek:not([hidden])) #meld{visibility:hidden}
 #raar .kaartje{background:none;border:0 solid transparent;padding:calc(var(--p)*7) calc(var(--p)*10)}#vrijblad li.kan.nu,#raar .keus.nu,#steen .gezicht.nu{background:#ffb8da;color:#5a1448}
 #plattegrond>div{box-shadow:none;border:0 solid transparent}`; document.head.append(stijl);
-  zoek(el); D.huid = { plaatje, kleed, RUIM };
+  // hetzelfde vak als tekening, voor schermen die alles zelf tekenen (het nachtluik)
+  const los = new Map(), vak = (soort, w, h) => { const k = [soort, w, h].join(); if (!los.has(k)) { const r = RUIM[soort], c = mk(w + 2 * r, h + 2 * r); VAK[soort](c.getContext('2d', { willReadFrequently: true }), r, r, w, h, 0); if (los.size > 200) los.clear(); los.set(k, { c, r }); } return los.get(k); };
+  zoek(el); D.huid = { plaatje, kleed, RUIM, vak };
 })();

@@ -10,7 +10,7 @@ D.DAG4_EN = {
     vraagmina: [['mina', 'I\'m not supposed to...'], ['mina', 'I mean, I don\'t know.']],
     vraagprul: [['prul', 'How would we know? At four in the morning, we are asleep.'], ['gloop', 'I didn\'t say anything about four.'], ['prul', 'Nobody did. Good day.']],
     vraagtruus: [['truus', 'He bought oil. Said something was squeaking.'], ['gloop', 'What was squeaking?'], ['truus', 'He didn\'t say. He was asleep.']],
-    vraagsjaan: [['sjaan', `I don't know, hon. But ${OT} was up all night. Ask him if he saw something.`]],
+    vraagsjaan: [['sjaan', `I don't know, hon. I sleep like a barrel. ${OT} is the one who sits out there all night, playing himself.`]],
     vraagotis: [['otis', 'He forgot his own hat this morning. It was on his head.']],
     vraaghank: [['hank', 'Retired? He\'s much too young for that.']],
     vraagdot: [['dot', 'He pays me with very small coins lately. A whole bowl of them.'], ['dot', 'I didn\'t ask. I just counted them. Twice.']],
@@ -18,7 +18,7 @@ D.DAG4_EN = {
     vraagnell: [['nell', 'He fell asleep against the graveyard wall yesterday. I put a daisy on him. Just in case.']],
     vraagcora: [['cora', 'My goats sleep four hours a night. Bet he sleeps less.'], ['cora', 'He brought them a whole bag of crusts yesterday. Wouldn\'t take a penny for it.']],
     vraaglou: [['lou', 'When I stop playing, it never gets really quiet. Somebody\'s always walking around.'], ['lou', 'I don\'t look. It\'s not polite.']],
-    vraagvera: [['vera', 'It was a clear night. There was dew on the grass this morning.'], ['vera', 'And footprints in the dew, behind the bakery.']],
+    vraagvera: [['vera', 'It was a clear night. So we had dew this morning.'], ['vera', 'It was so pretty. And then half the village walked through it, behind the bakery.']],
     vraagteun: [['teun', 'Is he? I hadn\'t noticed. I was resting my eyes...']],
     vraagriek: [['riek', 'He was already yawning when he was six, dear. But not like this.']],
     bolvroeg: [['bol', 'At four. No, later. I meant later.']],
@@ -41,7 +41,7 @@ D.DAG4_EN = {
   ochtend: `${BO} fell asleep standing up. I should help him first.`,
   // hints: wat Gloop denkt
   hint: { ruik: 'It smells like bread out there.', wek: `${BO} is asleep in the middle of the square.`, rapen: `${BO}'s rolls are all over the square.`, geef: `${BO} would like his rolls back.`,
-    vier: 'What does he do at night? I could look in the bakery window.', otis: `${OT} was up all night. He might have heard something.`, stilte: 'Somebody here has one of those paper bags. I should look around.', stil: { prul: `There's something on ${PR}'s desk.`, kaat: `There's something strange in ${KA}'s oven.`, teun: `${TE} is at the mill. There's something in his pocket.` }, luik: 'There\'s a little hatch behind the bakery.', verder: `That wasn't it. I should find out a little more first.`, zeg: `I know enough. I should tell ${BO} what I think.`,
+    vier: `${BO} fell asleep on his feet. I could look in the bakery window.`, otis: `${OT} was up all night. He might have heard something.`, stilte: 'Somebody here has one of those paper bags. I should look around.', stil: { prul: `I haven't looked at ${PR}'s desk yet.`, kaat: `I haven't looked in ${KA}'s kitchen yet.`, teun: `${TE} is at the mill. I haven't had a good look at him yet.` }, luik: 'There\'s a little hatch behind the bakery.', verder: `That wasn't it. I should find out a little more first.`, zeg: `I know enough. I should tell ${BO} what I think.`,
     raam: 'There\'s still a light on in the bakery.', deur: 'I could slip under the bakery door.', klok: 'That alarm clock would wake him up. It has to go in my belly.', muts: `They only come for ${BO}. His hat and mitts are on the hook.`, gat: 'It\'s almost four. I should open the hatch.', hang: 'His hat and mitts go back on the hook.', zet: 'His alarm clock goes back where it was.', eruit: 'It\'s almost morning. I should go.', binnenuit: 'I should go back outside.' },
   praat: { bol: ['I put salt in the cookies yesterday.', 'Mind the flour. It gets everywhere.'] }, // als er niets nieuws meer is
   nogl: 'There\'s still a light on in the bakery. I\'d like to know why first.', // bij het bed, als je er nog niet was

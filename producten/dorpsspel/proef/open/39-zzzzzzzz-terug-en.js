@@ -30,7 +30,7 @@ D.TERUG_EN = {
     gelogen: [['bol', `${KA} asked him where his blanket was. He said he didn't know.`], ['sjaan', 'And did he?'], ['bol', 'She thinks so. She was starting to come around. Now she\'s not so sure.']],
     deur: [['bol', 'His door is back on.'], ['sjaan', `Good. ${MI} asked me if slimes get cold.`], ['bol', `What did ${KA} say?`], ['sjaan', 'That it\'s no reason to let him stay. But she said it quietly, hon.']],
     eerlijk: [['sjaan', `${KA} says he told her the truth today. Even though it made him look bad.`], ['bol', 'What did she say about the vote?'], ['sjaan', 'Nothing. For her, that\'s a lot, hon.']],
-    anders: [['bol', 'He asked half the village who took his hinge.'], ['sjaan', 'He asked me twice, hon.'], ['bol', 'Is that good or bad?'], ['sjaan', 'Depends who he blames.']]
+    anders: [['bol', 'He asked half the village who took his hinge.'], ['sjaan', 'He asked me, too, hon.'], ['bol', 'Is that good or bad?'], ['sjaan', 'Depends who he blames.']]
   }
 };
 }

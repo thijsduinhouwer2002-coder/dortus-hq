@@ -26,8 +26,8 @@
   { const oud = E.opnieuw; E.opnieuw = id => { const l = oud(id); if (!vrij()) return l; const bijl = id === 'bol' && !V4.klaar() && !v().betr?.bolmand && !n().zag.bolzak ? [['bol', Y.opnieuw.bolmand]] : id === 'truus' && n().zag.truus && !v().betr?.truusdag ? [['truus', Y.opnieuw.truusdag]] : []; return bijl.length ? Object.assign([...(l || []), ...bijl], { knop: l?.knop || Y.knop.weer3 }) : l; }; }
 
   // ---- betrappen: iemand zegt iets, en jij zag iets anders
-  { const oud = V.antwoord; V.antwoord = (z, b, tags, tussen, afbreken) => { if (vrij()) { const k = b.k || [], roept = D.VRIJ1_EN.gloop.roep, op = (t, met, naam, l, dan) => { if (!tags.includes(t) || !k.includes(met)) return false; klank.feit?.(); (v().betr ||= {})[naam] = 1; tussen([roept, ...l]); dan?.(); return true; };
-      if (op('prul.oud', 'korst', 'prulontbijt', L.betrapt.prul) || op('kaat.bakt', 'oven', 'kaatbol', L.betrapt.kaat) || op('teun.wakker', 'zakteun', 'teunslaapt', L.betrapt.teun) || op('bol.mand', 'papierzak', 'bolmand', L.betrapt.bol) || op('truus.gewoon', 'kalender', 'truusdag', [...L.betrapt.truus, ...L.zeg.truuskalender])) return true; } return oud(z, b, tags, tussen, afbreken); }; }
+  { const oud = V.antwoord; V.antwoord = (z, b, tags, tussen, afbreken, ...rest) => { if (vrij()) { const k = b.k || [], roept = D.VRIJ1_EN.gloop.roep, op = (t, met, naam, l, dan) => { if (!tags.includes(t) || !k.includes(met)) return false; klank.feit?.(); (v().betr ||= {})[naam] = 1; tussen([roept, ...l]); dan?.(); return true; };
+      if (op('prul.oud', 'korst', 'prulontbijt', L.betrapt.prul) || op('kaat.bakt', 'oven', 'kaatbol', L.betrapt.kaat) || op('teun.wakker', 'zakteun', 'teunslaapt', L.betrapt.teun) || op('bol.mand', 'papierzak', 'bolmand', L.betrapt.bol) || op('truus.gewoon', 'kalender', 'truusdag', [...L.betrapt.truus, ...L.zeg.truuskalender])) return true; } return oud(z, b, tags, tussen, afbreken, ...rest); }; }
 
   // ---- Bun vertellen wat je denkt. Staat bovenaan zodra je genoeg weet, en kost geen vraag
   // zat je ernaast, dan is Bun weer in slaap: eerst iets nieuws horen of zien, of even wachten. Anders is het raden

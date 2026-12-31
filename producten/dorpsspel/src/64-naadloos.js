@@ -9,6 +9,8 @@
 D.naad = (() => {
   const M = D.motor, { S, ik, hond } = M, w = D.wereld, A = D.gebied.akkers, R = D.reis, W = D.W, H = D.H, OX = 1100, OY = 486, STREEP = 20, HOOG = 842;
   const klem = (v, a, b) => Math.max(a, Math.min(b, v)), glad = t => (t = klem(t, 0, 1), t * t * (3 - 2 * t)), nacht = () => S.stap[0] === 'n';
+  // het varkenshok staat vlak achter de streep, en de bosrand van het dorp groeide er dwars overheen. Die bomen gaan weg, en het hek houdt je tegen
+  { const PEN = [1062 - OX, 198 + OY, 1150 - OX, 312 + OY], raakt = d => !d.naam && !d.huis && d.c && d.c.width < 70 && d.x < PEN[2] && d.x + d.c.width > PEN[0] && d.y < PEN[3] - 8 && d.voet > PEN[1] && d.voet < 812; for (const d of w.dingen.filter(raakt)) { const v = w.bots.findIndex(b => b[2] < 16 && b[3] < 12 && Math.abs(b[1] + b[3] - d.voet) < 6 && Math.abs(b[0] + b[2] / 2 - d.x - d.c.width / 2) < 8); if (v >= 0) w.bots.splice(v, 1); w.dingen.splice(w.dingen.indexOf(d), 1); } w.bots.push([PEN[0], PEN[1] + 12, PEN[2] - PEN[0], 88]); }
   let zacht = 0; const zie = () => S.fase === 'spel' && !!A.af, aan = () => zie() && !!(S.open?.akkers || S.naad), inA = () => S.kamer === 'akkers' && S.oord === 'akkers', inD = () => !S.kamer, bij = () => zie() && (inA() || inD());
   // hoe ver het beeld over de rand mag: helemaal bij het pad, verder weg langzaam niets
   const ruimte = y => (W / 2 + 24) * glad(zacht) * glad((250 - Math.abs(y - (inA() ? HOOG - OY : HOOG))) / 130);

@@ -18,7 +18,7 @@ if proef:
         code = code.replace(oud, nieuw)
     ruil("new URLSearchParams(location.search).get('taal') || bewaard || 'en'", "'en'"); ruil("SLEUTEL = 'gloop-bewaring2', HERLAAD = 'gloop-herlaad'", f"SLEUTEL = 'slime-proef-{'d' if opendag else 'c' if vrijer else 'b' if hoed else 'a'}', HERLAAD = 'slime-herlaad'")
     code = re.sub(r"(D\.VOORAF = \{\n    w1: [^\n]*?),?\n.*?\n  const dicht", r"\1 };\n  const dicht", code, count=1, flags=re.S)
-    code = "window.PROEFVERSIE = '%s';\n" % ("D v52" if opendag else "C" if vrijer else "B" if hoed else "A") + code.replace("const D = window.D = {};", "const D = window.D = { PROEFVERSIE: window.PROEFVERSIE };", 1)
+    code = "window.PROEFVERSIE = '%s';\n" % ("D v53" if opendag else "C" if vrijer else "B" if hoed else "A") + code.replace("const D = window.D = {};", "const D = window.D = { PROEFVERSIE: window.PROEFVERSIE };", 1)
     code = subprocess.run(["npx", "--yes", "esbuild@0.28.2", "--minify-whitespace", "--charset=utf8", "--loader=js"], input=code, capture_output=True, text=True, check=True).stdout   # zonder de uitleg van de makers erin
 # Jersey 10 en 15, vrij te gebruiken (lettertype/OFL.txt)
 letters = "".join("@font-face{font-family:J%d;src:url(data:font/woff2;base64,%s)}" % (n, base64.b64encode((hier / f"lettertype/Jersey{n}-Regular.woff2").read_bytes()).decode()) for n in (10, 15))

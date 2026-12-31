@@ -30,9 +30,9 @@
   V.wil5 = () => vrij() ? [...(V5.geteld() && !val() ? ['hank'] : []), ...(val() && n().vang < 3 && !n().zag.belgezien ? ['fenna'] : [])] : [];
 
   // ---- betrappen
-  { const oud = V.antwoord; V.antwoord = (z, b, tags, tussen, afbreken) => { if (vrij()) { const k = b.k || [], roept = D.VRIJ1_EN.gloop.roep, op = (t, met, naam, l) => { if (!tags.includes(t) || !k.includes(met)) return false; klank.feit?.(); if (naam) (v().betr ||= {})[naam] = 1; tussen([roept, ...l]); return true; };
+  { const oud = V.antwoord; V.antwoord = (z, b, tags, tussen, afbreken, ...rest) => { if (vrij()) { const k = b.k || [], roept = D.VRIJ1_EN.gloop.roep, op = (t, met, naam, l) => { if (!tags.includes(t) || !k.includes(met)) return false; klank.feit?.(); if (naam) (v().betr ||= {})[naam] = 1; tussen([roept, ...l]); return true; };
       if (op('prul.plan', 'verhuur', 'prulplan', L.betrapt.prul) || op('bol.taart', 'potten', 'bolpotten', L.betrapt.bol)) { if (z.w === 'bol') n().zag.bolvraag = 1; return true; }
-      if (tags.includes('hank.elf') && k.includes('twaalf') && !val()) { klank.feit?.(); afbreken([roept, ...L.betrapt.hank], () => V5.hankvertel(1)); return true; } if (op('hank.elf', 'lijst', '', L.betrapt.hanklijst)) return true; } return oud(z, b, tags, tussen, afbreken); }; }
+      if (tags.includes('hank.elf') && k.includes('twaalf') && !val()) { klank.feit?.(); afbreken([roept, ...L.betrapt.hank], () => V5.hankvertel(1)); return true; } if (op('hank.elf', 'lijst', '', L.betrapt.hanklijst)) return true; } return oud(z, b, tags, tussen, afbreken, ...rest); }; }
 
   // ---- wat je overdag hoorde, heb je 's avonds nodig. Aan Dot denk je als je haar iets naar links zag schuiven, of als je weet dat Kate het niet was
   const links = () => !!n().zag.vraagdot, kaatweg = () => !!n().zag.vraagmina, genoeg = () => links() || kaatweg();

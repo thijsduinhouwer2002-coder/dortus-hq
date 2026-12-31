@@ -46,7 +46,7 @@ D.GESPREK.vrij3 = {
   hok: [['gloop', 'The padlock is gone. The henhouse is tied shut with rope.'], ['gloop', 'And there\'s a piece of cheese on the roof.']],
 
   // ---- WAAR HET HEEN GING
-  truushamer: [['gloop', 'Did you hear anything strange this morning?'], ['truus', 'Bad hammering, before I was up. It came from the road to the cave.'], ['gloop', 'Didn\'t you go and look?'], ['truus', 'No. Whoever it is can come and ask me for help.']],
+  truushamer: [['gloop', 'Did you hear anything strange this morning?'], ['truus', 'Bad hammering, out on the road to the cave. Whoever it was hit a thumb. Twice.'], ['gloop', 'Didn\'t you go and look?'], ['truus', 'No. Whoever it is can come and ask me for help.']],
   mina: [['mina', 'This morning there was a light in the old wagon shed, on the road to the cave.'], ['gloop', 'Did you look inside?'], ['mina', 'No. I wasn\'t scared. I just thought you\'d want to go first.']],
   spoor: [['gloop', 'A track from one wheel. A wheelbarrow, maybe.'], ['gloop', 'It goes from the scrap heap past the broken carriage.']],
   sjaankaas: [['gloop', 'Do you know where this cheese is from?'], ['sjaan', `That's ${CO}'s goat cheese. Who leaves that lying around, hon?`], ['sjaan', `Good thing ${PR} didn't find it. One bite and he's covered in bumps.`]],
@@ -150,7 +150,7 @@ D.BOEK.vrij3 = {
 // GROETEN OP DAG 1, één per nieuwe bewoner. Niemand zegt goedemorgen terug, want daar gaat dag 1 over
 // praatjes vanaf dag 2
 Object.assign(D.PRAAT, {
-  dot: [`${KA} always pays right away. I don't know how to talk to her.`, 'He still owes me for three brooms. Not that I\'m counting.', 'I sell everything. Except what people ask for.'],
+  dot: [`${KA} always pays right away. It makes me nervous.`, 'Somebody still owes me for three brooms. Not that I\'m counting.', 'I sell everything. Except what people ask for.'],
   otis: ['I lost by three votes. Three! I\'d still like to know whose.', 'Bad move. No, not you. Well, that too.', `${PR} left his back row open again.`],
   nell: ['Don\'t mind the rosebush, she\'s in a mood.', 'People always walk fast here. The asters take it personally.', `${TR} walks through my flower bed every day. At least she visits.`],
   ivo: ['I can bend that. I mean, it\'s already bent. But I could bend it more.', 'If my mom asks, I had breakfast.', 'I\'m not looking in her window. I\'m looking at my reflection.'],

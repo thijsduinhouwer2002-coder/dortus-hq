@@ -24,12 +24,12 @@ D.GESPREK.vrij2 = {
   meelspoor: [['gloop', 'This is the same rough powder that\'s on my blanket.'], ['gloop', `It goes from ${BO}'s back door to the path to the fields.`]],
   meelspoorweet: [['gloop', 'There\'s that coarse flour again.'], ['gloop', `It goes from ${BO}'s back door to the path to the fields.`]],
   kat: [['gloop', 'An orange cat, asleep on an empty cart.'], ['gloop', 'Those are the hairs on my blanket.']], // de kat slaapt door, op de kar bij het begin van de akkers
-  mina: [['gloop', 'Do you know whose orange hairs these are?'], ['mina', 'The orange cat\'s. There\'s only one.'], ['mina', 'It\'s too lazy to walk here. It only comes to the village when it can ride on a cart.'], ['gloop', 'Whose cart?'], ['mina', 'No idea. It gets here before I\'m awake.']],
-  minaweet: [['gloop', 'Does that orange cat ever come to the village?'], ['mina', 'Only when it can ride on a cart. It\'s too lazy to walk.']],
+  mina: [['gloop', 'Do you know whose orange hairs these are?'], ['mina', 'The orange cat\'s. There\'s only one.'], ['mina', 'He never walks here. He rides in on a cart, and then he looks at you like he walked.'], ['gloop', 'Whose cart?'], ['mina', 'No idea. He\'s always here before I\'m awake.']],
+  minaweet: [['gloop', 'Does that orange cat ever come to the village?'], ['mina', 'Yes, but he never walks. He rides in on a cart, like a king.']],
   // Riek. riekhallo komt altijd eerst, één keer, wat je haar ook vraagt
   riekhallo: [['riek', 'Is somebody there?'], ['gloop', 'It\'s me, Gloop.'], ['riek', 'So that\'s what I heard. My eyes are bad, but nobody else squelches like that.'], ['riek', `Does my daughter know you're here? ${KA} worries about everything.`]],
-  riek: [['gloop', 'Can you tell me anything about this knot?'], ['riek', 'Let me feel it. Three times around, and pulled very tight.'], ['riek', 'You tie it like that if you lift heavy sacks all day. That way they stay shut.'], ['gloop', 'Do you know who tied it?'], ['riek', 'Someone with strong hands. But my daughter has those too, so that doesn\'t help you much.']],
-  riekweet: [['gloop', `${SJ} has a sack with this same knot.`], ['riek', 'Give me that string. Yes, you\'d tie it like that if you lifted heavy sacks all day.']],
+  riek: [['gloop', 'Can you tell me anything about this knot?'], ['riek', 'Let me feel it. Three times around, and pulled very tight.'], ['riek', 'I know hands like that. They got tired of heavy sacks popping open halfway up the stairs.'], ['gloop', 'Do you know who tied it?'], ['riek', 'Someone with strong hands. But my daughter has those too, so that doesn\'t help you much.']],
+  riekweet: [['gloop', `${SJ} has a sack with this same knot.`], ['riek', 'Let me feel that string, dear. Yes. Nobody ties it this tight for fun. That\'s from heavy sacks, day in, day out.']],
   zak: [['gloop', 'This sack has the same knot as the string on my blanket.'], ['sjaan', 'Do you know how to open it, hon? I always end up cutting it.']],
   zakweet: [['gloop', `That's the knot ${RI} told me about. The one for heavy sacks.`], ['sjaan', 'Is that what it\'s for? And I\'ve been cutting it open all this time?']],
 

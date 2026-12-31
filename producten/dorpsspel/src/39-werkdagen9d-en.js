@@ -20,13 +20,17 @@ D.GESPREK.vrij5 = {
   hank: [['hank', `Nine. Ten. Morning, ${CO}. Eleven.`], ['hank', 'Eleven? The list says twelve. I\'ve been robbed. Again.'], ['gloop', 'Who would steal a crate?'], ['hank', 'Lou said pirates. Or parrots. He was playing his accordion at the time.']],
   hankbang: [['hank', `If I lose any more crates, ${PR} gives the warehouse to somebody else. I hope I heard that wrong.`]], // tweede keer aanspreken
   // ---- ZELF TELLEN: een tik per kist
-  tel: [['gloop', 'Twelve. Three of them were behind the sail.']],
+  tel: [['gloop', 'Twelve. Three of them were behind the sail.'], ['gloop', `${HA} only got to eleven. I should tell him.`]],
+  achterzeil: n => `Three more. That's ${n}.`, // ballon, als het zeil opzij gaat
   vloer: [['gloop', 'All the labels face the front.'], ['gloop', 'And every crate is a little bit to the left.']],
   brief: [['gloop', 'The list said eleven. Somebody changed it to twelve.']], // mag, telt niet mee
   hanktwaalf: [['gloop', 'I counted twelve crates.'], ['hank', 'Twelve? Then he brought it back. That\'s even worse.'], ['gloop', 'Why is that worse?'], ['hank', 'Because now he knows the way.']],
   hankskip: [['gloop', 'I think you skipped one.'], ['hank', 'Skipped? I wrote down eleven last night, too. This morning the list said twelve.'], ['hank', 'In a different pencil. So who did that?']], // voor wie goed keek
   hankvraagt: [['hank', 'Somebody should set a trap and wait. I can\'t. I\'m in bed by nine.']], // na allebei
-  hankval: [['hank', 'Flour shows you footprints. A bell makes noise. Or leave one crate crooked, and see if he touches it.'], ['gloop', 'Did you ever catch anyone like that?'], ['hank', 'No. But I heard about a man who caught himself.']],
+  // Thijs, 31 december: een hint moet klinken als iets wat iemand toch al zou zeggen, geen lijstje met oplossingen
+  hankval: [['hank', 'Somebody kept eating my herring once. Then I spilled flour by the door. By accident.'], ['hank', 'Next morning, guess who had white boots?'], ['gloop', 'Who?'], ['hank', 'Me. I was so mad at him.'],
+    ['hank', 'My aunt just hung a bell on her pantry. We all got very thin.'], ['gloop', 'So I need flour. Or a bell.'],
+    ['hank', 'I wouldn\'t move anything, though. I turned a crate around once, and by morning it was straight again. I slept at my aunt\'s for a week.']],
 
   // ---- DE VAL: drie dingen halen, je mag er ook geen
   bol: [['gloop', 'Can I have some flour? It\'s for a trap.'], ['bol', 'A trap? For who? No, don\'t say. Just take some from the barrel.']], // dan bolboek

@@ -11,6 +11,15 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## v53 (31 december): dag 1 tot 5 na het spelen van Thijs, en een demo van 4 dagen
+- De opmerkingen over dag 2 en 3 (kaars, keuzes in twee rijen, kaart van de velden, Ted en de deken, Q uitleg een keer, hints), Gloop weer zichtbaar achter dingen, grot in te lopen (`86-grot-in.js`, `87-zichtbaar.js`).
+- Bakkersluik in dorpsstijl (`88-luikstijl.js`). Ketting bij de haven: hangt tot je erbij staat, dan haalt Hank hem weg; is Hank er niet, dan gaat hij vanzelf open.
+- Hintzinnen van bewoners herschreven (dag 1 tot 4, Hank op dag 5). De knop "That's not true!" staat er alleen nog in een gesprek waarin iemand iets beweert dat in het dagboek past.
+- Zeil in het pakhuis (dag 5) schuift echt opzij, drie kisten zichtbaar.
+- Demo: `python3 build.py uit.html proef hoed vrijer open dag2 dag3 dag4 tot4`. Stopt na dag 4 met drie vragen; antwoorden blijven in de browser van de speler. De code van de latere dagen zit nog wel in het bestand.
+- Proeven aangepast omdat het gedrag bewust anders is: `test/open5.js` en `test/dag4.js` lopen eerst tot de ketting, en `test/dag4.js` kent het einde van de demo.
+- AI-speler: dag 2 (leuk 6, duidelijk 6), dag 3 (6, 5), dag 4 (6, 5, niet uitgespeeld). Open: Gloop deels achter daken, Bun bedankt niet voor zijn broodjes, menu's met ongelijke knoppen, hintballon blijft lang staan.
+
 ## v52 (30 december): dag 23, 28 en 29 duidelijker
 
 - Bakkerij: vanaf dag 7 lag het slapende hoofd van Bun (oude nacht 2) op de tafel. Weg (`40-spel.js`, regel 440).

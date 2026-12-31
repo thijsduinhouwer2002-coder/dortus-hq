@@ -151,6 +151,10 @@ D.VRIJ1_EN = {
       bol: ['hank', `${BO} says you're not scary. He said it from behind a door, but he said it.`],
       sjaan: ['hank', `${SJ} says you fixed a stool. Or a mule. I don't think she has a mule.`]
     },
+    // dag 2 en later, als niemand voor je instond: hij haalt hem zelf weg en zegt waarom
+    later: [['hank', 'You again. Did anybody vouch for you?'], ['gloop', 'No.'], ['hank', 'Well, nothing down there broke while I was watching you. And my arm\'s tired.']],
+    laternieuw: [['hank', 'Stop there, Gloop. That chain is for you. Everybody else can just lift it.'], ['gloop', 'Why?'], ['hank', 'In case you broke something. But I\'ve been watching you, and all you do is help people.']],
+    laterkort: 'Wait. I\'ll take the chain down.',
     zakt: [['hank', 'All right. The chain\'s down.'], ['hank', 'If you touch a crate, tell me which one. I\'m on twelve.']]
   },
 

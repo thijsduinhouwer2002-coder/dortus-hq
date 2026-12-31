@@ -159,7 +159,7 @@
   const handregel = e => { if (!S.vrij?.hand) return; const id = S.vrij.hand; e.append(el('h2', '', BB.hang), el('p', '', `${BB.weet.plein.hand}  ${id === 'niemand' ? 'I don\'t know.' : N[id] + '.'}  (W and S: change.)`)); };
   const hang = op => { if (!S.vrij?.hand) return false; const i = LEG.indexOf(S.vrij.hand); S.vrij.hand = LEG[(i + op + LEG.length) % LEG.length]; klank.kies?.(); return true; };
 
-  const slaap = () => { if (D.sprong.v5) return D.sprong.v5(); const n = nu(), e = $('slottekst'); if (e) e.textContent = [n.nacht ? V.slot.nacht : V.slot.over, klaar() ? '' : `You still don't know why ${N.bol} is so tired.`, 'That\'s the end of day 4. There\'s no day 5 yet.'].filter(Boolean).join(' '); M.einde(); };
+  const slaap = () => { const demo = D.TOT === 4; /* build.py tot4: de proef voor mensen die het spel nog niet kennen */ if (D.sprong.v5 && !demo) return D.sprong.v5(); const n = nu(), e = $('slottekst'); if (e) e.textContent = [n.nacht ? V.slot.nacht : V.slot.over, klaar() ? '' : `You still don't know why ${N.bol} is so tired.`, demo ? '' : 'That\'s the end of day 4. There\'s no day 5 yet.'].filter(Boolean).join(' '); M.einde(); };
   M.NASLAAP.v4avond = slaap;
 
   // ---- boekje en uitroeptekens
