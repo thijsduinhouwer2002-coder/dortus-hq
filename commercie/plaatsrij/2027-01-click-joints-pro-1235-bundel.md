@@ -35,3 +35,4 @@ Voor het uitbrengen nog een losse keuring: de laatste twee reparaties (alles ter
 - Gerepareerd, zit ook in de live 1.2.34: bij Make watertight kon een rok verdwijnen terwijl de melding "Thin clothing kept" zei.
 - Een schoudersnede dwars door de romp wordt nu geweigerd (Ready Player Me-avatar).
 - Kan de knie niet en krijgt de heup een lijmnaad, dan gaat nu het hele been mee. Het onderbeen bleef anders los zweven in het deel van de romp (Mech Suit).
+- Een jurk of jas met een vrije zoom krijgt dikte, maar de mouwen en de kraag die eraan vastzitten blijven gevuld. Anders vielen de ellebogen af (VRoid B: 2, net als in 1.2.34).

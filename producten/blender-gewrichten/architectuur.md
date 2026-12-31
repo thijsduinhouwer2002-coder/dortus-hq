@@ -213,6 +213,7 @@ Los van Blender, op tak `webtool-gewricht` in de repo dortus (niet live): `tools
 - `vrije_vellen_weg` zoekt de punten van kleine vellen op vóór `dik_maken` (31 dec, ook fout in 1.2.34): nieuwe punten hebben index -1 en telden als het laatste eiland. Was dat een klein vel, dan verdween de hele schil van de rok, terwijl de melding zei dat hij bleef.
 - `rig.kogel_fout` weigert een arm met een dij eraan (31 dec, Ready Player Me-avatar: schoudersnede schuin door de romp).
 - `heup_lijm` (31 dec, Mech Suit): zit de scheen nog aan de dij, dan gaat de doos tot onder de voet; het deel van de romp mag nooit meer losse stukken krijgen dan het had.
+- `naden._mouwen` (31 dec, AvatarSample_B): sinds alle naden dichtgaan is een jurk met mouwen één eiland. Lappen zonder vrije zoom die met één kleine ring vastzitten, krijgen geen dikte: een holle mouw om een arm geeft geen elleboog.
 - `waaier._plaat` (31 dec): donker vlak achter het getal en achter "past limit", als laatste getekend. Ligt "past limit" op het getal, dan schuift hij erboven.
 - De kopie van Make watertight en Figure from rig heet `<naam>_watertight` (was `_gesloten`); `basis_naam` kent de oude naam nog.
 - `betaald/heel_bereik.py` (29 dec): na Figure from rig buigt elk scharnier nog eens met de hele delen. Raakt het eerder (AvatarSample_B: knie op 45 graden tegen de jas, de lijst zei 135), dan staat dat als eigen regel onder het gewricht en in het bericht ("raakt" in `cj_gewrichten`). Het eigen bereik van het scharnier (`graden`, `cj_bereik_graden`) blijft: dat geldt zodra de houding ruimte geeft.
