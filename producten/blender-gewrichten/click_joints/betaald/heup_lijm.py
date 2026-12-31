@@ -17,8 +17,8 @@ LIJM_TEKST = "glued seam: no room for a moving joint here, glue this joint"
 def dij_punten(arm):
     """{"Left": punt, "Right": punt}: op 60% van heupkop naar knie (wereld), onder het kruis. Alleen herkende heupen
     met een kindbot (de knie)."""
-    from .rig import herken, knie_kanten
-    knie = knie_kanten(pb.name for pb in arm.pose.bones)
+    from .rig import herken, knie_kanten, ouders_van
+    knie = knie_kanten((pb.name for pb in arm.pose.bones), ouders_van(arm))
     mw = arm.matrix_world
     uit = {}
     for pb in arm.pose.bones:

@@ -92,8 +92,8 @@ def arm_van(ob):
 
 def been_punten(arm):
     """[{dij, knie, scheen, enkel, voet} links, {...} rechts] in de wereld, of None zonder twee herkende benen."""
-    from .rig import herken, knie_kanten
-    kanten = knie_kanten(pb.name for pb in arm.pose.bones)
+    from .rig import herken, knie_kanten, ouders_van
+    kanten = knie_kanten((pb.name for pb in arm.pose.bones), ouders_van(arm))
     mw, plek = arm.matrix_world, {}
     for pb in arm.pose.bones:
         h = herken(pb.name, kanten)

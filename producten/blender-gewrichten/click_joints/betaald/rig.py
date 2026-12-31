@@ -28,7 +28,12 @@ from ..kern import botten as _kern  # noqa: E402
 
 def gewrichten(armature, meer=False):
     """Lijst [(botnaam, preset, naam)] in de volgorde van de botten, standaard alleen STANDAARD; één per naam."""
-    return _kern.gewrichten([b.name for b in armature.data.bones], meer)
+    return _kern.gewrichten([b.name for b in armature.data.bones], meer, ouders_van(armature))
+
+
+def ouders_van(armature):
+    """{botnaam: naam van het ouderbot of None}, voor skeletten waar alleen de volgorde zegt welk bot wat is."""
+    return {b.name: b.parent.name if b.parent else None for b in armature.data.bones}
 
 
 def grens_x(pose_bot):
@@ -157,7 +162,7 @@ def voor_uit_voetbot(armature, lijst):
     (Foot.L onder Root). figuur_voor vond dan niets en de elleboog volgde de rol van het bot: hij boog zijwaarts naar
     buiten (adventurer, worker), als Good fit. Hier de voorkant uit het voetbot zelf (enkel naar teen), vlak gemaakt.
     None als er geen voetbot is of het niet plat ligt."""
-    knie = knie_kanten(pb.name for pb in armature.pose.bones)
+    knie = knie_kanten((pb.name for pb in armature.pose.bones), ouders_van(armature))
     som = Vector((0.0, 0.0, 0.0))
     for botnaam, sleutel, naam in lijst:
         pb = armature.pose.bones.get(botnaam)
@@ -1006,7 +1011,7 @@ def kogel_fout(context, armature, naam, nieuw, bron):
     dg = context.evaluated_depsgraph_get()
     # Het lid is het deel waar het eigen bot (op driekwart) in ligt, niet vast deel B: welke kant A of B heet hangt
     # aan de stand van de cursor, en in 5.2.3 was B bij de linkerheup de romp (run 15: vals "both arms").
-    knie = knie_kanten(pb.name for pb in armature.pose.bones)
+    knie = knie_kanten((pb.name for pb in armature.pose.bones), ouders_van(armature))
     eigen = next((pb for pb in armature.pose.bones if (herken(pb.name, knie) or (None, ""))[1] == naam), None)
     b = None
     if eigen is not None:

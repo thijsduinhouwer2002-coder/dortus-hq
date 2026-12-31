@@ -15,10 +15,10 @@ NAMEN = {"SHOULDER": "shoulder", "ELBOW": "elbow", "HIP": "hip", "KNEE": "knee",
 # Japanse MMD-namen zoals MMD Tools ze standaard importeert (腕.L, ひじ.L, 足.L, ひざ.L, 足首.L, 首; 左/右 vooraan
 # kan ook). 足 is bij MMD altijd het bovenbeen, dus de heup. 足D telt als 足 (zelfde plek), 足IK telt niet.
 KERNEN = {
-    "SHOULDER": ("upper_arm", "upperarm", "arm", "upper arm", "shldrbend", "shldr", "腕", "うで"),
-    "ELBOW": ("forearm", "lowerarm", "lower_arm", "fore_arm", "lower arm", "forearmbend", "elbow", "ひじ", "肘"),
-    "HIP": ("thigh", "upleg", "upperleg", "upper_leg", "up_leg", "upper leg", "thighbend", "足"),
-    "KNEE": ("shin", "calf", "leg", "lowerleg", "lower_leg", "lower leg", "knee", "ひざ", "膝"),
+    "SHOULDER": ("upper_arm", "upperarm", "arm", "upper arm", "armupper", "shldrbend", "shldr", "腕", "うで"),
+    "ELBOW": ("forearm", "lowerarm", "lower_arm", "fore_arm", "lower arm", "armlower", "forearmbend", "elbow", "ひじ", "肘"),
+    "HIP": ("thigh", "upleg", "upperleg", "upper_leg", "up_leg", "upper leg", "legupper", "thighbend", "足"),
+    "KNEE": ("shin", "calf", "leg", "lowerleg", "lower_leg", "lower leg", "leglower", "knee", "ひざ", "膝"),
     "ANKLE": ("foot", "ankle", "足首"),
     "NECK": ("neck", "spine.004", "spine_004", "neck_01", "neck01", "necktwist01", "neck1", "necklower", "首"),
 }
@@ -126,8 +126,20 @@ def _nummers(botnamen):
     return {VOLGNUMMER} if dubbel or not kaal else {VOLGNUMMER, NUMMER_ACHTER}
 
 
+# 31 dec (proef met tien mensfiguren): Maya-riggers plakken "_bind_JNT" of "_jnt" achter elk bot en tellen met vier
+# cijfers ("L_armUpper0001_bind_JNT", Bitmoji: 0 gewrichten, GEZIEN). Alleen als bijna het hele skelet zo'n staart heeft.
+STAART = "STAART"
+_STAART = re.compile(r"(?:_(?:bind|bnd|jnt|joint|jt|bone|skin))+$", re.I)
+_EERSTE = re.compile(r"^(.*[^\d])0+1$")  # 0001 = het gewricht zelf, 0003 = een draaistuk verderop: dat telt niet
+
+
 def _naam_voor(botnaam, knie):
-    """De botnaam zonder de nummers die volgens de kenmerken in knie (knie_kanten) niets zeggen."""
+    """De botnaam zonder de nummers en staarten die volgens de kenmerken in knie (knie_kanten) niets zeggen."""
+    if STAART in knie:
+        botnaam = _STAART.sub("", botnaam.strip())
+        m = _EERSTE.match(botnaam)
+        if m and kant_en_kern(m.group(1))[1] in _alle_kernen():
+            botnaam = m.group(1)
     if VOLGNUMMER in knie:
         botnaam = _zonder_nummer(botnaam)
         if NUMMER_ACHTER in knie and kant_en_kern(botnaam)[1] not in _alle_kernen():
@@ -135,11 +147,59 @@ def _naam_voor(botnaam, knie):
     return botnaam
 
 
-def knie_kanten(botnamen):
+# 31 dec (Cesium Man: "Skeleton_arm_joint_L__4_", "leg_joint_R_2", 0 gewrichten, GEZIEN): de naam zegt alleen arm of been,
+# het nummer zegt niets over de volgorde. Dan telt de keten zelf: het eerste arm-bot is de schouder, het volgende de
+# elleboog; bij een been heup en knie. Alleen als het skelet met gewone namen niets oplevert, als beide kanten zo'n keten
+# hebben, en als die keten nergens splitst (anders weten we het niet zeker).
+KETEN = {"arm": ("SHOULDER", "ELBOW"), "leg": ("HIP", "KNEE")}
+_KETEN_NAAM = re.compile(r"^(?:[a-z0-9]+[_. ]+)*?(arm|leg)(?:[_. ]+(?:joint|jnt|bone))?[_. ]+(l|r|left|right)(?:[_. ]+\d*)*$")
+
+_KETEN_NEK = re.compile(r"^(?:[a-z0-9]+[_. ]+)*?neck(?:[_. ]+(?:joint|jnt|bone))?(?:[_. ]+\d*)*$")
+
+
+def _ketens(botnamen, ouders):
+    """{botnaam: (preset, naam)} uit de ketens hierboven, of {} als het niet zeker is. ouders: {bot: ouderbot of None}."""
+    lid = {}
+    for n in botnamen:
+        m = _KETEN_NAAM.match(n.strip().lower())
+        if m:
+            lid[n] = (m.group(1), "L" if m.group(2)[0] == "l" else "R")
+    uit = {}
+    for soort, sleutels in KETEN.items():
+        paar = {}
+        for kant in "LR":
+            eigen = [n for n in botnamen if lid.get(n) == (soort, kant)]
+            begin = [n for n in eigen if lid.get(ouders.get(n)) != (soort, kant)]
+            keten = begin[:1] if len(begin) == 1 else []
+            while keten:
+                kind = [n for n in eigen if ouders.get(n) == keten[-1]]
+                if len(kind) != 1:
+                    keten = keten if not kind else []
+                    break
+                keten.append(kind[0])
+            if len(keten) >= 3:  # zonder derde bot (hand of voet) is niet te zien waar het onderste lid ophoudt
+                paar[kant] = keten
+        if len(paar) == 2 and len(paar["L"]) == len(paar["R"]):
+            for kant, keten in paar.items():
+                for sleutel, n in zip(sleutels, keten):
+                    uit[n] = (sleutel, f"{'Left' if kant == 'L' else 'Right'} {NAMEN[sleutel]}")
+    nek = [n for n in botnamen if _KETEN_NEK.match(n.strip().lower())]
+    begin = [n for n in nek if ouders.get(n) not in nek]
+    if uit and len(begin) == 1 and not any(herken(n) for n in nek):
+        uit[begin[0]] = ("NECK", "Neck")
+    return uit
+
+
+def knie_kanten(botnamen, ouders=None):
     """De kanten ("L", "R") met een bot dat echt knie heet (zie KNIE_ECHT), plus OPENPOSE als het skelet OpenPose is en
-    VOLGNUMMER/NUMMER_ACHTER als er nummers achter de namen staan die niets zeggen (Sketchfab)."""
+    VOLGNUMMER/NUMMER_ACHTER als er nummers achter de namen staan die niets zeggen (Sketchfab), STAART (Maya) en, met
+    ouders erbij, paren (botnaam, (preset, naam)) uit _ketens."""
     botnamen = list(botnamen)
     uit = _nummers(botnamen)
+    if len(botnamen) >= 8 and sum(bool(_STAART.search(b)) for b in botnamen) >= 0.8 * len(botnamen):
+        uit.add(STAART)
+    if ouders and not any((herken(b, uit) or ("NECK",))[0] != "NECK" for b in botnamen):
+        uit |= set(_ketens(botnamen, ouders).items())
     for b in botnamen:
         b = _naam_voor(b, uit)
         if b.strip().lower() in ("lwrist", "rwrist"):
@@ -157,6 +217,9 @@ def _alle_kernen():
 def herken(botnaam, knie=frozenset()):
     """(preset, "Left knee") of None als het bot geen bekend gewricht is. knie: uitkomst van knie_kanten() voor het
     hele skelet; op die kanten is "leg" de heup, en met OPENPOSE erin geldt OPENPOSE_STAART."""
+    for k in knie:
+        if isinstance(k, tuple) and k[0] == botnaam:
+            return k[1]
     botnaam = _naam_voor(botnaam, knie)
     if OPENPOSE in knie:
         m = _OPENPOSE_NAAM.match(botnaam.strip().lower())
@@ -229,12 +292,12 @@ def spiegel_stops(stops):
 # snede 14 tot 18% van het model, GEZIEN). Op 300 mm: 6 van 9 gewrichten in plaats van 3.
 # Precies tegengesteld (een been met het bot omhoog) ligt op dezelfde lijn: dat werkte al en blijft zo.
 SCHEEF_MIN, SCHEEF_MAX = 20.0, 170.0
-def gewrichten(botnamen, meer=False):
+def gewrichten(botnamen, meer=False, ouders=None):
     """Lijst [(botnaam, preset, naam)] in de volgorde van de botten, standaard alleen STANDAARD; één per naam.
     botnamen: alle botnamen van het skelet in de volgorde van de rig (Blender: armature.data.bones)."""
     botnamen = list(botnamen)
     uit, gezien = [], set()
-    knie = knie_kanten(botnamen)
+    knie = knie_kanten(botnamen, ouders)
     for naam in botnamen:
         h = herken(naam, knie)
         if h is None or (not meer and h[0] not in STANDAARD) or h[1] in gezien:

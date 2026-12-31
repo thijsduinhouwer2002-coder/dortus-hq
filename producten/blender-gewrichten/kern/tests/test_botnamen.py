@@ -46,3 +46,39 @@ def test_gewoon_skelet_verandert_niet():
         assert B.VOLGNUMMER not in B.knie_kanten(botten)
     assert B.herken("neck_01", B.knie_kanten(UNREAL)) == ("NECK", "Neck")
     assert B.herken("calf_l_051") is None  # één los bot zegt niets over het skelet
+
+
+def test_maya_staart():
+    # Bitmoji: elk bot eindigt op _bind_JNT, 0001 is het gewricht en 0003 een draaistuk.
+    botten = ["C_spine0001_bind_JNT", "C_neck0001_bind_JNT", "C_head0001_bind_JNT"] + [
+        f"{k}_{b}_bind_JNT" for k in "LR" for b in ("clavicle", "armUpper0003", "armUpper0001", "armLower0003", "armLower0001",
+                                                    "hand0001", "legUpper0001", "legLower0001", "foot0001")]
+    met = _namen(botten)
+    assert set(met) == NEGEN
+    assert met["Left shoulder"] == "L_armUpper0001_bind_JNT" and met["Right knee"] == "R_legLower0001_bind_JNT"
+
+
+CESIUM = {"torso_1": None, "torso_2": "torso_1", "torso_3": "torso_2", "Skeleton_neck_joint_1": "torso_3",
+          "Skeleton_arm_joint_L__4_": "torso_3", "Skeleton_arm_joint_L__3_": "Skeleton_arm_joint_L__4_",
+          "Skeleton_arm_joint_L__2_": "Skeleton_arm_joint_L__3_", "Skeleton_arm_joint_R": "torso_3",
+          "Skeleton_arm_joint_R__2_": "Skeleton_arm_joint_R", "Skeleton_arm_joint_R__3_": "Skeleton_arm_joint_R__2_"}
+for _k in "LR":
+    CESIUM.update({f"leg_joint_{_k}_1": "torso_1", f"leg_joint_{_k}_2": f"leg_joint_{_k}_1",
+                   f"leg_joint_{_k}_3": f"leg_joint_{_k}_2", f"leg_joint_{_k}_5": f"leg_joint_{_k}_3"})
+
+
+def test_keten():
+    met = {naam: bot for bot, _s, naam in B.gewrichten(list(CESIUM), ouders=CESIUM)}
+    assert met["Left shoulder"] == "Skeleton_arm_joint_L__4_" and met["Left elbow"] == "Skeleton_arm_joint_L__3_"
+    assert met["Right shoulder"] == "Skeleton_arm_joint_R" and met["Right elbow"] == "Skeleton_arm_joint_R__2_"
+    assert set(met) == NEGEN and met["Neck"] == "Skeleton_neck_joint_1"
+    assert met["Left hip"] == "leg_joint_L_1" and met["Right knee"] == "leg_joint_R_2"
+
+
+def test_keten_alleen_als_het_zeker_is():
+    los = {b: o for b, o in CESIUM.items() if "arm_joint_R" not in b}  # één arm: niets zeggen over de armen
+    assert not any("shoulder" in n for _b, _s, n in B.gewrichten(list(los), ouders=los))
+    splitst = dict(CESIUM, Skeleton_arm_joint_L__9_="Skeleton_arm_joint_L__4_")
+    assert not any("shoulder" in n for _b, _s, n in B.gewrichten(list(splitst), ouders=splitst))
+    for botten in (UNREAL, BLENDER, MIXAMO, KNIE):  # met ouders erbij blijven gewone skeletten gelijk
+        assert B.gewrichten(botten, ouders={b: None for b in botten}) == B.gewrichten(botten)

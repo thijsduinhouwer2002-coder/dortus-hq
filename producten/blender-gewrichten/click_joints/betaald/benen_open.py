@@ -74,8 +74,8 @@ def _bronnen(arm, mesh):
 
 def _benen(arm):
     """[(dijbot, voetbot of None, heup, knie)] links en rechts in de wereld, of None zonder twee herkende benen."""
-    from .rig import herken, knie_kanten
-    kanten = knie_kanten(pb.name for pb in arm.pose.bones)
+    from .rig import herken, knie_kanten, ouders_van
+    kanten = knie_kanten((pb.name for pb in arm.pose.bones), ouders_van(arm))
     plek = {}
     for pb in arm.pose.bones:
         h = herken(pb.name, kanten)
