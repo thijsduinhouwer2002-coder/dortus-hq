@@ -1,0 +1,613 @@
+# gemaakt: 2026-12-31T18:23:34Z
+# workflow: Blender gewrichten e2e (Click Joints, echte Blender) (.github/workflows/blender-gewrichten-e2e.yml)
+# run: 53007904814 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/53007904814
+# commit: 5b47b983 tak claude/project-thread-cldrv6 gestart door workflow_dispatch
+# mislukte stappen: e2e (5.3.0): Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur); e2e (5.2.3): Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur); e2e (4.2.23): Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (5.3.0) / Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur) (laatste 200 van 753 regels) =====
+[cj-armen] uitslag {'FINISHED'}; ['Left knee · Hinge · 0–135° · preset', 'Left elbow · Hinge · 0–140° · from rig', 'Right knee · Hinge · 0–135° · preset', 'Right elbow · Hinge · 0–140° · mirror', 'Left shoulder · Ball · ±25° · preset', 'Right shoulder · Ball · ±25° · preset']; overgeslagen: Left hip (too close to another joint, keep 25 mm apart); Right hip (too close to another joint, keep 25 mm apart)
+[cj-armen] OK   korte figuur: schouders lukken
+[cj-armen] OK   korte figuur: heup eerlijk overgeslagen (Left hip (too close to another joint, keep 25 mm apart); Right hip (too close to another joint, keep 25 mm apart))
+[cj-armen] OK   korte figuur: alle 7 delen gesloten
+[cj-armen] KLAAR 0 FOUT
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-omhoog] OK   rekenregels voor scheve botten aanwezig
+[cj-omhoog] OK   zonder tenen: voorkant -Y zoals voorheen ((0.0, -1.0, 0.0))
+[cj-omhoog] OK   forearm.L staat scheef op de lijn naar zijn kind
+[cj-omhoog] OK   forearm.L: lidas langs de arm ((1.0, 0.0, 0.0))
+[cj-omhoog] OK   upper_arm.L staat scheef op de lijn naar zijn kind
+[cj-omhoog] OK   upper_arm.L: lidas langs de arm ((1.0, 0.0, 0.0))
+[cj-omhoog] OK   shin.L: bot precies tegengesteld aan het been telt niet als scheef
+[cj-omhoog] OK   shin.L: lidas ongewijzigd ((0.0, 0.0, 1.0))
+[cj-omhoog] OK   thigh.L: bot precies tegengesteld aan het been telt niet als scheef
+[cj-omhoog] OK   thigh.L: lidas ongewijzigd ((0.0, 0.0, 1.0))
+[cj-omhoog] OK   forearm.R staat scheef op de lijn naar zijn kind
+[cj-omhoog] OK   forearm.R: lidas langs de arm ((-1.0, 0.0, 0.0))
+[cj-omhoog] OK   upper_arm.R staat scheef op de lijn naar zijn kind
+[cj-omhoog] OK   upper_arm.R: lidas langs de arm ((-1.0, 0.0, 0.0))
+[cj-omhoog] OK   shin.R: bot precies tegengesteld aan het been telt niet als scheef
+[cj-omhoog] OK   shin.R: lidas ongewijzigd ((0.0, 0.0, 1.0))
+[cj-omhoog] OK   thigh.R: bot precies tegengesteld aan het been telt niet als scheef
+[cj-omhoog] OK   thigh.R: lidas ongewijzigd ((0.0, 0.0, 1.0))
+[cj-omhoog] OK   voorkant uit de voeten +Y ((0.0, 1.0, 0.0))
+[cj-omhoog] OK   buig_naar: buigkant naar voren, lidas blijft
+[cj-omhoog] gewrichten in de rig: ['Left hip', 'Left knee', 'Left shoulder', 'Left elbow', 'Right hip', 'Right knee', 'Right shoulder', 'Right elbow']
+[cj-rig] 14 bones point away from their limb: straightened for the calculation
+[cj-spleet] z=50.3 mm x=10.0: dij y -2.1 tot 8.0 mm
+[cj-spleet] z=50.3 mm x=-10.0: dij y -2.1 tot 8.0 mm
+[cj-spleet] z=56.8 mm x=10.0: dij y -4.8 tot 8.0 mm
+[cj-spleet] z=56.8 mm x=-10.0: dij y -4.8 tot 8.0 mm
+[cj-spleet] z=63.3 mm x=10.0: dij y -7.6 tot 8.0 mm
+[cj-spleet] z=63.3 mm x=-10.0: dij y -7.6 tot 8.0 mm
+[cj-spleet] z=69.8 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=69.8 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=76.3 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=76.3 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=82.8 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=82.8 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] spleet y -9.5 tot 9.5 mm (12 van 12 maten)
+cj-maat Left shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+cj-maat Right shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+Info: 8 joints.
+[cj-omhoog] uitslag {'FINISHED'}; ['Left knee · Hinge · 0–135° · preset', 'Left elbow · Hinge · 0–135° · preset', 'Right knee · Hinge · 0–135° · preset', 'Right elbow · Hinge · 0–135° · preset', 'Left hip · Hinge · 0–60° · preset', 'Left shoulder · Ball · ±25° · preset', 'Right hip · Hinge · 0–60° · preset', 'Right shoulder · Ball · ±25° · preset']; overgeslagen: 
+[cj-omhoog] OK   Left elbow geplaatst als scharnier ({'nr': 2, 'naam': 'Left elbow', 'preset': 'ELBOW', 'soort': 'HINGE', 'graden': 135.0, 'herkomst': 'preset', 'punt': [55.0, 0.0, 145.0]})
+[cj-omhoog] OK   Left elbow: lidas langs de arm ((1.0, 0.0, -0.0))
+[cj-omhoog] OK   Left elbow: buigt naar de voorkant +Y ((0.0, 1.0, 0.0))
+[cj-omhoog] OK   Right elbow geplaatst als scharnier ({'nr': 4, 'naam': 'Right elbow', 'preset': 'ELBOW', 'soort': 'HINGE', 'graden': 135.1, 'herkomst': 'preset', 'punt': [-55.0, 0.0, 145.0]})
+[cj-omhoog] OK   Right elbow: lidas langs de arm ((-1.0, 0.0, -0.0))
+[cj-omhoog] OK   Right elbow: buigt naar de voorkant +Y ((0.0, 1.0, 0.0))
+[cj-omhoog] OK   beide knieën (['Left elbow', 'Left hip', 'Left knee', 'Left shoulder', 'Right elbow', 'Right hip', 'Right knee', 'Right shoulder'])
+[cj-omhoog] OK   elk overgeslagen gewricht met reden ([]; )
+[cj-omhoog] OK   Left knee: buigt naar de achterkant -Y ((0.0, -1.0, 0.0))
+[cj-omhoog] OK   Right knee: buigt naar de achterkant -Y ((0.0, -1.0, 0.0))
+[cj-omhoog] OK   alle 9 delen gesloten
+[cj-omhoog] aantal gewrichten 8 van 8
+[cj-omhoog] nek-figuur, gewrichten in de rig: ['Neck', 'Left shoulder', 'Left elbow', 'Right shoulder', 'Right elbow', 'Left hip', 'Left knee', 'Right hip', 'Right knee']
+[cj-rig] 14 bones point away from their limb: straightened for the calculation
+cj-maat Neck: kogel 9.50 mm, breedte 16.77 mm, verhouding 0.57, auto goed, passing groen, wand 1.56 mm, stand 20, nek 5.72 mm, pogingen 30/0.98:r-1.00/n6.31 30/0.85:o0.92/n4.17 25/0.98:r0.24/n6.95 25/0.85:o1.22/n4.96 20/0.98:r0.55/n7.54 20/0.85:g1.56/n5.72 20/0.94:o0.88/n6.92 20/0.90:o1.20/n6.36, geplaatst
+cj-maat Left shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+cj-maat Right shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+[cj-spleet] z=50.3 mm x=10.0: dij y -2.1 tot 8.0 mm
+[cj-spleet] z=50.3 mm x=-10.0: dij y -2.1 tot 8.0 mm
+[cj-spleet] z=56.8 mm x=10.0: dij y -4.8 tot 8.0 mm
+[cj-spleet] z=56.8 mm x=-10.0: dij y -4.8 tot 8.0 mm
+[cj-spleet] z=63.3 mm x=10.0: dij y -7.6 tot 8.0 mm
+[cj-spleet] z=63.3 mm x=-10.0: dij y -7.6 tot 8.0 mm
+[cj-spleet] z=69.8 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=69.8 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=76.3 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=76.3 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=82.8 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=82.8 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] spleet y -9.5 tot 9.5 mm (12 van 12 maten)
+Info: 9 joints.
+[cj-omhoog] nek-figuur: {'FINISHED'}, gewrichten ['Left elbow', 'Left hip', 'Left knee', 'Left shoulder', 'Neck', 'Right elbow', 'Right hip', 'Right knee', 'Right shoulder'], delen ['avatar body', 'avatar head', 'avatar left forearm', 'avatar left shin', 'avatar left thigh', 'avatar left upper arm', 'avatar right forearm', 'avatar right shin', 'avatar right thigh', 'avatar right upper arm']
+[cj-omhoog] OK   nek-figuur: avatar head bevat zijn bot (avatar head)
+[cj-omhoog] OK   nek-figuur: avatar left upper arm bevat zijn bot (avatar left upper arm)
+[cj-omhoog] OK   nek-figuur: avatar right upper arm bevat zijn bot (avatar right upper arm)
+[cj-omhoog] OK   nek-figuur: avatar left forearm bevat zijn bot (avatar left forearm)
+[cj-omhoog] OK   nek-figuur: avatar right forearm bevat zijn bot (avatar right forearm)
+[cj-omhoog] OK   nek-figuur: romp heet 'avatar body' (avatar body)
+[cj-omhoog] OK   nek-figuur: 3 kogels bij nek en schouders geplaatst
+[cj-rig] 12 bones point away from their limb: straightened for the calculation
+[cj-spleet] z=50.3 mm x=10.0: dij y -3.0 tot 8.0 mm
+[cj-spleet] z=50.3 mm x=-10.0: dij y -3.0 tot 8.0 mm
+[cj-spleet] z=56.8 mm x=10.0: dij y -6.8 tot 8.0 mm
+[cj-spleet] z=56.8 mm x=-10.0: dij y -6.8 tot 8.0 mm
+[cj-spleet] z=63.3 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=63.3 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=69.8 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=69.8 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=76.3 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=76.3 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=82.8 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=82.8 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] spleet y -9.5 tot 9.5 mm (12 van 12 maten)
+cj-maat Left shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+cj-maat Right shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+Info: 8 joints · 1 rig · 1 mirror · 6 preset.
+[cj-omhoog] OK   grens links: Left knee buigt naar achteren ((0.0, -1.0, 0.0))
+[cj-omhoog] OK   grens links: Right knee buigt naar achteren ((0.0, -1.0, 0.0))
+[cj-omhoog] OK   grens links: beide knieën geplaatst (2)
+[cj-omhoog] KLAAR 0 FOUT
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-vroid-heup] reken: reik 33.23 volle 40.07 A 33.23 B 40.07
+[cj-vroid-heup] OK   reken: de lange kant (B) houdt de volle snede_reik
+[cj-vroid-heup] OK   reken: de korte kant (A) krijgt alleen zijn eigen stopvlak
+[cj-vroid-heup] OK   reken: zonder meting per kant de volle snede_reik
+[cj-vroid-heup] OK   reken: nooit minder dan reik(m)
+17:55:21 | INFO: Data are loaded, start creating Blender stuff
+17:55:21 | INFO: Blender create Mesh node Face.baked
+17:55:21 | INFO: Blender create Mesh node Body.baked
+17:55:21 | INFO: Blender create Mesh node Hair001.baked
+17:55:21 | INFO: glTF import finished in 0.13s
+Info: Watertight copy Body_watertight made (352424 faces)
+[cj-vroid-heup] avatar Body_watertight: hoogte 300.0 mm
+[cj-vroid-heup] OK   tegenproef: de hele avatar bevat beide dijen (de toets ziet samengegroeide benen)
+cj-maat Neck: kogel 8.50 mm, breedte 16.15 mm, verhouding 0.53, auto goed, passing groen, wand 1.59 mm, stand 25, nek 5.56 mm, pogingen 30/0.98:o1.21/n5.59 30/0.85:g1.59/n3.69 30/0.94:g1.57/n4.93 k30/0.98:o1.21/n5.59 k25/0.98:o1.33/n6.17 k25/0.94:g1.59/n5.56, geplaatst
+cj-maat Left shoulder: kogel 9.00 mm, breedte 20.27 mm, verhouding 0.44, auto goed, passing groen, wand 2.00 mm, stand 20, nek 7.12 mm, pogingen 30/0.98:g2.00/n5.95 k25/0.98:g2.00/n6.56 k20/0.98:g2.00/n7.12, geplaatst
+cj-maat Right shoulder: kogel 10.00 mm, breedte 21.08 mm, verhouding 0.47, auto goed, passing groen, wand 1.78 mm, stand 20, nek 7.96 mm, pogingen 30/0.98:g1.78/n6.68 k25/0.98:g1.78/n7.35 k20/0.98:g1.78/n7.96, geplaatst
+[cj-spleet] z=103.9 mm x=-11.0: dij y -3.5 tot 8.4 mm
+[cj-spleet] z=103.9 mm x=11.0: dij y -3.5 tot 8.4 mm
+[cj-spleet] z=113.3 mm x=-11.6: dij y -7.4 tot 10.0 mm
+[cj-spleet] z=113.3 mm x=11.6: dij y -7.4 tot 10.0 mm
+[cj-spleet] z=122.7 mm x=-12.1: dij y -11.3 tot 11.6 mm
+[cj-spleet] z=122.7 mm x=12.1: dij y -11.3 tot 11.6 mm
+[cj-spleet] z=132.1 mm x=-12.6: dij y -12.5 tot 13.2 mm
+[cj-spleet] z=132.1 mm x=12.6: dij y -12.5 tot 13.2 mm
+[cj-spleet] z=141.6 mm x=-13.2: dij y -13.3 tot 14.2 mm
+[cj-spleet] z=141.6 mm x=13.2: dij y -13.3 tot 14.1 mm
+[cj-spleet] z=151.0 mm x=-13.7: dij y -13.1 tot 14.3 mm
+[cj-spleet] z=151.0 mm x=13.7: dij y -13.2 tot 14.3 mm
+[cj-spleet] spleet y -14.8 tot 15.8 mm (12 van 12 maten)
+[cj-rig] Left elbow: touches left upper arm at 113 in this pose
+[cj-rig] Right elbow: touches right upper arm at 113 in this pose
+[cj-rig] Left knee: touches body at 133 in this pose
+[cj-rig] Right knee: touches body at 134 in this pose
+Warning: 7 joints. In this pose these touch another part before their end stop: Left elbow at 113°, Right elbow at 113°. 7 loose bits thinner than the voxel left out (thin hair strands; to keep them, use a smaller Voxel when you click Make watertight). Thin clothing kept: 47 thin pieces (skirt, cape or frill) got 0.75 mm thickness and stay in the figure. If a hip or shoulder was skipped, the thickened clothing may cover it: set Thin clothing to Leave it out and try again. Skipped: Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand)
+[cj-vroid-heup] figuur: {'FINISHED'}, 7 gewrichten, 8 delen, overgeslagen Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand)
+[cj-vroid-heup] FOUT geen deel met beide dijen (Body torso)
+[cj-vroid-heup]   Left elbow · Hinge · 0–135° · preset
+[cj-vroid-heup]   Right elbow · Hinge · 0–135° · preset
+[cj-vroid-heup]   Left knee · Hinge · 0–135° · preset
+[cj-vroid-heup]   Right knee · Hinge · 0–135° · preset
+[cj-vroid-heup]   Neck · Ball · ±25° · preset
+[cj-vroid-heup]   Left shoulder · Ball · ±20° · preset
+[cj-vroid-heup]   Right shoulder · Ball · ±20° · preset
+[cj-vroid-heup] FOUT Left hip als scharnier met gemeten bereik (ontbreekt)
+[cj-vroid-heup] FOUT Left hip buigt minstens 50 graden (ontbreekt)
+[cj-vroid-heup] FOUT Right hip als scharnier met gemeten bereik (ontbreekt)
+[cj-vroid-heup] FOUT Right hip buigt minstens 50 graden (ontbreekt)
+[cj-vroid-heup] OK   Left elbow blijft
+[cj-vroid-heup] OK   Right elbow blijft
+[cj-vroid-heup] OK   Left knee blijft
+[cj-vroid-heup] OK   Right knee blijft
+[cj-vroid-heup] OK   Neck blijft
+[cj-vroid-heup] OK   Left shoulder blijft
+[cj-vroid-heup] OK   Right shoulder blijft
+[cj-vroid-heup] FOUT niets overgeslagen (Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand))
+[cj-vroid-heup] FOUT 8 delen, open []
+[cj-vroid-heup] KLAAR 7 FOUT
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
+FOUT: heupen op VRoid AvatarSample_D (#881)
+[geheugen] 17:47:01 vrij 14633 MB, grootste blender (KB): 405728 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_delen.py -- /tmp/click_joints_betaald.zip
+[geheugen] 17:48:01 vrij 14016 MB, grootste blender (KB): 894192 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 150
+[geheugen] 17:49:00 vrij 13599 MB, grootste blender (KB): 1200760 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 17:50:01 vrij 12990 MB, grootste blender (KB): 1618400 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 17:51:00 vrij 13461 MB, grootste blender (KB): 1657320 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 17:52:01 vrij 12721 MB, grootste blender (KB): 2236616 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 17:53:00 vrij 13239 MB, grootste blender (KB): 1801376 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 17:54:00 vrij 14235 MB, grootste blender (KB): 757076 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_omhoog.py -- /tmp/click_joints_betaald.zip
+[geheugen] 17:55:01 vrij 14888 MB, grootste blender (KB): 
+[geheugen] 17:56:00 vrij 12777 MB, grootste blender (KB): 1503652 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 17:57:00 vrij 13247 MB, grootste blender (KB): 1823060 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+##[warning]cj-maat Left shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+##[warning]cj-maat Right shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+##[warning]cj-maat Left shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+##[warning]cj-maat Right shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+##[warning]cj-maat Left shoulder: kogel 9.00 mm, breedte 20.27 mm, verhouding 0.44, auto goed, passing groen, wand 2.00 mm, stand 20, nek 7.12 mm, pogingen 30/0.98:g2.00/n5.95 k25/0.98:g2.00/n6.56 k20/0.98:g2.00/n7.12, geplaatst
+##[warning]cj-maat Right shoulder: kogel 10.00 mm, breedte 21.08 mm, verhouding 0.47, auto goed, passing groen, wand 1.78 mm, stand 20, nek 7.96 mm, pogingen 30/0.98:g1.78/n6.68 k25/0.98:g1.78/n7.35 k20/0.98:g1.78/n7.96, geplaatst
+##[error][cj-vroid-heup] FOUT geen deel met beide dijen (Body torso)
+##[error][cj-vroid-heup] FOUT Left hip als scharnier met gemeten bereik (ontbreekt)
+##[error][cj-vroid-heup] FOUT Left hip buigt minstens 50 graden (ontbreekt)
+##[error][cj-vroid-heup] FOUT Right hip als scharnier met gemeten bereik (ontbreekt)
+##[error][cj-vroid-heup] FOUT Right hip buigt minstens 50 graden (ontbreekt)
+##[error][cj-vroid-heup] FOUT niets overgeslagen (Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand))
+##[error][cj-vroid-heup] FOUT 8 delen, open []
+##[error][cj-vroid-heup] KLAAR 7 FOUT
+##[error]FOUT: heupen op VRoid AvatarSample_D (#881)
+##[error]Process completed with exit code 1.
+
+===== e2e (5.2.3) / Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur) (laatste 200 van 756 regels) =====
+[cj-armen] OK   korte figuur: alle 7 delen gesloten
+[cj-armen] KLAAR 0 FOUT
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-omhoog] OK   rekenregels voor scheve botten aanwezig
+[cj-omhoog] OK   zonder tenen: voorkant -Y zoals voorheen ((0.0, -1.0, 0.0))
+[cj-omhoog] OK   forearm.L staat scheef op de lijn naar zijn kind
+[cj-omhoog] OK   forearm.L: lidas langs de arm ((1.0, 0.0, 0.0))
+[cj-omhoog] OK   upper_arm.L staat scheef op de lijn naar zijn kind
+[cj-omhoog] OK   upper_arm.L: lidas langs de arm ((1.0, 0.0, 0.0))
+[cj-omhoog] OK   shin.L: bot precies tegengesteld aan het been telt niet als scheef
+[cj-omhoog] OK   shin.L: lidas ongewijzigd ((0.0, 0.0, 1.0))
+[cj-omhoog] OK   thigh.L: bot precies tegengesteld aan het been telt niet als scheef
+[cj-omhoog] OK   thigh.L: lidas ongewijzigd ((0.0, 0.0, 1.0))
+[cj-omhoog] OK   forearm.R staat scheef op de lijn naar zijn kind
+[cj-omhoog] OK   forearm.R: lidas langs de arm ((-1.0, 0.0, 0.0))
+[cj-omhoog] OK   upper_arm.R staat scheef op de lijn naar zijn kind
+[cj-omhoog] OK   upper_arm.R: lidas langs de arm ((-1.0, 0.0, 0.0))
+[cj-omhoog] OK   shin.R: bot precies tegengesteld aan het been telt niet als scheef
+[cj-omhoog] OK   shin.R: lidas ongewijzigd ((0.0, 0.0, 1.0))
+[cj-omhoog] OK   thigh.R: bot precies tegengesteld aan het been telt niet als scheef
+[cj-omhoog] OK   thigh.R: lidas ongewijzigd ((0.0, 0.0, 1.0))
+[cj-omhoog] OK   voorkant uit de voeten +Y ((0.0, 1.0, 0.0))
+[cj-omhoog] OK   buig_naar: buigkant naar voren, lidas blijft
+[cj-omhoog] gewrichten in de rig: ['Left hip', 'Left knee', 'Left shoulder', 'Left elbow', 'Right hip', 'Right knee', 'Right shoulder', 'Right elbow']
+[cj-rig] 14 bones point away from their limb: straightened for the calculation
+[cj-spleet] z=50.3 mm x=10.0: dij y -2.1 tot 8.0 mm
+[cj-spleet] z=50.3 mm x=-10.0: dij y -2.1 tot 8.0 mm
+[cj-spleet] z=56.8 mm x=10.0: dij y -4.8 tot 8.0 mm
+[cj-spleet] z=56.8 mm x=-10.0: dij y -4.8 tot 8.0 mm
+[cj-spleet] z=63.3 mm x=10.0: dij y -7.6 tot 8.0 mm
+[cj-spleet] z=63.3 mm x=-10.0: dij y -7.6 tot 8.0 mm
+[cj-spleet] z=69.8 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=69.8 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=76.3 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=76.3 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=82.8 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=82.8 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] spleet y -9.5 tot 9.5 mm (12 van 12 maten)
+cj-maat Left shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+cj-maat Right shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+Info: 8 joints.
+[cj-omhoog] uitslag {'FINISHED'}; ['Left knee · Hinge · 0–135° · preset', 'Left elbow · Hinge · 0–135° · preset', 'Right knee · Hinge · 0–135° · preset', 'Right elbow · Hinge · 0–135° · preset', 'Left hip · Hinge · 0–60° · preset', 'Left shoulder · Ball · ±25° · preset', 'Right hip · Hinge · 0–60° · preset', 'Right shoulder · Ball · ±25° · preset']; overgeslagen: 
+[cj-omhoog] OK   Left elbow geplaatst als scharnier ({'nr': 2, 'naam': 'Left elbow', 'preset': 'ELBOW', 'soort': 'HINGE', 'graden': 135.0, 'herkomst': 'preset', 'punt': [55.0, 0.0, 145.0]})
+[cj-omhoog] OK   Left elbow: lidas langs de arm ((1.0, 0.0, -0.0))
+[cj-omhoog] OK   Left elbow: buigt naar de voorkant +Y ((0.0, 1.0, 0.0))
+[cj-omhoog] OK   Right elbow geplaatst als scharnier ({'nr': 4, 'naam': 'Right elbow', 'preset': 'ELBOW', 'soort': 'HINGE', 'graden': 135.1, 'herkomst': 'preset', 'punt': [-55.0, 0.0, 145.0]})
+[cj-omhoog] OK   Right elbow: lidas langs de arm ((-1.0, 0.0, -0.0))
+[cj-omhoog] OK   Right elbow: buigt naar de voorkant +Y ((0.0, 1.0, 0.0))
+[cj-omhoog] OK   beide knieën (['Left elbow', 'Left hip', 'Left knee', 'Left shoulder', 'Right elbow', 'Right hip', 'Right knee', 'Right shoulder'])
+[cj-omhoog] OK   elk overgeslagen gewricht met reden ([]; )
+[cj-omhoog] OK   Left knee: buigt naar de achterkant -Y ((0.0, -1.0, 0.0))
+[cj-omhoog] OK   Right knee: buigt naar de achterkant -Y ((0.0, -1.0, 0.0))
+[cj-omhoog] OK   alle 9 delen gesloten
+[cj-omhoog] aantal gewrichten 8 van 8
+[cj-omhoog] nek-figuur, gewrichten in de rig: ['Neck', 'Left shoulder', 'Left elbow', 'Right shoulder', 'Right elbow', 'Left hip', 'Left knee', 'Right hip', 'Right knee']
+[cj-rig] 14 bones point away from their limb: straightened for the calculation
+cj-maat Neck: kogel 9.50 mm, breedte 16.77 mm, verhouding 0.57, auto goed, passing groen, wand 1.56 mm, stand 20, nek 5.72 mm, pogingen 30/0.98:r-1.00/n6.31 30/0.85:o0.92/n4.17 25/0.98:r0.24/n6.95 25/0.85:o1.22/n4.96 20/0.98:r0.55/n7.54 20/0.85:g1.56/n5.72 20/0.94:o0.88/n6.92 20/0.90:o1.20/n6.36, geplaatst
+cj-maat Left shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+cj-maat Right shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+[cj-spleet] z=50.3 mm x=10.0: dij y -2.1 tot 8.0 mm
+[cj-spleet] z=50.3 mm x=-10.0: dij y -2.1 tot 8.0 mm
+[cj-spleet] z=56.8 mm x=10.0: dij y -4.8 tot 8.0 mm
+[cj-spleet] z=56.8 mm x=-10.0: dij y -4.8 tot 8.0 mm
+[cj-spleet] z=63.3 mm x=10.0: dij y -7.6 tot 8.0 mm
+[cj-spleet] z=63.3 mm x=-10.0: dij y -7.6 tot 8.0 mm
+[cj-spleet] z=69.8 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=69.8 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=76.3 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=76.3 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=82.8 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=82.8 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] spleet y -9.5 tot 9.5 mm (12 van 12 maten)
+Info: 9 joints.
+[cj-omhoog] nek-figuur: {'FINISHED'}, gewrichten ['Left elbow', 'Left hip', 'Left knee', 'Left shoulder', 'Neck', 'Right elbow', 'Right hip', 'Right knee', 'Right shoulder'], delen ['avatar body', 'avatar head', 'avatar left forearm', 'avatar left shin', 'avatar left thigh', 'avatar left upper arm', 'avatar right forearm', 'avatar right shin', 'avatar right thigh', 'avatar right upper arm']
+[cj-omhoog] OK   nek-figuur: avatar head bevat zijn bot (avatar head)
+[cj-omhoog] OK   nek-figuur: avatar left upper arm bevat zijn bot (avatar left upper arm)
+[cj-omhoog] OK   nek-figuur: avatar right upper arm bevat zijn bot (avatar right upper arm)
+[cj-omhoog] OK   nek-figuur: avatar left forearm bevat zijn bot (avatar left forearm)
+[cj-omhoog] OK   nek-figuur: avatar right forearm bevat zijn bot (avatar right forearm)
+[cj-omhoog] OK   nek-figuur: romp heet 'avatar body' (avatar body)
+[cj-omhoog] OK   nek-figuur: 3 kogels bij nek en schouders geplaatst
+[cj-rig] 12 bones point away from their limb: straightened for the calculation
+[cj-spleet] z=50.3 mm x=10.0: dij y -3.0 tot 8.0 mm
+[cj-spleet] z=50.3 mm x=-10.0: dij y -3.0 tot 8.0 mm
+[cj-spleet] z=56.8 mm x=10.0: dij y -6.8 tot 8.0 mm
+[cj-spleet] z=56.8 mm x=-10.0: dij y -6.8 tot 8.0 mm
+[cj-spleet] z=63.3 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=63.3 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=69.8 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=69.8 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=76.3 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=76.3 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=82.8 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=82.8 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] spleet y -9.5 tot 9.5 mm (12 van 12 maten)
+cj-maat Left shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+cj-maat Right shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+Info: 8 joints · 1 rig · 1 mirror · 6 preset.
+[cj-omhoog] OK   grens links: Left knee buigt naar achteren ((0.0, -1.0, 0.0))
+[cj-omhoog] OK   grens links: Right knee buigt naar achteren ((0.0, -1.0, 0.0))
+[cj-omhoog] OK   grens links: beide knieën geplaatst (2)
+[cj-omhoog] KLAAR 0 FOUT
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-vroid-heup] reken: reik 33.23 volle 40.07 A 33.23 B 40.07
+[cj-vroid-heup] OK   reken: de lange kant (B) houdt de volle snede_reik
+[cj-vroid-heup] OK   reken: de korte kant (A) krijgt alleen zijn eigen stopvlak
+[cj-vroid-heup] OK   reken: zonder meting per kant de volle snede_reik
+[cj-vroid-heup] OK   reken: nooit minder dan reik(m)
+18:02:15 | INFO: Data are loaded, start creating Blender stuff
+18:02:15 | INFO: Blender create Mesh node Face.baked
+18:02:15 | INFO: Blender create Mesh node Body.baked
+18:02:15 | INFO: Blender create Mesh node Hair001.baked
+18:02:15 | INFO: glTF import finished in 0.17s
+Info: Watertight copy Body_watertight made (352424 faces)
+[cj-vroid-heup] avatar Body_watertight: hoogte 300.0 mm
+[cj-vroid-heup] OK   tegenproef: de hele avatar bevat beide dijen (de toets ziet samengegroeide benen)
+cj-maat Neck: kogel 8.50 mm, breedte 16.15 mm, verhouding 0.53, auto goed, passing groen, wand 1.59 mm, stand 25, nek 5.56 mm, pogingen 30/0.98:o1.21/n5.59 30/0.85:g1.59/n3.69 30/0.94:g1.57/n4.93 k30/0.98:o1.21/n5.59 k25/0.98:o1.33/n6.17 k25/0.94:g1.59/n5.56, geplaatst
+cj-maat Left shoulder: kogel 9.00 mm, breedte 20.27 mm, verhouding 0.44, auto goed, passing groen, wand 2.00 mm, stand 20, nek 7.12 mm, pogingen 30/0.98:g2.00/n5.95 k25/0.98:g2.00/n6.56 k20/0.98:g2.00/n7.12, geplaatst
+cj-maat Right shoulder: kogel 10.00 mm, breedte 21.08 mm, verhouding 0.47, auto goed, passing groen, wand 1.78 mm, stand 20, nek 7.96 mm, pogingen 30/0.98:g1.78/n6.68 k25/0.98:g1.78/n7.35 k20/0.98:g1.78/n7.96, geplaatst
+[cj-spleet] z=103.9 mm x=-11.0: dij y -3.5 tot 8.4 mm
+[cj-spleet] z=103.9 mm x=11.0: dij y -3.5 tot 8.4 mm
+[cj-spleet] z=113.3 mm x=-11.6: dij y -7.4 tot 10.0 mm
+[cj-spleet] z=113.3 mm x=11.6: dij y -7.4 tot 10.0 mm
+[cj-spleet] z=122.7 mm x=-12.1: dij y -11.3 tot 11.6 mm
+[cj-spleet] z=122.7 mm x=12.1: dij y -11.3 tot 11.6 mm
+[cj-spleet] z=132.1 mm x=-12.6: dij y -12.5 tot 13.2 mm
+[cj-spleet] z=132.1 mm x=12.6: dij y -12.5 tot 13.2 mm
+[cj-spleet] z=141.6 mm x=-13.2: dij y -13.3 tot 14.2 mm
+[cj-spleet] z=141.6 mm x=13.2: dij y -13.3 tot 14.1 mm
+[cj-spleet] z=151.0 mm x=-13.7: dij y -13.1 tot 14.3 mm
+[cj-spleet] z=151.0 mm x=13.7: dij y -13.2 tot 14.3 mm
+[cj-spleet] spleet y -14.8 tot 15.8 mm (12 van 12 maten)
+[cj-rig] Left elbow: touches left upper arm at 113 in this pose
+[cj-rig] Right elbow: touches right upper arm at 113 in this pose
+[cj-rig] Left knee: touches body at 133 in this pose
+[cj-rig] Right knee: touches body at 134 in this pose
+Warning: 7 joints. In this pose these touch another part before their end stop: Left elbow at 113°, Right elbow at 113°. 7 loose bits thinner than the voxel left out (thin hair strands; to keep them, use a smaller Voxel when you click Make watertight). Thin clothing kept: 47 thin pieces (skirt, cape or frill) got 0.75 mm thickness and stay in the figure. If a hip or shoulder was skipped, the thickened clothing may cover it: set Thin clothing to Leave it out and try again. Skipped: Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand)
+[cj-vroid-heup] figuur: {'FINISHED'}, 7 gewrichten, 8 delen, overgeslagen Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand)
+[cj-vroid-heup] FOUT geen deel met beide dijen (Body torso)
+[cj-vroid-heup]   Left elbow · Hinge · 0–135° · preset
+[cj-vroid-heup]   Right elbow · Hinge · 0–135° · preset
+[cj-vroid-heup]   Left knee · Hinge · 0–135° · preset
+[cj-vroid-heup]   Right knee · Hinge · 0–135° · preset
+[cj-vroid-heup]   Neck · Ball · ±25° · preset
+[cj-vroid-heup]   Left shoulder · Ball · ±20° · preset
+[cj-vroid-heup]   Right shoulder · Ball · ±20° · preset
+[cj-vroid-heup] NIET Left hip als scharnier met gemeten bereik (ontbreekt) (alleen log, Blender < 5.3)
+[cj-vroid-heup] NIET Left hip buigt minstens 50 graden (ontbreekt) (alleen log, Blender < 5.3)
+[cj-vroid-heup] NIET Right hip als scharnier met gemeten bereik (ontbreekt) (alleen log, Blender < 5.3)
+[cj-vroid-heup] NIET Right hip buigt minstens 50 graden (ontbreekt) (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Left elbow blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Right elbow blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Left knee blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Right knee blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Neck blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Left shoulder blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Right shoulder blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] NIET niets overgeslagen (Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand)) (alleen log, Blender < 5.3)
+[cj-vroid-heup] NIET 8 delen, open [] (alleen log, Blender < 5.3)
+[cj-vroid-heup] KLAAR 1 FOUT
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+
+Blender quit
+FOUT: heupen op VRoid AvatarSample_D (#881)
+[geheugen] 17:52:00 vrij 14361 MB, grootste blender (KB): 572684 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig.py -- /tmp/click_joints_betaald.zip
+[geheugen] 17:53:01 vrij 14159 MB, grootste blender (KB): 852324 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 150
+[geheugen] 17:54:01 vrij 14144 MB, grootste blender (KB): 862256 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 150
+[geheugen] 17:55:00 vrij 13094 MB, grootste blender (KB): 1694844 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 17:56:01 vrij 13194 MB, grootste blender (KB): 1810208 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 17:57:00 vrij 13326 MB, grootste blender (KB): 1675872 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 17:58:01 vrij 13403 MB, grootste blender (KB): 1704140 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 17:59:00 vrij 12489 MB, grootste blender (KB): 2679908 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 18:00:00 vrij 14121 MB, grootste blender (KB): 795360 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_armen.py -- /tmp/click_joints_betaald.zip
+[geheugen] 18:01:01 vrij 14187 MB, grootste blender (KB): 905820 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_omhoog.py -- /tmp/click_joints_betaald.zip
+[geheugen] 18:02:00 vrij 14961 MB, grootste blender (KB): 
+[geheugen] 18:03:01 vrij 13150 MB, grootste blender (KB): 1500744 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 18:04:01 vrij 13070 MB, grootste blender (KB): 2066004 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 18:05:00 vrij 13100 MB, grootste blender (KB): 1979860 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+##[warning]cj-maat Left shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+##[warning]cj-maat Right shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+##[warning]cj-maat Left shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+##[warning]cj-maat Right shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+##[warning]cj-maat Left shoulder: kogel 9.00 mm, breedte 20.27 mm, verhouding 0.44, auto goed, passing groen, wand 2.00 mm, stand 20, nek 7.12 mm, pogingen 30/0.98:g2.00/n5.95 k25/0.98:g2.00/n6.56 k20/0.98:g2.00/n7.12, geplaatst
+##[warning]cj-maat Right shoulder: kogel 10.00 mm, breedte 21.08 mm, verhouding 0.47, auto goed, passing groen, wand 1.78 mm, stand 20, nek 7.96 mm, pogingen 30/0.98:g1.78/n6.68 k25/0.98:g1.78/n7.35 k20/0.98:g1.78/n7.96, geplaatst
+##[error]cj-maat Left shoulder: kogel 50.00 mm, breedte 216.39 mm, verhouding 0.23, auto goed, passing groen, wand 2.00 mm, stand 20, nek 41.77 mm, pogingen 30/0.98:g2.00/n36.23 k25/0.98:g2.00/n39.15 k20/0.98:g2.00/n41.77, overgeslagen: only a tiny ball fits here (the bone sits near the skin), place it by hand
+##[error][cj-mpfb-kleren] overgeslagen: Left shoulder (only a tiny ball fits here (the bone sits near the skin), place it by hand); Right shoulder (no room on this 72 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range); Left hip (the cut would leave a loose piece here; place it by hand a few mm along the bone); Right hip (the cut would leave a loose piece here; place it by hand a few mm along the bone)
+##[error][cj-mpfb-kleren] KLAAR 0 FOUT
+##[error][cj-armen] uitslag {'FINISHED'}; ['Left knee · Hinge · 0–135° · preset', 'Left elbow · Hinge · 0–140° · from rig', 'Right knee · Hinge · 0–135° · preset', 'Right elbow · Hinge · 0–140° · mirror', 'Left shoulder · Ball · ±25° · preset', 'Right shoulder · Ball · ±25° · preset']; overgeslagen: Left hip (too close to another joint, keep 25 mm apart); Right hip (too close to another joint, keep 25 mm apart)
+##[error][cj-armen] KLAAR 0 FOUT
+##[error][cj-omhoog] KLAAR 0 FOUT
+##[error][cj-vroid-heup] FOUT geen deel met beide dijen (Body torso)
+##[error][cj-vroid-heup] KLAAR 1 FOUT
+##[error]FOUT: heupen op VRoid AvatarSample_D (#881)
+##[error]Process completed with exit code 1.
+
+===== e2e (4.2.23) / Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur) (laatste 200 van 743 regels) =====
+[cj-armen] OK   korte figuur: heup eerlijk overgeslagen (Left hip (too close to another joint, keep 25 mm apart); Right hip (too close to another joint, keep 25 mm apart))
+[cj-armen] OK   korte figuur: alle 7 delen gesloten
+[cj-armen] KLAAR 0 FOUT
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-omhoog] OK   rekenregels voor scheve botten aanwezig
+[cj-omhoog] OK   zonder tenen: voorkant -Y zoals voorheen ((0.0, -1.0, 0.0))
+[cj-omhoog] OK   forearm.L staat scheef op de lijn naar zijn kind
+[cj-omhoog] OK   forearm.L: lidas langs de arm ((1.0, 0.0, 0.0))
+[cj-omhoog] OK   upper_arm.L staat scheef op de lijn naar zijn kind
+[cj-omhoog] OK   upper_arm.L: lidas langs de arm ((1.0, 0.0, 0.0))
+[cj-omhoog] OK   shin.L: bot precies tegengesteld aan het been telt niet als scheef
+[cj-omhoog] OK   shin.L: lidas ongewijzigd ((0.0, 0.0, 1.0))
+[cj-omhoog] OK   thigh.L: bot precies tegengesteld aan het been telt niet als scheef
+[cj-omhoog] OK   thigh.L: lidas ongewijzigd ((0.0, 0.0, 1.0))
+[cj-omhoog] OK   forearm.R staat scheef op de lijn naar zijn kind
+[cj-omhoog] OK   forearm.R: lidas langs de arm ((-1.0, 0.0, 0.0))
+[cj-omhoog] OK   upper_arm.R staat scheef op de lijn naar zijn kind
+[cj-omhoog] OK   upper_arm.R: lidas langs de arm ((-1.0, 0.0, 0.0))
+[cj-omhoog] OK   shin.R: bot precies tegengesteld aan het been telt niet als scheef
+[cj-omhoog] OK   shin.R: lidas ongewijzigd ((0.0, 0.0, 1.0))
+[cj-omhoog] OK   thigh.R: bot precies tegengesteld aan het been telt niet als scheef
+[cj-omhoog] OK   thigh.R: lidas ongewijzigd ((0.0, 0.0, 1.0))
+[cj-omhoog] OK   voorkant uit de voeten +Y ((0.0, 1.0, 0.0))
+[cj-omhoog] OK   buig_naar: buigkant naar voren, lidas blijft
+[cj-omhoog] gewrichten in de rig: ['Left hip', 'Left knee', 'Left shoulder', 'Left elbow', 'Right hip', 'Right knee', 'Right shoulder', 'Right elbow']
+[cj-rig] 14 bones point away from their limb: straightened for the calculation
+[cj-spleet] z=50.3 mm x=10.0: dij y -2.1 tot 8.0 mm
+[cj-spleet] z=50.3 mm x=-10.0: dij y -2.1 tot 8.0 mm
+[cj-spleet] z=56.8 mm x=10.0: dij y -4.8 tot 8.0 mm
+[cj-spleet] z=56.8 mm x=-10.0: dij y -4.8 tot 8.0 mm
+[cj-spleet] z=63.3 mm x=10.0: dij y -7.6 tot 8.0 mm
+[cj-spleet] z=63.3 mm x=-10.0: dij y -7.6 tot 8.0 mm
+[cj-spleet] z=69.8 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=69.8 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=76.3 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=76.3 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=82.8 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=82.8 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] spleet y -9.5 tot 9.5 mm (12 van 12 maten)
+Error: The cut gave no watertight parts (bad edges: part A 9, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 9, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 18, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 18, part B 0); the mesh is unchanged.
+Warning: 6 joints. Skipped: Left shoulder (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right shoulder (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably)
+[cj-omhoog] uitslag {'FINISHED'}; ['Left knee · Hinge · 0–135° · preset', 'Left elbow · Hinge · 0–135° · preset', 'Right knee · Hinge · 0–135° · preset', 'Right elbow · Hinge · 0–135° · preset', 'Left hip · Hinge · 0–60° · preset', 'Right hip · Hinge · 0–60° · preset']; overgeslagen: Left shoulder (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right shoulder (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably)
+[cj-omhoog] OK   Left elbow geplaatst als scharnier ({'nr': 2, 'naam': 'Left elbow', 'preset': 'ELBOW', 'soort': 'HINGE', 'graden': 135.1, 'herkomst': 'preset', 'punt': [55.0, 0.0, 145.0]})
+[cj-omhoog] OK   Left elbow: lidas langs de arm ((1.0, 0.0, -0.0))
+[cj-omhoog] OK   Left elbow: buigt naar de voorkant +Y ((0.0, 1.0, 0.0))
+[cj-omhoog] OK   Right elbow geplaatst als scharnier ({'nr': 4, 'naam': 'Right elbow', 'preset': 'ELBOW', 'soort': 'HINGE', 'graden': 135.0, 'herkomst': 'preset', 'punt': [-55.0, 0.0, 145.0]})
+[cj-omhoog] OK   Right elbow: lidas langs de arm ((-1.0, 0.0, -0.0))
+[cj-omhoog] OK   Right elbow: buigt naar de voorkant +Y ((0.0, 1.0, 0.0))
+[cj-omhoog] OK   4.2: elk overgeslagen gewricht met reden (['Left shoulder', 'Right shoulder']; Left shoulder (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right shoulder (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably))
+[cj-omhoog] OK   Left knee: buigt naar de achterkant -Y ((0.0, -1.0, 0.0))
+[cj-omhoog] OK   Right knee: buigt naar de achterkant -Y ((0.0, -1.0, 0.0))
+[cj-omhoog] OK   alle 7 delen gesloten
+[cj-omhoog] aantal gewrichten 6 van 8
+[cj-omhoog] nek-figuur, gewrichten in de rig: ['Neck', 'Left shoulder', 'Left elbow', 'Right shoulder', 'Right elbow', 'Left hip', 'Left knee', 'Right hip', 'Right knee']
+[cj-rig] 14 bones point away from their limb: straightened for the calculation
+cj-maat Neck: kogel 8.50 mm, breedte 14.40 mm, verhouding 0.59, auto goed, passing groen, wand 1.64 mm, stand 30, nek 3.69 mm, pogingen 30/0.98:r0.79/n5.59 30/0.85:g1.64/n3.69 30/0.94:o1.08/n4.93 30/0.90:o1.33/n4.35, geplaatst
+cj-maat Left shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+cj-maat Right shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+cj-maat Left hip: kogel 11.00 mm, breedte 18.60 mm, verhouding 0.59, auto goed, passing groen, wand 1.56 mm, stand 20, nek 6.66 mm, pogingen 30/0.98:r-1.00/n7.41 30/0.85:o0.88/n4.88 25/0.98:r0.08/n8.13 25/0.85:o1.18/n5.79 20/0.98:r0.44/n8.80 20/0.85:g1.56/n6.66 20/0.94:r0.80/n8.06 20/0.90:o1.12/n7.41, geplaatst
+cj-maat Right hip: kogel 11.00 mm, breedte 18.60 mm, verhouding 0.59, auto goed, passing groen, wand 1.56 mm, stand 20, nek 6.66 mm, pogingen 30/0.98:r-1.00/n7.41 30/0.85:o0.88/n4.88 25/0.98:r0.08/n8.13 25/0.85:o1.18/n5.79 20/0.98:r0.44/n8.80 20/0.85:g1.56/n6.66 20/0.94:r0.80/n8.06 20/0.90:o1.12/n7.41, geplaatst
+Info: 9 joints.
+[cj-omhoog] nek-figuur: {'FINISHED'}, gewrichten ['Left elbow', 'Left hip', 'Left knee', 'Left shoulder', 'Neck', 'Right elbow', 'Right hip', 'Right knee', 'Right shoulder'], delen ['avatar body', 'avatar head', 'avatar left forearm', 'avatar left shin', 'avatar left thigh', 'avatar left upper arm', 'avatar right forearm', 'avatar right shin', 'avatar right thigh', 'avatar right upper arm']
+[cj-omhoog] OK   nek-figuur: avatar head bevat zijn bot (avatar head)
+[cj-omhoog] OK   nek-figuur: avatar left upper arm bevat zijn bot (avatar left upper arm)
+[cj-omhoog] OK   nek-figuur: avatar right upper arm bevat zijn bot (avatar right upper arm)
+[cj-omhoog] OK   nek-figuur: avatar left forearm bevat zijn bot (avatar left forearm)
+[cj-omhoog] OK   nek-figuur: avatar right forearm bevat zijn bot (avatar right forearm)
+[cj-omhoog] OK   nek-figuur: romp heet 'avatar body' (avatar body)
+[cj-omhoog] OK   nek-figuur: 3 kogels bij nek en schouders geplaatst
+[cj-rig] 12 bones point away from their limb: straightened for the calculation
+[cj-spleet] z=50.3 mm x=10.0: dij y -3.0 tot 8.0 mm
+[cj-spleet] z=50.3 mm x=-10.0: dij y -3.0 tot 8.0 mm
+[cj-spleet] z=56.8 mm x=10.0: dij y -6.8 tot 8.0 mm
+[cj-spleet] z=56.8 mm x=-10.0: dij y -6.8 tot 8.0 mm
+[cj-spleet] z=63.3 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=63.3 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=69.8 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=69.8 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=76.3 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=76.3 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=82.8 mm x=10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] z=82.8 mm x=-10.0: dij y -8.0 tot 8.0 mm
+[cj-spleet] spleet y -9.5 tot 9.5 mm (12 van 12 maten)
+Error: The cut gave no watertight parts (bad edges: part A 6, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 6, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 15, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 15, part B 0); the mesh is unchanged.
+Warning: 6 joints · 1 rig · 1 mirror · 4 preset. Skipped: Left shoulder (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right shoulder (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably)
+[cj-omhoog] OK   grens links: Left knee buigt naar achteren ((0.0, -1.0, 0.0))
+[cj-omhoog] OK   grens links: Right knee buigt naar achteren ((0.0, -1.0, 0.0))
+[cj-omhoog] OK   grens links: beide knieën geplaatst (2)
+[cj-omhoog] KLAAR 0 FOUT
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-vroid-heup] reken: reik 33.23 volle 40.07 A 33.23 B 40.07
+[cj-vroid-heup] OK   reken: de lange kant (B) houdt de volle snede_reik
+[cj-vroid-heup] OK   reken: de korte kant (A) krijgt alleen zijn eigen stopvlak
+[cj-vroid-heup] OK   reken: zonder meting per kant de volle snede_reik
+[cj-vroid-heup] OK   reken: nooit minder dan reik(m)
+17:59:21 | INFO: Data are loaded, start creating Blender stuff
+17:59:21 | INFO: Blender create Mesh node Face.baked
+17:59:21 | INFO: Blender create Mesh node Body.baked
+17:59:21 | INFO: Blender create Mesh node Hair001.baked
+17:59:22 | INFO: glTF import finished in 0.12s
+Info: Watertight copy Body_watertight made (352354 faces)
+[cj-vroid-heup] avatar Body_watertight: hoogte 300.0 mm
+[cj-vroid-heup] OK   tegenproef: de hele avatar bevat beide dijen (de toets ziet samengegroeide benen)
+cj-maat Neck: kogel 8.50 mm, breedte 16.15 mm, verhouding 0.53, auto goed, passing groen, wand 1.59 mm, stand 25, nek 5.56 mm, pogingen 30/0.98:o1.21/n5.59 30/0.85:g1.59/n3.69 30/0.94:g1.57/n4.93 k30/0.98:o1.21/n5.59 k25/0.98:o1.33/n6.17 k25/0.94:g1.59/n5.56, geplaatst
+cj-maat Left shoulder: kogel 9.00 mm, breedte 20.27 mm, verhouding 0.44, auto goed, passing groen, wand 2.00 mm, stand 20, nek 7.12 mm, pogingen 30/0.98:g2.00/n5.95 k25/0.98:g2.00/n6.56 k20/0.98:g2.00/n7.12, geplaatst
+cj-maat Right shoulder: kogel 10.00 mm, breedte 21.08 mm, verhouding 0.47, auto goed, passing groen, wand 1.78 mm, stand 20, nek 7.96 mm, pogingen 30/0.98:g1.78/n6.68 k25/0.98:g1.78/n7.35 k20/0.98:g1.78/n7.96, geplaatst
+[cj-spleet] z=103.9 mm x=-11.0: dij y -3.5 tot 8.4 mm
+[cj-spleet] z=103.9 mm x=11.0: dij y -3.5 tot 8.4 mm
+[cj-spleet] z=113.3 mm x=-11.6: dij y -7.4 tot 10.0 mm
+[cj-spleet] z=113.3 mm x=11.6: dij y -7.4 tot 10.0 mm
+[cj-spleet] z=122.7 mm x=-12.1: dij y -11.3 tot 11.6 mm
+[cj-spleet] z=122.7 mm x=12.1: dij y -11.3 tot 11.6 mm
+[cj-spleet] z=132.1 mm x=-12.6: dij y -12.5 tot 13.2 mm
+[cj-spleet] z=132.1 mm x=12.6: dij y -12.5 tot 13.2 mm
+[cj-spleet] z=141.6 mm x=-13.2: dij y -13.3 tot 14.2 mm
+[cj-spleet] z=141.6 mm x=13.2: dij y -13.3 tot 14.1 mm
+[cj-spleet] z=151.0 mm x=-13.7: dij y -13.1 tot 14.3 mm
+[cj-spleet] z=151.0 mm x=13.7: dij y -13.2 tot 14.3 mm
+[cj-spleet] spleet y -14.8 tot 15.8 mm (12 van 12 maten)
+[cj-rig] Left knee: touches body at 133 in this pose
+[cj-rig] Right knee: touches body at 134 in this pose
+Warning: 5 joints. 6 loose bits thinner than the voxel left out (thin hair strands; to keep them, use a smaller Voxel when you click Make watertight). Thin clothing kept: 44 thin pieces (skirt, cape or frill) got 0.75 mm thickness and stay in the figure. If a hip or shoulder was skipped, the thickened clothing may cover it: set Thin clothing to Leave it out and try again. Skipped: Left elbow (the cut lost part of the model here, place it by hand); Right elbow (the cut lost part of the model here, place it by hand); Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand)
+[cj-vroid-heup] figuur: {'FINISHED'}, 5 gewrichten, 6 delen, overgeslagen Left elbow (the cut lost part of the model here, place it by hand); Right elbow (the cut lost part of the model here, place it by hand); Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand)
+[cj-vroid-heup] FOUT geen deel met beide dijen (Body torso)
+[cj-vroid-heup]   Left knee · Hinge · 0–135° · preset
+[cj-vroid-heup]   Right knee · Hinge · 0–135° · preset
+[cj-vroid-heup]   Neck · Ball · ±25° · preset
+[cj-vroid-heup]   Left shoulder · Ball · ±20° · preset
+[cj-vroid-heup]   Right shoulder · Ball · ±20° · preset
+[cj-vroid-heup] NIET Left hip als scharnier met gemeten bereik (ontbreekt) (alleen log, Blender < 5.3)
+[cj-vroid-heup] NIET Left hip buigt minstens 50 graden (ontbreekt) (alleen log, Blender < 5.3)
+[cj-vroid-heup] NIET Right hip als scharnier met gemeten bereik (ontbreekt) (alleen log, Blender < 5.3)
+[cj-vroid-heup] NIET Right hip buigt minstens 50 graden (ontbreekt) (alleen log, Blender < 5.3)
+[cj-vroid-heup] NIET Left elbow blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] NIET Right elbow blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Left knee blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Right knee blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Neck blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Left shoulder blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] OK   Right shoulder blijft (alleen log, Blender < 5.3)
+[cj-vroid-heup] NIET niets overgeslagen (Left elbow (the cut lost part of the model here, place it by hand); Right elbow (the cut lost part of the model here, place it by hand); Left hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand); Right hip (no clean spot for a hip ball on this thigh (legs touch or the thigh is short), place it by hand)) (alleen log, Blender < 5.3)
+[cj-vroid-heup] NIET 6 delen, open [] (alleen log, Blender < 5.3)
+[cj-vroid-heup] KLAAR 1 FOUT
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+
+Blender quit
+FOUT: heupen op VRoid AvatarSample_D (#881)
+[geheugen] 17:54:01 vrij 14399 MB, grootste blender (KB): 592216 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_delen.py -- /tmp/click_joints_betaald.zip
+[geheugen] 17:55:00 vrij 14339 MB, grootste blender (KB): 632560 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 150
+[geheugen] 17:56:01 vrij 14245 MB, grootste blender (KB): 694724 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 17:57:01 vrij 14326 MB, grootste blender (KB): 604740 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_omhoog.py -- /tmp/click_joints_betaald.zip
+[geheugen] 17:58:00 vrij 14321 MB, grootste blender (KB): 634672 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_omhoog.py -- /tmp/click_joints_betaald.zip
+[geheugen] 17:59:00 vrij 14890 MB, grootste blender (KB): 
+[geheugen] 18:00:01 vrij 10754 MB, grootste blender (KB): 4205700 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 18:01:01 vrij 10668 MB, grootste blender (KB): 4281876 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 18:02:00 vrij 11021 MB, grootste blender (KB): 4032188 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 18:03:01 vrij 10787 MB, grootste blender (KB): 4196400 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 18:04:01 vrij 10360 MB, grootste blender (KB): 4708124 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 18:05:00 vrij 13435 MB, grootste blender (KB): 1390660 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 18:06:00 vrij 8429 MB, grootste blender (KB): 6683864 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 18:07:01 vrij 11402 MB, grootste blender (KB): 3565948 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 18:08:00 vrij 9319 MB, grootste blender (KB): 5702896 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 18:09:00 vrij 13757 MB, grootste blender (KB): 964060 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 18:10:01 vrij 10795 MB, grootste blender (KB): 4113188 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 18:11:01 vrij 10930 MB, grootste blender (KB): 4049796 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 18:12:00 vrij 13606 MB, grootste blender (KB): 1188184 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 18:13:01 vrij 13338 MB, grootste blender (KB): 1535872 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 18:14:01 vrij 12749 MB, grootste blender (KB): 2080756 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 18:15:00 vrij 12256 MB, grootste blender (KB): 2662172 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 18:16:01 vrij 13759 MB, grootste blender (KB): 974384 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 18:17:01 vrij 13544 MB, grootste blender (KB): 1429848 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 18:18:00 vrij 13549 MB, grootste blender (KB): 1303316 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+##[warning]cj-maat Left shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+##[warning]cj-maat Right shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+##[warning]cj-maat Left shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+##[warning]cj-maat Right shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+##[warning]cj-maat Left shoulder: kogel 9.00 mm, breedte 20.27 mm, verhouding 0.44, auto goed, passing groen, wand 2.00 mm, stand 20, nek 7.12 mm, pogingen 30/0.98:g2.00/n5.95 k25/0.98:g2.00/n6.56 k20/0.98:g2.00/n7.12, geplaatst
+##[warning]cj-maat Right shoulder: kogel 10.00 mm, breedte 21.08 mm, verhouding 0.47, auto goed, passing groen, wand 1.78 mm, stand 20, nek 7.96 mm, pogingen 30/0.98:g1.78/n6.68 k25/0.98:g1.78/n7.35 k20/0.98:g1.78/n7.96, geplaatst
+##[error][cj-mpfb-kleren] overgeslagen: Left hip (the cut would leave a loose piece here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right hip (the cut would leave a loose piece here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Left shoulder (no room on this 72 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range); Right shoulder (no room on this 72 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range)
+##[error][cj-mpfb-kleren] KLAAR 0 FOUT
+##[error][cj-armen] uitslag {'FINISHED'}; ['Left knee · Hinge · 0–135° · preset', 'Left elbow · Hinge · 0–140° · from rig', 'Right knee · Hinge · 0–135° · preset', 'Right elbow · Hinge · 0–140° · mirror', 'Left shoulder · Ball · ±25° · preset', 'Right shoulder · Ball · ±25° · preset']; overgeslagen: Left hip (too close to another joint, keep 25 mm apart); Right hip (too close to another joint, keep 25 mm apart)
+##[error][cj-armen] KLAAR 0 FOUT
+##[error][cj-omhoog] uitslag {'FINISHED'}; ['Left knee · Hinge · 0–135° · preset', 'Left elbow · Hinge · 0–135° · preset', 'Right knee · Hinge · 0–135° · preset', 'Right elbow · Hinge · 0–135° · preset', 'Left hip · Hinge · 0–60° · preset', 'Right hip · Hinge · 0–60° · preset']; overgeslagen: Left shoulder (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right shoulder (the cut gave no watertight parts here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably)
+##[error][cj-omhoog] KLAAR 0 FOUT
+##[error][cj-vroid-heup] FOUT geen deel met beide dijen (Body torso)
+##[error][cj-vroid-heup] KLAAR 1 FOUT
+##[error]FOUT: heupen op VRoid AvatarSample_D (#881)
+##[error]Process completed with exit code 1.
