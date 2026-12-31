@@ -24,6 +24,7 @@ Niet meegeteld: draaispeeltje (8,0, is nu een knop in Flick Maker) en Name Drago
 ## 3D-print
 | Idee (andere namen) | Datum | Cijfer | Besluit | Reden | Heropenen als | Bestand |
 |---|---|---|---|---|---|---|
+| Boekenplank-straatje met namen (book nook, Nook Street) | 31 dec | geen | wacht | proefversie klaar op de computer, nooit geprint; wacht op ja of nee van Thijs. Gratis maker zonder namen bestaat (DevTools Daily) | bij nee: een maker vraagt er zelf om | projectmap `product-20k/` |
 | Flick Maker (Flick Sword, uitschuifzwaard met naam) | 23 dec | 8,4 | loopt | veel vraag, met naam en vrije vorm nergens gevonden | n.v.t. | R mw-w3, F |
 | Draaispeeltje uit elke vorm (fidget, kegel) | 23 dec | 8,0 | wacht | opgegaan in Flick Maker als tweede knop | Flick Maker verkoopt | R mw-w3 |
 | Cadeaudoos met doolhof en naam (Maze Gift, puzzeldoos) | 23 dec | 7,8, nu 6,0 | afgekeurd | staat compleet en gratis op MakerWorld | iemand betaalt aantoonbaar voor zo'n generator | P onderzoek-doosje |
@@ -131,6 +132,7 @@ Niet meegeteld: draaispeeltje (8,0, is nu een knop in Flick Maker) en Name Drago
 | Klopt (TikTok Shop naar boekhouding) | 10 nov | geen | wacht | KvK moet een jaar oud zijn | dat jaar is om | `organisatie/archief/besluiten-t-m-2026-11-24.md` |
 | Chrome-extensie (agenda) | 17 nov | geen | afgekeurd | Calendar Bulk staat er al | geen | zelfde |
 | Winkels en platformen (Shopify 5, Notion 3, Stream Deck 3, Telegram 4 en 30 andere) | nov | 2 tot 6 | afgekeurd | geen geld bij kleine makers | feit staat daar per winkel | zelfde, "Platformen" |
+| Module of koppeling voor de Odoo-winkel (ook printofferte) | 31 dec | geen | afgekeurd | top verkoopt goed, maar 80 betaalde lettertype-modules samen 278 verkopen ooit (DERDEN); elk jaar bijwerken en klanten helpen | een nieuwkomer toont 50 verkopen in een jaar | projectmap `product-20k/` |
 | Ruimtelijk inzicht oefenen (tandartstoets) | 23 dec | 6,0 | afgekeurd | cursussen hebben het al | geen | P idee-buiten-print |
 | Practicumles voor techniekdocenten | 15 dec | geen | wacht | vraagtest niet terug te vinden | twee scholen zeggen ja op €19 | `organisatie/codex/kansen.md` |
 | Ruim 60 kleine vakproblemen: borduren, breien, zagen, glas, muzieklijst, vertaling, boekhouding, verhuur, bagage, logboek, munten, vinyl, recepten, foto-archief, boekomslag | 21 en 22 dec | geen | geen bouwbesluit | gratis hulp of geen betaling | betaling voor precies die stap | PK |
