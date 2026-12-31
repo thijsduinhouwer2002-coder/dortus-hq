@@ -277,8 +277,8 @@ def _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getek
         opties["naven"] = False  # the bosses are made for a flat cut face; a thin wall gets the note to glue it
         gaten, labels, pennen, meldingen = verbind_3d.plan_alles(*vorm.recht(c), cellen, nummers, grenzen, opties, inst.labels,
                                                                  pl=naad.GebogenPlaatser(vorm, opties))
-        for item in [g for lijst in list(gaten.values()) + list(labels.values()) for g in lijst]:
-            item["p"] = list(vorm.op(item["p"]))
+        for g in [g for lijst in gaten.values() for g in lijst]:  # the numbers move later: they bend with the face
+            g["p"] = list(vorm.op(g["p"]))
         if np.ptp(vorm.H[vorm.masker]) > 0.5:
             meldingen.append(t("Cut {}-{} is curved: these parts can't lie flat on that face and may need supports", nr_a, nr_b))
     naven = binnenblok.naven_uit(gaten)
@@ -344,7 +344,7 @@ def _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getek
         if lbl:
             lbo = splitsen.label_object("sj_labels", lbl, inst.label_diepte_mm, u, hulp, meldingen)
             if lbo is not None:
-                if vorm is not None:  # bend the number along with the cut face; its place already has the height
+                if vorm is not None:  # made on the flat plane: bend it onto the cut face
                     co = np.array([tuple(v.co) for v in lbo.data.vertices]) / u
                     co[:, 2] += vorm.hoogte(co[:, 0], co[:, 1])
                     lbo.data.vertices.foreach_set("co", (co * u).ravel())
@@ -371,6 +371,9 @@ def _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getek
 
     werk_a = werk_uit(ruw_a, (0, 0, 0), "sj_werk_a", fout_a, False)
     werk_b = werk_uit(ruw_b, (0, 0, 1), "sj_werk_b", fout_b, vorm is None)
+    if vorm is not None:
+        for lb in [lb for lijst in labels.values() for lb in lijst]:
+            lb["p"] = list(vorm.op(lb["p"]))
 
     col = stuk.users_collection[0]
     oud = {k: stuk.get(k) for k in ("sj_cel", "sj_wand_mm", "sj_vrij_buren", "sj_labels", "sj_label_diepte_mm")}

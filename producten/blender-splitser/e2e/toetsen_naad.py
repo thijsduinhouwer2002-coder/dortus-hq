@@ -169,6 +169,18 @@ def controle(naam, a, b, v_voor, keer=1.0, gaten=True):
             stap(f"naad {naam} stuk {o['sj_stuk']}: rondom het gat zit materiaal", raak == 24, f"{raak} van 24")
 
 
+def nummers(naam, a, b, vorm, diep):
+    """The numbers are really cut into the curved face: points at the bottom of the number, diep under the face."""
+    for o, kant in ((a, -1.0), (b, 1.0)):
+        for lb in [lb for lb in json.loads(o["sj_labels"]) if lb.get("vrij") and lb["tekst"] in ("1-2", "2-1")]:
+            q = punten(o) - np.array((0.0, 0.0, MIDDEN))
+            p = np.array(lb["p"]) - (0.0, 0.0, MIDDEN)
+            q = q[(np.abs(q[:, :2] - p[:2]) < max(lb["h"], lb["breed"])).all(axis=1)]
+            z = (q[:, 2] - vorm.hoogte(q[:, 0], q[:, 1])) * kant
+            n = int((np.abs(z - diep) < 0.12).sum())
+            stap(f"naad {naam} stuk {o['sj_stuk']}: nummer {lb['tekst']} echt {diep:.1f} mm diep in het gebogen vlak", n >= 30, f"{n} punten op de bodem")
+
+
 def verschoven():
     """Review of 31 dec 2026: on a piece that the exploded view has moved, the real seam must be the one shown."""
     vs = importlib.import_module("bl_ext.user_default.click_cuts.vrije_snede")
@@ -236,6 +248,7 @@ def alles(uitmap=None):
          f"arm vanaf z {pb[pb[:, 0] > 23][:, 2].min():.1f}, onderste deel tot x {pa[:, 0].max():.1f}")
     lab = [lb for o in (a, b) for lb in json.loads(o["sj_labels"]) if lb.get("vrij")]
     stap("naad: nummers op beide vlakken", sorted(lb["tekst"] for lb in lab) == ["1-2", "2-1"], f"{[lb['tekst'] for lb in lab]}")
+    nummers("groef", a, b, vorm, inst.label_diepte_mm)
     # 2. a second cut in the lower part: the old holes stay where they are, and too close is refused
     g = [g for g in json.loads(a["sj_gaten"])]
     vlak(a, z=MIDDEN - 5.0)
