@@ -341,8 +341,8 @@ class Delen:
 
 def regel(ruw, grenzen, bed, u, hulp, solver, automatisch):
     """Turns the raw cells into solid parts. automatisch: the cuts are ours, so any two parts that fit the bed
-    together may stay one. False (cuts moved or added by hand): every cut is kept, only a crumb (KRUIMEL_MM3) next to a
-    bigger part in the same cell stays on its neighbor.
+    together may stay one. A set {(axis, mm)}: only these cuts are ours, the others were moved or added by hand. Those are
+    kept, only a crumb (KRUIMEL_MM3) next to a bigger part in the same cell stays on its neighbor.
     Returns Delen, or None when every cell already is one solid part and nothing can be joined."""
     brokken = zoek(ruw, u, hulp)
     raak = Raak(brokken, grenzen)
@@ -389,11 +389,19 @@ def regel(ruw, grenzen, bed, u, hulp, solver, automatisch):
                     som[(as_, pos)] = som.get((as_, pos), 0.0) + opp
         return max(som.values(), default=0.0)
 
+    def van_ons(g, h):
+        """True when these parts touch only on cuts that are ours."""
+        if automatisch is True:
+            return True
+        vlakken = {(as_, grenzen[as_][max(alle[i].ijk[as_], alle[j].ijk[as_])]) for (i, j), assen in raak.paren.items()
+                   if {van[i], van[j]} == {g, h} for as_ in assen}
+        return all(any(a == as_ and abs(p - pos) < 0.02 for a, p in automatisch) for as_, pos in vlakken)
+
     def mag(g, h, as_):
         lo, hi = np.minimum(kader[g][0], kader[h][0]), np.maximum(kader[g][1], kader[h][1])
         if not past(tuple(hi - lo), bed):
             return False
-        if not automatisch and not any(vol[x] < KRUIMEL_MM3 and len(groep[x]) == 1
+        if not van_ons(g, h) and not any(vol[x] < KRUIMEL_MM3 and len(groep[x]) == 1
                                        and brokken[alle[x].ijk][0] is not alle[x] for x in (g, h)):
             return False
         samen = set(groep[g]) | set(groep[h])

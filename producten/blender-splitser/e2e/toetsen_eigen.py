@@ -177,6 +177,36 @@ def opnieuw_plannen():
     stap("Make watertight en dan de knop Split werkt", r == {"FINISHED"} and len(stukken()) == 2, f"{r} {len(stukken())}")
 
 
+def andere_sneden():
+    """31 dec 2026: one moved cut left loose slices at the cuts nobody touched (a slice of the trunk of an elephant).
+    A 400 mm beam with a fin to the left and one to the right: 270 mm wide, but each half fits the bed."""
+    s = modellen.mm_scene()
+    s.split_joints.printer = "A1"
+    bm = bmesh.new()
+    rand = [(-200, -50), (110, -50), (110, -135), (150, -135), (150, -50), (200, -50),
+            (200, 50), (-110, 50), (-110, 135), (-150, 135), (-150, 50), (-200, 50)]
+    onder = bm.faces.new([bm.verts.new((x, y, 0.0)) for x, y in rand])
+    op = bmesh.ops.extrude_face_region(bm, geom=[onder])["geom"]
+    bmesh.ops.translate(bm, vec=(0.0, 0.0, 60.0), verts=[v for v in op if isinstance(v, bmesh.types.BMVert)])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    ob = modellen._object("Fins", bm)
+    klik(ob)
+    bpy.ops.split_joints.split_to_fit()
+    per_as = {o["sj_as"]: o for o in bpy.data.collections[VLAKKEN].objects}
+    stap("vinnen: twee sneden, twee delen", sorted(per_as) == [0, 1] and len(stukken()) == 2, f"{sorted(per_as)} {len(stukken())}")
+    per_as[0].sj_plek_mm += 7.0
+    klik(ob)
+    blijft("vinnen, de snede in X verschoven", per_as[0].sj_plek_mm)
+    stap("vinnen: de snede in Y is niet aangeraakt, dus geen losse plakken", len(stukken()) == 2
+         and all(o["sj_status"] == "groen" for o in stukken()), f"{len(stukken())} delen")
+    y = next(o for o in bpy.data.collections[VLAKKEN].objects if o["sj_as"] == 1)
+    y.sj_plek_mm = 100.0
+    klik(ob)
+    blijft("vinnen, ook de snede in Y verschoven", 100.0)
+    stap("vinnen: door een zelf verschoven snede wordt niets vastgeplakt", len(stukken()) == 3, f"{len(stukken())} delen")
+
+
 def alles(_uitmap=None):
+    andere_sneden()
     bewaren()
     opnieuw_plannen()

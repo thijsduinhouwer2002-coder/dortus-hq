@@ -527,7 +527,7 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
         opties["als_1121"] = bool(gewoon)  # a hollow model: pins and numbers too as in 1.1.21
         delen = None
         if inst.hele_delen and not gewoon:
-            delen = brokken.regel(ruw, grenzen, b, u, hulp, solver, snedes.eigen_plan(scene))
+            delen = brokken.regel(ruw, grenzen, b, u, hulp, solver, snedes.eigen_plan(scene) or snedes.van_het_plan(scene))
         if delen is None:  # every cell is one solid part
             paren = volgorde_mod.buren(punten, tri, cellen, grenzen)
             volgorde = volgorde_mod.bouwvolgorde(cellen, paren)

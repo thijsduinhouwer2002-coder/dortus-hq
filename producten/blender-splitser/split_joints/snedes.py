@@ -82,6 +82,12 @@ def eigen_plan(scene):
     return scene.get("sj_plan_snedes") == json.dumps(handtekening(scene))
 
 
+def van_het_plan(scene):
+    """The cuts that still are where Plan cuts placed them: {(axis, position in mm)}. The rest was moved or added by hand."""
+    plan_ = {tuple(x) for x in json.loads(scene.get("sj_plan_snedes") or "[]")}
+    return {tuple(x) for x in handtekening(scene)} & plan_
+
+
 def maak_snede(scene, as_, pos_mm, lo, hi):
     """Adds one cut plane, a bit larger than the model."""
     u = eenheid_per_mm(scene)
