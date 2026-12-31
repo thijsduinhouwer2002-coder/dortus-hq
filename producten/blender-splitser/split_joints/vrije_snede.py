@@ -153,7 +153,7 @@ def zoek_naad(stuk, snede, u, reik, alleen_klaar=False):
     R, o, a, b = kader(stuk, snede, u)
     wat = (stuk.name, len(stuk.data.vertices), len(stuk.data.polygons))
     waar = np.concatenate([R.ravel() * 100.0, o, [a, b, reik]])
-    # not exactly the same: the exploded view moves the piece and the cut together, that costs a rounding
+    # not exactly the same: the matrices are rounded to 7 digits
     zelfde = _NAAD["wat"] == wat and np.abs(_NAAD["waar"] - waar).max() < 0.005
     if alleen_klaar:
         return (_NAAD["naad"], _NAAD["fout"]) if zelfde else (None, None)
