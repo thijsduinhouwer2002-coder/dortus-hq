@@ -24,7 +24,7 @@ Niet meegeteld: draaispeeltje (8,0, is nu een knop in Flick Maker) en Name Drago
 ## 3D-print
 | Idee (andere namen) | Datum | Cijfer | Besluit | Reden | Heropenen als | Bestand |
 |---|---|---|---|---|---|---|
-| Boekenplank-straatje met namen (book nook, Nook Street) | 31 dec | geen | wacht | proefversie klaar op de computer, nooit geprint; wacht op ja of nee van Thijs. Gratis maker zonder namen bestaat (DevTools Daily) | bij nee: een maker vraagt er zelf om | projectmap `product-20k/` |
+| Boekenplank-straatje met namen (book nook) | 31 dec | geen | loopt | gratis live op dortus.com/tools/book-nook/ sinds 31 dec (Thijs: "zet het maar online"), nog geen bekende print. MakerWorld mag met AI-zin, maar eist 3 foto's van een echte print | 31 jan: geen print en minder dan 30 downloads = stoppen (GOK als grens) | projectmap `product-20k/` |
 | Flick Maker (Flick Sword, uitschuifzwaard met naam) | 23 dec | 8,4 | loopt | veel vraag, met naam en vrije vorm nergens gevonden | n.v.t. | R mw-w3, F |
 | Draaispeeltje uit elke vorm (fidget, kegel) | 23 dec | 8,0 | wacht | opgegaan in Flick Maker als tweede knop | Flick Maker verkoopt | R mw-w3 |
 | Cadeaudoos met doolhof en naam (Maze Gift, puzzeldoos) | 23 dec | 7,8, nu 6,0 | afgekeurd | staat compleet en gratis op MakerWorld | iemand betaalt aantoonbaar voor zo'n generator | P onderzoek-doosje |
