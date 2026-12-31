@@ -38,6 +38,6 @@ Voor het uitbrengen nog een losse keuring: de laatste twee reparaties (alles ter
 - Een jurk of jas met een vrije zoom krijgt dikte, maar de mouwen en de kraag die eraan vastzitten blijven gevuld. Anders vielen de ellebogen af (VRoid B: 2, net als in 1.2.34).
 
 ## Moet Thijs weten voor het uitbrengen (nakeuring 31 dec: akkoord als testversie)
-- **De afspraak vooraf (`keuring/1.2.35/afspraak-vooraf.md`) is niet gehaald.** Gevraagd: 5 van de 7 slechte figuren met 5 of meer gewrichten. Gemeten: 2 van de 6: Draconic Sorceress 7, Overlord 5, VRoid A 4, Mech Suit 3, VRoid B 2, UE4 2. HairSample_Male volgt. Ook niet gehaald: geen figuur gaat achteruit (Cyber Hunter 4 naar 2).
+- **De afspraak vooraf (`keuring/1.2.35/afspraak-vooraf.md`) is niet gehaald.** Gevraagd: 5 van de 7 slechte figuren met 5 of meer gewrichten. Gemeten: 3 van de 7: Draconic Sorceress 7, HairSample_Male 7, Overlord 5, VRoid A 4, Mech Suit 3, VRoid B 2, UE4 2. Ook niet gehaald: geen figuur gaat achteruit (Cyber Hunter 4 naar 2).
 - Beloof in de uitgavetekst dus niet dat de meeste figuren nu lukken.
 - Eerst moet de grote toets op GitHub groen zijn op de commit die uitgaat (run 53041149294 voor 2bde8906).
