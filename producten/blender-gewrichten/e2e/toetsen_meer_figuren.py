@@ -477,6 +477,46 @@ def main():
         check(set(eigen) == {135.0}, f"muur op {muur} mm: het eigen bereik blijft 135 ({eigen})")
         for o in (been, scheen, jas, tussen):
             bpy.data.objects.remove(o)
+
+    # 11. (Pro 1.2.36, proef met tien mensfiguren) een rig die alleen arm en been zegt, botten van meters lang na de import,
+    # en een heupbot hoog in het bekken: dezelfde negen gewrichten als de gewone pop.
+    def rig_om(arm, doe):
+        kies(arm)
+        bpy.ops.object.mode_set(mode="EDIT")
+        doe(arm.data.edit_bones)
+        bpy.ops.object.mode_set(mode="OBJECT")
+
+    def namen_om(eb):
+        for k in "LR":
+            for oud, nw in (("thigh", f"leg_joint_{k}_1"), ("shin", f"leg_joint_{k}_2"), ("foot", f"leg_joint_{k}_3"),
+                            ("upper_arm", f"Skeleton_arm_joint_{k}__4_"), ("forearm", f"Skeleton_arm_joint_{k}__3_")):
+                eb[f"{oud}.{k}"].name = nw
+            hand = eb.new(f"Skeleton_arm_joint_{k}__2_")
+            hand.parent = eb[f"Skeleton_arm_joint_{k}__3_"]
+            hand.head = hand.parent.tail
+            hand.tail = hand.head + Vector((5 if k == "L" else -5, 0, 0))
+
+    def lang(eb):
+        for e in eb:
+            if e.name.split(".")[0] in ("upper_arm", "thigh", "shin"):  # de onderarm heeft hier geen hand als kind
+                e.tail = e.head + Vector((0, 0, 4000))
+
+    def hoog(eb):
+        for k, s in (("L", 1), ("R", -1)):
+            eb[f"thigh.{k}"].head = (s * 6, 0, 108)
+    a, b, arm = figuur()
+    gewoon = draai()[0]
+    if importlib.import_module(P.replace(".betaald.", ".gewricht")).solver_naam() == "MANIFOLD":  # 4.2: geen tweede ronde
+        check({"Left hip", "Right hip"} <= gewoon, f"gewone pop: twee heupkogels naast de knieen ({sorted(gewoon)})")
+    # 4.2 snijdt met Exact: daar valt per vorm soms een elleboog weg en komt er een heup bij, dus daar telt het aantal.
+    exact = importlib.import_module(P.replace(".betaald.", ".gewricht")).solver_naam() != "MANIFOLD"
+    for wat, doe in (("alleen arm en been in de naam", namen_om), ("botten van 4 meter", lang), ("heupbot hoog in het bekken", hoog)):
+        a, b, arm = figuur()
+        rig_om(arm, doe)
+        kies(a)
+        n = draai()[0]
+        check({"Left shoulder", "Right shoulder"} <= n and (n >= gewoon - {"Neck"} or (exact and len(n) >= len(gewoon))),
+              f"{wat}: {len(n)} gewrichten, gewone pop {len(gewoon)}, mist {sorted(gewoon - n)}")
     print("[meer] KLAAR", len(FOUT), "FOUT", flush=True)
     sys.exit(1 if FOUT else 0)
 
