@@ -81,9 +81,10 @@ def schatting_tekst(n, solver):
     return t("{:.1f}M faces: Split takes about {} min", n / 1e6, minuten)
 
 
-# Peak memory per million faces during Split to fit, from the same speed test: Manifold 4.7 GB at 3M (2 cores,
-# 24 nov), Exact 9.2 GB at 3M (run 45367520845). Rounded up. Warn from 8 GB: a laptop with 8 GB runs out.
-GB_PER_MILJOEN = {"MANIFOLD": 1.6, "EXACT": 3.1}
+# Peak memory per million faces during Split to fit, Exact 9.2 GB at 3M (run 45367520845),
+# Manifold 5.0 GB at 2M and 8.0 GB at 3M since Clean cuts (Blender 5.3, 29 dec; before that 4.7 GB at 3M).
+# Rounded up. Warn from 8 GB: a laptop with 8 GB runs out.
+GB_PER_MILJOEN = {"MANIFOLD": 2.7, "EXACT": 3.1}
 GEHEUGEN_GRENS_GB = 8
 
 
@@ -130,6 +131,12 @@ def maat_anders(scene, ob):
         return False
     nu = maat_mm(ob)  # with the parent's scale, like the field (Daan #693 K1)
     return abs(nu - float(scene["sj_maat_bij_split"])) > max(0.01, nu * 1e-4)  # rounding to 0.001 mm is no change
+
+
+def kwijt_model(scene):
+    """The closed copy the parts were cut from, when making it lost shape (gesloten.kwijt), else None."""
+    ob = bpy.data.objects.get(scene.get("sj_gesneden_model") or "")
+    return ob if gesloten.kwijt_pct(ob) is not None else None
 
 
 GEEN_VERBINDING = {"ROD": "No rod fits, try a shorter or thinner one", "MAGNET": "No magnet fits, try a smaller one"}
@@ -279,6 +286,10 @@ class SPLIT_JOINTS_OT_split_to_fit(bpy.types.Operator):
         if opnieuw:  # also in the notes, the report line is gone after a moment
             inst.meldingen = "\n".join(r for r in (t(opnieuw), inst.meldingen) if r)
         voor = t("{}. ", stap_tekst(gezegd[0][0].upper() + gezegd[0][1:])) if gezegd else ""  # MoldForge: say what you changed
+        model = kwijt_model(scene)
+        if model is not None:  # first in the line: this is what the buyer must see before printing
+            voor = t("{}. ", gesloten.kwijt_zin(model))
+            goed = False
         self.report({"INFO"} if goed else {"WARNING"}, t("{}{}. {}", voor, hoofd, detail))
         return {"FINISHED"}
 

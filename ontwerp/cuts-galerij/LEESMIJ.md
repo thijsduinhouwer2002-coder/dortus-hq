@@ -133,3 +133,10 @@ BD_PLAAT=463C5C BD_BOVEN=1 BD_INZET=1 BD_PAARD=0 BD_RIJ=1.3 BD_KOLOM=3 BD_LICHT=
   blender -b --factory-startup --python bron/bed.py -- ../cuts-hoofdbeeld/bron/hoofdbeeld.py <click_cuts.zip> <modelmap horse_statue_01> render.png beelden/bed.json 64 100
 python3 bron/tekst_bed.py render.png beelden/bed.json beelden <fontmap met Bricolage.ttf en Inter.ttf> ../../producten/blender-splitser/merk/icoon.svg
 ```
+
+## Not just figures (`beelden/breed-*`, 31 dec 2026)
+Olifant (`carved_wooden_elephant`), borstbeeld (`marble_bust_01`) en kan (`jug_01`), alle drie Poly Haven, CC0, elk 350 mm, gesneden met de echte Split to fit van 1.1.25 op een A1. Laat zien dat Click Cuts niet alleen voor poppetjes is.
+```
+HB_UIT=0.3 HB_PRINTER=A1 python bron/breed.py -- ../cuts-hoofdbeeld/bron/hoofdbeeld.py <click_cuts.zip> <map met de drie modellen> render.png beelden/breed.json 48 100
+python3 bron/tekst_breed.py render.png beelden/breed.json beelden <fontmap> ../../producten/blender-splitser/merk/icoon.svg
+```

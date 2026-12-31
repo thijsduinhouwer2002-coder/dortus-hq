@@ -70,7 +70,7 @@ How fast is it?
 Tested on a 1 million face scan in Blender 5.3: about 40 seconds (2-core test machine). In Blender 4.2 to 4.4 the same scan takes about 3 minutes. Big models show a time estimate under Split to fit.
 
 How much memory?
-Very large models (3 million faces) need a lot of memory in Blender 4.2 to 4.4: about 9 GB. Blender 5.3 needs about 5 GB. With 8 GB of memory, use Blender 5.3 for models that big.
+Very large models (3 million faces) need a lot of memory: about 9 GB in Blender 4.2 to 4.4, and about 8 GB in Blender 5.3. A computer with 8 GB can run out, so reduce the number of faces first.
 
 Does it work with Click Joints Pro?
 Yes, side by side. Splitting makes it fit on the bed. Click Joints Pro makes it move.

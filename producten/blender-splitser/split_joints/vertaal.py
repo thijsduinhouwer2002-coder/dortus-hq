@@ -72,6 +72,12 @@ JA = {
     "Seams joined": "継ぎ目をつなぎました",
     "Closed copy made (voxel)": "閉じたコピーを作りました（ボクセル）",
     "Open surface made 2 mm thick": "開いた面を2 mmの厚さにしました",
+    # warning when the closed copy lost shape
+    "Shape lost: about {}% of the surface": "形が失われました：表面の約 {}%",
+    "Often thin cloth, hair or wings": "薄い布、髪、翼によくあります",
+    "Look at every part before you print": "印刷前に全パーツを確認",
+    "Shape lost: about {}% of the surface is not in the parts. Look before you print": "形が失われました：表面の約 {}% がパーツにありません。印刷前に確認してください",
+    "{}. {}": "{}。{}",
     # result box when Split to fit stopped (stored lines)
     "Parts of the model overlapped, so Click Cuts split a watertight copy": "モデルの一部が重なっていたので、Click Cuts はウォータータイトなコピーを分割しました",
     "Select the model first": "先にモデルを選択してください",

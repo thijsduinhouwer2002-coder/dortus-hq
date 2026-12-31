@@ -106,9 +106,9 @@ def alles(uitmap=None):
     t = klik.model_tekst("Suzanne_watertight", 34934)
     stap("klik: modelregel na watertight", t == "Suzanne (closed): 34,934 faces", repr(t))
     stap("klik: regel zonder model", klik.GEEN_MODEL == "Click your model in the viewport", repr(klik.GEEN_MODEL))
-    # memory line: Exact 3M peaked at 9.2 GB (run 45367520845), Manifold 3M 4.7 GB; warn from 8 GB
+    # memory line: Exact 3M peaked at 9.2 GB (run 45367520845), Manifold 3M 8.0 GB (29 dec, 1.1.24; was 4.7); warn from 8 GB
     for n, solver, verwacht in ((3_040_000, "EXACT", "Needs about 10 GB of memory"), (2_000_000, "EXACT", None),
-                                (3_040_000, "MANIFOLD", None), (5_000_000, "MANIFOLD", "Needs about 8 GB of memory")):
+                                (3_040_000, "MANIFOLD", "Needs about 9 GB of memory"), (2_000_000, "MANIFOLD", None)):
         t = klik.geheugen_tekst(n, solver)
         stap(f"klik: geheugen {n} {solver}", t == verwacht, repr(t))
 
