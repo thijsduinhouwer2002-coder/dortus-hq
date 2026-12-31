@@ -196,6 +196,17 @@ jobs:
               /tmp/blender/blender -b --factory-startup --python-exit-code 3 --python e2e/toetsen_zwaar.py -- "/tmp/$z.zip" 2>&1 | tee "/tmp/zwaar_$z.log"
             grep -q "KLAAR 0 FOUT" "/tmp/zwaar_$z.log" || { echo "FOUT: zware modellen ($z)"; exit 1; }
           done
+      - name: Uitgave gratis 0.1.16 (de zips die naar buiten gaan, met de hulp First steps)
+        # Deze zips zijn main plus de hulp uit 0.1.15 (uitgave/bouw_0116.py); de stappen hierboven toetsen main zonder die hulp.
+        run: |
+          U="$PWD/uitgave"
+          for z in click_joints click_joints_direct; do
+            d="/tmp/cj_0116_$z"
+            BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" LIBGL_ALWAYS_SOFTWARE=1 \
+              timeout 300 xvfb-run -a --server-args="-screen 0 1920x1080x24" /tmp/blender/blender --gpu-backend opengl --factory-startup \
+              --enable-event-simulate --python e2e/toets_hulp_gratis.py -- "$U/$z-0.1.16.zip" "/tmp/hulp_$z" 2>&1 | tee "/tmp/hulp_$z.log" || true
+            grep -q "KLAAR 0 FOUT" "/tmp/hulp_$z.log" || { echo "FOUT: hulp First steps ($z)"; exit 1; }
+          done
       - name: Benen aan elkaar (Pro 1.2.31, broek, rok of voetstuk)
         # Pro 1.2.30 sneed een knie dwars door beide broekspijpen met "Good fit" (25 dec, VRoid AvatarSample_A).
         run: |

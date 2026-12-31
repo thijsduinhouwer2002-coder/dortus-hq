@@ -33,7 +33,7 @@ env:
   # 0.1.7 (9 Dec 2026, SCHARNIER, tak claude/blender-gratis-017): 0.1.6 plus #1182 met de mm-fix (Convert to mm: Mixamo 1,65 m
   # wordt 165 mm, mm blijft mm; Make watertight onder een geschaalde rig; maat bij Too thin). Zip uit git (LF), 4 bestanden anders
   # dan 0.1.6. Tag pas na een ja (kapitein Click Joints / hoofdchat). Een tag op deze tak start deze workflow van deze commit.
-  VERSIE: "0.1.15"
+  VERSIE: "0.1.16"
   # 0.1.7b (9 dec): tag click-joints-v0.1.7 gaf 403 bij het maken van de release (run 48412491781, twee pogingen);
   # zelfde zip en versie 0.1.7, alleen een nieuwe tag, zonder de oude te verwijderen.
   # 0.1.8 (10 dec, GRATIS-018, tak claude/blender-gratis-018): 0.1.7 plus de knop "Load sample character" (voorbeeld.py,
@@ -55,9 +55,11 @@ env:
   # Zip uit git (LF), inhoud-hash 786fd72a, gelijk aan dortus-uitgaven/click-joints-0.1.14/. Plakkaart commercie/plaatsrij/2026-12-15-click-joints-0114-1229.md.
   # 0.1.15: hulp "First steps: two knees" en tips. NIET uit main gebouwd: de 0.1.14-zip met alleen andere:
   # blender_manifest.toml, gewricht.py, paneel.py (concept-0115-c/bouw_zip.py). Main houdt met opzet de oude paneel.py, anders komt de hulp in Pro.
-  TAG: click-joints-v0.1.15
-  ZIP: producten/blender-gewrichten/uitgave/click_joints-0.1.15.zip
-  SHA: daca3e723f8ff5503b5ea000db3484d0cd48efd5a2dfbd0fe10a13b658600dbf
+  # 0.1.16 (31 dec): main plus de hulp uit 0.1.15 (uitgave/bouw_0116.py). Geen vol geheugen meer op zware modellen.
+  # Keuring keuring/gratis-0.1.16/, plakkaart commercie/plaatsrij/2026-12-31-click-joints-0116.md. Tag pas na een ja van Thijs.
+  TAG: click-joints-v0.1.16
+  ZIP: producten/blender-gewrichten/uitgave/click_joints-0.1.16.zip
+  SHA: 0624c6891c2237c51623b2bc6a08c7202938ca2c226e509b741106d38e7f24c8
   EXTENSIE: click_joints
   CHANGELOG: producten/blender-gewrichten/CHANGELOG.md
 
