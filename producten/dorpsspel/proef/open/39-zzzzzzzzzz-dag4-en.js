@@ -37,7 +37,7 @@ D.DAG4_EN = {
   ding: { wekker: `${BO}'s alarm clock is set for 3:55.`, luik: 'A little hatch behind the bakery. There\'s a bowl of coins next to it.', prulkorst: `An old crust on ${PR}'s desk, on a paper bag.`, kaatoven: `A chicken in ${KA}'s oven, and a paper bag on her table.`, teunzak: `A paper bag in ${TE}'s pocket, with mocha crumbs.`, kalender: `${TR} circled today on her calendar.`, hand: 'A left hand that smells of smoke: "If Gloop leaves, I\'d have work again."' },
   kijk: { prul: 'look at the desk', kaat: 'look in the window', tafel: 'look at the paper bag', teun: 'look at the paper bag', wekker: 'look in the window', luik: 'look at the hatch', kalender: 'look at the calendar' },
   vraag: `Why can't ${BO} stay awake?`, antwoord: 'The hatch, at four in the morning', open: `I still don't know why ${BO} is so tired.`,
-  begin: `He fell asleep standing up. Why is ${BO} so tired?`, // Gloop, als Bun met zijn broodjes weg is: dit is de vraag van vandaag
+  begin: `He fell asleep standing up. Why is ${BO} so tired? Somebody must have noticed something.`, // Gloop, als Bun met zijn broodjes weg is: dit is de vraag van vandaag
   ochtend0: `There are rolls all over the square. I should help ${BO} first.`, // je zag hem nog niet
   ochtend: `${BO} fell asleep standing up. I should help him first.`,
   // hints: wat Gloop denkt

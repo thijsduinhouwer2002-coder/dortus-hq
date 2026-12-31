@@ -123,7 +123,7 @@ D.VRIJER2_EN = {
   prulbij: 'We would remember that.', // na "Piffle was behind me." Hij geeft niets toe
   kou: ['We can still feel one ear.', 'Our toes have stopped complaining. That is a bad sign.', 'We are not shivering. We are warming up the bell.', 'A duck just looked at us with pity.'],
   belavond: 'It is getting dark. We are ringing it now.',
-  petgroet: 'Good day, Otis.', petdenk: 'He said that to the cap. Not to Otis.',
+  petgroet: 'Good day, Otis.', petdenk: 'He thinks I\'m Otis. It must be the cap.',
 
   // ---- DE VERGADERING. Deze vervangen Kates zin(nen) over het kippenhok. Daarna gaat het gewoon door met "I have a child"
   kringtoe: [['kaat', 'About my chickens. I left the henhouse open myself. That wasn\'t Gloop.'], ['kaat', 'But I saw him in the square. We all did.']], // ze gaf het al toe, en zei dat ze het zelf zou vertellen

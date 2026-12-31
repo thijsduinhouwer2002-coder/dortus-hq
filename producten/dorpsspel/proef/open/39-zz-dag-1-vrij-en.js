@@ -45,9 +45,13 @@ D.VRIJ1_EN = {
       ['The lamps went out. Then lightning. I saw a huge back.', null]] },
   },
 
+  // ---- DE VRAAG VAN VANDAAG, een keer hardop als de dag vrij wordt
+  vandaag: { w1vrij: 'They all think I did it. So who was really in the square?', v2vrij: 'Somebody brought my blanket back last night. Who does that, and then just leaves?', v3vrij: 'Somebody took my hinge, and left cheese for it. Who trades like that?', netop: 'I just got up.' },
+
   // ---- WAT GLOOP DENKT OF ROEPT
   gloop: {
     schrijf: 'I won\'t remember all this. I should write it down.', // een keer, bij de eerste zin over de feestnacht
+    klopt: 'Wait. I wrote down something else. Press R.', // een keer in het hele spel
     roep: ['gloop', 'That\'s not true!'], // altijd eerst, dan het briefje in beeld, dan het antwoord
     bewijs: 'I\'d need something to show her.', // geen briefje dat tegen Kate past
     leeg: 'I didn\'t write anything down.', // roepen met een leeg dagboek. Telt niet als misser
@@ -140,6 +144,13 @@ D.VRIJ1_EN = {
       bol: [['gloop', `With ${HA}. At the harbor.`], ['bol', 'Me? Out loud? ...All right. You did put my cake table back up.'], ['bol', 'If he asks whether I\'m scared of you, what should I say?'], ['gloop', 'What do you want to say?'], ['bol', '"Less."']],
       sjaan: [['gloop', `With ${HA}. At the harbor.`], ['sjaan', 'Is he being difficult again? Sure, hon. I\'ll shout it, or he\'ll hear something else.']]
     },
+    // op dag 2 tot en met 4: na een klus van die dagen
+    instaanlater: {
+      kaat: [['gloop', `With ${HA}. At the harbor.`], ['kaat', 'You watered my cabbages without eating one. I\'ll tell him that.']],
+      truus: [['gloop', `With ${HA}. At the harbor.`], ['truus', 'You held my sign. So, yes.']],
+      bol: [['gloop', `With ${HA}. At the harbor.`], ['bol', 'You helped me in the bakery, and nothing burned. I\'ll tell him. He\'ll hear something else, but I\'ll tell him.']],
+      dot: [['gloop', `With ${HA}. At the harbor.`], ['dot', 'For my scale? Of course. Sorry. I\'ll go and tell him.']]
+    },
     kaatnee: ['kaat', `Ask me that when ${MI} is outside again.`], // als Mina door jou binnen zit
     prul: [['prul', 'We will take that under consideration.'], ['gloop', 'Is that a yes?'], ['prul', 'It is a consideration.']],
     prulweer: 'It is still under consideration.',
@@ -147,11 +158,12 @@ D.VRIJ1_EN = {
     // Terug bij de ketting. Eerst de naam, dan dicht (altijd)
     open: {
       kaat: ['hank', `${KA} says three nice things about you. She had to think about the third one.`],
+      dot: ['hank', 'Dot says you didn\'t break anything. She checked. Twice.'],
       truus: ['hank', `${TR} says you're fine. That's a lot, coming from her.`],
       bol: ['hank', `${BO} says you're not scary. He said it from behind a door, but he said it.`],
       sjaan: ['hank', `${SJ} says you fixed a stool. Or a mule. I don't think she has a mule.`]
     },
-    // dag 2 en later, als niemand voor je instond: hij haalt hem zelf weg en zegt waarom
+    // dag 5 en later, als niemand voor je instond: hij haalt hem zelf weg en zegt waarom
     later: [['hank', 'You again. Did anybody vouch for you?'], ['gloop', 'No.'], ['hank', 'Well, nothing down there broke while I was watching you. And my arm\'s tired.']],
     laternieuw: [['hank', 'Stop there, Gloop. That chain is for you. Everybody else can just lift it.'], ['gloop', 'Why?'], ['hank', 'In case you broke something. But I\'ve been watching you, and all you do is help people.']],
     laterkort: 'Wait. I\'ll take the chain down.',

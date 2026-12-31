@@ -41,12 +41,12 @@
     papier: { wie: 'hank', dag: 4, zag: 'hankwerk', mag: haven, l: () => G.hankwerk, ja: () => { n().zag.hankwerk = 1; V4.klusstap('hankwerk'); }, loopt: () => !!n().zag.hankwerk && !n().papier, af: () => !!n().papier, bord: () => V4.klusbord(n().nat ? 'hank' : 'papier') } }); V.KLAAR.push('deeg', 'papier');
 
   // ---- hints
-  const H = L.hint, boven = o => [o.x, o.y - (o.hoog || 40)], deur = () => { const r = M.kiesHier?.(); return r?.deur ? [r.deur.x, r.deur.y - 14] : null; }, bijbol = () => [wie.bol.x, wie.bol.y - 44], bijkaat = () => boven(PL.KRAAM);
+  let vast = ''; const H = L.hint, boven = o => [o.x, o.y - (o.hoog || 40)], deur = () => { const r = M.kiesHier?.(); return r?.deur ? [r.deur.x, r.deur.y - 14] : null; }, bijbol = () => [wie.bol.x, wie.bol.y - 44], bijkaat = () => boven(PL.KRAAM);
   Object.assign(V.R4, {
     ochtend: () => { const t = tel('broodje'); if (S.kamer) return [[H.ruik, deur()]]; if (!n().zag.ochtend) return [[H.wek, bijbol()]]; if (t >= V4.ROL.length) return [[H.geef, bijbol()]]; const d = S.los.filter(q => q.id === 'broodje' && !q.kamer).sort((a, b) => afst(a, ik) - afst(b, ik))[0]; return [[H.rapen, d && [d.x, d.y - 14]]]; },
     dag: () => { const l = [], w = W(); if (V4.klaar()) return l; if (mag()) return [[H.zeg, bijbol()]]; const over = ['kaat', 'prul', 'teun'].filter(q => !w[q]), waar = { kaat: bijkaat, prul: () => boven(PL.LES), teun: () => V.bijwie('teun') };
       if (V4.kan()) return [[H.verder, over.length ? waar[over[0]]() : boven(PL.LUIK)]];
-      if (!V4.vier()) { l.push([H.vier, boven(PL.RAAMB)]); if (V.wien('otis')) l.push([H.otis, V.bijwie('otis')]); } if (!V4.stil()) l.push(...over.map(q => [H.stil[q], waar[q]()]).sort((a, b) => Math.hypot(a[1][0] - ik.x, a[1][1] - ik.y) - Math.hypot(b[1][0] - ik.x, b[1][1] - ik.y))); return l; },
+      if (!V4.vier()) { l.push([H.vier, boven(PL.RAAMB)]); if (V.wien('otis')) l.push([H.otis, V.bijwie('otis')]); } if (!V4.stil()) l.push(...over.map(q => [H.stil[q], waar[q]()]).sort((a, b) => Math.hypot(a[1][0] - ik.x, a[1][1] - ik.y) - Math.hypot(b[1][0] - ik.x, b[1][1] - ik.y))); /* de hint blijft bij wie hij je noemde, ook als je onderweg langs een ander loopt */ { const i = l.findIndex(q => q[0] === vast); if (i > 0) l.unshift(...l.splice(i, 1)); vast = l[0]?.[0]; } return l; },
     binnen: () => [[H.binnenuit, deur()]],
     avond: () => { const q = n(), bed = S.kamer === 'hol' ? [Y.hint.bedhier, null] : [Y.hint.bed, [P.hol.x, P.hol.y - 34]]; if (S.kamer === 'bakkerij') return [q.nacht ? q.muts ? [H.hang, boven(PL.HAAK)] : q.klok ? [H.zet, boven(PL.KLOK)] : [H.eruit, deur()] : !q.klok ? [H.klok, boven(PL.KLOK)] : !q.muts ? [H.muts, boven(PL.HAAK)] : [H.gat, boven(PL.GAT)]]; return q.nacht || S.kamer || q.zag.raam && weinig() ? [bed] : [q.zag.raam ? [H.deur, boven(PL.DEUR)] : [H.raam, boven(PL.RAAMB)], bed]; } });
   // 's avonds is er een uitroepteken bij wat er te doen valt: eerst het raam, dan de deur, en binnen de volgende stap

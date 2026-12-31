@@ -11,6 +11,14 @@ Dag 19 ligt stil: eerst komt de gratis proef van dag 1 en 2 (keuze in de project
 
 Dag 14 tot en met 18 liggen bij de keurder. Reparaties daaruit komen na de proef.
 
+## v55 (31 december): demo van 4 dagen afgemaakt
+- Ketting: op dag 2 tot 4 pas open als iemand die je hielp een woord voor je doet; vanaf dag 5 vanzelf.
+- Dag 1: Gloop zegt de vraag van de dag, uitleg van R, Kates optie over het hok werkt ook zonder briefje, bankje vraagt "Not yet / Yes" als je nog iets beloofde.
+- Dag 2: na de deur van de herberg wijst Gloop naar Mina. Dag 3: na een onbekend stuk ligt het volgende stuk voor. Dag 4: het goede antwoord bij Bun werd ingehaald door een nieuw gesprek, hersteld; hint blijft bij een persoon; geen bankje of oude deken als hint tijdens een klus; luik: "The hand is still waiting for a bag."
+- AI-testspelers (geen mensen), ronde 1: duidelijkheid 4/7/7/5. Ronde 2, na reparatie: 6/7/6/6, plezier 7/9/8/9. De laatste reparaties (hint bij klus, luik, oude dekenhint) zijn alleen met scripts getest.
+- Nog zwak: veel lopen op dag 1 en 2, en dag 1 heeft klusjes die los van het raadsel voelen.
+- Controles alleen gedraaid: dagboek, dag23, dag4 (ook demo), weten, open5, avondloop 1 tot 4, ronde17, ronde18.
+
 ## v54 (31 december): dag 1 en 4 duidelijker voor de demo
 - Dag 4: Gloop zegt hardop wat de vraag van de dag is zodra Bun zijn broodjes heeft, en elke hint noemt die vraag. Bun bedankt voor zijn broodjes. Q-uitleg verdwijnt als de buik leeg is.
 - Dag 1: vier zinnen die nergens op sloegen, en de hint "had je moeten opschrijven" noemt nu waar het over ging.

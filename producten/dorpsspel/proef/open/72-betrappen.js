@@ -4,6 +4,7 @@
   const E = D.boekje; if (!E) return;
   const M = D.motor, { S, ik, wie, w, P, klank, praat, roep, kijk } = M, W = D.w1rond, V = D.vrij, H = D.w1hulp, N = D.NAMEN_EN, Z = D.VRIJ1_EN, K = D.KAARS1_EN, OK = D.ONTKNOPING.kippen, R = D.RAAR, v = () => S.vrij.v, X = E.X;
   const PAAR = [['kip.kaat', 'kip.feest'], ['voor.prul', 'voor.sjaan'], ['kaat.was', 'kaat.laat'], ['truus.laatst', 'truus.laat'], ['sjaan.vat', 'otis.vat']], tegen = k => PAAR.flatMap(p => p[0] === k ? [p[1]] : p[1] === k ? [p[0]] : []), past = (a, b) => a.find(k => tegen(k).some(q => b.includes(q)));
+  E.botst = tags => !!past(tags, E.bladen().flatMap(b => b.k || []));
   const NOOIT = /^(kaat|prul|teun|ivo)$/ /* bij hen kun je altijd nog met iets goeds komen */, genoegzin = id => /^w1/.test(S.stap) && Z.genoeg[id] || D.DAG23_EN.genoeg[id] || D.DAG23_EN.genoeg.ander;
   const avond = () => S.stap === 'w1vavond', genoeg = id => !avond() && !NOOIT.test(id) && (v().mis?.[id] || 0) > 1 && v().misop?.[id] === E.ontwikkeling(id); /* hoorde of deed je sindsdien iets nieuws, dan mag het weer */
 

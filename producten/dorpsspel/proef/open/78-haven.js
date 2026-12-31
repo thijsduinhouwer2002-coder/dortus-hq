@@ -1,4 +1,4 @@
-// Versie D: de weg naar de haven gaat op dag 1 pas open als iemand voor je instaat bij Hank (DAG-1-VRIJ.md, deel D). Kwam daar niets van, dan haalt Hank hem op dag 2 of later zelf weg zodra je er aankomt, en zegt hij waarom (Thijs, 31 december: hij stond ineens open terwijl hij nog strak hing).
+// Versie D: de weg naar de haven gaat op dag 1 pas open als iemand voor je instaat bij Hank (DAG-1-VRIJ.md, deel D). Lukt dat niet, dan kan het op dag 2 tot en met 4 nog steeds. Pas op dag 5 haalt Hank hem zelf weg, en zegt hij waarom (Thijs, 31 december: hij stond ineens open terwijl hij nog strak hing).
 // Onthouden in S.vrij.v: hank = 1 (hij legde het uit), instaat = 'truus' (wie een goed woord doet), haven = 1 (de ketting ligt op de grond), prulwoord = 1. src/66-rand-open.js vraagt aan D.havendicht of de weg dicht moet
 (() => {
   const E = D.boekje; if (!E) return;
@@ -25,15 +25,24 @@
   { const R = D.reis, oud = R.kansen; R.kansen = k => oud((o, ...a) => o === U && vrij() && !S.kamer ? k({ x: 1480, y: 908, hoog: 20 }, 34, 'bekijken', tilop, 0, 'lift the chain') : k(o, ...a)); }
   { const T = D.dagen.w1vrij, ok = T.kansen; T.kansen = k => { const m = hank(), dicht = vrij() && D.havendicht(); ok((o, ...a) => { if (dicht && o === m) return; k(o, ...a); }); if (dicht && m && !S.kamer && !S.oord && !S.zwart && !W.bezig()) k(m, 42, 'praten', praathank, 30, 'praten'); }; }
 
-  // ---- een goed woord: alleen van wie je vandaag echt hielp. Mina is een kind, en Piffle overweegt het
+  // op dag 2 tot en met 4 moet je hem net zo goed verdienen (Thijs, 31 december: hij ging vanzelf open). Zelfde gesprek, zelfde goede woord. Pas op dag 5 heeft het verhaal de haven nodig
+  const nogdicht = () => later() && dag() < 5 && /^v\dvrij$/.test(S.stap) && D.havendicht() && !S.kamer && !S.oord;
+  { const R = D.reis, oud = R.kansen; R.kansen = k => { if (nogdicht() && hank() && was) k({ x: 1480, y: 908, hoog: 20 }, 34, 'bekijken', tilop, 0, 'lift the chain'); oud((o, ...a) => { if (o === U && nogdicht()) return; k(o, ...a); }); }; }
+  for (const st of ['v2vrij', 'v3vrij', 'v4vrij']) { const T = D.dagen[st], ok = T?.kansen; if (!ok) continue; T.kansen = k => { const m = hank(), dicht = nogdicht() && was && m; ok((o, ...a) => { if (dicht && o === m) return; k(o, ...a); }); if (dicht && !S.zwart && !D.praatNu()) k(m, 42, 'praten', praathank, 30, 'praten'); }; }
+
+  // ---- een goed woord: alleen van wie je echt hielp. Mina is een kind, en Piffle overweegt het
   const hielp = { kaat: () => S.vrij.k.kaat > 1 || W.r().kaat === 3, truus: () => S.vrij.k.truus > 1, bol: () => W.r().bol === 3, sjaan: () => W.r().sjaan === 3 };
+  // wie je op dag 1 hielp blijft tellen, en op dag 2 tot en met 4 telt ook een klus van die dagen
+  const dag1hulp = () => { for (const id in hielp) if (!v().hielp?.[id] && hielp[id]()) (v().hielp ||= {})[id] = 1; };
+  const laterhulp = { kaat: () => S.vrij.twee?.zag.kaatklaar, bol: () => S.vrij.twee?.zag.bolwerkklaar || S.vrij.vier?.zag.bolwerkklaar, truus: () => S.vrij.drie?.houd, dot: () => S.vrij.drie?.steen };
+  D.havenwoord = m => { const q = v(), id = m.id; if (!later() || dag() > 4 || !/vrij$/.test(S.stap) || !q.hank || q.instaat || q.haven) return []; const nu = laterhulp[id]?.(), l = nu ? Z.instaanlater[id] : q.hielp?.[id] ? Z.instaan[id] : null; return l ? [['instaan', Z.vraag, () => praat(l, () => { q.instaat = id; })]] : []; };
   E.extra.push(m => { const q = v(), id = m.id; if (S.stap !== 'w1vrij' || !q.hank || q.instaat || q.haven) return null; const rij = doe => ['instaan', Z.vraag, doe];
     if (id === 'prul') return rij(() => { praat(q.prulwoord ? [['prul', Z.prulweer]] : Z.prul); q.prulwoord = 1; }); if (id === 'mina') return q.minawoord ? null : rij(() => { q.minawoord = 1; praat([Z.mina]); });
     if (!hielp[id]?.()) return null; return rij(() => id === 'kaat' && q.binnen ? praat([Z.kaatnee]) : praat(Z.instaan[id], () => { q.instaat = id; })); });
-  // vanaf dag 2: kom je bij de ketting en is hij nog dicht, dan haalt Hank hem weg waar je bij staat. Zo raakt niemand vast als een dag de haven nodig heeft
+  // vanaf dag 5: kom je bij de ketting en is hij nog dicht, dan haalt Hank hem weg waar je bij staat. Zo raakt niemand vast als een dag de haven nodig heeft
   const kan = () => S.fase === 'spel' && !S.zwart && !S.film && !S.straks && !D.praatNu() && !M.SCHERMEN.some(n => D[n]?.aan);
-  const haaltweg = () => { if (!later() || !D.havendicht() || !bijpad(74) || !kan()) return; const m = hank(); if (!m) { if (!/avond|nacht/.test(S.stap) || dag() > 4) opent(); /* Hank is zelf ergens anders, bijvoorbeeld op dag 5 bij de pont: dan mag niemand hier vastlopen */ return; } kijk(m, ik.x - m.x, ik.y - m.y);
+  const haaltweg = () => { if (S.stap === 'w1vrij') dag1hulp(); if (!later() || dag() < 5 || !D.havendicht() || !bijpad(74) || !kan()) return; const m = hank(); if (!m) { opent(); /* Hank is zelf ergens anders, bijvoorbeeld op dag 5 bij de pont: dan mag niemand hier vastlopen */ return; } kijk(m, ik.x - m.x, ik.y - m.y);
     if (/^v\d+vrij$/.test(S.stap)) { ik.loopt = false; return E.metbuur(m, () => praat(v().instaat ? [Z.open[v().instaat], ...Z.zakt] : [...(v().hank ? Z.later : Z.laternieuw), ...Z.zakt], opent)); }
-    if (dag() > 4 && !/avond|nacht/.test(S.stap)) { opent(); klank.praat('hank'); roep(m, Z.laterkort, 4); } else if (dag() > 4) opent(); };
-  { const oud = D.stap; D.stap = dt => { zet(); const uit = oud(dt); if (later()) { zet(); haaltweg(); } return uit; }; }
+    if (!/avond|nacht/.test(S.stap)) { opent(); klank.praat('hank'); roep(m, Z.laterkort, 4); } else opent(); };
+  { const oud = D.stap; D.stap = dt => { zet(); const uit = oud(dt); if (S.vrij?.v) { if (later()) zet(); haaltweg(); } return uit; }; }
 })();

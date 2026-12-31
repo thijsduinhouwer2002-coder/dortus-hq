@@ -110,7 +110,7 @@ D.LUIK_EN = {
   mompel: ['Mmm. Is it... no.', 'Huh? Who\'s making that noise?', 'What was that?'],
   wakker: 'I was awake.', opnieuw: 'Half past three.',
   les: { // één voor één, telkens als de knop voor het eerst nodig is
-    lezen: 'Click a bag to read the chalk.', geven: 'Drag the bag to the hand.', lamp: 'Move the lamp to see the hand.', ruik: 'Press E to smell the hand.', wacht: 'Not sure? Press Q. They\'ll come back later.' },
+    lezen: 'Click a bag to read the chalk.', geven: 'Drag the bag to the hand.', lamp: 'Move the lamp to see the hand.', ruik: 'Press E to smell the hand.', nogzak: 'The hand is still waiting for a bag.', wacht: 'Not sure? Press Q. They\'ll come back later.' },
   lestoets: { lezen: 'Press 1 to 7 to read the chalk.', geven: 'Press Enter to pick it up.', bijhand: 'Arrow up, then Enter to give it.', lamp: 'Arrow up moves the lamp to the hand.' }, hulpgeef: ['Arrow up: to the hand', 'Enter: give'], // zonder muis
   knop: { e: 'Smell', q: 'Wait' }, hulp: ['Click: read', 'Drag: give'], hulptoets: ['1 to 7: read', 'Arrows: lamp', 'Enter: pick up'], dicht: 'E: close',
   // TILDA, altijd als laatste en één keer. Vóór de zak. '...' is een stilte zonder tekst, minstens 2 tellen

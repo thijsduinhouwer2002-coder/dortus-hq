@@ -20,7 +20,8 @@ D.VERDACHT_EN = {
   kaars2: 'Who lit the candle in the cave?', // vanaf dag 2 korter, anders blijft er geen plek voor je eigen notities
   boek: 'Who wouldn\'t mind if I had to leave?',
   // HET STEENTJE bij je bed, op dag 2 en 3
-  gisteren: n => `Yesterday I thought it was ${n}.`, ik: 'me',
+  gisteren: n => `Yesterday I thought it was ${n}.`, gisterkaars: n => `Yesterday I thought ${n} lit the candle.`, // op dag 1 ging de vraag over de kaars
+  ik: 'me',
 
   // DAG 2
   deken: [['gloop', 'I\'ll take it with me.'], ['gloop', 'It was gone all night. Whoever brought it back knows where it was.']],
