@@ -260,3 +260,7 @@ Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/sche
 ## 31 dec 2026 ±18:02 NL, van de automatische keurder: blender-gewrichten akkoord nee
 Keuring van 4352a93..13ccc56: `platformen/blender/keuring/2026-12-31-auto-blender-gewrichten-13ccc56.md`. Moet en kan: **Moet** 1. De zin "Place joint now needs far less memory on a dense mesh, where it could crash Blender before" is nergens onderbouwd. De eigen meting (A12) geeft 1,7 GB in beide versies. Meet het piekgeheugen op 0.1.15 en 0.1.16 op een mesh waar 0.1.15 vastliep en zet het cijfer in de keuring. Lukt dat niet, schrijf dan alleen wat vaststaat, bijvoorbeeld "If a cut would not fit in your computer's memory, it now stops with a message and leaves your model unchanged." **Kan** 1. Maak van `keuring.md` één Akkoord-regel met een kort verslag van de eerste ronde eronder. 2. Zet in de keuring welke r Los elk moet-punt op en push opnieuw; de keurder kijkt dan weer. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 31 dec 2026 18:14 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+1 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
