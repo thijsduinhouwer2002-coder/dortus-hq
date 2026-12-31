@@ -14,7 +14,7 @@
 [sj-e2e] OK   operator split_joints.assemble_clip bestaat 
 [sj-e2e] waterdicht Suzanne: {'FINISHED'} -> Suzanne_watertight 2044 vlakken
 [sj-e2e] suzanne: plan {'FINISHED'} 6 stukken, n=[2, 2, 2]
-[sj-e2e] suzanne: split {'FINISHED'} in 0.4 s, solver MANIFOLD
+[sj-e2e] suzanne: split {'FINISHED'} in 0.27 s, solver MANIFOLD
 [sj-e2e] OK   suzanne: meer dan 1 stuk 4 stukken
 [sj-e2e] OK   suzanne stuk 1: past op het bed [79.6, 60.8, 61.5]
 [sj-e2e] OK   suzanne stuk 1: waterdicht slechte randen 0, volume 153854 mm3, per stap [0, 0, 0, 0, 0]
@@ -173,7 +173,7 @@
 [sj-e2e] OK   verschuif stuk 5: past en waterdicht 
 [sj-e2e] OK   verschuif stuk 6: past en waterdicht 
 [sj-e2e] haak: plan {'FINISHED'} 6 stukken, n=[3, 1, 3]
-[sj-e2e] haak: split {'FINISHED'} in 0.29 s, solver MANIFOLD
+[sj-e2e] haak: split {'FINISHED'} in 0.18 s, solver MANIFOLD
 [sj-e2e] OK   haak: meer dan 1 stuk 6 stukken
 [sj-e2e] OK   haak stuk 1: past op het bed [114.3, 114.3, 133.3]
 [sj-e2e] OK   haak stuk 1: waterdicht slechte randen 0, volume 1741063 mm3, per stap [0, 0, 0, 0, 0]
@@ -372,7 +372,7 @@
 [sj-e2e] OK   haak kleur: mesh en status blijven gelijk 
 [sj-e2e] waterdicht GlassAlpha: {'FINISHED'} -> GlassAlpha_watertight 3200 vlakken
 [sj-e2e] vaas: plan {'FINISHED'} 16 stukken, n=[2, 2, 4]
-[sj-e2e] vaas: split {'FINISHED'} in 3.38 s, solver MANIFOLD
+[sj-e2e] vaas: split {'FINISHED'} in 2.05 s, solver MANIFOLD
 [sj-e2e] OK   vaas: meer dan 1 stuk 16 stukken
 [sj-e2e] vaas: meldingen: 'Cut 8-10: thin wall: 2 pins in inner bosses\nCut 12-14: thin wall: 2 pins in inner bosses\nCut 11-13: thin wall: 2 pins in inner bosses\nCut 15-16: thin wall: 2 pins in inner bosses\nCut 8-11: thin wall: 2 pins in inner bosses\nCut 12-15: thin wall: 2 pins in inner bosses\nCut 10-13: thin wall: 2 pins in inner bosses\nCut 14-16: thin wall: 2 pins in inner bosses\nCut 5-9: no safe spot for a pin: a hole here would break out of the model or hit another pin. Glue this joint\nCut 4-8: thin wall: 2 pins in inner bosses\nCut 7-11: thin wall: 2 pins in inner bosses\nCut 6-10: thin wall: 2 pins in inner bosses\nCut 9-13: thin wall: 2 pins in inner bosses\nCut 8-12: thin wall: 2 pins in inner bosses\nCut 11-15: thin wall: 2 pins in inner bosses\nCut 10-14: thin wall: 2 pins in inner bosses\nCut 13-16: thin wall: 2 pins in inner bosses'
 [sj-e2e] OK   vaas stuk 1: past op het bed [159.3, 159.3, 150.0]
@@ -391,37 +391,37 @@
 [sj-e2e] OK   vaas stuk 5: waterdicht slechte randen 0, volume 587194 mm3, per stap [0, 0, 0, 0, 0]
 [sj-e2e] OK   vaas stuk 5: status groen groen, wand 1.267
 [sj-e2e] OK   vaas stuk 6: past op het bed [126.6, 155.1, 161.2]
-[sj-e2e] OK   vaas stuk 6: waterdicht slechte randen 0, volume 249312 mm3, per stap [0, 0, 0, 0, 0]
+[sj-e2e] OK   vaas stuk 6: waterdicht slechte randen 0, volume 249247 mm3, per stap [0, 0, 0, 0, 0]
 [sj-e2e] OK   vaas stuk 6: status groen groen, wand 1.308
 [sj-e2e] OK   vaas stuk 7: past op het bed [155.1, 126.6, 161.2]
 [sj-e2e] OK   vaas stuk 7: waterdicht slechte randen 0, volume 249324 mm3, per stap [0, 0, 0, 0, 0]
 [sj-e2e] OK   vaas stuk 7: status groen groen, wand 1.26
 [sj-e2e] OK   vaas stuk 8: past op het bed [163.7, 163.7, 112.7]
-[sj-e2e] OK   vaas stuk 8: waterdicht slechte randen 0, volume 177806 mm3, per stap [0, 0, 0, 0, 0]
+[sj-e2e] OK   vaas stuk 8: waterdicht slechte randen 0, volume 177755 mm3, per stap [0, 0, 0, 0, 0]
 [sj-e2e] OK   vaas stuk 8: status groen groen, wand 1.6
 [sj-e2e] OK   vaas stuk 9: past op het bed [125.1, 125.1, 161.2]
-[sj-e2e] OK   vaas stuk 9: waterdicht slechte randen 0, volume 194285 mm3, per stap [0, 0, 0, 0, 0]
+[sj-e2e] OK   vaas stuk 9: waterdicht slechte randen 0, volume 194250 mm3, per stap [0, 0, 0, 0, 0]
 [sj-e2e] OK   vaas stuk 9: status groen groen, wand 1.218
 [sj-e2e] OK   vaas stuk 10: past op het bed [133.6, 162.2, 112.7]
-[sj-e2e] OK   vaas stuk 10: waterdicht slechte randen 0, volume 156608 mm3, per stap [0, 0, 0, 0, 0]
+[sj-e2e] OK   vaas stuk 10: waterdicht slechte randen 0, volume 156582 mm3, per stap [0, 0, 0, 0, 0]
 [sj-e2e] OK   vaas stuk 10: status groen groen, wand 1.6
 [sj-e2e] OK   vaas stuk 11: past op het bed [162.2, 133.6, 112.7]
-[sj-e2e] OK   vaas stuk 11: waterdicht slechte randen 0, volume 156654 mm3, per stap [0, 0, 0, 0, 0]
+[sj-e2e] OK   vaas stuk 11: waterdicht slechte randen 0, volume 156600 mm3, per stap [0, 0, 0, 0, 0]
 [sj-e2e] OK   vaas stuk 11: status groen groen, wand 1.6
 [sj-e2e] OK   vaas stuk 12: past op het bed [174.0, 174.0, 176.1]
-[sj-e2e] OK   vaas stuk 12: waterdicht slechte randen 0, volume 250353 mm3, per stap [0, 0, 0, 0, 0]
+[sj-e2e] OK   vaas stuk 12: waterdicht slechte randen 0, volume 250302 mm3, per stap [0, 0, 0, 0, 0]
 [sj-e2e] OK   vaas stuk 12: status groen groen, wand 1.6
 [sj-e2e] OK   vaas stuk 13: past op het bed [132.2, 132.2, 112.7]
-[sj-e2e] OK   vaas stuk 13: waterdicht slechte randen 0, volume 135459 mm3, per stap [0, 0, 0, 0, 0]
+[sj-e2e] OK   vaas stuk 13: waterdicht slechte randen 0, volume 135462 mm3, per stap [0, 0, 0, 0, 0]
 [sj-e2e] OK   vaas stuk 13: status groen groen, wand 1.6
 [sj-e2e] OK   vaas stuk 14: past op het bed [143.9, 172.5, 176.1]
-[sj-e2e] OK   vaas stuk 14: waterdicht slechte randen 0, volume 222043 mm3, per stap [0, 0, 0, 0, 0]
+[sj-e2e] OK   vaas stuk 14: waterdicht slechte randen 0, volume 222038 mm3, per stap [0, 0, 0, 0, 0]
 [sj-e2e] OK   vaas stuk 14: status groen groen, wand 1.6
 [sj-e2e] OK   vaas stuk 15: past op het bed [172.5, 143.9, 176.1]
-[sj-e2e] OK   vaas stuk 15: waterdicht slechte randen 0, volume 222037 mm3, per stap [0, 0, 0, 0, 0]
+[sj-e2e] OK   vaas stuk 15: waterdicht slechte randen 0, volume 221993 mm3, per stap [0, 0, 0, 0, 0]
 [sj-e2e] OK   vaas stuk 15: status groen groen, wand 1.6
 [sj-e2e] OK   vaas stuk 16: past op het bed [142.5, 142.5, 176.1]
-[sj-e2e] OK   vaas stuk 16: waterdicht slechte randen 0, volume 193727 mm3, per stap [0, 0, 0, 0, 0]
+[sj-e2e] OK   vaas stuk 16: waterdicht slechte randen 0, volume 193732 mm3, per stap [0, 0, 0, 0, 0]
 [sj-e2e] OK   vaas stuk 16: status groen groen, wand 1.6
 [sj-e2e] OK   vaas: aantal pennen gelijk aan de gatenparen 60 pennen, 60 paren
 [sj-e2e] OK   vaas: er zijn pennen 
@@ -444,7 +444,7 @@
 [sj-e2e] OK   vaas stuk 2: speling gat 0.203 mm gat r 2.703, pen r 2.500, diepte 6.30
 [sj-e2e] OK   vaas stuk 2: speling gat 0.203 mm gat r 2.703, pen r 2.500, diepte 6.30
 [sj-e2e] OK   vaas stuk 2: speling gat 0.202 mm gat r 2.702, pen r 2.500, diepte 6.30
-[sj-e2e] OK   vaas stuk 2: D-gat vlakke kant op 1.95 mm gemeten 1.9499988555908203
+[sj-e2e] OK   vaas stuk 2: D-gat vlakke kant op 1.95 mm gemeten 1.9499987363815308
 [sj-e2e] OK   vaas stuk 3: speling gat 0.203 mm gat r 2.703, pen r 2.500, diepte 6.30
 [sj-e2e] OK   vaas stuk 3: speling gat 0.203 mm gat r 2.703, pen r 2.500, diepte 6.30
 [sj-e2e] OK   vaas stuk 3: speling gat 0.203 mm gat r 2.703, pen r 2.500, diepte 6.30
@@ -577,7 +577,7 @@
 [sj-e2e] OK   vaas: pen 5 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
 [sj-e2e] OK   vaas: gat (63.671, 15.012, 80.52) in twee stukken 2
 [sj-e2e] OK   vaas: pen 5 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
-[sj-e2e] OK   vaas: gat (24.865, 1.495, 150.014) in twee stukken 2
+[sj-e2e] OK   vaas: gat (24.865, 0.16, 150.014) in twee stukken 2
 [sj-e2e] OK   vaas: pen 5 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
 [sj-e2e] OK   vaas: gat (15.012, 133.901, 7.526) in twee stukken 2
 [sj-e2e] OK   vaas: pen 5 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
@@ -605,9 +605,9 @@
 [sj-e2e] OK   vaas: pen 5 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
 [sj-e2e] OK   vaas: gat (26.345, 15.012, 159.146) in twee stukken 2
 [sj-e2e] OK   vaas: pen 5 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
-[sj-e2e] OK   vaas: gat (134.357, -0.841, 311.173) in twee stukken 2
+[sj-e2e] OK   vaas: gat (134.031, 10.902, 311.173) in twee stukken 2
 [sj-e2e] OK   vaas: pen 3 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
-[sj-e2e] OK   vaas: gat (30.285, -130.623, 311.173) in twee stukken 2
+[sj-e2e] OK   vaas: gat (30.9, -131.131, 311.173) in twee stukken 2
 [sj-e2e] OK   vaas: pen 3 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
 [sj-e2e] OK   vaas: gat (15.012, 92.181, 188.155) in twee stukken 2
 [sj-e2e] OK   vaas: pen 5 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
@@ -625,17 +625,17 @@
 [sj-e2e] OK   vaas: pen 3 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
 [sj-e2e] OK   vaas: gat (-138.221, 15.012, 392.594) in twee stukken 2
 [sj-e2e] OK   vaas: pen 3 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
-[sj-e2e] OK   vaas: gat (-141.688, -1.69, 423.876) in twee stukken 2
+[sj-e2e] OK   vaas: gat (-141.302, 10.48, 423.876) in twee stukken 2
 [sj-e2e] OK   vaas: pen 3 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
-[sj-e2e] OK   vaas: gat (-1.828, -141.675, 423.876) in twee stukken 2
+[sj-e2e] OK   vaas: gat (-0.858, -142.257, 423.876) in twee stukken 2
 [sj-e2e] OK   vaas: pen 3 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
-[sj-e2e] OK   vaas: gat (130.7, 30.034, 311.173) in twee stukken 2
+[sj-e2e] OK   vaas: gat (133.203, 19.326, 311.173) in twee stukken 2
 [sj-e2e] OK   vaas: pen 3 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
 [sj-e2e] OK   vaas: gat (31.39, 130.288, 311.173) in twee stukken 2
 [sj-e2e] OK   vaas: pen 3 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
 [sj-e2e] OK   vaas: gat (140.619, 15.012, 419.846) in twee stukken 2
 [sj-e2e] OK   vaas: pen 3 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
-[sj-e2e] OK   vaas: gat (133.989, 15.012, 315.131) in twee stukken 2
+[sj-e2e] OK   vaas: gat (134.801, 15.012, 335.598) in twee stukken 2
 [sj-e2e] OK   vaas: pen 3 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
 [sj-e2e] OK   vaas: gat (30.821, -138.171, 423.876) in twee stukken 2
 [sj-e2e] OK   vaas: pen 3 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
@@ -645,17 +645,17 @@
 [sj-e2e] OK   vaas: pen 3 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
 [sj-e2e] OK   vaas: gat (15.012, 133.989, 315.131) in twee stukken 2
 [sj-e2e] OK   vaas: pen 3 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
-[sj-e2e] OK   vaas: gat (-138.171, 30.821, 423.876) in twee stukken 2
+[sj-e2e] OK   vaas: gat (-140.398, 19.623, 423.876) in twee stukken 2
 [sj-e2e] OK   vaas: pen 3 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
-[sj-e2e] OK   vaas: gat (-1.712, 141.687, 423.876) in twee stukken 2
+[sj-e2e] OK   vaas: gat (-0.752, 142.268, 423.876) in twee stukken 2
 [sj-e2e] OK   vaas: pen 3 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
 [sj-e2e] OK   vaas: gat (15.012, -151.662, 595.998) in twee stukken 2
 [sj-e2e] OK   vaas: pen 3 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
-[sj-e2e] OK   vaas: gat (15.012, -142.408, 449.483) in twee stukken 2
+[sj-e2e] OK   vaas: gat (15.012, -141.151, 427.781) in twee stukken 2
 [sj-e2e] OK   vaas: pen 3 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
 [sj-e2e] OK   vaas: gat (-151.662, 15.012, 595.998) in twee stukken 2
 [sj-e2e] OK   vaas: pen 3 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
-[sj-e2e] OK   vaas: gat (-141.151, 15.012, 427.781) in twee stukken 2
+[sj-e2e] OK   vaas: gat (-142.475, 15.012, 450.632) in twee stukken 2
 [sj-e2e] OK   vaas: pen 3 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
 [sj-e2e] OK   vaas: gat (138.246, 30.568, 423.876) in twee stukken 2
 [sj-e2e] OK   vaas: pen 3 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
@@ -667,7 +667,7 @@
 [sj-e2e] OK   vaas: pen 3 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
 [sj-e2e] OK   vaas: gat (15.012, 151.662, 595.998) in twee stukken 2
 [sj-e2e] OK   vaas: pen 3 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
-[sj-e2e] OK   vaas: gat (15.012, 141.147, 427.766) in twee stukken 2
+[sj-e2e] OK   vaas: gat (15.012, 142.408, 449.487) in twee stukken 2
 [sj-e2e] OK   vaas: pen 3 mm past helemaal in de twee gaten pen 11.999999046325684, gaten samen 12.60
 [sj-e2e] OK   vaas: aantal D-pennen gelijk aan de D-gatenparen 2 D-pennen, 2 paren
 [sj-e2e] OK   vaas: D-pen vlakke kant op 0,35 x d r 2.500, vlak 1.750
@@ -821,18 +821,18 @@
 [sj-e2e] OK   vaas stuk 3: een heel deel, geen losse brokken [891582]
 [sj-e2e] OK   vaas stuk 4: een heel deel, geen losse brokken [315038]
 [sj-e2e] OK   vaas stuk 5: een heel deel, geen losse brokken [587194]
-[sj-e2e] OK   vaas stuk 6: een heel deel, geen losse brokken [249311]
+[sj-e2e] OK   vaas stuk 6: een heel deel, geen losse brokken [249247]
 [sj-e2e] OK   vaas stuk 7: een heel deel, geen losse brokken [249324]
-[sj-e2e] OK   vaas stuk 8: een heel deel, geen losse brokken [177806]
-[sj-e2e] OK   vaas stuk 9: een heel deel, geen losse brokken [194285]
-[sj-e2e] OK   vaas stuk 10: een heel deel, geen losse brokken [156609]
-[sj-e2e] OK   vaas stuk 11: een heel deel, geen losse brokken [156654]
-[sj-e2e] OK   vaas stuk 12: een heel deel, geen losse brokken [250353]
-[sj-e2e] OK   vaas stuk 13: een heel deel, geen losse brokken [135459]
-[sj-e2e] OK   vaas stuk 14: een heel deel, geen losse brokken [222043]
-[sj-e2e] OK   vaas stuk 15: een heel deel, geen losse brokken [222036]
-[sj-e2e] OK   vaas stuk 16: een heel deel, geen losse brokken [193728]
-[sj-e2e] OK   vaas: de stukken samen zijn het hele model 0.9997
+[sj-e2e] OK   vaas stuk 8: een heel deel, geen losse brokken [177755]
+[sj-e2e] OK   vaas stuk 9: een heel deel, geen losse brokken [194250]
+[sj-e2e] OK   vaas stuk 10: een heel deel, geen losse brokken [156582]
+[sj-e2e] OK   vaas stuk 11: een heel deel, geen losse brokken [156601]
+[sj-e2e] OK   vaas stuk 12: een heel deel, geen losse brokken [250302]
+[sj-e2e] OK   vaas stuk 13: een heel deel, geen losse brokken [135462]
+[sj-e2e] OK   vaas stuk 14: een heel deel, geen losse brokken [222038]
+[sj-e2e] OK   vaas stuk 15: een heel deel, geen losse brokken [221992]
+[sj-e2e] OK   vaas stuk 16: een heel deel, geen losse brokken [193732]
+[sj-e2e] OK   vaas: de stukken samen zijn het hele model 0.9996
 [sj-e2e] OK   vaas: plat export 
 [sj-e2e] OK   vaas: plat stuk 1 laagste punt op z = 0, past op het bed z 0.000, 150.0 x 159.3 x 159.3, rang 0
 [sj-e2e] OK   vaas: plat stuk 1 zelfde volume als het stuk 1331151 / 1331151 mm3
@@ -855,7 +855,7 @@
 [sj-e2e] OK   vaas: plat stuk 5 ligt op een snijvlak rang 0, onder 9833 mm2
 [sj-e2e] OK   vaas: plat stuk 5 grootste snijvlak ligt onder onder 9833 mm2, grootste 9833 mm2
 [sj-e2e] OK   vaas: plat stuk 6 laagste punt op z = 0, past op het bed z 0.000, 161.2 x 155.1 x 126.6, rang 0
-[sj-e2e] OK   vaas: plat stuk 6 zelfde volume als het stuk 249312 / 249312 mm3
+[sj-e2e] OK   vaas: plat stuk 6 zelfde volume als het stuk 249247 / 249247 mm3
 [sj-e2e] OK   vaas: plat stuk 6 ligt op een snijvlak rang 0, onder 2130 mm2
 [sj-e2e] OK   vaas: plat stuk 6 grootste snijvlak ligt onder onder 2130 mm2, grootste 2130 mm2
 [sj-e2e] OK   vaas: plat stuk 7 laagste punt op z = 0, past op het bed z 0.000, 155.1 x 161.2 x 126.6, rang 0
@@ -863,32 +863,32 @@
 [sj-e2e] OK   vaas: plat stuk 7 ligt op een snijvlak rang 0, onder 2135 mm2
 [sj-e2e] OK   vaas: plat stuk 7 grootste snijvlak ligt onder onder 2135 mm2, grootste 2135 mm2
 [sj-e2e] OK   vaas: plat stuk 8 laagste punt op z = 0, past op het bed z 0.000, 163.7 x 163.7 x 112.7, rang -1
-[sj-e2e] OK   vaas: plat stuk 8 zelfde volume als het stuk 177806 / 177806 mm3
+[sj-e2e] OK   vaas: plat stuk 8 zelfde volume als het stuk 177755 / 177755 mm3
 [sj-e2e] OK   vaas: plat stuk 8 geen snijvlak past: eigen stand, niet gedraaid 163.7 x 163.7 x 112.7 / 163.7 x 163.7 x 112.7
 [sj-e2e] OK   vaas: plat stuk 9 laagste punt op z = 0, past op het bed z 0.000, 161.2 x 125.1 x 125.1, rang 0
-[sj-e2e] OK   vaas: plat stuk 9 zelfde volume als het stuk 194285 / 194285 mm3
+[sj-e2e] OK   vaas: plat stuk 9 zelfde volume als het stuk 194250 / 194250 mm3
 [sj-e2e] OK   vaas: plat stuk 9 ligt op een snijvlak rang 0, onder 1771 mm2
 [sj-e2e] OK   vaas: plat stuk 9 grootste snijvlak ligt onder onder 1771 mm2, grootste 1771 mm2
 [sj-e2e] OK   vaas: plat stuk 10 laagste punt op z = 0, past op het bed z 0.000, 133.6 x 162.2 x 112.7, rang -1
-[sj-e2e] OK   vaas: plat stuk 10 zelfde volume als het stuk 156608 / 156608 mm3
+[sj-e2e] OK   vaas: plat stuk 10 zelfde volume als het stuk 156582 / 156582 mm3
 [sj-e2e] OK   vaas: plat stuk 10 geen snijvlak past: eigen stand, niet gedraaid 133.6 x 162.2 x 112.7 / 133.6 x 162.2 x 112.7
 [sj-e2e] OK   vaas: plat stuk 11 laagste punt op z = 0, past op het bed z 0.000, 162.2 x 133.6 x 112.7, rang -1
-[sj-e2e] OK   vaas: plat stuk 11 zelfde volume als het stuk 156654 / 156654 mm3
+[sj-e2e] OK   vaas: plat stuk 11 zelfde volume als het stuk 156600 / 156600 mm3
 [sj-e2e] OK   vaas: plat stuk 11 geen snijvlak past: eigen stand, niet gedraaid 162.2 x 133.6 x 112.7 / 162.2 x 133.6 x 112.7
 [sj-e2e] OK   vaas: plat stuk 12 laagste punt op z = 0, past op het bed z 0.000, 174.0 x 174.0 x 176.1, rang -1
-[sj-e2e] OK   vaas: plat stuk 12 zelfde volume als het stuk 250353 / 250353 mm3
+[sj-e2e] OK   vaas: plat stuk 12 zelfde volume als het stuk 250302 / 250302 mm3
 [sj-e2e] OK   vaas: plat stuk 12 geen snijvlak past: eigen stand, niet gedraaid 174.0 x 174.0 x 176.1 / 174.0 x 174.0 x 176.1
 [sj-e2e] OK   vaas: plat stuk 13 laagste punt op z = 0, past op het bed z 0.000, 132.2 x 132.2 x 112.7, rang -1
-[sj-e2e] OK   vaas: plat stuk 13 zelfde volume als het stuk 135459 / 135459 mm3
+[sj-e2e] OK   vaas: plat stuk 13 zelfde volume als het stuk 135462 / 135462 mm3
 [sj-e2e] OK   vaas: plat stuk 13 geen snijvlak past: eigen stand, niet gedraaid 132.2 x 132.2 x 112.7 / 132.2 x 132.2 x 112.7
 [sj-e2e] OK   vaas: plat stuk 14 laagste punt op z = 0, past op het bed z 0.000, 143.9 x 172.5 x 176.1, rang -1
-[sj-e2e] OK   vaas: plat stuk 14 zelfde volume als het stuk 222043 / 222043 mm3
+[sj-e2e] OK   vaas: plat stuk 14 zelfde volume als het stuk 222038 / 222038 mm3
 [sj-e2e] OK   vaas: plat stuk 14 geen snijvlak past: eigen stand, niet gedraaid 143.9 x 172.5 x 176.1 / 143.9 x 172.5 x 176.1
 [sj-e2e] OK   vaas: plat stuk 15 laagste punt op z = 0, past op het bed z 0.000, 172.5 x 143.9 x 176.1, rang -1
-[sj-e2e] OK   vaas: plat stuk 15 zelfde volume als het stuk 222037 / 222037 mm3
+[sj-e2e] OK   vaas: plat stuk 15 zelfde volume als het stuk 221993 / 221993 mm3
 [sj-e2e] OK   vaas: plat stuk 15 geen snijvlak past: eigen stand, niet gedraaid 172.5 x 143.9 x 176.1 / 172.5 x 143.9 x 176.1
 [sj-e2e] OK   vaas: plat stuk 16 laagste punt op z = 0, past op het bed z 0.000, 142.5 x 142.5 x 176.1, rang -1
-[sj-e2e] OK   vaas: plat stuk 16 zelfde volume als het stuk 193727 / 193727 mm3
+[sj-e2e] OK   vaas: plat stuk 16 zelfde volume als het stuk 193732 / 193732 mm3
 [sj-e2e] OK   vaas: plat stuk 16 geen snijvlak past: eigen stand, niet gedraaid 142.5 x 142.5 x 176.1 / 142.5 x 142.5 x 176.1
 [sj-e2e] OK   vaas: plat minstens de helft van de stukken ligt op een snijvlak 8 van 16
 [sj-e2e] OK   vaas: plat pennenplaat ongewijzigd 3 platen
@@ -899,17 +899,17 @@
 [sj-e2e] OK   vaas: STL piece_03.stl maat gelijk 2324 driehoeken, [157.81, 129.27, 149.99]
 [sj-e2e] OK   vaas: STL piece_04.stl maat gelijk 3010 driehoeken, [156.58, 156.58, 161.16]
 [sj-e2e] OK   vaas: STL piece_05.stl maat gelijk 2192 driehoeken, [127.79, 127.79, 149.98]
-[sj-e2e] OK   vaas: STL piece_06.stl maat gelijk 2828 driehoeken, [126.56, 155.1, 161.16]
+[sj-e2e] OK   vaas: STL piece_06.stl maat gelijk 2678 driehoeken, [126.56, 155.1, 161.16]
 [sj-e2e] OK   vaas: STL piece_07.stl maat gelijk 2630 driehoeken, [155.1, 126.56, 161.16]
-[sj-e2e] OK   vaas: STL piece_08.stl maat gelijk 3314 driehoeken, [163.66, 163.66, 112.7]
-[sj-e2e] OK   vaas: STL piece_09.stl maat gelijk 2542 driehoeken, [125.08, 125.08, 161.16]
-[sj-e2e] OK   vaas: STL piece_10.stl maat gelijk 3450 driehoeken, [133.64, 162.18, 112.7]
-[sj-e2e] OK   vaas: STL piece_11.stl maat gelijk 3394 driehoeken, [162.18, 133.64, 112.7]
-[sj-e2e] OK   vaas: STL piece_12.stl maat gelijk 2636 driehoeken, [173.97, 173.97, 176.12]
-[sj-e2e] OK   vaas: STL piece_13.stl maat gelijk 3478 driehoeken, [132.16, 132.16, 112.7]
-[sj-e2e] OK   vaas: STL piece_14.stl maat gelijk 2644 driehoeken, [143.94, 172.49, 176.12]
-[sj-e2e] OK   vaas: STL piece_15.stl maat gelijk 2652 driehoeken, [172.49, 143.94, 176.12]
-[sj-e2e] OK   vaas: STL piece_16.stl maat gelijk 2642 driehoeken, [142.47, 142.47, 176.12]
+[sj-e2e] OK   vaas: STL piece_08.stl maat gelijk 3172 driehoeken, [163.66, 163.66, 112.7]
+[sj-e2e] OK   vaas: STL piece_09.stl maat gelijk 2462 driehoeken, [125.08, 125.08, 161.16]
+[sj-e2e] OK   vaas: STL piece_10.stl maat gelijk 3376 driehoeken, [133.64, 162.18, 112.7]
+[sj-e2e] OK   vaas: STL piece_11.stl maat gelijk 3250 driehoeken, [162.18, 133.64, 112.7]
+[sj-e2e] OK   vaas: STL piece_12.stl maat gelijk 2486 driehoeken, [173.97, 173.97, 176.12]
+[sj-e2e] OK   vaas: STL piece_13.stl maat gelijk 3480 driehoeken, [132.16, 132.16, 112.7]
+[sj-e2e] OK   vaas: STL piece_14.stl maat gelijk 2648 driehoeken, [143.94, 172.49, 176.12]
+[sj-e2e] OK   vaas: STL piece_15.stl maat gelijk 2510 driehoeken, [172.49, 143.94, 176.12]
+[sj-e2e] OK   vaas: STL piece_16.stl maat gelijk 2640 driehoeken, [142.47, 142.47, 176.12]
 [sj-e2e] OK   vaas: STL pins_3mm_x32.stl maat gelijk 8064 driehoeken, [38.0, 38.0, 12.0]
 [sj-e2e] OK   vaas: STL dpins_5mm_x2.stl maat gelijk 392 driehoeken, [13.25, 5.0, 12.0]
 [sj-e2e] OK   vaas: STL pins_5mm_x26.stl maat gelijk 6552 driehoeken, [50.0, 41.0, 12.0]
@@ -920,17 +920,17 @@
 [sj-e2e] OK   vaas: 3MF piece_03.3mf in mm, maat gelijk 2324 driehoeken, [157.81, 129.27, 149.99]
 [sj-e2e] OK   vaas: 3MF piece_04.3mf in mm, maat gelijk 3010 driehoeken, [156.58, 156.58, 161.16]
 [sj-e2e] OK   vaas: 3MF piece_05.3mf in mm, maat gelijk 2192 driehoeken, [127.79, 127.79, 149.98]
-[sj-e2e] OK   vaas: 3MF piece_06.3mf in mm, maat gelijk 2828 driehoeken, [126.56, 155.1, 161.16]
+[sj-e2e] OK   vaas: 3MF piece_06.3mf in mm, maat gelijk 2678 driehoeken, [126.56, 155.1, 161.16]
 [sj-e2e] OK   vaas: 3MF piece_07.3mf in mm, maat gelijk 2630 driehoeken, [155.1, 126.56, 161.16]
-[sj-e2e] OK   vaas: 3MF piece_08.3mf in mm, maat gelijk 3314 driehoeken, [163.66, 163.66, 112.7]
-[sj-e2e] OK   vaas: 3MF piece_09.3mf in mm, maat gelijk 2542 driehoeken, [125.08, 125.08, 161.16]
-[sj-e2e] OK   vaas: 3MF piece_10.3mf in mm, maat gelijk 3450 driehoeken, [133.64, 162.18, 112.7]
-[sj-e2e] OK   vaas: 3MF piece_11.3mf in mm, maat gelijk 3394 driehoeken, [162.18, 133.64, 112.7]
-[sj-e2e] OK   vaas: 3MF piece_12.3mf in mm, maat gelijk 2636 driehoeken, [173.97, 173.97, 176.12]
-[sj-e2e] OK   vaas: 3MF piece_13.3mf in mm, maat gelijk 3478 driehoeken, [132.16, 132.16, 112.7]
-[sj-e2e] OK   vaas: 3MF piece_14.3mf in mm, maat gelijk 2644 driehoeken, [143.94, 172.49, 176.12]
-[sj-e2e] OK   vaas: 3MF piece_15.3mf in mm, maat gelijk 2652 driehoeken, [172.49, 143.94, 176.12]
-[sj-e2e] OK   vaas: 3MF piece_16.3mf in mm, maat gelijk 2642 driehoeken, [142.47, 142.47, 176.12]
+[sj-e2e] OK   vaas: 3MF piece_08.3mf in mm, maat gelijk 3172 driehoeken, [163.66, 163.66, 112.7]
+[sj-e2e] OK   vaas: 3MF piece_09.3mf in mm, maat gelijk 2462 driehoeken, [125.08, 125.08, 161.16]
+[sj-e2e] OK   vaas: 3MF piece_10.3mf in mm, maat gelijk 3376 driehoeken, [133.64, 162.18, 112.7]
+[sj-e2e] OK   vaas: 3MF piece_11.3mf in mm, maat gelijk 3250 driehoeken, [162.18, 133.64, 112.7]
+[sj-e2e] OK   vaas: 3MF piece_12.3mf in mm, maat gelijk 2486 driehoeken, [173.97, 173.97, 176.12]
+[sj-e2e] OK   vaas: 3MF piece_13.3mf in mm, maat gelijk 3480 driehoeken, [132.16, 132.16, 112.7]
+[sj-e2e] OK   vaas: 3MF piece_14.3mf in mm, maat gelijk 2648 driehoeken, [143.94, 172.49, 176.12]
+[sj-e2e] OK   vaas: 3MF piece_15.3mf in mm, maat gelijk 2510 driehoeken, [172.49, 143.94, 176.12]
+[sj-e2e] OK   vaas: 3MF piece_16.3mf in mm, maat gelijk 2640 driehoeken, [142.47, 142.47, 176.12]
 [sj-e2e] OK   vaas: 3MF pins_3mm_x32.3mf in mm, maat gelijk 8064 driehoeken, [38.0, 38.0, 12.0]
 [sj-e2e] OK   vaas: 3MF dpins_5mm_x2.3mf in mm, maat gelijk 392 driehoeken, [13.25, 5.0, 12.0]
 [sj-e2e] OK   vaas: 3MF pins_5mm_x26.3mf in mm, maat gelijk 6552 driehoeken, [50.0, 41.0, 12.0]
@@ -946,7 +946,7 @@
 [sj-e2e] OK   vaas kleur: mesh en status blijven gelijk 
 [sj-e2e] waterdicht Skull: {'FINISHED'} -> Skull_watertight 79582 vlakken
 [sj-e2e] schedel: plan {'FINISHED'} 8 stukken, n=[2, 2, 2]
-[sj-e2e] schedel: split {'FINISHED'} in 3.43 s, solver MANIFOLD
+[sj-e2e] schedel: split {'FINISHED'} in 2.4 s, solver MANIFOLD
 [sj-e2e] OK   schedel: meer dan 1 stuk 6 stukken
 [sj-e2e] OK   schedel stuk 1: past op het bed [36.1, 91.6, 170.2]
 [sj-e2e] OK   schedel stuk 1: waterdicht slechte randen 0, volume 112683 mm3, per stap [0, 0, 0, 0, 0]
@@ -1219,7 +1219,7 @@
 [sj-e2e] OK   buis met blokjes stuk 2: past, waterdicht, buitenkant r max 30 r max 30.000
 [sj-e2e] OK   doos: 8 hoekpunten, geen voxel 
 [sj-e2e] doos: plan {'FINISHED'} 3 stukken, n=[3, 1, 1]
-[sj-e2e] doos: split {'FINISHED'} in 0.11 s, solver MANIFOLD
+[sj-e2e] doos: split {'FINISHED'} in 0.07 s, solver MANIFOLD
 [sj-e2e] OK   doos: meer dan 1 stuk 3 stukken
 [sj-e2e] OK   doos stuk 1: past op het bed [166.7, 150.0, 120.0]
 [sj-e2e] OK   doos stuk 1: waterdicht slechte randen 0, volume 2999634 mm3, per stap [0, 0, 0, 0, 0]
@@ -1337,7 +1337,7 @@
 [sj-e2e] melding: 'Error: These cuts make 301 cells (limit 200). Remove cuts or plan again\n'
 [sj-e2e] OK   meter fout: Split weigert 301 cellen {'CANCELLED'} cellen:301
 [sj-e2e] meter-omgezet: plan {'FINISHED'} 3 stukken, n=[3, 1, 1]
-[sj-e2e] meter-omgezet: split {'FINISHED'} in 0.11 s, solver MANIFOLD
+[sj-e2e] meter-omgezet: split {'FINISHED'} in 0.07 s, solver MANIFOLD
 [sj-e2e] OK   meter-omgezet: meer dan 1 stuk 3 stukken
 [sj-e2e] OK   meter-omgezet stuk 1: past op het bed [166.7, 150.0, 120.0]
 [sj-e2e] OK   meter-omgezet stuk 1: waterdicht slechte randen 0, volume 2999634 mm3, per stap [0, 0, 0, 0, 0]
@@ -1441,7 +1441,7 @@
 [sj-e2e] OK   meter fout: na omzetten 3 stukken 3
 [sj-e2e] waterdicht Suzanne: {'FINISHED'} -> Suzanne_watertight 2044 vlakken
 [sj-e2e] mm-suzanne: plan {'FINISHED'} 6 stukken, n=[2, 2, 2]
-[sj-e2e] mm-suzanne: split {'FINISHED'} in 0.4 s, solver MANIFOLD
+[sj-e2e] mm-suzanne: split {'FINISHED'} in 0.26 s, solver MANIFOLD
 [sj-e2e] OK   mm-suzanne: meer dan 1 stuk 4 stukken
 [sj-e2e] OK   mm-suzanne stuk 1: past op het bed [79.6, 60.8, 61.5]
 [sj-e2e] OK   mm-suzanne stuk 1: waterdicht slechte randen 0, volume 153854 mm3, per stap [0, 0, 0, 0, 0]
@@ -1592,7 +1592,7 @@
 [sj-e2e] OK   mm-suzanne kleur: mesh en status blijven gelijk 
 [sj-e2e] waterdicht Suzanne: {'FINISHED'} -> Suzanne_watertight 2044 vlakken
 [sj-e2e] meter-suzanne: plan {'FINISHED'} 6 stukken, n=[2, 2, 2]
-[sj-e2e] meter-suzanne: split {'FINISHED'} in 0.41 s, solver MANIFOLD
+[sj-e2e] meter-suzanne: split {'FINISHED'} in 0.31 s, solver MANIFOLD
 [sj-e2e] OK   meter-suzanne: meer dan 1 stuk 4 stukken
 [sj-e2e] OK   meter-suzanne stuk 1: past op het bed [79.6, 60.8, 61.5]
 [sj-e2e] OK   meter-suzanne stuk 1: waterdicht slechte randen 0, volume 0 mm3, per stap [0, 0, 0, 0, 0]
@@ -1742,7 +1742,7 @@
 [sj-e2e] OK   meter-suzanne kleur: terug naar Per piece geeft dezelfde kleuren 
 [sj-e2e] OK   meter-suzanne kleur: mesh en status blijven gelijk 
 [sj-e2e] OK   meter echt: evenveel stukken als in de mm-scene 4 / 4
-[sj-e2e] OK   schaal: basis zonder schaal heeft stukken en pennen ({'FINISHED'}, 4, 2856823.8309972663, 1)
+[sj-e2e] OK   schaal: basis zonder schaal heeft stukken en pennen ({'FINISHED'}, 4, 2856823.830997266, 1)
 [sj-e2e] OK   schaal S 0.5: zelfde stukken, pennen en volume als zonder {'FINISHED'} 4 stukken, volume 2856824 tegen 2856824
 [sj-e2e] OK   schaal S Y 0.5: zelfde stukken, pennen en volume als zonder {'FINISHED'} 4 stukken, volume 2856824 tegen 2856824
 [sj-e2e] OK   schaal S X -1: zelfde stukken, pennen en volume als zonder {'FINISHED'} 4 stukken, volume 2856824 tegen 2856824
@@ -1750,6 +1750,16 @@
 [sj-e2e] OK   tekst: Split to fit grijs 
 [sj-e2e] OK   tekst: na Convert to mesh geen tekstregel meer 
 [sj-e2e] OK   tekst: na Convert to mesh komen er stukken {'FINISHED'} 3 stukken, (423, 140, 32) mm
+[sj-e2e] OK   kwijt met cape: stukken via de voxelkopie 2 'closed copy made (voxel)'
+[sj-e2e] kwijt met cape: 0.1978 ['Shape lost: about 20% of the surface', 'Often thin cloth, hair or wings', 'Look at every part before you print']
+[sj-e2e] OK   kwijt met cape: wel waarschuwing ['Shape lost: about 20% of the surface', 'Often thin cloth, hair or wings', 'Look at every part before you print']
+[sj-e2e] OK   kwijt met cape: kopie van de kopie, waarschuwing blijft {'FINISHED'} {'FINISHED'} blok_watertight_watertight blok_watertight_watertight
+[sj-e2e] OK   kwijt zonder cape: stukken via de voxelkopie 2 'closed copy made (voxel)'
+[sj-e2e] kwijt zonder cape: 0.0000 []
+[sj-e2e] OK   kwijt zonder cape: geen waarschuwing []
+[sj-e2e] OK   kwijt: dicht model erna, geen waarschuwing 
+[sj-e2e] OK   stof: snede op 59.995 geeft 1 deel {(0, 0, 0): [100.0, 100.0, 110.0]}
+[sj-e2e] OK   stof: snede op 55.0 geeft 2 deel {(0, 0, 0): [100.0, 100.0, 110.0], (0, 0, 1): [50.0, 50.0, 5.0]}
 [sj-e2e] OK   operator split_joints.passing_maak bestaat 
 [sj-e2e] OK   operator split_joints.passing_kies bestaat 
 [sj-e2e] OK   operator split_joints.passing_export bestaat 
@@ -1990,7 +2000,7 @@
 [sj-e2e] OK   klik: zwaar-regel vanaf de grens '0.0M faces: Split takes about 1 min'
 [sj-e2e] OK   klik: noten-regel bij dicht vak '2 notes: see More settings'
 [sj-e2e] OK   klik: geen noten-regel als het vak open is of zonder noten 
-[sj-e2e] OK   klik: rand met 4 vlakken wordt 2 randen met 2 vlakken ((1, 16.0), 2, 0, 15.999999999999998)
+[sj-e2e] OK   klik: rand met 4 vlakken wordt 2 randen met 2 vlakken ((1, 16.0), 2, 0, 16.0)
 [sj-e2e] OK   klik: schatting 999999 MANIFOLD None
 [sj-e2e] OK   klik: schatting 1000000 MANIFOLD '1.0M faces: Split takes about 1 min'
 [sj-e2e] OK   klik: schatting 3040000 MANIFOLD '3.0M faces: Split takes about 3 min'
@@ -2001,11 +2011,11 @@
 [sj-e2e] OK   klik: regel zonder model 'Click your model in the viewport'
 [sj-e2e] OK   klik: geheugen 3040000 EXACT 'Needs about 10 GB of memory'
 [sj-e2e] OK   klik: geheugen 2000000 EXACT None
-[sj-e2e] OK   klik: geheugen 3040000 MANIFOLD None
-[sj-e2e] OK   klik: geheugen 5000000 MANIFOLD 'Needs about 8 GB of memory'
+[sj-e2e] OK   klik: geheugen 3040000 MANIFOLD 'Needs about 9 GB of memory'
+[sj-e2e] OK   klik: geheugen 2000000 MANIFOLD None
 [sj-e2e] OK   klik: plek in mm gelijk aan de plek -83.3333 -83.3333
 [sj-e2e] klik: met de hand {'FINISHED'} {'FINISHED'} [(1, [166.7, 150.0, 120.0], 2999634, 4), (2, [166.7, 150.0, 120.0], 2998770, 8), (3, [166.7, 150.0, 120.0], 2999136, 4)] pennen 8
-[sj-e2e] klik: een klik {'FINISHED'} in 0.2 s [(1, [166.7, 150.0, 120.0], 2999634, 4), (2, [166.7, 150.0, 120.0], 2998770, 8), (3, [166.7, 150.0, 120.0], 2999136, 4)] pennen 8
+[sj-e2e] klik: een klik {'FINISHED'} in 0.1 s [(1, [166.7, 150.0, 120.0], 2999634, 4), (2, [166.7, 150.0, 120.0], 2998770, 8), (3, [166.7, 150.0, 120.0], 2999136, 4)] pennen 8
 [sj-e2e] OK   klik: een klik lukt {'FINISHED'}
 [sj-e2e] OK   klik: zelfde stukken als Plan plus Split 3 tegen 3
 [sj-e2e] OK   klik: zelfde pennen 8 tegen 8
@@ -2081,7 +2091,7 @@
 [sj-e2e] OK   video: link is onze Short van Draw cut https://youtube.com/shorts/lpwzHKMwZ-s
 [sj-e2e] OK   video: knoptip zegt wat het is Watch Draw cut (short video)
 [sj-e2e] OK   video: klik geeft precies die link door, één keer {'FINISHED'} ['https://youtube.com/shorts/lpwzHKMwZ-s']
-[sj-e2e] OK   video: filmknop direct na Cut piece, apart van de werkrij, zonder tekst {'FINISHED'} [(912, 'split_joints.split_to_fit', 'MOD_EXPLODE'), (88, 'split_joints.vrije_snede_tekenen', 'GREASEPENCIL'), (88, 'split_joints.vrije_snede', 'MOD_BOOLEAN'), (664, 'split_joints.video_draw_cut', 'FILE_MOVIE'), (664, 'split_joints.exporteer', 'EXPORT')]
+[sj-e2e] OK   video: filmknop direct na Cut piece, apart van de werkrij, zonder tekst {'FINISHED'} [(64, 'split_joints.split_to_fit', 'MOD_EXPLODE'), (816, 'split_joints.vrije_snede_tekenen', 'GREASEPENCIL'), (816, 'split_joints.vrije_snede', 'MOD_BOOLEAN'), (408, 'split_joints.video_draw_cut', 'FILE_MOVIE'), (408, 'split_joints.exporteer', 'EXPORT')]
 [sj-e2e] OK   video: één filmknop in het paneel ['split_joints.split_to_fit', 'split_joints.vrije_snede_tekenen', 'split_joints.vrije_snede', 'split_joints.video_draw_cut', 'split_joints.exporteer']
 [sj-e2e] magneet doos 6x2: split {'FINISHED'}, meldingen ''
 [sj-e2e] OK   magneet doos: 2 stukken 2
@@ -2213,8 +2223,8 @@
 [sj-e2e] OK   staaf staf stuk 3: gat gevonden 
 [sj-e2e] OK   staaf staf stuk 3: speling op de diameter 0.207 mm gat r 3.104, staaf 6 mm
 [sj-e2e] OK   staaf staf stuk 3: diepte 20.299985656738283 mm (half 40 + 0.3) 
-[sj-e2e] OK   staaf staf: gat (-66.653, 1.35, 9.848) in twee verschillende stukken [1, 2]
-[sj-e2e] OK   staaf staf: gat (66.68, 1.35, 9.848) in twee verschillende stukken [2, 3]
+[sj-e2e] OK   staaf staf: gat (-66.653, -1.35, 9.848) in twee verschillende stukken [1, 2]
+[sj-e2e] OK   staaf staf: gat (66.68, -1.35, 9.848) in twee verschillende stukken [2, 3]
 [sj-e2e] OK   staaf staf: paneeltelling is een staaf per paar gaten {'6x40': 2}
 [sj-e2e] OK   staaf staf: uitslagregel noemt de staven ('3 parts, all fit the bed', '2 rods 6x40 mm, 0.20 mm clearance', True)
 [sj-e2e] OK   staaf staf: export alleen de stukken, geen pennen ['README.txt', 'piece_01.stl', 'piece_02.stl', 'piece_03.stl']
@@ -2347,7 +2357,7 @@
 [sj-e2e] OK   web eigen: zonder size_mm blijft het model gelijk 
 [sj-e2e] OK   web weigert zip zonder json Error: No click_cuts_settings.json in this zip. Split again on dortus.com/tools/split/
 [sj-e2e] OK   web weigert ander json Error: This is not a web tool settings file
-[sj-e2e] helm: split {'FINISHED'} in 0.69 s
+[sj-e2e] helm: split {'FINISHED'} in 0.41 s
 [sj-e2e] helm 3 mm: meldingen 'Cut 1-2: thin wall: 2 pins in inner bosses\nCut 1-2: no room for the number on a part of this face\nCut 3-4: thin wall: 2 pins in inner bosses\nCut 3-4: no room for the number on a part of this face\nCut 1-3: thin wall: 2 pins in inner bosses\nCut 1-3: no room for the number on a part of this face\nCut 2-4: thin wall: 2 pins in inner bosses\nCut 2-4: no room for the number on a part of this face'
 [sj-e2e] OK   helm 3 mm: meer dan 1 stuk 4 stukken
 [sj-e2e] OK   helm 3 mm stuk 1: past op het bed [110.0, 110.0, 110.1]
@@ -2404,9 +2414,9 @@
 [sj-e2e] helm 3 mm: UITSLAG ('4 parts, all fit the bed', '8 pins (8 in inner bosses), 0.20 mm clearance', True)
 [sj-e2e] OK   helm 3 mm: uitslag noemt de binnenblokjes ('4 parts, all fit the bed', '8 pins (8 in inner bosses), 0.20 mm clearance', True)
 [sj-e2e] naven: beeld niet gemaakt: RuntimeError('Error: Cannot write a single file with an animation format selected\n')
-[sj-e2e] helm: split {'FINISHED'} in 0.47 s
+[sj-e2e] helm: split {'FINISHED'} in 0.23 s
 [sj-e2e] OK   helm 3 mm: zonder binnenblokjes geen pennen (zoals voor 1.1.20) 0 gaten
-[sj-e2e] helm: split {'FINISHED'} in 0.42 s
+[sj-e2e] helm: split {'FINISHED'} in 0.26 s
 [sj-e2e] helm 2 mm: meldingen 'Cut 1-2: thin wall: 2 pins in inner bosses\nCut 1-2: no room for the number on a part of this face\nCut 3-4: thin wall: 2 pins in inner bosses\nCut 3-4: no room for the number on a part of this face\nCut 1-3: thin wall: 2 pins in inner bosses\nCut 1-3: no room for the number on a part of this face\nCut 2-4: thin wall: 2 pins in inner bosses\nCut 2-4: no room for the number on a part of this face'
 [sj-e2e] OK   helm 2 mm: meer dan 1 stuk 4 stukken
 [sj-e2e] OK   helm 2 mm stuk 1: past op het bed [110.0, 110.0, 110.1]
@@ -2463,9 +2473,9 @@
 [sj-e2e] helm 2 mm: UITSLAG ('4 parts, all fit the bed', '8 pins (8 in inner bosses), 0.20 mm clearance', True)
 [sj-e2e] OK   helm 2 mm: uitslag noemt de binnenblokjes ('4 parts, all fit the bed', '8 pins (8 in inner bosses), 0.20 mm clearance', True)
 [sj-e2e] naven: beeld niet gemaakt: RuntimeError('Error: Cannot write a single file with an animation format selected\n')
-[sj-e2e] helm: split {'FINISHED'} in 0.21 s
+[sj-e2e] helm: split {'FINISHED'} in 0.12 s
 [sj-e2e] OK   helm 2 mm: zonder binnenblokjes geen pennen (zoals voor 1.1.20) 0 gaten
-[sj-e2e] helm: split {'FINISHED'} in 1.34 s
+[sj-e2e] helm: split {'FINISHED'} in 0.83 s
 [sj-e2e] dichte helm 2 mm: meldingen 'Cut 1-2: thin wall: 2 pins in inner bosses\nCut 1-2: no room for the number on a part of this face\nCut 4-6: thin wall: 2 pins in inner bosses\nCut 4-6: no room for the number on a part of this face\nCut 3-5: thin wall: 2 pins in inner bosses\nCut 3-5: no room for the number on a part of this face\nCut 7-8: thin wall: 2 pins in inner bosses\nCut 7-8: no room for the number on a part of this face\nCut 1-3: thin wall: 2 pins in inner bosses\nCut 1-3: no room for the number on a part of this face\nCut 4-7: thin wall: 2 pins in inner bosses\nCut 4-7: no room for the number on a part of this face\nCut 2-5: thin wall: 2 pins in inner bosses\nCut 2-5: no room for the number on a part of this face\nCut 6-8: thin wall: 2 pins in inner bosses\nCut 6-8: no room for the number on a part of this face\nCut 1-4: thin wall: 2 pins in inner bosses\nCut 1-4: no room for the number on a part of this face\nCut 3-7: thin wall: 2 pins in inner bosses\nCut 3-7: no room for the number on a part of this face\nCut 2-6: thin wall: 2 pins in inner bosses\nCut 2-6: no room for the number on a part of this face\nCut 5-8: thin wall: 2 pins in inner bosses\nCut 5-8: no room for the number on a part of this face'
 [sj-e2e] OK   dichte helm 2 mm: meer dan 1 stuk 8 stukken
 [sj-e2e] OK   dichte helm 2 mm stuk 1: past op het bed [115.0, 140.0, 120.0]
@@ -2599,10 +2609,10 @@
 [sj-e2e] OK   dichte helm 2 mm: uitslag noemt de binnenblokjes ('8 parts, all fit the bed', '24 pins (24 in inner bosses), 0.20 mm clearance', True)
 [sj-e2e] OK   dichte helm 2 mm: elk snijvlak heeft 2 pennen [(1, 2, 2), (1, 3, 2), (1, 4, 2), (2, 5, 2), (2, 6, 2), (3, 5, 2), (3, 7, 2), (4, 6, 2), (4, 7, 2), (5, 8, 2), (6, 8, 2), (7, 8, 2)]
 [sj-e2e] OK   dichte helm 2 mm: blokjes met een voet op de hellende naad [[3.3000000029802323, 7.9, None], [3.3000000029802323, 7.9, None], [3.3000000029802323, 7.9, None]]
-[sj-e2e] helm: split {'FINISHED'} in 1.44 s
+[sj-e2e] helm: split {'FINISHED'} in 0.87 s
 [sj-e2e] OK   helm met neus 2 mm: geen blokje hangt los van de wand 24 blokjes, los []
 [sj-e2e] OK   helm met neus 2 mm: groen 
-[sj-e2e] helm: split {'FINISHED'} in 1.87 s
+[sj-e2e] helm: split {'FINISHED'} in 1.06 s
 [sj-e2e] dichte helm 3 mm: meldingen 'Cut 1-2: thin wall: 2 pins in inner bosses\nCut 1-2: no room for the number on a part of this face\nCut 4-6: thin wall: 2 pins in inner bosses\nCut 3-5: thin wall: 2 pins in inner bosses\nCut 3-5: no room for the number on a part of this face\nCut 7-8: thin wall: 2 pins in inner bosses\nCut 1-3: thin wall: 2 pins in inner bosses\nCut 1-3: no room for the number on a part of this face\nCut 4-7: thin wall: 2 pins in inner bosses\nCut 4-7: no room for the number on a part of this face\nCut 2-5: thin wall: 2 pins in inner bosses\nCut 2-5: no room for the number on a part of this face\nCut 6-8: thin wall: 2 pins in inner bosses\nCut 6-8: no room for the number on a part of this face\nCut 1-4: thin wall: 2 pins in inner bosses\nCut 1-4: no room for the number on a part of this face\nCut 3-7: thin wall: 2 pins in inner bosses\nCut 3-7: no room for the number on a part of this face\nCut 2-6: thin wall: 2 pins in inner bosses\nCut 2-6: no room for the number on a part of this face\nCut 5-8: thin wall: 2 pins in inner bosses\nCut 5-8: no room for the number on a part of this face'
 [sj-e2e] OK   dichte helm 3 mm: meer dan 1 stuk 8 stukken
 [sj-e2e] OK   dichte helm 3 mm stuk 1: past op het bed [115.0, 140.0, 120.0]
@@ -2736,10 +2746,10 @@
 [sj-e2e] OK   dichte helm 3 mm: uitslag noemt de binnenblokjes ('8 parts, all fit the bed', '24 pins (24 in inner bosses), 0.20 mm clearance', True)
 [sj-e2e] OK   dichte helm 3 mm: elk snijvlak heeft 2 pennen [(1, 2, 2), (1, 3, 2), (1, 4, 2), (2, 5, 2), (2, 6, 2), (3, 5, 2), (3, 7, 2), (4, 6, 2), (4, 7, 2), (5, 8, 2), (6, 8, 2), (7, 8, 2)]
 [sj-e2e] OK   dichte helm 3 mm: blokjes met een voet op de hellende naad [[3.3000000029802323, 7.9, None], [3.3000000029802323, 7.9, None], [3.3000000029802323, 7.9, None]]
-[sj-e2e] helm: split {'FINISHED'} in 2.03 s
+[sj-e2e] helm: split {'FINISHED'} in 1.1 s
 [sj-e2e] OK   helm met neus 3 mm: geen blokje hangt los van de wand 24 blokjes, los []
 [sj-e2e] OK   helm met neus 3 mm: groen 
-[sj-e2e] helm: split {'FINISHED'} in 2.22 s
+[sj-e2e] helm: split {'FINISHED'} in 1.2 s
 [sj-e2e] dichte helm 4 mm: meldingen 'Cut 1-2: thin wall: 2 pins in inner bosses\nCut 1-2: no room for the number on a part of this face\nCut 4-6: thin wall: 2 pins in inner bosses\nCut 3-5: thin wall: 2 pins in inner bosses\nCut 3-5: no room for the number on a part of this face\nCut 7-8: thin wall: 2 pins in inner bosses\nCut 1-3: thin wall: 2 pins in inner bosses\nCut 4-7: thin wall: 2 pins in inner bosses\nCut 2-5: thin wall: 2 pins in inner bosses\nCut 6-8: thin wall: 2 pins in inner bosses\nCut 1-4: thin wall: 2 pins in inner bosses\nCut 1-4: no room for the number on a part of this face\nCut 3-7: thin wall: 2 pins in inner bosses\nCut 2-6: thin wall: 2 pins in inner bosses\nCut 5-8: thin wall: 2 pins in inner bosses'
 [sj-e2e] OK   dichte helm 4 mm: meer dan 1 stuk 8 stukken
 [sj-e2e] OK   dichte helm 4 mm stuk 1: past op het bed [115.0, 140.0, 120.0]
@@ -2748,7 +2758,7 @@
 [sj-e2e] OK   dichte helm 4 mm stuk 1: niets buiten de buitenkant (boss binnen) r max 1.00000
 [sj-e2e] OK   dichte helm 4 mm stuk 1: geen los brokje 
 [sj-e2e] OK   dichte helm 4 mm stuk 2: past op het bed [115.0, 140.0, 120.0]
-[sj-e2e] OK   dichte helm 4 mm stuk 2: waterdicht slechte randen 0, volume 81905
+[sj-e2e] OK   dichte helm 4 mm stuk 2: waterdicht slechte randen 0, volume 81906
 [sj-e2e] OK   dichte helm 4 mm stuk 2: status groen groen, wand 1.6
 [sj-e2e] OK   dichte helm 4 mm stuk 2: niets buiten de buitenkant (boss binnen) r max 1.00000
 [sj-e2e] OK   dichte helm 4 mm stuk 2: geen los brokje 
@@ -2768,7 +2778,7 @@
 [sj-e2e] OK   dichte helm 4 mm stuk 5: niets buiten de buitenkant (boss binnen) r max 1.00000
 [sj-e2e] OK   dichte helm 4 mm stuk 5: geen los brokje 
 [sj-e2e] OK   dichte helm 4 mm stuk 6: past op het bed [112.6, 133.5, 120.0]
-[sj-e2e] OK   dichte helm 4 mm stuk 6: waterdicht slechte randen 0, volume 81343
+[sj-e2e] OK   dichte helm 4 mm stuk 6: waterdicht slechte randen 0, volume 81344
 [sj-e2e] OK   dichte helm 4 mm stuk 6: status groen groen, wand 1.6
 [sj-e2e] OK   dichte helm 4 mm stuk 6: niets buiten de buitenkant (boss binnen) r max 1.00000
 [sj-e2e] OK   dichte helm 4 mm stuk 6: geen los brokje 
@@ -2806,7 +2816,7 @@
 [sj-e2e] OK   dichte helm 4 mm stuk 2: speling gat 0.202 mm gat r 1.702, diepte 6.299999961853027, boss [3.3000000029802323, 7.9, None]
 [sj-e2e] OK   dichte helm 4 mm stuk 2: speling gat 0.202 mm gat r 1.702, diepte 6.299999008178711, boss [3.3000000029802323, 7.9, None]
 [sj-e2e] OK   dichte helm 4 mm stuk 2: speling gat 0.202 mm gat r 1.702, diepte 6.300001392364502, boss [3.3000000029802323, 7.9, [[1.2870793342590332, -0.6615135073661804, -0.0], [0.0, -0.0, -0.0]]]
-[sj-e2e] OK   dichte helm 4 mm stuk 2: speling gat 0.202 mm gat r 1.702, diepte 6.3000009155273435, boss [3.3000000029802323, 7.9, [[2.485452651977539, -0.3105210065841675, -0.0], [0.0, -0.0, -0.0]]]
+[sj-e2e] OK   dichte helm 4 mm stuk 2: speling gat 0.202 mm gat r 1.702, diepte 6.300001392364502, boss [3.3000000029802323, 7.9, [[2.4804911613464355, -0.3455277681350708, -0.0], [0.0, -0.0, -0.0]]]
 [sj-e2e] OK   dichte helm 4 mm stuk 3: speling gat 0.202 mm gat r 1.702, diepte 6.299999485015869, boss [3.3000000029802323, 7.9, None]
 [sj-e2e] OK   dichte helm 4 mm stuk 3: speling gat 0.202 mm gat r 1.702, diepte 6.299999485015869, boss [3.3000000029802323, 7.9, None]
 [sj-e2e] OK   dichte helm 4 mm stuk 3: speling gat 0.202 mm gat r 1.702, diepte 6.299999961853027, boss [3.3000000029802323, 7.9, None]
@@ -2830,7 +2840,7 @@
 [sj-e2e] OK   dichte helm 4 mm stuk 6: speling gat 0.202 mm gat r 1.702, diepte 6.299999961853027, boss [3.3000000029802323, 7.9, None]
 [sj-e2e] OK   dichte helm 4 mm stuk 6: speling gat 0.202 mm gat r 1.702, diepte 6.299999485015869, boss [3.3000000029802323, 7.9, None]
 [sj-e2e] OK   dichte helm 4 mm stuk 6: speling gat 0.202 mm gat r 1.702, diepte 6.299997100830078, boss [3.3000000029802323, 7.9, [[1.2870793342590332, -0.6615135073661804, -0.0], [0.0, -0.0, -0.0]]]
-[sj-e2e] OK   dichte helm 4 mm stuk 6: speling gat 0.202 mm gat r 1.702, diepte 6.299997100830078, boss [3.3000000029802323, 7.9, [[2.485452651977539, -0.3105210065841675, -0.0], [0.0, -0.0, -0.0]]]
+[sj-e2e] OK   dichte helm 4 mm stuk 6: speling gat 0.202 mm gat r 1.702, diepte 6.299997100830078, boss [3.3000000029802323, 7.9, [[2.4804911613464355, -0.3455277681350708, -0.0], [0.0, -0.0, -0.0]]]
 [sj-e2e] OK   dichte helm 4 mm stuk 7: speling gat 0.202 mm gat r 1.702, diepte 6.299999485015869, boss [3.3000000029802323, 7.9, None]
 [sj-e2e] OK   dichte helm 4 mm stuk 7: speling gat 0.202 mm gat r 1.702, diepte 6.299999485015869, boss [3.3000000029802323, 7.9, None]
 [sj-e2e] OK   dichte helm 4 mm stuk 7: speling gat 0.202 mm gat r 1.702, diepte 6.300000438690185, boss [3.3000000029802323, 7.9, None]
@@ -2852,7 +2862,7 @@
 [sj-e2e] OK   dichte helm 4 mm: gat (88.298, 0.014, -85.784) in twee stukken [2, 5]
 [sj-e2e] OK   dichte helm 4 mm: gat (107.927, 0.014, 25.668) in twee stukken [2, 5]
 [sj-e2e] OK   dichte helm 4 mm: gat (83.872, -81.663, 30.014) in twee stukken [2, 6]
-[sj-e2e] OK   dichte helm 4 mm: gat (104.71, -19.544, 30.014) in twee stukken [2, 6]
+[sj-e2e] OK   dichte helm 4 mm: gat (104.22, -22.992, 30.014) in twee stukken [2, 6]
 [sj-e2e] OK   dichte helm 4 mm: gat (0.014, 108.266, -86.091) in twee stukken [3, 5]
 [sj-e2e] OK   dichte helm 4 mm: gat (0.014, 132.464, 26.036) in twee stukken [3, 5]
 [sj-e2e] OK   dichte helm 4 mm: gat (-105.048, 16.346, 30.014) in twee stukken [3, 7]
@@ -2873,10 +2883,10 @@
 [sj-e2e] OK   dichte helm 4 mm: uitslag noemt de binnenblokjes ('8 parts, all fit the bed', '24 pins (24 in inner bosses), 0.20 mm clearance', True)
 [sj-e2e] OK   dichte helm 4 mm: elk snijvlak heeft 2 pennen [(1, 2, 2), (1, 3, 2), (1, 4, 2), (2, 5, 2), (2, 6, 2), (3, 5, 2), (3, 7, 2), (4, 6, 2), (4, 7, 2), (5, 8, 2), (6, 8, 2), (7, 8, 2)]
 [sj-e2e] OK   dichte helm 4 mm: blokjes met een voet op de hellende naad [[3.3000000029802323, 7.9, None], [3.3000000029802323, 7.9, None], [3.3000000029802323, 7.9, None]]
-[sj-e2e] helm: split {'FINISHED'} in 2.4 s
+[sj-e2e] helm: split {'FINISHED'} in 1.29 s
 [sj-e2e] OK   helm met neus 4 mm: geen blokje hangt los van de wand 24 blokjes, los []
 [sj-e2e] OK   helm met neus 4 mm: groen 
-[sj-e2e] helm: split {'FINISHED'} in 0.69 s
+[sj-e2e] helm: split {'FINISHED'} in 0.36 s
 [sj-e2e] OK   dun vrij helm: snijden lukt {'FINISHED'} ''
 [sj-e2e] dun vrij helm: meldingen 'Cut 1-2: thin wall: 2 pins in inner bosses\nCut 1-2: no room for the number on a part of this face\nCut 3-4: thin wall: 2 pins in inner bosses\nCut 3-4: no room for the number on a part of this face\nCut 1-3: thin wall: 2 pins in inner bosses\nCut 1-3: no room for the number on a part of this face\nCut 2-4: thin wall: 2 pins in inner bosses\nCut 2-4: no room for the number on a part of this face\nCut 1-5: too small for a pin: the face is 3.4 mm across, a 3 mm pin needs 5.8 mm. Glue this joint\nCut 1-5: no room for the number on a part of this face'
 [sj-e2e] OK   dun vrij helm stuk 1: dicht en groen groen wand 1.6
@@ -3219,7 +3229,7 @@
 [sj-e2e] OK   tafel stuk 1: één heel deel [53867]
 [sj-e2e] OK   tafel stuk 1: dicht en past [30.0, 30.0, 60.0]
 [sj-e2e] OK   tafel stuk 1: een pen naar elke buur buren {2}, pennen {2}
-[sj-e2e] OK   tafel stuk 2: één heel deel [983094]
+[sj-e2e] OK   tafel stuk 2: één heel deel [983093]
 [sj-e2e] OK   tafel stuk 2: dicht en past [160.0, 160.0, 90.0]
 [sj-e2e] OK   tafel stuk 2: een pen naar elke buur buren {1, 3, 4, 5}, pennen {1, 3, 4, 5}
 [sj-e2e] OK   tafel stuk 3: één heel deel [53738]
@@ -3257,17 +3267,17 @@
 [sj-e2e] OK   losse vormen Snowman (MAGNET): elk deel een verbinding 2 delen, zonder []
 [sj-e2e] OK   losse vormen Doll (PIN): elk deel een verbinding 4 delen, zonder []
 [sj-e2e] OK   losse vormen Doll (MAGNET): elk deel een verbinding 4 delen, zonder []
-[sj-e2e] OK   holle bol, wand 3, hoofd eerste punt: blijft hol 1203 cm3, schaal 529
-[sj-e2e] OK   holle bol, wand 3, hoofd overkant: blijft hol 1201 cm3, schaal 529
+[sj-e2e] OK   holle bol, wand 3, hoofd eerste punt: blijft hol 1201 cm3, schaal 529
+[sj-e2e] OK   holle bol, wand 3, hoofd overkant: blijft hol 1198 cm3, schaal 529
 [sj-e2e] OK   holle bol, wand 3, hoofd schuin: blijft hol 1206 cm3, schaal 529
-[sj-e2e] OK   holle bol, wand 20, hoofd eerste punt: blijft hol 3668 cm3, schaal 3049
-[sj-e2e] OK   holle bol, wand 20, hoofd overkant: blijft hol 3667 cm3, schaal 3049
+[sj-e2e] OK   holle bol, wand 20, hoofd eerste punt: blijft hol 3669 cm3, schaal 3049
+[sj-e2e] OK   holle bol, wand 20, hoofd overkant: blijft hol 3669 cm3, schaal 3049
 [sj-e2e] OK   holle bol, wand 20, hoofd schuin: blijft hol 3670 cm3, schaal 3049
 [sj-e2e] OK   holle doos met buis door de wand: hol, compleet en groen 1814 cm3, wand 1687, [(1, 'groen'), (2, 'groen'), (3, 'groen'), (4, 'groen')]
 [sj-e2e] OK   holle doos met blok door de wand: hol, compleet en groen 2015 cm3, wand 1687, [(1, 'groen'), (2, 'groen'), (3, 'groen'), (4, 'groen')]
-[sj-e2e] OK   machine uit losse vormen 11: binnen een minuut, zonder voxelkopie 1.6 s, 4260 vlakken, 5 delen
-[sj-e2e] OK   machine uit losse vormen 12: binnen een minuut, zonder voxelkopie 2.5 s, 3453 vlakken, 4 delen
-[sj-e2e] OK   machine uit losse vormen 15: binnen een minuut, zonder voxelkopie 1.3 s, 3387 vlakken, 4 delen
+[sj-e2e] OK   machine uit losse vormen 11: binnen een minuut, zonder voxelkopie 1.0 s, 4261 vlakken, 5 delen
+[sj-e2e] OK   machine uit losse vormen 12: binnen een minuut, zonder voxelkopie 1.3 s, 3453 vlakken, 4 delen
+[sj-e2e] OK   machine uit losse vormen 15: binnen een minuut, zonder voxelkopie 0.8 s, 3387 vlakken, 4 delen
 [sj-e2e] OK   twee losse blokken: melding dat ze niets raken Piece 1: touches no other piece, it was already loose in your model
 [sj-e2e] OK   twee benen vlak naast elkaar: elk been een pen [(1, 2), (2, 4), (3, 2)]
 [sj-e2e] OK   oog van 6 mm links of rechts (-1) zit nog in de delen verste punt 115.76, verwacht 115.78
@@ -3303,7 +3313,7 @@
 [sj-e2e] OK   pop stuk 4: dicht en past [100.0, 40.0, 40.0]
 [sj-e2e] OK   pop stuk 4: een pen naar elke buur buren {2}, pennen {2}
 [sj-e2e] OK   pop: samen het hele model 0.9985
-[sj-e2e] OK   pop: de proefsnede laat niets achter 16 s
+[sj-e2e] OK   pop: de proefsnede laat niets achter 10 s
 [sj-e2e] OK   proefsnede: een onderarm op lijm mag, een groot stuk of een kruimel niet 
 [sj-e2e] waterdicht Doll: {'FINISHED'} -> Doll_watertight 123080 vlakken
 [sj-e2e] OK   pop: valt elke proefsnede tegen, dan blijft het oude plan [(0, 150.0137), (2, 135.0137)]
