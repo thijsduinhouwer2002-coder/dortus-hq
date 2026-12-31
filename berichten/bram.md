@@ -252,3 +252,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 31 dec 2026 ±16:26 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van 5bafbd1..f3b2126: `platformen/blender/keuring/2026-12-31-auto-blender-gewrichten-f3b2126.md`. Moet en kan: **Moet:** geen. **Kan:** 1. Laat een tweede keurder 7274ea21a en 11606812d nog eens naast e70f60ab7 leggen, omdat de keuring 1.2.34 daarvoor was. Draai ook `toetsen_zwaar.py` op beide zips. 2. Zet in `zwaar.geheugen()` een fallback voor macOS (bijvoorbeeld `sysctl hw.memsize`), zodat de rem daar niet vast op 8 GB staat. 3. Kijk na waarom 0.1.16 op 4.2.23 vaker weigert (A5): probeer de volgende methode voor je opgeeft. 4. Zet een label op de uitspraak over 4.2 en de trein in `architectuur.md`. 5. Laat Daan of Iris de weigeringsmelding in een echt Blender-venster bekijken. De publicatiestappen ( Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 31 dec 2026 16:52 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+1 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
