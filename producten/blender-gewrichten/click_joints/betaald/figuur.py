@@ -86,6 +86,24 @@ def figuur_naam(ob):
     return ob.get("cj_bron", ob.name) if ob.get("cj_deel") else ob.name
 
 
+def raakt_regel(rec):
+    """Tweede regel onder een gewricht dat in deze stand eerder een ander deel raakt (heel_bereik.py), of ""."""
+    return f"Touches another part at {rec['raakt']:.0f}\u00b0" if rec.get("raakt") is not None else ""
+
+
+def zet_raakt(objecten, punt, graden):
+    """Zet bij het gewricht op dit snijpunt, in de lijst van elk deel, waar het een ander deel raakt. Naam of None."""
+    naam = None
+    for ob in objecten:
+        recs = lees(ob)
+        raak = [r for r in recs if list(r.get("punt", ())) == list(punt)]
+        for r in raak:
+            r["raakt"], naam = graden, r["naam"]
+        if raak:
+            ob["cj_gewrichten"] = json.dumps(recs)
+    return naam
+
+
 def figuur_gewrichten(objecten, figuur):
     """Alle gewrichten van één figuur (cj_figuur), elk één keer (op snijpunt), in volgorde van plaatsen."""
     gezien, uit = set(), []
@@ -391,6 +409,8 @@ class CLICK_JOINTS_PT_figuur(bpy.types.Panel):
                     kol.label(text=regel(rec), icon="COLLECTION_COLOR_04")
                 else:
                     kol.label(text=regel(rec), icon_value=icoon(rec.get("preset", "")) or 0)
+                if raakt_regel(rec):  # 29 dec: eerlijk zeggen dat een jas, rok of de romp eerder in de weg zit
+                    kol.label(text=raakt_regel(rec), icon="BLANK1")
 
 
 def register():

@@ -24,7 +24,7 @@ jobs:
         working-directory: producten/blender-gewrichten
         run: |
           bash e2e/maak_zip.sh
-          PRO_VERSIE=1.2.34 bash e2e/maak_zip.sh betaald
+          PRO_VERSIE=1.2.35 bash e2e/maak_zip.sh betaald
           mkdir -p /tmp/zips && cp /tmp/click_joints.zip /tmp/click_joints_betaald.zip /tmp/zips/
       - uses: actions/upload-artifact@v4
         with: { name: mac-windows-zips, path: /tmp/zips, retention-days: 1 }

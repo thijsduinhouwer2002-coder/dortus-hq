@@ -663,6 +663,21 @@ def _binnen_bvh(bvh, punt):
 BUUR = {"shoulder": "elbow", "hip": "knee"}
 
 
+MAX_VLAKKEN_ZELF = 600_000  # dichte kopie die de knop zelf maakt van een open mesh: hooguit zoveel vlakken
+ELLEBOOG_KRAP = 90  # graden van de elleboog als de schouder er anders niet naast past
+
+
+def arm_voor_arm(lijst):
+    """Volgorde voor de ronde met krappe ellebogen: knieën en enkels, nek, dan per arm elleboog en schouder, dan heupen.
+    Zo is een elleboog terug te draaien zonder de rest van het figuur over te doen."""
+    def plek(x):
+        _bot, sleutel, naam = x
+        if sleutel in ("ELBOW", "SHOULDER"):
+            return 3 if naam.startswith("Left") else 4, sleutel != "ELBOW"
+        return {"KNEE": 0, "ANKLE": 1, "NECK": 2}.get(sleutel, 5), False
+    return sorted(lijst, key=plek)
+
+
 def geen_ruimte(melding, naam, bot_mm):
     """Pro 1.1 (run 11): een eerlijke reden als een kogel "too close" krijgt omdat het bot te kort is. De kern zegt dan
     "keep 99 mm apart" (Rigify-metarig: bovenarm 29 mm, de bolnaad van een kogel in de borst is zo groot als de romp),
@@ -1035,6 +1050,32 @@ def draai_terug(context, bron, voor):
     context.view_layer.update()
 
 
+def onthoud_alles(context):
+    """Wat er staat voordat de knop begint. Op het object zelf, niet op naam: noem_delen hernoemt ook oudere delen, en
+    op naam gingen die na een fout weg uit het bestand (nakeuring 29 dec, nagespeeld)."""
+    laag = context.view_layer.objects
+    return ({o.as_pointer() for o in bpy.data.objects}, {o.as_pointer(): (o.hide_get(), o.select_get()) for o in laag},
+            context.active_object)
+
+
+def alles_terug(context, stond):
+    """Na een fout: weg wat de knop maakte, en in beeld en gekozen wat dat was (nakeuring 29 dec: losse delen bleven
+    over het model heen staan). stond: uit onthoud_alles."""
+    er_was, staat, actief = stond
+    for ob in [o for o in bpy.data.objects if o.as_pointer() not in er_was]:
+        me = ob.data if ob.type == "MESH" else None
+        bpy.data.objects.remove(ob, do_unlink=True)
+        if me is not None and me.users == 0:
+            bpy.data.meshes.remove(me)
+    for o in context.view_layer.objects:
+        verborgen, gekozen = staat.get(o.as_pointer(), (o.hide_get(), False))
+        o.hide_set(verborgen)
+        if not verborgen:
+            o.select_set(gekozen)
+    if actief is not None:
+        context.view_layer.objects.active = actief
+
+
 def kogels_van_figuur(scene, fig):
     """Alle zichtbare kogeldelen B van de figuur (elke kogel één keer)."""
     return [o for o in scene.objects if o.type == "MESH" and o.visible_get() and o.get("cj_figuur") == fig
@@ -1231,11 +1272,21 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 self._uitslag = None
                 from .. import maat
                 from . import een_lid_diep, verlies
+                from .benen_open import herstel, klaar
                 een_lid_diep.RIG[0] = True
                 gewricht.STIL[0] = True  # 1.2.24 (R1): geen tussenmeldingen van elke poging, alleen het eindbericht
                 maat.NEK_EERST[0] = True  # 15 dec: steel van 3 mm gaat voor de grootste stand (maat.NEK_EERST)
                 try:
+                    self._eigen_kopie = False
+                    stond = onthoud_alles(context)
                     uit = met_dichte_kopie(self, context)
+                    klaar(self._eigen_kopie)  # pas hier: rig_dicht kan een ronde met open benen nog terugdraaien
+                except Exception:
+                    try:
+                        herstel(context)  # de rig van de koper niet open laten staan
+                    finally:
+                        alles_terug(context, stond)
+                    raise
                 finally:
                     verlies.STRENG[0] = None
                     een_lid_diep.RIG[0] = False
@@ -1247,6 +1298,33 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         finally:
             if inst.as_bron != oud_as:
                 inst.as_bron = oud_as
+
+    def _benen_open(self, context, arm, lijst, mesh):
+        """(mesh, graden): staan de benen vast aan elkaar, dan een nieuwe dichte kopie met de benen open (benen_open).
+        De oude kopie blijft verborgen staan tot benen_open.klaar of benen_open.herstel."""
+        from ..eigenschappen import eenheid_per_mm
+        from ..gesloten import dichte_kopie
+        from .benen_open import open_benen
+        voxel = mesh.get("cj_voxel") or context.scene.click_joints.voxel_mm * eenheid_per_mm(context.scene)
+
+        def nieuwe_kopie(bronnen):
+            kopie, _fout = dichte_kopie(context, bronnen, voxel, mesh.name)
+            if kopie is not None:
+                kopie.modifiers.new("Armature", "ARMATURE").object = arm
+                kopie["cj_gesloten"] = True
+                kopie["cj_bron"] = mesh.get("cj_bron", bronnen[0].name)
+                if len(bronnen) > 1:
+                    kopie["cj_delen"] = [o.name for o in bronnen]
+            return kopie
+
+        nieuw, graden = open_benen(context, arm, mesh, figuur_voor(arm, lijst), nieuwe_kopie)
+        if graden:
+            mesh.hide_set(True)
+            mesh.select_set(False)
+            nieuw.select_set(True)
+            context.view_layer.objects.active = nieuw
+            context.view_layer.update()
+        return nieuw, graden
 
     def _uit_rig(self, context):
         from . import figuur
@@ -1264,20 +1342,32 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         # Issue 675: een personage is zelden één mesh (MPFB: haar, ogen en elk kledingstuk apart op de rig). Staan er
         # meer zichtbare meshes op deze rig, dan eerst één dichte mesh van alles samen, zodat de broek bij de knie mee
         # gesneden wordt. Eén mesh: precies zoals voor 675.
-        from ..gesloten import dichte_kopie, delen_tekst, figuur_delen, fout_tekst
+        from ..gesloten import dichte_kopie, delen_tekst, figuur_delen, fout_tekst, is_gesloten
         mee, buiten = figuur_delen(context, mesh)
+        # 28 dec (Mech Suit van Sketchfab, 1 mesh met 23.768 open randen): elke snede weigerde met "Click Make watertight
+        # first". Dan maakt de knop die kopie zelf, net als bij meer meshes. Lukt dat niet, dan blijft het zoals het was.
+        open_mesh = len(mee) == 1 and not mesh.get("cj_deel") and not mesh.get("cj_gesloten") and not is_gesloten(
+            mesh, context.evaluated_depsgraph_get())[0]
         samen = delen_tekst(mee, buiten)
-        self._al_dicht = len(mee) > 1 or bool(mesh.get("cj_voxel"))  # rig_dicht: dan geen tweede poging
-        if len(mee) > 1:
-            kopie, fout = dichte_kopie(context, mee, context.scene.click_joints.voxel_mm * eenheid_per_mm(context.scene),
-                                       mesh.name + "_gesloten")
-            if kopie is None:
+        samengevoegd = len(mee) > 1 or open_mesh
+        kopie = None
+        if samengevoegd:
+            voxel = context.scene.click_joints.voxel_mm * eenheid_per_mm(context.scene)
+            kopie, fout = dichte_kopie(context, mee, voxel, mesh.name + "_gesloten")
+            if open_mesh and kopie is not None and len(kopie.data.polygons) > MAX_VLAKKEN_ZELF:
+                # Mech Suit (300 mm, armen wijd): 1,26 miljoen vlakken, 5 GB geheugen en 20 s per snede (GEZIEN).
+                voxel = kopie["cj_voxel"] * (len(kopie.data.polygons) / MAX_VLAKKEN_ZELF) ** 0.5 * 1.05
+                draai_terug(context, mesh, {o.name for o in bpy.data.objects if o is not kopie})
+                kopie, fout = dichte_kopie(context, mee, voxel, mesh.name + "_gesloten")
+            if kopie is None and not open_mesh:
                 self.report({"ERROR"}, f"Could not join {samen} into one watertight mesh: " + fout_tekst(fout))
                 return {"CANCELLED"}
+        if kopie is not None:
             samen = delen_tekst(mee, buiten)  # R10 (1.2.26, keuring M2): pas nu weet de tekst welke dubbele mesh wegbleef
             gekozen = context.scene.click_joints.voxel_mm * eenheid_per_mm(context.scene)
             if kopie["cj_voxel"] > gekozen * 1.001:  # groot model: grotere voxel tegen geheugen vol (veilige_voxel)
-                samen += f", voxel {kopie['cj_voxel'] / eenheid_per_mm(context.scene):.2f} mm for this large model"
+                samen += (", " if samen else "") + (
+                    f"voxel {kopie['cj_voxel'] / eenheid_per_mm(context.scene):.2f} mm for this large model")
             kopie.modifiers.new("Armature", "ARMATURE").object = arm  # zonder vertex groups: blijft in deze pose
             kopie["cj_gesloten"] = True
             kopie["cj_bron"] = mesh.name
@@ -1286,6 +1376,9 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 o.hide_set(True)
             mesh = kopie
             context.view_layer.update()
+        self._eigen_kopie = self._eigen_kopie or kopie is not None
+        self._al_dicht = kopie is not None or bool(mesh.get("cj_voxel"))  # rig_dicht: dan geen tweede poging
+        mesh, geopend = self._benen_open(context, arm, lijst, mesh)  # 28 dec: voeten of broekspijpen tegen elkaar
         echte_arm = arm
         if heeft_voeten(arm, lijst):  # 28 dec: botten die niet langs hun lid liggen (recht_bot.py)
             from .recht_bot import recht
@@ -1316,11 +1409,36 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         voorkant = figuur_voor(arm, lijst)
         uit_voeten = heeft_voeten(arm, lijst)
         voetbot = None if uit_voeten else voor_uit_voetbot(arm, lijst)  # alleen voor de buigkant, niet voor de heup
-        for i_stap, (botnaam, sleutel, naam) in enumerate(lijst):
-            self._stap(1 + int(98 * i_stap / len(lijst)))  # Mixamo-proef 10 dec (punt 5): 745 s zonder voortgang
+        # 28 dec (VRoid met wijde mouwen, Sketchfab): een elleboog tot 135 graden snijdt zo ver door dat er op een korte
+        # bovenarm geen schouder meer naast past; tot 90 graden wel (HairSample_Male 300 mm: 4 naar 6, GEZIEN). Alleen
+        # als een schouder daarop strandt begint de ronde opnieuw, nu arm voor arm met ellebogen tot 90. Past de schouder
+        # dan nog niet, dan krijgt die arm zijn gewone elleboog terug. Een grens uit de rig blijft altijd staan.
+        # Alleen met Manifold (4.5 en nieuwer): met Exact liep die extra ronde in CI 4.2.23 twee keer vol op een
+        # MPFB-mens van 1700 mm (14,9 GB). In 4.2 blijft de uitslag dus die van 1.2.33.
+        from ..gewricht import solver_naam
+        mag_krap = solver_naam() == "MANIFOLD"
+        krap, gewoon, arm_begin = False, set(), None
+        voor_lus = {o.name for o in bpy.data.objects}
+        context.scene.pop("cj_benen_los", None)  # benen_los: één spleet per ronde, niet per bestand
+
+        def gewone_elleboog(elleboog):
+            """In de krappe ronde past ook naast 90 graden geen schouder: die elleboog straks opnieuw, zonder grens."""
+            draai_terug(context, arm_begin[0], arm_begin[1])
+            gelukt.remove(elleboog)
+            gewoon.add(elleboog)
+            rij.insert(i_stap, arm_begin[3])
+
+        rij, i_stap = list(lijst), 0
+        while i_stap < len(rij):
+            botnaam, sleutel, naam = rij[i_stap]
+            self._stap(1 + int(98 * i_stap / len(rij)))  # Mixamo-proef 10 dec (punt 5): 745 s zonder voortgang
+            i_stap += 1
             pb = arm.pose.bones.get(botnaam)
             soort = figuur.PER_SLEUTEL[sleutel][2]
             stop, herkomst = per_naam[naam]
+            graden = stop[0] if stop else 0
+            if krap and sleutel == "ELBOW" and stop is None and naam not in gewoon:
+                graden = ELLEBOOG_KRAP
             m = cursor_matrix(arm, pb, stop[1] if stop else 1, omgekeerd=soort != "HINGE")
             naar_voren = sleutel == "ELBOW" and stop is None and is_scheef(arm, pb)
             op_voeten = False  # elleboog al naar voren gezet met de voorkant uit de voeten
@@ -1359,9 +1477,19 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             delen = [o for o in context.scene.objects if o.type == "MESH" and o.visible_get()
                      and (o is mesh or o.get("cj_figuur") == fig)]
             doel = deel_met(context, delen, m.to_translation())
+            if doel is None and soort != "HINGE":
+                # 28 dec (AvatarSample_A 300 mm): na de nek lag de kop van de bovenarm 0,3 mm naast het lijf, in de holte
+                # onder de capuchon. De kogel schuift toch het lid in, dus kijk een stukje verder langs het bot.
+                kop, eind = m.to_translation(), bot_staart(arm, pb)
+                doel = next((d for d in (deel_met(context, delen, kop.lerp(eind, f)) for f in (0.1, 0.2, 0.3)) if d), None)
             if doel is None:
                 overgeslagen.append(f"{naam} (joint outside the mesh)")
+                if krap and sleutel == "SHOULDER" and arm_begin is not None and arm_begin[2] == naam.replace(
+                        "shoulder", "elbow") and arm_begin[2] in gelukt:
+                    gewone_elleboog(arm_begin[2])
                 continue
+            if graden == ELLEBOOG_KRAP and krap and sleutel == "ELBOW":
+                arm_begin = doel, {o.name for o in bpy.data.objects}, naam, rij[i_stap - 1]
             kandidaten, schuin, precies_vanaf, extra_vanaf = [(m, 0.0)], None, None, None
             lengte = bot_lengte(arm, pb)
             vang_lengte = bot_lengte(arm, vang_bot)
@@ -1479,7 +1607,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                         context, sleutel, naam, KNIE_SCHUIN_GRADEN, herkomst,
                                         soort_over=("HINGE", KNIE_SCHUIN_STAND))
                                 else:
-                                    ok, melding, nieuw = figuur.plaats_gewricht(context, sleutel, naam, stop[0] if stop else 0, herkomst)
+                                    ok, melding, nieuw = figuur.plaats_gewricht(context, sleutel, naam, graden, herkomst)
                             finally:
                                 een_lid_diep.ALTIJD_H[0] = False
                             if i == 0 and not ok and eerste_kand is None:
@@ -1610,6 +1738,18 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                     if heup_lijm(context, arm, pb, mesh, fig, naam):
                         overgeslagen.append(f"{naam} ({LIJM_TEKST})")
                         continue
+            elleboog = naam.replace("shoulder", "elbow")
+            if not ok and sleutel == "SHOULDER" and elleboog in gelukt and per_naam[elleboog][0] is None:
+                if mag_krap and not krap and "next to the elbow" in (melding or ""):
+                    print("[cj-rig] no room for a shoulder next to the elbow: again with elbows up to 90", flush=True)
+                    draai_terug(context, mesh, voor_lus)
+                    gelukt, overgeslagen, vaste_benen, krap = [], [], None, True
+                    context.scene.pop("cj_benen_los", None)  # keuring 28 dec: anders geen spleet meer tussen de dijen
+                    context.scene.pop("cj_kruis_z", None)
+                    rij, i_stap = arm_voor_arm(lijst), 0
+                    continue
+                if krap and arm_begin is not None and arm_begin[2] == elleboog:
+                    gewone_elleboog(elleboog)
             if ok:
                 gelukt.append(naam)
                 noem_lid(context, doel, nieuw, m.to_translation(), arm.matrix_world @ pb.head,
@@ -1622,11 +1762,17 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                     melding = benen_vast.KORT if al else melding  # de uitleg staat al bij het eerste gewricht
                 overgeslagen.append(f"{naam} ({leesbaar(melding) or 'not placed'})")
         cursor.matrix = oud_cursor
+        if geopend and not gelukt:  # niets gelukt: rig en model zoals ze waren, en geen melding dat de benen open staan
+            from .benen_open import herstel
+            geopend, mesh = 0, herstel(context) or mesh
+            mesh["cj_figuur"] = fig
         alle = figuur.figuur_gewrichten(context.scene.objects, fig)
         tekst = figuur.samenvatting(alle) if alle else "No joints placed"
         if vaste_benen:  # vooraan: de statusbalk laat van een lange melding het midden weg
             tekst += " (legs are joined: steps at the top of the panel)"
         noem_delen(list(context.scene.objects), fig)  # #858: "Dog body" in plaats van "Dog_A_A_A_A"
+        from . import heel_bereik
+        minder = heel_bereik.bijwerken(context, fig) if gelukt else {}  # 28 dec: een jas of rok houdt het lid eerder tegen
         for o in context.scene.objects:  # Mixamo-proef 10 dec (punt 1): een los lid in een deel nooit meer stil
             if o.get("cj_figuur") == fig and o.get("cj_deel") and o.visible_get() and los_stukken(o):
                 overgeslagen.append(f"{o.name} ({LOS_TEKST})")
@@ -1659,8 +1805,17 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 context.window_manager.cj_scharnier_boog = True
         for m in [m for m in bpy.data.meshes if m not in al_er and m.users == 0]:
             bpy.data.meshes.remove(m)
-        if samen:
+        if open_mesh and kopie is not None:
+            tekst += " (on a watertight copy, your model had open edges" + (f"; {samen})" if samen else ")")
+        elif samen:
             tekst += f" (one mesh from {samen})"
+        if krap and any(n.endswith("elbow") and n not in gewoon and per_naam[n][0] is None for n in gelukt):
+            tekst += f". Elbows bend up to {ELLEBOOG_KRAP}\u00b0, so the shoulders fit next to them"
+        if geopend:
+            from .benen_open import tekst as open_tekst
+            tekst += f". {open_tekst(geopend)}"
+        if minder:
+            tekst += f". {heel_bereik.tekst(minder)}"
         if snippers:
             tekst += f". {snippers}"
         kleding = dun.tekst(kleding_bron, overgeslagen)

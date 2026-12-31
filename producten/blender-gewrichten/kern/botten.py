@@ -101,10 +101,47 @@ OPENPOSE_STAART = {"elbow": "SHOULDER", "wrist": "ELBOW", "knee": "HIP", "ankle"
 _OPENPOSE_NAAM = re.compile(r"^([lr])(shoulder|elbow|wrist|hip|knee|ankle|bigtoe|smalltoe|heel|eye|ear)$")
 
 
+# 28 dec 2026 (zeven figuren van Sketchfab): Sketchfab plakt in elke .glb een volgnummer achter elke botnaam:
+# "upperarm_l_07", "L_knee_2_03", "Elbow.L_8". De kant staat dan niet meer achteraan en de kern klopt niet meer, dus drie
+# van de zeven gaven 0 of 1 gewricht (GEZIEN). Alleen als bijna het hele skelet zo'n nummer heeft en de nummers bijna
+# allemaal verschillen, telt het laatste nummer niet mee; neck_01, spine_004 en vingers houden hun eigen nummer.
+VOLGNUMMER = "VOLGNUMMER"
+NUMMER_ACHTER = "NUMMER_ACHTER"  # daarna nog een gelijk nummer achter de kern ("L_leg_2", "L_knee_2"), zonder tweede keus
+_NUMMER = re.compile(r"^(.+?)_(\d+)$")
+
+
+def _zonder_nummer(botnaam):
+    m = _NUMMER.match(botnaam.strip())
+    return m.group(1) if m else botnaam
+
+
+def _nummers(botnamen):
+    """De kenmerken VOLGNUMMER en NUMMER_ACHTER van dit skelet (zie hierboven), als set."""
+    gevonden = [m.group(2) for m in map(_NUMMER.match, botnamen) if m]
+    if len(botnamen) < 8 or len(gevonden) < 0.9 * len(botnamen) or len(set(gevonden)) < 0.9 * len(gevonden):
+        return set()
+    # Twee botten die alleen in het tweede nummer verschillen (leg_1 en leg_2): dan zegt dat nummer iets, afblijven.
+    kaal = [n for n in map(_zonder_nummer, botnamen) if herken(n) is None and herken(_zonder_nummer(n)) is not None]
+    dubbel = len({_zonder_nummer(n).lower() for n in kaal}) < len(kaal)
+    return {VOLGNUMMER} if dubbel or not kaal else {VOLGNUMMER, NUMMER_ACHTER}
+
+
+def _naam_voor(botnaam, knie):
+    """De botnaam zonder de nummers die volgens de kenmerken in knie (knie_kanten) niets zeggen."""
+    if VOLGNUMMER in knie:
+        botnaam = _zonder_nummer(botnaam)
+        if NUMMER_ACHTER in knie and kant_en_kern(botnaam)[1] not in _alle_kernen():
+            botnaam = _zonder_nummer(botnaam)
+    return botnaam
+
+
 def knie_kanten(botnamen):
-    """De kanten ("L", "R") met een bot dat echt knie heet (zie KNIE_ECHT), plus OPENPOSE als het skelet OpenPose is."""
-    uit = set()
+    """De kanten ("L", "R") met een bot dat echt knie heet (zie KNIE_ECHT), plus OPENPOSE als het skelet OpenPose is en
+    VOLGNUMMER/NUMMER_ACHTER als er nummers achter de namen staan die niets zeggen (Sketchfab)."""
+    botnamen = list(botnamen)
+    uit = _nummers(botnamen)
     for b in botnamen:
+        b = _naam_voor(b, uit)
         if b.strip().lower() in ("lwrist", "rwrist"):
             uit.add(OPENPOSE)
         kant, kern = kant_en_kern(b)
@@ -120,6 +157,7 @@ def _alle_kernen():
 def herken(botnaam, knie=frozenset()):
     """(preset, "Left knee") of None als het bot geen bekend gewricht is. knie: uitkomst van knie_kanten() voor het
     hele skelet; op die kanten is "leg" de heup, en met OPENPOSE erin geldt OPENPOSE_STAART."""
+    botnaam = _naam_voor(botnaam, knie)
     if OPENPOSE in knie:
         m = _OPENPOSE_NAAM.match(botnaam.strip().lower())
         if m:

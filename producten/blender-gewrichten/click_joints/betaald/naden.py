@@ -201,6 +201,11 @@ def dicht_gaten(bm):
     naden = naden_dicht(bm)
     naden += vrije_vellen_weg(bm)
     naden += zomen_dik(bm)
+    for _ in range(3):
+        n = vliezen_naaien(bm)
+        if not n:
+            break
+        naden += n
     gaten = [e for e in bm.edges if e.is_boundary]
     if gaten:
         vlakken = bmesh.ops.holes_fill(bm, edges=gaten, sides=0)["faces"]
@@ -220,6 +225,57 @@ NAAD_REL = 1e-5
 # Proef 5 dec (GEZIEN 5.3.0, met haar): 0 liep vol bij 5,8 GB zoals voorheen; 0,2 en alles naaien kwamen klaar
 # (4,3 GB, 223 s) maar dan vallen heupen en nek af. Daar zit het volgende werk (#900).
 NAAD_LOS = 0.0
+
+
+# 28 dec (Draconic Sorceress van Sketchfab, GEZIEN op het plaatje): een lijf dat langs zijn UV-naden in lappen ligt en ook
+# een echt gat heeft, wordt hieronder niet genaaid (NAAD_LOS). Zo'n lap kreeg dan een deksel van zijn gezicht tot zijn
+# hand: een vlies door de lucht dat meegeprint zou worden. Alleen de lussen waarvan het deksel buiten het figuur hangt en
+# die echt een naad zijn, worden alsnog genaaid. Een deksel binnen in het lijf blijft zoals het was (AvatarSample_D).
+VLIES_LANG = 0.1  # driehoek met een zijde langer dan dit deel van het figuur
+VLIES_DEEL = 0.02  # oppervlak van zulke driehoeken in de open lucht, als deel van de langste zijde in het kwadraat
+VLIES_NAAD = 0.5  # minstens dit deel van de punten van de lus heeft een tweeling
+
+
+def vliezen_naaien(bm):
+    """Naai de naden waar holes_fill een vlies in de open lucht van zou maken. Aantal samengevoegde punten."""
+    from mathutils.bvhtree import BVHTree
+    bm.verts.index_update()
+    rand = list({v for e in bm.edges if e.is_boundary for v in e.verts})
+    if len(rand) < 4:
+        return 0
+    co = np.array([v.co for v in bm.verts], dtype=np.float64)
+    lang = float((co.max(axis=0) - co.min(axis=0)).max()) or 1.0
+    paren = bmesh.ops.find_doubles(bm, verts=rand, dist=lang * NAAD_REL)["targetmap"]
+    if not paren:
+        return 0
+    tweeling = {v.index for kt in paren.items() for v in kt}
+    proef = bm.copy()
+    try:
+        boom = BVHTree.FromBMesh(proef)
+        deksels = bmesh.ops.holes_fill(proef, edges=[e for e in proef.edges if e.is_boundary], sides=0)["faces"]
+        fout = set()
+        for f in deksels:
+            lus = {v.index for v in f.verts}
+            if len(lus & tweeling) < VLIES_NAAD * len(lus):
+                continue
+            vrij = 0.0
+            for d in bmesh.ops.triangulate(proef, faces=[f])["faces"]:
+                if max(e.calc_length() for e in d.edges) < VLIES_LANG * lang:
+                    continue
+                d.normal_update()
+                m, n = d.calc_center_median(), d.normal
+                if all(boom.ray_cast(m + k * 1e-4 * lang * n, k * n)[0] is None for k in (1, -1)):
+                    vrij += d.calc_area()
+            if vrij > VLIES_DEEL * lang * lang:
+                fout |= lus
+    finally:
+        proef.free()
+    goed = {k: t for k, t in paren.items() if k.index in fout or t.index in fout}
+    if not goed:
+        return 0
+    print(f"[cj-naden] {len(goed)} seam points sewn: the lid would hang outside the figure", flush=True)
+    bmesh.ops.weld_verts(bm, targetmap=goed)
+    return len(goed)
 
 
 def naden_dicht(bm):

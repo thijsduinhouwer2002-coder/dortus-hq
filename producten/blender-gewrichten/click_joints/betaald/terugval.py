@@ -19,8 +19,17 @@ from .. import een_lid
 # 2: ook de tweede snede (dan haalt de toets echt één vlak uit deel A, zodat de operator zelf netjes weigert).
 FORCEER_OPEN = 0
 
+# 1.2.35: Exact met Self Intersection op een zwaar figuur vraagt binnen seconden meer dan 10 GB en dan valt Blender om
+# (Dark Astronaut op 300 mm: omhulsel van 128.000 vlakken, figuur van 113.000; ook in 1.2.33). Boven deze grens snijdt
+# Manifold het omhulsel (1 s, 0,8 GB) en gaat Exact zonder Self Intersection over het figuur. Alleen waar Manifold er is:
+# in 4.2 maakt een_lid._voxel het omhulsel zelf al kleiner.
+# Samen met de rem van 1.2.34 (zwaar.py): die stopt een snede die niet in het geheugen past en plaatst dan niets. Deze
+# grens komt eerder en laat de snede doorgaan op een lichtere manier. Wat dan nog te zwaar is, houdt zwaar.py tegen.
+MAX_VLAKKEN_ZELF_SNIJDEND = 40_000
+
 _oud = [None]
 _oud_markeer = [None]
+_oud_met_h = [None]
 _gw = [None]
 
 
@@ -51,9 +60,34 @@ def _maak_open(ob):
     bm.free()
 
 
+def _zwaar(ob):
+    return len(ob.data.polygons) > MAX_VLAKKEN_ZELF_SNIJDEND and _gw[0].solver_naam() == "MANIFOLD"
+
+
+def _met_h(ob):
+    """een_lid._snijd_met_h, maar een zwaar omhulsel nooit met Exact."""
+    _oud_met_h[0](ob)
+    h = een_lid.STAND["h"]
+    if h is not None and _zwaar(h):
+        for m in ob.modifiers:
+            if m.type == "BOOLEAN" and m.object is h:
+                m.solver = "MANIFOLD"
+
+
+def _snij_licht(hulp, werk, frame, maat, soort, solver):
+    """De gewone snede; op een zwaar figuur zonder Self Intersection."""
+    zelf = _gw[0].EXACT_ZELF
+    if zelf and _zwaar(werk):
+        _gw[0].EXACT_ZELF = False
+    try:
+        return _oud[0](hulp, werk, frame, maat, soort, solver)
+    finally:
+        _gw[0].EXACT_ZELF = zelf
+
+
 def _snij(hulp, werk, frame, maat, soort, solver):
     voor = {o.name for o in hulp.objects}
-    deel_a, deel_b = _oud[0](hulp, werk, frame, maat, soort, solver)
+    deel_a, deel_b = _snij_licht(hulp, werk, frame, maat, soort, solver)
     _herstel(deel_a, deel_b, solver == "EXACT")  # 1.2.3: randen met 4 vlakken splitsen (en na Exact opschonen)
     if solver != "MANIFOLD" or not _open(deel_a, deel_b):
         return deel_a, deel_b
@@ -61,7 +95,7 @@ def _snij(hulp, werk, frame, maat, soort, solver):
     if een_lid.STAND.get("h") is not None:
         een_lid.STAND["solver"] = "EXACT"
         een_lid.STAND["bronnen"] = {}
-    deel_a, deel_b = _oud[0](hulp, werk, frame, maat, soort, "EXACT")
+    deel_a, deel_b = _snij_licht(hulp, werk, frame, maat, soort, "EXACT")
     global FORCEER_OPEN
     if FORCEER_OPEN > 0:  # test: ook de tweede snede open, de operator moet zelf weigeren
         FORCEER_OPEN -= 1
@@ -95,6 +129,9 @@ def register(gewricht):
     if _oud_markeer[0] is None:
         _oud_markeer[0] = gewricht.markeer
         gewricht.markeer = _markeer
+    if _oud_met_h[0] is None:
+        _oud_met_h[0] = een_lid._snijd_met_h
+        een_lid._snijd_met_h = _met_h
 
 
 def unregister(gewricht):
@@ -107,3 +144,7 @@ def unregister(gewricht):
         if gewricht.markeer is _markeer:
             gewricht.markeer = _oud_markeer[0]
         _oud_markeer[0] = None
+    if _oud_met_h[0] is not None:
+        if een_lid._snijd_met_h is _met_h:
+            een_lid._snijd_met_h = _oud_met_h[0]
+        _oud_met_h[0] = None
