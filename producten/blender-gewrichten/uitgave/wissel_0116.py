@@ -1,10 +1,11 @@
 """Uitgave gratis Click Joints 0.1.16: alle vervangingen 0.1.15 naar 0.1.16. Schrijft alleen in MAP, pusht niets.
-  python3 wissel_0116.py site1 MAP   dortus.com (repo dortus): zip, versies, perskit, sitemap. Mag na de upload.
+  python3 wissel_0116.py site1 MAP   dortus.com (repo dortus): zip, versies, sitemap. Mag na de upload.
   python3 wissel_0116.py site2 MAP   dortus.com: sleeplink. PAS als Blender Extensions 0.1.16 toont.
   python3 wissel_0116.py repo MAP    openbare repo click-joints: code, CHANGELOG en sleeplink. Ook pas daarna.
+  python3 wissel_0116.py pers MAP    dortus.com: perskit. PAS als Extensions en de winkels 0.1.16 tonen en de prijzen zijn
+                                     nagekeken, want het krijgt vandaag als controledatum
   python3 wissel_0116.py kijk        kijkt met curl wat live is; einde 0 = alles goed
-Klopt een telling niet, dan stopt het voor er iets geschreven is. Kijk voor site1 de prijzen na: het perskit krijgt vandaag
-als controledatum."""
+Klopt een telling niet, dan stopt het voor er iets geschreven is."""
 import datetime
 import glob
 import hashlib
@@ -46,6 +47,12 @@ def wissel(naam, oud, nieuw, aantal=1):
     klaar[naam] = tekst(naam).replace(oud, nieuw)
 
 
+def sitemap(p):
+    klaar["sitemap.xml"], n = re.subn(rf"(<loc>https://dortus\.com/{p}</loc><lastmod>)[\d-]+", rf"\g<1>{D}", tekst("sitemap.xml"))
+    if n != 1:
+        sys.exit("FOUT: sitemap: " + p)
+
+
 def haal(url):
     return subprocess.run(["curl", "-sL", "-m", "60", "-A", "Mozilla/5.0", url], check=True, capture_output=True).stdout
 
@@ -56,18 +63,18 @@ if wat == "site1":
     klaar["click-joints/click-joints-free.zip"] = zip_("click_joints_direct-0.1.16.zip", DIRECT)
     wissel(H, '"softwareVersion": "0.1.15"', '"softwareVersion": "0.1.16"')
     wissel(H, "Download free (zip, 0.1.15)", "Download free (zip, 0.1.16)")
-    wissel(P, "Click Joints 0.1.15, GPL", "Click Joints 0.1.16, GPL")
-    klaar[P], n = re.subn(r"checked on \d+ [A-Z][a-z]+ 20\d\d", f"checked on {D.day} {MAAND} {D.year}", tekst(P))
-    if n != 2:
-        sys.exit("FOUT: perskit: twee controledatums verwacht")
     for pad in glob.glob(os.path.join(MAP, "**", "*.html"), recursive=True):
         naam = os.path.relpath(pad, MAP).replace("\\", "/")
         if b'umami-event-versie="0.1.15"' in lees(pad):
             klaar[naam] = tekst(naam).replace('umami-event-versie="0.1.15"', 'umami-event-versie="0.1.16"')
-    for p in ("click-joints/", "click-joints/press/"):
-        klaar["sitemap.xml"], n = re.subn(rf"(<loc>https://dortus\.com/{p}</loc><lastmod>)[\d-]+", rf"\g<1>{D}", tekst("sitemap.xml"))
-        if n != 1:
-            sys.exit("FOUT: sitemap: " + p)
+    sitemap("click-joints/")
+elif wat == "pers":
+    wissel(P, "Click Joints 0.1.15, GPL", "Click Joints 0.1.16, GPL")
+    wissel(P, "Click Joints Pro 1.2.33", "Click Joints Pro 1.2.34")
+    klaar[P], n = re.subn(r"checked on \d+ [A-Z][a-z]+ 20\d\d", f"checked on {D.day} {MAAND} {D.year}", tekst(P))
+    if n != 2:
+        sys.exit("FOUT: perskit: twee controledatums verwacht")
+    sitemap("click-joints/press/")
 elif wat == "site2":
     wissel(H, *SLEEP)
 elif wat == "repo":

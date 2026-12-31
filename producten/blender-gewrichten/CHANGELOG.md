@@ -9,10 +9,10 @@ Write each line from the user's side, at most 5 lines per version.
 
 ### Fixed
 - Place joint no longer says "Good fit" when a piece broke loose, the ball or pin is stuck, or part of the model went missing. It now cuts cleaner, or tells you why it did not cut.
-- Make watertight keeps more of figures built from separate or flipped pieces.
+- Make watertight no longer closes an open shape, such as a cup, where its rim is split, and keeps the shape of tilted parts under a stretched parent.
 - Export: parts with the same name no longer overwrite each other (STL and 3MF).
 - Convert to mm is no longer thrown off by a single stray point.
-- Heavy models: Place joint no longer runs Blender out of memory on a dense mesh. If a cut would not fit in your computer's memory, it stops with a message and leaves your model unchanged.
+- Heavy models: Place joint now needs far less memory on a dense mesh, where it could crash Blender before. If a cut would not fit in your computer's memory, it stops with a message and leaves your model unchanged.
 
 ## 0.1.15 (29 Dec 2026)
 
