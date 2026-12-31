@@ -424,6 +424,22 @@ def main():
     fout = arm_deel(False)
     check(fout is None, f"gewone arm mag ({fout})")
 
+    # 9c. lijmnaad aan de heup terwijl de knie is overgeslagen (Mech Suit, 31 dec): het hele been gaat mee. Eerst bleef de
+    # scheen als los stuk zweven in het deel van de romp.
+    lijm = importlib.import_module(P + "heup_lijm")
+    a, b, arm = figuur()
+    b.hide_set(True)
+    a.modifiers.clear()
+    a.data.remesh_voxel_size = 1.0
+    bpy.ops.object.voxel_remesh()
+    a["cj_figuur"] = "lijf"
+    waren = rig.stukken(a)
+    gelukt = lijm.heup_lijm(bpy.context, arm, arm.pose.bones["thigh.L"], a, "lijf", "Left hip")
+    dij = next((o for o in bpy.data.objects if o.get("cj_lijm_naad")), None)
+    laag = min((dij.matrix_world @ v.co).z for v in dij.data.vertices) if dij else None
+    check(gelukt and dij and rig.stukken(a) == waren and laag < 10,
+          f"lijmnaad zonder knie: scheen hangt aan de dij (romp {waren} naar {rig.stukken(a)} stukken, been tot z {laag})")
+
     # 10. eerlijk aantal graden: een been van 60 lang draait om (0, 0, 0) naar -Y, een muur op y = -40 houdt het tegen
     import json
     heel = importlib.import_module(P + "heel_bereik")

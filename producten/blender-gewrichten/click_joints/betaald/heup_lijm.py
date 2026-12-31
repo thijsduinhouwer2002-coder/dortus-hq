@@ -62,6 +62,13 @@ def beide_dijen(context, arm, delen):
     return None
 
 
+def _voet(arm, pb, knie):
+    """De enkel (laagste kop onder de knie), of recht onder de knie als de rig daar geen bot meer heeft."""
+    k = min(pb.children, key=lambda c: (arm.matrix_world @ c.head).z)
+    lager = [arm.matrix_world @ c.head for c in k.children if (arm.matrix_world @ c.head).z < knie.z]
+    return min(lager, key=lambda v: v.z) if lager else arm.matrix_world @ k.tail
+
+
 def _snijdoos(context, naam, midden, maat):
     import bmesh
     me = bpy.data.meshes.new(naam)
@@ -143,10 +150,14 @@ def heup_lijm(context, arm, pb, mesh, fig, naam):
     z = max(z, knie.z + 0.35 * (heup.z - knie.z))  # ruim boven de knie (die snede is er al)
     breed = abs(heup.x - x_mid) * 3 + 25 * u  # alleen dit been, geen hand of mouw ver naast de figuur
     onder = knie.z - 10 * u
+    # 31 dec (Mech Suit, keuring 1.2.35): zit de scheen nog aan de dij (knie overgeslagen), dan sneed de doos hem bij de
+    # knie af en bleef hij als los stuk zweven in het deel van de romp. Dan gaat de doos door tot onder de voet.
+    if deel_met(context, delen, knie + 0.4 * (_voet(arm, pb, knie) - knie)) is doel:
+        onder = min((doel.matrix_world @ Vector(c)).z for c in doel.bound_box) - 1 * u
     doos = _snijdoos(context, "cj_lijm_doos", (x_mid + kant * breed / 2, heup.y, (z + onder) / 2),
                      (breed, 80 * u, z - onder))
     context.view_layer.update()
-    oud = doel.data.copy()
+    oud, waren = doel.data.copy(), stukken(doel)
     dij_me = doel.data.copy()
     dij_ob = bpy.data.objects.new(f"{fig} {naam} thigh", dij_me)
     context.scene.collection.objects.link(dij_ob)
@@ -163,7 +174,7 @@ def heup_lijm(context, arm, pb, mesh, fig, naam):
                 if m.type == "BOOLEAN":
                     doel.modifiers.remove(m)
             _pas_toe(context, doel, doos, "DIFFERENCE")
-            ok = is_gesloten(doel)[0] and deel_met(context, [doel, dij_ob], dij) is dij_ob
+            ok = is_gesloten(doel)[0] and stukken(doel) <= waren and deel_met(context, [doel, dij_ob], dij) is dij_ob
     finally:
         bpy.data.objects.remove(doos)
     if not ok:

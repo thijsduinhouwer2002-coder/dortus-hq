@@ -13,7 +13,8 @@ Eisen (zonder VRM, een paar seconden):
 (e) een klein los vel (2 mm, zoals de stukjes achter in de nek van D) gaat ook bij Add thickness weg: met dikte sloeg
     Figure from rig op D de nek over (CI 48974493866);
 (f) R10 (1.2.26): een zichtbare kopie van de mesh op dezelfde rig gaat niet mee in Make watertight (zelfde vorm op
-    dezelfde plek), de rok houdt zijn dikte en de meldingen noemen de overgeslagen kopie, zonder oude stand.
+    dezelfde plek), de rok houdt zijn dikte en de meldingen noemen de overgeslagen kopie, zonder oude stand;
+(g) een mouw die aan een jurk met een vrije zoom vastzit, blijft gevuld.
 Gebruik: blender -b --factory-startup --python e2e/toetsen_dun.py -- <betaalde zip>
 """
 import math
@@ -117,6 +118,31 @@ def main():
     rok = [e for e in bm.edges if sum(v.co.xy.length > 20.0 for v in e.verts) == 2]
     los = sum(1 for e in rok if len(e.link_faces) != 2)
     eis(rok and not los, f"(e) de panelen hebben hun dikte nog: {len(rok)} randen, {los} open")
+    bm.free()
+
+    # (g) 31 dec (AvatarSample_B): een jurk met een vrije zoom krijgt dikte, de mouwen die eraan genaaid zijn niet. Een
+    # holle mouw om een arm geeft geen elleboog (2 naar 0 gewrichten).
+    dun.begin(0.5)
+    bm = bmesh.new()
+
+    def buis(ringen, dicht=False):  # ringen: lijsten van 16 punten, elk een eigen lap
+        rr = [[bm.verts.new(q) for q in r] for r in ringen]
+        for r1, r2 in zip(rr, rr[1:]):
+            for i in range(16):
+                bm.faces.new((r1[i], r1[(i + 1) % 16], r2[(i + 1) % 16], r2[i]))
+        if dicht:
+            bm.faces.new(rr[-1])
+    h = [2 * math.pi * i / 16 for i in range(16)]
+    for sx in (-1, 1):  # benen, ver van de zoom
+        buis([[(sx * 5 + 2 * math.cos(a), 2 * math.sin(a), z) for a in h] for z in (0, 60, 120)], True)
+    # jurk met een wijde zoom, erboven een mouw op een ring van 12 mm (rechtop, dat maakt voor de regel niet uit)
+    buis([[(x + r * math.cos(a), r * math.sin(a), z) for a in h] for x, r, z in ((0, 40, 60), (0, 25, 110), (0, 6, 150))])
+    buis([[(6 * math.cos(a), 6 * math.sin(a), z) for a in h] for z in (150, 170, 200)], True)  # mouw, eigen punten
+    naden.dicht_gaten(bm)
+    mouw = [round(v.co.xy.length, 1) for v in bm.verts if 160 < v.co.z < 180]
+    rok = [e for e in bm.edges if all(55 < v.co.z < 115 and v.co.xy.length > 15 for v in e.verts)]
+    eis(len(mouw) == 16 and len({round(v.co.xy.length, 1) for e in rok for v in e.verts}) >= 4 and not any(
+        e.is_boundary for e in bm.edges), f"(g) jurk dik, mouw gevuld: {len(mouw)} punten halverwege de mouw")
     bm.free()
 
     # (c) Leave it out

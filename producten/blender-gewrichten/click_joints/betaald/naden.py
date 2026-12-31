@@ -142,8 +142,66 @@ ZOOM_VRIJ = 0.5
 ZOOM_AFSTAND = 0.03
 
 
-def zomen_dik(bm):
-    """Eilanden met een vrij hangende open rand (een zoom) dikte geven. Aantal eilanden met dikte."""
+MOUW_RING = 0.15  # een mouw zit met één ring aan de rest, kleiner dan dit deel van de langste zijde
+
+
+def _mouwen(vlakken, laag, vrije_punten, lang):
+    """De vlakken uit een zoom-eiland die geen dikte mogen krijgen: mouwen. 31 dec (AvatarSample_B, GEZIEN): sinds alle
+    naden dichtgaan hangt een mouw aan de jurk, en een holle mouw om een arm geeft geen elleboog (2 naar 0 gewrichten).
+    Een mouw: lappen (nummer in laag, van voor het naaien) zonder vrije zoom, die samen met precies één kleine ring aan de
+    rest zitten. Een kraag om de hals telt net zo. Bij twijfel niets: een rand die geen ring is, geeft een vlies."""
+    if laag is None:
+        return []
+    lap = {}
+    for f in vlakken:
+        lap.setdefault(f[laag], []).append(f)
+    vast = {k for k, ff in lap.items() if not any(v.index in vrije_punten for f in ff for v in f.verts)}
+    los = {f for k in vast for f in lap[k]}
+    uit, gezien = [], set()
+    for f0 in vlakken:  # in vaste volgorde
+        if f0 not in los or f0 in gezien:
+            continue
+        stuk, stapel, ring = [], [f0], []
+        gezien.add(f0)
+        while stapel:
+            f = stapel.pop()
+            stuk.append(f)
+            for e in f.edges:
+                for g in e.link_faces:
+                    if g is f:
+                        continue
+                    if g not in los:
+                        ring.append(e)
+                    elif g not in gezien:
+                        gezien.add(g)
+                        stapel.append(g)
+        graad = {}
+        for e in ring:
+            for v in e.verts:
+                graad[v] = graad.get(v, 0) + 1
+        if len(ring) < 6 or any(g != 2 for g in graad.values()):
+            continue
+        rij, over = [ring[0].verts[0]], set(graad)
+        over.discard(rij[0])
+        buren = {}
+        for e in ring:
+            a, b = e.verts
+            buren.setdefault(a, []).append(b)
+            buren.setdefault(b, []).append(a)
+        while rij:
+            for w in buren[rij.pop()]:
+                if w in over:
+                    over.discard(w)
+                    rij.append(w)
+        c = np.array([v.co for v in graad], dtype=np.float64)
+        if not over and float((c.max(axis=0) - c.min(axis=0)).max()) < MOUW_RING * lang:
+            uit.append((stuk, ring))
+    return uit
+
+
+def zomen_dik(bm, laag=None):
+    """Eilanden met een vrij hangende open rand (een zoom) dikte geven. Aantal eilanden met dikte. laag: het nummer van
+    de lap per vlak van voor het naaien (zie _mouwen); None: elk eiland helemaal."""
     if not any(e.is_boundary for e in bm.edges):
         return 0
     from mathutils.bvhtree import BVHTree
@@ -179,7 +237,7 @@ def zomen_dik(bm):
         return 0
     bm.verts.index_update()
     pts = [tuple(v.co) for v in bm.verts]
-    dik = []
+    dik, vrije_punten = [], set()
     for i, lussen in kandidaat.items():
         rest = [[v.index for v in f.verts] for f in bm.faces if eiland[f.verts[0].index] != i]
         if not rest:
@@ -188,12 +246,19 @@ def zomen_dik(bm):
         for punten in lussen:
             vrij = sum(1 for p in punten if boom.find_nearest(pts[p], d)[0] is None)
             if vrij > ZOOM_VRIJ * len(punten):
-                dik.append(i)
-                break
+                if i not in dik:
+                    dik.append(i)
+                vrije_punten.update(punten)
     if not dik:
         return 0
     dik = set(dik)
     vlakken = [f for f in bm.faces if eiland[f.verts[0].index] in dik]
+    mouwen = _mouwen(vlakken, laag, vrije_punten, lang)
+    if mouwen:
+        eraf = {f for stuk, _ring in mouwen for f in stuk}
+        vlakken = [f for f in vlakken if f not in eraf]
+        # Losmaken bij de ring: de rok of jurk wordt een eigen schil, en de mouw krijgt zoals vroeger een deksel.
+        bmesh.ops.split_edges(bm, edges=list(dict.fromkeys(e for _stuk, ring in mouwen for e in ring)))
     # 31 dec (samoerai uit de videoreeks, GEZIEN 5.3.0): bmesh.ops.solidify rekt de dikte op bij een scherpe hoek. De
     # zwaardpunt schoot 42 mm weg en werd een spriet naast het zwaard. dik_maken schuift elk punt precies de dikte.
     dun.dik_maken(bm, vlakken, ZOOM_DIK * lang)
@@ -211,8 +276,13 @@ def dicht_gaten(bm):
     echt gat helemaal niet naaien geeft een deksel per lap: vliezen door de lucht (Dark Astronaut: 5 van 9)."""
     naden = naden_dicht(bm)
     naden += vrije_vellen_weg(bm)
+    eiland, _n = eilanden(bm)
+    laag = bm.faces.layers.int.new("cj_lap")
+    for f in bm.faces:
+        f[laag] = eiland[f.verts[0].index]
     naden += naden_dicht(bm, alles=True)
-    naden += zomen_dik(bm)
+    naden += zomen_dik(bm, laag)
+    bm.faces.layers.int.remove(laag)
     gaten = [e for e in bm.edges if e.is_boundary]
     if gaten:
         vlakken = bmesh.ops.holes_fill(bm, edges=gaten, sides=0)["faces"]
