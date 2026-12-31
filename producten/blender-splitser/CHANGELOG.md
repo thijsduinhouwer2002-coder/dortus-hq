@@ -1,5 +1,10 @@
 # Click Cuts changelog
 
+## 1.1.25
+- New: a warning when shape gets lost. A model that is not watertight first gets a closed copy, and very thin things, like a cape, loose hair or the sails of a ship, can disappear in that copy. Until now the panel could still show a green check. Click Cuts now compares the copy with your own model. When about half a percent of the surface or more is gone, it says so above the result, with the percentage. It does not warn about a flat surface without thickness that stays in the parts. It does not bring the lost parts back: give them some thickness first (a Solidify modifier) or print them separately.
+- Fixed: when a cut only just touched the model, a speck too small to print (under 0.3 mm) could become a part with its own number. Such a speck is now left out.
+- Fixed: the memory line in the panel was too low since Clean cuts came (1.1.23). A solid model of 3 million faces needs about 8 GB, and the panel now warns you before you click.
+
 ## 1.1.24
 - Better: Clean cuts now tries to keep cuts out of a figure's head. When a cut would go through it, Click Cuts looks for another plan: it moves all the cuts together, or uses one more (for example at both shoulders), and looks for places where your pins, magnets or rods fit. It cuts the best plans as a trial first. If a big part would lose all its pins, or crumbs would come off, it keeps the old plan. It looks at the shape only: a compact lump on a neck or on wide shoulders, with the model standing upright. You need no rig. Models without a cut through the head keep the plan they had.
 - Good to know: it does not always work. A cut can still go through the head, for example when the head is bigger than your bed or when every other plan costs too many pins. An arm is thinner than a chest, so you can get fewer pins, a few more parts, or a part, like an arm, that hangs on glue only; a note says which one. Looking for the better plan can take a minute or two on a detailed model, and longer in Blender 4.2 to 4.4. Look at the cuts before you print, and move one if you like.

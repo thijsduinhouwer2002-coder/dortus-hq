@@ -2,7 +2,7 @@
 one-line result, Export, and the four numbered steps folded under More settings."""
 import bpy
 
-from . import controle, exporteer, hulp, in_een_klik, passingproef, plan, printers, schaal, snedes, vrije_snede
+from . import controle, exporteer, gesloten, hulp, in_een_klik, passingproef, plan, printers, schaal, snedes, vrije_snede
 from .eigenschappen import bed, magneten, staven
 from .vertaal import eigen, t
 
@@ -78,7 +78,13 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
         elif uit:
             hoofd, detail, goed = uit
             vak = layout.box().column(align=True)
-            vak.label(text=hoofd, icon="CHECKMARK" if goed else "ERROR")
+            verloren = gesloten.kwijt_regels(in_een_klik.kwijt_model(scene))
+            if verloren:  # above the result: "all fit the bed" alone reads as "ready to print"
+                let = vak.column(align=True)
+                let.alert = True
+                for i, regel in enumerate(verloren):
+                    let.label(text=regel, icon="ERROR" if i == 0 else "BLANK1")
+            vak.label(text=hoofd, icon="ERROR" if not goed else "INFO" if verloren else "CHECKMARK")
             vak.label(text=detail)
             if not goed:
                 vak.label(text="See More settings, step 4")

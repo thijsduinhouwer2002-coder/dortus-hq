@@ -9,7 +9,10 @@
 - schaal (#529): open Suzanne with an unapplied object scale (S 0.5, S Y 0.5) or mirrored (S X -1): Split to fit
   gives the same pieces, pins and volume as without, not a coarse lump.
 - tekst (#529 deel 3): a 3D text is active: the panel line and the menu say it is text, not a mesh, instead of
-  "Click your model"; after Object > Convert > Mesh, Split to fit gives pieces."""
+  "Click your model"; after Object > Convert > Mesh, Split to fit gives pieces.
+- kwijt (1.1.25): two blocks that share one edge (so they need the voxel copy), with and without a cape of 0.2 mm that
+  the copy drops: with cape a warning in the panel and in the report, without cape and on a closed box nothing.
+- stof (1.1.25): a cell with only a speck under 0.3 mm gives no part of its own."""
 import importlib
 import time
 
@@ -177,10 +180,89 @@ def tekst_geen_mesh():
          f"{r} {len(lijst)} stukken, {tuple(round(d) for d in ob.dimensions)} mm")
 
 
+def _blok_met_rib(cape):
+    """Two closed blocks that share one edge (4 faces on it): not watertight and no hole to fill, so only the plain
+    voxel copy can close it. The cape is a closed plate of 0.2 mm that such a copy drops."""
+    import bmesh
+    modellen.mm_scene()
+    bm = bmesh.new()
+
+    def blok(x, y, z, dx, dy, dz):
+        for v in bmesh.ops.create_cube(bm, size=1.0)["verts"]:
+            v.co = Vector((x + (v.co.x + 0.5) * dx, y + (v.co.y + 0.5) * dy, z + (v.co.z + 0.5) * dz))
+    blok(0, 0, 0, 300, 60, 60)
+    blok(0, 60, 60, 300, 40, 40)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=0.01)
+    if cape:
+        blok(50, -90, 30, 200, 80, 0.2)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new("blok")
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new("blok", me)
+    bpy.context.scene.collection.objects.link(ob)
+    modellen.actief(ob)
+    bpy.context.view_layer.update()
+    return ob
+
+
+def vorm_kwijt():
+    g, kik = _module("gesloten"), _module("in_een_klik")
+    for cape in (True, False):
+        naam = "kwijt met cape" if cape else "kwijt zonder cape"
+        _blok_met_rib(cape)
+        scene = bpy.context.scene
+        scene.split_joints.printer = "X1P1"
+        scene.split_joints.voxel_mm = 1.0  # an earlier test can leave a finer voxel, and that one keeps the cape
+        r = bpy.ops.split_joints.split_to_fit()
+        ob = bpy.data.objects.get(scene.get("sj_gesneden_model") or "")
+        stap(f"{naam}: stukken via de voxelkopie", r == {"FINISHED"} and len(stukken()) >= 2
+             and str(ob.get("sj_dicht_weg", "")).endswith("(voxel)"), f"{len(stukken())} {ob.get('sj_dicht_weg')!r}")
+        regels = g.kwijt_regels(kik.kwijt_model(scene))
+        log(f"{naam}: {float(ob.get('sj_kwijt', 0.0)):.4f} {regels}")
+        stap(f"{naam}: {'wel' if cape else 'geen'} waarschuwing", bool(regels) == cape, str(regels))
+        if cape:  # Make watertight once more on the copy: the cape is still gone, so the warning stays
+            modellen.actief(ob)
+            r1 = bpy.ops.split_joints.maak_gesloten()
+            kop = bpy.context.view_layer.objects.active
+            r2 = bpy.ops.split_joints.split_to_fit()
+            stap(f"{naam}: kopie van de kopie, waarschuwing blijft", kop is not ob and r1 == r2 == {"FINISHED"}
+                 and bool(g.kwijt_regels(kik.kwijt_model(scene))), f"{r1} {r2} {kop.name} {scene.get('sj_gesneden_model')}")
+    # the next model must not keep the warning of the one before
+    ob = modellen.doos(500.0, 150.0, 120.0)
+    modellen.actief(ob)
+    bpy.ops.split_joints.split_to_fit()
+    stap("kwijt: dicht model erna, geen waarschuwing", kik.kwijt_model(bpy.context.scene) is None)
+
+
+def stof():
+    """1.1.25: a cell with only a speck gives no part of its own. A tip of 0.1 mm sticks out past a cut."""
+    import bmesh
+    modellen.mm_scene()
+    bm = bmesh.new()
+    for v in bmesh.ops.create_cube(bm, size=1.0)["verts"]:
+        v.co = Vector((v.co.x * 100.0, v.co.y * 100.0, v.co.z * 100.0))
+    r = bmesh.ops.poke(bm, faces=[f for f in bm.faces if f.normal.z > 0.9])
+    r["verts"][0].co.z = 60.0
+    me = bpy.data.meshes.new("punt")
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new("punt", me)
+    bpy.context.scene.collection.objects.link(ob)
+    bpy.context.view_layer.update()
+    m = _module("splitsen")
+    hulp = m.nieuwe_collectie("sj_hulp", bpy.context.scene)
+    solver = m.solver_naam()
+    for hoogte, n in ((59.995, 1), (55.0, 2)):  # 0.005 mm above the cut is 0.1 mm wide; 5 mm above it is a real part
+        lijst = [((0, 0, 0), (-60.0, -60.0, -60.0), (60.0, 60.0, hoogte)), ((0, 0, 1), (-60.0, -60.0, hoogte), (60.0, 60.0, 70.0))]
+        ruw, _c = m.snij_cellen(ob, lijst, [0, 0, 1], _module("eigenschappen").eenheid_per_mm(bpy.context.scene), hulp, solver)
+        stap(f"stof: snede op {hoogte} geeft {n} deel", len(ruw) == n, str({k: [round(d, 3) for d in o.dimensions] for k, o in ruw.items()}))
+
+
 def alles(model, _uitmap):
     for naam, f in (("doos", lambda: doos(model)), ("open", open_model), ("twee gekozen", twee_gekozen),
                     ("meter fout", lambda: meter_fout(model)), ("meter echt", lambda: meter_echt(model)),
-                    ("schaal", schaal_niet_toegepast), ("tekst", tekst_geen_mesh)):
+                    ("schaal", schaal_niet_toegepast), ("tekst", tekst_geen_mesh), ("kwijt", vorm_kwijt), ("stof", stof)):
         try:
             f()
         except Exception as e:

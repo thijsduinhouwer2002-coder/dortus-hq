@@ -300,6 +300,9 @@ def cel_doos(ijk, cel, n_ijk, u, collectie):
     return vormen.doos("sj_doos", bmn, bmx, u, collectie)
 
 
+STOF_MM = 0.3  # a cell with only a speck smaller than a nozzle line is empty, not "Piece 01" (30 dec 2026: 0.002 mm)
+
+
 def snij_cellen(ob, lijst, n_ijk, u, hulp, solver):
     """The raw piece per cell: (ijk -> object, ijk -> (lowest, highest corner in mm)). Empty cells are left out."""
     ruw, cellen = {}, {}
@@ -310,7 +313,7 @@ def snij_cellen(ob, lijst, n_ijk, u, hulp, solver):
         stuk = bak(kopie, "sj_ruw", hulp)
         weg(kopie)
         weg(doos)
-        if len(stuk.data.polygons) == 0:
+        if len(stuk.data.polygons) == 0 or max(stuk.dimensions) < STOF_MM * u:
             weg(stuk)
             continue
         stuk["sj_fout"] = [foute_randen(stuk.data), herstel(stuk, u)]
