@@ -2,7 +2,7 @@
 one-line result, Export, and the four numbered steps folded under More settings."""
 import bpy
 
-from . import controle, exporteer, gesloten, hulp, in_een_klik, passingproef, plan, printers, schaal, snedes, vrije_snede
+from . import controle, exporteer, gesloten, hulp, in_een_klik, passingproef, plan, printers, schaal, snedes, volgorde, vrije_snede
 from .eigenschappen import bed, magneten, staven
 from .vertaal import eigen, t
 
@@ -13,6 +13,7 @@ def grote_knop(layout, idname, tekst, icoon):
     return rij.operator(idname, text=tekst, icon=icoon)
 
 
+MAX_STAPPEN = 11  # glue steps shown in the panel; README.txt has them all
 MAX_RIJEN = 20  # cut rows shown in the panel; more is drawn as one line
 ICOON = {"groen": "CHECKMARK", "oranje": "ERROR", "rood": "CANCEL"}
 
@@ -217,9 +218,12 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
             for k, n in sorted(staven(scene).items()):
                 kol.label(text=t("{} rods of {} mm (rods not included)", n, k), icon="DOT")
             if len(stukken) > 1:
-                # #511: the numbers are a build order (volgorde.py)
-                kol.label(text="Glue the parts in number order:", icon="INFO")
-                kol.label(text="each next part fits onto one you have.")
+                stappen = volgorde.lees(scene)  # not simply by number: a part can have pins in two directions
+                kol.label(text="Fit and glue in these steps:" if stappen else "Try the fit before you glue", icon="INFO")
+                for i, (a, b) in enumerate(stappen[:MAX_STAPPEN], 1):
+                    kol.label(text=f"{i})  {', '.join(map(str, a))}  +  {', '.join(map(str, b))}")
+                if len(stappen) > MAX_STAPPEN:
+                    kol.label(text=t("and {} more, see README.txt", len(stappen) - MAX_STAPPEN))
         if stukken:
             vrij = stap.box()
             vrij.label(text="Free cut (one piece, any angle)", icon="MOD_LINEART")

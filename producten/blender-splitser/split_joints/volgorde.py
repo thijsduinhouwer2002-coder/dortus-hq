@@ -1,10 +1,12 @@
-"""Piece numbers as build order (issue #511): every next number fits onto a piece you already have.
+"""Piece numbers as build order (issue #511): every next number touches a piece with a lower one. That is not yet a way to
+glue them (a part can have pins in two directions): lijmstappen gives that.
 
 Pure numpy, no bpy, so test_logica.py can test it without Blender.
 Before: numbers went bottom to top, row by row (z, y, x). A hanging part (arm, hook, tail) then got a low
 number while it only touches a piece with a higher one. Now: breadth-first over the pairs that really share a
 cut face, starting at the lowest piece; ties as before on the lowest (z, y, x).
 """
+import json
 from collections import deque
 
 import numpy as np
@@ -72,3 +74,91 @@ def bouwvolgorde(cellen, paren):
                     gehad.add(b)
                     rij.append(b)
     return uit
+
+
+def _samen(groepen, pijlen):
+    """Joins the groups (sets of parts) two by two along one axis. pijlen: (low part, high part) of the joints there.
+    Two groups may join when no third one has to go in between: then all their pins point the same way and nothing is
+    shut in. Returns (steps, groups that are left: one for every loose bunch), or None when they hold each other."""
+    groepen, uit = [set(g) for g in groepen], []
+    while True:
+        waar = {k: i for i, g in enumerate(groepen) for k in g}
+        naar = {}
+        for a, b in pijlen:
+            if waar[a] != waar[b]:
+                naar.setdefault(waar[a], set()).add(waar[b])
+        if not naar:
+            return uit, groepen
+
+        def bereikt(start, doel):
+            """True when doel can be reached from start with a stop in between."""
+            gezien, rij = set(), [x for x in naar.get(start, ()) if x != doel]
+            while rij:
+                x = rij.pop()
+                if x == doel:
+                    return True
+                if x not in gezien:
+                    gezien.add(x)
+                    rij += naar.get(x, ())
+            return False
+
+        paren = [(i, j) for i in naar for j in naar[i] if i not in naar.get(j, ()) and not bereikt(i, j) and not bereikt(j, i)]
+        if not paren:
+            return None
+        i, j = min(paren, key=lambda p: (len(groepen[p[0]]) + len(groepen[p[1]]), min(groepen[p[0]] | groepen[p[1]])))
+        a, b = sorted((groepen[i], groepen[j]), key=min)
+        uit.append((sorted(a), sorted(b)))
+        groepen = [g for k, g in enumerate(groepen) if k not in (i, j)] + [a | b]
+
+
+def lijmstappen(delen, randen):
+    """How to put the parts together: [(parts of one half, parts of the other half)], in order. Every step is one straight
+    move along one axis, so all pins in it point the same way. Part by part in number order can't always be done: the
+    fourth part of a 2 x 2 split has pins to the side and to the bottom at once (31 dec 2026).
+    randen: (lower part, higher part, axis). None when there is no such order."""
+    delen, randen = set(delen), {r for r in randen if r[0] in set(delen) and r[1] in set(delen)}
+    if len(delen) < 2 or not randen:
+        return []
+    for as_ in (2, 1, 0):
+        ouder = {k: k for k in delen}
+
+        def wortel(k):
+            while ouder[k] != k:
+                ouder[k] = ouder[ouder[k]]
+                k = ouder[k]
+            return k
+
+        for a, b, x in randen:
+            if x != as_:
+                ouder[wortel(a)] = wortel(b)
+        groepen = {}
+        for k in delen:
+            groepen.setdefault(wortel(k), set()).add(k)
+        if len(groepen) < 2 or not any(x == as_ for _a, _b, x in randen):
+            continue
+        uit = []
+        for g in sorted(groepen.values(), key=min):
+            stap = lijmstappen(g, randen)
+            if stap is None:
+                return None
+            uit += stap
+        rest = _samen(groepen.values(), [(a, b) for a, b, x in randen if x == as_])
+        return None if rest is None else uit + rest[0]
+    return None
+
+
+def lees(scene):
+    """The stored steps, or [] when a part in them is gone. A part that touches nothing is in the scene, not in the steps."""
+    try:
+        stappen = json.loads(scene.get("sj_stappen") or "null") or []
+    except ValueError:
+        return []
+    er = {int(o["sj_stuk"]) for o in scene.objects if o.get("sj_stuk")}
+    return stappen if {k for stap in stappen for h in stap for k in h} <= er else []
+
+
+def na_vrije_snede(stappen, deel, nieuw):
+    """The steps after a free cut took part nieuw off part deel: first those two, then everything as before."""
+    if stappen is None:
+        return None
+    return [([deel], [nieuw])] + [tuple(sorted([*h, nieuw]) if deel in h else list(h) for h in stap) for stap in stappen]

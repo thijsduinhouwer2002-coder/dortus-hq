@@ -46,8 +46,9 @@ JA = {
     "{} D-pins of {:g} mm, {:g} mm long (flat side, one way)": "Dピン {} 本 {:g} mm、長さ {:g} mm（平らな面、向きは一つ）",
     "{} pins of {:g} mm, {:g} mm long": "ピン {} 本 {:g} mm、長さ {:g} mm",
     "{} magnet holes of {} mm (magnets not included)": "マグネット穴 {} 個 {} mm（マグネットは付属しません）",
-    "Glue the parts in number order:": "番号の順に接着してください：",
-    "each next part fits onto one you have.": "次のパーツは手元のパーツに合います。",
+    "Fit and glue in these steps:": "この手順で合わせて接着してください：",
+    "Try the fit before you glue": "接着の前に仮組みしてください",
+    "and {} more, see README.txt": "ほか {} 手順（README.txt を参照）",
     "Free cut (one piece, any angle)": "自由切断（任意の角度）",  # short: fits the panel
     "Add free cut": "自由切断を追加",
     "Export {}": "{} を書き出す",

@@ -20,7 +20,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 
-from . import binnenblok, controle, eigenschappen, kleuren, naad, splitsen, uit_elkaar, verbind_3d, vormen
+from . import binnenblok, controle, eigenschappen, kleuren, naad, splitsen, uit_elkaar, verbind_3d, volgorde, vormen
 from .lijn import deel_eraf, eraf_hoeken, herband, omdraaien, vlak_uit_lijn
 from .eigenschappen import bed, eenheid_per_mm
 from .vertaal import t
@@ -683,6 +683,8 @@ class SPLIT_JOINTS_OT_vrije_snede(bpy.types.Operator):
             return {"CANCELLED"}
         a_ob, b_ob, _pob, n_pen = uitslag
         scene = context.scene
+        if scene.get("sj_stappen"):
+            scene["sj_stappen"] = json.dumps(volgorde.na_vrije_snede(json.loads(scene["sj_stappen"]), int(a_ob["sj_stuk"]), int(b_ob["sj_stuk"])))
         uit_elkaar.zet(scene)
         kleuren.zet(scene)
         for o in context.view_layer.objects:

@@ -300,3 +300,33 @@ def pen_objecten():
 
 def bestaat(pad):
     return os.path.exists(pad) and os.path.getsize(pad) > 84
+
+
+def lijmplan_fout(lijst):
+    """Does the glue plan (scene["sj_stappen"]) work on the real holes? Returns (what is wrong or "", the plan).
+    Per step: the holes that meet between the two halves must all point the same way, seen from the first half."""
+    import json
+    stappen = json.loads(bpy.context.scene.get("sj_stappen") or "null")
+    if stappen is None:
+        return "geen lijmplan", ""
+    plek = {}
+    for ob in lijst:
+        for g in json.loads(ob.get("sj_gaten") or "[]"):
+            as_ = tuple(round(x, 2) + 0.0 for x in g["n"]) if "n" in g else tuple(1.0 * (i == g["as"]) for i in range(3))
+            plek.setdefault(tuple(round(x, 1) for x in g["p"]), []).append((int(ob["sj_stuk"]), as_, g["teken"]))
+    paren = [v for v in plek.values() if len(v) == 2 and v[0][0] != v[1][0]]
+    groep = {int(o["sj_stuk"]): {int(o["sj_stuk"])} for o in lijst}
+    for a, b in stappen:
+        if groep.get(a[0]) != set(a) or groep.get(b[0]) != set(b):
+            return f"stap {a} + {b}: die helft is er nog niet", stappen
+        kant = set()
+        for v in paren:
+            for (p, as_, teken), (q, _as, _t) in (v, v[::-1]):
+                if p in a and q in b:
+                    kant.add((as_, teken))
+        if len(kant) > 1:
+            return f"stap {a} + {b}: gaten wijzen naar {kant}", stappen
+        for k in a + b:
+            groep[k] = set(a) | set(b)
+    los = [(v[0][0], v[1][0]) for v in paren if groep[v[0][0]] != groep[v[1][0]]]
+    return (f"niet samengevoegd: {los}" if los else ""), stappen

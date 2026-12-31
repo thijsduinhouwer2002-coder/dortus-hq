@@ -33,7 +33,7 @@ import toetsen_passing  # noqa: E402
 import toetsen_vrij  # noqa: E402
 import toetsen_vrij_naven  # noqa: E402
 import toetsen_naad  # noqa: E402
-from hulp import (SCHAAL, bestaat, buren_gemeten, dicht, fouten, gat_maten, gat_vlak, gaten, label_punten, labels, lees_3mf,  # noqa: E402
+from hulp import (SCHAAL, bestaat, buren_gemeten, dicht, fouten, gat_maten, gat_vlak, gaten, label_punten, labels, lees_3mf, lijmplan_fout,  # noqa: E402
                   lees_stl, log, losse_brokken, maat, past, pen_objecten, pen_vormen, pennen, stap, stukken)
 
 args = sys.argv[sys.argv.index("--") + 1:]
@@ -132,6 +132,9 @@ def toets_stukken(naam, verwacht_pennen=True):
             buren = buren_gemeten(ob, lijst)
             stap(f"{naam} stuk {nr}: past op een deel met een lager nummer (bouwvolgorde)", any(b < nr for b in buren),
                  f"buren {sorted(buren)}")
+    if len(lijst) > 1:
+        fout_, wat = lijmplan_fout(lijst)
+        stap(f"{naam}: lijmplan, in elke stap wijzen alle gaten dezelfde kant op", not fout_, fout_ or wat)
     return lijst
 
 

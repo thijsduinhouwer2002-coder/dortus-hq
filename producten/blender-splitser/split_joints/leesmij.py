@@ -29,8 +29,6 @@ def tekst(g):
         r.append(f"All parts are in one file: {g['samen']}, laid out on the bed.")
     r.append("")
     delen = g["delen"]
-    if len(delen) > 1 and any(d[3] for d in delen):  # without the pairs of the split the order is not known
-        r.append("Glue the parts in number order: each next part fits onto one you already have.")
     breed = max([len(d[1]) for d in delen] + [4])
     for nr, bestand, maat, buren in delen:
         kolom = f"{bestand:<{breed}}  " if bestand else ""
@@ -40,6 +38,11 @@ def tekst(g):
         r.append(regel)
     if g.get("labels") and len(delen) > 1:
         r += ["", "Each cut face has two numbers engraved, like 3-5 on part 3 where it meets part 5."]
+    if g.get("stappen"):
+        r += ["", "Put the parts together in these steps. In each step the two halves slide straight onto each other.",
+              "Going by part number does not always work: a part can have pins in two directions."]
+        for i, (a, b) in enumerate(g["stappen"], 1):
+            r.append(f"  {i}. " + " + ".join(f"part{'s' * (len(h) > 1)} {', '.join(map(str, h))}" for h in (a, b)))
     if g["pennen"]:
         r.append("")
         for n, d, lengte, dvorm, bestand in g["pennen"]:
@@ -57,7 +60,7 @@ def tekst(g):
 
 def gegevens(context, lijst, samen=""):
     """Collects g for tekst() from the scene after Export (lijst: onderdelen() of exporteer.py)."""
-    from . import beoordeel, passing, printers
+    from . import beoordeel, passing, printers, volgorde
     from .eigenschappen import eenheid_per_mm, magneten, staven
     from .exporteer import bestandsnaam  # the name of the pin plate inside the one 3MF
     scene = context.scene
@@ -90,7 +93,7 @@ def gegevens(context, lijst, samen=""):
     return {"model": model, "printer": namen.get(inst.printer, "Custom size"), "bed": tuple(printers.maat(inst.printer, (inst.eigen_x, inst.eigen_y, inst.eigen_z))),
             "materiaal": "" if inst.materiaal == "OTHER" else dict((k, n) for k, n, _o in passing.MATERIALEN).get(inst.materiaal, ""), "speling": float(scene.get("sj_speling_bij_split", inst.speling_mm)),
             "delen": sorted(delen), "pennen": pennen, "magneten": magneten(scene), "staven": staven(scene), "labels": inst.labels,
-            "samen": samen, "link": LINK_SUPERHIVE if beoordeel._soort() == "superhive" else LINK}
+            "stappen": volgorde.lees(scene), "samen": samen, "link": LINK_SUPERHIVE if beoordeel._soort() == "superhive" else LINK}
 
 
 def _van_ons(pad):

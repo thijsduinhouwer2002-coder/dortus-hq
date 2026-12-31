@@ -534,10 +534,12 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
         if delen is None:  # every cell is one solid part
             paren = volgorde_mod.buren(punten, tri, cellen, grenzen)
             volgorde = volgorde_mod.bouwvolgorde(cellen, paren)
+            randen = {(p, q, next(a for a in range(3) if p[a] != q[a])) for p, q in paren}  # p is the lower one (buren)
         else:
             ruw, paren = delen.ruw, delen.paren
-            volgorde = volgorde_mod.bouwvolgorde(ruw, paren)
+            volgorde, randen = volgorde_mod.bouwvolgorde(ruw, paren), delen.randen
         nummers = {ijk: i + 1 for i, ijk in enumerate(volgorde)}
+        scene["sj_stappen"] = json.dumps(volgorde_mod.lijmstappen(nummers.values(), [(nummers[p], nummers[q], a) for p, q, a in randen]))
         scene["sj_buren"] = json.dumps(sorted([nummers[p], nummers[q]] for p, q in paren))
         gaten, labels, pennen, m2 = verbind_3d.plan_alles(punten, tri, cellen, nummers, grenzen, opties, inst.labels,
                                                           delen)

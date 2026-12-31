@@ -19,7 +19,7 @@ from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modellen  # noqa: E402
-from hulp import dicht, fouten, log, pen_objecten, stap, stukken  # noqa: E402
+from hulp import dicht, fouten, lijmplan_fout, log, pen_objecten, stap, stukken  # noqa: E402
 
 
 def torso_met_arm():
@@ -164,7 +164,11 @@ def knip():
     """Runs Cut piece; an ERROR report raises in bpy.ops, that counts as CANCELLED with the message."""
     LAATSTE[0] = ""
     try:
-        return bpy.ops.split_joints.vrije_snede()
+        r = bpy.ops.split_joints.vrije_snede()
+        if r == {"FINISHED"}:
+            fout_, wat = lijmplan_fout(stukken())
+            stap("vrij: het lijmplan klopt na de losse snede", not fout_, fout_ or wat)
+        return r
     except RuntimeError as e:
         LAATSTE[0] = str(e).strip()
         log(f"vrij: melding {LAATSTE[0][:160]}")

@@ -328,6 +328,7 @@ class Delen:
     def __init__(self):
         self.ruw, self.cel, self.gewoon, self.paren, self.los = {}, {}, set(), set(), []
         self.alleen = []  # parts that touch no other part
+        self.randen = set()   # {(lower part, higher part, axis)} per joint
         self.geplakt = set()  # {(axis, mm)}: cuts that did nothing, all parts stayed together
         self._raak, self._sleutel = None, {}
 
@@ -501,6 +502,8 @@ def regel(ruw, grenzen, bed, u, hulp, solver, automatisch):
     uit.paren = {tuple(sorted((uit._sleutel[i], uit._sleutel[j]))) for i, j in raak.paren
                  if uit._sleutel[i] != uit._sleutel[j]}
     uit.geplakt = geplakt.difference(*(tussen(van[i], van[j]) for i, j in raak.paren if van[i] != van[j]))
+    uit.randen = {(*((uit._sleutel[i], uit._sleutel[j]) if alle[i].ijk[as_] < alle[j].ijk[as_] else (uit._sleutel[j], uit._sleutel[i])), as_)
+                  for (i, j), assen in raak.paren.items() if uit._sleutel[i] != uit._sleutel[j] for as_ in assen}
     uit.alleen = [namen[g] for g in groep if not contact & set(groep[g])]
     uit.los = [namen[g] for g in uit.los if g in namen]
     return uit

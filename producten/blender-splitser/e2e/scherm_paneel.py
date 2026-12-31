@@ -212,7 +212,7 @@ def stap():
             ok = os.path.exists(pad) and os.path.getsize(pad) > 20000
             log(f"{'PANEEL STAAF OK' if ok else 'PANEEL STAAF FOUT'} {pad}")
             bpy.context.scene.split_joints.verbinder = "PIN"
-            # #511: scroll on to step 4, so the line "Glue the parts in number order" under the pieces can be seen
+            # #511: scroll on to step 4, so the steps "Fit and glue in these steps" under the pieces can be seen
             for _ in range(30):
                 xdo("click", "5")
             staat["stap"] = 31
