@@ -1,6 +1,6 @@
-"""Kijkt na of de hulppagina dortus.com/click-cuts/ dezelfde gekeurde zinnen heeft als winkel/docs.md en winkel/faq.md.
+"""Kijkt na of de hulppagina dortus.com/click-cuts/docs/ (tot 31 dec 2026: /click-cuts/) dezelfde gekeurde zinnen heeft als winkel/docs.md en winkel/faq.md.
 
-Gebruik: python3 controleer_hulppagina.py <pad naar click-cuts/index.html>
+Gebruik: python3 controleer_hulppagina.py <pad naar click-cuts/docs/index.html>
 Elke zin (gesplitst op . ? !) uit de codeblokken van docs.md en faq.md moet in de paginatekst staan.
 Alleen de koppen van de Docs-tab en de regels die naar "the store" of "the FAQ" wijzen mogen anders.
 """
