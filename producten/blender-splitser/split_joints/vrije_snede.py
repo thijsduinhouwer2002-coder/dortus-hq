@@ -237,21 +237,21 @@ def snijd(context, stuk, snede, report):
         report({"ERROR"}, LIJN_TE_KORT if getekend else
                "The free cut is too small: scale it up (S) so it covers the part you want to cut off")
         return None
-    alle = uit_elkaar.stukken(scene)
-    with uit_elkaar.echte_plek(alle):
-        return _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getekend)
-
-
-def _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getekend=False):
-    punten, tri = mesh_lokaal_mm(stuk, u)
-    lok = (punten - o) @ R
-    c = splitsen.SCHUIF_MM
     vorm = None
-    if inst.volg:
+    if inst.volg:  # before echte_plek: that moves the piece and not the plane (review of 31 dec: another seam than shown)
         vorm, waarom = zoek_naad(stuk, snede, u, inst.volg_mm)
         if vorm is None:
             report({"ERROR"}, LIJN_TE_KORT if getekend and waarom == naad.GEEN_LUS else niet_gelukt(stuk, waarom))
             return None
+    alle = uit_elkaar.stukken(scene)
+    with uit_elkaar.echte_plek(alle):
+        return _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getekend, vorm)
+
+
+def _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getekend=False, vorm=None):
+    punten, tri = mesh_lokaal_mm(stuk, u)
+    lok = (punten - o) @ R
+    c = splitsen.SCHUIF_MM
     binnen = (np.abs(lok[:, 0]) < a) & (np.abs(lok[:, 1]) < b)
     if not (binnen & (lok[:, 2] > c)).any() or not (lok[:, 2] < c).any():
         report({"ERROR"}, t("The free cut does not go through {}. Move it (G) so it crosses the piece", stuk.name))
@@ -279,6 +279,8 @@ def _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getek
                                                                  pl=naad.GebogenPlaatser(vorm, opties))
         for item in [g for lijst in list(gaten.values()) + list(labels.values()) for g in lijst]:
             item["p"] = list(vorm.op(item["p"]))
+        if np.ptp(vorm.H[vorm.masker]) > 0.5:
+            meldingen.append(t("Cut {}-{} is curved: these parts can't lie flat on that face and may need supports", nr_a, nr_b))
     naven = binnenblok.naven_uit(gaten)
 
     solver = splitsen.solver_naam()

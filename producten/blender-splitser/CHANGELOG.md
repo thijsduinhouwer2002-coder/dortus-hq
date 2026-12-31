@@ -3,6 +3,7 @@
 ## 1.1.26
 - New: Follow the shape, for Draw cut and Free cut. A straight cut leaves a line right across a belt, a collar or a muscle. Switch on Follow the shape, and the seam looks for the grooves of your model near the cut instead, where it shows less. You see the seam as a line on the model before you cut. Pins, magnets, rods and numbers go on the curved face too, and the parts slide straight together at the seam. Off by default: your cuts stay flat until you switch it on.
 - Reach, in the Free cut box under More settings, sets how far the seam may go from the cut plane (8 mm to start with). When the full reach does not work, Click Cuts tries again closer to the plane, and says so.
+- Good to know: a curved cut face can't lie flat on the bed, so these parts often need supports where a flat cut needs none. A note under the result says which cut. Choose a flat cut when easy printing matters more than a hidden seam.
 - Good to know: it follows one body part at a time, the one at the middle of the cut. It can only follow a groove that is there: on a smooth arm or neck the seam wanders a bit and is no better than a flat cut. When the seam can't work, for example because something hangs over it or a tail joins the body right there, you get the reason and nothing is cut. A thin wall, like a helmet, gets no inner bosses on a curved face: glue that joint, or cut it flat. Split to fit still makes flat cuts.
 
 ## 1.1.25

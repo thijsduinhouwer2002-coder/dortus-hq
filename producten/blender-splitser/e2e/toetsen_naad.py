@@ -140,7 +140,8 @@ def controle(naam, a, b, v_voor, keer=1.0, gaten=True):
         ok, slecht, _v = dicht(o)
         stap(f"naad {naam} stuk {o['sj_stuk']}: waterdicht en groen", ok and o["sj_status"] == "groen",
              f"slecht {slecht}, {o['sj_status']}, wand {o['sj_wand_mm']}, stappen {list(o['sj_fout_stappen'])}")
-    ga, gb = ([g for g in json.loads(o["sj_gaten"]) if g.get("vrij")] for o in (a, b))
+    ga, gb = ([g for g in json.loads(o["sj_gaten"]) if g.get("vrij") and g["buur"] in (a["sj_stuk"], b["sj_stuk"])]
+              for o in (a, b))  # only the holes of this seam
     weg = sum(math.pi * g["r_gat"] ** 2 * g["diepte"] for g in ga + gb)
     na = (dicht(a)[2] + dicht(b)[2]) / keer ** 3
     stap(f"naad {naam}: samen even groot (min gaten en nummers)", v_voor - weg - 200 < na < v_voor - 0.9 * weg,
@@ -168,7 +169,40 @@ def controle(naam, a, b, v_voor, keer=1.0, gaten=True):
             stap(f"naad {naam} stuk {o['sj_stuk']}: rondom het gat zit materiaal", raak == 24, f"{raak} van 24")
 
 
+def verschoven():
+    """Review of 31 dec 2026: on a piece that the exploded view has moved, the real seam must be the one shown."""
+    vs = importlib.import_module("bl_ext.user_default.click_cuts.vrije_snede")
+    stuk, inst = begin(volg=False, arm=False)
+    vlak(stuk, z=15.0)
+    knip()
+    if not stap("naad verschoven: eerste rechte snede", len(stukken()) == 2):
+        return
+    stuk = max(stukken(), key=lambda o: o["sj_midden_mm"][2])
+    stuk.delta_location.z += 5.0  # as far as on a bigger model
+    los = Vector(stuk.delta_location).length
+    stap("naad verschoven: het stuk staat echt ergens anders", los > 3.0, f"{los:.1f} mm")
+    v = dicht(stuk)[2]
+    inst.volg = True
+    s = vlak(stuk)
+    vorm, _w = vs.zoek_naad(stuk, s, 1.0, inst.volg_mm)
+    lus = vorm.lus.copy()
+    oud = [o for o in stukken() if o is not stuk]
+    r = knip()
+    if not stap("naad verschoven: snijden lukt", r == {"FINISHED"} and len(stukken()) == 3, f"{r} {LAATSTE[0][:90]}"):
+        return
+    boven = max(stukken(), key=lambda o: o["sj_midden_mm"][2])
+    for o in [o for o in stukken() if o not in oud]:
+        q = rand(o)
+        stap(f"naad verschoven stuk {o['sj_stuk']}: naad in de groef", len(q) > 40 and np.abs(q[:, 2] - _vlak_z(q[:, 0])).max() < 1.3,
+             f"hoogstens {np.abs(q[:, 2] - _vlak_z(q[:, 0])).max() if len(q) else -1:.2f} mm ernaast")
+        d = np.sqrt(((q[:, None] - (lus + (0, 0, MIDDEN))[None]) ** 2).sum(axis=2)).min(axis=1)
+        stap(f"naad verschoven stuk {o['sj_stuk']}: naad ligt op de voorbeeldlijn", d.max() < 1.3, f"hoogstens {d.max():.2f} mm")
+    controle("verschoven", max((o for o in stukken() if o not in oud and o is not boven), key=lambda o: o["sj_stuk"]), boven, v, gaten=False)
+    stap("naad verschoven: een regel over steun", "may need supports" in inst.meldingen, inst.meldingen[:120])
+
+
 def alles(uitmap=None):
+    verschoven()
     vs = importlib.import_module("bl_ext.user_default.click_cuts.vrije_snede")
     naad = vs.naad
     # 1. the known answer

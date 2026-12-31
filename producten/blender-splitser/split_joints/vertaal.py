@@ -353,6 +353,8 @@ JA = {
         "形が継ぎ目の上に張り出している（首の上のあごなど）ため、パーツを差し込めません",
     "the part does not come loose along the seam": "継ぎ目に沿ってパーツが離れません",
     "loose chunks would come off along the seam": "継ぎ目に沿って小さなかけらが出ます",
+    "Cut {}-{} is curved: these parts can't lie flat on that face and may need supports":
+        "切断 {}-{} は曲面です：この面を下にして平らに置けないため、サポートが必要になることがあります",
     # free cut and Draw cut
     "Free cut": "自由切断",
     "Drag the line all the way across the piece: Draw cut again, with the line past both edges": "パーツの端から端まで線をドラッグしてください：両端の外まで線を引いて、もう一度「線で切断」",
