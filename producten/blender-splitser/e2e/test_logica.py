@@ -773,5 +773,108 @@ stap("schoon: een wand van 2 mm is te dun om te beoordelen, dus niet schuiven", 
 stap("schoon: ruimte kiest eerst de stand van het model zelf", schoon.ruimte((100.0, 100.0, 100.0), (2, 1, 1), (180.0, 200.0, 250.0))
      == (200.0, 180.0, 250.0), str(schoon.ruimte((100.0, 100.0, 100.0), (2, 1, 1), (180.0, 200.0, 250.0))))
 
+# Out of the head (hoofd.py, 29 dec 2026): a cut through a face is what a buyer sees first
+hoofd = importlib.import_module("split_joints.hoofd")
+pop = samen(doos((110, 0, 0), (190, 60, 200)), doos((135, 15, 190), (165, 45, 215)), doos((120, 0, 210), (180, 60, 270)),
+            doos((0, 20, 160), (115, 40, 180)), doos((185, 20, 160), (300, 40, 180)))
+h = hoofd.zoek(*pop)
+stap("hoofd: gevonden boven de nek", h is not None and abs(h[0][0] - 120) < 8 and abs(h[1][0] - 180) < 8 and 195 < h[0][2] < 222,
+     str(h))
+for naam_, vorm in (("doos", doos((0, 0, 0), (100, 60, 300))), ("buis", ring(60.0, 40.0, 300.0)), ("halter", halter), ("tafel", tafel)):
+    stap(f"hoofd: een {naam_} heeft er geen", hoofd.zoek(*vorm) is None, str(hoofd.zoek(*vorm)))
+stap("hoofd: ernaast en door de nek mag, een plak van de zijkant of de bovenkant niet", hoofd.raakt(h, 0, 150.0)
+     and hoofd.raakt(h, 0, 178.0) and hoofd.raakt(h, 2, 265.0) and not hoofd.raakt(h, 0, 115.0)
+     and not hoofd.raakt(h, 2, 205.0) and not hoofd.raakt(None, 0, 150.0))
+stap("hoofd: een dunne schil heeft er geen", hoofd.zoek(*ring(100.0, 98.0, 300.0)) is None)
+bed_x = (176.0, 176.0, 290.0)
+recht, om = plan.maak(pop[0], bed_x, pop[1]), plan.maak(pop[0], bed_x, pop[1], om_hoofd=True)
+stap("hoofd: gelijke sneden gaan erdoor, met de regel ernaast, en elk deel past",
+     any(hoofd.raakt(h, a, c) for a, c in recht["snedes"]) and not any(hoofd.raakt(h, a, c) for a, c in om["snedes"])
+     and all(printers.past([b - a for a, b in zip(mn, mx)], bed_x)
+             for _i, mn, mx in plan.cellen(om["lo"], om["hi"], om["snedes"])[0]), f"{recht['snedes']} {om['snedes']}")
+krap = (151.0, 151.0, 290.0)  # half the width of the figure: one cut can only go through the middle
+om = plan.maak(pop[0], krap, pop[1], om_hoofd=True)
+stap("hoofd: past er geen snede naast, dan een snede meer", not any(hoofd.raakt(h, a, c) for a, c in om["snedes"])
+     and len(om["snedes"]) > 1, str(om["snedes"]))
+
+
+class Lijmt:
+    """Stands in for verbindt.Verbindt: only a cut through the middle holds pins, every other one leaves five joints to glue."""
+    geteld = 0
+
+    def vlak(self, grenzen, as_, t):
+        return self.vlakken(grenzen, as_, t, 4, 1) if as_ != 0 or abs(grenzen[0][t - 1] - 150.0) <= 1.0 else \
+            self.vlakken(grenzen, as_, t, 0, 5)
+
+    def vlakken(self, grenzen, as_, t, n, aantal=1):
+        """The same faces as verbindt.Verbindt.vlak gives: area, connectors, cells and places (as high as the arms)."""
+        plek = [150.0, 30.0, 170.0]
+        plek[as_] = grenzen[as_][t - 1]
+        return [(400.0, n, None, [tuple(plek)] * n)] * aantal
+
+    def prijs_vlak(self, vlakken):
+        return float(sum(1 for _opp, n, *_ in vlakken if n == 0))
+
+    def aantal(self, grenzen):
+        alle = [x for a in range(3) for t in range(1, len(grenzen[a]) + 1) for x in self.vlak(grenzen, a, t)]
+        return sum(x[1] for x in alle), sum(1 for x in alle if x[1] == 0)
+
+
+for bed_ in (bed_x, krap):
+    om = plan.maak(pop[0], bed_, pop[1], om_hoofd=True, teller=Lijmt())
+    stap("hoofd: ernaast geeft veel lijmnaden, dan blijft de snede staan", om["snedes"] == [(0, 150.0)], str(om["snedes"]))
+
+
+class Arm(Lijmt):
+    """A cut through an arm holds no pin; a cut at the waist only does below 100 mm."""
+    def vlak(self, grenzen, as_, t):
+        if as_ == 0:
+            return self.vlakken(grenzen, as_, t, 4 if abs(grenzen[0][t - 1] - 150.0) < 40.0 else 0)
+        return self.vlakken(grenzen, as_, t, 4 if grenzen[2][t - 1] < 100.0 else 0)
+
+
+class Nooit(Arm):
+    """No pin anywhere but through the middle, and every joint to glue is free: the hard rule and W_GEEN keep the cut there."""
+    def vlak(self, grenzen, as_, t):
+        # the place is always there, so no part counts as loose: that rule must not do the work of this one
+        n = 4 if as_ == 0 and abs(grenzen[0][t - 1] - 150.0) < 25.0 else 0
+        return [(opp, n, cel, plek) for opp, _n, cel, plek in self.vlakken(grenzen, as_, t, 1)]
+
+    def prijs_vlak(self, vlakken):
+        return -3.0
+
+
+laag = (176.0, 176.0, 200.0)
+om = plan.maak(pop[0], laag, pop[1], om_hoofd=True, teller=Arm())
+stap("hoofd: naast het hoofd past geen pen, dan schuift de andere snede naar een plek met pennen",
+     not any(hoofd.raakt(h, a, c) for a, c in om["snedes"]) and any(a == 2 and c < 100.0 for a, c in om["snedes"]), str(om["snedes"]))
+ruim = (230.0, 230.0, 290.0)  # room for one cut beside the head: one cut without a pin is allowed, a model without any is not
+om = plan.maak(pop[0], ruim, pop[1], om_hoofd=True, teller=Nooit())
+stap("hoofd: nooit van pennen naar helemaal geen pennen", Nooit().aantal([[c for a, c in om["snedes"] if a == x] for x in range(3)])[0] > 0,
+     str(om["snedes"]))
+
+
+class Taille(Nooit):
+    """Pins at the waist always, beside the head never, and glue is free: only the rule for cuts without a pin counts."""
+    def vlak(self, grenzen, as_, t):
+        return self.vlakken(grenzen, as_, t, 4 if as_ == 2 or abs(grenzen[0][t - 1] - 150.0) < 25.0 else 0)
+
+
+om = plan.maak(pop[0], (151.0, 151.0, 200.0), pop[1], om_hoofd=True, teller=Taille())
+stap("hoofd: twee sneden zonder pen erbij is te veel, dan blijft de snede staan", any(a == 0 and c == 150.0 for a, c in om["snedes"]),
+     str(om["snedes"]))
+kapot = []
+om = plan.maak(pop[0], ruim, pop[1], om_hoofd=True, proef=lambda g: kapot.append(g) or len(kapot), slechter=lambda a, b: a == 2)
+stap("hoofd: valt de proefsnede tegen, dan het volgende plan", len(kapot) == 3 and [c for a, c in om["snedes"] if a == 0] == kapot[2][0]
+     and kapot[1][0] != kapot[2][0], str(kapot))
+om = plan.maak(pop[0], ruim, pop[1], om_hoofd=True, proef=lambda g: g, slechter=lambda a, b: True)
+stap("hoofd: vallen alle proefsneden tegen, dan het oude plan", om["snedes"] == [(0, 150.0)], str(om["snedes"]))
+m = schoon.Model(*pop)
+stap("hoofd: een stuk zonder pen wordt geteld", (m.zonder([[100.0, 200.0], [], []], [(0, (100.0, 30.0, 170.0))], False),
+     m.zonder([[100.0, 200.0], [], []], [(0, (100.0, 30.0, 170.0)), (0, (200.0, 30.0, 170.0))], False)) == (1, 0),
+     str(m.zonder([[100.0, 200.0], [], []], [(0, (100.0, 30.0, 170.0))], False)))
+klein = plan.maak(pop[0], (40.0, 40.0, 40.0), pop[1], om_hoofd=True)
+stap("hoofd: groter dan het bed, dan toch een plan", bool(klein) and klein.get("stukken", 0) > 8 and klein.get("fout") is None, str(klein)[:80])
+
 print(f"[sj-logica] KLAAR {len(fouten)} FOUT {fouten}")
 sys.exit(1 if fouten else 0)

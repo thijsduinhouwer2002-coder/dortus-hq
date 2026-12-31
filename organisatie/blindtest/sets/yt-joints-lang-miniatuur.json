@@ -1,0 +1,10 @@
+{
+  "titel": "YouTube-uitlegvideo Click Joints Pro (29 dec): miniatuur 'WHERE DO JOINTS GO?' tussen 3 YouTube-video's over gewrichten voor 3D-print in Blender",
+  "rol": "You make characters in Blender and want to 3D print one as a figure with moving joints. You search YouTube for how to add joints. You see these four video thumbnails. Pick the one you would click and watch first.",
+  "ons": [{"naam": "Gladiator, hoofd los boven een groene kogel, tekst rechts", "url": "https://raw.githubusercontent.com/thijsduinhouwer2002-coder/dortus-hq/main/commercie/filmpjes/joints-lang/miniatuur-1.jpg"}],
+  "concurrenten": [
+    {"naam": "Ball Joints in Blender (EASY) - Blender 3.0+ for 3D Printing (30.064 weergaven, GEZIEN 29 dec)", "url": "https://i.ytimg.com/vi/iXOR3AQp-NY/hqdefault.jpg"},
+    {"naam": "How To Design Articulating 3D Prints! Blender Tutorial! (51.354 weergaven, GEZIEN 29 dec)", "url": "https://i.ytimg.com/vi/y05kcJ8v_Y4/hqdefault.jpg"},
+    {"naam": "Cleave Quick Tip: Ball Joints for 3D Printed Figures (2.256 weergaven, GEZIEN 29 dec)", "url": "https://i.ytimg.com/vi/H8kdXLhU8XQ/hqdefault.jpg"}
+  ]
+}

@@ -1,23 +1,22 @@
-# YouTube-makers, nieuw gevonden 2026-12-28
+# YouTube-makers, nieuw gevonden 2026-12-30
 
 Bron: YouTube Data API v3 (GEZIEN), workflow youtube-makers.yml. Geen mailadressen in deze openbare repo; "mail" zegt alleen of er een adres in de kanaalbeschrijving staat. Score = passende woorden plus winkels plus mail; buiten 1.000 tot 500.000 abonnees min 5. Alles in youtube-gezien.csv wordt niet nog eens getoond.
 
 | score | kanaal | land | abonnees | mail | winkels | gevonden via |
 |---|---|---|---|---|---|---|
-| 5 | [3DPrintSOS](https://www.youtube.com/@3dprintsos) | US | 37600 | nee | patreon.com | blender character to 3d print: THIS is going to change how we design and 3D Print. 💯 |
-| 2 | [Punchi Drama](https://www.youtube.com/@punchidrama) | US | 184000 | ja |  | vtuber figure 3d printed: I Built a Giant 3D Mega Charizard X! 💙🔥 |
-| 1 | [THE WICKED ARCADE](https://www.youtube.com/@thewickedarcade) | ? | 1770 | nee |  | VRoid 3D print figure: mk95 kitana 🤘🏽 #mortalkombat #mk95 #kitana #shorts #subscribe #mortalkombatmovie |
-| 0 | [Bendapanda](https://www.youtube.com/@bendapandayt) | ? | 7750 | nee |  | print my vtuber model: GILLA IS MADE WITH AI!!! idk if true tho #gilla #vr |
-| 0 | [Steeleblocks](https://www.youtube.com/@steeleblocks) | US | 8090 | nee |  | indie game merch figure: Jazwares FNAF 1 Office |
-| 0 | [3D Print Rancher](https://www.youtube.com/@3dprintrancher) | US | 37900 | nee |  | blender character to 3d print: Turn House Photos Into a Premium 3D Printing Business! |
-| 0 | [Art plasticine](https://www.youtube.com/@artplasticine-c6j) | US | 25700 | nee |  | my oc as a figure 3d print: I Made Sprunki OC Cruelity (from Minecraft) With 3D pen #sprunki #sprunkioc #inc |
-| -4 | [Paolo Plugins](https://www.youtube.com/@paoloplugins) | ? | 0 | nee |  | VRoid 3D print figure: Blender Ctrl+J made one object. Why won’t the ear move? #Shorts |
-| -5 | [The Accidental Geek](https://www.youtube.com/@the_accidental_geek) | US | 596 | nee |  | vtuber merch figure acrylic: How to safely place your pins in a repeat itabag without stabbing your insert? # |
-| -5 | [LadyFruit](https://www.youtube.com/@ladyfruitblossom) | ? | 487 | nee |  | indie game merch figure: Endo Series Collection! / Five Nights at Freddy’s Jazwares #fnaf #jazwares |
-| -5 | [Switch and Click](https://www.youtube.com/@switchandclickofficial) | US | 1540000 | nee |  | resin kit doll 3d printed: I finally understand why people quit 3D printing for this. |
-| -5 | [ivaldyn](https://www.youtube.com/@ivaldyn11) | KR | 986 | nee |  | print my vtuber model: They Explode 50,000 Tin Droplets a Second to Print Your Chips |
-| -5 | [Jayton Burnett](https://www.youtube.com/@jaytonburnett) | US | 98 | nee |  | blender character to 3d print: Claude Code builds my 3D models in Blender, all in code |
-| -5 | [Adam78](https://www.youtube.com/@frogger78) | ? | 452 | nee |  | indie game merch figure: 🤖 Building A Five Nights at Freddy's Endo Army #fnaf #fnafmerch #jazwares #u |
-| -5 | [Bella Doll Atelier](https://www.youtube.com/@bellatrico) | ? | 20 | nee |  | ball jointed doll blender: No.06 Serin the Mermaid / Silver-haired BJD Making · Tail Wave Dance #Shorts |
-| -5 | [Smyths Toys Superstores](https://www.youtube.com/@smythstoys) | GB | 1150000 | nee |  | resin kit doll 3d printed: 3Doodler Start+ 3D Printing Pen Essentials Set #creativity #artsandcrafts #drawi |
-| -5 | [Тата тут](https://www.youtube.com/@tataishere_22) | ? | 1 | nee |  | BJD 3d print: My first BJD hands |
+| 2 | [3D Printylab](https://www.youtube.com/@3dprintylab) | US | 1580 | nee |  | resin kit doll 3d printed: 3D Print BMW M4 G82! 🏎️ Amazing 3D Printed Kit Card #shorts |
+| 2 | [XiaoJing](https://www.youtube.com/@xiaojing_live2d) | ? | 1420 | nee |  | print my vtuber model: The Live2D file behind a $1,000 VTuber model #vtuber |
+| 2 | [Lm3d_Official](https://www.youtube.com/@lm3d_official) | IT | 143000 | nee |  | 3d printed bjd articulated: 3d printing an articulated totodile!!!!!!! #pokemon #3dprinting #3dprinted #poke |
+| 1 | [LayerFoundry](https://www.youtube.com/@layer_foundry) | FI | 18200 | nee |  | poseable figure 3d print: I 3D Printed Grinch Hand… Now It Steals Christmas! 💚🎄 |
+| 1 | [blenderian](https://www.youtube.com/@blenderian.3d) | ? | 160000 | nee |  | VRoid 3D print figure: How to separate by loose parts in Blender #3d #blender |
+| 1 | [Print & Judge](https://www.youtube.com/@print_judge) | VN | 95800 | nee |  | 3d printed bjd articulated: This 3D Printed Ice Bear Has Serious Chill Vibes! |
+| 1 | [MIYA Dollrothy](https://www.youtube.com/@dollrothy) | JP | 1470 | nee |  | BJD 3d print: 3D Printing  Fix Software Errors & Enhance Your Prints!  #bjd  #dollcollecti |
+| 0 | [dollris_AIartist](https://www.youtube.com/@dollrisai) | ? | 5990 | nee |  | vtuber figure 3d printed: AI modeling 3d print ideas!for my dolls#3dprint #doll#TripoAl #ai3d #diy #chobit |
+| 0 | [Takerlama Official](https://www.youtube.com/@takerlamaofficial) | US | 3870 | nee |  | VRoid 3D print figure: How Good Is Takerlama’s $218 Mortal Kombat 2 Kitana Cosplay? #Takerlama |
+| -2 | [The Polygon Theory](https://www.youtube.com/@thepolygontheory) | ? | 18 | ja |  | VRoid 3D print figure: The Easiest Way to Create a 3D Character with AI (ChatGPT + Tripo + Blender) |
+| -2 | [Cults 3D](https://www.youtube.com/@cults.3d) | ? | 643 | nee | cults3d.com | poseable figure 3d print: 🩺 Doctor Doom Modular Figure • 3MF files |
+| -3 | [3DPupkin](https://www.youtube.com/@3dpupkin) | ? | 225 | nee | makerworld.com | blender character to 3d print: I 3D Printed a Chessboard That Rolls Up! |
+| -4 | [Slim](https://www.youtube.com/@slim41551) | ? | 151 | nee |  | VRChat avatar 3d print: Vibed to "ECHO" #vrchat #vrchatdancer |
+| -4 | [Clark Prints](https://www.youtube.com/@clarkprints) | ? | 8 | nee |  | 3d printed bjd articulated: How to 3D print a HUMAN SIZE statue 😳 #3dprinting #shorts |
+| -5 | [CUBIX VOID 3D](https://www.youtube.com/@cubix_void_3d) | ? | 16 | nee |  | Mixamo character 3d print: Prisma 3d physics animation #prisma3d #animation #simulation #3d #mobile |
+| -5 | [Arvent Clip.](https://www.youtube.com/@arventclip) | ID | 122 | nee |  | vtuber merch figure acrylic: The Most Chaotic Way to Display Merchandise on Your Wall |

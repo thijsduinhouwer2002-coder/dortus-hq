@@ -24,7 +24,7 @@ from ..gesloten import gespiegeld, is_gesloten
 from .. import gewricht
 from ..gewricht import in_echt, kijk_regio, meld, recht, ruim_op, solver_naam, verhuis
 from ..uit_elkaar import echte_matrix
-from .. import een_lid, uit_elkaar
+from .. import een_lid, uit_elkaar, zwaar
 from . import afstand
 from .. import cursor_lid
 from . import snippers
@@ -363,6 +363,14 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                     for d in (deel_a, deel_b):
                         d.data.transform(frame)
                         d.data.update()
+            except zwaar.TeZwaar as e:  # 29 dec: past niet in het geheugen, een andere poging ook niet
+                ruim_op(hulp)
+                bpy.data.meshes.remove(me_bron)
+                if lokaal:
+                    bpy.data.meshes.remove(me_snij)
+                bron["cj_weigering"] = str(e)
+                meld(self, {"WARNING"}, str(e))
+                return {"CANCELLED"}
             except RuntimeError as e:  # controleur (d), punt 4: geen hulpobjecten achterlaten
                 ruim_op(hulp)
                 if i < laatste:

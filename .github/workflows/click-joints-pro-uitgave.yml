@@ -18,8 +18,8 @@ permissions:
   actions: read
 
 env:
-  TAG: click-joints-pro-v1.2.33
-  VERSIE: "1.2.33"
+  TAG: click-joints-pro-v1.2.34
+  VERSIE: "1.2.34"
   RUN: ${{ inputs.run_id }}
 
 jobs:

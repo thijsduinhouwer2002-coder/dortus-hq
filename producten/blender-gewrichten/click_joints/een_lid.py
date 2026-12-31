@@ -53,6 +53,12 @@ KRAAG = [None]
 PROEF = []  # 0.1.3 (#306): punten van het lid zelf (zonder marge), in het frame; _samen kijkt of H ze bevat
 
 
+# 29 dec (GEZIEN, trein met een lid van 197.602 vlakken, 5.3.0): de Exact-UNION van omhulsel en lid liep over 9 GB en
+# Blender stopte, ook in 0.1.15. De verschoven huid van het lid snijdt zichzelf, en dan groeit Exact zo hard als met Self
+# Intersection. Zelfde grens als omhulsel.py al had.
+MAX_UNION_EXACT = 60000
+
+
 def reset():
     STAND.update(h=None, kant=None, solver=None, bronnen={})
     PROEF.clear()
@@ -381,7 +387,8 @@ def _samen(hb, lb, frame, hulp, lid_dicht):
         # nog eens met Self Intersection, en lukt ook dat niet, de terugval "los".
         doel_vol = max(_volume(hb), _volume(lb))
         doel_kader = _kader(lb)
-        for zelf in (False, True):
+        zwaar = len(hb.faces) + len(lb.faces) > MAX_UNION_EXACT  # dan meteen de voxelvorm hieronder, die is licht
+        for zelf in () if zwaar else (False, True):
             m = h.modifiers.new("samen", "BOOLEAN")
             m.operation, m.object, m.solver = "UNION", lo, "EXACT"
             m.use_self = zelf

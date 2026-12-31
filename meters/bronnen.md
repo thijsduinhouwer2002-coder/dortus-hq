@@ -1,20 +1,20 @@
 # Meting per bron en per knop (sinds 10 dec 2026)
 
-Gemeten 2026-12-29 03:47 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
+Gemeten 2026-12-31 01:48 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
 
 ## Hoe echt is dit bezoek?
 
 Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting per dag, regels in `meters/echt.md`:
 
-| | 12-22 | 12-23 | 12-24 | 12-25 | 12-26 | 12-27 | 12-28 |
+| | 12-24 | 12-25 | 12-26 | 12-27 | 12-28 | 12-29 | 12-30 |
 |---|---|---|---|---|---|---|---|
-| Alle bezoekers | 61 | 32 | 19 | 29 | 19 | 15 | 14 |
-| **Waarschijnlijk echt** | 7 tot 21 | 10 tot 12 | 6 tot 7 | 13 tot 16 | 6 tot 9 | 2 tot 7 | 6 tot 11 |
-| Waarschijnlijk wij | 3 | 4 | 3 | 5 | 1 | 2 | 1 |
-| Waarschijnlijk automaat | 37 | 16 | 9 | 8 | 9 | 6 | 2 |
-| Niet te zeggen (telt mee in de bovenkant) | 14 | 2 | 1 | 3 | 3 | 5 | 5 |
+| Alle bezoekers | 19 | 29 | 19 | 15 | 14 | 28 | 23 |
+| **Waarschijnlijk echt** | 6 tot 7 | 13 tot 16 | 6 tot 9 | 2 tot 7 | 6 tot 11 | 12 tot 19 | 5 tot 14 |
+| Waarschijnlijk wij | 3 | 5 | 1 | 2 | 1 | 5 | 3 |
+| Waarschijnlijk automaat | 9 | 8 | 9 | 6 | 2 | 4 | 6 |
+| Niet te zeggen (telt mee in de bovenkant) | 1 | 3 | 3 | 5 | 5 | 7 | 9 |
 
-## Per bron (utm_source): sinds 10 dec, en vandaag (2026-12-29)
+## Per bron (utm_source): sinds 10 dec, en vandaag (2026-12-31)
 
 | Bron | Waar de link staat | Bezoek dortus.com | Verkopen Gumroad | Omzet USD | Vandaag bezoek | Vandaag verkopen |
 |---|---|---|---|---|---|---|
@@ -36,7 +36,7 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | superhive-twijfel | Superhive Pro, twijfelblok, link naar de gratis versie (11 dec) | niet meetbaar | niet meetbaar | niet meetbaar | niet meetbaar | niet meetbaar |
 | itch-twijfel | itch Pro, twijfelblok, link naar de gratis versie (11 dec) | niet meetbaar | niet meetbaar | niet meetbaar | niet meetbaar | niet meetbaar |
 | gumroad-docs | Gumroad Pro, link naar de docs (11 dec) | 0 | 0 | 0.00 | 0 | 0 |
-| superhive-docs | Superhive Pro, link naar de docs (11 dec) | 0 | 0 | 0.00 | 0 | 0 |
+| superhive-docs | Superhive Pro, link naar de docs (11 dec) | 1 | 0 | 0.00 | 0 | 0 |
 | itch-docs | itch Pro, link naar de docs (11 dec) | 1 | 0 | 0.00 | 0 | 0 |
 | press-kit | dortus.com/click-joints/press, links naar Gumroad (11 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
 | gids-ai3d | dortus.com gids Meshy of Tripo, Pro- en gratis-knop (11 dec) | n.v.t. | 0 | 0.00 | n.v.t. | 0 |
@@ -57,7 +57,7 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | zenn-boolean | Zenn-artikel over Blender-booleans (25 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | vtuber-nook | VTuber Nook, gewrichtencheck (25 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | dortus-gids-compare | dortus.com vergelijkingsgids (25 dec) | 0 | 0 | 0.00 | 0 | 0 |
-| yt-knip-besch | YouTube _jYrQXgm4qU, beschrijving, naar /click-cuts/ (25 dec) | 2 | 0 | 0.00 | 0 | 0 |
+| yt-knip-besch | YouTube _jYrQXgm4qU, beschrijving, naar /click-cuts/ (25 dec) | 3 | 0 | 0.00 | 0 | 0 |
 | yt-knip-reactie | YouTube _jYrQXgm4qU, vaste reactie, naar /click-cuts/gids/split-model-3d-print-blender/ (25 dec) | 2 | 0 | 0.00 | 0 | 0 |
 | yt-demo-pro-besch | YouTube Yte--ysR1ZI, beschrijving, naar /avatar/ (25 dec) | 2 | 0 | 0.00 | 0 | 0 |
 | yt-demo-pro-reactie | YouTube Yte--ysR1ZI, vaste reactie, naar /click-joints/joint-check/ (25 dec) | 2 | 0 | 0.00 | 0 | 0 |
@@ -75,7 +75,7 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | yt-touch-besch | YouTube UtrFjU8r1aY, beschrijving, naar /touch/ (25 dec) | 2 | 0 | 0.00 | 0 | 0 |
 | yt-touch-reactie | YouTube UtrFjU8r1aY, vaste reactie, naar /touch/help/ (25 dec) | 1 | 0 | 0.00 | 0 | 0 |
 | yt-touch-reactie-ja | YouTube UtrFjU8r1aY, vaste reactie, Japanse regel, naar /touch/ (25 dec) | 2 | 0 | 0.00 | 0 | 0 |
-| yt-cuts-helm-besch | YouTube J8pO7x3YKdE, beschrijving, naar /click-cuts/ (25 dec) | 3 | 0 | 0.00 | 0 | 0 |
+| yt-cuts-helm-besch | YouTube J8pO7x3YKdE, beschrijving, naar /click-cuts/ (25 dec) | 4 | 0 | 0.00 | 0 | 0 |
 | yt-cuts-helm-reactie | YouTube J8pO7x3YKdE, vaste reactie, naar /click-cuts/gids/cosplay-prop-3d-print-blender/ (25 dec) | 2 | 0 | 0.00 | 0 | 0 |
 | madewithvrm | Made with VRM, gewrichtencheck, project 158 (25 dec) | 1 | 0 | 0.00 | 0 | 0 |
 | steam-vroid | Steam-gids bij VRoid Studio, link onderaan (25 dec) | 0 | 0 | 0.00 | 0 | 0 |
@@ -174,34 +174,40 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | lijst-vtresources | aanmelding op vtresources.carrd.co, link naar dortus.com (dec 2026) | 0 | 0 | 0.00 | 0 | 0 |
 | o2212-b2 | BOOTH-antwoord aan maker B2, link naar de docs (22 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | free-addon-feedback | direct-zip van de gratis add-on, knop naar de vraag (plaatsrij 14 dec) | 0 | 0 | 0.00 | 0 | 0 |
-| blender | andere bron (niet door ons gezet of ouder) | 11 | 0 | 0.00 | 0 | 0 |
+| billybeige | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
+| blender | andere bron (niet door ons gezet of ouder) | 11 | 0 | 0.00 | 0 | onbekend |
+| blendhub | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
 | cgdive-check | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
-| chatgpt.com | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | 0 |
+| chatgpt.com | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | onbekend |
+| creatorsfirst3d | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
 | digitalproduction.com | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | onbekend |
-| eigen-proef | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
+| eigen-proef | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | onbekend |
 | extensions-gids | andere bron (niet door ons gezet of ouder) | 4 | 0 | 0.00 | 0 | 0 |
 | gratis-hulp | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
 | itch-split-top | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | 0 |
 | joint-check-ja | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | 0 |
 | mail-magnetenspecialist | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | onbekend |
-| partner-j05 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 1 | 0 |
+| o2912-m2 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 1 | 0 |
+| partner-j05 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
 | partner-j08 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
 | partner-j09 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
 | partner-j11 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
-| partner-j23 | andere bron (niet door ons gezet of ouder) | 4 | 0 | 0.00 | 1 | 0 |
+| partner-j23 | andere bron (niet door ons gezet of ouder) | 4 | 0 | 0.00 | 0 | 0 |
 | partner-j31 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
-| partner-p09 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
+| partner-p09 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | onbekend |
 | partner-p38 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
 | partner-q14 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
 | pers-mogura | nieuwstips aan de pers (11 dec) | 2 | 0 | 0.00 | 0 | onbekend |
 | thangs | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | onbekend |
 | vrm-dev | andere bron (niet door ons gezet of ouder) | 10 | 0 | 0.00 | 0 | onbekend |
-| x508 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 1 | 0 |
+| x401 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
+| x508 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
 | youtube | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | 0 |
 | youtube-cuts-helm | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
 | youtube-cuts-lang | andere bron (niet door ons gezet of ouder) | 6 | 0 | 0.00 | 0 | onbekend |
-| youtube-cuts-lang-comment | andere bron (niet door ons gezet of ouder) | 5 | 0 | 0.00 | 0 | 0 |
+| youtube-cuts-lang-comment | andere bron (niet door ons gezet of ouder) | 5 | 0 | 0.00 | 0 | onbekend |
 | youtube-cuts-short-comment | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | onbekend |
+| youtube-kanaal | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | 0 |
 | yt-demo-pro | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | 0 |
 | yt-droom-en-dortus | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | onbekend |
 | yt-droom-ja-dortus | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | onbekend |
@@ -209,24 +215,25 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | yt-droom1-ja | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | onbekend |
 | yt-lang-samoerai | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | 0 |
 | yt-neck-d | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | onbekend |
+| yt-ridder-short | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | 0 |
 | Superhive (alle bronnen) | superhivemarket.com, met de hand | n.v.t. | 3 (Superhive) | 32.29 (na kosten) | n.v.t. | 0 |
 
-## Per knop op dortus.com: kliks sinds 10 dec, en vandaag (2026-12-29)
+## Per knop op dortus.com: kliks sinds 10 dec, en vandaag (2026-12-31)
 
 | Knop (event) | Wat | Naar een winkel | Kliks | Vandaag |
 |---|---|---|---|---|
 | koop-gumroad-pro | Koop Pro op Gumroad | ja | 11 | 0 |
-| koop-gumroad-studio | Koop Studio op Gumroad | ja | 1 | 0 |
+| koop-gumroad-studio | Koop Studio op Gumroad | ja | 2 | 0 |
 | koop-superhive-pro | Pro op Superhive | ja | 1 | 0 |
 | gratis-extensions | Gratis versie op Blender Extensions | ja | 10 | 0 |
 | naar-extensions | Naar Blender Extensions | ja | 0 | 0 |
-| gratis-zip | Gratis zip downloaden | ja | 19 | 1 |
+| gratis-zip | Gratis zip downloaden | ja | 19 | 0 |
 | twijfel-gratis | Twijfelblok: naar de gratis versie (11 dec) | nee | 0 | 0 |
 | twijfel-demo | Twijfelblok: naar de Pro demo (11 dec) | nee | 0 | 0 |
 | results-demo | Real results: naar de Pro demo (11 dec) | nee | 0 | 0 |
 | gids-demo | Gids: naar de Pro demo (11 dec) | nee | 0 | 0 |
 | naar-resultaten | Click Joints-pagina: See the parts Pro made (23 dec) | nee | 0 | 0 |
-| hulp-pro-rig | Hulppagina gratis: See what Pro does with a rig (23 dec) | nee | 0 | 0 |
+| hulp-pro-rig | Hulppagina gratis: See what Pro does with a rig (23 dec) | nee | 1 | 0 |
 | hulp-naar-pro | Hulppagina gratis: See what Pro does differently (23 dec) | nee | 0 | 0 |
 | hulp-begin | Hulppagina gratis: I just installed it (24 dec) | nee | 1 | 0 |
 | hulp-vast | Hulppagina gratis: I'm stuck (24 dec) | nee | 0 | 0 |
@@ -237,7 +244,7 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | proef-gewricht | Proefpagina: gewricht geplaatst met een tik (elk gewricht een keer per bezoek) | nee | 8 | 0 |
 | proef-alles | Proefpagina: Add all 9 joints | nee | 0 | 0 |
 | proef-fout | Proefpagina: robot laden mislukt | nee | 0 | 0 |
-| naar-click-joints | Naar de Click Joints-pagina (voorpagina, Click Bind en proefpagina samen) | nee | 9 | 0 |
+| naar-click-joints | Naar de Click Joints-pagina (voorpagina, Click Bind en proefpagina samen) | nee | 12 | 0 |
 | naar-gewrichtencheck | Naar de gewrichtencheck (VRoid-gids en proefpagina samen) | nee | 0 | 0 |
 | gewrichten-check-klaar | Gewrichtencheck: eigen figuur nagekeken | nee | 0 | 0 |
 | naar-bone-heat-check | Naar de Bone Heat-check (gids en Click Bind-hulp samen) | nee | 0 | 0 |
@@ -253,9 +260,9 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | naar-tools | Naar het overzicht van de tools | nee | 0 | 0 |
 | naar-tools-hinge-box | Naar tool hinge box | nee | 0 | 0 |
 | naar-tools-fit | Naar tool fit | nee | 0 | 0 |
-| naar-gratis | Naar de gratis Click Joints (alle pagina's samen) | nee | 14 | 2 |
+| naar-gratis | Naar de gratis Click Joints (alle pagina's samen) | nee | 14 | 0 |
 | naar-click-bind | Naar de Click Bind-pagina (alle pagina's samen) | nee | 0 | 0 |
-| naar-click-flex | Naar de Click Flex-pagina (voorpagina en Click Grip samen) | nee | 0 | 0 |
+| naar-click-flex | Naar de Click Flex-pagina (voorpagina en Click Grip samen) | nee | 1 | 0 |
 | naar-click-grip | Naar de Click Grip-pagina (voorpagina en Click Flex samen) | nee | 0 | 0 |
 | koop-gumroad-flex | Koop Click Flex op Gumroad | ja | 0 | 0 |
 | koop-gumroad-grip | Koop Click Grip op Gumroad | ja | 0 | 0 |
@@ -276,18 +283,22 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | feedback-gratis-genoeg | Vraag gratis: de gratis versie is genoeg | nee | 0 | 0 |
 | feedback-anders | Vraag gratis: iets anders | nee | 0 | 0 |
 | feedback-tekst | Vraag gratis: tekst verstuurd (tekst zelf alleen in Amami, niet in de repo) | nee | 0 | 0 |
-| download-gratis-kit | ander event | ? | 1 | 0 |
+| avatar-view | ander event | ? | 3 | 0 |
+| cuts-film-start | ander event | ? | 1 | 0 |
+| download-gratis-kit | ander event | ? | 2 | 0 |
 | fit-bestand-geladen | ander event | ? | 1 | 0 |
+| gratis-kit-booth | ander event | ? | 1 | 0 |
 | gratis-kit-link | ander event | ? | 2 | 0 |
 | hingebox-klaar | ander event | ? | 1 | 0 |
 | joint-klaar | ander event | ? | 1 | 0 |
 | koop-booth-click-cuts | ander event | ? | 1 | 0 |
 | koop-booth-pro | ander event | ? | 1 | 0 |
-| koop-gumroad-click-cuts | ander event | ? | 9 | 0 |
+| koop-gumroad-click-cuts | ander event | ? | 11 | 0 |
 | mail-vak-getoond | ander event | ? | 1 | 0 |
 | menu-pro | ander event | ? | 4 | 0 |
 | mirror-bestand-geladen | ander event | ? | 1 | 0 |
-| naar-avatar | ander event | ? | 1 | 0 |
+| naar-avatar | ander event | ? | 2 | 0 |
+| naar-avatar-gids | ander event | ? | 1 | 0 |
 | naar-booth-gratis | ander event | ? | 1 | 0 |
 | naar-click-cuts | ander event | ? | 1 | 0 |
 | naar-gratis-hulp | ander event | ? | 1 | 0 |
@@ -318,7 +329,7 @@ Kliks op koop-gumroad-pro en koop-gumroad-studio samen per plek (oude bronnen va
 
 ## Proef: hulppagina gratis Click Joints laat zien wat Pro doet
 
-**loopt nog.** 5 bezoeken en 0 kliks op "See what Pro does with a rig", 2026-12-24 tot en met 2026-12-27.
+**loopt nog.** 9 bezoeken en 1 kliks op "See what Pro does with a rig", 2026-12-24 tot en met 2026-12-29.
 
 Grens, vooraf vastgelegd: oordeel bij 60 bezoeken of op 20 januari. 4 of meer kliks is doorgaan, 0 of 1 is stoppen, 2 of 3 is doormeten tot 120 bezoeken. Minder dan 30 bezoeken op 20 januari is geen uitslag. Eigen bezoek en automaten zitten in deze telling.
 
@@ -528,10 +539,32 @@ Hoort bij de uitslag: op 24 dec kreeg de pagina bovenaan drie knoppen, zes nieuw
 | 2026-12-28 | partner-q14 | bezoek dortus.com | 1 |
 | 2026-12-28 | yt-cuts-helm-besch | bezoek dortus.com | 1 |
 | 2026-12-28 | yt-demo-pro | bezoek dortus.com | 1 |
+| 2026-12-29 | blendhub | bezoek dortus.com | 1 |
+| 2026-12-29 | creatorsfirst3d | bezoek dortus.com | 1 |
+| 2026-12-29 | knop:avatar-view | kliks | 3 |
+| 2026-12-29 | knop:cuts-film-start | kliks | 1 |
+| 2026-12-29 | knop:gratis-kit-booth | kliks | 1 |
 | 2026-12-29 | knop:gratis-zip | kliks | 1 |
+| 2026-12-29 | knop:hulp-pro-rig | kliks | 1 |
+| 2026-12-29 | knop:koop-gumroad-studio | kliks | 1 |
+| 2026-12-29 | knop:naar-avatar-gids | kliks | 1 |
+| 2026-12-29 | knop:naar-click-flex | kliks | 1 |
+| 2026-12-29 | knop:naar-click-joints | kliks | 3 |
 | 2026-12-29 | knop:naar-gratis | kliks | 2 |
 | 2026-12-29 | partner-j05 | bezoek dortus.com | 1 |
 | 2026-12-29 | partner-j23 | bezoek dortus.com | 1 |
+| 2026-12-29 | superhive-docs | bezoek dortus.com | 1 |
+| 2026-12-29 | x401 | bezoek dortus.com | 1 |
 | 2026-12-29 | x508 | bezoek dortus.com | 1 |
+| 2026-12-29 | youtube-kanaal | bezoek dortus.com | 2 |
+| 2026-12-29 | yt-cuts-helm-besch | bezoek dortus.com | 1 |
+| 2026-12-30 | billybeige | bezoek dortus.com | 1 |
+| 2026-12-30 | knop:download-gratis-kit | kliks | 1 |
+| 2026-12-30 | knop:koop-gumroad-click-cuts | kliks | 2 |
+| 2026-12-30 | knop:naar-avatar | kliks | 1 |
+| 2026-12-30 | youtube-kanaal | bezoek dortus.com | 1 |
+| 2026-12-30 | yt-knip-besch | bezoek dortus.com | 1 |
+| 2026-12-30 | yt-ridder-short | bezoek dortus.com | 2 |
+| 2026-12-31 | o2912-m2 | bezoek dortus.com | 1 |
 
 Nullen per dag staan alleen in de csv. Een dag die nog loopt, telt tot het meetmoment.
