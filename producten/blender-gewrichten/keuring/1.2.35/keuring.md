@@ -60,3 +60,32 @@ Zelf gedraaid op Linux met Blender 5.3.0, tenzij er iets anders staat. De bestan
 - Windows en Mac, en een echte print.
 - De fout midden in de knop en de oude bestanden in 4.2.
 - De samoerai opnieuw door Make watertight: alleen de toets met de zwaardpunt gedraaid.
+
+# Nakeuring, 31 dec 2026, zelfde keurder
+Wat ik keurde: commit 2bde8906 en de test-zip met sha256 8cacc2ed...
+Akkoord: ja, als testversie. Uitbrengen mag pas als de twee punten onder "Moet voor het uitbrengen" klaar zijn.
+
+| Punt | Akkoord | Wat ik zelf heb gezien |
+|---|---|---|
+| 1. Schoudersnede door de romp | ja | Ready Player Me zelf opnieuw gesneden met deze zip: 6 gewrichten (live 5), romp heel, geen losse stukken, geen overlap. Evenveel van het model kwijt als bij live (392 tegen 395 kubieke cm over). `toetsen_meer_figuren.py` helemaal gedraaid in 5.3.0: 41 OK, 0 FOUT, met 9b en 9c. |
+| 2. Heupen van AvatarSample_D | ja, onder voorbehoud van GitHub | De oorzaak klopt: nieuwe punten telden als het laatste eiland. De nieuwe toetsen (e) en (g) falen op de vorige zip en slagen nu, in 5.3.0 en 4.2.23. Bestand van de bouwer met de glb: 9 gewrichten. De toets met de vrm kon ik niet zelf draaien. |
+| 3. Cyber Hunter van 4 naar 2 | ja, voor de testversie | Het staat in de plakkaart, met de zin voor de uitgavetekst. Het is een voorlopig besluit van de coördinator, niet van Thijs. Thijs beslist over uitbrengen. |
+| 4. Ontbrekende figuren | ja, met een kanttekening | Mech Suit zelf opnieuw gesneden met deze zip: 3 gewrichten, geen los onderbeen meer. Overlord is hetzelfde bestand als "krijger": 5. VRoid A 4 en B 2 (live volgens de tabel van de bouwer 2 en 2). Alle beelden bekeken. |
+
+**Overlap in rust.** Zelf gemeten op een andere manier dan de bouwer (punten die in een ander deel liggen), op 13 opgeslagen figuren uit p44, p46 en p47 en op mijn eigen drie: nergens overlap. Voor deze ronde is dat genoeg. Een vaste toets in de repo is er niet, en zonder die toets kan A1 ongemerkt terugkomen.
+
+**Drie bouwen door elkaar.** Ready Player Me, Michelle en Mech Suit heb ik met de laatste zip gedraaid. Ze geven hetzelfde aantal en dezelfde inhoud als de tabel. Orion, Overlord, Draconic Sorceress, Cyber Hunter, sample-knight en UE4 zijn niet met precies deze zip gemeten.
+
+**De afspraak vooraf is niet gehaald.** Punt 2 vroeg minstens 5 van de 7 slechte figuren met 5 of meer gewrichten. Gemeten: Draconic Sorceress 7, Overlord 5, VRoid A 4, Mech Suit 3, VRoid B 2, UE4 2. HairSample_Male is niet met een van deze bouwen gemeten. Het zijn er dus 2 van de 6, hooguit 3 van de 7. Punt 3 is ook niet gehaald (Cyber Hunter). De afspraak zegt zelf dat dit er dan zo moet staan; dat staat nog nergens.
+
+**GitHub.** Run 53041149294 liep nog om 22:30 UTC, nergens een fout. De stap waar het vorige keer misging was in alle drie de versies langer bezig (34 tot 40 minuten) dan toen hij rood werd (11 tot 25 minuten). Dat wijst erop dat de heuptoets voorbij is, maar het is geen bewijs.
+
+## Moet voor het uitbrengen
+1. Run 53041149294 groen in 4.2.23, 5.2.3 en 5.3.0.
+2. In `afspraak-vooraf.md` of de plakkaart zetten dat punt 2 en punt 3 niet gehaald zijn, met deze aantallen, en HairSample_Male nog meten. Thijs moet dat zien bij de keuze over uitbrengen. De uitgavetekst mag dus niet beloven dat de meeste figuren nu lukken.
+
+## Kan (mag later)
+1. Overlap in rust als vaste toets, ook na een hele knop.
+2. `kogel_fout` vangt alleen een arm met een been eraan. Een arm met een halve romp, of met romp en hoofd, maar zonder been, gaat er nog door (zelf nagespeeld op die ene functie: geen melding). Op geen echt figuur gezien. Ook kijken naar het bot van romp, nek of hoofd zou dit dichten.
+3. Michelle gaat van 6 naar 5 gewrichten tegenover de vorige testversie: de linkerschouder valt af met "joint outside the mesh". Live gaf 0, dus het blijft winst.
+4. A6, A10, A11, C2 en C3 van hierboven staan nog open. De holle schil en de rok als blok zijn onveranderd.
