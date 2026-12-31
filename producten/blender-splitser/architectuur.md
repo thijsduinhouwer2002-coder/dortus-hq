@@ -97,3 +97,4 @@ Op elk stuk: `sj_stuk`, `sj_cel`, `sj_midden_mm`, `sj_gaten` (JSON: p, as, teken
 - Geheugen bij Split to fit (Blender 5.3, Manifold, gemeten 29 dec 2026 door de thread van 1.1.24): 5,0 GB bij 2 miljoen vlakken, 8,0 GB bij 3 miljoen. Daarom `GB_PER_MILJOEN` 2,7 in `in_een_klik.py`.
 
 Bekende grens (31 dec 2026, ook in 1.1.25): in Blender 4.2 geeft Exact bij een holle bol met een hoofd op één van 17 hoekpunten niets terug. Dan volgt de waterdichte kopie, en die is massief. In 5.3 niet. De toets "holle bol, hoofd overkant" kiest dat punt soms (volgorde van bmesh wisselt per start) en is dan terecht rood.
+Ook bekend: `hinder` kijkt met stralen vanuit een steekproef van driehoeken en kan twee dunne, kruisende balken missen. Het gotische beeld (700 mm, 35 delen) krijgt geen lijmplan, omdat delen elkaar over en weer hinderen; het paneel zegt dan "Try the fit before you glue".

@@ -46,7 +46,7 @@ A part is red. What now?
 The row in More settings, step 4 says why: too big (pick the right printer, or add a cut), not watertight (try Make watertight with a larger Voxel (mm)), or too little wall around a hole (a smaller pin or magnet, or a higher Min. wall (mm) so holes stay further from the edge). Orange means the wall around a hole is thinner than Min. wall (mm).
 
 In which order do I glue the parts?
-Follow the steps in the panel (More settings, step 4) or in the README.txt next to your exported parts, for example 1 + 2, then 3 + 4, then those two halves. In every step the parts slide straight onto each other. Put everything together once without glue first. The numbers on a cut face, like 3-5, tell you which two parts meet there.
+Follow the steps in the panel (More settings, step 4) or in the README.txt next to your exported parts, for example 1 + 2, then 3 + 4, then those two halves. In every step all pins point the same way. Put everything together once without glue first. No steps shown? Then Click Cuts found no good order: try the fit and look for it yourself. The numbers on a cut face, like 3-5, tell you which two parts meet there.
 
 Thin or hollow models?
 Some joints have no room for a pin or magnet; Click Cuts tells you which ones to glue.
