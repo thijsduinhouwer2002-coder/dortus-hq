@@ -73,6 +73,8 @@ def naar_kind(armature, pose_bot):
 
 KORT_BOT = 0.05  # een bot korter dan dit deel van de afstand tot zijn kind heeft geen echte lengte
 
+LANG_BOT = 3.0  # en een bot langer dan dit aantal keer die afstand ook niet
+
 
 def _kind_afstand(armature, pose_bot):
     """Afstand (wereld) van de botkop tot de verste kop van een kindbot, 0 zonder kind."""
@@ -86,17 +88,19 @@ def bot_lengte(armature, pose_bot):
     andere FBX-omzettingen) komt in Blender binnen met botten van 1/100 van hun lengte; de koppen staan wel goed. De
     schouder- en heupkogel zochten dan op "this 0 mm bone" en vonden nooit een plek. Is het bot korter dan KORT_BOT keer
     de afstand tot zijn kind, dan telt die afstand. Een laatste bot (scheen zonder voet) krijgt dezelfde
-    vergroting als zijn ouder: de importeur gaf het de lengte van die ouder. Elke andere rig: gewoon de botlengte."""
+    vergroting als zijn ouder: de importeur gaf het de lengte van die ouder. Elke andere rig: gewoon de botlengte.
+    31 dec: andersom ook. Een Mixamo-glb in centimeters gaf na de import botten van 4 meter in een figuur van 300 mm
+    (Michelle, Xbot, GEZIEN); "een stukje verder langs het bot" lag dan ver buiten het model."""
     mw = armature.matrix_world
     lengte = ((mw @ pose_bot.tail) - (mw @ pose_bot.head)).length
     kind = _kind_afstand(armature, pose_bot)
     if kind > 0:
-        return kind if lengte < KORT_BOT * kind else lengte
+        return kind if lengte < KORT_BOT * kind or lengte > LANG_BOT * kind else lengte
     ouder = pose_bot.parent
     if ouder is not None and not pose_bot.children:
         o_lengte = ((mw @ ouder.tail) - (mw @ ouder.head)).length
         o_kind = _kind_afstand(armature, ouder)
-        if 0 < o_lengte < KORT_BOT * o_kind:
+        if 0 < o_lengte < KORT_BOT * o_kind or 0 < o_kind < o_lengte / LANG_BOT:
             return lengte * o_kind / o_lengte
     return lengte
 
@@ -108,6 +112,8 @@ def bot_staart(armature, pose_bot):
     lengte = bot_lengte(armature, pose_bot)
     if abs(lengte - (staart - kop).length) <= 1e-9 * max(1.0, lengte):
         return staart
+    if lengte < (staart - kop).length and naar_kind(armature, pose_bot) is not None:
+        return kop + naar_kind(armature, pose_bot) * lengte  # te lang bot: ook zijn richting zegt niets
     return kop + ((mw @ pose_bot.matrix).to_3x3() @ Vector((0, 1, 0))).normalized() * lengte
 
 
@@ -1557,6 +1563,11 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 if mp.col[2].to_3d().angle(m.col[2].to_3d()) > math.radians(0.5):
                     precies_vanaf = len(kandidaten)
                     kandidaten = kandidaten + kogel_schuif(context, doel, mp, lengte)
+                ruw = (arm.matrix_world @ pb.tail - arm.matrix_world @ pb.head).length
+                if sleutel == "NECK" and ruw > LANG_BOT * lengte:
+                    # 31 dec (HVGirl): met de goede botlengte schoof de kogel omhoog, een dunne nek in, en viel hij af. Bij de
+                    # botkop zelf (waar hij met de veel te lange botten altijd bleef) paste hij wel.
+                    kandidaten = kandidaten + kogel_schuif(context, doel, m, ruw)[:1]
                 if sleutel == "NECK":
                     # 1.2.30: na alle gewone plekken het ruimste punt van het snijvlak (nek_ruim.py), eerst met de
                     # lidas precies naar het kind. Komt alleen aan de beurt na een weigering.
