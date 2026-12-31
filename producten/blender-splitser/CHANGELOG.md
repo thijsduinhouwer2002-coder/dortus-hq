@@ -6,6 +6,7 @@
 - Good to know: a curved cut face can't lie flat on the bed, so these parts often need supports where a flat cut needs none. A note under the result says which cut. Choose a flat cut when easy printing matters more than a hidden seam.
 - Good to know: it follows one body part at a time, the one at the middle of the cut. It can only follow a groove that is there: on a smooth arm or neck the seam wanders a bit and is no better than a flat cut. When the seam can't work, for example because something hangs over it or a tail joins the body right there, you get the reason and nothing is cut. A thin wall, like a helmet, gets no inner bosses on a curved face: glue that joint, or cut it flat. Split to fit still makes flat cuts.
 - Fixed: when you moved one cut and pressed Split to fit again, a cut you had not touched could leave an extra loose slice, like a slice of an elephant's trunk with its own number. Now such a slice stays on its part when that cut separated nothing in the first split. A cut you moved can still leave loose bits with their own number: move it a little to avoid that.
+- Fixed: small text errors, like "1 pins" where it should say "1 pin".
 - Faster: in Blender 4.2 to 4.4, looking for a cut beside the head takes about half the time on a model of separate shapes that overlap. The parts come out the same.
 
 ## 1.1.25

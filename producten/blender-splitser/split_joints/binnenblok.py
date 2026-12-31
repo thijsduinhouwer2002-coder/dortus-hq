@@ -252,13 +252,13 @@ def vul_aan(pl, uitslag, us, vs, lab, kl, punt3, as_, rect, dik, diepte, opties,
         e["melding"] = None
 
 
-INFO_SLEUTEL = "pins in inner bosses"
+INFO_SLEUTEL = ("pins in inner bosses", "1 pin in an inner boss")
 
 
 def is_info(regel):
     """True for the line that says bosses were placed: good news, not a note that asks for something."""
     from .vertaal import t as vt
-    return INFO_SLEUTEL in regel or vt("{}: thin wall: {} pins in inner bosses").split("{}")[-1] in regel
+    return any(x in regel for x in INFO_SLEUTEL) or vt("{}: thin wall: {} pins in inner bosses").split("{}")[-1] in regel
 
 
 def naven_uit(gaten):

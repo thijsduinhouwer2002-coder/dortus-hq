@@ -43,13 +43,13 @@ def tekst(g):
     if g["pennen"]:
         r.append("")
         for n, d, lengte, dvorm, bestand in g["pennen"]:
-            soort = "D-pins (one flat side, they fit one way)" if dvorm else "pins"
+            soort = f"D-pin{'s' * (n != 1)} (one flat side, {'they fit' if n != 1 else 'it fits'} one way)" if dvorm else f"pin{'s' * (n != 1)}"
             r.append(f"  {n} {soort} of {d:g} mm, {lengte:g} mm long: {bestand}")
     for maat, n in sorted(g["magneten"].items()):
-        r += ["", f"  {n} holes for disc magnets of {maat} mm (magnets not included)"]
+        r += ["", f"  {n} hole{'s' * (n != 1)} for disc magnets of {maat} mm (magnets not included)"]
     for maat, n in sorted(g.get("staven", {}).items()):
         d, lengte = maat.split("x")
-        r += ["", f"  {n} rods of {d} mm across, {lengte} mm long (metal rod or wooden dowel, not included)"]
+        r += ["", f"  {n} rod{'s' * (n != 1)} of {d} mm across, {lengte} mm long (metal rod or wooden dowel, not included)"]
     r += ["", "Test-fit the parts before you glue them.", "",
           f"Split with Click Cuts for Blender: {g.get('link') or LINK}", ""]
     return "\n".join(r)

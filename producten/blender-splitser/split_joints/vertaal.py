@@ -3,6 +3,8 @@ panel, tooltips and messages are Japanese; every other language keeps the Englis
 Static labels, property names, tooltips and operator names are translated by Blender itself from JA.
 Lines with numbers go through t("template {}", values): the template is the key, so English stays as it was.
 Word list EN to JP: producten/blender-splitser/architectuur.md, words as on the BOOTH page."""
+import re
+
 # English (exactly as in the code) -> Japanese. Templates use {} fields like str.format.
 JA = {
     # panel: headings, buttons, short lines
@@ -432,6 +434,31 @@ _KONTEKSTEN = ("*", "Operator")  # labels use "*", operator names "Operator"; bo
 _KLAAR = {"ja_JP": {(k, en): ja for en, ja in JA.items() for k in _KONTEKSTEN}}
 
 
+# English words after a count, for "1 pin" instead of "1 pins"
+_VELD = re.compile(r"\{[^{}]*\}")
+_EEN = [(re.compile(a), b) for a, b in (
+    (r"( pin)s in inner bosses\b", r"\1 in an inner boss"), (r"( in) inner bosses\b", r"\1 an inner boss"),
+    (r"( other selected object)s are\b", r"\1 is"), (r" need attention\b", " needs attention"), (r" fit the bed\b", " fits the bed"),
+    (r"( (?:bad |magnet |more |\{\} )?(?:D-)?(?:pin|magnet|rod|part|piece|cut|hole|note|cell|edge|file))s\b", r"\1"))]
+
+
+def enkelvoud(tekst, waarden):
+    """The English template with the word after every {} that is exactly 1 in the singular."""
+    uit, eind = "", 0
+    for m, w in zip(_VELD.finditer(tekst), waarden):
+        if m.start() < eind:
+            continue
+        uit += tekst[eind:m.end()]
+        eind = m.end()
+        if type(w) is int and w == 1:
+            for patroon, een in _EEN:
+                raak = patroon.match(tekst, eind)
+                if raak:
+                    uit, eind = uit + raak.expand(een), raak.end()
+                    break
+    return uit + tekst[eind:]
+
+
 def t(tekst, *waarden):
     """Translated template (Japanese when Blender is Japanese), filled with the values like str.format."""
     try:
@@ -439,6 +466,8 @@ def t(tekst, *waarden):
         uit = bpy.app.translations.pgettext_iface(tekst)
     except Exception:
         uit = tekst
+    if waarden and uit == tekst:  # not translated: English
+        uit = enkelvoud(tekst, waarden)
     return uit.format(*waarden) if waarden else uit
 
 

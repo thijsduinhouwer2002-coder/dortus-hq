@@ -905,5 +905,19 @@ for k in range(60):
     anders += not np.array_equal(doorsnede.klaring_1121(us, vs, binnen), klaring_punten(us, vs, binnen))
 stap("klaring_1121: tot op het laatste cijfer als in 1.1.21", anders == 0, f"{anders} van 60 anders")
 
+vt = sys.modules.get("split_joints.vertaal") or importlib.import_module("split_joints.vertaal")
+for sjabloon, w, goed in (("{} pins, {:.2f} mm clearance", (1, 0.2), "1 pin, 0.20 mm clearance"),
+                          ("{} pins, {:.2f} mm clearance", (12, 1.0), "12 pins, 1.00 mm clearance"),
+                          ("{} pins ({} in inner bosses), {:.2f} mm clearance", (1, 1, 0.2), "1 pin (1 in an inner boss), 0.20 mm clearance"),
+                          ("{}: thin wall: {} pins in inner bosses", ("Cut 1-2", 1), "Cut 1-2: thin wall: 1 pin in an inner boss"),
+                          ("{} pieces, {} cuts. Move a cut with G if you like.", (2, 1), "2 pieces, 1 cut. Move a cut with G if you like."),
+                          ("{} pieces, holes for {} magnets of {} mm", (2, 1, "6x2"), "2 pieces, holes for 1 magnet of 6x2 mm"),
+                          ("{} D-pins of {:g} mm, {:g} mm long (flat side, one way)", (1, 5.0, 12.0), "1 D-pin of 5 mm, 12 mm long (flat side, one way)"),
+                          ("{} {} files in {}", (1, "STL", "x"), "1 STL file in x"), ("{} cells, {} fit the bed", (2, 1), "2 cells, 1 fits the bed"),
+                          ("{} parts, {} need attention", (3, 1), "3 parts, 1 needs attention"), ("{} notes in the panel", (1,), "1 note in the panel"),
+                          ("Cut {}-{} is curved: these parts can't lie flat", (1, 2), "Cut 1-2 is curved: these parts can't lie flat"),
+                          (" Only {} is planned: {} other selected objects are not part of it", ("A", 1), " Only A is planned: 1 other selected object is not part of it")):
+    stap(f"enkelvoud: {goed[:40]}", vt.t(sjabloon, *w) == goed, vt.t(sjabloon, *w))
+
 print(f"[sj-logica] KLAAR {len(fouten)} FOUT {fouten}")
 sys.exit(1 if fouten else 0)
