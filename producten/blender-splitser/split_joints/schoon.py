@@ -26,14 +26,17 @@ LOS_DEEL = 0.02     # a part from this share of the model (and SCHERF_MM3) has t
 W_BROK, W_VLAK, W_NAAD, W_EILAND, W_AFSTAND = 1.0, 1.0, 0.5, 0.25, 0.15
 
 
-def voxels(punten, driehoeken, n=VOXELS):
+def voxels(punten, driehoeken, n=VOXELS, doos=None):
     """(solid[z, y, x], lo, h): voxel middles inside the mesh (winding number, so parts that pass through each
     other count as solid). Without Python loops: every triangle gives a segment per layer, every segment a
-    crossing per row, and a running sum along x tells inside from outside."""
+    crossing per row, and a running sum along x tells inside from outside.
+    doos: (lo, hi, h), only the voxels of this box, h mm each (naad.py); the mesh may go on past it."""
     v = np.asarray(punten, dtype=np.float64).reshape(-1, 3)
     f = np.asarray(driehoeken, dtype=np.int64).reshape(-1, 3)
     lo, hi = v.min(axis=0), v.max(axis=0)
     h = max(float((hi - lo).max()) / n, 1e-9)
+    if doos is not None:
+        lo, hi, h = np.asarray(doos[0], dtype=np.float64), np.asarray(doos[1], dtype=np.float64), float(doos[2])
     nx, ny, nz = (max(1, int(np.ceil((hi[a] - lo[a]) / h - 1e-9))) for a in range(3))
     # middles a hair off the round positions, so no point lies exactly on a layer or row
     q = (v - lo) / h - 0.5 - np.array([0.0, 0.00137, 0.00171])

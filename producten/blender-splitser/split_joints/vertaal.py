@@ -331,6 +331,28 @@ JA = {
     # clip
     "Assemble clip: {} parts, {:.1f} s, 1080 x 1920. Space plays it, Ctrl+F12 renders the video":
         "組み立て動画：{} パーツ、{:.1f} 秒、1080 x 1920。スペースで再生、Ctrl+F12 で動画をレンダリング",
+    # follow the shape (1.1.26)
+    "Follow the shape": "形に沿わせる",
+    "For Draw cut and Free cut. Off: the cut is flat. On: the seam looks for the grooves of the model near the cut, like the edge of a belt or a collar, so it shows less. One body part at a time":
+        "「線で切断」と「自由切断」用。オフ：平らに切断。オン：ベルトや襟の縁など、切断の近くにあるモデルの溝に継ぎ目を通すので目立ちにくくなります。一度に体の一か所ずつ",
+    "Reach (mm)": "探す範囲（mm）",
+    "How far the seam may go from the cut plane, to both sides. More reach finds grooves farther away, but the cut face gets steeper":
+        "継ぎ目が切断面から両側へ離れてよい距離。大きくすると遠くの溝も見つかりますが、切断面の傾きが急になります",
+    "Show seam": "継ぎ目を表示",
+    "Seam shown: Cut piece uses it": "継ぎ目を表示中：この線で切ります",
+    "Find the seam that follows the shape near the free cut and show it on the piece, before you cut":
+        "自由切断の近くで形に沿う継ぎ目を探し、切る前にパーツの上に表示",
+    "The line shows the seam, the lit part comes off. Press Cut piece, or move the plane and press Show seam":
+        "線が継ぎ目で、光る部分が切り離されます。「パーツを切る」、または面を動かして「継ぎ目を表示」",
+    " (with {:.0f} mm reach: more did not work here)": "（範囲 {:.0f} mm：ここではこれ以上広げられませんでした）",
+    "The seam can't follow the shape of {} here: {}. Move the plane or switch off Follow the shape":
+        "ここでは継ぎ目を {} の形に沿わせられません：{}。面を動かすか、「形に沿わせる」をオフにしてください",
+    "it finds no closed line around this part. Scale the plane up (S) so it goes around the whole part, or give it more reach":
+        "この部分を一周する線が見つかりません。面を拡大（S）して全体を囲むか、範囲を広げてください",
+    "the shape hangs over the seam here (like a chin over a neck), so the parts would not slide together":
+        "形が継ぎ目の上に張り出している（首の上のあごなど）ため、パーツを差し込めません",
+    "the part does not come loose along the seam": "継ぎ目に沿ってパーツが離れません",
+    "loose chunks would come off along the seam": "継ぎ目に沿って小さなかけらが出ます",
     # free cut and Draw cut
     "Free cut": "自由切断",
     "Drag the line all the way across the piece: Draw cut again, with the line past both edges": "パーツの端から端まで線をドラッグしてください：両端の外まで線を引いて、もう一度「線で切断」",

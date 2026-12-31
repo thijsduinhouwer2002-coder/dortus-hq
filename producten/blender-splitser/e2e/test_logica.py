@@ -678,6 +678,14 @@ NAAF_EN = ["Thin walls: add inner bosses", " ({} in inner bosses)", "{} pins ({}
            "Inner bosses left out: the model with bosses was not watertight ({} bad edges)"]
 stap("Japans 1.1.20: binnenblok-teksten vertaald", all(k in vertaal.JA for k in NAAF_EN),
      str([k for k in NAAF_EN if k not in vertaal.JA]))
+# 1.1.26: every reason and line of Follow the shape is Japanese too (naad.py needs Blender: read its texts from the file)
+import re
+naad_py = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "split_joints", "naad.py")).read()
+REDENEN = re.findall(r'^(?:GEEN_LUS|OVERHANG|NIET_LOS|BROKKEN) = "(.+)"$', naad_py, re.M)
+NAAD_EN = REDENEN + ["Follow the shape", "Reach (mm)", "Show seam", "Seam shown: Cut piece uses it",
+                     " (with {:.0f} mm reach: more did not work here)"]
+stap("Japans 1.1.26: teksten van Follow the shape vertaald", len(REDENEN) == 4 and all(k in vertaal.JA for k in NAAD_EN),
+     str([k for k in NAAD_EN if k not in vertaal.JA]))
 staart = vertaal.JA["{}: thin wall: {} pins in inner bosses"].split("{}")[-1]
 ander = [en for en, ja in vertaal.JA.items() if staart in ja and en != "{}: thin wall: {} pins in inner bosses"]
 stap("Japans 1.1.20: staart van de blokjesregel komt in geen andere regel voor", len(staart) > 4 and not ander,

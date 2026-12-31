@@ -9,15 +9,18 @@ angle, and leaves the rest of the piece alone. How (ontwerp.md deel 12):
   the piece sits on that side): we refuse and say so, instead of making a cut nobody asked for;
 - a cut through an existing pin hole is refused too;
 - pins and numbers come from the same planner as the grid cuts (verbind_3d.plan_alles): the piece is turned so
-  the plane lies flat at z = 0, planned as two cells along Z, and the holes and numbers are turned back."""
+  the plane lies flat at z = 0, planned as two cells along Z, and the holes and numbers are turned back;
+- Follow the shape (naad.py, 1.1.26): the same, but the cut face bends to the grooves of the model near the plane, and
+  a thin curved sheet cuts instead of the box."""
 import json
 import math
 
+import bmesh
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 
-from . import binnenblok, controle, eigenschappen, kleuren, splitsen, uit_elkaar, verbind_3d, vormen
+from . import binnenblok, controle, eigenschappen, kleuren, naad, splitsen, uit_elkaar, verbind_3d, vormen
 from .lijn import deel_eraf, eraf_hoeken, herband, omdraaien, vlak_uit_lijn
 from .eigenschappen import bed, eenheid_per_mm
 from .vertaal import t
@@ -74,9 +77,9 @@ def kader(stuk, snede, u):
     return R, np.array(o) / u, a, b
 
 
-def door_gat(gaten, R, o, a, b, wand):
+def door_gat(gaten, R, o, a, b, wand, vorm=None):
     """First existing hole that the free cut goes through (or comes closer to than the wall), else None.
-    Measured on points around the hole wall and at both ends, in the frame of the cut."""
+    Measured on points around the hole wall and at both ends, in the frame of the cut. vorm: the curved cut (naad.Naad)."""
     for g in gaten:
         n, e1, e2 = controle.gat_assen(g)
         p = Vector(g["p"])
@@ -88,6 +91,9 @@ def door_gat(gaten, R, o, a, b, wand):
                 lok.append((np.array(q) - o) @ R)
         lok = np.array(lok)
         binnen = (np.abs(lok[:, 0]) <= a + wand) & (np.abs(lok[:, 1]) <= b + wand)
+        if vorm is not None:
+            lok = vorm.plat(lok)
+            binnen = vorm.binnen(lok[:, 0], lok[:, 1], naad.RANDEN[0][0] + wand)
         if binnen.any() and lok[binnen, 2].min() < wand and lok[binnen, 2].max() > -wand:
             return g
     return None
@@ -138,6 +144,66 @@ def gat_in_kader(g, R, o):
     return tuple(Vector(((np.array(p + n * (s * g["diepte"])) - o) @ R).tolist()) for s in (-1.0, 1.0)) + (g["r_gat"],)
 
 
+_NAAD = {"wat": None, "waar": None, "som": None, "naad": None, "fout": None}  # the last seam: the preview and Cut piece use the same one
+
+
+def zoek_naad(stuk, snede, u, reik, alleen_klaar=False):
+    """(seam, None) or (None, why not) for this free cut, kept until the cut or the piece changes. alleen_klaar: do not
+    search, (None, None) when it was not searched yet (drawing in the viewport must stay fast)."""
+    R, o, a, b = kader(stuk, snede, u)
+    wat = (stuk.name, len(stuk.data.vertices), len(stuk.data.polygons))
+    waar = np.concatenate([R.ravel() * 100.0, o, [a, b, reik]])
+    # not exactly the same: the exploded view moves the piece and the cut together, that costs a rounding
+    zelfde = _NAAD["wat"] == wat and np.abs(_NAAD["waar"] - waar).max() < 0.005
+    if alleen_klaar:
+        return (_NAAD["naad"], _NAAD["fout"]) if zelfde else (None, None)
+    punten, tri = mesh_lokaal_mm(stuk, u)
+    som = float((punten * (1.0, 2.0, 3.0)).sum())  # points moved by hand: the same count, another shape
+    if not zelfde or _NAAD["som"] != som:
+        vorm, fout = None, None
+        try:
+            vorm = naad.zoek((punten - o) @ R, tri, a, b, reik)
+        except naad.NietGelukt as e:
+            fout = str(e)
+        _NAAD.update(wat=wat, waar=waar, som=som, naad=vorm, fout=fout)
+    return _NAAD["naad"], _NAAD["fout"]
+
+
+def niet_gelukt(stuk, waarom):
+    return t("The seam can't follow the shape of {} here: {}. Move the plane or switch off Follow the shape", stuk.name, t(waarom))
+
+
+def _los(ruw, vorm, c, R, o, u, hulp):
+    """The piece minus the curved sheet, taken apart: (rest, new piece), each (raw piece, the same without its cut face)."""
+    punten, tri = mesh_lokaal_mm(ruw, u)
+    lok = (punten - o) @ R
+    kant_t = vorm.verdeel(lok, tri, c)
+    me = ruw.data
+    vlak, hoek, start = np.empty(len(tri), dtype=np.int64), np.empty(len(me.loops), dtype=np.int64), np.empty(len(me.polygons), dtype=np.int64)
+    me.loop_triangles.foreach_get("polygon_index", vlak)
+    me.loops.foreach_get("vertex_index", hoek)
+    me.polygons.foreach_get("loop_start", start)
+    kant = np.zeros(len(me.polygons), dtype=np.int64)
+    kant[vlak] = kant_t
+    op_naad = np.minimum.reduceat((vorm.raakt(lok, c) != 0)[hoek].astype(np.int8), start) > 0
+    uit = []
+    for k, naam in ((0, "sj_ruw_a"), (1, "sj_ruw_b")):
+        paar = []
+        for houd in (kant == k, (kant == k) & ~op_naad):
+            bm = bmesh.new()
+            bm.from_mesh(me)
+            bm.faces.ensure_lookup_table()
+            bmesh.ops.delete(bm, geom=[bm.faces[i] for i in np.flatnonzero(~houd).tolist()], context="FACES")
+            deel = bpy.data.meshes.new(naam)
+            bm.to_mesh(deel)
+            bm.free()
+            ob = bpy.data.objects.new(naam, deel)
+            hulp.objects.link(ob)
+            paar.append(ob)
+        uit.append(paar)
+    return uit
+
+
 def maak_vrije_snede(context, stuk):
     """Adds a free cut plane through the middle of the piece, a bit larger than the piece, lying flat."""
     scene = context.scene
@@ -180,12 +246,18 @@ def _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getek
     punten, tri = mesh_lokaal_mm(stuk, u)
     lok = (punten - o) @ R
     c = splitsen.SCHUIF_MM
+    vorm = None
+    if inst.volg:
+        vorm, waarom = zoek_naad(stuk, snede, u, inst.volg_mm)
+        if vorm is None:
+            report({"ERROR"}, LIJN_TE_KORT if getekend and waarom == naad.GEEN_LUS else niet_gelukt(stuk, waarom))
+            return None
     binnen = (np.abs(lok[:, 0]) < a) & (np.abs(lok[:, 1]) < b)
     if not (binnen & (lok[:, 2] > c)).any() or not (lok[:, 2] < c).any():
         report({"ERROR"}, t("The free cut does not go through {}. Move it (G) so it crosses the piece", stuk.name))
         return None
     oude_gaten = json.loads(stuk.get("sj_gaten", "[]"))
-    g = door_gat(oude_gaten, R, o, a, b, inst.wand_mm)
+    g = door_gat(oude_gaten, R, o, a, b, inst.wand_mm, vorm)
     if g is not None:
         report({"ERROR"}, t("The free cut goes through a {} hole of {} (to piece {}). Move it at least {:.1f} mm away from the hole", t({'magneet': 'magnet', 'staaf': 'rod'}.get(g.get('soort'), 'pin')), stuk.name, g.get('buur'), inst.wand_mm))
         return None
@@ -198,7 +270,14 @@ def _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getek
     nummers = {(0, 0, 0): nr_a, (0, 0, 1): nr_b}
     opties = eigenschappen.verbind_opties(inst)
     opties["oude_gaten"] = [gat_in_kader(g, R, o) for g in oude_gaten]
-    gaten, labels, pennen, meldingen = verbind_3d.plan_alles(lok, tri, cellen, nummers, grenzen, opties, inst.labels)
+    if vorm is None:
+        gaten, labels, pennen, meldingen = verbind_3d.plan_alles(lok, tri, cellen, nummers, grenzen, opties, inst.labels)
+    else:
+        opties["naven"] = False  # the bosses are made for a flat cut face; a thin wall gets the note to glue it
+        gaten, labels, pennen, meldingen = verbind_3d.plan_alles(*vorm.recht(c), cellen, nummers, grenzen, opties, inst.labels,
+                                                                 pl=naad.GebogenPlaatser(vorm, opties))
+        for item in [g for lijst in list(gaten.values()) + list(labels.values()) for g in lijst]:
+            item["p"] = list(vorm.op(item["p"]))
     naven = binnenblok.naven_uit(gaten)
 
     solver = splitsen.solver_naam()
@@ -223,15 +302,37 @@ def _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getek
                                                                      inst.labels)
             meldingen.append(t("Inner bosses left out: the model with bosses was not watertight ({} bad edges)", nfout))
 
-    doos = in_kader(vormen.doos("sj_vrij_doos", (-a, -b, c), (a, b, hi[2] + splitsen.BUITEN_MM), u, hulp))
-    ruw_b, f_b = splitsen.verschil(bron, doos, solver, "sj_ruw_b", hulp, u, actie="INTERSECT")
-    opp = wand_vlak(ruw_b, R, o, a, b, u)
-    if opp > WAND_OPP_MM2 or len(ruw_b.data.polygons) == 0:
-        opruimen()
-        report({"ERROR"}, LIJN_TE_KORT if getekend else
-               t("The free cut box touches {} at its side ({:.1f} mm2). Scale the plane up (S) so it goes around the whole part, or turn it", stuk.name, opp))
-        return None
-    ruw_a, f_a = splitsen.verschil(bron, doos, solver, "sj_ruw_a", hulp, u)
+    if vorm is None:
+        doos = in_kader(vormen.doos("sj_vrij_doos", (-a, -b, c), (a, b, hi[2] + splitsen.BUITEN_MM), u, hulp))
+        ruw_b, f_b = splitsen.verschil(bron, doos, solver, "sj_ruw_b", hulp, u, actie="INTERSECT")
+        opp = wand_vlak(ruw_b, R, o, a, b, u)
+        if opp > WAND_OPP_MM2 or len(ruw_b.data.polygons) == 0:
+            opruimen()
+            report({"ERROR"}, LIJN_TE_KORT if getekend else
+                   t("The free cut box touches {} at its side ({:.1f} mm2). Scale the plane up (S) so it goes around the whole part, or turn it", stuk.name, opp))
+            return None
+        ruw_a, f_a = splitsen.verschil(bron, doos, solver, "sj_ruw_a", hulp, u)
+        wand_a, wand_b = ruw_a, ruw_b
+    else:
+        doos = None
+        for rand, eromheen in naad.RANDEN:
+            me = bpy.data.meshes.new("sj_blad")
+            p_blad, f_blad = vorm.blad(c, rand, eromheen)
+            me.from_pydata((p_blad * u).tolist(), [], f_blad.tolist())
+            blad = bpy.data.objects.new("sj_blad", me)
+            hulp.objects.link(blad)
+            los, f_a = splitsen.verschil(bron, in_kader(blad), solver, "sj_los", hulp, u,
+                                         minstens=0.95 * controle.volume_mm3(bron, u))
+            f_b = f_a
+            try:
+                (ruw_a, wand_a), (ruw_b, wand_b) = _los(los, vorm, c, R, o, u, hulp)
+                break
+            except naad.NietGelukt as e:
+                waarom = str(e)
+        else:
+            opruimen()
+            report({"ERROR"}, niet_gelukt(stuk, waarom))
+            return None
     fout_a, fout_b = list(f_a), list(f_b)
 
     def werk_uit(ruw, ijk, naam, fout, met_doos):
@@ -240,6 +341,11 @@ def _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getek
         if lbl:
             lbo = splitsen.label_object("sj_labels", lbl, inst.label_diepte_mm, u, hulp, meldingen)
             if lbo is not None:
+                if vorm is not None:  # bend the number along with the cut face; its place already has the height
+                    co = np.array([tuple(v.co) for v in lbo.data.vertices]) / u
+                    co[:, 2] += vorm.hoogte(co[:, 0], co[:, 1])
+                    lbo.data.vertices.foreach_set("co", (co * u).ravel())
+                    lbo.data.update()
                 in_kader(lbo)
                 kleinste = min(lb["h"] for lb in lbl)
                 if met_doos:  # numbers first in the box, then piece times that box (as in splitsen.py)
@@ -261,19 +367,23 @@ def _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getek
         return werk
 
     werk_a = werk_uit(ruw_a, (0, 0, 0), "sj_werk_a", fout_a, False)
-    werk_b = werk_uit(ruw_b, (0, 0, 1), "sj_werk_b", fout_b, True)
+    werk_b = werk_uit(ruw_b, (0, 0, 1), "sj_werk_b", fout_b, vorm is None)
 
     col = stuk.users_collection[0]
     oud = {k: stuk.get(k) for k in ("sj_cel", "sj_wand_mm", "sj_vrij_buren", "sj_labels", "sj_label_diepte_mm")}
     oude_labels = json.loads(oud["sj_labels"] or "[]")
     b_bed = bed(scene)
     uit = []
-    for werk, ruw, ijk, nr, buur, fout in ((werk_a, ruw_a, (0, 0, 0), nr_a, nr_b, fout_a),
-                                          (werk_b, ruw_b, (0, 0, 1), nr_b, nr_a, fout_b)):
+    bomen = [controle.bvh_mm(w, u) for w in (ruw_a, ruw_b)] if vorm is not None else None
+    for werk, ruw, zonder, ijk, nr, buur, fout in ((werk_a, ruw_a, wand_a, (0, 0, 0), nr_a, nr_b, fout_a),
+                                                  (werk_b, ruw_b, wand_b, (0, 0, 1), nr_b, nr_a, fout_b)):
         af = splitsen.bak(werk, f"Piece {nr:02d}", col)
         kant = 1 if ijk == (0, 0, 1) else -1
 
         def op_kant(p):
+            if bomen is not None:  # the new piece can reach past the rectangle: the closest of the two has the hole
+                d_a, d_b = (boom.find_nearest(Vector(p))[3] for boom in bomen)
+                return (d_b < d_a) == (kant == 1)
             z = float((np.array(p) - o) @ R[:, 2])
             binnen_rect = abs(float((np.array(p) - o) @ R[:, 0])) <= a and abs(float((np.array(p) - o) @ R[:, 1])) <= b
             return (z > c and binnen_rect) == (kant == 1)
@@ -290,7 +400,7 @@ def _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getek
         af["sj_solver"] = solver
         # wall check: the new holes against this piece before its holes; the old holes kept their measured wall
         af["sj_gaten"] = _json(nieuw)
-        controle.keur(af, ruw, b_bed, u, inst.wand_mm)
+        controle.keur(af, zonder, b_bed, u, inst.wand_mm)
         wanden = [w for w in (af["sj_wand_mm"], oud["sj_wand_mm"] if mijn_oud else None) if w is not None and w >= 0]
         wand = min(wanden) if wanden else None
         af["sj_wand_mm"] = round(wand, 3) if wand is not None else -1.0
@@ -515,6 +625,8 @@ class SPLIT_JOINTS_OT_vrije_snede_tekenen(bpy.types.Operator):
         snede.select_set(True)
         context.view_layer.objects.active = snede
         snede["sj_getekend"] = True
+        if context.scene.split_joints.volg:
+            return toon_naad(context, stuk, snede, self.report)
         self.report({"INFO"}, "Cut placed: the lit part comes off. Press Cut piece, or Flip side for the other part")
         return {"FINISHED"}
 
@@ -588,6 +700,43 @@ class SPLIT_JOINTS_OT_vrije_snede(bpy.types.Operator):
         return {"FINISHED"}
 
 
+def toon_naad(context, stuk, snede, report):
+    """Finds the seam and lights it up, or says why it can't. The cut plane stays in both cases."""
+    inst = context.scene.split_joints
+    context.view_layer.update()
+    vorm, waarom = zoek_naad(stuk, snede, eenheid_per_mm(context.scene), inst.volg_mm)
+    ververs(context)
+    if vorm is None:
+        report({"WARNING"}, LIJN_TE_KORT if snede.get("sj_getekend") and waarom == naad.GEEN_LUS else niet_gelukt(stuk, waarom))
+    else:
+        tekst = t("The line shows the seam, the lit part comes off. Press Cut piece, or move the plane and press Show seam")
+        if vorm.reik < inst.volg_mm - 0.01:
+            tekst += t(" (with {:.0f} mm reach: more did not work here)", vorm.reik)
+        report({"INFO"}, tekst)
+    return {"FINISHED"}
+
+
+def ververs(context):
+    """Redraw after a change of Follow the shape or its reach: the light and the line belong to the old choice."""
+    for area in context.screen.areas if context.screen else ():
+        area.tag_redraw()
+
+
+class SPLIT_JOINTS_OT_toon_naad(bpy.types.Operator):
+    bl_idname = "split_joints.toon_naad"
+    bl_label = "Show seam"
+    bl_description = "Find the seam that follows the shape near the free cut and show it on the piece, before you cut"
+    bl_options = {"REGISTER"}
+
+    @classmethod
+    def poll(cls, context):
+        stuk, snede = stuk_van(context)
+        return stuk is not None and snede is not None
+
+    def execute(self, context):
+        return toon_naad(context, *stuk_van(context), self.report)
+
+
 class SPLIT_JOINTS_OT_vrije_snede_om(bpy.types.Operator):
     bl_idname = "split_joints.vrije_snede_om"
     bl_label = "Flip side"
@@ -607,6 +756,8 @@ class SPLIT_JOINTS_OT_vrije_snede_om(bpy.types.Operator):
         for area in context.screen.areas if context.screen else ():
             if area.type == "VIEW_3D":
                 area.tag_redraw()
+        if context.scene.split_joints.volg:
+            return toon_naad(context, stuk, snede, self.report)
         self.report({"INFO"}, "The other part comes off now. Press Cut piece")
         return {"FINISHED"}
 
@@ -643,7 +794,7 @@ def band_na_omdraaien(context, stuk, snede):
 # keuring #212 M1: before Cut piece the buyer sees what comes off. The part of the piece on the arrow side and
 # inside the rectangle is lit in the colour of the cut, and an arrow with "comes off" points to it on the screen.
 STAND = {"driehoeken": 0, "pijl": None, "fout": None}  # last drawing, read by the screen test (e2e/scherm_paneel.py)
-_CACHE = {"sleutel": None, "tris": None, "midden": None}
+_CACHE = {"sleutel": None, "tris": None, "midden": None, "lijn": None}
 _HANDLES = []
 
 
@@ -658,15 +809,50 @@ def _actief_paar():
     return stuk, snede
 
 
+def naad_klaar(stuk, snede):
+    """The seam for this place of the cut when Follow the shape is on and it was already found, else None."""
+    inst = bpy.context.scene.split_joints
+    if not inst.volg:
+        return None
+    return zoek_naad(stuk, snede, eenheid_per_mm(bpy.context.scene), inst.volg_mm, alleen_klaar=True)[0]
+
+
+def _naad_wereld(stuk, snede, vorm):
+    """(lit triangles, middle, seam line as pairs of points) in world space for a cut that follows the shape."""
+    u = eenheid_per_mm(bpy.context.scene)
+    R, o, _a, _b = kader(stuk, snede, u)
+    mw = np.array(stuk.matrix_world)
+
+    def wereld(p):
+        return ((p @ R.T + o) * u) @ mw[:3, :3].T + mw[:3, 3]
+    P, T = vorm.P, vorm.T[vorm.eraf]
+    tris, midden = None, None
+    if len(T):
+        vl = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]])  # lift along the normals of the points: no cracks
+        nrm = np.stack([sum(np.bincount(T[:, k], vl[:, i], len(P)) for k in range(3)) for i in range(3)], axis=1)
+        nrm /= np.maximum(np.linalg.norm(nrm, axis=1), 1e-12)[:, None]
+        op = 0.002 * float(np.ptp(P, axis=0).max())
+        tris = [tuple(p) for p in wereld((P + op * nrm)[T].reshape(-1, 3)).tolist()]
+        q = P[T].reshape(-1, 3)
+        midden = Vector(wereld((q.min(axis=0) + q.max(axis=0)) / 2.0).tolist())
+    L = wereld(vorm.lus)
+    return tris, midden, [tuple(p) for p in np.stack([L, np.roll(L, -1, axis=0)], axis=1).reshape(-1, 3).tolist()]
+
+
 def _eraf_wereld(stuk, snede):
     """(triangle corners K x 3 in world space, slightly lifted along the normals; middle of the lit part) for the
     pair, cached on the placement of the cut and the piece."""
-    sleutel = (stuk.name, len(stuk.data.vertices), len(stuk.data.polygons),
+    vorm = naad_klaar(stuk, snede)
+    sleutel = (stuk.name, len(stuk.data.vertices), len(stuk.data.polygons), id(vorm),
                tuple(round(x, 6) for r in stuk.matrix_world for x in r),
                tuple(round(x, 6) for r in snede.matrix_world for x in r),
                tuple(round(c, 6) for v in snede.data.vertices for c in v.co))
     if _CACHE["sleutel"] == sleutel:
         return _CACHE["tris"], _CACHE["midden"]
+    if vorm is not None:
+        tris, midden, lijn = _naad_wereld(stuk, snede, vorm)
+        _CACHE.update(sleutel=sleutel, tris=tris, midden=midden, lijn=lijn)
+        return tris, midden
     punten, tri = mesh_lokaal_mm(stuk, 1.0)
     R, o, a, b = kader(stuk, snede, 1.0)
     keus = deel_eraf(punten, tri, R, o, a, b)
@@ -682,7 +868,7 @@ def _eraf_wereld(stuk, snede):
         tris = [tuple(p) for p in hoeken.tolist()]
         mid_l = punten[np.unique(tri[keus].ravel())]
         midden = Vector(((mid_l.min(axis=0) + mid_l.max(axis=0)) / 2.0 @ mw[:3, :3].T + mw[:3, 3]).tolist())
-    _CACHE.update(sleutel=sleutel, tris=tris, midden=midden)
+    _CACHE.update(sleutel=sleutel, tris=tris, midden=midden, lijn=None)
     return tris, midden
 
 
@@ -705,6 +891,14 @@ def _teken_eraf_3d():
         shader.bind()
         shader.uniform_float("color", LICHT)
         batch.draw(shader)
+        if _CACHE["lijn"]:  # the seam itself, also behind the model
+            gpu.state.depth_test_set("NONE")
+            lijn = gpu.shader.from_builtin("POLYLINE_UNIFORM_COLOR")
+            lijn.bind()
+            lijn.uniform_float("viewportSize", gpu.state.viewport_get()[2:])
+            lijn.uniform_float("lineWidth", 3.0)
+            lijn.uniform_float("color", (*ERAF_KLEUR, 1.0))
+            batch_for_shader(lijn, "LINES", {"pos": _CACHE["lijn"]}).draw(lijn)
         gpu.state.depth_mask_set(True)
         gpu.state.depth_test_set("NONE")
         gpu.state.blend_set("NONE")
@@ -813,4 +1007,4 @@ def ontkoppel():
 
 
 KLASSEN = (SPLIT_JOINTS_OT_vrije_snede_erbij, SPLIT_JOINTS_OT_vrije_snede_tekenen, SPLIT_JOINTS_OT_vrije_snede_om,
-           SPLIT_JOINTS_OT_vrije_snede)
+           SPLIT_JOINTS_OT_vrije_snede, SPLIT_JOINTS_OT_toon_naad)

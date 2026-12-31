@@ -110,6 +110,7 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
             hulp.video_knop(buiten.row())
             if vrije_snede.stuk_van(context)[1] is not None:  # keuring #212 K1: the other part, without R 180
                 layout.operator("split_joints.vrije_snede_om", text="Flip side", icon=icoon("ARROW_LEFTRIGHT", "UV_SYNC_SELECT"))
+            volg_vorm(layout, context, inst)
         if uit:
             rij = layout.row()
             rij.scale_y = 1.3  # smaller than Split to fit (keuring C2)
@@ -226,6 +227,7 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
             rij.operator("split_joints.vrije_snede_erbij", text="Add free cut", icon="ADD")
             rij.operator("split_joints.vrije_snede", text="Cut piece", icon="MOD_BOOLEAN")
             vrij.operator("split_joints.vrije_snede_om", text="Flip side", icon=icoon("ARROW_LEFTRIGHT", "UV_SYNC_SELECT"))
+            volg_vorm(vrij, context, inst, reik=True)
         if inst.meldingen:
             vak = stap.column(align=True)
             for regel in inst.meldingen.split("\n"):  # all of them (keuring winkeltekst K1: 8 of 16 showed)
@@ -243,6 +245,21 @@ class SPLIT_JOINTS_PT_paneel(bpy.types.Panel):
         if h:
             stap.label(text=h)
         grote_knop(stap, "split_joints.exporteer", t("Export {}", inst.formaat), "EXPORT")
+
+
+def volg_vorm(layout, context, inst, reik=False):
+    """Follow the shape (1.1.26): the switch, and with a cut placed the button that shows the seam first."""
+    layout.prop(inst, "volg")
+    if not inst.volg:
+        return
+    if reik:
+        layout.prop(inst, "volg_mm")
+    stuk, snede = vrije_snede.stuk_van(context)
+    if stuk is None or snede is None:
+        return
+    klaar = vrije_snede.naad_klaar(stuk, snede) is not None
+    layout.operator("split_joints.toon_naad", text="Seam shown: Cut piece uses it" if klaar else "Show seam",
+                    icon="CHECKMARK" if klaar else "HIDE_OFF")
 
 
 def weg_regel(regel):

@@ -30,6 +30,11 @@ def _kleur(inst, context):
     kleuren.zet(inst.id_data)
 
 
+def _volg(inst, context):
+    from . import vrije_snede
+    vrije_snede.ververs(context)
+
+
 class SplitJointsInstellingen(bpy.types.PropertyGroup):
     printer: EnumProperty(name="Printer", description="Your printer. Split to fit cuts the model to fit its build volume",
                           items=printers.items(), default="A1", update=_onthouden)
@@ -54,6 +59,13 @@ class SplitJointsInstellingen(bpy.types.PropertyGroup):
         name="One solid part per number", description="A cut can leave loose chunks, like the tip of an ear. On: such "
         "a chunk stays on its neighbor when they fit the bed together, or becomes a part with its own number and "
         "pins. Off: loose chunks in one cell share one number", default=True)
+    volg: BoolProperty(
+        name="Follow the shape", description="For Draw cut and Free cut. Off: the cut is flat. On: the seam looks for the "
+        "grooves of the model near the cut, like the edge of a belt or a collar, so it shows less. One body part at a time",
+        default=False, update=_volg)
+    volg_mm: FloatProperty(
+        name="Reach (mm)", description="How far the seam may go from the cut plane, to both sides. More reach finds grooves "
+        "farther away, but the cut face gets steeper", default=8.0, min=2.0, max=40.0, step=100, precision=1, update=_volg)
     verbinder: EnumProperty(
         name="Joint", description="What holds the pieces together",
         items=(("PIN", "Pins", "Printed pins in holes on both sides of every cut. A face with room for one pin gets a D-pin (one flat side), so the part cannot spin around the pin"),
