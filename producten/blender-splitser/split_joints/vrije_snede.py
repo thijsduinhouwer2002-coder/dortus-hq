@@ -264,7 +264,8 @@ def _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getek
     lo, hi = lok.min(axis=0), lok.max(axis=0)
     x0, x1, y0, y1 = max(lo[0], -a), min(hi[0], a), max(lo[1], -b), min(hi[1], b)
     nr_a = int(stuk["sj_stuk"])
-    nr_b = max(int(s["sj_stuk"]) for s in alle) + 1
+    # never the number of a part that was deleted: the glue plan and the neighbors of the split still know it
+    nr_b = max([int(s["sj_stuk"]) for s in alle] + volgorde.nummers(scene)) + 1
     cellen = {(0, 0, 0): ((x0, y0, lo[2]), (x1, y1, c)), (0, 0, 1): ((x0, y0, c), (x1, y1, hi[2]))}
     grenzen = [[x0, x1], [y0, y1], [lo[2], c, hi[2]]]
     nummers = {(0, 0, 0): nr_a, (0, 0, 1): nr_b}

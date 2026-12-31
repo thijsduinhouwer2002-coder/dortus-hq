@@ -925,6 +925,12 @@ stap("lijmstappen: 2 x 2 op nummer kan niet", stappen_goed(range(1, 5), vier, [(
 st = volgorde.lijmstappen(range(1, 5), vier)
 stap("lijmstappen: 2 x 2 in drie stappen", len(st) == 3 and not stappen_goed(range(1, 5), vier, st), str(st))
 stap("lijmstappen: een ring die elkaar vasthoudt geeft geen volgorde", volgorde.lijmstappen([1, 2, 3], [(1, 2, 0), (2, 3, 0), (3, 1, 0)]) is None)
+dak = [(1, 2, 2), (2, 3, 2), (1, 4, 2)]  # foot, column, roof on the column, post on the foot that ends right under the roof
+st = volgorde.lijmstappen(range(1, 5), dak, [(4, 3, 2)])
+stap("lijmstappen: de paal gaat erin voor het dak erop gaat", ([1, 2, 4], [3]) in [(sorted(a), sorted(b)) for a, b in st], str(st))
+stap("lijmstappen: een deel dat aan twee kanten klem zit geeft geen volgorde",
+     volgorde.lijmstappen([1, 2, 3], [(1, 2, 2), (2, 3, 2)], [(3, 1, 2)]) is None)
+st = volgorde.lijmstappen(range(1, 5), vier)
 na = volgorde.na_vrije_snede(st, 3, 5)
 stap("lijmstappen: na een eigen snede eerst die twee delen", na[0] == ([3], [5]) and all((3 in h) == (5 in h) for s_ in na[1:] for h in s_), str(na))
 toeval, mis = random.Random(3112), []

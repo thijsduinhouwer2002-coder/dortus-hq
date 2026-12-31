@@ -10,6 +10,8 @@ Joining is only done when the parts can still be put together: every pin slides 
 must be an order of straight moves (te_monteren), and nothing may be in the way of that move (vrije_weg). And only
 when the joined part can still lie on a cut face, or stand the way the model stands (staat), so Lay parts flat
 keeps working."""
+from itertools import combinations
+
 import bmesh
 import bpy
 import numpy as np
@@ -507,6 +509,57 @@ def regel(ruw, grenzen, bed, u, hulp, solver, automatisch):
     uit.alleen = [namen[g] for g in groep if not contact & set(groep[g])]
     uit.los = [namen[g] for g in uit.los if g in namen]
     return uit
+
+
+def hinder(ruw, randen, u):
+    """{(lower part, higher part, axis)}: parts that are in each other's way when one moves along the axis, looked up with
+    rays from their faces. Parts that only meet on a plain cut need no look: their joint already says which is lower."""
+    kader, bomen, uit = {}, {}, set()
+    for k, o in ruw.items():
+        v = _kader_punten(o, u)
+        kader[k] = v.min(axis=0), v.max(axis=0)
+    rechts = {(p, q, a) for p, q, a in randen}
+    for p, q in combinations(sorted(ruw), 2):
+        for as_ in range(3):
+            if any(min(kader[p][1][k], kader[q][1][k]) - max(kader[p][0][k], kader[q][0][k]) < RAAK_MM for k in range(3) if k != as_):
+                continue
+            for laag, hoog in ((p, q), (q, p)):
+                if (laag, hoog, as_) in rechts and kader[laag][1][as_] - kader[hoog][0][as_] < RAAK_MM:
+                    break  # flat against each other on one cut
+                if kader[laag][0][as_] < kader[hoog][1][as_] and _onder(laag, hoog, as_, ruw, bomen, u):
+                    uit.add((laag, hoog, as_))
+    return uit
+
+
+def _kader_punten(o, u):
+    v = np.empty(len(o.data.vertices) * 3)
+    o.data.vertices.foreach_get("co", v)
+    return v.reshape(-1, 3) / u
+
+
+def _onder(laag, hoog, as_, ruw, bomen, u):
+    """True when some of hoog is straight above laag (above: further along the axis)."""
+    for k in (laag, hoog):
+        if k not in bomen:
+            v, f = lees(ruw[k], u)[:2]
+            v = np.asarray(v, dtype=float)
+            bomen[k] = v, f, np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]), \
+                BVHTree.FromPolygons(v.tolist(), f.tolist())
+    for een, ander, teken in ((laag, hoog, 1.0), (hoog, laag, -1.0)):
+        v, f, normaal, _boom = bomen[een]
+        schaduw = np.abs(normaal[:, as_])
+        idx = np.flatnonzero(schaduw > 1e-3 * np.linalg.norm(normaal, axis=1) + 1e-9)
+        if len(idx) > 2 * MONSTERS:  # the biggest ones, and some everywhere
+            idx = np.unique(np.concatenate((idx[np.argsort(-schaduw[idx])[:MONSTERS]],
+                                            idx[np.linspace(0, len(idx) - 1, MONSTERS).astype(np.int64)])))
+        hoek = v[f[idx]]
+        midden = hoek.mean(axis=1)
+        richting = Vector([teken if a == as_ else 0.0 for a in range(3)])
+        for punten in (midden, *(hoek[:, k] * 0.98 + midden * 0.02 for k in range(3))):
+            for x in punten:
+                if bomen[ander][3].ray_cast(Vector(x) + richting * RAAK_MM, richting)[0] is not None:
+                    return True
+    return False
 
 
 def _erbij(a, b, hulp):

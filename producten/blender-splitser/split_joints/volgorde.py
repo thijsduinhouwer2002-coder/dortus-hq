@@ -76,18 +76,20 @@ def bouwvolgorde(cellen, paren):
     return uit
 
 
-def _samen(groepen, pijlen):
+def _samen(groepen, pijlen, hinder):
     """Joins the groups (sets of parts) two by two along one axis. pijlen: (low part, high part) of the joints there.
+    hinder: (low, high) of parts that do not touch but are in each other's way on that axis (a post under a roof).
     Two groups may join when no third one has to go in between: then all their pins point the same way and nothing is
     shut in. Returns (steps, groups that are left: one for every loose bunch), or None when they hold each other."""
     groepen, uit = [set(g) for g in groepen], []
     while True:
         waar = {k: i for i, g in enumerate(groepen) for k in g}
         naar = {}
-        for a, b in pijlen:
+        for a, b in (*pijlen, *hinder):
             if waar[a] != waar[b]:
                 naar.setdefault(waar[a], set()).add(waar[b])
-        if not naar:
+        raakt = {(waar[a], waar[b]) for a, b in pijlen if waar[a] != waar[b]}
+        if not raakt:
             return uit, groepen
 
         def bereikt(start, doel):
@@ -102,7 +104,7 @@ def _samen(groepen, pijlen):
                     rij += naar.get(x, ())
             return False
 
-        paren = [(i, j) for i in naar for j in naar[i] if i not in naar.get(j, ()) and not bereikt(i, j) and not bereikt(j, i)]
+        paren = [(i, j) for i, j in raakt if i not in naar.get(j, ()) and not bereikt(i, j) and not bereikt(j, i)]
         if not paren:
             return None
         i, j = min(paren, key=lambda p: (len(groepen[p[0]]) + len(groepen[p[1]]), min(groepen[p[0]] | groepen[p[1]])))
@@ -111,12 +113,19 @@ def _samen(groepen, pijlen):
         groepen = [g for k, g in enumerate(groepen) if k not in (i, j)] + [a | b]
 
 
-def lijmstappen(delen, randen):
+def lijmstappen(delen, randen, hinder=(), _al=None):
     """How to put the parts together: [(parts of one half, parts of the other half)], in order. Every step is one straight
     move along one axis, so all pins in it point the same way. Part by part in number order can't always be done: the
     fourth part of a 2 x 2 split has pins to the side and to the bottom at once (31 dec 2026).
-    randen: (lower part, higher part, axis). None when there is no such order."""
-    delen, randen = set(delen), {r for r in randen if r[0] in set(delen) and r[1] in set(delen)}
+    randen: (lower part, higher part, axis) per joint; hinder: the same for parts that only pass each other on that axis
+    (brokken.hinder). None when there is no such order."""
+    delen, _al = frozenset(delen), {} if _al is None else _al
+    if delen not in _al:
+        _al[delen] = _lijmstappen(delen, *({r for r in rij if r[0] in delen and r[1] in delen} for rij in (randen, hinder)), _al)
+    return _al[delen]
+
+
+def _lijmstappen(delen, randen, hinder, al):
     if len(delen) < 2 or not randen:
         return []
     for as_ in (2, 1, 0):
@@ -136,15 +145,19 @@ def lijmstappen(delen, randen):
             groepen.setdefault(wortel(k), set()).add(k)
         if len(groepen) < 2 or not any(x == as_ for _a, _b, x in randen):
             continue
-        uit = []
-        for g in sorted(groepen.values(), key=min):
-            stap = lijmstappen(g, randen)
-            if stap is None:
-                return None
-            uit += stap
-        rest = _samen(groepen.values(), [(a, b) for a, b, x in randen if x == as_])
-        return None if rest is None else uit + rest[0]
+        eerst = [lijmstappen(g, randen, hinder, al) for g in sorted(groepen.values(), key=min)]
+        if None in eerst:
+            continue
+        rest = _samen(groepen.values(), *([(a, b) for a, b, x in rij if x == as_] for rij in (randen, hinder)))
+        if rest is not None:
+            return sum(eerst, []) + rest[0]
     return None
+
+
+def nummers(scene):
+    """All part numbers the last split gave out, also of parts that are gone."""
+    return [int(k) for paar in json.loads(scene.get("sj_buren") or "[]") for k in paar] + \
+           [int(k) for stap in json.loads(scene.get("sj_stappen") or "null") or [] for h in stap for k in h]
 
 
 def lees(scene):

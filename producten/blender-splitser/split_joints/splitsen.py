@@ -539,7 +539,8 @@ class SPLIT_JOINTS_OT_split(bpy.types.Operator):
             ruw, paren = delen.ruw, delen.paren
             volgorde, randen = volgorde_mod.bouwvolgorde(ruw, paren), delen.randen
         nummers = {ijk: i + 1 for i, ijk in enumerate(volgorde)}
-        scene["sj_stappen"] = json.dumps(volgorde_mod.lijmstappen(nummers.values(), [(nummers[p], nummers[q], a) for p, q, a in randen]))
+        scene["sj_stappen"] = json.dumps(volgorde_mod.lijmstappen(nummers.values(), *(
+            [(nummers[p], nummers[q], a) for p, q, a in rij] for rij in (randen, brokken.hinder(ruw, randen, u)))))
         scene["sj_buren"] = json.dumps(sorted([nummers[p], nummers[q]] for p, q in paren))
         gaten, labels, pennen, m2 = verbind_3d.plan_alles(punten, tri, cellen, nummers, grenzen, opties, inst.labels,
                                                           delen)
