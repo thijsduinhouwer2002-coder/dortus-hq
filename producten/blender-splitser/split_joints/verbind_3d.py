@@ -195,6 +195,10 @@ def plan_alles(punten, driehoeken, cellen, nummers, grenzen, opties, label_aan, 
                         from . import binnenblok  # here, not on top: Pin Cut shares this file and has no binnenblok.py
                         binnenblok.vul_aan(pl, uitslag, us, vs, lab, kl, punt3, as_, rect, dik, diepte, opties,
                                            (ijk_p, ijk_q), naam)
+                    if opties.get("smal_mm"):  # curved cut: a sliver beside the real face is no joint, so no note either
+                        breed = [2.0 * float(kl[lab == eil["eiland"]].max()) for eil in uitslag]
+                        if breed and max(breed) >= opties["smal_mm"]:
+                            uitslag = [eil for eil, br in zip(uitslag, breed) if br >= opties["smal_mm"]]
                     if telling is not None:
                         telling += [(eil["oppervlak"], len(eil["pennen"]), (ijk_p, ijk_q), [tuple(punt3(u_, v_)) for u_, v_, _d in eil["pennen"]])
                                     for eil in uitslag]

@@ -273,6 +273,7 @@ def _snijd(context, scene, inst, u, stuk, snede, R, o, a, b, alle, report, getek
     if vorm is None:
         gaten, labels, pennen, meldingen = verbind_3d.plan_alles(lok, tri, cellen, nummers, grenzen, opties, inst.labels)
     else:
+        opties["smal_mm"] = 1.0  # a sliver next to the real face gets no note about glue
         opties["naven"] = False  # the bosses are made for a flat cut face; a thin wall gets the note to glue it
         gaten, labels, pennen, meldingen = verbind_3d.plan_alles(*vorm.recht(c), cellen, nummers, grenzen, opties, inst.labels,
                                                                  pl=naad.GebogenPlaatser(vorm, opties))
