@@ -1017,6 +1017,13 @@ def kogel_fout(context, armature, naam, nieuw, bron):
     # Alleen botten van hetzelfde soort lid tellen (een heup kan geen arm meenemen; run 17 gaf vals "both arms").
     benen = ("HIP", "KNEE", "ANKLE")
     eigen_soort = (herken(eigen.name, knie) or ("",))[0]
+    # 31 dec (Ready Player Me-avatar, keuring 1.2.35 A1): een kogel van 24 mm in de oksel sneed schuin door de romp en
+    # gaf een "arm" met beide benen eraan. Een arm met een been erin is altijd fout, ook als de andere arm vrij is.
+    if eigen_soort in ("SHOULDER", "ELBOW"):
+        for pb in armature.pose.bones:
+            if (herken(pb.name, knie) or ("",))[0] in ("HIP", "KNEE") and any(
+                    binnen_streng(b, q, dg) for q in (armature.matrix_world @ pb.head, driekwart(armature, pb))):
+                return "the cut would go through the body here, place it by hand"
     for pb in armature.pose.bones:
         h = herken(pb.name, knie)
         if h is None or not h[1].startswith(andere_kant + " "):

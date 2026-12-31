@@ -113,6 +113,10 @@ def main():
     n = naden.vrije_vellen_weg(bm)
     over = sum(1 for v in bm.verts if abs(v.co.y - 18.0) < 1.0 and 39.0 < v.co.z < 43.0 and v.co.x > -0.5)
     eis(n == 9 and dun.STAND["dik"] == 8 and over == 0, f"(e) klein vel weg, panelen dik: {n} vellen, dik {dun.STAND['dik']}, over {over}")
+    # 31 dec: het kleine vel is hier het laatste eiland; dan ging ook de hele schil van de panelen weg.
+    rok = [e for e in bm.edges if sum(v.co.xy.length > 20.0 for v in e.verts) == 2]
+    los = sum(1 for e in rok if len(e.link_faces) != 2)
+    eis(rok and not los, f"(e) de panelen hebben hun dikte nog: {len(rok)} randen, {los} open")
     bm.free()
 
     # (c) Leave it out

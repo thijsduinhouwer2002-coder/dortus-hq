@@ -22,5 +22,12 @@ Voor het uitbrengen nog een losse keuring: de laatste twee reparaties (alles ter
 - **Voor later, niet begonnen:**
   1. Kogel in het middel van een figuur met harnas: een dunne reep pantser hangt onder de snede, buiten de kraag.
   2. Korte nek: de spleet om de kogel schaaft stukken van borst en schouder weg. 12 mm langere nek loste het op. Zelfde fout als bij Mech Suit gezien.
-  3. Make watertight laat dunne open delen verdwijnen (nekflap, hoorns van een helm). Eerst dikker maken helpt.
+  3. (31 dec: grotendeels opgelost, zie hieronder) Make watertight laat dunne open delen verdwijnen (nekflap, hoorns van een helm). Eerst dikker maken helpt.
   4. Dubbele punten eerst samenvoegen voorkomt een dun vlies tussen helm en schouder. Nakijken of `naden.vliezen_naaien` (1.2.35) dit al oplost.
+
+## Bijgekomen op 31 dec (tak `claude/project-thread-cldrv6`, nog te keuren)
+- Dubbele punten uit glTF worden nu altijd samengevoegd in de werkkopie, na het dikker maken van losse kleding. Het origineel van de koper verandert niet.
+- Samoerai uit de videoreeks (ruw model): geen spriet meer aan het zwaard, de helm blijft heel.
+- De kopie heet `_watertight` in plaats van `_gesloten`.
+- Het getal bij de buighoek staat op een donker vlakje.
+- Proef met tien mensfiguren met een skelet: `/mnt/project-files/pro-1235/proef-tien-figuren/`.

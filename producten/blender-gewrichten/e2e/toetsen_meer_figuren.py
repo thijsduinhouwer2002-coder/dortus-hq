@@ -394,6 +394,36 @@ def main():
     check(lang < 25, f"veer in twee lappen: geen vlies in de lucht (langste rand {lang:.0f} mm)")
     bm.free()
 
+    # 9b. een schoudersnede dwars door de romp (Ready Player Me, keuring 1.2.35): een arm met benen eraan is fout, ook
+    # als de andere arm vrij is. Een gewone arm mag wel.
+    import bmesh
+    rig = importlib.import_module(P + "rig")
+
+    def arm_deel(met_romp):
+        a, b, arm = figuur()
+        b.hide_set(True)
+        bm = bmesh.new()
+        bm.from_mesh(a.data)
+        weg = [v for v in bm.verts if (v.co.x < -12 and v.co.z > 140) or (not met_romp and v.co.x < 20)]
+        bmesh.ops.delete(bm, geom=weg, context="VERTS")
+        bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary], sides=0)
+        bm.to_mesh(a.data)
+        bm.free()
+        a.modifiers.clear()
+        a.data.remesh_voxel_size = 1.0  # één dichte huid: losse bollen door elkaar tellen als buiten
+        bpy.ops.object.voxel_remesh()
+        a["cj_deel"] = "B"
+        bpy.context.view_layer.update()
+        los, rig.los_door_snede = rig.los_door_snede, lambda *_a: False  # hier alleen: wat zit er in het deel?
+        try:
+            return rig.kogel_fout(bpy.context, arm, "Left shoulder", [a], a)
+        finally:
+            rig.los_door_snede = los
+    fout = arm_deel(True)
+    check(fout is not None and "through the body" in fout, f"arm met romp en benen eraan wordt geweigerd ({fout})")
+    fout = arm_deel(False)
+    check(fout is None, f"gewone arm mag ({fout})")
+
     # 10. eerlijk aantal graden: een been van 60 lang draait om (0, 0, 0) naar -Y, een muur op y = -40 houdt het tegen
     import json
     heel = importlib.import_module(P + "heel_bereik")

@@ -115,10 +115,14 @@ def vrije_vellen_weg(bm):
                 dik.add(i)
     klein = weg - dik
     t = dun.dikte(lang) if dik else 0.0
+    # Vóór dik_maken opzoeken (31 dec, GEZIEN): de nieuwe punten van de schil hebben nog index -1, dus eiland[-1], het
+    # laatste eiland. Was dat een klein vel, dan ging de hele schil weer weg: de rok viel weg na Make watertight, terwijl
+    # de melding zei dat hij bleef.
+    weg_punten = [v for v in bm.verts if eiland[v.index] in klein]
     if dik:
         dun.dik_maken(bm, [f for f in bm.faces if eiland[f.verts[0].index] in dik], t)
     if klein:
-        bmesh.ops.delete(bm, geom=[v for v in bm.verts if eiland[v.index] in klein], context="VERTS")
+        bmesh.ops.delete(bm, geom=weg_punten, context="VERTS")
     dun.tel(len(dik), 0 if dun.houden() else len(klein), t)
     return len(weg)
 
