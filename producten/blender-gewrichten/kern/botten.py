@@ -130,6 +130,7 @@ def _nummers(botnamen):
 # cijfers ("L_armUpper0001_bind_JNT", Bitmoji: 0 gewrichten, GEZIEN). Alleen als bijna het hele skelet zo'n staart heeft.
 STAART = "STAART"
 _STAART = re.compile(r"(?:_(?:bind|bnd|jnt|joint|jt|bone|skin))+$", re.I)
+NUMMER_ZEGT = "NUMMER_ZEGT"  # L_leg0001, L_leg0002: hier zegt het nummer welk bot het is, dus niet weghalen (keuring 1 jan)
 _EERSTE = re.compile(r"^(.*[^\d])0+1$")  # 0001 = het gewricht zelf, 0003 = een draaistuk verderop: dat telt niet
 
 
@@ -137,7 +138,7 @@ def _naam_voor(botnaam, knie):
     """De botnaam zonder de nummers en staarten die volgens de kenmerken in knie (knie_kanten) niets zeggen."""
     if STAART in knie:
         botnaam = _STAART.sub("", botnaam.strip())
-        m = _EERSTE.match(botnaam)
+        m = None if NUMMER_ZEGT in knie else _EERSTE.match(botnaam)
         if m and kant_en_kern(m.group(1))[1] in _alle_kernen():
             botnaam = m.group(1)
     if VOLGNUMMER in knie:
@@ -154,6 +155,8 @@ def _naam_voor(botnaam, knie):
 KETEN = {"arm": ("SHOULDER", "ELBOW"), "leg": ("HIP", "KNEE")}
 _KETEN_NAAM = re.compile(r"^(?:[a-z0-9]+[_. ]+)*?(arm|leg)(?:[_. ]+(?:joint|jnt|bone))?[_. ]+(l|r|left|right)(?:[_. ]+\d*)*$")
 
+_KETEN_NIET = re.compile(r"(?:^|[_. ])(?:table|chair|wing|cloth|ik|ctrl|control|target|pole)(?:[_. ]|$)")  # geen arm of been van een mens
+KETEN_MAX = 5  # meer stukken: gesplitste leden, dan is het tweede stuk niet de elleboog of knie
 _KETEN_NEK = re.compile(r"^(?:[a-z0-9]+[_. ]+)*?neck(?:[_. ]+(?:joint|jnt|bone))?(?:[_. ]+\d*)*$")
 
 
@@ -162,7 +165,7 @@ def _ketens(botnamen, ouders):
     lid = {}
     for n in botnamen:
         m = _KETEN_NAAM.match(n.strip().lower())
-        if m:
+        if m and not _KETEN_NIET.search(n.strip().lower()):
             lid[n] = (m.group(1), "L" if m.group(2)[0] == "l" else "R")
     uit = {}
     for soort, sleutels in KETEN.items():
@@ -177,7 +180,7 @@ def _ketens(botnamen, ouders):
                     keten = keten if not kind else []
                     break
                 keten.append(kind[0])
-            if len(keten) >= 3:  # zonder derde bot (hand of voet) is niet te zien waar het onderste lid ophoudt
+            if 3 <= len(keten) <= KETEN_MAX:  # zonder derde bot (hand of voet) is niet te zien waar het onderste lid ophoudt
                 paar[kant] = keten
         if len(paar) == 2 and len(paar["L"]) == len(paar["R"]):
             for kant, keten in paar.items():
@@ -198,6 +201,11 @@ def knie_kanten(botnamen, ouders=None):
     uit = _nummers(botnamen)
     if len(botnamen) >= 8 and sum(bool(_STAART.search(b)) for b in botnamen) >= 0.8 * len(botnamen):
         uit.add(STAART)
+        kaal = {_STAART.sub("", b.strip()).lower() for b in botnamen}
+        for n in kaal:
+            m = _EERSTE.match(n)
+            if m and kant_en_kern(m.group(1))[1] in KETEN and any(re.fullmatch(re.escape(m.group(1)) + r"0*[2-9]", k) for k in kaal):
+                uit.add(NUMMER_ZEGT)
     if ouders and not any((herken(b, uit) or ("NECK",))[0] != "NECK" for b in botnamen):
         uit |= set(_ketens(botnamen, ouders).items())
     for b in botnamen:

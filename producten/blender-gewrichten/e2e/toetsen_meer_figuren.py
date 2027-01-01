@@ -524,10 +524,27 @@ def main():
         lijf = blok("wig_lijf", (0, 0, 70), (50, 40, 70))
         boven = blok("wig_A", (0, 0, 71 + weg / 2), (50, 40, 69 - weg / 2), cj_deel="A", cj_kogel_r=r)
         onder = blok("wig_B", (0, 0, 1), (50, 40, 1), cj_deel="B", cj_kogel_r=r)
-        uit = rig.wig_weg(lijf, [boven, onder])
+        uit = rig.wig_weg(bpy.context, lijf, [boven, onder])
         check(uit is wil, f"kogel {2 * r:.0f} mm, {weg / 140:.1%} van het lijf weg: geweigerd {uit} (verwacht {wil})")
         for o in (lijf, boven, onder):
             bpy.data.objects.remove(o)
+    # 13. (keuring 1 jan) knieën tot 90 alleen als de heup die erom vroeg er een kogel door krijgt. Hier lukt de rechterheup
+    # nooit, de linker al naast 135: dan houden beide knieën 135.
+    if not exact:
+        echt = fig.plaats_gewricht
+
+        def nooit_rechts(context, sleutel, naam, graden, herkomst, **k):
+            if naam == "Right hip":
+                return False, "too close to another joint, keep 47 mm apart", None
+            return echt(context, sleutel, naam, graden, herkomst, **k)
+        figuur(dij_dik=7.5)
+        fig.plaats_gewricht = nooit_rechts
+        try:
+            n, lijst = draai()[:2]
+        finally:
+            fig.plaats_gewricht = echt
+        knie = [x["graden"] for x in lijst if x["naam"] in knieen]
+        check("Left hip" in n and "Right hip" not in n and len(knie) == 2 and min(knie) > 130, f"heup lukt ook niet naast 90: knieën {knie}, {sorted(n)}")
     print("[meer] KLAAR", len(FOUT), "FOUT", flush=True)
     sys.exit(1 if FOUT else 0)
 

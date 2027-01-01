@@ -164,8 +164,21 @@ def main():
     figuur(70.0)
     r, per, delen, over, fig = uitvoeren()
     check("Left shoulder" in per and "Right shoulder" in per, "korte figuur: schouders lukken")
-    check("Left hip" not in per and ("Left hip (too close" in over or "Left hip (no room on this" in over), f"korte figuur: heup eerlijk overgeslagen ({over})")
+    eerlijk = "Left hip (too close" in over or "Left hip (no room on this" in over
+    if oud:
+        check("Left hip" not in per and eerlijk, f"korte figuur: heup eerlijk overgeslagen ({over})")
+    else:
+        # Pro 1.2.36: naast een knie tot 90 graden past hier wel een heupkogel. Die ruil moet dan ook echt iets opleveren.
+        check("Left hip" in per and "Right hip" in per, f"korte figuur: twee heupen ({over})")
+        check(all(abs(per[n]["graden"] - 90) < 1 for n in ("Left knee", "Right knee")), "korte figuur: knieën tot 90")
     check(all(mod("gesloten").is_gesloten(o)[0] for o in delen), f"korte figuur: alle {len(delen)} delen gesloten")
+    if not oud:  # nog korter: geen heup, ook niet naast 90. Dan met reden overgeslagen en de knieën weer tot 135.
+        figuur(42.0)
+        r, per, delen, over, fig = uitvoeren()
+        check("Left hip" not in per and ("Left hip (too close" in over or "Left hip (no room on this" in over),
+              f"heel korte figuur: heup eerlijk overgeslagen ({over})")
+        check(all(n in per and per[n]["graden"] > 130 for n in ("Left knee", "Right knee")),
+              "heel korte figuur: knieën houden 135 als er geen heup bij komt")
     log(f"KLAAR {len(FOUT)} FOUT")
 
 

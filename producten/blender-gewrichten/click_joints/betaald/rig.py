@@ -847,11 +847,11 @@ def kogel_te_klein(nieuw, u, deel=None):
 
 # 1 jan (Big Vegas: een kogel van 9 mm onder een dikke buik; de beweegspleet liep 53 mm door en nam een wig van 38 cm3 uit
 # de buik mee, 99 keer de kogel en 2,9% van het figuur. Xbot-nek: 84 keer, 3,9%, de bovenkant van de schouders).
-# Op 90 andere kogels in 24 figuren was het hooguit 15 keer (GEZIEN, 5.3.0). Beide grenzen moeten overschreden zijn.
+# De nek van VRoid A: 98 keer, 3,2%. Gewone kogels op 24 figuren zaten op hooguit 15 keer (GEZIEN, 5.3.0). Beide grenzen tellen.
 WIG_KOGELS, WIG_DEEL = 20.0, 0.02
 
 
-def wig_weg(bron, nieuw):
+def wig_weg(context, bron, nieuw):
     """True als een kogelsnede veel meer van het figuur weghaalt dan het gewricht zelf nodig heeft: de inhoud van bron
     min die van deel A en B, tegen de inhoud van de kogel. verloren_stuk (6% van de punten) ziet zo'n wig niet."""
     import bmesh
@@ -860,9 +860,11 @@ def wig_weg(bron, nieuw):
     if r <= 0:
         return False
 
+    dg = context.evaluated_depsgraph_get()
+
     def inhoud(ob):
         bm = bmesh.new()
-        bm.from_mesh(ob.data)
+        bm.from_object(ob, dg)  # met modifiers, net als verloren_stuk
         v = abs(bm.calc_volume(signed=True) * ob.matrix_world.determinant())
         bm.free()
         return v
@@ -1499,7 +1501,9 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         from ..gewricht import solver_naam
         mag_krap = solver_naam() == "MANIFOLD"
         krap, gewoon, arm_begin = False, set(), None
-        knie_krap = 0  # 0 nog niet nodig, 1 knieën tot KNIE_KRAP, 2 hielp ook niet: gewone knieën en niet nog eens
+        # 0 nog niet nodig; 1 proefronde met knieën tot KNIE_KRAP; 2 hielp de heup die erom vroeg niet, dus weer gewone
+        # knieën; 3 die andere heup lukt alleen met krappe knieën (krap_goed), dus die ronde blijft.
+        knie_krap, krap_om, krap_goed = 0, None, set()
         voor_lus = {o.name for o in bpy.data.objects}
         context.scene.pop("cj_benen_los", None)  # benen_los: één spleet per ronde, niet per bestand
 
@@ -1521,7 +1525,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             graden = stop[0] if stop else 0
             if krap and sleutel == "ELBOW" and stop is None and naam not in gewoon:
                 graden = ELLEBOOG_KRAP
-            if knie_krap == 1 and sleutel == "KNEE" and stop is None:
+            if knie_krap in (1, 3) and sleutel == "KNEE" and stop is None:
                 graden = KNIE_KRAP
             m = cursor_matrix(arm, pb, stop[1] if stop else 1, omgekeerd=soort != "HINGE")
             naar_voren = sleutel == "ELBOW" and stop is None and is_scheef(arm, pb)
@@ -1734,7 +1738,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                             elif ok and soort == "HINGE" and ver_weg(doel, nieuw, eenheid_per_mm(context.scene), m.to_translation(),
                                                                       max(verlies.STRENG[0], verlies.BEREIK[0])):
                                 fout = "the cut lost part of the model here, place it by hand"
-                            elif ok and soort != "HINGE" and wig_weg(doel, nieuw):
+                            elif ok and soort != "HINGE" and wig_weg(context, doel, nieuw):
                                 fout = "the cut lost part of the model here, place it by hand"
                             elif ok and sleutel == "HIP" and _beide_dijen(context, arm, nieuw):
                                 fout = "the cut would take both legs (they touch here), place it by hand"
@@ -1824,19 +1828,22 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             if not ok and geblokkeerd and not melding:
                 melding = "no room for a ball joint that can move here (it would be blocked)"
             # 31 dec (Michelle 300 mm: 2 mm tekort, GEZIEN): naast een knie tot 135 graden past onder het kruis soms net
-            # geen heupkogel, naast een knie tot 90 wel. Dan opnieuw met krappe knieën. Lukt ook dan geen enkele heup, dan
-            # nog eens met de gewone knieën, zodat niemand bereik kwijtraakt voor niets.
+            # geen heupkogel, naast een knie tot 90 wel. Dan opnieuw met krappe knieën. Die blijven alleen als de heup die
+            # erom vroeg er echt een kogel door krijgt (1 jan, keuring: AvatarSample_D verloor 45 graden per knie en hield
+            # dezelfde heupscharnieren). Een scharnier of lijmnaad komt pas hieronder en telt hier dus niet mee.
             knie = naam.replace("hip", "knee")
-            if (not ok and sleutel == "HIP" and mag_krap and te_dicht and knie_krap == 0 and knie in gelukt
-                    and per_naam[knie][0] is None):
-                knie_krap = 1
-            elif knie_krap == 1 and not ok and sleutel == "HIP" and not any(n.endswith("hip") for n in gelukt) and not any(
-                    k == "HIP" for _b, k, _n in rij[i_stap:]):
+            if sleutel == "HIP" and ok and knie_krap == 1:
+                krap_goed.add(naam)
+            if (not ok and sleutel == "HIP" and mag_krap and knie in gelukt and per_naam[knie][0] is None
+                    and (knie_krap == 0 and te_dicht or knie_krap == 2 and naam in krap_goed)):
+                knie_krap, krap_om = knie_krap + 1, naam
+            elif (sleutel == "HIP" and knie_krap == 1 and krap_om not in krap_goed
+                    and not any(k == "HIP" for _b, k, _n in rij[i_stap:])):
                 knie_krap = 2
             else:
                 knie = ""
             if knie:
-                print(f"[cj-rig] {naam}: again with knees up to {KNIE_KRAP if knie_krap == 1 else 135}", flush=True)
+                print(f"[cj-rig] {naam}: again with knees up to {KNIE_KRAP if knie_krap in (1, 3) else 135}", flush=True)
                 draai_terug(context, mesh, voor_lus)
                 gelukt, overgeslagen, vaste_benen, arm_begin = [], [], None, None
                 context.scene.pop("cj_benen_los", None)
@@ -1933,7 +1940,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             tekst += f" (one mesh from {samen})"
         if krap and any(n.endswith("elbow") and n not in gewoon and per_naam[n][0] is None for n in gelukt):
             tekst += f". Elbows bend up to {ELLEBOOG_KRAP}\u00b0, so the shoulders fit next to them"
-        if knie_krap == 1 and any(n.endswith("knee") and per_naam[n][0] is None for n in gelukt):
+        if knie_krap in (1, 3) and any(n.endswith("knee") and per_naam[n][0] is None for n in gelukt):
             tekst += f". Knees bend up to {KNIE_KRAP}\u00b0, so the hips fit next to them"
         if geopend:
             from .benen_open import tekst as open_tekst

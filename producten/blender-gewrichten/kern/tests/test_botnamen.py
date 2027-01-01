@@ -82,3 +82,17 @@ def test_keten_alleen_als_het_zeker_is():
     assert not any("shoulder" in n for _b, _s, n in B.gewrichten(list(splitst), ouders=splitst))
     for botten in (UNREAL, BLENDER, MIXAMO, KNIE):  # met ouders erbij blijven gewone skeletten gelijk
         assert B.gewrichten(botten, ouders={b: None for b in botten}) == B.gewrichten(botten)
+
+
+def test_maya_nummer_dat_iets_zegt_blijft():
+    # L_leg0001 is de dij en L_leg0002 het onderbeen: dan is 0001 niet "het gewricht zelf" van de knie.
+    botten = ["C_spine0001_jnt", "C_chest0001_jnt", "C_head0001_jnt"] + [
+        f"{k}_{b}000{i}_jnt" for k in "LR" for b in ("leg", "arm") for i in (1, 2, 3)]
+    assert not {n for n in _namen(botten) if n != "Neck"}
+
+
+def test_keten_geen_tafelpoot():
+    for woord in ("table", "wing", "ik", "cloth"):
+        om = {b: b.replace("leg_joint", woord + "_leg").replace("Skeleton_arm", woord + "_arm") for b in CESIUM}
+        tafel = {om[b]: om.get(o) for b, o in CESIUM.items()}
+        assert not B.gewrichten(list(tafel), ouders=tafel), woord

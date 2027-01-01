@@ -1,0 +1,64 @@
+# Keuring Click Joints Pro 1.2.36 (aparte testversie), 1 jan 2027, onafhankelijke keurder
+Wat ik keurde: commit 2353a691 tegenover 2bde8906 (1.2.35), met `/tmp/f/p59.zip`. Alle 74 bestanden in de zip zijn gelijk aan de commit, op het vaste stuk na dat `maak_zip.sh` achter `__init__.py` zet en het manifest (niet apart nagekeken, versie klopt).
+Akkoord: nee
+
+Zelf gedraaid in Blender 5.3.0 op Linux. "Bestand van de bouwer" is zijn opgeslagen resultaat, door mij nagemeten. Eigen proeven staan in `/tmp/k36`. Niets is geprint.
+
+## Deel A: doet het wat beloofd is?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Wat het zou bevestigen of weerleggen |
+|---|---|---|---|---|
+| A1 | **AvatarSample_D wordt slechter met de import die op onze site staat (Temperance).** 1.2.35: knieën tot 135 graden, heupen een scharnier tot 56 en 60. Nu: knieën tot 90, en precies dezelfde heupscharnieren. De koper verliest 45 graden per knie en krijgt er niets voor terug. De melding zegt toch "Knees bend up to 90°, so the hips fit next to them". Tijd 315 s in 1.2.35, nu 515 s (mijn meting) en 768 s (bouwer). Het aantal blijft 9, dus in de tabellen zie je dit niet. | feit | hoog | Zelf gedraaid met p59; 1.2.35 uit het bestand van de bouwer |
+| A2 | Oorzaak van A1: de terugval naar gewone knieën kijkt of er geen enkele naam op "hip" in `gelukt` staat (`rig.py` 1833). Een heupscharnier (regel 1856) komt daar ook in. Ook wordt dat scharnier pas geprobeerd na de extra ronde. | feit | hoog | |
+| A3 | **Zelfde fout met een half resultaat.** Lukt de linkerheup al naast een knie van 135 en de rechter nooit, dan eindigen beide knieën op 90 terwijl er geen heup bij komt. Nagespeeld op de toetspop met een rechterheup die altijd "too close" geeft: linkerheup gelijk (24 graden), knieën van 135 naar 90. | feit, op een nagebootste weigering | hoog | |
+| A4 | **Verkeerd gewricht bij Maya-namen.** Een skelet met `L_leg0001_jnt`, `L_leg0002_jnt`, `L_leg0003_jnt` gaf 0 gewrichten en geeft nu "Left knee" op `L_leg0001_jnt`, dat is het dijbot. Er komt dus een kniescharnier bij de heup. Voor de volgnummers van Sketchfab bestaat hier al een rem en een toets ("nummer dat iets zegt blijft"), voor `STAART` niet. Bij `arm0001` tot `arm0003` klopt de schouder, de elleboog ontbreekt. | feit voor de naamkeuze; op een echt figuur niet gezien | hoog | `python3 /tmp/k36/namen2.py` |
+| A5 | De rest van `STAART` is voorzichtig. Draaistukken (0003), vingers, mouwen, rokken, IK-botten, staart en hondenpoten met `_jnt` werden niet gekozen. Gewone Unreal-, Blender- en Mixamo-skeletten veranderen niet. | feit | hoog | |
+| A6 | `_ketens` kan zich vergissen. Het telt ook `table_leg_L_1`, `wing_arm_L_1`, `cloth_leg_L_1` en `ik_leg_L_1` als been of arm. Heet het sleutelbeen ook "arm", dan wordt dat de schouder en de bovenarm de elleboog. Bij 7 stukken per arm is de elleboog het tweede stuk. Het gebeurt alleen als geen enkele gewone naam herkend is, dus een rig die al werkte merkt er niets van. Dieren met voor- en achterpoten met dezelfde soort naam worden geweigerd. | feit voor de naamkeuze; of zulke rigs voorkomen is een vermoeden | hoog / laag | |
+| A7 | `LANG_BOT` is een verhouding, dus de eenheid maakt niet uit. De functie neemt het verste kindbot, zodat een hulpbotje ernaast geen kwaad doet. Heeft een bot alleen een hulpbotje vlak bij de kop, dan wordt de lengte te kort. | vermoeden (code) | midden | een rig met losse onderarm en een twist-bot |
+| A8 | De extra rondes stoppen altijd: één keer krappe ellebogen, één keer krappe knieën, één keer terug. Hooguit vier rondes in één doorgang, en dat kan nog eens op een dichte kopie. | feit (code), drie van de vier gezien | hoog | |
+| A9 | De rig van de koper staat na afloop in dezelfde stand: gelijk in alle proeven op de pop, ook na heen en terug met de knieën. De originele meshes bleven gelijk op alle echte figuren (telling van punten, UV-lagen en gewichtsgroepen). | feit | hoog | |
+| A10 | `wig_weg` werkt met schaal. Mesh met objectschaal 100: zelfde uitkomst, 1 kogel verlies. Een grove mesh met Subdivision gaf geen valse weigering, omdat de kniesnede de modifier al vastlegt. | feit | hoog | |
+| A11 | `wig_weg` meet de bron zonder modifiers, de delen met. Alleen als er nog geen snede was (geen knie of elleboog gelukt) kan dat schelen bij een gebogen figuur, Mirror of Subdivision. `verloren_stuk` meet wel met modifiers. | vermoeden (code) | midden | figuur zonder scharnieren met Mirror |
+| A12 | De grenzen zijn redelijk: bij 52 opgeslagen uitslagen zitten de gewone kogels op hooguit 13 keer hun inhoud, de wiggen op 84 en meer. Maar de zin in de code, "90 andere kogels in 24 figuren hooguit 15 keer", klopt niet: de nek van VRoid A zat op 98 keer en 3,2% (p44, p47 en p58, bestanden van de bouwer). Met p59 wordt die nek terecht geweigerd. Drie andere uitschieters (Michelle p44, HairSample_Male p47, Mech Suit p44) tel ik niet mee: daar kan een latere snede het deel hebben veranderd. | feit; die drie vermoeden | hoog | `/tmp/k36/per.txt` |
+| A13 | **De laatste wijziging kost gewrichten en dat staat nergens.** Xbot van 9 (voor `wig_weg`) naar 7, Big Vegas van 7 naar 6. Dat is goed zo: bij beide is de wig weg en het lijf heel (beeld bekeken). Big Vegas haalt daarmee de 7 niet meer; met alleen dat figuur opnieuw gemeten zou de proef op 4 van de 10 komen, gelijk aan het oog. | feit | hoog | |
+| A14 | **Soldier gaat van 4 naar 2**, zelf gedraaid met p47 en p59. De 4 van 1.2.35 was kapot: een vlakke snede nam de voorkant van borst, buik en een been weg (60 van 590 kubieke cm). De 2 van nu is heel. Op het oog dus beter, op aantal minder. Het staat in geen uitslag. | feit | hoog | |
+| A15 | Winst tegenover 1.2.35: Cesium Man 0 naar 9, Bitmoji 0 naar 9, Michelle 5 naar 9, HairSample_Male 7 naar 9, Draconic Sorceress 7 naar 8, Overlord 5 naar 6, UE4 2 naar 3 (uitslagen van de bouwer met p56 en p58). De drie oorzaken zijn dus echt aangepakt. Sommige nieuwe heupen bewegen weinig: Michelle links 7 graden, HairSample_Male links 6. | feit | hoog | |
+| A16 | AvatarSample_D met de standaardimport krijgt nu heupkogels met knieën tot 135. Die kogels bewegen 10 en 17 graden. Met Temperance is het een scharnier dat 56 tot 60 graden naar voren zwaait. Voor zitten is dat laatste beter. Of dit met de standaardimport in 1.2.35 anders was, heb ik niet gemeten. | feit | hoog | 1.2.35 met de standaardimport |
+| A17 | Tijd: elke extra ronde telt helemaal mee. HairSample_Male 514 naar 940 s. Big Vegas 278 s live, 1103 s met p58, 1755 s (29 minuten) met p59. Knight 177 naar 809 s. De metingen draaiden naast elkaar, dus de getallen zijn ruw. De reden "lost part" van `wig_weg` zet bij een mesh die al dicht was ook de tweede doorgang op een dichte kopie aan. | feit; het laatste uit de code | hoog | |
+| A18 | De cijfers in UITSLAG.md van proef twee kloppen met `proef2.txt`: 5 van de 10 tegen 1 van de 10. Eén fout: Big Vegas duurde 1103 s, dat is ruim 18 minuten en niet "bijna 18". De zip van de proef is dezelfde als p58. De afspraak is opgeslagen voor de eerste uitslag er was. | feit | hoog | |
+
+## Deel B: houdt het zich aan onze regels?
+| # | Bevinding | Feit of vermoeden | Zekerheid | Regel |
+|---|---|---|---|---|
+| B1 | Geen bestaande toets versoepeld: in `e2e` en `kern/tests` is geen regel weggehaald. | feit | hoog | tests niet aanpassen |
+| B2 | Blok 11 is ruim. De nek mag ontbreken, en in 4.2 telt alleen het aantal plus de schouders. In 4.2 kan een heup dus een weggevallen elleboog verbergen. De uitleg staat erbij en het is een nieuwe toets, dus ik keur het goed. De graden van de knie worden niet getoetst; daardoor bleef A1 onzichtbaar. | feit | hoog | |
+| B3 | Blok 12 toetst `wig_weg` met blokken: klein verlies, wig, en een grote kogel. Zonder schaal en zonder hele knop. | feit | hoog | |
+| B4 | Kern-toetsen: 18 geslaagd, 3 overgeslagen. `test_botnamen.py`: 7 geslaagd. | feit | hoog | |
+| B5 | `toetsen_meer_figuren.py` heb ik niet helemaal gedraaid, en de GitHub-run van deze commit heb ik niet bekeken. | feit | hoog | |
+| B6 | `rig.py` is 1971 regels, `botten.py` 492. Was al te lang, groeit door. | feit | hoog | ongeveer 400 regels |
+| B7 | `architectuur.md` is bijgewerkt. Daar staat "Helpt dat niet, dan terug naar 135": dat klopt niet bij A1 en A3. | feit | hoog | |
+| B8 | `check.py`: OK. | feit | hoog | geen persoonsgegevens |
+
+## Deel C: zou een koper het fijn vinden?
+| # | Bevinding | Wat het beter maakt | Moeite |
+|---|---|---|---|
+| C1 | Big Vegas, Xbot, Soldier, AvatarSample_D en VRoid A bekeken van voor en achter: heel, geen gat of wig. | niets | |
+| C2 | Een half uur wachten op een moeilijk figuur voelt als vastgelopen. | zeggen dat er een extra ronde loopt, en alleen de benen overdoen | groot |
+| C3 | Een heup van 6 of 7 graden telt als gewricht, maar een koper merkt er bijna niets van. | in eigen tabellen apart tellen | klein |
+
+Geen winkelbeeld of winkeltekst gekeurd, dus geen cijfers gegeven.
+
+## Moet (blokkeert akkoord)
+1. **A1 tot A3**, `click_joints/betaald/rig.py` 1833 (en 1856, 1936): krappe knieën alleen houden als er daardoor een heupkogel bij komt. Anders terug naar 135. Een heupscharnier telt niet als heupkogel. AvatarSample_D met Temperance moet weer 135 graden geven, met een toets op de graden van de knie.
+2. **A4**, `kern/botten.py` 133 en 140: `0001` niet weghalen als hetzelfde lid ook `0002` heeft en de naam alleen "leg" of "arm" zegt. Met een toets, zoals bij de volgnummers.
+3. **A12 tot A14**, `rig.py` 850, `architectuur.md` en UITSLAG.md: de zin over 15 keer verbeteren, en opschrijven dat Xbot 7, Big Vegas 6 en Soldier 2 (was 4, maar kapot) geven met deze versie.
+
+## Kan (mag later)
+1. A11: `wig_weg` de bron met modifiers laten meten, net als `verloren_stuk`.
+2. A6: woorden als table, wing, cloth en ik overslaan, en een keten van meer dan vier stukken weigeren.
+3. A17: een tijdgrens, of alleen de benen opnieuw.
+4. A18: "bijna 18 minuten" wordt "ruim 18 minuten".
+5. B2 en B3: in blok 11 ook de graden toetsen, en `wig_weg` een keer met schaal.
+
+## Niet kunnen controleren
+- Blender 4.2 en 5.2, Windows en Mac, en een echte print.
+- De figuren van p56 en p58 die ik niet zelf opnieuw sneed. Alleen Soldier, VRoid A en AvatarSample_D deed ik zelf met p59.
