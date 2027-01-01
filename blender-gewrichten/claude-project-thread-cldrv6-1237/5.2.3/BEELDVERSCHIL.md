@@ -1,6 +1,6 @@
 ## Beeldvergelijking Click Joints, Blender 5.2.3 (claude-project-thread-cldrv6-1237) (terugval: laatste run, geslaagd of niet)
 GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
-Referentie: run 53123259191, commit 872eebbdc3ea57f52c1a609ef9748a72eb30d42d, 2027-01-01T10:35:20Z
+Referentie: run 53132013653, commit e50b19214b7e75136eb27d2c82bef878d8151b07, 2027-01-01T12:05:48Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
@@ -30,7 +30,7 @@ Referentie: run 53123259191, commit 872eebbdc3ea57f52c1a609ef9748a72eb30d42d, 20
 | 30-delen-na-x.png | gelijk | |
 | 30a-delen-voor-paneel.png | gelijk | |
 | 30a-delen-voor-x.png | gelijk | |
-| 4-material-preview-x.png | 5 px (0.000%), ruis | |
+| 4-material-preview-x.png | gelijk | |
 | 5-waaier-x.png | gelijk | |
 | 6-rood-x.png | gelijk | |
 | 7-plat-x.png | gelijk | |
@@ -43,3 +43,5 @@ Referentie: run 53123259191, commit 872eebbdc3ea57f52c1a609ef9748a72eb30d42d, 20
 | p13-d-x.png | gelijk | |
 | p13-e-x.png | gelijk | |
 | p14b-e-x.png | gelijk | |
+| 11-scharnier-x.png | nieuw (niet in de referentie) | |
+| 12-scharnier-rood-x.png | nieuw (niet in de referentie) | |
