@@ -84,8 +84,8 @@ def heel(context, fig, doel, nieuw, u):
     midden, _reik = afstand.kogel_van(kogel, u)
     kom = float(kogel["cj_kogel_r"]) + float(kogel.get("cj_speling_mm", 0.2)) * u
     onder = [b for b in context.scene.objects if b.type == "MESH" and b.visible_get() and b not in delen
-             and b.get("cj_figuur") == fig and b.get("cj_deel") == "B" and b.get("cj_soort") == "SCHARNIER"
-             and "cj_scharnier_punt" in b]
+             and b is not doel and b.get("cj_figuur") == fig and b.get("cj_deel") in ("A", "B")
+             and b.get("cj_soort") == "SCHARNIER" and "cj_scharnier_punt" in b]
     for p, reik, knokkel in afstand.scharnieren(doel):
         if reik >= 0 and (p - midden).length >= reik + afstand.kogel_van(kogel, u, p)[1]:
             continue  # ver genoeg volgens de gewone regel
@@ -99,6 +99,8 @@ def heel(context, fig, doel, nieuw, u):
             return False
         bol = 1.5 * math.sqrt(2) * float(b["cj_breedte"]) + float(b["cj_naad_r"])
         as_ = Vector(b["cj_as"]).cross(Vector(b["cj_buigkant"])).normalized()
+        if b["cj_deel"] == "A":  # botten die omhoog wijzen (Meebit): het onderbeen heet dan A en draait andersom tegen B
+            as_ = -as_
         los, heel_, nu = _bij(b, punt, bol), [_bij(doel, punt, bol)], [_bij(d, punt, bol) for d in delen]
         for richting, top in ((as_, float(b["cj_bereik_graden"])), (-as_, float(b.get("cj_achter_graden", 0.0)))):
             voor, na = grens(heel_, los, punt, richting, top), grens(nu, los, punt, richting, top)

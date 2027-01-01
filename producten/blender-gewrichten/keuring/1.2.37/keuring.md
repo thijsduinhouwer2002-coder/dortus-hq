@@ -56,3 +56,4 @@ Blender 4.2 en 5.2, Windows, Mac, een echte print, sterkte, Ch14 en HairSample_M
 - Moet 2: blok 6 eist nu 135; de rondes met ellebogen en knieën tot 90 worden apart getoetst met de nieuwe regel uit (`DICHT_WAND_MM` heel groot), in `toetsen_meer_figuren.py` en `toetsen_rig_armen.py`.
 - Moet 3: `scharnier_heel.heel` geeft False als een scharnier dat te dichtbij zit niet te vinden is. Ook meegenomen uit "kan": achterstop, grote vlakken, en minstens 1,5 mm wand gemeten vanaf de echte draai-as (GOK).
 - Zelf gevonden: Michelle ging van 9 naar 8, want de extra poging sloeg een heup over als de laatste plek een andere reden gaf. Hersteld, weer 9.
+- Zelf gevonden: bij Meebit wijzen de botten omhoog, dan heet het onderbeen deel A. De strenge draaiproef vond het niet en weigerde (6 naar 4); in p66 telde dat stil als goed, precies punt 3 van de keurder. Nu meet hij ook deel A, met toets in blok 15.

@@ -599,6 +599,11 @@ def main():
         los["cj_deel"] = "B"
         bpy.context.view_layer.update()
         uit = heel.heel(bpy.context, "proef", doel, [boven, los], 1.0)
+        if "vinden" not in wat:  # botten die omhoog wijzen (Meebit): het onderste lid heet dan A, met dezelfde uitslag
+            hefboom["cj_deel"], hefboom["cj_buigkant"] = "A", [0, -1.0, 0]
+            anders = heel.heel(bpy.context, "proef", doel, [boven, los], 1.0)
+            hefboom["cj_deel"], hefboom["cj_buigkant"] = "B", zelf["cj_buigkant"]
+            check(anders is wil, f"hetzelfde met het onderste lid als deel A, {wat}: {anders} (verwacht {wil})")
         check(uit is wil, f"scharnier naast een nieuwe kogel, {wat}: {uit} (verwacht {wil})")
         for o in (doel, boven, los):
             bpy.data.objects.remove(o)
