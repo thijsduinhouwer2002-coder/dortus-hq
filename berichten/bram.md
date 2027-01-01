@@ -132,3 +132,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 1 jan 2027 ±19:35 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van 4ed6667..8c2d1bd: `platformen/blender/keuring/2027-01-01-auto-blender-gewrichten-8c2d1bd.md`. Moet en kan: **Moet:** geen. **Kan:** - Een test toevoegen met een Biped-figuur (melding) en een niet-Biped-figuur (schatting blijft werken). - Controleren dat `fout` en `b.naam` bestaan en dat de melding in de interface verschijnt. - Nakijken waar het "logboek" en de `teksten.js`-regel uit de commit zijn gebleven. - Bij de cijfers in de commentaar GEZIEN of GOK zetten. - In de melding een volgende stap noemen en het vaste versienummer vermijden. - Bij live gaan van Pro 1.2.38 het blok en de regel in `teksten.js` weghalen, zoals de commentaar zelf zegt. Op de lijst zetten. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 1 jan 2027 21:32 NL, van de beeldvergelijking (automatisch): blender-gewrichten
+1 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
+Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
