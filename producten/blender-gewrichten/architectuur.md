@@ -219,6 +219,7 @@ Los van Blender, op tak `webtool-gewricht` in de repo dortus (niet live): `tools
   - `rig.onder_kruis`: extra heupplekken net onder het kruis. De gewone plekken schoven naar het midden van het bekken.
   - `knie_krap` in `_uit_rig`: past er naast een knie van 135 graden geen heup, dan de hele ronde opnieuw met knieën tot 90. Helpt dat niet, dan terug naar 135. Kost tijd: elke extra ronde duurt net zo lang als de eerste.
   - `bot_lengte`: een bot langer dan `LANG_BOT` keer de afstand tot zijn kind (4 meter bij Mixamo in centimeters) telt als die afstand.
+  - `wig_weg` (1 jan): weigert een kogel die meer dan 20 keer zijn eigen inhoud en meer dan 2% van het figuur weghaalt (Big Vegas-heup, Xbot-nek). De knop probeert dan de volgende plek.
 - `waaier._plaat` (31 dec): donker vlak achter het getal en achter "past limit", als laatste getekend. Ligt "past limit" op het getal, dan schuift hij erboven.
 - De kopie van Make watertight en Figure from rig heet `<naam>_watertight` (was `_gesloten`); `basis_naam` kent de oude naam nog.
 - `betaald/heel_bereik.py` (29 dec): na Figure from rig buigt elk scharnier nog eens met de hele delen. Raakt het eerder (AvatarSample_B: knie op 45 graden tegen de jas, de lijst zei 135), dan staat dat als eigen regel onder het gewricht en in het bericht ("raakt" in `cj_gewrichten`). Het eigen bereik van het scharnier (`graden`, `cj_bereik_graden`) blijft: dat geldt zodra de houding ruimte geeft.

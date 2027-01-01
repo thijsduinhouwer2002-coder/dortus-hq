@@ -845,6 +845,32 @@ def kogel_te_klein(nieuw, u, deel=None):
     return False
 
 
+# 1 jan (Big Vegas: een kogel van 9 mm onder een dikke buik; de beweegspleet liep 53 mm door en nam een wig van 38 cm3 uit
+# de buik mee, 99 keer de kogel en 2,9% van het figuur. Xbot-nek: 84 keer, 3,9%, de bovenkant van de schouders).
+# Op 90 andere kogels in 24 figuren was het hooguit 15 keer (GEZIEN, 5.3.0). Beide grenzen moeten overschreden zijn.
+WIG_KOGELS, WIG_DEEL = 20.0, 0.02
+
+
+def wig_weg(bron, nieuw):
+    """True als een kogelsnede veel meer van het figuur weghaalt dan het gewricht zelf nodig heeft: de inhoud van bron
+    min die van deel A en B, tegen de inhoud van de kogel. verloren_stuk (6% van de punten) ziet zo'n wig niet."""
+    import bmesh
+    delen = {d.get("cj_deel"): d for d in nieuw or [] if d.type == "MESH" and d.get("cj_deel") in ("A", "B")}
+    r = float(delen["B"].get("cj_kogel_r", 0.0)) if len(delen) == 2 else 0.0
+    if r <= 0:
+        return False
+
+    def inhoud(ob):
+        bm = bmesh.new()
+        bm.from_mesh(ob.data)
+        v = abs(bm.calc_volume(signed=True) * ob.matrix_world.determinant())
+        bm.free()
+        return v
+    heel = inhoud(bron)
+    weg = heel - sum(inhoud(d) for d in delen.values())
+    return weg > WIG_KOGELS * 4 / 3 * math.pi * r ** 3 and weg > WIG_DEEL * heel
+
+
 def stukken(ob):
     """Aantal losse stukken (via gedeelde randen) van een mesh-object."""
     import bmesh
@@ -1707,6 +1733,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 fout = "the cut lost part of the model here, place it by hand"
                             elif ok and soort == "HINGE" and ver_weg(doel, nieuw, eenheid_per_mm(context.scene), m.to_translation(),
                                                                       max(verlies.STRENG[0], verlies.BEREIK[0])):
+                                fout = "the cut lost part of the model here, place it by hand"
+                            elif ok and soort != "HINGE" and wig_weg(doel, nieuw):
                                 fout = "the cut lost part of the model here, place it by hand"
                             elif ok and sleutel == "HIP" and _beide_dijen(context, arm, nieuw):
                                 fout = "the cut would take both legs (they touch here), place it by hand"

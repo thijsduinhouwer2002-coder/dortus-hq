@@ -517,6 +517,17 @@ def main():
         n = draai()[0]
         check({"Left shoulder", "Right shoulder"} <= n and (n >= gewoon - {"Neck"} or (exact and len(n) >= len(gewoon))),
               f"{wat}: {len(n)} gewrichten, gewone pop {len(gewoon)}, mist {sorted(gewoon - n)}")
+    # 12. (Big Vegas: kogel van 9 mm onder een dikke buik) een kogel die een wig uit het lijf meeneemt, telt niet als gelukt.
+    # Lijf van 140 hoog; tussen deel A en B (2 mm) ontbreekt een plak. Pas fout als dat veel is voor de kogel en het lijf.
+    rig = importlib.import_module(P + "rig")
+    for weg, r, wil in ((1, 4.5, False), (38, 4.5, True), (38, 20.0, False)):
+        lijf = blok("wig_lijf", (0, 0, 70), (50, 40, 70))
+        boven = blok("wig_A", (0, 0, 71 + weg / 2), (50, 40, 69 - weg / 2), cj_deel="A", cj_kogel_r=r)
+        onder = blok("wig_B", (0, 0, 1), (50, 40, 1), cj_deel="B", cj_kogel_r=r)
+        uit = rig.wig_weg(lijf, [boven, onder])
+        check(uit is wil, f"kogel {2 * r:.0f} mm, {weg / 140:.1%} van het lijf weg: geweigerd {uit} (verwacht {wil})")
+        for o in (lijf, boven, onder):
+            bpy.data.objects.remove(o)
     print("[meer] KLAAR", len(FOUT), "FOUT", flush=True)
     sys.exit(1 if FOUT else 0)
 
