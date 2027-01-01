@@ -1,13 +1,13 @@
-# GEZIEN met curl 2026-12-31 16:18 NL, https://thijs-dortus.itch.io/click-joints
+# GEZIEN met curl 2027-01-01 14:57 NL, https://thijs-dortus.itch.io/click-joints
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Joints: Free Blender Add-on for Ball Joints in Articulated 3D Prints by thijs_dortus
-meta description: Free: one 3D-printable ball joint at a time in your own sculpt. Pro: joints from your rig in one click.
+meta description: Free: one 3D-printable ball joint at a time in your sculpt. Pro: tries nine joints on your VRoid character in one click.
 og:title: 
-og:description: Free: one 3D-printable ball joint at a time in your own sculpt. Pro: joints from your rig in one click.
+og:description: Free: one 3D-printable ball joint at a time in your sculpt. Pro: tries nine joints on your VRoid character in one click.
 tags (itch, uit de links): 3d-printing, action-figure, articulated, ball-joint, blender, blender-addon, characters, joint-generator, stl, tool
 
-Your own avatar as a figure on your desk: that is Click Joints Pro. It reads your VRoid, VRChat or Mixamo rig and places hinges and ball joints in one click, ready to 3D print. Results vary by model. This free version does one joint at a time, in your own sculpt.
+Your own avatar as a figure on your desk: that is Click Joints Pro. It reads the skeleton of your VRoid character and tries to place nine joints in one click, ready to 3D print. Results vary by model. This free version does one joint at a time, in your own sculpt.
 Click where it should bend, and Click Joints cuts a printable ball joint that fits, and shows how far it bends before you print.
 Put the 3D cursor in a knee, elbow or shoulder of your figure and click Place joint. You get a ball and socket in two watertight parts, a fit ring on the cut, and the measured bend range in degrees. Blender 4.2 LTS, 5.2 LTS and 5.3.
 Click Joints 0.1.15 is out. Was your second joint refused, even on a good spot? That often happened while the parts were shown apart (Exploded view) or bent. It is fixed: set the 3D cursor where you see the joint, and the cut goes there.
@@ -46,9 +46,9 @@ Report a problem: https://github.com/thijsduinhouwer2002-coder/click-joints/issu
 GPL-3.0-or-later. Made by Dortus.
 More information
 Updated
-2 days ago
+11 hours ago
 Published
-27 days ago
+28 days ago
 Status
 Released
 Category
@@ -63,7 +63,7 @@ Download
 Download click_joints_direct-0.1.15.zip 74 kB
 Download click_joints_direct-0.1.14.zip (previous version) 72 kB
 Development log
-Bend our robot, then check your own VRoid character 7 days ago
-Send us your character, we'll show you Pro on it 20 days ago
-Click Joints 0.1.9: sample character, whole-character watertight 20 days ago
+Bend our robot, then check your own VRoid character 8 days ago
+Send us your character, we'll show you Pro on it 21 days ago
+Click Joints 0.1.9: sample character, whole-character watertight 21 days ago
 (hier afgeknipt bij 'Comments': daarna reacties of reviews)

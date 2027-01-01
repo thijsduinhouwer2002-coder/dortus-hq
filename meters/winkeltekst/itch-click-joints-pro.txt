@@ -1,10 +1,10 @@
-# GEZIEN met curl 2026-12-31 16:18 NL, https://thijs-dortus.itch.io/click-joints-pro
+# GEZIEN met curl 2027-01-01 14:57 NL, https://thijs-dortus.itch.io/click-joints-pro
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: Click Joints Pro: Turn VRoid and VRChat Characters into 3D Print Action Figures with Ball Joints (Blender Add-on) by thijs_dortus
-meta description: Your VRoid or VRChat avatar as a poseable action figure: ball joints and hinges to 3D print, also for Mixamo characters
+meta description: Your VRoid avatar as a poseable action figure: ball joints and hinges to 3D print. Results vary by model.
 og:title: 
-og:description: Your VRoid or VRChat avatar as a poseable action figure: ball joints and hinges to 3D print, also for Mixamo characters
+og:description: Your VRoid avatar as a poseable action figure: ball joints and hinges to 3D print. Results vary by model.
 tags (itch, uit de links): 3d-printing, action-figure, articulated, ball-joint, blender, blender-addon, mixamo, poseable, vrchat, vroid
 
 Character stuck on a screen? Pose it on your desk.
@@ -13,10 +13,10 @@ Try it free · Watch it work · Beginner guide
 Not sure it works on your character? Email us your model first and see it with joints, free. And you have 14 days to get your money back.
 Blender renders. Colors, eyes and clothing patterns are painted on for the pictures: STL files carry no color, so you paint them after printing. The dog's front legs use arm bone names. Results vary by model.
 You know them. Now hold them.
-The VRoid or VRChat avatar you wear. The hero from your game, your comic, your head.
+The VRoid avatar you wear. The hero from your comic or your head, made in VRoid Studio.
 VRoid sample avatar. Pro placed 8 joints on it and skipped the neck.
 Your character, in parts that move.
-Pro reads the rig and places the joints in one click. On one VRoid sample avatar (30 cm, Blender 5.3) it placed 9 of 9 joints and made ten parts. On another, the one in our pictures, it placed 8 and skipped the neck, so the head stays fixed. On one buyer's Mixamo model it placed only the two elbows.
+Pro reads the skeleton and tries to place nine joints in one click. On one VRoid sample avatar (30 cm, Blender 5.3) it placed 9 of 9 joints and made ten parts. On another, the one in our pictures, it placed 8 and skipped the neck, so the head stays fixed. On one buyer's Mixamo model it placed only the two elbows. Ten other rigged figures, none made in VRoid, got 8, 6, 5, 5, 5, 4, 3, 0, 0 and 0.
 3D render of our sample robot: 10 parts.
 Knees that know when to stop.
 Hinges at the elbows and knees bend one way, then stop.
@@ -33,7 +33,7 @@ Export one STL per part. Print, assemble, pose.
 Stills from a Blender recording with our sample robot. Processing time cut. Colors only mark the parts.
 First time in Blender? Install: Edit > Preferences > Get Extensions > Install from Disk, and pick the zip (keep it zipped). Press N for the Click Joints tab. No Blender experience needed: the guide shows every click .
 Is it right for your character?
-Yes: two arms, two legs and a rig. VRoid, Mixamo, Rigify, Daz and more. About 25 cm or taller. VRChat: tested on our own figure, not yet on an avatar bought on BOOTH.
+Yes: a VRoid character with a clear gap between the legs, about 25 cm or taller. Maybe: another character with a rig. Pro knows bone names from Mixamo, Rigify, Daz and more, but ten of those figures got 0 to 8 of 9 joints. VRChat: tested on our own figure, not yet on an avatar bought on BOOTH.
 Not yet: fingers, tails and wings.
 Check first: some joints may be skipped, so check every joint before you print, even if you see no warning. Test one joint on your printer. A long skirt or coat over the hips can leave no room for hip joints.
 Blender: we recommend 4.5 or newer. Pro also runs in 4.2, but there it can skip many joints. A newer Blender is free and installs next to your old one.
@@ -66,9 +66,9 @@ If trousers or shoes join the legs of your rigged model, Place joint, the figure
 Version 1.2.34 · Docs · Report a problem · thijs@dortus.com
 More information
 Updated
-1 hour ago
+11 hours ago
 Published
-27 days ago
+28 days ago
 Status
 Released
 Category

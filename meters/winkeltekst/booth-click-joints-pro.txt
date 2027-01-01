@@ -1,16 +1,16 @@
-# GEZIEN met curl 2026-12-31 16:18 NL, https://booth.pm/ja/items/9296907
+# GEZIEN met curl 2027-01-01 14:57 NL, https://booth.pm/ja/items/9296907
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: VRoid・VRMアバターをフィギュア化｜3Dプリントで作る可動フィギュア【Blenderアドオン】Click Joints Pro - Dortus - BOOTH
-meta description: 自分のVRoidキャラを、ポーズを変えられるフィギュアに。 腕を上げたり、ひざを曲げたり、首をかしげたり。机の上の「うちの子」のポーズを、その日の気分で変えられます。 Click Joints Pro は、VRoid・VRChatアバターなどリグ付きのキャラクターから、関節が動く3Dプリント用フィギュアのデータを作るBlenderアドオンです。肩と首にはボールジョイント（球体関節）、ひじとひざにはストッパー付きのヒンジが入ります。Blenderを使ったことがなくても大丈夫です。 ✅ 必要なものは3つだけ 　① 腕2本・脚2本のリグ付きキャラクター（VRoidの .vrm、FBX
+meta description: 自分のVRoidキャラを、ポーズを変えられるフィギュアに。 腕を上げたり、ひざを曲げたり、首をかしげたり。机の上の「うちの子」のポーズを、その日の気分で変えられます。 Click Joints Pro は、VRoidのキャラクターから、関節が動く3Dプリント用フィギュアのデータを作るBlenderアドオンです。肩と首にはボールジョイント（球体関節）、ひじとひざにはストッパー付きのヒンジが入ります。Blenderを使ったことがなくても大丈夫です。 ✅ 必要なものは3つだけ 　① VRoidのキャラクター（.vrm）。腕2本・脚2本のリグ付きなら、ほかのモデル（FBX
 og:title: VRoid・VRMアバターをフィギュア化｜3Dプリントで作る可動フィギュア【Blenderアドオン】Click Joints Pro - Dortus - BOOTH
-og:description: 自分のVRoidキャラを、ポーズを変えられるフィギュアに。 腕を上げたり、ひざを曲げたり、首をかしげたり。机の上の「うちの子」のポーズを、その日の気分で変えられます。 Click Joints Pro は、VRoid・VRChatアバターなどリグ付きのキャラクターから、関節が動く3Dプリント用フィギュアのデータを作るBlenderアドオンです。肩と首にはボールジョイント（球体関節）、ひじとひざにはストッパー付きのヒンジが入ります。Blenderを使ったことがなくても大丈夫です。 ✅ 必要なものは3つだけ 　① 腕2本・脚2本のリグ付きキャラクター（VRoidの .vrm、FBX
+og:description: 自分のVRoidキャラを、ポーズを変えられるフィギュアに。 腕を上げたり、ひざを曲げたり、首をかしげたり。机の上の「うちの子」のポーズを、その日の気分で変えられます。 Click Joints Pro は、VRoidのキャラクターから、関節が動く3Dプリント用フィギュアのデータを作るBlenderアドオンです。肩と首にはボールジョイント（球体関節）、ひじとひざにはストッパー付きのヒンジが入ります。Blenderを使ったことがなくても大丈夫です。 ✅ 必要なものは3つだけ 　① VRoidのキャラクター（.vrm）。腕2本・脚2本のリグ付きなら、ほかのモデル（FBX
 
 自分のVRoidキャラを、ポーズを変えられるフィギュアに。
 腕を上げたり、ひざを曲げたり、首をかしげたり。机の上の「うちの子」のポーズを、その日の気分で変えられます。
-Click Joints Pro は、VRoid・VRChatアバターなどリグ付きのキャラクターから、関節が動く3Dプリント用フィギュアのデータを作るBlenderアドオンです。肩と首にはボールジョイント（球体関節）、ひじとひざにはストッパー付きのヒンジが入ります。Blenderを使ったことがなくても大丈夫です。
+Click Joints Pro は、VRoidのキャラクターから、関節が動く3Dプリント用フィギュアのデータを作るBlenderアドオンです。肩と首にはボールジョイント（球体関節）、ひじとひざにはストッパー付きのヒンジが入ります。Blenderを使ったことがなくても大丈夫です。
 ✅ 必要なものは3つだけ
-① 腕2本・脚2本のリグ付きキャラクター（VRoidの .vrm、FBX など。リグなしのモデルは下の説明へ）
+① VRoidのキャラクター（.vrm）。腕2本・脚2本のリグ付きなら、ほかのモデル（FBX など）でも試せますが、結果に大きな差があるので、先に下の「無料デモ」でお確かめください（リグなしのモデルは下の説明へ）
 ② Blender 4.5以降（無料）
 ③ 3Dプリンター（自分のものでなくても大丈夫。STLデータを受け付ける出力サービスや、プリンターを持っている友だちに頼む方法もあります）
 ▶ 読み込む → Figure from rig → STL / 3MF で書き出す
@@ -20,10 +20,10 @@ Click Joints Pro は、VRoid・VRChatアバターなどリグ付きのキャラ�
 ▶ リグなしモデルの始め方：https://dortus.com/ja/click-joints/docs/?utm_source=booth&utm_medium=listing&utm_campaign=doll-2212
 買い切り ¥3,000（個人利用）。Pro 1.x のアップデートはすべて無料です。
 画像はすべてBlenderのレンダーで、プリントした写真ではありません。
-English: turn your VRoid or VRChat avatar into a poseable 3D print figure. Blender addon, no Blender experience needed.
-한국어: VRoid·VRChat 아바타를 포즈를 바꿀 수 있는 3D 프린팅 피규어로 만드는 블렌더 애드온입니다.
+English: turn your VRoid avatar into a poseable 3D print figure. Blender addon, no Blender experience needed.
+한국어: VRoid 아바타를 포즈를 바꿀 수 있는 3D 프린팅 피규어로 만드는 블렌더 애드온입니다.
 ✨ できること｜Key Features｜주요 기능
-・Figure from rig：リグを読み取って、ボタンひとつで関節を配置します。VRoidのサンプルアバター（高さ30 cm）では、9か所すべてに関節が入りました。結果はモデルによって違います。
+・Figure from rig：リグを読み取って、ボタンひとつで最大9か所に関節を入れます。VRoidのサンプルアバター（高さ30 cm）では、9か所すべてに関節が入りました。結果はモデルによって違います。
 ・肩と首：ボールジョイント（球体関節）。
 ・ひじとひざ：90°・115°・135°で止まるヒンジ。逆方向にもストッパーがあるので、ひざが逆に曲がりません。
 ・股関節：入る場合はボールジョイント、VRoidでは脚を前に振るヒンジになります（立つ・歩くポーズ向け。横や後ろには動きません）。
@@ -45,7 +45,7 @@ English: turn your VRoid or VRChat avatar into a poseable 3D print figure. Blend
 ・大きさ：高さ約25 cm以上がおすすめです（テストは30 cm）。小さいと関節まわりの壁が薄くなり、入らない関節が増えます。
 ・顔の仕上がり：VRoidのモデルはすき間のある（閉じていない）形なので、「Make watertight」で約0.5 mmの細かいブロック（ボクセル）から形を作り直します（高さ30 cmの場合）。そのため、顔・目・髪の毛先は元のモデルより粗くなり、細かい部分はつぶれることがあります。
 ・色：STLに色は付きません。画像の色や目は、レンダーで元のモデルの色を重ねたものです。
-・結果はキャラクターごとに違います。VRoidのサンプルアバターでは9か所すべて、Mixamo リグのテスト用フィギュアでは7か所、ある購入者の方の Mixamo モデルでは両ひじの2か所でした。
+・結果はキャラクターごとに大きく違います。VRoidのサンプルアバター1体では9か所すべてに関節が入りましたが、別のVRoidキャラクター6体では、9か所中8、6、3、3、2、0か所でした（Pro 1.2.30）。VRoid製ではない10体では、8、6、5、5、5、4、3、0、0、0か所でした（Pro 1.2.34）。ある購入者の方の Mixamo モデルでは、両ひじの2か所だけでした。
 ・BOOTHで購入したアバターでは、まだテストしていません。
 ・アドオンの画面表示は英語です。
 無料版・Pro・Studio｜Free, Pro, Studio｜무료·Pro·Studio
@@ -63,11 +63,11 @@ https://duinhouwer8.gumroad.com/l/click-joints-pro?option=Lzd8uGgbNKd3Wcu8rV1RBQ
 Q. サブスクリプションですか？
 A. いいえ、買い切りです。Pro 1.x のアップデートはすべて含まれます。
 Q. VRoid以外のキャラクターでも使えますか？
-A. リグ（アーマチュア）があれば使えます。Mixamo、Rigify、Auto-Rig Pro、Unreal、Character Creator、Biped、Daz と、VRChat の CATS・Unity Humanoid のボーン名を読み取ります。Meshyで作ったモデル（Mixamo形式のボーン名のリグ）では、股関節とひざでテストしました。Tripoのモデルはまだテストしていません。リグがないときは、部位別ボタンで1か所ずつ置けます。
+A. リグ（アーマチュア）があれば試せますが、結果はモデルによって大きく違います。Pro は主に VRoid のキャラクターで開発・テストしています。Mixamo、Rigify、Daz などのボーン名も読み取りますが、VRoid製ではないキャラクター10体で試したところ、関節が入ったのは9か所中8、6、5、5、5、4、3、0、0、0か所でした（Pro 1.2.34、高さ30 cm）。Meshyのモデル1体では4か所、Tripoのモデル1体では5か所でした（Pro 1.2.30）。購入前に、上の「無料デモ」でお確かめください。リグがないときは、部位別ボタンで1か所ずつ置けます。
 Q. 無料版から Pro にすると、何か失いますか？
 A. いいえ。Pro には無料版の機能がすべて入っています。Pro を有効にすると無料版は自動でオフになり、関節と設定は .blend ファイルに残ります。
 Q. うまくいかなかったら？
-A. thijs@dortus.com（英語）にご連絡ください。多くの場合、原因は大きさか読み込み方で、使えるようになるまでお手伝いします。購入から14日以内なら、ご希望に応じて全額返金します。
+A. thijs@dortus.com（英語）にご連絡ください。大きさや読み込み方が原因のこともあるので、一緒に確認します。モデルの形やリグによっては、関節が入らないこともあります。購入から14日以内なら、ご希望に応じて全額返金します。
 Q. 作ったフィギュアを販売したいです。
 A. Studio（Gumroad）をお選びください。Pro をお持ちの方は、注文番号を添えてご連絡いただければ、差額（$30）でアップグレードできるコードをお送りします。
 動作環境｜System Requirements｜동작 환경
