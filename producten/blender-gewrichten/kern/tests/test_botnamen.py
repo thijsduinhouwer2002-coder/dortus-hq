@@ -113,4 +113,5 @@ def test_biped_elk_nummer():
         for t in (" ", "_", "-"):
             assert set(_namen([f"{stam}{t}{b.replace(' ', t)}" for b in leden])) == NEGEN, (stam, t)
     assert set(_namen([f"Bip001_{b.replace(' ', '_')}_{i:03d}" for i, b in enumerate(leden)])) == NEGEN  # Sketchfab
+    assert set(_namen([f"ValveBiped.Bip01_{b.replace(' ', '_')}" for b in leden])) == NEGEN  # Source-modellen
     assert B.herken("bipod_l") is None

@@ -12,6 +12,7 @@ Per bot (pose-matrix in wereld, dus een geposeerde figuur telt zoals hij staat):
   Geen grens in de rig: het preset (135 of 90), label "preset".
 - kogel: het bereik meet de kern zelf; de rig zegt hier niets over, dus altijd label "preset".
 """
+import functools
 import math
 import re
 
@@ -59,15 +60,26 @@ def grens_x(pose_bot):
 # Precies tegengesteld (een been met het bot omhoog) ligt op dezelfde lijn: dat werkte al en blijft zo.
 
 
+@functools.lru_cache(maxsize=8)
+def _rollen(skelet):
+    """{botnaam: preset of ""} voor een heel skelet, skelet = ((naam, ouder), ...). Met de kenmerken van het skelet, want
+    zonder die herkent herken() een naam met een Sketchfab-nummer ("Bip001_L_UpperArm_007") niet."""
+    knie = knie_kanten([n for n, _o in skelet], dict(skelet))
+    return {n: (herken(n, knie) or ("",))[0] for n, _o in skelet}
+
+
 def _lid_kinderen(pose_bot):
     """De kindbotten waar het lid naartoe loopt. 1.2.38: bij de nek niet de kinderen waar een arm aan hangt. In een skelet
     uit 3ds Max (Biped) hangen de sleutelbeenderen aan de nek; de verste kop was dan een sleutelbeen, en de neksnede
     liep schuin door de hele borst (gezien op Microsoft Rocketbox, ook in 1.2.34)."""
     kinderen = list(pose_bot.children)
-    if len(kinderen) > 1 and (herken(pose_bot.name) or ("",))[0] == "NECK":
-        zonder_arm = [k for k in kinderen
-                      if not any((herken(b.name) or ("",))[0] == "SHOULDER" for b in [k] + list(k.children_recursive))]
-        return zonder_arm or kinderen
+    if len(kinderen) > 1:
+        arm = pose_bot.id_data
+        rol = _rollen(tuple((n, o) for n, o in ouders_van(arm).items()))
+        if rol.get(pose_bot.name) == "NECK":
+            zonder_arm = [k for k in kinderen
+                          if not any(rol.get(b.name) == "SHOULDER" for b in [k] + list(k.children_recursive))]
+            return zonder_arm or kinderen
     return kinderen
 
 

@@ -1,0 +1,14 @@
+# Keuring Click Joints Pro 1.2.38 (testversie, 1 jan 2027)
+
+Aanleiding: een proef met nieuwe figuren. Bij mensen met een 3ds Max-skelet (Biped) liep de neksnede schuin door de borst, ook in 1.2.34. En "Bip001" en "Bip02" werden niet herkend.
+
+Aparte keurder op 7be109e6: **akkoord als testversie, mits de GitHub-run groen wordt. Nog niet uitbrengen.** Op 17 figuren weigert de nieuwe controle alleen de foute snede.
+
+Antwoord van de bouwer op de twee punten die vóór uitbrengen moeten:
+- Biped met Sketchfab-nummers: `_lid_kinderen` kijkt nu met de kenmerken van het hele skelet (`_rollen`). Toets in `sleutelbeen_aan_nek`, op 7be109e6 FOUT, nu goed.
+- `_door_romp` heeft een vaste toets: twee sneden die hij moet weigeren en twee die hij moet doorlaten.
+- Ook meegenomen uit "kan": namen met `ValveBiped.` ervoor.
+
+Open uit "kan": een wortelbot in het hoofd telt mee als romp, de melding zegt niet waar de cursor dan wel heen moet, een schuine snede zonder botkop erin wordt niet gezien, rig.py opdelen.
+
+Niet gecontroleerd: een echte print, Windows, Mac, een echte Sketchfab-Biped.

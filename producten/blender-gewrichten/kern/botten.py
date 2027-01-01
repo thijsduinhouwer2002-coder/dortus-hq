@@ -26,7 +26,7 @@ KERNEN = {
 # Leg.L plus Knee.L), niet de knie (Mixamo: LeftUpLeg plus LeftLeg, geen knee). Zo doet Retarget het ook: eerst
 # naar het hele skelet kijken (preset_handler.py r. 75 tot 104).
 KNIE_ECHT = ("knee", "ひざ", "膝")
-_BIPED = re.compile(r"^bip\d*[ _-]+")
+_BIPED = re.compile(r"^(valvebiped\.)?bip\d*[ _-]+")
 VOORVOEGSELS = ("def-", "org-", "mch-", "cc_base_", "j_bip_")
 # 29 nov (#526): elk Mixamo-voorvoegsel. Alles tot en met de laatste ":" is een FBX-namespace (mixamorig:,
 # mixamorig7:, Armature_mixamorig:); "mixamorig<cijfers>_" vooraan is dezelfde namespace met een _ (na export

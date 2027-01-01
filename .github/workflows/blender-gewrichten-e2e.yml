@@ -25,7 +25,7 @@ jobs:
     # 4.2.23 met Pro 1.2.3: stap Figuurpresets duurt ±28 min (was 9), hele job ±60 min. Run 45294823279 brak af op 40 (Bram 24 nov).
     # 26 dec: 4.2.23 duurde 100 minuten met de toetsen van Pro 1.2.32 erbij (run 51869236730).
     # 29 dec: toetsen_meer_figuren kost in 4.2.23 ongeveer 20 minuten extra.
-    timeout-minutes: 180
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:

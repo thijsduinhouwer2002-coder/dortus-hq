@@ -288,9 +288,43 @@ def lange_botten():
 
 
 
+def door_romp(arm):
+    """1.2.38: een schouder- of neksnede waarbij wervels in beide delen vallen is fout, een gewone snede niet."""
+    def blok(lo, hi):
+        bm = bmesh.new()
+        bmesh.ops.create_cube(bm, size=1)
+        for v in bm.verts:
+            v.co = [lo[i] if v.co[i] < 0 else hi[i] for i in range(3)]
+        me = bpy.data.meshes.new("blok")
+        bm.to_mesh(me)
+        bm.free()
+        ob = bpy.data.objects.new("blok", me)
+        bpy.context.scene.collection.objects.link(ob)
+        return ob
+    rig, B = mod("betaald.rig"), 90.0  # wervel op B + 40, nek op B + 64
+    gevallen = (("Left shoulder", (-99, -30, 0), (99, 30, B + 50), (-99, -30, B + 51), (99, 30, 250), True),
+                ("Left shoulder", (-99, -30, 0), (28, 30, 250), (29, -30, 0), (99, 30, 250), False),
+                ("Neck", (-99, -30, 0), (99, 30, B + 50), (-99, -30, B + 51), (99, 30, 250), True),
+                ("Neck", (-99, -30, 0), (99, 30, B + 70), (-99, -30, B + 71), (99, 30, 250), False))
+    for naam, a0, a1, b0, b1, fout in gevallen:
+        delen = [blok(a0, a1), blok(b0, b1)]
+        bpy.context.view_layer.update()
+        uit = rig._door_romp(bpy.context, arm, naam, delen)
+        check(uit == fout, f"door de romp: {naam} {'geweigerd' if fout else 'goed gekeurd'} ({uit})")
+        for o in delen:
+            bpy.data.objects.remove(o)
+
+
 def sleutelbeen_aan_nek():
     """1 jan (derde proef, Microsoft Rocketbox): in een skelet uit 3ds Max hangen de sleutelbeenderen aan de nek. De nek
     volgde het sleutelbeen in plaats van het hoofd en de snede liep schuin door de borst; een schouder zat aan het hoofd."""
+    _mesh, arm = figuur(nek=True, biped=True)
+    door_romp(arm)
+    for i, b in enumerate(list(arm.data.bones)):  # keuring 1.2.38: dezelfde rig zoals Sketchfab hem geeft
+        k = {"L": "L_", "R": "R_"}.get(b.name[-1], "")
+        b.name = f"Bip001_{k}{b.name.split('.')[0].replace('_', '').replace('shin', 'calf')}_{i:03d}"
+    d = mod("betaald.rig").naar_kind(arm, next(b for b in arm.pose.bones if "neck" in b.name))
+    check(d is not None and d.z > 0.99, f"sleutelbeen aan nek, Sketchfab-namen: nek wijst naar het hoofd ({d and tuple(round(c, 2) for c in d)})")
     _mesh, arm = figuur(nek=True, biped=True)
     rig, top = mod("betaald.rig"), 90.0 + 65.0  # bovenkant van de romp
     d = rig.naar_kind(arm, arm.pose.bones["neck"])
