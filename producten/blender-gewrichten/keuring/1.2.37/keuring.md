@@ -57,3 +57,11 @@ Blender 4.2 en 5.2, Windows, Mac, een echte print, sterkte, Ch14 en HairSample_M
 - Moet 3: `scharnier_heel.heel` geeft False als een scharnier dat te dichtbij zit niet te vinden is. Ook meegenomen uit "kan": achterstop, grote vlakken, en minstens 1,5 mm wand gemeten vanaf de echte draai-as (GOK).
 - Zelf gevonden: Michelle ging van 9 naar 8, want de extra poging sloeg een heup over als de laatste plek een andere reden gaf. Hersteld, weer 9.
 - Zelf gevonden: bij Meebit wijzen de botten omhoog, dan heet het onderbeen deel A. De strenge draaiproef vond het niet en weigerde (6 naar 4); in p66 telde dat stil als goed, precies punt 3 van de keurder. Nu meet hij ook deel A, met toets in blok 15.
+
+## Nakeuring (1 jan, e50b1921): akkoord als testversie, nog niet uitbrengen
+
+De keurder vond op de echte Meebit twee fouten. Antwoord van de bouwer:
+
+- **Verkeerde deelnamen.** Het midden van het scheenbot lag bij botten die omhoog wijzen in de romp. Hersteld met `bot_midden` in rig.py. Toets `lange_botten` in `e2e/toetsen_rig_omhoog.py`: op e50b1921 zeven van de tien FOUT, nu 0. Op Meebit zelf nagekeken: romp, dijen en schenen heten goed.
+- **Scharnierlijst per deel.** Een knie van het ene been stond op de scheen van het andere. Hersteld met `afstand.verdeel`, en `_bij_deel` kijkt alleen nog naar de afstand. Zelfde toets.
+- Deze twee herstellingen zijn na de ene nakeuring gemaakt en dus alleen door de bouwer zelf getoetst.

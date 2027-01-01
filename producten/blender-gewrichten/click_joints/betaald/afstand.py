@@ -145,7 +145,7 @@ def markeer_kogel(ob, kleur, gegevens, maat=None, u=1.0):
     bij = _bij_deel(ob, u)
     # Pro 1.1 (run 9): bij een figuur liggen scharnieren op andere ledematen (rechterknie bij de linkerheup). Het
     # teken alleen gaf die aan het verkeerde deel (de rechterknie ging met het linkerbeen mee), dus zag de rechterheup
-    # daarna de rechterknie niet meer. Nu: een scharnier hoort bij dit deel als het erin of vlak bij ligt; zonder
+    # daarna de rechterknie niet meer. Nu: een scharnier hoort bij dit deel als het er vlak bij ligt; zonder
     # mesh het oude teken.
     eigen = [e for e in lijst if (bij(e) if bij is not None else ((e[0] - vlak).dot(as_) >= 0) == boven)]
     if eigen:
@@ -173,7 +173,9 @@ def unregister(gewricht):
 
 
 def _bij_deel(ob, u):
-    """Functie (punt, reik, knokkel_r) -> ligt het snijpunt in het deel of binnen knokkel_r + 1 mm van zijn huid?
+    """Functie (punt, reik, knokkel_r) -> ligt het snijpunt binnen knokkel_r + 1 mm van de huid van het deel? Rond de as
+    zit altijd een spleet of de huid van de pin zelf, dus een eigen scharnier ligt nooit dieper. 1.2.37 (Meebit): het
+    teken van de normaal telt niet meer mee; bij een ver punt was dat vals (de elleboog "lag" in de dij).
     None als het deel geen vlakken heeft."""
     from mathutils.bvhtree import BVHTree
     from ..uit_elkaar import echte_matrix
@@ -185,8 +187,19 @@ def _bij_deel(ob, u):
 
     def bij(e):
         punt, _reik, k = e
-        plek, normaal, _i, afst = bvh.find_nearest(punt)
-        if plek is None:
-            return False
-        return (punt - plek).dot(normaal) < 0 or afst <= k + 1.0 * u
+        plek, _normaal, _i, afst = bvh.find_nearest(punt)
+        return plek is not None and afst <= k + 1.0 * u
     return bij
+
+
+def verdeel(lijst, deel_a, deel_b, kant, u):
+    """1.2.37: de oude scharnieren over de twee delen van een nieuwe scharniersnede: {"A": [...], "B": [...]}. Een
+    scharnier hoort bij het deel waar het echt aan zit (_bij_deel). Zegt dat niets (bij beide of geen van beide), dan
+    kant(punt), zoals voorheen. Alleen kant gaf op Meebit de linkerknie aan het rechterscheenbeen: die liggen even
+    hoog, dus aan dezelfde kant van het vlak. De linkerheup zag zijn eigen knie daarna niet."""
+    bij = {"A": _bij_deel(deel_a, u), "B": _bij_deel(deel_b, u)}
+    uit = {"A": [], "B": []}
+    for e in lijst:
+        raak = [k for k, f in bij.items() if f is not None and f(e)]
+        uit[raak[0] if len(raak) == 1 else kant(e[0])].append(e)
+    return uit

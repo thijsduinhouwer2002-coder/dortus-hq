@@ -37,7 +37,7 @@ def mod(naam):
     return importlib.import_module(f"bl_ext.user_default.click_joints.{naam}")
 
 
-def figuur(B=90.0, tenen=True, nek=False):
+def figuur(B=90.0, tenen=True, nek=False, lang=8.0):
     for ob in list(bpy.data.objects):
         bpy.data.objects.remove(ob)
     for a in list(bpy.data.armatures):
@@ -79,7 +79,7 @@ def figuur(B=90.0, tenen=True, nek=False):
 
     def bot(naam, kop, ouder=None):
         b = data.edit_bones.new(naam)
-        b.head, b.tail = kop, (kop[0], kop[1], kop[2] + 8.0)  # elk bot 8 mm recht omhoog, zoals na glTF-import
+        b.head, b.tail = kop, (kop[0], kop[1], kop[2] + lang)  # elk bot 8 mm (lang) recht omhoog, zoals na glTF-import
         b.roll = 0.0
         if ouder is not None:
             b.parent = ouder
@@ -192,6 +192,7 @@ def main():
     log(f"aantal gewrichten {len(per)} van {len(lijst)}")
     namen_kogels()
     grens_een_kant()
+    lange_botten()
     log(f"KLAAR {len(FOUT)} FOUT")
 
 
@@ -250,6 +251,38 @@ def grens_een_kant():
             buig = Vector(d["cj_buigkant"]).normalized()
             check(buig.y < -0.9, f"grens links: {k} knee buigt naar achteren ({tuple(round(x, 3) for x in buig)})")
     check(gezien == 2 or bpy.app.version < (4, 5, 0), f"grens links: beide knieën geplaatst ({gezien})")
+
+
+
+def lange_botten():
+    """1 jan (keuring Pro 1.2.37, Meebit): botten van 100 mm recht omhoog. Het midden van het scheenbot ligt dan in de
+    romp, en de romp heette "right thigh". Ook draagt elk deel alleen de scharnieren die er echt aan zitten: de
+    linkerknie stond op het rechterscheenbeen, zodat de linkerheup zijn eigen knie niet zag."""
+    figuur(lang=100.0)
+    rig, afstand = mod("betaald.rig"), mod("betaald.afstand")
+    try:
+        bpy.ops.click_joints.figuur_uit_rig()
+    except RuntimeError as e:
+        log(f"lange botten: fout {e}")
+    delen = {o.name: o for o in bpy.context.scene.objects if o.get("cj_figuur") == "avatar" and o.visible_get()
+             and o.type == "MESH" and o.get("cj_deel")}
+    lijsten = {n: [tuple(round(c) for c in p) for p, _r, _k in afstand.scharnieren(o)] for n, o in delen.items()}
+    log(f"lange botten: {lijsten}")
+    heupen = [k for k in ("left", "right") if f"avatar {k} thigh" in delen]
+    check(len(heupen) == 2 or bpy.app.version < (4, 5, 0), f"lange botten: twee dijen los ({heupen})")
+    teken = {"left": 1, "right": -1}
+    for k in heupen:
+        for lid, z in (("thigh", 62.0), ("shin", 20.0)):
+            raak = rig.deel_met(bpy.context, list(delen.values()), Vector((teken[k] * 10, 0, z)))
+            check(raak is not None and raak.name == f"avatar {k} {lid}",
+                  f"lange botten: midden van {k} {lid} zit in dat deel ({getattr(raak, 'name', None)})")
+    raak = rig.deel_met(bpy.context, list(delen.values()), Vector((0, 0, 120)))
+    check(raak is not None and raak.name == "avatar body", f"lange botten: romp heet body ({getattr(raak, 'name', None)})")
+    for k in heupen:
+        for lid in ("thigh", "shin"):
+            lijst = lijsten.get(f"avatar {k} {lid}", [])
+            check((teken[k] * 10, 0, 45) in lijst and all(p[0] * teken[k] > 0 and p[2] < 90 for p in lijst),
+                  f"lange botten: {k} {lid} draagt zijn eigen knie en niets van een ander lid ({lijst})")
 
 
 main()

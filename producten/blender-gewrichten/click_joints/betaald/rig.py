@@ -1241,6 +1241,28 @@ def lid_punt(punt, kop, staart, lengte):
     return punt + richting * max(0.5 * rest, 0.25 * lengte)
 
 
+def _past_op_kind(arm, b):
+    """Eindigt het bot bij de kop van een kindbot (binnen een kwart van die afstand)? Zo niet, dan zegt zijn staart niets
+    over waar het lid loopt: na glTF-import wijst elk bot omhoog of is het veel langer dan het lid."""
+    mw = arm.matrix_world
+    kop, staart = mw @ b.head, mw @ b.tail
+    return any((staart - mw @ k.head).length <= 0.25 * (mw @ k.head - kop).length for k in b.children)
+
+
+def bot_midden(arm, b):
+    """Het midden van een bot (wereld), voor bot_punten. 1.2.37 (Meebit): eindigt het bot niet bij een kind, dan het
+    midden tussen zijn kop en de kop van het verste kind. Het midden van het scheenbot lag anders vlak bij de heup, in de
+    romp, en romp, dij en been kregen elkaars naam. Een laatste bot (hand) heeft geen kind; past het bot erboven al
+    niet, dan telt alleen zijn kop."""
+    mw = arm.matrix_world
+    if naar_kind(arm, b) is not None:
+        if not _past_op_kind(arm, b):
+            return mw @ b.head + naar_kind(arm, b) * (0.5 * _kind_afstand(arm, b))
+    elif b.parent is not None and not _past_op_kind(arm, b.parent):
+        return mw @ b.head
+    return mw @ ((b.head + b.tail) / 2)
+
+
 def bot_punten(arm, pb, punt):
     """#879: punten die zeker aan de kant van het lid liggen (het midden van elk bot eronder: hoofd, hand, vingers,
     voet; zonder botten eronder het verre deel van het bot zelf) en punten die zeker aan de kant van de romp liggen (het midden van de twee
@@ -1249,7 +1271,7 @@ def bot_punten(arm, pb, punt):
     mw = arm.matrix_world
     kop, staart = mw @ pb.head, bot_staart(arm, pb)
     rest = (staart - kop).normalized().dot(staart - punt)
-    voorbij = [mw @ ((b.head + b.tail) / 2) for b in pb.children_recursive]
+    voorbij = [bot_midden(arm, b) for b in pb.children_recursive]
     if not voorbij and rest > 0:
         # Alleen zonder botten eronder het verre deel van het bot zelf: na glTF-import wijst een bot recht omhoog,
         # bij een scheenbeen dus terug naar de dij (gezien in toetsen_rig_omhoog.py: de romp heette "right shin").
@@ -1258,7 +1280,7 @@ def bot_punten(arm, pb, punt):
     for _ in range(2):
         if b is None:
             break
-        erboven.append(mw @ ((b.head + b.tail) / 2))
+        erboven.append(bot_midden(arm, b))
         b = b.parent
     return voorbij, erboven
 

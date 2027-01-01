@@ -499,6 +499,7 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
             verhuis(deel, f"{bron.name}_{letter}", bron)
             deel["cj_deel"] = letter
         ruim_op(hulp)
+        erft = afstand.verdeel(oude, deel_a, deel_b, lambda p: vorm.kant(frame, maat, p), u)
         gegevens["cj_duur_s"] = round(time.perf_counter() - t0, 3)
         for deel in (deel_a, deel_b):
             for k, v in gegevens.items():
@@ -513,7 +514,7 @@ class CLICK_JOINTS_OT_plaats_scharnier(bpy.types.Operator):
                 if oud_wand is not None:
                     deel["cj_wand_mm"] = oud_wand
             # Kan-punt controleur (b): elk deel erft de oude scharnieren aan zijn kant, plus dit nieuwe.
-            lijst = [e for e in oude if vorm.kant(frame, maat, e[0]) == deel["cj_deel"]]
+            lijst = erft[deel["cj_deel"]]
             # 1.2.15 (#881): elk deel draagt alleen de reik aan zijn eigen kant (scharnier_vorm.snede_reik_kant); A met
             # uitgesneden zwaairuimte houdt de volle reik.
             reik_hier = gegevens["cj_reik"] if (uitgesneden and deel["cj_deel"] == "A") else vorm.snede_reik_kant(maat, deel["cj_deel"])
