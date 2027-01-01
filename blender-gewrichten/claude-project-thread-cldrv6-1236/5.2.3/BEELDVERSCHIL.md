@@ -1,13 +1,15 @@
-## Beeldvergelijking Click Joints, Blender 5.2.3 (claude-project-thread-cldrv6-1236) (terugval: laatste run, geslaagd of niet)
-GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 39 plaatjes vergeleken)
-Referentie: run 53059027636, commit 2353a691d5c6a57ee064bd205953047e2b3f334d, 2027-01-01T01:05:20Z
+## Beeldvergelijking Click Joints, Blender 5.2.3 (claude-project-thread-cldrv6-1236)
+GROOT: 0 (grens 0.02% van de pixels, drempel 24/255 per kanaal; 41 plaatjes vergeleken)
+Referentie: referentie uit run 53080830890, commit fef2eb9239d8417b39752646409bb92b5669e5c4, commitdatum 1798772233, 2027-01-01T04:33:29Z
 
 | plaatje | verschil met de vorige geslaagde run | |
 |---|---|---|
 | 1-paneel-x.png | 1 px (0.000%), ruis | |
 | 10-winkel-paneel-x.png | gelijk | |
+| 11-scharnier-x.png | gelijk | |
+| 12-scharnier-rood-x.png | gelijk | |
 | 13-pro-knie-schoon-x.png | 31 px (0.001%), ruis | |
-| 13-pro-knie-x.png | gelijk | |
+| 13-pro-knie-x.png | 8 px (0.000%), ruis | |
 | 13d-pro-knie-dicht-x.png | 146 px (0.007%), ruis | |
 | 14-pro-knie-rood-x.png | 13 px (0.001%), ruis | |
 | 14b-pro-knie-rood-los-x.png | 7 px (0.000%), ruis | |
@@ -31,8 +33,8 @@ Referentie: run 53059027636, commit 2353a691d5c6a57ee064bd205953047e2b3f334d, 20
 | 30a-delen-voor-paneel.png | gelijk | |
 | 30a-delen-voor-x.png | gelijk | |
 | 4-material-preview-x.png | 5 px (0.000%), ruis | |
-| 5-waaier-x.png | 33 px (0.002%), ruis | |
-| 6-rood-x.png | 23 px (0.001%), ruis | |
+| 5-waaier-x.png | 55 px (0.003%), ruis | |
+| 6-rood-x.png | gelijk | |
 | 7-plat-x.png | 106 px (0.005%), ruis | |
 | 8-winkel-x.png | 72 px (0.003%), ruis | |
 | 9-winkel-rood-x.png | 64 px (0.003%), ruis | |
@@ -40,8 +42,6 @@ Referentie: run 53059027636, commit 2353a691d5c6a57ee064bd205953047e2b3f334d, 20
 | d1-slot.png | gelijk | |
 | d2-venster-paneel.png | gelijk | |
 | d2-venster.png | gelijk | |
-| p13-d-x.png | 57 px (0.003%), ruis | |
-| p13-e-x.png | 8 px (0.000%), ruis | |
-| p14b-e-x.png | 9 px (0.000%), ruis | |
-| 11-scharnier-x.png | nieuw (niet in de referentie) | |
-| 12-scharnier-rood-x.png | nieuw (niet in de referentie) | |
+| p13-d-x.png | 40 px (0.002%), ruis | |
+| p13-e-x.png | 1 px (0.000%), ruis | |
+| p14b-e-x.png | 7 px (0.000%), ruis | |
