@@ -159,3 +159,5 @@ Niets.
 
 ## Antwoord van de bouwer (1 jan, tweede nakeuring)
 - Automatische keurder, run 53099589645: het oordeel zelf is "akkoord ja". Hij staat rood omdat `berichten/bram.md` boven 60.000 tekens uitkomt als hij zijn regel toevoegt. Dat heeft niets met deze code te maken; gemeld bij Dortus.
+- Xbot, Soldier en Big Vegas opnieuw gesneden met 1be74753 (Blender 5.3.0, GEZIEN): 7, 2 en 6 gewrichten, gelijk aan de vorige versie. Xbot heeft nu twee heupscharnieren van 60 graden. `toetsen_meer_figuren.py` volledig: 0 FOUT.
+- De rode keurder-runs 53083385958, 53099589645 en 53103038952 hadden alle drie oordeel "akkoord ja"; rood kwam alleen door de lengte van `berichten/bram.md` (op main ingekort).
