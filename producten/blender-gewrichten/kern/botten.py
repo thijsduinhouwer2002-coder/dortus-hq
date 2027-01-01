@@ -26,7 +26,8 @@ KERNEN = {
 # Leg.L plus Knee.L), niet de knie (Mixamo: LeftUpLeg plus LeftLeg, geen knee). Zo doet Retarget het ook: eerst
 # naar het hele skelet kijken (preset_handler.py r. 75 tot 104).
 KNIE_ECHT = ("knee", "ひざ", "膝")
-VOORVOEGSELS = ("def-", "org-", "mch-", "bip01 ", "bip ", "cc_base_", "j_bip_")
+_BIPED = re.compile(r"^bip\d*[ _-]+")
+VOORVOEGSELS = ("def-", "org-", "mch-", "cc_base_", "j_bip_")
 # 29 nov (#526): elk Mixamo-voorvoegsel. Alles tot en met de laatste ":" is een FBX-namespace (mixamorig:,
 # mixamorig7:, Armature_mixamorig:); "mixamorig<cijfers>_" vooraan is dezelfde namespace met een _ (na export
 # naar formaten zonder ":"). Rigify, Unreal, Daz, CC, VRoid en ARP hebben geen ":", dus die blijven gelijk.
@@ -58,13 +59,16 @@ def kant_en_kern(botnaam):
     m = re.match(r"^(c_)?([a-z]+?)(_stretch|_fk|_ref)?\.([lrx])$", n)
     if m and m.group(2) in _alle_kernen() and (m.group(3) or m.group(4) == "x" or not m.group(1)):
         return ("" if m.group(4) == "x" else m.group(4).upper()), m.group(2)
+    # 1.2.38 (derde proef): 3ds Max noemt een skelet Bip01, Bip001 of Bip02, met een spatie, streepje of _ erachter. Alleen
+    # "Bip01 " werd herkend, dus een figuur met de gewone naam van nu (Bip001) gaf 0 gewrichten.
+    n = _BIPED.sub("", n)
     for v in VOORVOEGSELS:
         if n.startswith(v):
             n = n[len(v):]
     kant = ""
-    m = re.match(r"^([lrc])[._ ]", n)  # kant vooraan: "l_upperarm" (CC, VRoid), "l thigh" (Biped); c = midden
+    m = re.match(r"^([lrc])[-._ ]", n)  # kant vooraan: "l_upperarm" (CC, VRoid), "l thigh" (Biped); c = midden
     if m:
-        return ("" if m.group(1) == "c" else m.group(1).upper()), n[m.end():].strip("._ ")
+        return ("" if m.group(1) == "c" else m.group(1).upper()), n[m.end():].strip("-._ ")
     if n not in _alle_kernen() and len(n) > 1 and n[0] in "lr" and n[1:] in _alle_kernen():
         return n[0].upper(), n[1:]  # Daz: kant vast aan de naam ("lshin", "rthighbend")
     m = re.search(r"[._ ]([lr])(\.\d+)?$", n)

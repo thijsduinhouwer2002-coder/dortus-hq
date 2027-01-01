@@ -1111,6 +1111,23 @@ def driekwart_lid(armature, pb, knie):
     return driekwart(armature, pb)
 
 
+def _door_romp(context, armature, naam, delen):
+    """1.2.38 (gewone mens, Microsoft Rocketbox): True als een schouder- of neksnede door de romp gaat: dan liggen botten van
+    de romp in beide delen. Romp: de wervels onder het gewricht (niet het bot er vlak onder), bij een schouder ook de nek,
+    bij een nek ook de schouders en heupen. Los van waar het lid zelf ligt: dat meetpunt viel in de spleet van de
+    elleboog, en toen sloeg kogel_fout zichzelf stil over (arm met borst en hoofd eraan, als gelukt gemeld)."""
+    knie = knie_kanten((pb.name for pb in armature.pose.bones), ouders_van(armature))
+    soort = {pb.name: (herken(pb.name, knie) or ("", "")) for pb in armature.pose.bones}
+    eigen = next((pb for pb in armature.pose.bones if soort[pb.name][1] == naam), None)
+    if eigen is None or soort[eigen.name][0] not in ("SHOULDER", "NECK"):
+        return False
+    erbij = ("NECK",) if soort[eigen.name][0] == "SHOULDER" else ("SHOULDER", "HIP")
+    romp = list(eigen.parent_recursive[1:]) + [pb for pb in armature.pose.bones if soort[pb.name][0] in erbij]
+    dg = context.evaluated_depsgraph_get()
+    punten = [armature.matrix_world @ pb.head for pb in romp]
+    return sum(any(binnen_streng(d, q, dg) for q in punten) for d in delen) > 1
+
+
 def kogel_fout(context, armature, naam, nieuw, bron):
     """Pro 1.1 vangnet (run 14, echte Meshy-figuren): een kogel die meer dan zijn eigen lid meeneemt of een los stuk
     achterlaat is kapot, ook als de delen gesloten zijn. Gezien op knight_yellow: de heupkogel nam beide benen mee (de
@@ -1120,6 +1137,8 @@ def kogel_fout(context, armature, naam, nieuw, bron):
     if los_door_snede(delen, bron):
         return "the cut left a loose piece here, place it by hand"
     ander = ander_kant(naam)
+    if delen and _door_romp(context, armature, naam, delen):
+        return "the cut would go through the body here, place it by hand"
     if not delen or ander is None:
         return None
     andere_kant = ander.split()[0]  # "Left" of "Right"

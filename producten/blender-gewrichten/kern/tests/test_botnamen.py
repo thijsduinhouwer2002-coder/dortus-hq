@@ -103,3 +103,14 @@ def test_staart_zonder_streepje():
         f"{k}{b}Bone" for k in ("Left", "Right") for b in ("Shoulder", "UpperArm", "LowerArm", "Hand", "UpperLeg", "LowerLeg", "Foot")]
     assert set(_namen(meebit)) == NEGEN
     assert B._STAART.sub("", "Backbone") == "Backbone" and B._STAART.sub("", "L_bone") == "L"
+
+
+def test_biped_elk_nummer():
+    """1.2.38: 3ds Max Biped heet Bip01, Bip001 of Bip02; alleen "Bip01 " werd herkend (derde proef: 0 gewrichten)."""
+    leden = ["Pelvis", "Spine", "Spine1", "Spine2", "Neck", "Head"] + [
+        f"{k} {b}" for k in "LR" for b in ("Clavicle", "UpperArm", "Forearm", "Hand", "Finger0", "Thigh", "Calf", "Foot", "Toe0")]
+    for stam in ("Bip01", "Bip001", "Bip02", "Bip"):
+        for t in (" ", "_", "-"):
+            assert set(_namen([f"{stam}{t}{b.replace(' ', t)}" for b in leden])) == NEGEN, (stam, t)
+    assert set(_namen([f"Bip001_{b.replace(' ', '_')}_{i:03d}" for i, b in enumerate(leden)])) == NEGEN  # Sketchfab
+    assert B.herken("bipod_l") is None
