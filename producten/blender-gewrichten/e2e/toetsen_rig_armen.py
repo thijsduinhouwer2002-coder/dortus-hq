@@ -2,12 +2,13 @@
 
 Figuur uit e2e/proef_armen.py: benen r 8 mm, 20 mm uit elkaar, romp 40 x 20 x 70, armen r 6 horizontaal.
 Botkoppen van dij en bovenarm liggen zoals bij echte rigs in of tegen de romp. Op forearm.L Limit Rotation X 0 tot 140.
-Twee figuren:
+Drie figuren:
 - lang (benen 90 mm, dij 45 mm): alle acht gewrichten lukken (knieën en ellebogen scharnier, heupen en schouders
   kogel), 9 gesloten delen, Left elbow 140 "from rig", samenvatting "8 joints · 1 rig · 1 mirror · 6 preset" (rechterelleboog gespiegeld, sinds Daan 18 nov moet 1);
   de heupkogels liggen onder de romp (uit de romp geschoven), hun bolnaad is niet groter dan 1,5 keer de beenstraal;
 - kort (benen 70 mm, dij 33 mm): schouders lukken (26 mm van de elleboog, aan de komkant van de kogel genoeg),
-  heupen worden eerlijk overgeslagen met "too close" (de knie van 135 graden reikt 25 mm).
+  heupen passen sinds 1.2.36 naast knieën tot 90 graden (in 4.2 nog steeds eerlijk overgeslagen met "too close");
+- heel kort (benen 42 mm, niet in 4.2): ook naast 90 geen heup, dus met reden overgeslagen en knieën weer tot 135.
 Blender voor 4.5 (alleen de Exact-solver, 16 nov run 5, BEKEND en OPEN): op de lange figuur mislukt de boolean
 van één knie of één heup ("The cut gave no watertight parts"), welke wisselt met de maat (90 of 91 mm). Daar eist de
 toets minstens 6 van de 8, gesloten delen en bij elk overgeslagen gewricht een reden; in 5.2 en 5.3 alle acht.

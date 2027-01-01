@@ -62,3 +62,58 @@ Geen winkelbeeld of winkeltekst gekeurd, dus geen cijfers gegeven.
 ## Niet kunnen controleren
 - Blender 4.2 en 5.2, Windows en Mac, en een echte print.
 - De figuren van p56 en p58 die ik niet zelf opnieuw sneed. Alleen Soldier, VRoid A en AvatarSample_D deed ik zelf met p59.
+
+
+# Nakeuring Click Joints Pro 1.2.36 (aparte testversie), 1 jan 2027, zelfde keurder
+Wat ik keurde: commit fef2eb92 tegenover 2353a691, met `/tmp/f/p62.zip` (code in de zip gelijk aan de commit). Alleen de moet-punten en wat daarvoor veranderde. Blender 5.3.0. Niets is geprint.
+Akkoord: ja, als testversie. Uitbrengen mag pas als de punten onder "Moet voor het uitbrengen" klaar zijn.
+
+## De moet-punten
+| Punt | Akkoord | Wat ik zelf heb gezien |
+|---|---|---|
+| 1. Krappe knieën | ja | AvatarSample_D met Temperance zelf gesneden: 9 gewrichten, knieën 135, 189 s, geen extra ronde. Op de toetspop nagespeeld: lukt de linkerheup nooit en de rechter wel naast 135, dan blijven de knieën 135. Lukt de rechter alleen naast 90, dan eindigt hij na drie extra rondes goed op 90. De rig staat daarna gelijk. Het kan niet eindeloos doorgaan. |
+| 2. Maya-nummers | ja | `L_leg0001` tot `0003` geeft geen verkeerde knie meer, Bitmoji-namen geven nog 9. Kern-toetsen: 20 geslaagd, 3 overgeslagen. |
+| 3. Cijfers en tekst | ja | De nek van VRoid A, Xbot 7, Big Vegas 6, Soldier 2 (en waarom) en "ruim 18 minuten" staan er nu goed. De uitslag van de proef zelf is niet aangepast. |
+| 4. `wig_weg` en `driekwart_lid` | ja | `wig_weg` meet nu met modifiers. Nieuwe uitslagen zijn gelijk aan die van p61 bij HairSample_Male en Michelle. AvatarSample_D komt drie keer hetzelfde uit: twee keer bij de bouwer, een keer bij mij. |
+
+## De veranderde toets in toetsen_rig_armen.py
+Terechte wijziging van gedrag, geen versoepeling (feit, zekerheid hoog). Zelf helemaal gedraaid: 0 FOUT.
+- De oude eis was: geen heup, met een eerlijke reden. Nu passen er twee heupen (9 en 30 graden) en gaan de knieën van 135 naar 90. Dat is precies wat deze versie moest doen.
+- De nieuwe eis is strenger: twee heupen, precies 90 graden en alle delen dicht.
+- De oude eis is niet weg. De figuur van 42 toetst hem nog, nu ook met knieën op 135. In 4.2 geldt hij nog op de figuur van 70.
+- Kanttekening: de linkerheup in die toets beweegt 9 graden. De toets vraagt niet hoeveel een heup minstens moet bewegen.
+
+## Heupkogels in plaats van heupscharnieren bij AvatarSample_D
+Gemengd. Voor het uiterlijk beter, voor het poseren een stap terug (feit, hoog).
+- **Beter:** het oude scharnier hapte aan de voorkant twee stukken uit de rok. Nu is de rok heel (beelden naast elkaar bekeken). Een kogel kan ook opzij en draaien.
+- **Slechter:** het been zwaaide 56 en 60 graden naar voren. Nu is het in elke richting hooguit 20 graden, met 10 en 17 in de slechtste richting. Een grote stap kan niet meer.
+- Onze winkelteksten van eerdere versies beloven voor VRoid "a hinge at each hip that swings the leg forward (0 to 60 degrees)", en er is beeld met "Right hip 0-60°". Dat klopt met deze versie niet meer voor dit figuur.
+- Voor een testversie mag het. Voor het uitbrengen is het een keuze die iemand bewust moet maken.
+
+## Nieuw gevonden
+| # | Bevinding | Feit of vermoeden | Zekerheid |
+|---|---|---|---|
+| N1 | Ligt de laatste heup buiten het model ("joint outside the mesh"), dan slaat de knop hem over voor de controle op krappe knieën. De knieën blijven dan op 90 zonder heup, en de melding zegt toch "so the hips fit next to them". Nagespeeld op de toetspop: 0 heupen, rechterknie op 90. De eerste heup moet dan ook op "too close" stranden, dus het is zeldzaam. Plek: `rig.py`, de `continue` na "joint outside the mesh". | feit, nagebootst | hoog |
+| N2 | `NUMMER_ZEGT` geldt voor het hele skelet. Is `L_arm0002` een draaistuk en bestaat `L_forearm0001` ook, dan vallen alle nummers weg en blijft alleen de nek over. Bij p59 zouden dat er 9 zijn geweest, bij 1.2.35 waren het er 0. | feit voor de naamkeuze; of zulke rigs bestaan is een vermoeden | hoog / laag |
+| N3 | De uitleg bovenin `toetsen_rig_armen.py` zegt nog dat de heupen bij de korte figuur worden overgeslagen. | feit | hoog |
+| N4 | In `alles.txt`, `alles36.txt` en `proef2.txt` staan zeven uitslagen met naam p62 of p62b die midden in de knop stopten (`rig_dicht.py`, regel 75). Dezelfde figuren daarna en mijn eigen runs lukken wel. Ik neem aan dat dit een eerdere bouw met dezelfde naam was; de logs zijn overschreven. | uitslagen feit, oorzaak vermoeden | midden |
+
+## Moet voor het uitbrengen (blokkeert de testversie niet)
+1. GitHub-run 53080830890 groen in 4.2.23, 5.2.3 en 5.3.0. Bij mijn controle liep hij nog, zonder fout.
+2. Kiezen: heupkogels of het oude heupscharnier bij VRoid. Daarna winkeltekst en beeld laten kloppen.
+
+## Kan
+1. N1: ook bij een heup buiten het model de knieën terugzetten.
+2. N2: `NUMMER_ZEGT` alleen laten gelden als er voor dat lid geen gewone naam zoals forearm of thigh is.
+3. N3: de uitleg bijwerken.
+4. N4: opschrijven wat de fout in de eerste p62 was, en elke bouw een eigen naam geven.
+5. In de toetsen ook vragen hoeveel graden een nieuwe heup minstens beweegt.
+
+## Niet gecontroleerd
+- Blender 4.2 en 5.2, Windows, Mac en een echte print.
+- `toetsen_meer_figuren.py` helemaal; ik draaide wel eigen proeven op dezelfde pop.
+- Xbot, Big Vegas, Soldier, Bitmoji, Whiteclown en Knight met precies p62. Die zijn met p59, p60 of p61 gemeten.
+
+
+## Antwoord van de bouwer (1 jan)
+- De zeven uitslagen p62 en p62b die midden in de knop stopten: een eerdere bouw met dezelfde naam. Een nieuwe functie heette net als een bestaande (`lid_punt`), dus de knop gaf meteen een fout. Hernoemd naar `driekwart_lid`, opnieuw gebouwd voor de commit en alles opnieuw gesneden.
