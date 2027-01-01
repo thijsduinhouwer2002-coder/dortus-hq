@@ -711,6 +711,10 @@ MAX_VLAKKEN_ZELF = 600_000  # dichte kopie die de knop zelf maakt van een open m
 ELLEBOOG_KRAP = 90  # graden van de elleboog als de schouder er anders niet naast past
 
 
+# 1 jan (toetsen_vroid_haar en _heup, CI 5.3.0): draait een heupkogel minder dan dit, en haalt een scharnier op dezelfde
+# dij minstens HEUP_SCHARNIER_MIN naar voren, dan het scharnier: met 10 graden kan een figuur niet zitten of lopen. Niet
+# in de ronde met krappe knieën: op Michelle verdwenen dan beide heupen (terug naar 135, en daar past niets, GEZIEN).
+HEUP_KOGEL_MIN, HEUP_SCHARNIER_MIN = 12.0, 50.0
 KNIE_KRAP = 90  # 31 dec: graden van de knie als de heup er anders niet naast past
 
 
@@ -740,6 +744,16 @@ def geen_ruimte(melding, naam, bot_mm):
     buur = BUUR.get(kern, "next joint")
     return (f"no room on this {bot_mm:.0f} mm bone for a ball joint next to the {buur}, "
             f"place it by hand or give the {buur} a smaller range")
+
+
+def kogel_graden(nieuw):
+    """Gemeten bereik van een net geplaatste kogel (graden, slechtste richting); niet gemeten telt als genoeg."""
+    from .figuur import graden
+    for d in nieuw or []:
+        if d.get("cj_deel") in ("A", "B") and d.get("cj_soort", "KOGEL") == "KOGEL":
+            g = graden(d)[1]
+            return 180.0 if g is None else g
+    return 180.0
 
 
 def kogel_vast(nieuw):
@@ -1523,6 +1537,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         # 0 nog niet nodig; 1 proefronde met knieën tot KNIE_KRAP; 2 hielp de heup die erom vroeg niet, dus weer gewone
         # knieën; 3 die andere heup lukt alleen met krappe knieën (krap_goed), dus die ronde blijft.
         knie_krap, krap_om, krap_goed = 0, None, set()
+        heup_sch, kogel_blijft = False, set()  # een heup werd een scharnier (dan de andere ook); heup waar dat niet lukte
         voor_lus = {o.name for o in bpy.data.objects}
         context.scene.pop("cj_benen_los", None)  # benen_los: één spleet per ronde, niet per bestand
 
@@ -1851,10 +1866,23 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             # erom vroeg er echt een kogel door krijgt (1 jan, keuring: AvatarSample_D verloor 45 graden per knie en hield
             # dezelfde heupscharnieren). Een scharnier of lijmnaad komt pas hieronder en telt hier dus niet mee.
             knie = naam.replace("hip", "knee")
+            if ok and sleutel == "HIP" and soort != "HINGE" and uit_voeten and knie_krap in (0, 2) and naam not in kogel_blijft and (
+                    heup_sch or kogel_graden(nieuw) < HEUP_KOGEL_MIN):
+                draai_terug(context, doel, voor)
+                voor_h = {o.name for o in bpy.data.objects}
+                h_ok, h_m, h_nieuw = heup_scharnier(context, arm, pb, mesh, fig, lengte, voorkant, naam, herkomst)
+                if h_ok and (heup_bereik(h_nieuw) or 0.0) >= HEUP_SCHARNIER_MIN:
+                    m, nieuw, heup_sch = h_m, h_nieuw, True
+                    print(f"[cj-rig] {naam}: hinge instead of a ball that hardly moves", flush=True)
+                else:  # geen goed scharnier: dezelfde heup nog eens, en dan blijft het de kogel
+                    draai_terug(context, doel, voor_h)
+                    kogel_blijft.add(naam)
+                    i_stap -= 1
+                    continue
             if sleutel == "HIP" and ok and knie_krap == 1:
                 krap_goed.add(naam)
             if (not ok and sleutel == "HIP" and mag_krap and knie in gelukt and per_naam[knie][0] is None
-                    and (knie_krap == 0 and te_dicht or knie_krap == 2 and naam in krap_goed)):
+                    and (knie_krap == 0 and te_dicht and not heup_sch or knie_krap == 2 and naam in krap_goed)):
                 knie_krap, krap_om = knie_krap + 1, naam
             elif (sleutel == "HIP" and knie_krap == 1 and krap_om not in krap_goed
                     and not any(k == "HIP" for _b, k, _n in rij[i_stap:])):
@@ -1868,6 +1896,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 context.scene.pop("cj_benen_los", None)
                 context.scene.pop("cj_kruis_z", None)
                 gewoon.clear()
+                heup_sch = False
+                kogel_blijft.clear()
                 rij, i_stap = arm_voor_arm(lijst) if krap else list(lijst), 0
                 continue
             vast = benen_vast.schenen_vast(context, arm, doel) if not ok and sleutel == "HIP" else ""
@@ -1879,7 +1909,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 # scharnier dat de dij naar voren laat zwaaien (zitten en lopen), iets het been in waar de dij vrij is.
                 h_ok, h_m, h_nieuw = heup_scharnier(context, arm, pb, mesh, fig, lengte, voorkant, naam, herkomst)
                 if h_ok:
-                    ok, m, nieuw = True, h_m, h_nieuw
+                    ok, m, nieuw, heup_sch = True, h_m, h_nieuw, True
                 else:
                     # #953 (Shino): ook geen scharnier, dan toch een eigen dij met een vlakke naad om te lijmen.
                     from .heup_lijm import heup_lijm, LIJM_TEKST
@@ -1894,6 +1924,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                     gelukt, overgeslagen, vaste_benen, krap = [], [], None, True
                     context.scene.pop("cj_benen_los", None)  # keuring 28 dec: anders geen spleet meer tussen de dijen
                     context.scene.pop("cj_kruis_z", None)
+                    heup_sch = False
+                    kogel_blijft.clear()
                     rij, i_stap = arm_voor_arm(lijst), 0
                     continue
                 if krap and arm_begin is not None and arm_begin[2] == elleboog:

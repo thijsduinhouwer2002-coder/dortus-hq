@@ -10,9 +10,9 @@ Zip: in de projectmap, `pro-1235/proef-twee/click_joints_pro-1.2.36-TEST-niet-ui
 
 ## Moet Thijs weten voor het uitbrengen
 - **Eerlijke proef met tien nieuwe figuren: 5 van de 10 op aantal, 4 op het oog, live 1. De grens vooraf was 7.** Beloof dus nooit dat elk mensfiguur met een skelet lukt.
-- **VRoid: heupkogel of heupscharnier?** AvatarSample_D kreeg met Temperance een scharnier dat het been 56 tot 60 graden naar voren zwaait, maar twee happen uit de rok nam. Nu een kogel: rok heel, been hooguit 20 graden naar voren. Winkelteksten en beeld noemen nog 0 tot 60 graden. Kies eerst, pas dan tekst en beeld aan.
+- VRoid (AvatarSample_D, Temperance) houdt de heupscharnieren van 56 en 60 graden, zoals in 1.2.35. Winkeltekst en beeld blijven dus kloppen.
 - Moeilijke figuren duren lang: Big Vegas bijna een half uur, in 1.2.34 5 minuten (GEZIEN, er draaiden metingen naast).
-- De grote toets op GitHub moet groen zijn in 4.2.23, 5.2.3 en 5.3.0 (run 53080830890, code van fef2eb92).
+- De grote toets op GitHub moet groen zijn in 4.2.23, 5.2.3 en 5.3.0 (53080830890 was fout in 5.3.0 op de VRoid-heupen, daarna hersteld; nieuwe run volgt).
 
 ## Voor later
 - Ligt de laatste heup buiten het model, dan kunnen de knieën voor niets op 90 blijven (nagebootst, zeldzaam).
