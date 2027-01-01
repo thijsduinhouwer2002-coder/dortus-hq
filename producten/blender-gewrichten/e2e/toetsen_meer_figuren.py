@@ -545,6 +545,25 @@ def main():
             fig.plaats_gewricht = echt
         knie = [x["graden"] for x in lijst if x["naam"] in knieen]
         check("Left hip" in n and "Right hip" not in n and len(knie) == 2 and min(knie) > 130, f"heup lukt ook niet naast 90: knieën {knie}, {sorted(n)}")
+    # 14. (AvatarSample_D, Temperance) een kort dijbot dat naar een hulpbotje wijst: de heupcontrole moet toch in de dij kijken.
+    def kort(eb):
+        for k in "LR":
+            dij, knie_kop = eb[f"thigh.{k}"], eb[f"shin.{k}"].head.copy()
+            eb[f"shin.{k}"].use_connect = False
+            dij.tail = dij.head + 0.2 * (knie_kop - dij.head)
+            hulp = eb.new(f"hulpje.{k}")
+            hulp.head, hulp.tail, hulp.parent = dij.tail, dij.tail + Vector((0, 0, -5)), dij
+    a, b, arm = figuur(dij_dik=7.5)
+    rig_om(arm, kort)
+    ks = rig.knie_kanten([p.name for p in arm.pose.bones], rig.ouders_van(arm))
+    for k in "LR":
+        dij, knie_kop = arm.pose.bones[f"thigh.{k}"], arm.matrix_world @ arm.pose.bones[f"shin.{k}"].head
+        kop = arm.matrix_world @ dij.head
+        deel = (rig.driekwart_lid(arm, dij, ks) - kop).length / (knie_kop - kop).length
+        check(abs(deel - 0.75) < 0.01, f"kort dijbot {k}: de controle kijkt op {deel:.0%} van heup naar knie (verwacht 75%)")
+    kies(a)
+    n = draai()[0]
+    check(exact or {"Left hip", "Right hip"} <= n, f"kort dijbot: beide heupen ({sorted(n)})")
     print("[meer] KLAAR", len(FOUT), "FOUT", flush=True)
     sys.exit(1 if FOUT else 0)
 

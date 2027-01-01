@@ -1066,6 +1066,25 @@ def driekwart(armature, pose_bot):
     return kop + 0.75 * (eind - kop)
 
 
+def driekwart_lid(armature, pb, knie):
+    """Als driekwart, maar bij een dij of bovenarm gemeten naar de kop van de herkende knie of elleboog. 1 jan (VRoid met
+    Temperance): het dijbot is daar 13 mm, want het wijst naar een hulpbotje; de knie ligt op 65 mm. Driekwart van 13 mm
+    lag nog in het bekken, op de rand van de kom. Dan keurde kogel_fout een goede heup de ene keer af ("both legs") en
+    de andere keer niet, met dezelfde zip en hetzelfde figuur (GEZIEN, AvatarSample_D)."""
+    h = herken(pb.name, knie)
+    verder = {"HIP": "KNEE", "SHOULDER": "ELBOW"}.get(h[0]) if h else None
+    if verder:
+        rij = list(pb.children)
+        while rij:
+            c = rij.pop(0)
+            hc = herken(c.name, knie)
+            if hc and hc[0] == verder and hc[1].split()[0] == h[1].split()[0]:
+                kop = armature.matrix_world @ pb.head
+                return kop + 0.75 * (armature.matrix_world @ c.head - kop)
+            rij += list(c.children)
+    return driekwart(armature, pb)
+
+
 def kogel_fout(context, armature, naam, nieuw, bron):
     """Pro 1.1 vangnet (run 14, echte Meshy-figuren): een kogel die meer dan zijn eigen lid meeneemt of een los stuk
     achterlaat is kapot, ook als de delen gesloten zijn. Gezien op knight_yellow: de heupkogel nam beide benen mee (de
@@ -1085,7 +1104,7 @@ def kogel_fout(context, armature, naam, nieuw, bron):
     eigen = next((pb for pb in armature.pose.bones if (herken(pb.name, knie) or (None, ""))[1] == naam), None)
     b = None
     if eigen is not None:
-        p = driekwart(armature, eigen)
+        p = driekwart_lid(armature, eigen, knie)
         b = next((d for d in delen if binnen_streng(d, p, dg)), None)
     if b is None:
         return None
@@ -1097,7 +1116,7 @@ def kogel_fout(context, armature, naam, nieuw, bron):
     if eigen_soort in ("SHOULDER", "ELBOW"):
         for pb in armature.pose.bones:
             if (herken(pb.name, knie) or ("",))[0] in ("HIP", "KNEE") and any(
-                    binnen_streng(b, q, dg) for q in (armature.matrix_world @ pb.head, driekwart(armature, pb))):
+                    binnen_streng(b, q, dg) for q in (armature.matrix_world @ pb.head, driekwart_lid(armature, pb, knie))):
                 return "the cut would go through the body here, place it by hand"
     for pb in armature.pose.bones:
         h = herken(pb.name, knie)
@@ -1108,7 +1127,7 @@ def kogel_fout(context, armature, naam, nieuw, bron):
         # 23 dec (goblin, 150 mm): de schoudersnede ging dwars door de borst; de kop van de andere arm lag net boven de
         # snede, zijn hand eronder. Het kwam als gelukte "left upper arm" uit de knop, met hoofd en al. Daarom ook
         # driekwart van het andere bot.
-        if any(binnen_streng(b, q, dg) for q in (armature.matrix_world @ pb.head, driekwart(armature, pb))):
+        if any(binnen_streng(b, q, dg) for q in (armature.matrix_world @ pb.head, driekwart_lid(armature, pb, knie))):
             limb = "legs" if h[0] in ("HIP", "KNEE", "ANKLE") else "arms"
             return f"the cut would take both {limb} (they touch here), place it by hand"
     return None
