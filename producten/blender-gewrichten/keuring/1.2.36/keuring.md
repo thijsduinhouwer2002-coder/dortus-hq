@@ -117,3 +117,45 @@ Gemengd. Voor het uiterlijk beter, voor het poseren een stap terug (feit, hoog).
 
 ## Antwoord van de bouwer (1 jan)
 - De zeven uitslagen p62 en p62b die midden in de knop stopten: een eerdere bouw met dezelfde naam. Een nieuwe functie heette net als een bestaande (`lid_punt`), dus de knop gaf meteen een fout. Hernoemd naar `driekwart_lid`, opnieuw gebouwd voor de commit en alles opnieuw gesneden.
+
+
+# Tweede nakeuring Click Joints Pro 1.2.36 (aparte testversie), 1 jan 2027, zelfde keurder
+Wat ik keurde: alleen het verschil fef2eb92 naar 1be74753, met `/tmp/f/p64.zip` (code in de zip gelijk aan de commit). Code en uitslagen gelezen, plus twee kleine proeven op de toetspop in 5.3.0. Niets is geprint.
+Akkoord: ja, als testversie.
+
+## Je vragen
+| Vraag | Antwoord | Feit of vermoeden | Zekerheid |
+|---|---|---|---|
+| Kan de stap terug blijven hangen? | Nee. De naam van de heup gaat eerst in `kogel_blijft`, dus elke heup gaat hooguit een keer per ronde terug. Het aantal rondes heeft zelf ook een einde. Op de toetspop gingen beide heupen elk een keer terug en daarna door. | feit | hoog |
+| Geeft de tweede poging een andere uitkomst? | In mijn drie proeven met een mislukt scharnier niet: zelfde kogelmaat, zelfde graden, zelfde aantal. Het kan wel. `heup_scharnier` snijdt eerst een spleet tussen de dijen (`benen_los`), in het deel zelf, en `draai_terug` haalt die niet weg. De kogel wordt dus opnieuw gezet op een iets ander model. Ook blijft de spleet zichtbaar terwijl er een kogel zit. | proeven feit, verschil op een echt figuur vermoeden | midden |
+| Worden `heup_sch` en `kogel_blijft` op tijd leeggemaakt? | Ja. Aan het begin van `_uit_rig`, bij elke nieuwe ronde met knieën en bij de nieuwe ronde met ellebogen. Dat zijn alle plekken waar de rij opnieuw begint. | feit | hoog |
+| Kan een figuur een gewricht verliezen? | Tegenover p62 in een zeldzaam geval. Werd de eerste heup een scharnier en is de tweede "too close", dan komt er geen ronde met krappe knieën meer (`and not heup_sch`). Lukt bij de tweede ook het scharnier niet, dan wordt het een lijmnaad. In 1.2.35 bestond die ronde niet, dus slechter dan 1.2.35 wordt het hierdoor niet. Op geen gemeten figuur gezien. | vermoeden (code) | midden |
+
+## Wat ik verder zag
+- De twee VRoid-toetsen zijn niet aangepast sinds 28 dec en geven nu 0 FOUT: heupen 56 en 60 graden, knieën en de rest blijven, niets overgeslagen (`v641.log`, `v642.log`). De winkeltekst over het heupscharnier klopt daarmee weer voor dit figuur. Mijn bezwaar uit de vorige nakeuring is weg.
+- Aantallen met p64: Michelle, HairSample_Male, Whiteclown, fem_vroid, Bitmoji, Cesium Man en Dark Astronaut 9, Mannequiny 8. Geen verlies tegenover eerdere bouwen. De heupen van fem_vroid zijn gelijk aan p62 (twee kogels van 20 graden).
+- De rig stond op de toetspop na afloop gelijk.
+- "De andere heup dan ook" klopt maar een kant op. Is de eerste heup een kogel van 12 graden of meer en de tweede minder, dan wordt alleen de tweede een scharnier. Het figuur heeft dan links en rechts een ander soort heup (feit uit de code, hoog; niet gezien op een figuur).
+- In de ronde met krappe knieën blijven heupen van 6 en 7 graden gewoon kogels (HairSample_Male, Michelle). Dat is zo bedoeld en staat in de code.
+- De wijziging in `toetsen_rig_armen.py` is alleen uitleg, geen eis.
+
+## Moet (voor de testversie)
+Niets.
+
+## Moet voor het uitbrengen
+1. GitHub-run 53099587983 (op deze commit) groen in 4.2.23, 5.2.3 en 5.3.0. Bij mijn controle liep hij nog.
+2. De automatische keurder (run 53099589645) staat op rood voor deze commit. Ik heb zijn oordeel niet gelezen. Lees het en los op wat klopt.
+3. Xbot met p64 meten. Met p59 had hij links een heupkogel van 10 graden, dus dit figuur kan door de nieuwe regel veranderen.
+
+## Kan
+1. Is het scharnier niet goed genoeg, zet dan ook het deel van voor de spleet terug en wis `cj_benen_los` en `cj_kruis_z`. Dan is de tweede kogel zeker gelijk aan de eerste.
+2. Wordt de tweede heup een scharnier, dan de eerste ook nog proberen.
+3. Een toets voor het terugzetten: kogel te krap, scharnier lukt niet, kogel blijft.
+
+## Niet gecontroleerd
+- Blender 4.2 en 5.2, Windows, Mac en een echte print.
+- Zelf geen grote figuren gesneden. Xbot, Big Vegas, Soldier, Knight en VRoid A en B zag ik niet met p64.
+
+
+## Antwoord van de bouwer (1 jan, tweede nakeuring)
+- Automatische keurder, run 53099589645: het oordeel zelf is "akkoord ja". Hij staat rood omdat `berichten/bram.md` boven 60.000 tekens uitkomt als hij zijn regel toevoegt. Dat heeft niets met deze code te maken; gemeld bij Dortus.
