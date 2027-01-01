@@ -1,0 +1,613 @@
+# gemaakt: 2027-01-01T10:48:16Z
+# workflow: Blender gewrichten e2e (Click Joints, echte Blender) (.github/workflows/blender-gewrichten-e2e.yml)
+# run: 53123259191 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/53123259191
+# commit: 872eebbd tak claude/project-thread-cldrv6-1237 gestart door workflow_dispatch
+# mislukte stappen: e2e (4.2.23): Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur); e2e (5.2.3): Benen aan elkaar (Pro 1.2.31, broek, rok of voetstuk); e2e (5.3.0): Benen aan elkaar (Pro 1.2.31, broek, rok of voetstuk)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (4.2.23) / Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur) (laatste 200 van 754 regels) =====
+[INFO ] services.locationservice ...............: Creating relevant directory: /tmp/tmp.PdpXGSbXAW/extensions/.user/user_default/mpfb/config
+[INFO ] services.locationservice ...............: Creating relevant directory: /tmp/tmp.PdpXGSbXAW/extensions/.user/user_default/mpfb/cache
+[INFO ] services.locationservice ...............: Creating relevant directory: /tmp/tmp.PdpXGSbXAW/extensions/.user/user_default/mpfb/logs
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+[cj-mpfb-kleren] Blender 4.2.23 LTS; mens 1700 mm; rig Human.rig; meshes [('Human', 19158), ('Human.male_casualsuit02', 2136)]
+STATUS Installed "click_joints"
+[cj-mpfb-kleren] stap 1: Human + 1 part
+[cj-mpfb-kleren] OK   stap 1 ziet lichaam plus pak: Human + 1 part
+[cj-rig] Left hip, spot 1 of 2 (0.0 mm): The cut would leave a loose piece here, so nothing was cut. Try a spot a little further along the limb, or a smaller ball
+[cj-rig] Left hip, spot 2 of 2 (0.3 mm): The cut would leave a loose piece here, so nothing was cut. Try a spot a little further along the limb, or a smaller ball
+[cj-rig] Right hip, spot 1 of 2 (0.0 mm): The cut would leave a loose piece here, so nothing was cut. Try a spot a little further along the limb, or a smaller ball
+[cj-rig] Right hip, spot 2 of 2 (0.3 mm): The cut would leave a loose piece here, so nothing was cut. Try a spot a little further along the limb, or a smaller ball
+[cj-rig] Left shoulder, spot 1 of 2 (0.0 mm): too close to another joint, keep 425 mm apart
+[cj-rig] Left shoulder, spot 2 of 2 (0.3 mm): too close to another joint, keep 425 mm apart
+cj-maat Left shoulder: kogel 50.00 mm, breedte 216.53 mm, verhouding 0.23, auto goed, passing groen, wand 2.00 mm, stand 20, nek 41.77 mm, pogingen 30/0.98:g2.00/n36.23 k25/0.98:g2.00/n39.15 k20/0.98:g2.00/n41.77, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left shoulder: kogel 50.00 mm, breedte 216.51 mm, verhouding 0.23, auto goed, passing groen, wand 2.00 mm, stand 20, nek 41.77 mm, pogingen 30/0.98:g2.00/n36.23 k25/0.98:g2.00/n39.15 k20/0.98:g2.00/n41.77, overgeslagen: the cut lost part of the model here, place it by hand
+[cj-rig] Left shoulder: smaller ball 47.9 mm
+[cj-rig] Left shoulder, spot 1 of 2 (0.0 mm): too close to another joint, keep 423 mm apart
+[cj-rig] Left shoulder, spot 2 of 2 (0.3 mm): too close to another joint, keep 423 mm apart
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[cj-rig] Left shoulder, spot 1 of 2 (0.0 mm): The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[cj-rig] Left shoulder, spot 2 of 2 (0.3 mm): The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[cj-rig] Left shoulder: smaller ball 45.8 mm
+[cj-rig] Left shoulder, spot 1 of 2 (0.0 mm): too close to another joint, keep 420 mm apart
+[cj-rig] Left shoulder, spot 2 of 2 (0.3 mm): too close to another joint, keep 420 mm apart
+Error: The cut gave no watertight parts (bad edges: part A 4, part B 0); the mesh is unchanged.
+[cj-rig] Left shoulder, spot 1 of 2 (0.0 mm): The cut gave no watertight parts (bad edges: part A 4, part B 0); the mesh is unchanged.
+cj-maat Left shoulder: kogel 45.83 mm, breedte 216.51 mm, verhouding 0.21, auto , passing groen, wand 2.00 mm, stand 20, nek 38.24 mm, pogingen 30/0.98:g2.00/n33.14 k25/0.98:g2.00/n35.82 k20/0.98:g2.00/n38.24, overgeslagen: the cut lost part of the model here, place it by hand
+[cj-rig] Left shoulder: smaller ball 43.8 mm
+[cj-rig] Left shoulder, spot 1 of 2 (0.0 mm): too close to another joint, keep 418 mm apart
+[cj-rig] Left shoulder, spot 2 of 2 (0.3 mm): too close to another joint, keep 418 mm apart
+cj-maat Left shoulder: kogel 43.75 mm, breedte 216.53 mm, verhouding 0.20, auto , passing groen, wand 2.00 mm, stand 20, nek 36.47 mm, pogingen 30/0.98:g2.00/n31.60 k25/0.98:g2.00/n34.16 k20/0.98:g2.00/n36.47, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left shoulder: kogel 43.75 mm, breedte 216.51 mm, verhouding 0.20, auto , passing groen, wand 2.00 mm, stand 20, nek 36.47 mm, pogingen 30/0.98:g2.00/n31.60 k25/0.98:g2.00/n34.16 k20/0.98:g2.00/n36.47, overgeslagen: the cut lost part of the model here, place it by hand
+[cj-rig] Left shoulder: smaller ball 41.7 mm
+[cj-rig] Left shoulder, spot 1 of 2 (0.0 mm): too close to another joint, keep 415 mm apart
+[cj-rig] Left shoulder, spot 2 of 2 (0.3 mm): too close to another joint, keep 416 mm apart
+cj-maat Left shoulder: kogel 41.67 mm, breedte 216.53 mm, verhouding 0.19, auto , passing groen, wand 2.00 mm, stand 20, nek 34.71 mm, pogingen 30/0.98:g2.00/n30.05 k25/0.98:g2.00/n32.50 k20/0.98:g2.00/n34.71, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left shoulder: kogel 41.67 mm, breedte 216.51 mm, verhouding 0.19, auto , passing groen, wand 2.00 mm, stand 20, nek 34.71 mm, pogingen 30/0.98:g2.00/n30.05 k25/0.98:g2.00/n32.50 k20/0.98:g2.00/n34.71, overgeslagen: the cut lost part of the model here, place it by hand
+[cj-rig] Left shoulder: smaller ball 39.6 mm
+[cj-rig] Left shoulder, spot 1 of 2 (0.0 mm): too close to another joint, keep 413 mm apart
+[cj-rig] Left shoulder, spot 2 of 2 (0.3 mm): too close to another joint, keep 413 mm apart
+cj-maat Left shoulder: kogel 39.58 mm, breedte 216.53 mm, verhouding 0.18, auto , passing groen, wand 2.00 mm, stand 20, nek 32.94 mm, pogingen 30/0.98:g2.00/n28.51 k25/0.98:g2.00/n30.84 k20/0.98:g2.00/n32.94, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left shoulder: kogel 39.58 mm, breedte 216.51 mm, verhouding 0.18, auto , passing groen, wand 2.00 mm, stand 20, nek 32.94 mm, pogingen 30/0.98:g2.00/n28.51 k25/0.98:g2.00/n30.84 k20/0.98:g2.00/n32.94, overgeslagen: the cut lost part of the model here, place it by hand
+[cj-rig] Left shoulder: smaller ball 37.5 mm
+[cj-rig] Left shoulder, spot 1 of 2 (0.0 mm): too close to another joint, keep 411 mm apart
+[cj-rig] Left shoulder, spot 2 of 2 (0.3 mm): too close to another joint, keep 411 mm apart
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[cj-rig] Left shoulder, spot 1 of 2 (0.0 mm): The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+Error: The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[cj-rig] Left shoulder, spot 2 of 2 (0.3 mm): The cut gave no watertight parts (bad edges: part A 0, part B 0); the mesh is unchanged.
+[cj-rig] Right shoulder, spot 1 of 2 (0.0 mm): too close to another joint, keep 425 mm apart
+[cj-rig] Right shoulder, spot 2 of 2 (0.3 mm): too close to another joint, keep 425 mm apart
+cj-maat Right shoulder: kogel 50.00 mm, breedte 216.47 mm, verhouding 0.23, auto goed, passing groen, wand 2.00 mm, stand 20, nek 41.77 mm, pogingen 30/0.98:g2.00/n36.23 k25/0.98:g2.00/n39.15 k20/0.98:g2.00/n41.77, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 50.00 mm, breedte 216.45 mm, verhouding 0.23, auto goed, passing groen, wand 2.00 mm, stand 20, nek 41.77 mm, pogingen 30/0.98:g2.00/n36.23 k25/0.98:g2.00/n39.15 k20/0.98:g2.00/n41.77, overgeslagen: the cut lost part of the model here, place it by hand
+[cj-rig] Right shoulder: smaller ball 47.9 mm
+[cj-rig] Right shoulder, spot 1 of 2 (0.0 mm): too close to another joint, keep 422 mm apart
+[cj-rig] Right shoulder, spot 2 of 2 (0.3 mm): too close to another joint, keep 423 mm apart
+cj-maat Right shoulder: kogel 47.92 mm, breedte 216.47 mm, verhouding 0.22, auto , passing groen, wand 2.00 mm, stand 20, nek 40.00 mm, pogingen 30/0.98:g2.00/n34.69 k25/0.98:g2.00/n37.49 k20/0.98:g2.00/n40.00, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 47.92 mm, breedte 216.45 mm, verhouding 0.22, auto , passing groen, wand 2.00 mm, stand 20, nek 40.00 mm, pogingen 30/0.98:g2.00/n34.69 k25/0.98:g2.00/n37.49 k20/0.98:g2.00/n40.00, overgeslagen: the cut lost part of the model here, place it by hand
+[cj-rig] Right shoulder: smaller ball 45.8 mm
+[cj-rig] Right shoulder, spot 1 of 2 (0.0 mm): too close to another joint, keep 420 mm apart
+[cj-rig] Right shoulder, spot 2 of 2 (0.3 mm): too close to another joint, keep 420 mm apart
+cj-maat Right shoulder: kogel 45.83 mm, breedte 216.47 mm, verhouding 0.21, auto , passing groen, wand 2.00 mm, stand 20, nek 38.24 mm, pogingen 30/0.98:g2.00/n33.14 k25/0.98:g2.00/n35.82 k20/0.98:g2.00/n38.24, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 45.83 mm, breedte 216.45 mm, verhouding 0.21, auto , passing groen, wand 2.00 mm, stand 20, nek 38.24 mm, pogingen 30/0.98:g2.00/n33.14 k25/0.98:g2.00/n35.82 k20/0.98:g2.00/n38.24, overgeslagen: the cut lost part of the model here, place it by hand
+[cj-rig] Right shoulder: smaller ball 43.8 mm
+[cj-rig] Right shoulder, spot 1 of 2 (0.0 mm): too close to another joint, keep 418 mm apart
+[cj-rig] Right shoulder, spot 2 of 2 (0.3 mm): too close to another joint, keep 418 mm apart
+cj-maat Right shoulder: kogel 43.75 mm, breedte 216.47 mm, verhouding 0.20, auto , passing groen, wand 2.00 mm, stand 20, nek 36.47 mm, pogingen 30/0.98:g2.00/n31.60 k25/0.98:g2.00/n34.16 k20/0.98:g2.00/n36.47, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 43.75 mm, breedte 216.45 mm, verhouding 0.20, auto , passing groen, wand 2.00 mm, stand 20, nek 36.47 mm, pogingen 30/0.98:g2.00/n31.60 k25/0.98:g2.00/n34.16 k20/0.98:g2.00/n36.47, overgeslagen: the cut lost part of the model here, place it by hand
+[cj-rig] Right shoulder: smaller ball 41.7 mm
+[cj-rig] Right shoulder, spot 1 of 2 (0.0 mm): too close to another joint, keep 415 mm apart
+[cj-rig] Right shoulder, spot 2 of 2 (0.3 mm): too close to another joint, keep 416 mm apart
+cj-maat Right shoulder: kogel 41.67 mm, breedte 216.47 mm, verhouding 0.19, auto , passing groen, wand 2.00 mm, stand 20, nek 34.71 mm, pogingen 30/0.98:g2.00/n30.05 k25/0.98:g2.00/n32.50 k20/0.98:g2.00/n34.71, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 41.67 mm, breedte 216.45 mm, verhouding 0.19, auto , passing groen, wand 2.00 mm, stand 20, nek 34.71 mm, pogingen 30/0.98:g2.00/n30.05 k25/0.98:g2.00/n32.50 k20/0.98:g2.00/n34.71, overgeslagen: the cut lost part of the model here, place it by hand
+[cj-rig] Right shoulder: smaller ball 39.6 mm
+[cj-rig] Right shoulder, spot 1 of 2 (0.0 mm): too close to another joint, keep 413 mm apart
+[cj-rig] Right shoulder, spot 2 of 2 (0.3 mm): too close to another joint, keep 413 mm apart
+cj-maat Right shoulder: kogel 39.58 mm, breedte 216.47 mm, verhouding 0.18, auto , passing groen, wand 2.00 mm, stand 20, nek 32.94 mm, pogingen 30/0.98:g2.00/n28.51 k25/0.98:g2.00/n30.84 k20/0.98:g2.00/n32.94, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 39.58 mm, breedte 216.45 mm, verhouding 0.18, auto , passing groen, wand 2.00 mm, stand 20, nek 32.94 mm, pogingen 30/0.98:g2.00/n28.51 k25/0.98:g2.00/n30.84 k20/0.98:g2.00/n32.94, overgeslagen: the cut lost part of the model here, place it by hand
+[cj-rig] Right shoulder: smaller ball 37.5 mm
+[cj-rig] Right shoulder, spot 1 of 2 (0.0 mm): too close to another joint, keep 411 mm apart
+[cj-rig] Right shoulder, spot 2 of 2 (0.3 mm): too close to another joint, keep 411 mm apart
+cj-maat Right shoulder: kogel 37.50 mm, breedte 216.47 mm, verhouding 0.17, auto , passing groen, wand 2.00 mm, stand 20, nek 31.18 mm, pogingen 30/0.98:g2.00/n26.96 k25/0.98:g2.00/n29.18 k20/0.98:g2.00/n31.18, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right shoulder: kogel 37.50 mm, breedte 216.45 mm, verhouding 0.17, auto , passing groen, wand 2.00 mm, stand 20, nek 31.18 mm, pogingen 30/0.98:g2.00/n26.96 k25/0.98:g2.00/n29.18 k20/0.98:g2.00/n31.18, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Neck: kogel 50.00 mm, breedte 112.20 mm, verhouding 0.45, auto goed, passing groen, wand 2.00 mm, stand 20, nek 41.77 mm, pogingen 30/0.98:g2.00/n36.23 k25/0.98:g2.00/n39.15 k20/0.98:g2.00/n41.77, geplaatst
+[cj-rig] Left elbow: touches body at 108 in this pose
+[cj-rig] Right elbow: touches body at 101 in this pose
+Warning: 5 joints (one mesh from Human + 1 part, voxel 4.89 mm for this large model). In this pose these touch another part before their end stop: Left elbow at 108°, Right elbow at 101°. Skipped: Left hip (the cut would leave a loose piece here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right hip (the cut would leave a loose piece here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Left shoulder (no room on this 72 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range); Right shoulder (no room on this 72 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range)
+[cj-mpfb-kleren] OK   Figure from rig ({'FINISHED'})
+[cj-mpfb-kleren] regel: Left knee · Hinge · 0–135° · preset
+[cj-mpfb-kleren] regel: Right knee · Hinge · 0–135° · preset
+[cj-mpfb-kleren] regel: Left elbow · Hinge · 0–134° · preset
+[cj-mpfb-kleren] regel: Right elbow · Hinge · 0–118° · preset
+[cj-mpfb-kleren] regel: Neck · Ball · ±20° · preset
+[cj-mpfb-kleren] overgeslagen: Left hip (the cut would leave a loose piece here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right hip (the cut would leave a loose piece here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Left shoulder (no room on this 72 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range); Right shoulder (no room on this 72 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range)
+[cj-mpfb-kleren] OK   beide knieën geplaatst (['Left elbow', 'Left knee', 'Neck', 'Right elbow', 'Right knee'])
+[cj-mpfb-kleren] OK   alle 6 delen gesloten
+[cj-mpfb-kleren] OK   originelen verborgen
+[cj-mpfb-kleren] OK   kopie van lichaam plus pak
+[cj-mpfb-kleren] voxel 4.89 mm (keuze 0.50)
+[cj-mpfb-kleren] OK   voxel alleen groter als het model meer dan 600 voxels lang zou worden
+[cj-mpfb-kleren] solver EXACT, vlakken na de remesh 108080
+[cj-mpfb-kleren] OK   Exact-solver: hooguit 120000 vlakken na de remesh (108080, Daan #755)
+[cj-mpfb-kleren] OK   alle delen komen uit de kopie van lichaam plus pak; het pak is niet los gesneden
+[cj-mpfb-kleren] KLAAR 0 FOUT
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+OBJ import of 'base.obj' took 7.46 ms
+OBJ import of 'base.obj' took 7.97 ms
+OBJ import of 'male_casualsuit02.obj' took 1.02 ms
+
+Blender quit
+STATUS Reinstalled "click_joints"
+[cj-armen] OK   komkant r + s + 0,5 = 3.70
+[cj-armen] OK   snijvlakkant naad_r + 0,4 r = 9.20
+[cj-armen] OK   pen overal 1,5 r + s = 4.70
+[cj-armen] OK   schuif uit romp 6.0
+[cj-armen] OK   schuif uit romp met naad vrij 9.0
+[cj-armen] OK   geen romp: niet schuiven
+cj-maat Left hip: kogel 9.50 mm, breedte 15.92 mm, verhouding 0.60, auto goed, passing groen, wand 1.58 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.26/n6.31 30/0.85:g2.21/n4.17 30/0.94:g1.58/n5.56, geplaatst
+cj-maat Left shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+cj-maat Right hip: kogel 9.50 mm, breedte 15.92 mm, verhouding 0.60, auto goed, passing groen, wand 1.58 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.26/n6.31 30/0.85:g2.21/n4.17 30/0.94:g1.58/n5.56, geplaatst
+cj-maat Right shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+Info: 8 joints · 1 rig · 1 mirror · 6 preset.
+[cj-armen] uitslag {'FINISHED'}; ['Left knee · Hinge · 0–135° · preset', 'Left elbow · Hinge · 0–140° · from rig', 'Right knee · Hinge · 0–135° · preset', 'Right elbow · Hinge · 0–140° · mirror', 'Left hip · Ball · ±8° · preset', 'Left shoulder · Ball · ±25° · preset', 'Right hip · Ball · ±30° · preset', 'Right shoulder · Ball · ±25° · preset']; overgeslagen: 
+[cj-armen] BEKEND 4.2: niet geplaatst []
+[cj-armen] OK   4.2: minstens 4 van 8, elk met reden ()
+[cj-armen] OK   4.2: punt (10, 0, 3) nog in een deel
+[cj-armen] OK   4.2: punt (-10, 0, 3) nog in een deel
+[cj-armen] OK   4.2: punt (88, 0, 145) nog in een deel
+[cj-armen] OK   4.2: punt (-88, 0, 145) nog in een deel
+[cj-armen] OK   4.2: alle delen gesloten
+[cj-armen] OK   4.2: Left elbow from rig
+[cj-armen] OK   scharnieren bij het juiste deel ([])
+[cj-rig] Left hip, spot 1 of 9 (6.0 mm): too close to another joint, keep 25 mm apart
+[cj-rig] Left hip, spot 2 of 9 (5.5 mm): too close to another joint, keep 25 mm apart
+[cj-rig] Left hip, spot 3 of 9 (5.0 mm): too close to another joint, keep 25 mm apart
+[cj-rig] Left hip, spot 4 of 9 (4.5 mm): too close to another joint, keep 25 mm apart
+[cj-rig] Left hip, spot 5 of 9 (4.0 mm): too close to another joint, keep 25 mm apart
+[cj-rig] Left hip, spot 6 of 9 (3.5 mm): too close to another joint, keep 26 mm apart
+[cj-rig] Left hip, spot 7 of 9 (6.3 mm): too close to another joint, keep 25 mm apart
+[cj-rig] Left hip, spot 8 of 9 (8.0 mm): too close to another joint, keep 25 mm apart
+[cj-rig] Left hip, spot 9 of 9 (11.0 mm): too close to another joint, keep 26 mm apart
+cj-maat Left hip: kogel 9.50 mm, breedte 15.92 mm, verhouding 0.60, auto goed, passing groen, wand 1.58 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.26/n6.31 30/0.85:g2.21/n4.17 30/0.94:g1.58/n5.56, geplaatst
+cj-maat Left shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+[cj-rig] Right hip, spot 1 of 9 (6.0 mm): too close to another joint, keep 25 mm apart
+[cj-rig] Right hip, spot 2 of 9 (5.5 mm): too close to another joint, keep 25 mm apart
+[cj-rig] Right hip, spot 3 of 9 (5.0 mm): too close to another joint, keep 25 mm apart
+[cj-rig] Right hip, spot 4 of 9 (4.5 mm): too close to another joint, keep 25 mm apart
+[cj-rig] Right hip, spot 5 of 9 (4.0 mm): too close to another joint, keep 25 mm apart
+[cj-rig] Right hip, spot 6 of 9 (3.5 mm): too close to another joint, keep 26 mm apart
+[cj-rig] Right hip, spot 7 of 9 (6.3 mm): too close to another joint, keep 25 mm apart
+[cj-rig] Right hip, spot 8 of 9 (8.0 mm): too close to another joint, keep 25 mm apart
+[cj-rig] Right hip, spot 9 of 9 (11.0 mm): too close to another joint, keep 25 mm apart
+[cj-rig] Right hip, spot 1 of 9 (6.0 mm): too close to another joint, keep 25 mm apart
+[cj-rig] Right hip, spot 2 of 9 (5.5 mm): too close to another joint, keep 25 mm apart
+[cj-rig] Right hip, spot 3 of 9 (5.0 mm): too close to another joint, keep 25 mm apart
+[cj-rig] Right hip, spot 4 of 9 (4.5 mm): too close to another joint, keep 25 mm apart
+[cj-rig] Right hip, spot 5 of 9 (4.0 mm): too close to another joint, keep 25 mm apart
+[cj-rig] Right hip, spot 6 of 9 (3.5 mm): too close to another joint, keep 26 mm apart
+[cj-rig] Right hip, spot 7 of 9 (6.3 mm): too close to another joint, keep 25 mm apart
+[cj-rig] Right hip, spot 8 of 9 (8.0 mm): too close to another joint, keep 25 mm apart
+[cj-rig] Right hip, spot 9 of 9 (11.0 mm): too close to another joint, keep 25 mm apart
+cj-maat Right hip: kogel 9.50 mm, breedte 15.92 mm, verhouding 0.60, auto goed, passing groen, wand 1.58 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.26/n6.31 30/0.85:g2.21/n4.17 30/0.94:g1.58/n5.56, geplaatst
+cj-maat Right shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+Info: 8 joints · 1 rig · 1 mirror · 6 preset.
+[cj-armen] uitslag {'FINISHED'}; ['Left knee · Hinge · 0–135° · preset', 'Left elbow · Hinge · 0–140° · from rig', 'Right knee · Hinge · 0–135° · preset', 'Right elbow · Hinge · 0–140° · mirror', 'Left hip · Ball · ±9° · preset', 'Left shoulder · Ball · ±25° · preset', 'Right hip · Ball · ±30° · preset', 'Right shoulder · Ball · ±25° · preset']; overgeslagen: 
+[cj-armen] OK   korte figuur: schouders lukken
+[cj-armen] FOUT korte figuur: heup eerlijk overgeslagen ()
+[cj-armen] OK   korte figuur: alle 9 delen gesloten
+[cj-armen] KLAAR 1 FOUT
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:31:03)
+
+Blender quit
+FOUT: figure from rig met armen
+[geheugen] 10:37:01 vrij 14464 MB, grootste blender (KB): 584216 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_delen.py -- /tmp/click_joints_betaald.zip
+[geheugen] 10:38:00 vrij 14361 MB, grootste blender (KB): 651164 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 150
+[geheugen] 10:39:00 vrij 14541 MB, grootste blender (KB): 583244 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 10:40:01 vrij 13461 MB, grootste blender (KB): 1507240 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 10:41:00 vrij 14239 MB, grootste blender (KB): 687016 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 10:42:01 vrij 12399 MB, grootste blender (KB): 2673892 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 10:43:00 vrij 14250 MB, grootste blender (KB): 796188 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+##[warning]cj-maat Right shoulder: kogel 37.50 mm, breedte 216.47 mm, verhouding 0.17, auto , passing groen, wand 2.00 mm, stand 20, nek 31.18 mm, pogingen 30/0.98:g2.00/n26.96 k25/0.98:g2.00/n29.18 k20/0.98:g2.00/n31.18, overgeslagen: the cut lost part of the model here, place it by hand
+##[warning]cj-maat Right shoulder: kogel 37.50 mm, breedte 216.45 mm, verhouding 0.17, auto , passing groen, wand 2.00 mm, stand 20, nek 31.18 mm, pogingen 30/0.98:g2.00/n26.96 k25/0.98:g2.00/n29.18 k20/0.98:g2.00/n31.18, overgeslagen: the cut lost part of the model here, place it by hand
+##[warning]cj-maat Left shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+##[warning]cj-maat Right shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+##[warning]cj-maat Left shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+##[warning]cj-maat Right shoulder: kogel 7.00 mm, breedte 11.93 mm, verhouding 0.59, auto goed, passing groen, wand 1.52 mm, stand 25, nek 4.08 mm, pogingen 30/0.98:o0.93/n4.50 30/0.85:g1.61/n2.98 25/0.98:o1.10/n5.00 25/0.85:g1.75/n3.58 25/0.94:o1.32/n4.51 25/0.90:g1.52/n4.08, geplaatst
+##[error]cj-maat Right shoulder: kogel 37.50 mm, breedte 216.47 mm, verhouding 0.17, auto , passing groen, wand 2.00 mm, stand 20, nek 31.18 mm, pogingen 30/0.98:g2.00/n26.96 k25/0.98:g2.00/n29.18 k20/0.98:g2.00/n31.18, overgeslagen: the cut lost part of the model here, place it by hand
+##[error]cj-maat Right shoulder: kogel 37.50 mm, breedte 216.45 mm, verhouding 0.17, auto , passing groen, wand 2.00 mm, stand 20, nek 31.18 mm, pogingen 30/0.98:g2.00/n26.96 k25/0.98:g2.00/n29.18 k20/0.98:g2.00/n31.18, overgeslagen: the cut lost part of the model here, place it by hand
+##[error][cj-mpfb-kleren] overgeslagen: Left hip (the cut would leave a loose piece here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Right hip (the cut would leave a loose piece here; place it by hand a few mm along the bone, or use a newer Blender such as 5.2, which cuts more reliably); Left shoulder (no room on this 72 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range); Right shoulder (no room on this 72 mm bone for a ball joint next to the elbow, place it by hand or give the elbow a smaller range)
+##[error][cj-mpfb-kleren] KLAAR 0 FOUT
+##[error][cj-armen] FOUT korte figuur: heup eerlijk overgeslagen ()
+##[error][cj-armen] KLAAR 1 FOUT
+##[error]FOUT: figure from rig met armen
+##[error]::warning title=Maat schouder::cj-maat Right shoulder: kogel 37.50 mm, breedte 216.47 mm, verhouding 0.17, auto , passing groen, wand 2.00 mm, stand 20, nek 31.18 mm, pogingen 30/0.98:g2.00/n26.96 k25/0.98:g2.00/n29.18 k20/0.98:g2.00/n31.18, overgeslagen: the cut lost part of the model here, place it by hand
+##[error]::warning title=Maat schouder::cj-maat Right shoulder: kogel 37.50 mm, breedte 216.45 mm, verhouding 0.17, auto , passing groen, wand 2.00 mm, stand 20, nek 31.18 mm, pogingen 30/0.98:g2.00/n26.96 k25/0.98:g2.00/n29.18 k20/0.98:g2.00/n31.18, overgeslagen: the cut lost part of the model here, place it by hand
+##[error]Process completed with exit code 1.
+
+===== e2e (5.2.3) / Benen aan elkaar (Pro 1.2.31, broek, rok of voetstuk) (laatste 200 van 1402 regels) =====
+[cj-rig] Right hip, spot 7 of 11 (10.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 8 of 11 (10.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 9 of 11 (13.8 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 1 of 11 (13.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 2 of 11 (13.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 3 of 11 (12.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 4 of 11 (12.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 5 of 11 (11.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 6 of 11 (11.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 7 of 11 (10.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 8 of 11 (10.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 9 of 11 (13.8 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 1 of 11 (13.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 2 of 11 (13.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 3 of 11 (12.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 4 of 11 (12.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 5 of 11 (11.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 6 of 11 (11.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 7 of 11 (10.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 8 of 11 (10.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 9 of 11 (13.8 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: smaller ball 9.0 mm
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: smaller ball 8.5 mm
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: smaller ball 8.0 mm
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: smaller ball 7.5 mm
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: smaller ball 7.0 mm
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: smaller ball 6.5 mm
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: again with knees up to 135
+[cj-rig] Left hip, spot 1 of 11 (13.5 mm): too close to another joint, keep 29 mm apart
+[cj-rig] Left hip, spot 2 of 11 (13.0 mm): too close to another joint, keep 29 mm apart
+[cj-rig] Left hip, spot 3 of 11 (12.5 mm): too close to another joint, keep 29 mm apart
+[cj-rig] Left hip, spot 4 of 11 (12.0 mm): too close to another joint, keep 29 mm apart
+cj-maat Left hip: kogel 9.00 mm, breedte 14.96 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 25, nek 6.56 mm, pogingen 30/0.98:g2.00/n5.95 k25/0.98:g2.00/n6.56, geplaatst
+[cj-rig] Left shoulder, spot 1 of 8 (9.0 mm): too close to another joint, keep 31 mm apart
+[cj-rig] Left shoulder, spot 2 of 8 (8.5 mm): too close to another joint, keep 31 mm apart
+[cj-rig] Left shoulder, spot 3 of 8 (8.0 mm): too close to another joint, keep 31 mm apart
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+[cj-rig] Right hip, spot 1 of 11 (13.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 2 of 11 (13.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 3 of 11 (12.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 4 of 11 (12.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 5 of 11 (11.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 6 of 11 (11.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 7 of 11 (10.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 8 of 11 (10.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 9 of 11 (13.8 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 1 of 11 (13.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 2 of 11 (13.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 3 of 11 (12.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 4 of 11 (12.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 5 of 11 (11.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 6 of 11 (11.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 7 of 11 (10.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 8 of 11 (10.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 9 of 11 (13.8 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 1 of 11 (13.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 2 of 11 (13.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 3 of 11 (12.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 4 of 11 (12.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 5 of 11 (11.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 6 of 11 (11.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 7 of 11 (10.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 8 of 11 (10.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 9 of 11 (13.8 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: smaller ball 9.0 mm
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: smaller ball 8.5 mm
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: smaller ball 8.0 mm
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: smaller ball 7.5 mm
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: smaller ball 7.0 mm
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: smaller ball 6.5 mm
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right shoulder, spot 1 of 8 (9.0 mm): too close to another joint, keep 31 mm apart
+[cj-rig] Right shoulder, spot 2 of 8 (8.5 mm): too close to another joint, keep 31 mm apart
+[cj-rig] Right shoulder, spot 3 of 8 (8.0 mm): too close to another joint, keep 31 mm apart
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+Warning: 7 joints (one mesh from lijf + 1 part). Skipped: Right hip (no room on this 46 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)
+[meer] ['Left elbow', 'Left hip', 'Left knee', 'Left shoulder', 'Right elbow', 'Right knee', 'Right shoulder'] | overgeslagen: Right hip (no room on this 46 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range) | ['7 joints (one mesh from lijf + 1 part)']
+[meer] OK   heup lukt ook niet naast 90: knieën [135.0, 135.0], ['Left elbow', 'Left hip', 'Left knee', 'Left shoulder', 'Right elbow', 'Right knee', 'Right shoulder']
+[meer] OK   kort dijbot L: de controle kijkt op 75% van heup naar knie (verwacht 75%)
+[meer] OK   kort dijbot R: de controle kijkt op 75% van heup naar knie (verwacht 75%)
+cj-maat Left hip: kogel 6.50 mm, breedte 26.47 mm, verhouding 0.25, auto goed, passing groen, wand 1.98 mm, stand 20, nek 5.04 mm, pogingen 30/0.98:g1.98/n4.14 k25/0.98:g1.98/n4.61 k20/0.98:g1.98/n5.04, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left hip: kogel 6.50 mm, breedte 26.18 mm, verhouding 0.25, auto goed, passing groen, wand 1.68 mm, stand 20, nek 5.04 mm, pogingen 30/0.98:g1.68/n4.14 k25/0.98:g1.68/n4.61 k20/0.98:g1.68/n5.04, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left hip: kogel 9.00 mm, breedte 15.40 mm, verhouding 0.58, auto goed, passing groen, wand 2.00 mm, stand 25, nek 6.56 mm, pogingen 30/0.98:g2.00/n5.95 k25/0.98:g2.00/n6.56, geplaatst
+[cj-rig] Left shoulder, spot 1 of 8 (9.0 mm): too close to another joint, keep 31 mm apart
+[cj-rig] Left shoulder, spot 2 of 8 (8.5 mm): too close to another joint, keep 31 mm apart
+[cj-rig] Left shoulder, spot 3 of 8 (8.0 mm): too close to another joint, keep 31 mm apart
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+cj-maat Right hip: kogel 6.50 mm, breedte 26.47 mm, verhouding 0.25, auto goed, passing groen, wand 1.98 mm, stand 20, nek 5.04 mm, pogingen 30/0.98:g1.98/n4.14 k25/0.98:g1.98/n4.61 k20/0.98:g1.98/n5.04, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right hip: kogel 6.50 mm, breedte 26.18 mm, verhouding 0.25, auto goed, passing groen, wand 1.68 mm, stand 20, nek 5.04 mm, pogingen 30/0.98:g1.68/n4.14 k25/0.98:g1.68/n4.61 k20/0.98:g1.68/n5.04, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right hip: kogel 9.00 mm, breedte 15.40 mm, verhouding 0.58, auto goed, passing groen, wand 2.00 mm, stand 25, nek 6.56 mm, pogingen 30/0.98:g2.00/n5.95 k25/0.98:g2.00/n6.56, geplaatst
+[cj-rig] Right shoulder, spot 1 of 8 (9.0 mm): too close to another joint, keep 31 mm apart
+[cj-rig] Right shoulder, spot 2 of 8 (8.5 mm): too close to another joint, keep 31 mm apart
+[cj-rig] Right shoulder, spot 3 of 8 (8.0 mm): too close to another joint, keep 31 mm apart
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+Info: 8 joints (one mesh from lijf + 1 part).
+[meer] ['Left elbow', 'Left hip', 'Left knee', 'Left shoulder', 'Right elbow', 'Right hip', 'Right knee', 'Right shoulder'] | overgeslagen:  | ['8 joints (one mesh from lijf + 1 part)']
+[meer] OK   kort dijbot: beide heupen (['Left elbow', 'Left hip', 'Left knee', 'Left shoulder', 'Right elbow', 'Right hip', 'Right knee', 'Right shoulder'])
+Warning: No mesh data to join
+[meer] OK   scharnier naast een nieuwe kogel, alles blijft: True (verwacht True)
+Warning: No mesh data to join
+[cj-rig] ball next to heel_B: bends to None instead of 71.25, undone
+[meer] OK   scharnier naast een nieuwe kogel, eindstop weg: False (verwacht False)
+[cj-rig] ball next to heel_B: bends to 26.25 instead of 71.25, undone
+[meer] OK   scharnier naast een nieuwe kogel, kogel in de weg: False (verwacht False)
+[meer] KLAAR 2 FOUT
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+FOUT: toetsen_meer_figuren
+##[error][staaf] KLAAR 0 FOUT van 42
+##[error][meer] FOUT korte bovenarm: de elleboog stopt bij 90, en dat staat erbij (Left elbow · Hinge · 0–135° · preset)
+##[error]Traceback (most recent call last):
+##[error]Error: Python: Traceback (most recent call last):
+##[error]Traceback (most recent call last):
+##[error]Error: Python: Traceback (most recent call last):
+##[error][meer] FOUT dijen tegen elkaar en krappe ellebogen: ook een heup (['Left elbow', 'Left knee', 'Left shoulder', 'Right elbow', 'Right knee', 'Right shoulder'])
+##[error][meer] KLAAR 2 FOUT
+##[error]FOUT: toetsen_meer_figuren
+##[error]Process completed with exit code 1.
+
+===== e2e (5.3.0) / Benen aan elkaar (Pro 1.2.31, broek, rok of voetstuk) (laatste 200 van 1402 regels) =====
+[cj-rig] Right hip, spot 7 of 11 (10.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 8 of 11 (10.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 9 of 11 (13.8 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 1 of 11 (13.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 2 of 11 (13.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 3 of 11 (12.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 4 of 11 (12.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 5 of 11 (11.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 6 of 11 (11.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 7 of 11 (10.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 8 of 11 (10.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 9 of 11 (13.8 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 1 of 11 (13.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 2 of 11 (13.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 3 of 11 (12.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 4 of 11 (12.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 5 of 11 (11.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 6 of 11 (11.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 7 of 11 (10.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 8 of 11 (10.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 9 of 11 (13.8 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: smaller ball 9.0 mm
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: smaller ball 8.5 mm
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: smaller ball 8.0 mm
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: smaller ball 7.5 mm
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: smaller ball 7.0 mm
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: smaller ball 6.5 mm
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: again with knees up to 135
+[cj-rig] Left hip, spot 1 of 11 (13.5 mm): too close to another joint, keep 29 mm apart
+[cj-rig] Left hip, spot 2 of 11 (13.0 mm): too close to another joint, keep 29 mm apart
+[cj-rig] Left hip, spot 3 of 11 (12.5 mm): too close to another joint, keep 29 mm apart
+[cj-rig] Left hip, spot 4 of 11 (12.0 mm): too close to another joint, keep 29 mm apart
+cj-maat Left hip: kogel 9.00 mm, breedte 14.96 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 25, nek 6.56 mm, pogingen 30/0.98:g2.00/n5.95 k25/0.98:g2.00/n6.56, geplaatst
+[cj-rig] Left shoulder, spot 1 of 8 (9.0 mm): too close to another joint, keep 31 mm apart
+[cj-rig] Left shoulder, spot 2 of 8 (8.5 mm): too close to another joint, keep 31 mm apart
+[cj-rig] Left shoulder, spot 3 of 8 (8.0 mm): too close to another joint, keep 31 mm apart
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+[cj-rig] Right hip, spot 1 of 11 (13.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 2 of 11 (13.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 3 of 11 (12.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 4 of 11 (12.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 5 of 11 (11.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 6 of 11 (11.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 7 of 11 (10.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 8 of 11 (10.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 9 of 11 (13.8 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 1 of 11 (13.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 2 of 11 (13.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 3 of 11 (12.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 4 of 11 (12.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 5 of 11 (11.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 6 of 11 (11.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 7 of 11 (10.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 8 of 11 (10.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 9 of 11 (13.8 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 1 of 11 (13.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 2 of 11 (13.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 3 of 11 (12.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 4 of 11 (12.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 5 of 11 (11.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 6 of 11 (11.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 7 of 11 (10.5 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 8 of 11 (10.0 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 9 of 11 (13.8 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: smaller ball 9.0 mm
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: smaller ball 8.5 mm
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: smaller ball 8.0 mm
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: smaller ball 7.5 mm
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: smaller ball 7.0 mm
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip: smaller ball 6.5 mm
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 10 of 11 (14.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right hip, spot 11 of 11 (17.9 mm): too close to another joint, keep 47 mm apart
+[cj-rig] Right shoulder, spot 1 of 8 (9.0 mm): too close to another joint, keep 31 mm apart
+[cj-rig] Right shoulder, spot 2 of 8 (8.5 mm): too close to another joint, keep 31 mm apart
+[cj-rig] Right shoulder, spot 3 of 8 (8.0 mm): too close to another joint, keep 31 mm apart
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+Warning: 7 joints (one mesh from lijf + 1 part). Skipped: Right hip (no room on this 46 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range)
+[meer] ['Left elbow', 'Left hip', 'Left knee', 'Left shoulder', 'Right elbow', 'Right knee', 'Right shoulder'] | overgeslagen: Right hip (no room on this 46 mm bone for a ball joint next to the knee, place it by hand or give the knee a smaller range) | ['7 joints (one mesh from lijf + 1 part)']
+[meer] OK   heup lukt ook niet naast 90: knieën [135.0, 135.0], ['Left elbow', 'Left hip', 'Left knee', 'Left shoulder', 'Right elbow', 'Right knee', 'Right shoulder']
+[meer] OK   kort dijbot L: de controle kijkt op 75% van heup naar knie (verwacht 75%)
+[meer] OK   kort dijbot R: de controle kijkt op 75% van heup naar knie (verwacht 75%)
+cj-maat Left hip: kogel 6.50 mm, breedte 26.47 mm, verhouding 0.25, auto goed, passing groen, wand 1.98 mm, stand 20, nek 5.04 mm, pogingen 30/0.98:g1.98/n4.14 k25/0.98:g1.98/n4.61 k20/0.98:g1.98/n5.04, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left hip: kogel 6.50 mm, breedte 26.18 mm, verhouding 0.25, auto goed, passing groen, wand 1.68 mm, stand 20, nek 5.04 mm, pogingen 30/0.98:g1.68/n4.14 k25/0.98:g1.68/n4.61 k20/0.98:g1.68/n5.04, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Left hip: kogel 9.00 mm, breedte 15.40 mm, verhouding 0.58, auto goed, passing groen, wand 2.00 mm, stand 25, nek 6.56 mm, pogingen 30/0.98:g2.00/n5.95 k25/0.98:g2.00/n6.56, geplaatst
+[cj-rig] Left shoulder, spot 1 of 8 (9.0 mm): too close to another joint, keep 31 mm apart
+[cj-rig] Left shoulder, spot 2 of 8 (8.5 mm): too close to another joint, keep 31 mm apart
+[cj-rig] Left shoulder, spot 3 of 8 (8.0 mm): too close to another joint, keep 31 mm apart
+cj-maat Left shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+cj-maat Right hip: kogel 6.50 mm, breedte 26.47 mm, verhouding 0.25, auto goed, passing groen, wand 1.98 mm, stand 20, nek 5.04 mm, pogingen 30/0.98:g1.98/n4.14 k25/0.98:g1.98/n4.61 k20/0.98:g1.98/n5.04, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right hip: kogel 6.50 mm, breedte 26.18 mm, verhouding 0.25, auto goed, passing groen, wand 1.68 mm, stand 20, nek 5.04 mm, pogingen 30/0.98:g1.68/n4.14 k25/0.98:g1.68/n4.61 k20/0.98:g1.68/n5.04, overgeslagen: the cut lost part of the model here, place it by hand
+cj-maat Right hip: kogel 9.00 mm, breedte 15.40 mm, verhouding 0.58, auto goed, passing groen, wand 2.00 mm, stand 25, nek 6.56 mm, pogingen 30/0.98:g2.00/n5.95 k25/0.98:g2.00/n6.56, geplaatst
+[cj-rig] Right shoulder, spot 1 of 8 (9.0 mm): too close to another joint, keep 31 mm apart
+[cj-rig] Right shoulder, spot 2 of 8 (8.5 mm): too close to another joint, keep 31 mm apart
+[cj-rig] Right shoulder, spot 3 of 8 (8.0 mm): too close to another joint, keep 31 mm apart
+cj-maat Right shoulder: kogel 9.50 mm, breedte 15.82 mm, verhouding 0.60, auto goed, passing groen, wand 1.53 mm, stand 30, nek 5.56 mm, pogingen 30/0.98:o1.22/n6.31 30/0.85:g2.16/n4.17 30/0.94:g1.53/n5.56, geplaatst
+Info: 8 joints (one mesh from lijf + 1 part).
+[meer] ['Left elbow', 'Left hip', 'Left knee', 'Left shoulder', 'Right elbow', 'Right hip', 'Right knee', 'Right shoulder'] | overgeslagen:  | ['8 joints (one mesh from lijf + 1 part)']
+[meer] OK   kort dijbot: beide heupen (['Left elbow', 'Left hip', 'Left knee', 'Left shoulder', 'Right elbow', 'Right hip', 'Right knee', 'Right shoulder'])
+Warning: No mesh data to join
+[meer] OK   scharnier naast een nieuwe kogel, alles blijft: True (verwacht True)
+Warning: No mesh data to join
+[cj-rig] ball next to heel_B: bends to None instead of 71.25, undone
+[meer] OK   scharnier naast een nieuwe kogel, eindstop weg: False (verwacht False)
+[cj-rig] ball next to heel_B: bends to 26.25 instead of 71.25, undone
+[meer] OK   scharnier naast een nieuwe kogel, kogel in de weg: False (verwacht False)
+[meer] KLAAR 2 FOUT
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+FOUT: toetsen_meer_figuren
+##[error][staaf] KLAAR 0 FOUT van 42
+##[error][meer] FOUT korte bovenarm: de elleboog stopt bij 90, en dat staat erbij (Left elbow · Hinge · 0–135° · preset)
+##[error]Traceback (most recent call last):
+##[error]Error: Python: Traceback (most recent call last):
+##[error]Traceback (most recent call last):
+##[error]Error: Python: Traceback (most recent call last):
+##[error][meer] FOUT dijen tegen elkaar en krappe ellebogen: ook een heup (['Left elbow', 'Left knee', 'Left shoulder', 'Right elbow', 'Right knee', 'Right shoulder'])
+##[error][meer] KLAAR 2 FOUT
+##[error]FOUT: toetsen_meer_figuren
+##[error]Process completed with exit code 1.
