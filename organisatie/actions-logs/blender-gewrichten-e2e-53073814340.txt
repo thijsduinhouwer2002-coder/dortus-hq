@@ -1,0 +1,209 @@
+# gemaakt: 2027-01-01T04:41:38Z
+# workflow: Blender gewrichten e2e (Click Joints, echte Blender) (.github/workflows/blender-gewrichten-e2e.yml)
+# run: 53073814340 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/53073814340
+# commit: db4b1704 tak claude/project-thread-cldrv6-1236 gestart door workflow_dispatch
+# mislukte stappen: e2e (5.3.0): Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+===== e2e (5.3.0) / Figuurpresets (Pro 1.1 stap 1, zes gewrichten zonder rig en de lijst per figuur) (laatste 200 van 1956 regels) =====
+[cj-rig] Right hip, spot 5 of 8 (8.5 mm): too close to another joint, keep 37 mm apart
+[cj-rig] Right hip, spot 6 of 8 (10.5 mm): too close to another joint, keep 37 mm apart
+[cj-rig] Right hip, spot 7 of 8 (12.5 mm): too close to another joint, keep 37 mm apart
+[cj-rig] Right hip, spot 8 of 8 (15.5 mm): too close to another joint, keep 37 mm apart
+[cj-rig] Right hip: smaller ball 11.7 mm
+[cj-rig] Right hip, spot 5 of 8 (8.5 mm): too close to another joint, keep 37 mm apart
+[cj-rig] Right hip, spot 6 of 8 (10.5 mm): too close to another joint, keep 37 mm apart
+[cj-rig] Right hip, spot 7 of 8 (12.5 mm): too close to another joint, keep 37 mm apart
+[cj-rig] Right hip, spot 8 of 8 (15.5 mm): too close to another joint, keep 37 mm apart
+[cj-rig] Right hip, spot 5 of 8 (8.5 mm): too close to another joint, keep 37 mm apart
+[cj-rig] Right hip, spot 6 of 8 (10.5 mm): too close to another joint, keep 37 mm apart
+[cj-rig] Right hip, spot 7 of 8 (12.5 mm): too close to another joint, keep 37 mm apart
+[cj-rig] Right hip, spot 8 of 8 (15.5 mm): too close to another joint, keep 37 mm apart
+[cj-rig] Right hip: smaller ball 11.1 mm
+[cj-rig] Right hip, spot 5 of 8 (8.5 mm): too close to another joint, keep 35 mm apart
+[cj-rig] Right hip, spot 6 of 8 (10.5 mm): too close to another joint, keep 37 mm apart
+[cj-rig] Right hip, spot 7 of 8 (12.5 mm): too close to another joint, keep 37 mm apart
+[cj-rig] Right hip, spot 8 of 8 (15.5 mm): too close to another joint, keep 37 mm apart
+[cj-rig] Right hip, spot 5 of 8 (8.5 mm): too close to another joint, keep 35 mm apart
+[cj-rig] Right hip, spot 6 of 8 (10.5 mm): too close to another joint, keep 37 mm apart
+[cj-rig] Right hip, spot 7 of 8 (12.5 mm): too close to another joint, keep 37 mm apart
+[cj-rig] Right hip, spot 8 of 8 (15.5 mm): too close to another joint, keep 37 mm apart
+[cj-rig] Right hip: smaller ball 10.5 mm
+[cj-rig] Right hip, spot 5 of 8 (8.5 mm): too close to another joint, keep 35 mm apart
+[cj-rig] Right hip, spot 6 of 8 (10.5 mm): too close to another joint, keep 37 mm apart
+[cj-rig] Right hip, spot 7 of 8 (12.5 mm): too close to another joint, keep 37 mm apart
+[cj-rig] Right hip, spot 8 of 8 (15.5 mm): too close to another joint, keep 37 mm apart
+[cj-rig] Right hip, spot 5 of 8 (8.5 mm): too close to another joint, keep 35 mm apart
+[cj-rig] Right hip, spot 6 of 8 (10.5 mm): too close to another joint, keep 37 mm apart
+[cj-rig] Right hip, spot 7 of 8 (12.5 mm): too close to another joint, keep 37 mm apart
+[cj-rig] Right hip, spot 8 of 8 (15.5 mm): too close to another joint, keep 37 mm apart
+[cj-rig] Right hip: again with knees up to 90
+cj-maat Neck: kogel 8.50 mm, breedte 16.15 mm, verhouding 0.53, auto goed, passing groen, wand 1.51 mm, stand 25, nek 5.56 mm, pogingen 30/0.98:o1.13/n5.59 30/0.85:g1.51/n3.69 30/0.94:o1.50/n4.93 30/0.90:g1.51/n4.35 k30/0.98:o1.13/n5.59 k30/0.94:o1.50/n4.93 k25/0.98:o1.24/n6.17 k25/0.94:g1.51/n5.56, geplaatst
+[cj-rig] Left shoulder, spot 1 of 5 (3.0 mm): too close to another joint, keep 38 mm apart
+[cj-rig] Left shoulder, spot 2 of 5 (3.3 mm): too close to another joint, keep 37 mm apart
+[cj-rig] Left shoulder, spot 3 of 5 (4.0 mm): too close to another joint, keep 37 mm apart
+cj-maat Left shoulder: kogel 9.00 mm, breedte 20.28 mm, verhouding 0.44, auto goed, passing groen, wand 2.00 mm, stand 20, nek 7.12 mm, pogingen 30/0.98:g2.00/n5.95 k25/0.98:g2.00/n6.56 k20/0.98:g2.00/n7.12, geplaatst
+cj-maat Right shoulder: kogel 10.00 mm, breedte 21.05 mm, verhouding 0.47, auto goed, passing groen, wand 1.78 mm, stand 20, nek 7.96 mm, pogingen 30/0.98:g1.78/n6.68 k25/0.98:g1.78/n7.35 k20/0.98:g1.78/n7.96, geplaatst
+[cj-rig] Left hip, spot 1 of 8 (0.0 mm): None
+[cj-rig] Left hip, spot 3 of 8 (0.0 mm): None
+[cj-rig] Left hip, spot 4 of 8 (0.3 mm): None
+cj-maat Left hip: kogel 14.50 mm, breedte 23.89 mm, verhouding 0.61, auto goed, passing groen, wand 2.00 mm, stand 20, nek 11.74 mm, pogingen 30/0.98:g2.00/n9.97 k25/0.98:g2.00/n10.90 k20/0.98:g2.00/n11.74, geplaatst
+[cj-rig] Right hip, spot 1 of 8 (0.0 mm): too close to another joint, keep 50 mm apart
+[cj-rig] Right hip, spot 2 of 8 (0.3 mm): too close to another joint, keep 51 mm apart
+[cj-rig] Right hip, spot 3 of 8 (0.0 mm): too close to another joint, keep 50 mm apart
+[cj-rig] Right hip, spot 4 of 8 (0.3 mm): too close to another joint, keep 51 mm apart
+[cj-rig] Right hip, spot 5 of 8 (9.5 mm): too close to another joint, keep 35 mm apart
+[cj-rig] Right hip, spot 6 of 8 (11.5 mm): too close to another joint, keep 35 mm apart
+[cj-rig] Right hip, spot 7 of 8 (13.5 mm): too close to another joint, keep 36 mm apart
+[cj-rig] Right hip, spot 8 of 8 (16.5 mm): too close to another joint, keep 36 mm apart
+[cj-rig] Right hip, spot 1 of 8 (0.0 mm): None
+[cj-rig] Right hip, spot 3 of 8 (0.0 mm): None
+[cj-rig] Right hip, spot 4 of 8 (0.3 mm): None
+cj-maat Right hip: kogel 14.50 mm, breedte 23.89 mm, verhouding 0.61, auto goed, passing groen, wand 2.00 mm, stand 20, nek 11.74 mm, pogingen 30/0.98:g2.00/n9.97 k25/0.98:g2.00/n10.90 k20/0.98:g2.00/n11.74, overgeslagen: the cut would take both legs (they touch here), place it by hand
+cj-maat Right hip: kogel 14.50 mm, breedte 23.83 mm, verhouding 0.61, auto goed, passing groen, wand 2.00 mm, stand 20, nek 11.74 mm, pogingen 30/0.98:g2.00/n9.97 k25/0.98:g2.00/n10.90 k20/0.98:g2.00/n11.74, overgeslagen: the cut would take both legs (they touch here), place it by hand
+cj-maat Right hip: kogel 14.50 mm, breedte 23.82 mm, verhouding 0.61, auto goed, passing groen, wand 2.00 mm, stand 20, nek 11.74 mm, pogingen 30/0.98:g2.00/n9.97 k25/0.98:g2.00/n10.90 k20/0.98:g2.00/n11.74, overgeslagen: the cut would take both legs (they touch here), place it by hand
+cj-maat Right hip: kogel 14.00 mm, breedte 23.45 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 20, nek 11.32 mm, pogingen 30/0.98:g2.00/n9.60 k25/0.98:g2.00/n10.50 k20/0.98:g2.00/n11.32, overgeslagen: the cut would take both legs (they touch here), place it by hand
+[cj-rig] Right hip: smaller ball 13.4 mm
+[cj-rig] Right hip, spot 5 of 8 (9.5 mm): too close to another joint, keep 38 mm apart
+[cj-rig] Right hip, spot 6 of 8 (11.5 mm): too close to another joint, keep 35 mm apart
+[cj-rig] Right hip, spot 7 of 8 (13.5 mm): too close to another joint, keep 35 mm apart
+[cj-rig] Right hip, spot 8 of 8 (16.5 mm): too close to another joint, keep 36 mm apart
+cj-maat Right hip: kogel 13.42 mm, breedte 23.89 mm, verhouding 0.56, auto , passing groen, wand 2.00 mm, stand 20, nek 10.83 mm, pogingen 30/0.98:g2.00/n9.17 k25/0.98:g2.00/n10.04 k20/0.98:g2.00/n10.83, geplaatst
+[cj-rig] Left elbow: touches left upper arm at 113 in this pose
+[cj-rig] Right elbow: touches right upper arm at 113 in this pose
+Info: 9 joints. Knees bend up to 90°, so the hips fit next to them. In this pose these touch another part before their end stop: Left elbow at 113°, Right elbow at 113°. 24 loose bits thinner than the voxel left out (thin hair strands; to keep them, use a smaller Voxel when you click Make watertight). Thin clothing kept: 47 thin pieces (skirt, cape or frill) got 0.76 mm thickness and stay in the figure.
+[cj-vroid-haar] figuur: {'FINISHED'}, 9 gewrichten, 10 delen, overgeslagen None
+[cj-vroid-haar]   Left elbow · Hinge · 0–135° · preset
+[cj-vroid-haar]   Right elbow · Hinge · 0–135° · preset
+[cj-vroid-haar]   Left knee · Hinge · 0–90° · preset
+[cj-vroid-haar]   Right knee · Hinge · 0–90° · preset
+[cj-vroid-haar]   Neck · Ball · ±22° · preset
+[cj-vroid-haar]   Left shoulder · Ball · ±20° · preset
+[cj-vroid-haar]   Right shoulder · Ball · ±20° · preset
+[cj-vroid-haar]   Left hip · Ball · ±10° · preset
+[cj-vroid-haar]   Right hip · Ball · ±16° · preset
+[cj-vroid-haar] FOUT Left hip als scharnier met gemeten bereik (Left hip · Ball · ±10° · preset)
+[cj-vroid-haar] FOUT Left hip buigt minstens 50 graden (Left hip · Ball · ±10° · preset)
+[cj-vroid-haar] FOUT Right hip als scharnier met gemeten bereik (Right hip · Ball · ±16° · preset)
+[cj-vroid-haar] FOUT Right hip buigt minstens 50 graden (Right hip · Ball · ±16° · preset)
+[cj-vroid-haar] OK   Left elbow blijft
+[cj-vroid-haar] OK   Right elbow blijft
+[cj-vroid-haar] OK   Left knee blijft
+[cj-vroid-haar] OK   Right knee blijft
+[cj-vroid-haar] OK   Neck blijft
+[cj-vroid-haar] OK   Left shoulder blijft
+[cj-vroid-haar] OK   Right shoulder blijft
+[cj-vroid-haar] OK   niets overgeslagen (None)
+[cj-vroid-haar] OK   geen snede veranderde de figuur ver van het gewricht (cj_verlies: [])
+[cj-vroid-haar] OK   snippertekst (24 snippers)
+[cj-vroid-haar] OK   rok gehouden en gemeld (47 vellen: Thin clothing kept: 47 thin pieces (skirt, cape or frill) got 0.76 mm )
+[cj-vroid-haar] OK   snippertekst noemt geen rok als de rok bleef (24 loose bits thinner than the voxel left out (thin hair strands; to keep them, )
+[cj-vroid-haar] OK   10 delen, open []
+[cj-vroid-haar] KLAAR 4 FOUT
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
+	Command being timed: "/tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm"
+	User time (seconds): 937.34
+	System time (seconds): 111.43
+	Percent of CPU this job got: 188%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:17.27
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3231364
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 37278925
+	Voluntary context switches: 51036
+	Involuntary context switches: 545641
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 4216
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:17.27
+	Maximum resident set size (kbytes): 3231364
+FOUT: VRoid AvatarSample_D met haar (#900)
+[geheugen] 02:47:00 vrij 14588 MB, grootste blender (KB): 528788 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_mpfb.py -- /tmp/click_joints_betaald.zip
+[geheugen] 02:48:01 vrij 14305 MB, grootste blender (KB): 735904 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 150
+[geheugen] 02:49:00 vrij 14126 MB, grootste blender (KB): 841936 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 150
+[geheugen] 02:50:01 vrij 13686 MB, grootste blender (KB): 1420564 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 02:51:00 vrij 13034 MB, grootste blender (KB): 1744568 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 02:52:01 vrij 12934 MB, grootste blender (KB): 2092940 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 02:53:01 vrij 12432 MB, grootste blender (KB): 2677564 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 02:54:00 vrij 13310 MB, grootste blender (KB): 1767576 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_mpfb_kleren.py -- /tmp/click_joints_betaald.zip /tmp/mpfb-2.0.18.zip 1700
+[geheugen] 02:55:01 vrij 14294 MB, grootste blender (KB): 761476 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_armen.py -- /tmp/click_joints_betaald.zip
+[geheugen] 02:56:00 vrij 14017 MB, grootste blender (KB): 1104604 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_armen.py -- /tmp/click_joints_betaald.zip
+[geheugen] 02:57:00 vrij 14120 MB, grootste blender (KB): 852724 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_rig_omhoog.py -- /tmp/click_joints_betaald.zip
+[geheugen] 02:58:01 vrij 14954 MB, grootste blender (KB): 
+[geheugen] 02:59:00 vrij 13562 MB, grootste blender (KB): 1445384 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:00:01 vrij 13134 MB, grootste blender (KB): 1577024 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:01:01 vrij 12583 MB, grootste blender (KB): 2498660 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:02:00 vrij 12750 MB, grootste blender (KB): 2237244 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:03:01 vrij 12991 MB, grootste blender (KB): 1759836 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:04:00 vrij 13302 MB, grootste blender (KB): 1720440 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:05:00 vrij 12808 MB, grootste blender (KB): 2164572 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:06:01 vrij 12772 MB, grootste blender (KB): 2207656 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:07:00 vrij 13215 MB, grootste blender (KB): 1932732 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:08:01 vrij 12814 MB, grootste blender (KB): 2198492 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:09:00 vrij 13170 MB, grootste blender (KB): 1767172 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:10:01 vrij 12817 MB, grootste blender (KB): 2245524 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:11:00 vrij 12548 MB, grootste blender (KB): 2490840 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_heup.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:12:00 vrij 14246 MB, grootste blender (KB): 898452 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:13:01 vrij 13125 MB, grootste blender (KB): 1623304 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:14:00 vrij 12930 MB, grootste blender (KB): 1595520 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:15:01 vrij 12560 MB, grootste blender (KB): 2410052 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:16:01 vrij 12959 MB, grootste blender (KB): 2143772 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:17:00 vrij 12795 MB, grootste blender (KB): 1966236 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:18:01 vrij 13110 MB, grootste blender (KB): 1759704 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:19:00 vrij 13008 MB, grootste blender (KB): 1991104 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:20:01 vrij 12791 MB, grootste blender (KB): 2133984 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:21:01 vrij 13410 MB, grootste blender (KB): 1569064 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:22:00 vrij 12907 MB, grootste blender (KB): 2235448 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:23:01 vrij 12559 MB, grootste blender (KB): 2248864 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:24:00 vrij 13331 MB, grootste blender (KB): 1527536 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:25:00 vrij 13032 MB, grootste blender (KB): 2088972 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:26:01 vrij 13081 MB, grootste blender (KB): 2049224 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:27:00 vrij 13430 MB, grootste blender (KB): 1684804 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:28:01 vrij 12857 MB, grootste blender (KB): 2067064 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:29:00 vrij 12871 MB, grootste blender (KB): 2117136 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:30:00 vrij 13623 MB, grootste blender (KB): 1456156 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:31:01 vrij 12717 MB, grootste blender (KB): 1855596 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:32:00 vrij 13235 MB, grootste blender (KB): 1792368 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:33:01 vrij 12875 MB, grootste blender (KB): 2175572 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:34:00 vrij 12418 MB, grootste blender (KB): 2688496 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:35:01 vrij 12536 MB, grootste blender (KB): 2333452 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:36:01 vrij 12163 MB, grootste blender (KB): 2862988 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:37:00 vrij 12408 MB, grootste blender (KB): 2559296 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:38:01 vrij 12588 MB, grootste blender (KB): 2479916 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_reis_vroid.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:39:00 vrij 13431 MB, grootste blender (KB): 1353564 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:40:01 vrij 12760 MB, grootste blender (KB): 2090488 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:41:00 vrij 13061 MB, grootste blender (KB): 1718512 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:42:01 vrij 12837 MB, grootste blender (KB): 2081636 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:43:01 vrij 12307 MB, grootste blender (KB): 2541728 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:44:00 vrij 13300 MB, grootste blender (KB): 1566304 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:45:01 vrij 13160 MB, grootste blender (KB): 1994760 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:46:00 vrij 12573 MB, grootste blender (KB): 2114768 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+[geheugen] 03:47:01 vrij 12510 MB, grootste blender (KB): 2421712 /tmp/blender/blender -b --factory-startup --python e2e/toetsen_vroid_haar.py -- /tmp/click_joints_betaald.zip /tmp/avatar_d/AvatarSample_D.vrm
+##[warning]cj-maat Left shoulder: kogel 9.00 mm, breedte 20.28 mm, verhouding 0.44, auto goed, passing groen, wand 2.00 mm, stand 20, nek 7.12 mm, pogingen 30/0.98:g2.00/n5.95 k25/0.98:g2.00/n6.56 k20/0.98:g2.00/n7.12, geplaatst
+##[warning]cj-maat Right shoulder: kogel 9.00 mm, breedte 20.49 mm, verhouding 0.44, auto goed, passing groen, wand 2.00 mm, stand 20, nek 7.12 mm, pogingen 30/0.98:g2.00/n5.95 k25/0.98:g2.00/n6.56 k20/0.98:g2.00/n7.12, geplaatst
+##[warning]cj-maat Left shoulder: kogel 9.00 mm, breedte 20.28 mm, verhouding 0.44, auto goed, passing groen, wand 2.00 mm, stand 20, nek 7.12 mm, pogingen 30/0.98:g2.00/n5.95 k25/0.98:g2.00/n6.56 k20/0.98:g2.00/n7.12, geplaatst
+##[warning]cj-maat Right shoulder: kogel 10.00 mm, breedte 21.05 mm, verhouding 0.47, auto goed, passing groen, wand 1.78 mm, stand 20, nek 7.96 mm, pogingen 30/0.98:g1.78/n6.68 k25/0.98:g1.78/n7.35 k20/0.98:g1.78/n7.96, geplaatst
+##[warning]cj-maat Left shoulder: kogel 9.00 mm, breedte 20.28 mm, verhouding 0.44, auto goed, passing groen, wand 2.00 mm, stand 20, nek 7.12 mm, pogingen 30/0.98:g2.00/n5.95 k25/0.98:g2.00/n6.56 k20/0.98:g2.00/n7.12, geplaatst
+##[warning]cj-maat Right shoulder: kogel 10.00 mm, breedte 21.05 mm, verhouding 0.47, auto goed, passing groen, wand 1.78 mm, stand 20, nek 7.96 mm, pogingen 30/0.98:g1.78/n6.68 k25/0.98:g1.78/n7.35 k20/0.98:g1.78/n7.96, geplaatst
+##[error]cj-maat Right hip: kogel 14.50 mm, breedte 23.83 mm, verhouding 0.61, auto goed, passing groen, wand 2.00 mm, stand 20, nek 11.74 mm, pogingen 30/0.98:g2.00/n9.97 k25/0.98:g2.00/n10.90 k20/0.98:g2.00/n11.74, overgeslagen: the cut would take both legs (they touch here), place it by hand
+##[error]cj-maat Right hip: kogel 14.50 mm, breedte 23.82 mm, verhouding 0.61, auto goed, passing groen, wand 2.00 mm, stand 20, nek 11.74 mm, pogingen 30/0.98:g2.00/n9.97 k25/0.98:g2.00/n10.90 k20/0.98:g2.00/n11.74, overgeslagen: the cut would take both legs (they touch here), place it by hand
+##[error]cj-maat Right hip: kogel 14.00 mm, breedte 23.45 mm, verhouding 0.60, auto goed, passing groen, wand 2.00 mm, stand 20, nek 11.32 mm, pogingen 30/0.98:g2.00/n9.60 k25/0.98:g2.00/n10.50 k20/0.98:g2.00/n11.32, overgeslagen: the cut would take both legs (they touch here), place it by hand
+##[error][cj-vroid-haar] FOUT Left hip als scharnier met gemeten bereik (Left hip · Ball · ±10° · preset)
+##[error][cj-vroid-haar] FOUT Left hip buigt minstens 50 graden (Left hip · Ball · ±10° · preset)
+##[error][cj-vroid-haar] FOUT Right hip als scharnier met gemeten bereik (Right hip · Ball · ±16° · preset)
+##[error][cj-vroid-haar] FOUT Right hip buigt minstens 50 graden (Right hip · Ball · ±16° · preset)
+##[error][cj-vroid-haar] KLAAR 4 FOUT
+##[error]FOUT: VRoid AvatarSample_D met haar (#900)
+##[error]Process completed with exit code 1.
