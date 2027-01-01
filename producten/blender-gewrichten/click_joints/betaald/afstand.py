@@ -136,9 +136,6 @@ def _te_klein(bron, centrum, richting, maat, u):
 
 def te_dicht_kogel(bron, centrum, richting, maat, u):
     """Omhulsel van gewricht.te_dicht: eerst de kern (kogel naast kogel), dan elk scharnier op het deel."""
-    if _te_klein(bron, centrum, richting, maat, u):
-        bron["cj_weigering"] = KLEIN_TEKST
-        return 1
     kern = None if kk_uit[0] else _oud_te_dicht[0](bron, centrum, richting, maat, u)
     naad = maat.get("naad_r", -1.0)
     spleet = spleet_van(maat) if naad > 0 else None
@@ -156,7 +153,14 @@ def te_dicht_kogel(bron, centrum, richting, maat, u):
              for p, reik, _k in lijst if reik >= 0]
     eigen = nodig_mm(paren, u)
     uit = [n for n in (kern, eigen) if n is not None]
-    return max(uit) if uit else None
+    if uit:
+        return max(uit)
+    # Pas na de afstand, net als bij de echte controle na de snede: op Bitmoji hangt de ronde met krappe ellebogen aan de
+    # reden "too close", en zonder die ronde verloor hij beide schouders (GEZIEN, 1 jan).
+    if _te_klein(bron, centrum, richting, maat, u):
+        bron["cj_weigering"] = KLEIN_TEKST
+        return 1
+    return None
 
 
 def markeer_kogel(ob, kleur, gegevens, maat=None, u=1.0):
