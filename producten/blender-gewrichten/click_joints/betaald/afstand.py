@@ -43,6 +43,9 @@ kk_uit = [False]
 # extra poging van "Figure from rig" telt alleen wat echt heel moet blijven: de knokkel plus DICHT_WAND_MM. Daarna bewijst
 # scharnier_heel.py dat knie of elleboog nog net zo ver buigt en zijn eindstop houdt; anders terug.
 dicht_op = [False]
+# 1.2.39: True zolang "Figure from rig" bezig is met een figuur waar het hoofdbot de nek is (KayKit). Daar gaat de nek er
+# als eerste af, en de kraag van die snede is zo breed als het hoofd (90 mm): anders mag geen elleboog of knie meer.
+kraag_weg = [False]
 # 1.2.39: kleinste kogel (diameter) als deel van de breedte van het lid, gezet door "Figure from rig" (rig.kogel_te_klein), of
 # None. Zo'n kogel valt na de snede altijd af. Nu al voor de snede: op dikke, korte leden (KayKit) scheelt dat per plek een
 # hele snede, en de rondes met een nog kleinere kogel vervallen.
@@ -98,14 +101,15 @@ def reik_naar(punt, centrum, as_, naad_r, r, s, u=1.0, spleet=None):
     return kogel_reik(naad_r, r, s)
 
 
-def kogel_van(ob, u, punt=None):
-    """(kogelmidden, reik) van de kogel of pen waarvan dit deel komt, of None. Met punt: de reik naar dat punt."""
+def kogel_van(ob, u, punt=None, kraag=True):
+    """(kogelmidden, reik) van de kogel of pen waarvan dit deel komt, of None. Met punt: de reik naar dat punt.
+    kraag False: alleen de kogel met zijn bolnaad (zie dicht_op)."""
     if ob.get("cj_soort", "") not in ("KOGEL", "PEN") or "cj_centrum" not in ob:
         return None
     s = float(ob.get("cj_speling_mm", 0.2)) * u
     naad, r = float(ob.get("cj_naad_r", -1.0)), float(ob.get("cj_kogel_r", 0.0))
-    spleet = spleet_van(ob) if naad > 0 else None
-    naad = grote_naad(naad, ob) if naad > 0 else naad
+    spleet = spleet_van(ob) if naad > 0 and kraag else None
+    naad = grote_naad(naad, ob) if naad > 0 and kraag else naad
     if punt is None or ob.get("cj_soort") != "KOGEL":
         return Vector(ob["cj_centrum"]), kogel_reik(naad, r, s)
     return Vector(ob["cj_centrum"]), reik_naar(punt, ob["cj_centrum"], ob.get("cj_as"), naad, r, s, u, spleet)

@@ -625,7 +625,7 @@ def heup_scharnier(context, arm, pb, mesh, fig, lengte, voorkant, naam, herkomst
     1.2.15 (#881): heup als scharnier, buigkant naar de voorkant van de figuur (de dij gaat naar voren), op 10 tot
     40% van het dijbot. Elke plek met een los stuk of verlies boven VERLOREN_MAX wordt teruggedraaid. Geeft
     (ok, matrix, nieuwe delen)."""
-    from . import figuur, scharnier_vorm, verlies
+    from . import afstand, figuur, scharnier_vorm, verlies
     from ..eigenschappen import eenheid_per_mm
     u = eenheid_per_mm(context.scene)
     m0 = cursor_matrix(arm, pb, 1)
@@ -642,7 +642,7 @@ def heup_scharnier(context, arm, pb, mesh, fig, lengte, voorkant, naam, herkomst
     context.view_layer.update()
     cursor = context.scene.cursor
     graden_ = HEUP_GRADEN if heup else HEUP_STAND
-    midden = [False]
+    midden, dicht, gezien = [False], [not heup], set()
     # Het dijbot kan kort zijn (VRoid met Temperance: 13 mm op een figuur van 300 mm, GEZIEN): reken met de afstand
     # tot de knie (kop van het kindbot) en zoek op 10 tot 35% daarvan, waar de dij los van het bekken staat.
     mw = arm.matrix_world
@@ -661,15 +661,24 @@ def heup_scharnier(context, arm, pb, mesh, fig, lengte, voorkant, naam, herkomst
         voor = {o.name for o in bpy.data.objects}
         verlies.STRENG[0] = max(0.6 * lengte, 15 * u)
         scharnier_vorm.ACHTER_NU[0] = scharnier_vorm.ACHTER_KNIE if midden[0] else None  # plaats_gewricht zet hem terug
-        ok, _melding, nieuw = figuur.plaats_gewricht(context, sleutel, naam, graden_, herkomst,
-                                                     soort_over=("HINGE", HEUP_STAND))
+        afstand.dicht_op[0] = dicht[0]  # naast de nek telt dan alleen de kogel met zijn bolnaad; bewijs met kogel_heel
+        try:
+            ok, _melding, nieuw = figuur.plaats_gewricht(context, sleutel, naam, graden_, herkomst,
+                                                         soort_over=("HINGE", HEUP_STAND))
+        finally:
+            afstand.dicht_op[0] = False
         if not ok:
             print(f"[cj-rig] {naam}, hinge instead of a ball: {_melding}", flush=True)
-            te_dun[0] = te_dun[0] or "too thin" in (_melding or "").lower()
+            gezien.update(t for t in ("too thin", "too close to another joint") if t in (_melding or "").lower())
             return None, voor, None
         kapot = los_door_snede(nieuw, doel)
-        if not kapot and not heup:
-            kapot = kogel_fout(context, arm, naam, nieuw, doel) is not None or (heup_bereik(nieuw) or 0.0) < SCHOUDER_MIN
+        if not kapot and dicht[0]:
+            # Bewijs dat de nek heel bleef: elke kogel van de figuur beweegt nog even ver (zie afstand.dicht_op).
+            kapot = (not heup and (kogel_fout(context, arm, naam, nieuw, doel) is not None
+                                  or (heup_bereik(nieuw) or 0.0) < SCHOUDER_MIN)
+                     or not all(kogel_heel(context, fig, b) for b in kogels_van_figuur(context.scene, fig)))
+            if kapot:
+                print(f"[cj-rig] {naam}, hinge instead of a ball: undone, range {heup_bereik(nieuw)}", flush=True)
         if not kapot and heup:  # #953 (Shino): de snede nam beide dijen mee (benen raken elkaar), dus geen eigen been
             from .heup_lijm import beide_dijen
             kapot = beide_dijen(context, arm, [d for d in nieuw or [] if d.get("cj_deel") in ("A", "B")]) is not None
@@ -682,12 +691,19 @@ def heup_scharnier(context, arm, pb, mesh, fig, lengte, voorkant, naam, herkomst
     # 1.2.15 (#881, run 3): de eerste plek die lukt is niet altijd de beste. Op AvatarSample_D (300 mm) gaf de eerste plek
     # van de rechterheup 0 tot 28 graden tegen 60 links (GEZIEN). Haalt een plek de eindstop niet (op 5 graden na),
     # dan onthouden, terugdraaien en de volgende plekken ook proberen; aan het eind de plek met het grootste bereik.
-    beste, te_dun = None, [False]  # (graden, mk)
-    for rang, (mk, _mm) in enumerate(plekken + plekken):
-        if rang == len(plekken):
-            if beste is not None or not te_dun[0]:
+    beste, n = None, len(plekken)  # (graden, mk)
+    for rang, (mk, _mm) in enumerate(plekken * 3):
+        if rang in (n, 2 * n) and n:
+            if beste is not None:
                 break
-            midden[0] = True  # 1.2.39: alleen als het lid te dun was
+            # 1.2.39, alleen als niets lukte: eerst dichter bij de nek (Prototype Pete: heup "keep 142 mm apart" van een nek
+            # met een grote kraag, GEZIEN), dan met de as midden in het lid als het te dun was.
+            if "too close to another joint" in gezien and not dicht[0]:
+                dicht[0] = True
+            elif "too thin" in gezien and not midden[0]:
+                midden[0] = True
+            else:
+                break
         nieuw, voor, g = probeer(mk)
         if nieuw is None:
             continue
@@ -1492,7 +1508,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 finally:
                     verlies.STRENG[0] = None
                     een_lid_diep.RIG[0] = False
-                    afstand.kk_uit[0], afstand.dicht_op[0] = False, False  # ook na een fout halverwege
+                    afstand.kk_uit[0], afstand.dicht_op[0], afstand.kraag_weg[0] = False, False, False  # ook na een fout halverwege
                     gewricht.STIL[0] = False
                     maat.NEK_EERST[0] = False
                 if self._uitslag is not None:
@@ -1596,7 +1612,13 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         # Scharnieren eerst (ellebogen, knieën, enkels), dan de kogels: het bereik uit de rig zit in de scharnieren.
         # Liggen een schouder en een elleboog te dicht bij elkaar, dan valt zo de kogel af en niet het bereik
         # (proef met armen 16 nov: andersom vielen beide ellebogen af). Binnen elke groep de volgorde van de rig.
-        lijst = sorted(lijst, key=lambda x: figuur.PER_SLEUTEL[x[1]][2] != "HINGE")
+        # 1.2.39: is het hoofdbot de nek (KayKit, kern._hoofd_als_nek), dan de nek als allereerste: met het grote hoofd er
+        # nog aan zat het de schouder ("keep 181 mm apart") en de ellebogen in de weg (Rogue van KayKit, GEZIEN).
+        from . import afstand
+        from ..kern.botten import kant_en_kern
+        hoofd_nek = {x[0] for x in lijst if x[1] == "NECK" and kant_en_kern(x[0])[1] == "head"}
+        afstand.kraag_weg[0] = bool(hoofd_nek)
+        lijst = sorted(lijst, key=lambda x: (x[0] not in hoofd_nek, figuur.PER_SLEUTEL[x[1]][2] != "HINGE"))
         fig = figuur.figuur_naam(mesh)
         mesh["cj_figuur"] = fig
         cursor = context.scene.cursor
@@ -1779,6 +1801,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             # Daarom bij een schouder die alleen op "too close" strandt: dezelfde plekken nog eens met een kogel 0,5
             # tot 3 mm kleiner. De gewone wachters blijven (passing niet rood, kogel_te_klein, beweegproef, verlies).
             maten, kleiner, d_gewoon, te_dicht = [None], 0, None, False
+            klein_gezien, ruim_voor = False, None
             inst = context.scene.click_joints
             oud_auto, oud_mm = inst.kogel_auto, inst.kogel_mm
             while True:
@@ -1845,7 +1868,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                             if not ok and sleutel in ("HIP", "SHOULDER"):  # e2e-log: waarom een plek afviel, met de maten
                                 print(f"[cj-rig] {naam}, spot {i + 1} of {len(kandidaten)} ({_mm:.1f} mm): {melding}", flush=True)
                             if not ok and melding == afstand.KLEIN_TEKST:  # 1.2.39: zelfde vervolg als na de snede
-                                vangnet = melding
+                                vangnet, klein_gezien = melding, True
                                 continue
                             dicht_gezien = dicht_gezien or (not ok and "too close" in (melding or "").lower())
                             if i == 0 and not ok and eerste_kand is None:
@@ -1903,6 +1926,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                             if fout:
                                 draai_terug(context, doel, voor)
                                 ok, melding, vangnet = False, fout, fout
+                                klein_gezien = klein_gezien or fout == afstand.KLEIN_TEKST
                                 continue
                             laag = (melding or "").lower()
                             # 23 nov (Olaf, studio-figuur: CI 8 gewrichten, lokaal 9): "no watertight parts" is vaak één
@@ -1952,19 +1976,39 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                       inst.kogel_auto = oud_auto
               dicht = "too close" in (melding or "").lower()
               te_dicht = te_dicht or (dicht and kruis_vanaf is not None and len(kandidaten) > kruis_vanaf)
-              if ok or sleutel not in ("SHOULDER", "HIP") or soort == "HINGE" or (kleiner == 0 and not dicht):
-                  break
-              if kleiner > 0 and not dicht:  # kleiner liep op iets anders stuk (te kleine kogel): verder heeft geen zin
+              klaar = ok or sleutel not in ("SHOULDER", "HIP") or soort == "HINGE" or (kleiner == 0 and not dicht)
+              if not klaar and kleiner > 0 and not dicht:  # kleiner liep op iets anders stuk (te kleine kogel): verder heeft geen zin
                   melding, vangnet, geblokkeerd = eerste_ronde
-                  break
-              if kleiner == 0:
-                  eerste_ronde = (melding, vangnet, geblokkeerd)
-                  d0 = inst.kogel_mm if d_gewoon is None else d_gewoon  # de maat die Auto bij de laatste gewone plek koos
-                  maten += kleinere_maten(d0)
-              kleiner += 1
-              if kleiner >= len(maten):
-                  melding, vangnet, geblokkeerd = eerste_ronde  # niets kleiners paste: de eerlijke eerste reden
-                  break
+                  klaar = True
+              elif not klaar:
+                  if kleiner == 0:
+                      eerste_ronde = (melding, vangnet, geblokkeerd)
+                      d0 = inst.kogel_mm if d_gewoon is None else d_gewoon  # de maat die Auto bij de laatste gewone plek koos
+                      maten += kleinere_maten(d0)
+                  kleiner += 1
+                  if kleiner >= len(maten):
+                      melding, vangnet, geblokkeerd = eerste_ronde  # niets kleiners paste: de eerlijke eerste reden
+                      klaar = True
+              if klaar:
+                  # 1.2.39 (poppetjes met dikke, korte leden): het bot ligt daar vaak vlak onder de huid, dus alleen een te kleine
+                  # kogel, terwijl er midden in het lid ruimte is. Dan dezelfde hoogtes met de kogel op het ruimste punt
+                  # (nek_ruim.py). Pas na alles, dus een figuur waar het al lukte merkt niets. Lukt dit niet: de oude reden.
+                  if ok or ruim_voor is not None or not klein_gezien or sleutel not in ("SHOULDER", "HIP") or soort == "HINGE":
+                      if not ok and ruim_voor is not None:
+                          melding, vangnet, geblokkeerd = ruim_voor
+                      break
+                  from .nek_ruim import nek_ruim_plekken
+                  ruimer = []
+                  for k, mm in nek_ruim_plekken(context, doel, kandidaten):
+                      if all((k.to_translation() - a.to_translation()).length > 0.5 * eenheid_per_mm(context.scene) for a, _ in ruimer):
+                          ruimer.append((k, mm))
+                  if not ruimer:
+                      break
+                  ruim_voor = (melding, vangnet, geblokkeerd)
+                  kandidaten, eigen_n, precies_vanaf, extra_vanaf, kruis_vanaf = ruimer, len(ruimer), None, None, None
+                  maten, kleiner, d_gewoon, melding, vangnet, geblokkeerd = [None], 0, None, None, None, False
+                  print(f"[cj-rig] {naam}: again in the middle of the limb ({len(ruimer)} spots)", flush=True)
+                  continue
               log_kleiner = f"{naam}: smaller ball {maten[kleiner]:.1f} mm"
               print(f"[cj-rig] {log_kleiner}", flush=True)
             if not ok:
@@ -2013,6 +2057,22 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 context.scene.pop("cj_kruis_z", None)
                 gewoon.clear()
                 heup_sch = False
+                kogel_blijft.clear()
+                rij, i_stap = arm_voor_arm(lijst) if krap else list(lijst), 0
+                continue
+            if (not ok and sleutel == "NECK" and gelukt and not hoofd_nek
+                    and ("too close" in (melding or "") or "no room on this" in (melding or ""))):
+                # 1.2.39 (Carol North: groot hoofd, korte armen): de neksnede is zo breed als het hoofd en mocht niet meer naast
+                # de ellebogen. Eén keer opnieuw met de nek als eerste; de ellebogen passen er daarna wel onder.
+                print("[cj-rig] no room for the neck next to the elbows: again with the neck first", flush=True)
+                draai_terug(context, mesh, voor_lus)
+                hoofd_nek = {_b for _b, k, _n in lijst if k == "NECK"}
+                afstand.kraag_weg[0] = True
+                lijst = sorted(lijst, key=lambda x: x[0] not in hoofd_nek)
+                gelukt, overgeslagen, vaste_benen, arm_begin, heup_sch = [], [], None, None, False
+                context.scene.pop("cj_benen_los", None)
+                context.scene.pop("cj_kruis_z", None)
+                gewoon.clear()
                 kogel_blijft.clear()
                 rij, i_stap = arm_voor_arm(lijst) if krap else list(lijst), 0
                 continue

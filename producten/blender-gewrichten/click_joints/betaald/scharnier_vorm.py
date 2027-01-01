@@ -292,7 +292,7 @@ def te_dicht(bron, punt, m, u, bvh=None):
     # precies de oorspronkelijke doorsnede over, de stopvlakken raken elkaar dus niet.
     paren = [((Vector(punt) - p).length, min(2.0 * max(r, eigen), r + eigen + 1.0 * u)) for p, r, k in afstand.scharnieren(bron)
              if r >= 0 and not ander_lid(bvh, punt, p, k + m["s"] + 1.0 * u, u)]
-    kogel = afstand.kogel_van(bron, u, punt)  # 1.1: aan de komkant alleen de kom (afstand.py)
+    kogel = afstand.kogel_van(bron, u, punt, kraag=not (afstand.dicht_op[0] or afstand.kraag_weg[0]))  # 1.1: aan de komkant alleen de kom (afstand.py)
     if kogel is not None:
         paren.append(((Vector(punt) - kogel[0]).length, eigen + kogel[1]))
     return afstand.nodig_mm(paren, u)
