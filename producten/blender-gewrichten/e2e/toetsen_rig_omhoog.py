@@ -37,7 +37,7 @@ def mod(naam):
     return importlib.import_module(f"bl_ext.user_default.click_joints.{naam}")
 
 
-def figuur(B=90.0, tenen=True, nek=False, lang=8.0):
+def figuur(B=90.0, tenen=True, nek=False, lang=8.0, biped=False):
     for ob in list(bpy.data.objects):
         bpy.data.objects.remove(ob)
     for a in list(bpy.data.armatures):
@@ -95,7 +95,8 @@ def figuur(B=90.0, tenen=True, nek=False, lang=8.0):
         vo = bot(f"foot.{k}", (s * 10, 0, 4), sh)
         if tenen:
             bot(f"toe.{k}", (s * 10, 12, 1), vo)
-        ua = bot(f"upper_arm.{k}", (s * 24, 0, sch), romp)
+        sl = bot(f"clavicle.{k}", (s * 20, 0, sch), hals) if biped else romp  # 3ds Max: sleutelbeen aan de nek
+        ua = bot(f"upper_arm.{k}", (s * 24, 0, sch), sl)
         fa = bot(f"forearm.{k}", (s * 55, 0, sch), ua)
         bot(f"hand.{k}", (s * 88, 0, sch), fa)
     bpy.ops.object.mode_set(mode="OBJECT")
@@ -193,6 +194,7 @@ def main():
     namen_kogels()
     grens_een_kant()
     lange_botten()
+    sleutelbeen_aan_nek()
     log(f"KLAAR {len(FOUT)} FOUT")
 
 
@@ -283,6 +285,28 @@ def lange_botten():
             lijst = lijsten.get(f"avatar {k} {lid}", [])
             check((teken[k] * 10, 0, 45) in lijst and all(p[0] * teken[k] > 0 and p[2] < 90 for p in lijst),
                   f"lange botten: {k} {lid} draagt zijn eigen knie en niets van een ander lid ({lijst})")
+
+
+
+def sleutelbeen_aan_nek():
+    """1 jan (derde proef, Microsoft Rocketbox): in een skelet uit 3ds Max hangen de sleutelbeenderen aan de nek. De nek
+    volgde het sleutelbeen in plaats van het hoofd en de snede liep schuin door de borst; een schouder zat aan het hoofd."""
+    _mesh, arm = figuur(nek=True, biped=True)
+    rig, top = mod("betaald.rig"), 90.0 + 65.0  # bovenkant van de romp
+    d = rig.naar_kind(arm, arm.pose.bones["neck"])
+    check(d is not None and d.z > 0.99, f"sleutelbeen aan nek: nek wijst naar het hoofd ({d and tuple(round(c, 2) for c in d)})")
+    try:
+        bpy.ops.click_joints.figuur_uit_rig()
+    except RuntimeError as e:
+        log(f"sleutelbeen aan nek: fout {e}")
+    delen = {o.name: o for o in bpy.context.scene.objects if o.get("cj_figuur") == "avatar" and o.visible_get()
+             and o.type == "MESH" and o.get("cj_deel")}
+    hoofd = delen.get("avatar head")
+    if hoofd is None:
+        check(bpy.app.version < (4, 5, 0), f"sleutelbeen aan nek: hoofd los ({sorted(delen)})")
+        return
+    laag = min((hoofd.matrix_world @ v.co).z for v in hoofd.data.vertices)
+    check(laag > top - 12.0, f"sleutelbeen aan nek: niets van de borst aan het hoofd (laagste punt {laag:.1f}, romp tot {top:.0f})")
 
 
 main()

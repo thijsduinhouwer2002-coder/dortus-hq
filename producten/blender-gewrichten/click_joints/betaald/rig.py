@@ -59,12 +59,24 @@ def grens_x(pose_bot):
 # Precies tegengesteld (een been met het bot omhoog) ligt op dezelfde lijn: dat werkte al en blijft zo.
 
 
+def _lid_kinderen(pose_bot):
+    """De kindbotten waar het lid naartoe loopt. 1.2.38: bij de nek niet de kinderen waar een arm aan hangt. In een skelet
+    uit 3ds Max (Biped) hangen de sleutelbeenderen aan de nek; de verste kop was dan een sleutelbeen, en de neksnede
+    liep schuin door de hele borst (gezien op Microsoft Rocketbox, ook in 1.2.34)."""
+    kinderen = list(pose_bot.children)
+    if len(kinderen) > 1 and (herken(pose_bot.name) or ("",))[0] == "NECK":
+        zonder_arm = [k for k in kinderen
+                      if not any((herken(b.name) or ("",))[0] == "SHOULDER" for b in [k] + list(k.children_recursive))]
+        return zonder_arm or kinderen
+    return kinderen
+
+
 def naar_kind(armature, pose_bot):
     """Richting van de botkop naar de verste kop van een kindbot (de volgende schakel van het lid), of None."""
     mw = armature.matrix_world
     kop = mw @ pose_bot.head
     verst = None
-    for kind in pose_bot.children:
+    for kind in _lid_kinderen(pose_bot):
         p = mw @ kind.head
         if (p - kop).length > 1e-6 and (verst is None or (p - kop).length > (verst - kop).length):
             verst = p
@@ -80,7 +92,7 @@ def _kind_afstand(armature, pose_bot):
     """Afstand (wereld) van de botkop tot de verste kop van een kindbot, 0 zonder kind."""
     mw = armature.matrix_world
     kop = mw @ pose_bot.head
-    return max((((mw @ k.head) - kop).length for k in pose_bot.children), default=0.0)
+    return max((((mw @ k.head) - kop).length for k in _lid_kinderen(pose_bot)), default=0.0)
 
 
 def bot_lengte(armature, pose_bot):
@@ -1271,7 +1283,7 @@ def bot_punten(arm, pb, punt):
     mw = arm.matrix_world
     kop, staart = mw @ pb.head, bot_staart(arm, pb)
     rest = (staart - kop).normalized().dot(staart - punt)
-    voorbij = [bot_midden(arm, b) for b in pb.children_recursive]
+    voorbij = [bot_midden(arm, b) for k in _lid_kinderen(pb) for b in [k] + list(k.children_recursive)]
     if not voorbij and rest > 0:
         # Alleen zonder botten eronder het verre deel van het bot zelf: na glTF-import wijst een bot recht omhoog,
         # bij een scheenbeen dus terug naar de dij (gezien in toetsen_rig_omhoog.py: de romp heette "right shin").
