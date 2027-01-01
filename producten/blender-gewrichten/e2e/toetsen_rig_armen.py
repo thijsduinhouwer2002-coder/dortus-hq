@@ -7,7 +7,7 @@ Drie figuren:
   kogel), 9 gesloten delen, Left elbow 140 "from rig", samenvatting "8 joints · 1 rig · 1 mirror · 6 preset" (rechterelleboog gespiegeld, sinds Daan 18 nov moet 1);
   de heupkogels liggen onder de romp (uit de romp geschoven), hun bolnaad is niet groter dan 1,5 keer de beenstraal;
 - kort (benen 70 mm, dij 33 mm): schouders lukken (26 mm van de elleboog, aan de komkant van de kogel genoeg),
-  heupen passen sinds 1.2.37 naast knieën tot 135 graden (in 4.2 eerlijk overgeslagen met "too close");
+  heupen passen sinds 1.2.37 naast knieën tot 135 graden, ook in 4.2;
 - heel kort (benen 42 mm, niet in 4.2): ook naast 90 geen heup, dus met reden overgeslagen en knieën weer tot 135.
 Blender voor 4.5 (alleen de Exact-solver, 16 nov run 5, BEKEND en OPEN): op de lange figuur mislukt de boolean
 van één knie of één heup ("The cut gave no watertight parts"), welke wisselt met de maat (90 of 91 mm). Daar eist de
@@ -166,22 +166,22 @@ def main():
     r, per, delen, over, fig = uitvoeren()
     check("Left shoulder" in per and "Right shoulder" in per, "korte figuur: schouders lukken")
     check(all(mod("gesloten").is_gesloten(o)[0] for o in delen), f"korte figuur: alle {len(delen)} delen gesloten")
-    eerlijk = "Left hip (too close" in over or "Left hip (no room on this" in over
+    # Pro 1.2.36 gaf hier twee heupen in ruil voor knieën tot 90 graden, en in 4.2 geen heup. Sinds 1.2.37 (afstand.dicht_op) is
+    # die ruil niet meer nodig: dezelfde twee heupen naast knieën die 135 houden, in elke versie.
+    check("Left hip" in per and "Right hip" in per, f"korte figuur: twee heupen ({over})")
+    check(all(per[n]["graden"] > 130 for n in ("Left knee", "Right knee")), "korte figuur: knieën houden 135")
+    # Zonder de nieuwe regel blijft het vangnet werken: knieën tot 90 met beide heupen, en in 4.2 eerlijk overgeslagen.
+    wand, af.DICHT_WAND_MM = af.DICHT_WAND_MM, 1e6
+    try:
+        figuur(70.0)
+        _r, per, _d, over, _f = uitvoeren()
+    finally:
+        af.DICHT_WAND_MM = wand
     if oud:
-        check("Left hip" not in per and eerlijk, f"korte figuur: heup eerlijk overgeslagen ({over})")
+        check("Left hip" not in per and ("Left hip (too close" in over or "Left hip (no room on this" in over),
+              f"korte figuur zonder de nieuwe regel: heup eerlijk overgeslagen ({over})")
     else:
-        # Pro 1.2.36 gaf hier twee heupen in ruil voor knieën tot 90 graden. Sinds 1.2.37 (afstand.dicht_op) is die ruil niet
-        # meer nodig: dezelfde twee heupen naast knieën die 135 houden. Strenger dus, minder buiging is fout.
-        check("Left hip" in per and "Right hip" in per, f"korte figuur: twee heupen ({over})")
-        check(all(per[n]["graden"] > 130 for n in ("Left knee", "Right knee")), "korte figuur: knieën houden 135")
-        # De ronde met knieën tot 90 blijft het vangnet: zonder de nieuwe regel moeten dezelfde heupen daarnaast lukken.
-        wand, af.DICHT_WAND_MM = af.DICHT_WAND_MM, 1e6
-        try:
-            figuur(70.0)
-            per90 = uitvoeren()[1]
-        finally:
-            af.DICHT_WAND_MM = wand
-        check("Left hip" in per90 and "Right hip" in per90 and all(abs(per90[n]["graden"] - 90) < 1 for n in (
+        check("Left hip" in per and "Right hip" in per and all(abs(per[n]["graden"] - 90) < 1 for n in (
             "Left knee", "Right knee")), "korte figuur zonder de nieuwe regel: twee heupen naast knieën tot 90")
     if not oud:  # nog korter: geen heup, ook niet naast 90. Dan met reden overgeslagen en de knieën weer tot 135.
         figuur(42.0)
