@@ -115,3 +115,17 @@ def test_biped_elk_nummer():
     assert set(_namen([f"Bip001_{b.replace(' ', '_')}_{i:03d}" for i, b in enumerate(leden)])) == NEGEN  # Sketchfab
     assert set(_namen([f"ValveBiped.Bip01_{b.replace(' ', '_')}" for b in leden])) == NEGEN  # Source-modellen
     assert B.herken("bipod_l") is None
+
+
+def test_hoofd_zonder_nek():
+    """1.2.39: een skelet zonder nekbot (KayKit) gebruikt het hoofdbot als nek; met een nekbot verandert er niets."""
+    zonder = {"hips": None, "chest": "hips", "head": "chest"}
+    for k in "lr":
+        zonder |= {f"upperarm.{k}": "chest", f"lowerarm.{k}": f"upperarm.{k}", f"upperleg.{k}": "hips", f"lowerleg.{k}": f"upperleg.{k}"}
+    assert {n for _b, _p, n in B.gewrichten(list(zonder), ouders=zonder)} == NEGEN
+    met = zonder | {"neck": "chest", "head": "neck"}
+    assert [b for b, p, _n in B.gewrichten(list(met), ouders=met) if p == "NECK"] == ["neck"]
+    vreemd = zonder | {"neckX": "chest"}  # er is wel een nek, maar we kennen de naam niet zeker: dan niets raden
+    assert not [b for b, p, _n in B.gewrichten(list(vreemd), ouders=vreemd) if p == "NECK"]
+    dier = {"body": None, "head": "body", "tail": "body"}
+    assert not B.gewrichten(list(dier), ouders=dier)

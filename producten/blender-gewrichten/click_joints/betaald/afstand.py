@@ -43,6 +43,11 @@ kk_uit = [False]
 # extra poging van "Figure from rig" telt alleen wat echt heel moet blijven: de knokkel plus DICHT_WAND_MM. Daarna bewijst
 # scharnier_heel.py dat knie of elleboog nog net zo ver buigt en zijn eindstop houdt; anders terug.
 dicht_op = [False]
+# 1.2.39: kleinste kogel (diameter) als deel van de breedte van het lid, gezet door "Figure from rig" (rig.kogel_te_klein), of
+# None. Zo'n kogel valt na de snede altijd af. Nu al voor de snede: op dikke, korte leden (KayKit) scheelt dat per plek een
+# hele snede, en de rondes met een nog kleinere kogel vervallen.
+klein_deel = [None]
+KLEIN_TEKST = "only a tiny ball fits here (the bone sits near the skin), place it by hand"
 DICHT_WAND_MM = 2.0  # GOK: wand tussen knokkel en kogel, niet geprint
 
 _oud_te_dicht = [None]
@@ -113,14 +118,34 @@ def nodig_mm(paren, u):
     return math.ceil(max(te) - 1e-9) if te else None
 
 
+def _te_klein(bron, centrum, richting, maat, u):
+    """Valt deze kogel straks af als te klein voor het lid (rig.kogel_te_klein)? Zelfde breedte als gewricht.py meet."""
+    if klein_deel[0] is None or "naad_r" not in maat:
+        return False
+    from .. import passing, vormen
+    from .rig import bvh_van
+    as_ = Vector(richting).normalized()
+    bvh = bvh_van(bron, bpy.context.evaluated_depsgraph_get())
+    b = passing.smalste_breedte(bvh, vormen.frame_voor(Vector(centrum) - as_ * maat["midden_z"], as_))
+    return bool(b) and 2 * maat["r"] < klein_deel[0] * b * 0.99  # 1% marge: de echte controle blijft na de snede
+
+
 def te_dicht_kogel(bron, centrum, richting, maat, u):
     """Omhulsel van gewricht.te_dicht: eerst de kern (kogel naast kogel), dan elk scharnier op het deel."""
+    if _te_klein(bron, centrum, richting, maat, u):
+        bron["cj_weigering"] = KLEIN_TEKST
+        return 1
     kern = None if kk_uit[0] else _oud_te_dicht[0](bron, centrum, richting, maat, u)
     naad = maat.get("naad_r", -1.0)
     spleet = spleet_van(maat) if naad > 0 else None
     naad = grote_naad(naad, maat) if naad > 0 else naad
     lijst = scharnieren(bron)
     if dicht_op[0]:
+        # 1.2.39 (tien nieuwe figuren, 5 met een groot hoofd en korte armen): kraag_r is de verste rand van de doorsnede.
+        # Loopt het vlak bij de nek of schouder door hoofd of romp, dan was dat 70 tot 140 mm (Carol North, GEZIEN) en telde
+        # zelfs de andere arm als "te dicht". De snede zelf blijft binnen het eigen lid (een_lid). Hier telt alleen de kogel
+        # met zijn bolnaad; of de spleet een scharnier raakt, meet scharnier_heel.py daarna echt.
+        naad, spleet = maat.get("naad_r", -1.0), None
         lijst = [(p, min(reik, k + DICHT_WAND_MM * u) if k > 0 else reik, k) for p, reik, k in lijst]
     paren = [((Vector(centrum) - p).length,
               reik + reik_naar(p, centrum, richting, naad, maat["r"], maat["s"], u, spleet))

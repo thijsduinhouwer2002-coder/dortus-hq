@@ -198,6 +198,18 @@ def _ketens(botnamen, ouders):
     return uit
 
 
+def _hoofd_als_nek(botnamen, knie):
+    """1.2.39: een klein skelet zonder nekbot (KayKit: chest, dan meteen head) kreeg nooit een nek. Het hoofdbot begint daar
+    op de plek van de nek. Alleen als beide schouders herkend zijn, er nergens een nek is en er precies een hoofdbot is."""
+    rollen = [(n, herken(n, knie)) for n in botnamen]
+    if any(r and r[0] == "NECK" for _n, r in rollen) or any("neck" in n.lower() for n in botnamen):
+        return set()
+    if {r[1] for _n, r in rollen if r and r[0] == "SHOULDER"} != {"Left shoulder", "Right shoulder"}:
+        return set()
+    hoofd = [n for n in botnamen if kant_en_kern(_naam_voor(n, knie)) == ("", "head")]
+    return {(hoofd[0], ("NECK", "Neck"))} if len(hoofd) == 1 else set()
+
+
 def knie_kanten(botnamen, ouders=None):
     """De kanten ("L", "R") met een bot dat echt knie heet (zie KNIE_ECHT), plus OPENPOSE als het skelet OpenPose is en
     VOLGNUMMER/NUMMER_ACHTER als er nummers achter de namen staan die niets zeggen (Sketchfab), STAART (Maya) en, met
@@ -213,6 +225,8 @@ def knie_kanten(botnamen, ouders=None):
                 uit.add(NUMMER_ZEGT)
     if ouders and not any((herken(b, uit) or ("NECK",))[0] != "NECK" for b in botnamen):
         uit |= set(_ketens(botnamen, ouders).items())
+    if ouders:
+        uit |= _hoofd_als_nek(botnamen, uit)
     for b in botnamen:
         b = _naam_voor(b, uit)
         if b.strip().lower() in ("lwrist", "rwrist"):

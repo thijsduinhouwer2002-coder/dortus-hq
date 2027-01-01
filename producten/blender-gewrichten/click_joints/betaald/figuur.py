@@ -197,6 +197,10 @@ def plaats_gewricht(context, sleutel, naam=None, graden_vrij=0, herkomst="preset
     if isinstance(uitslag, RuntimeError):
         return False, str(uitslag).replace("Error: ", "").strip(), []
     if "FINISHED" not in uitslag:
+        from . import afstand
+        if bron.get("cj_weigering") == afstand.KLEIN_TEKST:  # 1.2.39: voor de snede al te klein
+            bron.pop("cj_weigering")
+            return False, afstand.KLEIN_TEKST, []
         if "cj_te_dicht_mm" in bron:
             return False, f"too close to another joint, keep {bron['cj_te_dicht_mm']} mm apart", []
         if bron.get("cj_weigering"):  # de reden van het scharnier (bijvoorbeeld Tight), in plaats van "not placed"

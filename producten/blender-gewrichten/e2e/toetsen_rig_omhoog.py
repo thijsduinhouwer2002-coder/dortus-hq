@@ -37,7 +37,7 @@ def mod(naam):
     return importlib.import_module(f"bl_ext.user_default.click_joints.{naam}")
 
 
-def figuur(B=90.0, tenen=True, nek=False, lang=8.0, biped=False):
+def figuur(B=90.0, tenen=True, nek=False, lang=8.0, biped=False, arm_r=6.0):
     for ob in list(bpy.data.objects):
         bpy.data.objects.remove(ob)
     for a in list(bpy.data.armatures):
@@ -52,7 +52,7 @@ def figuur(B=90.0, tenen=True, nek=False, lang=8.0, biped=False):
                               matrix=Matrix.Translation((x, 0, B / 2)))
     bmesh.ops.create_cube(bm, size=1, matrix=Matrix.Translation((0, 0, B + 30)) @ Matrix.Diagonal((40, 20, 70, 1)))
     for s in (-1, 1):
-        bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=6, radius2=6, depth=75,
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=arm_r, radius2=arm_r, depth=75,
                               matrix=Matrix.Translation((s * 55, 0, B + 55)) @ Matrix.Rotation(math.radians(90), 4, "Y"))
     if nek:  # #879: nek en hoofd, zodat er kogels bij nek en schouders zijn, zoals bij de VRoid-avatar
         bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=7, radius2=7, depth=16,
@@ -195,6 +195,7 @@ def main():
     grens_een_kant()
     lange_botten()
     sleutelbeen_aan_nek()
+    dunne_armen()
     log(f"KLAAR {len(FOUT)} FOUT")
 
 
@@ -341,6 +342,31 @@ def sleutelbeen_aan_nek():
         return
     laag = min((hoofd.matrix_world @ v.co).z for v in hoofd.data.vertices)
     check(laag > top - 12.0, f"sleutelbeen aan nek: niets van de borst aan het hoofd (laagste punt {laag:.1f}, romp tot {top:.0f})")
+
+
+
+def dunne_armen():
+    """1.2.39 (Mint van 100Avatars, armen van 7 mm): past er geen schouderkogel, dan een scharnier met de as midden in de
+    arm. In T-houding buigt hij omlaag, zodat de armen langs het lijf kunnen."""
+    _mesh, arm = figuur(nek=True, arm_r=3.6)
+    rig = mod("betaald.rig")
+    try:
+        bpy.ops.click_joints.figuur_uit_rig()
+    except RuntimeError as e:
+        log(f"dunne armen: fout {e}")
+    delen = [o for o in bpy.context.scene.objects if o.get("cj_figuur") == "avatar" and o.visible_get()
+             and o.type == "MESH" and o.get("cj_deel")]
+    for k, s in (("Left", 1), ("Right", -1)):
+        raak = rig.deel_met(bpy.context, delen, Vector((s * 45, 0, 145)))
+        ok = raak is not None and raak.name == f"avatar {k.lower()} upper arm"
+        check(ok or bpy.app.version < (4, 5, 0), f"dunne armen: {k} upper arm los ({getattr(raak, 'name', None)})")
+        d = next((o for o in bpy.context.scene.objects if o.get("cj_naam") == f"{k} shoulder" and "cj_buigkant" in o), None)
+        if d is None:
+            check(bpy.app.version < (4, 5, 0), f"dunne armen: {k} shoulder is een scharnier")
+            continue
+        buig = Vector(d["cj_buigkant"]).normalized()
+        check(buig.z < -0.9, f"dunne armen: {k} shoulder buigt omlaag ({tuple(round(c, 2) for c in buig)})")
+        check(d["cj_bereik_graden"] >= 80, f"dunne armen: {k} shoulder buigt ver genoeg ({d['cj_bereik_graden']:.0f} graden)")
 
 
 main()

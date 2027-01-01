@@ -12,3 +12,6 @@ Antwoord van de bouwer op de twee punten die vóór uitbrengen moeten:
 Open uit "kan": een wortelbot in het hoofd telt mee als romp, de melding zegt niet waar de cursor dan wel heen moet, een schuine snede zonder botkop erin wordt niet gezien, rig.py opdelen.
 
 Niet gecontroleerd: een echte print, Windows, Mac, een echte Sketchfab-Biped.
+
+## Uitslag GitHub-run 53176193267 (1 jan, GEZIEN)
+5.3.0 groen, 5.2.3 groen, **4.2.23 rood**: `knight_yellow_watertight`, een deel van de rechterknie had 4 open randen, daarna vielen beide heupen af. In de run van 1.2.37 werd die knie daar overgeslagen. Dus **niet klaar voor uitgave**. De rode taak is opnieuw gestart. 1.2.39 draait zo'n snede terug.
