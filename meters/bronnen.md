@@ -1,6 +1,6 @@
 # Meting per bron en per knop (sinds 10 dec 2026)
 
-Gemeten 2027-01-01 02:05 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
+Gemeten 2027-01-01 16:31 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
 
 ## Hoe echt is dit bezoek?
 
@@ -57,7 +57,7 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | zenn-boolean | Zenn-artikel over Blender-booleans (25 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | vtuber-nook | VTuber Nook, gewrichtencheck (25 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | dortus-gids-compare | dortus.com vergelijkingsgids (25 dec) | 0 | 0 | 0.00 | 0 | 0 |
-| yt-knip-besch | YouTube _jYrQXgm4qU, beschrijving, naar /click-cuts/ (25 dec) | 4 | 0 | 0.00 | 0 | 0 |
+| yt-knip-besch | YouTube _jYrQXgm4qU, beschrijving, naar /click-cuts/ (25 dec) | 5 | 0 | 0.00 | 1 | 0 |
 | yt-knip-reactie | YouTube _jYrQXgm4qU, vaste reactie, naar /click-cuts/gids/split-model-3d-print-blender/ (25 dec) | 2 | 0 | 0.00 | 0 | 0 |
 | yt-demo-pro-besch | YouTube Yte--ysR1ZI, beschrijving, naar /avatar/ (25 dec) | 2 | 0 | 0.00 | 0 | 0 |
 | yt-demo-pro-reactie | YouTube Yte--ysR1ZI, vaste reactie, naar /click-joints/joint-check/ (25 dec) | 2 | 0 | 0.00 | 0 | 0 |
@@ -296,6 +296,9 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | koop-booth-pro | ander event | ? | 1 | 0 |
 | koop-gumroad-click-cuts | ander event | ? | 12 | 0 |
 | mail-vak-getoond | ander event | ? | 1 | 0 |
+| menu-en | ander event | ? | 1 | 1 |
+| menu-ja | ander event | ? | 1 | 1 |
+| menu-prijs | ander event | ? | 1 | 1 |
 | menu-pro | ander event | ? | 4 | 0 |
 | mirror-bestand-geladen | ander event | ? | 1 | 0 |
 | naar-avatar | ander event | ? | 2 | 0 |
@@ -338,7 +341,7 @@ dortus.com/cuts is het algemene adres (profiel, reacties, en de knop "Send to my
 
 ## Proef: hulppagina gratis Click Joints laat zien wat Pro doet
 
-**loopt nog.** 9 bezoeken en 1 kliks op "See what Pro does with a rig", 2026-12-24 tot en met 2026-12-30.
+**loopt nog.** 11 bezoeken en 1 kliks op "See what Pro does with a rig", 2026-12-24 tot en met 2026-12-31.
 
 Grens, vooraf vastgelegd: oordeel bij 60 bezoeken of op 20 januari. 4 of meer kliks is doorgaan, 0 of 1 is stoppen, 2 of 3 is doormeten tot 120 bezoeken. Minder dan 30 bezoeken op 20 januari is geen uitslag. Eigen bezoek en automaten zitten in deze telling.
 
@@ -583,5 +586,9 @@ Hoort bij de uitslag: op 24 dec kreeg de pagina bovenaan drie knoppen, zes nieuw
 | 2026-12-31 | o2912-m2 | bezoek dortus.com | 1 |
 | 2026-12-31 | yt-articulated-besch | bezoek dortus.com | 1 |
 | 2026-12-31 | yt-knip-besch | bezoek dortus.com | 1 |
+| 2027-01-01 | knop:menu-en | kliks | 1 |
+| 2027-01-01 | knop:menu-ja | kliks | 1 |
+| 2027-01-01 | knop:menu-prijs | kliks | 1 |
+| 2027-01-01 | yt-knip-besch | bezoek dortus.com | 1 |
 
 Nullen per dag staan alleen in de csv. Een dag die nog loopt, telt tot het meetmoment.
