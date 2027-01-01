@@ -1387,7 +1387,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 from .. import gewricht
                 self._uitslag = None
                 from .. import maat
-                from . import een_lid_diep, verlies
+                from . import afstand, een_lid_diep, verlies
                 from .benen_open import herstel, klaar
                 een_lid_diep.RIG[0] = True
                 gewricht.STIL[0] = True  # 1.2.24 (R1): geen tussenmeldingen van elke poging, alleen het eindbericht
@@ -1406,6 +1406,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 finally:
                     verlies.STRENG[0] = None
                     een_lid_diep.RIG[0] = False
+                    afstand.kk_uit[0], afstand.dicht_op[0] = False, False  # ook na een fout halverwege
                     gewricht.STIL[0] = False
                     maat.NEK_EERST[0] = False
                 if self._uitslag is not None:
@@ -1684,7 +1685,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 schuin_vanaf = len(kandidaten)
             if soort != "HINGE" or sleutel != "ELBOW":
                 eigen_n = len(kandidaten)
-            from . import afstand, benen_vast, een_lid_diep, verlies
+            from . import afstand, benen_vast, een_lid_diep, scharnier_heel, verlies
             eerste_kand = None  # 1.2.4: kernmelding van de eerste plek (op het bot), zie reden_eerste
             # #953 (VRoid AvatarSample_F, 300 mm): de schouderkogel strandde op "keep 34 mm apart" met 30,7 mm tot
             # de elleboog (reik elleboog 26,9 + bolnaad 6,4, GEZIEN). Een kleinere kogel heeft een kleinere bolnaad.
@@ -1698,19 +1699,25 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                   inst.kogel_mm = maten[kleiner]  # zet Auto uit (eigenschappen.py)
               try:
                     andere, eerste = [], None
-                    for poging_kk in ((0, 1) if soort != "HINGE" else (0,)):
-                        if poging_kk == 1:
+                    for poging_kk in ((0, 1, 2) if soort != "HINGE" else (0,)):
+                        if poging_kk:
                             # Run 21: tweede poging zonder de kernregel kogel naast kogel. Die regel rekent met bollen en ziet
                             # niet dat twee heupen op twee benen zitten (MakeHuman-mens: heupen 33 mm uit elkaar, regel 34 mm).
                             # Alleen als de eerste poging op "too close" strandde, en daarna bewijzen: elke andere kogel van
                             # de figuur beweegt nog even ver (beweegproef opnieuw), anders terugdraaien.
-                            if ok or "too close" not in (melding or "").lower():
+                            # Poging 2 (1 jan, korte armen en benen): ook dichter bij knie of elleboog (afstand.dicht_op), met
+                            # hetzelfde soort bewijs voor die scharnieren (scharnier_heel). Ook de nek: naast ellebogen tot
+                            # 135 graden viel die anders af (Knight van three.js, GEZIEN).
+                            if ok or "too close" not in ((eerste[0] if eerste else melding) or "").lower():
                                 break
                             andere = kogels_van_figuur(context.scene, fig)
-                            if not andere:
+                            if poging_kk == 1 and not andere:
+                                continue
+                            if poging_kk == 2 and not afstand.scharnieren(doel):
                                 break
-                            eerste = (melding, vangnet, geblokkeerd)
-                            afstand.kk_uit[0] = True
+                            if eerste is None:
+                                eerste = (melding, vangnet, geblokkeerd)
+                            afstand.kk_uit[0], afstand.dicht_op[0] = True, poging_kk == 2
                         sla_tot, voor_sprong, voor_extra = 0, None, None
                         d_gewoon = None  # per ronde: alleen de maat van deze ronde telt voor de kleinere kogels
                         for i, (m, _mm) in enumerate(kandidaten):
@@ -1783,6 +1790,10 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 fout = (f"the neck of the ball would be thinner than {NEK_ONDER_MM:.1f} mm and could break "
                                         "when printed, place it by hand")
                             else:
+                                if ok and poging_kk == 2 and not scharnier_heel.heel(context, fig, doel, nieuw):
+                                    draai_terug(context, doel, voor)
+                                    ok, melding = False, "too close to another joint"
+                                    continue
                                 # 23 dec (goblin): ook een scharnier; de knie nam beide benen en de handen mee ("left shin").
                                 fout = kogel_fout(context, arm, naam, nieuw, doel) if ok else None
                             if soort != "HINGE":
@@ -1823,7 +1834,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                             melding, vangnet, geblokkeerd = voor_extra
                         if not ok and voor_sprong is not None:
                             melding, vangnet, geblokkeerd = voor_sprong
-                    afstand.kk_uit[0] = False
+                    afstand.kk_uit[0], afstand.dicht_op[0] = False, False
                     if ok and eerste is not None:
                         if not all(kogel_heel(context, fig, b) for b in andere if b.name in bpy.data.objects):
                             draai_terug(context, doel, voor)

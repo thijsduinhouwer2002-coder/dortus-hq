@@ -221,6 +221,7 @@ Los van Blender, op tak `webtool-gewricht` in de repo dortus (niet live): `tools
   - `bot_lengte`: een bot langer dan `LANG_BOT` keer de afstand tot zijn kind (4 meter bij Mixamo in centimeters) telt als die afstand.
   - `wig_weg` (1 jan): weigert een kogel die meer dan 20 keer zijn eigen inhoud en meer dan 2% van het figuur weghaalt. De knop probeert dan de volgende plek. Dat kost gewrichten: Xbot van 9 naar 7, Big Vegas van 7 naar 6. Het lijf blijft wel heel.
   - `HEUP_KOGEL_MIN`: een heupkogel die minder dan 12 graden draait wordt een scharnier als dat minstens 50 graden naar voren haalt (VRoid, zoals in 1.2.35); de andere heup dan ook. Niet in de ronde met krappe knieën.
+  - `afstand.dicht_op` en `scharnier_heel.py` (testversie 1.2.37): strandt een kogel op "too close", dan telt in een extra poging alleen de knokkel van knie of elleboog plus 2 mm wand. Daarna draait het onderste lid echt om zijn as: raakt het eerder of later dan voor de snede (meer dan 2 graden), dan gaat de kogel terug.
   - `driekwart_lid`: de heup- en schoudercontrole kijkt op driekwart van heup naar de echte knie, niet van het bot zelf. Een VRoid-dijbot wijst met Temperance naar een hulpbotje op 13 mm; daardoor keurde `kogel_fout` dezelfde heup soms goed en soms af.
   - `NUMMER_ZEGT`: heeft een lid L_leg0001 en L_leg0002, dan zegt het nummer welk bot het is en blijft 0001 staan.
 - `waaier._plaat` (31 dec): donker vlak achter het getal en achter "past limit", als laatste getekend. Ligt "past limit" op het getal, dan schuift hij erboven.

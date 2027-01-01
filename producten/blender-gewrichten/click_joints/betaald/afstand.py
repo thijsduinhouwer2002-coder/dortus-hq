@@ -38,6 +38,12 @@ STAP = 5
 # Pro 1.1 (run 21): tijdens de tweede poging van "Figure from rig" staat de kernregel kogel naast kogel uit; daarna
 # bewijst de beweegproef van de andere kogels dat niets stuk ging (rig.kogel_heel).
 kk_uit = [False]
+# 1 jan 2027 (proef met tien nieuwe figuren: op 4 van de 10 past op een korte dij of bovenarm geen kogel naast de knie of
+# elleboog). reik rekent met een bol om het scharnier waar de hele buigruimte in zit, maar die ligt aan één kant. In een
+# extra poging van "Figure from rig" telt alleen wat echt heel moet blijven: de knokkel plus DICHT_WAND_MM. Daarna bewijst
+# scharnier_heel.py dat knie of elleboog nog net zo ver buigt en zijn eindstop houdt; anders terug.
+dicht_op = [False]
+DICHT_WAND_MM = 2.0  # GOK: wand tussen knokkel en kogel, niet geprint
 
 _oud_te_dicht = [None]
 _oud_markeer = [None]
@@ -113,9 +119,12 @@ def te_dicht_kogel(bron, centrum, richting, maat, u):
     naad = maat.get("naad_r", -1.0)
     spleet = spleet_van(maat) if naad > 0 else None
     naad = grote_naad(naad, maat) if naad > 0 else naad
+    lijst = scharnieren(bron)
+    if dicht_op[0]:
+        lijst = [(p, min(reik, k + DICHT_WAND_MM * u) if k > 0 else reik, k) for p, reik, k in lijst]
     paren = [((Vector(centrum) - p).length,
               reik + reik_naar(p, centrum, richting, naad, maat["r"], maat["s"], u, spleet))
-             for p, reik, _k in scharnieren(bron) if reik >= 0]
+             for p, reik, _k in lijst if reik >= 0]
     eigen = nodig_mm(paren, u)
     uit = [n for n in (kern, eigen) if n is not None]
     return max(uit) if uit else None

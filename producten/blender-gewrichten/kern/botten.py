@@ -129,7 +129,8 @@ def _nummers(botnamen):
 # 31 dec (proef met tien mensfiguren): Maya-riggers plakken "_bind_JNT" of "_jnt" achter elk bot en tellen met vier
 # cijfers ("L_armUpper0001_bind_JNT", Bitmoji: 0 gewrichten, GEZIEN). Alleen als bijna het hele skelet zo'n staart heeft.
 STAART = "STAART"
-_STAART = re.compile(r"(?:_(?:bind|bnd|jnt|joint|jt|bone|skin))+$", re.I)
+# 1 jan (Meebit: "LeftUpperArmBone", 0 gewrichten, GEZIEN): ook zonder streepje, maar dan alleen met een hoofdletter.
+_STAART = re.compile(r"(?:_(?:bind|bnd|jnt|joint|jt|bone|skin))+$|(?-i:(?<=[a-z])(?:Bone|Joint|Jnt))$", re.I)
 NUMMER_ZEGT = "NUMMER_ZEGT"  # L_leg0001, L_leg0002: hier zegt het nummer welk bot het is, dus niet weghalen (keuring 1 jan)
 _EERSTE = re.compile(r"^(.*[^\d])0+1$")  # 0001 = het gewricht zelf, 0003 = een draaistuk verderop: dat telt niet
 

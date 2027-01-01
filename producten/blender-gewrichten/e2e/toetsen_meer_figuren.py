@@ -14,6 +14,7 @@ Zelfgemaakte figuren van 200 mm met een rig en gewichten, geen downloads. Code 0
 10. Houdt een ander deel (een stijve jas) het lid eerder tegen, dan zegt de lijst op hoeveel
    graden; het eigen bereik van het scharnier blijft."""
 import importlib
+import math
 import sys
 
 import bpy
@@ -564,6 +565,29 @@ def main():
     kies(a)
     n = draai()[0]
     check(exact or {"Left hip", "Right hip"} <= n, f"kort dijbot: beide heupen ({sorted(n)})")
+    # 15. (1 jan 2027, korte dijen en bovenarmen) een kogel dichter bij knie of elleboog dan de afstandsregel telt alleen als
+    # het scharnier daarna nog net zo ver buigt en zijn eindstop houdt. Hier een hefboom die op een stop draait.
+    heel = importlib.import_module(P + "scharnier_heel")
+    zelf = {"cj_figuur": "proef", "cj_soort": "SCHARNIER", "cj_scharnier_punt": [0, 0, 50.0], "cj_snijpunt": [0, 0, 50.0],
+            "cj_as": [0, 0, -1.0], "cj_buigkant": [0, 1.0, 0], "cj_breedte": 30.0, "cj_naad_r": 5.0, "cj_bereik_graden": 60.0}
+    hefboom = blok("heel_B", (0, 0, 30), (4, 4, 18), cj_deel="B", **zelf)
+    as_ = Vector(zelf["cj_as"]).cross(Vector(zelf["cj_buigkant"]))
+
+    def op(graden):  # midden van de hefboom na draaien om de scharnieras
+        return tuple(Vector((0, 0, 50)) + Matrix.Rotation(math.radians(graden), 3, as_) @ Vector((0, 0, -20)))
+    stop, kolom = op(95), (0, 0, 70)
+    for wat, extra, wil in (("alles blijft", (stop,), True), ("eindstop weg", (), False), ("kogel in de weg", (stop, op(50)), False)):
+        doel = _vorm("heel_doel", [(kolom, (8, 8, 15), "a"), (stop, (4, 4, 4), "a")])
+        doel["cj_scharnieren"] = [0.0, 0.0, 50.0, 20.0, 3.0]
+        boven = blok("heel_A", kolom, (8, 8, 15), cj_deel="A")
+        los = _vorm("heel_rest", [(q, (4, 4, 4), "a") for q in extra] or [((200, 0, 0), (4, 4, 4), "a")])
+        los["cj_deel"] = "B"
+        bpy.context.view_layer.update()
+        uit = heel.heel(bpy.context, "proef", doel, [boven, los])
+        check(uit is wil, f"scharnier naast een nieuwe kogel, {wat}: {uit} (verwacht {wil})")
+        for o in (doel, boven, los):
+            bpy.data.objects.remove(o)
+    bpy.data.objects.remove(hefboom)
     print("[meer] KLAAR", len(FOUT), "FOUT", flush=True)
     sys.exit(1 if FOUT else 0)
 

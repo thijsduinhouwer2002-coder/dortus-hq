@@ -96,3 +96,10 @@ def test_keten_geen_tafelpoot():
         om = {b: b.replace("leg_joint", woord + "_leg").replace("Skeleton_arm", woord + "_arm") for b in CESIUM}
         tafel = {om[b]: om.get(o) for b, o in CESIUM.items()}
         assert not B.gewrichten(list(tafel), ouders=tafel), woord
+
+
+def test_staart_zonder_streepje():
+    meebit = ["HipsBone", "SpineBone", "ChestBone", "NeckBone", "HeadBone"] + [
+        f"{k}{b}Bone" for k in ("Left", "Right") for b in ("Shoulder", "UpperArm", "LowerArm", "Hand", "UpperLeg", "LowerLeg", "Foot")]
+    assert set(_namen(meebit)) == NEGEN
+    assert B._STAART.sub("", "Backbone") == "Backbone" and B._STAART.sub("", "L_bone") == "L"
