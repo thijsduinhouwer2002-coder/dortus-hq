@@ -121,6 +121,20 @@ def klein_weg(me, max_deel=0.05):
     bm.free()
 
 
+def las(ob, u):
+    """1 jan 2027 (toetspop met dijen tegen elkaar, voxel 1 mm): de boolean gaf 4 open randen ver van de naad, bij de schouder:
+    twee punten op precies dezelfde plek (GEZIEN). De naad viel weg en daarna ook de andere heup. Zulke punten aan een open
+    rand weer samen; blijft er iets open, dan weigert heup_lijm zoals altijd."""
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    punten = list({v for e in bm.edges if len(e.link_faces) != 2 for v in e.verts})
+    if punten:
+        bmesh.ops.remove_doubles(bm, verts=punten, dist=0.001 * u)
+        bm.to_mesh(ob.data)
+    bm.free()
+
+
 def heup_lijm(context, arm, pb, mesh, fig, naam):
     """Vlakke naad dwars door de dij van deze heup, net onder het kruis, alleen aan de kant van dit been (de doos
     begint in het midden tussen de benen). Geeft True als de dij nu een eigen, gesloten deel is; anders alles terug."""
@@ -174,6 +188,7 @@ def heup_lijm(context, arm, pb, mesh, fig, naam):
                 if m.type == "BOOLEAN":
                     doel.modifiers.remove(m)
             _pas_toe(context, doel, doos, "DIFFERENCE")
+            las(doel, u)
             ok = is_gesloten(doel)[0] and stukken(doel) <= waren and deel_met(context, [doel, dij_ob], dij) is dij_ob
     finally:
         bpy.data.objects.remove(doos)

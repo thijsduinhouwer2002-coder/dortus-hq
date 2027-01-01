@@ -1698,7 +1698,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
               if maten[kleiner] is not None:
                   inst.kogel_mm = maten[kleiner]  # zet Auto uit (eigenschappen.py)
               try:
-                    andere, eerste = [], None
+                    andere, eerste, dicht_gezien = [], None, False
                     for poging_kk in ((0, 1, 2) if soort != "HINGE" else (0,)):
                         if poging_kk:
                             # Run 21: tweede poging zonder de kernregel kogel naast kogel. Die regel rekent met bollen en ziet
@@ -1708,12 +1708,15 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                             # Poging 2 (1 jan, korte armen en benen): ook dichter bij knie of elleboog (afstand.dicht_op), met
                             # hetzelfde soort bewijs voor die scharnieren (scharnier_heel). Ook de nek: naast ellebogen tot
                             # 135 graden viel die anders af (Knight van three.js, GEZIEN).
-                            if ok or "too close" not in ((eerste[0] if eerste else melding) or "").lower():
+                            # dicht_gezien: ook als maar een deel van de plekken zo strandde en de laatste reden iets anders zegt
+                            # (linkerheup van Michelle: "too thin", GEZIEN).
+                            if ok:
                                 break
+                            strandde = "too close" in ((eerste[0] if eerste else melding) or "").lower()
                             andere = kogels_van_figuur(context.scene, fig)
-                            if poging_kk == 1 and not andere:
+                            if poging_kk == 1 and not (strandde and andere):
                                 continue
-                            if poging_kk == 2 and not afstand.scharnieren(doel):
+                            if poging_kk == 2 and not ((strandde or dicht_gezien) and afstand.scharnieren(doel)):
                                 break
                             if eerste is None:
                                 eerste = (melding, vangnet, geblokkeerd)
@@ -1751,6 +1754,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 een_lid_diep.ALTIJD_H[0] = False
                             if not ok and sleutel in ("HIP", "SHOULDER"):  # e2e-log: waarom een plek afviel, met de maten
                                 print(f"[cj-rig] {naam}, spot {i + 1} of {len(kandidaten)} ({_mm:.1f} mm): {melding}", flush=True)
+                            dicht_gezien = dicht_gezien or (not ok and "too close" in (melding or "").lower())
                             if i == 0 and not ok and eerste_kand is None:
                                 eerste_kand = melding
                             if ok:
@@ -1790,7 +1794,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 fout = (f"the neck of the ball would be thinner than {NEK_ONDER_MM:.1f} mm and could break "
                                         "when printed, place it by hand")
                             else:
-                                if ok and poging_kk == 2 and not scharnier_heel.heel(context, fig, doel, nieuw):
+                                if ok and poging_kk == 2 and not scharnier_heel.heel(context, fig, doel, nieuw, eenheid_per_mm(context.scene)):
                                     draai_terug(context, doel, voor)
                                     ok, melding = False, "too close to another joint"
                                     continue

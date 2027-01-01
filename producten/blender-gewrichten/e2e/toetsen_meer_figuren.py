@@ -6,7 +6,7 @@ Zelfgemaakte figuren van 200 mm met een rig en gewichten, geen downloads. Code 0
 3. Kan het niet (geen gewichten, IK op het been, bewerkte kopie): de rig staat weer precies zoals eerst en de uitleg blijft.
 4. Botnamen met een volgnummer van Sketchfab: dezelfde gewrichten als zonder.
 5. Een mesh met een gat erin: de knop maakt zelf een dichte kopie, het model blijft bewaard.
-6. Korte bovenarm (niet in 4.2): de elleboog stopt bij 90 graden als de schouder er anders niet past; een grens uit de rig blijft.
+6. Korte bovenarm (niet in 4.2): de schouder past naast 135, en anders stopt de elleboog bij 90 graden; een grens uit de rig blijft.
 7. Zwaar figuur: het omhulsel gaat nooit met Exact door Self Intersection (meer dan 10 GB, Blender viel om).
 8. Na de keuring van 28 dec: lukt er geen enkel gewricht, staan de originelen in een verborgen collectie, of telt een
    ronde op de fijne mesh, dan staat de rig weer zoals eerst. De ronde met krappe ellebogen krijgt ook een spleet.
@@ -250,8 +250,19 @@ def main():
     armen = {f"{k} {g}" for k in ("Left", "Right") for g in ("shoulder", "elbow")}
     if importlib.import_module(P.replace(".betaald.", ".gewricht")).solver_naam() == "MANIFOLD":
         check(armen <= n, f"korte bovenarm: schouders en ellebogen allebei ({sorted(armen - n)} ontbreken)")
-        check(all("90" in graden(lijst, f"{k} elbow") for k in ("Left", "Right")) and "Elbows bend up to 90" in t,
-              f"korte bovenarm: de elleboog stopt bij 90, en dat staat erbij ({graden(lijst, 'Left elbow')})")
+        # Sinds 1.2.37 past de schouder naast een elleboog die gewoon 135 haalt (afstand.dicht_op).
+        check(all("135" in graden(lijst, f"{k} elbow") for k in ("Left", "Right")) and "Elbows bend" not in t,
+              f"korte bovenarm: de elleboog houdt 135 ({graden(lijst, 'Left elbow')})")
+        # De ronde met ellebogen tot 90 blijft het vangnet: zet de nieuwe regel uit, dan moet die nog werken.
+        af = importlib.import_module(P + "afstand")
+        wand, af.DICHT_WAND_MM = af.DICHT_WAND_MM, 1e6
+        try:
+            figuur(schoen=9, arm_lang=30, arm_dik=9)
+            n, lijst, t, over = draai()
+        finally:
+            af.DICHT_WAND_MM = wand
+        check(armen <= n and all("90" in graden(lijst, f"{k} elbow") for k in ("Left", "Right")) and "Elbows bend up to 90" in t,
+              f"korte bovenarm zonder de nieuwe regel: de elleboog stopt bij 90, en dat staat erbij ({graden(lijst, 'Left elbow')})")
     else:  # 4.2: geen tweede ronde (geheugen), dus zoals 1.2.33: ellebogen wel, schouders niet, en geen valse belofte
         check({"Left elbow", "Right elbow"} <= n and "Elbows bend" not in t, f"korte bovenarm in 4.2: ellebogen ({sorted(n)})")
     a, b, arm = figuur(schoen=9, arm_lang=45)
@@ -569,21 +580,25 @@ def main():
     # het scharnier daarna nog net zo ver buigt en zijn eindstop houdt. Hier een hefboom die op een stop draait.
     heel = importlib.import_module(P + "scharnier_heel")
     zelf = {"cj_figuur": "proef", "cj_soort": "SCHARNIER", "cj_scharnier_punt": [0, 0, 50.0], "cj_snijpunt": [0, 0, 50.0],
-            "cj_as": [0, 0, -1.0], "cj_buigkant": [0, 1.0, 0], "cj_breedte": 30.0, "cj_naad_r": 5.0, "cj_bereik_graden": 60.0}
+            "cj_as": [0, 0, -1.0], "cj_buigkant": [0, 1.0, 0], "cj_breedte": 30.0, "cj_naad_r": 5.0, "cj_bereik_graden": 60.0, "cj_achter_graden": 60.0}
     hefboom = blok("heel_B", (0, 0, 30), (4, 4, 18), cj_deel="B", **zelf)
     as_ = Vector(zelf["cj_as"]).cross(Vector(zelf["cj_buigkant"]))
 
     def op(graden):  # midden van de hefboom na draaien om de scharnieras
         return tuple(Vector((0, 0, 50)) + Matrix.Rotation(math.radians(graden), 3, as_) @ Vector((0, 0, -20)))
-    stop, kolom = op(95), (0, 0, 70)
-    for wat, extra, wil in (("alles blijft", (stop,), True), ("eindstop weg", (), False), ("kogel in de weg", (stop, op(50)), False)):
-        doel = _vorm("heel_doel", [(kolom, (8, 8, 15), "a"), (stop, (4, 4, 4), "a")])
+    stop, achter, kolom = op(95), op(-95), (0, 0, 70)
+    kogel = {"cj_soort": "KOGEL", "cj_centrum": [0, 0, 70.0], "cj_kogel_r": 4.0, "cj_naad_r": 6.0, "cj_speling_mm": 0.2, "cj_as": [0, 0, -1.0]}
+    for wat, extra, wil in (("alles blijft", (stop, achter), True), ("eindstop weg", (achter,), False),
+                            ("achterstop weg", (stop,), False), ("kogel in de weg", (stop, achter, op(50)), False),
+                            ("scharnier niet te vinden", (stop, achter), False), ("wand te dun", (stop, achter), False)):
+        doel = _vorm("heel_doel", [(kolom, (8, 8, 15), "a"), (stop, (4, 4, 4), "a"), (achter, (4, 4, 4), "a")])
         doel["cj_scharnieren"] = [0.0, 0.0, 50.0, 20.0, 3.0]
-        boven = blok("heel_A", kolom, (8, 8, 15), cj_deel="A")
-        los = _vorm("heel_rest", [(q, (4, 4, 4), "a") for q in extra] or [((200, 0, 0), (4, 4, 4), "a")])
+        boven = blok("heel_A", kolom, (8, 8, 15), cj_deel="A", **dict(kogel, cj_centrum=[0, 0, 58.0] if "dun" in wat else kogel["cj_centrum"]))
+        hefboom["cj_snijpunt"] = [0, 0, 51.0] if "vinden" in wat else zelf["cj_snijpunt"]
+        los = _vorm("heel_rest", [(q, (4, 4, 4), "a") for q in extra])
         los["cj_deel"] = "B"
         bpy.context.view_layer.update()
-        uit = heel.heel(bpy.context, "proef", doel, [boven, los])
+        uit = heel.heel(bpy.context, "proef", doel, [boven, los], 1.0)
         check(uit is wil, f"scharnier naast een nieuwe kogel, {wat}: {uit} (verwacht {wil})")
         for o in (doel, boven, los):
             bpy.data.objects.remove(o)

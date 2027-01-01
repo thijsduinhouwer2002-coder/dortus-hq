@@ -165,6 +165,7 @@ def main():
     figuur(70.0)
     r, per, delen, over, fig = uitvoeren()
     check("Left shoulder" in per and "Right shoulder" in per, "korte figuur: schouders lukken")
+    check(all(mod("gesloten").is_gesloten(o)[0] for o in delen), f"korte figuur: alle {len(delen)} delen gesloten")
     eerlijk = "Left hip (too close" in over or "Left hip (no room on this" in over
     if oud:
         check("Left hip" not in per and eerlijk, f"korte figuur: heup eerlijk overgeslagen ({over})")
@@ -173,7 +174,15 @@ def main():
         # meer nodig: dezelfde twee heupen naast knieën die 135 houden. Strenger dus, minder buiging is fout.
         check("Left hip" in per and "Right hip" in per, f"korte figuur: twee heupen ({over})")
         check(all(per[n]["graden"] > 130 for n in ("Left knee", "Right knee")), "korte figuur: knieën houden 135")
-    check(all(mod("gesloten").is_gesloten(o)[0] for o in delen), f"korte figuur: alle {len(delen)} delen gesloten")
+        # De ronde met knieën tot 90 blijft het vangnet: zonder de nieuwe regel moeten dezelfde heupen daarnaast lukken.
+        wand, af.DICHT_WAND_MM = af.DICHT_WAND_MM, 1e6
+        try:
+            figuur(70.0)
+            per90 = uitvoeren()[1]
+        finally:
+            af.DICHT_WAND_MM = wand
+        check("Left hip" in per90 and "Right hip" in per90 and all(abs(per90[n]["graden"] - 90) < 1 for n in (
+            "Left knee", "Right knee")), "korte figuur zonder de nieuwe regel: twee heupen naast knieën tot 90")
     if not oud:  # nog korter: geen heup, ook niet naast 90. Dan met reden overgeslagen en de knieën weer tot 135.
         figuur(42.0)
         r, per, delen, over, fig = uitvoeren()
