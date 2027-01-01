@@ -124,3 +124,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 1 jan 2027 ±08:08 NL, van de automatische keurder: blender-gewrichten akkoord ja
 Keuring van 3164202..2071794: `platformen/blender/keuring/2027-01-01-auto-blender-gewrichten-2071794.md`. Moet en kan: **Moet:** niets. **Kan:** - Zet bij het "0 FOUT"-resultaat een link naar het log van de run, of de regel uit het log, zodat het nagekeken kan worden. - Leg uit wat het verschil is voor Xbot (twee heupscharnieren van 60 graden) ten opzichte van de vorige versie, als het aantal gelijk bleef. - Zet bij de drie rode runs een link naar het oordeel, zodat "akkoord ja" te controleren is. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
 Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
+
+## 1 jan 2027 ±10:09 NL, van de automatische keurder: blender-gewrichten akkoord ja
+Keuring van 2071794..df6b57a: `platformen/blender/keuring/2027-01-01-auto-blender-gewrichten-df6b57a.md`. Moet en kan: **Moet:** niets. **Kan:** - Zet bij de nieuwe regel GEZIEN of DERDEN, en een link naar de run. Dan kan een lezer de groene uitslag zelf nagaan. - Noem in de regel de sha256 of de naam van de zip die bij deze run hoort. Dan blijft duidelijk dat de gekeurde code de uitgebrachte code is. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
