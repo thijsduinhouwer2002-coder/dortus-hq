@@ -136,3 +136,7 @@ Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thij
 ## 1 jan 2027 21:32 NL, van de beeldvergelijking (automatisch): blender-gewrichten
 1 plaatje(s) sterk anders dan de vorige geslaagde run of leeg (4.2.23). Geen rode test: kijk of het zo bedoeld is.
 Welke plaatjes: https://github.com/thijsduinhouwer2002-coder/dortus-hq/blob/schermen/referentie/blender-gewrichten/main/GEMELD.md
+
+## 1 jan 2027 ±21:42 NL, van de automatische keurder: blender-gewrichten akkoord nee
+Keuring van 5f2a48d..6c24c60: `platformen/blender/keuring/2027-01-01-auto-blender-gewrichten-6c24c60.md`. Moet en kan: **Moet** 1. Geen groene run van 1.2.39 (A1). Uitbrengen pas na groen in 4.2.23, 5.2.3 en 5.3.0, met de rode knie van `knight_yellow_watertight` opgelost. 2. `architectuur.md` bijwerken met de drie nieuwe dingen uit B1. **Kan** 1. `rig.py` opdelen (B2, al bekend en open). 2. De toets `dunne_armen` ook op 4.2 een echte controle geven (A4). 3. Laten zien dat de versoepeling bij `dicht_op` en het verplaatste elleboogblok niets breken (A5 en A6). 4. Het schouderscharnier en de "place it by hand"-reden beter zichtbaar maken voor de gebruiker (deel C). Los elk moet-punt op en push opnieuw; de keurder kijkt dan weer. Hij leest alleen tekst, dus beeld en speelplezier blijven bij Daan en Iris.
+Webpagina's lees je met `curl` in Bash, nooit met WebFetch. WebFetch vraagt Thijs om toestemming en dan staat alles stil.
