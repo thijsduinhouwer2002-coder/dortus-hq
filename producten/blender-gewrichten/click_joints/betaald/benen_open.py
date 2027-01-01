@@ -128,16 +128,35 @@ def _zet_open(context, arm, benen, voor, graden):
     return True
 
 
-def open_benen(context, arm, mesh, voor, nieuwe_kopie):
+KNIE_HOOG = 0.12  # deel van knie naar heup: op deze hoogte boven de knie moeten de benen los zijn (knie_ook)
+
+
+def rest_vast(context, ob, benen):
+    """Hangen de twee onderbenen nog aan elkaar als je het figuur KNIE_HOOG boven de knieën doorsnijdt?"""
+    from .benen_vast import samen
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(context.evaluated_depsgraph_get()))
+    try:
+        me.transform(ob.matrix_world)
+        z = max(b["knie"].z + KNIE_HOOG * (b["dij"] - b["knie"]).length for b in benen)
+        return bool(samen(me, Matrix.Translation(Vector((0, 0, z))), 0.0, benen, bij_cursor=False))
+    finally:
+        bpy.data.meshes.remove(me)
+
+
+def open_benen(context, arm, mesh, voor, nieuwe_kopie, knie_ook=False):
     """(mesh, graden): een nieuwe dichte kopie met de benen open, of (mesh, 0) als het niet hoeft of niet kan.
-    voor: voorkant van de figuur in de wereld. nieuwe_kopie(bronnen): maakt de kopie zoals Make watertight, of None."""
-    from .benen_vast import schenen_vast
+    voor: voorkant van de figuur in de wereld. nieuwe_kopie(bronnen): maakt de kopie zoals Make watertight, of None.
+    knie_ook: ook als ze pas bij de knie vastzitten (benen_vast.knie_vast)."""
+    from .benen_vast import knie_vast, schenen_vast
+
+    def vast(ob):
+        return bool(schenen_vast(context, arm, ob)) or knie_ook and knie_vast(context, arm, ob)
     _oud[0] = None
     bron = _bronnen(arm, mesh)
     benen = _benen(arm) if bron else None
     if benen is None or not _hangt_aan(bron, [b for dij, scheen, _v in benen for b in (dij, scheen)]):
         return mesh, 0
-    if not schenen_vast(context, arm, mesh):
+    if not vast(mesh):
         return mesh, 0
     voor = Vector((voor[0], voor[1], 0.0))
     if voor.length < 1e-6:
@@ -168,7 +187,7 @@ def open_benen(context, arm, mesh, voor, nieuwe_kopie):
             if kopie is None:
                 continue
             context.view_layer.update()
-            if not schenen_vast(context, arm, kopie):
+            if not vast(kopie):
                 gelukt = kopie, graden
                 break
             data = kopie.data

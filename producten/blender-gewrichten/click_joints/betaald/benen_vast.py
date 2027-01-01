@@ -216,6 +216,15 @@ def schenen_vast(context, arm, ob):
         bpy.data.meshes.remove(me)
 
 
+def knie_vast(context, arm, ob):
+    """1.2.40: True als de benen net boven de knie aan elkaar zitten (wijde broekspijpen die elkaar daar raken), ook als de
+    schenen los zijn. schenen_vast kijkt onder de knie en zag dat niet: bij Male_Adult_01 van Rocketbox vielen beide
+    knieën en een heup af (GEZIEN)."""
+    from .benen_open import rest_vast
+    benen = been_punten(arm)
+    return benen is not None and rest_vast(context, ob, benen)
+
+
 def _cursor():
     """De 3D-cursor op de echte plek, ook als het deel in beeld verschoven staat (gewricht.NAAR_ECHT)."""
     from .. import gewricht

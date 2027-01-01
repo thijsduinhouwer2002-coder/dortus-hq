@@ -1536,7 +1536,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                     kopie["cj_delen"] = [o.name for o in bronnen]
             return kopie
 
-        nieuw, graden = open_benen(context, arm, mesh, figuur_voor(arm, lijst), nieuwe_kopie)
+        nieuw, graden = open_benen(context, arm, mesh, figuur_voor(arm, lijst), nieuwe_kopie,
+                                   knie_ook=self._knie_ook)
         if graden:
             mesh.hide_set(True)
             mesh.select_set(False)
@@ -1544,6 +1545,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             context.view_layer.objects.active = nieuw
             context.view_layer.update()
         return nieuw, graden
+
+    _knie_ook = False  # 1.2.40: een knie viel af omdat de broekspijpen elkaar daar raken; dan ook daarvoor de benen open
 
     def _uit_rig(self, context):
         from . import figuur
@@ -1553,6 +1556,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         if arm is None:
             self.report({"WARNING"}, "No rig found: this mesh has no Armature modifier or armature parent.")
             return {"CANCELLED"}
+        begin, bron = {o.name for o in bpy.data.objects}, mesh
         lijst = gewrichten(arm, self.meer)
         if not lijst:
             self.report({"WARNING"}, f"No shoulders, elbows, hips, knees or neck found in the bone names of {arm.name}.")
@@ -1946,6 +1950,9 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                       # too close to this limb"). Dat geldt voor deze ene plek, dus ook dan de volgende.
                                       or (melding is None and soort != "HINGE")
                                       or melding == benen_vast.MELD
+                                      # 1.2.40 (Rocketbox Male_Adult_01, GEZIEN): op de knie zelf loopt de zoom van de broek door het
+                                      # snijvlak ("joined to another part ... on both sides"); 6,5 mm lager gaat het goed.
+                                      or (soort == "HINGE" and "on both sides of the cut" in laag)
                                       or (soort == "HINGE" and ("too thin" in laag or "tight" in laag)))
                             if not ok and not verder and precies_vanaf is not None and i < precies_vanaf:
                                 # #1153 (VRChat-FBX, elk bot omhoog): de nek strandde op de eerste plek op "too thin
@@ -2118,6 +2125,20 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 noem_lid(context, doel, nieuw, m.to_translation(), arm.matrix_world @ pb.head,
                          bot_staart(arm, pb), sleutel, naam, bot_punten(arm, pb, m.to_translation()))
             else:
+                from .. import een_lid
+                if (sleutel == "KNEE" and not geopend and not self._knie_ook and melding is not None
+                        and any(melding[:40] == t[:40] for t in (een_lid.MELD_VAST, een_lid.MELD_DICHT))
+                        and benen_vast.knie_vast(context, echte_arm, mesh)):
+                    print("[cj-rig] legs are joined at the knee: again with the legs open", flush=True)
+                    cursor.matrix = oud_cursor
+                    context.scene.pop("cj_benen_los", None)
+                    context.scene.pop("cj_kruis_z", None)
+                    from .rig_dicht import _terug
+                    _terug(context, bron, begin)
+                    for o in mee:
+                        o.hide_set(False)
+                    self._knie_ook = True
+                    return self._uit_rig(context)
                 from .redenen import leesbaar  # 1.2.3: wat de koper kan doen als de snede zelf misging
                 if melding in benen_vast.MELDINGEN:
                     al = vaste_benen is not None

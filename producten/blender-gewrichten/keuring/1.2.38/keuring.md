@@ -15,3 +15,5 @@ Niet gecontroleerd: een echte print, Windows, Mac, een echte Sketchfab-Biped.
 
 ## Uitslag GitHub-run 53176193267 (1 jan, GEZIEN)
 5.3.0 groen, 5.2.3 groen, **4.2.23 rood**: `knight_yellow_watertight`, een deel van de rechterknie had 4 open randen, daarna vielen beide heupen af. In de run van 1.2.37 werd die knie daar overgeslagen. Dus **niet klaar voor uitgave**. De rode taak is opnieuw gestart. 1.2.39 draait zo'n snede terug.
+
+Herhaling van alleen de rode taak (4.2.23, zelfde code, klaar op 2 jan rond 00:45 NL, GEZIEN): **groen**. De fout is dus toeval en niet weg: de ene keer snijdt 4.2 de knie met 4 open randen, de andere keer niet. Advies: 1.2.38 niet uitbrengen, 1.2.39 heeft er een controle voor.
