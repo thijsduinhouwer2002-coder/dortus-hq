@@ -120,6 +120,10 @@ jobs:
             git checkout -q -f -B opslaan origin/main
             (cd "$UIT" && find platformen -type f) | while read -r F; do mkdir -p "$(dirname "$F")"; cp "$UIT/$F" "$F"; done
             for B in "$UIT"/berichten/*.md; do [ -f "$B" ] && cat "$B" >> "berichten/$(basename "$B")"; done
+            # Oude meldingen met "akkoord ja" letterlijk naar berichten/archief/, anders loopt het bestand over de grens van check.py.
+            for B in "$UIT"/berichten/*.md; do
+              if [ -f "$B" ]; then python3 organisatie/controle/berichten_archief.py "berichten/$(basename "$B")" || echo "Archiveren lukte niet, de keuring gaat gewoon door"; fi
+            done
             git add -A platformen berichten
             git diff --cached --quiet && { echo "Niets op te slaan"; exit 0; }
             git commit -q -m "Automatische keuring $LIJST"
