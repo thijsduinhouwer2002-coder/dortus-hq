@@ -1,0 +1,9 @@
+# gemaakt: 2027-01-02T08:06:10Z
+# workflow: .github/workflows/blender-gewrichten-e2e.yml (.github/workflows/blender-gewrichten-e2e.yml)
+# run: 53258082878 https://github.com/thijsduinhouwer2002-coder/dortus-hq/actions/runs/53258082878
+# commit: dac3f00f tak claude/project-thread-cldrv6-1239 gestart door push
+# mislukte stappen: geen stap gemarkeerd (zie de run)
+# per mislukte job de laatste 200 regels (bij workflows met secrets alleen de foutregels); persoonsgegevens en sleutels weggehaald.
+# wordt na 7 dagen vanzelf opgeruimd.
+
+(geen log gevonden; misschien faalde de run voor er een stap draaide, bijvoorbeeld een fout in de yml)
