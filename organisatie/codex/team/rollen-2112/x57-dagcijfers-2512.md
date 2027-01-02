@@ -58,3 +58,10 @@ Bewust niet: een koopknop bij de gewrichtencheck (0 bezoek op 24 dec, dus niet t
 | 8 en 25 jan | Made with VRM | `madewithvrm` | 25 jan: 10 bezoeken* |
 | 14 jan | nieuwstips en mails van vandaag | het nummer (`x201`, `x504`) | antwoorden tellen; 1 op 8 is gewoon |
 | 22 jan | vergelijkingspagina, gids Meshy en Tripo, /touch/ | `dortus-gids-compare`, Search Console, `wil-dit` | 10 bezoeken per pagina* |
+
+## Uitslag proef 2 (gemeten 2 jan 2027, 10:18 NL)
+**Stoppen: 40 nieuwe weergaven, de grens was 42.** De demofilm `Yte--ysR1ZI` ging van 37 (25 dec 20:09) naar 77 (GEZIEN in YouTube Studio, sinds publicatie).
+- De Shorts brachten bijna niets: bronnen sinds publicatie zijn zoeken 48,0%, extern 23,4%, browsefuncties 19,5%, direct 2,6%, anders 6,5%. Shorts staan niet apart genoemd, dus hooguit de 5 weergaven onder "anders".
+- De gezette links blijven staan, we breiden ze niet uit.
+- Deze uitslag staat niet in `meters/stand.md`: dat bestand wordt elke dag opnieuw geschreven door `meters/meet.py`.
+- Proef 1 wordt op 9 jan gemeten: `yt-knip-besch` plus `yt-knip-reactie`, 27 dec t/m 9 jan, meer dan 11 is doorgaan (beginstand film `_jYrQXgm4qU`: 79 weergaven).
