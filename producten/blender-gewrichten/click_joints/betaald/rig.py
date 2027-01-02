@@ -1777,6 +1777,14 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                     if schuin is not None:
                         schuin_vanaf = len(kandidaten)
                         kandidaten = kandidaten + (scharnier_plekken(context, doel, schuin, lengte) or [(schuin, 0.0)])
+                if sleutel == "KNEE" and pb.parent is not None:
+                    # 1.2.40 (Skeleton Rogue van KayKit: een scheenplaat staat om de knie heen, vlak erboven is het been vrij,
+                    # GEZIEN): als laatste ook iets boven de knie, hooguit 30% van de dij en 3,5% van de lengte van het figuur.
+                    dij = (arm.matrix_world @ pb.head - arm.matrix_world @ pb.parent.head).length
+                    hoog = min(0.3 * dij, 0.035 * doel.dimensions.z)
+                    kandidaten = kandidaten + [(k, mm) for k, mm in scharnier_plekken(
+                        context, doel, m, lengte, tuple(-f for f in (0.1, 0.2, 0.3, 0.45) if f * lengte <= hoog))
+                        if mm < 0]
                 # Vangnet: lukt geen plek met de as uit de rig (de snede verliest een stuk), dan dezelfde plekken met
                 # het scharnier gedraaid, alleen naar voren buigend, en met omhulsel H (een_lid_diep.ALTIJD_H), want
                 # zonder H sneed de wig de voorkant van de romp weg. Nooit naar achteren: een elleboog die naar de rug
