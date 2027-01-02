@@ -1,9 +1,9 @@
-# GEZIEN met curl 2027-01-01 16:49 NL, https://shop.dortus.com/l/click-cuts
+# GEZIEN met curl 2027-01-02 13:37 NL, https://shop.dortus.com/l/click-cuts
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
-titel: Click Cuts (Blender add-on): split 3D models for your printer bed
-meta description: Too big for your printer? Print it in parts. Click Cuts is a Blender add-on that splits a big 3D model into parts that fit your printer bed, with pins, pin...
-og:title: Click Cuts (Blender add-on): split 3D models for your printer bed
-og:description: Too big for your printer? Print it in parts. Click Cuts is a Blender add-on that splits a big 3D model into parts that fit your printer bed, with pins, pin...
+titel: Click Cuts (Blender add-on): split helmets and props for 3D printing
+meta description: Helmet or prop too big for your printer? Print it in parts. Click Cuts is a Blender add-on that splits your model into parts for your printer bed. Our free...
+og:title: Click Cuts (Blender add-on): split helmets and props for 3D printing
+og:description: Helmet or prop too big for your printer? Print it in parts. Click Cuts is a Blender add-on that splits your model into parts for your printer bed. Our free...
 
 

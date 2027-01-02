@@ -1,4 +1,4 @@
-# GEZIEN met curl 2027-01-01 16:49 NL, https://booth.pm/ja/items/9296907
+# GEZIEN met curl 2027-01-02 13:37 NL, https://booth.pm/ja/items/9296907
 # gemaakt door meters/zoekplek.py --paginas; tekst van de verkoper, reacties en reviews weggeknipt, gedachtestreepje vervangen door ' - '
 
 titel: VRoid・VRMアバターをフィギュア化｜3Dプリントで作る可動フィギュア【Blenderアドオン】Click Joints Pro - Dortus - BOOTH
@@ -114,7 +114,7 @@ Dortus
 Dortus
 ¥ 0
 3Dツール・システム
-Click Cuts｜3Dプリント用にモデルをベッドに収まるパーツへ分割【Blenderアドオン】
+Click Cuts｜ヘルメットや小道具を3Dプリント用に分割、薄い壁にもピン【Blenderアドオン】
 Dortus
 ¥ 3,000
 3Dツール・システム
