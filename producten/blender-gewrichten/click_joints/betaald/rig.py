@@ -1731,6 +1731,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             if graden == ELLEBOOG_KRAP and krap and sleutel == "ELBOW":
                 arm_begin = doel, {o.name for o in bpy.data.objects}, naam, rij[i_stap - 1]
             kandidaten, schuin, precies_vanaf, extra_vanaf, kruis_vanaf = [(m, 0.0)], None, None, None, None
+            zoom_vanaf = math.inf  # 1.2.40: vanaf hier knieplekken net onder een rokzoom
             lengte = bot_lengte(arm, pb)
             vang_lengte = bot_lengte(arm, vang_bot)
             if soort != "HINGE":
@@ -1785,6 +1786,11 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                     kandidaten = kandidaten + [(k, mm) for k, mm in scharnier_plekken(
                         context, doel, m, lengte, tuple(-f for f in (0.1, 0.2, 0.3, 0.45) if f * lengte <= hoog))
                         if mm < 0]
+                    # En net onder een rokzoom (Rocketbox met kokerrok: knie 10 mm boven de zoom): hooguit een derde de scheen in.
+                    # Daar tot 60 graden: met 135 nam de zwaairuimte twee happen uit de achterkant van de rok (GEZIEN).
+                    zoom_vanaf = len(kandidaten)
+                    if stop is None:
+                        kandidaten = kandidaten + scharnier_plekken(context, doel, m, lengte, (0.27, 0.34))[1:]
                 # Vangnet: lukt geen plek met de as uit de rig (de snede verliest een stuk), dan dezelfde plekken met
                 # het scharnier gedraaid, alleen naar voren buigend, en met omhulsel H (een_lid_diep.ALTIJD_H), want
                 # zonder H sneed de wig de voorkant van de romp weg. Nooit naar achteren: een elleboog die naar de rug
@@ -1873,7 +1879,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                             een_lid_diep.ALTIJD_H[0] = i >= eigen_n or naar_voren
                             verlies.STRENG[0] = max(0.6 * vang_lengte, 15 * eenheid_per_mm(context.scene))
                             try:
-                                if i >= schuin_vanaf:  # #1073: schuine knie, scharnier 0 tot 60 zoals de VRoid-heup
+                                if i >= min(schuin_vanaf, zoom_vanaf):  # #1073: schuine knie, scharnier 0 tot 60 zoals de VRoid-heup
                                     ok, melding, nieuw = figuur.plaats_gewricht(
                                         context, sleutel, naam, KNIE_SCHUIN_GRADEN, herkomst,
                                         soort_over=("HINGE", KNIE_SCHUIN_STAND))
