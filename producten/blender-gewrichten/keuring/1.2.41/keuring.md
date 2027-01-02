@@ -5,6 +5,7 @@ Alleen een testversie, niet uitgebracht. De score van ronde 3 komt hieronder na 
 Nieuw:
 - `betaald/nek_taille.py`: bij een groot hoofd ligt de neksnede in de hals onder de kin. Een snede door het gezicht wordt geweigerd. Toets: `e2e/toetsen_nek_taille.py`.
 - `betaald/heup_schuin.py`: heup met een schuin vlak op een kort, dik been, met een draaiproef. Toets: `e2e/toetsen_heup_schuin.py`.
+- `betaald/nek_kaak.py`: blijft de onderkaak aan de romp zitten, dan snijdt hij onder de kaak of maakt hij geen nek. Toets: `e2e/toetsen_nek_taille.py`.
 - `betaald/los_vast.py`: haarpunten die de naad los snijdt gaan terug naar de kant waar ze vandaan komen. Toets: `e2e/toetsen_losse_lok.py`.
 - `betaald/geheugen.py`: een proef die al mislukte wordt niet nog eens gesneden.
 - Een arm die een stuk van het hoofd meeneemt, wordt geweigerd.

@@ -13,6 +13,7 @@ from mathutils import Matrix
 
 FOUT = []
 TAILLE_Z = 105.0
+KAAK_Z = TAILLE_Z - 9
 
 
 def check(ok, t):
@@ -25,7 +26,7 @@ def mod(naam):
     return importlib.import_module(f"bl_ext.user_default.click_joints.{naam}")
 
 
-def figuur(hoofd_r):
+def figuur(hoofd_r, kaak=False):
     for ob in list(bpy.data.objects):
         bpy.data.objects.remove(ob)
     us = bpy.context.scene.unit_settings
@@ -35,6 +36,8 @@ def figuur(hoofd_r):
     bmesh.ops.create_cone(bm, cap_ends=True, segments=48, radius1=34, radius2=18, depth=TAILLE_Z, matrix=Matrix.Translation((0, 0, TAILLE_Z / 2)))
     bmesh.ops.create_cone(bm, cap_ends=True, segments=48, radius1=16, radius2=16, depth=30, matrix=Matrix.Translation((0, 0, TAILLE_Z)))
     bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=24, radius=hoofd_r, matrix=Matrix.Translation((0, 0, top)))
+    if kaak:  # een onderkaak die aan de hals zit en vrij voor de borst hangt (Wendigo, ronde 2)
+        bmesh.ops.create_cube(bm, size=1, matrix=Matrix.Translation((0, -32, KAAK_Z)) @ Matrix.Diagonal((34, 52, 6, 1)))
     me = bpy.data.meshes.new("o")
     bm.to_mesh(me)
     bm.free()
@@ -57,6 +60,11 @@ def figuur(hoofd_r):
         x.head, x.tail, x.parent = (0, 0, a), (0, 0, b), ouder
         ouder = x
     bpy.ops.object.mode_set(mode="OBJECT")
+    if kaak:
+        hoofd, romp = mesh.vertex_groups.new(name="head"), mesh.vertex_groups.new(name="spine")
+        for v in mesh.data.vertices:
+            bij_hoofd = v.co.z > TAILLE_Z or (v.co.y < -24 and abs(v.co.z - KAAK_Z) < 5)
+            (hoofd if bij_hoofd else romp).add([v.index], 1.0, "REPLACE")
     mesh.parent = arm
     mesh.modifiers.new("Armature", "ARMATURE").object = arm
     for o in bpy.data.objects:
@@ -100,6 +108,14 @@ if mod("gewricht").solver_naam() == "MANIFOLD":
         me.transform(mod("uit_elkaar").echte_matrix(delen["B"]))
         nu = volume(me, boven)
         check(nu > 0.96 * was, f"het hoofd houdt zijn kin: {100 * nu / was:.1f}% van het volume boven z {boven:.0f}")
+    mesh = figuur(55, kaak=True)
+    # Heeft het skelet voeten, dan rekent de knop met een rechtgezette kopie (recht_bot.py): ook dan de huid vinden.
+    kopie = type("Rig", (), {"data": mesh.parent.data})()
+    check(len(mod("betaald.nek_kaak").huid(bpy.context, kopie)) > 100, "de huid van het hoofd is ook met een rechtgezet skelet te vinden")
+    print("[cj-taille] kaak:", knop()[:160], flush=True)
+    romp = [o for o in bpy.context.scene.objects if o.get("cj_deel") == "A" and o.visible_get()]
+    aan_romp = sum(1 for o in romp for v in o.data.vertices if (o.matrix_world @ v.co).y < -40 and abs((o.matrix_world @ v.co).z - KAAK_Z) < 5)
+    check(aan_romp == 0, f"een onderkaak blijft nooit aan de romp: {aan_romp} punten, nek {'wel' if romp else 'niet'} gesneden")
     from mathutils import Vector
     for r, groot in ((55, True), (22, False)):
         mesh = figuur(r)

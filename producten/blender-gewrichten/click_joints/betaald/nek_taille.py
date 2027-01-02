@@ -29,6 +29,8 @@ TE_HOOG = 0.02                # ligt een gewone nekkogel verder dan dit deel van
 GRENS = [None]                # (midden van de taille, richting, lengte) van het figuur dat nu gesneden wordt
 
 TE_DICHT = "too close to another joint"
+KAAK = "a jaw or beard of the head stays on the body"
+KAAK_DIEP = 0.1               # hangt dat stuk van het hoofd hooguit dit deel van de lengte onder de snede, dan eerst daaronder
 
 
 def _ring(bvh, o, x, y, n=36):
@@ -233,7 +235,7 @@ def probeer(context, arm, doel, m, naam, herkomst):
     eerder gewricht in de weg zit."""
     from .. import gesloten
     from ..eigenschappen import eenheid_per_mm
-    from . import afstand, figuur, geheugen, rig
+    from . import afstand, figuur, geheugen, nek_kaak, rig
     u = eenheid_per_mm(context.scene)
     # Van het hele figuur: zijn de benen er al af, dan zocht hij anders in kleinere stappen op andere plekken (Bitmoji, GEZIEN).
     heel = bpy.data.objects.get(doel.get("cj_figuur") or "")
@@ -250,6 +252,8 @@ def probeer(context, arm, doel, m, naam, herkomst):
     inst = context.scene.click_joints
     oud = inst.kogel_auto, inst.kogel_mm, afstand.kraag_weg[0]
     cursor = context.scene.cursor
+
+    hoofdhuid, kaak = nek_kaak.huid(context, arm), []
 
     def snij(mm, schuin, hoger=0.0):
         """(nieuwe delen of None, graden, matrix, wat er ervoor was, reden)."""
@@ -283,6 +287,13 @@ def probeer(context, arm, doel, m, naam, herkomst):
             fout = "neck of the ball too thin"
         else:
             fout = rig.kogel_fout(context, arm, naam, nieuw, doel)
+        if not fout:
+            deel = {d["cj_deel"]: d for d in delen}
+            if not kaak:
+                kaak.extend(nek_kaak.op_romp(hoofdhuid, deel["A"], hart, as_, gezien[-1], u))
+                fout = KAAK if kaak else None
+            elif not nek_kaak.mee(kaak, deel["B"], u):
+                fout = KAAK
         if fout:
             rig.draai_terug(context, doel, voor)
             geheugen.afgekeurd("fout", fout)
@@ -291,9 +302,12 @@ def probeer(context, arm, doel, m, naam, herkomst):
             d["cj_kraag_r"] = gezien[-1]  # de echte breedte, voor de afstand tot schouders en ellebogen
         return nieuw, rig.kogel_graden(nieuw), k, voor, None
 
+    onder_kaak = False
     beste, te_dicht = None, False  # (graden, mm, schuin, hoger)
     try:
-        for hoger in (q * VERSCHUIF * hoogte for q in (0, -1, 1, 2, 3)):  # hoger tot net onder de kin (Bitmoji, GEZIEN)
+        hoogtes = [q * VERSCHUIF * hoogte for q in (0, -1, 1, 2, 3)]  # hoger tot net onder de kin (Bitmoji, GEZIEN)
+        while hoogtes:
+            hoger = hoogtes.pop(0)
             for deel in KOGEL:
                 mm = round(2 * deel * breed / u) / 2
                 for schuin in SCHUIN:
@@ -311,10 +325,14 @@ def probeer(context, arm, doel, m, naam, herkomst):
                             beste = graden, mm, schuin, hoger
                         if graden < MIN_GRADEN - 1:
                             break
-                if te_dicht or nieuw is not None or reden == "blocked":
+                if te_dicht or nieuw is not None or reden in ("blocked", KAAK):
                     break  # een kleinere kogel beweegt daar ook niet verder
             if te_dicht:
                 break
+            if kaak and not onder_kaak:
+                # Hoger blijft hij ook zitten; net onder de kaak is de enige plek waar hij met het hoofd meegaat.
+                hoogtes = [h for h in nek_kaak.hoogtes(kaak, midden, as_, SCHUIN[0], u) if h > -KAAK_DIEP * hoogte]
+                onder_kaak, beste = True, None
         if beste is not None and beste[0] >= MIN_GRADEN:
             nieuw, _graden, k, _voor, _reden = snij(*beste[1:])
             if nieuw is not None:
