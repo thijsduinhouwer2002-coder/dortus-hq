@@ -1,20 +1,20 @@
 # Meting per bron en per knop (sinds 10 dec 2026)
 
-Gemeten 2027-01-01 16:31 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
+Gemeten 2027-01-02 02:04 (Amsterdamse tijd) met `meters/bronnen.py` (workflows Scorebord 06:41 UTC en Bronnen 19:50 UTC). Alleen GEZIEN-cijfers; per cijfer staat de bron in `meters/bronnen.csv`. Bezoek telt alleen waar de link op dortus.com landt (Amami); verkopen tellen op Gumroad per utm_source (Gumroad /v2/sales). Waar een link op Blender Extensions, itch of Superhive landt, zien wij bezoek noch verkoop per bron: daar staat "niet meetbaar". Amami bewaart 7 dagen; oudere dagen blijven uit de csv.
 
 ## Hoe echt is dit bezoek?
 
 Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting per dag, regels in `meters/echt.md`:
 
-| | 12-25 | 12-26 | 12-27 | 12-28 | 12-29 | 12-30 | 12-31 |
+| | 12-26 | 12-27 | 12-28 | 12-29 | 12-30 | 12-31 | 01-01 |
 |---|---|---|---|---|---|---|---|
-| Alle bezoekers | 29 | 19 | 15 | 14 | 28 | 23 | 42 |
-| **Waarschijnlijk echt** | 13 tot 16 | 6 tot 9 | 2 tot 7 | 6 tot 11 | 12 tot 19 | 5 tot 14 | 10 tot 17 |
-| Waarschijnlijk wij | 5 | 1 | 2 | 1 | 5 | 3 | 1 |
-| Waarschijnlijk automaat | 8 | 9 | 6 | 2 | 4 | 6 | 24 |
-| Niet te zeggen (telt mee in de bovenkant) | 3 | 3 | 5 | 5 | 7 | 9 | 7 |
+| Alle bezoekers | 19 | 15 | 14 | 28 | 23 | 42 | 16 |
+| **Waarschijnlijk echt** | 6 tot 9 | 2 tot 7 | 6 tot 11 | 12 tot 19 | 5 tot 14 | 10 tot 17 | 2 tot 8 |
+| Waarschijnlijk wij | 1 | 2 | 1 | 5 | 3 | 1 | 0 |
+| Waarschijnlijk automaat | 9 | 6 | 2 | 4 | 6 | 24 | 8 |
+| Niet te zeggen (telt mee in de bovenkant) | 3 | 5 | 5 | 7 | 9 | 7 | 6 |
 
-## Per bron (utm_source): sinds 10 dec, en vandaag (2027-01-01)
+## Per bron (utm_source): sinds 10 dec, en vandaag (2027-01-02)
 
 | Bron | Waar de link staat | Bezoek dortus.com | Verkopen Gumroad | Omzet USD | Vandaag bezoek | Vandaag verkopen |
 |---|---|---|---|---|---|---|
@@ -57,7 +57,7 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | zenn-boolean | Zenn-artikel over Blender-booleans (25 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | vtuber-nook | VTuber Nook, gewrichtencheck (25 dec) | 0 | 0 | 0.00 | 0 | 0 |
 | dortus-gids-compare | dortus.com vergelijkingsgids (25 dec) | 0 | 0 | 0.00 | 0 | 0 |
-| yt-knip-besch | YouTube _jYrQXgm4qU, beschrijving, naar /click-cuts/ (25 dec) | 5 | 0 | 0.00 | 1 | 0 |
+| yt-knip-besch | YouTube _jYrQXgm4qU, beschrijving, naar /click-cuts/ (25 dec) | 5 | 0 | 0.00 | 0 | 0 |
 | yt-knip-reactie | YouTube _jYrQXgm4qU, vaste reactie, naar /click-cuts/gids/split-model-3d-print-blender/ (25 dec) | 2 | 0 | 0.00 | 0 | 0 |
 | yt-demo-pro-besch | YouTube Yte--ysR1ZI, beschrijving, naar /avatar/ (25 dec) | 2 | 0 | 0.00 | 0 | 0 |
 | yt-demo-pro-reactie | YouTube Yte--ysR1ZI, vaste reactie, naar /click-joints/joint-check/ (25 dec) | 2 | 0 | 0.00 | 0 | 0 |
@@ -190,11 +190,11 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | mail-magnetenspecialist | andere bron (niet door ons gezet of ouder) | 3 | 0 | 0.00 | 0 | onbekend |
 | o2912-m2 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
 | partner-j05 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
-| partner-j08 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
+| partner-j08 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | onbekend |
 | partner-j09 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | onbekend |
 | partner-j11 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | onbekend |
 | partner-j23 | andere bron (niet door ons gezet of ouder) | 4 | 0 | 0.00 | 0 | 0 |
-| partner-j31 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
+| partner-j31 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | onbekend |
 | partner-p09 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | onbekend |
 | partner-p38 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | onbekend |
 | partner-q14 | andere bron (niet door ons gezet of ouder) | 1 | 0 | 0.00 | 0 | 0 |
@@ -219,7 +219,7 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | yt-ridder-short | andere bron (niet door ons gezet of ouder) | 2 | 0 | 0.00 | 0 | 0 |
 | Superhive (alle bronnen) | superhivemarket.com, met de hand | n.v.t. | 3 (Superhive) | 32.29 (na kosten) | n.v.t. | 0 |
 
-## Per knop op dortus.com: kliks sinds 10 dec, en vandaag (2027-01-01)
+## Per knop op dortus.com: kliks sinds 10 dec, en vandaag (2027-01-02)
 
 | Knop (event) | Wat | Naar een winkel | Kliks | Vandaag |
 |---|---|---|---|---|
@@ -296,9 +296,9 @@ Eigen bezoek en automaten zitten in alle bezoekcijfers op deze pagina. Schatting
 | koop-booth-pro | ander event | ? | 1 | 0 |
 | koop-gumroad-click-cuts | ander event | ? | 12 | 0 |
 | mail-vak-getoond | ander event | ? | 1 | 0 |
-| menu-en | ander event | ? | 1 | 1 |
-| menu-ja | ander event | ? | 1 | 1 |
-| menu-prijs | ander event | ? | 1 | 1 |
+| menu-en | ander event | ? | 1 | 0 |
+| menu-ja | ander event | ? | 1 | 0 |
+| menu-prijs | ander event | ? | 1 | 0 |
 | menu-pro | ander event | ? | 4 | 0 |
 | mirror-bestand-geladen | ander event | ? | 1 | 0 |
 | naar-avatar | ander event | ? | 2 | 0 |
