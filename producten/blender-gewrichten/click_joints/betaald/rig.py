@@ -1855,7 +1855,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 eerste = (melding, vangnet, geblokkeerd)
                             afstand.kk_uit[0], afstand.dicht_op[0] = True, poging_kk == 2
                         sla_tot, voor_sprong, voor_extra = 0, None, None
-                        plekken_klein, plekken_n = 0, 0
+                        plekken_klein, plekken_n, plekken_dicht = 0, 0, 0
                         d_gewoon = None  # per ronde: alleen de maat van deze ronde telt voor de kleinere kogels
                         for i, (m, _mm) in enumerate(kandidaten):
                             if i < sla_tot:
@@ -1897,6 +1897,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 plekken_klein += 1
                                 continue
                             dicht_gezien = dicht_gezien or (not ok and "too close" in (melding or "").lower())
+                            plekken_dicht += not ok and "too close to another joint" in (melding or "").lower()
                             if i == 0 and not ok and eerste_kand is None:
                                 eerste_kand = melding
                             if ok:
@@ -1953,6 +1954,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 draai_terug(context, doel, voor)
                                 ok, melding, vangnet = False, fout, fout
                                 klein_gezien = klein_gezien or fout == afstand.KLEIN_TEKST
+                                plekken_klein += fout == afstand.KLEIN_TEKST
                                 continue
                             laag = (melding or "").lower()
                             # 23 nov (Olaf, studio-figuur: CI 8 gewrichten, lokaal 9): "no watertight parts" is vaak één
@@ -2007,7 +2009,10 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
               te_dicht = te_dicht or (dicht and kruis_vanaf is not None and len(kandidaten) > kruis_vanaf)
               # 1.2.40: paste er in de ruimste poging op elke plek alleen een te kleine kogel, dan helpt een nog kleinere niet. Op
               # poppetjes met dikke, korte armen kostte dat zes ronden per schouder.
-              dicht = dicht and not (not ok and plekken_n and plekken_klein == plekken_n)
+              # In de laatste ronde (midden in het lid) is één te kleine kogel genoeg, als geen plek meer op de afstand strandt:
+              # de heupen van Noel Garland kostten zo twintig minuten zonder kans (GEZIEN).
+              dicht = dicht and not (not ok and plekken_n and (
+                  plekken_klein == plekken_n or ruim_voor is not None and plekken_klein and not plekken_dicht))
               klaar = ok or sleutel not in ("SHOULDER", "HIP") or soort == "HINGE" or (kleiner == 0 and not dicht)
               if not klaar and kleiner > 0 and not dicht:  # kleiner liep op iets anders stuk (te kleine kogel): verder heeft geen zin
                   melding, vangnet, geblokkeerd = eerste_ronde
