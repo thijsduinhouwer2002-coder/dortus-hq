@@ -14,7 +14,8 @@ import bpy
 from mathutils import Vector
 
 HOOFD_DEEL = 0.25             # breedte van het hoofd, als deel van de lengte van het figuur
-SMALLER = 0.75                # de taille is hooguit dit deel van de breedte van het hoofd
+SMALLER = 0.75                # de taille is hooguit dit deel van de breedte van het hoofd, in de smalle of de brede richting
+DIKKER = 1.15                 # zoveel dikker wordt het boven de hals minstens
 ZOEK = (-0.06, 0.14)          # zo ver onder en boven de kop van het nekbot, als deel van de lengte
 HOOFD_HOOG = 0.25             # tot zo ver boven de taille telt het hoofd mee
 KOGEL = (0.6, 0.52, 0.45, 0.4)  # kogel als deel van de smalste breedte in de taille
@@ -67,7 +68,12 @@ def taille(bvh, m, hoogte):
         # Zit er een holte naast het midden (de mond van een schedel: Skeleton Rogue, GEZIEN), dan past daar geen kogel.
         o = sum(ring, Vector()) / len(ring)
         return bvh.find_nearest(o)[3] >= 0.36 * min((a - b).length for a, b in zip(ring[:18], ring[18:]))
-    onder = [r for r in ringen if r[0] <= ZOEK[1] * hoogte and vol(r[2])]
+
+    def boven(r):
+        return [q for q in ringen if 0 <= q[0] - r[0] <= HOOFD_HOOG * hoogte]
+    # Boven een hals wordt het weer dikker. Zonder die eis koos hij bij een lange snuit de schedel (Wendigo, GEZIEN): die
+    # loopt naar boven toe alleen maar smaller, en de kaak en de oren bleven aan de romp.
+    onder = [r for r in ringen if r[0] <= ZOEK[1] * hoogte and max(q[1] for q in boven(r)) >= DIKKER * r[1] and vol(r[2])]
     if not onder:
         return None
     # Niet de kleinste straal: met armen of vlechten in het vlak koos hij anders het midden van het hoofd
@@ -76,9 +82,10 @@ def taille(bvh, m, hoogte):
 
     def breed(ring, welke):
         return welke((a - b).length for a, b in zip(ring[:18], ring[18:]))
-    hoofd = [r[2] for r in ringen if 0 <= r[0] - smal[0] <= HOOFD_HOOG * hoogte]
+    hoofd = [r[2] for r in boven(smal)]
     if (max(breed(r, max) for r in hoofd) < HOOFD_DEEL * hoogte  # de smalste kant: naast de hals kunnen armen in het vlak liggen
-            or breed(smal[2], min) > SMALLER * max(breed(r, min) for r in hoofd)):
+            or all(breed(smal[2], w) > SMALLER * max(breed(r, w) for r in hoofd) 
+                   for w in ((min, max) if smal[0] >= 0 else (min,)))):  # onder het nekbot steken vaak armen uit
         return None
     o = sum(smal[2], Vector()) / len(smal[2])
     k = m.copy()
