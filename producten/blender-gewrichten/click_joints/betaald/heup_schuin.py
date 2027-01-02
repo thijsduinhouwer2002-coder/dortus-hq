@@ -32,21 +32,15 @@ def _kruis(bvh, x_mid, y, z0, z1, u):
     return None
 
 
-KORT = 1.8  # een dij korter dan zoveel keer zijn dikte is kort en dik
+KORT = 0.19  # een dijbot korter dan dit deel van de lengte van het figuur is kort (gewone mens: 0,24)
 
 
-def kort_been(context, arm, pb, doel):
-    """Is deze dij kort en dik (Wendigo: 1,3) in plaats van gewoon (Rocketbox: 2,4)? Ook waar als de benen aan elkaar zitten."""
-    from .. import passing
-    from . import rig
+def kort_been(arm, pb, doel):
+    """Heeft dit figuur korte benen (Wendigo: 0,17, Kringle: 0,11) of gewone (Rocketbox: 0,22)?"""
     mw = arm.matrix_world
-    heup = mw @ pb.head
-    knie = max((mw @ c.head for c in pb.children), key=lambda p: (p - heup).length, default=mw @ pb.tail)
-    k = (knie - heup).to_track_quat("Z", "Y").to_matrix().to_4x4()
-    k.translation = (heup + knie) / 2
-    dik = passing.smalste_breedte(rig.bvh_van(doel, context.evaluated_depsgraph_get()), k)
-    print(f"[cj-rig] thigh {(knie - heup).length:.1f} long, {dik or 0:.1f} thick", flush=True)
-    return not dik or (knie - heup).length < KORT * dik
+    dij = max([((mw @ c.head) - (mw @ pb.head)).length for c in pb.children] + [((mw @ pb.tail) - (mw @ pb.head)).length])
+    heel = bpy.data.objects.get(doel.get("cj_figuur") or "", doel)
+    return dij < KORT * heel.dimensions.z
 
 
 def _been(doel, start, as_, x_mid, kant, punt, u):

@@ -896,7 +896,6 @@ KOGEL_MIN_DEEL = 0.4  # kleinste kogel (diameter) als deel van de breedte van he
 # werd, hing af van een verschil in de voxel van 0,0001 mm (0,002693 goed, 0,0027 mis, 0,002716 goed; met en zonder
 # dikte van de rok precies gelijk bij dezelfde voxel). Een kogel van 7 mm in die nek is goed; 0,4 wees hem af.
 KOGEL_MIN_DEEL_NEK = 0.35
-BEIDE_GENOEG = 4  # zoveel plekken achter elkaar met "both legs"
 
 
 # 14 dec (eerste klantprint in PLA): harde ondergrens van de steel. Sinds 15 dec (hoofdchat) maat.NEK_ONDER_MM (2,5
@@ -1902,8 +1901,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             # tot 3 mm kleiner. De gewone wachters blijven (passing niet rood, kogel_te_klein, beweegproef, verlies).
             maten, kleiner, d_gewoon, te_dicht = [None], 0, None, False
             klein_gezien, ruim_voor = False, None
-            over_beide = False  # plekken overgeslagen omdat de dijen daar aan elkaar zitten
-            beide, beide_vast = 0, False  # hoe vaak achter elkaar een snede beide benen meenam; dan helpt kleiner niet
+            beide, beide_vast = 0, False  # hoe vaak een snede in deze ronde beide benen meenam; op elke plek, dan helpt kleiner niet
             inst = context.scene.click_joints
             oud_auto, oud_mm = inst.kogel_auto, inst.kogel_mm
             while True:
@@ -1934,20 +1932,11 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 eerste = (melding, vangnet, geblokkeerd)
                             afstand.kk_uit[0], afstand.dicht_op[0] = True, poging_kk == 2
                         sla_tot, voor_sprong, voor_extra = 0, None, None
-                        plekken_klein, plekken_n, plekken_dicht = 0, 0, 0
+                        plekken_klein, plekken_n, plekken_dicht, beide = 0, 0, 0, 0
                         d_gewoon = None  # per ronde: alleen de maat van deze ronde telt voor de kleinere kogels
                         for i, (m, _mm) in enumerate(kandidaten):
                             if i < sla_tot:
                                 continue
-                            if beide >= BEIDE_GENOEG:
-                                # 1.2.41 (Rocketbox-kind met korte broek, GEZIEN): de dijen zitten hier aan elkaar vast. De plekken
-                                # liggen een halve mm uit elkaar en kosten elk een halve minuut: 45 keer hetzelfde antwoord.
-                                # Wel altijd nog de eerste plek onder het kruis en de laagste plek: bij de Ready Player Me-avatar
-                                # past daar wel een heup, die 20 graden draait in plaats van 7 (GEZIEN).
-                                ver = kruis_vanaf if kruis_vanaf is not None and i < kruis_vanaf else len(kandidaten) - 1
-                                if i < ver:
-                                    sla_tot, beide, over_beide = ver, BEIDE_GENOEG - 1, True
-                                    continue
                             plekken_n += 1
                             if kruis_vanaf is not None and kleiner > 0 and i < kruis_vanaf:
                                 continue  # heup met een kleinere kogel: alleen onder het kruis
@@ -1987,7 +1976,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 elif soort_na == "dicht":
                                     dicht_gezien = True
                                 else:
-                                    beide = beide + 1 if "both legs" in fout else 0
+                                    beide += "both legs" in fout
                                     melding = vangnet = fout
                                     klein_gezien = klein_gezien or fout == afstand.KLEIN_TEKST
                                     plekken_klein += fout == afstand.KLEIN_TEKST
@@ -2055,7 +2044,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                             if fout:
                                 draai_terug(context, doel, voor)
                                 geheugen.afgekeurd("fout", fout)
-                                beide = beide + 1 if "both legs" in fout else 0
+                                beide += "both legs" in fout
                                 ok, melding, vangnet = False, fout, fout
                                 klein_gezien = klein_gezien or fout == afstand.KLEIN_TEKST
                                 plekken_klein += fout == afstand.KLEIN_TEKST
@@ -2112,7 +2101,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
               dicht = "too close" in (melding or "").lower()
               # Eerst te_dicht: ook al zitten de dijen hogerop vast, naast een krappere knie past het lager soms wel (Rocketbox, GEZIEN).
               te_dicht = te_dicht or (dicht and kruis_vanaf is not None and len(kandidaten) > kruis_vanaf)
-              beide_vast = beide_vast or not ok and beide >= BEIDE_GENOEG
+              beide_vast = beide_vast or not ok and plekken_n > 0 and beide == plekken_n
               dicht = dicht and not beide_vast
               # 1.2.40: paste er in de ruimste poging op elke plek alleen een te kleine kogel, dan helpt een nog kleinere niet. Op
               # poppetjes met dikke, korte armen kostte dat zes ronden per schouder.
@@ -2138,9 +2127,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                   # 1.2.39 (poppetjes met dikke, korte leden): het bot ligt daar vaak vlak onder de huid, dus alleen een te kleine
                   # kogel, terwijl er midden in het lid ruimte is. Dan dezelfde hoogtes met de kogel op het ruimste punt
                   # (nek_ruim.py). Pas na alles, dus een figuur waar het al lukte merkt niets. Lukt dit niet: de oude reden.
-                  # Overgeslagen plekken kunnen ook een te kleine kogel hebben gehad, dat weten we dan niet.
-                  ruim_zin = klein_gezien or over_beide and not beide_vast
-                  if ok or ruim_voor is not None or not ruim_zin or sleutel not in ("SHOULDER", "HIP") or soort == "HINGE":
+                  if ok or ruim_voor is not None or not klein_gezien or sleutel not in ("SHOULDER", "HIP") or soort == "HINGE":
                       if not ok and ruim_voor is not None:
                           melding, vangnet, geblokkeerd = ruim_voor
                       break
@@ -2192,7 +2179,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             schuin_al = False
             from . import heup_schuin
             if (not ok and sleutel == "HIP" and soort != "HINGE" and mag_krap and te_dicht and knie_krap == 0
-                    and heup_schuin.kort_been(context, arm, pb, doel)):
+                    and heup_schuin.kort_been(arm, pb, doel)):
                 # 1.2.41: voor het hele figuur opnieuw gaat met krappere knieën (op de Wendigo drie keer, samen een half uur).
                 # Op een lang been helpen die knieën vaak wel, en dan draait de heup 20 graden in plaats van 7 (Rocketbox, GEZIEN).
                 schuin_al = True
