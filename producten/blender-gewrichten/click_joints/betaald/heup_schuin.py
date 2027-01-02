@@ -32,6 +32,23 @@ def _kruis(bvh, x_mid, y, z0, z1, u):
     return None
 
 
+KORT = 1.8  # een dij korter dan zoveel keer zijn dikte is kort en dik
+
+
+def kort_been(context, arm, pb, doel):
+    """Is deze dij kort en dik (Wendigo: 1,3) in plaats van gewoon (Rocketbox: 2,4)? Ook waar als de benen aan elkaar zitten."""
+    from .. import passing
+    from . import rig
+    mw = arm.matrix_world
+    heup = mw @ pb.head
+    knie = max((mw @ c.head for c in pb.children), key=lambda p: (p - heup).length, default=mw @ pb.tail)
+    k = (knie - heup).to_track_quat("Z", "Y").to_matrix().to_4x4()
+    k.translation = (heup + knie) / 2
+    dik = passing.smalste_breedte(rig.bvh_van(doel, context.evaluated_depsgraph_get()), k)
+    print(f"[cj-rig] thigh {(knie - heup).length:.1f} long, {dik or 0:.1f} thick", flush=True)
+    return not dik or (knie - heup).length < KORT * dik
+
+
 def _been(doel, start, as_, x_mid, kant, punt, u):
     """(laag, hoog, breedte van de dij) om het been voorbij het schuine vlak, aan de eigen kant van het midden. Zit het andere been of een jas
     eraan vast, dan de laagste hoogte daarvan (het echte kruis ligt dan lager), en zonder been None. Wat los van het been onder het vlak hangt (de staart van Possum) valt er zo buiten."""

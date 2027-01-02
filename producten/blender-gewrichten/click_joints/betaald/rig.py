@@ -1902,6 +1902,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             # tot 3 mm kleiner. De gewone wachters blijven (passing niet rood, kogel_te_klein, beweegproef, verlies).
             maten, kleiner, d_gewoon, te_dicht = [None], 0, None, False
             klein_gezien, ruim_voor = False, None
+            over_beide = False  # plekken overgeslagen omdat de dijen daar aan elkaar zitten
             beide, beide_vast = 0, False  # hoe vaak achter elkaar een snede beide benen meenam; dan helpt kleiner niet
             inst = context.scene.click_joints
             oud_auto, oud_mm = inst.kogel_auto, inst.kogel_mm
@@ -1945,7 +1946,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 # past daar wel een heup, die 20 graden draait in plaats van 7 (GEZIEN).
                                 ver = kruis_vanaf if kruis_vanaf is not None and i < kruis_vanaf else len(kandidaten) - 1
                                 if i < ver:
-                                    sla_tot, beide = ver, BEIDE_GENOEG - 1
+                                    sla_tot, beide, over_beide = ver, BEIDE_GENOEG - 1, True
                                     continue
                             plekken_n += 1
                             if kruis_vanaf is not None and kleiner > 0 and i < kruis_vanaf:
@@ -2109,9 +2110,10 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                       inst.kogel_mm = oud_mm
                       inst.kogel_auto = oud_auto
               dicht = "too close" in (melding or "").lower()
+              # Eerst te_dicht: ook al zitten de dijen hogerop vast, naast een krappere knie past het lager soms wel (Rocketbox, GEZIEN).
+              te_dicht = te_dicht or (dicht and kruis_vanaf is not None and len(kandidaten) > kruis_vanaf)
               beide_vast = beide_vast or not ok and beide >= BEIDE_GENOEG
               dicht = dicht and not beide_vast
-              te_dicht = te_dicht or (dicht and kruis_vanaf is not None and len(kandidaten) > kruis_vanaf)
               # 1.2.40: paste er in de ruimste poging op elke plek alleen een te kleine kogel, dan helpt een nog kleinere niet. Op
               # poppetjes met dikke, korte armen kostte dat zes ronden per schouder.
               # In de laatste ronde (midden in het lid) is één te kleine kogel genoeg, als geen plek meer op de afstand strandt:
@@ -2136,7 +2138,9 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                   # 1.2.39 (poppetjes met dikke, korte leden): het bot ligt daar vaak vlak onder de huid, dus alleen een te kleine
                   # kogel, terwijl er midden in het lid ruimte is. Dan dezelfde hoogtes met de kogel op het ruimste punt
                   # (nek_ruim.py). Pas na alles, dus een figuur waar het al lukte merkt niets. Lukt dit niet: de oude reden.
-                  if ok or ruim_voor is not None or not klein_gezien or sleutel not in ("SHOULDER", "HIP") or soort == "HINGE":
+                  # Overgeslagen plekken kunnen ook een te kleine kogel hebben gehad, dat weten we dan niet.
+                  ruim_zin = klein_gezien or over_beide and not beide_vast
+                  if ok or ruim_voor is not None or not ruim_zin or sleutel not in ("SHOULDER", "HIP") or soort == "HINGE":
                       if not ok and ruim_voor is not None:
                           melding, vangnet, geblokkeerd = ruim_voor
                       break
@@ -2186,9 +2190,11 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                     i_stap -= 1
                     continue
             schuin_al = False
-            if not ok and sleutel == "HIP" and soort != "HINGE" and mag_krap and te_dicht and knie_krap == 0:
-                # 1.2.41: voor het hele figuur opnieuw gaat met krappere knieën (op de Wendigo drie keer, samen een half uur)
-                from . import heup_schuin
+            from . import heup_schuin
+            if (not ok and sleutel == "HIP" and soort != "HINGE" and mag_krap and te_dicht and knie_krap == 0
+                    and heup_schuin.kort_been(context, arm, pb, doel)):
+                # 1.2.41: voor het hele figuur opnieuw gaat met krappere knieën (op de Wendigo drie keer, samen een half uur).
+                # Op een lang been helpen die knieën vaak wel, en dan draait de heup 20 graden in plaats van 7 (Rocketbox, GEZIEN).
                 schuin_al = True
                 h_ok, h_m, h_nieuw = heup_schuin.probeer(context, arm, pb, mesh, fig, naam, herkomst)
                 if h_ok:
@@ -2233,8 +2239,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 h_ok, h_m, h_nieuw = heup_scharnier(context, arm, pb, mesh, fig, lengte, voorkant, naam, herkomst)
                 if h_ok:
                     ok, m, nieuw, heup_sch = True, h_m, h_nieuw, True
-                elif not schuin_al:
-                    from . import heup_schuin  # 1.2.41: korte, dikke benen
+                elif not schuin_al:  # 1.2.41: korte, dikke benen
                     h_ok, h_m, h_nieuw = heup_schuin.probeer(context, arm, pb, mesh, fig, naam, herkomst)
                     if h_ok:
                         ok, m, nieuw = True, h_m, h_nieuw
