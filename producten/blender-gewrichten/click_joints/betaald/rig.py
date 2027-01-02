@@ -1836,10 +1836,12 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 eerste = (melding, vangnet, geblokkeerd)
                             afstand.kk_uit[0], afstand.dicht_op[0] = True, poging_kk == 2
                         sla_tot, voor_sprong, voor_extra = 0, None, None
+                        plekken_klein, plekken_n = 0, 0
                         d_gewoon = None  # per ronde: alleen de maat van deze ronde telt voor de kleinere kogels
                         for i, (m, _mm) in enumerate(kandidaten):
                             if i < sla_tot:
                                 continue
+                            plekken_n += 1
                             if kruis_vanaf is not None and kleiner > 0 and i < kruis_vanaf:
                                 continue  # heup met een kleinere kogel: alleen onder het kruis
                             if i == extra_vanaf:
@@ -1873,6 +1875,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                                 print(f"[cj-rig] {naam}, spot {i + 1} of {len(kandidaten)} ({_mm:.1f} mm): {melding}", flush=True)
                             if not ok and melding == afstand.KLEIN_TEKST:  # 1.2.39: zelfde vervolg als na de snede
                                 vangnet, klein_gezien = melding, True
+                                plekken_klein += 1
                                 continue
                             dicht_gezien = dicht_gezien or (not ok and "too close" in (melding or "").lower())
                             if i == 0 and not ok and eerste_kand is None:
@@ -1983,6 +1986,9 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                       inst.kogel_auto = oud_auto
               dicht = "too close" in (melding or "").lower()
               te_dicht = te_dicht or (dicht and kruis_vanaf is not None and len(kandidaten) > kruis_vanaf)
+              # 1.2.40: paste er in de ruimste poging op elke plek alleen een te kleine kogel, dan helpt een nog kleinere niet. Op
+              # poppetjes met dikke, korte armen kostte dat zes ronden per schouder.
+              dicht = dicht and not (not ok and plekken_n and plekken_klein == plekken_n)
               klaar = ok or sleutel not in ("SHOULDER", "HIP") or soort == "HINGE" or (kleiner == 0 and not dicht)
               if not klaar and kleiner > 0 and not dicht:  # kleiner liep op iets anders stuk (te kleine kogel): verder heeft geen zin
                   melding, vangnet, geblokkeerd = eerste_ronde
