@@ -235,7 +235,9 @@ def probeer(context, arm, doel, m, naam, herkomst):
     from ..eigenschappen import eenheid_per_mm
     from . import afstand, figuur, geheugen, rig
     u = eenheid_per_mm(context.scene)
-    hoogte = max(doel.dimensions)
+    # Van het hele figuur: zijn de benen er al af, dan zocht hij anders in kleinere stappen op andere plekken (Bitmoji, GEZIEN).
+    heel = bpy.data.objects.get(doel.get("cj_figuur") or "")
+    hoogte = max(doel.dimensions if heel is None else heel.dimensions)
     vorm = taille(rig.bvh_van(doel, context.evaluated_depsgraph_get()), m, hoogte)
     GRENS[0] = None
     if vorm is None:
@@ -291,7 +293,7 @@ def probeer(context, arm, doel, m, naam, herkomst):
 
     beste, te_dicht = None, False  # (graden, mm, schuin, hoger)
     try:
-        for hoger in (0.0, -VERSCHUIF * hoogte, VERSCHUIF * hoogte):
+        for hoger in (q * VERSCHUIF * hoogte for q in (0, -1, 1, 2, 3)):  # hoger tot net onder de kin (Bitmoji, GEZIEN)
             for deel in KOGEL:
                 mm = round(2 * deel * breed / u) / 2
                 for schuin in SCHUIN:
@@ -299,7 +301,7 @@ def probeer(context, arm, doel, m, naam, herkomst):
                     print(f"[cj-rig] {naam}, waist {hoger / u:+.1f}, ball {mm} mm, chin {schuin:.0f} deg: "
                           f"{f'moves {graden:.0f}' if nieuw is not None else reden or 'nothing was cut'}", flush=True)
                     te_dicht = te_dicht or "too close" in (reden or "")
-                    if nieuw is None and reden not in ("blocked",):
+                    if nieuw is None and reden != "blocked":
                         break  # een schuiner hoofd helpt daar niet tegen
                     if nieuw is not None and graden >= GENOEG:
                         return True, k, nieuw
@@ -307,6 +309,8 @@ def probeer(context, arm, doel, m, naam, herkomst):
                         rig.draai_terug(context, doel, voor)
                         if beste is None or graden > beste[0] + 1:
                             beste = graden, mm, schuin, hoger
+                        if graden < MIN_GRADEN - 1:
+                            break
                 if te_dicht or nieuw is not None or reden == "blocked":
                     break  # een kleinere kogel beweegt daar ook niet verder
             if te_dicht:

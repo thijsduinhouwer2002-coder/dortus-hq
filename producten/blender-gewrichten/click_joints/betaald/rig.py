@@ -1941,11 +1941,12 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                             if beide >= BEIDE_GENOEG:
                                 # 1.2.41 (Rocketbox-kind met korte broek, GEZIEN): de dijen zitten hier aan elkaar vast. De plekken
                                 # liggen een halve mm uit elkaar en kosten elk een halve minuut: 45 keer hetzelfde antwoord.
-                                beide, beide_vast = 0, True
-                                if kruis_vanaf is not None and i < kruis_vanaf:
-                                    sla_tot = kruis_vanaf
+                                # Wel altijd nog de eerste plek onder het kruis en de laagste plek: bij de Ready Player Me-avatar
+                                # past daar wel een heup, die 20 graden draait in plaats van 7 (GEZIEN).
+                                ver = kruis_vanaf if kruis_vanaf is not None and i < kruis_vanaf else len(kandidaten) - 1
+                                if i < ver:
+                                    sla_tot, beide = ver, BEIDE_GENOEG - 1
                                     continue
-                                break
                             plekken_n += 1
                             if kruis_vanaf is not None and kleiner > 0 and i < kruis_vanaf:
                                 continue  # heup met een kleinere kogel: alleen onder het kruis
@@ -2108,6 +2109,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                       inst.kogel_mm = oud_mm
                       inst.kogel_auto = oud_auto
               dicht = "too close" in (melding or "").lower()
+              beide_vast = beide_vast or not ok and beide >= BEIDE_GENOEG
               dicht = dicht and not beide_vast
               te_dicht = te_dicht or (dicht and kruis_vanaf is not None and len(kandidaten) > kruis_vanaf)
               # 1.2.40: paste er in de ruimste poging op elke plek alleen een te kleine kogel, dan helpt een nog kleinere niet. Op
@@ -2154,6 +2156,9 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
               print(f"[cj-rig] {log_kleiner}", flush=True)
             if not ok:
                 melding = reden_eerste(eerste_kand, melding)  # 1.2.4: de plek op het bot, niet de noodplek
+            # 1.2.41: het vangnet hieronder verving "te dicht op de elleboog" door "te kleine kogel" van een latere plek. Dan kwam de
+            # ronde met krappe ellebogen nooit (Bitmoji: twee schouders kwijt, GEZIEN).
+            naast = "" if ok else geen_ruimte(melding, naam, lengte / eenheid_per_mm(context.scene)) or ""
             if not ok and vangnet:
                 melding = vangnet  # de echte reden; latere plekken zeggen vaak alleen "nothing was cut"
             if not ok and soort != "HINGE":
@@ -2242,7 +2247,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                         continue
             elleboog = naam.replace("shoulder", "elbow")
             if not ok and sleutel == "SHOULDER" and elleboog in gelukt and per_naam[elleboog][0] is None:
-                if mag_krap and not krap and "next to the elbow" in (melding or ""):
+                if mag_krap and not krap and "next to the elbow" in (melding or "") + naast:
                     print("[cj-rig] no room for a shoulder next to the elbow: again with elbows up to 90", flush=True)
                     draai_terug(context, mesh, voor_lus)
                     gelukt, overgeslagen, vaste_benen, krap = [], [], None, True
