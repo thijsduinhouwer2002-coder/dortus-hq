@@ -2092,14 +2092,16 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             vast = benen_vast.schenen_vast(context, arm, doel) if not ok and sleutel == "HIP" else ""
             if vast:
                 melding = vast  # ook geen scharnier of lijmnaad: het onderbeen zit nog aan het andere vast
-            elif not ok and sleutel == "HIP" and uit_voeten:
+            elif not ok and sleutel == "HIP":
                 # 1.2.15 (#881, VRoid): op alle drie geteste VRoid-avatars past aan de heup geen kogel die beweegt
                 # ("only a tiny ball", "blocked"): de dijen staan dicht tegen elkaar en tegen het bekken. Dan een
                 # scharnier dat de dij naar voren laat zwaaien (zitten en lopen), iets het been in waar de dij vrij is.
+                # 1.2.40: niet meer alleen bij zulke skeletten. De Mage van KayKit (dij van 25 mm naast de knie) hield anders
+                # twee stijve heupen (GEZIEN). De lijmnaad blijft wel alleen daar.
                 h_ok, h_m, h_nieuw = heup_scharnier(context, arm, pb, mesh, fig, lengte, voorkant, naam, herkomst)
                 if h_ok:
                     ok, m, nieuw, heup_sch = True, h_m, h_nieuw, True
-                else:
+                elif uit_voeten:
                     # #953 (Shino): ook geen scharnier, dan toch een eigen dij met een vlakke naad om te lijmen.
                     from .heup_lijm import heup_lijm, LIJM_TEKST
                     if heup_lijm(context, arm, pb, mesh, fig, naam):
