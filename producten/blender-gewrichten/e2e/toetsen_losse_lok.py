@@ -2,7 +2,8 @@
 
 Lok: een hoofd met twee lokken die langs de hals omlaag hangen, zoals bij Rogue en Kringle (ronde 2 van de proef). De naad van
 de nek snijdt de puntjes los. Tot 1.2.40 ging de nek dan niet door. Eist: de nek wordt gesneden, twee gesloten delen van elk een
-stuk, en de punt van elke lok zit aan het hoofd. Een groot los stuk (een kaak) blijft een weigering.
+stuk, en de punt van elke lok zit aan het hoofd, ook bij een dikke lok. Een groot stuk boven de snede dat niet aan het hoofd
+zit (een kaak) blijft een weigering.
 Geheugen: dezelfde mislukte proef geeft de tweede keer dezelfde reden zonder snede; een andere plek, een andere maat of een
 ander figuur wordt wel gesneden; buiten Figure from rig gebeurt er niets.
 Gebruik: blender -b --factory-startup --python e2e/toetsen_losse_lok.py -- <betaalde zip>"""
@@ -35,7 +36,11 @@ def figuur(lok_r):
     bmesh.ops.create_cone(bm, cap_ends=True, segments=48, radius1=24, radius2=16, depth=70, matrix=Matrix.Translation((0, 0, 35)))
     bmesh.ops.create_cone(bm, cap_ends=True, segments=48, radius1=14, radius2=14, depth=40, matrix=Matrix.Translation((0, 0, 75)))
     bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=24, radius=48, matrix=Matrix.Translation((0, 0, 125)))
-    for x in (-38, 38):
+    if not lok_r:  # geen lokken, maar twee dikke punten die van de schouders omhoog steken
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=48, radius1=55, radius2=55, depth=14, matrix=Matrix.Translation((0, 0, 50)))
+    for x in (-45, 45) if not lok_r else ():
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=24, radius1=10, radius2=10, depth=40, matrix=Matrix.Translation((x, 0, 69)))
+    for x in (-38, 38) if lok_r else ():
         bmesh.ops.create_cone(bm, cap_ends=True, segments=24, radius1=lok_r * 0.7, radius2=lok_r, depth=50,
                               matrix=Matrix.Translation((x, 0, 95)))
     me = bpy.data.meshes.new("o")
@@ -96,11 +101,18 @@ if "B" in delen:
         laag = min((p.z for p in v if s * p.x > 30), default=999)
         check(abs(laag - 70) < 1.5, f"de lok aan kant {s} loopt nog tot zijn punt (z {laag:.1f}, was 70)")
 
-# 2. Dikke lokken zijn geen puntjes: dan blijft het een weigering en blijft het figuur heel.
+# 2. Dikke lokken hangen onder de snede maar horen bij het hoofd: die gaan heel mee (de knot van de Mage, 9828 mm3). Tot
+# 2 jan was dat een weigering. Een groot stuk dat boven de snede los raakt (de kaak van Possum) blijft een weigering.
 mesh = figuur(11)
+ok, melding, nieuw = snij(74)
+hoofd = next((o for o in nieuw if o.get("cj_deel") == "B"), None)
+check(ok and hoofd is not None and len(los_stuk._stukken(hoofd.data)[0]) == 1
+      and min((mod("uit_elkaar").echte_matrix(hoofd) @ x.co).z for x in hoofd.data.vertices) < 71.5,
+      f"dikke lokken gaan heel met het hoofd mee ({melding})")
+mesh = figuur(0)
 n = len(mesh.data.vertices)
 ok, melding, _ = snij(74)
-check(not ok and len(mesh.data.vertices) == n and mesh.visible_get(), f"een groot los stuk blijft een weigering ({melding})")
+check(not ok and len(mesh.data.vertices) == n and mesh.visible_get(), f"een groot los stuk blijft een weigering ({melding}; {lv.TERUG[0]} terug)")
 
 # 3. Het geheugen.
 geteld = [0]

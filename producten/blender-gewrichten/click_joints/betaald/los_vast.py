@@ -13,6 +13,7 @@ from mathutils import Matrix, Vector
 from .. import een_lid, los_stuk
 
 MAX_DEEL = 0.0025          # samen hooguit dit deel van het figuur: een lok wel, een onderkaak niet (PossumEnjoyer, GEZIEN)
+MAX_HAAR = 0.02            # wat onder de snede los raakt hoort bij het hoofd: dat mag groter
 MAX_STUKKEN = 8
 RANDEN_MM = (1.0, 3.0, 8.0, 14.0)  # de doos zoveel ruimer dan het stukje: een vlecht loopt schuin omhoog (Kringle, GEZIEN)
 HOOG_MM = (2.0, 6.0, 12.0, 20.0, 30.0)  # en zoveel verder naar het andere deel: de naad is aan de buitenkant breder
@@ -159,7 +160,11 @@ def ruim(werk, deel_a, deel_b, u):
     weg, los = _oud[0](werk, deel_a, deel_b, u)
     if not los or not een_lid.HEEL_VLAK[0] or len(los) > MAX_STUKKEN:
         return weg, los
-    if sum(los) * u ** 3 > MAX_DEEL * _inhoud(werk):
+    heel = _inhoud(werk)
+    onder = [s[1] for s in los_stuk._stukken(deel_a.data)[0]]
+    # Los onder de snede: haar dat langs de nek hangt en dus bij het hoofd hoort (een knot bij de Mage van KayKit, GEZIEN).
+    haar = [v for v in los if any(abs(x / u ** 3 - v) <= 0.11 for x in onder)]
+    if max(haar, default=0.0) * u ** 3 > MAX_HAAR * heel or (sum(los) - sum(haar)) * u ** 3 > MAX_DEEL * heel:
         return weg, los
     hulp = werk.users_collection[0]
     as_ = bpy.context.scene.cursor.matrix.col[2].to_3d().normalized()

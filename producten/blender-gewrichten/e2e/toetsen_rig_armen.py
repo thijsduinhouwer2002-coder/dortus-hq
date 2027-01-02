@@ -171,6 +171,9 @@ def main():
     check("Left hip" in per and "Right hip" in per, f"korte figuur: twee heupen ({over})")
     check(all(per[n]["graden"] > 130 for n in ("Left knee", "Right knee")), "korte figuur: knieën houden 135")
     # Zonder de nieuwe regel blijft het vangnet werken: knieën tot 90 met beide heupen, en in 4.2 eerlijk overgeslagen.
+    # De schuine heup van 1.2.41 staat hier uit, anders komt dat vangnet nooit aan de beurt; eronder nog eens met hem aan.
+    hs = mod("betaald.heup_schuin")
+    schuin, hs.probeer = hs.probeer, lambda *a, **k: (False, None, None)
     wand, af.DICHT_WAND_MM = af.DICHT_WAND_MM, 1e6
     try:
         figuur(70.0)
@@ -184,12 +187,25 @@ def main():
         check("Left hip" in per and "Right hip" in per and all(abs(per[n]["graden"] - 90) < 1 for n in (
             "Left knee", "Right knee")), "korte figuur zonder de nieuwe regel: twee heupen naast knieën tot 90")
     if not oud:  # nog korter: geen heup, ook niet naast 90. Dan met reden overgeslagen en de knieën weer tot 135.
+        # Ook het korte heupscharnier van 1.2.41 (korte_arm.buren_heel) staat hier uit: dat zou de heup alsnog redden.
+        ka = mod("betaald.korte_arm")
+        heel, ka.buren_heel = ka.buren_heel, lambda *a, **k: False
         figuur(42.0)
-        r, per, delen, over, fig = uitvoeren()
+        try:
+            r, per, delen, over, fig = uitvoeren()
+        finally:
+            ka.buren_heel = heel
         check("Left hip" not in per and ("Left hip (too close" in over or "Left hip (no room on this" in over),
               f"heel korte figuur: heup eerlijk overgeslagen ({over})")
         check(all(n in per and per[n]["graden"] > 130 for n in ("Left knee", "Right knee")),
               "heel korte figuur: knieën houden 135 als er geen heup bij komt")
+    hs.probeer = schuin
+    if not oud:  # 1.2.41: met de schuine snede heeft ook deze figuur twee heupen, en de knieën leveren niets in
+        figuur(42.0)
+        r, per, delen, over, fig = uitvoeren()
+        check("Left hip" in per and "Right hip" in per, f"heel korte figuur: twee schuine heupen ({over})")
+        check(all(n in per and per[n]["graden"] > 130 for n in ("Left knee", "Right knee")), "en de knieën houden 135")
+        check(all(mod("gesloten").is_gesloten(o)[0] for o in delen), f"en alle {len(delen)} delen zijn gesloten")
     log(f"KLAAR {len(FOUT)} FOUT")
 
 

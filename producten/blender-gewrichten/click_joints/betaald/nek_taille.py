@@ -22,6 +22,7 @@ SCHUIN = (8.0, 12.0)          # graden: schuinte van de onderkant van het hoofd 
 GENOEG = 7.0                  # graden bewegen: dan hoeft het niet schuiner
 HALS = 0.6                    # de kegel loopt hooguit zo ver, als deel van de smalste breedte van de taille
 VRIJ_MM = 0.3                 # spleet tussen romp en hoofd buiten de hals
+VERSCHUIF = 0.005             # beweegt het hoofd daar niet genoeg, dan dit deel van de lengte lager en hoger (een cape of kaak in de weg)
 MIN_GRADEN = 5.0              # minder dan dit is geen nek die beweegt
 TE_HOOG = 0.02                # ligt een gewone nekkogel verder dan dit deel van de lengte boven de taille, dan is het het gezicht
 GRENS = [None]                # (midden van de taille, richting, lengte) van het figuur dat nu gesneden wordt
@@ -42,6 +43,12 @@ def _ring(bvh, o, x, y, n=36):
     return uit
 
 
+def _dun(ring):
+    """Hoe smal een doorsnede is: vooral de smalste kant. Armen of vlechten in het vlak maken hem alleen naar opzij breder."""
+    d = [(a - b).length for a, b in zip(ring[:18], ring[18:])]
+    return min(d) * math.sqrt(max(d))
+
+
 def taille(bvh, m, hoogte):
     """(midden, smalste breedte, straal) van de taille tussen romp en hoofd langs de as van m, of None."""
     from .. import passing
@@ -54,16 +61,24 @@ def taille(bvh, m, hoogte):
         ring = _ring(bvh, p, x, y) if _binnen_bvh(bvh, p) else None
         if ring is None:
             continue
-        ringen.append((i * stap, max((q - p).length for q in ring), ring))
-    onder = [r for r in ringen if r[0] <= ZOEK[1] * hoogte]
+        ringen.append((i * stap, _dun(ring), ring))
+
+    def vol(ring):
+        # Zit er een holte naast het midden (de mond van een schedel: Skeleton Rogue, GEZIEN), dan past daar geen kogel.
+        o = sum(ring, Vector()) / len(ring)
+        return bvh.find_nearest(o)[3] >= 0.36 * min((a - b).length for a, b in zip(ring[:18], ring[18:]))
+    onder = [r for r in ringen if r[0] <= ZOEK[1] * hoogte and vol(r[2])]
     if not onder:
         return None
+    # Niet de kleinste straal: met armen of vlechten in het vlak koos hij anders het midden van het hoofd
+    # (Xmas 03 van 100Avatars, GEZIEN).
     smal = min(onder, key=lambda r: r[1])
 
-    def breed(ring):
-        return max((a - b).length for a, b in zip(ring[:18], ring[18:]))
-    hoofd = max((breed(r[2]) for r in ringen if 0 <= r[0] - smal[0] <= HOOFD_HOOG * hoogte), default=0.0)
-    if hoofd < HOOFD_DEEL * hoogte or breed(smal[2]) > SMALLER * hoofd:
+    def breed(ring, welke):
+        return welke((a - b).length for a, b in zip(ring[:18], ring[18:]))
+    hoofd = [r[2] for r in ringen if 0 <= r[0] - smal[0] <= HOOFD_HOOG * hoogte]
+    if (max(breed(r, max) for r in hoofd) < HOOFD_DEEL * hoogte  # de smalste kant: naast de hals kunnen armen in het vlak liggen
+            or breed(smal[2], min) > SMALLER * max(breed(r, min) for r in hoofd)):
         return None
     o = sum(smal[2], Vector()) / len(smal[2])
     k = m.copy()
@@ -164,6 +179,11 @@ def _smalle_kraag(u, schuin, gezien, midden, as_, breed, doos=None):
         maat["kraag_r"] = maat["naad_r"]  # bereid maakt hem weer zo breed als de hals
         if doos is None:
             uit = bereid(werk, frame, vlak_z, diepte, marge, solver, hulp)
+            if not uit[0] and uit[1] == een_lid.MELD_DICHT:
+                # Schouders of een cape vlak naast de hals (Skeleton Warrior, GEZIEN). Door het hele vlak mag hier: wat niet
+                # aan het hoofd vastzit, zet _armen_heel terug, en een los stuk blijft een weigering.
+                een_lid.reset()
+                uit = True, None
         else:  # heup_schuin.py: alleen de eigen helft van het figuur, een_lid zag het andere been als "te dicht"
             een_lid.reset()
             een_lid.STAND.update(h=los_vast._doos(*doos, hulp), kant="B", solver=solver, bronnen={})
@@ -222,12 +242,13 @@ def probeer(context, arm, doel, m, naam, herkomst):
     oud = inst.kogel_auto, inst.kogel_mm, afstand.kraag_weg[0]
     cursor = context.scene.cursor
 
-    def snij(mm, schuin):
+    def snij(mm, schuin, hoger=0.0):
         """(nieuwe delen of None, graden, matrix, wat er ervoor was, reden)."""
         inst.kogel_mm = mm
         afstand.kraag_weg[0] = True
         k = m.copy()
-        k.col[3][:3] = midden - as_ * (1.4 * mm / 2 * u)
+        hart = midden + as_ * hoger
+        k.col[3][:3] = hart - as_ * (1.4 * mm / 2 * u)
         for o in [o for o in context.view_layer.objects if o is not None]:
             o.select_set(False)
         doel.select_set(True)
@@ -235,8 +256,8 @@ def probeer(context, arm, doel, m, naam, herkomst):
         cursor.rotation_mode = "QUATERNION"
         cursor.matrix = k
         voor, gezien = {o.name for o in bpy.data.objects}, []
-        with _smalle_kraag(u, schuin, gezien, midden, as_, breed):
-            ok, melding, nieuw = figuur.plaats_gewricht(context, "NECK", naam, 0, herkomst, waar=("waist", schuin))
+        with _smalle_kraag(u, schuin, gezien, hart, as_, breed):
+            ok, melding, nieuw = figuur.plaats_gewricht(context, "NECK", naam, 0, herkomst, waar=("waist", schuin, round(hoger / u, 2)))
         if not ok:
             return None, 0.0, k, voor, melding
         delen = [d for d in nieuw or [] if d.type == "MESH" and d.get("cj_deel") in ("A", "B")]
@@ -261,23 +282,27 @@ def probeer(context, arm, doel, m, naam, herkomst):
             d["cj_kraag_r"] = gezien[-1]  # de echte breedte, voor de afstand tot schouders en ellebogen
         return nieuw, rig.kogel_graden(nieuw), k, voor, None
 
-    beste, te_dicht = None, False  # (graden, mm, schuin)
+    beste, te_dicht = None, False  # (graden, mm, schuin, hoger)
     try:
-        for deel in KOGEL:
-            mm = round(2 * deel * breed / u) / 2
-            for schuin in SCHUIN:
-                nieuw, graden, k, voor, reden = snij(mm, schuin)
-                print(f"[cj-rig] {naam}, waist, ball {mm} mm, chin {schuin:.0f} deg: {reden or f'moves {graden:.0f}'}", flush=True)
-                te_dicht = te_dicht or "too close" in (reden or "")
-                if nieuw is None and reden not in ("blocked",):
-                    break  # een schuiner hoofd helpt daar niet tegen
-                if nieuw is not None and graden >= GENOEG:
-                    return True, k, nieuw
-                if nieuw is not None:
-                    rig.draai_terug(context, doel, voor)
-                    if beste is None or graden > beste[0] + 1:
-                        beste = graden, mm, schuin
-            if beste is not None or te_dicht:
+        for hoger in (0.0, -VERSCHUIF * hoogte, VERSCHUIF * hoogte):
+            for deel in KOGEL:
+                mm = round(2 * deel * breed / u) / 2
+                for schuin in SCHUIN:
+                    nieuw, graden, k, voor, reden = snij(mm, schuin, hoger)
+                    print(f"[cj-rig] {naam}, waist {hoger / u:+.1f}, ball {mm} mm, chin {schuin:.0f} deg: "
+                          f"{f'moves {graden:.0f}' if nieuw is not None else reden or 'nothing was cut'}", flush=True)
+                    te_dicht = te_dicht or "too close" in (reden or "")
+                    if nieuw is None and reden not in ("blocked",):
+                        break  # een schuiner hoofd helpt daar niet tegen
+                    if nieuw is not None and graden >= GENOEG:
+                        return True, k, nieuw
+                    if nieuw is not None:
+                        rig.draai_terug(context, doel, voor)
+                        if beste is None or graden > beste[0] + 1:
+                            beste = graden, mm, schuin, hoger
+                if te_dicht or nieuw is not None or reden == "blocked":
+                    break  # een kleinere kogel beweegt daar ook niet verder
+            if te_dicht:
                 break
         if beste is not None and beste[0] >= MIN_GRADEN:
             nieuw, _graden, k, _voor, _reden = snij(*beste[1:])

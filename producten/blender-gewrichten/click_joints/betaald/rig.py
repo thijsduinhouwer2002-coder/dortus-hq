@@ -1178,6 +1178,23 @@ def _door_romp(context, armature, naam, delen):
     return sum(any(binnen_streng(d, q, dg) for q in punten) for d in delen) > 1
 
 
+def _stuk_hoofd(armature, arm_deel, eigen, knie, bron):
+    """1.2.41 (Rogue, ronde 2, GEZIEN): de schoudersnede liep omhoog door het haar en de arm kreeg de zijkant van het hoofd
+    mee. Een arm die zelf niet omhoog staat, hoort dicht bij de hals niet ver boven de nek uit te komen."""
+    from ..uit_elkaar import echte_matrix
+    mw = armature.matrix_world
+    nek = next((mw @ pb.head for pb in armature.pose.bones if (herken(pb.name, knie) or ("",))[0] == "NECK"), None)
+    if nek is None:
+        return False
+    hoog = max((echte_matrix(bron) @ Vector(c)).z for c in bron.bound_box) - min((mw @ pb.head).z for pb in armature.pose.bones)
+    botten = [eigen, *eigen.children_recursive]
+    if max(max((mw @ pb.head).z, (mw @ pb.tail).z) for pb in botten) > nek.z + 0.03 * hoog:
+        return False
+    elleboog = min((mw @ c.head for c in eigen.children), key=lambda p: abs(p.x - nek.x), default=mw @ eigen.tail)
+    breed, m = abs(elleboog.x - nek.x), echte_matrix(arm_deel)
+    return any(p.z > nek.z + 0.12 * hoog and abs(p.x - nek.x) < breed for p in (m @ v.co for v in arm_deel.data.vertices))
+
+
 def kogel_fout(context, armature, naam, nieuw, bron):
     """Pro 1.1 vangnet (run 14, echte Meshy-figuren): een kogel die meer dan zijn eigen lid meeneemt of een los stuk
     achterlaat is kapot, ook als de delen gesloten zijn. Gezien op knight_yellow: de heupkogel nam beide benen mee (de
@@ -1216,6 +1233,8 @@ def kogel_fout(context, armature, naam, nieuw, bron):
             if (herken(pb.name, knie) or ("",))[0] in ("HIP", "KNEE") and any(
                     binnen_streng(b, q, dg) for q in (armature.matrix_world @ pb.head, driekwart_lid(armature, pb, knie))):
                 return "the cut would go through the body here, place it by hand"
+        if _stuk_hoofd(armature, b, eigen, knie, bron):
+            return "the cut would take a piece of the head along, place it by hand"
     for pb in armature.pose.bones:
         h = herken(pb.name, knie)
         if h is None or not h[1].startswith(andere_kant + " "):
@@ -1778,6 +1797,14 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                     # Zoekt hij nu gewoon verder, dan komt de snede alsnog in het gezicht (Kringle, GEZIEN).
                     nek_eerst()
                     continue
+            if sleutel == "HIP" and soort != "HINGE" and schuine:
+                # De andere heup kreeg een schuine snede: dan deze eerst ook zo, anders staat het figuur scheef (GEZIEN).
+                from . import heup_schuin
+                h_ok, h_m, h_nieuw = heup_schuin.probeer(context, arm, pb, mesh, fig, naam, herkomst)
+                if h_ok:
+                    schuine.add(naam)
+                    geplaatst(doel, h_nieuw, h_m, pb, sleutel, naam)
+                    continue
             if graden == ELLEBOOG_KRAP and krap and sleutel == "ELBOW":
                 arm_begin = doel, {o.name for o in bpy.data.objects}, naam, rij[i_stap - 1]
             kandidaten, schuin, precies_vanaf, extra_vanaf, kruis_vanaf = [(m, 0.0)], None, None, None, None
@@ -2206,6 +2233,7 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                     h_ok, h_m, h_nieuw = heup_schuin.probeer(context, arm, pb, mesh, fig, naam, herkomst)
                     if h_ok:
                         ok, m, nieuw = True, h_m, h_nieuw
+                        schuine.add(naam)
                 if not h_ok and uit_voeten:
                     # #953 (Shino): ook geen scharnier, dan toch een eigen dij met een vlakke naad om te lijmen.
                     from .heup_lijm import heup_lijm, LIJM_TEKST

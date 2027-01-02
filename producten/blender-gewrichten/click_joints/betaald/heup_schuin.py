@@ -14,6 +14,7 @@ from mathutils import Matrix, Vector
 HOEK = (45.0, 35.0, 55.0)     # graden: hoe steil het vlak naar buiten omhoog loopt
 KOGEL = (0.5, 0.42, 0.35)     # kogel als deel van de smalste breedte in het vlak
 NAAST = 1.1                   # kogel hooguit zo breed, als deel van de afstand tot het midden tussen de benen
+TE_BREED = 1.45               # het been hooguit zoveel breder dan de dij vlak boven de knie
 SCHUIN = 6.0                  # graden schuinte van het been buiten de kegel, gerekend vanaf het midden
 MIN_GRADEN = 4.0              # zoveel buigt hij minstens, in de ruimste richting
 DRAAI = (20.0, 40.0)          # zover moet het been naar voren kunnen draaien zonder iets te raken: de eerste is de eis
@@ -32,7 +33,7 @@ def _kruis(bvh, x_mid, y, z0, z1, u):
 
 
 def _been(doel, start, as_, x_mid, kant, punt, u):
-    """(laag, hoog) om het been voorbij het schuine vlak, aan de eigen kant van het midden. Zit het andere been of een jas
+    """(laag, hoog, breedte van de dij) om het been voorbij het schuine vlak, aan de eigen kant van het midden. Zit het andere been of een jas
     eraan vast, dan de laagste hoogte daarvan (het echte kruis ligt dan lager), en zonder been None. Wat los van het been onder het vlak hangt (de staart van Possum) valt er zo buiten."""
     import bmesh
     import numpy as np
@@ -60,7 +61,8 @@ def _been(doel, start, as_, x_mid, kant, punt, u):
     raakt = abs(p[:, 0] - mid.x) < 0.02 * u
     if raakt.any():
         return float(p[raakt, 2].min())
-    return p.min(axis=0) - 0.5 * u, p.max(axis=0) + 0.5 * u
+    onder = p[p[:, 2] < p[:, 2].min() + 0.5 * max(start.z - p[:, 2].min(), 1.0 * u)]  # de dij zelf, vlak boven de knie
+    return p.min(axis=0) - 0.5 * u, p.max(axis=0) + 0.5 * u, float(np.ptp(onder[:, 0]))
 
 
 def _draai_vrij(delen, midden, as_, rest, u):
@@ -174,13 +176,18 @@ def probeer(context, arm, pb, mesh, fig, naam, herkomst):
         voor, gezien, eigen = {q.name for q in bpy.data.objects}, [], _been(doel, start, as_, x_mid, kant, o.lerp(knie, 0.3), u)
         if eigen is None or isinstance(eigen, float):
             return None, k, voor, "", "both legs"
+        *eigen, dij = eigen
+        been = max(breed, eigen[1][0] - eigen[0][0])
+        maat = f"ball {inst.kogel_mm:.1f} in {breed / u:.0f} mm, leg {been / u:.0f}, thigh {dij / u:.0f}"
+        if been > TE_BREED * dij:
+            # Rogue (GEZIEN): de dij zit half in een jas, dan nam het been een hoek van de buik met een tasje mee.
+            return None, k, voor, maat, "the leg would take a piece of the body along"
         eigen[1][2] = heup.z + 1.2 * lengte  # boven het vlak moet de kom er ook in passen
         try:
             with nek_taille._smalle_kraag(u, SCHUIN, gezien, o, as_, breed, eigen):
                 ok, melding, nieuw = figuur.plaats_gewricht(context, "HIP", naam, 0, herkomst, waar=("slant", hoek))
         finally:
             afstand.dicht_op[0] = False
-        maat = f"ball {inst.kogel_mm:.1f} in {breed / u:.0f} mm"
         if not ok:
             return None, k, voor, maat, melding or "nothing was cut"
         delen = [q for q in nieuw or [] if q.type == "MESH" and q.get("cj_deel") in ("A", "B")]
@@ -230,7 +237,7 @@ def probeer(context, arm, pb, mesh, fig, naam, herkomst):
                 print(f"[cj-rig] {naam}, slanted {hoek:.0f} deg, {maat}: {reden or 'ok'}", flush=True)
                 if nieuw is not None:
                     return True, k, nieuw
-                if reden in ("no limb in this plane", "both legs", "lost a wedge"):
+                if reden in ("no limb in this plane", "both legs", "lost a wedge", "the leg would take a piece of the body along"):
                     break  # een kleinere kogel helpt daar niet
         return False, None, None
     finally:
