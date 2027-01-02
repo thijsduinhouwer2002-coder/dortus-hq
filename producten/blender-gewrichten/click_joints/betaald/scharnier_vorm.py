@@ -273,6 +273,11 @@ def ander_lid(bvh, punt, p, rand, u):
     return False
 
 
+# 1.2.40 (korte_arm.py): tussen twee scharnieren telt dan alleen de knokkel van elk plus deze wand in mm; korte_arm bewijst
+# daarna met de echte vorm dat de elleboog nog net zo ver buigt. None: de gewone regel.
+KORT_MM = [None]
+
+
 def te_dicht(bron, punt, m, u, bvh=None):
     """Eis 6: nodige afstand in mm (naar boven afgerond) als het nieuwe scharnier te dicht bij een gewricht op
     `bron` ligt, anders None.
@@ -292,7 +297,10 @@ def te_dicht(bron, punt, m, u, bvh=None):
     # precies de oorspronkelijke doorsnede over, de stopvlakken raken elkaar dus niet.
     paren = [((Vector(punt) - p).length, min(2.0 * max(r, eigen), r + eigen + 1.0 * u)) for p, r, k in afstand.scharnieren(bron)
              if r >= 0 and not ander_lid(bvh, punt, p, k + m["s"] + 1.0 * u, u)]
-    kogel = afstand.kogel_van(bron, u, punt, kraag=not (afstand.dicht_op[0] or afstand.kraag_weg[0]))  # 1.1: aan de komkant alleen de kom (afstand.py)
+    if KORT_MM[0] is not None:
+        paren = [((Vector(punt) - p).length, k + m["rn"] + m["s"] + KORT_MM[0] * u) for p, r, k in afstand.scharnieren(bron)
+                 if r >= 0 and not ander_lid(bvh, punt, p, k + m["s"] + 1.0 * u, u)]
+    kogel = afstand.kogel_van(bron, u, punt, kraag=not (afstand.dicht_op[0] or afstand.kraag_weg[0] or KORT_MM[0]))  # 1.1: aan de komkant alleen de kom (afstand.py)
     if kogel is not None:
         paren.append(((Vector(punt) - kogel[0]).length, eigen + kogel[1]))
     return afstand.nodig_mm(paren, u)

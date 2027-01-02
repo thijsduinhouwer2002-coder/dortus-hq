@@ -1647,6 +1647,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
         from ..gewricht import solver_naam
         mag_krap = solver_naam() == "MANIFOLD"
         krap, gewoon, arm_begin = False, set(), None
+        korte_arm_gehad = set()
+        korte_armen = []  # 1.2.40: armen waar schouder en elleboog alleen samen pasten (korte_arm.py)
         # 0 nog niet nodig; 1 proefronde met knieën tot KNIE_KRAP; 2 hielp de heup die erom vroeg niet, dus weer gewone
         # knieën; 3 die andere heup lukt alleen met krappe knieën (krap_goed), dus die ronde blijft.
         knie_krap, krap_om, krap_goed = 0, None, set()
@@ -1663,6 +1665,9 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
 
         rij, i_stap = list(lijst), 0
         while i_stap < len(rij):
+            if i_stap == 0:  # ook na "again with ...": dan zijn alle armen weer heel
+                korte_arm_gehad.clear()
+                korte_armen.clear()
             botnaam, sleutel, naam = rij[i_stap]
             self._stap(1 + int(98 * i_stap / len(rij)))  # Mixamo-proef 10 dec (punt 5): 745 s zonder voortgang
             i_stap += 1
@@ -2125,9 +2130,30 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                 if s_ok:
                     ok, m, nieuw = True, s_m, s_nieuw
                     print(f"[cj-rig] {naam}: hinge, no ball fits here", flush=True)
-            if not ok and sleutel == "SHOULDER" and krap and arm_begin is not None and arm_begin[2] == elleboog and (
-                    elleboog in gelukt and per_naam[elleboog][0] is None):
-                gewone_elleboog(elleboog)
+            if not ok and sleutel == "SHOULDER" and mag_krap and naam not in korte_arm_gehad:
+                # 1.2.40: eerst nog schouder en elleboog samen op een korte arm (korte_arm.py), pas dan alleen de elleboog. Ook
+                # als de elleboog zelf niet lukte (Noel Garland: een strik over de elleboog, GEZIEN).
+                na_krap = krap and arm_begin is not None and arm_begin[2] == elleboog and elleboog in gelukt
+                bot_e = next((b for b, _s, n in lijst if n == elleboog), None)
+                zonder = elleboog not in gelukt and any(x.startswith(elleboog + " (") for x in overgeslagen)
+                if bot_e and per_naam[elleboog][0] is None and stop is None and (na_krap or zonder):
+                    from . import korte_arm
+                    korte_arm_gehad.add(naam)
+                    if na_krap:
+                        draai_terug(context, arm_begin[0], arm_begin[1])
+                    arm_paar = korte_arm.probeer(context, arm, mesh, fig, pb, arm.pose.bones.get(bot_e), voorkant, naam,
+                                                 elleboog, herkomst, ook_alleen=zonder)
+                    for d_, n_, p_, b_, s_, naam_ in arm_paar or []:
+                        noem_lid(context, d_, n_, p_, arm.matrix_world @ b_.head, bot_staart(arm, b_), s_, naam_,
+                                 bot_punten(arm, b_, p_))
+                        if naam_ not in gelukt:
+                            gelukt.append(naam_)
+                        overgeslagen = [x for x in overgeslagen if not x.startswith(naam_ + " (")]
+                    if naam in gelukt:
+                        korte_armen.append(naam.split()[0].lower())
+                        continue
+                    if na_krap:
+                        gewone_elleboog(elleboog)
             if ok:
                 gelukt.append(naam)
                 noem_lid(context, doel, nieuw, m.to_translation(), arm.matrix_world @ pb.head,
@@ -2203,6 +2229,9 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
             tekst += f" (one mesh from {samen})"
         if krap and any(n.endswith("elbow") and n not in gewoon and per_naam[n][0] is None for n in gelukt):
             tekst += f". Elbows bend up to {ELLEBOOG_KRAP}\u00b0, so the shoulders fit next to them"
+        if korte_armen:
+            tekst += (f". Short arm ({' and '.join(korte_armen)}): the shoulder is a hinge and the elbow sits a little closer to "
+                      "the hand, so both fit")
         if knie_krap in (1, 3) and any(n.endswith("knee") and per_naam[n][0] is None for n in gelukt):
             tekst += f". Knees bend up to {KNIE_KRAP}\u00b0, so the hips fit next to them"
         if geopend:
