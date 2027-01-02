@@ -10,7 +10,7 @@ from mathutils import Vector
 
 ELLEBOOG_PLEK = 0.8   # deel van de onderarm voorbij de elleboog; verder zit hij op de pols
 ELLEBOOG_GRADEN = (90, 60)
-SCHOUDER_PLEKKEN = (0.55, 0.65, 0.75, 0.85)  # deel van de bovenarm vanaf de schouder
+SCHOUDER_PLEKKEN = (0.55, 0.65, 0.75, 0.85, 0.6, 0.7, 0.8, 0.95)  # deel van de bovenarm vanaf de schouder; eerst grof, dan ertussen
 SCHOUDER_GRADEN = 60
 WAND_MM = 3.0  # GOK: minstens zoveel arm tussen de twee knokkels, niet geprint
 
