@@ -20,7 +20,7 @@ Doel volgende week: eerste verkoop Click Cuts, eerste verkoop via utm_medium=ava
 ## Vaste besluiten die ik niet opnieuw vraag
 - Focus: Click Joints Pro (75% avatar-lijn) en Click Cuts. Geen bundel (4 dec 21:12).
 - Mails: zoveel als nodig, nu hooguit 20 per dag, elk persoonlijk en gekeurd (5 dec 09:29). Omhoog als antwoorden goed blijven.
-- ElevenLabs Max gratis abonnement gewoon gebruiken, ook commercieel (5 dec 09:35).
+- ElevenLabs, stem Max uit het gratis abonnement: Thijs besloot op 5 dec 09:35 hem toch in verkoopfilmpjes te gebruiken en nam het risico bewust zelf. **Rechtgezet 2 jan 2027:** hier stond alleen "ook commercieel", alsof het mag. Dat mag niet van ElevenLabs: "The free plan does not include a commercial license and cannot be used for any commercial purpose" (DERDEN: https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform). Later betalen maakt oude opnames niet goed (zelfde bron). Of we ermee doorgaan en wat er met de oude filmpjes gebeurt, kiest Thijs.
 - Optie C: elke agent een vaste voorraad werk richting kopers, tweede keurder Lotte (5 dec 09:28 en 09:30).
 - K4 en K5 twee weken, afrekening di 22 dec (scheduled task 22 dec 09:07). Groot-geldplan (avatarkits voor Japanse makers) pas na printbewijs en als Pro hele figuren netjes maakt (#900).
 - Click Cuts op BOOTH voor ¥3.000 (5 dec 08:14).
