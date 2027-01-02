@@ -1,0 +1,23 @@
+name: YouTube-reacties lezen (onderzoek)
+# 2 jan 2027, opdracht Thijs. Leest alleen openbare YouTube-reacties, zet niets naar buiten, kost niets.
+# Draait alleen op deze werktak als opdracht.json verandert.
+on:
+  push:
+    branches: [claude/project-thread-d6nqh3]
+    paths: [onderzoek-reacties/opdracht.json]
+permissions:
+  contents: read
+jobs:
+  lees:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python3 onderzoek-reacties/haal.py onderzoek-reacties/opdracht.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reacties
+          path: reacties.json
+          retention-days: 1
