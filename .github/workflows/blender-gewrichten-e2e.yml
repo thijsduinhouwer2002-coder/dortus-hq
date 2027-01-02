@@ -32,7 +32,7 @@ jobs:
         # Vaste versies bij een push; week-test.yml leest deze lijst en geeft zijn eigen lijst mee.
         blender: ${{ fromJSON(inputs.blender || '["4.2.23", "5.2.3", "5.3.0"]') }}
     env:
-      PRO_VERSIE: "1.2.40"
+      PRO_VERSIE: 1.2.41
     defaults:
       run:
         working-directory: producten/blender-gewrichten
@@ -303,6 +303,16 @@ jobs:
           BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
             /tmp/blender/blender -b --factory-startup --python e2e/toetsen_korte_arm.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/korte_arm.log
           grep -q "KLAAR 0 FOUT" /tmp/korte_arm.log || { echo "FOUT: schouder en elleboog op een korte arm"; exit 1; }
+          # 1.2.41: losse lokken bij de nek en het geheugen (betaald/los_vast.py, geheugen.py), nek bij een groot hoofd (nek_taille.py).
+          BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
+            /tmp/blender/blender -b --factory-startup --python e2e/toetsen_losse_lok.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/losse_lok.log
+          grep -q "KLAAR 0 FOUT" /tmp/losse_lok.log || { echo "FOUT: losse lok bij de nek"; exit 1; }
+          BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
+            /tmp/blender/blender -b --factory-startup --python e2e/toetsen_nek_taille.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/nek_taille.log
+          grep -q "KLAAR 0 FOUT" /tmp/nek_taille.log || { echo "FOUT: nek bij een groot hoofd"; exit 1; }
+          BLENDER_USER_RESOURCES="$d" BLENDER_USER_CONFIG="$d/config" BLENDER_USER_EXTENSIONS="$d/extensions" \
+            /tmp/blender/blender -b --factory-startup --python e2e/toetsen_heup_schuin.py -- /tmp/click_joints_betaald.zip 2>&1 | tee /tmp/heup_schuin.log
+          grep -q "KLAAR 0 FOUT" /tmp/heup_schuin.log || { echo "FOUT: schuine heup op korte benen"; exit 1; }
           # Echte VRoid-avatar AvatarSample_D (CC0), 300 mm, Temperance, zonder haar: beide heupen als scharnier, 9 van 9 (#881).
           curl -fsSL --retry 3 -o /tmp/avatar_d.zip https://opengameart.org/sites/default/files/avatarsample_d_0.zip
           unzip -o -q /tmp/avatar_d.zip -d /tmp/avatar_d

@@ -43,21 +43,10 @@ def hoeken(voor, stand):
 
 def stukken(me):
     """Aantal losse stukken in een mesh (vertices die via randen samenhangen)."""
-    n = len(me.vertices)
-    if n == 0:
+    if len(me.vertices) == 0:
         return 0
-    ouder = list(range(n))
-
-    def wortel(i):
-        while ouder[i] != i:
-            ouder[i] = ouder[ouder[i]]
-            i = ouder[i]
-        return i
-    for e in me.edges:
-        a, b = wortel(e.vertices[0]), wortel(e.vertices[1])
-        if a != b:
-            ouder[a] = b
-    return len({wortel(i) for i in range(n)})
+    from ..los_stuk import _labels  # 1.2.41: met numpy, op 200.000 punten een seconde per keer sneller
+    return len(np.unique(_labels(me)))
 
 
 def geslacht(me):

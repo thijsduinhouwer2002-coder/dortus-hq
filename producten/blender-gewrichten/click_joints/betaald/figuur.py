@@ -148,7 +148,20 @@ def _snij(context, soort, stand, graden_vrij=0):
             inst.soort = oud_soort
 
 
-def plaats_gewricht(context, sleutel, naam=None, graden_vrij=0, herkomst="preset", soort_over=None):
+def plaats_gewricht(context, sleutel, naam=None, graden_vrij=0, herkomst="preset", soort_over=None, waar=None):
+    """Zoals _plaats; tijdens "Figure from rig" wordt een proef die al mislukte niet nog eens gesneden (geheugen.py, 1.2.41).
+    waar: een eigen vorm van de snede die niet aan de instellingen te zien is (nek_taille.py), voor de sleutel daarvan."""
+    from . import geheugen
+    al = geheugen.zoek(context, sleutel, naam, graden_vrij, soort_over, waar)
+    if al is not None:
+        return al
+    uit = _plaats(context, sleutel, naam, graden_vrij, herkomst, soort_over)
+    if not uit[0]:
+        geheugen.bewaar(context, uit[1])
+    return uit
+
+
+def _plaats(context, sleutel, naam, graden_vrij, herkomst, soort_over):
     """Snijdt het actieve object op de 3D-cursor met het gewricht van dit preset en schrijft het record.
 
     graden_vrij > 0: eindstop van het scharnier op dat getal (stap 2, uit de rig). Geeft (ok, melding, delen);

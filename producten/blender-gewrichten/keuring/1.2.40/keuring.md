@@ -1,6 +1,6 @@
 # Keuring Click Joints Pro 1.2.40 (testversie, 2 jan 2027)
 
-Alleen een testversie, niet uitgebracht. Oordeel van de aparte keurder volgt.
+Alleen een testversie, niet uitgebracht. Oordeel van de aparte keurder: 4 van 10 nieuwe figuren lukten (doel 7). Twee figuren met een groot hoofd kwamen er kapot uit, zonder melding. Dat is het eerste wat 1.2.41 oplost.
 
 Nieuw:
 - `betaald/korte_arm.py`: schouder en elleboog samen op een korte, dikke arm. De afstandsregel rekent met een bol, de echte snede ligt aan één kant. Na de snede meet de code of de elleboog nog even ver buigt, anders alles terug. Toets: `e2e/toetsen_korte_arm.py`.

@@ -8,7 +8,9 @@ ver en houdt zijn eindstop, de nek beweegt nog, en de schouder haalt minstens SC
 import bpy
 from mathutils import Vector
 
-ELLEBOOG_PLEK = 0.8   # deel van de onderarm voorbij de elleboog; verder zit hij op de pols
+# Deel van de onderarm voorbij de elleboog; verder zit hij op de pols. De tweede als het lid daar te dun is om het bot in te
+# hebben (Skeleton Warrior van KayKit, GEZIEN).
+ELLEBOOG_PLEKKEN = (0.8, 0.5)
 ELLEBOOG_GRADEN = (90, 60)
 SCHOUDER_PLEKKEN = (0.55, 0.65, 0.75, 0.85, 0.6, 0.7, 0.8, 0.95)  # deel van de bovenarm vanaf de schouder; eerst grof, dan ertussen
 SCHOUDER_GRADEN = 60
@@ -29,7 +31,22 @@ def _heel(vast, onderarm, nieuw, u):
     for richting, top in ((as_, float(b["cj_bereik_graden"])), (-as_, float(b.get("cj_achter_graden", 0.0)))):
         voor, na = grens(voor_, los, punt, richting, top), grens(na_, los, punt, richting, top)
         if not zelfde(voor, na):
-            print(f"[cj-rig] short arm: the elbow bends to {na} instead of {voor}, undone", flush=True)
+            print(f"[cj-rig] hinge next to a hinge: {onderarm.get('cj_lid') or onderarm.name} bends to {na} instead of {voor}, undone", flush=True)
+            return False
+    return True
+
+
+def buren_heel(context, fig, doel, nieuw, punt, ver, u):
+    """Buigt elk ander scharnier van `doel` binnen `ver` van `punt` na de snede nog hetzelfde? (1.2.41, heup naast de knie)."""
+    from . import afstand
+    delen = _delen(nieuw)
+    los = [b for b in context.scene.objects if b.type == "MESH" and b.visible_get() and b not in delen and b is not doel
+           and b.get("cj_figuur") == fig and b.get("cj_soort") == "SCHARNIER" and "cj_scharnier_punt" in b]
+    for p, _reik, _knokkel in afstand.scharnieren(doel):
+        if (p - punt).length > ver:
+            continue
+        b = next((b for b in los if (Vector(b["cj_snijpunt"]) - p).length < 0.01 * u), None)
+        if b is None or not _heel(doel, b, delen, u):
             return False
     return True
 
@@ -58,7 +75,7 @@ def probeer(context, arm, mesh, fig, schouderbot, elleboogbot, voorkant, naam, n
     [(doel, nieuwe delen, plek, bot, sleutel, naam)] voor elleboog en schouder, of None (dan staat alles terug).
     ook_alleen: lukt de schouder niet, houd dan de elleboog (die op zijn gewone plek niet lukte)."""
     from ..eigenschappen import eenheid_per_mm
-    from . import rig, scharnier_vorm
+    from . import geheugen, rig, scharnier_vorm
     u = eenheid_per_mm(context.scene)
     context.view_layer.update()
 
@@ -77,11 +94,16 @@ def probeer(context, arm, mesh, fig, schouderbot, elleboogbot, voorkant, naam, n
     # De arm opzij (T-houding): omlaag buigen, en lukt dat niet naar voren. Hangt hij al, dan alleen naar voren.
     kanten = [Vector((0, 0, -1)), voorkant] if abs(as_s.z) < 0.5 else [voorkant]
     begin = {o.name for o in bpy.data.objects}
-    for graden in ELLEBOOG_GRADEN:
-        doel_e = deel(me.to_translation() + me.col[2].to_3d().normalized() * ELLEBOOG_PLEK * le)
+    gezien = False
+    for plek_e, graden in [(p, g) for p in ELLEBOOG_PLEKKEN for g in ELLEBOOG_GRADEN]:
+        doel_e = deel(me.to_translation() + me.col[2].to_3d().normalized() * plek_e * le)
         if doel_e is None:
-            return None
-        m = rig.scharnier_plekken(context, doel_e, rig.buig_naar(me, voorkant), le, (ELLEBOOG_PLEK,))[-1][0]
+            print(f"[cj-rig] short arm: no limb {plek_e} past {naam_elleboog}", flush=True)
+            continue
+        if plek_e != ELLEBOOG_PLEKKEN[0] and gezien:
+            break  # op de eerste plek zat het lid wel; dan is dit dezelfde zoektocht nog eens
+        gezien = gezien or plek_e == ELLEBOOG_PLEKKEN[0]
+        m = rig.scharnier_plekken(context, doel_e, rig.buig_naar(me, voorkant), le, (plek_e,))[-1][0]
         nieuw_e, melding, voor = _snij(context, doel_e, m, "ELBOW", naam_elleboog, graden, herkomst)
         if nieuw_e is None or not goed(doel_e, nieuw_e, m.to_translation(), le):
             print(f"[cj-rig] short arm, {naam_elleboog} up to {graden}: {melding}", flush=True)
@@ -93,6 +115,8 @@ def probeer(context, arm, mesh, fig, schouderbot, elleboogbot, voorkant, naam, n
                 doel = deel(plek)
                 onderarm = next((d for d in _delen(nieuw_e) if d is not doel), None)
                 if doel is None or doel not in nieuw_e or onderarm is None or "cj_scharnier_punt" not in onderarm:
+                    print(f"[cj-rig] short arm, {naam} at {f}: not in the part that ends at the elbow "
+                          f"({doel.name if doel else None})", flush=True)
                     continue
                 k = rig.buig_naar(ms, kant)
                 k.col[3][:3] = plek
@@ -113,6 +137,7 @@ def probeer(context, arm, mesh, fig, schouderbot, elleboogbot, voorkant, naam, n
                             (doel, nieuw, plek, schouderbot, "SHOULDER", naam)]
                 print(f"[cj-rig] short arm, {naam} at {f}: undone, range {bereik:.0f}", flush=True)
                 rig.draai_terug(context, doel, voor)
+                geheugen.afgekeurd("fout", "cut, but undone")
         if ook_alleen:
             print(f"[cj-rig] short arm: only {naam_elleboog}, closer to the hand", flush=True)
             return [(doel_e, nieuw_e, m.to_translation(), elleboogbot, "ELBOW", naam_elleboog)]
