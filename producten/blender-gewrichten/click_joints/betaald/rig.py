@@ -2021,7 +2021,8 @@ class CLICK_JOINTS_OT_figuur_uit_rig(bpy.types.Operator):
                   if kleiner == 0:
                       eerste_ronde = (melding, vangnet, geblokkeerd)
                       d0 = inst.kogel_mm if d_gewoon is None else d_gewoon  # de maat die Auto bij de laatste gewone plek koos
-                      maten += kleinere_maten(d0)
+                      # Midden in het lid (1.2.39) alleen elke derde maat: op KayKit kost elke maat daar minuten.
+                      maten += kleinere_maten(d0)[:: 3 if ruim_voor is not None else 1]
                   kleiner += 1
                   if kleiner >= len(maten):
                       melding, vangnet, geblokkeerd = eerste_ronde  # niets kleiners paste: de eerlijke eerste reden
